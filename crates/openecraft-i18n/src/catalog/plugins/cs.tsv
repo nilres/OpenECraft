@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je 
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the text	ID textu
+Identifier or code of the same level to put it before; empty: at the end	Identifikátor nebo kód téže úrovně, před který ho umístit; prázdné: na konec
 Identifier, e.g. A1 or CAB1	Identifikátor, např. A1 nebo CAB1
 Ids of interruption points	ID bodů přerušení
 Ids of page items	ID prvků stránky
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montážn
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Přesune průchozí bod trasy vodiče, kabelu nebo trubky; vedení hlásí chybu, kde jím trasa nemůže vést
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Přesune identifikátor struktury mezi identifikátory jeho úrovně nebo kód aspektu stránky mezi kódy; nic se nepřečíslovává
 Moves an air-termination rod, changes its height, renames or removes it	Přesune jímací tyč, změní její výšku, přejmenuje ji nebo odstraní
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Přesune skříň nebo místnost v pořadí stromu skříní a místností: před jinou nebo za ni (skříň v řadě v rámci své řady, znovu seřazenou, nebo s celou řadou; místnost mezi místnostmi, na podlaží té druhé)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Přesune jeden konec vodiče: odpojí se od toho, k čemu je připojen, a připojí se k tomu, na co narazí; vodič zůstane pravoúhlý
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is not a language of the project	{} není jazykem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} není kód hlášení, jak jej zobrazuje check (např. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} není otisk hlášení, jak jej zobrazuje check (code:hash:item)
-{} is not defined	{} není definováno
 {} is not in that section	{} není v tomto oddílu
 {} is the source language	{} je zdrojový jazyk
 {} must be at least {}	{} musí být alespoň {}

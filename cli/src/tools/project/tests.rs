@@ -210,7 +210,7 @@ fn a_save_that_meets_changes_of_another_program_lists_them() {
     let mut pages: Vec<_> = walk_files(&dir.join("plant").join("pages"));
     pages.sort();
     let text = std::fs::read_to_string(&pages[0]).unwrap();
-    let theirs = text.replacen("\"name\":\"", "\"name\":\"theirs ", 1);
+    let theirs = text.replacen("\"name\": \"", "\"name\": \"theirs ", 1);
     assert_ne!(theirs, text);
     std::fs::write(&pages[0], &theirs).unwrap();
     run(&mut s, "set_project_info", json!({ "description": "mine" })).unwrap();

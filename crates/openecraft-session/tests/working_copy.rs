@@ -57,7 +57,7 @@ fn a_session_registers_its_client_number_with_the_first_write_and_keeps_its_coun
     s.commit(true);
     assert!(!s.dirty());
     assert_eq!(client_of(id), client);
-    assert!(std::fs::read_to_string(&file).unwrap().contains(&format!("\"number\":{client}")));
+    assert!(std::fs::read_to_string(&file).unwrap().contains(&format!("\"number\": {client}")));
     let key = layout::project_key(&manifest).unwrap();
     let (record, seen) = written().unwrap();
     assert_eq!(record.next(&key, client), counter_of(id) + 1);

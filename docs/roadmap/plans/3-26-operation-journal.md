@@ -3,7 +3,7 @@
 Roadmap item [3.26](../phase-3-project-file.md#3-26) (operation journal), with the history of
 [3.15](../phase-3-project-file.md#3-15). Design: [ADR 0015](../../adr/0015-json-project-store.md),
 [ADR 0002](../../adr/0002-operations-write-path.md), [operations.md](../../architecture/operations.md#operations-and-history),
-[storage.md](../../architecture/storage.md#backups-and-integrity). Lane C. Cited code is `arch/next` at `0f05c9ad`,
+[storage.md](../../architecture/storage.md#backups-and-integrity). Cited code is `arch/next` at `0f05c9ad`,
 read and not run. **Assumption** marks what was not verified in code.
 
 ## Goal and done-when
@@ -32,7 +32,7 @@ costs what changed, not what the project holds.
   the save journal survives a crash of the app, not a power cut.
 - **Operations** `engine/op.rs`: `Op::Typed(TypedOp)` addresses objects by ID; `Rebase` and `ReplaceProject` mark foreign changes and
   opens. `Op::Legacy` is gone (2.3 PR 16, `da7c3509`): `engine::diff` makes every step typed, and when ids repeat it
-  falls back to a `SetField` that carries whole `pages`, `devices` or `parts` (`TypedOp::is_whole_objects`). 2.3 PR 14 and 15 (#106, #107, lane A) type the last areas.
+  falls back to a `SetField` that carries whole `pages`, `devices` or `parts` (`TypedOp::is_whole_objects`). 2.3 PR 14 and 15 (#106, #107) type the last areas.
 - **Saves** `store.rs`: `ProjectStore::commit(&Changeset)`, with `Changeset::between(old, new)` comparing the whole
   project (`storage::split_since`), which is why even an unchanged save grows with the project (415 to 538 ms at
   2,000 pages, [storage.md](../../architecture/storage.md#speed-of-the-storage-layer)).
@@ -74,7 +74,7 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
   `parts` (`TypedOp::is_whole_objects`), holds whole top-level fields, about 57 MB at 2,000 pages, so its line holds
   only the names of the fields it changed, and the writer folds those fields' files at once. Until the fold such an
   edit is as safe as a save today; the history records which fields changed, without values. `Ctx::edit` refuses
-  them; open question for lane C: whether `History::track_as` can still emit one, and if not, whether the rule is
+  them; open question: whether `History::track_as` can still emit one, and if not, whether the rule is
   needed for `Rebase` only (amended 2026-12-03).
 
 ### Folding
@@ -182,7 +182,7 @@ takeover test of 5.11 uses it.
 
 ## Order and parallelism
 
-- After the last pull request of 2.3 (the typed operations; lane A's #106 and #107 first), 3.24, 3.28 and plan 3.25
+- After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25
   PR 0 to 3 (the file system layer and the files a fold writes). PR 1 to 3 in order, PR 4 after PR 2, PR 5 and 6 last.
 - 3.3 with 3.27 (pages on demand, open cache) and 3.29 (git in the editor) build on it.
 

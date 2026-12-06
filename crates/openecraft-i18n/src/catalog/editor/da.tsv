@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Tilføj manglende artikler fra eksempel
 Add pane	Tilføj panel
 Add part…	Tilføj artikel…
 Add profile for this connector	Tilføj profil til denne connector
+Add property	Tilføj egenskab
 Add rule	Tilføj regel
 Add sort key	Tilføj sorteringsnøgle
 Add the facing cutout in {}	Tilføj den modstående udskæring i {}
@@ -541,6 +542,7 @@ Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
+Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
 Counter-clockwise, e.g. 90 for texts running upwards	Mod uret, f.eks. 90 for tekster, der løber opad
 Cover sheet, overview, graphics, report, mounting layout or a page template	Forside, oversigt, grafik, rapport, monteringslayout eller en sideskabelon
 Covers	Dækker
@@ -821,11 +823,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Rediger skabelon
 Editable copy of this plot frame	Redigerbar kopi af denne plotramme
 Editable copy of this title block	Redigerbar kopi af dette tegningshoved
+Edits the format of a block property as text or as a list of elements	Redigerer formatet for en blokegenskab som tekst eller som en liste af elementer
 Effective surface	Effektiv overflade
 Electrical calculations	Elektriske beregninger
 Electrical devices	Elektriske enheder
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriske enheder, der aktiverer eller overvåger en fluidenhed (magnetspoler, positions- og trykafbrydere); begge diagrammer viser krydsreferencer til hinanden.
 Electro-fluid	Elektro-fluid
+Elements	Elementer
 Ellipse	Ellipse
 Embed as document page	Indlejr som dokumentside
 Embeds a file (PDF, Word, Excel, image …) as a page	Integrerer en fil (PDF, Word, Excel, billede …) som en side
@@ -882,6 +886,7 @@ Export the messages as CSV	Eksportér meddelelserne som CSV
 Exported {}	{} er eksporteret
 Exporting {}	Eksporterer {}
 Export…	Eksportér…
+Expression	Udtryk
 Extend guides to canvas edges	Forlæng hjælpelinjerne til lærredets kanter
 Extras	Ekstra
 FOR APPROVAL	TIL GODKENDELSE
@@ -943,6 +948,7 @@ For parts without Stock length; longer profiles have to be joined	For artikler u
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	For artikler uden temperaturdata (Max temperature, Operating temperature); 0: kontrolleres ikke
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Til import i EPLAN-artikelstyringen (P_ARTICLE_*-attributter, tekster i en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Format for krydsreferencer, målsidens struktur, afbrydelsespunkter, kontaktspejle
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Sømbrætstegning af ledningsnettet i målestok med grenlængder og stikkenes bentabeller
 Forms	Formularer
 Formula	Formel
@@ -960,6 +966,8 @@ Freestanding PV array {}: {} modules	Jordmonteret solcellefelt {}: {} moduler
 Freestanding PV array {}: {} modules, {} kWp	Jordmonteret solcellefelt {}: {} moduler, {} kWp
 Freestanding PV arrays	Jordmonterede solcellefelter
 Freeze all routes	Fastlås alle føringer
+Freeze page	Fastlås side
+Freeze page: cross references and jumps from the navigators open their target in a second page	Fastlås side: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Freeze route	Fastlås føring
 From / to	Fra / til
 From a template file…	Fra en skabelonfil…
@@ -1193,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
 Key tips of the ribbon	Båndets genvejstaster
 Key: {}	Nøgle: {}
@@ -1596,6 +1605,7 @@ One leaf	Én fløj
 One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
+Only a join has separators	Kun en join har skilletegn
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only messages of the current page	Kun meddelelser for den aktuelle side
@@ -2148,6 +2158,7 @@ Save file…	Gem fil…
 Save locally	Gem lokalt
 Save locally to {}	Gem lokalt i {}
 Save locally; {} on the project server stays unchanged	Gem lokalt; {} på projektserveren forbliver uændret
+Save or cancel the changes to edit another property.	Gem eller annuller ændringerne for at redigere en anden egenskab.
 Save page as macro…	Gem side som makro…
 Save page as template	Gem side som skabelon
 Save page as template…	Gem side som skabelon…
@@ -2197,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Søg 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Søg på artikelserveren efter katalog, produktgruppe og tekniske data, tilføj artikler, og kontrollér databasen for opdateringer
 Search…	Søg…
 Second channel	Anden kanal
+Second page	Anden side
+Second page below	Anden side nedenfor
+Second page in new window	Anden side i nyt vindue
+Second page on the right	Anden side til højre
 Seconds from a change to its automatic save (10 to 600)	Sekunder fra en ændring til dens automatiske lagring (10 til 600)
 Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
@@ -2235,6 +2250,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Semikolon
 Send	Send
 Separator	Separator
+Separator text	Skilletekst
 Server URL	Server-URL
 Server address and sign-in	Serveradresse og login
 Server project properties	Egenskaber for serverprojektet
@@ -2303,10 +2319,14 @@ Shown instead of the measured value	Vises i stedet for den målte værdi
 Shown now: {}	Vises nu: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Vises på forsiden og af billedelementerne i tegningshoveder, der viser projektets logo
 Shows	Viser
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Viser en anden side af projektet under siden, med egen zoom; båndet arbejder på den side, der sidst blev klikket på
+Shows a second page of the project in a window of its own, to move to another monitor	Viser en anden side af projektet i sit eget vindue, der kan flyttes til en anden skærm
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Viser en anden side af projektet til højre for siden, med egen zoom; båndet arbejder på den side, der sidst blev klikket på
 Shows it in the other view: the panel layout or the schematic	Viser den i den anden visning: tavlelayoutet eller diagrammet
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Viser 3D-visningen af tavlelayoutet i sit eget vindue, der kan flyttes til en anden skærm og maksimeres
 Shows the differences of your version to the open project; selected ones can be taken over	Viser forskellene mellem din version og det åbne projekt; de valgte kan overtages
 Shows the page and the 3D view side by side in this workspace	Viser siden og 3D-visningen side om side i dette arbejdsområde
+Shows the page as a second page in a window of its own, to move to another monitor	Viser siden som anden side i sit eget vindue, der kan flyttes til en anden skærm
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Viser de egenskaber, der er gemt på projektserveren; du ændrer dem her, hvis du må, og ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Viser vinduet i brug i fuld skærm; F11 igen afslutter det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidevægge, bagvæg, tag og bund set udefra: ventilatorer, kabelforskruninger, udskæringer
@@ -2505,10 +2525,13 @@ The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
+The format changed while this dialog was open. Reopen it to edit the format.	Formatet blev ændret, mens dialogen var åben. Åbn den igen for at redigere formatet.
+The format is empty: add its first part.	Formatet er tomt: tilføj dets første del.
 The horizontal wire	Den vandrette ledning
 The input reads its connection again, the output follows the program	Indgangen læser igen sin tilslutning, udgangen følger programmet
 The items are selected and moved together	Elementerne markeres og flyttes samlet
 The items selected on the page go along with the request	De elementer, der er markeret på siden, følger med anmodningen
+The key {} cannot be written in a format.	Nøglen {} kan ikke skrives i et format.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
@@ -2538,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
+The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The point's coordinates in the coordinate reference system	Punktets koordinater i referencesystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
@@ -2573,6 +2597,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The symbol is placed in the project	Symbolet bruges i projektet
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemmeartiklerne angiver ingen endeholdere eller endeplader (tekniske data End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Teksten har en fejl: ret den på fanen Tekst for at redigere dens elementer.
 The timing diagram follows this value now	Tidsdiagrammet følger nu denne værdi
 The update failed	Opdateringen mislykkedes
 The vertical wire	Den lodrette ledning
@@ -2585,6 +2610,7 @@ Theme	Tema
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:
 Thickness	Tykkelse
 Thinner air needs more air flow	Tyndere luft kræver større luftstrøm
+This format is saved when the property is saved in the property database.	Dette format gemmes, når egenskaben gemmes i egenskabsdatabasen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Denne grafikdriver tegner et vindue uden systemets titellinje forskudt i forhold til musemarkøren: OpenECraft beholder den
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Denne installation opdateres af dens pakkehåndtering eller manuelt: OpenECraft giver kun besked om en ny version.
 This page	Denne side
@@ -2676,6 +2702,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventiløer, behandlingsenheder og fordelerblokke: deres fluidenheder i pladsrækkefølge, adskilt af mellemrum.
 Variable	Variabel
 Variable of the program	Variabel i programmet
+Variables	Variabler
 Variant	Variant
 Variant {} of macro {} replaced	Variant {} af makroen {} er erstattet
 Variant {} of macro {} saved	Variant {} af makroen {} er gemt

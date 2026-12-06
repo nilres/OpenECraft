@@ -833,6 +833,7 @@ yes	evet
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
+{} is not defined	{} tanımlı değil
 {} mm	{} mm
 {} must not be negative	{} negatif olamaz
 {} parts	{} parça

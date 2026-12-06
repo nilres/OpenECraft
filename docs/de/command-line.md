@@ -81,8 +81,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--format oec` oder `--format oecz` wandeln zurück, und
   `--project plant/plant.oecp` arbeitet darauf wie auf einer
   Projektdatei – eine Änderung schreibt nur die Dateien neu, die sie betrifft. Jede
-  Datei ist eine Zeile JSON und hängt nur vom Inhalt des Projekts ab, sodass das
-  Speichern eines unveränderten Projekts nichts ändert. Ein geteiltes Projekt braucht
+  Datei ist JSON mit einer Eigenschaft je Zeile (ein Punkt bleibt auf einer Zeile)
+  und hängt nur vom Inhalt des Projekts ab, sodass das
+  Speichern eines unveränderten Projekts nichts ändert. Das erste Speichern oder
+  Übernehmen nach dem Öffnen eines Projektordners oder geteilten Projekts einer
+  früheren Version schreibt jede Datei in dieser Form neu, und frühere Versionen können
+  das Ergebnis nicht öffnen: Aktualisieren Sie alle Kopien auf einmal, zum Beispiel in
+  einem Commit auf dem Hauptzweig. Ein geteiltes Projekt braucht
   einen eigenen Ordner; andere Dateien darin (eine README, `.gitattributes`) bleiben
   unberührt. Ein Ordner, der keinen Index hat, aber schon JSON-Dateien in `pages`,
   `data` oder `files` enthält, wird abgelehnt: Sie gehören jemand anderem und würden
@@ -112,8 +117,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
-  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen und schreibt
-  beide Fassungen hinein; eine solche Datei wird genannt, wenn das Projekt geöffnet
+  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
+  Zeile: Änderungen auf getrennten Zeilen werden stillschweigend zusammengeführt, auch
+  wenn sie zusammen falsch sind (zwei Objekte mit derselben ID), und Änderungen auf
+  derselben oder benachbarten Zeilen hinterlassen beide Fassungen in der Datei; eine
+  solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen

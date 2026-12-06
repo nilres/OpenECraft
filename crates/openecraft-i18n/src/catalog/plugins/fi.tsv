@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Oven tai ikkunan tunnus (kute
 Id of the panel item (from mounting_list)	Asennusosan ID (komennosta mounting_list)
 Id of the path or reservation	Polun tai varauksen tunniste
 Id of the text	Tekstin ID
+Identifier or code of the same level to put it before; empty: at the end	Saman tason tunnus tai koodi, jonka eteen se sijoitetaan; tyhjä: loppuun
 Identifier, e.g. A1 or CAB1	Tunnus, esim. A1 tai CAB1
 Ids of interruption points	Katkospisteiden tunnisteet
 Ids of page items	Sivun kohteiden tunnukset
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Asennusta
 Mounting plate size as width and height; empty object restores the centred plate	Asennuslevyn koko leveytenä ja korkeutena; tyhjä objekti palauttaa keskitetyn levyn
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Siirtää johdon, kaapelin tai putken reitin ohjauspistettä; reititys ilmoittaa virheestä, jos reittiä ei voi ohjata sen kautta
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Siirtää rakennetunnusta oman tasonsa tunnusten kesken tai sivuaspektin koodia koodien kesken; mitään ei numeroida uudelleen
 Moves an air-termination rod, changes its height, renames or removes it	Siirtää ukkosenjohdatintankoa, muuttaa sen korkeutta, nimeää sen uudelleen tai poistaa sen
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Siirtää koteloa tai tilaa kotelo- ja tilapuun järjestyksessä: toisen eteen tai taakse (rivitetyn kotelon rivityksensä sisällä uudelleen rivitettynä tai koko rivityksen; tilan tilojen kesken toisen tilan kerrokseen)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Siirtää johdon yhtä päätä: se irtoaa siitä, mihin se on liitetty, ja liittyy siihen, mihin se osuu; johto pysyy suorakulmaisena
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is not a language of the project	{} ei ole projektin kieli
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} ei ole check-komennon näyttämä ilmoituskoodi (esim. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} ei ole check-komennon näyttämä ilmoituksen sormenjälki (code:hash:item)
-{} is not defined	{} ei ole määritetty
 {} is not in that section	{} ei ole siinä osiossa
 {} is the source language	{} on lähdekieli
 {} must be at least {}	{} on oltava vähintään {}

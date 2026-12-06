@@ -78,7 +78,7 @@ pub struct Manifest {
     pub name: String,
     /// File format of the project (`Project::format`).
     pub format: u32,
-    /// Version of the file layout (`storage::LAYOUT`).
+    /// Version of the folder format ([`FOLDER_LAYOUT`]).
     pub layout: u32,
     /// Identifies the project through copies and renames.
     pub id: String,
@@ -424,9 +424,8 @@ impl ProjectFolder {
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
-        let layout = layout_of(files.keys());
-        if layout > self.manifest.layout {
-            self.stamp(layout)?;
+        if FOLDER_LAYOUT > self.manifest.layout {
+            self.stamp(FOLDER_LAYOUT)?;
         }
         // The library files first (the record files lose their items), the index last.
         for (name, content) in write_order(files.iter()) {
@@ -465,7 +464,7 @@ impl ProjectFolder {
         match self.disk_manifest() {
             Err(_) => saved.foreign += 1,
             Ok(base) => {
-                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout, ..base.unwrap_or_else(|| self.manifest.clone()) };
+                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
                 let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
                 if fs.read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
                     write_atomic(fs, &self.manifest_path, json.as_bytes())?;
@@ -481,9 +480,11 @@ impl ProjectFolder {
 
     /// Applies the changes of one operation: only the files of the changeset are written
     /// (the index last) and removed, with the rules of [`ProjectFolder::save`]: what
-    /// another program changed is kept and counted. The manifest stays as it is until a
-    /// full save. Needs the project read through [`ProjectFolder::load`] in this process
-    /// (otherwise the files are taken as they are now).
+    /// another program changed is kept and counted. The manifest is raised to
+    /// [`FOLDER_LAYOUT`] before the first write; the first commit after reading files of an
+    /// older layout holds every file (`storage::pages_stale`). Needs the project read
+    /// through [`ProjectFolder::load`] in this process (otherwise the files are taken as
+    /// they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -497,9 +498,8 @@ impl ProjectFolder {
         removed.extend(library::removals(&changes.removed));
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
         let all = [&changes.pages, &records, &changes.files];
-        let layout = layout_of(all.iter().flat_map(|set| set.keys()));
-        if layout > self.manifest.layout {
-            self.stamp(layout)?;
+        if FOLDER_LAYOUT > self.manifest.layout {
+            self.stamp(FOLDER_LAYOUT)?;
         }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
@@ -566,8 +566,7 @@ impl ProjectFolder {
         }
         let mut split = storage::split(&prj)?;
         library::extract(&mut split)?;
-        let layout = layout_of(split.keys());
-        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout, ..self.manifest.clone() };
+        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
@@ -697,16 +696,13 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
     Ok(())
 }
 
-/// Version of the folder format: `storage::LAYOUT`, which the split and archive formats
-/// share, and a higher one once `library/` holds files (an older version would ignore
-/// them and overwrite their items with stale ones). Layout 1 had no library files, 2 had
-/// them before the client files of `storage::LAYOUT` 2 (roadmap 3.28); 3 is
-/// [`DB_LAYOUT`], so a folder with library files is 4.
-const FOLDER_LAYOUT: u32 = 4;
-
-fn layout_of<'a>(names: impl IntoIterator<Item = &'a String>) -> u32 {
-    if names.into_iter().any(|n| library::is_file(n)) { FOLDER_LAYOUT } else { storage::LAYOUT }
-}
+/// Version of the folder format. 1 was the split layout 1 without library files; 2 the
+/// split layout 1 with library files, or the split layout 2 (`storage::LAYOUT`) without
+/// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
+/// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
+/// library files. A save or commit of an older folder raises it: the versions before do
+/// not take the files of this one.
+const FOLDER_LAYOUT: u32 = 5;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

@@ -88,3 +88,11 @@ lässt sich größer oder kleiner zeichnen: **Maßstab** in seinen Eigenschaften
 skaliert seine Grafik und seine Anschlusspunkte, während seine Texte ihre Größe behalten,
 sodass importierte Symbole zur Zeichnung passen; die Leitungen an seinen Anschlusspunkten
 folgen.
+Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
+des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der
+**Eigenschaftsdatenbank** oder im Menüband) bearbeitet es als Text oder, auf der
+Registerkarte **Elemente**, als Liste seiner Teile und Variablen: Jede Zeile hat ihr Feld,
+eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und Löschen;
+**Eigenschaft hinzufügen** fügt eine Eigenschaft als neuen Teil an, und **Hinzufügen** bietet
+Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
+die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.

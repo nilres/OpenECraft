@@ -284,10 +284,15 @@ impl WebTarget {
 /// write is refused while the journal of a stopped save is there, and when another
 /// program changed a file that it writes or removes since the project was read
 /// (the guards); files others changed and the project did not are left as they are.
+/// So are the files of an older layout the project did not change: written again only in
+/// the form of this version, they would refuse the save for any change another program made
+/// (not those of an older format: a conversion is written whole, `folder::reformed`).
 fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, Files) {
     use openecraft_core::storage::{EMBEDDED, INDEX};
     let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
-    let (mut writes, removes) = folder::changes(old, &new);
+    let (writes, removes) = folder::changes(old, &new);
+    let reformed = folder::reformed(old);
+    let (unchanged, mut writes): (Vec<String>, Vec<String>) = writes.into_iter().partition(|name| old.contains_key(name) && reformed.get(name) == new.get(name));
     writes.sort_by_key(|name| name == INDEX);
     let removes: Vec<String> = removes.into_iter().filter(|name| !name.starts_with(EMBEDDED)).collect();
     let mut guards = vec![Guard { path: format!("{dir}{}", folder::JOURNAL), was: None }];
@@ -295,6 +300,9 @@ fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, File
     guards.extend(writes.iter().chain(&removes).filter(|name| !name.starts_with(EMBEDDED)).map(|name| Guard { path: path(name), was: old.get(name).cloned() }));
     let write = Write::Folder { writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(), removes: removes.iter().map(|name| path(name)).collect(), guards };
     let mut after = new;
+    for name in unchanged {
+        after.insert(name.clone(), old[&name].clone());
+    }
     for (name, content) in old {
         if name.starts_with(EMBEDDED) && !after.contains_key(name) {
             after.insert(name.clone(), content.clone());

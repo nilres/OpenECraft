@@ -2,11 +2,11 @@
 
 Roadmap item [3.25](../phase-3-project-file.md#3-25) (readable split files). Design:
 [ADR 0015](../../adr/0015-json-project-store.md) (accepted 2026-12-03), [storage.md](../../architecture/storage.md#storage),
-[ADR 0001](../../adr/0001-object-ids.md). Lane C. Cited code is `arch/next` at `0f05c9ad`, read and not run.
+[ADR 0001](../../adr/0001-object-ids.md). Cited code is `arch/next` at `0f05c9ad`, read and not run.
 **Assumption** marks what was not verified in code.
 
 **Decided:** the JSON files are the one store (decision [0.18](../decisions.md#d-0-18), accepted 2026-12-03;
-[JSON store only](../progress/README.md#json-store-only-decision-018)). 3.25 comes after 3.24 (the folder back on its
+[JSON store only](../../adr/0015-json-project-store.md#what-is-not-built)). 3.25 comes after 3.24 (the folder back on its
 files) and before 3.26 (operation journal).
 
 ## Goal and done-when
@@ -25,9 +25,10 @@ stays fast at any project size.
 
 ## Current state (`arch/next`)
 
-- **Split format** `crates/openecraft-core/src/storage.rs` (`LAYOUT = 1`, `RULES`, `split`, `split_since`, `join`):
+- **Split format** `crates/openecraft-core/src/storage.rs` (`LAYOUT = 3`, `RULES`, `split`, `split_since`, `join`):
   an index (`project.json` in the folder, `*.oecp` alone), `pages/<id>.json`, `data/<field>/<x>/<stem>.json` in 16
-  folders, `data/<field>/order.json`, `data/<field>.json`. Every file is one line (`line`).
+  folders, `data/<field>/order.json`, `data/<field>.json`. Every file is written by `storage::canonical` (PR 1); layouts 1
+  and 2 wrote one line (`line`).
 - **Rules:** `devices`, `strips`, `plugs`, `plc_cards`, `import_sources` are `Rule::Map` (one file per entry, named by
   tag plus 8 hex digits of its hash); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
   `symbols` `Rule::List("key")`; the rest `Rule::Whole`.
@@ -149,7 +150,7 @@ One writer (`storage::canonical`) for every split file, so the same project alwa
 - **One property per line everywhere** (decided 2026-12-03): records, pages, and each placed object of a page
   (symbol, wire, shape, …), indented by two spaces per level. Length never changes the layout, so a property always
   sits on a line of its own, whatever its neighbours.
-- **Points stay inline** (`"pos": [120, 80]`); a list of points has one point per line, so moving one bend of a wire
+- **Points stay inline** (`"pos": {"x": 120, "y": 80}`, the form of `geom::P`; a list of numbers likewise, whatever its length, so adding an ID to a `via` changes one line); a list of points has one point per line, so moving one bend of a wire
   changes one line.
 - **Dense numeric data** (meshes, scanned plans) stays in native files beside the JSON (`models/`, `documents/`).
 - **Key order:** `id` first, then `name` or `tag`, then the struct's field order.
@@ -224,9 +225,10 @@ conventions test keeps `std::fs` out of the stores. Tests: the conformance suite
 system.
 
 **PR 1 (M). Canonical writer.** `storage::canonical` replaces `line` for every split file; the `skip_serializing_if`
-audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest; whole numbers without `.0`; IDs written as
-`"client.counter"` strings; the tracking hashes change from SHA-256 to BLAKE3. `LAYOUT` 3 (3.28 took 2 for the
-client files); layouts 1 and 2 still read. Tests: same bytes after a second save, a default object writes only its keys, every example
+audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest (split files only: `.oec` keeps every value);
+whole numbers without `.0`. `LAYOUT` 3 (3.28 took 2 for the client files), folder layout 5; layouts 1 and 2 still
+read, and the first save or commit after reading them writes every file. IDs written as `"client.counter"` strings and
+the change of the tracking hashes from SHA-256 to BLAKE3 moved to a later PR: each needs another raise of `LAYOUT`. Tests: same bytes after a second save, a default object writes only its keys, every example
 project round-trips, a one-symbol move is a one-line diff.
 
 **PR 2 (M). Engineering and graphics apart.** The reader list of every `Page` field (above), the split in `split` and

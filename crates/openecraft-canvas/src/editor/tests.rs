@@ -2036,3 +2036,50 @@ fn a_running_simulation_colours_the_wires_and_draws_the_conducting_paths() {
     assert!(lines(&mut ed, &mut prj, live::RETURN, false) > 0);
     assert_eq!(lines(&mut ed, &mut prj, live::LIVE, true), state.paths.iter().filter(|p| p.2 == Ink::Color(live::LIVE)).count());
 }
+
+#[test]
+fn a_second_page_gets_the_settings_and_takes_over_the_tool() {
+    let mut main = Editor { show_grid: false, grid: 2.0, autoroute: true, active_layer: "EPLAN100".into(), ..Default::default() };
+    main.zoom = 7.0;
+    main.selection.insert(5);
+    main.clip_text = "copied".into();
+    let mut second = main.for_second_page();
+    assert_eq!((second.show_grid, second.grid, second.autoroute), (false, 2.0, true));
+    assert_eq!(second.active_layer, "EPLAN100");
+    assert_eq!(second.clip_text, "copied", "copy on one page, paste on the other");
+    assert!(second.selection.is_empty() && second.fit_pending, "a view and a selection of its own");
+
+    // The wire tool chosen on the page goes along when the second page is clicked.
+    main.set_tool(Tool::Wire);
+    main.place_tag = Some("-K1".into());
+    second.selection.insert(9);
+    second.linked.insert(3);
+    second.zoom = 1.5;
+    main.hand_over(&mut second);
+    assert_eq!(second.tool, Tool::Wire);
+    assert_eq!(second.place_tag.as_deref(), Some("-K1"));
+    assert!(second.selection.is_empty(), "a tool other than selecting starts without a selection");
+    assert!(second.linked.is_empty(), "the page worked in shows its own selection");
+    assert_eq!(second.zoom, 1.5, "the view stays");
+    assert_eq!(main.tool, Tool::Select);
+    assert_eq!(main.place_tag, None);
+    assert_eq!(main.zoom, 7.0);
+
+    // Selecting: the selection of the page clicked stays.
+    second.set_tool(Tool::Select);
+    second.selection.insert(9);
+    second.hand_over(&mut main);
+    assert_eq!(second.selection, BTreeSet::from([9]));
+}
+
+#[test]
+fn symbols_of_the_devices_selected_elsewhere_are_drawn_highlighted() {
+    let ctx = egui::Context::default();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let id = prj.pages[page].symbols[0].id;
+    let mut ed = Editor::default();
+    ed.linked.insert(id);
+    frame(&mut ed, &ctx, &mut prj, page, Vec::new());
+    assert!(ed.linked.contains(&id) && ed.selection.is_empty(), "drawn without selecting it");
+}

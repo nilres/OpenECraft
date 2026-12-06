@@ -8,8 +8,8 @@
 //! same rename the other way round. Kept in the layer of the model, so that the engine can use it.
 
 use super::options::Item;
-use super::structure::{Aspect, Structures};
-use super::{natural_cmp, Page, Project};
+use super::structure::{cmp_place, split_level, Aspect, Structures};
+use super::{Page, Project};
 use std::collections::BTreeSet;
 
 /// What a visited text holds.
@@ -104,7 +104,13 @@ impl Structures {
                     }
                     gone.insert(i);
                 }
-                None => self.segments[i].identifier = to,
+                None => {
+                    // A key is a place among the identifiers of one level: one moved to another level loses it.
+                    if self.segments[i].identifier == old && parent(aspect, old) != parent(aspect, new) {
+                        self.segments[i].sort_key.clear();
+                    }
+                    self.segments[i].identifier = to;
+                }
             }
         }
         // The file writes the rows by id, so that a rename changes the rows of the renamed levels only.
@@ -118,8 +124,14 @@ impl Structures {
 
     /// Whether the rows are in the order [`Structures::sort`] gives them, each identifier once.
     fn rows_sorted(&self) -> bool {
-        self.segments.windows(2).all(|w| w[0].aspect.cmp(&w[1].aspect).then_with(|| natural_cmp(&w[0].identifier, &w[1].identifier)).is_lt())
+        let places = self.places(self.segments.iter().map(|s| (s.aspect, s.identifier.as_str())));
+        places.windows(2).all(|w| cmp_place(&w[0], &w[1]).is_lt())
     }
+}
+
+/// The identifier above `id` (None: a top level).
+fn parent(aspect: Aspect, id: &str) -> Option<&str> {
+    split_level(aspect, id).map(|(up, _, _)| up)
 }
 
 /// Why a level cannot be renamed by an operation.
@@ -129,7 +141,8 @@ pub enum RenameError {
     Missing,
     /// The row does not hold the identifier the operation expects.
     Stale,
-    /// The rename would join the level with another one (a merge), or the rows are not in order.
+    /// The rename would join the level with another one (a merge), would move a level with a
+    /// manual place to another level, or the rows are not in order.
     Invalid,
 }
 
@@ -149,6 +162,11 @@ impl Project {
         let clear = |id: &str| renamed(aspect, id, before, after).is_some() || !at_or_below(aspect, id, after);
         let mut clear_texts = true;
         self.visit_levels(&mut |_, a, s| clear_texts &= a != aspect || clear(s));
+        // The key of a row moved to another level is dropped, which this op could not undo.
+        let keyed = self.structures.segments.iter().any(|s| s.id == id && !s.sort_key.is_empty());
+        if keyed && parent(aspect, before) != parent(aspect, after) {
+            return Err(RenameError::Invalid);
+        }
         if before == after || !self.structures.rows_sorted() || !clear_texts || !self.structures.segments.iter().all(|s| s.aspect != aspect || clear(&s.identifier)) {
             return Err(RenameError::Invalid);
         }

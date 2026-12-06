@@ -12,7 +12,7 @@ impl App {
     pub(super) fn status_bar(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         // Without an open project (File › Close project) no document is worked in.
-        let on_page = self.active_doc == Pane::Page && !self.closed;
+        let on_page = self.active_doc.is_page() && !self.closed;
         let in_layout = self.active_doc == Pane::LayoutView && !self.closed;
         // The hint fills the space between the left and the right segments; a tool
         // other than Select keeps its hint before what is under the pointer.

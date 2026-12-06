@@ -2231,6 +2231,7 @@ yellow	노랑
 {} is not a variable for whole numbers	{}은(는) 정수 변수가 아닙니다
 {} is not an approver of this project	{}은(는) 이 프로젝트의 승인자가 아닙니다
 {} is not connected to the mains: place it without a protective device	{}은(는) 전원에 연결되지 않습니다: 보호 장치 없이 배치하십시오
+{} is not on the same level as {}	{}은(는) {}와(과) 같은 레벨에 있지 않습니다
 {} is not placed in the plant layout	{}이(가) 플랜트 레이아웃에 배치되지 않았습니다
 {} is on page {}, which is released: renaming it would change the page	{}은(는) 릴리스된 페이지 {}에 있습니다: 이름을 바꾸면 페이지가 변경됩니다
 {} is placed at the missing node {}	{}이(가) 누락된 노드 {}에 배치되어 있습니다
