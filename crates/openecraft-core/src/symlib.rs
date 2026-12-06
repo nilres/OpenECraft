@@ -96,6 +96,7 @@ impl Default for UserSymbol {
             class: String::new(),
             func: Func::Main { mirror: false },
             domain: SymbolDomain::Electrical,
+            single_line: false,
             default_label: String::new(),
             default_function_text: String::new(),
             default_values: Default::default(),
@@ -153,6 +154,7 @@ pub(crate) fn to_def(u: &UserSymbol) -> SymbolDef {
         key: intern(&u.key),
         name: intern(&u.name),
         category: match u.domain {
+            SymbolDomain::Electrical if u.single_line => Category::SingleLine,
             SymbolDomain::Electrical => Category::User,
             SymbolDomain::Fluid => Category::Fluid,
             SymbolDomain::Process => Category::Process,
@@ -429,6 +431,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         letter: def.letter.into(),
         class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
+        single_line: def.category == Category::SingleLine,
         domain: match def.category {
             Category::Fluid => SymbolDomain::Fluid,
             Category::Process => SymbolDomain::Process,
