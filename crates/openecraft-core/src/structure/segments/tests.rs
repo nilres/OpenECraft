@@ -666,3 +666,22 @@ fn a_page_edit_that_drops_a_keyed_row_stays_a_change_of_the_page() {
     moved.structures.move_segment(F, "A", None).unwrap();
     assert!(changes(&prj, &moved).contains(&Target::Project));
 }
+
+#[test]
+fn joining_two_rows_of_one_identifier_keeps_the_key_of_either() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A".into();
+    page(&mut prj, "B", "");
+    prj.normalize();
+    prj.structures.move_segment(F, "B", Some("A")).unwrap();
+    let key = row(&prj, F, "B").sort_key;
+    assert!(!key.is_empty());
+    // A second row of B without a key comes first, as two joined files may give it.
+    let mut twin = row(&prj, F, "B");
+    twin.id = 0;
+    twin.sort_key.clear();
+    prj.structures.segments.insert(0, twin);
+    prj.sync_structure_ids();
+    assert_eq!(prj.structures.segments.iter().filter(|s| s.identifier == "B").count(), 1);
+    assert_eq!(row(&prj, F, "B").sort_key, key);
+}

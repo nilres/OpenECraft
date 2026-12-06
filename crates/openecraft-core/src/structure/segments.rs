@@ -149,10 +149,14 @@ impl Project {
         let mut at: HashMap<(Aspect, String), usize> = HashMap::new();
         for s in std::mem::take(&mut self.structures.segments) {
             if let Some(&i) = at.get(&(s.aspect, s.identifier.clone())) {
-                // The same identifier twice (two files joined): one row, defined if either was.
+                // The same identifier twice (two files joined): one row, defined if either was,
+                // keeping a manual place either had.
                 if s.defined && !kept[i].defined {
                     kept[i].defined = true;
                     kept[i].description = s.description;
+                }
+                if kept[i].sort_key.is_empty() {
+                    kept[i].sort_key = s.sort_key;
                 }
             } else if s.defined || needed[s.aspect as usize].contains(&s.identifier) {
                 at.insert((s.aspect, s.identifier.clone()), kept.len());
