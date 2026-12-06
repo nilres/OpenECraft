@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Un cablu de tipul mag
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	O bandă transportoare: pornirea directă a unui motor cu circuit de comandă și intrări și ieșiri PLC.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	O copie cu ID nou este un proiect separat; o copie care păstrează ID-ul continuă ca același proiect.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Un decupaj de aceeași dimensiune în același loc în peretele lateral al vecinului: împreună formează o trecere de cabluri
 A drag to the side turns the 3D view the other way round	O tragere în lateral rotește vizualizarea 3D în sens invers
 A drag up or down tilts the 3D view the other way round	O tragere în sus sau în jos înclină vizualizarea 3D în sens invers
@@ -525,6 +526,7 @@ Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fos
 Control points: {}	Puncte de trecere: {}
 Cooling estimate (IEC 60890)	Estimarea răcirii (IEC 60890)
 Coordinate reference system	Sistem de coordonate de referință
+Copied project folder	Dosar de proiect copiat
 Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
 Copies in rows and columns	Copii în rânduri și coloane
@@ -1007,7 +1009,9 @@ Generator junction box	Cutie de joncțiune a generatorului
 Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
+Give new ID	Dă ID nou
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Dă dosarului de proiect un ID de proiect nou, de ex. unui dosar copiat manual care urmează să fie un proiect separat
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Listă de variabile globale cu adrese directe pentru CODESYS, TwinCAT și altele
 Go back to before this request: the project and the chat	Revenire la starea dinaintea acestei cereri: proiectul și discuția
 Go on working locally; Save saves to a local file	Continuă lucrul local; Salvează salvează într-un fișier local
@@ -1057,6 +1061,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Cel mai mare dezechilibru de fază
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensiunea cea mai mare (în gol la temperatura cea mai scăzută), tensiunea medie și cea mai mică (la putere maximă la temperatura medie și cea mai ridicată), curentul la putere maximă, puterea de vârf
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
+Highlight device	Evidențiere dispozitiv
 Hinge	Balama
 Holder distance	Distanța suporturilor
 Holders on the roof	Suporturi pe acoperiș
@@ -1462,6 +1467,7 @@ New partition	Perete despărțitor nou
 New plate on stand-offs	Placă nouă pe distanțiere
 New potential	Potențial nou
 New project	Proiect nou
+New project ID	ID de proiect nou
 New project from template	Proiect nou din șablon
 New project from {}	Proiect nou din {}
 New project scheme from the selected one	Schemă de proiect nouă din cea selectată
@@ -1606,13 +1612,13 @@ One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
 Only a join has separators	Doar un join are separatori
+Only a project folder (.oecproj) has a project ID	Doar un dosar de proiect (.oecproj) are un ID de proiect
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only messages of the current page	Numai mesajele paginii curente
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
-Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Only when filled	Doar dacă este completat
 Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
@@ -2570,6 +2576,7 @@ The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
+The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
@@ -2586,6 +2593,7 @@ The report as tables and report pages	Raportul ca tabele și pagini de raport
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Panglica cu fila Fișier înlocuiește meniurile; Ctrl+Shift+P găsește orice comandă.
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
 The service answered with an error ({}): {}	Serviciul a răspuns cu o eroare ({}): {}
 The service answered with an error: {}	Serviciul a răspuns cu o eroare: {}
@@ -2616,6 +2624,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Această pagină
 This page contains schematic content which is not evaluated on non-schematic pages.	Această pagină conține elemente de schemă care nu sunt evaluate pe paginile care nu sunt de schemă.
 This page in the simulated state (SVG)	Această pagină în starea simulată (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Acest dosar de proiect pare o copie a {}. Îi dați un ID de proiect nou?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Acest proiect este subproiectul {} al {} (extras la {}). Salvați-l și inserați-l în proiectul principal când lucrul este terminat.
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual

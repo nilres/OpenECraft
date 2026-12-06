@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Een kabel van het bus
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Een kopie met een nieuwe ID is een eigen project; een kopie die de ID behoudt, gaat verder als hetzelfde project.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Een uitsparing van dezelfde grootte op dezelfde plaats in de zijwand van de buur: samen vormen ze een kabeldoorvoer
 A drag to the side turns the 3D view the other way round	Slepen opzij draait de 3D-weergave de andere kant op
 A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag kantelt de 3D-weergave de andere kant op
@@ -525,6 +526,7 @@ Control point {} of {} moved: routing again…	Steunpunt {} van {} verplaatst: o
 Control points: {}	Steunpunten: {}
 Cooling estimate (IEC 60890)	Koelingsschatting (IEC 60890)
 Coordinate reference system	Coördinatenreferentiesysteem
+Copied project folder	Gekopieerde projectmap
 Copies	Kopieën
 Copies function texts between both representations where one is empty	Kopieert functieteksten tussen beide weergaven waar één leeg is
 Copies in rows and columns	Kopieën in rijen en kolommen
@@ -1007,7 +1009,9 @@ Generator junction box	Generatoraansluitkast
 Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
+Give new ID	Nieuwe ID geven
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Geeft de projectmap een nieuwe project-ID, bijv. een met de hand gekopieerde map die een eigen project moet worden
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globale variabelenlijst met directe adressen voor CODESYS, TwinCAT en andere
 Go back to before this request: the project and the chat	Terug naar de toestand vóór deze aanvraag: het project en de chat
 Go on working locally; Save saves to a local file	Lokaal verder werken; Opslaan slaat op in een lokaal bestand
@@ -1057,6 +1061,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
+Highlight device	Apparaat markeren
 Hinge	Scharnier
 Holder distance	Houderafstand
 Holders on the roof	Houders op het dak
@@ -1462,6 +1467,7 @@ New partition	Nieuwe scheidingswand
 New plate on stand-offs	Nieuwe plaat op afstandsbouten
 New potential	Nieuwe potentiaal
 New project	Nieuw project
+New project ID	Nieuwe project-ID
 New project from template	Nieuw project uit sjabloon
 New project from {}	Nieuw project uit {}
 New project scheme from the selected one	Nieuw projectschema op basis van het geselecteerde
@@ -1606,13 +1612,13 @@ One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
 Only a join has separators	Alleen een join heeft scheidingstekens
+Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only messages of the current page	Alleen meldingen van de huidige pagina
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
-Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Only when filled	Alleen indien ingevuld
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
@@ -2570,6 +2576,7 @@ The project changed since the search.	Het project is gewijzigd sinds de zoekopdr
 The project check	De projectcontrole
 The project data is locked by {}: the properties cannot be changed now.	De projectgegevens zijn vergrendeld door {}: de eigenschappen kunnen nu niet worden gewijzigd.
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
+The project folder has a new project ID	De projectmap heeft een nieuwe project-ID
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
@@ -2586,6 +2593,7 @@ The report as tables and report pages	Het rapport als tabellen en rapportpagina'
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Het lint met het tabblad Bestand vervangt de menu's; Ctrl+Shift+P vindt elke opdracht.
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Het geselecteerde apparaat wordt op alle pagina's gemarkeerd: een spoel met al zijn contacten, de andere functies van het apparaat
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde
 The service answered with an error ({}): {}	De dienst antwoordde met een fout ({}): {}
 The service answered with an error: {}	De dienst antwoordde met een fout: {}
@@ -2616,6 +2624,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Deze pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Deze pagina bevat schema-inhoud die op andere dan schemapagina's niet wordt geëvalueerd.
 This page in the simulated state (SVG)	Deze pagina in de gesimuleerde toestand (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Deze projectmap lijkt een kopie van {}. Een nieuwe project-ID geven?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld

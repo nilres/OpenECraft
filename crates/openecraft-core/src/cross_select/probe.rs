@@ -63,6 +63,13 @@ impl Probe {
         self.tag = tag_of_point(point);
     }
 
+    /// The symbols of the probed device on page `page`: its coil and its contacts, drawn
+    /// highlighted on every page while it is probed (View › Highlight device).
+    pub fn on_page(&self, prj: &Project, page: usize) -> BTreeSet<u64> {
+        let (Some(tag), Some(page)) = (self.tag.as_deref(), prj.pages.get(page)) else { return BTreeSet::new() };
+        page.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect()
+    }
+
     /// What the probed device is in every view; nothing when none is probed.
     pub fn shown(&self, prj: &Project, an: &Analysis, bom: &[BomLine], points: &[plc::Point]) -> Shown {
         let Some(tag) = self.tag.as_deref() else { return Shown::default() };

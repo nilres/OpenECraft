@@ -532,6 +532,7 @@ impl App {
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);
         self.arrange_windows(ctx);
+        self.copied_folder_window(ctx);
         self.save_macro_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);

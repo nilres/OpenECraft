@@ -25,9 +25,11 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     assert!(names.len() > 150, "{}", names.len());
     // Built-in tools are the ones that need the session or the machine (files, parts
     // server, Autodesk Vault, undo, the registry of the plugins); everything else is a
-    // plugin command. The file tools (`fmt`, `show_file`, `find_device`) read the files of
-    // a project on disk, which a plugin command never sees.
-    assert!(all().count() <= 108,"the project commands are plugin commands: {}", all().count());
+    // plugin command.
+    // 106: `new_project_id` writes the manifest of the project folder.
+    // 109: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
+    // disk, which a plugin command never sees.
+    assert!(all().count() <= 109, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

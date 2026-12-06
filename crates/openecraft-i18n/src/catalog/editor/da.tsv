@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Et kabel af bustypen 
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	En ændret kode gør skemaet til projektets eget; en projektskabelon giver det videre. Komponenter beholder deres mærkning, indtil de omdøbes.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Et transportbånd: direkte start af en motor med styrekreds og PLC-ind- og udgange.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopi med nyt ID er et selvstændigt projekt; en kopi, der beholder ID'et, fortsætter som samme projekt.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	En udskæring af samme størrelse på samme sted i naboens sidevæg: Sammen udgør de en kabelgennemføring
 A drag to the side turns the 3D view the other way round	Et træk til siden drejer 3D-visningen den anden vej
 A drag up or down tilts the 3D view the other way round	Et træk op eller ned vipper 3D-visningen den anden vej
@@ -525,6 +526,7 @@ Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: f
 Control points: {}	Støttepunkter: {}
 Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
+Copied project folder	Kopieret projektmappe
 Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
 Copies in rows and columns	Kopier i rækker og kolonner
@@ -1007,7 +1009,9 @@ Generator junction box	Generatortilslutningsboks
 Generic	Generisk
 German zones (DIN 18015-3)	Tyske zoner (DIN 18015-3)
 Getting started	Kom i gang
+Give new ID	Giv nyt ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Giver de enheder, hvis bogstaver ikke passer, koden for deres klasse (alle deres funktioner); en mærkning, der er optaget, får det næste nummer
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Giver projektmappen et nyt projekt-ID, f.eks. en mappe kopieret i hånden, der skal være et selvstændigt projekt
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabelliste med direkte adresser til CODESYS, TwinCAT og andre
 Go back to before this request: the project and the chat	Gå tilbage til før denne anmodning: projektet og chatten
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
@@ -1057,6 +1061,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Højeste faseubalance
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Højeste spænding (tomgang ved laveste temperatur), middel- og laveste spænding (ved maksimal effekt ved middel- og højeste temperatur), strøm ved maksimal effekt, spidseffekt
 Highest: the lowest voltage	Højeste: den laveste spænding
+Highlight device	Fremhæv enhed
 Hinge	Hængsel
 Holder distance	Holderafstand
 Holders on the roof	Holdere på taget
@@ -1462,6 +1467,7 @@ New partition	Ny skillevæg
 New plate on stand-offs	Ny plade på afstandsbolte
 New potential	Nyt potentiale
 New project	Nyt projekt
+New project ID	Nyt projekt-ID
 New project from template	Nyt projekt fra skabelon
 New project from {}	Nyt projekt fra {}
 New project scheme from the selected one	Nyt projektskema ud fra det valgte
@@ -1606,13 +1612,13 @@ One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only a join has separators	Kun en join har skilletegn
+Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only messages of the current page	Kun meddelelser for den aktuelle side
 Only on pages of these types (none ticked: on all)	Kun på sider af disse typer (ingen markeret: på alle)
 Only parts whose function template provides the device's main function	Kun artikler, hvis funktionsskabelon leverer enhedens hovedfunktion
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
-Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Only when filled	Kun hvis udfyldt
 Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
@@ -2570,6 +2576,7 @@ The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
+The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
@@ -2586,6 +2593,7 @@ The report as tables and report pages	Rapporten som tabeller og rapportsider
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Båndet med fanen Filer erstatter menuerne; Ctrl+Shift+P finder enhver kommando.
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
 The service answered with an error ({}): {}	Tjenesten svarede med en fejl ({}): {}
 The service answered with an error: {}	Tjenesten svarede med en fejl: {}
@@ -2616,6 +2624,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Denne side
 This page contains schematic content which is not evaluated on non-schematic pages.	Denne side indeholder diagramindhold, som ikke evalueres på sider, der ikke er diagramsider.
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt

@@ -176,7 +176,8 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   `Name: value` lines of the technical data), sorted and paged, with facets that count
   the matching parts per value.
 - Web page: `http://<server>:8090/` – dashboard, search with facets, part details with
-  files and history, catalogs, sign-in and favorites, in English, German, French and
+  files, links to the manufacturer's pages and files (product page, manuals, EDZ, 3D
+  models, …) and history, catalogs with the manufacturer's download pages, sign-in and favorites, in English, German, French and
   Spanish. The logo and the title at the top left lead back to the start page (all
   parts, no filters). The list shows 10, 25, 50, 100 or 200 parts per page (*Per page*,
   kept by the browser). The address keeps the search and the open part (bookmarks, the

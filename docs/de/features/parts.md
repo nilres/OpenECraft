@@ -41,6 +41,16 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   `list_accessories`, `add_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
   CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
   `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
+- **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
+  eine Liste von Links, jeder mit seiner Art (Produktseite, Datenblatt, Handbuch,
+  Zertifikat, Zeichnung, 3D-Modell, EPLAN-Daten (EDZ), Gerätebeschreibung (GSD, ESI),
+  Download-Seite) und einem optionalen Namen. Die Dateien bleiben auf der Seite des
+  Herstellers und sind so immer aktuell; die Artikeldetails, das Datenportal und die
+  Webseite des Artikelservers öffnen sie im Browser. Ein Katalog des Artikelservers hat
+  eigene Links (die Download-Seiten des Herstellers). Die mitgelieferten Kataloge geben
+  ihren Artikeln die Produktseite des Herstellers. CSV-Spalte `Links` (`Art Adresse
+  [Name]`, ` | ` dazwischen); BMEcat-Dokumente mit Webadresse und die externen Dokumente
+  von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).

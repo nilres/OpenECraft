@@ -75,6 +75,7 @@ Isometric view, everything shown	等轴测视图，显示全部
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	它仅连接到您指定的部件服务器，该服务器会收到您的请求、您的登录信息以及您保存的部件。其运营者有自己的隐私声明。
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	它只有安装在其适配的部件上才能工作；项目检查会在没有此类部件的设备上报告它
 Largest conductor the clamp takes (0: not known)	端子可接的最大导线（0：未知）
+Links of the catalog {}	目录 {} 的链接
 Loaded the library {}	已加载库 {}
 Loaded {} parts (revision {})	已加载 {} 个部件（修订 {}）
 Loading catalogs…	正在加载目录…

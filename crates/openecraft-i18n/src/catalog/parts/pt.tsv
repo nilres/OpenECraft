@@ -135,6 +135,7 @@ Delete parts	Excluir peças
 Delete user {}? Their open projects are closed.	Excluir o usuário {}? Os projetos abertos dele serão fechados.
 Delete user {}? Their sessions and favorites are removed.	Excluir o usuário {}? As sessões e os favoritos dele serão removidos.
 Deleted	Excluído
+Device description (GSD, ESI)	Descrição do dispositivo (GSD, ESI)
 Digital sensor, general	Sensor digital, geral
 Directional control valves	Válvulas direcionais
 Directional control valves, coaxial	Válvulas direcionais coaxiais
@@ -149,6 +150,7 @@ Discontinued	Descontinuado
 Display device	Dispositivo de exibição
 Document holder	Porta-documentos
 Door handle	Maçaneta
+Download page	Página de downloads
 Drawings box	Porta-documentos
 Drilling pattern: {} holes	Padrão de furação: {} furos
 Dryer	Secador
@@ -158,6 +160,7 @@ Duration	Duração
 EDZ archive (7-Zip)	Arquivo EDZ (7-Zip)
 EDZ archive (ZIP)	Arquivo EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Dados EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} representações, {} delas para o esquema elétrico
 EPLAN parts XML	XML de peças do EPLAN
 Edit catalog {}	Editar o catálogo {}
@@ -184,6 +187,7 @@ Engine	Máquina motriz
 Enter the address of an openecraft-parts-server and click Connect.	Digite o endereço de um openecraft-parts-server e clique em Conectar.
 Environment variable with the password of the service account	Variável de ambiente com a senha da conta de serviço
 Evaporator	Evaporador
+Every link needs a web address (http, https)	Todo link precisa de um endereço web (http, https)
 Everybody who may read the parts sees it.	Todos que podem ler as peças o veem.
 Excel	Excel
 Exhaust valves	Válvulas de exaustão
@@ -338,6 +342,7 @@ OpenECraft parts server	Servidor de peças do OpenECraft
 OpenECraft project server	Servidor de projetos do OpenECraft
 Other file	Outro arquivo
 Other labels	Outras etiquetas
+Other link	Outro link
 Others	Outros
 Outlet	Saída
 Outlet filter	Filtro de saída
@@ -394,6 +399,7 @@ Pressure intensifiers	Intensificadores de pressão
 Pressure switches	Pressostatos
 Pressure valves	Válvulas de pressão
 Previous	Anterior
+Product page	Página do produto
 Progressive feeders	Distribuidores progressivos
 Project {} not found	Projeto {} não encontrado
 Projects	Projetos
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Os grupos não deixariam ningué
 The last administrator cannot lose the right to manage users	O último administrador não pode perder o direito de gerenciar usuários
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	O logotipo da empresa: PNG, JPEG, GIF, WebP ou SVG, no máximo 512 kB
 The macro {} was not read completely: {}	A macro {} não foi lida por completo: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Páginas de download, catálogo online e dados EPLAN do fabricante para as peças do catálogo
 The password needs at least {} characters	A senha precisa de pelo menos {} caracteres
 The passwords do not match	As senhas não coincidem
 The project has no devices	O projeto não tem dispositivos

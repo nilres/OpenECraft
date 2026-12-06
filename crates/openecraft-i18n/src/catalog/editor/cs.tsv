@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Kabel typu sběrnice 
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Změněný kód udělá ze systému vlastní systém projektu; šablona projektu jej předává dál. Přístroje si ponechají označení, dokud se nepřejmenují.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Dopravník: přímé spouštění motoru s řídicím obvodem a vstupy a výstupy PLC.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopie s novým ID je samostatný projekt; kopie, která si ID ponechá, pokračuje jako tentýž projekt.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Výřez stejné velikosti na stejném místě v boční stěně souseda: společně tvoří kabelovou průchodku
 A drag to the side turns the 3D view the other way round	Tažení do strany otáčí 3D pohled opačně
 A drag up or down tilts the 3D view the other way round	Tažení nahoru nebo dolů naklání 3D pohled opačně
@@ -525,6 +526,7 @@ Control point {} of {} moved: routing again…	Průchozí bod {} prvku {} přesu
 Control points: {}	Průchozí body: {}
 Cooling estimate (IEC 60890)	Odhad chlazení (IEC 60890)
 Coordinate reference system	Souřadnicový referenční systém
+Copied project folder	Zkopírovaná složka projektu
 Copies	Kopie
 Copies function texts between both representations where one is empty	Zkopíruje texty funkcí mezi oběma zobrazeními tam, kde je jedno prázdné
 Copies in rows and columns	Kopie v řádcích a sloupcích
@@ -1007,7 +1009,9 @@ Generator junction box	Generátorová přípojková skříň
 Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
+Give new ID	Přidělit nové ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Seznam globálních proměnných s přímými adresami pro CODESYS, TwinCAT a další
 Go back to before this request: the project and the chat	Vrátit se do stavu před tímto požadavkem: projekt i chat
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
@@ -1057,6 +1061,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
+Highlight device	Zvýraznit přístroj
 Hinge	Závěs
 Holder distance	Vzdálenost podpěr
 Holders on the roof	Podpěry na střeše
@@ -1462,6 +1467,7 @@ New partition	Nová přepážka
 New plate on stand-offs	Nová deska na distančních sloupcích
 New potential	Nový potenciál
 New project	Nový projekt
+New project ID	Nové ID projektu
 New project from template	Nový projekt ze šablony
 New project from {}	Nový projekt z {}
 New project scheme from the selected one	Nové projektové schéma z vybraného
@@ -1606,13 +1612,13 @@ One level down	O úroveň níž
 One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
 Only a join has separators	Oddělovače má jen join
+Only a project folder (.oecproj) has a project ID	ID projektu má jen složka projektu (.oecproj)
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
 Only messages of the current page	Pouze hlášení aktuální stránky
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
-Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Only when filled	Jen když je vyplněno
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
@@ -2570,6 +2576,7 @@ The project changed since the search.	Projekt se od hledání změnil.
 The project check	Kontrola projektu
 The project data is locked by {}: the properties cannot be changed now.	Data projektu zamkl uživatel {}: vlastnosti nyní nelze změnit.
 The project database needs the desktop version: the browser cannot search folders.	Databáze projektů vyžaduje desktopovou verzi: prohlížeč nemůže prohledávat složky.
+The project folder has a new project ID	Složka projektu má nové ID projektu
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.
@@ -2586,6 +2593,7 @@ The report as tables and report pages	Zpráva jako tabulky a stránky výkazů
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Pás karet s kartou Soubor nahrazuje nabídky; Ctrl+Shift+P najde libovolný příkaz.
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
 The service answered with an error ({}): {}	Služba odpověděla chybou ({}): {}
 The service answered with an error: {}	Služba odpověděla chybou: {}
@@ -2616,6 +2624,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tato stránka
 This page contains schematic content which is not evaluated on non-schematic pages.	Tato stránka obsahuje obsah schématu, který se na stránkách jiného typu než schéma nevyhodnocuje.
 This page in the simulated state (SVG)	Tato stránka v simulovaném stavu (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Tato složka projektu vypadá jako kopie {}. Přidělit jí nové ID projektu?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tento projekt je podprojekt {} projektu {} (vyčleněn {}). Uložte jej a po dokončení práce jej vložte do hlavního projektu.
 This value is no longer followed	Tato hodnota se již nesleduje
 This value is set by hand	Tato hodnota je nastavena ručně

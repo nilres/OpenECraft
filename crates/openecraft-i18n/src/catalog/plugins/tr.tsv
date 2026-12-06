@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Kapı veya pencerenin kimliğ
 Id of the panel item (from mounting_list)	Pano öğesinin kimliği (mounting_list çıktısından)
 Id of the path or reservation	Yolun veya ayrılmış alanın kimliği
 Id of the text	Metnin kimliği
+Identifier or code of the same level to put it before; empty: at the end	Önüne konacağı aynı seviyedeki tanımlayıcı veya kod; boş: sona
 Identifier, e.g. A1 or CAB1	Tanımlayıcı, ör. A1 veya CAB1
 Ids of interruption points	Kesinti noktalarının kimlikleri
 Ids of page items	Sayfa öğelerinin kimlikleri
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj d�
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı taşır; güzergâh ondan geçirilemiyorsa yönlendirme hata bildirir
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Bir yapı tanımlayıcısını kendi seviyesindeki tanımlayıcılar arasında veya bir sayfa yönünün kodunu kodlar arasında taşır; hiçbir şey yeniden numaralandırılmaz
 Moves an air-termination rod, changes its height, renames or removes it	Bir paratoner çubuğunu taşır, yüksekliğini değiştirir, yeniden adlandırır veya kaldırır
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Bir panoyu veya odayı pano ve oda ağacının sırasında başka birinin önüne veya arkasına taşır (yan yana dizilmiş bir panoyu dizilimi içinde yeniden dizerek ya da dizilimiyle birlikte; bir odayı odalar arasında, diğerinin katına)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Bir telin bir ucunu taşır: bağlı olduğu yerden ayrılır ve karşılaştığı şeye bağlanır; tel dik açılı kalır
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is not a language of the project	{} projenin bir dili değil
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}, check tarafından gösterilen bir mesaj kodu değil (ör. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{}, check tarafından gösterilen bir mesaj parmak izi değil (code:hash:item)
-{} is not defined	{} tanımlı değil
 {} is not in that section	{} o bölümde değil
 {} is the source language	{} kaynak dildir
 {} must be at least {}	{} en az {} olmalıdır

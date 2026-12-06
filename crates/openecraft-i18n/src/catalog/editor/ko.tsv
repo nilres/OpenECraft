@@ -55,6 +55,7 @@ A cable of the bus type for every connection without cable	케이블이 없는 �
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	새 ID를 가진 복사본은 별도의 프로젝트이고, ID를 유지한 복사본은 같은 프로젝트로 이어집니다.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	인접 외함 측벽의 같은 위치에 있는 같은 크기의 컷아웃: 함께 케이블 통로를 이룹니다
 A drag to the side turns the 3D view the other way round	옆으로 끌면 3D 보기가 반대 방향으로 회전합니다
 A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D 보기가 반대 방향으로 기울어집니다
@@ -516,6 +517,7 @@ Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다�
 Control points: {}	경유점: {}
 Cooling estimate (IEC 60890)	냉각 추정(IEC 60890)
 Coordinate reference system	좌표 참조계
+Copied project folder	복사된 프로젝트 폴더
 Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
 Copies in rows and columns	행과 열로 복사
@@ -990,7 +992,9 @@ Generator junction box	접속함
 Generic	일반
 German zones (DIN 18015-3)	독일 구역 (DIN 18015-3)
 Getting started	시작하기
+Give new ID	새 ID 부여
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	문자가 맞지 않는 장치에 해당 클래스의 코드를 지정합니다(모든 기능). 이미 사용 중인 태그는 다음 번호를 받습니다
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	프로젝트 폴더에 새 프로젝트 ID를 부여합니다. 예: 직접 복사하여 별도 프로젝트로 만들 폴더
 Global variable list with direct addresses for CODESYS, TwinCAT and others	CODESYS, TwinCAT 등을 위한 직접 주소가 포함된 전역 변수 목록
 Go back to before this request: the project and the chat	이 요청 이전으로 되돌리기: 프로젝트와 채팅
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
@@ -1040,6 +1044,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
+Highlight device	장치 강조 표시
 Hinge	힌지
 Holder distance	지지대 간격
 Holders on the roof	지붕 위 지지대
@@ -1434,6 +1439,7 @@ New partition	격벽 새로 만들기
 New plate on stand-offs	스페이서 위의 판 새로 만들기
 New potential	새 전위
 New project	새 프로젝트
+New project ID	새 프로젝트 ID
 New project from template	템플릿에서 새 프로젝트
 New project from {}	{}에서 새 프로젝트
 New project scheme from the selected one	선택한 스키마에서 새 프로젝트 스키마
@@ -1575,13 +1581,13 @@ One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
 Only a join has separators	구분자는 join에만 있습니다
+Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
-Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 Only when filled	채워진 경우에만
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
@@ -2524,6 +2530,7 @@ The project changed since the search.	검색 이후 프로젝트가 변경되었
 The project check	프로젝트 검사
 The project data is locked by {}: the properties cannot be changed now.	프로젝트 데이터를 {}이(가) 잠갔습니다. 지금은 속성을 변경할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
+The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.
@@ -2540,6 +2547,7 @@ The report as tables and report pages	표와 보고서 페이지로 보는 보�
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	파일 탭이 있는 리본이 메뉴를 대신합니다. Ctrl+Shift+P로 모든 명령을 찾을 수 있습니다.
 The rooms of the level side by side; click the level again for all of the plant	층의 실을 나란히 표시. 층을 다시 클릭하면 설비 전체
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치
 The service answered with an error ({}): {}	서비스가 오류로 응답했습니다({}): {}
 The service answered with an error: {}	서비스가 오류로 응답했습니다: {}
@@ -2569,6 +2577,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다

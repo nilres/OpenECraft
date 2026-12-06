@@ -2305,6 +2305,7 @@ yellow	sárga
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó
 {} is not an approver of this project	{} nem jóváhagyója ennek a projektnek
 {} is not connected to the mains: place it without a protective device	A(z) {} nem csatlakozik a hálózatra: helyezze el védőkészülék nélkül
+{} is not on the same level as {}	{} nem ugyanazon a szinten van, mint {}
 {} is not placed in the plant layout	{} nincs elhelyezve a létesítmény-elrendezésben
 {} is on page {}, which is released: renaming it would change the page	A(z) {} a kiadott {} oldalon van: az átnevezés megváltoztatná az oldalt
 {} is placed at the missing node {}	{} a hiányzó {} csomóponton van elhelyezve

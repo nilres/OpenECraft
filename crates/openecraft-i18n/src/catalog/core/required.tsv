@@ -2809,6 +2809,7 @@ yellow	gelb	jaune	amarillo
 {} is not connected to the mains: place it without a protective device	{} wird nicht an das Netz angeschlossen: ohne Schutzorgan platzieren	{} n'est pas raccordé au réseau : placez-le sans appareil de protection	{} no se conecta a la red: colóquelo sin dispositivo de protección
 {} is not in the table	{} steht nicht in der Tabelle	{} n'est pas dans la table	{} no está en la tabla
 {} is not made for wall mounting: place a mounting rail on the wall first	{} ist nicht für Wandmontage vorgesehen: zuerst eine Tragschiene an die Wand setzen	{} n'est pas prévu pour le montage mural : placez d'abord un rail sur le mur	{} no está previsto para montaje mural: coloque primero un carril en la pared
+{} is not on the same level as {}	{} liegt nicht auf derselben Ebene wie {}	{} n'est pas au même niveau que {}	{} no está en el mismo nivel que {}
 {} is not part of a date pattern	{} gehört nicht zu einem Datumsmuster	{} ne fait pas partie d'un motif de date	{} no forma parte de un patrón de fecha
 {} is not placed in the plant layout	{} ist nicht im Anlagenlayout platziert	{} n'est pas placé dans le plan d'installation	{} no está colocado en el plano de la instalación
 {} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página

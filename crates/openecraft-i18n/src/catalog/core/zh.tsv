@@ -2222,6 +2222,7 @@ yellow	黄色
 {} is not a variable for whole numbers	{} 不是整数变量
 {} is not an approver of this project	{} 不是此项目的审批人
 {} is not connected to the mains: place it without a protective device	{} 不接入电网：请在不指定保护设备的情况下放置
+{} is not on the same level as {}	{} 与 {} 不在同一层级
 {} is not placed in the plant layout	{} 未放置在工厂布局中
 {} is on page {}, which is released: renaming it would change the page	{} 位于已发布页 {} 上：重命名会更改该页
 {} is placed at the missing node {}	{} 放置在不存在的节点 {} 上

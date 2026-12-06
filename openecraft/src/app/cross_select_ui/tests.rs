@@ -251,3 +251,60 @@ fn a_plc_point_selects_its_card_in_the_page_and_the_layout() {
     assert!(app.editor.selection.contains(&sym));
     assert_eq!(app.panel_ui.pick().items, vec![item]);
 }
+
+/// The symbols of device `tag` on page `page`.
+fn symbols_of(app: &App, page: usize, tag: &str) -> BTreeSet<u64> {
+    app.session.prj.pages[page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect()
+}
+
+/// A device of the demo with symbols on two pages: its tag, a page and one of its
+/// symbols there, the other page.
+fn on_two_pages(app: &App) -> (String, usize, u64, usize) {
+    let prj = &app.session.prj;
+    prj.pages
+        .iter()
+        .enumerate()
+        .flat_map(|(pi, p)| p.symbols.iter().filter(|s| !s.tag.is_empty()).map(move |s| (pi, s)))
+        .find_map(|(pi, s)| {
+            let other = (0..prj.pages.len()).find(|&o| o != pi && !symbols_of(app, o, &s.tag).is_empty())?;
+            Some((s.tag.clone(), pi, s.id, other))
+        })
+        .expect("a device on two pages")
+}
+
+#[test]
+fn the_selected_device_is_highlighted_on_every_page() {
+    let (mut app, ctx) = app();
+    let (tag, page, sym, other) = on_two_pages(&app);
+    assert_eq!(app.cmd_checked(Cmd::HighlightDevice), Some(true), "on by default");
+    app.goto_page(page, 0);
+    app.editor.selection = [sym].into_iter().collect();
+    app.cross_select_frame();
+    app.enter_page_view(Pane::Page, false);
+    assert_eq!(app.editor.linked, symbols_of(&app, page, &tag));
+    // Another page, nothing selected there: the device stays the one highlighted.
+    app.goto_page(other, 0);
+    app.cross_select_frame();
+    app.enter_page_view(Pane::Page, false);
+    assert_eq!(app.editor.linked, symbols_of(&app, other, &tag));
+    // Another device selected: the highlight follows it.
+    let next = app.session.prj.pages[other].symbols.iter().find(|s| !s.tag.is_empty() && s.tag != tag).map(|s| (s.id, s.tag.clone()));
+    if let Some((id, next_tag)) = next {
+        app.editor.selection = [id].into_iter().collect();
+        app.cross_select_frame();
+        app.enter_page_view(Pane::Page, false);
+        assert_eq!(app.editor.linked, symbols_of(&app, other, &next_tag));
+    }
+    // Nothing selected on the page: nothing highlighted.
+    app.editor.selection.clear();
+    app.cross_select_frame();
+    app.enter_page_view(Pane::Page, false);
+    assert!(app.editor.linked.is_empty());
+    // Switched off: the selected device alone.
+    app.goto_items(page, vec![sym]);
+    app.cross_select_frame();
+    app.run(&ctx, Cmd::HighlightDevice);
+    assert_eq!(app.cmd_checked(Cmd::HighlightDevice), Some(false));
+    app.enter_page_view(Pane::Page, false);
+    assert!(app.editor.linked.is_empty());
+}

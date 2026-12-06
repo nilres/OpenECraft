@@ -75,6 +75,7 @@ Isometric view, everything shown	Vista isométrica, tudo visível
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Ele se conecta apenas ao servidor de peças que você indica, que recebe suas solicitações, seu login e as peças que você salva. O operador desse servidor tem um aviso de privacidade próprio.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Só funciona montado em uma das peças em que serve; a verificação do projeto o indica em um dispositivo sem tal peça
 Largest conductor the clamp takes (0: not known)	Maior condutor que o borne aceita (0: desconhecido)
+Links of the catalog {}	Links do catálogo {}
 Loaded the library {}	Biblioteca {} carregada
 Loaded {} parts (revision {})	{} peças carregadas (revisão {})
 Loading catalogs…	Carregando catálogos…

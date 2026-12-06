@@ -75,6 +75,7 @@ Isometric view, everything shown	Изометрический вид, всё в�
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Подключение выполняется только к серверу изделий, который вы указываете; он получает ваши запросы, ваши данные для входа и изделия, которые вы сохраняете. У его оператора есть собственное уведомление о конфиденциальности.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Работает только на одном из изделий, к которым подходит; проверка проекта сообщает о нём в устройстве без такого изделия
 Largest conductor the clamp takes (0: not known)	Наибольший проводник, который принимает клемма (0: неизвестно)
+Links of the catalog {}	Ссылки каталога {}
 Loaded the library {}	Библиотека {} загружена
 Loaded {} parts (revision {})	Загружено изделий: {} (ревизия {})
 Loading catalogs…	Загрузка каталогов…

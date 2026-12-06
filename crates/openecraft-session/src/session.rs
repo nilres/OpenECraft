@@ -13,6 +13,7 @@ use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::{PageKind, Project, ReportId};
 use openecraft_core::table::Table;
 use openecraft_core::working_copy;
+use crate::copies::{self, CopyNotice};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use crate::shape;
 use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
@@ -111,6 +112,9 @@ pub struct Session {
     /// that the first write of the folder holds the client file
     /// ([`openecraft_core::working_copy`]).
     working: Option<(String, bool)>,
+    /// Whether the project folder looks like a copy made by hand: the editor offers a new
+    /// project ID.
+    copies: CopyNotice,
     /// The format of the file the project was read from when a newer version wrote it:
     /// the project is read only and never written, since this version would stamp
     /// data it does not know with its own format ([`Session::mark_newer`]).
@@ -278,6 +282,8 @@ impl Session {
         prj.normalize();
         let tracked = track(file_name.as_deref());
         let working = work(&mut prj, file_name.as_deref());
+        let mut copies = CopyNotice::default();
+        copies.check(file_name.as_deref().map(std::path::Path::new));
         let history = History::new(&prj);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
@@ -302,6 +308,7 @@ impl Session {
             file_name,
             tracked,
             working,
+            copies,
             newer: None,
             stored: None,
             store_failed: None,
@@ -343,6 +350,7 @@ impl Session {
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
         self.working = work(self.prj.legacy_mut(), file_name.as_deref());
+        self.copies.check(file_name.as_deref().map(std::path::Path::new));
         self.file_name = file_name;
         self.newer = None;
         self.attach_store();
@@ -580,6 +588,7 @@ impl Session {
     /// is no change of the project: the committed project and the undo steps take it too.
     pub fn work_on_copy(&mut self) {
         self.working = work(self.prj.legacy_mut(), self.file_name.as_deref());
+        self.copies.check(self.file_name.as_deref().map(std::path::Path::new));
         let committed = self.history.committed();
         if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
             let copy = self.prj.working_copy();
@@ -589,6 +598,37 @@ impl Session {
                 p
             });
         }
+    }
+
+    /// The folder this project folder looks like a copy of, as people write paths; none
+    /// for a project that is read only, which gets no new ID.
+    pub fn copy_of(&self) -> Option<String> {
+        self.copies.shown().filter(|_| self.newer.is_none())
+    }
+
+    /// The notice of the copy was closed: not told again for this folder in this session.
+    pub fn dismiss_copy(&mut self) {
+        self.copies.dismiss();
+    }
+
+    /// The copy keeps the project ID of its original: it is no longer told as a copy.
+    /// Returns whether the folder was told as a copy and is kept.
+    pub fn keep_project_id(&mut self) -> bool {
+        self.copies.keep()
+    }
+
+    /// Gives the project folder a new project ID: a project of its own, which creates its
+    /// objects under a client number registered with the new ID ([`copies::renew`]).
+    pub fn new_project_id(&mut self) -> Result<String, String> {
+        self.refuse_write()?;
+        let id = copies::renew(self.file_name.as_deref().map(std::path::Path::new), || self.keep_counter())?;
+        // The number taken is no change: it is written with the next one.
+        let saved = !self.dirty();
+        self.work_on_copy();
+        if saved {
+            self.mark_saved();
+        }
+        Ok(id)
     }
 
     /// Keeps the counter of a working copy in the computer's record; done before every

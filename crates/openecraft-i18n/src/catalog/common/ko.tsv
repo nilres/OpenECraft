@@ -21,6 +21,7 @@ Add	추가
 Add a PDF of all pages	모든 페이지의 PDF 추가
 Add an item	항목 추가
 Add cable glands for new cables	새 케이블에 케이블 글랜드 추가
+Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
@@ -315,6 +316,8 @@ Linear motor	리니어 모터
 Lines	선
 Link	링크
 Linked	연결됨
+Links	링크
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	제조업체 페이지 및 파일 링크: 제품 페이지, 설명서, 인증서, 3D 모델, EPLAN 데이터 (EDZ), 장치 설명. 파일은 제조업체 사이트에 남아 있어 항상 최신 상태입니다.
 Load	부하
 Loaded circuits bunched together	함께 묶인 부하 회로
 Loading…	로드 중…
@@ -431,6 +434,7 @@ OK	OK
 Off	끄기
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
+Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft는 보증 없이 제공됩니다. 계산과 검사는 설계를 지원하는 것이며, 자격을 갖춘 사람이 적용되는 표준과 규정에 따라 결과를 확인해야 합니다.
 Operating pressure	작동 압력
@@ -826,6 +830,7 @@ yes	예
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
+{} is not defined	{}이(가) 정의되어 있지 않습니다
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
 {} parts	부품 {}개

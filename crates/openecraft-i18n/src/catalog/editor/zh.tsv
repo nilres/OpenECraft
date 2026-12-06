@@ -55,6 +55,7 @@ A cable of the bus type for every connection without cable	为每个没有电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	具有新 ID 的副本是独立的项目；保留 ID 的副本作为同一项目继续。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	在相邻机柜侧板的相同位置开一个相同大小的孔：两者共同构成电缆过孔
 A drag to the side turns the 3D view the other way round	向侧面拖动时 3D 视图反向旋转
 A drag up or down tilts the 3D view the other way round	向上或向下拖动时 3D 视图反向倾斜
@@ -518,6 +519,7 @@ Control point {} of {} moved: routing again…	已移动控制点 {}（{}）：�
 Control points: {}	控制点：{}
 Cooling estimate (IEC 60890)	冷却估算 (IEC 60890)
 Coordinate reference system	坐标参考系
+Copied project folder	已复制的项目文件夹
 Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
@@ -993,7 +995,9 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
+Give new ID	分配新 ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	为项目文件夹分配新的项目 ID，例如手动复制、要作为独立项目的文件夹
 Global variable list with direct addresses for CODESYS, TwinCAT and others	带直接地址的全局变量列表，用于 CODESYS、TwinCAT 等
 Go back to before this request: the project and the chat	回到此请求之前的状态：项目和对话
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
@@ -1043,6 +1047,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
+Highlight device	突出显示设备
 Hinge	铰链
 Holder distance	支架间距
 Holders on the roof	屋顶上的支架
@@ -1437,6 +1442,7 @@ New partition	新建隔板
 New plate on stand-offs	新建支座上的板
 New potential	新建电位
 New project	新建项目
+New project ID	新的项目 ID
 New project from template	从模板新建项目
 New project from {}	从 {} 新建项目
 New project scheme from the selected one	根据所选方案新建项目方案
@@ -1578,13 +1584,13 @@ One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
 Only a join has separators	只有 join 有分隔符
+Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
-Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Only when filled	仅在填写时
 Open a specific project	打开指定项目
 Open and save shared projects, lock pages	打开和保存共享项目，锁定页
@@ -2527,6 +2533,7 @@ The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
 The project data is locked by {}: the properties cannot be changed now.	项目数据已被 {} 锁定：现在无法更改属性。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
+The project folder has a new project ID	项目文件夹已有新的项目 ID
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
@@ -2543,6 +2550,7 @@ The report as tables and report pages	以表格和报表页显示报告
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
 The service answered with an error ({}): {}	服务返回错误（{}）：{}
 The service answered with an error: {}	服务返回错误：{}
@@ -2573,6 +2581,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	此页
 This page contains schematic content which is not evaluated on non-schematic pages.	此页包含原理图内容，这些内容在非原理图页上不会被评估。
 This page in the simulated state (SVG)	仿真状态下的此页 (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	此项目文件夹可能是 {} 的副本。是否为其分配新的项目 ID？
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置

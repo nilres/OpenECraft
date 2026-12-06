@@ -51,11 +51,7 @@ const NOT_PATHS: [(&str, &str); 4] = [("vault_browse", "folder"), ("vault_upload
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
-    let text = path.display().to_string();
-    match text.strip_prefix(r"\\?\") {
-        Some(rest) => rest.strip_prefix(r"UNC\").map_or_else(|| rest.to_string(), |unc| format!(r"\\{unc}")),
-        None => text,
-    }
+    openecraft_core::fsys::display_path(path)
 }
 
 /// The values of the file and folder parameters of a call of the tool `tool`, each
@@ -91,7 +87,7 @@ fn anchor(root: &Path, tool: &str, args: &mut Map<String, Value>) {
 
 /// The absolute path without `.` and `..`, its existing part with symbolic links
 /// resolved.
-fn resolve(path: &Path) -> PathBuf {
+pub(crate) fn resolve(path: &Path) -> PathBuf {
     let full = if path.is_absolute() { path.to_path_buf() } else { std::env::current_dir().unwrap_or_default().join(path) };
     let mut out = PathBuf::new();
     for c in full.components() {

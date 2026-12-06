@@ -170,6 +170,9 @@ struct ShellState {
     full_crosshair: bool,
     /// Cross-select mode: the schematic and the panel layout select the same.
     cross_select: bool,
+    /// The functions of the selected device are drawn highlighted on every page (View ›
+    /// Highlight device).
+    highlight_device: bool,
     /// A double-click on a device, a cable or a wire shows it in the other view (the
     /// panel layout or the schematic) instead of opening its properties.
     double_click_other: bool,
@@ -229,6 +232,7 @@ impl Default for ShellState {
             xref_page: openecraft_core::model::XrefPage::Full,
             full_crosshair: false,
             cross_select: false,
+            highlight_device: true,
             double_click_other: false,
             gpu_3d: true,
             catalog_logos: true,
@@ -1742,6 +1746,7 @@ impl eframe::App for App {
         self.cross_select_frame();
         self.session.index = idx;
         self.windows(&ctx);
+        self.probe_repaint(&ctx);
 
         // Commit finished edits as one undo step.
         let can_commit = !self.input_busy(&ctx);

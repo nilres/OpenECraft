@@ -2323,6 +2323,7 @@ yellow	żółty
 {} is not a variable for whole numbers	{} nie jest zmienną dla liczb całkowitych
 {} is not an approver of this project	{} nie jest zatwierdzającym tego projektu
 {} is not connected to the mains: place it without a protective device	{} nie jest podłączone do sieci: umieść je bez urządzenia zabezpieczającego
+{} is not on the same level as {}	{} nie jest na tym samym poziomie co {}
 {} is not placed in the plant layout	{} nie jest umieszczone na planie instalacji
 {} is on page {}, which is released: renaming it would change the page	{} znajduje się na stronie {}, która jest wydana: zmiana nazwy zmieniłaby stronę
 {} is placed at the missing node {}	{} jest umieszczone w brakującym węźle {}

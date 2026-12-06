@@ -122,17 +122,20 @@ impl App {
         let n = page_views::view_of(pane)?;
         let focus = self.views.state.focus;
         if self.current != MAIN || n == focus {
-            self.editor.linked.clear();
+            self.editor.linked = self.probed_on_page();
             return None;
         }
         let (page, selection) = (self.session.page, self.editor.selection.clone());
         self.swap_view(n, pressed);
+        self.editor.linked = self.probed_on_page();
         if pressed {
             return None;
         }
         // The keys go to the page pane worked in; this one marks its devices.
         self.editor.keys_active = false;
-        self.editor.linked = openecraft_core::cross_select::same_devices(&self.session.prj, page, &selection, self.session.page);
+        if self.shell.highlight_device {
+            self.editor.linked.extend(openecraft_core::cross_select::same_devices(&self.session.prj, page, &selection, self.session.page));
+        }
         Some(focus)
     }
 
