@@ -24,10 +24,13 @@ fn an_address_is_taken_apart() {
     assert_eq!(call("address_byte", &[text("2.3")]).unwrap(), num(2.0));
     assert_eq!(call("address_bit", &[text("2.3")]).unwrap(), num(3.0));
     assert_eq!(call("address_bit", &[text("2.10")]).unwrap(), num(10.0));
-    // A byte alone, and a number as it reads.
+    // A byte alone, also as a whole number; a number with a fraction is no address (1.10 would read as 1.1).
     assert_eq!(call("address_bit", &[text("7")]).unwrap(), num(0.0));
-    assert_eq!(call("address_byte", &[num(4.5)]).unwrap(), num(4.0));
-    for bad in ["", "a.1", "1.", ".1", "1.2.3", "-1.0", "I0.1"] {
+    assert_eq!(call("address_byte", &[num(4.0)]).unwrap(), num(4.0));
+    assert!(call("address_byte", &[num(4.5)]).is_err());
+    assert!(call("address_add", &[num(1.10), num(1.0)]).is_err());
+    assert!(call("address_bit", &[num(0.10)]).is_err());
+    for bad in ["", "a.1", "1.", ".1", "1.2.3", "-1.0", "%0.1", "I%0.1", "I 0.1"] {
         assert!(call("address_byte", &[text(bad)]).is_err(), "{bad}");
     }
 }
@@ -53,6 +56,22 @@ fn bits_are_counted_with_the_bits_of_a_byte_in_use() {
     assert!(call("address_add", &[text("0.3"), num(1.0), num(4.0), num(4.0)]).is_err());
     assert!(call("address_add", &[text("0.0"), num(1.0), num(0.0), num(0.0)]).is_err());
     assert!(call("address_add", &[text("0.0"), num(0.5)]).is_err());
+    // Three values: the bits from the start bit to the end of the byte.
+    assert_eq!(call("address_add", &[text("0.7"), num(1.0), num(4.0)]).unwrap(), text("1.4"));
+    assert_eq!(call("address_add", &[text("0.4"), num(6.0), num(4.0)]).unwrap(), text("1.6"));
+    assert!(call("address_add", &[text("0.0"), num(1.0), num(8.0)]).is_err());
+}
+
+#[test]
+fn the_operand_of_a_plc_address_is_kept() {
+    assert_eq!(call("address_add", &[text("I0.6"), num(3.0)]).unwrap(), text("I1.1"));
+    assert_eq!(call("address_add", &[text("E1.7"), num(1.0)]).unwrap(), text("E2.0"));
+    assert_eq!(call("address_add", &[text("%IX1.7"), num(1.0)]).unwrap(), text("%IX2.0"));
+    assert_eq!(call("address_byte_add", &[text("Q0.0"), num(2.0)]).unwrap(), text("Q2.0"));
+    assert_eq!(call("address_word_add", &[text("%QX0.0"), num(20.0)]).unwrap(), text("%QX2.4"));
+    assert_eq!(call("address_next_even_byte", &[text("A1.5")]).unwrap(), text("A2.0"));
+    assert_eq!(call("address_byte", &[text("I2.3")]).unwrap(), num(2.0));
+    assert_eq!(call("address_bit", &[text("%IX2.3")]).unwrap(), num(3.0));
 }
 
 #[test]

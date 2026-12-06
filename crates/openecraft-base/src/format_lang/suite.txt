@@ -2150,8 +2150,16 @@ address_byte("7") & "/" & address_bit("7")
 => 7/0
 
 ## a text that is no address is an error value
-address_byte("I2.3")
+address_byte("I 2.3")
 => error: is not an address
+
+## a number with a fraction is no address
+address_add(1.10, 1)
+=> error: is not an address
+
+## the operand of a PLC address is kept
+join(" ", address_add("I0.6", 3), address_add("E1.7", 1), address_add("%IX1.7", 1), address_byte_add("Q0.0", 2))
+=> I1.1 E2.0 %IX2.0 Q2.0
 
 ## address_add counts bit by bit
 address_add("0.0", 3) & " " & address_add("0.0", 11) & " " & address_add("0.7", 1)
@@ -2164,6 +2172,10 @@ address_add("1.0", -1) & " " & on_error(address_add("0.0", -1), "before 0.0")
 ## address_add with the bits of a byte in use
 address_add("0.0", 20, 0, 16) & " " & address_add("0.0", 5, 0, 4) & " " & address_add("0.4", 2, 4, 4) & " " & address_add("0.5", 5, 4, 4)
 => 1.4 1.1 0.6 1.6
+
+## address_add with a start bit uses the bits to the end of the byte
+address_add("0.7", 1, 4) & " " & address_add("0.4", 6, 4)
+=> 1.4 1.6
 
 ## address_add refuses a bit that is not in use
 address_add("0.3", 1, 4, 4)
