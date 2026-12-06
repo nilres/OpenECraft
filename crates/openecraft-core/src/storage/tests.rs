@@ -37,7 +37,7 @@ fn sample_projects_round_trip() {
         let files = split(&prj).unwrap();
         let (back, conv) = join(&files).unwrap();
         assert!(back == prj, "{}", prj.info.name);
-        assert!(!conv.converted() && !conv.newer());
+        assert!(!conv.converted());
         // The same project as its project file.
         assert!(back == Project::from_json(&prj.to_json()).unwrap(), "{}", prj.info.name);
         // The files depend only on the content.

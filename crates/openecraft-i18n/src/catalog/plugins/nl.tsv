@@ -327,6 +327,7 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Fouten verhelpen
 Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
+Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Indeling van de apparaatnaam: {letter}, {n} (teller), {page}, {column}, {row}; standaard {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Indeling van het schema format: {n} (teller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Formule: getallen, \"teksten\", namen, + - * / ^, vergelijkingen, & en sqrt, abs, round, ceil, floor, min, max, if, step
@@ -563,7 +564,9 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevl
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
 Mounting size must contain a positive width and height	De montagegrootte moet een positieve breedte en hoogte bevatten
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Verplaatst een steunpunt van de route van een draad, kabel of buis; de routering meldt een fout waar de route er niet doorheen kan
+Moves a pin of a plug before another pin; nothing is renumbered	Verplaatst een pin van een stekker vóór een andere pin; er wordt niets hernummerd
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Verplaatst een structuuraanduiding tussen de aanduidingen van zijn niveau, of een code van een pagina-aspect tussen de codes; er wordt niets hernummerd
+Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
 Moves an air-termination rod, changes its height, renames or removes it	Verplaatst een opvangstaaf, wijzigt de hoogte, hernoemt of verwijdert hem
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Verplaatst een behuizing of een ruimte in de volgorde van de boom van behuizingen en ruimten: voor of na een andere (een gekoppelde behuizing binnen haar koppeling, opnieuw gekoppeld, of met haar koppeling; een ruimte tussen de ruimten, op de verdieping van de andere)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
@@ -749,6 +752,8 @@ Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
+Pin designation	Aanduiding van de pin
+Pin designation to put it before; without it: at the end	Aanduiding van de pin waarvóór hij komt; zonder: aan het einde
 Placed by hand: X offset of its first contact from the insertion point in mm	Handmatig geplaatst: X-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Handmatig geplaatst: Y-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Waarden van tijdelijke aanduidingen KEY=waarde; KEY2=waarde (mag {OPTION} gebruiken)
@@ -1028,6 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Code van de doeltaal
 Target languages separated by commas or blanks, e.g. de, fr	Doeltalen gescheiden door komma's of spaties, bijv. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Temperatuurstijging bij het dak ten opzichte van het midden (1 … 2)
+Terminal designation to put it before; without it: at the end	Aanduiding van de klem waarvóór hij komt; zonder: aan het einde
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemaanduiding, of de sleutel van een klem op een etage op het symbool (3@2)
 Terminal designations in strip order, separated by commas	Klemaanduidingen in strookvolgorde, gescheiden door komma's
 Terminal order, levels, jumpers, spare terminals and accessories	Klemvolgorde, etages, bruggen, reserveklemmen en toebehoren

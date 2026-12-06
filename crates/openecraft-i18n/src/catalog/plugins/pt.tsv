@@ -327,6 +327,7 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Corrigir os erros
 Fixes the errors of the project check one after the other	Corrige os erros da verificação do projeto um após o outro
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Telhados planos e no solo: direção para a qual os módulos estão voltados em graus, no sentido anti-horário visto de cima (0: para +z)
+Forgets the manual order of the pins of a plug: they follow their designations	Esquece a ordem manual dos pinos de um plugue: eles seguem suas designações
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formato do nome do dispositivo: {letter}, {n} (contador), {page}, {column}, {row}; padrão {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Formato do esquema format: {n} (contador), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Fórmula: números, \"textos\", nomes, + - * / ^, comparações, & e sqrt, abs, round, ceil, floor, min, max, if, step
@@ -563,7 +564,9 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Plano de 
 Mounting plate size as width and height; empty object restores the centred plate	Tamanho da placa de montagem como largura e altura; um objeto vazio restaura a placa centralizada
 Mounting size must contain a positive width and height	O tamanho de montagem deve conter largura e altura positivas
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Move um ponto de passagem da rota de um fio, cabo ou tubo; o roteamento informa um erro onde a rota não pode passar por ele
+Moves a pin of a plug before another pin; nothing is renumbered	Move um pino de um plugue para antes de outro pino; nada é renumerado
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Move um identificador de estrutura entre os identificadores do seu nível, ou um código de um aspecto de página entre os códigos; nada é renumerado
+Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Move um borne para antes de outro borne da sua régua; numa régua com níveis nos seus símbolos o bloco inteiro se move; nada é renumerado
 Moves an air-termination rod, changes its height, renames or removes it	Move um captor tipo haste, altera a sua altura, renomeia-o ou remove-o
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Move um gabinete ou uma sala na ordem da árvore de gabinetes e salas: antes ou depois de outro (um gabinete acoplado dentro da sua fileira, acoplado de novo, ou com a sua fileira; uma sala entre as salas, para o pavimento da outra)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Move uma extremidade de um fio: ela deixa aquilo a que está conectada e se conecta ao que encontra; o fio continua ortogonal
@@ -749,6 +752,8 @@ Part {} has no function with a symbol	A peça {} não tem função com símbolo
 Parts phased out or discontinued	Peças em descontinuação ou descontinuadas
 Pass ids or pages	Informe IDs ou páginas
 Path function text: function text of the functions in its column that have none	Texto de função do caminho: texto de função das funções em sua coluna que não têm um
+Pin designation	Designação do pino
+Pin designation to put it before; without it: at the end	Designação do pino antes do qual colocá-lo; sem ele: no final
 Placed by hand: X offset of its first contact from the insertion point in mm	Posicionado manualmente: deslocamento X do primeiro contato a partir do ponto de inserção em mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posicionado manualmente: deslocamento Y do primeiro contato a partir do ponto de inserção em mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valores de espaços reservados KEY=valor; KEY2=valor (pode usar {OPTION})
@@ -1028,6 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Código do idioma de destino
 Target languages separated by commas or blanks, e.g. de, fr	Idiomas de destino separados por vírgulas ou espaços, por exemplo, de, fr
 Temperature rise at the roof against the middle (1 … 2)	Elevação de temperatura no teto em relação ao meio (1 … 2)
+Terminal designation to put it before; without it: at the end	Designação do borne antes do qual colocá-lo; sem ele: no final
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designação do borne, ou a chave de um borne num nível definido no símbolo (3@2)
 Terminal designations in strip order, separated by commas	Designações dos bornes na ordem da régua, separadas por vírgulas
 Terminal order, levels, jumpers, spare terminals and accessories	Ordem dos bornes, níveis, pontes, bornes de reserva e acessórios

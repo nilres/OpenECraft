@@ -208,30 +208,68 @@ fn a_file_project_stays_unsaved_after_a_commit() {
 }
 
 #[test]
-fn a_project_of_a_newer_format_is_never_saved() {
+fn a_save_over_a_project_file_another_version_rewrote_is_refused() {
+    let dir = temp_dir("session-save-newer");
+    let file = dir.join("plant.oec");
+    let mut s = session();
+    s.replace(Project::default(), None);
+    s.save(Some(file.to_str().unwrap())).unwrap();
+    // A pull brings the file upgraded by a newer version.
+    let mut value: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    value["format"] = serde_json::json!(openecraft_core::model::FORMAT + 1);
+    let text = value.to_string();
+    std::fs::write(&file, &text).unwrap();
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    let err = s.save(None).unwrap_err();
+    assert!(err.contains("newer version"), "{err}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), text);
+}
+
+#[test]
+fn a_project_of_a_newer_format_is_not_opened() {
+    use serde_json::json;
     let dir = temp_dir("session-newer");
     let newer = openecraft_core::model::FORMAT + 1;
+    let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
     let mut value: serde_json::Value = serde_json::from_str(&Project::default().to_json()).unwrap();
-    value["format"] = serde_json::json!(newer);
+    value["format"] = json!(newer);
     let file = dir.join("newer.oec");
     let text = value.to_string();
     std::fs::write(&file, &text).unwrap();
+    // A project folder whose index names the newer format.
+    let manifest = dir.join("folder").join("newer.oecproj");
+    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
+    let index = dir.join("folder").join("project.json");
+    let mut file_index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file_index["project"]["format"] = json!(newer);
+    let index_text = serde_json::to_string(&file_index).unwrap();
+    std::fs::write(&index, &index_text).unwrap();
     let mut s = session();
-    assert!(s.open(file.to_str().unwrap()).unwrap().newer());
-    s.legacy_mut().unwrap().info.name = "Changed".into();
-    for path in [None, Some(dir.join("copy.oec"))] {
-        let err = s.save(path.as_deref().and_then(|p| p.to_str())).unwrap_err();
-        assert!(err.contains("newer version"), "{err}");
+    let mut before = Project::default();
+    before.info.name = "Before".into();
+    s.replace(before, None);
+    for path in [&file, &manifest] {
+        refused(s.open(path.to_str().unwrap()).unwrap_err());
+        // The project opened before stays open.
+        assert_eq!(s.project().unwrap().info.name, "Before");
     }
-    assert!(s.write_back().unwrap_err().contains("newer version"));
-    assert!(!dir.join("copy.oec").exists());
     assert_eq!(std::fs::read_to_string(&file).unwrap(), text);
-    // The MCP and command line tool refuses too.
-    let err = crate::testing::run(&mut s, "save_project", serde_json::json!({ "path": dir.join("tool.oec").display().to_string() })).unwrap_err();
-    assert!(err.contains("newer version") && !dir.join("tool.oec").exists(), "{err}");
-    // Another project lifts the refusal.
-    s.replace(Project::default(), None);
-    s.save(Some(dir.join("fresh.oec").to_str().unwrap())).unwrap();
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), index_text);
+    // The MCP and command line tools refuse too.
+    let path = file.display().to_string();
+    for (tool, args) in [("open_project", json!({ "path": path, "discard": true })), ("convert_project", json!({ "path": path, "output": dir.join("out.oec").display().to_string() })), ("insert_subproject", json!({ "path": path }))] {
+        refused(crate::testing::run(&mut s, tool, args).unwrap_err());
+    }
+    assert!(!dir.join("out.oec").exists());
+    // The merge driver, with the other side of a newer format.
+    let current = serde_json::to_string(&json!({ "layout": openecraft_core::storage::LAYOUT, "pages": [], "project": { "format": openecraft_core::model::FORMAT } })).unwrap();
+    let (base, ours, theirs) = (dir.join("base.json"), dir.join("ours.json"), dir.join("theirs.json"));
+    std::fs::write(&base, &current).unwrap();
+    std::fs::write(&ours, &current).unwrap();
+    std::fs::write(&theirs, &index_text).unwrap();
+    let args = json!({ "base": base.display().to_string(), "ours": ours.display().to_string(), "theirs": theirs.display().to_string(), "name": "project.json" });
+    refused(crate::testing::run(&mut s, "merge_project_file", args).unwrap_err());
+    assert_eq!(std::fs::read_to_string(&ours).unwrap(), current);
 }
 
 #[test]

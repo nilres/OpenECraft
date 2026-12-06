@@ -558,6 +558,7 @@ The passwords do not match	Lösenorden matchar inte
 The project has no devices	Projektet har inga apparater
 The project has no pages	Projektet har inga sidor
 The project has no parts	Projektet har inga artiklar
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektservern ({}) tar emot filformat upp till {}; projektet har format {}. Uppdatera servern.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekten som rollen gäller (* och ? som jokertecken), avgränsade med kommatecken; tomt: alla
 The registration is closed	Registreringen är stängd
 The registration is open	Registreringen är öppen

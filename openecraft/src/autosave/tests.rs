@@ -1,4 +1,5 @@
 use super::*;
+use eframe::Storage as _;
 use openecraft_core::model::Project;
 
 impl Autosave {
@@ -141,4 +142,73 @@ fn a_failed_write_is_no_recovery_copy() {
     autosave.finish();
     assert!(autosave.backup().is_none());
     let _ = std::fs::remove_file(file);
+}
+
+#[test]
+fn a_recovery_copy_that_cannot_be_read_is_not_restored_and_drops_the_file() {
+    // As a copy of a newer format: `archive::unpack` refuses it (tested in core).
+    let store = store("unreadable");
+    let ctx = egui::Context::default();
+    store.store(PROJECT, b"oec-deflate-base64:not a project".to_vec());
+    let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), Some("plant.oec".into()));
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert_eq!(session.prj.info.name, "start");
+    // Saving the start-up project must not replace the file the copy belonged to.
+    assert_eq!(session.file_name, None);
+    assert!(autosave.refused.is_some());
+}
+
+#[test]
+fn a_project_the_start_up_replaced_keeps_a_recovery_copy_that_cannot_be_read() {
+    let store = store("unreadable-start");
+    let ctx = egui::Context::default();
+    store.store(PROJECT, b"oec-deflate-base64:a copy of a newer version".to_vec());
+    let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), None);
+    // File › Start closes the project of the start: no change of the user.
+    session.replace(named("none"), None, None);
+    autosave.started(&session);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert!(autosave.keeps_stored(&session));
+    session.prj.legacy_mut().info.name = "edited".into();
+    session.commit(true);
+    assert!(!autosave.keeps_stored(&session));
+}
+
+#[test]
+fn a_recovery_copy_that_cannot_be_read_stays_in_the_store_until_the_project_changes() {
+    let store = store("foreign");
+    let ctx = egui::Context::default();
+    let foreign = b"oec-deflate-base64:a copy of a newer version".to_vec();
+    store.store(PROJECT, foreign.clone());
+    let stored = |store: &Store| {
+        store.load(&ctx, PROJECT);
+        std::iter::from_fn(|| store.poll()).find(|(key, _)| key == PROJECT).and_then(|(_, value)| value)
+    };
+    let mut autosave = Autosave::start(store.clone(), &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), None);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert!(autosave.keeps_stored(&session));
+    autosave.save(&session, &PartsDb::default());
+    autosave.finish();
+    assert_eq!(stored(&store), Some(foreign.clone()));
+    let mut closing = crate::shutdown::Shutdown::start(&mut autosave, &session, &PartsDb::default(), &Default::default(), &ctx);
+    while !closing.poll() {
+        assert!(closing.error.is_none(), "{:?}", closing.error);
+        std::thread::yield_now();
+    }
+    assert_eq!(closing.prepared.as_ref().unwrap().get_string("project_packed"), None);
+    assert_eq!(stored(&store), Some(foreign));
+    // An edit makes the project the user's: it is saved again.
+    let mut autosave = Autosave::start(store.clone(), &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), None);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    session.prj.legacy_mut().info.name = "edited".into();
+    session.commit(true);
+    assert!(!autosave.keeps_stored(&session));
+    autosave.save(&session, &PartsDb::default());
+    autosave.finish();
+    let saved = stored(&store).unwrap();
+    assert_eq!(openecraft_core::archive::unpack(&String::from_utf8_lossy(&saved)).unwrap().info.name, "edited");
 }

@@ -53,7 +53,7 @@ openecraft/src/app/config_ui.rs 2
 openecraft/src/app/cross_select_ui.rs 3
 openecraft/src/app/dock_ui.rs 3
 openecraft/src/app/drawing_ui.rs 26
-openecraft/src/app/engineering.rs 17
+openecraft/src/app/engineering.rs 16
 openecraft/src/app/field_ui.rs 24
 openecraft/src/app/files.rs 21
 openecraft/src/app/find_ui.rs 1
@@ -68,7 +68,6 @@ openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/pages_ui.rs 6
 openecraft/src/app/part_drop.rs 3
 openecraft/src/app/plc_ui.rs 1
-openecraft/src/app/plugs_ui.rs 2
 openecraft/src/app/potentials_ui.rs 1
 openecraft/src/app/preplanning_ui.rs 8
 openecraft/src/app/projects_ui.rs 13

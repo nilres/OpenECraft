@@ -89,7 +89,7 @@ fn rows_show_both_sides_order_and_spare_pins() {
     let r = rows(&prj, "-X10", &nl, &open);
     assert_eq!(r.iter().map(|r| r.label.as_str()).collect::<Vec<_>>(), ["1", "2"]);
     assert_eq!((r[0].socket.as_str(), r[0].pin.as_str(), r[0].potential.as_str()), ("=+24V", "-K1:A1", "+24V"));
-    move_pin(&mut prj, "-X10", 1, true);
+    move_pin(&mut prj, "-X10", "2", Some("1")).unwrap();
     assert_eq!(designations(&prj, "-X10"), ["2", "1"]);
     sort(&mut prj, "-X10");
     assert_eq!(designations(&prj, "-X10"), ["1", "2"]);
@@ -135,4 +135,37 @@ fn kbl_names_the_plug_housing() {
     let id = housing.split('"').nth(1).unwrap();
     let occ = kbl.split("<Connector_occurrence ").find(|o| o.contains("<Id>-X10</Id>")).unwrap();
     assert!(occ.contains(&format!("<Part>{id}</Part>")), "{occ}");
+}
+
+#[test]
+fn a_pin_moves_before_another_or_to_the_end_and_a_new_one_takes_its_place_by_designation() {
+    let mut prj = Project::default();
+    for (i, label) in ["1", "2", "3"].into_iter().enumerate() {
+        sym(&mut prj, "plug_pair", 100.0 + 40.0 * i as f32, 100.0, "-X10", label);
+    }
+    move_pin(&mut prj, "-X10", "3", Some("1")).unwrap();
+    assert_eq!(designations(&prj, "-X10"), ["3", "1", "2"]);
+    move_pin(&mut prj, "-X10", "1", None).unwrap();
+    assert_eq!(designations(&prj, "-X10"), ["3", "2", "1"]);
+    let before = prj.plugs["-X10"].clone();
+    move_pin(&mut prj, "-X10", "2", Some("2")).unwrap();
+    move_pin(&mut prj, "-X10", "1", None).unwrap();
+    assert_eq!(prj.plugs["-X10"], before, "nothing to move");
+    assert!(move_pin(&mut prj, "-X10", "9", None).unwrap_err().contains("No pin 9 on plug -X10"));
+    assert!(move_pin(&mut prj, "-X10", "1", Some("9")).is_err());
+    // A new pin 4 after 3, the last listed before it by designation; a new 0 first.
+    sym(&mut prj, "plug_pair", 300.0, 100.0, "-X10", "4");
+    sym(&mut prj, "plug_pair", 340.0, 100.0, "-X10", "0");
+    assert_eq!(designations(&prj, "-X10"), ["0", "3", "4", "2", "1"]);
+}
+
+/// #561 review: a lettered pin not in the order goes after it, not after the highest number.
+#[test]
+fn a_new_pin_of_a_kind_not_listed_goes_last() {
+    let mut prj = Project::default();
+    for (i, label) in ["1", "2", "3", "PE"].into_iter().enumerate() {
+        sym(&mut prj, "plug_pair", 100.0 + 40.0 * i as f32, 100.0, "-X10", label);
+    }
+    prj.plugs.entry("-X10".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
+    assert_eq!(designations(&prj, "-X10"), ["3", "1", "2", "PE"]);
 }

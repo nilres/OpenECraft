@@ -324,7 +324,7 @@ pub fn read_folder(dir: &Path) -> (Vec<(PathBuf, Project)>, Vec<String>) {
     let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|e| e.eq_ignore_ascii_case("oec"))).collect();
     files.sort();
     for f in files {
-        match std::fs::read_to_string(&f).map_err(|e| openecraft_i18n::io_error(&e)).and_then(|text| Project::from_json(&text)) {
+        match std::fs::read_to_string(&f).map_err(|e| openecraft_i18n::io_error(&e)).and_then(|text| crate::archive::convert(&text).map(|(t, _)| t)) {
             Ok(t) => found.push((f, t)),
             Err(e) => errors.push(tr_fmt!("Cannot read {}: {}", f.display(), e)),
         }

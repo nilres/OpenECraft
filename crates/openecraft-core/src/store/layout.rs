@@ -522,6 +522,7 @@ impl ProjectFolder {
     /// was read stays as it is (counted in `foreign`): the project lacks its changes
     /// until it is read again.
     pub fn save(&self, prj: &Project) -> Result<Saved, String> {
+        storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
         prj.format = prj.file_format();
@@ -596,6 +597,7 @@ impl ProjectFolder {
     /// through [`ProjectFolder::load`] in this process (otherwise the files are taken as
     /// they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
+        storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));

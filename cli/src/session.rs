@@ -176,7 +176,6 @@ impl Session {
         if folder::is_index(Path::new(path)) {
             let (prj, conv, tracked) = folder::open_tracked(Path::new(path))?;
             self.replace_tracked(prj, Some(PathBuf::from(path)), Some(tracked));
-            self.newer = conv.newer().then_some(conv.from);
             return Ok(conv);
         }
         if layout::is_manifest(Path::new(path)) {
@@ -184,7 +183,6 @@ impl Session {
             // The original folder stays as it was (`<folder>.format<N>.bak`).
             layout::backup_original(Path::new(path), &conv)?;
             self.replace(project, Some(PathBuf::from(path)));
-            self.newer = conv.newer().then_some(conv.from);
             self.changed = changed;
             return Ok(conv);
         }
@@ -201,13 +199,7 @@ impl Session {
             self.saved = self.project.clone();
             self.archive = Some(PathBuf::from(path));
         }
-        self.newer = conv.newer().then_some(conv.from);
         Ok(conv)
-    }
-
-    /// Marks the project as read from a file of a newer version (when it was not opened by [`Session::open`]).
-    pub(crate) fn mark_newer(&mut self, conv: &Conversion) {
-        self.newer = conv.newer().then_some(conv.from);
     }
 
     /// The error a save gets when a newer version wrote the project: there is no way to write its data correctly.
@@ -255,6 +247,10 @@ impl Session {
             return Ok(path);
         }
         if !folder::is_index(&path) {
+            // A file another program rewrote in a newer format is kept (D-R5).
+            if let Ok(bytes) = std::fs::read(&path) {
+                archive::refuse_newer_file(&bytes)?;
+            }
             std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.saved = Some(prj.clone());
             self.path = Some(path.clone());
