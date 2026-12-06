@@ -183,6 +183,7 @@ Always allowed:	Alltid tillåtet:
 An AI agent asks to change the project: see the AI assistant.	En AI-agent ber om att få ändra projektet: se AI-assistenten.
 An AI agent connected over MCP wants to change the project: {}	En AI-agent ansluten via MCP vill ändra projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ett arkiv (.oecz) är en ZIP-fil med projektet, ett manifest och de inbäddade dokumenten och bilderna som egna filer.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	En uppskattning för att dimensionera fläktar och kylaggregat (linjär värmebalans), inte verifieringen av temperaturstegringen enligt IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	En ingång eller utgång förblir som den är satt tills den frigörs, även med ett klick på dess symbol på sidan; en variabel i programmet skrivs en gång.
 An interruption point can have its own in its property Cross reference text	En avbrottspunkt kan ha en egen i egenskapen Korsreferenstext
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Klick under flytt
 Click, or drag it into the page	Klicka, eller dra den till sidan
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Klickat vid x {} mm, z {} mm i byggnadens planritning: ett nytt takfönster eller solcellsfält hamnar där.
-Climate (IEC 60890)	Klimat (IEC 60890)
 Clipboard	Urklipp
 Close door	Stäng dörren
 Close page tab	Stäng sidflik
@@ -486,6 +486,7 @@ Compare	Jämför
 Compare and baselines	Jämför och baslinjer
 Compare with	Jämför med
 Compare with a baseline, a revision or another project file and take differences over	Jämför med en baslinje, en revision eller en annan projektfil och överför skillnader
+Compartments: {}	Fack: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fullständig beteckning: {}\nAspekter som saknas här hämtas från sidan (=funktion +placering) eller från strukturrutan som symbolen ligger i.
 Concrete base	Betongfot
 Condition	Villkor
@@ -520,6 +521,7 @@ Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
 Control point {} of {} moved: routing again…	Stödpunkt {} för {} flyttad: dras om…
 Control points: {}	Stödpunkter: {}
+Cooling estimate (IEC 60890)	Uppskattning av kylning (IEC 60890)
 Coordinate reference system	Referenssystem för koordinater
 Copies	Kopior
 Copies function texts between both representations where one is empty	Kopierar funktionstexter mellan de båda representationerna där den ena är tom
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Namngiven kopia av det här formulär
 Navigators	Navigatorer
 Neutral exchange file…	Neutral utbytesfil…
 New	Ny
+New barrier	Nytt skydd
 New block	Nytt block
 New building	Ny byggnad
 New cable	Ny kabel
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Inte ändrad: {}
 Not changed: {}. Your version is kept in the Project server pane.	Inte ändrad: {}. Din version sparas i fönstret Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Inte ansluten ännu: ingen apparat, ingen kabel. Välj skyddsdonet för dess grupp.
+Not declared	Ej angiven
 Not found: {}	Hittades inte: {}
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena

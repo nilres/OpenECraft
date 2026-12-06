@@ -300,8 +300,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "electrofluid", "engine", "geom", "graphics", "harness", "letter_codes", "model", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
-    ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "strips", "symbols", "wallscan"]),
-    ("climate", &["model", "panel", "parts"]),
+    ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
+    ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "symbols", "symlib"]),
     ("routing3d", &["fluid", "geom", "harness", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
@@ -325,7 +325,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("protection", &["electrical", "model", "parts", "sizing"]),
     ("sizing", &["issue", "model", "netlist", "parts", "potentials", "production", "rules", "symbols", "wirenum"]),
     ("inspection", &["electrical", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
-    ("shortcircuit", &["electrical", "issue", "loads", "model", "netlist", "parts", "production", "protection", "rules", "sizing"]),
+    ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
+    ("shortcircuit", &["electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "rules", "sizing"]),
     ("loads", &["electrical", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
     ("emc", &["electrical", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
     ("safety", &["issue", "model", "sizing"]),
@@ -394,9 +395,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
-    ("project_templates", &["config", "formula", "model", "parts", "potentials", "sample", "structure"]),
+    ("project_templates", &["config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
-    ("sample", &["electrofluid", "geom", "harness", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -634,39 +635,115 @@ fn the_legal_notice_is_set_the_same_way_everywhere() {
     assert!(read("installer/docker/website.conf").contains("location = /editor/config.js {\n        alias /tmp/openecraft/config.js;"));
 }
 
-/// The write guard (`docs/roadmap/plans/2-3-operations.md`, PR 3): every way to change a
-/// `Project` that does not go through an operation of the engine is counted per file
-/// (`&mut Project` parameters and `legacy_mut()` calls) and compared with
-/// `legacy_writes.txt`. A site off the list fails the test; so does a count that fell
-/// (lower the number: a ratchet). Once the list is empty, no write bypasses an operation.
+/// The write guard (`docs/roadmap/plans/2-3-operations.md`, PR 3 and the last PR, D-R3): every
+/// real bypass of an operation is counted per file and compared with `legacy_writes.txt`. A real
+/// bypass writes the open project outside an engine step, so that its change is found only by
+/// comparing the whole project (`History::track`, `track_as`, `amend`). Counted are the places
+/// that hand the open project out for such a write (`legacy_mut()`, `Session::edit` and
+/// `edit_in_next_revision`, `plugins_and_project()` of the command line), the built-in and
+/// external commands without a context body (`Spec` entries, `Registry::command`: `run_txn`
+/// compares the project after them) and the comparisons themselves. `&mut Project` parameters
+/// are not counted: they run inside `Ctx::edit`, a command or one of the handouts counted, so
+/// they are plumbing. A site off the list fails the test; so does a count that fell (lower the
+/// number: a ratchet). Once the list is empty, no write bypasses an operation.
 const LEGACY_WRITES: &str = include_str!("legacy_writes.txt");
 
-/// Write sites of a source text: `&mut Project` (also with a path), `legacy_mut(` and `legacy_edit(` calls,
-/// not counting comments and the definition of `legacy_mut`.
+/// Real bypasses of a source text (see [`LEGACY_WRITES`]), not counting comments and the
+/// definitions of the functions counted.
 fn write_sites(text: &str) -> usize {
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
-        if !line.contains("fn legacy_mut") {
-            n += line.matches("legacy_mut(").count();
-        }
-        // The context of a command (`Ctx::legacy_edit`) records what typed ops do not express as `Legacy`.
-        if !line.contains("fn legacy_edit") {
-            n += line.matches("legacy_edit(").count();
-        }
-        let mut rest = line;
-        while let Some(i) = rest.find('&') {
-            rest = &rest[i + 1..];
-            // Optional lifetime: `&'a mut Project`.
-            if let Some(l) = rest.strip_prefix('\'') {
-                rest = l.trim_start_matches(|c: char| c.is_alphanumeric() || c == '_').trim_start();
+        // The open project handed out for a write that the next commit finds by comparison.
+        for name in ["legacy_mut", "plugins_and_project", "edit_in_next_revision"] {
+            if !line.contains(&format!("fn {name}")) {
+                n += line.matches(&format!("{name}(")).count();
             }
-            let Some(r) = rest.strip_prefix("mut ") else { continue };
-            rest = r;
-            let path: String = rest.chars().take_while(|c| c.is_alphanumeric() || *c == '_' || *c == ':').collect();
-            n += usize::from(path.rsplit("::").next() == Some("Project"));
         }
+        // `Session::edit` (editor, website, command line) takes the origin or the name of the step
+        // first. `Ctx::edit` takes the function alone and is an engine step.
+        n += line.split(".edit(").skip(1).filter(|args| more_than_one_argument(args)).count();
+        // The comparisons: the change of everything written before is found by them.
+        n += [".track(", ".track_as(", ".amend("].iter().map(|m| line.matches(m).count()).sum::<usize>();
+        n += commands_without_context(line);
     }
     n
+}
+
+/// Commands without a context body on a line: `Spec` entries of a `COMMANDS` table (not
+/// `CtxSpec`) and registrations by `Registry::command` (not the lookup `Plugins::command(name)`,
+/// which has one argument).
+fn commands_without_context(line: &str) -> usize {
+    let mut n = 0;
+    if !line.contains("struct Spec") {
+        let mut rest = line;
+        while let Some(i) = rest.find("Spec") {
+            let before = rest[..i].chars().next_back();
+            let after = rest[i + 4..].trim_start();
+            n += usize::from(!before.is_some_and(|c| c.is_alphanumeric() || c == '_') && after.starts_with('{'));
+            rest = &rest[i + 4..];
+        }
+    }
+    if !line.contains("fn command") {
+        n += line.split(".command(").skip(1).filter(|args| more_than_one_argument(args)).count();
+    }
+    n
+}
+
+/// Whether the arguments after an opening parenthesis hold a comma outside brackets, or continue
+/// on the next line (taken as more than one).
+fn more_than_one_argument(args: &str) -> bool {
+    let mut depth = 0i32;
+    for c in args.chars() {
+        match c {
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' if depth == 0 => return false,
+            ')' | ']' | '}' => depth -= 1,
+            ',' if depth == 0 => return true,
+            _ => {}
+        }
+    }
+    args.trim().is_empty()
+}
+
+/// Methods of a source text that take `&mut self` and name `mut Project` in their signature (up
+/// to its brace or semicolon): whatever their visibility and however the signature wraps. Free
+/// functions that take a `&mut Project` are plumbing and not listed.
+fn project_handouts(text: &str) -> Vec<String> {
+    let text = text.lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n");
+    let mut out = Vec::new();
+    let mut rest = text.as_str();
+    while let Some(i) = rest.find("fn ") {
+        let before = rest[..i].chars().next_back();
+        rest = &rest[i + 3..];
+        if before.is_some_and(|c| c.is_alphanumeric() || c == '_') {
+            continue;
+        }
+        let signature = &rest[..rest.find(['{', ';']).unwrap_or(rest.len())];
+        if signature.contains("&mut self") && signature.contains("mut Project") {
+            out.push(signature.split(['<', '(']).next().unwrap_or_default().trim().to_string());
+        }
+    }
+    out
+}
+
+/// The session crate and the command line's session hand the open project out for writing only
+/// through the handouts the write guard counts: a new one (`fn project_mut(&mut self) -> &mut
+/// Project`, also `pub(crate)`, in a child module or over several lines) would bypass it.
+#[test]
+fn the_open_project_is_handed_out_only_through_counted_functions() {
+    let sample = "impl S {\n    pub(crate) fn project_mut(\n        &mut self,\n    ) -> &mut Project {\n    fn helper(p: &mut Project) {}\n    // fn old(&mut self) -> &mut Project {\n    pub fn legacy_mut(&mut self) -> &mut Project {\n";
+    assert_eq!(project_handouts(sample), ["project_mut", "legacy_mut"]);
+    let counted = ["legacy_mut", "edit", "edit_in_next_revision", "plugins_and_project"];
+    let files: Vec<PathBuf> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && (display(p).starts_with("crates/openecraft-session/src/") || display(p).starts_with("cli/src/session")))
+        .collect();
+    assert!(files.iter().any(|p| display(p) == "cli/src/session.rs"), "the command line's session not found");
+    for path in files {
+        for name in project_handouts(&std::fs::read_to_string(&path).unwrap()) {
+            assert!(counted.contains(&name.as_str()), "{}: `{name}` hands out the open project; write through an operation or count it in `write_sites`", display(&path));
+        }
+    }
 }
 
 fn listed_writes(list: &str) -> BTreeMap<String, usize> {
@@ -685,7 +762,7 @@ fn legacy_write_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<Stri
     let mut problems = Vec::new();
     for (path, &n) in found {
         match listed.get(path) {
-            None => problems.push(format!("{path}: {n} write(s) that bypass an operation, not on the list: change the project through an operation (`Session::edit`) instead")),
+            None => problems.push(format!("{path}: {n} write(s) that bypass an operation, not on the list: write through typed ops (`Session::edit_ops`) or a command with a context body (`CtxSpec`, `Ctx::edit`) instead")),
             Some(&l) if n > l => problems.push(format!("{path}: {n} write sites, {l} listed: do not add writes that bypass an operation")),
             Some(&l) if n < l => problems.push(format!("{path}: only {n} write sites, {l} listed: lower the count in legacy_writes.txt to {n}")),
             _ => {}
@@ -711,10 +788,46 @@ fn writes_that_bypass_an_operation_are_on_the_legacy_list() {
     assert!(problems.is_empty(), "write guard (openecraft/src/conventions/legacy_writes.txt):\n{}", problems.join("\n"));
 }
 
+/// The scanner sees every built-in command without a context body: as many `Spec` entries and
+/// `Registry::command` registrations as the built-in plugins have such commands (and the one
+/// registration of `add_commands`, which registers the entries).
+#[test]
+fn the_write_guard_counts_every_command_without_a_context_body() {
+    let found: usize = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && display(p).starts_with("crates/openecraft-api/src/builtin"))
+        .map(|p| std::fs::read_to_string(&p).unwrap().lines().filter(|l| !l.trim_start().starts_with("//")).map(commands_without_context).sum::<usize>())
+        .sum();
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let registered = plugins.commands().filter(|c| c.ctx.is_none()).count();
+    assert_eq!(found, registered + 1, "commands without a context body: {registered} registered, {found} counted (with `add_commands`)");
+}
+
 #[test]
 fn the_write_guard_fails_a_new_site_and_a_stale_count() {
-    let text = "fn a(p: &mut Project) {}\nfn b(p: &mut openecraft_core::model::Project) {}\n// fn c(p: &mut Project)\nfn d(&mut self) { self.session.legacy_mut().x = 1; }\nfn e<'a>(p: &'a mut Project) {}\npub fn legacy_mut(&mut self) -> &mut Project {";
-    assert_eq!(write_sites(text), 5);
+    // Parameters, `Ctx::edit`, typed ops and lookups are no bypass.
+    let plumbing = "fn a(p: &mut Project) {}\nfn e<'a>(p: &'a mut Project) {}\nctx.edit(|p| f(p, 1))?;\nctx.edit(core_fn)?;\nctx.edit(|p| {\nc.on_pages(&x).edit(move |p| g(p))?;\nsession.edit_ops(Origin::Editor, \"x\", ops)?;\npub static CTX: &[CtxSpec] = &[CtxSpec { name: \"x\" }];\nlet c = plugins.command(name);\nh.track_ops(prj, ops, \"x\");";
+    assert_eq!(write_sites(plumbing), 0);
+    let definitions = "pub fn legacy_mut(&mut self) -> &mut Project {\npub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {\npub struct Spec {\npub fn command(&mut self, name: impl Into<String>, help: Text, params: Vec<Param>, run: F) -> &mut Self {\npub fn edit_in_next_revision<R>(&mut self, origin: Origin) -> R {";
+    assert_eq!(write_sites(definitions), 0);
+    let bypasses = [
+        "self.session.prj.legacy_mut().x = 1;",
+        "s.legacy_mut()?.scatter_ids();",
+        "session.edit(Origin::Editor, \"x\", |p| f(p));",
+        "s.edit(\"x\", |p| f(p))?;",
+        "let r = self.session.edit(",
+        "self.session.edit_in_next_revision(origin, \"x\", &r, &d, |p| f(p))",
+        "let (plugins, prj) = session.plugins_and_project();",
+        "    Spec {",
+        "pub static C: &[Spec] = &[Spec{ name: \"x\" }];",
+        "reg.command(\"x\", tr_const!(\"X\"), vec![], |prj, _| Ok(f(prj)));",
+        "reg.command(",
+        "h.track(prj, true);",
+        "history.track_as(prj, true, &command.name);",
+        "self.history.amend(&self.prj);",
+        "// s.legacy_mut()",
+    ];
+    assert_eq!(bypasses.map(write_sites), [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]);
     let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("b.rs".to_string(), 1), ("new.rs".to_string(), 1)]);
     let problems = legacy_write_problems(&found, &listed);
@@ -735,25 +848,53 @@ const TAG_TEXT_WRITES: &str = include_str!("structure_text.txt");
 /// Writes to `x.tag` of a source text, not counting comments: assignments, `&mut x.tag`
 /// (a reference that is written through) and `x.tag.clear()` / `push_str(…)` / `push(…)`.
 fn tag_text_writes(text: &str) -> usize {
+    field_text_writes(text, ".tag", true)
+}
+
+/// Writes to the text field `field` (`.tag`, `.cable`) of a source text; `&mut x.field` counts
+/// when `count_borrowed` is set. An element of a tuple that is assigned (`(w.cable, w.core) = …`)
+/// and `+=` count as assignments, the methods of `String` that change it as edits.
+fn field_text_writes(text: &str, field: &str, count_borrowed: bool) -> usize {
+    const EDITS: [&str; 14] = [
+        ".clear(", ".push_str(", ".push(", ".insert(", ".insert_str(", ".truncate(", ".retain(", ".replace_range(", ".drain(", ".extend(", ".pop(",
+        ".remove(", ".make_ascii_uppercase(", ".make_ascii_lowercase(",
+    ];
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
         let mut at = 0;
-        while let Some(i) = line[at..].find(".tag") {
+        while let Some(i) = line[at..].find(field) {
             let i = at + i;
-            at = i + 4;
+            at = i + field.len();
             let after = &line[at..];
             if after.starts_with(|c: char| c.is_alphanumeric() || c == '_') {
                 continue;
             }
             let after = after.trim_start_matches(' ');
             let holder = line[..i].trim_end_matches(|c: char| c.is_alphanumeric() || "_.[]".contains(c));
-            let assigned = after.starts_with('=') && !after.starts_with("==");
-            let borrowed = holder.ends_with("&mut ");
-            let edited = [".clear(", ".push_str(", ".push(", ".insert("].iter().any(|m| after.starts_with(m));
+            let assigned = (after.starts_with('=') && !after.starts_with("==")) || after.starts_with("+=") || in_assigned_tuple(line, i, at);
+            let borrowed = count_borrowed && holder.ends_with("&mut ");
+            let edited = EDITS.iter().any(|m| after.starts_with(m));
             n += usize::from(assigned || borrowed || edited);
         }
     }
     n
+}
+
+/// Whether `line[start..end]` is an element of a tuple on the left of `=`: `(a.x, b) = …`.
+fn in_assigned_tuple(line: &str, start: usize, end: usize) -> bool {
+    let element = |c: char| c.is_alphanumeric() || " _.,[]".contains(c);
+    let before = &line[..start];
+    let Some(open) = before.rfind('(') else { return false };
+    if !before[open + 1..].chars().all(element) {
+        return false;
+    }
+    let rest = &line[end..];
+    let Some(close) = rest.find(')') else { return false };
+    if !rest[..close].chars().all(element) || !(before[open + 1..].contains(',') || rest[..close].contains(',')) {
+        return false;
+    }
+    let after = rest[close + 1..].trim_start();
+    after.starts_with('=') && !after.starts_with("==")
 }
 
 #[test]
@@ -771,6 +912,41 @@ fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 #[test]
 fn the_tag_text_guard_counts_assignments_only() {
     assert_eq!(tag_text_writes("s.tag = x;\nif a.tag == b {}\n// c.tag = 1\nlet d = e.tag.clone();\nf.tag=g;"), 2);
+}
+
+/// The ratchet of the cable texts (`cable_text.txt`, plan 2.2b PR 3): the cable a wire, a connection
+/// definition or a cable definition names is derived from the row of its cable (`Cable::id`), set
+/// through `set_cable`; `.cable = …`, `&mut x.cable` (a text field) and `x.cable.clear()` are
+/// counted per file. What is left are the setters themselves and the side tables of the next pull
+/// request (routes, accessories, bus connections).
+const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
+
+#[test]
+fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES));
+    assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_cable_text_guard_counts_assignments_and_borrows() {
+    assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();\nlet g = &h.cable;", ".cable", true), 3);
+}
+
+#[test]
+fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string() {
+    let writes = |text: &str| field_text_writes(text, ".cable", true);
+    assert_eq!(writes("(w.cable, w.core) = Default::default();"), 1);
+    assert_eq!(writes("(w.core, w.cable) = (a, b);"), 1);
+    assert_eq!(writes("w.cable += \"x\";"), 1);
+    assert_eq!(writes("w.cable.truncate(2);\nw.cable.retain(|c| c != ' ');\nw.cable.replace_range(..1, \"-\");\nw.cable.insert_str(0, \"=\");"), 4);
+    // Reading in a tuple, a call or a comparison writes nothing.
+    assert_eq!(writes("let t = (w.cable, w.core);\nf(w.cable, 1);\nif (a.cable, b) == c {}\nmatch (w.cable, x) {}"), 0);
 }
 
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report

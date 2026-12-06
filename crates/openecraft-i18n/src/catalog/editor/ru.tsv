@@ -183,6 +183,7 @@ Always allowed:	Всегда разрешено:
 An AI agent asks to change the project: see the AI assistant.	ИИ-агент просит изменить проект: см. ИИ-помощник.
 An AI agent connected over MCP wants to change the project: {}	ИИ-агент, подключённый через MCP, хочет изменить проект: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Архив (.oecz) – это ZIP-файл с проектом, манифестом и внедрёнными документами и изображениями в виде отдельных файлов.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Оценка для подбора вентиляторов и холодильных агрегатов (линейный тепловой баланс), а не проверка превышения температуры по IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Вход или выход остаётся таким, каким задан, пока его не освободят, в том числе щелчком по его символу на листе; переменная программы записывается один раз.
 An interruption point can have its own in its property Cross reference text	Точка разрыва может иметь собственный текст в свойстве Текст перекрёстной ссылки
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Щелчок при перемещении
 Click, or drag it into the page	Щёлкните или перетащите на лист
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Щелчок в точке x {} мм, z {} мм на плане здания: туда помещается новое мансардное окно или новое фотоэлектрическое поле.
-Climate (IEC 60890)	Климат (IEC 60890)
 Clipboard	Буфер обмена
 Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
@@ -485,6 +485,7 @@ Compare	Сравнить
 Compare and baselines	Сравнение и базовые версии
 Compare with	Сравнить с
 Compare with a baseline, a revision or another project file and take differences over	Сравнить с базовой версией, ревизией или другим файлом проекта и принять различия
+Compartments: {}	Отсеки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Полное обозначение: {}\nНедостающие аспекты берутся из листа (=функц. назначение +место установки) или из рамки структуры, в которой лежит символ.
 Concrete base	Бетонное основание
 Condition	Условие
@@ -519,6 +520,7 @@ Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
 Control point {} of {} moved: routing again…	Опорная точка {} для {} перемещена: повторная прокладка…
 Control points: {}	Опорные точки: {}
+Cooling estimate (IEC 60890)	Оценка охлаждения (IEC 60890)
 Coordinate reference system	Система координат
 Copies	Копии
 Copies function texts between both representations where one is empty	Копирует тексты функций между обоими представлениями, если одно из них пусто
@@ -1415,6 +1417,7 @@ Named copy of this form, for report blocks	Именованная копия э�
 Navigators	Навигаторы
 Neutral exchange file…	Нейтральный файл обмена…
 New	Создать
+New barrier	Новое ограждение
 New block	Новый блок
 New building	Новое здание
 New cable	Новый кабель
@@ -1545,6 +1548,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Не изменено: {}
 Not changed: {}. Your version is kept in the Project server pane.	Не изменено: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ещё не подключено: нет устройства, нет кабеля. Выберите защитное устройство его цепи.
+Not declared	Не указана
 Not found: {}	Не найдено: {}
 Not in the project parts – synchronize in parts management	Нет в изделиях проекта – синхронизируйте в управлении изделиями
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения

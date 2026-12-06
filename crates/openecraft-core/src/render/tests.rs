@@ -5,7 +5,7 @@ fn cable_label_hit_areas_follow_the_drawn_text_without_changing_its_layout() {
     let mut prj = Project::default();
     prj.cables.push(Cable { id: 10, tag: "-W1".into(), cable_type: "NYM-J".into(), cores: "BN BU GNYE".into(), cross_section: "1.5".into(), ..Default::default() });
     for (a, b) in [(p(40., 60.), p(80., 60.)), (p(80., 60.), p(40., 60.)), (p(60., 40.), p(60., 80.)), (p(60., 80.), p(60., 40.))] {
-        let cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: false };
+        let cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: false, ..Default::default() };
         let mut draw = Rec::default();
         draw_cable_def(&mut draw, &prj, &prj.pages[0], &cd, Ink::Line);
         let areas = cable_def_text_bounds(&prj, &prj.pages[0], &cd);

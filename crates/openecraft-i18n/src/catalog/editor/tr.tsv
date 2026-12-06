@@ -183,6 +183,7 @@ Always allowed:	Her zaman izinli:
 An AI agent asks to change the project: see the AI assistant.	Bir yapay zeka ajanı projeyi değiştirmek istiyor: yapay zeka asistanına bakın.
 An AI agent connected over MCP wants to change the project: {}	MCP üzerinden bağlı bir yapay zeka ajanı projeyi değiştirmek istiyor: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arşiv (.oecz); projeyi, bir manifestoyu ve gömülü belgeleri ve görüntüleri ayrı dosyalar olarak içeren bir ZIP dosyasıdır.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Fanların ve soğutucuların boyutlandırılması için bir tahmin (doğrusal ısı dengesi), IEC 61439-1, 10.10 sıcaklık artışı doğrulaması değildir
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Bir giriş veya çıkış, serbest bırakılana kadar ayarlandığı gibi kalır; bu, sayfadaki sembolüne tıklanarak da yapılabilir; programın bir değişkeni ise bir kez yazılır.
 An interruption point can have its own in its property Cross reference text	Bir kesinti noktası, Çapraz referans metni özelliğinde kendi metnine sahip olabilir
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Taşırken tıklama
 Click, or drag it into the page	Tıklayın veya sayfaya sürükleyin
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Bina planında x {} mm, z {} mm konumuna tıklandı: yeni bir çatı penceresi veya PV dizisi oraya gelir.
-Climate (IEC 60890)	İklimlendirme (IEC 60890)
 Clipboard	Pano
 Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
@@ -486,6 +486,7 @@ Compare	Karşılaştır
 Compare and baselines	Karşılaştırma ve referans sürümler
 Compare with	Karşılaştır
 Compare with a baseline, a revision or another project file and take differences over	Bir referans sürümle, bir revizyonla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
 Concrete base	Beton taban
 Condition	Koşul
@@ -520,6 +521,7 @@ Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
 Control point {} of {} moved: routing again…	Ara nokta {} ({}) taşındı: yeniden döşeniyor…
 Control points: {}	Ara noktalar: {}
+Cooling estimate (IEC 60890)	Soğutma tahmini (IEC 60890)
 Coordinate reference system	Koordinat referans sistemi
 Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Rapor blokları için bu formun adlan
 Navigators	Gezginler
 Neutral exchange file…	Nötr değişim dosyası…
 New	Yeni
+New barrier	Yeni bariyer
 New block	Yeni blok
 New building	Yeni bina
 New cable	Yeni kablo
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Değiştirilmedi: {}
 Not changed: {}. Your version is kept in the Project server pane.	Değiştirilmedi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
+Not declared	Belirtilmedi
 Not found: {}	Bulunamadı: {}
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın

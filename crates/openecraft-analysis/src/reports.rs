@@ -52,6 +52,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::PanelLegend => diagrams::panel_legend(prj, idx),
         ReportKind::DrillingPattern => drilling_pattern(prj),
         ReportKind::Climate => climate_report(prj),
+        ReportKind::TemperatureRise => openecraft_core::climate::rise::table(prj),
         ReportKind::Marking => marking_report(&openecraft_core::marking::markers(prj, conns)),
         ReportKind::HoseList => hose_list(prj, open),
         ReportKind::PctLoops => pct_loops(prj, idx),
@@ -81,6 +82,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
         ReportKind::CopperBars => copper_bars(prj),
+        ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
     }
 }
 
@@ -149,6 +151,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::Selectivity => &["Discrimination", "IEC 60364-4-43", "DIN VDE 0100-430"],
         K::CableSizing => &["Voltage drop", "IEC 60204-1", "IEC 60364-5-52", "DIN VDE 0100-520", "DIN VDE 0298-4"],
         K::LoadCalculation => &["Diversity factor", "IEC 61439-1", "DIN EN 61439-1"],
+        K::TemperatureRise => &["IEC 61439-1", "DIN EN 61439-1", "IEC/TR 60890", "DIN IEC/TR 60890", "VDE 0660-507", "Heat dissipation", "Erwärmungsnachweis", "Verlustleistung"],
         K::SafetyFunctions => &["ISO 13849-1", "DIN EN ISO 13849-1", "Performance level", "SIL"],
         K::Verification => &["IEC 60204-1", "IEC 61439-1", "UL 508A", "NFPA 79", "ISO 13849-1"],
         K::BillOfMaterials => &["BOM", "Parts list"],
@@ -156,6 +159,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
+        K::AssemblyRatings => &["IEC 61439-1", "IEC 61439-2", "DIN EN 61439", "Rating plate", "Typenschild", "InA", "Icw", "Icc", "Rated diversity factor"],
         K::CopperBars => &["Busbar", "Flat pattern", "Copper unfolding", "Kupferschiene", "Abwicklung"],
         _ => &[],
     }

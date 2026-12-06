@@ -268,3 +268,13 @@ fn similar_parts_for_an_unknown_number() {
     assert_eq!(local[0].number, "OWN.CBL-4G1.5");
     assert_eq!(local.len(), catalog().len() + 1);
 }
+
+#[test]
+fn fuse_switches_and_fuse_disconnectors_are_fuses() {
+    for key in ["fuse_sw1", "fuse_disc1", "fuse_swdisc1"] {
+        assert_eq!(kind_of_symbol(key), Some(FnKind::Fuse), "{key}");
+    }
+    for key in ["fuse_sw3", "fuse_disc3", "fuse_swdisc3"] {
+        assert_eq!(kind_of_symbol(key), Some(FnKind::Fuse3), "{key}");
+    }
+}

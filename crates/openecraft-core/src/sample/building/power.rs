@@ -331,6 +331,11 @@ pub(super) fn pump_power(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "1", "Power pumps", PageKind::Schematic, "WAT", "CC2");
     let mut g = Pg { prj, page };
     incoming(&mut g, "-X0", "W13", "fuse_swdisc3", "-Q1", "Incoming\nNH00 3 x 50 A");
+    // The wires to the incoming fuses carry their rated current: they are protected
+    // against overload by them (IEC 60364-4-43, 433.2.2).
+    for w in g.prj.pages[g.page].wires.iter_mut().filter(|w| w.a.y == 40.0 && w.b.y == 56.0) {
+        w.cross_section = "16 mm²".into();
+    }
     // The rails go on to the compressor and the heat pump (5.1, 6.1).
     for (y, name) in [(80.0, "L1"), (88.0, "L2"), (96.0, "L3"), (104.0, "N"), (112.0, "PE")] {
         g.link(400.0, y, &format!("CC2-{name}"));
