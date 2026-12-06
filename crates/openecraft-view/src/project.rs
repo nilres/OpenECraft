@@ -29,6 +29,12 @@ pub use openecraft_core::page_tree::{title as group_title, tree as page_tree, Gr
 /// Device tags grouped by their structure (=function+location), the groups in the order
 /// of their identifiers ([`sort_groups`] without a manual order); the tags keep their order.
 pub fn device_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
+    let mut groups = unsorted_groups(tags);
+    sort_groups(&Structures::default(), &mut groups);
+    groups
+}
+
+fn unsorted_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
     let mut groups: Vec<(String, Vec<&String>)> = Vec::new();
     for tag in tags {
         let st = Dt::parse(tag).structure();
@@ -37,7 +43,6 @@ pub fn device_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(Str
             None => groups.push((st, vec![tag])),
         }
     }
-    sort_groups(&Structures::default(), &mut groups);
     groups
 }
 
@@ -45,9 +50,9 @@ pub fn device_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(Str
 /// none first, each in the order of the structure management `s`.
 pub fn sort_groups<T>(s: &Structures, groups: &mut [(String, T)]) {
     let order = s.identifier_order();
-    groups.sort_by(|a, b| {
-        let (x, y) = (Dt::parse_structure(&a.0), Dt::parse_structure(&b.0));
-        Aspect::ALL.into_iter().map(|asp| (!x.get(asp).is_empty()).cmp(&!y.get(asp).is_empty()).then_with(|| order.cmp(asp, x.get(asp), y.get(asp)))).find(|o| o.is_ne()).unwrap_or(std::cmp::Ordering::Equal)
+    groups.sort_by_cached_key(|g| {
+        let dt = Dt::parse_structure(&g.0);
+        Aspect::ALL.map(|a| (!dt.get(a).is_empty(), order.rank(a, dt.get(a))))
     });
 }
 
@@ -55,7 +60,7 @@ pub fn sort_groups<T>(s: &Structures, groups: &mut [(String, T)]) {
 /// designations (`=B2-K5` puts it under `=B2` as well).
 pub fn device_groups_in<'a>(prj: &Project, tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
     let tags: Vec<&String> = tags.into_iter().collect();
-    let mut groups = device_groups(tags.iter().copied());
+    let mut groups = unsorted_groups(tags.iter().copied());
     for tag in tags {
         for d in structure::further_designations(prj, tag).iter().filter(|d| structure::is_designation(d)) {
             let st = Dt::parse(d).structure();
@@ -299,7 +304,7 @@ pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
         .into_iter()
         .map(|(depth, g)| StructureView { title: group_title(prj, g), structure: g.designation.clone(), pages: g.pages.iter().map(|&i| prj.pages[i].id).collect(), depth })
         .collect();
-    let mut groups = device_groups(idx.sorted_tags());
+    let mut groups = unsorted_groups(idx.sorted_tags());
     sort_groups(&prj.structures, &mut groups);
     let structured = groups.iter().any(|g| !g.0.is_empty());
     let devices = groups

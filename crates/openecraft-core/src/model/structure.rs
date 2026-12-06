@@ -212,17 +212,38 @@ impl Structures {
         items.map(|(aspect, id)| order.place(aspect, id)).collect()
     }
 
-    /// The order of the identifiers, to compare many of them ([`IdentifierOrder::cmp`]).
+    /// The order of the identifiers in the structure management (by their manual place,
+    /// else by text), also for identifiers without a row: build it once, then rank or
+    /// compare many identifiers with it.
     pub fn identifier_order(&self) -> IdentifierOrder<'_> {
         IdentifierOrder(self.segments.iter().filter(|s| !s.sort_key.is_empty()).map(|s| ((s.aspect, s.identifier.as_str()), s.sort_key.as_str())).collect())
     }
+}
 
-    /// The order of two identifiers of `aspect` in the structure management (by their
-    /// manual place, else by text), also for identifiers without a row.
-    pub fn cmp_identifiers(&self, aspect: Aspect, a: &str, b: &str) -> std::cmp::Ordering {
-        self.identifier_order().cmp(aspect, a, b)
+/// The place of an identifier, ordered as the structure management orders them; a key
+/// for `sort_by_cached_key`.
+#[derive(Clone, Debug)]
+pub struct Rank(Place);
+
+impl Ord for Rank {
+    fn cmp(&self, other: &Rank) -> std::cmp::Ordering {
+        cmp_place(&self.0, &other.0)
     }
 }
+
+impl PartialOrd for Rank {
+    fn partial_cmp(&self, other: &Rank) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl PartialEq for Rank {
+    fn eq(&self, other: &Rank) -> bool {
+        self.cmp(other).is_eq()
+    }
+}
+
+impl Eq for Rank {}
 
 /// The keys of the rows of a structure management, by aspect and identifier.
 pub struct IdentifierOrder<'a>(HashMap<(Aspect, &'a str), &'a str>);
@@ -240,7 +261,12 @@ impl IdentifierOrder<'_> {
         (aspect, levels)
     }
 
-    /// [`Structures::cmp_identifiers`].
+    /// The rank of `id` of `aspect`.
+    pub fn rank(&self, aspect: Aspect, id: &str) -> Rank {
+        Rank(self.place(aspect, id))
+    }
+
+    /// The order of two identifiers of `aspect` (allocates: rank many with [`Self::rank`]).
     pub fn cmp(&self, aspect: Aspect, a: &str, b: &str) -> std::cmp::Ordering {
         cmp_place(&self.place(aspect, a), &self.place(aspect, b))
     }

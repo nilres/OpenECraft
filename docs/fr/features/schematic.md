@@ -98,8 +98,8 @@ séparés par un point (`=A1.P2`) : la gestion des identificateurs les montre en
 et le navigateur d'appareils regroupe les appareils par niveaux. Renommer un niveau
 renomme aussi les niveaux en dessous. *Monter* et *Descendre* changent la place d'un
 identifiant parmi ceux de son niveau (commande `move_structure`, qui ordonne aussi les
-codes d'un aspect de page) : l'ordre est enregistré avec le projet et suivi par le tri
-des pages, l'arbre des pages et le navigateur d'appareils, rien n'est renuméroté, et un
+codes d'un aspect de page) : l'ordre est enregistré avec le projet, suivi aussitôt par le navigateur
+d'appareils et par les pages (et avec elles l'arbre des pages) à *Trier les pages par désignation*, rien n'est renuméroté, et un
 identifiant ajouté plus tard à un niveau réordonné va à sa fin. Les projets qui utilisent ces aspects ou des
 codes lettres sont écrits au format de fichier 3. Des modèles
 commencent la structure d'une machine, d'une installation de procédé, d'une ligne de

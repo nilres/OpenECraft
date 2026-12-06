@@ -646,3 +646,23 @@ fn a_page_with_a_new_location_needs_no_project_lock() {
     assert!(other.structures.same_content(&base.structures));
     assert!(!defined.structures.same_content(&base.structures));
 }
+
+#[test]
+fn a_page_edit_that_drops_a_keyed_row_stays_a_change_of_the_page() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A".into();
+    let p = page(&mut prj, "B", "");
+    page(&mut prj, "C", "");
+    prj.normalize();
+    prj.structures.move_segment(F, "C", Some("A")).unwrap();
+    assert!(!row(&prj, F, "B").sort_key.is_empty(), "the undefined rows of the level have keys");
+    let mut after = prj.clone();
+    after.pages[p].function = "C".into();
+    after.sync_device_ids();
+    assert!(after.structures.segment(F, "B").is_none(), "the sync dropped the keyed row");
+    assert_eq!(changes(&prj, &after), BTreeSet::from([Target::Page(after.pages[p].id)]));
+    // A move of an undefined identifier is a change of the project.
+    let mut moved = prj.clone();
+    moved.structures.move_segment(F, "A", None).unwrap();
+    assert!(changes(&prj, &moved).contains(&Target::Project));
+}

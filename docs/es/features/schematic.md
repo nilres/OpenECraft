@@ -100,8 +100,8 @@ separados por un punto (`=A1.P2`): la gestión de identificadores los muestra co
 árbol, y el navegador de dispositivos agrupa los dispositivos por niveles. Renombrar un nivel
 renombra también los niveles que tiene debajo. *Subir* y *Bajar* cambian el lugar de un
 identificador entre los de su nivel (comando `move_structure`, que también ordena los
-códigos de un aspecto de página): el orden se guarda con el proyecto y lo siguen la
-ordenación de páginas, el árbol de páginas y el navegador de dispositivos, no se renumera
+códigos de un aspecto de página): el orden se guarda con el proyecto, el navegador de dispositivos lo
+sigue enseguida y las páginas (y con ellas el árbol de páginas) al *Ordenar páginas por designación*, no se renumera
 nada, y un identificador añadido más tarde a un nivel reordenado va a su final. Los proyectos que usan estos aspectos o
 códigos de letras se escriben en el formato de archivo 3. Las plantillas empiezan la estructura de una máquina, una planta de proceso,
 una línea de fabricación, un sistema de suministro eléctrico o un edificio con

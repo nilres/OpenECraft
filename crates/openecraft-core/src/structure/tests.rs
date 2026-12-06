@@ -648,7 +648,7 @@ fn pages_of_a_moved_identifier_sort_first() {
     crate::page_tree::sort_pages(&mut prj);
     assert_eq!(prj.pages[0].function, "A");
     prj.structures.move_segment(Aspect::Function, "B", Some("A")).unwrap();
-    assert!(prj.structures.cmp_identifiers(Aspect::Function, "B", "A").is_lt());
+    assert!(prj.structures.identifier_order().cmp(Aspect::Function, "B", "A").is_lt());
     assert!(crate::page_tree::sort_pages(&mut prj));
     assert_eq!(prj.pages[0].function, "B");
     let all: Vec<usize> = (0..prj.pages.len()).collect();
@@ -664,4 +664,42 @@ fn a_template_keeps_the_manual_order() {
     other.structures.merge(&template);
     let top: Vec<&str> = other.structures.segments.iter().filter(|s| !s.identifier.contains('.')).map(|s| s.identifier.as_str()).collect();
     assert_eq!(top, ["D", "A1", "B", "C"]);
+}
+
+#[test]
+fn imported_identifiers_take_the_order_of_the_file_only_for_a_level_of_their_own() {
+    let mut file = Structures::default();
+    for id in ["Z1", "Z2", "Q", "Q.1", "Q.2"] {
+        file.define(Aspect::Function, id, "");
+    }
+    file.move_segment(Aspect::Function, "Z2", Some("Z1")).unwrap();
+    file.move_segment(Aspect::Function, "Q.2", Some("Q.1")).unwrap();
+    let file = Structures::from_json(&file.to_json()).unwrap();
+    // Into an unkeyed level and into a keyed one: the rows of the file go after the keyed ones, by text.
+    for keyed in [false, true] {
+        let mut prj = ordered();
+        if keyed {
+            prj.structures.move_segment(Aspect::Function, "D", Some("A1")).unwrap();
+        }
+        prj.structures.merge(&file);
+        let top: Vec<&str> = prj.structures.segments.iter().filter(|s| !s.identifier.contains('.')).map(|s| s.identifier.as_str()).collect();
+        let want: &[&str] = if keyed { &["D", "A1", "B", "C", "Q", "Z1", "Z2"] } else { &["A1", "B", "C", "D", "Q", "Z1", "Z2"] };
+        assert_eq!(top, want, "keyed: {keyed}");
+        assert!(["Q", "Z1", "Z2"].iter().all(|id| key(&prj, id).is_empty()));
+        // The level below Q comes whole from the file, with its order.
+        assert_eq!(order(&prj).into_iter().filter(|id| id.starts_with("Q.")).collect::<Vec<_>>(), ["Q.2", "Q.1"]);
+    }
+}
+
+#[test]
+fn a_move_in_a_level_with_a_new_identifier_keeps_the_other_keys() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "D", Some("B")).unwrap();
+    prj.structures.define(Aspect::Function, "E", "");
+    let before = prj.structures.segments.clone();
+    prj.structures.move_segment(Aspect::Function, "C", Some("A1")).unwrap();
+    assert_eq!(order(&prj), ["C", "A1", "A1.P2", "A1.P10", "D", "B", "E"]);
+    let mut changed: Vec<&str> = prj.structures.segments.iter().filter(|s| !before.contains(s)).map(|s| s.identifier.as_str()).collect();
+    changed.sort();
+    assert_eq!(changed, ["C", "E"], "the moved row and the new one");
 }

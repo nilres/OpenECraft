@@ -179,11 +179,13 @@ impl Project {
 
 impl Structures {
     /// Whether the two hold the same structure management: everything but the hidden
-    /// ids and the undefined rows without a key, which follow from what the pages and
-    /// devices use.
+    /// ids and the undefined rows, which follow from what the pages and devices use; the
+    /// key of an undefined row counts where both have the row (a move), not where a page
+    /// edit added or dropped it.
     pub fn same_content(&self, other: &Structures) -> bool {
-        fn defined(s: &Structures) -> Vec<(Aspect, &str, bool, &str, &str)> {
-            let kept = s.segments.iter().filter(|e| e.defined || !e.sort_key.is_empty());
+        fn defined<'a>(s: &'a Structures, other: &Structures) -> Vec<(Aspect, &'a str, bool, &'a str, &'a str)> {
+            let there: HashSet<(Aspect, &str)> = other.segments.iter().map(|e| (e.aspect, e.identifier.as_str())).collect();
+            let kept = s.segments.iter().filter(|e| e.defined || (!e.sort_key.is_empty() && there.contains(&(e.aspect, e.identifier.as_str()))));
             let mut v: Vec<(Aspect, &str, bool, &str, &str)> = kept.map(|e| (e.aspect, e.identifier.as_str(), e.defined, e.description.as_str(), e.sort_key.as_str())).collect();
             v.sort();
             v
@@ -194,7 +196,7 @@ impl Structures {
             && self.page_aspects == other.page_aspects
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
-            && defined(self) == defined(other)
+            && defined(self, other) == defined(other, self)
     }
 
     /// Gives the rows without an id the id of the row of `from` with the same identifier,

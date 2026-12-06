@@ -102,8 +102,8 @@ Kennzeichen als Baum, und der Betriebsmittelnavigator gruppiert die Betriebsmitt
 den Ebenen. Das Umbenennen einer Ebene benennt auch die Ebenen darunter um. *Nach oben*
 und *Nach unten* ändern den Platz eines Kennzeichens unter denen seiner Ebene (Befehl
 `move_structure`, der auch die Codes eines Seitenaspekts ordnet): Die Reihenfolge wird mit
-dem Projekt gespeichert, und die Seitensortierung, der Seitenbaum und der
-Betriebsmittelnavigator folgen ihr; nichts wird umnummeriert, und ein später in eine umgeordnete Ebene aufgenommenes Kennzeichen kommt an ihr Ende. Projekte,
+dem Projekt gespeichert, der Betriebsmittelnavigator folgt ihr sofort, die Seiten (und mit ihnen der Seitenbaum) bei *Seiten nach Kennzeichnung sortieren*;
+nichts wird umnummeriert, und ein später in eine umgeordnete Ebene aufgenommenes Kennzeichen kommt an ihr Ende. Projekte,
 die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschrieben. Vorlagen beginnen die Struktur einer Maschine, einer
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.

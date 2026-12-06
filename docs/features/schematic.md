@@ -87,7 +87,7 @@ structure management lists the identifiers as a tree, and the device navigator g
 devices by the levels. Renaming a level renames the levels below it too. *Move up* and
 *Move down* change the place of an identifier among those of its level (command
 `move_structure`, which also orders the codes of a page aspect): the order is saved with
-the project and followed by the page sorting, the page tree and the device navigator,
+the project and followed at once by the device navigator, by the pages at *Sort pages by designation* (and with them the page tree),
 nothing is renumbered, and an identifier added later to a reordered level goes to its end. Projects that
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.

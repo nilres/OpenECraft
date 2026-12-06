@@ -722,7 +722,8 @@ impl Structures {
 
     /// Moves the row of `id` before `before`, another identifier of its level (None: to
     /// the end of the level). The first move in a level gives each of its rows a key in
-    /// their order; after that a move changes the key of the moved row only.
+    /// their order; after that a move changes the key of the moved row and gives keys to
+    /// the rows added to the level since, after the others.
     pub fn move_segment(&mut self, aspect: Aspect, id: &str, before: Option<&str>) -> Result<(), String> {
         let parent = |s: &str| split_level(aspect, s).map(|(up, _, _)| up.to_string());
         for s in std::iter::once(id).chain(before) {
@@ -738,9 +739,19 @@ impl Structures {
         }
         let up = parent(id);
         let level: Vec<usize> = (0..self.segments.len()).filter(|&i| self.segments[i].aspect == aspect && parent(&self.segments[i].identifier) == up).collect();
-        // Keys from a file may be anything: a level with a foreign key is keyed anew.
-        let keyed = level.windows(2).all(|w| self.segments[w[0]].sort_key < self.segments[w[1]].sort_key) && level.iter().all(|&i| sort_key::valid(&self.segments[i].sort_key));
-        if !keyed {
+        // The rows with a key come first. Rows added since get keys after the last one, so
+        // the others keep theirs; keys from a file may be anything: a level with a foreign
+        // or unordered key, or none, is keyed anew.
+        let key = |i: usize| self.segments[i].sort_key.as_str();
+        let n = level.iter().take_while(|&&i| !key(i).is_empty()).count();
+        let kept = n > 0 && level[..n].iter().all(|&i| sort_key::valid(key(i))) && level[..n].windows(2).all(|w| key(w[0]) < key(w[1])) && level[n..].iter().all(|&i| key(i).is_empty());
+        if kept {
+            let mut last = key(level[n - 1]).to_string();
+            for &i in &level[n..] {
+                last = sort_key::between(&last, "");
+                self.segments[i].sort_key = last.clone();
+            }
+        } else {
             for (&i, key) in level.iter().zip(sort_key::spread(level.len())) {
                 self.segments[i].sort_key = key;
             }
@@ -873,11 +884,17 @@ impl Structures {
                 }
             }
         }
+        // The keys of another project mean nothing in a level this one has: only a level
+        // that comes whole from the file takes its order.
+        let parent = |a: Aspect, id: &str| split_level(a, id).map(|(up, _, _)| up.to_string());
+        let here: BTreeSet<(Aspect, Option<String>)> = self.segments.iter().map(|s| (s.aspect, parent(s.aspect, &s.identifier))).collect();
         for e in other.entries() {
             if self.entry(e.aspect, &e.identifier).is_none() {
                 self.define(e.aspect, &e.identifier, &e.description);
-                if let Some(s) = self.segments.iter_mut().find(|s| s.aspect == e.aspect && s.identifier == e.identifier && s.sort_key.is_empty()) {
-                    s.sort_key = e.sort_key.clone();
+                if !here.contains(&(e.aspect, parent(e.aspect, &e.identifier))) {
+                    if let Some(s) = self.segments.iter_mut().find(|s| s.aspect == e.aspect && s.identifier == e.identifier && s.sort_key.is_empty()) {
+                        s.sort_key = e.sort_key.clone();
+                    }
                 }
                 n += 1;
             }
@@ -944,7 +961,7 @@ pub struct Template {
 
 use Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
 use crate::model::structure_levels::renamed;
-pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
+pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, Rank, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
     Template { name: tr_const!("Function and location"), aspects: &[F, L], entries: &[], scheme: "", codes: &[] },

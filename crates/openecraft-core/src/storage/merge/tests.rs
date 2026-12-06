@@ -239,3 +239,23 @@ fn first_moves_in_one_level_with_different_rows_conflict() {
     assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.contains("structures")), "{conflicts:?}");
     assert_eq!(merged.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), ours.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), "ours is kept");
 }
+
+#[test]
+fn a_new_identifier_in_a_keyed_level_does_not_make_a_later_move_conflict() {
+    use crate::structure::Aspect::Function as F;
+    let mut base = demo_project();
+    for id in ["M1", "M2", "M3"] {
+        base.structures.define(F, id, "");
+    }
+    base.normalize();
+    base.structures.move_segment(F, "M2", Some("M1")).unwrap();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.define(F, "M4", "");
+    ours.normalize();
+    ours.structures.move_segment(F, "M1", Some("M2")).unwrap();
+    theirs.structures.move_segment(F, "M3", Some("M2")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let at = |id: &str| merged.structures.segments.iter().position(|s| s.aspect == F && s.identifier == id).unwrap();
+    assert!(at("M1") < at("M2") && at("M3") < at("M2"), "both moves are kept");
+}
