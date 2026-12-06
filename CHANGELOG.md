@@ -630,6 +630,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   is called *Cooling estimate (IEC 60890)*: it sizes the cooling and is not the
   temperature-rise verification of IEC 61439-1. A load calculation without loads no
   longer shows `-0.00`.
+- **Temperature-rise verification** (#416): the report and the check *Temperature-rise
+  verification (IEC 61439-1)* verify every enclosure by calculation (10.10.4), with
+  every circuit at 80 % of the rated current of its devices: a single compartment up to
+  630 A within the permissible power loss of its enclosure part (`Permissible power
+  loss: 250 W`, `Power loss at 20 K: 87.2 W`), otherwise up to 1600 A by the method of
+  IEC/TR 60890, the air temperature rise at mid-height and at the top from the effective
+  cooling surface, the ventilation openings and the horizontal partitions, compared at
+  every device with the highest ambient temperature of its part (or the limit of the
+  layout checks for devices without data). The enclosure
+  panel *Temperature-rise verification (IEC 61439-1)* takes the partitions and openings
+  and shows the result, the command `temperature_rise` the factors; the template
+  *Distribution board (IEC 61439)* lists the report.
 - **Short circuits through fuse switches and current transformers** (#416): the
   short-circuit, selectivity and load calculations follow the mains through fuse switch
   disconnectors, fuse disconnectors and the primaries of current transformers, so the

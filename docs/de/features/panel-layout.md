@@ -371,6 +371,11 @@ Umgebungsluft hält (relative Luftfeuchte); Auswertung *Gehäuseklimatisierung*,
 Prüfung warnt, wenn Kühlung nötig ist. Das Feld *Kühlungsabschätzung (IEC 60890)*
 legt Lüfter und Kühlgeräte mit einer linearen Wärmebilanz aus; es ist nicht der
 Nachweis der Erwärmung nach IEC 61439-1, 10.10.
+Diesen führt das Feld *Erwärmungsnachweis (IEC 61439-1)* daneben, mit den waagerechten
+Zwischenböden und den Lufteintritts- und -austrittsöffnungen des Gehäuses (IEC/TR 60890)
+und dem Ergebnis: die Verlustleistung bei 80 % der Bemessungsströme gegen die zulässige
+Verlustleistung des Gehäuseartikels oder die Lufterwärmung auf halber Höhe und oben mit
+den zu warmen Betriebsmitteln.
 
 Die Wärmekarte der Montageplatte schichtet die mittlere Temperatur und fügt über jedem
 Betriebsmittel mit Verlustleistungsdaten eine Wärmefahne hinzu; waagerechte Kanäle

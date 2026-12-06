@@ -72,6 +72,38 @@ alimente también un contacto o un interruptor.
   encima cuenta la energía que deja pasar el dispositivo aguas arriba) y su `Rated peak
   withstand current: 52.5 kA` (`Ipk`), y las corrientes asignadas de los equipos que
   alimenta con el factor de diversidad frente a su `Rated current`;
+- *Verificación del calentamiento* (IEC 61439-1, 10.10.4), por envolvente del
+  diseño y aparte de su estimación de la refrigeración: cada circuito se carga al 80 %
+  de la intensidad asignada de sus dispositivos, de modo que un dispositivo cuyo
+  artículo tiene una `Rated current` cuenta con 0,8² = 64 % de su `Power loss` (las
+  pérdidas crecen con I²), los demás dispositivos con toda su potencia disipada, la
+  pérdida adicional de la envolvente entera. Un único compartimento hasta 630 A cuyo
+  artículo de envolvente indica su potencia disipada admisible
+  (`Permissible power loss: 250 W` o `Power loss at 20 K: 87.2 W`) queda verificado
+  cuando las pérdidas no la superan y los dispositivos soportan el aire al
+  calentamiento que indica el fabricante (10.10.4.2). Si no, hasta 1600 A, el método de
+  IEC/TR 60890 (10.10.4.3): la superficie de refrigeración efectiva Ae a partir de las
+  caras de la envolvente y sus factores de superficie (techo 1,4, techo cubierto 0,7,
+  laterales libres 0,9, laterales contra una pared o un vecino 0,5, sin suelo), el
+  calentamiento del aire a media altura Δt0.5 = d · k · P^x y arriba Δt1.0 = c · Δt0.5
+  (x = 0,804 sin y 0,715 con aberturas de ventilación, d según las separaciones
+  horizontales, k y c según las curvas del informe por Ae, la entrada de aire y la
+  forma de la envolvente; hasta Ae = 1,25 m² Δt0.75 hasta el techo; con más de 1,5 m
+  de ancho o más de 11,5 m² en secciones ficticias) y la temperatura del aire (35 °C
+  de ambiente, o la temperatura ambiente máxima de la envolvente si es mayor) en el
+  borde superior de cada dispositivo frente a la temperatura ambiente máxima de su
+  artículo (`Max temperature`, `Operating temperature`) o, sin ella, la temperatura
+  del aire máxima de las comprobaciones del diseño para dispositivos sin datos. Por
+  encima de 1600 A, con más de tres separaciones o una salida de aire menor que 1,1
+  veces la entrada, el calentamiento debe verificarse mediante ensayo.
+  Aproximaciones: la intensidad asignada de una envolvente es la mayor intensidad
+  asignada de sus dispositivos, los circuitos no se limitan juntos a ella, por debajo
+  de media altura se prolonga la recta, las aberturas de ventilación de envolventes
+  de hasta 1,25 m² no cuentan (todo del lado de la seguridad), y k y c son puntos
+  leídos en las curvas de IEC/TR 60890 (tal como los tabula el Electrical installation
+  handbook de ABB), interpolados linealmente. Informe *Verificación del
+  calentamiento (IEC 61439-1)*; la comprobación advierte cuando las pérdidas o el aire
+  en un dispositivo son demasiado altos, el comando `temperature_rise` da los factores;
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
   `Current`, `Power factor`, `Efficiency`), la carga de cada dispositivo de protección, la

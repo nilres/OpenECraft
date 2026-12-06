@@ -41,7 +41,9 @@ report inspection_summary 11.9
 check potentials 11.8
 report inspection 10.8
 report selectivity 10.3
+report temperature_rise 10.0
 check separation 10.0
+check temperature_rise 10.0
 report panel_wiring 9.8
 check loads 9.8
 check terminal_clamps 8.7
