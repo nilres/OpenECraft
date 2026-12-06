@@ -29,8 +29,10 @@ pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
 pub type StampFn = dyn Fn() -> u64 + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
-pub type ReadFn = dyn Fn(&Project) -> Slice + Send + Sync;
-pub type DeclaredFn = dyn Fn(&Slice) -> Vec<Issue> + Send + Sync;
+/// What a check of [`Check::declared`] reads of the project, compared by value.
+pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
+/// A check that declares what it reads ([`Declared`]).
+pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 
@@ -116,7 +118,8 @@ pub struct Command {
 ///
 /// `run` is what every host can call. `reads` says what the findings depend on: a check
 /// written as a plain function reads [`Reads::Everything`] and runs again after every
-/// change; one built with [`Check::declared`] runs again only when what it reads differs.
+/// change; one that declares its reads ([`Check::reading`], [`Check::declared`],
+/// [`Registry::check_reads`]) runs again only when what it reads differs.
 #[derive(Clone)]
 pub struct Check {
     pub name: String,
@@ -143,13 +146,19 @@ pub enum Reads {
     /// The project and the analysis as a whole (the wrapper of an old `fn(&Project, &Analysis)`).
     #[default]
     Everything,
-    /// A part of the project: `read` takes it, `run` finds the issues in it alone.
+    /// The areas of the project and its analysis it declares, as the reports do ([`Report::areas`]).
     Declared(Declared),
 }
 
+/// The reads of a check: `run` finds the issues through a [`Reader`] of `areas` and of `slice`. The
+/// issues are kept while those areas, the slice and the language stay as they are; reading
+/// another area is a bug the tests see ([`CheckQueries::undeclared`]).
 #[derive(Clone)]
 pub struct Declared {
-    pub read: Arc<ReadFn>,
+    pub areas: Vec<Area>,
+    /// A part of the project compared by value ([`Check::declared`]), given to `run` by
+    /// the reader (`Reader::slice`, inside this crate only): finer than the areas.
+    pub slice: Option<Arc<SliceFn>>,
     pub run: Arc<DeclaredFn>,
 }
 
@@ -186,7 +195,20 @@ impl Check {
             title: title.into(),
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
-            reads: Reads::Declared(Declared { read: Arc::new(move |prj| Slice::new(read(prj))), run: Arc::new(move |s| run(s.get::<V>())) }),
+            reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
+        }
+    }
+
+    /// A check that reads the `areas` of its [`Reader`] and nothing else (`Reader::view`, `Reader::netlist`, …).
+    pub fn reading(name: &str, title: impl Into<Text>, areas: &[Area], run: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> Check {
+        let run = Arc::new(run);
+        let whole = run.clone();
+        Check {
+            name: name.into(),
+            title: title.into(),
+            run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
+            scope: Scope::Global,
+            reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
 
@@ -341,6 +363,16 @@ impl Registry {
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything });
+        self
+    }
+
+    /// Makes the check added last a query that declares what it reads: `reads` finds its issues from the
+    /// `areas` of its [`Reader`], and they are kept while those and the language stay as they are. Without
+    /// this a check added with [`Registry::check`] reads everything. (The reports have [`Registry::reads`].)
+    pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+        }
         self
     }
 

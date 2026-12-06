@@ -102,6 +102,85 @@ fn names_project_folder(text: &str) -> bool {
     text.lines().any(|l| !l.trim_start().starts_with("//") && names_it(l))
 }
 
+/// The modules of the project store read and write files through the file system layer
+/// (`fsys`, roadmap 3.30), so that every store runs on every implementation of it (the
+/// desktop, memory, later the browser's private file system and the phone apps).
+const STORE_MODULES: &[&str] = &[
+    "crates/openecraft-core/src/archive.rs",
+    "crates/openecraft-core/src/store.rs",
+    "crates/openecraft-core/src/store/",
+    "crates/openecraft-core/src/storage/folder.rs",
+    "crates/openecraft-core/src/working_copy.rs",
+];
+
+/// The file calls of the standard library a store module must not make: `std::fs` (named
+/// in a path or imported), and the methods of `Path` that ask the file system.
+fn file_calls(text: &str) -> Vec<String> {
+    const CALLS: &[&str] = &[
+        "File::",
+        "OpenOptions",
+        ".is_file()",
+        ".is_dir()",
+        ".exists()",
+        ".try_exists(",
+        ".metadata()",
+        ".symlink_metadata()",
+        ".read_dir()",
+        ".read_link()",
+        ".canonicalize()",
+        "Path::exists",
+        "Path::is_file",
+        "Path::is_dir",
+    ];
+    let mut found = Vec::new();
+    for line in text.lines() {
+        let code = line.split("//").next().unwrap_or_default();
+        // `fs::` of `std`, not `fsys::` or a field `self.fs`.
+        let std_fs = code.match_indices("fs::").any(|(at, _)| code[..at].chars().next_back().is_none_or(|c| !c.is_alphanumeric() && c != '_' && c != '.'));
+        let imports_fs = code.trim_start().trim_start_matches("pub ").starts_with("use std::") && code.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "fs");
+        let calls = CALLS.iter().copied().filter(|c| code.contains(c));
+        found.extend(std_fs.then_some("fs::").into_iter().chain(imports_fs.then_some("use std::fs")).chain(calls).map(|c| format!("{c} in `{}`", line.trim())));
+    }
+    found
+}
+
+#[test]
+fn store_modules_call_files_only_through_the_file_system_layer() {
+    let mut found = Vec::new();
+    for file in all_rust_files() {
+        let name = display(&file);
+        if is_test_file(&file) || !STORE_MODULES.iter().any(|m| if m.ends_with('/') { name.starts_with(m) } else { name == *m }) {
+            continue;
+        }
+        let text = std::fs::read_to_string(&file).unwrap();
+        found.extend(file_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
+    }
+    assert!(found.is_empty(), "call files through `fs: &dyn FileSystem` (openecraft_core::fsys) instead:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_file_call_guard_finds_std_and_path_calls() {
+    assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 1);
+    assert_eq!(file_calls("if path.is_file() {").len(), 1);
+    for call in [
+        "use std::{fs, io};",
+        "use std::fs;",
+        "    fs::remove_file(p)?;",
+        "(fs::rename(a, b), fs::create_dir_all(d), fs::copy(a, b))",
+        "let m = p.symlink_metadata()?;",
+        "let to = p.read_link()?;",
+        "if Path::exists(&p) {",
+        "paths.filter(|p| Path::is_dir(p))",
+        "let x = 1;\nstd::fs::write(p, b)?; // the disk",
+    ] {
+        assert!(!file_calls(call).is_empty(), "{call}");
+    }
+    assert!(file_calls("fs.read(&p)?; fs.is_file(&p); fsys::native(); self.fs.write(&p, b); crate::fsys::Native; my_fs::x();").is_empty(), "calls through the layer pass");
+    assert!(file_calls("use std::path::{Path, PathBuf};").is_empty());
+    assert!(file_calls("    // std::fs::read").is_empty(), "comments pass");
+    assert!(file_calls("let n = 1; // std::fs::read").is_empty(), "comments at the end pass");
+}
+
 /// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
 fn assert_pins_in_use(pins: &[&str], uses: impl Fn(&str) -> bool) {
     let stale: Vec<_> = pins.iter().filter(|name| !uses(&std::fs::read_to_string(root().join(name)).unwrap())).collect();
@@ -344,11 +423,11 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols"]),
-    ("compare", &["model", "options", "panel", "properties", "revision", "structure"]),
+    ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
-    ("subproject", &["model", "options", "properties", "schema", "structure", "symlib"]),
+    ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["frame", "geom", "model", "ops", "render", "symbols"]),
@@ -360,7 +439,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
     ("checks", &["issue", "model"]),
     ("ext", &["analysis", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "table"]),
+    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
     ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
@@ -389,14 +468,15 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
-    ("archive", &["analysis", "document", "ext", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "model", "parallel"]),
-    ("store", &["archive", "model", "storage", "zip"]),
+    ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
+    ("storage", &["archive", "document", "fsys", "model", "parallel"]),
+    ("store", &["archive", "fsys", "model", "storage", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
+    ("working_copy", &["fsys", "model", "objectid"]),
     ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
@@ -938,6 +1018,34 @@ fn the_cable_text_guard_counts_assignments_and_borrows() {
     assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();\nlet g = &h.cable;", ".cable", true), 3);
 }
 
+/// The ratchet of the device texts of the cabinet layouts (`layout_text.txt`, plan 2.2b PR 3): the
+/// device and the owner of an enclosure (`device_tag`, `owner_device`) and the owner of a panel item
+/// are derived from the name rows of their devices, set through `set_device_tag` and
+/// `set_owner_device`; assignments and `clear()` are counted per file (the walks of `identity.rs`
+/// and `tag_fields.rs` borrow them). The tag of a panel item is counted with the other tags
+/// (`structure_text.txt`). What is left are the setters.
+const LAYOUT_TEXT_WRITES: &str = include_str!("layout_text.txt");
+
+#[test]
+fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            (display(&p), field_text_writes(&text, ".device_tag", false) + field_text_writes(&text, ".owner_device", false))
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES));
+    assert!(problems.is_empty(), "layout text guard (openecraft/src/conventions/layout_text.txt): set the device and owner of an enclosure or panel item with `set_device_tag` / `set_owner_device`:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_layout_text_guard_counts_writes_only() {
+    assert_eq!(field_text_writes("e.device_tag = x;\nif a.device_tag == b {}\nlet d = &mut e.device_tag;\nf.device_tag.clear();", ".device_tag", false), 2);
+}
+
 #[test]
 fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string() {
     let writes = |text: &str| field_text_writes(text, ".cable", true);
@@ -947,6 +1055,53 @@ fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string(
     assert_eq!(writes("w.cable.truncate(2);\nw.cable.retain(|c| c != ' ');\nw.cable.replace_range(..1, \"-\");\nw.cable.insert_str(0, \"=\");"), 4);
     // Reading in a tuple, a call or a comparison writes nothing.
     assert_eq!(writes("let t = (w.cable, w.core);\nf(w.cable, 1);\nif (a.cable, b) == c {}\nmatch (w.cable, x) {}"), 0);
+}
+
+/// The ratchet of the device texts of the harnesses and the cable accessories
+/// (`harness_text.txt`, plan 2.2b PR 3): the device of a harness end (`End::device`) and the end
+/// of a cable accessory (`Accessory::at`) are derived from the name rows of their devices, set
+/// through `End::set_device` and `Accessory::set_at`; assignments, `&mut x.device` / `&mut x.at`
+/// (an egui text field) and `clear()` are counted per file, in the files that reach the ends or the
+/// accessories ([`reaches_harness_holders`]), as the names are common. The connectors and connection
+/// points of a harness are `DeviceText`s, whose text is private.
+const HARNESS_TEXT_WRITES: &str = include_str!("harness_text.txt");
+
+/// Whether a source text reaches the ends of a harness or the accessories of a field cable:
+/// `.ends`, `.accessories`, `harness::End` or `field::Accessory` as a whole name.
+fn reaches_harness_holders(text: &str) -> bool {
+    [".ends", ".accessories", "harness::End", "field::Accessory"]
+        .iter()
+        .any(|name| text.match_indices(name).any(|(i, _)| !text[i + name.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')))
+}
+
+#[test]
+fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .filter_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            reaches_harness_holders(&text).then(|| (display(&p), field_text_writes(&text, ".device", true) + field_text_writes(&text, ".at", true)))
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES));
+    assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_harness_text_guard_counts_writes_and_borrows() {
+    assert_eq!(field_text_writes("e.at = x;\nif a.at == b {}\nlet d = &mut e.at;\nf.at.clear();\ng.device = y;", ".at", true), 3);
+    assert_eq!(field_text_writes("e.device = x;\nif a.device == b {}\nlet d = &mut e.device;\nf.device.clear();\ng.device_ref = r;", ".device", true), 3);
+}
+
+#[test]
+fn the_harness_text_guard_reads_the_files_that_reach_ends_or_accessories() {
+    assert!(reaches_harness_holders("for e in &mut h.ends {"));
+    assert!(reaches_harness_holders("prj.field.accessories.push(a);"));
+    assert!(reaches_harness_holders("fn f(e: &mut crate::model::harness::End) {}"));
+    assert!(!reaches_harness_holders("if s.ends_with(':') { gesture.at = p; }"));
+    assert!(!reaches_harness_holders("use openecraft_parts::field::AccessoryKind;"));
 }
 
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
@@ -1027,7 +1182,7 @@ fn the_reads_everything_ratchet_fails_a_new_wrapper_and_a_migrated_report() {
 
 /// The checks half of the same ratchet (B6): a built-in check that is a plain function reads
 /// everything and runs again after every change; one that declares what it reads
-/// (`Check::declared`) leaves the list.
+/// (`Check::reading` or `Registry::check_reads` with its areas, or `Check::declared`) leaves the list.
 fn listed_reads(list: &str, kind: &str) -> Vec<String> {
     ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }

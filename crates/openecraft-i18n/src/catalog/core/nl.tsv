@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
+A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
@@ -81,6 +82,7 @@ Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
+An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Apparaatgroep {}: {} staat niet in h
 Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
-Device tag {} must not contain blanks or the separators ; | ,	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , bevatten
+Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , : bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
@@ -543,6 +545,7 @@ Enclosure body	Behuizingslichaam
 Enclosure climate	Klimaatbeheersing van de behuizing
 Enclosure light	Kastverlichting
 Enclosure not found - choose another one in the page properties	Behuizing niet gevonden - kies een andere in de pagina-eigenschappen
+Enclosures and panel items bound to the device of their tag	Behuizingen en elementen gekoppeld aan het apparaat van hun aanduiding
 Encoder	Encoder
 End bracket	Eindsteun
 End customer	Eindklant
@@ -723,6 +726,7 @@ Hand	Hand
 Hardware version	Hardwareversie
 Harness nailboard drawing to scale (SVG)	Spijkerbordtekening van de kabelboom op schaal (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: verbinding {} – {} bestaat niet in het schema
+Harnesses and cable accessories bound to the device of their tag	Kabelbomen en kabeltoebehoren gekoppeld aan het apparaat van hun aanduiding
 Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Warmtewisselaar

@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Подал
 Channel	Канал
 Characteristic	Характеристика
 Check settings	Параметри перевірки
+Check {} failed: {}	Помилка перевірки {}: {}
 Checks	Перевірки
 Circuit	Коло
 Circuit breaker	Автоматичний вимикач

@@ -119,7 +119,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	更改安装平面的名称、位置、尺寸、类型或部件；安装在其上的内容随之移动
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
-Check {} failed: {}	检查 {} 失败：{}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	检查安装板布局：碰撞、间距（安装、通风、EMC）、维护空间、离地高度、碰撞类别、温度和可制造性
 Checks the project (errors, warnings, hints)	检查项目（错误、警告、提示）
 Checks the project and explains its errors and warnings	检查项目并解释其错误和警告

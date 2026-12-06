@@ -603,3 +603,15 @@ mod released_pages {
         }
     }
 }
+
+/// A run that keeps nothing runs the function of every check: it copies no area for queries thrown away.
+#[test]
+fn a_run_without_queries_runs_the_function_of_a_declared_check() {
+    let mut reg = Registry::default();
+    reg.check("declared", "Declared", |_, _| Ok(vec![Issue::plain(Severity::Info, "function".to_string(), None)]))
+        .check_reads(&[openecraft_core::report_queries::Area::Pages], |_| Ok(vec![Issue::plain(Severity::Info, "query".to_string(), None)]));
+    let (prj, an) = (Project::default(), Analysis::default());
+    let message = |issues: Vec<Issue>| issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    assert_eq!(message(run_checks(&reg.checks, &prj, &an)), ["function"]);
+    assert_eq!(message(run_checks_in(&mut CheckQueries::default(), &reg.checks, &prj, &an)), ["query"]);
+}

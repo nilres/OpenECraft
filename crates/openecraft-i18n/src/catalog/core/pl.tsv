@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
+A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
@@ -81,6 +82,7 @@ Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
 Ampere-hour meter	Licznik amperogodzin
 An address expected instead of {}	Oczekiwano adresu zamiast {}
+An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 Analog input module	Moduł wejść analogowych
 Analog output module	Moduł wyjść analogowych
@@ -437,7 +439,7 @@ Device group {}: {} is not in the schematic	Grupa urządzeń {}: {} nie jest na 
 Device list	Lista urządzeń
 Device marker	Oznacznik urządzenia
 Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak symboli lub ścieżek
-Device tag {} must not contain blanks or the separators ; | ,	Oznaczenie {} nie może zawierać spacji ani separatorów ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} nie może zawierać spacji ani separatorów ; | , :
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
@@ -550,6 +552,7 @@ Enclosure body	Korpus obudowy
 Enclosure climate	Klimatyzacja obudowy
 Enclosure light	Oświetlenie obudowy
 Enclosure not found - choose another one in the page properties	Nie znaleziono obudowy - wybierz inną we właściwościach strony
+Enclosures and panel items bound to the device of their tag	Obudowy i elementy zabudowy powiązane z urządzeniem swojego oznaczenia
 Encoder	Enkoder
 End bracket	Uchwyt końcowy
 End customer	Klient końcowy
@@ -731,6 +734,7 @@ Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
 Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle	Wiązka {}: promień gięcia {} mm w węźle {} jest mniejszy od najmniejszego promienia gięcia wiązki {} mm
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
+Harnesses and cable accessories bound to the device of their tag	Wiązki przewodów i akcesoria kabli powiązane z urządzeniem swojego oznaczenia
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
 Heat exchanger	Wymiennik ciepła

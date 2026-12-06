@@ -148,6 +148,28 @@ pub type Loaded = openecraft_ui::io::Loaded<Purpose>;
 pub const PROJECT_EXT: &str = "oec";
 pub use openecraft_core::storage::INDEX_EXT;
 
+/// Puts the record of this computer's working copies in place
+/// ([`openecraft_core::working_copy`]), made with a new computer ID the first time: on
+/// the desktop the file in the local data folder the command line shares, in the browser
+/// its storage. Where it cannot be kept (no folder, a browser that keeps no storage), a
+/// record of this run alone, which registers no client number.
+pub fn install_computer() {
+    use openecraft_core::working_copy::{self, Computer, Store, FILE};
+    use openecraft_ui::io::{read_setting, write_setting};
+    if openecraft_ui::io::has_file_system() {
+        if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
+            log::error!("{e}");
+        }
+        return;
+    }
+    let stored = Computer::parse(read_setting(FILE).as_deref());
+    let kept = stored.is_some();
+    let computer = stored.unwrap_or_else(|| Computer::new(openecraft_ui::io::random));
+    let store = (kept || write_setting(FILE, &computer.to_json()).is_ok())
+        .then(|| Store { read: Box::new(|| read_setting(FILE)), write: Box::new(|c| write_setting(FILE, &c.merged(read_setting(FILE).as_deref()))) });
+    working_copy::install(computer, store);
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))

@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Późniejs
 Channel	Kanał
 Characteristic	Charakterystyka
 Check settings	Ustawienia kontroli
+Check {} failed: {}	Kontrola {} nie powiodła się: {}
 Checks	Kontrole
 Circuit	Obwód
 Circuit breaker	Wyłącznik nadprądowy

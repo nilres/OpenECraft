@@ -9,6 +9,7 @@ use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
+use openecraft_core::working_copy;
 use openecraft_core::store::{layout, split_folder as folder, Changeset, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::{Path, PathBuf};
@@ -20,6 +21,10 @@ pub struct Session {
     pub archive: Option<PathBuf>,
     /// The files of a split project as they were when it was opened or last saved.
     tracked: Option<folder::Tracked>,
+    /// A working copy of a project folder or split project: what the computer's record
+    /// keys it by, and whether its client number was registered when it was read and is
+    /// not in the files yet ([`openecraft_core::working_copy`]).
+    working: Option<(String, bool)>,
     /// Project as last opened / saved; `None` if it was never saved.
     saved: Option<Project>,
     /// The pages of the project folder were compared with `saved` since it was read: they name
@@ -65,6 +70,7 @@ impl Session {
             path: None,
             archive: None,
             tracked: None,
+            working: None,
             saved: None,
             rows_checked: false,
             history: None,
@@ -138,9 +144,10 @@ impl Session {
         prj.normalize();
         self.rows_checked = false;
         self.newer = None;
-        if path.as_deref().is_some_and(|p| folder::is_index(p) || layout::is_manifest(p)) {
-            prj.scatter_ids();
-        }
+        self.working = path.as_deref().and_then(layout::project_key).map(|key| {
+            let registered = prj.work_here(&key);
+            (key, registered)
+        });
         self.tracked = tracked;
         match &mut self.history {
             Some(h) => {
@@ -214,6 +221,8 @@ impl Session {
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
+        // The record of the counter before the files that hold the new ids: without it they are not written.
+        self.keep_counter()?;
         if layout::is_manifest(&path) {
             // A new manifest makes a folder of its own: `create` refuses one with other files in it.
             let (path, saved) = if path.is_file() {
@@ -232,9 +241,9 @@ impl Session {
                 self.changed = changed;
             } else {
                 self.changed.clear();
-                self.legacy_mut()?.scatter_ids();
                 self.saved = self.project.clone();
                 self.path = Some(path.clone());
+                self.work_on_copy();
             }
             return Ok(path);
         }
@@ -256,9 +265,9 @@ impl Session {
             }
             self.tracked = Some(tracked);
         }
-        self.legacy_mut()?.scatter_ids();
         self.saved = self.project.clone();
         self.path = Some(path.clone());
+        self.work_on_copy();
         Ok(path)
     }
 
@@ -275,14 +284,54 @@ impl Session {
         }
         // The files as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let checked = self.rows_checked;
+        // The record of the counter before the files that hold the new ids: without it the
+        // project stays unsaved and `write_back` reports the error.
+        if let Some((key, _)) = &self.working {
+            if working_copy::keep_here(prj, key).is_err() {
+                return;
+            }
+        }
+        // The client number registered on reading is not in the folder yet.
+        let mut base = saved.clone();
+        if let Some((_, true)) = self.working {
+            base.clients.0.retain(|c| c.number != prj.client);
+        }
         let done = ProjectFolderStore::open(path).and_then(|mut store| {
-            let stale = !checked && store.pages_stale(saved)?;
-            store.commit(&Changeset::between_as(Some(saved), prj, stale)?)
+            let stale = !checked && store.pages_stale(&base)?;
+            store.commit(&Changeset::between_as(Some(&base), prj, stale)?)
         });
         // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
         if done.is_ok() {
             self.saved = self.project.clone();
             self.rows_checked = true;
+            if let Some((_, registered)) = &mut self.working {
+                *registered = false;
+            }
+        }
+    }
+
+    /// The project was saved to a project folder or split project: from now on it is a
+    /// working copy of it and creates its objects as this computer's client number. Its
+    /// registration is written with the next change.
+    fn work_on_copy(&mut self) {
+        self.working = None;
+        let Some(key) = self.path.as_deref().and_then(layout::project_key) else { return };
+        let Some(prj) = self.project.as_mut() else { return };
+        let registered = prj.work_here(&key);
+        if let (true, Some(saved)) = (registered, self.saved.as_mut()) {
+            // The registration is no change of its own: the next write takes it along.
+            saved.clients = prj.clients.clone();
+            saved.client = prj.client;
+            saved.next_id = prj.next_id;
+        }
+        self.working = Some((key, registered));
+    }
+
+    /// Keeps the counter of a working copy in the computer's record.
+    fn keep_counter(&self) -> Result<(), String> {
+        match (&self.working, &self.project) {
+            (Some((key, _)), Some(prj)) => working_copy::keep_here(prj, key),
+            _ => Ok(()),
         }
     }
 

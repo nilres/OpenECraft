@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
+A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
@@ -81,6 +82,7 @@ Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
 Ampere-hour meter	Amper-saat sayacı
 An address expected instead of {}	{} yerine bir adres bekleniyor
+An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Cihaz grubu {}: {} şemada değil
 Device list	Cihaz listesi
 Device marker	Cihaz işareti
 Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
-Device tag {} must not contain blanks or the separators ; | ,	{} etiketi boşluk veya ; | , ayırıcılarını içeremez
+Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşluk veya ; | , : ayırıcılarını içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil
@@ -543,6 +545,7 @@ Enclosure body	Pano gövdesi
 Enclosure climate	Pano iklimlendirmesi
 Enclosure light	Pano aydınlatması
 Enclosure not found - choose another one in the page properties	Pano bulunamadı - sayfa özelliklerinde başka bir pano seçin
+Enclosures and panel items bound to the device of their tag	Panolar ve pano öğeleri etiketlerinin cihazına bağlandı
 Encoder	Enkoder
 End bracket	Klemens stoperi
 End customer	Son müşteri
@@ -723,6 +726,7 @@ Hand	Manuel
 Hardware version	Donanım sürümü
 Harness nailboard drawing to scale (SVG)	Ölçekli kablo demeti çivili tahta çizimi (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kablo demeti {}: {} – {} bağlantısı şemada mevcut değil
+Harnesses and cable accessories bound to the device of their tag	Kablo demetleri ve kablo aksesuarları etiketlerinin cihazına bağlandı
 Harnesses in 3D (SolidCraft)	3D kablo demetleri (SolidCraft)
 Hazardous area zone	Tehlikeli bölge
 Heat exchanger	Isı eşanjörü

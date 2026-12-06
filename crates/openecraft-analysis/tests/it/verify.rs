@@ -84,3 +84,21 @@ fn a_device_row_under_another_id_than_its_name_is_found_and_repaired() {
     assert!(prj.device_tables_agree());
     assert_eq!(prj.devices.id_of(&tag), Some(id));
 }
+
+#[test]
+fn a_working_copy_without_objects_of_its_own_passes_and_repairs_above_its_floor() {
+    use openecraft_core::objectid::{client_of, counter_of};
+    let mut prj = demo_project();
+    prj.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
+    // No object of its client yet: its counter is 0 and nothing uses it.
+    assert_eq!(prj.next_id, 0);
+    let v = verify(&prj);
+    assert!(v.passed(), "{:?}", v.findings);
+    // Ids up to 99 were given on another branch: a repair does not give them again.
+    prj.id_floor.0 = 100;
+    let dup = prj.pages[1].symbols[0].id;
+    prj.pages[2].texts.push(TextItem { id: dup, text: "dup".into(), ..Default::default() });
+    repair(&mut prj);
+    let new = prj.pages[2].texts.last().unwrap().id;
+    assert_eq!((client_of(new), counter_of(new)), (prj.client, 100));
+}

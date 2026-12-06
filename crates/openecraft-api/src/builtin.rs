@@ -92,10 +92,10 @@ pub fn current_names(command: &str, args: &serde_json::Map<String, serde_json::V
 /// (`panel_rules`) is not one of them.
 const READ: &[&str] = &[
     "project_statistics", "check_panel", "panel_thermal", "cnc_machines", "machining_plan", "copper_bars", "production_status",
-    "detect_floor_plan", "plot", "locate", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
+    "plot", "locate", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
     "integration_status", "preplanning", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
-    "fitting_places", "make_macro", "simulate", "temperature_rise",
+    "fitting_places", "make_macro", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
 ];
 
 /// What the built-in command or tool `name` does: `list_…`, `get_…` and the commands of
@@ -286,8 +286,11 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 /// or parts whole (debug and test builds panic; `Plugins::add` refuses a listed command without
 /// a context body). An area moves its commands from its `Spec` table to a `CtxSpec` table,
 /// changes the project through the `Ctx` and adds their names here (docs/architecture.md).
+/// Commands that only read ([`effect`] `Read`) are listed too: they run through a context and
+/// make no step.
 pub const TYPED: &[&str] = &[
     // pages
+    "list_pages", "get_page", "list_cross_references", "list_sections",
     "delete_page", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_cross_references",
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
@@ -302,6 +305,7 @@ pub const TYPED: &[&str] = &[
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
+    "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_racks", "list_report_blocks", "list_report_schemes", "list_single_line", "get_template",
     "connect_flat_cable",
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "load_potential_preset",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
@@ -315,6 +319,7 @@ pub const TYPED: &[&str] = &[
     "remove_report_block",
     "use_successor_parts",
     // buildings, panel layout, routing
+    "list_buildings", "plot", "locate", "measure", "list_cable_parts", "list_routing", "list_cables",
     "add_building", "set_building", "add_level", "set_level", "set_floor_plan", "calibrate_floor_plan", "detect_floor_plan", "trace_floor_plan", "place_on_level",
     "add_shaft", "set_shaft", "add_stair", "set_stair", "add_roof", "set_roof", "add_roof_window", "set_roof_window", "add_pv_array", "set_pv_array",
     "add_pv_string", "set_pv_string", "pv_strings", "add_site_link", "set_site_link", "set_plot", "set_reference_point", "add_earth_electrode",
@@ -325,6 +330,7 @@ pub const TYPED: &[&str] = &[
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "add_routing_reservation", "remove_routing_object",
     "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable",
     // process, rooms, harnesses, sheets, plc
+    "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates",
     "set_fluid_port_role", "set_fluid_defaults", "configure_hose", "set_fluid_group", "delete_fluid_group", "link_fluid_device", "sync_electro_fluid",
     "set_pct_loop", "delete_pct_loop",
     "add_room", "set_room", "set_room_outline", "set_room_wall", "add_inner_wall", "set_inner_wall", "place_in_room", "add_wall_profile", "add_wall_opening",
@@ -338,9 +344,11 @@ pub const TYPED: &[&str] = &[
     // terminals
     "set_terminal", "set_jumper_kind", "set_strip", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
+    "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_accessories", "list_unplaced",
     "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices",
     // electrical, field, grid, installation
+    "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
     "electrical_settings", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_place", "field_add_outline", "field_route",
     "field_add_bond", "field_add_accessory", "field_remove", "field_rules", "field_plan", "grid_settings", "import_grid_profiles",
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol",
@@ -350,6 +358,7 @@ pub const TYPED: &[&str] = &[
     "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page",
     "panel_rules", "set_collision_rule", "set_item_class", "set_enclosure_elevation", "set_enclosure_site",
     // structure, tables, wiring
+    "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrules",
 ];
 

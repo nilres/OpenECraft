@@ -25,6 +25,19 @@ pub fn data_dir(app: &str) -> Option<PathBuf> {
     Some(base.join(app).join("data"))
 }
 
+/// Folder for the data of the app `app` that belongs to this computer, which a roaming
+/// profile does not carry to the other computers of the user: on Windows in the local
+/// application data (`%LOCALAPPDATA%`), elsewhere [`data_dir`]; `None` without a home
+/// folder (in the browser).
+pub fn machine_data_dir(app: &str) -> Option<PathBuf> {
+    if !cfg!(target_os = "windows") {
+        return data_dir(app);
+    }
+    let home = env("USERPROFILE").or_else(|| env("HOME"));
+    let base = env("LOCALAPPDATA").or_else(|| home.map(|h| h.join("AppData").join("Local")))?;
+    Some(base.join(app).join("data"))
+}
+
 /// Folder of the project templates: [`TEMPLATES_VAR`], otherwise `templates` in the
 /// data folder of the editor.
 pub fn templates_dir() -> Option<PathBuf> {

@@ -9,6 +9,7 @@
 //!                               in 16 folders (`x`) so that none grows too large
 //! data/<field>/order.json       order of the records of a list
 //! data/<field>.json             project-wide data kept in one file
+//! data/clients/<number>.json    one file per client number (`crate::working_copy`)
 //! files/<sha256>.<ext>          embedded documents and images as plain files
 //! ```
 //!
@@ -47,9 +48,13 @@ pub const INDEX_EXT: &str = "oecp";
 /// Path of the index in [`Files`]; a project folder names it after the project.
 pub const INDEX: &str = "project.oecp";
 /// Version of the file layout.
-pub const LAYOUT: u32 = 1;
+/// 2: the client table in `data/clients/`, no id counter in the files of a working copy
+/// (roadmap 3.28).
+pub const LAYOUT: u32 = 2;
 
 const PAGES: &str = "pages";
+/// The id counter of the project (`Project::next_id`): in the files of client 0 only.
+const NEXT_ID: &str = "next_id";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
 pub const EMBEDDED: &str = "files/";
@@ -69,6 +74,8 @@ enum Rule {
     List(&'static str),
     /// One file.
     Whole,
+    /// A list: one file per record named by this number of the record, sorted by it.
+    Numbered(&'static str),
 }
 
 /// The rules are part of the layout: a version that does not know a rule reads the
@@ -78,6 +85,7 @@ enum Rule {
 const RULES: &[(&str, Rule)] = &[
     ("baselines", Rule::List("name")),
     ("cables", Rule::List("id")),
+    ("clients", Rule::Numbered("number")),
     ("configuration", Rule::Whole),
     ("devices", Rule::Map),
     ("electrical", Rule::Whole),
@@ -120,7 +128,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
         }};
     }
     same!(
-        baselines, cables, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
+        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
         preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
@@ -242,6 +250,12 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
         })
     })?;
     project.insert("format".into(), raw(&prj.file_format()));
+    // A working copy keeps the counter of its client outside the files
+    // (`crate::working_copy`); that of client 0 (a project from before client numbers, an
+    // archive, a subproject) stays in them.
+    if prj.client != 0 {
+        project.remove(NEXT_ID);
+    }
     for (field, rule) in RULES {
         let Some(raw) = project.remove(*field) else { continue };
         let folder = format!("data/{field}");
@@ -256,6 +270,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
                 }
                 None => None,
             },
+            Rule::Numbered(key) => split_numbered(&raw, key, &folder),
             Rule::Whole => None,
         };
         match records {
@@ -481,6 +496,7 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
                     let list = join_list(files, &folder, &order, true)?;
                     (!list.is_empty()).then(|| raw(&list))
                 }
+                Rule::Numbered(key) => join_numbered(files, &folder, key)?,
                 Rule::Whole => None,
             }
         };
@@ -551,7 +567,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         };
     }
     fields!(
-        baselines, cables, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
+        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
         preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     );
     // The pages in the order of the side the index is from; each page from the side
@@ -601,7 +617,18 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         }
     }
     out.pages = pages;
-    out.id_floor = prj.id_floor;
+    // The working copy goes on as the client it is, after the ids of its client it now holds.
+    (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor);
+    // Client 0 (a subproject) keeps its counter in the files: one another program raised stays.
+    if prj.client == 0 && theirs(NEXT_ID) {
+        out.next_id = out.next_id.max(from.next_id);
+    }
+    out.fix_next_id();
+    // Its number stays registered when the files taken over lost the client file: the
+    // next save writes it again.
+    if let Some(own) = prj.clients.get(prj.client).filter(|_| prj.client != 0 && out.clients.get(prj.client).is_none()) {
+        out.clients.add(own.clone());
+    }
     out
 }
 
@@ -686,6 +713,33 @@ fn split_map(raw: &RawValue, folder: &str) -> Option<Files> {
         }
     }
     Some(files)
+}
+
+/// One file per record of a list, named by the number `key` of the record; none if
+/// `raw` is not a list of records with a unique number.
+fn split_numbered(raw: &RawValue, key: &str, folder: &str) -> Option<Files> {
+    let list: Vec<&RawValue> = serde_json::from_str(raw.get()).ok()?;
+    let mut files = Files::new();
+    for record in list {
+        let fields: BTreeMap<String, &RawValue> = serde_json::from_str(record.get()).ok()?;
+        let number: u64 = serde_json::from_str(fields.get(key)?.get()).ok()?;
+        if files.insert(record_path(folder, &number.to_string(), false), line(&record).ok()?).is_some() {
+            return None;
+        }
+    }
+    Some(files)
+}
+
+/// The records of [`split_numbered`] sorted by their number `key`.
+fn join_numbered(files: &Files, folder: &str, key: &str) -> Result<Option<Raw>, String> {
+    let mut list: Vec<(u64, Raw)> = Vec::new();
+    for path in records(files, folder).filter(|path| !path[folder.len() + 1..].contains('/')) {
+        let record: Raw = parse(files, path)?;
+        let number = serde_json::from_str::<BTreeMap<String, &RawValue>>(record.get()).ok().and_then(|f| serde_json::from_str::<u64>(f.get(key)?.get()).ok()).unwrap_or(u64::MAX);
+        list.push((number, record));
+    }
+    list.sort_by_key(|(number, _)| *number);
+    Ok((!list.is_empty()).then(|| raw(&list.into_iter().map(|(_, record)| record).collect::<Vec<_>>())))
 }
 
 /// One file per record of a list and the file names in the order of the list; none

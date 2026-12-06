@@ -30,6 +30,7 @@ mod plc_hw;
 mod plugs;
 mod potentials;
 mod production;
+mod project_templates;
 mod project_wizard;
 mod props;
 mod rack;

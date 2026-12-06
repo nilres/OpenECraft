@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
+A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
@@ -81,6 +82,7 @@ Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
 An address expected instead of {}	Вместо {} ожидается адрес
+An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An option cannot hide all pages	Опция не может скрыть все листы
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Группа устройств {}: 
 Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
-Device tag {} must not contain blanks or the separators ; | ,	Обозначение {} не должно содержать пробелы и разделители ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Обозначение {} не должно содержать пробелы и разделители ; | , :
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
@@ -543,6 +545,7 @@ Enclosure body	Корпус шкафа
 Enclosure climate	Климат корпуса
 Enclosure light	Светильник шкафа
 Enclosure not found - choose another one in the page properties	Корпус не найден – выберите другой в свойствах листа
+Enclosures and panel items bound to the device of their tag	Корпуса и элементы компоновки привязаны к устройству своего обозначения
 Encoder	Энкодер
 End bracket	Концевой держатель
 End customer	Конечный заказчик
@@ -723,6 +726,7 @@ Hand	Ручное
 Hardware version	Версия аппаратного обеспечения
 Harness nailboard drawing to scale (SVG)	Чертёж плаза жгута в масштабе (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Жгут {}: соединение {} – {} отсутствует на схеме
+Harnesses and cable accessories bound to the device of their tag	Жгуты и принадлежности кабелей привязаны к устройству своего обозначения
 Harnesses in 3D (SolidCraft)	Жгуты в 3D (SolidCraft)
 Hazardous area zone	Взрывоопасная зона
 Heat exchanger	Теплообменник

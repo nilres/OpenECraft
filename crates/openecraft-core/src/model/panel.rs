@@ -783,6 +783,12 @@ pub struct Enclosure {
     /// Device accounting for this body as an additional article, not its mounting parent.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub owner_device: String,
+    /// The device of `device_tag` by id, in memory only (set the text with [`Enclosure::set_device_tag`]).
+    #[serde(skip)]
+    pub device: super::device_ref::DeviceRef,
+    /// The device of `owner_device` by id, in memory only (set the text with [`Enclosure::set_owner_device`]).
+    #[serde(skip)]
+    pub owner: super::device_ref::DeviceRef,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub bom_excluded: bool,
     pub width: f32,
@@ -971,6 +977,12 @@ pub struct PanelItem {
     /// Material ownership, independent of the physical mounting relationship.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub owner_device: String,
+    /// The device of `tag` by id, in memory only (set the text with [`PanelItem::set_tag`]).
+    #[serde(skip)]
+    pub device: super::device_ref::DeviceRef,
+    /// The device of `owner_device` by id, in memory only (set the text with [`PanelItem::set_owner_device`]).
+    #[serde(skip)]
+    pub owner: super::device_ref::DeviceRef,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub bom_excluded: bool,
     pub part: String,
@@ -1031,6 +1043,35 @@ pub struct PanelItem {
     /// while it is wired).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub uncovered: bool,
+}
+
+impl PanelItem {
+    /// Sets the device tag. The item is unbound until [`crate::Project::bind_devices`] (which every
+    /// commit runs) looks the tag up: a tag that is a device joins that device.
+    pub fn set_tag(&mut self, tag: impl Into<String>) {
+        self.tag = tag.into();
+        self.device = Default::default();
+    }
+
+    /// Sets the tag of the device that owns the material (see [`PanelItem::set_tag`]).
+    pub fn set_owner_device(&mut self, tag: impl Into<String>) {
+        self.owner_device = tag.into();
+        self.owner = Default::default();
+    }
+}
+
+impl Enclosure {
+    /// Sets the tag of the device the body is the article of (see [`PanelItem::set_tag`]).
+    pub fn set_device_tag(&mut self, tag: impl Into<String>) {
+        self.device_tag = tag.into();
+        self.device = Default::default();
+    }
+
+    /// Sets the tag of the device that owns the body as an additional article (see [`PanelItem::set_tag`]).
+    pub fn set_owner_device(&mut self, tag: impl Into<String>) {
+        self.owner_device = tag.into();
+        self.owner = Default::default();
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

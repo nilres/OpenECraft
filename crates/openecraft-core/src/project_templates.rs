@@ -66,8 +66,12 @@ pub fn from_template(template: &Project, name: &str, date: &str) -> Project {
         prj.info.name = name.trim().to_string();
     }
     prj.info.date = date.to_string();
-    // A new project counts its ids on, whatever the template was read from.
+    // A new project counts its ids on as client 0, whatever the template was read from
+    // (a working copy of a folder takes its own number when it is saved as one).
     prj.id_floor = Default::default();
+    if prj.client != 0 {
+        prj.use_client(0);
+    }
     prj.normalize();
     prj
 }

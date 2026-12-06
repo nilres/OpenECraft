@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En apparatbeteckning får inte vara tom
+A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
 A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
@@ -81,6 +82,7 @@ Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
 An address expected instead of {}	En adress förväntas i stället för {}
+An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 Analog input module	Analog ingångsmodul
 Analog output module	Analog utgångsmodul
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Apparatgrupp {}: {} finns inte i sch
 Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
-Device tag {} must not contain blanks or the separators ; | ,	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | , :
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte
@@ -543,6 +545,7 @@ Enclosure body	Skåpstomme
 Enclosure climate	Kapslingsklimat
 Enclosure light	Skåpbelysning
 Enclosure not found - choose another one in the page properties	Kapslingen hittades inte - välj en annan i sidegenskaperna
+Enclosures and panel items bound to the device of their tag	Kapslingar och layoutobjekt bundna till apparaten för sin beteckning
 Encoder	Pulsgivare
 End bracket	Ändstopp
 End customer	Slutkund
@@ -723,6 +726,7 @@ Hand	Hand
 Hardware version	Hårdvaruversion
 Harness nailboard drawing to scale (SVG)	Spikbräderitning för kabelstam i skala (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: förbindelse {} – {} finns inte i schemat
+Harnesses and cable accessories bound to the device of their tag	Kabelstammar och kabeltillbehör bundna till apparaten för sin beteckning
 Harnesses in 3D (SolidCraft)	Kabelstammar i 3D (SolidCraft)
 Hazardous area zone	Ex-zon
 Heat exchanger	Värmeväxlare

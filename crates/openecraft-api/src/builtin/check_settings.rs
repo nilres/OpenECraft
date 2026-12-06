@@ -4,7 +4,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::checks::{Accepted, Level};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,22 +18,19 @@ impl Plugin for CheckSettings {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "check_settings",
         help: tr_const!("Shows the settings of the project check: checks switched off, changed message levels and accepted messages"),
         params: &[],
-        run: show,
+        run: |c, a| show(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_check",
         help: tr_const!("Switches a check on or off (names as shown by list_checks)"),
@@ -73,7 +70,7 @@ fn level_code(l: Level) -> &'static str {
     }
 }
 
-fn show(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn show(prj: &Project, _: &Args) -> Result<Value, String> {
     let s = &prj.check_settings;
     Ok(json!({
         "disabled": s.disabled,

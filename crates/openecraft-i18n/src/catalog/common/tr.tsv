@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Verileri v
 Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrol ayarları
+Check {} failed: {}	{} kontrolü başarısız oldu: {}
 Checks	Kontroller
 Circuit	Devre
 Circuit breaker	Minyatür devre kesici

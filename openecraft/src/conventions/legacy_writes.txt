@@ -3,7 +3,7 @@
 # commands without a context body (`Spec` entries, `Registry::command`) and the comparisons (`track`, `track_as`, `amend`);
 # `&mut Project` parameters and `Ctx::edit` are not (D-R3). Checked by openecraft/src/conventions/tests.rs; frozen for new
 # entries, the counts may only fall (plans 2-3). One line per file, sorted.
-cli/src/session.rs 6
+cli/src/session.rs 4
 cli/src/tools.rs 1
 cli/src/tools/config.rs 8
 cli/src/tools/devices.rs 1
@@ -22,41 +22,19 @@ cli/src/tools/structure.rs 4
 cli/src/tools/tables.rs 1
 cli/src/tools/vault.rs 2
 crates/openecraft-api/src/builtin.rs 2
-crates/openecraft-api/src/builtin/buildings.rs 4
-crates/openecraft-api/src/builtin/check_settings.rs 1
-crates/openecraft-api/src/builtin/config.rs 2
-crates/openecraft-api/src/builtin/device_boxes.rs 1
-crates/openecraft-api/src/builtin/devices.rs 3
-crates/openecraft-api/src/builtin/electrical.rs 5
-crates/openecraft-api/src/builtin/engineering.rs 2
+crates/openecraft-api/src/builtin/electrical.rs 1
 crates/openecraft-api/src/builtin/grid.rs 6
 crates/openecraft-api/src/builtin/harnesses.rs 3
-crates/openecraft-api/src/builtin/installation.rs 3
-crates/openecraft-api/src/builtin/integration.rs 3
-crates/openecraft-api/src/builtin/languages.rs 2
+crates/openecraft-api/src/builtin/integration.rs 2
 crates/openecraft-api/src/builtin/management.rs 3
 crates/openecraft-api/src/builtin/manufacturing.rs 7
-crates/openecraft-api/src/builtin/pages.rs 4
 crates/openecraft-api/src/builtin/panel.rs 6
 crates/openecraft-api/src/builtin/panel_checks.rs 2
-crates/openecraft-api/src/builtin/plc.rs 3
-crates/openecraft-api/src/builtin/plugs.rs 3
-crates/openecraft-api/src/builtin/potentials.rs 1
 crates/openecraft-api/src/builtin/preplanning.rs 1
-crates/openecraft-api/src/builtin/process.rs 5
 crates/openecraft-api/src/builtin/properties.rs 28
-crates/openecraft-api/src/builtin/racks.rs 1
-crates/openecraft-api/src/builtin/reports.rs 4
-crates/openecraft-api/src/builtin/rooms.rs 1
-crates/openecraft-api/src/builtin/routing.rs 3
-crates/openecraft-api/src/builtin/sheets.rs 3
+crates/openecraft-api/src/builtin/reports.rs 2
 crates/openecraft-api/src/builtin/simulation.rs 11
-crates/openecraft-api/src/builtin/singleline.rs 1
-crates/openecraft-api/src/builtin/structure.rs 5
-crates/openecraft-api/src/builtin/tables.rs 4
-crates/openecraft-api/src/builtin/templates.rs 1
 crates/openecraft-api/src/builtin/terminals.rs 2
-crates/openecraft-api/src/builtin/wiring.rs 5
 crates/openecraft-api/src/external.rs 1
 crates/openecraft-api/src/host.rs 2
 crates/openecraft-core/src/history.rs 1
@@ -78,7 +56,7 @@ openecraft/src/app/drawing_ui.rs 26
 openecraft/src/app/electrical_ui.rs 13
 openecraft/src/app/engineering.rs 17
 openecraft/src/app/field_ui.rs 24
-openecraft/src/app/files.rs 23
+openecraft/src/app/files.rs 21
 openecraft/src/app/find_ui.rs 1
 openecraft/src/app/forms_ui.rs 7
 openecraft/src/app/harness_ui.rs 8

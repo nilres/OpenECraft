@@ -111,25 +111,35 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   fusiona los archivos como texto y escribe en ellos ambas versiones; un archivo así se
   nombra al abrir el proyecto: tome una versión (`git checkout --ours` o `--theirs`) y
   configure el controlador.
-- **Identificadores de los objetos nuevos.** Cada copia de un proyecto dividido empieza los
-  identificadores de sus objetos nuevos en un lugar aleatorio por encima de los
-  identificadores en uso, para que dos personas que añaden objetos en sus ramas no les den
-  los mismos identificadores (por eso los identificadores crecen a saltos, de hasta
-  67 millones por sesión de edición que añade objetos). Es una protección con límites, no
-  una garantía:
-  - La probabilidad de aproximadamente 1 entre 30 000 para dos copias editadas al mismo
-    tiempo vale mientras cada una añada menos de 1 024 objetos. Una sesión que importa una
-    macro grande o copia muchas páginas abarca muchos de los lugares en los que empiezan
-    los identificadores: dos copias que añaden cada una unos 50 000 objetos coinciden
-    aproximadamente 1 vez de cada 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` informa de los identificadores
-    usados más de una vez y `--repair` los renumera: ejecútelo después de una fusión. Una
-    referencia a un identificador así (una conexión a un objeto) no puede saber a cuál de
-    los dos objetos se refería y puede acabar en el equivocado, así que revise lo que
-    nombra la reparación.
-  - Solo la sesión que edita un proyecto empieza sus identificadores de nuevo; leerlo (la
-    comparación, una plantilla, la base de datos de proyectos) no lo hace, y un proyecto
-    creado a partir de una plantilla sigue contando.
+- **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
+  o una carpeta de proyecto crea sus objetos con un número de cliente propio, de modo que
+  dos personas que añaden objetos en sus ramas no les dan los mismos identificadores. El
+  número se elige al azar entre los libres del 1 al 63 la primera vez que un ordenador
+  edita el proyecto y se registra en `data/clients/<n>.json` con un identificador formado
+  a partir de un identificador aleatorio del ordenador y del proyecto, de modo que un clon
+  nuevo en el mismo ordenador vuelve a tomarlo. El contador de los identificadores de una
+  copia de trabajo no forma parte de los archivos del proyecto: cada ordenador lo lleva en
+  `computer.json` en su carpeta de datos local (en Windows `%LOCALAPPDATA%`, que un perfil
+  móvil no se lleva consigo), que el editor y la línea de comandos comparten, de modo que
+  ningún identificador se da dos veces, tampoco tras un cambio de rama o un deshacer.
+  Donde ese archivo no se puede escribir (sin carpeta de datos, un navegador que no guarda
+  nada), una ejecución toma un número libre solo para sí y no registra ninguno.
+  - Dos ordenadores que eligieron el mismo número antes de que ninguno hiciera push (cerca
+    de 1 entre 63 para dos copias) se encuentran en un conflicto de fusión de
+    `data/clients/<n>.json`. La copia local aún no se renumera: cierre el proyecto en el
+    editor y termine toda sesión MCP que lo use, cancele la fusión (`git merge --abort`),
+    devuelva la rama a la traída, vuelva a abrir el proyecto y vuelva a hacer los cambios
+    locales; el ordenador toma entonces otro número.
+  - Dos copias de un proyecto editadas a la vez en un mismo ordenador (dos clones o
+    worktrees abiertos en dos editores, o el editor y una sesión MCP) comparten su número y
+    pueden dar los mismos identificadores. Ejecute
+    `openecraft-cli -p plant/plant.oecp check_project_data` después de fusionarlas: informa
+    de los identificadores usados más de una vez y `--repair` los renumera.
+  - Solo la sesión que edita un proyecto toma un número; leerlo (la comparación, una
+    plantilla, la base de datos de proyectos) no lo hace. Un proyecto creado a partir de
+    una plantilla sigue contando como cliente 0 hasta que se guarda como carpeta de
+    proyecto o proyecto dividido; entonces toma el número del ordenador como cualquier
+    copia de trabajo. Un archivo de proyecto único sigue siendo cliente 0.
 - **Cambios de otro programa mientras el proyecto está abierto** (un `git pull`, un segundo
   editor): el guardado escribe solo los archivos que este lado ha cambiado y conserva los
   demás; el editor y una sesión MCP leen entonces el proyecto de nuevo, de modo que muestra

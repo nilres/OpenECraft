@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Modificare
 Channel	Canal
 Characteristic	Caracteristică
 Check settings	Setări de verificare
+Check {} failed: {}	Verificarea {} a eșuat: {}
 Checks	Verificări
 Circuit	Circuit
 Circuit breaker	Întrerupător automat
