@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Медная ши
 Copper bar {}: {} mm are too thick for {}	Медная шина {}: толщина {} мм слишком велика для {}
 Copper bar {}: {} segments need {} bends	Медная шина {}: для участков ({}) требуется гибов: {}
 Copper-bonded steel	Омеднённая сталь
+Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там
@@ -2547,4 +2548,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
-Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза

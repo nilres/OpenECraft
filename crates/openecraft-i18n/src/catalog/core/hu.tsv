@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	{} rézsín: {} m
 Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: {}
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
+Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	A(z) {}. lapon lévő sarok nem illik a vezetékeihez: mindkét irányában egy vezeték kell, és nem lehet ott csatlakozási pont
@@ -2547,4 +2548,3 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 … {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot
-Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen

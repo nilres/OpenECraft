@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hörnet på sida {} passar inte sina ledare: det behöver en ledare i var och en av sina två riktningar och ingen anslutningspunkt där
@@ -2547,4 +2548,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 … {} more rows – see Reports window / CSV export	… {} rader till – se rapportfönstret / CSV-export
-Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}

@@ -442,6 +442,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kupferschiene {}:
 Copper bar {}: {} mm are too thick for {}	Kupferschiene {}: {} mm sind zu dick für {}	Barre de cuivre {} : {} mm sont trop épais pour {}	Pletina de cobre {}: {} mm son demasiado gruesos para {}
 Copper bar {}: {} segments need {} bends	Kupferschiene {}: {} Abschnitte brauchen {} Biegungen	Barre de cuivre {} : {} segments nécessitent {} pliages	Pletina de cobre {}: {} tramos necesitan {} dobleces
 Copper-bonded steel	Verkupferter Stahl	Acier cuivré	Acero cobreado
+Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
@@ -3134,4 +3135,3 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}

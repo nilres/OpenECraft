@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kuparikisko {}: {
 Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu koneelle {}
 Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {} taivutusta
 Copper-bonded steel	Kuparipinnoitettu teräs
+Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
@@ -2549,4 +2550,3 @@ yellow	keltainen
 {}{} is {} mm off its position (tolerance {} mm)	{}{} poikkeaa paikastaan {} mm (toleranssi {} mm)
 ~ length assumed: no wire of the connector has a length	~ pituus oletettu: millään liittimen johtimella ei ole pituutta
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
-Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran

@@ -333,6 +333,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	铜排 {}：{} mm
 Copper bar {}: {} mm are too thick for {}	铜排 {}：{} mm 对于 {} 来说太厚
 Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折弯
 Copper-bonded steel	铜包钢
+Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
@@ -2454,4 +2455,3 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 … {} more rows – see Reports window / CSV export	… 还有 {} 行 – 请参阅报表窗口 / CSV 导出
-Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
