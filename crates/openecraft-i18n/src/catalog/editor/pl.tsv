@@ -1144,6 +1144,7 @@ Inserted {}	Wstawiono {}
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
 Install OpenECraft {}	Zainstaluj OpenECraft {}
+Install OpenECraft {} by hand	Zainstaluj OpenECraft {} ręcznie
 Install update	Zainstaluj aktualizację
 Install updates automatically	Instaluj aktualizacje automatycznie
 Installation conditions of the conductors	Warunki ułożenia przewodów
@@ -1610,6 +1611,7 @@ Open or create a project first	Najpierw otwórz lub utwórz projekt
 Open project	Otwórz projekt
 Open project server	Otwórz serwer projektów
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otwieraj projekty i pliki z Autodesk Vault, umieszczaj projekt, eksporty i modele 3D w magazynie Vault
+Open the disk image	Otwórz obraz dysku
 Open the project	Otwórz projekt
 Open the selection: its properties, in the floor plan its face	Otwarcie zaznaczenia: jego właściwości, w rzucie jego widok
 Open to {}: wires cross beside the mounting plates	Otwarte do {}: przewody przechodzą obok płyt montażowych
@@ -1637,6 +1639,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft zak
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft zaktualizowano do wersji {}. Oto nowe funkcje wersji wydanych od ostatnio używanej:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Dostępny jest OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} został pobrany, ale nie udało się go zainstalować
 OpenECraft {} is installed and starts next time	OpenECraft {} jest zainstalowany i uruchomi się następnym razem
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} zostanie zainstalowany po zamknięciu programu OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nie zostanie zainstalowany przy tym zamknięciu OpenECraft
@@ -1651,6 +1654,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Otwieranie {}…
 Opens	Otwieranie
 Opens its properties (in the 3D view: turns the view to it)	Otwiera jego właściwości (w widoku 3D: obraca widok w jego stronę)
+Opens the downloaded disk image: drag OpenECraft into Applications	Otwiera pobrany obraz dysku: przeciągnij OpenECraft do folderu Aplikacje
 Opens the page of the release	Otwiera stronę wydania
 Opens the pages for printing in the browser with its print dialog	Otwiera strony do druku w przeglądarce z jej oknem dialogowym drukowania
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt
@@ -2482,6 +2486,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu
 The dictionary is empty: collect the texts from the project.	Słownik jest pusty: zbierz teksty z projektu.
+The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
@@ -2848,6 +2853,7 @@ inherited: {}	dziedziczone: {}
 kW	kW
 known	znana
 low side at the rear	niska strona z tyłu
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS nie pozwala OpenECraft zastąpić {}: zezwól OpenECraft w Ustawieniach systemowych › Prywatność i ochrona › Zarządzanie aplikacjami albo zainstaluj pobraną wersję ręcznie
 male	męski
 manual	ręcznie
 max. {} °C	maks. {} °C

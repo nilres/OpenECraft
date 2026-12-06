@@ -37,10 +37,13 @@ sich daran ausprobieren.
   betrifft.
 - Das erste *Datei › Speichern* eines neuen Projekts schreibt in der Desktop-Version einen **Projektordner** `Name.oecproj` (der
   Ordner enthält die Datei `Name.oecproj` mit Name, Dateiformat, Projekt-ID und Normen,
-  `project.oecdb` (die Seiten und Daten in einer SQLite-Datenbank), der Ordner `documents` für eingebettete Dateien,
+  `project.json`, die Ordner `pages`, `data`, `documents` für eingebettete Dateien,
   `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. *Projekt
   archivieren…* (`.oecz`) packt den Ordner mit seinen `library`-Dateien in eine Datei zum
-  Versenden. Grenzen: Die Dateien in `library`, `documents` und `models` werden noch nacheinander außerhalb der Datenbanktransaktion geschrieben; halten Sie eine Kopie bereit oder nutzen Sie git. Die Zeilen des Projekts liegen in der Datenbank, die ein Speichern in einer Transaktion schreibt; ein Ordner aus geteilten Dateien (eine ältere Version) wird beim Öffnen umgewandelt, nach einer Kopie als `<Ordner>.split.bak`. Die Web-Version behält ihre einzelne Datei.
+  Versenden. Grenzen: Ein Speichern schreibt mehrere Dateien nacheinander und ist über
+  sie hinweg noch nicht journalisiert, sodass ein Absturz mitten im Speichern eine
+  Mischung aus alten und neuen Dateien hinterlassen kann; halten Sie eine Kopie bereit
+  oder nutzen Sie git. Die Web-Version behält ihre einzelne Datei.
 - *Datei › Projekt schließen* (Strg+Umschalt+F4) schließt das Projekt, fragt bei
   ungespeicherten Änderungen nach dem Speichern und schließt seine Schaltplanseiten,
   Aufbaupläne und Werkzeuge: nur *Datei › Start* bleibt, bis ein Projekt geöffnet oder
