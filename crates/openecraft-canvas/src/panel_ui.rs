@@ -283,7 +283,7 @@ fn temperature_rise_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     egui::CollapsingHeader::new(tr("Temperature-rise verification (IEC 61439-1)")).id_salt("temperature_rise").show(ui, |ui| {
         egui::Grid::new("prise").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("Horizontal partitions"));
-            ui.add(egui::DragValue::new(&mut c.partitions).range(0..=3)).on_hover_text(tr("Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)"));
+            ui.add(egui::DragValue::new(&mut c.partitions).range(0..=3).clamp_existing_to_range(false)).on_hover_text(tr("Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)"));
             ui.end_row();
             ui.label(tr("Air inlet"));
             ui.add(egui::DragValue::new(&mut c.inlet).speed(10.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" cm²"))
@@ -311,7 +311,7 @@ fn temperature_rise_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
                 ui.label(tr("Effective cooling surface"));
                 ui.label(format!("{:.2} m²", calc.surface));
                 ui.end_row();
-                ui.label("k / c / d / x");
+                ui.label(tr("k / c / d / x"));
                 ui.label(format!("{:.3} / {:.2} / {:.2} / {:.3}", calc.k, calc.c, calc.d, calc.x));
                 ui.end_row();
                 ui.label(tr("Air temperature rise"));
