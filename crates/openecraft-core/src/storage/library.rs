@@ -240,6 +240,10 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
             Source::List { folder, key } => {
                 let prefix = format!("data/{folder}/");
                 let paths: Vec<String> = files.keys().filter(|p| p.starts_with(&prefix) && p.ends_with(".json")).cloned().collect();
+                // A list kept whole (a repeated key), or not written now and held by the folder as records: its IDs stay in the index.
+                if files.contains_key(&format!("data/{folder}.json")) || (paths.is_empty() && !on_disk(&item_dir(kind))) {
+                    left.extend(ids.remove_entry(kind.name));
+                }
                 for path in paths {
                     if path == format!("{prefix}order.json") {
                         let stems: Vec<String> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;

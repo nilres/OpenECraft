@@ -261,6 +261,28 @@ fn the_ids_of_a_kind_left_in_its_record_stay_in_the_index() {
     assert!(!std::str::from_utf8(&some[storage::INDEX]).unwrap().contains(&m1));
 }
 
+#[test]
+fn the_ids_of_parts_kept_in_one_record_stay_in_the_index() {
+    let mut prj = with_every_kind();
+    let repeated = prj.parts[0].clone();
+    prj.parts.push(repeated);
+    let id = prj.library_ids["part"][&prj.parts[1].number].clone();
+    let mut files = storage::split(&prj).unwrap();
+    assert!(files.contains_key("data/parts.json"));
+    extract(&mut files).unwrap();
+    assert!(!files.keys().any(|p| p.starts_with("library/general/part/")));
+    assert!(std::str::from_utf8(&files[storage::INDEX]).unwrap().contains(&id));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.library_ids, prj.library_ids);
+    // A commit without the parts: their ids stay in the index unless the folder has their files.
+    let mut some = storage::split(&prj).unwrap();
+    some.remove("data/parts.json");
+    extract_with(&mut some, |_| false).unwrap();
+    assert!(std::str::from_utf8(&some[storage::INDEX]).unwrap().contains(&id));
+}
+
 /// The project read from `files` with a copy of the file of the title block `TB` whose item is named `TB copy`.
 fn with_a_copy(files: &Files) -> Project {
     let path = format!("library/general/title_block/{}.json", storage::file_stem("TB"));
