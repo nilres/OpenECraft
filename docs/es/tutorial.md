@@ -37,7 +37,7 @@ pasos siguientes se pueden probar en él.
 - El primer *Archivo › Guardar* de un proyecto nuevo escribe, en la versión de escritorio, una **carpeta de proyecto** `Name.oecproj` (la carpeta contiene el archivo `Name.oecproj` con el nombre, el formato
   de archivo, el ID del proyecto y las normas, `project.json`, las carpetas `pages`,
   `data`, `documents` para los archivos incrustados, `models` y, cuando el proyecto las
-  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe y macro en
+  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución, plantilla de página y capa en
   `library/general/<kind>/`). Después, una carpeta de proyecto se guarda con cada cambio, también al deshacer y rehacer: ya no hay nada que guardar, y *Archivo › Guardar como…* escribe una
   carpeta nueva. *Archivar proyecto…* (`.oecz`) empaqueta la carpeta, con sus archivos
   `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos

@@ -389,6 +389,9 @@ impl Session {
             // Devices placed in any way get their hidden id now, so it stays the same in every write.
             if let Some(prj) = &mut self.project {
                 prj.sync_device_ids();
+                if let Some(h) = &self.history {
+                    prj.follow_library_ids(h.committed());
+                }
             }
         }
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {

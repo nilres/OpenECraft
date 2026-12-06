@@ -337,6 +337,7 @@ fn with_items() -> Project {
         prj.forms.title_blocks.push(crate::model::forms::Form { name: name.into(), ..Default::default() });
     }
     prj.forms.frames.push(serde_json::from_str(r#"{"name": "F1"}"#).unwrap());
+    prj.sync_device_ids();
     prj
 }
 
@@ -1082,5 +1083,56 @@ fn the_first_commit_to_a_folder_of_layout_2_writes_every_file_canonically() {
     }
     assert!(!store.pages_stale(&edited).unwrap());
     assert!(store.load().unwrap().project == edited);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_renamed_item_keeps_its_id_through_the_folder() {
+    let dir = temp_dir("library-ids").join("plant");
+    let mut prj = with_items();
+    prj.sync_library_ids();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let id = prj.library_ids["title_block"]["TB1"].clone();
+    let before = disk(&dir);
+    assert_eq!(folder.save(&prj).unwrap().changed, 0);
+    assert_eq!(disk(&dir), before);
+    let mut edited = folder.load().unwrap().project;
+    assert!(edited == prj);
+    edited.forms.title_blocks.iter_mut().find(|f| f.name == "TB1").unwrap().name = "TB9".into();
+    edited.sync_library_ids();
+    folder.commit(&crate::store::Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let loaded = folder.load().unwrap().project;
+    assert!(loaded == edited);
+    assert_eq!(loaded.library_ids["title_block"]["TB9"], id);
+    let file = |name: &str| dir.join(format!("library/general/title_block/{}.json", storage::file_stem(name)));
+    assert!(std::fs::read_to_string(file("TB9")).unwrap().contains(&id) && !file("TB1").exists());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A folder of an older version: its item files name ids derived from their keys.
+#[test]
+fn a_folder_with_derived_ids_gets_uuids_with_the_first_edit() {
+    let dir = temp_dir("library-derived").join("plant");
+    let prj = with_items();
+    assert!(prj.library_ids.is_empty());
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let part = library_files(&dir).into_iter().find(|f| f.starts_with("library/general/part/")).unwrap();
+    let old = std::fs::read_to_string(dir.join(&part)).unwrap();
+    let loaded = folder.load().unwrap().project;
+    assert!(loaded == prj && loaded.library_ids.is_empty());
+    let mut edited = loaded.clone();
+    edited.parts[0].description.push_str(" (edited)");
+    edited.sync_library_ids();
+    folder.commit(&crate::store::Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    // Every item file names its UUIDv7 now, also those of the items not edited.
+    let now = std::fs::read_to_string(dir.join(&part)).unwrap();
+    let number = &edited.parts.iter().find(|p| part.ends_with(&format!("{}.json", storage::file_stem(&p.number)))).unwrap().number;
+    let id = &edited.library_ids["part"][number];
+    assert!(crate::uuid::is_v7(id) && now.contains(id.as_str()) && now != old);
+    let reloaded = folder.load().unwrap().project;
+    assert!(reloaded == edited);
+    let before = disk(&dir);
+    assert_eq!(folder.save(&reloaded).unwrap().changed, 0);
+    assert_eq!(disk(&dir), before);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
