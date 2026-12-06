@@ -22,6 +22,8 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
+A format needs at least one element	Bir biçim en az bir öğe gerektirir
+A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
@@ -1872,6 +1874,7 @@ The coordinates of the reference point {} are not valid	{} referans noktasının
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} sayfanın çizimi sayfanın çizim alanından büyük: sığdırma seçeneği onu küçültür
+The element would run into the text around it; put it in parentheses	Öğe çevresindeki metinle birleşir; parantez içine alın
 The embedded document {} is damaged	Gömülü belge {} hasarlı
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
@@ -2278,6 +2281,7 @@ yellow	sarı
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
+{} is not a name	{} bir ad değil
 {} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
 {} is not a time	{} bir süre değil

@@ -22,6 +22,8 @@
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
+A format needs at least one element	Um formato precisa de pelo menos um elemento
+A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
@@ -1873,6 +1875,7 @@ The coordinates of the reference point {} are not valid	As coordenadas do ponto 
 The corners of the plot boundary must be numbers	Os vértices do limite do terreno devem ser números
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	O desenho de {} folhas é maior que a área de desenho da página: a opção de ajuste o reduz
+The element would run into the text around it; put it in parentheses	O elemento se uniria ao texto ao redor; coloque-o entre parênteses
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
@@ -2279,6 +2282,7 @@ yellow	amarelo
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
+{} is not a name	{} não é um nome
 {} is not a number	{} não é um número
 {} is not a property of {}	{} não é uma propriedade de {}
 {} is not a time	{} não é um tempo

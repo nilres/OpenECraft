@@ -22,6 +22,8 @@
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
 A device tag must not be empty	Позначення пристрою не може бути порожнім
+A format needs at least one element	Формату потрібен принаймні один елемент
+A let line is a variable, not an element	Рядок let — це змінна, а не елемент
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
@@ -1873,6 +1875,7 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
+The element would run into the text around it; put it in parentheses	Елемент злився б з навколишнім текстом; візьміть його в дужки
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
@@ -2279,6 +2282,7 @@ yellow	жовтий
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
+{} is not a name	{} не є іменем
 {} is not a number	{} не є числом
 {} is not a property of {}	{} не є властивістю {}
 {} is not a time	{} не є значенням часу

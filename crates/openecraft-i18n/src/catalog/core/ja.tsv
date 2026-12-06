@@ -19,6 +19,8 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
+A format needs at least one element	フォーマットには少なくとも 1 つの要素が必要です
+A let line is a variable, not an element	let 行は変数であり、要素ではありません
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -1832,6 +1834,7 @@ The coordinates of the reference point {} are not valid	基準点 {} の座標�
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
+The element would run into the text around it; put it in parentheses	要素が周囲のテキストとつながります。括弧で囲んでください
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
@@ -2229,6 +2232,7 @@ yellow	黄
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
+{} is not a name	{} は名前ではありません
 {} is not a number	{} は数値ではありません
 {} is not a property of {}	{} は {} のプロパティではありません
 {} is not a time	{} は時間ではありません

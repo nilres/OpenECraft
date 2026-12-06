@@ -19,6 +19,8 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 A device tag must not be empty	设备标识不能为空
+A format needs at least one element	格式至少需要一个元素
+A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
@@ -1805,6 +1807,7 @@ The coordinates of the reference point {} are not valid	参考点 {} 的坐标�
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
+The element would run into the text around it; put it in parentheses	该元素会与周围的文本连在一起；请将其放在括号中
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
@@ -2199,6 +2202,7 @@ yellow	黄色
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
+{} is not a name	{} 不是名称
 {} is not a number	{} 不是数字
 {} is not a property of {}	{} 不是 {} 的属性
 {} is not a time	{} 不是时间值

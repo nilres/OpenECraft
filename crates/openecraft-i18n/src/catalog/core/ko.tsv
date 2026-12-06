@@ -19,6 +19,8 @@
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
+A format needs at least one element	형식에는 요소가 하나 이상 필요합니다
+A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
@@ -1811,6 +1813,7 @@ The coordinates of the reference point {} are not valid	기준점 {}의 좌표�
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	시트 {}개의 도면이 페이지의 도면 영역보다 큽니다: 맞춤 옵션이 도면을 축소합니다
+The element would run into the text around it; put it in parentheses	요소가 주변 텍스트와 이어집니다. 괄호로 묶으십시오
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
@@ -2208,6 +2211,7 @@ yellow	노랑
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
+{} is not a name	{}은(는) 이름이 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다
 {} is not a time	{}은(는) 시간이 아닙니다

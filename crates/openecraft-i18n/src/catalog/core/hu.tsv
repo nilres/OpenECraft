@@ -22,6 +22,8 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
+A format needs at least one element	Egy formátumnak legalább egy elemre van szüksége
+A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
@@ -1873,6 +1875,7 @@ The coordinates of the reference point {} are not valid	A(z) {} referenciapont k
 The corners of the plot boundary must be numbers	A telekhatár sarkainak számoknak kell lenniük
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lap rajza nagyobb az oldal rajzterületénél: az illesztés opció lekicsinyíti
+The element would run into the text around it; put it in parentheses	Az elem összeolvadna a körülötte lévő szöveggel; tegye zárójelbe
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
@@ -2279,6 +2282,7 @@ yellow	sárga
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
+{} is not a name	{} nem név
 {} is not a number	A(z) {} nem szám
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
 {} is not a time	A(z) {} nem időérték

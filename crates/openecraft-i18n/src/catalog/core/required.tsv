@@ -35,8 +35,10 @@ A device box needs a width and a height of at least one grid step (4 mm)	Eine Ge
 A device name names row {}, which the file lacks	Ein Betriebsmittelname nennt die Zeile {}, die in der Datei fehlt	Un nom d'appareil désigne la ligne {}, que le fichier n'a pas	Un nombre de aparato nombra la fila {}, que falta en el archivo
 A device tag must not be empty	Ein Betriebsmittelkennzeichen darf nicht leer sein	Un repère d'appareil ne doit pas être vide	Una designación de dispositivo no debe estar vacía
 A fax image of the PDF file cannot be read	Ein Faxbild der PDF-Datei kann nicht gelesen werden	Une image fax du fichier PDF ne peut pas être lue	No se puede leer una imagen de fax del archivo PDF
+A format needs at least one element	Ein Format braucht mindestens ein Element	Un format a besoin d'au moins un élément	Un formato necesita al menos un elemento
 A global replacement table has no next level to fall back to	Eine globale Ersetzungstabelle hat keine nächste Ebene, auf die sie zurückfallen könnte	Une table de remplacement globale n'a pas de niveau suivant vers lequel se replier	Una tabla de sustitución global no tiene un nivel siguiente al que recurrir
 A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	Una capa necesita un nombre
+A let line is a variable, not an element	Eine let-Zeile ist eine Variable, kein Element	Une ligne let est une variable, pas un élément	Una línea let es una variable, no un elemento
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
 A link joins building entries of two different rooms	Eine Verbindung verbindet Gebäudeeinführungen zweier verschiedener Räume	Une liaison relie les entrées de bâtiment de deux pièces différentes	Un enlace une entradas de edificio de dos salas distintas
@@ -2190,6 +2192,7 @@ The drawing has nothing in the area of the title block	Die Zeichnung hat nichts 
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Die Zeichnung von {} Blättern ist größer als die Zeichenfläche der Seite: die Option zum Einpassen verkleinert sie	Le dessin de {} feuilles est plus grand que la zone de dessin de la page : l'option d'ajustement le réduit	El dibujo de {} hojas es mayor que el área de dibujo de la página: la opción de ajuste lo reduce
 The edit would change the released pages {}: start the next revision (parameter start_revision) to change them	Die Änderung würde die freigegebenen Seiten {} ändern: Starten Sie die nächste Revision (Parameter start_revision), um sie zu ändern	La modification changerait les pages libérées {} : démarrez la révision suivante (paramètre start_revision) pour les modifier	El cambio modificaría las páginas liberadas {}: inicie la revisión siguiente (parámetro start_revision) para cambiarlas
 The edit would change the released pages {}: start the next revision to change them	Die Änderung würde die freigegebenen Seiten {} ändern: Starten Sie die nächste Revision, um sie zu ändern	La modification changerait les pages libérées {} : démarrez la révision suivante pour les modifier	El cambio modificaría las páginas liberadas {}: inicie la revisión siguiente para cambiarlas
+The element would run into the text around it; put it in parentheses	Das Element würde in den Text daneben übergehen; setzen Sie es in Klammern	L'élément se fondrait dans le texte voisin ; mettez-le entre parenthèses	El elemento se uniría al texto que lo rodea; póngalo entre paréntesis
 The embedded document {} is damaged	Das eingebettete Dokument {} ist beschädigt	Le document intégré {} est endommagé	El documento incrustado {} está dañado
 The file is damaged or not a project of Elektroplanung	Die Datei ist beschädigt oder kein Projekt von Elektroplanung	Le fichier est endommagé ou n'est pas un projet d'Elektroplanung	El archivo está dañado o no es un proyecto de Elektroplanung
 The file is empty	Die Datei ist leer	Le fichier est vide	El archivo está vacío
@@ -2728,6 +2731,7 @@ yellow	gelb	jaune	amarillo
 {} is not a PNG, JPEG or SVG image	{} ist kein PNG-, JPEG- oder SVG-Bild	{} n'est pas une image PNG, JPEG ou SVG	{} no es una imagen PNG, JPEG o SVG
 {} is not a busbar machine	{} ist keine Schienenbearbeitungsmaschine	{} n'est pas une machine à barres	{} no es una máquina de pletinas
 {} is not a date	{} ist kein Datum	{} n'est pas une date	{} no es una fecha
+{} is not a name	{} ist kein Name	{} n'est pas un nom	{} no es un nombre
 {} is not a number	{} ist keine Zahl	{} n'est pas un nombre	{} no es un número
 {} is not a picture or PDF file: {}	{} ist keine Bild- oder PDF-Datei: {}	{} n'est pas un fichier image ou PDF : {}	{} no es un archivo de imagen ni PDF: {}
 {} is not a position	{} ist keine Position	{} n'est pas une position	{} no es una posición
