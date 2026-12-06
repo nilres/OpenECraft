@@ -319,7 +319,12 @@ air/air heat exchanger (W/K, when the degree of protection must be kept) or cool
 output, heater output that also keeps the inside above the dew point of the ambient air
 (relative humidity); report *Enclosure climate*, the check warns when cooling is needed.
 The panel *Cooling estimate (IEC 60890)* sizes fans and coolers with a linear heat
-balance; it is not the temperature-rise verification of IEC 61439-1, 10.10.
+balance; it is not the temperature-rise verification of IEC 61439-1, 10.10. That one
+is the panel *Temperature-rise verification (IEC 61439-1)* beside it, with the
+horizontal partitions and the air inlet and outlet openings of the enclosure (IEC/TR
+60890) and the result: the power loss at 80 % of the rated currents against the
+permissible power loss of the enclosure part, or the air temperature rise at mid-height
+and at the top with the devices too warm.
 
 The heat map of the mounting plate stratifies the mean temperature and adds a plume
 above every device with power loss data; horizontal ducts hold plumes back (warm air

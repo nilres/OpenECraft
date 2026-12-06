@@ -31,7 +31,7 @@ mod starters;
 pub const BUILTIN: [(&str, &str); 6] = [
     (tr_const!("Empty (IEC 60204-1)"), tr_const!("One schematic page, the potentials of IEC 60204-1")),
     (tr_const!("Machine"), tr_const!("Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams")),
-    (tr_const!("Distribution board (IEC 61439)"), tr_const!("Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports")),
+    (tr_const!("Distribution board (IEC 61439)"), tr_const!("Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports")),
     (tr_const!("Motor starter direct on line"), tr_const!("A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials")),
     (tr_const!("Motor starter star-delta"), tr_const!("A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages")),
     (tr_const!("Motor starter reversing"), tr_const!("A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages")),
@@ -136,7 +136,7 @@ pub fn builtin(name: &str) -> Option<Project> {
             add(&mut prj, "2", tr("Single-line diagram"), PageKind::Overview, "", "");
             add(&mut prj, "3", tr("Incoming supply"), PageKind::Schematic, "", "");
             add(&mut prj, "4", tr("Outgoing circuits"), PageKind::Schematic, "", "");
-            for (n, k) in [("5", ReportKind::BillOfMaterials), ("6", ReportKind::Climate), ("7", ReportKind::ShortCircuit)] {
+            for (n, k) in [("5", ReportKind::BillOfMaterials), ("6", ReportKind::Climate), ("7", ReportKind::TemperatureRise), ("8", ReportKind::ShortCircuit)] {
                 add(&mut prj, n, k.title(), PageKind::Report(k.into()), "", "");
             }
         }

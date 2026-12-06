@@ -432,6 +432,9 @@ pub enum ReportKind {
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
     Climate,
+    /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
+    /// 10.10.4: permissible power loss, IEC/TR 60890).
+    TemperatureRise,
     Marking,
     HoseList,
     PctLoops,
@@ -473,7 +476,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 53] = [
+    pub const ALL: [ReportKind; 54] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -502,6 +505,7 @@ impl ReportKind {
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
         ReportKind::Climate,
+        ReportKind::TemperatureRise,
         ReportKind::Marking,
         ReportKind::HoseList,
         ReportKind::PctLoops,
@@ -556,6 +560,7 @@ impl ReportKind {
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
+            ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
             ReportKind::HoseList => tr_const!("Hose list"),
             ReportKind::PctLoops => tr_const!("PCT loop overview"),
@@ -620,6 +625,7 @@ impl ReportKind {
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
             ReportKind::Climate => "climate",
+            ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
             ReportKind::HoseList => "hose_list",
             ReportKind::PctLoops => "pct_loops",

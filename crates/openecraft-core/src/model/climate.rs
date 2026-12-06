@@ -24,6 +24,23 @@ pub struct Climate {
     /// Relative humidity of the ambient air at the highest ambient temperature (%);
     /// 0: condensation is not considered.
     pub humidity: f32,
+    /// Horizontal partitions inside the enclosure (IEC/TR 60890 factor d), 0 to 3.
+    #[serde(skip_serializing_if = "is_zero_u8")]
+    pub partitions: u8,
+    /// Ventilation openings of natural convection: air inlet and outlet area (cm²);
+    /// 0: none (IEC/TR 60890).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub inlet: f32,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub outlet: f32,
+}
+
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
+}
+
+fn is_zero_u8(v: &u8) -> bool {
+    *v == 0
 }
 
 /// How the enclosure is installed: decides which of its faces give off heat.

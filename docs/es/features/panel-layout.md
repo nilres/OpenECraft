@@ -368,6 +368,11 @@ ambiente (humedad relativa); informe *Climatización de armarios*, la comprobaci
 advierte cuando se necesita refrigeración. El panel *Estimación de la refrigeración
 (IEC 60890)* dimensiona ventiladores y equipos de refrigeración con un balance térmico
 lineal; no es la verificación del calentamiento según IEC 61439-1, 10.10.
+Esa es el panel *Verificación del calentamiento (IEC 61439-1)* de al lado, con las
+separaciones horizontales y las aberturas de entrada y salida de aire de la envolvente
+(IEC/TR 60890) y el resultado: las pérdidas al 80 % de las intensidades asignadas
+frente a la potencia disipada admisible del artículo de envolvente, o el calentamiento
+del aire a media altura y arriba con los dispositivos demasiado calientes.
 
 El mapa térmico de la placa de montaje estratifica la temperatura media y añade un
 penacho sobre cada dispositivo con datos de potencia disipada; las canaletas horizontales

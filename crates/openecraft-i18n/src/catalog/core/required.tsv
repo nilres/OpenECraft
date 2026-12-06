@@ -83,7 +83,9 @@ Address {} is used by {} and {}	Adresse {} wird von {} und {} verwendet	L'adress
 Adhesive	Kleben	Collé	Adhesivo
 Adjustable output voltage	Einstellbare Ausgangsspannung	Tension de sortie réglable	Tensión de salida ajustable
 Administer the server	Server verwalten	Administrer le serveur	Administrar el servidor
+Ae (m²)	Ae (m²)	Ae (m²)	Ae (m²)
 Air dryer	Drucklufttrockner	Sécheur d'air	Secador de aire
+Air outlet smaller than 1.1 times the inlet	Luftaustritt kleiner als das 1,1-Fache des Eintritts	Sortie d'air inférieure à 1,1 fois l'entrée	Salida de aire menor que 1,1 veces la entrada
 Air receiver	Druckluftbehälter	Réservoir d'air comprimé	Depósito de aire comprimido
 Alarm limit H	Alarmgrenze H	Seuil d'alarme H	Límite de alarma H
 Alarm limit HH	Alarmgrenze HH	Seuil d'alarme HH	Límite de alarma HH
@@ -261,6 +263,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} ist ein {}-Kabel an einer {}-
 Cable {} is used for {} bus connections	Kabel {} wird für {} Busverbindungen verwendet	Le câble {} est utilisé pour {} liaisons bus	El cable {} se usa para {} conexiones de bus
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} braucht einen Biegeradius von {} mm, Energiekette {} hat {} mm	Le câble {} nécessite un rayon de courbure de {} mm, la chaîne {} a {} mm	El cable {} necesita un radio de curvatura de {} mm, la cadena {} tiene {} mm
 Cables and wire numbers	Kabel und Leitungsnummern	Câbles et numéros de fils	Cables y números de hilo
+Calculation, IEC/TR 60890 (10.10.4.3)	Berechnung, IEC/TR 60890 (10.10.4.3)	Calcul, IEC/TR 60890 (10.10.4.3)	Cálculo, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Kurvenschalter Öffner	Interrupteur à profil de came NF	Interruptor de perfil de leva NC
 Cam profile switch NO	Kurvenschalter Schließer	Interrupteur à profil de came NO	Interruptor de perfil de leva NA
 Cam switch NC	Nockenschalter Öffner	Interrupteur à came NF	Interruptor de leva NC
@@ -434,7 +437,7 @@ Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interrupto
 Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario y cortocircuito
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima, Erwärmungsnachweis und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire, vérification de l'échauffement et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario, verificación del calentamiento y cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
@@ -1187,6 +1190,7 @@ Mission time	Gebrauchsdauer	Durée de mission	Tiempo de misión
 Moisture	Feuchte	Humidité	Humedad
 Moment of inertia	Trägheitsmoment	Moment d'inertie	Momento de inercia
 Monitoring and protection	Überwachung und Schutz	Surveillance et protection	Supervisión y protección
+More than three horizontal partitions	Mehr als drei waagerechte Zwischenböden	Plus de trois cloisons horizontales	Más de tres separaciones horizontales
 Motion detector	Bewegungsmelder	Détecteur de mouvement	Detector de movimiento
 Motion {} of the simulation: no device {} in the circuit	Bewegung {} der Simulation: kein Betriebsmittel {} in der Schaltung	Mouvement {} de la simulation : aucun appareil {} dans le circuit	Movimiento {} de la simulación: no hay ningún aparato {} en el circuito
 Motion {} of the simulation: nothing moves it	Bewegung {} der Simulation: Nichts bewegt sie	Mouvement {} de la simulation : rien ne le déplace	Movimiento {} de la simulación: nada lo mueve
@@ -1277,6 +1281,7 @@ No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Se
 No device connection point with this id on the page	Kein Geräteanschlusspunkt mit dieser ID auf der Seite	Aucun point de connexion d'appareil avec cet ID sur la page	No hay ningún punto de conexión del dispositivo con este ID en la página
 No devices to add to the single-line diagram	Keine Geräte, die in den Übersichtsschaltplan aufzunehmen sind	Aucun appareil à ajouter au schéma unifilaire	No hay equipos que añadir al esquema unifilar
 No document embedded - choose a file in the page properties	Kein Dokument eingebettet - Datei in den Seiteneigenschaften wählen	Aucun document intégré - choisissez un fichier dans les propriétés de la page	Ningún documento incrustado - elija un archivo en las propiedades de la página
+No enclosure: an open assembly	Kein Gehäuse: eine offene Schaltgerätekombination	Pas d'enveloppe : un ensemble ouvert	Sin envolvente: un conjunto abierto
 No ferrule for {} at {} (wire to {})	Keine Aderendhülse für {} an {} (Leitung nach {})	Aucun embout pour {} en {} (fil vers {})	Ninguna puntera para {} en {} (cable hacia {})
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kein freier Platz für eine Kabelverschraubung auf den Flächen, durch die das Kabel austreten kann: Platz schaffen oder einen Kabeleinführungsflansch ergänzen	Pas de place libre pour un presse-étoupe sur les faces par lesquelles le câble peut sortir : faites de la place ou ajoutez une bride d'entrée de câbles	No hay sitio libre para un prensaestopas en las caras por las que puede salir el cable: haga sitio o añada una brida de entrada de cables
 No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem Gehäuse	Aucun perçage ni découpe dans cette enveloppe	No hay taladros ni recortes en esta envolvente
@@ -1524,6 +1529,9 @@ Passing NO contact, on actuation	Wischkontakt Schließer, beim Betätigen	Contac
 Passing NO contact, on release	Wischkontakt Schließer, beim Rückfall	Contact NO de passage, au relâchement	Contacto NA de paso, al soltar
 Passive components	Passive Bauteile	Composants passifs	Componentes pasivos
 Performance level (PL)	Performance Level (PL)	Niveau de performance (PL)	Nivel de prestaciones (PL)
+Permissible (W)	Zulässig (W)	Admissible (W)	Admisible (W)
+Permissible power loss (10.10.4.2)	Zulässige Verlustleistung (10.10.4.2)	Puissance dissipée admissible (10.10.4.2)	Pérdida de potencia admisible (10.10.4.2)
+Permissible power loss exceeded	Zulässige Verlustleistung überschritten	Puissance dissipée admissible dépassée	Pérdida de potencia admisible superada
 Permitted (s)	Zulässig (s)	Admissible (s)	Admisible (s)
 Phase (L)	Außenleiter (L)	Phase (L)	Fase (L)
 Phase meter	Phasenwinkelmesser	Phasemètre	Fasímetro
@@ -1608,6 +1616,7 @@ Power factor	Leistungsfaktor	Facteur de puissance	Factor de potencia
 Power factor cos phi	Leistungsfaktor cos phi	Facteur de puissance cos phi	Factor de potencia cos phi
 Power factor meter	Leistungsfaktormesser	Phasemètre (cos φ)	Medidor de factor de potencia
 Power loss (W)	Verlustleistung (W)	Puissance dissipée (W)	Potencia disipada (W)
+Power loss at 80 % (W)	Verlustleistung bei 80 % (W)	Puissance dissipée à 80 % (W)	Pérdidas al 80 % (W)
 Power module	Powermodul	Module d'alimentation	Módulo de potencia
 Power supplies, transformers	Netzteile, Transformatoren	Alimentations, transformateurs	Fuentes de alimentación, transformadores
 Power supplies, transformers and batteries	Netzteile, Transformatoren und Batterien	Alimentations, transformateurs et batteries	Fuentes de alimentación, transformadores y baterías
@@ -1717,6 +1726,7 @@ Rated burden	Bemessungsbürde	Charge assignée	Carga nominal
 Rated conditional short-circuit current	Bedingter Bemessungskurzschlussstrom	Courant de court-circuit conditionnel assigné	Corriente de cortocircuito condicional nominal
 Rated cross-section	Bemessungsquerschnitt	Section assignée	Sección nominal
 Rated current (A)	Bemessungsstrom (A)	Courant assigné (A)	Corriente asignada (A)
+Rated current above 1600 A	Bemessungsstrom über 1600 A	Courant assigné supérieur à 1600 A	Intensidad asignada superior a 1600 A
 Rated current of the assembly	Bemessungsstrom der Schaltgerätekombination	Courant assigné de l'ensemble	Corriente nominal del conjunto
 Rated current of the auxiliary contacts	Bemessungsstrom der Hilfskontakte	Courant assigné des contacts auxiliaires	Corriente nominal de los contactos auxiliares
 Rated current {} A, motor protection switch {}	Bemessungsstrom {} A, Motorschutzschalter {}	Courant assigné {} A, disjoncteur moteur {}	Corriente asignada {} A, guardamotor {}
@@ -2106,6 +2116,7 @@ Terminal strips and PLC addresses	Klemmenleisten und SPS-Adressen	Borniers et ad
 Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à quatre points de raccordement	Borna con cuatro puntos de conexión
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
 Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)
+Test or derivation (10.10.2, 10.10.3)	Prüfung oder Ableitung (10.10.2, 10.10.3)	Essai ou dérivation (10.10.2, 10.10.3)	Ensayo o derivación (10.10.2, 10.10.3)
 Text file	Textdatei	Fichier texte	Archivo de texto
 Texts of symbols that show a parameter of the placed symbol	Texte von Symbolen, die einen Parameter des gesetzten Symbols zeigen	Textes de symboles qui montrent un paramètre du symbole placé	Textos de símbolos que muestran un parámetro del símbolo colocado
 The DXF file contains nothing that can be imported	Die DXF-Datei enthält nichts, was importiert werden kann	Le fichier DXF ne contient rien d'importable	El archivo DXF no contiene nada que se pueda importar
@@ -2271,6 +2282,7 @@ Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais t
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
 To order	Zu bestellen	À commander	A pedir
 Tonne	Tonne	Tonne	Tonelada
+Too warm: {}	Zu warm: {}	Trop chaud : {}	Demasiado caliente: {}
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total price	Gesamtpreis	Prix total	Precio total
@@ -2841,6 +2853,8 @@ yellow	gelb	jaune	amarillo
 {}: terminal {} uses {} levels, its part {} has {}	{}: Klemme {} nutzt {} Etagen, ihr Artikel {} hat {}	{} : la borne {} utilise {} étages, son article {} en a {}	{}: el borne {} usa {} pisos, su artículo {} tiene {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: Klemmen {} liegen {} mm über dem Boden, mindestens {} mm erforderlich	{} : les bornes {} sont à {} mm au-dessus du sol, au moins {} mm requis	{}: los bornes {} están a {} mm sobre el suelo, se requieren al menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: Das 3D-Modell von {} misst {} mm, das Gehäuse {} mm: Es wird nicht verwendet, die 3D-Ansicht zeigt einfache Wände	{} : le modèle 3D de {} mesure {} mm, l'armoire {} mm : il n'est pas utilisé, la vue 3D montre des parois simples	{}: el modelo 3D de {} mide {} mm, el armario {} mm: no se usa, la vista 3D muestra paredes simples
+{}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.2)	{}: Die Luft an {} erreicht {} °C, mehr als seine {} °C (IEC 61439-1, 10.10.4.2)	{} : l'air à {} atteint {} °C, plus que ses {} °C (IEC 61439-1, 10.10.4.2)	{}: el aire en {} alcanza {} °C, más que sus {} °C (IEC 61439-1, 10.10.4.2)
+{}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.3)	{}: Die Luft an {} erreicht {} °C, mehr als seine {} °C (IEC 61439-1, 10.10.4.3)	{} : l'air à {} atteint {} °C, plus que ses {} °C (IEC 61439-1, 10.10.4.3)	{}: el aire en {} alcanza {} °C, más que sus {} °C (IEC 61439-1, 10.10.4.3)
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: Das Sammelschienensystem mit {} Schienen verbindet {} Leiter ({}): Kurzschluss	{} : le système de jeu de barres à {} barres relie {} conducteurs ({}) : court-circuit	{}: el sistema de embarrado con {} barras une {} conductores ({}): cortocircuito
 {}: the busbar {} of earth electrode {} does not exist	{}: die Schiene {} des Erders {} existiert nicht	{} : la barrette {} de la prise de terre {} n'existe pas	{}: la barra {} del electrodo de tierra {} no existe
 {}: the class {} has the letter code {} in {}	{}: Die Klasse {} hat den Kennbuchstaben {} in {}	{} : la classe {} a le code lettre {} dans {}	{}: la clase {} tiene el código de letras {} en {}
@@ -2860,6 +2874,7 @@ yellow	gelb	jaune	amarillo
 {}: the module {} of PV array {} has no electrical data	{}: das Modul {} der PV-Anlage {} hat keine elektrischen Daten	{} : le module {} du champ photovoltaïque {} n'a pas de données électriques	{}: el módulo {} del campo fotovoltaico {} no tiene datos eléctricos
 {}: the station has no port {}	{}: Die Station hat keinen Port {}	{} : la station n'a pas de port {}	{}: la estación no tiene el puerto {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}
+{}: the temperature rise must be verified by test ({})	{}: Die Erwärmung muss durch Prüfung nachgewiesen werden ({})	{} : l'échauffement doit être vérifié par essai ({})	{}: el calentamiento debe verificarse mediante ensayo ({})
 {}: the terminals {} and {} of different functional units are both in compartment {}: form {} separates them	{}: Die Anschlüsse {} und {} verschiedener Funktionseinheiten sind beide in Abteil {}: Form {} trennt sie	{} : les bornes {} et {} d’unités fonctionnelles différentes sont toutes deux dans le compartiment {} : la forme {} les sépare	{}: los bornes {} y {} de unidades funcionales distintas están ambos en el compartimento {}: la forma {} los separa
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) ist größer als der Arbeitsbereich von {}	{} : {} ({} x {} mm) est plus grand que la zone de travail de {}	{}: {} ({} x {} mm) es mayor que el área de trabajo de {}
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: die {} Schienen der Kupferschiene {} sind {} mm voneinander entfernt, mindestens {} mm erforderlich	{} : les {} barres de la barre de cuivre {} sont à {} mm l'une de l'autre, au moins {} mm requis	{}: las {} pletinas de la pletina de cobre {} están a {} mm, se requieren al menos {} mm
@@ -2873,6 +2888,7 @@ yellow	gelb	jaune	amarillo
 {}: {} ({})	{}: {} ({})	{} : {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) und {} ({}) sind {} mm voneinander entfernt, mindestens {} mm erforderlich	{} : {} ({}) et {} ({}) sont à {} mm l'un de l'autre, au moins {} mm requis	{}: {} ({}) y {} ({}) están a {} mm, se requieren al menos {} mm
 {}: {} A main circuit breaker above the {} A allowed, {} A taken	{}: {} A Hauptleitungsschutzschalter über den zulässigen {} A, {} A genommen	{} : disjoncteur de branchement {} A au-delà des {} A autorisés, {} A retenus	{}: interruptor de acometida de {} A por encima de los {} A permitidos, se toman {} A
+{}: {} W power loss at 80 % of the rated currents exceed the permissible {} W of the enclosure (IEC 61439-1, 10.10.4.2)	{}: {} W Verlustleistung bei 80 % der Bemessungsströme überschreiten die zulässigen {} W des Gehäuses (IEC 61439-1, 10.10.4.2)	{} : {} W de puissance dissipée à 80 % des courants assignés dépassent les {} W admissibles de l'enveloppe (IEC 61439-1, 10.10.4.2)	{}: {} W de pérdidas al 80 % de las intensidades asignadas superan los {} W admisibles de la envolvente (IEC 61439-1, 10.10.4.2)
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W Verlustleistung erwärmen das Gehäuse auf {} °C (höchstens {} °C): {} nötig	{} : {} W de puissance dissipée chauffent l'armoire à {} °C (maximum {} °C) : {} nécessaire	{}: {} W de potencia disipada calientan el armario a {} °C (máximo {} °C): se necesita {}
 {}: {} blocks the service space in front of {}	{}: {} versperrt den Serviceraum vor {}	{} : {} bloque l'espace de service devant {}	{}: {} bloquea el espacio de servicio delante de {}
 {}: {} cannot be made on {}	{}: {} kann nicht auf {} gefertigt werden	{} : {} ne peut pas être réalisé sur {}	{}: {} no se puede fabricar en {}
@@ -2936,5 +2952,7 @@ yellow	gelb	jaune	amarillo
 {}{} has to be reworked: {}	{}{} muss nachgearbeitet werden: {}	{}{} doit être repris : {}	{}{} debe retrabajarse: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} weicht {} mm von seiner Position ab (Toleranz {} mm)	{}{} est décalé de {} mm de sa position (tolérance {} mm)	{}{} está desviado {} mm de su posición (tolerancia {} mm)
 ~ length assumed: no wire of the connector has a length	~ Länge angenommen: keine Ader des Steckers hat eine Länge	~ longueur supposée : aucun fil du connecteur n'a de longueur	~ longitud supuesta: ningún cable del conector tiene longitud
+Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
+Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes

@@ -370,6 +370,11 @@ rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidisse
 est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
 ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
 vérification de l'échauffement selon la CEI 61439-1, 10.10.
+Celle-ci est le panneau *Vérification de l'échauffement (IEC 61439-1)* à côté, avec
+les cloisons horizontales et les ouvertures d'entrée et de sortie d'air de l'armoire
+(IEC/TR 60890) et le résultat : la puissance dissipée à 80 % des courants assignés face
+à la puissance dissipée admissible de l'article d'enveloppe, ou l'échauffement de l'air
+à mi-hauteur et en haut avec les appareils trop chauds.
 
 La carte thermique de la plaque de montage stratifie la température moyenne et ajoute
 un panache au-dessus de chaque appareil ayant des données de puissance dissipée ; les
