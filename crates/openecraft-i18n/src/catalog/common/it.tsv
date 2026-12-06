@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Modificare
 Channel	Canale
 Characteristic	Caratteristica
 Check settings	Impostazioni della verifica
+Check {} failed: {}	Verifica {} non riuscita: {}
 Checks	Verifiche
 Circuit	Circuito
 Circuit breaker	Interruttore automatico

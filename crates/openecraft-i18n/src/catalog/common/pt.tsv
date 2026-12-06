@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Alterar de
 Channel	Canal
 Characteristic	Característica
 Check settings	Configurações de verificação
+Check {} failed: {}	A verificação {} falhou: {}
 Checks	Verificações
 Circuit	Circuito
 Circuit breaker	Minidisjuntor

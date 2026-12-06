@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Az adatok 
 Channel	Csatorna
 Characteristic	Jelleggörbe
 Check settings	Ellenőrzési beállítások
+Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checks	Ellenőrzések
 Circuit	Áramkör
 Circuit breaker	Kismegszakító

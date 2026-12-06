@@ -1838,6 +1838,58 @@ fn a_report_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
     assert_eq!(count(), 2);
 }
 
+/// A check that declares that it reads the pages; counts how often it runs.
+struct PagesCheck(Arc<std::sync::atomic::AtomicUsize>);
+
+impl openecraft_api::Plugin for PagesCheck {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "pages_check".into(), name: openecraft_api::Text::Borrowed("Pages check"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        use openecraft_core::report_queries::Area;
+        let ran = self.0.clone();
+        reg.check("pages_check", "Pages", |_, _| Ok(Vec::new())).check_reads(&[Area::Pages], move |rd| {
+            ran.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Ok(vec![Issue::plain(openecraft_core::issue::Severity::Info, rd.view(&[Area::Pages]).pages[0].description.clone(), None)])
+        });
+        Ok(())
+    }
+}
+
+fn pages_check(s: &Session) -> Vec<String> {
+    s.analysis.issues.iter().filter(|i| i.check == "pages_check").map(|i| i.message()).collect()
+}
+
+#[test]
+fn a_check_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
+    let ran = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let count = || ran.load(std::sync::atomic::Ordering::Relaxed);
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&PagesCheck(ran.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    settle(&mut s, &plugins, &queue);
+    let ran_once = count();
+    assert!(ran_once >= 1);
+    // The project info is not read: neither the build nor the checks of the edit run it again.
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Edited again");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(count(), ran_once, "the checks beside the window kept its issues");
+    // A page is read: it runs again, and its issue is the new one.
+    s.edit(openecraft_core::engine::Origin::default(), "describe_page", |p| p.pages[0].description = "described".into());
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(count(), ran_once + 1);
+    assert_eq!(pages_check(&s), vec!["described".to_string()]);
+}
+
 #[test]
 fn without_a_runner_a_report_is_made_at_once() {
     let calls = Calls::default();

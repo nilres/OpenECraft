@@ -84,6 +84,7 @@ Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
 Charging points	Ladepunkte	Points de charge	Puntos de carga
 Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comprobación
+Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
 Checks	Prüfungen	Vérifications	Comprobaciones
 Circuit	Stromkreis	Circuit	Circuito

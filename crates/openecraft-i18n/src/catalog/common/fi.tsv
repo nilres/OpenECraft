@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Tietojen t
 Channel	Kanava
 Characteristic	Ominaiskäyrä
 Check settings	Tarkistusasetukset
+Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checks	Tarkistukset
 Circuit	Virtapiiri
 Circuit breaker	Johdonsuojakatkaisija

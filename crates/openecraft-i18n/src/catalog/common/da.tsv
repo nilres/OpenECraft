@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Ændres da
 Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrolindstillinger
+Check {} failed: {}	Kontrol {} mislykkedes: {}
 Checks	Kontroller
 Circuit	Kreds
 Circuit breaker	Automatsikring

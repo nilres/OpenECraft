@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Ändras da
 Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrollinställningar
+Check {} failed: {}	Kontrollen {} misslyckades: {}
 Checks	Kontroller
 Circuit	Krets
 Circuit breaker	Dvärgbrytare

@@ -122,7 +122,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Módosítja a szerelősík nevét, helyét, méretét, fajtáját vagy cikkeit; ami rá van szerelve, vele együtt mozog
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
-Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints)	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások)
 Checks the project and explains its errors and warnings	Ellenőrzi a projektet, és elmagyarázza a hibáit és figyelmeztetéseit

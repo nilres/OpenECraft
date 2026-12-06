@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Pozdějš�
 Channel	Kanál
 Characteristic	Charakteristika
 Check settings	Nastavení kontroly
+Check {} failed: {}	Kontrola {} selhala: {}
 Checks	Kontroly
 Circuit	Obvod
 Circuit breaker	Jistič

@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	После
 Channel	Канал
 Characteristic	Характеристика
 Check settings	Настройки проверки
+Check {} failed: {}	Сбой проверки {}: {}
 Checks	Проверки
 Circuit	Цепь
 Circuit breaker	Автоматический выключатель

@@ -7,7 +7,7 @@ use crate::model::Project;
 use crate::netlist::{pin_designation, Connection};
 use crate::panel::Face;
 use crate::strips::{self, ElementKind};
-use crate::structure::Dt;
+use crate::structure::marked_tag;
 use openecraft_i18n::tr;
 pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
 
@@ -71,15 +71,6 @@ pub struct Marker {
     pub enclosure: String,
     /// What the marker belongs to: device tag, terminal strip, connection, cable.
     pub group: String,
-}
-
-/// A device tag as marked in its enclosure: without the location of the enclosure.
-fn marked_tag(tag: &str, enclosure: &str) -> String {
-    let mut dt = Dt::parse(tag);
-    if !dt.location.is_empty() && dt.location == enclosure.trim_start_matches('+') {
-        dt.location.clear();
-    }
-    dt.tag()
 }
 
 /// Enclosure of a placed device (or of the valve terminal / valve it sits on) and

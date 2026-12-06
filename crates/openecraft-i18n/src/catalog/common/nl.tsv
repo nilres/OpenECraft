@@ -75,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Wijzigen v
 Channel	Kanaal
 Characteristic	Karakteristiek
 Check settings	Controle-instellingen
+Check {} failed: {}	Controle {} mislukt: {}
 Checks	Controles
 Circuit	Stroomkring
 Circuit breaker	Installatieautomaat

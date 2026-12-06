@@ -360,7 +360,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
     ("checks", &["issue", "model"]),
     ("ext", &["analysis", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "table"]),
+    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
     ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
@@ -1028,7 +1028,7 @@ fn the_reads_everything_ratchet_fails_a_new_wrapper_and_a_migrated_report() {
 
 /// The checks half of the same ratchet (B6): a built-in check that is a plain function reads
 /// everything and runs again after every change; one that declares what it reads
-/// (`Check::declared`) leaves the list.
+/// (`Check::reading` or `Registry::check_reads` with its areas, or `Check::declared`) leaves the list.
 fn listed_reads(list: &str, kind: &str) -> Vec<String> {
     ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }

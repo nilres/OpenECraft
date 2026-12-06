@@ -342,6 +342,63 @@ fn a_plugin_report_that_declares_its_reads_gets_only_those_and_is_kept_while_the
     assert_eq!(whole.rows[0][1], "Plant 8");
 }
 
+/// A plugin with a check of the pages that declares it reads them, and one that names an area the host does
+/// not send (it reads everything). Records the requests.
+fn page_checker(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "page_checker".into(), name: Text::Owned("Page checker".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "checks": [{ "name": "page_check", "reads": ["pages"] }, { "name": "netlist_check", "reads": ["pages", "netlist"] }] }),
+                _ => json!({ "issues": [{
+                    "severity": "info",
+                    "message": format!("{} {}", req["project"]["pages"].as_array().map_or(0, Vec::len), req["project"]["info"]["name"].as_str().unwrap_or("")),
+                    "page": 0,
+                }] }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn a_plugin_check_that_declares_its_reads_gets_only_those_and_is_kept_while_they_stay() {
+    use openecraft_core::ext::Reads;
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&page_checker(log.clone()), Origin::External("page_checker".into())).unwrap();
+    let check = |name: &str| p.checks().find(|c| c.name == name).unwrap().clone();
+    assert!(matches!(&check("page_check").reads, Reads::Declared(d) if d.areas == [Area::Pages]));
+    assert!(matches!(check("netlist_check").reads, Reads::Everything), "an area the host does not send: reads everything");
+
+    let mut prj = demo_project();
+    prj.info.name = "Plant 7".into();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let checks = |log: &Arc<Mutex<Vec<Value>>>| log.lock().unwrap().iter().filter(|r| r["method"] == "check" && r["name"] == "page_check").count();
+    let page_check = check("page_check");
+    let ask = |prj: &Project, cache: &mut openecraft_core::analysis::QueryDb| {
+        let an = cache.analyse(prj);
+        cache.checks_mut().issues(&page_check, prj, &an).unwrap()
+    };
+    let issues = ask(&prj, &mut cache);
+    let pages = |issues: &[Issue]| issues[0].message().split(' ').next().unwrap().to_string();
+    assert_eq!(pages(&issues), prj.pages.len().to_string());
+    assert!(!issues[0].message().contains("Plant 7"), "the pages, not the info");
+    assert!(issues[0].target.is_some());
+    assert_eq!(checks(&log), 1);
+    // The info is not read: no request; a page is.
+    prj.info.name = "Plant 8".into();
+    ask(&prj, &mut cache);
+    assert_eq!(checks(&log), 1);
+    prj.pages.pop();
+    assert_eq!(pages(&ask(&prj, &mut cache)), prj.pages.len().to_string());
+    assert_eq!(checks(&log), 2);
+    // Run on its own the check still gets the whole project.
+    let whole = (page_check.run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(whole[0].message(), format!("{} Plant 8", prj.pages.len()));
+}
+
 /// A plugin that answers with the project it got after `change` (on its JSON), and the
 /// structures it was sent.
 fn project_plugin(change: fn(&mut Value)) -> (External, Arc<Mutex<Vec<Value>>>) {

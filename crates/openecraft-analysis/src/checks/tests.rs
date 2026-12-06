@@ -280,6 +280,66 @@ fn terminal_clamps_go_by_the_place_of_their_pins() {
     assert_eq!((0..2).map(|p| clamp_name(&two, p)).collect::<Vec<_>>(), ["1", "2"]);
 }
 
+/// The functions of the checks that declare their areas, on the whole project (as they ran when they read
+/// everything).
+fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> {
+    match name {
+        "devices" => check(prj, &an.index, &an.netlist),
+        "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
+        "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
+        "structure" => {
+            let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
+            v.extend(openecraft_core::structure_boxes::problems(prj));
+            v
+        }
+        _ => unreachable!("{name}"),
+    }
+}
+
+/// The examples, the demo and the demo with what no example has: twin ferrules chosen at a terminal with two
+/// wires, wires and cables too thin and too long, an identifier of the structure management that is not defined.
+fn projects() -> Vec<(String, Project)> {
+    let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    all.push(("demo".into(), demo_project()));
+    let mut odd = demo_project();
+    let an = Analysis::build(&odd);
+    let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
+    odd.layout.ferrules = true;
+    let to = an.ends.wires_at(&at)[0].0.clone();
+    openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
+    odd.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "0.5 mm²".into());
+    odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
+    odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
+    odd.devices.insert("=UNDEFINED-K99".into(), Default::default());
+    all.push(("demo with what no example has".into(), odd));
+    all
+}
+
+#[test]
+fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
+    let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
+    let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
+    for name in ["twin_ferrules", "structure", "devices", "single_line"] {
+        assert!(names.contains(&name), "{name} declares its areas");
+    }
+    let mut found: BTreeMap<String, usize> = BTreeMap::new();
+    for (key, prj) in projects() {
+        let an = Analysis::build(&prj);
+        let mut queries = openecraft_core::ext::CheckQueries::default();
+        for c in &declared {
+            let whole = on_the_whole_project(&c.name, &prj, &an);
+            assert_eq!((c.run)(&prj, &an).unwrap(), whole, "{} on {key}", c.name);
+            assert_eq!(queries.issues(c, &prj, &an).unwrap(), whole, "{} on {key}, as a query", c.name);
+            *found.entry(c.name.clone()).or_default() += whole.len();
+        }
+        assert!(queries.undeclared().is_empty(), "{key}: {:?}", queries.undeclared());
+    }
+    // Equal because both found nothing would prove nothing.
+    for c in &declared {
+        assert!(found[&c.name] > 0, "{} finds something in one of the projects", c.name);
+    }
+}
+
 #[test]
 fn a_makers_enclosure_model_of_another_size_is_reported() {
     // A maker's enclosure of 400 × 500 × 200 mm whose 3D model is 600 mm high.

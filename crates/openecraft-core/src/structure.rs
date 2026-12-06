@@ -221,6 +221,15 @@ impl Dt {
     }
 }
 
+/// A device tag as marked in its enclosure: without the location of the enclosure.
+pub(crate) fn marked_tag(tag: &str, enclosure: &str) -> String {
+    let mut dt = Dt::parse(tag);
+    if !dt.location.is_empty() && dt.location == enclosure.trim_start_matches('+') {
+        dt.location.clear();
+    }
+    dt.tag()
+}
+
 /// Removes prefix signs and blanks from an entered aspect (`"=A1 "` → `"A1"`).
 pub fn clean_aspect(s: &str) -> String {
     s.trim().trim_start_matches(['=', '+', '-', '#']).replace(' ', "")
