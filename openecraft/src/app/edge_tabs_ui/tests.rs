@@ -98,3 +98,41 @@ fn escape_closes_the_hidden_pane_shown_before_a_dialog_below_it() {
     assert_eq!(app.peek.pane(), None, "the pane on top closes");
     assert!(app.shell.hidden.contains(Pane::Properties), "and stays hidden");
 }
+
+#[test]
+fn a_window_opened_over_the_hidden_pane_shown_stays_above_it() {
+    let (mut app, ctx) = hidden_properties();
+    app.show_pane(Pane::Properties);
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.));
+    app.dock_rect = screen;
+    let idx = std::mem::take(&mut app.session.index);
+    // The pane, then a dialog opened from it, then both drawn on.
+    let dialog = egui::Id::unique("a dialog over the pane");
+    for with_dialog in [false, true, true] {
+        ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| {
+            app.edge_peek(ui.ctx(), &idx, PeekInput::default());
+            if with_dialog {
+                egui::Window::new("Dialog").id(dialog).show(ui.ctx(), |ui| ui.label("…"));
+            }
+        })
+        .drop_without_applying_deltas();
+    }
+    app.session.index = idx;
+    assert_eq!(app.peek.pane(), Some(Pane::Properties));
+    let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
+    assert_eq!(order.last(), Some(&dialog), "{order:?}");
+}
+
+#[test]
+fn find_shows_a_find_pane_hidden_to_an_edge() {
+    let (mut app, ctx) = app();
+    let find = Pane::Tool(ToolPane::Find);
+    app.show_pane(find);
+    app.active_pane = Some(find);
+    app.run(&ctx, Cmd::HidePane);
+    assert!(app.shell.hidden.contains(find));
+    assert_eq!(app.peek.pane(), None);
+    app.run(&ctx, Cmd::Find);
+    assert_eq!(app.peek.pane(), Some(find), "shown over the dock");
+    assert!(app.shell.hidden.contains(find), "and still hidden");
+}

@@ -504,3 +504,27 @@ fn a_pane_moved_out_of_its_area_hides_to_the_edge_it_sat_at_and_docks_back_there
     assert!(find(&tree, Pane::Library).is_some());
     assert_eq!(edge_at(&tree, Pane::Library), Some(Edge::Right));
 }
+
+#[test]
+fn a_hidden_pane_goes_above_the_windows_once_when_it_starts_to_show() {
+    let pane = Pane::Properties;
+    let at = |now: f64| PeekInput { now, ..Default::default() };
+    let mut peek = Peek::default();
+    assert!(!peek.take_raise());
+    peek.frame(PeekInput { tab: Some(pane), ..at(0.0) });
+    assert!(peek.take_raise());
+    // Shown on: windows opened from it later stay above it.
+    peek.frame(PeekInput { tab: Some(pane), ..at(0.1) });
+    peek.frame(PeekInput { inside: true, ..at(0.2) });
+    assert!(!peek.take_raise());
+    // Another pane hovered, a click on a tab and a command raise it again.
+    peek.frame(PeekInput { tab: Some(Pane::Library), ..at(0.3) });
+    assert!(peek.take_raise());
+    peek.frame(PeekInput { clicked: Some(Pane::Library), ..at(0.4) });
+    assert!(peek.take_raise());
+    peek.close();
+    peek.open(pane);
+    assert!(peek.take_raise());
+    peek.close();
+    assert!(!peek.take_raise());
+}

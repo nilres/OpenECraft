@@ -403,7 +403,11 @@ impl App {
                     routing::mirror(self.session.prj.legacy_mut(), page, &items);
                 }
             }
-            Cmd::Find => self.find_ui.open = true,
+            Cmd::Find => {
+                self.find_ui.open = true;
+                // Also a Find pane hidden to an edge or in a tab behind another.
+                self.show_pane(Pane::Tool(ToolPane::Find));
+            }
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll => {

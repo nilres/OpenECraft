@@ -486,6 +486,8 @@ pub struct Peek {
     /// The tab clicked to hide its pane: hovering it shows the pane again only after
     /// the pointer left it.
     shut: Option<Pane>,
+    /// A pane started to show: it goes above the windows once (`take_raise`).
+    raise: bool,
 }
 
 /// What the pointer did in a frame, for `Peek::frame`.
@@ -514,11 +516,17 @@ impl Peek {
 
     /// Shows a hidden pane until a click elsewhere or Escape.
     pub fn open(&mut self, pane: Pane) {
-        *self = Peek { pane: Some(pane), pinned: true, away: None, shut: None };
+        *self = Peek { pane: Some(pane), pinned: true, away: None, shut: None, raise: true };
     }
 
     pub fn close(&mut self) {
         *self = Peek::default();
+    }
+
+    /// `true` once after a pane started to show (opened, hovered, clicked): it goes
+    /// above the windows then, and windows opened from it later come above it.
+    pub fn take_raise(&mut self) -> bool {
+        std::mem::take(&mut self.raise)
     }
 
     /// Follows the pointer; `true` while the pane waits to hide (repaint to see it go).
@@ -537,7 +545,7 @@ impl Peek {
         }
         if let Some(p) = input.tab.filter(|p| self.shut != Some(*p)) {
             if self.pane != Some(p) {
-                *self = Peek { pane: Some(p), pinned: false, away: None, shut: None };
+                *self = Peek { pane: Some(p), pinned: false, away: None, shut: None, raise: true };
             }
             self.away = None;
             return false;

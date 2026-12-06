@@ -55,6 +55,7 @@ impl App {
         if self.peek.pane().is_some_and(|p| !self.shell.hidden.contains(p)) {
             self.peek.close();
         }
+        let dock_def = crate::commands::def(Cmd::DockPane);
         let mut dock = None;
         for edge in [Edge::Left, Edge::Right, Edge::Bottom] {
             let panes = self.shell.hidden.on(edge);
@@ -82,9 +83,9 @@ impl App {
                         } else if r.hovered() {
                             input.tab = Some(pane);
                         }
-                        let title = tr(crate::commands::def(Cmd::DockPane).title);
+                        let title = tr(dock_def.title);
                         r.context_menu(|ui| {
-                            if icons::text_button(ui, Icon::Pin, title).clicked() {
+                            if icons::text_button(ui, dock_def.icon, title).clicked() {
                                 dock = Some(pane);
                                 ui.close();
                             }
@@ -179,7 +180,10 @@ impl App {
                 self.in_dock = was;
             });
         });
-        ctx.move_to_top(r.response.layer_id);
+        // Above the windows when it starts to show; windows opened from it come above it.
+        if self.peek.take_raise() {
+            ctx.move_to_top(r.response.layer_id);
+        }
         if dock_back {
             self.dock_hidden(pane);
         }
