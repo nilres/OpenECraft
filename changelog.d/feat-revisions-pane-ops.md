@@ -1,1 +1,1 @@
-- **Revisions pane as operations:** the revisions pane writes its changes (creating and deciding revisions, the approval workflow, locking pages) as typed operations, one undo step each; the note of a decision that is refused stays in its field.
+- **Revisions pane:** the note of a refused decision stays in its field for another try; a value still being typed (approvers, approvals needed) when a revision button is clicked becomes an undo step of its own, so undoing the revision action no longer takes it back.
