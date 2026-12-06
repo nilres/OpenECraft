@@ -215,7 +215,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("ops", &["device_boxes", "electrofluid", "geom", "graphics", "harness", "letter_codes", "model", "plc_hw", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
     ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
-    ("climate", &["model", "panel", "parts"]),
+    ("climate", &["model", "panel", "parts", "sizing", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "symbols", "symlib"]),
     ("routing3d", &["fluid", "geom", "harness", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),

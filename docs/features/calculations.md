@@ -76,6 +76,35 @@ busbar to a circuit breaker – is protected against overload by that device
   only with a protective device at or upstream of the incoming terminals that is not
   larger than the one it holds for. Report *Assembly ratings (IEC 61439)*, command
   `assembly_ratings`;
+- *Temperature-rise verification* (IEC 61439-1, 10.10.4), per enclosure of the panel
+  layout and apart from its cooling estimate: every circuit is loaded to 80 % of the
+  rated current of its devices, so a device whose part has a `Rated current` counts
+  0.8² = 64 % of its `Power loss` (losses grow with I²), other devices their whole loss,
+  the additional loss of the enclosure in full. A single compartment up to 630 A whose
+  enclosure part gives its permissible power loss (`Permissible power loss: 250 W` or
+  `Power loss at 20 K: 87.2 W`) is verified when the loss stays within it and the
+  devices stand the air at the rise the maker gives (10.10.4.2).
+  Otherwise, up to 1600 A, the method of IEC/TR 60890 (10.10.4.3): the effective
+  cooling surface Ae from the faces of the enclosure and their surface factors (roof
+  1.4, covered roof 0.7, free sides 0.9, sides against a wall or a neighbour 0.5, no
+  floor), the air temperature rise at mid-height Δt0.5 = d · k · P^x and at the top
+  Δt1.0 = c · Δt0.5 (x = 0.804 without and 0.715 with ventilation openings, d from the
+  horizontal partitions, k and c from the curves of the report by Ae, the air inlet
+  and the shape of the enclosure; up to Ae = 1.25 m² Δt0.75 up to the roof; wider than
+  1.5 m or above 11.5 m² in fictitious sections), and the air temperature (35 °C
+  ambient, or the enclosure's highest ambient temperature when higher) at the top edge
+  of every device against the highest ambient temperature of its part (`Max
+  temperature`, `Operating temperature`) or, without one, the highest air temperature
+  of the layout checks for devices without data. Above 1600 A, with more than three
+  partitions or an air outlet smaller than 1.1 times the inlet the rise must be
+  verified by test. Approximations: the rated current of an enclosure is the largest
+  rated current of its devices, the circuits are not limited to it together, below
+  mid-height the straight line is continued, ventilation openings of enclosures up to
+  1.25 m² do not count (all on the safe side), and k and c are points read off the
+  curves of IEC/TR 60890 (as tabulated in ABB's Electrical installation handbook),
+  interpolated linearly. Report
+  *Temperature-rise verification (IEC 61439-1)*; the check warns when the loss or a
+  device's air is too high, the command `temperature_rise` gives the factors;
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
   `Efficiency`), the load of each protective device, demand with the rated diversity

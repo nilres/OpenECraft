@@ -373,6 +373,7 @@ Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repèr
 Measured at the origin	Am Speisepunkt gemessen	Mesuré à l'origine	Medido en el origen
 Medium	Medium	Fluide	Medio
 Metal carriers meeting at a node are connected	Metallische Kabelträger, die sich an einem Knoten treffen, sind verbunden	Les supports métalliques qui se rejoignent à un nœud sont reliés	Los soportes metálicos que se unen en un nodo están conectados
+Method	Verfahren	Méthode	Método
 Midpoint	Mittelpunkt	Milieu	Punto medio
 Miniature circuit breaker	Leitungsschutzschalter	Disjoncteur divisionnaire	Interruptor magnetotérmico
 Minimum digits of the counter (leading zeros)	Mindestanzahl Stellen des Zählers (führende Nullen)	Nombre minimal de chiffres du compteur (zéros en tête)	Número mínimo de dígitos del contador (ceros a la izquierda)
@@ -747,6 +748,7 @@ Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
 Tangent	Tangente	Tangente	Tangente
 Technical data	Technische Daten	Caractéristiques techniques	Datos técnicos
+Temperature-rise verification (IEC 61439-1)	Erwärmungsnachweis (IEC 61439-1)	Vérification de l'échauffement (IEC 61439-1)	Verificación del calentamiento (IEC 61439-1)
 Terminal	Klemme	Borne	Borne
 Terminal diagram	Klemmenplan	Plan de bornes	Diagrama de bornes
 Terminal level	Klemmenetage	Étage de borne	Nivel de borne
@@ -822,6 +824,7 @@ Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
+Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión
 Viewer	Betrachter	Lecteur	Lector
 Visual inspection	Besichtigung	Examen visuel	Inspección visual
@@ -856,6 +859,7 @@ access denied	Zugriff verweigert	accès refusé	acceso denegado
 approved	genehmigt	approuvé	aprobado
 bonded	angeschlossen	relié	conectado
 file or folder not found	Datei oder Ordner nicht gefunden	fichier ou dossier introuvable	archivo o carpeta no encontrado
+k / c / d / x	k / c / d / x	k / c / d / x	k / c / d / x
 landscape	quer	paysage	horizontal
 left	nach links	vers la gauche	hacia la izquierda
 missing	fehlt	manquant	falta

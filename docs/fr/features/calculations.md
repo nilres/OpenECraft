@@ -86,6 +86,38 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
   protection aux bornes d'arrivée ou en amont qui ne dépasse pas celui pour lequel il
   est valable. Rapport *Caractéristiques assignées de l'ensemble (IEC 61439)*, commande
   `assembly_ratings` ;
+- *Vérification de l'échauffement* (CEI 61439-1, 10.10.4), par armoire de
+  l'implantation et à part de son estimation du refroidissement : chaque circuit est
+  chargé à 80 % du courant assigné de ses appareils, un appareil dont l'article a un
+  `Rated current` compte donc pour 0,8² = 64 % de sa `Power loss` (les pertes
+  croissent avec I²), les autres appareils pour toute leur puissance dissipée, la
+  dissipation supplémentaire de l'armoire en entier. Un compartiment unique jusqu'à
+  630 A dont l'article d'enveloppe donne sa puissance dissipée admissible
+  (`Permissible power loss: 250 W` ou `Power loss at 20 K: 87.2 W`) est vérifié
+  lorsque la puissance dissipée y reste et que les appareils supportent l'air à
+  l'échauffement donné par le fabricant (10.10.4.2). Sinon, jusqu'à 1600 A, la méthode
+  de l'IEC/TR 60890 (10.10.4.3) : la surface de refroidissement effective Ae à partir
+  des faces de l'armoire et de leurs facteurs de surface (toit 1,4, toit couvert 0,7,
+  côtés libres 0,9, côtés contre un mur ou un voisin 0,5, pas de fond),
+  l'échauffement de l'air à mi-hauteur Δt0.5 = d · k · P^x et en haut
+  Δt1.0 = c · Δt0.5 (x = 0,804 sans et 0,715 avec ouvertures de ventilation, d d'après
+  les cloisons horizontales, k et c d'après les courbes du rapport selon Ae, l'entrée
+  d'air et la forme de l'armoire ; jusqu'à Ae = 1,25 m² Δt0.75 jusqu'au toit ; plus
+  large que 1,5 m ou au-delà de 11,5 m² en sections fictives) et la température de
+  l'air (35 °C ambiants, ou la température ambiante maximale de l'armoire si elle est
+  plus élevée) au bord supérieur de chaque appareil face à la température ambiante
+  maximale de son article (`Max temperature`, `Operating temperature`) ou, sans elle,
+  la température d'air maximale des contrôles d'implantation pour les appareils sans
+  données. Au-delà de 1600 A, avec plus de trois cloisons ou une sortie d'air
+  inférieure à 1,1 fois l'entrée, l'échauffement doit être vérifié par essai.
+  Approximations : le courant assigné d'une armoire est le plus grand courant assigné
+  de ses appareils, les circuits ne sont pas limités ensemble à celui-ci, sous la
+  mi-hauteur la droite est prolongée, les ouvertures de ventilation des armoires
+  jusqu'à 1,25 m² ne comptent pas (tout du côté de la sécurité), et k et c sont des
+  points relevés sur les courbes de l'IEC/TR 60890 (tels que tabulés dans l'Electrical
+  installation handbook d'ABB), interpolés linéairement. Rapport *Vérification de l'échauffement
+  (IEC 61439-1)* ; le contrôle avertit lorsque la puissance dissipée ou l'air à un
+  appareil est trop élevé, la commande `temperature_rise` donne les facteurs ;
 - *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,
   `Current`, `Power factor`, `Efficiency`), la charge de chaque appareil de

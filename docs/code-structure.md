@@ -53,6 +53,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-core/src/structure.rs` | Structure identifiers: parse / complete / shorten tags (`=A1+CAB1-K1`) |
 | `crates/openecraft-core/src/potentials.rs` | Potential definitions, presets, automatic wire colour and cross-section |
 | `crates/openecraft-core/src/climate.rs` | Enclosure climate (IEC/TR 60890): power loss, surface, cooling and heating |
+| `crates/openecraft-core/src/climate/rise.rs` | Temperature-rise verification (IEC 61439-1, 10.10.4): permissible power loss, IEC/TR 60890 air temperature rise |
 | `crates/openecraft-core/src/sizing.rs` | Electrical sizing: current-carrying capacity behind protective devices (fuse links set the rating of fuse switches), sizing of the wires behind them, voltage drop |
 | `crates/openecraft-core/src/electrical.rs` | Supply, installation conditions, circuits of the mains |
 | `crates/openecraft-core/src/protection.rs` | Protective devices: characteristics, time-current bands, let-through energy |

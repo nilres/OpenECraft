@@ -35,6 +35,7 @@ pub fn builtin() -> Vec<Check> {
         entry("plc_hardware", tr_const!("PLC hardware"), |prj, _| crate::plc_hw::problems(prj)),
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)),
+        entry("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), |prj, _| check_temperature_rise(prj)),
         entry("enclosure_models", tr_const!("Maker's enclosure models"), |prj, _| check_enclosure_models(prj)),
         entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| crate::conndef::problems(prj, &an.open)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| crate::netlist::junctions::problems(prj, &an.open)),
@@ -651,6 +652,44 @@ fn check_climate(prj: &Project) -> Vec<Issue> {
         let r = crate::climate::calculate(prj, e);
         if r.cooling != Cooling::None {
             v.push(crate::issue!(Severity::Warning, None, "{}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed", e.name, format!("{:.0}", r.loss), format!("{:.0}", r.inside), format!("{:.0}", e.climate.inside_max), r.cooling.text()));
+        }
+    }
+    v
+}
+
+/// Enclosures whose temperature rise is not verified by calculation (IEC 61439-1,
+/// 10.10.4): the power loss above the permissible loss of the enclosure, devices in
+/// too warm air; enclosures beyond the calculation get a hint to verify by test.
+fn check_temperature_rise(prj: &Project) -> Vec<Issue> {
+    use crate::climate::rise::{self, Method};
+    let mut v = Vec::new();
+    for e in prj.layout.enclosures.iter().filter(|e| !e.is_room() && !e.is_assembly()) {
+        let r = rise::verify(prj, e);
+        if r.loss <= 0.0 {
+            continue;
+        }
+        let target = prj.pages.iter().position(|pg| pg.kind.enclosure() == Some(e.id)).map(|pi| (pi, 0));
+        match (r.method, r.passed()) {
+            (Method::Permissible, Some(false)) => {
+                let (p, _) = r.permissible.unwrap_or_default();
+                if r.loss > p + 0.05 {
+                    v.push(crate::issue!(Severity::Warning, target, "{}: {} W power loss at 80 % of the rated currents exceed the permissible {} W of the enclosure (IEC 61439-1, 10.10.4.2)", e.name, format!("{:.0}", r.loss), format!("{p:.0}")));
+                }
+                for d in r.devices.iter().filter(|d| d.too_warm()) {
+                    v.push(crate::issue!(Severity::Warning, target, "{}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.2)", e.name, d.tag, format!("{:.0}", d.air), format!("{:.0}", d.limit)));
+                }
+            }
+            (Method::Calculation, Some(false)) => {
+                for d in r.devices.iter().filter(|d| d.too_warm()) {
+                    v.push(crate::issue!(Severity::Warning, target, "{}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.3)", e.name, d.tag, format!("{:.0}", d.air), format!("{:.0}", d.limit)));
+                }
+            }
+            (Method::Test, _) => {
+                if let Some(reason) = r.reason {
+                    v.push(crate::issue!(Severity::Info, target, "{}: the temperature rise must be verified by test ({})", e.name, tr(reason)));
+                }
+            }
+            _ => {}
         }
     }
     v

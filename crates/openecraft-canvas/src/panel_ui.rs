@@ -321,6 +321,80 @@ fn ratings_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     header.header_response.on_hover_text(tr("Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)"));
 }
 
+/// Temperature-rise verification of an enclosure (IEC 61439-1, 10.10.4) with the
+/// settings of IEC/TR 60890 it needs beside those of the cooling estimate.
+fn temperature_rise_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
+    use openecraft_core::climate::rise::{self, Method};
+    let v = rise::verify(prj, &prj.layout.enclosures[ei]);
+    let c = &mut prj.layout.enclosures[ei].climate;
+    egui::CollapsingHeader::new(tr("Temperature-rise verification (IEC 61439-1)")).id_salt("temperature_rise").show(ui, |ui| {
+        egui::Grid::new("prise").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
+            ui.label(tr("Horizontal partitions"));
+            ui.add(egui::DragValue::new(&mut c.partitions).range(0..=3).clamp_existing_to_range(false)).on_hover_text(tr("Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)"));
+            ui.end_row();
+            ui.label(tr("Air inlet"));
+            ui.add(egui::DragValue::new(&mut c.inlet).speed(10.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" cm²"))
+                .on_hover_text(tr("Ventilation openings for natural convection; 0 = none"));
+            ui.end_row();
+            ui.label(tr("Air outlet"));
+            ui.add(egui::DragValue::new(&mut c.outlet).speed(10.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" cm²"))
+                .on_hover_text(tr("At least 1.1 times the inlet"));
+            ui.end_row();
+            ui.label(tr("Method"));
+            ui.label(v.method.title());
+            ui.end_row();
+            ui.label(tr("Power loss at 80 %"));
+            ui.label(format!("{:.0} W", v.loss)).on_hover_text(tr_fmt!("{} W at the rated currents; every circuit at 80 % of its rated current", format!("{:.0}", v.rated_loss)));
+            ui.end_row();
+            if let Some((p, rise)) = v.permissible {
+                ui.label(tr("Permissible power loss"));
+                ui.label(match rise {
+                    Some(k) => format!("{p:.0} W (Δt {k:.0} K)"),
+                    None => format!("{p:.0} W"),
+                });
+                ui.end_row();
+            }
+            if let Some(calc) = v.calculation {
+                ui.label(tr("Effective cooling surface"));
+                ui.label(format!("{:.2} m²", calc.surface));
+                ui.end_row();
+                ui.label(tr("k / c / d / x"));
+                ui.label(format!("{:.3} / {:.2} / {:.2} / {:.3}", calc.k, calc.c, calc.d, calc.x));
+                ui.end_row();
+                ui.label(tr("Air temperature rise"));
+                ui.label(tr_fmt!("{} K at mid-height, {} K at the top", format!("{:.1}", calc.half), format!("{:.1}", calc.top)));
+                ui.end_row();
+            }
+            ui.label(tr("Result"));
+            match v.passed() {
+                Some(true) => {
+                    ui.label(tr("Verified"));
+                }
+                Some(false) => {
+                    ui.colored_label(crate::style::lock(), tr("Not verified"));
+                }
+                None => {
+                    ui.label(v.reason.map(tr).unwrap_or_default());
+                }
+            }
+            ui.end_row();
+        });
+        if v.method == Method::Calculation {
+            for d in v.devices.iter().filter(|d| d.too_warm()) {
+                ui.colored_label(crate::style::lock(), tr_fmt!("{}: {} °C, limit {} °C", d.tag, format!("{:.0}", d.air), format!("{:.0}", d.limit)));
+            }
+            if v.calculation.is_some_and(|c| c.beyond_curves) {
+                ui.weak(tr("Outside the curves of IEC/TR 60890: their last value is taken"));
+            }
+        }
+        if !v.without_data.is_empty() {
+            ui.weak(tr_fmt!("Without power loss data: {}", v.without_data.join(", ")));
+        }
+    })
+    .header_response
+    .on_hover_text(tr("Verification by calculation: a single compartment up to 630 A within the permissible power loss of the enclosure, up to 1600 A with the air temperature rise of IEC/TR 60890"));
+}
+
 /// Collision class chooser: any class, the built-in classes and the project's own.
 fn class_combo(ui: &mut egui::Ui, salt: &str, value: &mut String, custom: &[String]) {
     egui::ComboBox::from_id_salt(salt).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
@@ -2410,6 +2484,7 @@ impl PanelUi {
         });
         climate_section(ui, prj, ei);
         ratings_section(ui, prj, ei);
+        temperature_rise_section(ui, prj, ei);
         let findings = self.findings(prj, an, ei);
         checks_section(ui, prj, ei, &findings);
         let e = &prj.layout.enclosures[ei];
