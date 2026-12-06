@@ -31,7 +31,7 @@ jobs:
         os: ${{ fromJSON((github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')) && '["windows-2025", "ubuntu-24.04", "macos-15"]' || '["windows-2025", "ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           components: clippy
@@ -62,10 +62,10 @@ jobs:
   build-windows:
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - run: powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1 -Programs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: programs-windows
           path: |
@@ -89,14 +89,14 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config \
             libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
       - run: bash installer/linux/build.sh programs
       - run: cargo about generate --fail -c installer/about.toml -o target/release/THIRD-PARTY-LICENSES.html installer/about.hbs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: programs-linux
           path: |
@@ -112,13 +112,13 @@ jobs:
     if: ${{ github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/') }}
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           targets: aarch64-apple-darwin, x86_64-apple-darwin
       - run: bash installer/macos/build.sh programs
       # The artifact keeps <target>/release/<program>, as OPENECRAFT_BIN_DIR expects it.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: programs-macos
           path: |
@@ -136,7 +136,7 @@ jobs:
     env:
       WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # cargo-about reads the licenses of the dependencies through cargo.
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
@@ -144,7 +144,7 @@ jobs:
           tool: cargo-about@0.9.3
       - name: Inno Setup
         run: choco install innosetup --no-progress -y
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-windows
           path: programs
@@ -162,7 +162,7 @@ jobs:
           WINDOWS_SIGN_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
       # The MCP bundle with the program of the setup (installer/mcp/build.py).
       - run: python installer/mcp/build.py bundle --binary programs/openecraft-cli.exe --notices target/installer/windows/THIRD-PARTY-LICENSES.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-windows-installer
           path: |
@@ -183,12 +183,12 @@ jobs:
           apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config file dpkg-dev rpm \
             libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
             patchelf zsync libxkbcommon-x11-0 libxcursor1 libxi6 python3
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-linux
           path: programs
@@ -196,7 +196,7 @@ jobs:
       - run: chmod 755 programs/openecraft*
       - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/linux/build.sh tar.gz deb rpm appimage
       - run: python3 installer/mcp/build.py bundle --binary programs/openecraft-cli --notices target/installer/THIRD-PARTY-LICENSES.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-linux-packages
           path: |
@@ -212,7 +212,7 @@ jobs:
     needs: build-linux
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
         with:
@@ -221,12 +221,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-linux
           path: programs
       - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/linux/build.sh flatpak
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-flatpak
           path: target/installer/*.flatpak
@@ -236,14 +236,14 @@ jobs:
     needs: build-linux
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
       - name: Build dependencies
         run: sudo snap install snapcraft --classic
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-linux
           path: programs
@@ -251,7 +251,7 @@ jobs:
         env:
           SNAPCRAFT: sudo snapcraft
           SNAPCRAFT_ARGS: --destructive-mode
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-snap
           path: target/installer/*.snap
@@ -265,12 +265,12 @@ jobs:
     env:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-macos
           path: programs
@@ -303,7 +303,7 @@ jobs:
       - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/macos/build.sh
       # The signed universal program of the app.
       - run: python3 installer/mcp/build.py bundle --binary target/installer/macos/dmg/OpenECraft.app/Contents/MacOS/openecraft-cli --notices target/installer/macos/THIRD-PARTY-LICENSES.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-macos-dmg
           path: |
@@ -315,7 +315,7 @@ jobs:
   web:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           targets: wasm32-unknown-unknown
@@ -340,19 +340,19 @@ jobs:
           OPENECRAFT_PAGES_URL=${{ vars.OPENECRAFT_SITE_URL || 'https://openecraft.org/' }}pages.tsv sh installer/web/pages.sh
       - run: trunk build --release
         working-directory: website
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-web
           path: openecraft/dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-parts-manager-web
           path: parts-manager/dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openecraft-website
           path: website/dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: website-editor
           path: target/website-editor
@@ -371,22 +371,22 @@ jobs:
     env:
       PUSH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The folder that replaces the stages build, web-compressed and website-build of
       # the Dockerfile (named build contexts), laid out as they leave their files.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: programs-linux
           path: ${{ runner.temp }}/docker/out
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: openecraft-web
           path: ${{ runner.temp }}/docker/web/editor
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: openecraft-website
           path: ${{ runner.temp }}/docker/web/website
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: website-editor
           path: ${{ runner.temp }}/docker/web/website-editor
@@ -397,8 +397,8 @@ jobs:
           chmod 755 "$RUNNER_TEMP"/docker/out/openecraft*
           command -v brotli > /dev/null || { sudo apt-get update && sudo apt-get install -y brotli; }
           sh installer/docker/compress.sh "$RUNNER_TEMP/docker/web"
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         if: env.PUSH == 'true'
         with:
           registry: ghcr.io
@@ -417,7 +417,7 @@ jobs:
           contributors=$(gh api --paginate "repos/$REPOSITORY/contributors?per_page=100&anon=true" --jq '.[].contributions' | wc -l) || contributors=0
           echo "stars=$((stars))" >> "$GITHUB_OUTPUT"
           echo "contributors=$((contributors))" >> "$GITHUB_OUTPUT"
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: parts-server
         with:
           images: ghcr.io/${{ github.repository_owner }}/openecraft-parts-server
@@ -426,7 +426,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=edge,branch=master
             type=sha
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: project-server
         with:
           images: ghcr.io/${{ github.repository_owner }}/openecraft-project-server
@@ -435,7 +435,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=edge,branch=master
             type=sha
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: editor-web
         with:
           images: ghcr.io/${{ github.repository_owner }}/openecraft-web
@@ -444,7 +444,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=edge,branch=master
             type=sha
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: website
         with:
           images: ghcr.io/${{ github.repository_owner }}/openecraft-website
@@ -455,7 +455,7 @@ jobs:
             type=sha
       # Every image is built twice, loaded to be checked and then pushed; the second
       # build takes the layers of the first from the builder.
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: installer/docker/Dockerfile
@@ -463,7 +463,7 @@ jobs:
           build-contexts: build=${{ runner.temp }}/docker
           load: true
           tags: openecraft-parts-server:ci
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: installer/docker/Dockerfile
@@ -471,7 +471,7 @@ jobs:
           build-contexts: build=${{ runner.temp }}/docker
           load: true
           tags: openecraft-project-server:ci
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: installer/docker/Dockerfile
@@ -479,7 +479,7 @@ jobs:
           build-contexts: web-compressed=${{ runner.temp }}/docker
           load: true
           tags: openecraft-web:ci
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: installer/docker/Dockerfile
@@ -498,7 +498,7 @@ jobs:
         run: bash installer/docker/check-editor-web.sh openecraft-web:ci
       - name: Start the website
         run: bash installer/docker/check-website.sh openecraft-website:ci
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: env.PUSH == 'true'
         with:
           context: .
@@ -508,7 +508,7 @@ jobs:
           push: true
           tags: ${{ steps.parts-server.outputs.tags }}
           labels: ${{ steps.parts-server.outputs.labels }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: env.PUSH == 'true'
         with:
           context: .
@@ -518,7 +518,7 @@ jobs:
           push: true
           tags: ${{ steps.project-server.outputs.tags }}
           labels: ${{ steps.project-server.outputs.labels }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: env.PUSH == 'true'
         with:
           context: .
@@ -528,7 +528,7 @@ jobs:
           push: true
           tags: ${{ steps.editor-web.outputs.tags }}
           labels: ${{ steps.editor-web.outputs.labels }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: env.PUSH == 'true'
         with:
           context: .
