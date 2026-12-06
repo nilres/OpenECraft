@@ -485,6 +485,7 @@ Compare	Confronta
 Compare and baselines	Confronto e baseline
 Compare with	Confronta con
 Compare with a baseline, a revision or another project file and take differences over	Confronta con una baseline, una revisione o un altro file di progetto e acquisisci le differenze
+Compartments: {}	Scomparti: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Sigla completa: {}\nGli aspetti mancanti qui vengono presi dalla pagina (=funzione +luogo) o dal riquadro di struttura in cui si trova il simbolo.
 Concrete base	Base in calcestruzzo
 Condition	Condizione
@@ -1416,6 +1417,7 @@ Named copy of this form, for report blocks	Copia con nome di questo modulo, per 
 Navigators	Navigatori
 Neutral exchange file…	File di scambio neutro…
 New	Nuovo
+New barrier	Nuova barriera
 New block	Nuovo blocco
 New building	Nuovo edificio
 New cable	Nuovo cavo
@@ -1546,6 +1548,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
+Not declared	Non dichiarata
 Not found: {}	Non trovato: {}
 Not in the project parts – synchronize in parts management	Non presente negli articoli del progetto – sincronizza in Gestione articoli
 Not led through its control points: see the messages	Non passa per i suoi punti di passaggio: vedere i messaggi
