@@ -1170,7 +1170,7 @@ impl App {
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
-        self.format = None;
+        self.close_format(self.current);
         // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {
             self.recovery = None;

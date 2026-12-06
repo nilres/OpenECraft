@@ -293,3 +293,51 @@ fn the_sizes_of_the_sets_are_taken_once_per_state() {
     let fresh = draft.checked(&app.session.prj, state, &def).cost;
     assert!(kept > fresh, "{kept} with the sizes kept, {fresh} with the project's");
 }
+
+#[test]
+fn a_format_changed_meanwhile_is_followed_or_said_at_once() {
+    let mut draft = Draft::new(Target::Definition("user.label".into()), crate::projects::MAIN, LABEL);
+    assert!(!draft.follow(LABEL));
+    // Nothing typed: the dialog takes the stored text.
+    assert!(!draft.follow("user.code"));
+    assert_eq!((draft.opened.as_str(), draft.text.as_str()), ("user.code", "user.code"));
+    // What is typed stays, and the dialog says that the format changed.
+    draft.text = "\"x\"".into();
+    assert!(draft.follow(LABEL));
+    assert_eq!((draft.opened.as_str(), draft.text.as_str()), ("user.code", "\"x\""));
+    draft.text = "user.code".into();
+    draft.editing = Some((List::Items, 0, String::new(), "(".into()));
+    assert!(draft.follow(LABEL), "a row being typed counts as typed");
+}
+
+#[test]
+fn the_open_dialog_follows_an_undo_until_something_is_typed() {
+    let mut app = app();
+    let ctx = egui::Context::default();
+    app.session.edit(Origin::Editor, "define_property", |prj| {
+        let mut d = properties::def(prj, "user.label").unwrap().clone();
+        d.format = FormatDef { text: "user.code".into(), ..Default::default() };
+        properties::define(prj, d).unwrap();
+    });
+    app.open_format("user.label");
+    app.session.undo();
+    frame(&mut app, &ctx);
+    let draft = app.format.as_mut().unwrap();
+    assert_eq!((draft.opened.as_str(), draft.text.as_str()), (LABEL, LABEL));
+    draft.text = "\"x\"".into();
+    app.session.redo();
+    frame(&mut app, &ctx);
+    let draft = app.format.take().unwrap();
+    assert_eq!((draft.opened.as_str(), draft.text.as_str()), (LABEL, "\"x\""));
+    assert!(app.save_format(&draft).is_err());
+}
+
+#[test]
+fn the_dialog_closes_with_its_own_project_only() {
+    let mut app = app();
+    app.open_format("user.label");
+    app.close_format(crate::projects::MAIN + 1);
+    assert!(app.format.is_some(), "another project was replaced");
+    app.close_format(crate::projects::MAIN);
+    assert!(app.format.is_none());
+}

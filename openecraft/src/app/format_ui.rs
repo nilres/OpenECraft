@@ -8,7 +8,7 @@ use openecraft_core::engine;
 use openecraft_core::format_lang::{functions, print, ElementKind, Elements, Form, Kind, List};
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, FormatDef, ObjectClass, PropDef};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{lang, tr, tr_fmt, Lang};
 use openecraft_ui::icons::{self, Icon};
 
 /// What the dialog saves to.
@@ -28,9 +28,9 @@ enum Tab {
     Elements,
 }
 
-/// What a check depends on: the text, the committed state of the project and the class
-/// and kinds of the definition.
-type CheckedFor = (String, u64, ObjectClass, Vec<ObjectClass>);
+/// What a check depends on: the text, the committed state of the project, the class and
+/// kinds of the definition and the language of its messages.
+type CheckedFor = (String, u64, ObjectClass, Vec<ObjectClass>, Lang);
 
 pub(super) struct Draft {
     target: Target,
@@ -56,7 +56,7 @@ impl Draft {
     }
 
     fn checked(&mut self, prj: &Project, state: u64, def: &PropDef) -> &Checked {
-        let key = (self.text.clone(), state, def.class, def.kinds.clone());
+        let key = (self.text.clone(), state, def.class, def.kinds.clone(), lang());
         if self.checked.as_ref().is_none_or(|(k, _)| *k != key) {
             if self.sizes.is_none_or(|(at, _)| at != state) {
                 self.sizes = Some((state, SetSizes::of(prj)));
@@ -70,6 +70,20 @@ impl Draft {
     /// Whether closing the dialog would lose something typed.
     fn unsaved(&self) -> bool {
         self.text != self.opened || self.editing.is_some()
+    }
+
+    /// Takes the format as it is stored now (after an undo, a command, another user): with
+    /// nothing typed the dialog follows it; else gives whether it is no longer the one the
+    /// dialog was opened with, which a save refuses.
+    fn follow(&mut self, stored: &str) -> bool {
+        if stored == self.opened {
+            return false;
+        }
+        if self.unsaved() {
+            return true;
+        }
+        (self.opened, self.text) = (stored.into(), stored.into());
+        false
     }
 }
 
@@ -182,6 +196,13 @@ impl App {
         self.format = Some(next);
     }
 
+    /// Closes the dialog of `project`, which was replaced by another one.
+    pub(super) fn close_format(&mut self, project: u32) {
+        if self.format.as_ref().is_some_and(|d| d.project == project) {
+            self.format = None;
+        }
+    }
+
     /// Opens the dialog for the command: the definition being edited, else the first with a
     /// format, else the first.
     pub(super) fn open_format_any(&mut self) {
@@ -258,8 +279,10 @@ impl App {
         }
         let (mut open, mut save, mut cancel, mut switch, mut edits) = (true, false, false, None, Vec::new());
         let def = self.format_def(&draft);
+        // A format that changed meanwhile is followed, or said at once: not only at Save.
+        let stale = def.as_ref().is_none_or(|d| draft.follow(&d.format.text));
         let classes = def.as_ref().map(block_format::classes_of).unwrap_or_default();
-        let unsaved = draft.text != draft.opened;
+        let unsaved = draft.unsaved();
         let prj = &self.session.prj;
         let state = self.session.history.state();
         window.open(&mut open).default_width(640.0).show(ctx, |ui| {
@@ -279,6 +302,14 @@ impl App {
                         .on_disabled_hover_text(tr("Save or cancel the changes to edit another property."));
                     });
                 });
+            } else {
+                if let Some(d) = &def {
+                    ui.horizontal(|ui| {
+                        ui.label(tr("Property"));
+                        ui.strong(d.title());
+                    });
+                }
+                ui.weak(tr("This format is saved when the property is saved in the property database."));
             }
             ui.horizontal(|ui| {
                 let tab = draft.tab;
@@ -295,24 +326,21 @@ impl App {
                 Tab::Elements => edits = elements_tab(ui, prj, &classes, &mut draft),
             }
             ui.separator();
-            match &def {
-                None => {
-                    ui.colored_label(crate::style::error(), tr("The format changed while this dialog was open. Reopen it to edit the format."));
+            if stale {
+                ui.colored_label(crate::style::error(), tr("The format changed while this dialog was open. Reopen it to edit the format."));
+            }
+            if let Some(def) = def.as_ref().filter(|_| !draft.text.trim().is_empty()) {
+                let checked = draft.checked(prj, state, def);
+                for e in &checked.errors {
+                    ui.colored_label(crate::style::error(), e);
                 }
-                Some(def) if !draft.text.trim().is_empty() => {
-                    let checked = draft.checked(prj, state, def);
-                    for e in &checked.errors {
-                        ui.colored_label(crate::style::error(), e);
-                    }
-                    if checked.cost > 0 {
-                        let cost = checked.cost;
-                        ui.horizontal(|ui| {
-                            ui.label(tr("Estimated steps"));
-                            super::properties_ui::steps_label(ui, cost);
-                        });
-                    }
+                if checked.cost > 0 {
+                    let cost = checked.cost;
+                    ui.horizontal(|ui| {
+                        ui.label(tr("Estimated steps"));
+                        super::properties_ui::steps_label(ui, cost);
+                    });
                 }
-                Some(_) => {}
             }
             if let Some(e) = &draft.error {
                 ui.colored_label(crate::style::error(), e);
@@ -326,10 +354,6 @@ impl App {
         if !open || cancel {
             return;
         }
-        if let Some(key) = switch {
-            self.open_format(&key);
-            return;
-        }
         if save {
             match self.save_format(&draft) {
                 Ok(()) => return,
@@ -337,6 +361,10 @@ impl App {
             }
         }
         self.format = Some(draft);
+        // Another property is asked for like from any opener: a row still typed keeps the dialog.
+        if let Some(key) = switch {
+            self.open_format(&key);
+        }
     }
 }
 
