@@ -165,3 +165,81 @@ fn function_texts_are_synchronized() {
     assert_eq!(prj.pages[0].symbols[1].function_text, "Pump");
     assert_eq!(synchronize(&mut prj), 0);
 }
+
+/// Imported symbols of a three-pole breaker: single-line with the poles stacked on its
+/// two points (1/3/5 on top, 2/4/6 below) and multi-line with a point per designation.
+fn imported_breakers(prj: &mut Project) {
+    use crate::symlib::{UserPin, UserSymbol};
+    let pin = |x: f32, y: f32, label: &str| UserPin { pos: p(x, y), label: label.into(), internal: false };
+    let designations = ["1", "2", "3", "4", "5", "6"];
+    prj.symbols.push(UserSymbol {
+        key: "user:ema:breaker:2:0".into(),
+        func: crate::symbols::Func::Overview,
+        single_line: true,
+        pins: designations.iter().enumerate().map(|(i, d)| pin(0.0, if i % 2 == 0 { 0.0 } else { 8.0 }, d)).collect(),
+        ..Default::default()
+    });
+    prj.symbols.push(UserSymbol {
+        key: "user:ema:breaker:1:0".into(),
+        pins: designations.iter().enumerate().map(|(i, d)| pin(4.0 * (i / 2) as f32, if i % 2 == 0 { 0.0 } else { 8.0 }, d)).collect(),
+        ..Default::default()
+    });
+}
+
+fn user_inst(prj: &Project, id: u64, key: &str, x: f32, y: f32, tag: &str) -> SymbolInst {
+    let def = prj.symbol(key).unwrap();
+    SymbolInst { id, sym: key.into(), pos: p(x, y), tag: tag.into(), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() }
+}
+
+/// -Q1 feeds -Q2 in the single-line diagram (page 0) and in the schematic (page 1).
+fn stacked_pole_project() -> Project {
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    imported_breakers(&mut prj);
+    let mut overview = Page::new(1, "1", "Feeder", PageKind::Overview);
+    overview.symbols.push(user_inst(&prj, 2, "user:ema:breaker:2:0", 40.0, 40.0, "-Q1"));
+    overview.symbols.push(user_inst(&prj, 3, "user:ema:breaker:2:0", 40.0, 60.0, "-Q2"));
+    overview.wires.push(wire(4, p(40.0, 48.0), p(40.0, 60.0)));
+    let mut schematic = Page::new(5, "2", "Feeder", PageKind::Schematic);
+    schematic.symbols.push(user_inst(&prj, 6, "user:ema:breaker:1:0", 40.0, 40.0, "-Q1"));
+    schematic.symbols.push(user_inst(&prj, 7, "user:ema:breaker:1:0", 40.0, 60.0, "-Q2"));
+    for (i, x) in [40.0, 44.0, 48.0].into_iter().enumerate() {
+        schematic.wires.push(wire(8 + i as u64, p(x, 48.0), p(x, 60.0)));
+    }
+    prj.pages = vec![overview, schematic];
+    prj
+}
+
+#[test]
+fn imported_single_line_symbols_are_single_line_representations() {
+    let mut prj = stacked_pole_project();
+    prj.pages[1].symbols.push(inst(20, "cb3", 120.0, 40.0, "-Q3"));
+    let q3 = user_inst(&prj, 21, "user:ema:breaker:2:0", 120.0, 40.0, "-Q3");
+    prj.pages[0].symbols.push(q3);
+    let idx = Index::build(&prj);
+    let statuses: Vec<(String, Status)> = devices(&prj, &idx).into_iter().map(|d| (d.tag, d.status)).collect();
+    // A built-in power symbol has no imported single-line symbol to match.
+    assert_eq!(statuses, [("-Q1".into(), Status::Engineered), ("-Q2".into(), Status::Engineered), ("-Q3".into(), Status::Engineered)]);
+    let pairs: Vec<(String, String)> = single_line_links(&prj).into_iter().map(|(a, b, _)| (a, b)).collect();
+    assert_eq!(pairs, [("-Q1".to_string(), "-Q2".to_string())]);
+}
+
+#[test]
+fn a_single_line_wire_on_stacked_poles_stands_for_one_conductor_per_pole() {
+    let mut prj = stacked_pole_project();
+    let pin = |tag: &str, d: &str| (tag.to_string(), d.to_string());
+    let conductors: Vec<_> = single_line_conductors(&prj).into_iter().map(|(a, b, _)| (a, b)).collect();
+    assert_eq!(conductors, [(pin("-Q1", "2"), pin("-Q2", "1")), (pin("-Q1", "4"), pin("-Q2", "3")), (pin("-Q1", "6"), pin("-Q2", "5"))]);
+    let idx = Index::build(&prj);
+    assert!(problems(&prj, &idx, &Netlist::build(&prj, true)).is_empty());
+    // The third pole is not connected in the schematic.
+    prj.pages[1].wires.retain(|w| w.id != 10);
+    let msgs: Vec<String> = problems(&prj, &idx, &Netlist::build(&prj, true)).into_iter().map(|(_, m, _)| m).collect();
+    assert_eq!(msgs.len(), 1, "{msgs:?}");
+    assert!(msgs[0].starts_with("-Q1:6 – -Q2:5:"), "{msgs:?}");
+    // A placement with a different number of poles is no conductor of its own.
+    prj.pages[0].symbols[1].pins.truncate(4);
+    let def = prj.symbols[0].clone();
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:ema:breaker:2:1".into(), pins: def.pins[..4].to_vec(), ..def });
+    prj.pages[0].symbols[1].sym = "user:ema:breaker:2:1".into();
+    assert!(single_line_conductors(&prj).is_empty());
+}
