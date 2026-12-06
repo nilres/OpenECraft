@@ -883,7 +883,7 @@ impl App {
         let is_dwg = openecraft_formats::dwg::is_dwg(&loaded.bytes);
         match openecraft_formats::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
             Ok(r) => {
-                self.goto(r.page, 0);
+                self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
                 let msg = match (is_dwg, r.skipped.is_empty()) {
                     (false, true) => tr_fmt!("DXF imported as page {}: {} drawing elements, {} texts", page, r.shapes, r.texts),
@@ -917,7 +917,7 @@ impl App {
         let opts = openecraft_core::kicad::board::Options { after: self.session.page, ..Default::default() };
         match openecraft_core::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_core::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
             Ok(r) => {
-                self.goto(r.page, 0);
+                self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
                 self.notify(ctx, tr_fmt!("KiCad board imported as device {} on page {}: {} connection points", r.tag, page, r.points));
             }

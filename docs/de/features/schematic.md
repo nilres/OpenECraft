@@ -188,8 +188,13 @@ Hilfskontakten* gibt Motorschutzschaltern, Leistungsschaltern und den anderen
 Hauptfunktionen auch einen, der ihre Kontakte auflistet. *Unter dem Symbol* oder *Unten
 auf der Seite* legt fest, wo er steht; ein Symbol kann in der *Eigenschaftsplatzierung*
 einen eigenen Platz haben, und Ziehen am Kontaktspiegel eines markierten Symbols
-platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). Befehle:
-`set_cross_references --contact_image_place`, `place_contact_image`.
+platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). *Kontakte mit
+Anschlusspunkten* zeichnet eine Zeile je Kontakt mit seinen Anschlusspunkten und seinem
+Querverweis; *Kreuz mit Querverweisen* zeichnet stattdessen das klassische Kreuz: ein
+Schließer und ein Öffner über einer Linie (die Hauptkontakte links davon, wenn es welche
+gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsler in
+beiden. Befehle:
+`set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein

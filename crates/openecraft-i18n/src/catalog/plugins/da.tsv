@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Præfiks for slangenumre, f.eks. H
 Hoses / pipes: length in m	Slanger / rør: længde i m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Slanger / rør: medie (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; tom = projektstandard)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Slanger, fluidnet og -grupper, el-fluid-links og PCT-sløjfer
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Hvordan kontaktspejle tegnes: mirror (kontakterne med deres tilslutningspunkter, standard) eller cross (krydsreferencerne under en sluttekontakt og en brydekontakt)
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adresse eller busadresse
 IT system with distributed neutral	IT-system med fremført nulleder

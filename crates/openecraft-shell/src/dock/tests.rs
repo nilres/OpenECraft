@@ -352,6 +352,46 @@ fn page_properties_open_as_a_tab_at_the_right() {
 }
 
 #[test]
+fn a_second_page_opens_beside_the_page_and_closes_again() {
+    let mut tree = default_tree_for(Workspace::Schematic);
+    let second = Pane::PageView(1);
+    assert!(second.is_page() && Pane::Page.is_page() && !Pane::LayoutView.is_page());
+    assert_eq!(second.area(), Area::Center);
+    assert!(second.has_close_button());
+    assert!(split_beside(&mut tree, Pane::Page, second, LinearDir::Horizontal));
+    let shown = visible(&tree);
+    assert!(shown.contains(&Pane::Page) && shown.contains(&second), "both pages seen: {shown:?}");
+    let parent = |tree: &Tree<Pane>, p| tree.tiles.parent_of(find(tree, p).unwrap());
+    assert_ne!(parent(&tree, Pane::Page), parent(&tree, second));
+    let outer = tree.tiles.parent_of(parent(&tree, second).unwrap()).unwrap();
+    assert!(matches!(tree.tiles.get(outer), Some(Tile::Container(Container::Linear(l))) if l.dir == LinearDir::Horizontal));
+    // Open already: nothing changes; the arrangement is kept with it.
+    assert!(!split_beside(&mut tree, Pane::Page, second, LinearDir::Vertical));
+    let read = from_json(&to_json(&tree)).unwrap();
+    assert!(find(&read, second).is_some());
+    // Below the page, a third one.
+    assert!(split_beside(&mut tree, Pane::Page, Pane::PageView(2), LinearDir::Vertical));
+    assert!(visible(&tree).contains(&Pane::PageView(2)));
+    // A second page closes; the page stays.
+    assert!(can_close(&tree, second));
+    close(&mut tree, second);
+    assert!(find(&tree, second).is_none() && find(&tree, Pane::Page).is_some());
+    // Add pane does not offer second pages: they are opened by their commands.
+    assert!(closed_groups(&tree.tiles, |_| false).iter().all(|(_, panes)| !panes.iter().any(|p| matches!(p, Pane::PageView(_)))));
+}
+
+#[test]
+fn the_windows_of_the_workspaces_not_shown_are_listed() {
+    let mut sides = Sides::default();
+    let mut current = Side::default();
+    let mut main = default_tree_for(Workspace::Schematic);
+    current.windows.open(&mut main, Pane::PageView(1));
+    sides.switch(Workspace::Schematic, Workspace::Panel, &mut current);
+    assert_eq!(sides.window_panes(), vec![Pane::PageView(1)], "its number stays taken");
+    assert!(current.windows.is_empty());
+}
+
+#[test]
 fn side_panes_hide_to_their_edge_and_come_back() {
     assert_eq!(Pane::Navigator(LeftTab::Devices).edge(), Some(Edge::Left));
     assert_eq!(Pane::Properties.edge(), Some(Edge::Right));

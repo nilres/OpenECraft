@@ -285,7 +285,8 @@ impl WebTarget {
 /// program changed a file that it writes or removes since the project was read
 /// (the guards); files others changed and the project did not are left as they are.
 /// So are the files of an older layout the project did not change: written again only in
-/// the form of this version, they would refuse the save for any change another program made.
+/// the form of this version, they would refuse the save for any change another program made
+/// (not those of an older format: a conversion is written whole, `folder::reformed`).
 fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, Files) {
     use openecraft_core::storage::{EMBEDDED, INDEX};
     let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };

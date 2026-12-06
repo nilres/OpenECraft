@@ -6,7 +6,7 @@ use openecraft_core::store::split_folder::Tracked;
 use openecraft_core::store::{layout, Changeset, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
-use openecraft_core::engine::{EngineError, Op, TypedOp};
+use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::index::Index;
 use openecraft_core::ext::CheckQueries;
@@ -682,14 +682,32 @@ impl Session {
         !self.open.is_empty()
     }
 
-    /// Adds `op` to the open ones; setting a property or a field twice (every frame of a drag, every
-    /// keystroke) leaves one op.
+    /// Adds `op` to the open ones; setting a property or a field or replacing an object twice (every
+    /// frame of a drag, every keystroke) leaves one op.
     fn open_op(&mut self, op: Op) {
         if let Op::Typed(TypedOp::SetField { before: field, after }) = &op {
             let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetField { .. }))).map_or(0, |i| i + 1);
             let same = self.open[found..].iter().rposition(|o| matches!(o, Op::Typed(TypedOp::SetField { before: x, .. }) if x.name() == field.name()));
             if let Some(i) = same {
                 let Op::Typed(TypedOp::SetField { before, after: now }) = &mut self.open[found + i] else { return };
+                *now = after.clone();
+                if before == now {
+                    self.open.remove(found + i);
+                }
+                return;
+            }
+        }
+        // An object replaced whole every frame (typing into a field with no property): one op per object.
+        // Not a page: its update holds its objects, so neither moves past an update of the other.
+        let replaced = |o: &Op| match o {
+            Op::Typed(TypedOp::Update { object, page, after, .. }) if !matches!(after, Object::Page(_)) => Some((*object, *page)),
+            _ => None,
+        };
+        if let (Some(key), Op::Typed(TypedOp::Update { after, .. })) = (replaced(&op), &op) {
+            let found = self.open.iter().rposition(|o| replaced(o).is_none()).map_or(0, |i| i + 1);
+            let same = self.open[found..].iter().position(|o| replaced(o) == Some(key));
+            if let Some(i) = same {
+                let Op::Typed(TypedOp::Update { before, after: now, .. }) = &mut self.open[found + i] else { return };
                 *now = after.clone();
                 if before == now {
                     self.open.remove(found + i);

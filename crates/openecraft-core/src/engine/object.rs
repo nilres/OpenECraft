@@ -468,6 +468,11 @@ impl TypedOp {
         find(p, id).map(|(at, object)| TypedOp::Delete { at, object })
     }
 
+    /// The op that sets a field of the project, now `before`, to `after`.
+    pub fn set_field(before: FieldValue, after: FieldValue) -> TypedOp {
+        TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) }
+    }
+
     /// The op that sets a property to `after`; `None` when there is no such object.
     pub fn set(p: &Project, object: u64, prop: PropRef, after: Value) -> Option<TypedOp> {
         let before = prop.get(p, object)?;

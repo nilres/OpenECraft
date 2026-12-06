@@ -50,14 +50,14 @@ impl Projects {
         }
     }
 
-    /// The project a pane shows. The page is the main project's, the page of a project
+    /// The project a pane shows. The page and its second pages are the main project's, the page of a project
     /// window that project's; the project server and the vault belong to the main
     /// project; a pane in a window of a project shows it, any other pane the project in
     /// front.
     pub fn shown(&self, windows: &PaneWindows, pane: Pane) -> u32 {
         match pane {
             Pane::Project(n) => n,
-            Pane::Page | Pane::Tool(ToolPane::ProjectServer | ToolPane::Vault) => MAIN,
+            Pane::Page | Pane::PageView(_) | Pane::Tool(ToolPane::ProjectServer | ToolPane::Vault) => MAIN,
             _ => windows.find(pane).and_then(|id| windows.get(id)).and_then(|w| w.project()).unwrap_or(self.front),
         }
     }
