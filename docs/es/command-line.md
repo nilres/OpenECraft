@@ -120,18 +120,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   configure el controlador.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
-  proyecto dividido (`--path`), o los archivos de `--files` (separados por `;`), en la
-  forma en que los escribe el editor sin cambiar su contenido: claves en orden, una
-  propiedad por línea, valores por defecto omitidos (las claves de los archivos que el controlador de fusión lee
-  según su tipo, como páginas, dispositivos y cables; los demás archivos conservan su
-  orden). Ejecutarlo de nuevo no cambia nada;
-  `--check` no escribe nada, lista los archivos que no están en esta forma y falla si hay
-  alguno. `show_file` muestra un archivo con el nombre detrás de cada ID de objeto
-  (designación de dispositivo, nombre de página, identificador de estructura),
-  `find_device` el archivo, la línea y el registro de un dispositivo por su designación
-  completa (`=PLANT+CAB1-K1`) o de todos los dispositivos de un nombre (`-K1`). Una
-  comprobación de los archivos con `check` (esquemas, ID, referencias) y un hook de
-  pre-commit vendrán más adelante.
+  proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos
+  de `--files` (separados por `;`), en la forma en que los escribe el editor sin cambiar
+  su contenido: una propiedad por línea y, en los archivos que el controlador de fusión lee
+  según su tipo (páginas, dispositivos, cables, ...), las claves en el orden del escritor
+  y los valores por defecto omitidos; los demás archivos conservan el orden de sus claves.
+  Ejecutarlo de nuevo no cambia nada; `--check` no escribe nada, lista los archivos que
+  no están en esta forma y falla si hay alguno. Un archivo de un tipo que no se lee como
+  ese tipo (por ejemplo, un valor de otra clase) se lista (`not_typed`) y se
+  deja como está, y `--check` falla con él. `fmt` solo toma los archivos de un proyecto
+  de esta versión: abra antes un proyecto de una versión anterior con el editor o la línea
+  de comandos y guárdelo una vez. `show_file` muestra un archivo de un proyecto con el
+  nombre detrás de cada ID de objeto (designación de dispositivo y de cable, nombre de
+  página, número de hilo, identificador de estructura), `find_device` el archivo, la
+  línea y el registro de un dispositivo por su designación completa (`=PLANT+CAB1-K1`) o
+  de todos los dispositivos de un nombre (`-K1`). Una comprobación de los archivos con
+  `check` (esquemas, ID, referencias) y un hook de pre-commit vendrán más adelante.
 
   ```bash
   openecraft-cli fmt --path plant --check

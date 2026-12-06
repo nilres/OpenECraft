@@ -111,16 +111,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
 - **File tools** for files edited by hand or by an agent, on the command line and over
-  MCP: `fmt` writes every file of a project folder or split project (`--path`), or the
-  files of `--files` (separated by `;`), in the form the editor writes them without
-  changing what they hold: keys in order, one property per line, values at their default
-  left out (the keys of the files the merge driver reads by their type, such as pages,
-  devices and cables; other files keep their order). Running it again changes nothing; `--check` writes nothing, lists the files
-  that are not in this form and fails if there are any. `show_file` prints a file with the
-  name after every object ID (device tag, page name, structure identifier), `find_device`
-  the file, the line and the record of a device by its full tag (`=PLANT+CAB1-K1`) or of
-  every device of a name (`-K1`). A `check` of the files (schemas, IDs, references) and a
-  pre-commit hook come later.
+  MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
+  `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
+  form the editor writes them without changing what they hold: one property per line and,
+  in the files the merge driver reads by their type (pages, devices, cables, ...), the keys
+  in the writer's order and the values at their default left out; other files keep the
+  order of their keys. Running it again changes nothing; `--check` writes nothing, lists
+  the files that are not in this form and fails if there are any. A typed file that does
+  not read as its type (a value of another kind, for example) is listed
+  (`not_typed`) and left as it is, and `--check` fails on it. `fmt` takes only the files
+  of a project of this version: open a project of an older version with the editor or the
+  command line and save it once first. `show_file` prints a file of a project with the
+  name after every object ID (device and cable tag, page name, wire number, structure
+  identifier), `find_device` the file, the line and the record of a device by its full
+  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). A `check` of the files
+  (schemas, IDs, references) and a pre-commit hook come later.
 
   ```bash
   openecraft-cli fmt --path plant --check
