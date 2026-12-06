@@ -359,7 +359,8 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
                         }
                         if was.is_some_and(|was| Graphics::of(was) == gfx) {
                             kept.pages.insert(drawn);
-                        } else if !gfx.is_empty() {
+                        } else if !gfx.is_empty() || was.is_some() {
+                            // A page that had drawn content keeps its file ([`graphics::stay`]).
                             files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
                         }
                     }
@@ -904,7 +905,7 @@ fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
             continue;
         }
         let mut page: Fields = parse(files, &path)?;
-        page.extend(parse::<Fields>(files, &drawn)?);
+        graphics::join_into(&mut page, parse(files, &drawn)?, &path, &drawn)?;
         pages.push(raw(&page));
     }
     Ok(pages)

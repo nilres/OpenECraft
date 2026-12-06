@@ -532,6 +532,10 @@ impl ProjectFolder {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let pages: Vec<String> = walk(fs, &dir.join("pages")).iter().map(|path| rel_path(dir, path)).collect();
+        let stay = storage::graphics::stay(&pages, &files);
+        files.extend(stay);
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();

@@ -1,11 +1,14 @@
 //! The engineering and the graphics of a page apart (plan 3.25): `pages/<id>.json` holds
 //! what a check, report, connection or cross-reference reads, `pages/<id>.graphics.json`
-//! what is only drawn. A page without drawn content has no graphics file. In memory a
+//! what is only drawn. A page that never had drawn content has no graphics file. In memory a
 //! page stays one [`Page`]; the split of its fields is in `docs/architecture/storage.md`.
 
+use super::{Fields, Files};
 use crate::document::Document;
 use crate::model::{Dimension, ImageItem, Page, Shape};
+use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
+use serde_json::value::RawValue;
 use std::borrow::Cow;
 
 /// Ending of the graphics file of a page.
@@ -14,6 +17,12 @@ pub const EXT: &str = ".graphics.json";
 /// The graphics file of a page (path as in [`super::Files`]).
 pub fn path(id: u64) -> String {
     format!("{}/{id}{EXT}", super::PAGES)
+}
+
+/// The page file of the graphics file `path`; none for another file.
+pub(crate) fn page_file(path: &str) -> Option<String> {
+    let stem = path.strip_prefix(super::PAGES)?.strip_prefix('/')?.strip_suffix(EXT)?;
+    (!stem.contains('/')).then(|| format!("{}/{stem}.json", super::PAGES))
 }
 
 /// What is only drawn of a page: the content of its graphics file.
@@ -30,8 +39,10 @@ pub(crate) struct Graphics<'a> {
     images: Cow<'a, [ImageItem]>,
 }
 
+/// An empty list is left out of the split files only: the merge driver reads a list emptied
+/// by one side as a list, not as a field removed.
 fn none<T>(list: &[T]) -> bool {
-    list.is_empty()
+    crate::model::stored_default(&()) && list.is_empty()
 }
 
 impl<'a> Graphics<'a> {
@@ -44,10 +55,15 @@ impl<'a> Graphics<'a> {
         }
     }
 
-    /// The page has no drawn content: no graphics file.
+    /// The page has no drawn content: no graphics file, unless it had one ([`stay`]).
     pub(crate) fn is_empty(&self) -> bool {
         self.document.is_none() && self.shapes.is_empty() && self.dimensions.is_empty() && self.images.is_empty()
     }
+}
+
+/// The graphics file of a page without drawn content.
+pub(crate) fn empty_file() -> Vec<u8> {
+    crate::model::split_form(|| super::canonical(&Graphics::default())).unwrap_or_default()
 }
 
 /// The engineering file of a page: the page without what [`Graphics`] holds.
@@ -133,6 +149,43 @@ pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
 /// The page of `own` (its engineering) with the graphics of `drawn`.
 pub(crate) fn combined(own: &Page, drawn: &Page) -> Page {
     Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ..own.clone() }
+}
+
+/// The graphics files of `old` that `new` (all files of a project) lacks while it has their
+/// page, as empty files: a graphics file stays until its page goes, so that a branch that
+/// erases the last drawing of a page and one that draws on it merge in git (which stops at
+/// a file one side removed and the other changed).
+pub fn stay<'a>(old: impl IntoIterator<Item = &'a String>, new: &Files) -> Files {
+    old.into_iter()
+        .filter(|name| !new.contains_key(*name) && page_file(name).is_some_and(|page| new.contains_key(&page)))
+        .map(|name| (name.clone(), empty_file()))
+        .collect()
+}
+
+/// Joins the graphics file `drawn` (path `drawn_path`) into the fields of its page file
+/// (`page_path`). A page file of layout 3, or the merge of one, may still hold graphics of its
+/// own: of a list, its entries whose id the graphics file lacks are kept; a document that
+/// differs from that of the graphics file is a conflict.
+pub(crate) fn join_into(page: &mut Fields, drawn: Fields, page_path: &str, drawn_path: &str) -> Result<(), String> {
+    use serde_json::Value;
+    let parse = |raw: &RawValue| serde_json::from_str::<Value>(raw.get()).map_err(|e| e.to_string());
+    for (key, value) in drawn {
+        let Some(own) = page.remove(&key) else {
+            page.insert(key, value);
+            continue;
+        };
+        let joined = match (parse(&own)?, parse(&value)?) {
+            (Value::Array(own), Value::Array(mut list)) => {
+                let ids: Vec<Value> = list.iter().filter_map(|item| item.get("id").cloned()).collect();
+                list.extend(own.into_iter().filter(|item| item.get("id").is_none_or(|id| !ids.contains(id))));
+                Value::Array(list)
+            }
+            (own, theirs) if own.is_null() || own == theirs => theirs,
+            _ => return Err(tr_fmt!("{} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again", page_path, drawn_path, key)),
+        };
+        page.insert(key, serde_json::value::to_raw_value(&joined).map_err(|e| e.to_string())?);
+    }
+    Ok(())
 }
 
 #[cfg(test)]

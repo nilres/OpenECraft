@@ -14,6 +14,7 @@ pub fn suite<S: ProjectStore>(demo: &Project, make: impl Fn(&Project) -> S, reop
     files_by_hash(demo, &make, &reopen);
     empty_project(&make, &reopen);
     large_project(demo, &make, &reopen);
+    graphics_files(demo, &make, &reopen);
 }
 
 /// For stores that count changes made behind their back: `interfere` changes the
@@ -65,7 +66,7 @@ fn large_project<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S,
     new.pages.truncate(old.pages.len() - 1000);
     new.pages[10].name.push_str(" (edited)");
     let set = Changeset::between(Some(&old), &new).unwrap();
-    assert_eq!(set.removed.len(), 1000);
+    assert_eq!(set.removed.iter().filter(|name| !name.ends_with(storage::graphics::EXT)).count(), 1000);
     store.commit(&set).unwrap();
     let store = reopen(store);
     assert!(holds(store.load().unwrap().project, &new), "the large project survives a commit and a reopen");
@@ -179,4 +180,30 @@ fn files_by_hash<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S,
     let store = reopen(store);
     assert_eq!(store.get_file(&hash).unwrap().as_deref(), Some(&b"%PDF-1.4 test"[..]));
     assert_eq!(store.get_file(&bare).unwrap().as_deref(), Some(&b"no extension"[..]), "kept after a reopen");
+}
+
+/// The graphics of a page in its own file (`pages/<id>.graphics.json`): stored, kept empty when
+/// the drawing goes, removed with the page.
+fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
+    let old = demo.clone();
+    let p = old.pages.iter().position(|pg| storage::graphics::Graphics::of(pg).is_empty()).expect("a page without drawn content");
+    let mut drawn = old.clone();
+    let id = drawn.new_id();
+    drawn.pages[p].shapes.push(crate::model::Shape { id, ..Default::default() });
+    let (page, path) = (drawn.pages[p].id, storage::graphics::path(drawn.pages[p].id));
+    let mut store = make(&old);
+    let set = Changeset::between(Some(&old), &drawn).unwrap();
+    assert!(set.pages.contains_key(&path), "{:?}", set.pages.keys());
+    store.commit(&set).unwrap();
+    let mut store = reopen(store);
+    assert!(store.read_file(&path).unwrap().is_some());
+    assert_eq!(store.read_page(page).unwrap().as_ref(), Some(&drawn.pages[p]));
+    store.commit(&Changeset::between(Some(&drawn), &old).unwrap()).unwrap();
+    assert_eq!(store.read_file(&path).unwrap(), Some(storage::graphics::empty_file()), "the file of a page stays");
+    let mut gone = old.clone();
+    gone.pages.remove(p);
+    store.commit(&Changeset::between(Some(&old), &gone).unwrap()).unwrap();
+    let store = reopen(store);
+    assert!(store.read_file(&path).unwrap().is_none(), "the page took its graphics file along");
+    assert!(holds(store.load().unwrap().project, &gone));
 }
