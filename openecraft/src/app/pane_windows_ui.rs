@@ -191,7 +191,7 @@ impl App {
             }
             // The close button of a tab closed its last pane, or the window's closed them all.
             if closed || w.tree.root().is_none() || w.panes().is_empty() {
-                self.shell.windows.discard(id);
+                self.shell.windows.discard(&mut self.dock, id);
             }
             if let Some(r) = request {
                 self.pane_request(r, Some(id));
