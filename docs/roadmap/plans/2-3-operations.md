@@ -16,8 +16,8 @@ guard counts only real bypasses, writes to the open project outside an engine st
 found only by comparing the whole project: `legacy_mut()`, `Session::edit` and `edit_in_next_revision`,
 `plugins_and_project()` of the command line, commands without a context body (`Spec` entries, `Registry::command`,
 external plugins) and the comparisons themselves (`track`, `track_as`, `amend`); `&mut Project` parameters are
-plumbing and no longer counted. 581 real bypasses in 115 files are left (1,266 sites in 252 files before): 380 in the
-editor (`openecraft/src`, mostly `legacy_mut()` and `Session::edit`; the canvas is written through them), 138 in
+plumbing and no longer counted. 582 real bypasses in 115 files are left (1,266 sites in 252 files before): 380 in the
+editor (`openecraft/src`, mostly `legacy_mut()` and `Session::edit`; the canvas is written through them), 139 in
 the built-in plugins (commands without a context body, about 90 of them only read), 48 in the command line, 9 in the
 session, 3 in the host and external plugins, 2 in the website, 1 in core (`History::track`).
 

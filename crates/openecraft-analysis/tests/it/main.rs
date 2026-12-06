@@ -1,6 +1,7 @@
 //! Tests of core that need the built-in checks and reports.
 
 mod archive;
+mod assembly;
 mod bar_drawing;
 mod building_services;
 mod by_device;
@@ -29,6 +30,7 @@ mod plc_hw;
 mod plugs;
 mod potentials;
 mod production;
+mod project_templates;
 mod project_wizard;
 mod props;
 mod rack;

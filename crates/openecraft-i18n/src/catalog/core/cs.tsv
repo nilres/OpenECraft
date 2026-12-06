@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
 A device tag must not be empty	Označení zařízení nesmí být prázdné
+A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
 A value expected at the end of the program	Na konci programu se očekává hodnota
 A value expected instead of {}	Místo {} se očekává hodnota
+A variable needs a name	Proměnná potřebuje název
 A whole number expected instead of {}	Místo {} se očekává celé číslo
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Vodič, symbol kabelu, definice spojení nebo definice kabelu zobrazuje jiné označení než název svého kabelu
 A0 landscape	A0 na šířku
 A1 landscape	A1 na šířku
 A2 landscape	A2 na šířku
@@ -113,6 +116,7 @@ B10d	B10d
 Ball valve	Kulový kohout
 Bar	Bar
 Bare conductor	Odizolovaný vodič
+Barrier {}	Kryt {}
 Bars needed	Potřebné tyče
 Basis	Základ
 Battery	Baterie
@@ -161,6 +165,7 @@ Bus connection to {}: the station does not exist	Sběrnicové spojení k {}: sta
 Bus connection {} - {}: cable {} does not exist	Sběrnicové spojení {} - {}: kabel {} neexistuje
 Bus coupler	Sběrnicový modul
 Busbar machine	Stroj na zpracování přípojnic
+Busbar ratings	Jmenovité hodnoty přípojnic
 Busbar system	Přípojnicový systém
 Busbar systems	Přípojnicové systémy
 Buzzer	Bzučák
@@ -353,7 +358,7 @@ Counter switch NO	Čítací spínač, spínací
 Country of origin	Země původu
 Cover	Titulní list
 Cover and front matter	Titulní list a úvodní část
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně a zkratu
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně, ověření oteplení a zkratu
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
 Create projects	Vytvářet projekty
 Creation date	Datum vytvoření
@@ -400,7 +405,6 @@ Default {} ({})	Výchozí {} ({})
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
-Degree of protection	Stupeň krytí
 Delete projects	Odstraňovat projekty
 Delivery date	Termín dodání
 Delta	Trojúhelník
@@ -631,6 +635,7 @@ Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)
 Force	Síla
 Fork terminal	Vidlicové oko
+Form {}	Forma {}
 Format (placeholders)	Formát (zástupné symboly)
 Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost
@@ -1494,7 +1499,6 @@ Rated current (A)	Jmenovitý proud (A)
 Rated current of the assembly	Jmenovitý proud rozváděče
 Rated current of the auxiliary contacts	Jmenovitý proud pomocných kontaktů
 Rated current {} A, motor protection switch {}	Jmenovitý proud {} A, motorový spouštěč {}
-Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated frequency	Jmenovitá frekvence
 Rated impulse withstand voltage	Jmenovité impulzní výdržné napětí
 Rated insulation voltage	Jmenovité izolační napětí
@@ -1863,6 +1867,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Výrobce rozváděče
 The board has no outline on the layer Edge.Cuts	Deska nemá obrys ve vrstvě Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Řada rozvaděčů ve své místnosti: půdorys ve tvaru L, vnitřní stěna, dveře a okno, řada na svém místě, lišta se zásuvkou na stěně, nouzové svítidlo na stěně a kabelový žlab pod stropem.
 The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
+The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
 The comment does not end	Komentář není ukončen
 The configuration is not a JSON object	Konfigurace není objekt JSON
@@ -1883,6 +1888,7 @@ The first column must be Key	První sloupec musí být Key
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Složka {} obsahuje soubory, které nepatří k žádnému projektu ({}): rozdělený projekt potřebuje vlastní složku
+The format ended with an error	Formát skončil chybou
 The formula ends too early	Vzorec končí příliš brzy
 The function definition needs a key and a name	Definice funkce potřebuje klíč a název
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
@@ -1906,23 +1912,28 @@ The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project file {} is missing	Soubor projektu {} chybí
+The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Čerpací stanice vestavěná do dvou řazených stojanových skříní: přípojnicový systém, lišty a kabelové žlaby, přístroje ve dveřích a rukojeti, ventilátor s filtrem, osvětlení, přípojnice PE, kabelové vývodky, kabelová průchodka, výpočet klimatizace, zaplnění žlabů a 3D trasování.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
+The result of a format needs at least one part	Výsledek formátu potřebuje alespoň jednu část
 The revision is already released	Revize je již uvolněna
 The revision is not approved	Revize není schválena
 The revision is not in review	Revize není v kontrole
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The row lies on a released page	Řádek leží na uvolněné stránce
 The scheme needs a name	Schéma potřebuje název
+The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
 The symbol has no name.	Symbol nemá název.
 The workbook has no sheet	Sešit nemá žádný list
+There is no element at place {}	Na pozici {} není žádný prvek
 Thermal overload relay	Tepelné nadproudové relé
 Thermal overload relay 1-pole	Tepelné nadproudové relé 1pólové
 Thermal overload relay 2-pole	Tepelné nadproudové relé 2pólové
@@ -2122,6 +2133,7 @@ Wire no.	Č. vodiče
 Wire number {} is used for {} different potentials	Číslo vodiče {} se používá pro {} různé potenciály
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
 Wires at connection points	Vodiče na přípojných bodech
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení a definice kabelů svázány s kabelem svého označení
 Wires, cables and tubes	Vodiče, kabely a trubky
 Wiring machine	Automat na zpracování vodičů
 Wiring machine job list (CSV)	Seznam zakázek pro automat na zpracování vodičů (CSV)
@@ -2243,6 +2255,7 @@ yellow	žlutá
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
 {} and {} are not selective	{} a {} nejsou selektivní
+{} busbar systems have no short-circuit withstand data	{} přípojnicových systémů nemá údaje o zkratové odolnosti
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
@@ -2268,17 +2281,20 @@ yellow	žlutá
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} obsahuje obě strany konfliktu sloučení: vyřešte konflikt v gitu a pak projekt otevřete znovu
 {} is a built-in function definition	{} je vestavěná definice funkce
 {} is a built-in property	{} je vestavěná vlastnost
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is above the last step	{} je nad posledním stupněm
+{} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
+{} is not a name	{} není název
 {} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}
 {} is not a time	{} není čas
@@ -2291,6 +2307,7 @@ yellow	žlutá
 {} is planned twice ({} and {})	{} je plánováno dvakrát ({} a {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)
 {} is used already	{} je již použito
+{} is used before it is defined	{} se používá dříve, než je definováno
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury ({})
 {} keeps its structure: {} exists already	{} si ponechává svou strukturu: {} již existuje
 {} lies outside page {}	{} leží mimo stránku {}
@@ -2410,6 +2427,7 @@ yellow	žlutá
 {}: operations per year needed for the B10d of {}	{}: pro B10d {} je potřeba počet operací za rok
 {}: part {} is not in the project parts	{}: artikl {} není mezi artikly projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikl {} není mezi artikly projektu (Správa artiklů › synchronizovat)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: nárazový zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým vrcholovým výdržným proudem {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} není pinem dílu {}
 {}: pin {} placed {} times	{}: kolík {} umístěn {}krát
 {}: pipe run {} crosses an opening ({})	{}: potrubní trasa {} kříží otvor ({})
@@ -2422,6 +2440,7 @@ yellow	žlutá
 {}: room {} stands outside the plot boundary	{}: místnost {} stojí mimo hranici pozemku
 {}: routing path {} is full ({} % of its usable cross-section)	{}: trasa vedení {} je plná ({} % jejího využitelného průřezu)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: proud druhé poruchy {} A v {} neodpojí do {} s (potřeba {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým krátkodobým výdržným proudem {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: jednopólový symbol '{}' neodpovídá schématu zapojení ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} nosného rámu {} používají {} a {}
 {}: solenoid coil not linked to a valve	{}: cívka není propojena s ventilem
@@ -2449,6 +2468,7 @@ yellow	žlutá
 {}: the class {} has the letter code {} in {}	{}: třída {} má písmenný kód {} v {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: výřez pro {} přesahuje spáru mezi křídly dveří a vyřezává se ručně
 {}: the device {} of PV array {} does not exist	{}: zařízení {} FV pole {} neexistuje
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: přístroje na přípojnicovém systému {} odebírají {} A při součiniteli soudobosti {}, nad jeho jmenovitým proudem {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: uzemňovací přípojnice {} FV pole {} neexistuje
 {}: the freestanding PV array {} stands on {}	{}: pozemní FV pole {} stojí na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: pozemní FV pole {} a {} se překrývají
@@ -2492,6 +2512,7 @@ yellow	žlutá
 {}: {} is not one of its choices	{}: {} není jednou z jeho možností výběru
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} překračuje nosnost {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} propouští {} A²s při {} kA, přípojnicový systém {} vydrží {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} leží v oblasti zakázané pro umístění na {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} modulů FV pole {} není připojeno k žádnému stringu
 {}: {} modules, the head has {} slots	{}: modulů: {}, hlavní modul má {} slotů

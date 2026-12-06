@@ -301,8 +301,9 @@ enum Deferred {
 enum Replace {
     /// A command that replaces the project (New, Open, demo, example, template file).
     Cmd(Cmd),
-    /// A project at hand (built-in template, project database).
-    Project(Box<Project>, Option<String>),
+    /// A project at hand (built-in template, project database), with the messages about
+    /// it, shown once it is open.
+    Project(Box<Project>, Option<String>, Vec<Message>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project of the project server.
@@ -886,9 +887,7 @@ impl App {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
             if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
-                if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                    app.session.attach_store_to(loaded.project);
-                }
+                app.reopen_folder(&cc.egui_ctx, path, true);
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
             if let Ok((prj, _, read)) = openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
@@ -896,9 +895,7 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
-            if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                app.session.replace(loaded.project, Some(path), None);
-            }
+            app.reopen_folder(&cc.egui_ctx, path, false);
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
         app.assistant.load_secrets(&cc.egui_ctx);
@@ -1030,6 +1027,32 @@ impl App {
         self.plugins.report(id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title())
     }
 
+    /// The project folder of the last run read again at the start; `unsaved`: the project
+    /// restored has changes the folder lacks, which the next commit writes. A folder that
+    /// fails to open (a damaged or half-merged file) is named and the project is detached
+    /// from it: it holds the folder as it was before, so a Save would write the stale copy
+    /// over what the merge brought; Save asks for a new place.
+    fn reopen_folder(&mut self, ctx: &egui::Context, path: String, unsaved: bool) {
+        match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+            Ok(loaded) => {
+                let merged = io::changed_note(&loaded.project, &loaded.changed);
+                if unsaved {
+                    self.session.attach_store_to(loaded.project);
+                } else {
+                    self.session.replace(loaded.project, Some(path), None);
+                }
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
+            }
+            Err(e) => {
+                self.session.file_name = None;
+                self.session.attach_store();
+                self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+            }
+        }
+    }
+
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), ..Default::default() });
     }
@@ -1081,7 +1104,12 @@ impl App {
     fn perform(&mut self, ctx: &egui::Context, r: Replace) {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
-            Replace::Project(prj, file) => self.replace_project(*prj, file),
+            Replace::Project(prj, file, notes) => {
+                self.replace_project(*prj, file);
+                for note in notes {
+                    self.post(ctx, note);
+                }
+            }
             Replace::Path(path) => {
                 self.io.open_path(&path, Purpose::Project);
                 self.backstage = None;

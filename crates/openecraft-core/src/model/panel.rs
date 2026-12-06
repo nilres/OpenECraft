@@ -857,6 +857,60 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Ratings of the assembly (IEC 61439): set on the left enclosure of a line-up,
+    /// they hold for the whole line-up (see `crate::assembly`).
+    #[serde(skip_serializing_if = "AssemblyRatings::is_default")]
+    pub ratings: AssemblyRatings,
+    /// Cabinets: form of internal separation of the section (IEC 61439-2, 8.101) that
+    /// its partitions and barriers have to give (see `crate::panel::separation`); none:
+    /// not declared, not checked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub separation: Option<Separation>,
+}
+
+/// The ratings of a power switchgear and controlgear assembly (IEC 61439-1, 5;
+/// IEC 61439-2), as its manufacturer declares them. 0 or empty: not declared.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AssemblyRatings {
+    /// Rated current of the assembly InA, A.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub current: f32,
+    /// Rated diversity factor RDF; 0: by the number of outgoing circuits
+    /// (IEC 61439-2, table 101).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub diversity: f32,
+    /// Rated short-time withstand current Icw, kA.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub icw: f32,
+    /// Its time, s; 0: 1 s.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub icw_time: f32,
+    /// Rated peak withstand current Ipk, kA.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub ipk: f32,
+    /// Rated conditional short-circuit current Icc, kA: with a short-circuit
+    /// protective device at or upstream of the incoming terminals.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub icc: f32,
+    /// The largest rated current of that protective device the Icc holds for, A; 0:
+    /// any.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub icc_protection: f32,
+    /// Degree of protection (IEC 60529), e.g. "IP54".
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub ip: String,
+}
+
+impl AssemblyRatings {
+    pub fn is_default(&self) -> bool {
+        *self == AssemblyRatings::default()
+    }
+
+    /// The time of the rated short-time withstand current, s.
+    pub fn icw_seconds(&self) -> f32 {
+        if self.icw_time > 0.0 { self.icw_time } else { 1.0 }
+    }
 }
 
 /// What an [`Enclosure`] is.
@@ -1308,6 +1362,54 @@ pub enum PlaneKind {
     Partition,
     /// A frame parallel to the front that swings out of the cabinet on its hinges.
     SwingFrame,
+    /// A cover of insulating material (IEC 61439-1, 3.2.4) that separates like a
+    /// partition and carries nothing of its own: a shroud over busbars, a cover between
+    /// terminals.
+    Barrier,
+}
+
+/// Forms of internal separation of an assembly (IEC 61439-2, 8.101).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Separation {
+    /// No internal separation.
+    Form1,
+    /// Busbars separated from the functional units, terminals not from the busbars.
+    Form2a,
+    /// Busbars separated from the functional units and the terminals.
+    Form2b,
+    /// And the functional units from each other, terminals not from the busbars.
+    Form3a,
+    /// And the terminals from the busbars.
+    Form3b,
+    /// And the terminals from each other, in the compartment of their unit.
+    Form4a,
+    /// And the terminals from each other, outside the compartment of their unit.
+    Form4b,
+}
+
+impl Separation {
+    pub const ALL: [Separation; 7] =
+        [Separation::Form1, Separation::Form2a, Separation::Form2b, Separation::Form3a, Separation::Form3b, Separation::Form4a, Separation::Form4b];
+
+    /// The code of the form: "1", "2a", … "4b".
+    pub fn code(&self) -> &'static str {
+        match self {
+            Separation::Form1 => "1",
+            Separation::Form2a => "2a",
+            Separation::Form2b => "2b",
+            Separation::Form3a => "3a",
+            Separation::Form3b => "3b",
+            Separation::Form4a => "4a",
+            Separation::Form4b => "4b",
+        }
+    }
+
+    /// The form of a code ("2b", "Form 2b", "form2b").
+    pub fn parse(text: &str) -> Option<Separation> {
+        let t = text.trim().to_ascii_lowercase().replace(' ', "");
+        let code = t.strip_prefix("form").unwrap_or(&t);
+        Separation::ALL.into_iter().find(|s| s.code() == code)
+    }
 }
 
 impl PlaneKind {

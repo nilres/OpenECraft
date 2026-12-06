@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
   workflow_call:
 
+# The jobs only read the repository; docker adds packages: write for its images.
+permissions:
+  contents: read
 # A push and the pull request of the same commit share one run: the later one cancels the
 # earlier one.
 concurrency:

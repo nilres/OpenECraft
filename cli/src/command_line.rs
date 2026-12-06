@@ -5,6 +5,7 @@
 use crate::session::Session;
 use crate::{args, mcp, parts_server, tools, vault};
 use openecraft_i18n::{tr, tr_fmt, Lang};
+use serde_json::json;
 
 /// Tools that only make sense in an MCP session, which keeps the project in memory.
 const SESSION_ONLY: [&str; 2] = ["undo", "redo"];
@@ -88,8 +89,13 @@ pub fn run(argv: &[String]) -> Result<String, String> {
                 let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
                 session.open(path)?;
             }
+            // A folder changed since this app wrote it (a merge, a pull): the files and
+            // the data check as read, before the command writes the folder.
+            let mut changed = json!({});
+            tools::project::add_changed(&session, &mut changed)?;
             let mut result = tools::call(&mut session, tool, &params)?;
             session.write_back()?;
+            add_found_changes(&mut result, changed);
             tools::tidy(&mut result);
             Ok(match result {
                 serde_json::Value::String(text) => format!("{text}\n"),
@@ -127,6 +133,23 @@ fn usage(session: &Session) -> String {
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
     out
+}
+
+/// Adds the changed files and the data check found when the project was opened
+/// (`changed`) to the answer of a one-shot command; an answer that holds them already
+/// (`save_project` after it read changes in) keeps its own, the newer ones. An answer that
+/// is no object gets them on stderr.
+fn add_found_changes(result: &mut serde_json::Value, changed: serde_json::Value) {
+    let serde_json::Value::Object(found) = changed else { return };
+    if found.is_empty() {
+        return;
+    }
+    match result {
+        // The files and their check go together: the command's own pair stays whole.
+        serde_json::Value::Object(out) if out.contains_key("changed_files") => {}
+        serde_json::Value::Object(out) => out.extend(found),
+        _ => eprintln!("{}", serde_json::Value::Object(found)),
+    }
 }
 
 #[cfg(test)]
