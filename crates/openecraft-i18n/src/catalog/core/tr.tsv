@@ -41,6 +41,7 @@ A value expected at the end of the program	Programın sonunda bir değer bekleni
 A value expected instead of {}	{} yerine bir değer bekleniyor
 A variable needs a name	Bir değişkenin bir adı olmalıdır
 A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı veya kablo tanımı kablosunun adından farklı bir etiket gösteriyor
 A0 landscape	A0 yatay
 A1 landscape	A1 yatay
 A2 landscape	A2 yatay
@@ -1885,6 +1886,7 @@ The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
+The format ended with an error	Biçim bir hatayla sona erdi
 The formula ends too early	Formül çok erken bitiyor
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
@@ -2127,6 +2129,7 @@ Wire no.	Tel no.
 Wire number {} is used for {} different potentials	Tel numarası {}, {} farklı potansiyel için kullanılıyor
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları ve kablo tanımları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler
 Wiring machine	Kablo işleme makinesi
 Wiring machine job list (CSV)	Kablo işleme makinesi iş listesi (CSV)

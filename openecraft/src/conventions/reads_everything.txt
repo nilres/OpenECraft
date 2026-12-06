@@ -1,113 +1,107 @@
 # Built-in reports and checks that read everything: the old plain functions, wrapped by the query engine and
 # computed again with every analysis. Checked by openecraft/src/conventions/tests.rs; the list may only shrink:
-# an entry that declares its reads (`Report::reads`, `Check::declared`) leaves it
-# (docs/roadmap/plans/2-4-incremental-queries.md, B5 and B6). One line per built-in, `check <name>` or
-# `report <name>`, sorted.
-check accessories
-check buildings
-check busbars
-check cable_definitions
-check cable_sizing
-check clamp_wires
-check climate
-check connection_definitions
-check connection_symbols
-check connectors
-check devices
-check duct_fill
-check emc
-check ferrule_sizes
-check field_wiring
-check fluid_and_process
-check grid_operator
-check harnesses
-check installation
-check letter_codes
-check loads
-check mounting_pages
-check moved_lines
-check open_wire_ends
-check panel_layout
-check panel_manufacturing
-check part_lifecycle
-check plc_hardware
-check plugs
-check potentials
-check preplanning
-check routing_3d
-check rule_sets
-check safety
-check short_circuit
-check simulation_motions
-check simulation_program
-check simulation_scenarios
-check single_line
-check structure
-check terminal_clamps
-check terminal_strips_and_plc
-check title_blocks
-check translations
-check twin_ferrules
-check wires
-check wiring_marks
-report bill_of_materials
-report board_overview
-report bonding
-report bundle_list
-report cable_connections
-report cable_diagram
-report cable_overview
-report cable_sizing
-report cable_totals
-report climate
-report cnc_operations
-report connection_list
-report copper_bar_cutting
-report device_connections
-report device_list
-report drilling_pattern
-report duct_fill
-report ducts_rails_totals
-report electro_fluid
-report field_routing
-report fluid_device_groups
-report fluid_netlist
-report harness_data
-report hose_configuration
-report hose_list
-report inspection
-report inspection_sources
-report inspection_summary
-report installation_circuits
-report load_calculation
-report marking
-report panel_legend
-report panel_wiring
-report part_lifecycle
-report pct_loops
-report pin_connections
-report plc_assignment
-report plug_diagram
-report potential_list
-report power_supply_budget
-report preplanning
-report production_status
-report project_statistics
-report revision_overview
-report routing_list
-report safety_functions
-report selectivity
-report short_circuit
-report simulation_assumptions
-report simulation_operating_point
-report simulation_pressures
-report simulation_scenarios
-report simulation_voltage_drop
-report structure_overview
-report table_of_contents
-report terminal_connections
-report terminal_diagram
-report terminal_lineup
-report terminal_strip_overview
-report tubing_list
-report verification
+# an entry that declares its reads (`Report::reads` with its `areas`, `Check::declared`) leaves it
+# (docs/roadmap/plans/2-4-incremental-queries.md, B5, B6 and E3). One line per built-in, `check <name> <ms>` or
+# `report <name> <ms>`, slowest first: the median of the function alone on `bench_project(2000)` in milliseconds
+# (`cargo bench -p openecraft-analysis --bench reads`, on a loaded machine: rough, it orders the burn-down and
+# nothing asserts it). Declare the first entries next.
+check cable_sizing 1199.6
+report bill_of_materials 692.8
+check twin_ferrules 567.1
+report device_list 566.5
+check structure 316.5
+report marking 260.1
+report terminal_connections 205.9
+check devices 201.2
+check single_line 193.6
+report structure_overview 163.7
+report project_statistics 157.9
+check fluid_and_process 149.4
+report electro_fluid 138.3
+report potential_list 133.4
+report terminal_lineup 115.6
+report cable_sizing 91.6
+report board_overview 56.5
+check open_wire_ends 47.0
+check harnesses 45.8
+report cable_connections 41.7
+report cable_diagram 40.7
+report cable_overview 39.8
+check clamp_wires 35.4
+check letter_codes 35.0
+report connection_list 34.4
+check terminal_strips_and_plc 33.9
+check short_circuit 30.3
+check wires 30.2
+report plc_assignment 30.0
+check plc_hardware 17.9
+report installation_circuits 13.3
+report inspection_summary 11.9
+check potentials 11.8
+report inspection 10.8
+report selectivity 10.3
+report panel_wiring 9.8
+check loads 9.8
+check terminal_clamps 8.7
+report short_circuit 7.8
+check installation 5.5
+report load_calculation 5.3
+report power_supply_budget 4.8
+report pct_loops 3.3
+check plugs 2.8
+report plug_diagram 2.7
+check connectors 2.6
+check emc 2.4
+report pin_connections 2.4
+check busbars 1.9
+check accessories 1.6
+report inspection_sources 1.4
+report table_of_contents 0.7
+check title_blocks 0.4
+report cable_totals 0.1
+check grid_operator 0.1
+report hose_configuration 0.0
+report hose_list 0.0
+report fluid_netlist 0.0
+check connection_symbols 0.0
+report tubing_list 0.0
+check rule_sets 0.0
+report verification 0.0
+check connection_definitions 0.0
+check cable_definitions 0.0
+check buildings 0.0
+check simulation_scenarios 0.0
+check moved_lines 0.0
+report bonding 0.0
+report revision_overview 0.0
+check mounting_pages 0.0
+check panel_manufacturing 0.0
+report panel_legend 0.0
+report cnc_operations 0.0
+check simulation_program 0.0
+report copper_bar_cutting 0.0
+check panel_layout 0.0
+check simulation_motions 0.0
+check wiring_marks 0.0
+report routing_list 0.0
+check part_lifecycle 0.0
+report fluid_device_groups 0.0
+report part_lifecycle 0.0
+report preplanning 0.0
+report production_status 0.0
+report safety_functions 0.0
+check preplanning 0.0
+report bundle_list 0.0
+report climate 0.0
+report drilling_pattern 0.0
+report ducts_rails_totals 0.0
+report field_routing 0.0
+check duct_fill 0.0
+check ferrule_sizes 0.0
+check field_wiring 0.0
+check routing_3d 0.0
+check safety 0.0
+check translations 0.0
+report duct_fill 0.0
+report harness_data 0.0
+check climate 0.0

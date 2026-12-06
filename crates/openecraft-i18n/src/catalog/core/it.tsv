@@ -41,6 +41,7 @@ A value expected at the end of the program	È atteso un valore alla fine del pro
 A value expected instead of {}	È atteso un valore al posto di {}
 A variable needs a name	Una variabile richiede un nome
 A whole number expected instead of {}	È atteso un numero intero al posto di {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Un conduttore, simbolo di cavo, definizione di collegamento o definizione di cavo mostra una sigla diversa dal nome del suo cavo
 A0 landscape	A0 orizzontale
 A1 landscape	A1 orizzontale
 A2 landscape	A2 orizzontale
@@ -1886,6 +1887,7 @@ The first column must be Key	La prima colonna deve essere Key
 The first value of a variable has to be a constant	Il valore iniziale di una variabile deve essere una costante
 The folder {} already holds the project {}: a split project needs a folder of its own	La cartella {} contiene già il progetto {}: un progetto suddiviso richiede una cartella propria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	La cartella {} contiene file che non appartengono a nessun progetto ({}): un progetto suddiviso richiede una cartella propria
+The format ended with an error	Il formato è terminato con un errore
 The formula ends too early	La formula termina troppo presto
 The function definition needs a key and a name	La definizione di funzione richiede una chiave e un nome
 The index of the project names no file layout: it was not written by OpenECraft	L'indice del progetto non indica alcuna struttura dei file: non è stato scritto da OpenECraft
@@ -2128,6 +2130,7 @@ Wire no.	N. conduttore
 Wire number {} is used for {} different potentials	Il numero conduttore {} è usato per {} potenziali diversi
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
 Wires at connection points	Conduttori ai punti di connessione
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento e definizioni di cavo collegati al cavo della loro sigla
 Wires, cables and tubes	Conduttori, cavi e tubi
 Wiring machine	Macchina per la lavorazione dei conduttori
 Wiring machine job list (CSV)	Elenco commesse per la macchina di lavorazione dei conduttori (CSV)

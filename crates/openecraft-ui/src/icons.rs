@@ -158,6 +158,7 @@ pub enum Icon {
     List,
     Lock,
     Unlock,
+    Freeze,
     Plus,
     ChevronDown,
     ChevronRight,
@@ -198,7 +199,7 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 181] = [
+    pub const ALL: [Icon; 182] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -214,7 +215,7 @@ impl Icon {
         Icon::Plugin, Icon::SymbolEditor, Icon::Forms, Icon::Enclosure, Icon::Rail, Icon::Duct, Icon::Busbar, Icon::Cutout,
         Icon::RoutingPath, Icon::Reservation, Icon::Cube, Icon::Front, Icon::Door, Icon::Wall, Icon::Planes, Icon::PlatePlane, Icon::Partition, Icon::SwingFrame, Icon::Accessory, Icon::Drill, Icon::Wiring,
         Icon::Mounting, Icon::Tablet, Icon::Star, Icon::StarFilled, Icon::Pin, Icon::Close, Icon::Filter, Icon::Tree, Icon::List,
-        Icon::Lock, Icon::Unlock, Icon::Plus, Icon::ChevronDown, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronLeft, Icon::Float,
+        Icon::Lock, Icon::Unlock, Icon::Freeze, Icon::Plus, Icon::ChevronDown, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronLeft, Icon::Float,
         Icon::Dot, Icon::Dots, Icon::Keyboard, Icon::Book, Icon::Unplaced, Icon::Heat, Icon::Eye, Icon::ZoomIn,
         Icon::ZoomOut,
         Icon::Building,
@@ -404,6 +405,7 @@ impl Icon {
             Icon::List => "M 5 4 14 4 ; M 5 8 14 8 ; M 5 12 14 12 ; D 2.5 4 0.9 ; D 2.5 8 0.9 ; D 2.5 12 0.9",
             Icon::Lock => "R 3 7 10 7.5 ; M 5 7 5 4.5 6.5 2.5 9.5 2.5 11 4.5 11 7",
             Icon::Unlock => "R 3 7 10 7.5 ; M 5 7 5 4.5 6.5 2.5 9.5 2.5 11 4",
+            Icon::Freeze => "M 8 1.5 8 14.5 ; M 2.4 4.75 13.6 11.25 ; M 2.4 11.25 13.6 4.75 ; M 6.5 2.5 8 4 9.5 2.5 ; M 6.5 13.5 8 12 9.5 13.5",
             Icon::Plus => "M 8 3 8 13 ; M 3 8 13 8",
             Icon::ChevronDown => "M 4 6 8 10 12 6",
             Icon::ChevronRight => "M 6 4 10 8 6 12",

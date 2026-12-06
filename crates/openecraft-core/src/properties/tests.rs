@@ -807,3 +807,128 @@ fn project_defaults_come_along_with_a_merge_without_replacing_the_projects_own()
     merge_library(&mut third, lib);
     assert_eq!(project_default(&third, "custom.zone"), "B");
 }
+
+fn freezing_project() -> Project {
+    let mut prj = Project::default();
+    prj.devices.insert("-M1".into(), DeviceData::default());
+    prj
+}
+
+fn freezing_dev() -> Object {
+    Object::Device("-M1".into())
+}
+
+fn freezing_user(key: &str) -> PropDef {
+    use {ObjectClass, PropDef};
+    PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() }
+}
+
+fn freezing_block(key: &str, text: &str, overrides: &[&str]) -> PropDef {
+    let format = FormatDef { text: text.into(), ..Default::default() };
+    PropDef { override_levels: overrides.iter().map(|s| s.to_string()).collect(), format, ..freezing_user(key) }
+}
+
+#[test]
+fn freezing_writes_the_value_of_the_format_as_the_own_value_and_reset_brings_the_format_back() {
+    use {define, get, origin, set, stored, Origin};
+    let (mut prj, dev) = (freezing_project(), freezing_dev());
+    define(&mut prj, freezing_user("user.code")).unwrap();
+    set(&mut prj, &dev, "user.code", "A7").unwrap();
+    define(&mut prj, freezing_block("user.label", "\"L-\" & user.code", &["object"])).unwrap();
+    let shown = get(&prj, &dev, "user.label");
+    assert_eq!(shown, "L-A7");
+    assert_eq!(origin(&prj, &dev, "user.label"), Origin::Model);
+
+    assert_eq!(freeze(&mut prj, &dev, "user.label").unwrap(), shown);
+    assert_eq!(origin(&prj, &dev, "user.label"), Origin::Stored);
+    assert_eq!(stored(&prj, &dev, "user.label").unwrap(), shown.as_str());
+    // The literal no longer follows what the format reads; the format stays on the definition.
+    set(&mut prj, &dev, "user.code", "B1").unwrap();
+    assert_eq!(get(&prj, &dev, "user.label"), "L-A7");
+    assert_eq!(def(&prj, "user.label").unwrap().format.text, "\"L-\" & user.code");
+    // An own value is never overwritten by freezing again; reset brings the format back.
+    assert!(freeze(&mut prj, &dev, "user.label").is_err());
+    assert_eq!(stored(&prj, &dev, "user.label").unwrap(), "L-A7");
+    set(&mut prj, &dev, "user.label", "").unwrap();
+    assert_eq!(get(&prj, &dev, "user.label"), "L-B1");
+    assert_eq!(origin(&prj, &dev, "user.label"), Origin::Model);
+    assert_eq!(freeze(&mut prj, &dev, "user.label").unwrap(), "L-B1");
+}
+
+#[test]
+fn freezing_keeps_a_project_value_that_wins_over_the_format() {
+    use {define, get, set_project_default, stored};
+    let (mut prj, dev) = (freezing_project(), freezing_dev());
+    define(&mut prj, freezing_block("user.label", "\"from format\"", &["project", "object"])).unwrap();
+    set_project_default(&mut prj, "user.label", "from project").unwrap();
+    assert_eq!(get(&prj, &dev, "user.label"), "from project");
+    assert!(freeze(&mut prj, &dev, "user.label").is_err());
+    assert!(stored(&prj, &dev, "user.label").is_none());
+}
+
+#[test]
+fn a_quantity_is_frozen_in_si_like_the_format_value() {
+    use DataType;
+    use {define, display, get, set, PropDef};
+    let (mut prj, dev) = (freezing_project(), freezing_dev());
+    let current = PropDef { ty: DataType::Quantity, unit_group: "current".into(), unit: "A".into(), ..freezing_user("user.i") };
+    define(&mut prj, current).unwrap();
+    set(&mut prj, &dev, "user.i", "12 A").unwrap();
+    let double = PropDef { ty: DataType::Quantity, unit_group: "current".into(), unit: "A".into(), ..freezing_block("user.twice", "user.i * 2", &["object"]) };
+    define(&mut prj, double).unwrap();
+    let (shown, text) = (get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice"));
+    assert_eq!(freeze(&mut prj, &dev, "user.twice").unwrap(), shown);
+    assert_eq!((get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice")), (shown, text));
+}
+
+#[test]
+fn freezing_is_refused_where_no_value_of_its_own_is_allowed_or_there_is_nothing_to_freeze() {
+    use {define, stored};
+    let (mut prj, dev) = (freezing_project(), freezing_dev());
+    define(&mut prj, freezing_user("user.plain")).unwrap();
+    define(&mut prj, freezing_block("user.locked", "\"x\"", &["library"])).unwrap();
+    define(&mut prj, freezing_block("user.project_only", "\"x\"", &["project"])).unwrap();
+    define(&mut prj, freezing_block("user.fails", "1 / 0", &["object"])).unwrap();
+    define(&mut prj, freezing_block("user.blank", "\"\"", &["object"])).unwrap();
+    for key in ["user.plain", "user.locked", "user.project_only", "user.fails", "user.blank", "user.unknown"] {
+        assert!(freeze(&mut prj, &dev, key).is_err(), "{key}");
+        assert!(stored(&prj, &dev, key).is_none(), "{key}");
+    }
+    assert!(freeze(&mut prj, &dev, "user.fails").unwrap_err().contains("Division by zero"));
+    // The refusal of a value at an object is the one `set` gives.
+    assert!(freeze(&mut prj, &dev, "user.locked").unwrap_err().contains("is computed by its format and cannot be changed for a single object"));
+}
+
+fn frozen_twice(unit: &str, value: &str) -> (Project, Object) {
+    use DataType;
+    use {define, set, PropDef};
+    let (mut prj, dev) = (freezing_project(), freezing_dev());
+    let current = PropDef { ty: DataType::Quantity, unit_group: "current".into(), unit: unit.into(), ..freezing_user("user.i") };
+    define(&mut prj, current).unwrap();
+    set(&mut prj, &dev, "user.i", value).unwrap();
+    let double = PropDef { ty: DataType::Quantity, unit_group: "current".into(), unit: unit.into(), ..freezing_block("user.twice", "user.i * 2", &["object"]) };
+    define(&mut prj, double).unwrap();
+    (prj, dev)
+}
+
+#[test]
+fn a_quantity_in_another_unit_than_si_is_frozen_unchanged() {
+    use {display, get};
+    let (mut prj, dev) = frozen_twice("mA", "12 mA");
+    let before = (get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice"));
+    assert_eq!(before.0, "0.024");
+    freeze(&mut prj, &dev, "user.twice").unwrap();
+    assert_eq!((get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice")), before);
+}
+
+#[test]
+fn a_quantity_is_frozen_unchanged_in_a_language_with_a_decimal_comma() {
+    use {display, get};
+    let (mut prj, dev) = frozen_twice("A", "0.617 A");
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || {
+        let before = (get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice"));
+        assert_eq!(before.0, "1.234");
+        freeze(&mut prj, &dev, "user.twice").unwrap();
+        assert_eq!((get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice")), before);
+    });
+}

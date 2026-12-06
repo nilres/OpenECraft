@@ -811,8 +811,8 @@ impl App {
         let unsaved = copy && connected && self.session.dirty();
         let recovery = copy && self.remote.shared.is_none() && self.recovery.as_ref().is_some_and(|r| r.url == self.remote.url && r.name == source);
         let has_user = self.remote.named();
-        let (title, salt) = if copy { (tr("Copy project"), "server_project_copy") } else { (tr("Server project properties"), "server_project_properties") };
-        let (window, esc) = self.dialogs.window(ctx, title, salt, None);
+        let (title, id_source) = if copy { (tr("Copy project"), "server_project_copy") } else { (tr("Server project properties"), "server_project_properties") };
+        let (window, esc) = self.dialogs.window(ctx, title, id_source, None);
         let mut open = !esc;
         let mut action = None;
         window.open(&mut open).default_width(520.0).min_width(380.0).show(ctx, |ui| {

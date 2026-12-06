@@ -581,6 +581,7 @@ pub fn follow(prj: &mut Project, an: &Analysis) -> usize {
     if !prj.report_blocks.iter().any(|b| b.auto) {
         return 0;
     }
+    tables_first(prj, an, |b| b.auto);
     let mut n = 0;
     for i in 0..prj.report_blocks.len() {
         let b = prj.report_blocks[i].clone();
@@ -597,6 +598,18 @@ pub fn follow(prj: &mut Project, an: &Analysis) -> usize {
         }
     }
     n
+}
+
+/// Makes the tables of the blocks `which` takes before the first block changes the pages: a table is of the
+/// project its analysis was built from, not of one with the report pages of a block before it.
+fn tables_first(prj: &Project, an: &Analysis, which: impl Fn(&ReportBlock) -> bool) {
+    // Without queries (an analysis that was not built) nothing would be kept.
+    if an.id == 0 {
+        return;
+    }
+    for b in prj.report_blocks.iter().filter(|b| which(b)) {
+        an.report(prj, b.kind);
+    }
 }
 
 /// Sets the groups of the report block named `block` and generates its pages again, so
@@ -675,6 +688,7 @@ pub fn rename_block(prj: &mut Project, old: &str, new: &str) -> bool {
 pub fn generate_all_with(prj: &mut Project, reports: Vec<crate::ext::Report>) -> Result<usize, String> {
     let mut an = Analysis::build(prj);
     an.set_reports(reports);
+    tables_first(prj, &an, |_| true);
     let mut n = 0;
     for i in 0..prj.report_blocks.len() {
         n += generate(prj, &an, i)?;

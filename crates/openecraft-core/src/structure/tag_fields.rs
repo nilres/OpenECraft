@@ -59,9 +59,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         match &mut p.item {
             Item::Page(pg) => page(pg, f),
             Item::Symbol(s) => symbol(s, f),
-            Item::Wire(w) => f(Kind::Cable, &mut w.cable),
-            Item::ConnDef(c) => f(Kind::Cable, &mut c.cable),
-            Item::CableDef(c) => f(Kind::Cable, &mut c.cable),
+            Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
+            Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+            Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
             Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
         }
     }
@@ -196,17 +196,47 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
 
 fn page(pg: &mut Page, f: &mut dyn FnMut(Kind, &mut String)) {
     pg.symbols.iter_mut().for_each(|s| symbol(s, f));
-    pg.wires.iter_mut().for_each(|w| f(Kind::Cable, &mut w.cable));
-    pg.conn_defs.iter_mut().for_each(|c| f(Kind::Cable, &mut c.cable));
-    pg.cable_defs.iter_mut().for_each(|c| f(Kind::Cable, &mut c.cable));
+    pg.wires.iter_mut().for_each(|w| cable(f, &mut w.cable, &mut w.cable_ref));
+    pg.conn_defs.iter_mut().for_each(|c| cable(f, &mut c.cable, &mut c.cable_ref));
+    pg.cable_defs.iter_mut().for_each(|c| cable(f, &mut c.cable, &mut c.cable_ref));
+}
+
+/// A cable text of a wire, connection definition or cable definition: one that `f` changed is not
+/// bound to its cable any more (the cable row moves with it, and the commit binds it again).
+fn cable(f: &mut dyn FnMut(Kind, &mut String), text: &mut String, r: &mut crate::model::device_ref::CableRef) {
+    if r.id().is_none() {
+        f(Kind::Cable, text);
+    } else if changes(text, |t| f(Kind::Cable, t)) {
+        *r = Default::default();
+    }
 }
 
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(Kind, &mut String)) {
     let cable = s.values.get("function.cable").is_some_and(|v| *v == s.tag);
-    f(if cable { Kind::Cable } else { Kind::Device }, &mut s.tag);
+    if cable && s.cable_ref.id().is_some() {
+        if changes(&mut s.tag, |t| f(Kind::Cable, t)) {
+            s.cable_ref = Default::default();
+        }
+    } else {
+        f(if cable { Kind::Cable } else { Kind::Device }, &mut s.tag);
+    }
     if let Some(v) = s.values.get_mut("function.cable") {
         f(Kind::Cable, v);
     }
+}
+
+/// Whether `edit` changed `text`; a tag of usual length is compared with a copy on the stack, so
+/// that a walk whose visitor leaves the cables alone allocates nothing.
+fn changes(text: &mut String, edit: impl FnOnce(&mut String)) -> bool {
+    let mut copy = [0u8; 64];
+    let Some(before) = copy.get_mut(..text.len()) else {
+        let before = text.clone();
+        edit(text);
+        return *text != before;
+    };
+    before.copy_from_slice(text.as_bytes());
+    edit(text);
+    text.as_bytes() != before
 }
 
 fn solar(a: &mut PvArray, f: &mut dyn FnMut(Kind, &mut String)) {

@@ -305,7 +305,7 @@ fn golden_bits_of_sine_exponential_and_logarithm() {
 }
 
 /// The functions of the list of block properties (properties.md) that this item builds:
-/// without the functions that read the model or belong to 2.32. `function_text(page_column)` reads the model
+/// without the functions that read the model. `function_text(page_column)` reads the model
 /// and has no PR of plan 2-7 yet: it is left out here and named in the PR body.
 const LISTED: &[&str] = &[
     "join", "lang", "pad", "round", "digits", "text", "hide_if", "upper", "lower", "title", "part", "left", "right", "trim", "pad_left", "pad_right", "repeat",
@@ -314,7 +314,8 @@ const LISTED: &[&str] = &[
     "implies", "near", "near_percent", "like", "ilike", "is_empty", "coalesce", "default", "if", "on_error", "lookup", "step", "convert", "unit_of", "value_of",
     "date", "year", "month", "day", "weekday", "day_of_year", "days_between", "add_days", "add_months", "add_years", "sep", "filter", "map", "sort", "distinct",
     "first", "last", "nth", "any", "all", "none", "count", "sum", "avg", "median", "mode", "stddev", "distinct_count", "regex_match", "regex_find",
-    "regex_find_all", "regex_replace", "regex_split", "regex_captures", "replace",
+    "regex_find_all", "regex_replace", "regex_split", "regex_captures", "replace", "error", "address_byte", "address_bit", "address_add", "address_byte_add",
+    "address_word_add", "address_next_even_byte",
 ];
 
 #[test]
