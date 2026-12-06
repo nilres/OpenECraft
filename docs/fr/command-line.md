@@ -73,7 +73,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archive (`open_project`).
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
-  (un fichier par page), `data` (un fichier par appareil, article, câble … et par domaine
+  (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes
+  et images d'une page qui en a), `data` (un fichier par appareil, article, câble … et par domaine
   des données communes au projet ; les fichiers d'un même type sont répartis sur 16
   dossiers, afin qu'aucun ne devienne trop grand) et `files` (les documents et images
   intégrés comme fichiers ordinaires). Il contient le même projet que le fichier

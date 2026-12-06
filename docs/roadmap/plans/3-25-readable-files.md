@@ -138,6 +138,9 @@ graphics.**
 - **Assumption:** the split of `texts` and `shapes` above. PR 2 starts by listing every reader of each `Page` field in
   `netlist`, `analysis`, `checks`, `reports`, `references`, `functions` and `device_boxes`; a field any of them reads is
   engineering, also when the table above says otherwise.
+- **Result (PR 2):** `texts` is engineering, free texts included: the check of the translations reads every text.
+  The graphics file holds `shapes`, `dimensions`, `images` and `document`. The reader list and the final split are in
+  [storage.md](../../architecture/storage.md) ("Engineering and graphics of a page").
 - The graphics file exists only when the page has drawn content; removing the last drawn object removes it.
 - Opening reads the engineering file of every page (analysis needs them all) and the graphics file only for a page
   that is drawn ([3.3](../phase-3-project-file.md#3-3), [3.27](../phase-3-project-file.md#3-27)). An edit of

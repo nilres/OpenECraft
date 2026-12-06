@@ -73,7 +73,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
-  je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
+  je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
+  Bilder einer Seite, die solche hat), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
   projektweiten Daten; die Dateien einer Art sind auf 16 Ordner verteilt, damit keiner
   zu groß wird) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
   daneben. Es enthält dasselbe Projekt wie die `.oec`-Datei:

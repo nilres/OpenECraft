@@ -72,7 +72,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
-  archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de
+  archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
+  imágenes de una página que las tenga), `data` (un archivo por dispositivo, artículo, cable … y por área de
   los datos de todo el proyecto; los archivos de una clase se reparten en 16 carpetas, para
   que ninguna crezca demasiado) y `files` (los documentos e imágenes incrustados como
   archivos normales). Contiene el mismo proyecto que el archivo `.oec`:
