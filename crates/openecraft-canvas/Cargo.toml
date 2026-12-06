@@ -12,7 +12,6 @@ egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 log = "0.4"
-openecraft-edz = { path = "../openecraft-edz" }
 openecraft-parts = { path = "../openecraft-parts" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-ui = { path = "../openecraft-ui" }
@@ -22,3 +21,4 @@ openecraft-shell = { path = "../openecraft-shell" }
 
 [dev-dependencies]
 openecraft-analysis = { path = "../openecraft-analysis" }
+openecraft-edz = { path = "../openecraft-edz" }

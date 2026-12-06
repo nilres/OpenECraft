@@ -59,16 +59,18 @@ impl App {
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
             Cmd::CheckForUpdates => crate::updater::supported() && !self.updater.busy(),
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
-            Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. }),
+            Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
+            Cmd::HidePane => self.hide_target().is_some(),
+            Cmd::DockPane => self.dock_target().is_some(),
             Cmd::LayoutDoorInside | Cmd::LayoutDoor | Cmd::LayoutFront => self.panel_ui.view == crate::panel_ui::View::Front && !self.panel_ui.in_room,
             Cmd::LayoutWalls => self.panel_ui.view != crate::panel_ui::View::ThreeD,
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
             Cmd::LayoutBusbar | Cmd::LayoutCutout | Cmd::LayoutRoutingPath | Cmd::LayoutReservation | Cmd::LayoutHeat | Cmd::LayoutNcData => !self.panel_ui.in_room,
-            Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
+            Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutBarrier | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
             Cmd::LayoutWallPart | Cmd::LayoutInstallation | Cmd::LayoutFloorPart | Cmd::LayoutPipeRun | Cmd::LayoutDrawWalls | Cmd::LayoutInnerWalls | Cmd::LayoutRoomDoor | Cmd::LayoutRoomWindow | Cmd::LayoutRoomPenetration | Cmd::LayoutRoomEntry => self.panel_ui.in_room,
             Cmd::LayoutFloorPlan => self.panel_ui.in_room || self.panel_ui.site,
             Cmd::LayoutRackPart => self.session.prj.layout.enclosures.get(self.panel_ui.enclosure).is_some_and(openecraft_core::panel::is_rack),
@@ -152,6 +154,7 @@ impl App {
             Cmd::LayoutCutout => self.panel_ui.tool == crate::panel_ui::Tool::Cutout,
             Cmd::LayoutPlatePlane => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Plate),
             Cmd::LayoutPartition => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Partition),
+            Cmd::LayoutBarrier => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Barrier),
             Cmd::LayoutSwingFrame => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame),
             Cmd::LayoutRoutingPath => self.panel_ui.tool == crate::panel_ui::Tool::RoutingPath,
             Cmd::LayoutReservation => self.panel_ui.tool == crate::panel_ui::Tool::Reservation,
@@ -401,7 +404,11 @@ impl App {
                     routing::mirror(self.session.prj.legacy_mut(), page, &items);
                 }
             }
-            Cmd::Find => self.find_ui.open = true,
+            Cmd::Find => {
+                self.find_ui.open = true;
+                // Also a Find pane hidden to an edge or in a tab behind another.
+                self.show_pane(Pane::Tool(ToolPane::Find));
+            }
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll => {
@@ -505,6 +512,16 @@ impl App {
             Cmd::PreviousPage => self.goto(page - 1, 0),
             Cmd::NextPage => self.goto(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
+            Cmd::HidePane => {
+                if let Some(p) = self.hide_target() {
+                    self.hide_pane(p);
+                }
+            }
+            Cmd::DockPane => {
+                if let Some(p) = self.dock_target() {
+                    self.dock_hidden(p);
+                }
+            }
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
                 if let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) {
@@ -595,6 +612,7 @@ impl App {
             Cmd::LayoutCutout => self.panel_ui.choose_tool(crate::panel_ui::Tool::Cutout),
             Cmd::LayoutPlatePlane => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Plate)),
             Cmd::LayoutPartition => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Partition)),
+            Cmd::LayoutBarrier => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Barrier)),
             Cmd::LayoutSwingFrame => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame)),
             Cmd::LayoutRoutingPath => self.panel_ui.choose_tool(crate::panel_ui::Tool::RoutingPath),
             Cmd::LayoutReservation => self.panel_ui.choose_tool(crate::panel_ui::Tool::Reservation),
@@ -882,6 +900,7 @@ impl App {
                                 } else {
                                     self.floating.retain(|p| *p != pane);
                                     self.shell.windows.remove(pane);
+                                    self.shell.hidden.remove(pane);
                                     crate::dock::close(&mut self.dock, pane);
                                 }
                             }
@@ -994,7 +1013,12 @@ impl App {
             && ctx.memory(|m| m.top_modal_layer().is_none())
             && ctx.input(|i| i.key_pressed(Key::Escape) && i.modifiers.is_none());
         let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
-        if self.dialogs.begin(esc, &order) {
+        // The hidden pane shown over the dock is on top of the dialogs while it is shown.
+        let peek = esc && self.peek_escape(&order);
+        if peek {
+            ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        }
+        if self.dialogs.begin(esc && !peek, &order) {
             ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         }
         if self.recording.is_some() {

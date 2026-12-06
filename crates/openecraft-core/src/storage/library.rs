@@ -3,8 +3,9 @@
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer) in a minimal envelope (format version, ID, kind,
 //! standard, key, name, the item). The
-//! file is pretty JSON, one value per line with a fixed order of the keys, so that
-//! it is the same bytes under every save and merges as text. The order of the items
+//! file is written by `storage::canonical`, as the split files are: one property per
+//! line, the keys of the item in its own order, so that it is the same bytes under
+//! every save and merges as text. The order of the items
 //! of a kind is `library/<standard>/<kind>.order.json`.
 //!
 //! The project keeps its items in the same fields as before: [`extract`] takes them
@@ -84,7 +85,8 @@ struct Envelope {
     standard: String,
     key: String,
     name: String,
-    item: Value,
+    /// The item as its record file holds it, keys in their order.
+    item: Box<RawValue>,
 }
 
 fn item_dir(kind: &Kind) -> String {
@@ -114,15 +116,20 @@ fn derived_id(kind: &Kind, key: &str) -> String {
 }
 
 /// The file of an item.
-fn wrap(kind: &Kind, key: &str, item: Value, ids: &Ids) -> Result<Vec<u8>, String> {
-    let name = item.get("name").and_then(Value::as_str).unwrap_or(key).to_string();
+fn wrap(kind: &Kind, key: &str, item: Box<RawValue>, ids: &Ids) -> Result<Vec<u8>, String> {
+    let name = text_of(&item, "name").unwrap_or_else(|| key.to_string());
     let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: STANDARD.into(), key: key.into(), name, item };
-    serde_json::to_string_pretty(&envelope).map(|text| (text + "\n").into_bytes()).map_err(|e| e.to_string())
+    canonical(&envelope)
 }
 
 fn order_file(stems: &[String]) -> Result<Vec<u8>, String> {
-    serde_json::to_string_pretty(stems).map(|text| (text + "\n").into_bytes()).map_err(|e| e.to_string())
+    canonical(stems)
+}
+
+/// The text of the field `key` of an item, if it is one.
+fn text_of(item: &RawValue, key: &str) -> Option<String> {
+    serde_json::from_str::<BTreeMap<String, Value>>(item.get()).ok()?.remove(key)?.as_str().map(String::from)
 }
 
 fn stem_of_path(path: &str) -> &str {
@@ -156,11 +163,11 @@ fn put_fields(files: &mut Files, file: &str, mut fields: BTreeMap<String, Box<Ra
 }
 
 /// The list of the items of a whole-file record, if it has them.
-fn list_of(files: &Files, file: &str, field: &str) -> Result<Option<Vec<Value>>, String> {
+fn list_of(files: &Files, file: &str, field: &str) -> Result<Option<Vec<Box<RawValue>>>, String> {
     if field.is_empty() {
-        return Ok(files.get(file).and_then(|content| serde_json::from_slice::<Vec<Value>>(content).ok()));
+        return Ok(files.get(file).and_then(|content| serde_json::from_slice::<Vec<Box<RawValue>>>(content).ok()));
     }
-    Ok(fields_of(files, file)?.get(field).and_then(|raw| serde_json::from_str::<Vec<Value>>(raw.get()).ok()))
+    Ok(fields_of(files, file)?.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok()))
 }
 
 /// Takes the IDs of the items out of the index of `files`.
@@ -192,10 +199,10 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                         moved.push(path);
                         continue;
                     }
-                    let item: Value = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
-                    let Some(text) = item.get(key).and_then(Value::as_str) else { continue };
+                    let item: Box<RawValue> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
+                    let Some(text) = text_of(&item, key) else { continue };
                     let file = format!("{}{}.json", item_dir(kind), stem_of_path(&path));
-                    let content = wrap(kind, text, item.clone(), &ids)?;
+                    let content = wrap(kind, &text, item, &ids)?;
                     files.remove(&path);
                     files.insert(file, content);
                     moved.push(path);
@@ -203,7 +210,7 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
             }
             Source::Whole { file, field, key } => {
                 let Some(list) = list_of(files, file, field)? else { continue };
-                let keys: Vec<Option<String>> = list.iter().map(|item| item.get(key).and_then(Value::as_str).filter(|n| !n.is_empty()).map(String::from)).collect();
+                let keys: Vec<Option<String>> = list.iter().map(|item| text_of(item, key).filter(|n| !n.is_empty())).collect();
                 let stems: Vec<String> = keys.iter().flatten().map(|n| stem_of(n)).collect();
                 // Items without a unique key stay in their record.
                 if list.is_empty() || stems.len() != list.len() || stems.iter().collect::<BTreeSet<_>>().len() != list.len() {
@@ -281,7 +288,8 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         }
         let (Source::List { key: field_key, .. } | Source::Whole { key: field_key, .. }) = kind.source;
         for (_, envelope) in &items {
-            let key = envelope.item.get(field_key).and_then(Value::as_str).unwrap_or(&envelope.key);
+            let key = text_of(&envelope.item, field_key).unwrap_or_else(|| envelope.key.clone());
+            let key = key.as_str();
             // The derived id is that of an item without one: the project keeps none for it.
             if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, key) {
                 ids.entry(kind.name.to_string()).or_default().insert(key.to_string(), envelope.id.clone());
@@ -309,7 +317,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 let order = order.unwrap_or_default();
                 let rank = |stem: &str| order.iter().position(|s| s == stem).unwrap_or(usize::MAX);
                 items.sort_by_key(|(stem, _)| rank(stem));
-                let list: Vec<&Value> = items.iter().map(|(_, envelope)| &envelope.item).collect();
+                let list: Vec<&RawValue> = items.iter().map(|(_, envelope)| &*envelope.item).collect();
                 if field.is_empty() {
                     files.insert(file.into(), canonical(&list)?);
                     continue;

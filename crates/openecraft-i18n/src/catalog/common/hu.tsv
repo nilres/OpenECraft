@@ -36,6 +36,7 @@ At rest	Nyugalomban
 Automatic	Automatikus
 Automation	Automatizálás
 Aux	Segéd
+Barrier	Védőburkolat
 Below	Alul
 Bill of materials	Anyagjegyzék
 Bold	Félkövér
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Az adatok 
 Channel	Csatorna
 Characteristic	Jelleggörbe
 Check settings	Ellenőrzési beállítások
+Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checks	Ellenőrzések
 Circuit	Áramkör
 Circuit breaker	Kismegszakító
@@ -143,6 +145,7 @@ Data portal	Adatportál
 Data type	Adattípus
 Date	Dátum
 Default value	Alapértelmezett érték
+Degree of protection	Védettségi fokozat
 Delete	Törlés
 Deny	Megtagadás
 Depth	Mélység
@@ -260,6 +263,7 @@ Identifier	Azonosító
 Identifying letter	Kódbetű
 Image	Kép
 Import	Importálás
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Incomplete	Hiányos
 Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
@@ -278,6 +282,7 @@ Insulation resistance (MΩ)	Szigetelési ellenállás (MΩ)
 Insulation test voltage (V)	Szigetelésvizsgálati feszültség (V)
 Integration	Integráció
 Internal (bottom)	Belső (alul)
+Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
@@ -557,6 +562,7 @@ Rack	Modultartó
 Rail	Sín
 Range	Tartomány
 Rated current	Névleges áram
+Rated diversity factor	Névleges egyidejűségi tényező
 Rated power	Névleges teljesítmény
 Rated voltage	Névleges feszültség
 Read only	Csak olvasható
@@ -698,6 +704,7 @@ Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
 Technical data	Műszaki adatok
+Temperature-rise verification (IEC 61439-1)	Melegedés igazolása (IEC 61439-1)
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv
 Terminal level	Sorkapocs szintje
@@ -712,6 +719,7 @@ Tested by	Vizsgálta
 Text	Szöveg
 Text to find	Keresendő szöveg
 Texts	Szövegek
+The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén

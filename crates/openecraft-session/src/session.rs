@@ -578,7 +578,7 @@ impl Session {
     /// (`file_name`): it creates its objects as this computer's client number. The number
     /// is no change of the project: the committed project and the undo steps take it too.
     pub fn work_on_copy(&mut self) {
-        self.working = work(&mut self.prj.project, self.file_name.as_deref());
+        self.working = work(self.prj.legacy_mut(), self.file_name.as_deref());
         let committed = self.history.committed();
         if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
             let copy = self.prj.working_copy();
@@ -661,13 +661,8 @@ impl Session {
     /// frames of a drag). A failing op changes nothing, the earlier ones of the call are
     /// taken back.
     pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
-        for (i, op) in ops.iter().enumerate() {
-            self.prj.writes += 1;
-            if let Err(e) = op.apply(&mut self.prj.project) {
-                ops[..i].iter().rev().for_each(|o| _ = o.inverse().apply(&mut self.prj.project));
-                return Err(e);
-            }
-        }
+        self.prj.writes += ops.len() as u64;
+        self.prj.project.apply_step(&ops)?;
         ops.into_iter().for_each(|op| self.open_op(op));
         Ok(())
     }
@@ -686,8 +681,21 @@ impl Session {
         !self.open.is_empty()
     }
 
-    /// Adds `op` to the open ones; setting a property twice (every frame of a drag) leaves one op.
+    /// Adds `op` to the open ones; setting a property or a field twice (every frame of a drag, every
+    /// keystroke) leaves one op.
     fn open_op(&mut self, op: Op) {
+        if let Op::Typed(TypedOp::SetField { before: field, after }) = &op {
+            let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetField { .. }))).map_or(0, |i| i + 1);
+            let same = self.open[found..].iter().rposition(|o| matches!(o, Op::Typed(TypedOp::SetField { before: x, .. }) if x.name() == field.name()));
+            if let Some(i) = same {
+                let Op::Typed(TypedOp::SetField { before, after: now }) = &mut self.open[found + i] else { return };
+                *now = after.clone();
+                if before == now {
+                    self.open.remove(found + i);
+                }
+                return;
+            }
+        }
         // shortcut: scans back over the open property ops, upgrade to an index when a drag of thousands of objects shows in a profile.
         if let Op::Typed(TypedOp::SetProp { object, prop, after, .. }) = &op {
             let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetProp { .. }))).map_or(0, |i| i + 1);
@@ -1060,7 +1068,11 @@ impl Session {
     fn take_rebuilt(&mut self, plugins: &Plugins) {
         for (_, outcome) in self.rebuilding.finished() {
             match outcome {
-                Outcome::Done(Some(r)) if !self.stale => {
+                Outcome::Done(Some(mut r)) if !self.stale => {
+                    // A build runs no checks: the results the checks kept since it started (a check job that ended
+                    // meanwhile) are newer than those of its copy, so they stay, and its checks start from them.
+                    *r.cache.checks_mut() = std::mem::take(self.cache.checks_mut());
+                    *r.snapshot.1.checks_mut() = r.cache.checks_mut().clone();
                     let old = std::mem::replace(&mut self.cache, r.cache);
                     self.discard(old);
                     self.cache_rev = Some(r.rev);

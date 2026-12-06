@@ -37,7 +37,7 @@ const PDF_FILE: &str = "project.pdf";
 const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
-const NON_PROJECT_FILE: &str = "backup.oecz";
+const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
 const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
@@ -161,7 +161,7 @@ pub struct ProjectFolder {
 
 impl PartialEq for ProjectFolder {
     fn eq(&self, other: &ProjectFolder) -> bool {
-        self.manifest_path == other.manifest_path && self.manifest == other.manifest
+        self.fs.id() == other.fs.id() && self.manifest_path == other.manifest_path && self.manifest == other.manifest
     }
 }
 
@@ -203,7 +203,7 @@ impl ProjectFolder {
     /// [`ProjectFolder::open`] on the file system `fs`.
     pub(crate) fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = fs.read(manifest).map_err(|e| cannot_read(manifest, &e))?;
-        integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes)?;
+        integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes).map_err(|e| integrity::with_backup(&**fs, folder_of(manifest), e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
         // A layout the folder format never had: the database folder of a develop build.
         if data.layout == DB_LAYOUT && fs.exists(&folder_of(manifest).join("project.oecdb")) {
@@ -270,12 +270,12 @@ impl ProjectFolder {
         let mut json = Vec::new();
         for (rel, content) in files.iter().map(|(n, c)| (disk_name(n), c)).chain(items.iter().map(|(n, c)| (n.clone(), c))).filter(|(rel, _)| rel.ends_with(".json")) {
             if recorded.is_none() || changed.binary_search(&rel).is_ok() {
-                integrity::check_markers(&rel, content).map_err(|e| self.with_backup(e))?;
+                integrity::check_markers(&rel, content).map_err(|e| integrity::with_backup(fs, dir, e))?;
             }
             json.push(rel);
         }
         let name_damaged = |e: String| match json.iter().find_map(|rel| fs.read(&dir.join(rel)).ok().and_then(|c| integrity::check_file(rel, &c).err())) {
-            Some(damaged) => self.with_backup(damaged),
+            Some(damaged) => integrity::with_backup(fs, dir, damaged),
             None => e,
         };
         library::restore(&mut files, &items).map_err(name_damaged)?;
@@ -300,15 +300,6 @@ impl ProjectFolder {
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
         remember(self.key(), seen);
         Ok(Loaded { project, conversion, changed })
-    }
-
-    /// An error of opening, with the date of the daily backup when there is one.
-    fn with_backup(&self, error: String) -> String {
-        let backup = self.fs.read(&self.dir().join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
-        match backup {
-            Some(m) => format!("{error}\n{}", tr_fmt!("The project folder holds a backup of {}: {}", m.archived, BACKUP)),
-            None => error,
-        }
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
@@ -489,9 +480,11 @@ impl ProjectFolder {
 
     /// Applies the changes of one operation: only the files of the changeset are written
     /// (the index last) and removed, with the rules of [`ProjectFolder::save`]: what
-    /// another program changed is kept and counted. The manifest stays as it is until a
-    /// full save. Needs the project read through [`ProjectFolder::load`] in this process
-    /// (otherwise the files are taken as they are now).
+    /// another program changed is kept and counted. The manifest is raised to
+    /// [`FOLDER_LAYOUT`] before the first write; the first commit after reading files of an
+    /// older layout holds every file (`storage::pages_stale`). Needs the project read
+    /// through [`ProjectFolder::load`] in this process (otherwise the files are taken as
+    /// they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -703,11 +696,12 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
     Ok(())
 }
 
-/// Version of the folder format. 1 and 2 were the split layouts 1 and 2
-/// (`storage::LAYOUT`) without library files, 3 is [`DB_LAYOUT`], 4 the library files
-/// with the split layout 2 (roadmap 3.28), 5 the files of `storage::canonical` (split
-/// layout 3, plan 3.25), with or without library files. A save or commit of an older
-/// folder raises it: the versions before do not take the files of this one.
+/// Version of the folder format. 1 was the split layout 1 without library files; 2 the
+/// split layout 1 with library files, or the split layout 2 (`storage::LAYOUT`) without
+/// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
+/// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
+/// library files. A save or commit of an older folder raises it: the versions before do
+/// not take the files of this one.
 const FOLDER_LAYOUT: u32 = 5;
 
 /// Library files first, the index last, the rest between: the record files lose their

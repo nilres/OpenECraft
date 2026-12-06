@@ -96,6 +96,15 @@ pub fn backup_due(existing: Option<&archive::Manifest>, today: &str, generator: 
     (old.archived.as_str() < today).then_some(false)
 }
 
+/// An error of opening the folder `dir`, with the date of its daily backup when there is one.
+pub fn with_backup(fs: &dyn FileSystem, dir: &Path, error: String) -> String {
+    let backup = fs.read(&dir.join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
+    match backup {
+        Some(m) => format!("{error}\n{}", tr_fmt!("The project folder holds a backup of {}: {}", m.archived, BACKUP)),
+        None => error,
+    }
+}
+
 /// The generator of the archives of this version.
 pub fn generator() -> String {
     format!("OpenECraft {}", env!("CARGO_PKG_VERSION"))

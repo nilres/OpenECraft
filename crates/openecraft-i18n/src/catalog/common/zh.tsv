@@ -72,6 +72,7 @@ Changing the data or the results afterwards takes the signature away.	之后修�
 Channel	通道
 Characteristic	特性
 Check settings	检查设置
+Check {} failed: {}	检查 {} 失败：{}
 Checks	检查
 Circuit	回路
 Circuit breaker	断路器
@@ -140,6 +141,7 @@ Data portal	数据门户
 Data type	数据类型
 Date	日期
 Default value	默认值
+Degree of protection	防护等级
 Delete	删除
 Deny	拒绝
 Depth	深度
@@ -256,6 +258,7 @@ Identifier	标识
 Identifying letter	标识字母
 Image	图像
 Import	导入
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Incomplete	不完整
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
@@ -553,6 +556,7 @@ Rack	机架
 Rail	导轨
 Range	范围
 Rated current	额定电流
+Rated diversity factor	额定分散系数
 Rated power	额定功率
 Rated voltage	额定电压
 Read only	只读
@@ -693,6 +697,7 @@ Table of contents	目录
 Tables	表格
 Tag	标识符
 Technical data	技术数据
+Temperature-rise verification (IEC 61439-1)	温升验证 (IEC 61439-1)
 Terminal	端子
 Terminal diagram	端子图
 Terminal level	端子的层
@@ -707,6 +712,7 @@ Tested by	测试人
 Text	文本
 Text to find	要查找的文本
 Texts	文本
+The PLC plugin is switched off	PLC 插件已关闭
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向

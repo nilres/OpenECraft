@@ -36,6 +36,7 @@ At rest	V klidu
 Automatic	Automaticky
 Automation	Automatizace
 Aux	Pomocné
+Barrier	Kryt
 Below	Pod
 Bill of materials	Kusovník
 Bold	Tučné
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Pozdějš�
 Channel	Kanál
 Characteristic	Charakteristika
 Check settings	Nastavení kontroly
+Check {} failed: {}	Kontrola {} selhala: {}
 Checks	Kontroly
 Circuit	Obvod
 Circuit breaker	Jistič
@@ -143,6 +145,7 @@ Data portal	Datový portál
 Data type	Datový typ
 Date	Datum
 Default value	Výchozí hodnota
+Degree of protection	Stupeň krytí
 Delete	Odstranit
 Deny	Odepřít
 Depth	Hloubka
@@ -260,6 +263,7 @@ Identifier	Identifikátor
 Identifying letter	Kódové písmeno
 Image	Obrázek
 Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
 Incomplete	Neúplné
 Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
@@ -278,6 +282,7 @@ Insulation resistance (MΩ)	Izolační odpor (MΩ)
 Insulation test voltage (V)	Zkušební napětí izolace (V)
 Integration	Integrace
 Internal (bottom)	Interní (dole)
+Internal separation	Vnitřní oddělení
 Interruption point	Bod přerušení
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
@@ -557,6 +562,7 @@ Rack	Nosný rám
 Rail	Lišta
 Range	Rozsah
 Rated current	Jmenovitý proud
+Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated power	Jmenovitý výkon
 Rated voltage	Jmenovité napětí
 Read only	Jen pro čtení
@@ -698,6 +704,7 @@ Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
 Technical data	Technické údaje
+Temperature-rise verification (IEC 61439-1)	Ověření oteplení (IEC 61439-1)
 Terminal	Svorka
 Terminal diagram	Schéma svorkovnice
 Terminal level	Patro svorky
@@ -712,6 +719,7 @@ Tested by	Zkoušel
 Text	Text
 Text to find	Hledaný text
 Texts	Texty
+The PLC plugin is switched off	Plugin PLC je vypnutý
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad

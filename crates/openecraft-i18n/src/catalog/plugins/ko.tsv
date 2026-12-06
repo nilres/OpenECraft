@@ -23,7 +23,6 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a page macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 페이지 매크로 삽입
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	전선, 케이블 또는 튜브의 경로가 지정한 점에 가장 가깝게 지나는 곳에 경유점을 추가: 경로는 경유점을 지나며 굽힘 반경을 유지하고 모든 것을 피합니다
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	외함에 장착면을 추가합니다: 스페이서 위의 판, 격벽 또는 회전 프레임. 양면에 장치, 레일, 케이블 덕트를 장착할 수 있습니다(면 plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -68,6 +67,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	배치된 심볼에 기능 정의를 지정합니다(명칭과 스키마를 가져옴)
 Asynchronous motors add to the short-circuit current	비동기 모터가 단락 전류에 기여함
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	자동 하드웨어 구성: CPU와 버스 커플러용 스테이션, 버스 시스템, 스테이션에 카드 지정, 슬롯, 시작 주소, 점 주소, IP 주소 및 라인 토폴로지
+AutomationML content	AutomationML 내용
 Back to the default rules first	먼저 기본 규칙으로 되돌리기
 Back to the default strategy first	먼저 기본 전략으로 되돌리기
 Back to the place above the project name	프로젝트 이름 위 위치로 되돌리기
@@ -120,7 +120,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
 Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
-Check {} failed: {}	검사 {} 실패: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	패널 레이아웃을 검사합니다(충돌, 이격 거리(장착, 환기, EMC), 서비스 공간, 바닥으로부터의 높이, 충돌 클래스, 온도 및 제조 가능성)
 Checks the project (errors, warnings, hints)	프로젝트를 검사합니다(오류, 경고, 힌트)
 Checks the project and explains its errors and warnings	프로젝트를 검사하고 오류와 경고를 설명합니다
@@ -1235,7 +1234,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section(기본값: 구역마다 번호 한 번) 또는 per_designation(&EFS/1 및 &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate(스페이서 위), partition 또는 swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate(스페이서 위), partition, barrier 또는 swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom 또는 장착면의 한쪽(plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle 또는 wire

@@ -435,9 +435,9 @@ impl App {
     fn field_network(&mut self, ui: &mut egui::Ui) {
         let f = &mut self.session.prj.legacy_mut().field;
         let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
-        let node_combo = |ui: &mut egui::Ui, salt: (&str, usize), v: &mut u64| {
+        let node_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut u64| {
             let shown = names.iter().find(|n| n.0 == *v).map(|n| n.1.clone()).unwrap_or_else(|| "?".into());
-            egui::ComboBox::from_id_salt(salt).width(70.0).selected_text(shown).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt(id_source).width(70.0).selected_text(shown).show_ui(ui, |ui| {
                 for (id, name) in &names {
                     ui.selectable_value(v, *id, name);
                 }
@@ -632,8 +632,8 @@ impl App {
     fn field_bonding(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let points = field::bonding::points(&self.session.prj);
         let names: Vec<String> = points.iter().map(|p| p.name.clone()).collect();
-        let point_combo = |ui: &mut egui::Ui, salt: (&str, usize), v: &mut String| {
-            egui::ComboBox::from_id_salt(salt).width(100.0).selected_text(v.clone()).show_ui(ui, |ui| {
+        let point_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut String| {
+            egui::ComboBox::from_id_salt(id_source).width(100.0).selected_text(v.clone()).show_ui(ui, |ui| {
                 for n in &names {
                     ui.selectable_value(v, n.clone(), n);
                 }
@@ -718,12 +718,16 @@ impl App {
                         }
                     });
                     let shown = if a.at.is_empty() { tr("both ends").to_string() } else { a.at.clone() };
+                    let mut at = a.at.clone();
                     egui::ComboBox::from_id_salt(("fae", i)).width(90.0).selected_text(shown).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut a.at, String::new(), tr("both ends"));
+                        ui.selectable_value(&mut at, String::new(), tr("both ends"));
                         for e in ends(&a.cable).into_iter().flatten() {
-                            ui.selectable_value(&mut a.at, e.clone(), e);
+                            ui.selectable_value(&mut at, e.clone(), e);
                         }
                     });
+                    if at != a.at {
+                        a.set_at(at);
+                    }
                     egui::ComboBox::from_id_salt(("fak", i)).selected_text(a.kind.title()).show_ui(ui, |ui| {
                         for k in AccessoryKind::ALL {
                             ui.selectable_value(&mut a.kind, k, k.title());

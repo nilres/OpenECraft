@@ -1201,7 +1201,10 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let color = a.str("color").map(wire_color).transpose()?;
     let cross = a.str("cross_section").map(cross_section).transpose()?;
-    for (name, field) in [("cable", &mut w.cable), ("core", &mut w.core), ("wire_type", &mut w.wire_type)] {
+    if let Some(v) = a.str("cable") {
+        w.set_cable(v);
+    }
+    for (name, field) in [("core", &mut w.core), ("wire_type", &mut w.wire_type)] {
         if let Some(v) = a.str(name) {
             *field = v.into();
         }

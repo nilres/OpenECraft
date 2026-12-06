@@ -9,7 +9,7 @@ impl App {
         let left_tab = crate::dock::active_tab(&self.dock).unwrap_or(LeftTab::Pages).key().to_string();
         let ribbon = if self.ribbon.custom == crate::ribbon::Custom::default() { String::new() } else { self.ribbon.custom.to_json() };
         let pane_windows = if self.shell.windows.is_empty() { String::new() } else { self.shell.windows.to_json() };
-        Layout { name: name.into(), workspace: self.workspace.key().to_string(), left_tab, windows: Vec::new(), dock: crate::dock::to_json(&self.dock), pane_windows, ribbon, main_window: None, project_windows: self.shell.windows.project_places() }
+        Layout { name: name.into(), workspace: self.workspace.key().to_string(), left_tab, windows: Vec::new(), dock: crate::dock::to_json(&self.dock), pane_windows, ribbon, main_window: None, project_windows: self.shell.windows.project_places(), hidden: self.shell.hidden.clone() }
     }
 
     /// The arrangement of the panes and the places of the windows of a layout, nothing
@@ -21,6 +21,9 @@ impl App {
             crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
             self.shell.windows = crate::pane_windows::PaneWindows::from_json(&layout.pane_windows, &self.dock);
             self.shell.windows.adopt(projects);
+            self.shell.hidden = layout.hidden.clone();
+            self.shell.hidden.tidy(&self.dock);
+            self.peek.close();
             self.window_placed.clear();
         }
     }

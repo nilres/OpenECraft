@@ -2,7 +2,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::config::{ConfigOption, Rule};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -16,28 +16,25 @@ impl Plugin for Configurator {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_macro_boxes",
         help: tr_const!("Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items"),
         params: &[],
-        run: list_macro_boxes,
+        run: |c, a| list_macro_boxes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_configuration",
         help: tr_const!("Shows the options and rules of the configurator"),
         params: &[],
-        run: get_configuration,
+        run: |c, a| get_configuration(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_option",
         help: tr_const!("Creates or changes a configurator option"),
@@ -81,7 +78,7 @@ fn configuration(prj: &Project) -> Result<Value, String> {
     }))
 }
 
-fn get_configuration(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_configuration(prj: &Project, _: &Args) -> Result<Value, String> {
     configuration(prj)
 }
 
@@ -149,7 +146,7 @@ fn delete_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_macro_boxes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_macro_boxes(prj: &Project, _: &Args) -> Result<Value, String> {
     let boxes: Vec<Value> = openecraft_core::macro_boxes::all(prj)
         .into_iter()
         .map(|(pi, b)| {

@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Archiefbestand (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Wijst een artikel toe aan een apparaat (uit het project, de ingebouwde catalogus of de artikelserver)
 Author of comments without one (default: the user name)	Auteur van opmerkingen zonder auteur (standaard: de gebruikersnaam)
-AutomationML content instead of a file	AutomationML-inhoud in plaats van een bestand
 AutomationML file	AutomationML-bestand
 CSV content instead of a file	CSV-inhoud in plaats van een bestand
 CSV file	CSV-bestand
@@ -101,7 +100,6 @@ Id of the plugin to disable	ID van de plugin die moet worden uitgeschakeld
 Id of the plugin to enable	ID van de plugin die moet worden ingeschakeld
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Importeert een DWG-tekening (AutoCAD R12 … 2018) als grafische elementen (lijnen, bogen, teksten, blokken) op een nieuwe schemapagina
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Importeert een DXF-tekening als grafiek (lijnen, bogen, teksten, blokken) op een nieuwe schemapagina
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importeert een PLC-hardwareconfiguratie uit AutomationML (bijv. geëxporteerd uit TIA Portal): stations, modules, adressen, subnetten, poortverbindingen en variabelecommentaren
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importeert een artikelbestand in de artikelserver; de afbeeldingen en macro's van een EDZ-bestand worden bij hun artikelen opgeslagen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importeert apparaatbeschrijvingen uit een GSDML-bestand (PROFINET) of ESI-bestand (EtherCAT) in het project
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Importeert niets: zegt wat u vóór het importeren moet weten (bijv. hoeveel bladen niet op hun pagina passen) en welke parameters de importeerder heeft

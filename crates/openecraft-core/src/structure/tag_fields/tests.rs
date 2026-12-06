@@ -25,6 +25,8 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("UserSymbol.letter", "letters of new tags, not a tag"),
     ("Feedback.item", "record of the workshop as it came in"),
     ("PageTable.tag_pages", "pages of the devices a report graphic names, made again with the report and never stored"),
+    ("Bond.a", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
+    ("Bond.b", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("PlannedDevice.tag", "tag within the structure of a planned segment, not a device of the project (roadmap 2.2a PR 4)"),
 ];
 
@@ -48,8 +50,6 @@ const VISITED: &[&str] = &[
     "DeviceGroup.tag",
     "DeviceGroup.members",
     "Place.tag",
-    "Bond.a",
-    "Bond.b",
     "Accessory.cable",
     "Accessory.at",
     "RouteDef.cable",
@@ -63,6 +63,7 @@ const VISITED: &[&str] = &[
     "PvString.inverter",
     "Electrode.busbar",
     "Node.connectors",
+    "Harness.connections",
     "Enclosure.device_tag",
     "Enclosure.owner_device",
     "PanelItem.tag",
@@ -300,6 +301,17 @@ fn renaming_each_level_leaves_no_field_with_the_old_one() {
 }
 
 #[test]
+fn a_bond_end_is_no_device_and_stays_when_a_device_has_its_text() {
+    use crate::model::field::{Bond, BondKind};
+    let mut prj = project();
+    prj.devices.entry("MET".into()).or_default();
+    prj.field.bonds.push(Bond { id: 1, a: "MET".into(), b: "+CAB1".into(), kind: BondKind::Main, ..Default::default() });
+    crate::ops::rename_device(&mut prj, "MET", "-K92");
+    assert!(prj.devices.contains_key("-K92"));
+    assert_eq!((prj.field.bonds[0].a.as_str(), prj.field.bonds[0].b.as_str()), ("MET", "+CAB1"));
+}
+
+#[test]
 fn a_cable_route_stays_with_the_cable_when_a_device_has_its_tag() {
     let mut prj = project();
     prj.devices.entry("-W91".into()).or_default();
@@ -363,7 +375,7 @@ fn candidates() -> Vec<(String, String)> {
             } else if let Some(rest) = line.strip_prefix("pub ") {
                 let Some((name, ty)) = rest.split_once(':') else { continue };
                 let speaks = comment.split(|c: char| !c.is_alphanumeric()).any(|w| w == "tag" || w == "tags") || comment.contains("Device (");
-                if (ty.contains("String") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
+                if (ty.contains("String") || ty.contains("DeviceText") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
                     found.push((file.rsplit(['/', '\\']).next().unwrap().to_string(), format!("{current}.{name}")));
                 }
             }
@@ -381,4 +393,46 @@ fn every_field_that_looks_like_a_tag_is_visited_or_named() {
     for field in VISITED.iter().chain(NOT_VISITED.iter().map(|(f, _)| f)) {
         assert!(found.iter().any(|(_, f)| f == field), "{field} is listed in the test but no such field exists any more");
     }
+}
+
+#[test]
+fn changes_tells_an_edit_from_none_for_short_and_long_texts() {
+    for text in ["-W1".to_string(), "=A".repeat(40), String::new()] {
+        let mut t = text.clone();
+        assert!(!changes(&mut t, |_| {}), "{text}");
+        assert!(!changes(&mut t, |t| *t = text.clone()), "{text}: the same text again");
+        assert!(changes(&mut t, |t| t.push('9')), "{text}");
+        // The same length, another text.
+        assert!(changes(&mut t, |t| *t = t.replace('9', "8")), "{text}");
+    }
+}
+
+#[test]
+fn a_visit_unbinds_exactly_the_cable_holders_whose_text_it_changed() {
+    let mut prj = crate::sample::demo_project();
+    for tag in ["-WV1", "-WV2"] {
+        let id = prj.new_id();
+        prj.cables.push(Cable { id, tag: tag.into(), ..Default::default() });
+    }
+    let page = prj.pages.iter().position(|pg| pg.wires.len() >= 2).unwrap();
+    prj.pages[page].wires[0].set_cable("-WV1");
+    prj.pages[page].wires[1].set_cable("-WV2");
+    let mut s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| !s.tag.is_empty()).unwrap().clone();
+    s.id = prj.new_id();
+    s.set_tag("-WV1");
+    s.values.insert("function.cable".into(), "-WV1".into());
+    prj.pages[page].symbols.push(s);
+    prj.sync_device_ids();
+    let bound = |prj: &Project| {
+        let pg = &prj.pages[page];
+        (pg.wires[0].cable_ref.id().is_some(), pg.wires[1].cable_ref.id().is_some(), pg.symbols.last().unwrap().cable_ref.id().is_some())
+    };
+    assert_eq!(bound(&prj), (true, true, true));
+    // A visitor that leaves the cables alone keeps every binding.
+    visit(&mut prj, &mut crate::structure::tag_fields::renamer("-WV1", "-WV9"));
+    assert_eq!(bound(&prj), (true, true, true));
+    // One that renames the cable texts of -WV1 unbinds those holders only.
+    visit(&mut prj, &mut |kind, s| if kind == Kind::Cable && s == "-WV1" { *s = "-WV9".into() });
+    assert_eq!(bound(&prj), (false, true, false));
+    assert_eq!((prj.pages[page].wires[0].cable.as_str(), prj.pages[page].symbols.last().unwrap().tag.as_str()), ("-WV9", "-WV9"));
 }

@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Arkivfil (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tilldelar en apparat en artikel (från projektet, den inbyggda katalogen eller artikelservern)
 Author of comments without one (default: the user name)	Författare till kommentarer som saknar en (standard: användarnamnet)
-AutomationML content instead of a file	AutomationML-innehåll i stället för en fil
 AutomationML file	AutomationML-fil
 CSV content instead of a file	CSV-innehåll i stället för en fil
 CSV file	CSV-fil
@@ -101,7 +100,6 @@ Id of the plugin to disable	ID för plugin som ska inaktiveras
 Id of the plugin to enable	ID för plugin som ska aktiveras
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Importerar en DWG-ritning (AutoCAD R12 … 2018) som grafik (linjer, bågar, texter, block) på en ny schemasida
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Importerar en DXF-ritning som grafik (linjer, bågar, texter, block) på en ny schemasida
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importerar en artikelfil till artikelservern; bilderna och makrona i en EDZ-fil lagras med sina artiklar
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importerar enhetsbeskrivningar från en GSDML-fil (PROFINET) eller ESI-fil (EtherCAT) till projektet
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Importerar ingenting: säger vad man bör veta före importen (t.ex. hur många blad som inte får plats på sin sida) och vilka parametrar importören har

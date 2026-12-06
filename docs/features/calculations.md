@@ -16,7 +16,13 @@ disconnector fitted with solid links (part subgroup `Solid link`, the isolation 
 and after the transformers of a metering) isolates only: it protects nothing, has no
 selectivity of its own and the current passes it; the load of a cable is the rated
 current of the part providing the function at its end (the motor operator on a
-circuit breaker, not the breaker).
+circuit breaker, not the breaker). The current passes the primaries of current
+transformers. The line side of a device is the one facing the supply: the odd
+designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a
+fuse switch turned over. A conductor that ends at a smaller protective device – a tap
+from a
+busbar to a circuit breaker – is protected against overload by that device
+(IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
 
 ## Electrical calculations and verification
 
@@ -27,7 +33,8 @@ circuit breaker, not the breaker).
   IEC 60364-4-41, -4-43): the source from the short-circuit currents at the supply
   point (with its R/X) or from a transformer (rated power, uk, load losses, correction
   factor KT) and the network upstream (S''kQ); the cables from the supply to each
-  protective device and on to the end of its circuit; asynchronous motors on the
+  protective device and on to the end of its circuit (through fuse switch
+  disconnectors and the primaries of current transformers); asynchronous motors on the
   mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
   supply's current. The protective devices of the mains with their time-current bands
   (IEC 60898-1 B / C / D / K / Z, motor protection class 10, gG / aM fuses, electronic
@@ -50,6 +57,54 @@ circuit breaker, not the breaker).
   tables (selectivity and back-up limits in kA by part number) are edited in the window
   and with `coordination_table`. Reports *Short circuit and disconnection*,
   *Selectivity* (with its basis);
+- *Busbar ratings* (IEC 61439-1): each busbar system of the panel layout against the
+  short-circuit currents at its bars (those at the devices fed from them, otherwise
+  those at the device upstream or of the supply) with its `Rated short-time withstand
+  current: 25 kA 1 s` (`Icw`; above it the energy the device upstream lets through
+  counts) and `Rated peak withstand current: 52.5 kA` (`Ipk`), and the rated currents
+  of the devices it feeds with the diversity factor against its `Rated current`;
+- *Assembly ratings* (IEC 61439-1, -2): each assembly of the panel layout (a line-up
+  or a single enclosure) with the ratings declared in its properties (rated current
+  InA, rated diversity factor, Icw with its time, Ipk, Icc with the largest protective
+  device it holds for, degree of protection, form of separation): InA against the
+  rated currents of its incoming protective devices and against the current that can
+  flow in (through them, otherwise through the protective devices upstream or from the
+  supply), the outgoing circuits with the rated diversity factor (otherwise that of
+  table 101 by their number) against InA; Icw (above it the energy the protective
+  device at or upstream of the incoming terminals lets through counts), Ipk and Icc
+  against the short-circuit currents at the incoming terminals and on its busbars, Icc
+  only with a protective device at or upstream of the incoming terminals that is not
+  larger than the one it holds for. Report *Assembly ratings (IEC 61439)*, command
+  `assembly_ratings`;
+- *Temperature-rise verification* (IEC 61439-1, 10.10.4), per enclosure of the panel
+  layout and apart from its cooling estimate: every circuit is loaded to 80 % of the
+  rated current of its devices, so a device whose part has a `Rated current` counts
+  0.8² = 64 % of its `Power loss` (losses grow with I²), other devices their whole loss,
+  the additional loss of the enclosure in full. A single compartment up to 630 A whose
+  enclosure part gives its permissible power loss (`Permissible power loss: 250 W` or
+  `Power loss at 20 K: 87.2 W`) is verified when the loss stays within it and the
+  devices stand the air at the rise the maker gives (10.10.4.2).
+  Otherwise, up to 1600 A, the method of IEC/TR 60890 (10.10.4.3): the effective
+  cooling surface Ae from the faces of the enclosure and their surface factors (roof
+  1.4, covered roof 0.7, free sides 0.9, sides against a wall or a neighbour 0.5, no
+  floor), the air temperature rise at mid-height Δt0.5 = d · k · P^x and at the top
+  Δt1.0 = c · Δt0.5 (x = 0.804 without and 0.715 with ventilation openings, d from the
+  horizontal partitions, k and c from the curves of the report by Ae, the air inlet
+  and the shape of the enclosure; up to Ae = 1.25 m² Δt0.75 up to the roof; wider than
+  1.5 m or above 11.5 m² in fictitious sections), and the air temperature (35 °C
+  ambient, or the enclosure's highest ambient temperature when higher) at the top edge
+  of every device against the highest ambient temperature of its part (`Max
+  temperature`, `Operating temperature`) or, without one, the highest air temperature
+  of the layout checks for devices without data. Above 1600 A, with more than three
+  partitions or an air outlet smaller than 1.1 times the inlet the rise must be
+  verified by test. Approximations: the rated current of an enclosure is the largest
+  rated current of its devices, the circuits are not limited to it together, below
+  mid-height the straight line is continued, ventilation openings of enclosures up to
+  1.25 m² do not count (all on the safe side), and k and c are points read off the
+  curves of IEC/TR 60890 (as tabulated in ABB's Electrical installation handbook),
+  interpolated linearly. Report
+  *Temperature-rise verification (IEC 61439-1)*; the check warns when the loss or a
+  device's air is too high, the command `temperature_rise` gives the factors;
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
   `Efficiency`), the load of each protective device, demand with the rated diversity

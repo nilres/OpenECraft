@@ -179,3 +179,17 @@ fn a_subproject_of_a_working_copy_reserves_ids_of_client_0() {
     assert_eq!(r.renumbered, 0);
     assert_eq!(prj.new_id(), main + 1, "inserting moves no counter of the working copy");
 }
+
+#[test]
+fn client_0_skips_the_ids_a_working_copy_reserved_for_a_subproject() {
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // The files of the working copy hold no counter of client 0: read again, the project
+    // is client 0 and counts on past the reserved range, not into it.
+    let mut back = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap().0;
+    back.normalize();
+    assert_eq!(back.client, 0);
+    assert!(back.new_id() >= sub.next_id + ID_RANGE);
+}

@@ -11,6 +11,7 @@ use openecraft_core::netlist::{pin_designation, Netlist, PinRef};
 use openecraft_core::panel::{self, RoutedWire};
 use crate::reports::{fill_spot, loc_str};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -20,10 +21,16 @@ fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analys
     Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default() }
 }
 
+/// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
+/// areas among them ([`Reader::view`]) and the reader for the rest.
+fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run: impl Fn(&Project, &Reader) -> Vec<Issue> + Send + Sync + 'static) -> Check {
+    Check::reading(name, title, areas, move |rd| Ok(run(&rd.view(areas), rd)))
+}
+
 /// The built-in checks in the order their issues are listed.
 pub fn builtin() -> Vec<Check> {
     vec![
-        entry("devices", tr_const!("Devices and connection points"), |prj, an| check(prj, &an.index, &an.netlist)),
+        reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         entry("accessories", tr_const!("Part accessories"), |prj, an| check_accessories(prj, &an.index)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         entry("busbars", tr_const!("Busbar systems"), |prj, an| openecraft_core::panel::busbars::problems(prj, &an.netlist)),
@@ -35,22 +42,28 @@ pub fn builtin() -> Vec<Check> {
         entry("plc_hardware", tr_const!("PLC hardware"), |prj, _| openecraft_core::plc_hw::problems(prj)),
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
+        entry("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), |prj, _| openecraft_core::climate::rise::problems(prj)),
         Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page { kind: *k, ..Default::default() }).collect(), ..Project::default() })).local(),
         entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| openecraft_core::conndef::problems(prj, &an.open)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
         entry("short_circuit", tr_const!("Short circuit and disconnection"), |prj, an| openecraft_core::shortcircuit::problems(prj, &an.netlist, &an.connections)),
+        entry("separation", tr_const!("Internal separation"), |prj, an| openecraft_core::panel::separation::problems(prj, &an.netlist)),
+        entry("assembly_ratings", tr_const!("Assembly ratings (IEC 61439)"), |prj, an| openecraft_core::assembly::problems(prj, &an.netlist, &an.connections)),
+        entry("busbar_ratings", tr_const!("Busbar ratings"), |prj, an| {
+            openecraft_core::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &openecraft_core::shortcircuit::busbar_systems(prj, &an.netlist))
+        }),
         entry("loads", tr_const!("Loads and power supplies"), |prj, an| openecraft_core::loads::problems(prj, &an.netlist)),
         entry("emc", tr_const!("EMC"), |prj, an| openecraft_core::emc::problems(prj, &an.netlist, &an.connections)),
         entry("safety", tr_const!("Safety functions"), |prj, _| openecraft_core::safety::problems(prj)),
         entry("rule_sets", tr_const!("Rule set verification"), |prj, an| openecraft_core::rules::problems(prj, &an.netlist, &an.connections)),
         entry("fluid_and_process", tr_const!("Fluid power and process"), |prj, an| check_fluid_and_process(prj, &an.index, &an.open)),
-        entry("single_line", tr_const!("Single-line / multi-line"), |prj, an| {
-            openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect()
+        reading("single_line", tr_const!("Single-line / multi-line"), &[Area::Pages, Area::Rest, Area::Index, Area::Netlist], |prj, rd| {
+            openecraft_core::singleline::problems(prj, rd.index(), rd.netlist()).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect()
         }),
         entry("wiring_marks", tr_const!("Wiring marks"), |prj, an| check_wiring_marks(prj, &an.wiring)),
-        entry("twin_ferrules", tr_const!("Twin ferrules"), |prj, an| check_twin_ferrules(prj, &an.ends)),
+        reading("twin_ferrules", tr_const!("Twin ferrules"), &[Area::Layout, Area::Ends], |prj, rd| check_twin_ferrules(prj, rd.ends())),
         entry("ferrule_sizes", tr_const!("Ferrule sizes"), |prj, an| check_ferrule_sizes(prj, &an.ends, &an.wiring)),
         entry("clamp_wires", tr_const!("Wires at connection points"), |prj, an| check_clamp_wires(prj, &an.connections)),
         entry("terminal_clamps", tr_const!("Wires at terminal clamps"), |prj, an| check_terminal_clamps(prj, &an.connections, &an.ends)),
@@ -62,7 +75,7 @@ pub fn builtin() -> Vec<Check> {
         entry("installation", tr_const!("Installation circuits"), |prj, an| openecraft_core::installation::problems(prj, &an.netlist, &an.connections, Some(&|k: &str| an.routing.routed_length(k)))),
         entry("grid_operator", tr_const!("Grid operator rules"), |prj, _| openecraft_core::grid::problems(prj)),
         entry("routing_3d", tr_const!("3D routing"), |_, an| check_routing(&an.routing)),
-        entry("structure", tr_const!("Structure identifiers"), |prj, _| {
+        reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
             v
@@ -87,9 +100,16 @@ pub fn builtin() -> Vec<Check> {
     ]
 }
 
-/// Issues of all built-in checks, errors first.
+/// Issues of the built-in checks the project enables, named by their check and with the
+/// project's settings applied (like the host runs them), errors first.
 pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
-    let mut issues: Vec<Issue> = builtin().iter().flat_map(|c| (c.run)(prj, an).unwrap_or_default()).collect();
+    let found = builtin().into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).flat_map(|c| {
+        (c.run)(prj, an).unwrap_or_default().into_iter().map(move |mut i| {
+            i.check = c.name.clone();
+            i
+        })
+    });
+    let mut issues = openecraft_core::checks::apply_settings(prj, found.collect());
     issues.sort_by_key(|i| i.severity);
     issues
 }

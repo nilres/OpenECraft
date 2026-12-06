@@ -36,6 +36,7 @@ At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
+Barrier	Osłona
 Below	Poniżej
 Bill of materials	Zestawienie materiałów
 Bold	Pogrubienie
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Późniejs
 Channel	Kanał
 Characteristic	Charakterystyka
 Check settings	Ustawienia kontroli
+Check {} failed: {}	Kontrola {} nie powiodła się: {}
 Checks	Kontrole
 Circuit	Obwód
 Circuit breaker	Wyłącznik nadprądowy
@@ -123,6 +125,7 @@ Cores	Żyły
 Corner	Narożnik
 Cost of running closer than the segregation distance	Koszt prowadzenia bliżej niż odległość separacji
 Count	Liczba
+Count once for the whole device or terminal strip	Licz raz dla całego aparatu lub listwy zaciskowej
 Cover sheet	Strona tytułowa
 Created by	Utworzone przez
 Cross reference text	Tekst odsyłacza
@@ -143,6 +146,7 @@ Data portal	Portal danych
 Data type	Typ danych
 Date	Data
 Default value	Wartość domyślna
+Degree of protection	Stopień ochrony
 Delete	Usuń
 Deny	Odmów
 Depth	Głębokość
@@ -179,6 +183,8 @@ Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
 Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
 Drawings	Rysunki
+Drilling pattern	Wzór wierceń
+Drilling pattern {}	Wzór wierceń {}
 EMC clearance	Odstęp EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal i inne nazwy są znakami towarowymi ich właścicieli. OpenECraft jest niezależnym projektem.
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
@@ -196,6 +202,7 @@ Enterprise integration	Integracja przedsiębiorstwa
 Equipotential bonding	Połączenia wyrównawcze
 Error	Błąd
 Errors	Błędy
+Exclude from bill of materials	Wyklucz z zestawienia materiałów
 Export as CSV…	Eksportuj jako CSV…
 Export as JSON…	Eksportuj jako JSON…
 Export failed: {}	Eksport nie powiódł się: {}
@@ -260,6 +267,7 @@ Identifier	Identyfikator
 Identifying letter	Litera kodu
 Image	Obraz
 Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Incomplete	Niekompletne
 Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
@@ -278,6 +286,7 @@ Insulation resistance (MΩ)	Rezystancja izolacji (MΩ)
 Insulation test voltage (V)	Napięcie probiercze izolacji (V)
 Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
+Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
@@ -557,6 +566,7 @@ Rack	Kaseta
 Rail	Szyna
 Range	Zakres
 Rated current	Prąd znamionowy
+Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
 Rated voltage	Napięcie znamionowe
 Read only	Tylko do odczytu
@@ -698,6 +708,7 @@ Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
 Technical data	Dane techniczne
+Temperature-rise verification (IEC 61439-1)	Weryfikacja przyrostu temperatury (IEC 61439-1)
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków
 Terminal level	Piętro zacisku
@@ -712,6 +723,7 @@ Tested by	Badał
 Text	Tekst
 Text to find	Tekst do znalezienia
 Texts	Teksty
+The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów

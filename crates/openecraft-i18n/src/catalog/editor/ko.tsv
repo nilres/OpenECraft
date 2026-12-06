@@ -181,6 +181,7 @@ Always allowed:	항상 허용됨:
 An AI agent asks to change the project: see the AI assistant.	AI 에이전트가 프로젝트 변경을 요청합니다: AI 어시스턴트를 확인하십시오.
 An AI agent connected over MCP wants to change the project: {}	MCP로 연결된 AI 에이전트가 프로젝트를 변경하려고 합니다: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	아카이브(.oecz)는 프로젝트, 매니페스트, 포함된 문서와 이미지를 개별 파일로 담은 ZIP 파일입니다.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	팬과 냉각 장치를 선정하기 위한 추정(선형 열 균형)이며 IEC 61439-1, 10.10의 온도 상승 검증이 아닙니다
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	입력 또는 출력은 해제될 때까지 설정된 상태를 유지합니다. 페이지의 심볼을 클릭해도 마찬가지입니다. 프로그램의 변수는 한 번만 기록됩니다.
 An interruption point can have its own in its property Cross reference text	중단점은 속성 상호 참조 텍스트에서 자체 텍스트를 가질 수 있습니다
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	새 회로도 페이지에 그래픽으로 넣는 기존 도면(선, 호, 텍스트, 블록)
@@ -437,7 +438,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	이동하는 동안 클릭
 Click, or drag it into the page	클릭하거나 페이지로 끌어 놓기
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	건물 평면도의 x {} mm, z {} mm를 클릭했습니다: 새 천창 또는 태양광 어레이가 그곳에 놓입니다.
-Climate (IEC 60890)	온도 관리(IEC 60890)
 Clipboard	클립보드
 Close door	도어 닫기
 Close page tab	페이지 탭 닫기
@@ -512,6 +512,7 @@ Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
 Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다시 배선하는 중…
 Control points: {}	경유점: {}
+Cooling estimate (IEC 60890)	냉각 추정(IEC 60890)
 Coordinate reference system	좌표 참조계
 Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
@@ -699,6 +700,7 @@ Divider	구분판
 Do not look for updates	업데이트 확인 안 함
 Do the gesture…	제스처를 하세요…
 Dock	도킹
+Dock pane	창 도킹
 Document {} embedded ({})	문서 {} 포함됨({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
@@ -1019,10 +1021,12 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
 Hide the groups you do not need and put the commands you use most into own groups.	필요 없는 그룹은 숨기고 자주 쓰는 명령은 자체 그룹에 넣습니다.
 Hide the levels below	하위 레벨 숨기기
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	활성 창을 화면 가장자리의 탭으로 숨깁니다. 포인터가 탭 위에 있는 동안 창이 표시됩니다
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
@@ -1126,6 +1130,7 @@ Inserted {}	{}에 삽입됨
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
 Install OpenECraft {}	OpenECraft {} 설치
+Install OpenECraft {} by hand	OpenECraft {} 직접 설치
 Install update	업데이트 설치
 Install updates automatically	업데이트 자동 설치
 Installation conditions of the conductors	도체의 설치 조건
@@ -1581,6 +1586,7 @@ Open or create a project first	먼저 프로젝트를 열거나 만드세요
 Open project	프로젝트 열기
 Open project server	프로젝트 서버 열기
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault에서 프로젝트와 파일을 열고, 프로젝트, 내보내기 및 3D 모델을 Vault에 넣습니다
+Open the disk image	디스크 이미지 열기
 Open the project	프로젝트 열기
 Open the selection: its properties, in the floor plan its face	선택 항목 열기: 속성, 평면도에서는 해당 면
 Open to {}: wires cross beside the mounting plates	{}(으)로 개방됨: 전선이 장착 플레이트 옆으로 지나감
@@ -1608,6 +1614,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft가 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft가 버전 {}(으)로 업데이트되었습니다. 마지막으로 사용한 버전 이후 각 버전의 새 기능은 다음과 같습니다:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {}을(를) 사용할 수 있습니다
+OpenECraft {} is downloaded but could not be installed	OpenECraft {}을(를) 다운로드했지만 설치할 수 없습니다
 OpenECraft {} is installed and starts next time	OpenECraft {}이(가) 설치되었으며 다음 실행 시 시작됩니다
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}은(는) OpenECraft를 닫으면 설치됩니다
 OpenECraft {} is not installed when you close OpenECraft this time	이번에 OpenECraft를 닫을 때 OpenECraft {}이(가) 설치되지 않습니다
@@ -1622,6 +1629,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} 여는 중…
 Opens	열림 방식
 Opens its properties (in the 3D view: turns the view to it)	속성을 엽니다 (3D 뷰에서: 뷰를 그쪽으로 돌림)
+Opens the downloaded disk image: drag OpenECraft into Applications	다운로드한 디스크 이미지를 엽니다: OpenECraft를 응용 프로그램으로 드래그하십시오
 Opens the page of the release	릴리스 페이지를 엽니다
 Opens the pages for printing in the browser with its print dialog	브라우저의 인쇄 대화 상자로 인쇄할 페이지를 엽니다
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr)과 같은 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다
@@ -1870,6 +1878,7 @@ Put into the schematic	회로도에 넣기
 Put into the vault	Vault에 넣기
 Put the pane back into the main window	창을 기본 창으로 되돌립니다
 Put the pane back into the workspace	창을 작업 공간으로 되돌리기
+Puts a pane hidden to an edge back into the workspace	가장자리에 숨긴 창을 작업 공간으로 되돌립니다
 Puts every device of the simulation back to rest and its time to zero	시뮬레이션의 모든 장치를 초기 상태로, 시간을 0으로 되돌립니다
 Puts the project into the folder it was opened from	프로젝트를 연 폴더에 프로젝트를 넣습니다
 Quick guide	빠른 안내
@@ -2438,6 +2447,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
 The dictionary is empty: collect the texts from the project.	사전이 비어 있습니다. 프로젝트에서 텍스트를 수집하세요.
+The disk image could not be opened	디스크 이미지를 열 수 없습니다
 The door seen from the front: door devices and cutouts	앞에서 본 도어: 도어 장치 및 컷아웃
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	안쪽에서 본 도어(좌우 반전): 케이블 덕트 및 도어 뒤 배선
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)
@@ -2799,6 +2809,7 @@ inherited: {}	상속됨: {}
 kW	kW
 known	알려짐
 low side at the rear	낮은 쪽 뒤
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS가 OpenECraft의 {} 교체를 허용하지 않습니다: 시스템 설정 › 개인정보 보호 및 보안 › 앱 관리에서 OpenECraft를 허용하거나 다운로드한 버전을 직접 설치하십시오
 male	수
 manual	수동
 max. {} °C	최대 {} °C

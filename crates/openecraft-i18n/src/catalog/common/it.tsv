@@ -36,6 +36,7 @@ At rest	A riposo
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
+Barrier	Barriera
 Below	Sotto
 Bill of materials	Distinta base
 Bold	Grassetto
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Modificare
 Channel	Canale
 Characteristic	Caratteristica
 Check settings	Impostazioni della verifica
+Check {} failed: {}	Verifica {} non riuscita: {}
 Checks	Verifiche
 Circuit	Circuito
 Circuit breaker	Interruttore automatico
@@ -143,6 +145,7 @@ Data portal	Data Portal
 Data type	Tipo di dati
 Date	Data
 Default value	Valore predefinito
+Degree of protection	Grado di protezione
 Delete	Elimina
 Deny	Nega
 Depth	Profondità
@@ -260,6 +263,7 @@ Identifier	Identificatore
 Identifying letter	Lettera identificativa
 Image	Immagine
 Import	Importazione
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Incomplete	Incompleto
 Input	Ingresso
 Insert after this page (default: at the end)	Inserisci dopo questa pagina (predefinito: alla fine)
@@ -278,6 +282,7 @@ Insulation resistance (MΩ)	Resistenza di isolamento (MΩ)
 Insulation test voltage (V)	Tensione di prova dell'isolamento (V)
 Integration	Integrazione
 Internal (bottom)	Interno (sotto)
+Internal separation	Segregazione interna
 Interruption point	Punto di interruzione
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
@@ -557,6 +562,7 @@ Rack	Rack
 Rail	Guida
 Range	Campo
 Rated current	Corrente nominale
+Rated diversity factor	Fattore di contemporaneità nominale
 Rated power	Potenza nominale
 Rated voltage	Tensione nominale
 Read only	Sola lettura
@@ -698,6 +704,7 @@ Table of contents	Sommario
 Tables	Tabelle
 Tag	Sigla
 Technical data	Dati tecnici
+Temperature-rise verification (IEC 61439-1)	Verifica della sovratemperatura (IEC 61439-1)
 Terminal	Morsetto
 Terminal diagram	Schema morsetti
 Terminal level	Livello del morsetto
@@ -712,6 +719,7 @@ Tested by	Verificato da
 Text	Testo
 Text to find	Testo da trovare
 Texts	Testi
+The PLC plugin is switched off	Il plugin PLC è disattivato
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file

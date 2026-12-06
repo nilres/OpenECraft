@@ -72,6 +72,7 @@ Changing the data or the results afterwards takes the signature away.	나중에 
 Channel	채널
 Characteristic	특성
 Check settings	검사 설정
+Check {} failed: {}	검사 {} 실패: {}
 Checks	검사
 Circuit	회로
 Circuit breaker	차단기
@@ -140,6 +141,7 @@ Data portal	데이터 포털
 Data type	데이터 유형
 Date	날짜
 Default value	기본값
+Degree of protection	보호 등급
 Delete	삭제
 Deny	거부
 Depth	깊이
@@ -256,6 +258,7 @@ Identifier	식별자
 Identifying letter	식별 문자
 Image	이미지
 Import	가져오기
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Incomplete	미완료
 Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
@@ -553,6 +556,7 @@ Rack	랙
 Rail	레일
 Range	범위
 Rated current	정격 전류
+Rated diversity factor	정격 부등률
 Rated power	정격 전력
 Rated voltage	정격 전압
 Read only	읽기 전용
@@ -693,6 +697,7 @@ Table of contents	목차
 Tables	테이블
 Tag	태그
 Technical data	기술 데이터
+Temperature-rise verification (IEC 61439-1)	온도 상승 검증 (IEC 61439-1)
 Terminal	단자
 Terminal diagram	단자 다이어그램
 Terminal level	단자의 단
@@ -707,6 +712,7 @@ Tested by	시험자
 Text	텍스트
 Text to find	찾을 텍스트
 Texts	텍스트
+The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로

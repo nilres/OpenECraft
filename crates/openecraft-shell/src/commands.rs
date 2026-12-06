@@ -137,6 +137,8 @@ pub enum Cmd {
     NextPage,
     NextPane,
     PreviousPane,
+    HidePane,
+    DockPane,
     NextPageTab,
     PreviousPageTab,
     ClosePageTab,
@@ -260,6 +262,7 @@ pub enum Cmd {
     LayoutCutout,
     LayoutPlatePlane,
     LayoutPartition,
+    LayoutBarrier,
     LayoutSwingFrame,
     LayoutRoutingPath,
     LayoutReservation,
@@ -679,6 +682,8 @@ pub static ALL: &[Def] = &[
     d(C::NextPage, "next_page", tr_const!("Next page"), I::Next).keys("PageDown"),
     d(C::NextPane, "next_pane", tr_const!("Next pane"), I::Panes).keys("F6"),
     d(C::PreviousPane, "previous_pane", tr_const!("Previous pane"), I::Panes).keys("Shift+F6"),
+    d(C::HidePane, "hide_pane", tr_const!("Hide pane to edge"), I::ChevronLeft).tip(tr_const!("Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab")),
+    d(C::DockPane, "dock_pane", tr_const!("Dock pane"), I::Pin).tip(tr_const!("Puts a pane hidden to an edge back into the workspace")),
     d(C::NextPageTab, "next_page_tab", tr_const!("Next page tab"), I::Next).keys("Ctrl+Tab"),
     d(C::PreviousPageTab, "previous_page_tab", tr_const!("Previous page tab"), I::Previous).keys("Ctrl+Shift+Tab"),
     d(C::ClosePageTab, "close_page_tab", tr_const!("Close page tab"), I::Close).keys("Ctrl+W"),
@@ -874,6 +879,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutPartition, "layout_partition", tr_const!("Partition"), I::Partition)
         .toggle()
         .tip(tr_const!("A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
+    d(C::LayoutBarrier, "layout_barrier", tr_const!("Barrier"), I::Barrier)
+        .toggle()
+        .tip(tr_const!("A cover of insulating material that separates like a partition (internal separation): click the mounting plate, a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
     d(C::LayoutSwingFrame, "layout_swing_frame", tr_const!("Swing frame"), I::SwingFrame)
         .toggle()
         .tip(tr_const!("A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it")),
@@ -1036,6 +1044,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutCutout
             | C::LayoutPlatePlane
             | C::LayoutPartition
+            | C::LayoutBarrier
             | C::LayoutSwingFrame
             | C::LayoutRoutingPath
             | C::LayoutReservation

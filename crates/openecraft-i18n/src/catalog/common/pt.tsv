@@ -36,6 +36,7 @@ At rest	Em repouso
 Automatic	Automático
 Automation	Automação
 Aux	Aux.
+Barrier	Barreira
 Below	Abaixo
 Bill of materials	Lista de materiais
 Bold	Negrito
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	Alterar de
 Channel	Canal
 Characteristic	Característica
 Check settings	Configurações de verificação
+Check {} failed: {}	A verificação {} falhou: {}
 Checks	Verificações
 Circuit	Circuito
 Circuit breaker	Minidisjuntor
@@ -143,6 +145,7 @@ Data portal	Portal de dados
 Data type	Tipo de dados
 Date	Data
 Default value	Valor padrão
+Degree of protection	Grau de proteção
 Delete	Excluir
 Deny	Negar
 Depth	Profundidade
@@ -260,6 +263,7 @@ Identifier	Identificador
 Identifying letter	Letra de identificação
 Image	Imagem
 Import	Importação
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Incomplete	Incompleto
 Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
@@ -278,6 +282,7 @@ Insulation resistance (MΩ)	Resistência de isolamento (MΩ)
 Insulation test voltage (V)	Tensão de ensaio de isolamento (V)
 Integration	Integração
 Internal (bottom)	Interno (embaixo)
+Internal separation	Separação interna
 Interruption point	Ponto de interrupção
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
@@ -557,6 +562,7 @@ Rack	Rack
 Rail	Trilho
 Range	Faixa
 Rated current	Corrente nominal
+Rated diversity factor	Fator de diversidade nominal
 Rated power	Potência nominal
 Rated voltage	Tensão nominal
 Read only	Somente leitura
@@ -698,6 +704,7 @@ Table of contents	Sumário
 Tables	Tabelas
 Tag	Identificador
 Technical data	Dados técnicos
+Temperature-rise verification (IEC 61439-1)	Verificação da elevação de temperatura (IEC 61439-1)
 Terminal	Borne
 Terminal diagram	Diagrama de bornes
 Terminal level	Nível do borne
@@ -712,6 +719,7 @@ Tested by	Verificado por
 Text	Texto
 Text to find	Texto a localizar
 Texts	Textos
+The PLC plugin is switched off	O plug-in CLP está desativado
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The identifier must not be empty	O identificador não pode ficar vazio
 The long side of the modules along the rows	O lado longo dos módulos ao longo das fileiras

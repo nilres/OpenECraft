@@ -20,14 +20,18 @@ fn points_stay_on_one_line() {
     assert!(text.contains("\"pos\": [120, 80],\n"), "{text}");
     assert!(text.contains("\"size\": [1.5, 2, 3]\n}"), "{text}");
     assert!(text.contains("\"points\": [\n    [0, 0],\n    [10, 0],\n    [10, -5]\n  ],\n"), "{text}");
-    // Not a point: one number per line.
-    assert!(text.contains("\"four\": [\n    1,\n    2,\n    3,\n    4\n  ]"), "{text}");
+    // Any list of numbers: a list of ids does not change its layout when it grows.
+    assert!(text.contains("\"four\": [1, 2, 3, 4],\n"), "{text}");
+    for ids in [json!({ "via": [12, 15, 18] }), json!({ "via": [12, 15, 18, 21] })] {
+        assert_eq!(super::tests::text(&ids).lines().count(), 3);
+    }
+    // Not only numbers: one item per line.
     assert!(text.contains("\"mixed\": [\n    1,\n    \"a\"\n  ]"), "{text}");
     // A point of the model is an object of `x` and `y`.
     let wire = crate::model::Wire { id: 4, a: crate::geom::P { x: 120.0, y: 80.5 }, bend: Some([crate::geom::P::default(); 2]), ..Default::default() };
     let text = super::tests::text(&wire);
     assert!(text.contains("\n  \"a\": {\"x\": 120, \"y\": 80.5},\n"), "{text}");
-    assert!(text.contains("\n  \"bend\": [\n    {\"x\": 0, \"y\": 0},\n    {\"x\": 0, \"y\": 0}\n  ],\n"), "{text}");
+    assert!(text.contains("\n  \"bend\": [\n    {\"x\": 0, \"y\": 0},\n    {\"x\": 0, \"y\": 0}\n  ]\n}\n"), "{text}");
     // Not in this order, or not all numbers: one property per line.
     let other = json!({ "p": { "x": 1, "y": "a" } });
     assert!(super::tests::text(&other).contains("\"p\": {\n    \"x\": 1,\n    \"y\": \"a\"\n  }"));
@@ -88,4 +92,75 @@ fn a_canonical_file_is_written_again_as_it_is() {
     let node: Node = serde_json::from_slice(&once).unwrap();
     assert_eq!(written(&node), once);
     assert!(!once.contains(&b'\r') && once.ends_with(b"}\n"));
+}
+
+/// The value as JSON text read back into a [`Node`]: what the writer gives without the text.
+fn through_text<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
+    let text = crate::model::split_form(|| serde_json::to_string(value)).unwrap();
+    written(&serde_json::from_str(&text).unwrap())
+}
+
+#[test]
+fn every_kind_of_value_is_written_as_its_json_is() {
+    use std::collections::BTreeMap;
+    #[derive(Serialize)]
+    enum E {
+        Unit,
+        New(f32),
+        Tuple(u8, String),
+        Struct { name: String, id: u64, at: Option<f32> },
+    }
+    #[derive(Serialize)]
+    struct Unit;
+    #[derive(Serialize)]
+    struct Pair(i32, f64);
+    #[derive(Serialize)]
+    struct All {
+        a: Vec<E>,
+        floats: Vec<f32>,
+        odd: Vec<f64>,
+        keys: BTreeMap<u64, char>,
+        signed: BTreeMap<i8, bool>,
+        unit: Unit,
+        pair: Pair,
+        none: Option<u8>,
+        bytes: serde_bytes_like::Bytes,
+        raw: Box<serde_json::value::RawValue>,
+        list: Vec<Box<serde_json::value::RawValue>>,
+        name: &'static str,
+    }
+    mod serde_bytes_like {
+        pub struct Bytes(pub Vec<u8>);
+        impl serde::Serialize for Bytes {
+            fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+                s.serialize_bytes(&self.0)
+            }
+        }
+    }
+    let raw = |json: &str| serde_json::value::RawValue::from_string(json.into()).unwrap();
+    let all = All {
+        a: vec![E::Unit, E::New(0.1), E::New(2.0), E::Tuple(3, "t".into()), E::Struct { name: "n".into(), id: 4, at: Some(1.25) }, E::Struct { name: String::new(), id: 0, at: None }],
+        floats: vec![0.1, 1.0 / 3.0, -0.0, 3.0e-7, 1.0e20, f32::MAX, f32::NAN, 16_777_217.0],
+        odd: vec![0.1, 1e300, -2.0, 5e-324, f64::INFINITY],
+        keys: [(3, 'x'), (10, '"')].into(),
+        signed: [(-1, true), (2, false)].into(),
+        unit: Unit,
+        pair: Pair(-7, 7.5),
+        none: None,
+        bytes: serde_bytes_like::Bytes(vec![1, 2, 255]),
+        raw: raw(r#"{"z":1.0,"tag":"-K1","id":2,"p":{"x":1.0,"y":2.5}}"#),
+        list: vec![raw("[1.0,2,3]"), raw("\"s\""), raw("{}")],
+        name: "line\nbreak \u{1}",
+    };
+    assert_eq!(String::from_utf8(canonical(&all).unwrap()).unwrap(), String::from_utf8(through_text(&all)).unwrap());
+    // The pages of the demo, its records and its index.
+    let prj = crate::sample::demo_project();
+    for pg in &prj.pages {
+        assert!(canonical(pg).unwrap() == through_text(pg), "page {}", pg.id);
+    }
+    assert!(canonical(&prj.devices).unwrap() == through_text(&prj.devices));
+    // Numbers wider than 64 bits stay exact (serde_json's `Value` holds them as floats).
+    assert_eq!(text(&(i128::MIN, u128::MAX)), "[-170141183460469231731687303715884105728, 340282366920938463463374607431768211455]\n");
+    // A key that is no text is refused, as serde_json refuses it.
+    assert!(canonical(&BTreeMap::from([(vec![1], 1)])).is_err());
 }

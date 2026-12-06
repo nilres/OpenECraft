@@ -14,8 +14,60 @@
 //! (`crate::verify`, which also repairs it).
 
 use super::canonical::{written, Node};
+use crate::model::structure_refs::{self, Rows};
+use crate::model::{harness::Harness, plugs::PlugData, Cable, DeviceData, Page, PlcCard, StripData};
+use serde::de::DeserializeOwned;
+use serde::Serialize;
 use serde_json::Value;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// A file read through its model type and written again: with its values at their default
+/// written out (`split`: false) or left out as the split files have them.
+type Through = fn(&[u8], bool) -> Option<Node>;
+
+/// How the files of a kind are read: pages and the records of the model types the driver
+/// knows. Other files are merged as the JSON they hold.
+fn through_of(path: &str) -> Option<Through> {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    let name = *parts.last()?;
+    if !name.ends_with(".json") || name == "order.json" {
+        return None;
+    }
+    if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
+        return Some(page);
+    }
+    let data = parts.iter().rposition(|part| *part == "data")?;
+    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`).
+    if parts.len() < data + 3 {
+        return None;
+    }
+    Some(match parts[data + 1] {
+        "devices" => through::<BTreeMap<String, DeviceData>>,
+        "strips" => through::<BTreeMap<String, StripData>>,
+        "plugs" => through::<BTreeMap<String, PlugData>>,
+        "plc_cards" => through::<BTreeMap<String, PlcCard>>,
+        "cables" => through::<Cable>,
+        "harnesses" => through::<Harness>,
+        _ => return None,
+    })
+}
+
+fn node_of<T: Serialize>(value: &T, split: bool) -> Option<Node> {
+    let text = if split { crate::model::split_form(|| serde_json::to_string(value)) } else { serde_json::to_string(value) };
+    serde_json::from_str(&text.ok()?).ok()
+}
+
+fn through<T: Serialize + DeserializeOwned>(bytes: &[u8], split: bool) -> Option<Node> {
+    node_of(&serde_json::from_slice::<T>(bytes).ok()?, split)
+}
+
+/// A page names its identifiers by the ids of rows the driver does not have: they are
+/// written as they were read.
+fn page(bytes: &[u8], split: bool) -> Option<Node> {
+    let pg: Page = serde_json::from_slice(bytes).ok()?;
+    let rows: Rows = structure_refs::rows_of_file(&pg);
+    structure_refs::store_form(&rows, || structure_refs::pages_scope(|| node_of(&pg, split)))
+}
 
 /// The merged file and what could not be merged.
 #[derive(Clone, Debug, PartialEq)]
@@ -29,7 +81,14 @@ pub struct Merged {
 /// (path as in [`super::Files`]; only its name matters) that both come from `base`
 /// (empty: the file is new on both sides).
 pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result<Merged, String> {
-    let parse = |side: &str, bytes: &[u8]| serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}")));
+    // A file of a model type is merged with its defaults written out: a side that left one
+    // out (this version) and a side that wrote it (layout 2) hold the same value, and an
+    // emptied list is a list, not a field removed.
+    let typed = through_of(path);
+    let parse = |side: &str, bytes: &[u8]| match typed.and_then(|through| through(bytes, false)) {
+        Some(node) => Ok(node),
+        None => serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}"))),
+    };
     let base = if base.iter().all(u8::is_ascii_whitespace) { None } else { Some(parse("base", base)?) };
     let (ours, theirs) = (parse("ours", ours)?, parse("theirs", theirs)?);
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
@@ -60,6 +119,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
+    // Written by the model type again: the defaults left out, the keys in the writer's order.
+    let merged = typed.and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
     Ok(Merged { content: written(&merged), conflicts: m.conflicts })
 }
 

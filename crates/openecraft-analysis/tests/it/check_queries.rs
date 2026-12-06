@@ -1,3 +1,5 @@
+use openecraft_core::analysis::{Analysis, QueryDb};
+use openecraft_core::report_queries::Area;
 use openecraft_core::ext::{Check, CheckQueries, Reads};
 use openecraft_core::model::Project;
 use openecraft_core::ext::Scope;
@@ -15,22 +17,22 @@ fn stale_mark() -> openecraft_core::model::mounting::MountingMark {
 #[test]
 fn mounting_marks_follow_their_edits_and_ignore_the_rest() {
     let (check, mut q, mut prj) = (declared("mounting_marks"), CheckQueries::default(), Project::default());
-    assert!(q.issues(&check, &prj).unwrap().is_empty());
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     let first = q.recomputed();
     prj.mounting_marks.push(stale_mark());
-    let found = q.issues(&check, &prj).unwrap();
+    let found = q.issues(&check, &prj, &Analysis::default()).unwrap();
     assert_eq!(found.len(), 1, "a mark of an item that does not exist");
     assert_eq!(q.recomputed(), first + 1);
-    assert_eq!(found, (check.run)(&prj, &openecraft_core::analysis::Analysis::default()).unwrap(), "the query gives what the function gives");
+    assert_eq!(found, (check.run)(&prj, &Analysis::default()).unwrap(), "the query gives what the function gives");
     // An edit of something it does not read recomputes nothing.
     prj.info.name = "Other".into();
     prj.pages[0].name = "Renamed".into();
     prj.layout.wire_reserve += 10.0;
     prj.layout.duct_fill_limit += 1.0;
-    assert_eq!(q.issues(&check, &prj).unwrap(), found);
+    assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), found);
     assert_eq!(q.recomputed(), first + 1);
     prj.mounting_marks.clear();
-    assert!(q.issues(&check, &prj).unwrap().is_empty());
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     assert_eq!(q.recomputed(), first + 2);
 }
 
@@ -38,18 +40,18 @@ fn mounting_marks_follow_their_edits_and_ignore_the_rest() {
 fn integration_reports_a_blocked_part_until_it_is_released() {
     let (check, mut q, mut prj) = (declared("integration"), CheckQueries::default(), Project::default());
     prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
-    assert!(q.issues(&check, &prj).unwrap().is_empty());
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     let first = q.recomputed();
     prj.integration.items.entry("P1".into()).or_default().lifecycle = "obsolete".into();
-    assert_eq!(q.issues(&check, &prj).unwrap().len(), 1);
+    assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap().len(), 1);
     assert_eq!(q.recomputed(), first + 1);
     prj.cables.clear();
     prj.devices.get_mut("-K1").unwrap().parts[0].count = 5;
     prj.mounting_marks.push(stale_mark());
-    assert_eq!(q.issues(&check, &prj).unwrap().len(), 1);
+    assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap().len(), 1);
     assert_eq!(q.recomputed(), first + 1, "a mounting mark is not read");
     prj.integration.items.get_mut("P1").unwrap().lifecycle = "active".into();
-    assert!(q.issues(&check, &prj).unwrap().is_empty());
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     assert_eq!(q.recomputed(), first + 2);
 }
 
@@ -57,11 +59,11 @@ fn integration_reports_a_blocked_part_until_it_is_released() {
 fn a_changed_language_recomputes_the_texts() {
     let (check, mut q, mut prj) = (declared("mounting_marks"), CheckQueries::default(), Project::default());
     prj.mounting_marks.push(stale_mark());
-    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || q.issues(&check, &prj));
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || q.issues(&check, &prj, &Analysis::default()));
     let n = q.recomputed();
-    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || q.issues(&check, &prj));
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || q.issues(&check, &prj, &Analysis::default()));
     assert_eq!(q.recomputed(), n);
-    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || q.issues(&check, &prj));
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || q.issues(&check, &prj, &Analysis::default()));
     assert_eq!(q.recomputed(), n + 1);
 }
 
@@ -69,8 +71,8 @@ fn a_changed_language_recomputes_the_texts() {
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
     let mut q = CheckQueries::default();
     let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "devices").unwrap();
-    assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default()).is_none());
+    let wrapped = all.iter().find(|c| c.name == "wires").unwrap();
+    assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
 }
@@ -82,8 +84,122 @@ fn declared_checks_give_the_same_issues_as_their_function_on_the_examples() {
         let prj = (e.build)();
         for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models"] {
             let check = declared(name);
-            let direct = (check.run)(&prj, &openecraft_core::analysis::Analysis::default()).unwrap();
-            assert_eq!(q.issues(&check, &prj).unwrap(), direct, "{} on {}", name, e.key);
+            let direct = (check.run)(&prj, &Analysis::default()).unwrap();
+            assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct, "{} on {}", name, e.key);
         }
     }
+}
+
+fn example(key: &str) -> Project {
+    (EXAMPLES.iter().find(|e| e.key == key).unwrap().build)()
+}
+
+/// The issues of `check` in a project analysed with `cache`, with the queries of the cache.
+fn ask(cache: &mut QueryDb, check: &Check, prj: &Project) -> Vec<openecraft_core::issue::Issue> {
+    let an = cache.analyse(prj);
+    let found = cache.checks_mut().issues(check, prj, &an).unwrap();
+    assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+    found
+}
+
+#[test]
+fn a_check_that_declares_its_areas_is_kept_by_an_unrelated_edit_and_runs_again_after_its_own() {
+    let mut prj = example("conveyor");
+    let (twins, structure) = (declared("twin_ferrules"), declared("structure"));
+    let mut cache = QueryDb::default();
+    let first = (ask(&mut cache, &twins, &prj), ask(&mut cache, &structure, &prj));
+    let ran = cache.checks_mut().recomputed();
+    assert_eq!(ran, 2);
+    // The project info, the revisions and another analysis of the same project are read by neither.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    assert_eq!((ask(&mut cache, &twins, &prj), ask(&mut cache, &structure, &prj)), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran);
+    // A page description is read by the structure check, not by the twin ferrules (the wire ends stay as they are).
+    prj.pages[0].description.push('x');
+    assert_eq!((ask(&mut cache, &twins, &prj), ask(&mut cache, &structure, &prj)), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    // The ferrule settings of the layout are read by the twin ferrules only.
+    prj.layout.twin_ferrules = !prj.layout.twin_ferrules;
+    ask(&mut cache, &twins, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    // A wire taken away changes the wire ends.
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    ask(&mut cache, &twins, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 3);
+}
+
+#[test]
+fn the_cache_of_the_analysis_keeps_the_declared_checks_through_the_host() {
+    let checks = openecraft_analysis::checks::builtin();
+    let mut prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    let run = |cache: &mut QueryDb, prj: &Project| {
+        let an = cache.analyse(prj);
+        openecraft_api::run_checks_in(cache.checks_mut(), &checks, prj, &an)
+    };
+    let first = run(&mut cache, &prj);
+    let ran = cache.checks_mut().recomputed();
+    prj.info.name.push('x');
+    assert_eq!(run(&mut cache, &prj), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran, "nothing a declared check reads changed");
+    prj.pages[0].description.push('x');
+    run(&mut cache, &prj);
+    assert!(cache.checks_mut().recomputed() > ran, "the checks that read the pages ran again");
+    assert!(cache.checks_mut().undeclared().is_empty());
+}
+
+#[test]
+fn a_check_that_reads_an_area_it_did_not_declare_is_reported_and_never_stale() {
+    let wrong = Check::reading("wrong", "Wrong", &[Area::Layout], |rd| Ok(vec![openecraft_core::issue::Issue::plain(openecraft_core::issue::Severity::Info, rd.connections().len().to_string(), None)]));
+    let mut prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    let an = cache.analyse(&prj);
+    let before = cache.checks_mut().issues(&wrong, &prj, &an).unwrap();
+    assert!(cache.checks_mut().undeclared().iter().any(|(n, a)| n == "wrong" && *a == Area::Connections));
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    let an = cache.analyse(&prj);
+    let after = cache.checks_mut().issues(&wrong, &prj, &an).unwrap();
+    assert_ne!(before, after);
+    assert_eq!(after, (wrong.run)(&prj, &an).unwrap());
+}
+
+#[test]
+fn a_check_that_declares_reads_without_areas_runs_again_every_time() {
+    let none = Check::reading("none", "None", &[], |_| Ok(Vec::new()));
+    let (prj, mut q) = (Project::default(), CheckQueries::default());
+    for n in 1..=3 {
+        q.issues(&none, &prj, &Analysis::default());
+        assert_eq!(q.recomputed(), n);
+    }
+}
+
+#[test]
+fn check_reads_makes_the_check_added_last_declare_its_areas_and_leaves_the_reports() {
+    use openecraft_core::ext::Registry;
+    let mut reg = Registry::default();
+    reg.report("table", "Table", |_, _| Ok(Default::default()));
+    reg.check("first", "First", |_, _| Ok(Vec::new()));
+    reg.check("second", "Second", |_, _| Ok(Vec::new())).check_reads(&[Area::Pages], |_| Ok(Vec::new()));
+    assert!(matches!(reg.checks[0].reads, Reads::Everything));
+    assert!(matches!(&reg.checks[1].reads, Reads::Declared(d) if d.areas == [Area::Pages] && d.slice.is_none()));
+    assert!(reg.reports[0].reads.is_none() && reg.reports[0].areas.is_empty());
+}
+
+#[test]
+fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
+    // Declares the layout, reads the netlist: the project stays, only the analysis differs.
+    let wrong = Check::reading("wrong_nets", "Wrong", &[Area::Layout], |rd| Ok(vec![openecraft_core::issue::Issue::plain(openecraft_core::issue::Severity::Info, rd.netlist().nets.len().to_string(), None)]));
+    let (prj, other) = (example("conveyor"), Project::default());
+    let mut cache = QueryDb::default();
+    let (full, empty) = (QueryDb::default().analyse(&prj), QueryDb::default().analyse(&other));
+    let mut seen = Vec::new();
+    for an in [&full, &empty, &full, &empty] {
+        seen.push(cache.checks_mut().issues(&wrong, &prj, an).unwrap());
+    }
+    assert_ne!(seen[0], seen[1], "the issues of the other analysis, not the ones kept");
+    assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
+    assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
 }

@@ -21,7 +21,22 @@ use serde_json::{json, Value};
 use std::sync::{Arc, RwLock};
 
 /// The device models of the enabled plugins of a host, kept current by `Plugins`.
-pub type Models = Arc<RwLock<Vec<Model>>>;
+pub type Models = Arc<RwLock<ModelSet>>;
+
+/// The models a host set and how often it set them: the generation is the identity of the models for the queries.
+#[derive(Default)]
+pub struct ModelSet {
+    pub generation: u64,
+    pub list: Vec<Model>,
+}
+
+impl ModelSet {
+    /// Replaces the models; the generation counts up even when the new ones look like the old.
+    pub fn set(&mut self, list: Vec<Model>) {
+        self.generation += 1;
+        self.list = list;
+    }
+}
 
 pub struct Simulation {
     models: Models,
@@ -35,8 +50,25 @@ impl Simulation {
 
 /// The models of the host; the built-in ones while it has set none.
 fn current(models: &Models) -> Vec<Model> {
-    let set = models.read().map(|m| m.clone()).unwrap_or_default();
+    let set = models.read().map(|m| m.list.clone()).unwrap_or_default();
     if set.is_empty() { models::builtin() } else { set }
+}
+
+/// A number that differs when the host set other models: its generation (the built-in fallback has
+/// none of its own, so it stays the same until the host sets models).
+fn models_stamp(models: &Models) -> u64 {
+    models.read().map_or(0, |m| m.generation)
+}
+
+/// A report of the simulation: a table of the project, its netlist and the models. It declares that it reads the
+/// pages and the rest of the project, the netlist and the models ([`models_stamp`]), so its table is kept until
+/// one of them changes.
+fn report(reg: &mut Registry, models: &Models, name: &str, title: &'static str, table: fn(&Project, &Netlist, &[Model]) -> openecraft_core::table::Table) {
+    use openecraft_core::report_queries::Area;
+    let m = models.clone();
+    reg.report(name, title, move |prj, an| Ok(table(prj, &an.netlist, &current(&m))));
+    let (m, stamp) = (models.clone(), models.clone());
+    reg.reads(&[Area::Pages, Area::Rest, Area::Netlist], Some(Arc::new(move || models_stamp(&stamp))), move |rd| Ok(table(&rd.view(&[Area::Pages, Area::Rest]), rd.netlist(), &current(&m))));
 }
 
 pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>");
@@ -72,16 +104,12 @@ impl Plugin for Simulation {
         reg.check("simulation_program", tr_const!("PLC program of the simulation"), move |prj, an| Ok(reports::program_issues(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.check("simulation_motions", tr_const!("Motions of the simulation"), move |prj, an| Ok(reports::motion_issues(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.report("simulation_operating_point", tr_const!("Simulation: voltages and currents"), move |prj, an| Ok(reports::operating_point(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.report("simulation_assumptions", tr_const!("Simulation: assumed values"), move |prj, an| Ok(reports::assumptions(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.report("simulation_scenarios", tr_const!("Simulation: scenarios"), move |prj, an| Ok(reports::scenarios(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.report("simulation_voltage_drop", tr_const!("Simulation: voltage drop of the cables"), move |prj, an| Ok(reports::voltage_drop(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.report("simulation_pressures", tr_const!("Simulation: pressures and flows"), move |prj, an| Ok(reports::pressures(prj, &an.netlist, &current(&m))));
+        let m = &self.models;
+        report(reg, m, "simulation_operating_point", tr_const!("Simulation: voltages and currents"), reports::operating_point);
+        report(reg, m, "simulation_assumptions", tr_const!("Simulation: assumed values"), reports::assumptions);
+        report(reg, m, "simulation_scenarios", tr_const!("Simulation: scenarios"), reports::scenarios);
+        report(reg, m, "simulation_voltage_drop", tr_const!("Simulation: voltage drop of the cables"), reports::voltage_drop);
+        report(reg, m, "simulation_pressures", tr_const!("Simulation: pressures and flows"), reports::pressures);
         self.exporters(reg);
         Ok(())
     }
