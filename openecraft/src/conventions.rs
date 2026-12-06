@@ -96,6 +96,8 @@ pub fn base_modules() -> Vec<String> {
 /// root with `use`, so a module names every other one as `crate::name` (or `openecraft_core::name`)
 /// wherever it lives. The compiler keeps a crate from referring upwards; the table pins the rest.
 pub const CORE_FAMILY: &[&str] = &[
+    "openecraft-model",
+    "openecraft-design",
     "openecraft-core",
     "openecraft-kicad",
     "openecraft-freecad",

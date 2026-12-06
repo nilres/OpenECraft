@@ -15,15 +15,12 @@ use std::path::{Path, PathBuf};
 pub use crate::catalog::AREAS;
 
 /// The crates of the editor apart from its binary: the shell, the session, the views and the panes.
-const EDITOR_CRATES: &[&str] = &[
-    "session", "shell", "canvas", "assistant", "remote", "pane", "panes-electrical", "panes-building", "panes-panel", "panes-simulation", "panes-admin",
-];
+const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "remote", "panes"];
 
 /// The crates of the project model: core, the crates it is split into and those built on it
 /// that hold its checks, reports and formats.
 const CORE_CRATES: &[&str] = &[
-    "core", "analysis", "base", "formats", "view", "scan", "model", "netlist", "edit", "electrical", "plc", "fluid", "harness", "panel", "routing3d", "simulation",
-    "installation", "store", "epr", "dxf", "dwg", "pdf", "kicad", "aml", "freecad", "harness-formats", "integration",
+    "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "dxf", "dwg", "pdf", "kicad", "aml", "freecad", "harness-formats", "integration",
 ];
 
 /// The crates of the parts database and its servers, and the small crates they and the

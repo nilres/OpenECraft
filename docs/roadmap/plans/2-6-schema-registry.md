@@ -22,7 +22,7 @@ validation and protection enforcement (2.36), regions (2.37). 2.6 leaves the slo
 
 ## Current state
 
-- Definitions: `crates/openecraft-core/src/model/properties.rs` holds `PropDef` (key, name, class, group, type, unit as
+- Definitions: `crates/openecraft-model/src/model/properties.rs` holds `PropDef` (key, name, class, group, type, unit as
   free text, choices, indices, default, description, `builtin`, `read_only`, `field`, `fallback`), `DataType`
   (Text, MultiLine, Integer, Real, Bool, Choice, Date, Link), `ObjectClass` (8 classes), `Library` and
   `Values = BTreeMap<String, String>`. The built-ins are a static table (`properties/builtin.rs`, `ROWS`) returned by
@@ -72,7 +72,7 @@ functions. No step changes a stored value's meaning without an upgrade step in `
 ## Steps (one pull request each)
 
 ### PR 1: `units` module (no dependencies, parallel from day one)
-- New `crates/openecraft-core/src/units.rs` (+ `units/tests.rs`): `UnitGroup` enum/table (length, area, mass, time,
+- New `crates/openecraft-base/src/units.rs` (+ `units/tests.rs`): `UnitGroup` enum/table (length, area, mass, time,
   frequency, current, voltage, power, apparent power, energy, resistance, temperature, pressure, flow, angle, ...), units
   with factor and offset (temperature), `parse(text, group) -> Result<f64 SI>`, `format(si, unit, decimals)`,
   `convert`. Table of units as data rows with `tr_const!` names, catalogs in all four languages.
@@ -95,7 +95,7 @@ functions. No step changes a stored value's meaning without an upgrade step in `
   (`properties.rs:merge`) matches by ID first, then key.
 
 ### PR 3: `Schema` registry facade over the existing lookups
-- `crates/openecraft-core/src/schema.rs` (+ tests; new row in `CORE_RULES` of `openecraft/src/conventions/tests.rs`
+- `crates/openecraft-model/src/schema.rs` (+ tests; new row in `CORE_RULES` of `openecraft/src/conventions/tests.rs`
   and in docs/architecture.md): `Schema::of(&Project)` built from `builtin()` + `property_db`; `by_id`, `by_name`,
   `by_short_name(kind, short)`, `all(kind)`, rename keeps the ID. `properties::def/valid_key/all_defs` become thin
   wrappers over it (signature unchanged). Performance: build indexes once, cache in `OnceLock` for the built-in part,
