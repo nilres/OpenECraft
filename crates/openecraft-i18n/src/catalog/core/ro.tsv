@@ -1918,6 +1918,7 @@ The project folder holds a backup of {}: {}	Folderul proiectului conține o copi
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
+The project is in the older file format {}: open it and save it to upgrade it first	Proiectul are formatul de fișier mai vechi {}: deschideți-l și salvați-l mai întâi pentru a-l converti
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
@@ -2545,4 +2546,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
-The project is in the older file format {}: open it and save it to upgrade it first	Proiectul are formatul de fișier mai vechi {}: deschideți-l și salvați-l mai întâi pentru a-l converti

@@ -167,6 +167,7 @@ Only this device	Doar acest dispozitiv
 Only this further variant (default: the whole macro)	Doar această variantă suplimentară (implicit: întregul macro)
 Open (true) or close (false) the registration	Deschideți (true) sau închideți (false) înregistrarea
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Deschide un fișier de proiect sau o arhivă (unul într-un format de fișier mai vechi se salvează doar cu upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Deschide fișierul de proiect al altui program, de ex. Elektroplanung (.epr), ca proiect nou; nu are fișier până când save_project primește o cale
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price sau Modified
@@ -288,6 +289,7 @@ Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Convertește un proiect dintr-un format de fișier mai vechi în cel actual; originalul se păstrează ca <file>.format<N>.bak
+Upgrade a project of an older file format; the version in the vault stays as it is	Convertește un proiect dintr-un format de fișier mai vechi; versiunea din seif rămâne neschimbată
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Utilizare: openecraft-cli [--project <fișier>] [--server <url>] [--token <token>] [--lang <cod>] [--plugins <folder>] <comandă> [--<parametru> <valoare>]…\n\nopenecraft-cli mcp        rulează un server Model Context Protocol pe stdin / stdout\nopenecraft-cli <comandă> --help   afișează parametrii unei comenzi\n\nComenzi:\n
 User defined properties (name: value; an empty value removes it)	Proprietăți definite de utilizator (nume: valoare; o valoare goală o elimină)
 User name to sign in with	Numele de utilizator pentru conectare
@@ -317,10 +319,8 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user sau group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)
+{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva în formatul {} (originalul se păstrează alături)
+{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva ca {} în formatul {} (versiunea din seif rămâne neschimbată)
 {} is not a device of the circuit	{} nu este un dispozitiv al circuitului
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva în formatul {} (originalul se păstrează alături)
-{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva ca {} în formatul {} (versiunea din seif rămâne neschimbată)
-Upgrade a project of an older file format; the version in the vault stays as it is	Convertește un proiect dintr-un format de fișier mai vechi; versiunea din seif rămâne neschimbată
-Opens a project file or archive (one of an older file format is saved only with upgrade)	Deschide un fișier de proiect sau o arhivă (unul într-un format de fișier mai vechi se salvează doar cu upgrade)
