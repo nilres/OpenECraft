@@ -4,7 +4,8 @@
 //!
 //! ```text
 //! project.oecp                  index: layout version, page order, small settings
-//! pages/<page id>.json          one file per page
+//! pages/<page id>.json          one file per page: what checks, reports and connections read
+//! pages/<page id>.graphics.json what is only drawn, if the page has any ([`graphics`])
 //! data/<field>/<x>/<key>.json   one file per record (devices, parts, cables, …),
 //!                               in 16 folders (`x`) so that none grows too large
 //! data/<field>/order.json       order of the records of a list
@@ -25,6 +26,7 @@
 
 pub mod canonical;
 pub mod folder;
+pub mod graphics;
 pub mod library;
 pub mod merge;
 
@@ -35,6 +37,7 @@ use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{Page, Project};
+use graphics::Graphics;
 use openecraft_i18n::tr_fmt;
 use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeMap, SerializeStruct};
@@ -56,7 +59,9 @@ pub const INDEX: &str = "project.oecp";
 /// (roadmap 3.28).
 /// 3: the files written by [`canonical`], one property per line (plan 3.25); the
 /// one-line files of layouts 1 and 2 are read as before.
-pub const LAYOUT: u32 = 3;
+/// 4: the graphics of a page in a file of its own ([`graphics`]); a page file of layout 3
+/// holds the whole page and is read as before.
+pub const LAYOUT: u32 = 4;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -252,6 +257,8 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     for (path, content) in &spelled {
         let content = if path.starts_with(EMBEDDED) {
             content.clone()
+        } else if path.ends_with(graphics::EXT) {
+            continue;
         } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("{PAGES}/{}.json", pg.id)) {
             structure_refs::store_form(&rows, || structure_refs::pages_scope(|| line(pg)))
         } else {
@@ -264,6 +271,30 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
         old.insert(path.clone(), content);
     }
     old
+}
+
+/// The files of the project as layout 3 wrote them: each page whole in one file.
+#[cfg(test)]
+pub(crate) fn layout_3_files(prj: &Project) -> Files {
+    let mut files = split(prj).unwrap();
+    files.retain(|path, _| !path.ends_with(graphics::EXT));
+    let prj = prj.complete();
+    let rows = Rows::of_project(&prj);
+    crate::model::split_form(|| {
+        structure_refs::store_form(&rows, || {
+            with_writer(Box::new(|doc| take_out(doc, &mut Files::new())), || {
+                for pg in &prj.pages {
+                    files.insert(format!("{PAGES}/{}.json", pg.id), structure_refs::pages_scope(|| canonical(pg)).unwrap());
+                }
+            })
+        })
+    });
+    let mut index: canonical::Node = serde_json::from_slice(&files[INDEX]).unwrap();
+    if let canonical::Node::Map(fields) = &mut index {
+        fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(3.into()));
+    }
+    files.insert(INDEX.into(), canonical::written(&index));
+    files
 }
 
 fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {
@@ -290,11 +321,23 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
             if own_pages {
                 for pg in &prj.pages {
-                    let name = format!("{PAGES}/{}.json", pg.id);
-                    if before.get(&pg.id).is_some_and(|was| unchanged(pg, was)) {
-                        kept.pages.insert(name);
+                    let (name, drawn) = (format!("{PAGES}/{}.json", pg.id), graphics::path(pg.id));
+                    let was = before.get(&pg.id);
+                    if was.is_some_and(|was| unchanged(pg, was)) {
+                        kept.pages.extend([name, drawn]);
                     } else {
-                        files.insert(name, structure_refs::pages_scope(|| canonical(pg))?);
+                        // Each file of the page is written only if its side changed.
+                        let (own, gfx) = (graphics::engineering(pg), Graphics::of(pg));
+                        if was.is_some_and(|was| graphics::engineering(was) == own && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
+                            kept.pages.insert(name);
+                        } else {
+                            files.insert(name, structure_refs::pages_scope(|| canonical(&own))?);
+                        }
+                        if was.is_some_and(|was| Graphics::of(was) == gfx) {
+                            kept.pages.insert(drawn);
+                        } else if !gfx.is_empty() {
+                            files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
+                        }
                     }
                     index.pages.push(pg.id.to_string());
                 }
@@ -528,7 +571,7 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
     check_layout(index.layout)?;
     let mut project = index.project;
     if !project.contains_key(PAGES) {
-        project.insert(PAGES.into(), raw(&join_list(files, PAGES, &index.pages, false)?));
+        project.insert(PAGES.into(), raw(&join_pages(files, &index.pages)?));
     }
     for (field, rule) in RULES {
         let folder = format!("data/{field}");
@@ -626,33 +669,35 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     );
     // The pages in the order of the side the index is from; each page from the side
     // its file is from. A page whose file they removed is gone.
-    let foreign = |id: u64| names.contains(&format!("{PAGES}/{id}.json"));
-    let of = |side: &Project, id: u64| side.pages.iter().find(|pg| pg.id == id).cloned();
+    let named = |id: u64| (names.contains(&format!("{PAGES}/{id}.json")), names.contains(&graphics::path(id)));
+    let foreign = |id: u64| named(id) != (false, false);
+    fn of(side: &Project, id: u64) -> Option<&Page> {
+        side.pages.iter().find(|pg| pg.id == id)
+    }
     let mut pages: Vec<Page> = Vec::new();
     // The pages of our side name their identifiers by the rows of `prj`: a rename made elsewhere
     // is in the rows of `from` only, the pages follow it ([`structure_refs::carry`]).
     let mut ours: BTreeSet<u64> = BTreeSet::new();
+    // A page whose engineering or graphics file they changed takes that side from them.
+    let mut found = |id: u64| match (named(id), of(prj, id), of(from, id)) {
+        ((true, true), _, theirs) | ((_, _), None, theirs) => theirs.cloned(),
+        ((false, false), Some(own), _) | ((false, true), Some(own), None) => {
+            ours.insert(id);
+            Some(own.clone())
+        }
+        ((false, true), Some(own), Some(theirs)) => {
+            ours.insert(id);
+            Some(graphics::combined(own, theirs))
+        }
+        ((true, false), Some(own), theirs) => theirs.map(|theirs| graphics::combined(theirs, own)),
+    };
     for pg in if index { &from.pages } else { &prj.pages } {
-        let found = if foreign(pg.id) {
-            of(from, pg.id)
-        } else {
-            match of(prj, pg.id) {
-                Some(own) => {
-                    ours.insert(own.id);
-                    Some(own)
-                }
-                None => of(from, pg.id),
-            }
-        };
-        pages.extend(found);
+        pages.extend(found(pg.id));
     }
     for (side, theirs) in [(prj, false), (from, true)] {
         for pg in &side.pages {
             if foreign(pg.id) == theirs && !pages.iter().any(|p| p.id == pg.id) {
-                if !theirs {
-                    ours.insert(pg.id);
-                }
-                pages.push(pg.clone());
+                pages.extend(found(pg.id));
             }
         }
     }
@@ -712,12 +757,12 @@ fn raw<T: Serialize>(value: &T) -> Raw {
 }
 
 /// Record files of `folder` (sorted): directly in it or in one of its subfolders,
-/// without its order file.
+/// without its order file and the graphics files of pages.
 fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a String> {
     let prefix = format!("{folder}/");
     let order = format!("{prefix}{ORDER}.json");
     files.range(prefix.clone()..).map_while(move |(path, _)| Some((path, path.strip_prefix(&prefix)?))).filter_map(move |(path, name)| {
-        (name.ends_with(".json") && name.matches('/').count() <= 1 && *path != order).then_some(path)
+        (name.ends_with(".json") && !name.ends_with(graphics::EXT) && name.matches('/').count() <= 1 && *path != order).then_some(path)
     })
 }
 
@@ -814,10 +859,31 @@ fn split_list(raw: &RawValue, key: &str, folder: &str) -> Option<(Files, Vec<Str
 /// The records of a list: those of `order`, then the other files of the folder
 /// (records added by hand or by a merge that left the order alone).
 fn join_list(files: &Files, folder: &str, order: &[String], spread: bool) -> Result<Vec<Raw>, String> {
+    list_paths(files, folder, order, spread).iter().map(|path| parse(files, path)).collect()
+}
+
+/// The paths of the records of [`join_list`].
+fn list_paths(files: &Files, folder: &str, order: &[String], spread: bool) -> Vec<String> {
     let ordered: Vec<String> = order.iter().map(|stem| record_path(folder, stem, spread)).collect();
     let listed: BTreeSet<&String> = ordered.iter().collect();
-    let other: Vec<&String> = records(files, folder).filter(|path| !listed.contains(path)).collect();
-    ordered.iter().chain(other).map(|path| parse(files, path)).collect()
+    let other: Vec<String> = records(files, folder).filter(|path| !listed.contains(path)).cloned().collect();
+    ordered.into_iter().chain(other).collect()
+}
+
+/// The pages: each page file joined with its graphics file, if it has one.
+fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
+    let mut pages = Vec::new();
+    for path in list_paths(files, PAGES, order, false) {
+        let drawn = format!("{}{}", path.strip_suffix(".json").unwrap_or(&path), graphics::EXT);
+        if !files.contains_key(&drawn) {
+            pages.push(parse(files, &path)?);
+            continue;
+        }
+        let mut page: Fields = parse(files, &path)?;
+        page.extend(parse::<Fields>(files, &drawn)?);
+        pages.push(raw(&page));
+    }
+    Ok(pages)
 }
 
 /// The hash and the path (`files/<hash>.<ext>`) of an embedded file.

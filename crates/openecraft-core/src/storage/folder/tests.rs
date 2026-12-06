@@ -76,9 +76,9 @@ fn saving_writes_only_what_changed_and_removes_what_is_gone() {
     assert_eq!(save(&index, &prj).unwrap(), 1);
     assert!(!tmp.exists());
 
-    // The document page removed: its file and the embedded file go, the index changes.
+    // The document page removed: its files and the embedded file go, the index changes.
     let page = prj.pages.pop().unwrap();
-    assert_eq!(save(&index, &prj).unwrap(), 3);
+    assert_eq!(save(&index, &prj).unwrap(), 4);
     assert!(!dir.join("pages").join(format!("{}.json", page.id)).exists());
     assert!(!dir.join("files").read_dir().unwrap().flatten().any(|e| e.file_name().to_string_lossy().ends_with(".pdf")));
     // No device left: the folder goes too, unless it holds files of others.
@@ -251,7 +251,7 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
     let (was, wanted) = (split(&old).unwrap(), split(&new).unwrap());
     let changed: Vec<&String> = wanted.iter().filter(|(name, content)| was.get(*name) != Some(*content)).map(|(name, _)| name).collect();
     let gone: Vec<String> = was.keys().filter(|name| !wanted.contains_key(*name)).cloned().collect();
-    assert!(changed.len() >= 2 && gone.len() == 2, "{changed:?} {gone:?}");
+    assert!(changed.len() >= 2 && gone.len() == 3, "{changed:?} {gone:?}");
     let stage = || {
         for name in &changed {
             std::fs::write(tmp_path(&file_path(&dir, &index, name)), &wanted[*name]).unwrap();
@@ -310,7 +310,7 @@ fn a_tracked_save_serializes_only_what_changed() {
     // whole (other pages that were not looked at may use it).
     let doc = prj.pages.iter().position(|p| p.document.is_some()).unwrap();
     prj.pages.remove(doc);
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 2);
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 3);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
     assert!(reads_as(&index, &prj));
     let (opened, _, read) = open_tracked(&index).unwrap();
@@ -332,8 +332,8 @@ fn an_embedded_file_added_after_a_tracked_save_is_written() {
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
     doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 added later"));
     prj.pages.push(doc);
-    // The page, the embedded file, the index and the id counter.
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 4);
+    // The page and its graphics file, the embedded file, the index and the id counter.
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 5);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
     let (back, _) = open(&index).unwrap();
     assert!(back == prj);

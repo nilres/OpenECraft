@@ -367,7 +367,7 @@ impl ProjectFolder {
         let mut zip = ZipWriter::new(today);
         let (mut files, mut pages) = (Vec::new(), 0);
         for (rel, content) in entries {
-            if rel.starts_with("pages/") && !rel.ends_with(".graphics.json") {
+            if rel.starts_with("pages/") && !rel.ends_with(storage::graphics::EXT) {
                 pages += 1;
             }
             zip.add(&rel, &content);
@@ -700,9 +700,9 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// split layout 1 with library files, or the split layout 2 (`storage::LAYOUT`) without
 /// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
-/// library files. A save or commit of an older folder raises it: the versions before do
-/// not take the files of this one.
-const FOLDER_LAYOUT: u32 = 5;
+/// library files; 6 the graphics of a page in a file of its own (split layout 4). A save or
+/// commit of an older folder raises it: the versions before do not take the files of this one.
+const FOLDER_LAYOUT: u32 = 6;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

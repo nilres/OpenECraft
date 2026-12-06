@@ -1053,6 +1053,10 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
         assert!(canonical.contains_key(&rel), "{rel}");
         std::fs::write(dir.join(rel), content + "\n").unwrap();
     }
+    // The page files of layout 2 hold the whole page.
+    for rel in canonical.keys().filter(|rel| rel.ends_with(storage::graphics::EXT)) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
     std::fs::write(manifest, r#"{"layout": 2}"#).unwrap();
     canonical
 }
@@ -1112,5 +1116,36 @@ fn the_first_commit_to_a_folder_of_layout_2_writes_every_file_canonically() {
     }
     assert!(!store.pages_stale(&edited).unwrap());
     assert!(store.load().unwrap().project == edited);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn old_files_of_layout_3_are_converted_on_load_and_written_with_graphics_files() {
+    let dir = temp_dir("layout-3").join("plant");
+    let mut prj = with_document();
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(crate::model::Shape { id, ..Default::default() });
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    let new = disk(&dir);
+    let drawn: Vec<&String> = new.keys().filter(|rel| rel.ends_with(storage::graphics::EXT)).collect();
+    assert_eq!(drawn.len(), 2, "a drawn page and a document page");
+    // Layout 3: each page whole in its file, no graphics files, the folder layout 5.
+    let mut old = storage::layout_3_files(&prj);
+    library::extract(&mut old).unwrap();
+    for rel in &drawn {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    for (name, content) in old.iter().filter(|(name, _)| name.starts_with("pages/") || *name == storage::INDEX) {
+        std::fs::write(dir.join(disk_name(name)), content).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 5}"#).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 5);
+    assert!(folder.load().unwrap().project == prj);
+    // The next save writes the files of this layout and raises the folder's.
+    folder.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let again = disk(&dir);
+    assert_eq!(json_files(&again), json_files(&new));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

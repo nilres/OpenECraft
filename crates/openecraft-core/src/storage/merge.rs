@@ -14,6 +14,7 @@
 //! (`crate::verify`, which also repairs it).
 
 use super::canonical::{written, Node};
+use super::graphics::{self, Graphics};
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use serde::de::DeserializeOwned;
@@ -34,7 +35,7 @@ fn through_of(path: &str) -> Option<Through> {
         return None;
     }
     if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
-        return Some(page);
+        return Some(if name.ends_with(graphics::EXT) { through::<Graphics<'static>> } else { page });
     }
     let data = parts.iter().rposition(|part| *part == "data")?;
     // A field in one file (`data/<field>.json`).
@@ -92,6 +93,8 @@ pub struct Merged {
 pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result<Merged, String> {
     let parse = |side: &str, bytes: &[u8]| serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}")));
     let base_bytes = (!base.iter().all(u8::is_ascii_whitespace)).then_some(base);
+    // The graphics file of a page that had none: both sides drew on the same page.
+    let base_bytes = base_bytes.or(path.ends_with(graphics::EXT).then_some(b"{}".as_slice()));
     let mut base_node = base_bytes.map(|bytes| parse("base", bytes)).transpose()?;
     let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
     // A file of a model type is merged with its defaults written out: a side that left one

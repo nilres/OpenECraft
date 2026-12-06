@@ -1,6 +1,6 @@
 use super::*;
 use crate::model::forms::{Form, FormItem, Picture};
-use crate::model::{ImageItem, PageKind};
+use crate::model::{ImageItem, PageKind, Shape, TextItem};
 use crate::sample::{demo_project, EXAMPLES};
 
 fn text(files: &Files, path: &str) -> String {
@@ -51,7 +51,8 @@ fn pages_and_records_are_canonical_files() {
     let files = split(&prj).unwrap();
     for pg in &prj.pages {
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert_eq!(&page, pg);
+        assert_eq!(page, graphics::engineering(pg));
+        assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
     assert_eq!(index["layout"], LAYOUT);
@@ -191,7 +192,7 @@ fn embedded_files_are_plain_files_stored_once() {
     for data in [base64_encode(b"%PDF-1.4 test"), base64_encode(b"png bytes"), base64_encode(b"logo bytes")] {
         assert!(files.iter().all(|(_, content)| !String::from_utf8_lossy(content).contains(&data)));
     }
-    assert!(text(&files, &format!("pages/{}.json", prj.pages.last().unwrap().id)).contains(&format!("\"data\": \"file:{}\"", pdf.0)));
+    assert!(text(&files, &graphics::path(prj.pages.last().unwrap().id)).contains(&format!("\"data\": \"file:{}\"", pdf.0)));
 
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.pages.last().unwrap().document.as_ref().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
@@ -307,6 +308,13 @@ fn the_rules_belong_to_the_layout() {
         // The rules of 2; the files written by `canonical`.
         (
             3,
+            "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // The rules of 3; the graphics of a page in a file of its own.
+        (
+            4,
             "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
@@ -487,7 +495,9 @@ fn default_objects_write_only_their_keys() {
     let prj = default_objects();
     let files = split(&prj).unwrap();
     let page = prj.pages.last().unwrap();
-    let file: serde_json::Value = serde_json::from_slice(&files[&format!("pages/{}.json", page.id)]).unwrap();
+    let mut file: serde_json::Value = serde_json::from_slice(&files[&format!("pages/{}.json", page.id)]).unwrap();
+    let drawn: serde_json::Value = serde_json::from_slice(&files[&graphics::path(page.id)]).unwrap();
+    file.as_object_mut().unwrap().extend(drawn.as_object().unwrap().clone());
     let lists = ["symbols", "wires", "texts", "shapes", "dimensions", "images", "conn_defs", "cable_defs", "junctions", "macro_boxes", "structure_boxes", "moved_lines"];
     let keys: Vec<&String> = file.as_object().unwrap().keys().collect();
     let mut expected: Vec<&str> = ["id", "name"].into_iter().chain(lists).collect();
@@ -565,4 +575,93 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
     assert!(read == prj && !conv.converted());
     // Written again: the files of this layout.
     assert!(split(&read).unwrap() == files);
+}
+
+/// The demo with a line drawn on its first page.
+fn with_line() -> Project {
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(Shape { id, b: crate::geom::p(40.0, 0.0), ..Default::default() });
+    prj
+}
+
+#[test]
+fn an_edit_of_a_drawn_line_changes_only_the_graphics_file() {
+    let prj = with_line();
+    let before = split(&prj).unwrap();
+    let mut edited = prj.clone();
+    let id = edited.pages[0].id;
+    edited.pages[0].shapes.last_mut().unwrap().b.x = 60.0;
+    let after = split(&edited).unwrap();
+    let changed: Vec<&String> = after.keys().filter(|path| before.get(*path) != after.get(*path)).collect();
+    assert_eq!(changed, [&graphics::path(id)]);
+    // Saved after the last save: the graphics file alone, the page file is left as it is.
+    let (files, kept) = split_since(&edited, Some(&prj)).unwrap();
+    assert_eq!(files.keys().filter(|path| path.starts_with("pages/")).collect::<Vec<_>>(), [&graphics::path(id)]);
+    assert!(kept.covers(&format!("pages/{id}.json")));
+    assert!(join(&after).unwrap().0 == edited);
+    // A free text is read by the check of the translations: it is in the page file.
+    let mut texts = prj.clone();
+    texts.pages[0].texts.push(TextItem { id: 1 << 40, text: "Note".into(), ..Default::default() });
+    let after = split(&texts).unwrap();
+    let changed: Vec<&String> = after.keys().filter(|path| before.get(*path) != after.get(*path)).collect();
+    assert_eq!(changed, [&format!("pages/{id}.json")]);
+}
+
+#[test]
+fn a_page_without_drawn_content_has_no_graphics_file() {
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "9", "Nothing drawn", PageKind::Schematic));
+    let files = split(&prj).unwrap();
+    assert!(files.contains_key(&format!("pages/{id}.json")) && !files.contains_key(&graphics::path(id)));
+    // A line drawn: the graphics file; the line removed again: the file goes.
+    let mut drawn = prj.clone();
+    let line = drawn.new_id();
+    drawn.pages.last_mut().unwrap().shapes.push(Shape { id: line, ..Default::default() });
+    assert!(split(&drawn).unwrap().contains_key(&graphics::path(id)));
+    let set = crate::store::Changeset::between(Some(&drawn), &prj).unwrap();
+    assert!(set.removed.contains(&graphics::path(id)), "{:?}", set.removed);
+    assert!(!set.pages.contains_key(&format!("pages/{id}.json")), "the page file is the same");
+    // The demo's pages without anything drawn have none either.
+    for pg in &prj.pages {
+        assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
+    }
+}
+
+#[test]
+fn old_files_of_layout_3_are_converted_on_load() {
+    // Layout 3 wrote each page whole in its page file.
+    let prj = project_with_files();
+    let old = layout_3_files(&prj);
+    assert!(!old.keys().any(|path| path.ends_with(graphics::EXT)));
+    let page = text(&old, &format!("pages/{}.json", prj.pages.last().unwrap().id));
+    assert!(page.contains("\"document\": {"), "{page}");
+    assert!(pages_stale(old.get(INDEX).map(Vec::as_slice), old.get("data/structures.json").map(Vec::as_slice), &prj));
+    let (read, conv) = join(&old).unwrap();
+    assert!(read == prj && !conv.converted());
+    // Written again: the page files and graphics files of this layout.
+    let files = split(&read).unwrap();
+    assert!(files == split(&prj).unwrap());
+    assert!(files.keys().any(|path| path.ends_with(graphics::EXT)));
+    assert!(!pages_stale(files.get(INDEX).map(Vec::as_slice), files.get("data/structures.json").map(Vec::as_slice), &read));
+}
+
+#[test]
+fn their_drawing_is_taken_over_with_our_engineering_of_the_page() {
+    let base = with_line();
+    let id = base.pages[0].id;
+    let mut theirs = base.clone();
+    theirs.pages[0].shapes.last_mut().unwrap().dashed = true;
+    let mut ours = base.clone();
+    ours.pages[0].description = "Ours".into();
+    let (b, t) = (split(&base).unwrap(), split(&theirs).unwrap());
+    let names: BTreeSet<String> = t.keys().filter(|name| b.get(*name) != t.get(*name)).cloned().collect();
+    assert_eq!(names, BTreeSet::from([graphics::path(id)]));
+    let merged = take_over(&ours, &theirs, &names);
+    assert_eq!((merged.pages[0].description.as_str(), merged.pages[0].shapes.last().unwrap().dashed), ("Ours", true));
+    // And the other way round.
+    let names = BTreeSet::from([format!("pages/{id}.json")]);
+    let merged = take_over(&theirs, &ours, &names);
+    assert_eq!((merged.pages[0].description.as_str(), merged.pages[0].shapes.last().unwrap().dashed), ("Ours", true));
 }

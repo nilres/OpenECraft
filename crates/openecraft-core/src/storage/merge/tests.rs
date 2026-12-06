@@ -362,3 +362,50 @@ fn a_merge_with_a_side_of_an_older_layout_has_the_older_layout() {
     let theirs = index(crate::storage::LAYOUT, "B");
     assert_eq!(layout(&merged("p.oecp", &base, &upgraded, &theirs).0), Some(crate::storage::LAYOUT as u64));
 }
+
+#[test]
+fn graphics_and_engineering_of_one_page_changed_on_two_branches_merge_cleanly() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let p = base.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    for _ in 0..2 {
+        let id = base.new_id();
+        base.pages[p].shapes.push(Shape { id, ..Default::default() });
+    }
+    // Ours: the drawing of the page; theirs: a symbol of the same page.
+    let mut ours = base.clone();
+    ours.pages[p].shapes[0].dashed = true;
+    let line = ours.new_id();
+    ours.pages[p].shapes.push(Shape { id: line, ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.pages[p].symbols[0].pos.x += 8.0;
+    let mut both = ours.clone();
+    both.pages[p].symbols[0].pos.x += 8.0;
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged == both);
+    // The graphics file through its type: each side changed another line of it.
+    let mut theirs = base.clone();
+    theirs.pages[p].shapes[1].dashed = true;
+    let mut both = ours.clone();
+    both.pages[p].shapes[1].dashed = true;
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged == both);
+}
+
+#[test]
+fn two_branches_that_both_draw_on_a_page_without_graphics_merge() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let id = base.new_id();
+    base.pages.push(Page::new(id, "9", "Empty", crate::model::PageKind::Schematic));
+    let path = crate::storage::graphics::path(id);
+    assert!(!split(&base).unwrap().contains_key(&path));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.pages.last_mut().unwrap().shapes.push(Shape { id: 1 << 40, ..Default::default() });
+    theirs.pages.last_mut().unwrap().shapes.push(Shape { id: 1 << 41, ..Default::default() });
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.pages.last().unwrap().shapes.len(), 2);
+}
