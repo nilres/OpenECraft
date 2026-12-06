@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Voegt een kabeldoorvoer naar de rechterbuur toe: ronde uitsparingen tegenover elkaar in beide zijwanden; draden tussen de behuizingen lopen erdoorheen
 Adds a configurator rule: insert a page macro when the condition holds	Voegt een configuratorregel toe: een paginamacro invoegen als aan de voorwaarde is voldaan
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Voegt een steunpunt toe aan de route van een draad, kabel of buis waar die het dichtst bij het opgegeven punt loopt: de route loopt via zijn steunpunten, houdt zijn buigradius en blijft vrij van alles
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Voegt een montagevlak toe aan een kast: een plaat op afstandsbouten, een scheidingswand of een zwenkframe dat aan beide zijden apparaten, rails en kabelgoten draagt (vlakken plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Voegt een montagevlak toe aan een kast: een plaat op afstandsbouten, een scheidingswand, een afscherming of een zwenkframe dat aan beide zijden apparaten, rails en kabelgoten draagt (vlakken plane1a, plane1b, ...); scheidingswanden en afschermingen delen haar in compartimenten
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
 Adds a planned device to a segment or changes it	Voegt een gepland apparaat aan een segment toe of wijzigt het
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standaard: een nummer eenmaal per sectie) of per_designation (&EFS/1 en &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (op afstandsbouten), partition of swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (op afstandsbouten), partition, barrier of swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof of bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom of een zijde van een montagevlak (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle of wire

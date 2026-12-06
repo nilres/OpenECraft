@@ -1246,14 +1246,16 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   de la face située dessous et dans celui de la plaque.
 - Une **séparation** est fixée aux parois qui l'entourent et divise l'armoire : une tôle
   parallèle à un côté entre deux compartiments, ou une tablette parallèle au fond.
+- Une **barrière** en matériau isolant sépare comme une séparation, devant des jeux de
+  barres ou entre des bornes ; la vue 3D la dessine couleur ambre.
 - Un **cadre pivotant** est parallèle à la face avant et monté sur charnières à son bord
   gauche ou droit. Le contrôle signale un cadre qui ne peut pas pivoter parce que son
   bord libre, ou un appareil sur sa face arrière, heurterait le côté de l'armoire.
   *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
   de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
   charnière.
-- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation* et
-  *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
+- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation*,
+  *Barrière* et *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
   de montage, une paroi, le toit ou le fond de l'armoire place le plan devant cette face
   (son contour suit le pointeur) ; dans une vue de face, un clic le place parallèlement
   à la face affichée. Un clic sur la tôle d'un plan dans la vue 3D le sélectionne et
@@ -1293,6 +1295,47 @@ montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dan
 format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
+
+## Séparation interne (IEC 61439-2)
+
+Les séparations et les barrières d'une armoire divisent son intérieur en
+**compartiments** : les espaces entre leurs tôles et les parois. Une tôle qui n'atteint
+ni une paroi ni une autre tôle, ou une découpe dans celle-ci, laisse un passage qui relie
+les espaces des deux côtés. Les vues de face dessinent les séparations et les barrières
+vues par la tranche comme des bandes pleines. Un jeu de barres, un appareil ou une borne
+est dans le compartiment du milieu de son volume ; un appareil sur un jeu de barres peut
+traverser une séparation ou une barrière, son propre boîtier ferme l'ouverture.
+
+La section *Plans de montage* dans les propriétés d'une armoire définit sa **forme de
+séparation interne** (IEC 61439-2, 8.101) et affiche le nombre de ses compartiments ; en
+ligne de commande, `set_enclosure` la prend comme `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, vide : non déclarée) et `list_compartments` liste les compartiments
+avec leur contenu. Chaque armoire d'une juxtaposition est une colonne avec sa propre
+forme.
+
+| Forme | Séparés |
+| --- | --- |
+| 1 | rien |
+| 2a | jeux de barres des unités fonctionnelles |
+| 2b | jeux de barres des unités fonctionnelles et des bornes |
+| 3a | jeux de barres des unités fonctionnelles, les unités entre elles, les bornes des unités |
+| 3b | comme 3a, et les bornes des jeux de barres |
+| 4a | comme 3b, les bornes de chaque unité dans son compartiment et séparées de celles des autres unités |
+| 4b | comme 3b, les bornes de chaque unité dans un compartiment propre |
+
+Une **unité fonctionnelle** est déduite du schéma : les disjoncteurs, fusibles,
+interrupteurs-sectionneurs, interrupteurs différentiels et contacts principaux reliés par
+les conducteurs de leur circuit principal (pas par les barres), pour autant que l'un
+d'eux soit monté sur un jeu de barres ou relié à ses conducteurs. Une borne appartient à
+l'unité dont elle porte les conducteurs ; les bornes sont les appareils dont toutes les
+fonctions sont des bornes. La vérification *Séparation interne* signale chaque jeu de
+barres, appareil ou borne dans un compartiment que la forme n'admet pas, à l'élément sur
+la page d'implantation de l'armoire.
+
+L'exemple `industrial_main_distribution` déclare la forme 2b pour son armoire `+HV2` :
+des barrières entourent le jeu de barres de distribution, les réglettes NH traversent
+celle de devant, les compteurs et les bornes au-dessus et les interrupteurs
+différentiels en dessous restent à l'extérieur.
 
 ## Baies 19 pouces
 

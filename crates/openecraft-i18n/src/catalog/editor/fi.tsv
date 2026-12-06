@@ -490,6 +490,7 @@ Compare	Vertaa
 Compare and baselines	Vertailu ja lähtötasot
 Compare with	Vertaa kohteeseen
 Compare with a baseline, a revision or another project file and take differences over	Vertaa lähtötasoon, revisioon tai toiseen projektitiedostoon ja ota erot käyttöön
+Compartments: {}	Osastot: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Täydellinen tunnus: {}\nTästä puuttuvat aspektit otetaan sivulta (=toiminto +sijainti) tai rakennelaatikosta, jossa symboli on.
 Concrete base	Betonijalka
 Condition	Ehto
@@ -1430,6 +1431,7 @@ Named copy of this form, for report blocks	Tämän lomakkeen nimetty kopio rapor
 Navigators	Navigaattorit
 Neutral exchange file…	Neutraali siirtotiedosto…
 New	Uusi
+New barrier	Uusi suojus
 New block	Uusi lohko
 New building	Uusi rakennus
 New cable	Uusi kaapeli
@@ -1561,6 +1563,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ei muutettu: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ei muutettu: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ei vielä liitetty: ei laitetta, ei kaapelia. Valitse sen ryhmän suojalaite.
+Not declared	Ei ilmoitettu
 Not found: {}	Ei löytynyt: {}
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
 Not led through its control points: see the messages	Ei kulje ohjauspisteidensä kautta: katso viestit

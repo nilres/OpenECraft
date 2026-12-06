@@ -214,8 +214,10 @@ fn new_planes_fit_their_cabinet() {
     let e = &prj.layout.enclosures[0];
     let plate = default_plane(e, PlaneKind::Plate, Face::Plate);
     assert_eq!((plate.x, plate.y, plate.w, plate.h, plate.distance), (0.0, 0.0, 550.0, 750.0, 50.0));
+    // A partition reaches the roof, the bottom, the mounting plate and the door.
     let side = default_plane(e, PlaneKind::Partition, Face::Left);
-    assert_eq!((side.x, side.w, side.h), (25.0, 200.0, 750.0));
+    let (lo, hi) = sheet_box(e, &side);
+    assert_eq!(([lo[1], lo[2]], [hi[1], hi[2]]), ([2.0, 20.0], [798.0, 248.0]));
     assert_eq!(side.distance, (596.0 - 3.0) / 2.0);
     let frame = default_plane(e, PlaneKind::SwingFrame, Face::Rear);
     assert_eq!(frame.base, Face::Plate);

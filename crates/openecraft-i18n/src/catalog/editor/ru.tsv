@@ -485,6 +485,7 @@ Compare	Сравнить
 Compare and baselines	Сравнение и базовые версии
 Compare with	Сравнить с
 Compare with a baseline, a revision or another project file and take differences over	Сравнить с базовой версией, ревизией или другим файлом проекта и принять различия
+Compartments: {}	Отсеки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Полное обозначение: {}\nНедостающие аспекты берутся из листа (=функц. назначение +место установки) или из рамки структуры, в которой лежит символ.
 Concrete base	Бетонное основание
 Condition	Условие
@@ -1416,6 +1417,7 @@ Named copy of this form, for report blocks	Именованная копия э�
 Navigators	Навигаторы
 Neutral exchange file…	Нейтральный файл обмена…
 New	Создать
+New barrier	Новое ограждение
 New block	Новый блок
 New building	Новое здание
 New cable	Новый кабель
@@ -1546,6 +1548,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Не изменено: {}
 Not changed: {}. Your version is kept in the Project server pane.	Не изменено: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ещё не подключено: нет устройства, нет кабеля. Выберите защитное устройство его цепи.
+Not declared	Не указана
 Not found: {}	Не найдено: {}
 Not in the project parts – synchronize in parts management	Нет в изделиях проекта – синхронизируйте в управлении изделиями
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения

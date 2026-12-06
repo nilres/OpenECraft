@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Aggiunge un passaggio cavi verso il vicino a destra: aperture rotonde affacciate in entrambe le pareti laterali; i conduttori tra gli armadi passano attraverso di esso
 Adds a configurator rule: insert a page macro when the condition holds	Aggiunge una regola del configuratore: inserisce una macro di pagina quando la condizione è soddisfatta
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Aggiunge un punto di passaggio al percorso di un conduttore, cavo o tubo dove passa più vicino al punto dato: il percorso passa per i suoi punti di passaggio, mantiene il raggio di curvatura ed è libero da tutto
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Aggiunge un piano di montaggio a un armadio: una piastra su distanziali, un divisorio o un telaio girevole che porta dispositivi, guide e canaline su entrambi i lati (facce plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Aggiunge un piano di montaggio a un armadio: una piastra su distanziali, un divisorio, una barriera o un telaio girevole che porta dispositivi, guide e canaline su entrambi i lati (facce plane1a, plane1b, ...); divisori e barriere lo dividono in compartimenti
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Aggiunge un nodo della rete dei percorsi cavi (diramazione, attraversamento, punto in cui si raggiunge un armadio o un dispositivo)
 Adds a page	Aggiunge una pagina
 Adds a planned device to a segment or changes it	Aggiunge un dispositivo pianificato a un segmento o lo modifica
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers o letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (su ganci da tetto), tilted (inclinato) o east_west (est-ovest, tetti piani); a terra: ground (su pali)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (predefinito: un numero una volta per sezione) o per_designation (&EFS/1 e &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (su distanziali), partition o swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (su distanziali), partition, barrier o swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof o bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom o un lato di un piano di montaggio (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle o wire

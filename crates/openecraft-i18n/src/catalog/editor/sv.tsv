@@ -486,6 +486,7 @@ Compare	Jämför
 Compare and baselines	Jämför och baslinjer
 Compare with	Jämför med
 Compare with a baseline, a revision or another project file and take differences over	Jämför med en baslinje, en revision eller en annan projektfil och överför skillnader
+Compartments: {}	Fack: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fullständig beteckning: {}\nAspekter som saknas här hämtas från sidan (=funktion +placering) eller från strukturrutan som symbolen ligger i.
 Concrete base	Betongfot
 Condition	Villkor
@@ -1417,6 +1418,7 @@ Named copy of this form, for report blocks	Namngiven kopia av det här formulär
 Navigators	Navigatorer
 Neutral exchange file…	Neutral utbytesfil…
 New	Ny
+New barrier	Nytt skydd
 New block	Nytt block
 New building	Ny byggnad
 New cable	Ny kabel
@@ -1547,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Inte ändrad: {}
 Not changed: {}. Your version is kept in the Project server pane.	Inte ändrad: {}. Din version sparas i fönstret Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Inte ansluten ännu: ingen apparat, ingen kabel. Välj skyddsdonet för dess grupp.
+Not declared	Ej angiven
 Not found: {}	Hittades inte: {}
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena

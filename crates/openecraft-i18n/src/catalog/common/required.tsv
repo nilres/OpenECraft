@@ -40,6 +40,7 @@ Attribute tags or texts with their placeholders: TAG={placeholder};… (attribut
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
+Barrier	Abdeckung	Barrière	Barrera
 Below	Unterhalb	En dessous	Abajo
 Bill of materials	Stückliste	Nomenclature	Lista de materiales
 Block of the drawing that holds the title block (default: the drawing itself)	Block der Zeichnung, der das Schriftfeld enthält (Vorgabe: die Zeichnung selbst)	Bloc du dessin qui contient le cartouche (par défaut : le dessin lui-même)	Bloque del dibujo que contiene el cajetín (por defecto: el propio dibujo)
@@ -303,6 +304,7 @@ Insulation resistance (MΩ)	Isolationswiderstand (MΩ)	Résistance d'isolement (
 Insulation test voltage (V)	Messspannung Isolation (V)	Tension d'essai d'isolement (V)	Tensión de ensayo de aislamiento (V)
 Integration	Integration	Intégration	Integración
 Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
+Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
 Inverter	Wechselrichter	Onduleur	Inversor

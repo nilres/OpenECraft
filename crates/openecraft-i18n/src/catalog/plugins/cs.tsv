@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Přidá kabelovou průchodku k pravému sousedovi: kruhové výřezy proti sobě v obou bočních stěnách; vodiče mezi skříněmi jí procházejí
 Adds a configurator rule: insert a page macro when the condition holds	Přidá pravidlo konfigurátoru: vložit makro stránky, je-li splněna podmínka
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Přidá průchozí bod do trasy vodiče, kabelu nebo trubky tam, kde vede nejblíže k zadanému bodu: trasa vede přes průchozí body, drží poloměr ohybu a vyhýbá se všemu
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Přidá do rozváděče montážní rovinu: desku na distančních sloupcích, přepážku nebo výklopný rám, který na obou stranách nese přístroje, lišty a kabelové žlaby (plochy plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Přidá do rozváděče montážní rovinu: desku na distančních sloupcích, přepážku, kryt nebo výklopný rám, který na obou stranách nese přístroje, lišty a kabelové žlaby (plochy plane1a, plane1b, ...); přepážky a kryty jej dělí na oddíly
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Přidá uzel sítě tras v poli (odbočení, průchodka, místo, kde trasa dosáhne skříně nebo přístroje)
 Adds a page	Přidá stránku
 Adds a planned device to a segment or changes it	Přidá plánovaný přístroj do segmentu nebo jej změní
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers nebo letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na střešních hácích), tilted (skloněně) nebo east_west (východ-západ, ploché střechy); pozemní pole: ground (na sloupcích)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (výchozí: číslo jednou v každém oddílu) nebo per_designation (&EFS/1 a &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (na distančních sloupcích), partition nebo swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (na distančních sloupcích), partition, barrier nebo swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof nebo bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom nebo strana montážní roviny (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle nebo wire

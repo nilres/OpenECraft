@@ -23,7 +23,6 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a page macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 페이지 매크로 삽입
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	전선, 케이블 또는 튜브의 경로가 지정한 점에 가장 가깝게 지나는 곳에 경유점을 추가: 경로는 경유점을 지나며 굽힘 반경을 유지하고 모든 것을 피합니다
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	외함에 장착면을 추가합니다: 스페이서 위의 판, 격벽 또는 회전 프레임. 양면에 장치, 레일, 케이블 덕트를 장착할 수 있습니다(면 plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -1235,7 +1234,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section(기본값: 구역마다 번호 한 번) 또는 per_designation(&EFS/1 및 &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate(스페이서 위), partition 또는 swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate(스페이서 위), partition, barrier 또는 swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom 또는 장착면의 한쪽(plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle 또는 wire

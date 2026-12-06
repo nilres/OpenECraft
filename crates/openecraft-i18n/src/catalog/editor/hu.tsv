@@ -486,6 +486,7 @@ Compare	Összehasonlítás
 Compare and baselines	Összehasonlítás és alapállapotok
 Compare with	Összehasonlítás ezzel
 Compare with a baseline, a revision or another project file and take differences over	Összehasonlítás egy alapállapottal, revízióval vagy másik projektfájllal, és a különbségek átvétele
+Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
 Concrete base	Betontalp
 Condition	Feltétel
@@ -1417,6 +1418,7 @@ Named copy of this form, for report blocks	Az űrlap elnevezett másolata kimuta
 Navigators	Navigátorok
 Neutral exchange file…	Semleges cserefájl…
 New	Új
+New barrier	Új védőburkolat
 New block	Új blokk
 New building	Új épület
 New cable	Új kábel
@@ -1547,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nem módosult: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nem módosult: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Még nincs bekötve: nincs készülék, nincs kábel. Válassza ki az áramköre védőkészülékét.
+Not declared	Nincs megadva
 Not found: {}	Nem található: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket

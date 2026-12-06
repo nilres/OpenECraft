@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Zawór kulowy
 Bar	Bar
 Bare conductor	Goły przewód
+Barrier {}	Osłona {}
 Bars needed	Potrzebne sztangi
 Basis	Podstawa
 Battery	Akumulator
@@ -639,6 +640,7 @@ Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
 Force	Siła
 Fork terminal	Końcówka widełkowa
+Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
 Foundation earth electrode	Uziom fundamentowy
 Frame size	Wielkość mechaniczna

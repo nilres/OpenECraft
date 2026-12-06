@@ -34,13 +34,14 @@ pub const SWING_LOOP: f32 = 150.0;
 pub const PLANE_BASES: [Face; 6] = [Face::Plate, Face::Left, Face::Right, Face::Rear, Face::Roof, Face::Bottom];
 
 impl PlaneKind {
-    pub const ALL: [PlaneKind; 3] = [PlaneKind::Plate, PlaneKind::Partition, PlaneKind::SwingFrame];
+    pub const ALL: [PlaneKind; 4] = [PlaneKind::Plate, PlaneKind::Partition, PlaneKind::SwingFrame, PlaneKind::Barrier];
 
     pub fn title(self) -> &'static str {
         match self {
             PlaneKind::Plate => tr("Plate on stand-offs"),
             PlaneKind::Partition => tr("Partition"),
             PlaneKind::SwingFrame => tr("Swing frame"),
+            PlaneKind::Barrier => tr("Barrier"),
         }
     }
 
@@ -50,7 +51,14 @@ impl PlaneKind {
             PlaneKind::Plate => "plate",
             PlaneKind::Partition => "partition",
             PlaneKind::SwingFrame => "swing_frame",
+            PlaneKind::Barrier => "barrier",
         }
+    }
+
+    /// Partitions and barriers divide the cabinet into compartments
+    /// ([`super::separation`]); plates and swing frames do not.
+    pub fn separates(self) -> bool {
+        matches!(self, PlaneKind::Partition | PlaneKind::Barrier)
     }
 
     pub fn from_key(key: &str) -> Option<PlaneKind> {
@@ -421,10 +429,33 @@ pub fn default_plane(e: &Enclosure, kind: PlaneKind, base: Face) -> MountingPlan
     let room = e.face_room(base);
     let distance = match kind {
         PlaneKind::Plate => PLANE_DISTANCE.min(room / 2.0),
-        PlaneKind::Partition => (room - PLATE_THICKNESS) / 2.0,
+        PlaneKind::Partition | PlaneKind::Barrier => (room - PLATE_THICKNESS) / 2.0,
         PlaneKind::SwingFrame => (e.depth - e.wall() - e.mounting_z() - SWING_FRAME_SETBACK).max(room / 2.0),
     };
     let mut pl = MountingPlane { kind, base, x: m, y: m, w: fw - 2.0 * m, h: fh - 2.0 * m, distance, thickness: PLATE_THICKNESS, ..Default::default() };
+    // A partition or a barrier reaches the walls, the mounting plate and the door round
+    // it: it divides the cabinet into compartments (`super::separation`).
+    if let Some(inside) = kind.separates().then(|| super::separation::inside(e)).flatten() {
+        let fit = plane_over(e, kind, base, inside);
+        (pl.x, pl.y, pl.w, pl.h) = (fit.x, fit.y, fit.w, fit.h);
+    }
+    normalize_plane(&mut pl);
+    pl
+}
+
+/// A plane of `kind` parallel to `base` whose sheet is the box `lo`–`hi` (enclosure
+/// coordinates): its rectangle and distance on that face and its thickness.
+pub fn plane_over(e: &Enclosure, kind: PlaneKind, base: Face, (lo, hi): (V3, V3)) -> MountingPlane {
+    let (mut a, mut b) = ([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]);
+    for c in 0..8 {
+        let q = [if c & 1 == 0 { lo[0] } else { hi[0] }, if c & 2 == 0 { lo[1] } else { hi[1] }, if c & 4 == 0 { lo[2] } else { hi[2] }];
+        let f = super::point_on_face(e, base, q);
+        for k in 0..3 {
+            a[k] = a[k].min(f[k]);
+            b[k] = b[k].max(f[k]);
+        }
+    }
+    let mut pl = MountingPlane { kind, base, x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1], distance: a[2], thickness: b[2] - a[2], ..Default::default() };
     normalize_plane(&mut pl);
     pl
 }
@@ -436,6 +467,7 @@ fn free_name(e: &Enclosure, kind: PlaneKind) -> String {
             PlaneKind::Plate => tr_fmt!("Plate {}", n),
             PlaneKind::Partition => tr_fmt!("Partition {}", n),
             PlaneKind::SwingFrame => tr_fmt!("Swing frame {}", n),
+            PlaneKind::Barrier => tr_fmt!("Barrier {}", n),
         })
         .find(|name| e.planes.iter().all(|x| &x.name != name))
         .unwrap_or_default()
@@ -571,13 +603,15 @@ pub fn swing_blockers(e: &Enclosure, pl: &MountingPlane) -> Vec<u64> {
 }
 
 /// The planes of a cabinet with items of another face reaching into their sheets
-/// (plane and item id).
-pub fn pierced(e: &Enclosure) -> Vec<(u64, u64)> {
+/// (plane and item id). A device on a busbar system (`on_bars`) passes through a
+/// partition or a barrier: the opening is closed by its housing.
+pub fn pierced(e: &Enclosure, on_bars: &std::collections::BTreeSet<u64>) -> Vec<(u64, u64)> {
     let eps = 0.01;
     let mut v = Vec::new();
     for pl in &e.planes {
         let (lo, hi) = sheet_box(e, pl);
-        for it in e.items.iter().filter(|i| i.kind != ItemKind::Cutout && !matches!(i.face, Face::Plane(id, _) if id == pl.id)) {
+        let passes = |i: &super::PanelItem| pl.kind.separates() && on_bars.contains(&i.id);
+        for it in e.items.iter().filter(|i| i.kind != ItemKind::Cutout && !matches!(i.face, Face::Plane(id, _) if id == pl.id) && !passes(i)) {
             let (a, b) = item_box(e, it);
             if (0..3).all(|k| a[k] < hi[k] - eps && lo[k] < b[k] - eps) {
                 v.push((pl.id, it.id));
@@ -589,7 +623,7 @@ pub fn pierced(e: &Enclosure) -> Vec<(u64, u64)> {
 
 /// Checks of the planes of a cabinet: sheets that leave the inside of the cabinet or
 /// run into each other, and items of other faces that reach into a sheet.
-pub(super) fn check(e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
+pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
     let t = e.wall();
     let eps = 0.01;
     let boxes: Vec<(V3, V3)> = e.planes.iter().map(|x| sheet_box(e, x)).collect();
@@ -606,7 +640,7 @@ pub(super) fn check(e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Ve
             }
         }
     }
-    for (id, item) in pierced(e) {
+    for (id, item) in pierced(e, &super::busbars::on_bars(prj, e)) {
         let name = plane(e, id).map(|x| x.name.clone()).unwrap_or_default();
         push(CheckKind::Collision, Severity::Warning, vec![item], tr_fmt!("{}: {} reaches into mounting plane {}", e.name, item_name(e, item), name));
     }

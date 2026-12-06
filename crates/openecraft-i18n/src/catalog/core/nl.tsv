@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Kogelkraan
 Bar	Bar
 Bare conductor	Blanke geleider
+Barrier {}	Afscherming {}
 Bars needed	Benodigde staven
 Basis	Grondslag
 Battery	Batterij
@@ -632,6 +633,7 @@ Foot switch NO	Voetschakelaar maakcontact
 Foot switch NO (NFPA)	Voetschakelaar maakcontact (NFPA)
 Force	Kracht
 Fork terminal	Vorkkabelschoen
+Form {}	Vorm {}
 Format (placeholders)	Indeling (tijdelijke aanduidingen)
 Foundation earth electrode	Funderingsaarde
 Frame size	Bouwgrootte

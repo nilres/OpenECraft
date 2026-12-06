@@ -41,6 +41,7 @@ pub fn builtin() -> Vec<Check> {
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
         entry("short_circuit", tr_const!("Short circuit and disconnection"), |prj, an| openecraft_core::shortcircuit::problems(prj, &an.netlist, &an.connections)),
+        entry("separation", tr_const!("Internal separation"), |prj, an| openecraft_core::panel::separation::problems(prj, &an.netlist)),
         entry("busbar_ratings", tr_const!("Busbar ratings"), |prj, an| {
             openecraft_core::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &openecraft_core::shortcircuit::busbar_systems(prj, &an.netlist))
         }),

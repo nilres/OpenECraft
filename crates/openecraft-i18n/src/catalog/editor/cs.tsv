@@ -486,6 +486,7 @@ Compare	Porovnat
 Compare and baselines	Porovnání a základní verze
 Compare with	Porovnat s
 Compare with a baseline, a revision or another project file and take differences over	Porovnat se základní verzí, revizí nebo jiným souborem projektu a převzít rozdíly
+Compartments: {}	Oddíly: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Úplné označení: {}\nChybějící aspekty se převezmou ze stránky (=funkce +umístění) nebo z rámečku struktury, ve kterém symbol leží.
 Concrete base	Betonový podstavec
 Condition	Podmínka
@@ -1417,6 +1418,7 @@ Named copy of this form, for report blocks	Pojmenovaná kopie tohoto formuláře
 Navigators	Navigátory
 Neutral exchange file…	Neutrální výměnný soubor…
 New	Nový
+New barrier	Nový kryt
 New block	Nový blok
 New building	Nová budova
 New cable	Nový kabel
@@ -1547,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nezměněno: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nezměněno: {}. Vaše verze zůstává v podokně Projektový server.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Zatím nepřipojeno: žádný přístroj, žádný kabel. Zvolte ochranný přístroj jeho obvodu.
+Not declared	Neuvedeno
 Not found: {}	Nenalezeno: {}
 Not in the project parts – synchronize in parts management	Není mezi artikly projektu – synchronizujte ve správě artiklů
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy

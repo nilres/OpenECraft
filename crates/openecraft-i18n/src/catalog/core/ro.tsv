@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Robinet cu bilă
 Bar	Bar
 Bare conductor	Conductor dezizolat
+Barrier {}	Barieră {}
 Bars needed	Bare necesare
 Basis	Bază
 Battery	Baterie
@@ -632,6 +633,7 @@ Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)
 Force	Forță
 Fork terminal	Papuc furcă
+Form {}	Forma {}
 Format (placeholders)	Format (substituenți)
 Foundation earth electrode	Priză de pământ de fundație
 Frame size	Mărime constructivă

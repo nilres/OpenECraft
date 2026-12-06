@@ -38,6 +38,7 @@ check preplanning
 check routing_3d
 check rule_sets
 check safety
+check separation
 check short_circuit
 check simulation_motions
 check simulation_program
