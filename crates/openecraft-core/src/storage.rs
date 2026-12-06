@@ -196,6 +196,12 @@ pub(crate) fn older(index: Option<&[u8]>) -> bool {
     head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
 }
 
+/// D-R5: an index on disk of a newer format (another program rewrote it) gets nothing
+/// of this version written over or beside it.
+pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
+    head(index).map_or(Ok(()), |(_, format)| archive::refuse_newer(format))
+}
+
 /// The layout and the format an index names (none: it cannot be read).
 fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]

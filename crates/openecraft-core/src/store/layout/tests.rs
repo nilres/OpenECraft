@@ -1114,3 +1114,24 @@ fn the_first_commit_to_a_folder_of_layout_2_writes_every_file_canonically() {
     assert!(store.load().unwrap().project == edited);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
+
+#[test]
+fn a_folder_whose_index_became_a_newer_format_is_not_written() {
+    let dir = temp_dir("index-of-a-newer-format").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    folder.load().unwrap();
+    // A pull brings the project upgraded by a newer version.
+    let index = dir.join(INDEX_FILE);
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let page = dir.join("pages").join(format!("{}.json", prj.pages[0].id));
+    let before = std::fs::read(&page).unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].description = "Ours".into();
+    assert!(folder.save(&edited).unwrap_err().contains("newer version"));
+    let changes = crate::store::Changeset::between(Some(&prj), &edited).unwrap();
+    assert!(folder.commit(&changes).unwrap_err().contains("newer version"));
+    assert_eq!(std::fs::read(&page).unwrap(), before);
+}

@@ -615,9 +615,7 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
     if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| rights.contains(r)) {
         return Err(AppError(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
     }
-    if req.project.format > openecraft_core::model::FORMAT {
-        return Err(AppError(StatusCode::UNPROCESSABLE_ENTITY, format!("the project was written by a newer version (file format {}, this server reads up to {}): update the server", req.project.format, openecraft_core::model::FORMAT)));
-    }
+    openecraft_core::archive::refuse_newer(req.project.format).map_err(|e| AppError(StatusCode::UNPROCESSABLE_ENTITY, e))?;
     server.sessions.touch(&name, &req.session, Instant::now())?;
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();
     if let Some(user) = &caller.user {

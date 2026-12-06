@@ -32,7 +32,8 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
 - **Git:** the upgrade is a commit of its own ("Upgrade project to format N"), so the diffs of real work stay small.
   Everyone on the team then needs an app that reads format N; the merge driver refuses a file in a format newer
   than its own and tells the user to update the app (it checks `project.format` of the index, `*.oecp` of a split
-  project and `project.json` of a project folder), and the merge analysis ([3.31](../roadmap/phase-3-project-file.md#3-31))
+  project and `project.json` of a project folder; git runs the driver only on files both sides changed, so an
+  upgrade on one side alone merges without it and is refused when the project is opened), and the merge analysis ([3.31](../roadmap/phase-3-project-file.md#3-31))
   warns before a pull that brings a newer format.
 - **Same version on a server:** a server, and the host of a shared session, accept only clients of their own
   version, and upgrade every project to their format before anyone opens it. Updating a team means updating server

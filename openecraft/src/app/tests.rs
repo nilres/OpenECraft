@@ -255,3 +255,48 @@ fn a_stored_project_that_cannot_be_read_leaves_the_demo_without_the_file() {
     let app = App::new(&cc);
     assert_eq!(app.session.file_name.as_deref(), Some("plant.oec"));
 }
+
+#[test]
+fn a_stored_copy_that_cannot_be_read_and_its_file_are_kept_until_the_project_changes() {
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    let dir = std::env::temp_dir().join(format!("openecraft-app-foreign-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    app.autosave.use_store_for_test(openecraft_ui::io::Store::at(dir.display().to_string()));
+    app.autosave.foreign_copy = true;
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    let mut storage = Memory::default();
+    let (packed, file_name) = ("oec-deflate-base64:a copy of a newer version".to_string(), serde_json::to_string(&Some("plant.oec")).unwrap());
+    storage.set_string("project_packed", packed.clone());
+    storage.set_string("file_name", file_name.clone());
+    eframe::App::save(&mut app, &mut storage);
+    assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed.clone()), Some(file_name.clone())));
+    // An edit makes the project the user's.
+    app.session.prj.legacy_mut().info.name = "edited".into();
+    app.session.commit(true);
+    eframe::App::save(&mut app, &mut storage);
+    assert_ne!(storage.get_string("project_packed"), Some(packed));
+    assert_eq!(storage.get_string("file_name"), Some("null".into()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_split_project_of_a_newer_format_is_not_reopened_at_start() {
+    use openecraft_core::model::FORMAT;
+    let dir = std::env::temp_dir().join(format!("openecraft-app-newer-split-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant.oecp");
+    openecraft_core::store::FolderStore::create(&index, &Project::default()).unwrap();
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let mut storage = Memory::default();
+    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    storage.set_string("file_name", serde_json::to_string(&Some(index.display().to_string())).unwrap());
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    let app = App::new(&cc);
+    // The copy of the last session is not attached to the folder, and the refusal is told.
+    assert_eq!(app.session.file_name, None);
+    assert!(app.messages.iter().any(|m| m.level == crate::style::Level::Error && m.detail.contains("newer version")), "{:?}", app.messages.iter().map(|m| &m.detail).collect::<Vec<_>>());
+    let _ = std::fs::remove_dir_all(&dir);
+}

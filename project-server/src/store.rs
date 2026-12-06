@@ -6,7 +6,7 @@
 //! each atomically.
 
 use openecraft_core::collab::{name_key, stored_name, CopySource, ProjectMeta, ID_BLOCK};
-use openecraft_core::model::{Project, FORMAT};
+use openecraft_core::model::Project;
 use openecraft_core::store::split_folder::{self as folder, Tracked};
 use openecraft_core::storage::INDEX_EXT;
 use serde::{Deserialize, Serialize};
@@ -53,13 +53,15 @@ pub struct Store {
     past: BTreeMap<String, VecDeque<(u64, Project)>>,
     /// The files of each project as they were written: a save writes what changed.
     tracked: BTreeMap<String, Option<Tracked>>,
+    /// Projects of a newer format found at start: left alone on disk, their names stay taken.
+    skipped: Vec<String>,
 }
 
 impl Store {
     /// A store that is not persisted (tests).
     #[cfg(test)]
     pub fn in_memory() -> Store {
-        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new() }
+        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: Vec::new() }
     }
 
     /// Opens (and creates) the data directory and loads its projects. Project files
@@ -93,14 +95,16 @@ impl Store {
         }
         let mut projects = BTreeMap::new();
         let mut tracked = BTreeMap::new();
+        let mut skipped = Vec::new();
         for (name, old) in found {
             let path = index(dir, &name);
             let invalid = |e: String| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", path.display()));
             let mut project = if old {
                 let file = dir.join(format!("{name}.{OLD_EXT}"));
                 let project = Project::read_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
-                if project.format > FORMAT {
-                    log::error!("skipping {}: {}", file.display(), newer_message(project.format));
+                if let Err(e) = refuse_newer(&project) {
+                    log::error!("skipping {}: {e}", file.display());
+                    skipped.push(name);
                     continue;
                 }
                 let mut project = project;
@@ -114,13 +118,16 @@ impl Store {
                 log::info!("converted {} to a split project in {}; the file is kept as {}", file.display(), path.parent().unwrap_or(dir).display(), Path::new(&kept).display());
                 project
             } else {
-                // Peeked: reading it would refuse, and the error would stop the server.
-                let format = std::fs::read(&path).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()).and_then(|v| v["project"]["format"].as_u64()).unwrap_or(0) as u32;
-                if format > FORMAT {
-                    log::error!("skipping {}: {}", path.display(), newer_message(format));
-                    continue;
-                }
-                let (project, _, files) = folder::open_tracked(&path).map_err(invalid)?;
+                let (project, _, files) = match folder::open_tracked(&path) {
+                    Ok(read) => read,
+                    // A project of a newer format is skipped, not a reason to stop the server.
+                    Err(e) if openecraft_core::storage::refuse_newer_index(std::fs::read(&path).ok().as_deref()).is_err() => {
+                        log::error!("skipping {}: {e}", path.display());
+                        skipped.push(name);
+                        continue;
+                    }
+                    Err(e) => return Err(invalid(e)),
+                };
                 tracked.insert(name.clone(), Some(files));
                 project
             };
@@ -135,7 +142,7 @@ impl Store {
             project.next_id = next_id;
             projects.insert(name, Entry { project, revision: state.revision.max(1), next_id, meta: state.meta, copied_from: state.copied_from });
         }
-        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked })
+        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped })
     }
 
     pub fn get(&self, name: &str) -> Option<&Entry> {
@@ -154,7 +161,7 @@ impl Store {
     /// the same file on Windows and macOS.
     pub fn taken(&self, name: &str) -> Option<&str> {
         let key = name_key(name);
-        self.projects.keys().find(|n| name_key(n) == key).map(String::as_str)
+        self.projects.keys().chain(&self.skipped).find(|n| name_key(n) == key).map(String::as_str)
     }
 
     /// Stores `entry` under `name`: in memory only if writing the files succeeded.
@@ -185,6 +192,10 @@ impl Store {
     /// be written, nothing of it stays.
     pub fn create(&mut self, name: &str, mut project: Project, user: &str, now: u64, from: Option<CopySource>) -> io::Result<()> {
         refuse_newer(&project)?;
+        // The files of a skipped project are not written over (nor removed when that fails).
+        if let Some(other) = self.skipped.iter().find(|n| name_key(n) == name_key(name)) {
+            return Err(io::Error::new(io::ErrorKind::AlreadyExists, format!("{other} is a project of a newer format on disk")));
+        }
         project.normalize();
         let next_id = project.next_id;
         let result = self.put(name, Entry { project, revision: 1, next_id, meta: ProjectMeta::created(user, now), copied_from: from });
@@ -256,17 +267,10 @@ impl Store {
     }
 }
 
-fn newer_message(format: u32) -> String {
-    format!("the project was written by a newer version (file format {format}, this server reads up to {FORMAT}): update the server")
-}
-
 /// A project of a newer file format is neither opened nor accepted: this server
 /// would stamp what it cannot upgrade with its own format.
 fn refuse_newer(project: &Project) -> io::Result<()> {
-    if project.format > FORMAT {
-        return Err(io::Error::new(io::ErrorKind::InvalidInput, newer_message(project.format)));
-    }
-    Ok(())
+    openecraft_core::archive::refuse_newer(project.format).map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e))
 }
 
 /// Index file of the project `name` in the data directory.

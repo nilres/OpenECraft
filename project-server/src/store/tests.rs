@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::FORMAT;
 
 fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-project-server-{name}-{}", std::process::id()));
@@ -221,8 +222,15 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     file["project"]["format"] = (FORMAT + 1).into();
     let text = serde_json::to_string(&file).unwrap();
     std::fs::write(&index, &text).unwrap();
-    let reopened = Store::open(&dir).unwrap();
+    let mut reopened = Store::open(&dir).unwrap();
     assert!(reopened.get("Newer").is_none() && reopened.get("Plant").is_some());
     assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
+    // Its name stays taken: a new project does not write over (or remove) its files.
+    assert_eq!(reopened.taken("newer"), Some("Newer"));
+    assert_eq!(reopened.taken("Legacy"), Some("Legacy"));
+    let err = reopened.create("Newer", Project::default(), "ben", 400, None).unwrap_err();
+    assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
+    assert!(reopened.get("Newer").is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }

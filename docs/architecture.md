@@ -230,7 +230,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
-   conditions, the templates folder; the bundled motor starters are drawn with the
+   conditions, the templates folder, read through `archive::convert`; the bundled motor starters are drawn with the
    page builder of `sample`).
 
 Known upward edges (listed in `CORE_RULES`, to be removed): `structure`, `macros`,

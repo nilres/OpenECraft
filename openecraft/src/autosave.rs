@@ -23,6 +23,9 @@ pub struct Autosave {
     handed: Option<u64>,
     /// History state and time (`now_text`) of the last project known to be written.
     backup: Option<(u64, String)>,
+    /// The stored copy could not be read (a newer version's): it is not replaced while
+    /// the session is untouched ([`Autosave::keeps_stored`]).
+    pub foreign_copy: bool,
 }
 
 impl Autosave {
@@ -36,7 +39,7 @@ impl Autosave {
     pub fn start(store: Store, ctx: &egui::Context, parts: &PartsDb) -> Autosave {
         store.load(ctx, PROJECT);
         store.load(ctx, PARTS);
-        Autosave { store, awaiting_project: true, awaiting_parts: Some(parts.clone()), writing: None, handed: None, backup: None }
+        Autosave { store, awaiting_project: true, awaiting_parts: Some(parts.clone()), writing: None, handed: None, backup: None, foreign_copy: false }
     }
 
     /// Takes values that finished loading. Returns true if the project was replaced.
@@ -49,6 +52,7 @@ impl Autosave {
                     let waited = std::mem::take(&mut self.awaiting_project);
                     let value = value.filter(|v| !v.is_empty());
                     let prj = value.as_ref().and_then(|v| openecraft_core::archive::unpack(&String::from_utf8_lossy(v)).ok());
+                    let unreadable = value.is_some() && prj.is_none();
                     if let Some(prj) = prj.filter(|_| waited && session.untouched()) {
                         // Unsaved changes at the last close stay unsaved.
                         let unsaved = session.dirty();
@@ -56,11 +60,16 @@ impl Autosave {
                         if unsaved {
                             session.mark_unsaved();
                         }
+                        // The copy is ours (the eframe copy App::new could not read is replaced by it).
+                        self.foreign_copy = false;
                         replaced = true;
-                    } else if value.is_some() && waited && session.untouched() {
-                        // A copy that cannot be read (a newer format): saving the start-up project must not replace the file.
-                        *session = Session::new(session.prj.clone(), None);
-                        replaced = true;
+                    } else if unreadable && waited {
+                        self.foreign_copy = true;
+                        if session.untouched() {
+                            // Saving the start-up project must not replace the file of the copy.
+                            *session = Session::new(session.prj.clone(), None);
+                            replaced = true;
+                        }
                     }
                 }
                 PARTS => {
@@ -85,7 +94,7 @@ impl Autosave {
     /// Once it works, they are packed and written on another thread (after the write
     /// before has finished), so that the editor does not wait for it.
     pub fn save(&mut self, session: &Session, parts: &PartsDb) -> bool {
-        let project = (!self.awaiting_project).then(|| session.prj.clone());
+        let project = (!self.awaiting_project && !self.keeps_stored(session)).then(|| session.prj.clone());
         if project.is_some() {
             self.handed = Some(session.history.state());
         }
@@ -106,6 +115,12 @@ impl Autosave {
             self.writing = Some(std::thread::spawn(write));
         }
         !self.awaiting_project && self.awaiting_parts.is_none() && self.store.works()
+    }
+
+    /// The stored copy, which could not be read, stays: nothing replaced or changed the
+    /// start-up project yet. Its file name stays stored too.
+    pub fn keeps_stored(&self, session: &Session) -> bool {
+        self.foreign_copy && session.untouched()
     }
 
     /// The history state and the time of the last project that was actually written to
