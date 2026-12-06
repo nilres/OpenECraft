@@ -220,3 +220,25 @@ fn a_save_that_meets_changes_of_another_program_lists_them() {
     assert_eq!(out["data_check"]["passed"], true, "{out}");
     assert_eq!(std::fs::read_to_string(&pages[0]).unwrap(), theirs);
 }
+
+#[test]
+fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
+    let dir = temp_dir("project-new-id");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    run(&mut s, "new_project", json!({ "demo": true, "path": path })).unwrap();
+    let before = openecraft_core::store::layout::project_key(&manifest).unwrap();
+    let project = s.project().unwrap().to_json();
+    let out = run(&mut s, "new_project_id", json!({})).unwrap();
+    let id = out["project_id"].as_str().unwrap();
+    assert_ne!(id, before);
+    assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
+    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    assert!(reopened.get("copy_of").is_none(), "{reopened}");
+    assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], true);
+    // A project file has no project ID.
+    run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
+    assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}

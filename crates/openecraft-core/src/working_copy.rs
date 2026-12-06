@@ -15,6 +15,11 @@
 //! it cannot be written, neither are they. A run whose record cannot be kept at all (no
 //! data folder, a browser without storage) takes an unused number for itself and
 //! registers none.
+//!
+//! The record also keeps the folders each project folder was opened at, by project ID,
+//! so that a folder copied by hand is recognised: a copy holds the ID of its original,
+//! which is still where it was ([`Computer::place`]). A folder in a git work tree is a
+//! clone and goes on as the same project, as the client numbers above expect.
 //! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
 
@@ -44,12 +49,29 @@ pub struct Computer {
     pub id: String,
     /// The next counter of each client number by project (`store::layout::project_key`).
     pub counters: BTreeMap<String, BTreeMap<u16, u64>>,
+    /// The manifests each project folder was opened at by project ID (canonical paths,
+    /// the first opened first), for [`Computer::place`].
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub folders: BTreeMap<String, Vec<String>>,
+}
+
+/// What opening a project folder tells of its place ([`Computer::place`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Place {
+    /// Nothing to tell: the place it was opened at before, its first on this computer,
+    /// a clone in git or no project folder.
+    Known,
+    /// The folder moved: none of its earlier places holds the project any more.
+    Moved,
+    /// Another folder with the same project ID is still there (its manifest): this one
+    /// is a copy made by hand.
+    Copy { of: String },
 }
 
 impl Computer {
     /// A computer with a new random ID.
     pub fn new(mut random: impl FnMut() -> u64) -> Computer {
-        Computer { id: format!("{:016x}{:016x}", random(), random()), counters: BTreeMap::new() }
+        Computer { id: format!("{:016x}{:016x}", random(), random()), ..Default::default() }
     }
 
     /// The record as written by [`Computer::to_json`]; none without an ID (no record,
@@ -104,12 +126,48 @@ impl Computer {
     }
 
     /// Takes the larger counters of `other` (the record as another program on this
-    /// computer left it).
+    /// computer left it) and the places of the projects this record does not know.
     pub fn merge(&mut self, other: &Computer) {
         for (project, counters) in &other.counters {
             for (client, next) in counters {
                 self.keep(project, *client, *next);
             }
+        }
+        for (id, places) in &other.folders {
+            self.folders.entry(id.clone()).or_insert_with(|| places.clone());
+        }
+    }
+
+    /// Records the project folder with the ID `id` as opened at `at` (its manifest) and
+    /// tells what that place is: a copy when another place of the project (`holds`: the
+    /// manifest there still has the ID) is still there, unless the folder is a `clone` in
+    /// git, which goes on as the same project. A copy is not recorded, so that it is told
+    /// again until it gets an ID of its own or is kept ([`Computer::accept`]). Places that
+    /// no longer hold the project are forgotten: the folder moved.
+    pub fn place(&mut self, id: &str, at: &str, clone: bool, holds: impl Fn(&str) -> bool) -> Place {
+        if id.is_empty() {
+            return Place::Known;
+        }
+        let known = self.folders.entry(id.into()).or_default();
+        if known.iter().any(|p| p == at) {
+            return Place::Known;
+        }
+        let before = known.len();
+        known.retain(|p| holds(p));
+        let place = match known.first() {
+            Some(of) if !clone => return Place::Copy { of: of.clone() },
+            _ if known.len() < before => Place::Moved,
+            _ => Place::Known,
+        };
+        known.push(at.into());
+        place
+    }
+
+    /// Keeps the copy at `at` as a place of the project `id`: it is no longer told.
+    pub fn accept(&mut self, id: &str, at: &str) {
+        let known = self.folders.entry(id.into()).or_default();
+        if !id.is_empty() && !known.iter().any(|p| p == at) {
+            known.push(at.into());
         }
     }
 
@@ -238,6 +296,19 @@ impl Project {
         self.client != 0 && computer.keep(project, self.client, self.next_id.max(self.id_floor.0))
     }
 
+    /// This project as it starts a project folder of its own (Save as, a copy into a new
+    /// folder): client 0 with the counter of its client-0 ids, as a new project, so that
+    /// neither the client number nor the counter of the working copy it was goes on
+    /// under the new project ID.
+    pub fn as_new_project(&self) -> std::borrow::Cow<'_, Project> {
+        if self.client == 0 {
+            return std::borrow::Cow::Borrowed(self);
+        }
+        let mut prj = self.clone();
+        prj.use_client(0);
+        std::borrow::Cow::Owned(prj)
+    }
+
     /// The working copy this project is, for [`Project::go_on_as`].
     pub fn working_copy(&self) -> WorkingCopy {
         WorkingCopy { client: self.client, clients: self.clients.clone(), floor: self.next_id.max(self.id_floor.0) }
@@ -295,6 +366,42 @@ impl Installed {
         }
         Ok(())
     }
+
+    /// [`Computer::place`] on the record read again first (another program of the
+    /// computer may have recorded places since); written when it changed.
+    pub fn place(&mut self, id: &str, at: &str, clone: bool, holds: impl Fn(&str) -> bool) -> Place {
+        self.reread_places();
+        let before = self.computer.folders.get(id).cloned();
+        let place = self.computer.place(id, at, clone, holds);
+        if self.computer.folders.get(id) != before.as_ref() {
+            self.write_places();
+        }
+        place
+    }
+
+    /// [`Computer::accept`] on the record read again first; written when it changed.
+    pub fn accept(&mut self, id: &str, at: &str) {
+        self.reread_places();
+        let before = self.computer.folders.get(id).cloned();
+        self.computer.accept(id, at);
+        if self.computer.folders.get(id) != before.as_ref() {
+            self.write_places();
+        }
+    }
+
+    fn reread_places(&mut self) {
+        let Some(store) = &self.store else { return };
+        if let Some(stored) = Computer::parse((store.read)().as_deref()).filter(|c| c.id == self.computer.id) {
+            self.computer.folders.extend(stored.folders);
+        }
+    }
+
+    /// The places are no ids: a record that cannot be written is tried again with the next counter.
+    fn write_places(&mut self) {
+        if let Some(store) = &self.store {
+            self.unsaved |= (store.write)(&self.computer).is_err();
+        }
+    }
 }
 
 static THIS: Mutex<Option<Installed>> = Mutex::new(None);
@@ -346,6 +453,21 @@ impl Project {
     pub fn work_here(&mut self, project: &str) -> bool {
         let Ok(mut this) = THIS.lock() else { return false };
         this.as_mut().is_some_and(|i| self.work_with(i, project))
+    }
+}
+
+/// [`Installed::place`] with the record put in place by [`install`] (none: `Known`).
+pub fn place_here(id: &str, at: &str, clone: bool, holds: impl Fn(&str) -> bool) -> Place {
+    let Ok(mut this) = THIS.lock() else { return Place::Known };
+    this.as_mut().map_or(Place::Known, |i| i.place(id, at, clone, holds))
+}
+
+/// [`Installed::accept`] with the record put in place by [`install`].
+pub fn accept_here(id: &str, at: &str) {
+    if let Ok(mut this) = THIS.lock() {
+        if let Some(i) = this.as_mut() {
+            i.accept(id, at);
+        }
     }
 }
 

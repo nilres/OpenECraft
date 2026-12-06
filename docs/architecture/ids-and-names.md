@@ -27,6 +27,14 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   split project; then it takes that computer's client number like any working copy (below). A project from before
   3.28 keeps the client-0 IDs it holds, registered in `data/clients/0.json`, but a working copy of it creates its new
   objects under a number of its own; a single project file stays client 0.
+- **Save as and copies made by hand** ([3.18](../roadmap/phase-3-project-file.md#3-18)): a project folder written by
+  Save as (also `save_project --path` of the command line) is a new project with a new project ID, written as client 0,
+  so it takes a number of its own under that ID and nothing of the counter it came from. `computer.json` also keeps
+  where each project ID was opened (`Computer::folders`): a folder whose ID another of those places still holds is a
+  copy made by hand and is offered a new ID (`layout::recognise`, the editor's question, `new_project_id`); a folder
+  that moved replaces its old place silently. A folder in a git work tree is taken for a clone and goes on as the same
+  project, as above: a copy made by hand of a whole work tree cannot be told from a clone, and taking it for one is the
+  safer error (a new ID for a clone would split the project).
 - **Why the client number comes first:** the IDs of each client form one continuous range, so new objects always
   come at the end of their range, records of one client are grouped in their own files and the order of the files
   stays stable.

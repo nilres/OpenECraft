@@ -298,3 +298,59 @@ fn the_record_keeps_the_larger_counters_of_the_apps_that_share_it() {
     assert!(unreadable.is_dir());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_folder_with_the_id_of_one_still_there_is_a_copy_and_a_moved_one_is_not() {
+    let mut c = computer(1);
+    let there = |places: &'static [&'static str]| move |p: &str| places.contains(&p);
+    assert_eq!(c.place("p", "a/P.oecproj", false, there(&["a/P.oecproj"])), Place::Known, "the first place");
+    assert_eq!(c.place("p", "a/P.oecproj", false, there(&["a/P.oecproj"])), Place::Known, "the same place");
+    // Copied by hand: the first place still holds the project. The copy is not recorded,
+    // so it is told every time until it gets an ID of its own or is kept.
+    let both = there(&["a/P.oecproj", "b/P.oecproj"]);
+    assert_eq!(c.place("p", "b/P.oecproj", false, both), Place::Copy { of: "a/P.oecproj".into() });
+    assert_eq!(c.place("p", "b/P.oecproj", false, both), Place::Copy { of: "a/P.oecproj".into() });
+    c.accept("p", "b/P.oecproj");
+    assert_eq!(c.place("p", "b/P.oecproj", false, both), Place::Known, "kept");
+    // Moved: neither place holds the project any more, the record names the new one.
+    assert_eq!(c.place("p", "c/P.oecproj", false, there(&["c/P.oecproj"])), Place::Moved);
+    assert_eq!(c.folders["p"], ["c/P.oecproj"]);
+    // A clone in git goes on as the same project.
+    assert_eq!(c.place("p", "d/P.oecproj", true, there(&["c/P.oecproj", "d/P.oecproj"])), Place::Known);
+    // No ID: nothing to tell, nothing recorded.
+    assert_eq!(c.place("", "e/P.oecproj", false, |_| true), Place::Known);
+    assert!(!c.folders.contains_key(""));
+}
+
+#[test]
+fn a_record_without_places_still_reads_and_the_places_are_shared() {
+    // The record of a version before the places.
+    let old = Computer::parse(Some(br#"{ "id": "abc", "counters": { "p": { "5": 7 } } }"#)).unwrap();
+    assert!(old.folders.is_empty());
+    assert_eq!(old.next("p", 5), 7);
+    assert!(!String::from_utf8(old.to_json()).unwrap().contains("folders"), "no places written while there are none");
+    // A place the editor recorded is known to the command line that shares the record.
+    let (file, fail) = (Arc::default(), Arc::default());
+    let me = computer(1);
+    let mut editor = Installed::new(me.clone(), Some(shared(&file, &fail)));
+    let mut cli = Installed::new(me, Some(shared(&file, &fail)));
+    let both = |p: &str| p == "a/P.oecproj" || p == "b/P.oecproj";
+    assert_eq!(editor.place("p", "a/P.oecproj", false, both), Place::Known);
+    assert_eq!(cli.place("p", "b/P.oecproj", false, both), Place::Copy { of: "a/P.oecproj".into() });
+    cli.accept("p", "b/P.oecproj");
+    assert_eq!(editor.place("p", "b/P.oecproj", false, both), Place::Known, "kept by the command line");
+}
+
+#[test]
+fn a_project_saved_as_a_new_project_is_client_0_again() {
+    let mut copy = demo_project();
+    copy.work_as(&computer(1), KEY, 41);
+    let given = add(&mut copy, "N", 0)[0];
+    let new = copy.as_new_project();
+    assert_eq!(new.client, 0);
+    assert_eq!(new.clients, copy.clients, "the numbers taken stay taken");
+    assert!(new.object_ids().contains(&given), "the objects stay as they are");
+    assert!(!split(&copy).unwrap().contains_key("data/next_id.json"));
+    assert!(split(&new).unwrap().contains_key("data/next_id.json"), "the counter is in the files, not in the record");
+    assert!(matches!(demo_project().as_new_project(), std::borrow::Cow::Borrowed(_)));
+}
