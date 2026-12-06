@@ -544,8 +544,7 @@ fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let mut frozen = Map::new();
     for k in a.req("keys").split(',').map(str::trim).filter(|k| !k.is_empty()) {
-        let text = properties::frozen_value(prj, &obj, k)?;
-        openecraft_core::tables::set_property(prj, &obj, k, &text)?;
+        let text = properties::freeze(prj, &obj, k)?;
         frozen.insert(k.to_string(), Value::String(text));
     }
     Ok(json!({ "object": obj.title(prj), "values": frozen }))

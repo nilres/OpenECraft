@@ -2678,7 +2678,6 @@ yellow	gelb	jaune	amarillo
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas
 {} differences taken over	{} Unterschiede übernommen	{} différences reprises	{} diferencias adoptadas
-{} does not allow a value of its own at an object, so it cannot be frozen	{} erlaubt an einem Objekt keinen eigenen Wert und kann daher nicht eingefroren werden	{} n'autorise pas de valeur propre sur un objet et ne peut donc pas être figée	{} no permite un valor propio en un objeto, por lo que no se puede congelar
 {} does not fit {}: choose a part of its kind	{} passt nicht zu {}: einen Artikel seiner Art wählen	{} ne convient pas à {} : choisir un article de son type	{} no corresponde a {}: elija un artículo de su tipo
 {} does not lead to a set of objects	{} führt nicht zu einer Menge von Objekten	{} ne mène pas à un ensemble d'objets	{} no lleva a un conjunto de objetos
 {} does not take these values	{} nimmt diese Werte nicht an	{} n'accepte pas ces valeurs	{} no admite estos valores

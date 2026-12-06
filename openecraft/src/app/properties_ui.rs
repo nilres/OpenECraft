@@ -915,7 +915,7 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
         }
     });
     if freeze {
-        st.error = properties::frozen_value(prj, obj, k).and_then(|text| openecraft_core::tables::set_property(prj, obj, k, &text)).err();
+        st.error = properties::freeze(prj, obj, k).err();
     }
     if let Some(v) = commit {
         st.error = openecraft_core::tables::set_property(prj, obj, k, &v).err();
