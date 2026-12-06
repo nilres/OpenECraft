@@ -2225,7 +2225,7 @@ fn a_command_commits_the_open_edit_first_as_a_step_of_its_own() {
     use openecraft_core::engine::Origin;
     let plugins = Plugins::new(Vec::<String>::new());
     let mut s = Session::new(demo_project(), None);
-    open_new_tag(&mut s);
+    open_tag(&mut s, "-QNEW99");
     let rev = s.history.rev;
     let command = plugins.command("add_segment").expect("built in").clone();
     let args = serde_json::json!({ "name": "Plant" });
