@@ -39,6 +39,39 @@ fn commands_in_menus_still_close_the_menu() {
 }
 
 #[test]
+fn home_paste_keeps_the_coordinates_on_another_page_and_in_another_project() {
+    use openecraft_core::model::{PageKind, Wire};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let blank = || {
+        let mut prj = Project::default();
+        ops::add_page(&mut prj, PageKind::Schematic, 1);
+        prj
+    };
+    let (a, b) = (openecraft_core::geom::p(100.0, 100.0), openecraft_core::geom::p(100.0, 140.0));
+    let mut prj = blank();
+    prj.pages[0].wires.push(Wire { id: 500, a, b, ..Default::default() });
+    prj.fix_next_id();
+    app.replace_project(prj, None);
+    app.active_doc = Pane::Page;
+    app.session.page = 0;
+    app.editor.selection = std::collections::BTreeSet::from([500]);
+    app.exec(&ctx, Cmd::Copy);
+    let wires = |app: &App, page: usize| app.session.prj.pages[page].wires.iter().map(|w| (w.a, w.b)).collect::<Vec<_>>();
+    app.session.page = 1;
+    app.exec(&ctx, Cmd::Paste);
+    assert_eq!(wires(&app, 1), [(a, b)]);
+    // Its first page has the id of the page copied from, but it is another page.
+    let other = blank();
+    let copied_from = app.session.prj.pages[0].id;
+    assert_eq!(other.pages[0].id, copied_from);
+    app.replace_project(other, None);
+    app.session.page = 0;
+    app.exec(&ctx, Cmd::Paste);
+    assert_eq!(wires(&app, 0), [(a, b)]);
+}
+
+#[test]
 fn undo_analyses_the_project_before_the_panes_read_it() {
     use openecraft_core::installation as inst;
     let ctx = egui::Context::default();
@@ -51,7 +84,7 @@ fn undo_analyses_the_project_before_the_panes_read_it() {
     }
     // A socket outlet put into a room and into the schematic of a circuit.
     let breaker = inst::breakers(&app.session.prj, &app.session.analysis.netlist).into_iter().next().expect("breaker").tag;
-    let prj = &mut app.session.prj;
+    let prj = app.session.prj.legacy_mut();
     let ri = prj.layout.enclosures.iter().position(|e| e.is_room()).expect("room");
     let (lo, _) = openecraft_core::panel::bounds(&openecraft_core::panel::outline(&prj.layout.enclosures[ri]));
     let q = openecraft_core::panel::site_poses(prj)[ri].apply([lo[0] + 10.0, 0.0, lo[1] + 1000.0]);
@@ -81,7 +114,7 @@ fn undo_from_the_ribbon_leaves_the_device_index_to_the_next_frame() {
     let devices = |app: &App| app.session.index.devices.keys().cloned().collect::<Vec<String>>();
     let before = devices(&app);
     let breaker = inst::breakers(&app.session.prj, &app.session.analysis.netlist).into_iter().next().expect("breaker").tag;
-    let prj = &mut app.session.prj;
+    let prj = app.session.prj.legacy_mut();
     let ri = prj.layout.enclosures.iter().position(|e| e.is_room()).expect("room");
     let (lo, _) = openecraft_core::panel::bounds(&openecraft_core::panel::outline(&prj.layout.enclosures[ri]));
     let q = openecraft_core::panel::site_poses(prj)[ri].apply([lo[0] + 10.0, 0.0, lo[1] + 1000.0]);

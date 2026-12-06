@@ -506,7 +506,7 @@ fn entry_label(choices: &[(u64, String)], id: u64) -> String {
 impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn buildings_pane(&mut self, ui: &mut egui::Ui) {
-        let (prj, st, an) = (&mut self.session.prj, &mut self.buildings_ui, &self.session.analysis);
+        let (prj, st, an) = (self.session.prj.legacy_mut(), &mut self.buildings_ui, &self.session.analysis);
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("New building")).on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).clicked() {
                 let name = bld::free_building_name(&prj.layout);
@@ -1480,13 +1480,13 @@ impl App {
                 add_listed = pv_summary(ui, &self.session.prj, at);
                 ui.add_space(6.0);
                 egui::CollapsingHeader::new(RichText::new(tr("Change")).strong()).id_salt(("pvpropsedit", id)).show(ui, |ui| {
-                    if let Some(a) = solar::array_mut(&mut self.session.prj.layout, at) {
+                    if let Some(a) = solar::array_mut(&mut self.session.prj.legacy_mut().layout, at) {
                         ui.push_id("pvpropsarray", |ui| (delete, add_string) = pv_array(ui, a, at.roof.is_none(), &view));
                     }
                 });
             });
         });
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         if add_string || add_listed {
             if let Err(e) = strings::add_string(prj, at) {
                 self.panel_ui.status = e;
@@ -1508,7 +1508,7 @@ impl App {
     /// and the new array is selected. False when no roof is picked.
     pub(super) fn roof_properties(&mut self, ui: &mut egui::Ui) -> bool {
         let Some(t) = self.panel_ui.selected_roof else { return false };
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         let Some(k) = prj.layout.buildings.get(t.building).and_then(|b| b.roofs.iter().position(|r| r.id == t.roof)) else {
             self.panel_ui.selected_roof = None;
             return false;
@@ -1592,7 +1592,7 @@ impl App {
     pub(super) fn earthing_properties(&mut self, ctx: &egui::Context) {
         use panel::lightning::{self as lps, Owner};
         let Some((bi, owner)) = self.panel_ui.selected_earthing else { return };
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         let Some(b) = prj.layout.buildings.get(bi) else {
             self.panel_ui.selected_earthing = None;
             return;
@@ -1821,7 +1821,7 @@ impl App {
                 }
             });
         });
-        let b = &mut self.session.prj.layout.buildings[bi];
+        let b = &mut self.session.prj.legacy_mut().layout.buildings[bi];
         if remove {
             match owner {
                 Owner::Electrode(id) => b.electrodes.retain(|e| e.id != id),

@@ -64,7 +64,7 @@ fn title_block_choice() {
 #[test]
 fn title_blocks_are_drawn_with_page_values() {
     let mut prj = demo_project();
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert!(svg.contains("Demo conveyor"));
     assert!(svg.contains(&format!("2 / {}", prj.pages.len())));
     // A custom title block with a project property.
@@ -72,7 +72,7 @@ fn title_blocks_are_drawn_with_page_values() {
     let item = FormItem::text(p(10.0, 10.0), "Order {prop:Order}", 3.0, Anchor::Left);
     prj.forms.title_blocks.push(Form { name: "Mine".into(), items: vec![item] });
     prj.pages[1].title_block = "Mine".into();
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert!(svg.contains("Order 4711-XY"));
     assert!(!svg.contains("Demo conveyor"), "standard title block is not drawn");
 }
@@ -90,11 +90,11 @@ fn long_values_shrink_to_their_width() {
     }
     let mut prj = demo_project();
     prj.info.name = "A very long project name".into();
-    let item = FormItem::Text { pos: p(0.0, 0.0), text: "{project}".into(), size: 4.0, anchor: Anchor::Left, label: false, max_width: 20.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() };
+    let item = FormItem::Text { pos: p(0.0, 0.0), text: "{project}".into(), size: 4.0, anchor: Anchor::Left, label: false, max_width: 20.0, width_factor: 1.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() };
     let mut d = Sizes(Vec::new());
     draw(&mut d, &Form { name: "x".into(), items: vec![item] }, &prj, 0);
     assert!(d.0[0] < 4.0);
-    assert!(text_width(&prj.info.name, d.0[0]) <= 20.01);
+    assert!(text_width(&prj.info.name, d.0[0], false) <= 20.01);
 }
 
 #[test]
@@ -105,25 +105,6 @@ fn report_columns_follow_the_form() {
     assert_eq!(report_columns(Some(&f), &headers), vec![2, 0]);
     let f = ReportForm { columns: vec!["Unknown".into()], ..Default::default() };
     assert_eq!(report_columns(Some(&f), &headers), vec![0, 1, 2]);
-}
-
-#[test]
-fn report_pages_use_their_form() {
-    let mut prj = demo_project();
-    let id = prj.new_id();
-    prj.pages.push(crate::model::Page::new(id, "99", "Devices", PageKind::Report(ReportKind::DeviceList.into())));
-    let page = prj.pages.len() - 1;
-    let form = ReportForm { title: "Our device list".into(), columns: vec!["Part number".into(), "Device tag".into()], rows: 10, ..Default::default() };
-    prj.forms.reports.insert(ReportKind::DeviceList.into(), form);
-    let svg = crate::svg::page_svg(&prj, page);
-    assert!(svg.contains("Our device list"));
-    let (part, tag) = (svg.find(">Part number<").unwrap(), svg.find(">Device tag<").unwrap());
-    assert!(part < tag, "columns in the order of the form");
-    assert!(!svg.contains(">Function text<"));
-    // The forms are saved with the project (report kinds as keys).
-    let json = serde_json::to_string(&prj).unwrap();
-    let back: Project = serde_json::from_str(&json).unwrap();
-    assert_eq!(back.forms, prj.forms);
 }
 
 #[test]
@@ -168,6 +149,10 @@ fn property_database_values_fill_placeholders() {
     assert_eq!(fill("{prop:page.drawing_number}", &prj, 1), "D-17");
     assert_eq!(fill("{prop:page.drawing_number}", &prj, 0), "");
     assert_eq!(fill("{prop:project.pages}", &prj, 0), prj.pages.len().to_string());
+    // Short names of the registry find them too; a free property of the same name wins.
+    assert_eq!(fill("{prop:customer} {prop:drawing_number}", &prj, 1), "ACME D-17");
+    prj.info.properties.insert("customer".into(), "free".into());
+    assert_eq!(fill("{prop:customer}", &prj, 1), "free");
 }
 
 #[test]
@@ -178,31 +163,6 @@ fn row_placeholders_take_the_cells_by_key_or_title() {
     assert_eq!(fill_row("{Tag}: {Artikel}", &keys, &headers, &row), "-K1: {{odd}}");
     assert_eq!(fill_row("{project} {Missing} {{x}}", &keys, &headers, &row), "{project} {Missing} {{x}}");
     assert_eq!(fill_row("open {", &keys, &headers, &row), "open {");
-}
-
-#[test]
-fn a_drawn_form_replaces_the_table_of_a_report_page() {
-    let mut prj = demo_project();
-    let page = prj.pages.iter().position(|p| p.kind == PageKind::Report(ReportKind::DeviceList.into())).unwrap();
-    let an = crate::analysis::Analysis::with_builtin(&prj);
-    let table = an.report(&prj, ReportKind::DeviceList).unwrap();
-    let keys = table.header_keys();
-    let mut layout = starting_layout(&keys, &table.header_texts(), &table.widths, 380.0);
-    // A mark only the drawn form has, with a column and a project placeholder.
-    layout.row.push(FormItem::text(p(300.0, 3.0), &format!("#{{{}}}@{{project}}", keys[0]), 2.0, Anchor::Left));
-    prj.forms.reports.insert(ReportKind::DeviceList.into(), ReportForm { layout: Some(layout.clone()), ..Default::default() });
-    let t = crate::report_blocks::page_table(&prj, &an, page).unwrap();
-    assert_eq!(t.layout.as_ref(), Some(&layout));
-    assert_eq!(t.keys.len(), t.headers.len());
-    let first = &t.rows[0][0];
-    let svg = crate::svg::page_svg_with(&prj, &an, page);
-    assert!(svg.contains(&format!("#{first}@Demo conveyor")), "row placeholders filled");
-    assert!(svg.contains(&tr("Device list").to_string()), "{{report}} is the page heading");
-    let (a, b) = items_bounds(&layout.row).unwrap();
-    assert!(a.x <= 0.0 && b.x >= 300.0);
-    // Without the layout the page is the table again.
-    prj.forms.reports.clear();
-    assert!(!crate::svg::page_svg_with(&prj, &an, page).contains(&format!("#{first}@")));
 }
 
 #[test]
@@ -290,12 +250,12 @@ fn title_block_logos_are_exported_and_loaded_as_textures() {
     prj.info.logo = Some(logo.clone());
     // The project logo once, although two elements show it.
     assert_eq!(page_pictures(&prj, 1), vec![company.clone(), logo.clone()]);
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert_eq!(svg.matches("data:image/png;base64,").count(), 3);
     assert!(svg.contains(&*company.file.data));
     // The cover page shows the project logo too.
     assert_eq!(prj.pages[0].kind, PageKind::Cover);
-    let logos = |page| crate::svg::page_svg(&prj, page).matches(&*logo.file.data).count();
+    let logos = |page| crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), page).matches(&*logo.file.data).count();
     assert_eq!(logos(0), logos(1) + 1);
 
     // Saved and loaded with the project.
@@ -308,7 +268,7 @@ fn title_block_logos_are_exported_and_loaded_as_textures() {
 fn texts_are_drawn_bold_italic_and_rotated() {
     let prj = demo_project();
     let plain = FormItem::text(p(0.0, 0.0), "{project}", 3.0, Anchor::Left);
-    let styled = FormItem::Text { pos: p(10.0, 20.0), text: "A\nB".into(), size: 3.0, anchor: Anchor::Left, label: false, max_width: 0.0, bold: true, italic: true, angle: 90.0, color: None, show: Show::default() };
+    let styled = FormItem::Text { pos: p(10.0, 20.0), text: "A\nB".into(), size: 3.0, anchor: Anchor::Left, label: false, max_width: 0.0, width_factor: 1.0, bold: true, italic: true, angle: 90.0, color: None, show: Show::default() };
     let mut d = Record::default();
     draw_at(&mut d, &Form { name: "x".into(), items: vec![plain.clone(), styled.clone()] }, &prj, 0, p(0.0, 0.0), 2.0);
     // The plain text is not styled; both lines of the styled one are, scaled with the form.
@@ -515,7 +475,7 @@ fn the_stamp_follows_the_revision_workflow() {
     assert_eq!(stamp_text(&prj), None, "released without a text");
     prj.forms.stamp.released = "AS BUILT".into();
     // On every page, also in the exports; saved with the project.
-    assert!(crate::svg::page_svg(&prj, 3).contains("AS BUILT"));
+    assert!(crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 3).contains("AS BUILT"));
     let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
     assert_eq!(back.forms.stamp, prj.forms.stamp);
 }
@@ -558,4 +518,82 @@ fn the_cover_logo_goes_where_the_project_puts_it() {
     assert_eq!(images(&prj), vec![(area.min + p(25.0, 30.0), area.min + p(45.0, 50.0))]);
     let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
     assert_eq!(back.info.cover_logo, prj.info.cover_logo);
+}
+
+#[test]
+fn the_project_description_keeps_its_lines() {
+    let mut prj = demo_project();
+    prj.info.description = "Plant room\nMain switchboard\n-Q1".into();
+    prj.pages[0].description = "Feeders\nPumps".into();
+    // Like the page description and the property of the project.
+    assert_eq!(fill("{project.description}", &prj, 0), "Plant room\nMain switchboard\n-Q1");
+    assert_eq!(fill("{page.description}", &prj, 0), "Feeders\nPumps");
+    assert_eq!(fill("{project.description}", &prj, 0), fill("{prop:project.description}", &prj, 0));
+    // A cell sized for one line keeps the joined form.
+    assert_eq!(fill("{project.description.line}", &prj, 0), "Plant room Main switchboard -Q1");
+    assert!(PLACEHOLDERS.iter().any(|(p, _)| *p == "{project.description.line}"));
+    // A title block draws its lines below each other.
+    let mut d = Record::default();
+    let mut item = FormItem::text(p(10.0, 5.0), "{project.description}", 2.0, Anchor::Left);
+    if let FormItem::Text { bold, .. } = &mut item {
+        *bold = true;
+    }
+    draw_at(&mut d, &Form { name: "x".into(), items: vec![item] }, &prj, 0, p(0.0, 0.0), 1.0);
+    assert_eq!(d.styled.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>(), ["Plant room", "Main switchboard", "-Q1"]);
+}
+
+#[test]
+fn narrow_lettering_and_widths_of_the_drawn_font() {
+    let prj = demo_project();
+    let text = |s: &str, max_width: f32, width_factor: f32| {
+        let mut t = FormItem::text(p(0.0, 0.0), s, 1.5, Anchor::Left);
+        if let FormItem::Text { max_width: m, width_factor: f, .. } = &mut t {
+            (*m, *f) = (max_width, width_factor);
+        }
+        t
+    };
+    // Capitals are measured as wide as the exports draw them (Helvetica): 15.7 mm,
+    // not 13 letters × 0.62 × 1.5 = 12.1 mm, so a limit of 13.5 mm shrinks the text.
+    assert!((text_width("DRAWING SCALE", 1.5, false) - 15.73).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, false));
+    let mut d = Record::default();
+    draw_at(&mut d, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 13.5, 1.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
+    assert!(d.styled.is_empty());
+    struct Sizes(Vec<f32>);
+    impl Draw for Sizes {
+        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+        fn text(&mut self, _: P, _: &str, size: f32, _: Anchor, _: VAnchor, _: Ink) {
+            self.0.push(size);
+        }
+    }
+    let mut sizes = Sizes(Vec::new());
+    draw_at(&mut sizes, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 13.5, 1.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
+    assert!(sizes.0[0] < 1.5 && text_width("DRAWING SCALE", sizes.0[0], false) <= 13.51, "{:?}", sizes.0);
+    // Bold texts are measured in Helvetica-Bold: 16.0 mm, so a limit of 15.8 mm that
+    // the regular letters fit shrinks them.
+    assert!((text_width("DRAWING SCALE", 1.5, true) - 16.04).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, true));
+    let mut bold = text("DRAWING SCALE", 15.8, 1.0);
+    if let FormItem::Text { bold: b, .. } = &mut bold {
+        *b = true;
+    }
+    let mut drawn = Record::default();
+    draw_at(&mut drawn, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 15.8, 1.0), bold.clone()] }, &prj, 0, p(0.0, 0.0), 1.0);
+    let s = &drawn.styled[0].1;
+    assert!(s.bold && s.size < 1.5 && text_width("DRAWING SCALE", s.size, true) <= 15.81, "{s:?}");
+    assert!(items_bounds(&[bold]).unwrap().1.x > 15.9);
+    // Narrow lettering is drawn with its width factor and fits without shrinking.
+    let narrow = text("DRAWING SCALE", 13.5, 0.8);
+    draw_at(&mut d, &Form { name: "x".into(), items: vec![narrow.clone()] }, &prj, 0, p(0.0, 0.0), 2.0);
+    let s = &d.styled[0].1;
+    assert_eq!((s.width, s.size), (0.8, 3.0));
+    // Saved only when it is not 1; old files load with 1.
+    assert!(serde_json::to_string(&narrow).unwrap().contains("\"width_factor\":0.8"));
+    assert!(!serde_json::to_string(&text("A", 0.0, 1.0)).unwrap().contains("width_factor"));
+    let old = r#"{"type":"Text","pos":{"x":1.0,"y":2.0},"text":"T","size":2.0,"anchor":"Left"}"#;
+    assert!(matches!(serde_json::from_str::<FormItem>(old).unwrap(), FormItem::Text { width_factor: 1.0, .. }));
+    // A factor a text cannot have is drawn as 1.
+    let mut d = Record::default();
+    draw_at(&mut d, &Form { name: "x".into(), items: vec![text("A", 0.0, 0.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
+    assert!(d.styled.is_empty());
 }

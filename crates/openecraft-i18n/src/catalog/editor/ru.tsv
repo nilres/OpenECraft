@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = типовое значение для номинальной мощности
 0: no wrapping	0: без переноса
 1 cable duct	1 кабельный канал
+1 connection drawn automatically	Автоматически нарисовано соединений: 1
 1 device	1 устройство
 1 door	1 дверь
 1 project on the server	1 проект на сервере
@@ -79,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Изображение, хра
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
 A project definition based on this one, with its own defaults and scheme	Определение проекта на основе этого, с собственными значениями по умолчанию и схемой
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Вместо этого открывается файл проекта, открытый из файлового менеджера. Несохранённые изменения последнего сеанса никогда не отбрасываются без вопроса.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проекта — это папка с файлами: браузер не может её открыть. Сначала преобразуйте её в файл проекта (.oec).
 A reference point at the origin of the plant	Опорная точка в начале координат установки
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Блок отчёта создаёт листы отчёта, например одну схему клемм на колодку, и обновляет их.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Сценарий приводит устройства в действие, выжидает время и задаёт, что ожидается; проверка проекта воспроизводит каждый сценарий.
@@ -112,6 +114,7 @@ Add filter	Добавить фильтр
 Add folder…	Добавить папку…
 Add group	Добавить группу
 Add missing parts of the example catalog	Добавить недостающие изделия из примера каталога
+Add pane	Добавить панель
 Add part…	Добавить изделие…
 Add profile for this connector	Добавить профиль для этого коннектора
 Add rule	Добавить правило
@@ -238,6 +241,7 @@ At the top level	На верхнем уровне
 Attach an enclosure here	Пристроить здесь шкаф
 Author	Автор
 Auto-connect	Автосоединение
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автосоединение не нашло свободных точек подключения напротив его ветвей: проведите к нему недостающие провода или поставьте его на одной линии со свободными точками подключения
 Auto-connect selection	Автосоединение выделенного
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Автоматически (из определения потенциала)
@@ -468,6 +472,8 @@ Columns × rows	Столбцы × строки
 Columns, filter, sort order and rows of the report pages	Столбцы, фильтр, порядок сортировки и строки листов отчётов
 Columns: {}	Столбцы: {}
 Comma	Запятая
+Command line	Командная строка
+Command…	Команда…
 Comment #{} – {} {}	Комментарий №{} – {} {}
 Comment on the current page	Комментарий на текущем листе
 Comments ({} open)	Комментарии (открыто: {})
@@ -575,21 +581,21 @@ DC leads	Кабели DC
 DRAFT	ЧЕРНОВИК
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	ЧЕРНОВИК, НА УТВЕРЖДЕНИЕ и УТВЕРЖДЕНО на текущем языке; после выпуска ничего
 DWG import failed: {}	Сбой импорта DWG: {}
-DWG imported as page {}: {} lines, {} texts	DWG импортирован как лист {}: линий: {}, текстов: {}
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG импортирован как лист {}: линий: {}, текстов: {} (не импортировано: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG импортирован как лист {}: элементов чертежа: {}, текстов: {}
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG импортирован как лист {}: элементов чертежа: {}, текстов: {} (не импортировано: {})
 DXF import failed: {}	Ошибка импорта DXF: {}
-DXF imported as page {}: {} lines, {} texts	DXF импортирован как лист {}: линий – {}, текстов – {}
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF импортирован как лист {}: линий – {}, текстов – {} (не импортировано: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF импортирован как лист {}: элементов чертежа – {}, текстов – {}
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF импортирован как лист {}: элементов чертежа – {}, текстов – {} (не импортировано: {})
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
 Dead	Без напряжения
 Decimals	Знаков после запятой
 Default	По умолчанию
-Default (part data or definition)	По умолчанию (данные изделия или определение)
 Default ({})	По умолчанию ({})
 Default for new projects	По умолчанию для новых проектов
 Default label	Подпись по умолчанию
 Default medium	Среда по умолчанию
+Default of the definition	По умолчанию из определения
 Default rules	Правила по умолчанию
 Default values	Значения по умолчанию
 Define	Определить
@@ -756,7 +762,7 @@ Draw inner walls	Рисовать внутренние стены
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Нарисовать границу участка на генплане: щёлкайте по углам, по первому или Enter, чтобы замкнуть; все здания должны оставаться внутри
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Нарисовать границу участка на генплане; все здания должны оставаться внутри неё
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Нарисуйте лист сами: графика для каждого листа и чертёж строки, повторяемый для каждой строки; тексты принимают столбцы как заполнители
-Draw the three wires of the T-junction to it: one in its direction and two across	Проведите к Т-образному узлу его три провода: один в его направлении и два поперёк
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Проведите к Т-образному узлу его три провода или включите автосоединение и поставьте его напротив свободных точек подключения
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Проведите к углу его два провода или включите автосоединение и поставьте его напротив свободных точек подключения
 Draw walls	Рисовать стены
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Проведите к нему провода во всех четырёх направлениях или включите автосоединение и поставьте его напротив свободных точек подключения
@@ -766,7 +772,7 @@ Drawing area {} x {} mm, column width {} mm	Область чертежа {} x {
 Drawing as new page	Чертёж как новый лист
 Drawn as a connection dot; the routing stays	Рисуется как точка соединения; маршрут сохраняется
 Drawn form	Нарисованная форма
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Рисует клеммную колодку с клеммами и перемычками или кабели с их жилами вместо таблицы; столбцы формы не используются
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Рисует клеммную колодку с клеммами и перемычками, кабели с их жилами или медные шины для цеха вместо таблицы; столбцы формы не используются
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Рисует символ крупнее или мельче; его тексты сохраняют размер, подключенные провода следуют за ним
 Drilling list (CSV)	Список отверстий (CSV)
 Drilling list of this face (CSV)	Список сверления этой поверхности (CSV)
@@ -937,7 +943,6 @@ Formula	Формула
 Formulas	Формулы
 Form…	Форма…
 Forward	Прямое вращение
-Frame	Рамка
 Frame of all pages that do not choose one	Рамка всех листов, для которых она не выбрана
 Free air	Открытая прокладка
 Free air factor	Коэффициент открытой прокладки
@@ -950,13 +955,13 @@ Freestanding PV array {}: {} modules, {} kWp	Наземное фотоэлект
 Freestanding PV arrays	Наземные фотоэлектрические поля
 Freeze all routes	Зафиксировать все трассы
 Freeze route	Зафиксировать трассу
-Frequency	Частота
 From / to	От / к
 From a template file…	Из файла шаблона…
 From row to row; 0: free of shade in winter	От ряда к ряду; 0: без затенения зимой
 From the 3D routing	Из 3D-трассировки
 From the function definition	Из определения функции
 From the left end	От левого конца
+From the part data	Из данных изделия
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
 From – to	От – до
 Full screen	Полноэкранный режим
@@ -1203,7 +1208,6 @@ Last save confirmed by the project server: {}	Последнее сохране�
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
-Layer	Слой
 Layer {}	Слой {}
 Layer: {}	Слой: {}
 Layers of graphics, texts, dimensions and images	Слои графики, текстов, размеров и изображений
@@ -1534,7 +1538,7 @@ Node	Узел
 None – draw it with the redline / greenline tools of the toolbar.	Нет – рисуйте их инструментами красной / зелёной правки на панели инструментов.
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 Not a page template file: {}	Не файл шаблонов листов: {}
-Not a point: type x y or @dx dy	Не точка: введите x y или @dx dy
+Not a point: type x y, @dx dy or @length<angle	Не точка: введите x y, @dx dy или @длина<угол
 Not a symbol library: {}	Не библиотека символов: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не изменено, блокировка отклонена: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not changed: {}	Не изменено: {}
@@ -2610,7 +2614,8 @@ Twin ferrules where two wires share a connection point	Двойные након
 Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Здесь должны сходиться два провода под прямым углом. При включённом автосоединении точки подключения напротив его плеч соединяются с ним.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм или @dx dy относительно последней точки; действует как щелчок текущим инструментом
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введите в строке состояния команду редактора или плагина по имени или по короткому псевдониму (l линия, rec прямоугольник, sa сохранить) и нажмите Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм, @dx dy относительно последней точки или @длина<угол (градусы); действует как щелчок текущим инструментом
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пик
 UI scale	Масштаб интерфейса
 Understood	Понятно
@@ -2775,6 +2780,7 @@ Wrap width (mm)	Ширина переноса (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записать файл для другой системы; последующие импорты выявляют конфликты относительно этого экспорта
 Writes the program into the project; a running simulation starts at rest with it	Записывает программу в проект; запущенная симуляция начинается с ней заново из состояния покоя
 Writing…	Пишет…
+Written by a newer version (format {}): open read-only	Записан более новой версией (формат {}): открыт только для чтения
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ГГГГ-ММ-ДД
 You may only view this project.	Вы можете только просматривать этот проект.
@@ -2994,6 +3000,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
 {} is neither in the parts database nor on the parts server	{} нет ни в базе данных изделий, ни на сервере изделий
 {} is not an enclosure: only enclosures can be dropped here	{} не является корпусом: сюда можно перетаскивать только корпуса
+{} is not available now	{} сейчас недоступно
 {} is not in the disk image	{} нет в образе диска
 {} is not in the parts database yet: import it, then drag it here	{} ещё нет в базе изделий: импортируйте его, затем перетащите сюда
 {} is not made for wall mounting: place it on a mounting rail	{} не предназначен для настенного монтажа: установите его на рейку

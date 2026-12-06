@@ -535,6 +535,86 @@ pub fn schneider_xsy(prj: &Project, nl: &Netlist) -> String {
     out
 }
 
+/// Phoenix Contact PLCnext Engineer: the points as global variables of a PLCopen XML
+/// file (IEC 61131-10, `tc6_0201`), which PLCnext Engineer imports into a project.
+/// Written from the public PLCopen schema; one `globalVars` block per address space
+/// (station), digital points are `BOOL` with `%IX` / `%QX`, analog ones their data type
+/// with the word address.
+pub fn plcnext_xml(prj: &Project, nl: &Netlist) -> String {
+    let mut groups: BTreeMap<String, String> = BTreeMap::new();
+    for (name, p) in tags(prj, nl) {
+        let (ty, addr) = match &p.analog_type {
+            Some(t) if t.is_empty() => continue,
+            Some(t) => (plcopen_type(t), iec_word(&p.address)),
+            None => {
+                let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
+                ("<BOOL/>".to_string(), Some(format!("%{}X{byte}.{bit}", if input { 'I' } else { 'Q' })))
+            }
+        };
+        let addr = addr.map(|a| format!(" address=\"{a}\"")).unwrap_or_default();
+        let comment = tag_comment(&p);
+        let doc = if comment.is_empty() { String::new() } else { format!("            <documentation><xhtml xmlns=\"http://www.w3.org/1999/xhtml\">{}</xhtml></documentation>
+", xml_attr(&comment)) };
+        groups.entry(crate::plc_hw::card_domain(prj, &p.card)).or_default().push_str(&format!(
+            "          <variable name=\"{}\"{addr}>
+            <type>{ty}</type>
+{doc}          </variable>
+", xml_attr(&name)));
+    }
+    let mut out = format!("<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<project xmlns=\"http://www.plcopen.org/xml/tc6_0201\">
+  <fileHeader companyName=\"OpenECraft\" productName=\"OpenECraft\" productVersion=\"1\" creationDateTime=\"2000-01-01T00:00:00\"/>
+  <contentHeader name=\"{}\">
+    <coordinateInfo>
+      <fbd><scaling x=\"1\" y=\"1\"/></fbd>
+      <ld><scaling x=\"1\" y=\"1\"/></ld>
+      <sfc><scaling x=\"1\" y=\"1\"/></sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous/>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name=\"Config\">
+", xml_attr(&prj.info.name));
+    for (station, vars) in groups {
+        let name = if station.is_empty() { "GVL_IO".to_string() } else { xml_attr(&station) };
+        out.push_str(&format!("        <globalVars name=\"{name}\">
+{vars}        </globalVars>
+"));
+    }
+    out.push_str("      </configuration>
+    </configurations>
+  </instances>
+</project>
+");
+    out
+}
+
+/// The PLCopen XML element of a data type: an elementary type of `tc6_0201` (`<INT/>`,
+/// `<string/>`), anything else a derived (user) type by its name.
+fn plcopen_type(ty: &str) -> String {
+    const ELEMENTARY: [&str; 19] = [
+        "BOOL", "BYTE", "WORD", "DWORD", "LWORD", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT",
+        "REAL", "LREAL", "TIME", "DATE", "DT", "TOD",
+    ];
+    let ty = ty.trim();
+    let upper = ty.to_ascii_uppercase();
+    let element = match upper.as_str() {
+        "STRING" => "string",
+        "WSTRING" => "wstring",
+        "DATE_AND_TIME" => "DT",
+        "TIME_OF_DAY" => "TOD",
+        u => match ELEMENTARY.iter().find(|e| **e == u) {
+            Some(e) => e,
+            None => return format!("<derived name=\"{}\"/>", xml_attr(ty)),
+        },
+    };
+    format!("<{element}/>")
+}
+
 /// Takes the comments (or names) of a PLC symbol table as function texts of the
 /// points with the same address. Columns are found by their header (`Address` /
 /// `Logical Address`, `Comment`, `Name`); `;`, `,` or tab separated. Returns the
@@ -621,7 +701,7 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
 
 /// Apply a PLC overview row without changing the other channels of its module.
 pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comment:&str)->Result<bool,String> {
-    use openecraft_i18n::{tr,tr_fmt};
+    use openecraft_i18n::tr_fmt;
     if let Some(index)=point.channel_index {
         let mut changed=channels::set(prj,point.id,index,"address",address)?;
         changed|=channels::set(prj,point.id,index,"symbol",symbolic)?;
@@ -631,7 +711,7 @@ pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comme
     let Some((pi,si))=prj.pages.iter().enumerate().find_map(|(pi,p)|p.symbols.iter().position(|s|s.id==point.id).map(|si|(pi,si))) else {
         return Err(tr_fmt!("No connection point {}",point.id));
     };
-    if prj.pages[pi].locked {return Err(tr("The row lies on a released page").into());}
+    if prj.pages[pi].locked {return Err(crate::model::released::Refusal::of(prj,[prj.pages[pi].id]).refuse());}
     let s=&prj.pages[pi].symbols[si];
     if !is_plc(&prj.symbol_table(),s) || prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {
         return Err(tr_fmt!("No connection point {}",point.id));

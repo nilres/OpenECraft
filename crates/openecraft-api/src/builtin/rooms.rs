@@ -5,8 +5,8 @@
 
 use crate::builtin::common::{enclosure_index, int_in, NO_LIMIT};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Face, ItemKind, Opening, SitePlace, Swing};
@@ -21,7 +21,8 @@ impl Plugin for Rooms {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -32,7 +33,11 @@ pub static COMMANDS: &[Spec] = &[
         params: &[optional("room", Kind::Str, ROOM)],
         run: list_rooms,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "add_room",
         help: tr_const!("Adds a room in which cabinets stand; its walls and ceiling carry rails, cable ducts and wall-mounted devices"),
         params: &[
@@ -48,7 +53,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_room,
     },
-    Spec {
+    CtxSpec {
         name: "set_room",
         help: tr_const!("Changes the size or the place of a room; the cabinets in it move with it. Width or depth make it rectangular again"),
         params: &[
@@ -62,7 +67,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_room,
     },
-    Spec {
+    CtxSpec {
         name: "set_room_outline",
         help: tr_const!("Gives a room an irregular floor plan: its corners in order, walls at right angles (L, U or T shaped rooms); wall n runs from corner n to the next one"),
         params: &[
@@ -71,7 +76,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_room_outline,
     },
-    Spec {
+    CtxSpec {
         name: "set_room_wall",
         help: tr_const!("Moves a wall of a room outwards (negative: inwards) or gives it a length; the neighbouring walls follow"),
         params: &[
@@ -82,7 +87,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_room_wall,
     },
-    Spec {
+    CtxSpec {
         name: "add_inner_wall",
         help: tr_const!("Adds a wall inside a room from x1 / z1 to x2 / z2 (its centre line, along x or z); both sides (inner1a, inner1b) carry rails, ducts, devices, doors and windows"),
         params: &[
@@ -95,7 +100,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_inner_wall,
     },
-    Spec {
+    CtxSpec {
         name: "set_inner_wall",
         help: tr_const!("Moves an inner wall across itself (towards side A), changes its length or thickness, or removes it with everything on it"),
         params: &[
@@ -108,7 +113,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_inner_wall,
     },
-    Spec {
+    CtxSpec {
         name: "place_in_room",
         help: tr_const!("Places the line-up of a cabinet in a room at a place of its floor plan (rear left corner of the line-up); without x and z at the rear of the room, without room out of its room"),
         params: &[
@@ -120,7 +125,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: place_in_room,
     },
-    Spec {
+    CtxSpec {
         name: "add_wall_profile",
         help: tr_const!("Adds a mounting rail or cable duct on a wall or the ceiling of a room, from x1 / y1 to x2 / y2 (walls seen from inside the room, the ceiling from above)"),
         params: &[
@@ -135,7 +140,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_wall_profile,
     },
-    Spec {
+    CtxSpec {
         name: "add_wall_opening",
         help: tr_const!("Adds a door, a window, a wall penetration or a building entry to a wall of a room; a door stands on the floor and swings into the room, the check keeps its swing free of cabinets; cables, tubes and pipes pass through a wall penetration into the room behind the wall; cables and pipes from outside the building come in through a building entry"),
         params: &[
@@ -150,7 +155,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_wall_opening,
     },
-    Spec {
+    CtxSpec {
         name: "set_wall_opening",
         help: tr_const!("Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill"),
         params: &[
@@ -164,7 +169,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_wall_opening,
     },
-    Spec {
+    CtxSpec {
         name: "mount_on_wall",
         help: tr_const!("Mounts a device or a part on a wall, the ceiling or the floor of a room: on a rail there, directly on the wall when its part is made for wall mounting, on the floor when it stands on it"),
         params: &[
@@ -176,7 +181,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: mount_on_wall,
     },
-    Spec {
+    CtxSpec {
         name: "add_pipe_run",
         help: tr_const!("Adds a pipe run on a wall, the ceiling or the floor of a room: a path through its corners along which the hoses, tubes and pipes of the schematic are routed"),
         params: &[
@@ -331,49 +336,55 @@ fn resize(prj: &mut Project, ri: usize, a: &Args) -> Result<(), String> {
     Ok(())
 }
 
-fn add_room(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if let Some(e) = prj.layout.enclosures.iter().find(|e| e.name == name) {
-        return Err(if e.is_room() { tr_fmt!("Room {} exists already", name) } else { tr_fmt!("{} is an enclosure already", name) });
-    }
-    // On a level of a building: as high as the level less its ceiling slab.
-    let level = match a.str("building").filter(|b| !b.trim().is_empty()) {
-        Some(b) => {
-            let bi = panel::buildings::building_index(&prj.layout, b).ok_or_else(|| tr_fmt!("No building named {}", b))?;
-            let bd = &prj.layout.buildings[bi];
-            let li = match a.str("level") {
-                Some(l) => panel::buildings::level_index(bd, l).ok_or_else(|| tr_fmt!("No level {} in {}", l, bd.name))?,
-                None => bd.levels.iter().position(|l| l.elevation.abs() < 0.5).unwrap_or(0),
-            };
-            Some(bd.levels.get(li).map(|l| l.id).ok_or_else(|| tr_fmt!("No level {} in {}", "1", bd.name))?)
+fn add_room(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if let Some(e) = prj.layout.enclosures.iter().find(|e| e.name == name) {
+            return Err(if e.is_room() { tr_fmt!("Room {} exists already", name) } else { tr_fmt!("{} is an enclosure already", name) });
         }
-        None => None,
-    };
-    let height = level.map_or(2800.0, |l| panel::buildings::room_height_on(&prj.layout, l));
-    let room = panel::new_room(prj, &name, 4000.0, 3000.0, height);
-    prj.layout.enclosures.push(room);
-    let ri = prj.layout.enclosures.len() - 1;
-    if let Some(l) = level {
-        prj.layout.enclosures[ri].level = l;
-    }
-    if let Err(e) = resize(prj, ri, a) {
-        prj.layout.enclosures.pop();
-        return Err(e);
-    }
-    Ok(room_json(prj, ri))
+        // On a level of a building: as high as the level less its ceiling slab.
+        let level = match a.str("building").filter(|b| !b.trim().is_empty()) {
+            Some(b) => {
+                let bi = panel::buildings::building_index(&prj.layout, b).ok_or_else(|| tr_fmt!("No building named {}", b))?;
+                let bd = &prj.layout.buildings[bi];
+                let li = match a.str("level") {
+                    Some(l) => panel::buildings::level_index(bd, l).ok_or_else(|| tr_fmt!("No level {} in {}", l, bd.name))?,
+                    None => bd.levels.iter().position(|l| l.elevation.abs() < 0.5).unwrap_or(0),
+                };
+                Some(bd.levels.get(li).map(|l| l.id).ok_or_else(|| tr_fmt!("No level {} in {}", "1", bd.name))?)
+            }
+            None => None,
+        };
+        let height = level.map_or(2800.0, |l| panel::buildings::room_height_on(&prj.layout, l));
+        let room = panel::new_room(prj, &name, 4000.0, 3000.0, height);
+        prj.layout.enclosures.push(room);
+        let ri = prj.layout.enclosures.len() - 1;
+        if let Some(l) = level {
+            prj.layout.enclosures[ri].level = l;
+        }
+        if let Err(e) = resize(prj, ri, a) {
+            prj.layout.enclosures.pop();
+            return Err(e);
+        }
+        Ok(room_json(prj, ri))
+    })
 }
 
-fn set_room(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    resize(prj, ri, a)?;
-    Ok(room_json(prj, ri))
+fn set_room(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        resize(prj, ri, a)?;
+        Ok(room_json(prj, ri))
+    })
 }
 
-fn set_room_outline(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let corners = parse_corners(a.req("corners"))?;
-    panel::set_outline(&mut prj.layout.enclosures[ri], &corners)?;
-    Ok(room_json(prj, ri))
+fn set_room_outline(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let corners = parse_corners(a.req("corners"))?;
+        panel::set_outline(&mut prj.layout.enclosures[ri], &corners)?;
+        Ok(room_json(prj, ri))
+    })
 }
 
 /// `0,0; 6000,0; …` → corners.
@@ -390,123 +401,141 @@ fn parse_corners(text: &str) -> Result<Vec<[f32; 2]>, String> {
         .collect()
 }
 
-fn set_room_wall(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let wall = (int_in(a, "wall", 1, NO_LIMIT)?.unwrap_or(1) - 1) as usize;
-    let e = &mut prj.layout.enclosures[ri];
-    let mut corners = panel::outline(e);
-    if let Some(offset) = a.num("offset") {
-        corners = panel::moved_wall(&corners, wall, offset)?;
-    }
-    if let Some(length) = a.num("length") {
-        corners = panel::wall_length_set(&corners, wall, length)?;
-    }
-    panel::set_outline(e, &corners)?;
-    Ok(room_json(prj, ri))
-}
-
-fn place_in_room(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let room = a.str("room").map(str::trim).filter(|r| !r.is_empty()).map(|r| room_index(prj, r)).transpose()?;
-    let before = prj.layout.clone();
-    panel::set_room(prj, ei, room, place_arg(a, None))?;
-    if let Some(ri) = room {
-        // The whole line-up must stand in the room.
-        if let Some(ci) = panel::cabinets_in(&prj.layout, ri).into_iter().find(|&ci| !panel::stands_inside(prj, ri, ci)) {
-            let name = prj.layout.enclosures[ci].name.clone();
-            prj.layout = before;
-            return Err(tr_fmt!("{} would stand outside the room {}", name, a.req("room").trim()));
+fn set_room_wall(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let wall = (int_in(a, "wall", 1, NO_LIMIT)?.unwrap_or(1) - 1) as usize;
+        let e = &mut prj.layout.enclosures[ri];
+        let mut corners = panel::outline(e);
+        if let Some(offset) = a.num("offset") {
+            corners = panel::moved_wall(&corners, wall, offset)?;
         }
-    }
-    match room {
-        Some(ri) => Ok(room_json(prj, ri)),
-        None => Ok(json!({ "enclosure": prj.layout.enclosures[ei].name, "room": Value::Null })),
-    }
-}
-
-fn add_wall_profile(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let (kind, default) = match a.req("kind").trim().to_lowercase().as_str() {
-        "rail" => (ItemKind::Rail, panel::RAIL_PART),
-        "duct" => (ItemKind::Duct, panel::DUCT_PART),
-        k => return Err(tr_fmt!("Unknown kind: {}", k)),
-    };
-    let face = face_arg(prj, ri, a, "face")?;
-    let num = |n: &str| a.num(n).unwrap_or_default();
-    let part = a.str("part").unwrap_or(default).to_string();
-    let id = panel::add_wall_profile(prj, ri, kind, &part, face, p(num("x1"), num("y1")), p(num("x2"), num("y2")))?;
-    Ok(json!({ "id": id, "room": room_json(prj, ri) }))
-}
-
-fn add_inner_wall(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let num = |n: &str| a.num(n).unwrap_or_default();
-    let id = panel::add_inner_wall(prj, ri, [num("x1"), num("z1")], [num("x2"), num("z2")], a.num("thickness").unwrap_or(panel::INNER_WALL))?;
-    Ok(json!({ "id": id, "room": room_json(prj, ri) }))
-}
-
-fn set_inner_wall(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let id = inner_arg(prj, ri, a)?;
-    let e = &mut prj.layout.enclosures[ri];
-    if a.value("remove").and_then(Value::as_bool).unwrap_or(false) {
-        panel::remove_inner_wall(e, id);
-    } else {
-        let w = panel::moved_inner_wall(e, id, a.num("offset").unwrap_or(0.0), a.num("length"), a.num("thickness"))?;
-        if let Some(old) = e.inner_walls.iter_mut().find(|x| x.id == id) {
-            *old = w;
+        if let Some(length) = a.num("length") {
+            corners = panel::wall_length_set(&corners, wall, length)?;
         }
-    }
-    Ok(room_json(prj, ri))
+        panel::set_outline(e, &corners)?;
+        Ok(room_json(prj, ri))
+    })
 }
 
-fn add_wall_opening(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let kind = a.req("kind");
-    let opening = Opening::from_key(kind).filter(|o| !o.is_cutout()).ok_or_else(|| tr_fmt!("Unknown kind: {}", kind))?;
-    let face = face_arg(prj, ri, a, "wall")?;
-    let default = opening.size();
-    let size = (a.num("width").is_some() || a.num("height").is_some()).then(|| (a.num("width").unwrap_or(default.0).max(100.0), a.num("height").unwrap_or(default.1).max(100.0)));
-    let swing = swing_arg(a)?;
-    if swing.is_some() && !matches!(opening, Opening::Door | Opening::Window) {
-        return Err(tr("Only doors and windows open").to_string());
-    }
-    let id = panel::add_opening(prj, ri, opening, face, a.num("x"), size, a.num("sill"))?;
-    if swing.is_some() {
-        panel::set_opening(prj, ri, id, swing, None, None, None)?;
-    }
-    Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+fn place_in_room(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let room = a.str("room").map(str::trim).filter(|r| !r.is_empty()).map(|r| room_index(prj, r)).transpose()?;
+        let before = prj.layout.clone();
+        panel::set_room(prj, ei, room, place_arg(a, None))?;
+        if let Some(ri) = room {
+            // The whole line-up must stand in the room.
+            if let Some(ci) = panel::cabinets_in(&prj.layout, ri).into_iter().find(|&ci| !panel::stands_inside(prj, ri, ci)) {
+                let name = prj.layout.enclosures[ci].name.clone();
+                prj.layout = before;
+                return Err(tr_fmt!("{} would stand outside the room {}", name, a.req("room").trim()));
+            }
+        }
+        match room {
+            Some(ri) => Ok(room_json(prj, ri)),
+            None => Ok(json!({ "enclosure": prj.layout.enclosures[ei].name, "room": Value::Null })),
+        }
+    })
+}
+
+fn add_wall_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let (kind, default) = match a.req("kind").trim().to_lowercase().as_str() {
+            "rail" => (ItemKind::Rail, panel::RAIL_PART),
+            "duct" => (ItemKind::Duct, panel::DUCT_PART),
+            k => return Err(tr_fmt!("Unknown kind: {}", k)),
+        };
+        let face = face_arg(prj, ri, a, "face")?;
+        let num = |n: &str| a.num(n).unwrap_or_default();
+        let part = a.str("part").unwrap_or(default).to_string();
+        let id = panel::add_wall_profile(prj, ri, kind, &part, face, p(num("x1"), num("y1")), p(num("x2"), num("y2")))?;
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
+}
+
+fn add_inner_wall(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let num = |n: &str| a.num(n).unwrap_or_default();
+        let id = panel::add_inner_wall(prj, ri, [num("x1"), num("z1")], [num("x2"), num("z2")], a.num("thickness").unwrap_or(panel::INNER_WALL))?;
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
+}
+
+fn set_inner_wall(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let id = inner_arg(prj, ri, a)?;
+        let e = &mut prj.layout.enclosures[ri];
+        if a.value("remove").and_then(Value::as_bool).unwrap_or(false) {
+            panel::remove_inner_wall(e, id);
+        } else {
+            let w = panel::moved_inner_wall(e, id, a.num("offset").unwrap_or(0.0), a.num("length"), a.num("thickness"))?;
+            if let Some(old) = e.inner_walls.iter_mut().find(|x| x.id == id) {
+                *old = w;
+            }
+        }
+        Ok(room_json(prj, ri))
+    })
+}
+
+fn add_wall_opening(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let kind = a.req("kind");
+        let opening = Opening::from_key(kind).filter(|o| !o.is_cutout()).ok_or_else(|| tr_fmt!("Unknown kind: {}", kind))?;
+        let face = face_arg(prj, ri, a, "wall")?;
+        let default = opening.size();
+        let size = (a.num("width").is_some() || a.num("height").is_some()).then(|| (a.num("width").unwrap_or(default.0).max(100.0), a.num("height").unwrap_or(default.1).max(100.0)));
+        let swing = swing_arg(a)?;
+        if swing.is_some() && !matches!(opening, Opening::Door | Opening::Window) {
+            return Err(tr("Only doors and windows open").to_string());
+        }
+        let id = panel::add_opening(prj, ri, opening, face, a.num("x"), size, a.num("sill"))?;
+        if swing.is_some() {
+            panel::set_opening(prj, ri, id, swing, None, None, None)?;
+        }
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
 }
 
 fn swing_arg(a: &Args) -> Result<Option<Swing>, String> {
     a.str("opens").map(|k| Swing::from_key(k).ok_or_else(|| tr_fmt!("Unknown way of opening: {}", k))).transpose()
 }
 
-fn set_wall_opening(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let id = a.int("id").unwrap_or_default() as u64;
-    let swing = swing_arg(a)?;
-    let old = prj.layout.enclosures[ri].item(id).map(|i| (i.w, i.h)).unwrap_or_default();
-    let size = (a.num("width").is_some() || a.num("height").is_some()).then(|| (a.num("width").unwrap_or(old.0), a.num("height").unwrap_or(old.1)));
-    panel::set_opening(prj, ri, id, swing, a.num("x"), size, a.num("sill"))?;
-    Ok(room_json(prj, ri))
+fn set_wall_opening(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let id = a.int("id").unwrap_or_default() as u64;
+        let swing = swing_arg(a)?;
+        let old = prj.layout.enclosures[ri].item(id).map(|i| (i.w, i.h)).unwrap_or_default();
+        let size = (a.num("width").is_some() || a.num("height").is_some()).then(|| (a.num("width").unwrap_or(old.0), a.num("height").unwrap_or(old.1)));
+        panel::set_opening(prj, ri, id, swing, a.num("x"), size, a.num("sill"))?;
+        Ok(room_json(prj, ri))
+    })
 }
 
-fn mount_on_wall(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let face = face_arg(prj, ri, a, "face")?;
-    let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
-    let id = panel::mount_on_wall(prj, ri, a.req("device"), face, at)?;
-    let it = prj.layout.enclosures[ri].item(id).cloned().unwrap_or_default();
-    Ok(json!({ "id": id, "x": it.x, "y": it.y, "z": it.z, "on_rail": it.z > 0.0 }))
+fn mount_on_wall(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let face = face_arg(prj, ri, a, "face")?;
+        let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
+        let id = panel::mount_on_wall(prj, ri, a.req("device"), face, at)?;
+        let it = prj.layout.enclosures[ri].item(id).cloned().unwrap_or_default();
+        Ok(json!({ "id": id, "x": it.x, "y": it.y, "z": it.z, "on_rail": it.z > 0.0 }))
+    })
 }
 
-fn add_pipe_run(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_index(prj, a.req("room"))?;
-    let face = face_arg(prj, ri, a, "face")?;
-    let points: Vec<_> = a.points("points").into_iter().map(|[x, y]| p(x, y)).collect();
-    let id = panel::add_pipe_run(prj, ri, face, &points, a.num("offset"), a.num("width"), a.str("name").map(str::trim).filter(|n| !n.is_empty()))?;
-    Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+fn add_pipe_run(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let face = face_arg(prj, ri, a, "face")?;
+        let points: Vec<_> = a.points("points").into_iter().map(|[x, y]| p(x, y)).collect();
+        let id = panel::add_pipe_run(prj, ri, face, &points, a.num("offset"), a.num("width"), a.str("name").map(str::trim).filter(|n| !n.is_empty()))?;
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
 }
 
 #[cfg(test)]

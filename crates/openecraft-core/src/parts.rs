@@ -125,8 +125,15 @@ pub fn refresh_in_project(prj: &mut Project, new: &Part) -> bool {
     if !new.components.is_empty() {
         old.components.clone_from(&new.components);
     }
-    if !new.eplan_variants.is_empty() {
+    if new.has_eplan_representations() {
         old.eplan_variants.clone_from(&new.eplan_variants);
+    } else {
+        // Diagnostics alone (a missing 3D macro) keep the representations of before.
+        for note in &new.eplan_variants {
+            if !old.eplan_variants.contains(note) {
+                old.eplan_variants.push(note.clone());
+            }
+        }
     }
     true
 }
@@ -339,7 +346,7 @@ pub fn purge_unused(prj: &mut Project) -> usize {
 // ---------------------------------------------------------------------- accessories
 
 /// A part from the project, the database or the built-in catalog.
-pub(crate) fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
+pub fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 

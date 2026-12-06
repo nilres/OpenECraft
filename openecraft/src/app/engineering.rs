@@ -7,6 +7,7 @@ use crate::editor::{EguiDraw, Palette, Tool};
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
 use openecraft_core::macros::{self, Macro, MacroKind};
+use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
 use openecraft_core::ops::Clip;
 use openecraft_core::render::{self, Draw, Ink};
@@ -25,6 +26,8 @@ pub struct EngineeringUi {
     macro_values: BTreeMap<String, String>,
     /// Macro waiting for its name (save dialog) and the variant to save it as.
     saving: Option<Macro>,
+    /// Macro to insert once the question about its missing property definitions is answered.
+    accepting: Option<(Macro, Vec<PropDef>)>,
     saving_variant: String,
     /// Variant of the selected macro.
     macro_variant: String,
@@ -90,6 +93,55 @@ impl App {
         let Ok(m) = m else { return };
         self.eng.saving = Some(m);
         self.eng.saving_variant.clear();
+    }
+
+    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
+        if m.kind == MacroKind::Page {
+            let at = macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &self.eng.macro_values);
+            self.goto(at, 0);
+            self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+        } else {
+            self.editor.insert = Some(m.resolve(&self.eng.macro_values));
+            self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
+            self.editor.set_tool(Tool::Insert);
+            self.set_workspace(super::Workspace::Schematic);
+        }
+    }
+
+    /// Opens the question about the missing definitions of a macro that is to be
+    /// inserted without placeholder values.
+    pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>) {
+        self.eng.macro_values.clear();
+        self.eng.accepting = Some((m, missing));
+    }
+
+    /// Asks whether the property definitions a macro brings along are taken over.
+    pub(super) fn macro_properties_dialog(&mut self, ctx: &egui::Context) {
+        let Some((m, missing)) = &self.eng.accepting else { return };
+        let (mut yes, mut no, mut cancel) = (false, false, false);
+        let (window, esc) = self.dialogs.window(ctx, tr("Property definitions of the macro"), "macro_properties", None);
+        window.resizable(false).show(ctx, |ui| {
+            ui.label(tr_fmt!("The macro {} uses {} property definitions the project does not have:", m.name, missing.len()));
+            for d in missing {
+                ui.label(format!("{} ({})", d.name, d.key));
+            }
+            ui.weak(tr("Without them the values stay in the project but the properties are not defined. The setting is under Settings > Further project settings."));
+            ui.horizontal(|ui| {
+                yes = ui.button(tr("Take over")).clicked();
+                no = ui.button(tr("Insert without")).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if yes || no || cancel || esc {
+            let Some((m, _)) = self.eng.accepting.take() else { return };
+            if cancel || esc {
+                return;
+            }
+            if yes {
+                self.session.edit(openecraft_core::engine::Origin::Editor, "accept_macro_properties", |prj| macros::accept_properties(prj, &m));
+            }
+            self.insert_macro_now(ctx, m);
+        }
     }
 
     pub(super) fn save_macro_dialog(&mut self, ctx: &egui::Context) {
@@ -352,15 +404,11 @@ impl App {
         match action {
             Some(MacroAction::Insert(i)) => {
                 let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
-                if m.kind == MacroKind::Page {
-                    let at = macros::insert_page(&mut self.session.prj, self.session.page, &m, &self.eng.macro_values);
-                    self.goto(at, 0);
-                    self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| macros::import_properties(prj, &m, true));
+                if missing.is_empty() {
+                    self.insert_macro_now(ctx, m);
                 } else {
-                    self.editor.insert = Some(m.resolve(&self.eng.macro_values));
-                    self.editor.insert_macro = Some((m.clone(), self.eng.macro_values.clone()));
-                    self.editor.set_tool(Tool::Insert);
-                    self.set_workspace(super::Workspace::Schematic);
+                    self.eng.accepting = Some((m, missing));
                 }
             }
             Some(MacroAction::Delete(i)) => {
@@ -368,7 +416,7 @@ impl App {
                 self.eng.macro_sel = None;
             }
             Some(MacroAction::UpdateBoxes) => {
-                let r = macro_boxes::update(&mut self.session.prj, &self.macro_lib);
+                let r = macro_boxes::update(self.session.prj.legacy_mut(), &self.macro_lib);
                 let mut msg = tr_fmt!("{} macro boxes updated", r.updated);
                 if r.locked > 0 {
                     msg = format!("{msg}\n{}", tr_fmt!("{} on released pages were left as they are", r.locked));
@@ -383,12 +431,12 @@ impl App {
                     self.editor.selection = macro_boxes::live_items(&self.session.prj.pages[pi], b);
                 }
             }
-            Some(MacroAction::SaveBox(pi, id)) => match macro_boxes::save_to_library(&mut self.session.prj, pi, id, &mut self.macro_lib) {
+            Some(MacroAction::SaveBox(pi, id)) => match macro_boxes::save_to_library(self.session.prj.legacy_mut(), pi, id, &mut self.macro_lib) {
                 Ok(()) => self.notify(ctx, tr("Macro saved to the library")),
                 Err(e) => self.notify_error(ctx, e),
             },
             Some(MacroAction::RemoveBox(pi, id)) => {
-                macro_boxes::remove(&mut self.session.prj, pi, id);
+                macro_boxes::remove(self.session.prj.legacy_mut(), pi, id);
             }
             Some(MacroAction::DeleteVariant(i, name)) => {
                 self.macro_lib.macros[i].remove_variant(&name);
@@ -413,7 +461,7 @@ impl App {
         let strip = self.eng.strip.clone();
         // A number left typed in a strip shown before goes to its terminal first.
         if let Some((id, text)) = pending_number(ui, egui::Id::unique("strip_number"), |id| strips::terminals(&self.session.prj, &strip).iter().any(|t| t.id == id)) {
-            if let Err(e) = commit_number(&mut self.session.prj, id, &text) {
+            if let Err(e) = commit_number(self.session.prj.legacy_mut(), id, &text) {
                 self.notify_error(ctx, e);
             }
         }
@@ -563,7 +611,7 @@ impl App {
         // and jumpers leave it as long as it is.
         if data != before {
             let spares = data.spares != before.spares;
-            let prj = &mut self.session.prj;
+            let prj = self.session.prj.legacy_mut();
             if spares {
                 openecraft_core::panel::refitting(prj, &strip, |prj| prj.strips.insert(strip.clone(), data));
             } else {
@@ -571,10 +619,10 @@ impl App {
             }
         }
         for (key, j) in jumpers_set {
-            strips::set_jumper(&mut self.session.prj, &strip, &key, j);
+            strips::set_jumper(self.session.prj.legacy_mut(), &strip, &key, j);
         }
         if renumber_jumpers {
-            let n = strips::renumber_jumpers(&mut self.session.prj, &strip);
+            let n = self.session.edit(openecraft_core::engine::Origin::Editor, "renumber_jumpers", |p| strips::renumber_jumpers(p, &strip));
             let msg = if n == 1 { tr_fmt!("{}: 1 jumper renumbered", strip) } else { tr_fmt!("{}: {} jumpers renumbered", strip, n) };
             self.notify(ctx, msg);
         }
@@ -582,7 +630,7 @@ impl App {
         // through the checked step.
         let (keyed, renamed): (Vec<_>, Vec<_>) = relabel.into_iter().partition(|r| strips::parse_key(&r.3).1.is_some());
         for (page, sym, _, new) in renamed {
-            if let Err(e) = openecraft_core::panel::relabel_terminal(&mut self.session.prj, &strip, page, sym, &new) {
+            if let Err(e) = openecraft_core::panel::relabel_terminal(self.session.prj.legacy_mut(), &strip, page, sym, &new) {
                 self.notify_error(ctx, e);
             }
         }
@@ -591,7 +639,7 @@ impl App {
             // Placed in the panel layout, the strip takes the length of its blocks after
             // changes of levels and of the order, as `set_terminal`, `set_strip` and
             // `renumber_strip` do.
-            let renumbered = openecraft_core::panel::refitting(&mut self.session.prj, &strip, |prj| {
+            let renumbered = openecraft_core::panel::refitting(self.session.prj.legacy_mut(), &strip, |prj| {
                 let mut refused = None;
                 for (t, level) in levels {
                     refused = strips::set_level(prj, &strip, &t, level).err().or(refused);
@@ -637,7 +685,7 @@ impl App {
         choices.dedup_by(|a, b| a.0 == b.0);
         let mut export: Option<bool> = None;
         let mut picked = Vec::new();
-        let s = &mut self.session.prj.marking;
+        let s = &mut self.session.prj.legacy_mut().marking;
         ui.scope(|ui| {
             ui.label(RichText::new(tr("Wire markers")).strong());
             ui.radio_value(&mut s.wire_text, WireText::Number, tr("Wire number on both ends"));
@@ -686,7 +734,7 @@ impl App {
             });
         });
         for number in picked {
-            parts::ensure_in_project(&mut self.session.prj, &self.parts_db, &number);
+            parts::ensure_in_project(self.session.prj.legacy_mut(), &self.parts_db, &number);
         }
         if let Some(excel) = export {
             let scheme = marking::scheme(&self.session.prj.marking, None).unwrap_or_default();
@@ -724,6 +772,7 @@ impl App {
         let (mut readdress, mut export, mut import) = (false, false, false);
         let mut edits: Vec<(plc::Point, String, String, String)> = Vec::new();
         let mut jump = None;
+        let mut probe: Option<plc::Point> = None;
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Card"));
@@ -760,9 +809,13 @@ impl App {
                     // One cell per widget: a scope (push_id) would put the whole row into
                     // one cell. The ids follow the point, so a row keeps the focus when
                     // its new address sorts it elsewhere.
+                    let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, &[], &points);
                     for p in &points {
                         let key = (p.id, p.channel_index);
-                        ui.label(&p.card);
+                        let probed = shown.plc.contains(&(p.page, p.id));
+                        if ui.selectable_label(probed, &p.card).clicked() {
+                            probe = Some(p.clone());
+                        }
                         ui.label(&p.channel);
                         ui.label(&p.terminal);
                         let mut addr = p.address.clone();
@@ -795,18 +848,19 @@ impl App {
             });
         });
         if data != before {
-            plc::set_card(&mut self.session.prj, &card, data);
+            plc::set_card(self.session.prj.legacy_mut(), &card, data);
         }
         for (point,address,symbolic,comment) in edits {
-            if let Err(problem)=plc::edit_point(&mut self.session.prj,&point,&address,&symbolic,&comment) {
+            if let Err(problem)=plc::edit_point(self.session.prj.legacy_mut(),&point,&address,&symbolic,&comment) {
                 self.notify(ctx,problem);
             }
         }
         if readdress {
-            let n = plc::readdress(&mut self.session.prj, &card);
+            let n = plc::readdress(self.session.prj.legacy_mut(), &card);
             self.notify(ctx, tr_fmt!("{}: {} addresses changed", card, n));
         }
         if export {
+            self.session.analysis_now(&self.plugins);
             let csv = plc::symbol_table(&self.session.prj, &self.session.analysis.netlist);
             self.export(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
         }
@@ -815,6 +869,9 @@ impl App {
         }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
+        }
+        if let Some(p) = probe {
+            self.probe_plc_point(&p);
         }
     }
 }

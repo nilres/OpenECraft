@@ -136,3 +136,110 @@ fn shapes_have_a_size_and_a_length() {
     let poly = Shape { kind: ShapeKind::Polyline, pts: vec![p(0.0, 0.0), p(10.0, 0.0), p(10.0, 5.0)], ..Default::default() };
     assert_eq!(shape_size(&poly), (p(10.0, 5.0), 15.0));
 }
+
+fn styled_layer() -> Layer {
+    Layer {
+        line_type: LineType::Dashed,
+        weight: 0.77,
+        text_size: 4.5,
+        text_bold: true,
+        text_italic: true,
+        transparency: 50,
+        color: Some([200, 0, 0]),
+        plot_style: "Monochrome".into(),
+        ..Layer::new("Styled")
+    }
+}
+
+fn project_with_styled_items(layer: &str) -> Project {
+    let mut prj = Project::default();
+    prj.layers.push(styled_layer());
+    let pg = &mut prj.pages[0];
+    pg.shapes.push(Shape { id: 90, kind: ShapeKind::Line, a: p(20.0, 50.0), b: p(60.0, 50.0), layer: layer.into(), ..Default::default() });
+    pg.texts.push(TextItem { id: 91, pos: p(20.0, 70.0), text: "Note".into(), size: 3.0, layer: layer.into(), ..Default::default() });
+    pg.dimensions.push(Dimension { id: 92, a: p(20.0, 100.0), b: p(60.0, 100.0), layer: layer.into(), ..Default::default() });
+    prj
+}
+
+#[test]
+fn layer_settings_change_the_drawing_and_the_exports() {
+    let plain = crate::svg::page_svg_with(&project_with_styled_items(""), &crate::analysis::Analysis::build(&project_with_styled_items("")), 0);
+    let svg = crate::svg::page_svg_with(&project_with_styled_items("Styled"), &crate::analysis::Analysis::build(&project_with_styled_items("Styled")), 0);
+    assert!(!plain.contains("stroke-width=\"0.77\"") && !plain.contains("font-weight=\"bold\"") && !plain.contains("#e37f7f"));
+    // Weight, line type, colour mixed with the paper (50 %: 200 -> 227, 0 -> 127), text style.
+    assert!(svg.contains("stroke=\"#e37f7f\" stroke-width=\"0.77\" stroke-linecap=\"round\" stroke-dasharray"), "{svg}");
+    assert!(svg.contains("font-weight=\"bold\"") && svg.contains("font-style=\"italic\""));
+    assert!(svg.contains("font-size=\"5.62\""), "text height 4.5 mm");
+    // Dimensions follow weight and line type too.
+    assert!(svg.matches("stroke-width=\"0.77\"").count() >= 3);
+    // Items with their own weight and dashes keep them.
+    let mut prj = project_with_styled_items("Styled");
+    prj.pages[0].shapes[0].width = 1.9;
+    assert!(crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0).contains("stroke-width=\"1.90\""));
+
+    let dxf = crate::dxf::pages_dxf_with(&project_with_styled_items("Styled"), &crate::analysis::Analysis::build(&project_with_styled_items("Styled")), &[0], true);
+    let table = &dxf[dxf.find("USER_STYLED").unwrap()..];
+    let record = &table[..table.find("\n0\nENDTAB").unwrap()];
+    assert_eq!(record.replace('\n', " "), "USER_STYLED 70 0 62 7 6 DASHED 420 13107200 370 80 440 33554559");
+    assert!(dxf.contains("DASHDOT"));
+}
+
+#[test]
+fn dash_dot_layers_draw_strokes() {
+    let mut prj = project_with_styled_items("Styled");
+    prj.layers[0].line_type = LineType::DashDot;
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0);
+    assert!(svg.matches("stroke-width=\"0.77\"").count() > 6, "the line is cut into strokes");
+    assert!(!svg.contains("stroke-width=\"0.77\" stroke-linecap=\"round\" stroke-dasharray"));
+}
+
+#[test]
+fn new_items_land_on_the_default_layer_of_their_kind() {
+    let mut prj = Project::default();
+    prj.layers.push(Layer::new("Notes"));
+    prj.layers.push(Layer { locked: true, ..Layer::new("Frozen") });
+    prj.default_layers = DefaultLayers { text: "Notes".into(), shape: "Frozen".into(), ..Default::default() };
+    assert_eq!(new_item_layer(&prj, "", GraphicKind::Text), "Notes");
+    assert_eq!(new_item_layer(&prj, "", GraphicKind::Dimension), "");
+    assert_eq!(new_item_layer(&prj, "", GraphicKind::Shape), "", "a locked layer takes nothing");
+    assert_eq!(new_item_layer(&prj, "Frozen", GraphicKind::Text), "Frozen", "the active layer wins");
+}
+
+#[test]
+fn old_files_load_with_default_layer_settings() {
+    let l: Layer = serde_json::from_str(r#"{"name":"A","visible":true,"locked":false,"print":true}"#).unwrap();
+    assert_eq!(l, Layer::new("A"));
+    let json = serde_json::to_string(&Layer::new("A")).unwrap();
+    assert!(!json.contains("weight") && !json.contains("line_type") && !json.contains("transparency"));
+    let back: Layer = serde_json::from_str(&serde_json::to_string(&styled_layer()).unwrap()).unwrap();
+    assert_eq!(back, styled_layer());
+    let prj = Project::default();
+    assert!(!serde_json::to_string(&prj).unwrap().contains("default_layers"));
+    let mut prj = prj;
+    prj.default_layers.text = "Notes".into();
+    let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
+    assert_eq!(back.default_layers.text, "Notes");
+}
+
+#[test]
+fn renaming_or_removing_a_layer_follows_the_default_layers() {
+    let mut prj = Project::default();
+    prj.layers.push(Layer::new("Notes"));
+    prj.default_layers.text = "Notes".into();
+    rename_layer(&mut prj, "Notes", "Notes2");
+    assert_eq!(prj.default_layers.text, "Notes2");
+    assert_eq!(new_item_layer(&prj, "", GraphicKind::Text), "Notes2");
+    remove_layer(&mut prj, "Notes2");
+    assert_eq!(prj.default_layers.text, "");
+    prj.default_layers.shape = "Gone".into();
+    assert_eq!(new_item_layer(&prj, "", GraphicKind::Shape), "", "an unknown layer takes nothing");
+}
+
+#[test]
+fn text_bounds_follow_the_text_style_of_the_layer() {
+    let mut prj = project_with_styled_items("Styled");
+    let t = prj.pages[0].texts[0].clone();
+    let styled = crate::render::text_bounds(&prj, 0, &t);
+    prj.layers[0].text_size = 0.0;
+    assert!(styled.width() > crate::render::text_bounds(&prj, 0, &t).width());
+}

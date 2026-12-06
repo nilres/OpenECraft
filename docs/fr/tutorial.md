@@ -33,6 +33,13 @@ ci-dessous peuvent y être essayées.
   fractionné (*Fichier › Enregistrer comme projet fractionné…*) : un dossier avec l'index
   `<name>.oecp` et un petit fichier par page, appareil et article, de sorte qu'une
   modification ne touche que les fichiers qu'elle concerne.
+- Le premier *Fichier › Enregistrer* d'un nouveau projet écrit, dans la version de bureau, un **dossier de projet** `Name.oecproj`
+  (le dossier contient le fichier `Name.oecproj` avec le nom, le format de fichier,
+  l'ID du projet et les normes, `project.oecdb` (les pages et les données dans une base SQLite), le dossier `documents` pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
+  un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`).
+  Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
+  nouveau dossier. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
+  `library`, dans un seul fichier à envoyer. Limites : les fichiers de `library`, `documents` et `models` sont encore écrits l'un après l'autre, hors de la transaction de la base ; gardez une copie ou utilisez git. Les lignes du projet sont dans la base, qu'un enregistrement écrit en une transaction ; un dossier de fichiers fractionnés (une version plus ancienne) est converti à l'ouverture, après une copie sous `<dossier>.split.bak`. La version web garde son fichier unique.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
   d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit

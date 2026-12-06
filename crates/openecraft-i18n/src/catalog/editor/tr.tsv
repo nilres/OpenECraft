@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = anma gücünün tipik değeri
 0: no wrapping	0: kaydırma yok
 1 cable duct	1 kablo kanalı
+1 connection drawn automatically	1 bağlantı otomatik olarak çizildi
 1 device	1 cihaz
 1 door	1 kapı
 1 project on the server	Sunucuda 1 proje
@@ -79,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil, nötr alanları belirli bir sistemin sütun adlarıyla eşler (ör. SAP'de ERP numarası için MATNR). Eşleme yoksa İngilizce ve Almanca yaygın adlar tanınır.
 A project definition based on this one, with its own defaults and scheme	Kendi varsayılanları ve şemasıyla bu tanıma dayanan bir proje tanımı
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Bunun yerine dosya yöneticisinden açılan proje dosyası açılır. Son oturumun kaydedilmemiş değişiklikleri sormadan asla atılmaz.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Proje klasörü bir dosya klasörüdür: tarayıcı onu açamaz. Önce bir proje dosyasına (.oec) dönüştürün.
 A reference point at the origin of the plant	Tesisin orijininde bir referans noktası
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Rapor bloğu, bir raporun sayfalarını oluşturur (ör. şerit başına bir klemens şeması) ve bunları günceller.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Senaryo cihazlara kumanda eder, zamanın geçmesini sağlar ve ne beklendiğini belirtir; proje kontrolü her senaryoyu oynatır.
@@ -112,6 +114,7 @@ Add filter	Filtre ekle
 Add folder…	Klasör ekle…
 Add group	Grup ekle
 Add missing parts of the example catalog	Örnek kataloğun eksik parçalarını ekle
+Add pane	Panel ekle
 Add part…	Parça ekle…
 Add profile for this connector	Bu bağlayıcı için profil ekle
 Add rule	Kural ekle
@@ -238,6 +241,7 @@ At the top level	En üst düzeyde
 Attach an enclosure here	Buraya pano ekle
 Author	Yazar
 Auto-connect	Otomatik bağla
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Otomatik bağla, kollarına bakan boş bağlantı noktası bulamadı: eksik telleri ona çizin ya da onu boş bağlantı noktalarıyla aynı hizaya yerleştirin
 Auto-connect selection	Seçimi otomatik bağla
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Otomatik (potansiyel tanımından)
@@ -469,6 +473,8 @@ Columns × rows	Sütun × satır
 Columns, filter, sort order and rows of the report pages	Rapor sayfalarının sütunları, filtresi, sıralaması ve satırları
 Columns: {}	Sütunlar: {}
 Comma	Virgül
+Command line	Komut satırı
+Command…	Komut…
 Comment #{} – {} {}	Yorum #{} – {} {}
 Comment on the current page	Geçerli sayfaya yorum
 Comments ({} open)	Yorumlar ({} açık)
@@ -576,21 +582,21 @@ DC leads	DC kabloları
 DRAFT	TASLAK
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	Geçerli dilde TASLAK, ONAY İÇİN ve ONAYLANDI; yayımlandıktan sonra hiçbir şey
 DWG import failed: {}	DWG içe aktarımı başarısız oldu: {}
-DWG imported as page {}: {} lines, {} texts	DWG, {} sayfası olarak içe aktarıldı: {} çizgi, {} metin
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG, {} sayfası olarak içe aktarıldı: {} çizgi, {} metin (içe aktarılmayan: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin (içe aktarılmayan: {})
 DXF import failed: {}	DXF içe aktarma başarısız oldu: {}
-DXF imported as page {}: {} lines, {} texts	DXF, {} sayfası olarak içe aktarıldı: {} çizgi, {} metin
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF, {} sayfası olarak içe aktarıldı: {} çizgi, {} metin (içe aktarılmayan: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin (içe aktarılmayan: {})
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
 Dead	Gerilimsiz
 Decimals	Ondalık basamak
 Default	Varsayılan
-Default (part data or definition)	Varsayılan (parça verileri veya tanım)
 Default ({})	Varsayılan ({})
 Default for new projects	Yeni projeler için varsayılan
 Default label	Varsayılan yazı
 Default medium	Varsayılan ortam
+Default of the definition	Tanımın varsayılanı
 Default rules	Varsayılan kurallar
 Default values	Varsayılan değerler
 Define	Tanımla
@@ -757,7 +763,7 @@ Draw inner walls	İç duvar çiz
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Arsa sınırını vaziyet planında çizin: köşelere tıklayın, kapatmak için ilkine tıklayın veya Enter'a basın; tüm binalar içinde kalmalıdır
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Arsa sınırını vaziyet planında çizin; tüm binalar içinde kalmalıdır
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Sayfayı kendiniz çizin: her sayfa için grafikler ve her satır için tekrarlanan bir satır çizimi; metinler sütunları yer tutucu olarak alır
-Draw the three wires of the T-junction to it: one in its direction and two across	T parçasının üç telini ona çizin: biri yönünde, ikisi enine
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T parçasının üç telini ona çizin ya da otomatik bağlamayı açıp onu boş bağlantı noktalarına bakacak şekilde yerleştirin
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Köşenin iki telini ona çizin ya da otomatik bağlamayı açıp onu boş bağlantı noktalarına bakacak şekilde yerleştirin
 Draw walls	Duvar çiz
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Ona dört yönden de tel çizin ya da otomatik bağlamayı açıp onu boş bağlantı noktalarına bakacak şekilde yerleştirin
@@ -767,7 +773,7 @@ Drawing area {} x {} mm, column width {} mm	Çizim alanı {} x {} mm, sütun gen
 Drawing as new page	Yeni sayfa olarak çizim
 Drawn as a connection dot; the routing stays	Bağlantı noktası olarak çizilir; yönlendirme kalır
 Drawn form	Çizilmiş form
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Tablo yerine şeridi klemensleri ve köprüleriyle veya kabloları damarlarıyla birlikte çizer; formun sütunları kullanılmaz
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Tablo yerine şeridi klemensleri ve köprüleriyle, kabloları damarlarıyla veya bakır baraları atölye için çizer; formun sütunları kullanılmaz
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Sembolü daha büyük veya küçük çizer; metinleri boyutunu korur ve bağlı teller onu izler
 Drilling list (CSV)	Delik listesi (CSV)
 Drilling list of this face (CSV)	Bu yüzeyin delik listesi (CSV)
@@ -938,7 +944,6 @@ Formula	Formül
 Formulas	Formüller
 Form…	Form…
 Forward	İleri
-Frame	Çerçeve
 Frame of all pages that do not choose one	Kendi çerçevesini seçmeyen tüm sayfaların çerçevesi
 Free air	Serbest havada
 Free air factor	Serbest hava faktörü
@@ -951,13 +956,13 @@ Freestanding PV array {}: {} modules, {} kWp	Arazi tipi PV dizisi {}: {} modül,
 Freestanding PV arrays	Arazi tipi PV dizileri
 Freeze all routes	Tüm güzergâhları dondur
 Freeze route	Güzergâhı dondur
-Frequency	Frekans
 From / to	Başlangıç / hedef
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
 From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
+From the part data	Parça verilerinden
 From the top left corner of the drawing area	Çizim alanının sol üst köşesinden
 From – to	Başlangıç – bitiş
 Full screen	Tam ekran
@@ -1204,7 +1209,6 @@ Last save confirmed by the project server: {}	Proje sunucusunun onayladığı so
 Last {} s	Son {} s
 Later in the order of the pages	Sayfa sırasında daha sonra
 Latitude, longitude	Enlem, boylam
-Layer	Katman
 Layer {}	Katman {}
 Layer: {}	Katman: {}
 Layers of graphics, texts, dimensions and images	Grafik, metin, ölçü ve görüntü katmanları
@@ -1535,7 +1539,7 @@ Node	Düğüm
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 Not a page template file: {}	Sayfa şablonu dosyası değil: {}
-Not a point: type x y or @dx dy	Nokta değil: x y veya @dx dy yazın
+Not a point: type x y, @dx dy or @length<angle	Nokta değil: x y, @dx dy veya @uzunluk<açı yazın
 Not a symbol library: {}	Sembol kütüphanesi değil: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Değiştirilmedi, kilit reddedildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not changed: {}	Değiştirilmedi: {}
@@ -2611,7 +2615,8 @@ Twin ferrules where two wires share a connection point	İki telin bir bağlantı
 Two fingers	İki parmak
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	İki kanat, her biri dış kenarından menteşeli; kapıdaki cihazlar ortalarının altındaki kanatla birlikte hareket eder
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Burada iki tel dik açıyla birleşmeli. Otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Bir nokta yazın ve Enter'a basın: mm cinsinden x y veya son noktaya göre @dx dy; geçerli aracın tıklaması gibi davranır
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Durum çubuğuna düzenleyicinin veya bir eklentinin komutunu adıyla ya da kısa bir takma adla (l çizgi, rec dikdörtgen, sa kaydet) yazın ve Enter'a basın
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Bir nokta yazın ve Enter'a basın: mm cinsinden x y, son noktaya göre @dx dy veya @uzunluk<açı (derece); geçerli aracın tıklaması gibi davranır
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Arayüz ölçeği
 Understood	Anlaşıldı
@@ -2776,6 +2781,7 @@ Wrap width (mm)	Kaydırma genişliği (mm)
 Write the file for the other system; later imports detect conflicts against this export	Diğer sistem için dosyayı yaz; sonraki içe aktarımlar bu dışa aktarıma göre çakışmaları algılar
 Writes the program into the project; a running simulation starts at rest with it	Programı projeye yazar; çalışan bir simülasyon bu programla durağan durumda yeniden başlar
 Writing…	Yazıyor…
+Written by a newer version (format {}): open read-only	Daha yeni bir sürüm tarafından yazıldı (biçim {}): salt okunur açıldı
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-AA-GG
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.
@@ -2995,6 +3001,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} şemada: {} kablosu, {} kaynağından
 {} is neither in the parts database nor on the parts server	{} ne parça veritabanında ne de parça sunucusunda var
 {} is not an enclosure: only enclosures can be dropped here	{} bir pano değil: buraya yalnızca panolar bırakılabilir
+{} is not available now	{} şu anda kullanılamıyor
 {} is not in the disk image	{} disk görüntüsünde yok
 {} is not in the parts database yet: import it, then drag it here	{} henüz parça veritabanında değil: içe aktarın, sonra buraya sürükleyin
 {} is not made for wall mounting: place it on a mounting rail	{} duvara montaj için uygun değil: bir montaj rayına yerleştirin

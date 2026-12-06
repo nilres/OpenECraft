@@ -22,27 +22,27 @@ impl App {
     }
 
     pub(super) fn layout_spaces_pane(&mut self, ui: &mut egui::Ui) {
-        self.panel_ui.navigator(ui, &mut self.session.prj, &self.parts_db);
+        self.panel_ui.navigator(ui, self.session.prj.legacy_mut(), &self.parts_db);
     }
 
     pub(super) fn layout_properties_pane(&mut self, ui: &mut egui::Ui) {
         egui::ScrollArea::vertical().id_salt("panel_props").auto_shrink([false, false]).show(ui, |ui| {
             if !self.roof_properties(ui) {
-                self.panel_ui.properties(ui, &mut self.session.prj, &self.session.analysis, &self.parts_db);
+                self.panel_ui.properties(ui, self.session.prj.legacy_mut(), &self.session.analysis, &self.parts_db);
             }
         });
     }
 
     pub(super) fn layout_view_pane(&mut self, ui: &mut egui::Ui) {
-        self.panel_ui.canvas(ui, &mut self.session.prj, &self.session.analysis, &self.parts_db);
+        self.panel_ui.canvas(ui, self.session.prj.legacy_mut(), &self.session.analysis, &self.parts_db);
     }
 
     pub(super) fn wiring_checklist_pane(&mut self, ui: &mut egui::Ui) {
         self.mounting_ui.mode_switch(ui);
         if self.mounting_ui.active {
-            self.mounting_ui.checklist(ui, &mut self.session.prj, &mut self.panel_ui);
+            self.mounting_ui.checklist(ui, self.session.prj.legacy_mut(), &mut self.panel_ui);
         } else {
-            self.wiring_ui.checklist(ui, &mut self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_ui.checklist(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
         }
     }
 
@@ -56,15 +56,15 @@ impl App {
 
     fn workbench(&mut self, ui: &mut egui::Ui) {
         if self.mounting_ui.active {
-            self.mounting_ui.workbench(ui, &mut self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.mounting_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
         } else {
-            self.wiring_ui.workbench(ui, &mut self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
         }
     }
 
     /// After the panes: the requests of the panel layout and the assistants.
     pub(super) fn layout_requests(&mut self, ctx: &egui::Context, idx: &Index) {
-        self.panel_ui.dialogs(ctx, &mut self.session.prj, &self.parts_db);
+        self.panel_ui.dialogs(ctx, self.session.prj.legacy_mut(), &self.parts_db);
         if let Some(drop) = self.panel_ui.fetch_part.take() {
             self.fetch_enclosure(ctx, drop);
         }
@@ -99,7 +99,7 @@ impl App {
                         self.export(ctx, format!("{what}{base}.dxf"), (tr("DXF drawing"), "dxf"), content);
                     }
                     NcFormat::Dwg => {
-                        let content = openecraft_core::dwg::nc_dwg(&self.session.prj, ei, face);
+                        let content = openecraft_formats::dwg::nc_dwg(&self.session.prj, ei, face);
                         self.export_dwg(ctx, format!("{what}{base}.dwg"), content);
                     }
                     NcFormat::Csv => {

@@ -2,7 +2,7 @@
 //! user opens (projects, parts, libraries, drawings, tables, …).
 
 use super::*;
-use crate::jobs::Job;
+use crate::jobs::{Job, Outcome};
 use openecraft_ui::part_editor as pe;
 
 /// What an export or import on another thread brings back.
@@ -31,32 +31,45 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
-        if self.remote.shared.is_some() && !save_as {
+        if let Err(e) = self.session.refuse_write() {
+            return self.notify_warning(ctx, e);
+        }
+        // The server and the vault belong to the main project.
+        let main = self.current == crate::projects::MAIN;
+        if main && self.remote.shared.is_some() && !save_as {
             if !self.save_remote(Vec::new()) {
                 self.notify_warning(ctx, self.remote.status.clone());
             }
             return;
         }
         // A project opened from the vault (and not saved locally since) goes back to it.
-        if self.vault.origin.is_some() && self.vault.signed_in && self.session.file_name.is_none() && !save_as {
-            self.check_in_project();
+        if main && self.vault.origin.is_some() && self.vault.signed_in && self.session.file_name.is_none() && !save_as {
+            self.check_in_project(ctx);
             return;
         }
         // Opened in the browser with a file or folder to write back to.
         if !save_as && self.web_target.is_some() {
             return self.write_back(ctx);
         }
-        let filter = (tr("OpenECraft project"), PROJECT_EXT);
+        let ext = self.project_ext();
+        let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
             (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked).map(|foreign| Some((path.clone(), foreign))),
             // On the desktop the file name decides: an index file saves a split project.
-            _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(PROJECT_EXT), filter) {
+            _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(path).map(Some),
                 None => Ok(None),
             },
-            _ => self.io.save_as(&self.save_name(PROJECT_EXT), filter, &self.session.prj.to_json()).map(|path| path.map(|p| (p, 0))),
+            _ => self.io.save_as(&self.save_name(ext), filter, &self.session.prj.to_json()).map(|path| path.map(|p| (p, 0))),
         };
         self.saved(ctx, result);
+    }
+
+    /// Extension Save suggests: `.oecproj` (a project folder, saved per operation) on the
+    /// desktop for a new project and for a project folder; the single file elsewhere
+    /// (the web editor downloads one file) and for projects opened from a file.
+    pub(super) fn project_ext(&self) -> &'static str {
+        save_ext(self.session.file_name.as_deref(), FileIo::can_save_in_place())
     }
 
     /// Writes the project back to the file or folder the browser opened it from; the
@@ -96,7 +109,9 @@ impl App {
                     *known = files;
                 }
                 self.session.mark_saved_at(state);
-                self.recovery = None;
+                if self.current == crate::projects::MAIN {
+                    self.recovery = None;
+                }
                 let name = self.session.file_name.clone().unwrap_or_default();
                 self.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&name)));
             }
@@ -122,6 +137,9 @@ impl App {
     /// Saves the project as a split project: a folder of small files for version
     /// control (desktop only).
     pub(super) fn save_split(&mut self, ctx: &egui::Context) {
+        if let Err(e) = self.session.refuse_write() {
+            return self.notify_warning(ctx, e);
+        }
         let Some(path) = self.io.pick_save(&self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
         let result = self.write_project_as(std::path::Path::new(&path).with_extension(io::INDEX_EXT).display().to_string());
         self.saved(ctx, result.map(Some));
@@ -139,37 +157,52 @@ impl App {
     /// Writes the project to a path the user chose; returns where it went (a split
     /// project chosen among other files gets a folder of its own).
     fn write_project_as(&mut self, path: String) -> Result<(String, usize), String> {
-        let path = if io::is_split(&path) { openecraft_core::storage::folder::place(std::path::Path::new(&path)).display().to_string() } else { path };
+        let path = if io::is_split(&path) {
+            openecraft_core::store::split_folder::place(std::path::Path::new(&path)).display().to_string()
+        } else if openecraft_core::store::layout::is_manifest(std::path::Path::new(&path)) {
+            openecraft_core::store::layout::place(std::path::Path::new(&path)).display().to_string()
+        } else {
+            path
+        };
         io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked).map(|foreign| (path, foreign))
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a
     /// split project that another program changed meanwhile (git), the project is
     /// read again: it then holds their changes next to those just saved.
-    fn saved(&mut self, ctx: &egui::Context, result: Result<Option<(String, usize)>, String>) {
+    pub(super) fn saved(&mut self, ctx: &egui::Context, result: Result<Option<(String, usize)>, String>) {
         match result {
             Ok(Some((path, foreign))) => {
                 self.remember_recent(&path);
-                if io::is_split(&path) {
+                let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
+                if io::is_split(&path) || folder {
                     // Other copies of the folder may be edited from now on.
-                    self.session.prj.scatter_ids();
+                    self.session.prj.legacy_mut().scatter_ids();
                 }
                 self.session.file_name = Some(path.clone());
                 self.session.mark_saved();
+                // A project folder takes every change from now on.
+                self.session.attach_store();
                 // Saved as another file (a download in the browser): Save no longer
                 // writes back to the file or folder that was opened.
                 self.web_target = None;
                 self.web_saving = None;
                 self.release_handles();
                 // Saved locally: no longer a copy of the server project.
-                self.recovery = None;
+                if self.current == crate::projects::MAIN {
+                    self.recovery = None;
+                }
                 if foreign == 0 {
                     self.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
                     return;
                 }
+                if folder {
+                    self.notify_warning(ctx, tr_fmt!("Saved {}. Another program changed files of the project meanwhile ({}): they were kept; open the project again to see them", io::short_name(&path), foreign));
+                    return;
+                }
                 // The files of others are read in; the undo steps keep them.
                 let names = self.session.tracked.as_ref().map(|t| t.foreign().clone()).unwrap_or_default();
-                match openecraft_core::storage::folder::open_tracked(std::path::Path::new(&path)) {
+                match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                     Ok((disk, _, tracked)) => {
                         self.session.take_over(&disk, &names, tracked);
                         self.editor.selection.clear();
@@ -194,7 +227,7 @@ impl App {
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => {
-                let (blocks, schemes) = openecraft_core::forms::merge(&mut self.session.prj, lib);
+                let (blocks, schemes) = openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib);
                 self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", blocks, schemes));
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
@@ -271,11 +304,9 @@ impl App {
             });
         });
         if run {
-            let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
-            let shown: Vec<String> = e.params.iter().zip(&texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-            match super::plugins_ui::form_args(&params, &shown) {
-                Ok(args) => {
-                    self.run_exporter_with(ctx, &e, lang.as_deref(), args);
+            match self.export_form_args(&e, lang.as_deref(), &texts) {
+                Ok((name, args)) => {
+                    self.start_export(ctx, &e, lang.as_deref(), name, args);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
@@ -289,16 +320,41 @@ impl App {
     /// Runs an export on another thread (with an analysis of its own, so that the
     /// editor goes on); the file is saved once it is ready.
     pub(super) fn run_exporter_with(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) {
+        let (name, args) = self.export_args(e, lang, extra, true);
+        self.start_export(ctx, e, lang, name, args);
+    }
+
+    /// File name and arguments of an export from the texts of its form; a page left
+    /// empty there stays empty (all pages where the page is optional).
+    fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
+        let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
+        let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
+        let args = super::plugins_ui::form_args(&params, &shown)?;
+        Ok(self.export_args(e, lang, args, false))
+    }
+
+    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
         let (title, extension) = (text(&e.title).to_string(), e.extension.clone());
-        let (name, args) = self.export_args(e, lang, extra);
         let mut snapshot = self.session.snapshot(&self.plugins);
         let (e, lang) = (e.clone(), lang.map(String::from));
         let label = tr_fmt!("Exporting {}", name);
-        self.jobs.push(Job::start(label, ctx, move || {
+        let (analysing, writing) = (tr("Analysing the project"), tr("Making the file"));
+        self.jobs.push(Job::start_with(label, ctx, move |job| {
+            // Cancelling takes effect at the steps; one step itself is not interrupted.
+            job.progress(0.0, analysing);
             let out = match lang.as_deref() {
-                Some(l) => export_in(&snapshot.prj, snapshot.reports.clone(), &e, l, &args),
+                Some(l) => {
+                    if job.cancelled() {
+                        return Done::Export { name, title, extension, out: Err(String::new()) };
+                    }
+                    export_in(&snapshot.prj, snapshot.reports.clone(), &e, l, &args)
+                }
                 None => {
                     let an = snapshot.analyse();
+                    if job.cancelled() {
+                        return Done::Export { name, title, extension, out: Err(String::new()) };
+                    }
+                    job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
@@ -308,8 +364,11 @@ impl App {
 
     /// File name and content of an export, made at once; exporters that take a page get
     /// the current one.
-    pub(super) fn exporter_output(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
-        let (name, args) = self.export_args(e, lang, extra);
+    pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
+        if lang.is_none() {
+            self.session.analysis_now(&self.plugins);
+        }
+        let (name, args) = self.export_args(e, lang, extra, true);
         let result = match lang {
             Some(l) => export_in(&self.session.prj, self.plugins.reports().cloned().collect(), e, l, &args),
             None => (e.run)(&self.session.prj, &self.session.analysis, &Args(&args)),
@@ -321,16 +380,24 @@ impl App {
     pub(super) fn poll_jobs(&mut self, ctx: &egui::Context) {
         let mut i = 0;
         while i < self.jobs.len() {
-            let Some(done) = self.jobs[i].take() else {
+            let Some(outcome) = self.jobs[i].take_outcome() else {
                 i += 1;
                 continue;
             };
             let job = self.jobs.remove(i);
+            let done = match outcome {
+                Outcome::Done(done) => Ok(done),
+                Outcome::Cancelled => {
+                    self.notify(ctx, tr_fmt!("{} cancelled", job.label));
+                    continue;
+                }
+                Outcome::Failed(err) => Err(err),
+            };
             match done {
                 Ok(Done::Export { name, title, extension, out: Ok(out) }) => self.export_bytes(ctx, name, (&title, &extension), &out),
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => {
-                    let msg = match model.and_then(|m| self.parts_ui.assign_model(&name, m, &mut self.parts_db, &mut self.session.prj)) {
+                    let msg = match model.and_then(|m| self.parts_ui.assign_model(&name, m, &mut self.parts_db, self.session.prj.legacy_mut())) {
                         Ok(m) => m,
                         Err(e) => tr_fmt!("Model import failed: {}", e),
                     };
@@ -338,7 +405,7 @@ impl App {
                 }
                 Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
-                    let msg = self.buildings_ui.floor.read(&mut self.session.prj, level, name, sheets);
+                    let msg = self.buildings_ui.floor.read(self.session.prj.legacy_mut(), level, name, sheets);
                     self.notify(ctx, msg);
                 }
                 Ok(Done::FloorPlan { sheets: Err(e), .. }) => self.notify_error(ctx, tr_fmt!("Floor plan import failed: {}", e)),
@@ -348,18 +415,22 @@ impl App {
     }
 
     /// What runs on another thread, for the status bar.
-    pub(super) fn jobs_running(&self) -> Vec<&str> {
-        self.jobs.iter().map(|j| j.label.as_str()).collect()
+    pub(super) fn jobs_running(&self) -> &[Job<Done>] {
+        &self.jobs
     }
 
     /// File name and arguments of an export; exporters that take a page get the current
-    /// one.
-    fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> (String, Map<String, serde_json::Value>) {
+    /// one when `current_page` and none is given. The file name names the page exported.
+    fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
         let takes = |n: &str| e.params.iter().any(|p| p.name == n);
-        let page = self.session.prj.pages[self.session.page].name.clone();
+        let mut args = extra;
+        if current_page && takes("page") && !args.contains_key("page") {
+            args.insert("page".into(), self.session.prj.pages[self.session.page].name.clone().into());
+        }
         let base = self.suggested_name("x");
         let base = base.trim_end_matches(".x");
-        let mut stem = if takes("page") {
+        let page = args.get("page").filter(|_| takes("page")).map(|p| p.as_str().map_or_else(|| p.to_string(), String::from));
+        let mut stem = if let Some(page) = page {
             format!("{base}_page_{page}")
         } else if e.extension == "csv" {
             format!("{base}_{}", e.name)
@@ -370,10 +441,6 @@ impl App {
             stem = format!("{stem}_{l}");
         }
         let name = format!("{stem}.{}", e.extension);
-        let mut args = extra;
-        if takes("page") && !args.contains_key("page") {
-            args.insert("page".into(), page.into());
-        }
         if takes("file") {
             args.insert("file".into(), name.clone().into());
         }
@@ -420,15 +487,27 @@ impl App {
         }
     }
 
+    fn import_plot_styles(&mut self, ctx: &egui::Context, bytes: &[u8]) {
+        match openecraft_core::plotstyle::parse(bytes) {
+            Ok(table) => {
+                self.session.prj.legacy_mut().plot_table = Some(table);
+                self.notify(ctx, tr("Plot style table taken over; the PDF and SVG exports use it"));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     pub(super) fn poll_loaded(&mut self, ctx: &egui::Context) {
         let Some(loaded) = self.io.poll() else { return };
         match loaded.purpose {
-            Purpose::Project => {
+            Purpose::Project | Purpose::ProjectInWindow => {
                 let mut loaded = loaded;
-                self.open_loaded_project(ctx, &mut loaded);
+                let new_window = loaded.purpose == Purpose::ProjectInWindow;
+                self.open_loaded_project(ctx, &mut loaded, new_window);
                 self.release_handles();
             }
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
+                Ok((_, conv, _)) if conv.newer() => self.notify_error(ctx, tr_fmt!("{} was written by a newer version (format {}): open it with that version", io::short_name(&loaded.name), conv.from)),
                 Ok((t, _, _)) => {
                     let prj = openecraft_core::project_templates::from_template(&t, tr("New project"), &openecraft_ui::io::today());
                     self.replace_project(prj, None);
@@ -445,7 +524,7 @@ impl App {
                     Done::Model { name, model }
                 }));
             }
-            Purpose::PlcTable => match openecraft_core::plc::import_symbol_table(&mut self.session.prj, &loaded.text()) {
+            Purpose::PlcTable => match openecraft_core::plc::import_symbol_table(self.session.prj.legacy_mut(), &loaded.text()) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} PLC function texts updated", n)),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Symbol table import failed: {}", e)),
             },
@@ -455,7 +534,7 @@ impl App {
             Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") => {
                 match openecraft_core::symlib::ema::decode_with_library(&openecraft_edz::decode_text(&loaded.bytes), &self.session.prj.symbols) {
                     Ok(variants) => {
-                        let n = openecraft_core::symlib::ema::import_project(&mut self.session.prj, &variants);
+                        let n = openecraft_core::symlib::ema::import_project(self.session.prj.legacy_mut(), &variants);
                         for m in variants.iter().filter_map(openecraft_core::macros::eplan_window) {
                             match self.macro_lib.macros.iter_mut().find(|old| old.name == m.name) {
                                 Some(old) if old.clip.symbol_defs.is_empty() => old.clip.symbol_defs = m.clip.symbol_defs,
@@ -474,7 +553,7 @@ impl App {
             Purpose::Symbols if openecraft_core::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
             Purpose::Symbols => match openecraft_core::symlib::SymbolLibrary::from_json(&loaded.text()) {
                 Ok(lib) => {
-                    let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.symbols, lib);
+                    let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, lib);
                     self.symed.open = true;
                     self.notify(ctx, tr_fmt!("{} symbols added, {} replaced", added, replaced));
                 }
@@ -500,7 +579,7 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Table import failed: {}", e)),
                 }
             }
-            Purpose::Dictionary => match translation::from_csv(&mut self.session.prj, &loaded.text()) {
+            Purpose::Dictionary => match translation::from_csv(self.session.prj.legacy_mut(), &loaded.text()) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} translations imported", n)),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
             },
@@ -508,7 +587,7 @@ impl App {
             Purpose::Aml | Purpose::DeviceDescription => self.plc_file_loaded(ctx, loaded.purpose, &loaded.name, &loaded.text()),
             Purpose::StructureTemplate => match structure::Structures::from_json(&loaded.text()) {
                 Ok(file) => {
-                    let n = self.session.prj.structures.merge(&file);
+                    let n = self.session.prj.legacy_mut().structures.merge(&file);
                     self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
                 }
                 Err(e) => self.notify_error(ctx, e),
@@ -516,9 +595,10 @@ impl App {
             Purpose::Document => self.load_document(ctx, &loaded),
             Purpose::Image => self.load_image(ctx, &loaded),
             Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
+            Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
                 Ok(lib) => {
-                    let n = openecraft_core::page_templates::merge(&mut self.session.prj, lib);
+                    let n = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
                     self.notify(ctx, tr_fmt!("Imported {} page templates", n));
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
@@ -527,13 +607,13 @@ impl App {
                 Ok((prj, _, _)) => self.compare_ui.set_file(io::short_name(&loaded.name), prj),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::ChangeRequests => match openecraft_core::review::import_requests(&mut self.session.prj, &loaded.text()) {
+            Purpose::ChangeRequests => match openecraft_core::review::import_requests(self.session.prj.legacy_mut(), &loaded.text()) {
                 Ok((added, updated)) => self.notify(ctx, tr_fmt!("{} change requests added, {} updated", added, updated)),
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match openecraft_core::pdf_comments::import(&mut self.session.prj, &loaded.bytes, &user, &date) {
+                match openecraft_core::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
@@ -549,14 +629,12 @@ impl App {
                 }
             }
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
-            Purpose::SettingsScheme => match openecraft_core::settings_scheme::apply(&mut self.session.prj, &loaded.text()) {
-                Ok(parts) => {
-                    let names: Vec<&str> = parts.iter().map(|p| tr(p)).collect();
-                    self.notify(ctx, tr_fmt!("Settings taken over: {}", names.join(", ")));
-                }
+            Purpose::SettingsScheme => match openecraft_core::settings_scheme::apply(self.session.prj.legacy_mut(), &loaded.text()) {
+                Ok(parts) => self.notify(ctx, tr_fmt!("Settings taken over: {}", parts.iter().map(|p| tr(p)).collect::<Vec<_>>().join(", "))),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::CheckScheme => match openecraft_core::checks::apply_scheme(&mut self.session.prj, &loaded.text()) {
+            Purpose::PlotStyles => self.import_plot_styles(ctx, &loaded.bytes),
+            Purpose::CheckScheme => match openecraft_core::checks::apply_scheme(self.session.prj.legacy_mut(), &loaded.text()) {
                 Ok(()) => self.notify(ctx, tr("Check scheme taken over")),
                 Err(e) => self.notify_error(ctx, e),
             },
@@ -580,7 +658,7 @@ impl App {
     fn picture_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = crate::io::short_name(&loaded.name).to_string();
         match openecraft_core::forms::picture(&name, &loaded.bytes) {
-            Some(pic) if loaded.purpose == Purpose::Logo => self.session.prj.info.logo = Some(pic),
+            Some(pic) if loaded.purpose == Purpose::Logo => self.session.edit(openecraft_core::engine::Origin::Editor, "set_logo", |prj| prj.info.logo = Some(pic)),
             Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(pic.file),
             Some(pic) => self.forms_ui.picture_loaded(pic),
             None => self.notify(ctx, tr_fmt!("{} is not a PNG or JPEG image", name)),
@@ -660,6 +738,7 @@ impl App {
         match (importer.run)(bytes, &Args(&args)) {
             Ok(got) => {
                 self.opened = None;
+                self.opened_newer = None;
                 self.replace_project(got.project, None);
                 let note = if got.left_out.is_empty() { tr_fmt!("Imported {}", name) } else { tr_fmt!("Imported {}. Not imported: {}", name, got.left_out.join("; ")) };
                 self.notify_ok(ctx, note);
@@ -670,7 +749,7 @@ impl App {
 
     /// A project file or archive replaces the open project; the file of another
     /// program an importer reads is imported.
-    pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &mut Loaded) {
+    pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &mut Loaded, new_window: bool) {
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
         }
@@ -686,7 +765,7 @@ impl App {
                     self.replace_project(prj, None);
                     if target.is_some() {
                         self.session.file_name = Some(io::short_name(&loaded.name).to_string());
-                        self.session.prj.scatter_ids();
+                        self.session.prj.legacy_mut().scatter_ids();
                         self.session.mark_saved();
                     }
                     self.web_target = target;
@@ -703,15 +782,20 @@ impl App {
         match io::open_project(&loaded.name, &loaded.bytes) {
             Ok((prj, conv, is_archive, tracked)) => {
                 self.opened = tracked;
+                self.opened_newer = conv.newer().then_some(conv.from);
+                let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
                 // An archive is opened like a new project: saving writes a project file.
                 // Opened in the browser with a handle, saving writes it back.
                 let file = (!is_archive).then(|| loaded.name.clone());
-                self.replace_project(prj, file);
-                if let Some(handle) = loaded.handle {
-                    self.session.file_name = Some(loaded.name.clone());
-                    self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                if new_window {
+                    self.open_project_window(prj, file);
+                } else {
+                    self.replace_project(prj, file);
+                    if let Some(handle) = loaded.handle {
+                        self.session.file_name = Some(loaded.name.clone());
+                        self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                    }
                 }
-                let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(&loaded.name)));
                 self.notify_ok(ctx, note);
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
@@ -761,12 +845,12 @@ impl App {
                 let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
                 for p in list {
                     // A part the project has already takes what the import brings.
-                    parts::refresh_in_project(&mut self.session.prj, &p);
+                    parts::refresh_in_project(self.session.prj.legacy_mut(), &p);
                     self.parts_db.upsert(p);
                 }
                 self.parts_db.sort();
-                parts::link_unassigned_plc_parts(&mut self.session.prj, &self.parts_db, None);
-                self.session.prj.refresh_rail_mounts();
+                parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
+                self.session.prj.legacy_mut().refresh_rail_mounts();
                 self.show_parts_import(ctx, Report { source, outcome: Ok(facts), merged: merged.merged });
             }
             Err(e) => self.show_parts_import(ctx, Report::failed(source, e)),
@@ -788,16 +872,16 @@ impl App {
     pub(super) fn import_drawing(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let description = name.rsplit_once('.').map(|x| x.0).unwrap_or(name).to_string();
-        let is_dwg = openecraft_core::dwg::is_dwg(&loaded.bytes);
-        match openecraft_core::dwg::import_drawing(&mut self.session.prj, &loaded.bytes, &description, self.session.page, Default::default()) {
+        let is_dwg = openecraft_formats::dwg::is_dwg(&loaded.bytes);
+        match openecraft_formats::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
             Ok(r) => {
                 self.goto(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
                 let msg = match (is_dwg, r.skipped.is_empty()) {
-                    (false, true) => tr_fmt!("DXF imported as page {}: {} lines, {} texts", page, r.lines, r.texts),
-                    (false, false) => tr_fmt!("DXF imported as page {}: {} lines, {} texts (not imported: {})", page, r.lines, r.texts, r.skipped.join(", ")),
-                    (true, true) => tr_fmt!("DWG imported as page {}: {} lines, {} texts", page, r.lines, r.texts),
-                    (true, false) => tr_fmt!("DWG imported as page {}: {} lines, {} texts (not imported: {})", page, r.lines, r.texts, r.skipped.join(", ")),
+                    (false, true) => tr_fmt!("DXF imported as page {}: {} drawing elements, {} texts", page, r.shapes, r.texts),
+                    (false, false) => tr_fmt!("DXF imported as page {}: {} drawing elements, {} texts (not imported: {})", page, r.shapes, r.texts, r.skipped.join(", ")),
+                    (true, true) => tr_fmt!("DWG imported as page {}: {} drawing elements, {} texts", page, r.shapes, r.texts),
+                    (true, false) => tr_fmt!("DWG imported as page {}: {} drawing elements, {} texts (not imported: {})", page, r.shapes, r.texts, r.skipped.join(", ")),
                 };
                 self.notify(ctx, msg);
             }
@@ -812,7 +896,7 @@ impl App {
         let file = io::short_name(&loaded.name);
         match openecraft_core::kicad::sym::import(&loaded.text(), file.rsplit_once('.').map_or(file, |x| x.0)) {
             Ok(symbols) => {
-                let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.symbols, openecraft_core::symlib::SymbolLibrary { symbols });
+                let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, openecraft_core::symlib::SymbolLibrary { symbols });
                 self.symed.open = true;
                 self.notify(ctx, tr_fmt!("{} symbols added, {} replaced", added, replaced));
             }
@@ -823,7 +907,7 @@ impl App {
     /// The board of a KiCad netlist as a device on a new page after the current one.
     pub(super) fn import_kicad_board(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let opts = openecraft_core::kicad::board::Options { after: self.session.page, ..Default::default() };
-        match openecraft_core::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_core::kicad::board::import(&mut self.session.prj, &netlist, &opts)) {
+        match openecraft_core::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_core::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
             Ok(r) => {
                 self.goto(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
@@ -843,3 +927,30 @@ fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openecraft
         (e.run)(prj, &an, &Args(args))
     })
 }
+
+/// The message for an opened project file. The original of a converted file stays as
+/// `<file>.format<N>.bak` (an archive is never overwritten, so it needs none); a
+/// backup that fails is told, because the next save replaces the only original.
+pub(super) fn opened_note(name: &str, bytes: &[u8], conv: &openecraft_core::archive::Conversion, is_archive: bool) -> String {
+    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(name)));
+    if is_archive {
+        return note;
+    }
+    let path = std::path::Path::new(name);
+    let backup = if openecraft_core::store::layout::is_manifest(path) { openecraft_core::store::layout::backup_original(path, conv) } else { openecraft_core::archive::backup_original(path, bytes, conv) };
+    match backup {
+        Ok(Some(b)) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
+        Ok(None) => note,
+        Err(e) => tr_fmt!("{} (the original could not be kept: {})", note, e),
+    }
+}
+
+/// The extension Save suggests: a project folder (`.oecproj`, saved per operation) on the
+/// desktop for a new project and for a project folder, the single file elsewhere (the web
+/// editor downloads one file) and for a project opened from a file.
+pub(super) fn save_ext(file_name: Option<&str>, in_place: bool) -> &'static str {
+    let folder = file_name.is_none_or(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)));
+    if folder && in_place { openecraft_core::store::layout::EXT } else { PROJECT_EXT }
+}
+#[cfg(test)]
+mod tests;

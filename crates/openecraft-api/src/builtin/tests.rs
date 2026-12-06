@@ -67,6 +67,33 @@ fn title_blocks_are_listed_created_chosen_and_deleted() {
 }
 
 #[test]
+fn title_blocks_are_read_from_dxf_drawings() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let content = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nSTRIP\n10\n0\n20\n0\n\
+        0\nLINE\n10\n0\n20\n16\n11\n400\n21\n16\n\
+        0\nATTDEF\n10\n50\n20\n4\n40\n3\n1\n-\n2\nJOBNO\n\
+        0\nATTDEF\n10\n150\n20\n4\n40\n3\n1\n-\n2\nOTHER\n\
+        0\nENDBLK\n0\nENDSEC\n0\nEOF\n";
+    let args = serde_json::json!({ "name": "Company", "content": content, "block": "STRIP", "map": "JOBNO={project}", "area": "0,0,400,16" });
+    let v = run("title_block_from_dxf", args.clone()).unwrap();
+    assert_eq!((v["width"].as_f64(), v["height"].as_f64(), v["unmapped"].clone()), (Some(400.0), Some(16.0), serde_json::json!(["OTHER"])));
+    // 16 mm high: at the bottom of the 32 mm title block area, its top line 16 mm down.
+    assert_eq!(v["items"][0]["a"]["y"].as_f64(), Some(16.0));
+    assert_eq!(v["items"][1]["text"], "{project}");
+    // Through set_title_block: again it replaces the project's own, a built-in name is refused.
+    run("title_block_from_dxf", args.clone()).unwrap();
+    let mut standard = args.clone();
+    standard["name"] = serde_json::json!("Standard");
+    assert!(run("title_block_from_dxf", standard).unwrap_err().contains("built-in"));
+    let mut missing = args;
+    missing["block"] = serde_json::json!("NONE");
+    assert!(run("title_block_from_dxf", missing).unwrap_err().contains("NONE"));
+    assert_eq!(prj.forms.title_blocks.iter().filter(|t| t.name == "Company").count(), 1);
+}
+
+#[test]
 fn the_cover_logo_is_placed_by_command() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
@@ -167,7 +194,7 @@ fn statistics_counts_the_demo_project() {
     let out = p.run(p.command("project_statistics").unwrap(), &mut prj, &Map::new()).unwrap();
     assert_eq!(out["pages"], prj.pages.len());
     assert_eq!(out["errors"], 0);
-    let table = (p.report("project_statistics").unwrap().run)(&prj, &Analysis::checked(&prj)).unwrap();
+    let table = (p.report("project_statistics").unwrap().run)(&prj, &openecraft_analysis::checked_analysis(&prj)).unwrap();
     assert_eq!(table.rows.len(), 8);
     let tags = (p.exporter("device_tags").unwrap().run)(&prj, &Analysis::build(&prj), &Args(&Map::new())).unwrap().text().unwrap();
     assert_eq!(tags.lines().count(), openecraft_core::structure::device_tags(&prj).len());
@@ -184,8 +211,36 @@ fn project_checks_are_a_built_in_plugin() {
     let names: Vec<&str> = p.checks().map(|c| c.name.as_str()).collect();
     assert!(names.contains(&"devices") && names.contains(&"panel_layout"), "{names:?}");
     let issues = p.check(&prj, &an);
-    assert!(issues.len() >= Analysis::checked(&prj).issues.len());
+    assert!(issues.len() >= openecraft_analysis::checked_analysis(&prj).issues.len());
     assert!(p.list().iter().any(|l| l.info.id == "project_checks"));
+}
+
+#[test]
+fn irregular_tags_are_a_check_of_the_plugins_that_follows_what_it_reads() {
+    use openecraft_core::ext::CheckQueries;
+    use openecraft_core::model::{harness::Harness, Cable};
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.sync_device_ids();
+    let found = |issues: Vec<openecraft_core::issue::Issue>| issues.into_iter().filter(|i| i.check == "irregular_tags").map(|i| i.message()).collect::<Vec<_>>();
+    assert!(p.checks().any(|c| c.name == "irregular_tags"));
+    assert!(found(p.check(&prj, &Analysis::build(&prj))).is_empty());
+    prj.devices.insert("=A1=B2-K1".into(), Default::default());
+    prj.cables.push(Cable { id: 7001, tag: "+L=F-W9".into(), ..Default::default() });
+    prj.harnesses.push(Harness { id: 7002, tag: "=A1=B2-H1".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let mut queries = CheckQueries::default();
+    let issues = found(p.check_in(&mut queries, &prj, &Analysis::build(&prj)));
+    assert_eq!(issues.len(), 3, "{issues:?}");
+    assert_eq!(found(p.check(&prj, &Analysis::build(&prj))), issues, "the query gives what the function gives");
+    // Only a cable tag changes: the query reads it.
+    prj.cables.iter_mut().find(|c| c.id == 7001).unwrap().tag = "-W9".into();
+    assert_eq!(found(p.check_in(&mut queries, &prj, &Analysis::build(&prj))).len(), 2);
+    // Only a structure row changes: a tag that named a row now is regular or not as the rows say.
+    let before = queries.recomputed();
+    prj.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Another");
+    found(p.check_in(&mut queries, &prj, &Analysis::build(&prj)));
+    assert!(queries.recomputed() > before, "a changed row recomputes");
 }
 
 #[test]
@@ -443,7 +498,7 @@ fn report_pages_show_groups_columns_tags_and_continue() {
     // The groups of a block page are the block's, kept by the next generate.
     run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "groups": "-X2" })).unwrap();
     assert_eq!(prj.report_blocks.iter().find(|b| b.name == "K9").unwrap().groups, "-X2");
-    openecraft_core::report_blocks::generate_all(&mut prj).unwrap();
+    openecraft_core::report_blocks::generate_all_with(&mut prj, openecraft_analysis::builtin_reports()).unwrap();
     let i = prj.pages.iter().position(|pg| pg.name == "K9").unwrap();
     assert_eq!(prj.pages[i].report.as_ref().unwrap().groups, "-X2");
     // A report of a plugin: its columns are not known here, their names are kept.
@@ -452,4 +507,131 @@ fn report_pages_show_groups_columns_tags_and_continue() {
     prj.pages[at].name = "P1".into();
     let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "P1", "hidden_columns": "Weight" })).unwrap();
     assert_eq!(v["hidden_columns"], serde_json::json!(["Weight"]));
+}
+
+#[test]
+fn model_view_pages_take_view_section_explosion_and_dimensions() {
+    use crate::builtin::testing::*;
+    use openecraft_core::model::{Axis3, PageKind, ViewDir};
+    let mut s = with_project(demo_project());
+    let id = s.project().unwrap().layout.enclosures[0].id;
+    let pid = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(pid, "MV1", "", PageKind::Model(id)));
+    run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "top", "section_axis": "y", "section_at": 300, "explode": 0.5, "explode_axis": "z", "dimension": "0,0,0,100,0,0" })).unwrap();
+    let m = s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.clone();
+    assert_eq!((m.dir, m.explode, m.explode_axis, m.dimensions.len()), (ViewDir::Top, 0.5, Axis3::Z, 1));
+    assert_eq!(m.section.map(|p| (p.axis, p.at)), Some((Axis3::Y, 300.0)));
+    let v = run(&mut s, "get_page", serde_json::json!({ "page": "MV1" })).unwrap();
+    assert_eq!(v["model"]["dir"], "top");
+    assert_eq!(v["model"]["section"], serde_json::json!({ "axis": "y", "at": 300.0, "flip": false }));
+    assert_eq!((v["model"]["explode"].as_f64(), v["model"]["explode_axis"].as_str(), v["model"]["dimensions"].as_array().map(Vec::len)), (Some(0.5), Some("z"), Some(1)));
+    run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "section_axis": "none", "dimension": "none" })).unwrap();
+    let m = &s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model;
+    assert!(m.section.is_none() && m.dimensions.is_empty());
+    // A new section starts in the middle of the enclosure, not at its edge.
+    run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "section_axis": "z" })).unwrap();
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let depth = e.depth;
+    let m = &s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model;
+    assert_eq!(m.section.map(|p| (p.axis, p.at)), Some((Axis3::Z, depth / 2.0)));
+    // A wrong value leaves the page as it was; other pages are no model views.
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "left", "explode": 2 })).is_err());
+    assert_eq!(s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.explode, 0.5);
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "dimension": "1,2,3" })).is_err());
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "1", "view": "top" })).is_err());
+}
+
+/// Runs `command` on the demo project as a transaction and checks the history: a failure
+/// changes nothing, a change is one step named after the command that undo and redo take back.
+/// Returns whether the command changed the project.
+fn check_transaction(p: &Plugins, command: &crate::Command, args: &Map<String, serde_json::Value>) -> Result<bool, String> {
+    use openecraft_core::engine::Origin as EngineOrigin;
+    use openecraft_core::history::History;
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let (before, log) = (prj.clone(), h.log().clone());
+    match p.run_txn(command, &mut h, &mut prj, EngineOrigin::Cli, false, args) {
+        Err(e) => {
+            assert_eq!((&prj, h.log()), (&before, &log), "{}: a failure changes nothing", command.name);
+            Err(e)
+        }
+        Ok(_) if prj == before => {
+            assert_eq!(h.undo_steps(), 0, "{}: no change, no step", command.name);
+            Ok(false)
+        }
+        Ok(_) => {
+            let after = prj.clone();
+            assert_eq!(h.undo_steps(), 1, "{}", command.name);
+            let entry = h.log().entries().last().unwrap();
+            assert_eq!((entry.txn.command.as_str(), entry.txn.origin), (command.name.as_str(), EngineOrigin::Cli));
+            h.undo(&mut prj);
+            assert_eq!(prj, before, "{}: undo", command.name);
+            h.redo(&mut prj);
+            assert_eq!(prj, after, "{}: redo", command.name);
+            Ok(true)
+        }
+    }
+}
+
+/// Every built-in command that changes the project and needs no argument, run as a
+/// transaction.
+#[test]
+fn built_in_commands_run_as_undoable_transactions() {
+    let p = Plugins::new(Vec::<String>::new());
+    let (mut changed, mut failed) = (0, 0);
+    for command in p.commands().filter(|c| c.effect == crate::Effect::Change && c.params.iter().all(|a| !a.required)) {
+        match check_transaction(&p, command, &Map::new()) {
+            Ok(true) => changed += 1,
+            Ok(false) => {}
+            Err(_) => failed += 1,
+        }
+    }
+    assert!(changed >= 5, "only {changed} commands changed the project ({failed} failed)");
+}
+
+/// Editing commands with required parameters (devices, wiring, pages) with sample arguments
+/// for the demo project: each must work and change the project.
+#[test]
+fn commands_with_required_parameters_run_as_undoable_transactions() {
+    use serde_json::json;
+    let p = Plugins::new(Vec::<String>::new());
+    let table = [
+        ("rename_device", json!({ "tag": "-S4", "new_tag": "-S9" })),
+        ("set_page", json!({ "page": "2", "scale": 50.0 })),
+        ("place_symbol", json!({ "page": "2", "symbol": "coil", "x": 380, "y": 240, "tag": "-K99" })),
+        ("connect", json!({ "page": "3", "from": "-K1:A1", "to": "-K1:14" })),
+        ("delete_page", json!({ "page": "2" })),
+    ];
+    for (name, args) in table {
+        let command = p.command(name).unwrap_or_else(|| panic!("no command {name}"));
+        let changed = check_transaction(&p, command, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(changed, "{name} changed nothing");
+    }
+}
+
+#[test]
+fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let f = run("set_frame", serde_json::json!({ "name": "Company", "margin": 10.0, "margin_y": 8.5, "right_strip": true, "bottom_strip": true })).unwrap();
+    assert_eq!((f["margin"].as_f64(), f["margin_y"].as_f64()), (Some(10.0), Some(8.5)));
+    assert_eq!((f["right_strip"].as_bool(), f["bottom_strip"].as_bool()), (Some(true), Some(true)));
+    let f = run("set_frame", serde_json::json!({ "name": "Plain" })).unwrap();
+    assert_eq!((f["margin_y"].is_null(), f["right_strip"].as_bool()), (true, Some(false)));
+    assert!(run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 80.0 })).is_err());
+    // Null or the value of margin makes the frame use one margin on all sides again.
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 8.0 })).unwrap();
+    assert_eq!(f["margin_y"].as_f64(), Some(8.0));
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": null, "margin": 12.0 })).unwrap();
+    assert_eq!((f["margin"].as_f64(), f["margin_y"].is_null()), (Some(12.0), true));
+    run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 8.0 })).unwrap();
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin": 9.0, "margin_y": 9.0 })).unwrap();
+    assert!(f["margin_y"].is_null());
+    // A frame read and sent back unchanged keeps following its margin.
+    let listed = run("set_frame", serde_json::json!({ "name": "Plain" })).unwrap();
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin": 11.0, "margin_y": listed["margin_y"] })).unwrap();
+    assert!(f["margin_y"].is_null());
+    let frame = prj.forms.frames.iter().find(|f| f.name == "Company").unwrap();
+    assert_eq!((frame.border().min.y, frame.area().max.x), (8.5, 405.0));
 }

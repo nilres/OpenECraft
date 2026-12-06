@@ -32,7 +32,7 @@ fn import_device_descriptions(s: &mut Session, a: &Args) -> Result<Value, String
     let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let list = devdesc::import(&text, file)?;
     let out: Vec<Value> = list.iter().map(description_json).collect();
-    let added = s.project_mut()?.plc.add_descriptions(list);
+    let added = s.edit("import_plc_descriptions", |p| p.plc.add_descriptions(list))?;
     Ok(json!({ "added": added, "descriptions": out }))
 }
 
@@ -42,7 +42,7 @@ fn import_aml(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, Some(path)) => std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?,
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "path")),
     };
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let r = aml::import(prj, &text)?;
     let mut v = hardware_json(prj);
     v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts });

@@ -5,7 +5,7 @@
 //! the DXF and DWG import with the SVG and PDF exports, the import of parts files.
 //! No UI code; the page shows the JSON answers and nothing is sent anywhere.
 
-use openecraft_core::dwg;
+use openecraft_formats::dwg;
 use openecraft_core::dxf_import::DxfOptions;
 use openecraft_core::electrical::{Conditions, Insulation, Supply, Transformer};
 use openecraft_core::installation;
@@ -13,7 +13,8 @@ use openecraft_core::model::electrical::Material;
 use openecraft_core::model::Project;
 use openecraft_core::panel::duct_lanes;
 use openecraft_core::shortcircuit::Source;
-use openecraft_core::{harness, pdf, sizing, svg};
+use openecraft_core::{harness, sizing, svg};
+use openecraft_formats::pdf;
 use openecraft_i18n::{decimal, tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -260,6 +261,7 @@ fn drawing(bytes: &[u8]) -> Result<Value, String> {
     let mut facts = vec![
         json!([tr("Format"), if dwg::is_dwg(bytes) { "DWG" } else { "DXF" }]),
         json!([tr("Lines"), import.lines]),
+        json!([tr("Drawing elements"), import.shapes]),
         json!([tr("Texts"), import.texts]),
         json!([tr("Size of the drawing"), format!("{} × {} mm", decimal(size.0 as f64, 1), decimal(size.1 as f64, 1))]),
         json!([tr("Scale on the page"), decimal(import.scale as f64, 3)]),
@@ -267,7 +269,7 @@ fn drawing(bytes: &[u8]) -> Result<Value, String> {
     if !import.skipped.is_empty() {
         facts.push(json!([tr("Not imported"), import.skipped.join(", ")]));
     }
-    Ok(json!({ "svg": svg::page_svg(&project, import.page), "facts": facts, "files": if dwg::is_dwg(bytes) { ["drawing_svg", "drawing_pdf", "drawing_dxf"] } else { ["drawing_svg", "drawing_pdf", "drawing_dwg"] } }))
+    Ok(json!({ "svg": svg::page_svg_with(&project, &openecraft_analysis::builtin_analysis(&project), import.page), "facts": facts, "files": if dwg::is_dwg(bytes) { ["drawing_svg", "drawing_pdf", "drawing_dxf"] } else { ["drawing_svg", "drawing_pdf", "drawing_dwg"] } }))
 }
 
 /// The parts of a parts file (EDZ, EPLAN XML, BMEcat, CSV, JSON) as a table.
@@ -293,9 +295,9 @@ fn parts(bytes: &[u8]) -> Result<Value, String> {
 pub fn file(name: &str, bytes: &[u8]) -> Result<Vec<u8>, String> {
     let known = FILES.iter().any(|file| file.0 == name);
     match name {
-        "drawing_svg" => imported(bytes).map(|(project, import)| svg::page_svg(&project, import.page).into_bytes()),
-        "drawing_pdf" => imported(bytes).map(|(project, _)| pdf::document(&project).into_bytes()),
-        "drawing_dxf" => dwg::to_dxf(bytes).map(String::into_bytes),
+        "drawing_svg" => imported(bytes).map(|(project, import)| svg::page_svg_with(&project, &openecraft_analysis::builtin_analysis(&project), import.page).into_bytes()),
+        "drawing_pdf" => imported(bytes).map(|(project, _)| pdf::document_with(&project, &openecraft_analysis::builtin_analysis(&project)).into_bytes()),
+        "drawing_dxf" => dwg::dxf_bytes(bytes),
         "drawing_dwg" => dwg::from_dxf(&String::from_utf8_lossy(bytes)),
         "parts_csv" => openecraft_edz::import(bytes).map(|parts| openecraft_parts::to_csv(&parts).into_bytes()),
         "parts_json" => openecraft_edz::import(bytes).and_then(|parts| serde_json::to_vec_pretty(&parts).map_err(|e| e.to_string())),

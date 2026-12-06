@@ -5,7 +5,7 @@
 //! optional, so a file may carry only some of them.
 
 use crate::model::checks::Level;
-use crate::model::graphics::Layer;
+use crate::model::graphics::{DefaultLayers, Layer};
 use crate::model::potentials::{PotentialDef, WireDefaults};
 use crate::model::{CrossRefs, Project, WireNumbering, WireSettings};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -38,6 +38,9 @@ pub struct SettingsScheme {
     /// Layers with their settings (visible, locked, printed, colour).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layers: Option<Vec<Layer>>,
+    /// The default layer of each kind of object.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default_layers: Option<DefaultLayers>,
 }
 
 /// The settings of the project as a scheme file (JSON).
@@ -54,13 +57,14 @@ pub fn export(prj: &Project) -> String {
         checks_off: Some(prj.check_settings.disabled.clone()),
         message_levels: Some(prj.check_settings.levels.clone()),
         layers: Some(prj.layers.clone()),
+        default_layers: Some(prj.default_layers.clone()),
     };
     serde_json::to_string_pretty(&s).unwrap_or_default()
 }
 
 /// The layers of the project alone as a scheme file (JSON).
 pub fn export_layers(prj: &Project) -> String {
-    let s = SettingsScheme { layers: Some(prj.layers.clone()), ..Default::default() };
+    let s = SettingsScheme { layers: Some(prj.layers.clone()), default_layers: Some(prj.default_layers.clone()), ..Default::default() };
     serde_json::to_string_pretty(&s).unwrap_or_default()
 }
 
@@ -123,6 +127,9 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
             }
         }
         taken.push(tr_const!("Layers"));
+    }
+    if let Some(v) = s.default_layers {
+        prj.default_layers = v;
     }
     Ok(taken)
 }

@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectFolder;
 use crate::testing::{session, temp_dir};
 
 #[test]
@@ -22,7 +23,7 @@ fn new_project_is_unsaved_until_written() {
     assert!(!s.unsaved());
     assert_eq!(s.path.as_deref(), Some(file.as_path()));
 
-    s.project_mut().unwrap().info.name = "Changed".into();
+    s.legacy_mut().unwrap().info.name = "Changed".into();
     assert!(s.unsaved());
     s.save(None).unwrap();
 
@@ -49,7 +50,7 @@ fn split_projects_are_saved_in_place() {
     assert_eq!((other.path.as_deref(), other.archive.as_deref()), (Some(index.as_path()), None));
     // The command line writes changes back: only the files that changed.
     let before = std::fs::read(&page).unwrap();
-    other.project_mut().unwrap().info.name = "Changed".into();
+    other.legacy_mut().unwrap().info.name = "Changed".into();
     other.write_back().unwrap();
     assert_eq!(std::fs::read(&page).unwrap(), before);
     assert!(std::fs::read_to_string(&index).unwrap().contains("Changed"));
@@ -66,10 +67,10 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     // A colleague's change arrives while the project is open (git pull).
     let mut theirs = session();
     theirs.open(index.to_str().unwrap()).unwrap();
-    theirs.project_mut().unwrap().pages[1].description = "Theirs".into();
+    theirs.legacy_mut().unwrap().pages[1].description = "Theirs".into();
     theirs.save(None).unwrap();
 
-    mine.project_mut().unwrap().pages[2].description = "Mine".into();
+    mine.legacy_mut().unwrap().pages[2].description = "Mine".into();
     mine.commit();
     mine.save(None).unwrap();
     // Both changes are in the folder and in the project.
@@ -89,9 +90,9 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
 
     // The same page changed by both: nothing is overwritten.
     theirs.open(index.to_str().unwrap()).unwrap();
-    theirs.project_mut().unwrap().pages[1].description = "Theirs again".into();
+    theirs.legacy_mut().unwrap().pages[1].description = "Theirs again".into();
     theirs.save(None).unwrap();
-    mine.project_mut().unwrap().pages[1].description = "Mine too".into();
+    mine.legacy_mut().unwrap().pages[1].description = "Mine too".into();
     let err = mine.save(None).unwrap_err();
     assert!(err.contains("pages/"), "{err}");
     check.open(index.to_str().unwrap()).unwrap();
@@ -100,7 +101,7 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     mine.save(Some(dir.join("mine").join("demo.oecp").to_str().unwrap())).unwrap();
 
     // New objects of two copies get different ids.
-    let (a, b) = (mine.project_mut().unwrap().new_id(), theirs.project_mut().unwrap().new_id());
+    let (a, b) = (mine.legacy_mut().unwrap().new_id(), theirs.legacy_mut().unwrap().new_id());
     assert_ne!(a, b);
 }
 
@@ -120,9 +121,9 @@ fn every_commit_is_one_undo_step() {
     let mut s = session();
     s.replace(Project::default(), None);
     assert!(!s.can_undo());
-    s.project_mut().unwrap().info.name = "A".into();
+    s.legacy_mut().unwrap().info.name = "A".into();
     s.commit();
-    s.project_mut().unwrap().info.name = "B".into();
+    s.legacy_mut().unwrap().info.name = "B".into();
     s.commit();
     assert!(s.undo().unwrap());
     assert_eq!(s.project().unwrap().info.name, "A");
@@ -130,4 +131,128 @@ fn every_commit_is_one_undo_step() {
     assert!(!s.undo().unwrap(), "nothing left to undo");
     assert!(s.redo().unwrap());
     assert_eq!(s.project().unwrap().info.name, "A");
+}
+
+#[test]
+fn project_folders_open_and_save_through_their_manifest() {
+    let dir = temp_dir("session-oecproj");
+    let mut s = session();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    ProjectFolder::create(&dir.join("plant"), s.project().unwrap()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert!(!s.unsaved());
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    s.write_back().unwrap();
+    assert!(!s.unsaved());
+    let mut other = session();
+    other.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(other.project().unwrap().info.name, "Changed");
+    assert!(ProjectFolder::open(&file).is_ok(), "the manifest is still a manifest");
+}
+
+#[test]
+fn saving_to_a_new_manifest_makes_a_project_folder() {
+    let dir = temp_dir("session-new-oecproj");
+    let mut s = session();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    let path = s.save(Some(dir.join("plant.oecproj").to_str().unwrap())).unwrap();
+    assert!(path.is_file() && dir.join("project.json").is_file() && dir.join("pages").is_dir());
+    assert!(!s.unsaved());
+    let mut other = session();
+    other.open(path.to_str().unwrap()).unwrap();
+    assert_eq!(other.project().unwrap().pages.len(), s.project().unwrap().pages.len());
+}
+
+#[test]
+fn edit_commits_one_named_undo_step() {
+    let mut s = session();
+    s.replace(Project::default(), None);
+    s.edit("rename_project", |p| p.info.name = "Renamed".into()).unwrap();
+    assert_eq!(s.project().unwrap().info.name, "Renamed");
+    assert!(s.can_undo());
+    s.undo().unwrap();
+    assert_eq!(s.project().unwrap().info.name, Project::default().info.name);
+}
+
+#[test]
+fn a_project_folder_takes_every_command_without_a_save() {
+    let dir = temp_dir("session-per-operation");
+    let mut s = session();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    ProjectFolder::create(&dir.join("plant"), s.project().unwrap()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    s.open(file.to_str().unwrap()).unwrap();
+    let name = |file: &Path| {
+        let mut other = session();
+        other.open(file.to_str().unwrap()).unwrap();
+        other.project().unwrap().info.name.clone()
+    };
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    s.commit();
+    assert!(!s.unsaved(), "written by the commit, no save_project");
+    assert_eq!(name(&file), "Changed");
+    assert!(s.undo().unwrap());
+    assert!(!s.unsaved());
+    assert_ne!(name(&file), "Changed", "undo writes the inverse change");
+    assert!(s.redo().unwrap());
+    assert_eq!(name(&file), "Changed");
+}
+
+#[test]
+fn a_file_project_stays_unsaved_after_a_commit() {
+    let dir = temp_dir("session-per-operation-file");
+    let mut s = session();
+    s.replace(Project::default(), None);
+    let file = dir.join("a.oec");
+    s.save(Some(file.to_str().unwrap())).unwrap();
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    s.commit();
+    assert!(s.unsaved());
+}
+
+#[test]
+fn a_project_of_a_newer_format_is_never_saved() {
+    let dir = temp_dir("session-newer");
+    let newer = openecraft_core::model::FORMAT + 1;
+    let mut value: serde_json::Value = serde_json::from_str(&Project::default().to_json()).unwrap();
+    value["format"] = serde_json::json!(newer);
+    let file = dir.join("newer.oec");
+    let text = value.to_string();
+    std::fs::write(&file, &text).unwrap();
+    let mut s = session();
+    assert!(s.open(file.to_str().unwrap()).unwrap().newer());
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    for path in [None, Some(dir.join("copy.oec"))] {
+        let err = s.save(path.as_deref().and_then(|p| p.to_str())).unwrap_err();
+        assert!(err.contains("newer version"), "{err}");
+    }
+    assert!(s.write_back().unwrap_err().contains("newer version"));
+    assert!(!dir.join("copy.oec").exists());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), text);
+    // The MCP and command line tool refuses too.
+    let err = crate::testing::run(&mut s, "save_project", serde_json::json!({ "path": dir.join("tool.oec").display().to_string() })).unwrap_err();
+    assert!(err.contains("newer version") && !dir.join("tool.oec").exists(), "{err}");
+    // Another project lifts the refusal.
+    s.replace(Project::default(), None);
+    s.save(Some(dir.join("fresh.oec").to_str().unwrap())).unwrap();
+}
+
+#[test]
+fn analysis_after_edits_equals_a_fresh_one() {
+    use crate::testing::{new_session, run};
+    use openecraft_core::analysis::{Analysis, Issue};
+    let messages = |v: &[Issue]| v.iter().map(|i| i.message()).collect::<Vec<_>>();
+    let mut s = new_session();
+    for (i, tag) in ["-K1", "-K2", "-K3"].iter().enumerate() {
+        run(&mut s, "place_symbol", serde_json::json!({ "page": "1", "symbol": "coil", "x": 100 + 40 * i, "y": 100, "tag": tag })).unwrap();
+        let kept = s.checked().unwrap();
+        let an = Analysis::build(s.project().unwrap());
+        let mut fresh = s.plugins.check(s.project().unwrap(), &an);
+        fresh.sort_by_key(|i| i.severity);
+        assert_eq!(messages(&kept.issues), messages(&fresh), "issues after {tag}");
+        assert_eq!((kept.connections.len(), kept.wiring.len()), (an.connections.len(), an.wiring.len()));
+    }
+    run(&mut s, "undo", serde_json::json!({})).unwrap();
+    assert_eq!(s.checked().unwrap().connections.len(), Analysis::build(s.project().unwrap()).connections.len());
 }

@@ -4,6 +4,7 @@
 //! and full screen.
 
 use super::*;
+use super::dock_ui::PaneRequest;
 use crate::dock::{self, Pane};
 use crate::pane_windows::{Geometry, PaneWindow};
 
@@ -73,7 +74,7 @@ impl MainWindow {
     }
 }
 
-fn viewport_id(id: u32) -> egui::ViewportId {
+pub(super) fn viewport_id(id: u32) -> egui::ViewportId {
     egui::ViewportId::from_hash_of(("pane_window", id))
 }
 
@@ -95,11 +96,23 @@ impl App {
     }
 
     /// The title of a window of panes: the panes it shows.
-    fn pane_window_title(&self, id: u32) -> String {
+    pub(super) fn pane_window_title(&self, id: u32) -> String {
         let Some(w) = self.shell.windows.get(id) else { return String::new() };
         let shown = dock::visible(&w.tree);
         let names: Vec<String> = shown.iter().map(|p| self.pane_title(*p).text().to_string()).collect();
         format!("{} – OpenECraft", names.join(" + "))
+    }
+
+    /// Draws the tree of a window. Only the tree is out of `windows` meanwhile: the
+    /// ribbon above it asks `windows` and `pane_shown` for its commands and tabs.
+    fn window_tree_ui(&mut self, ui: &mut egui::Ui, idx: &Index, id: u32) -> Option<PaneRequest> {
+        let w = self.shell.windows.get_mut(id)?;
+        let mut tree = std::mem::replace(&mut w.tree, egui_tiles::Tree::empty(egui::Id::unique("pane_window_swap")));
+        let request = self.tree_ui(ui, idx, &mut tree, Some(id));
+        if let Some(w) = self.shell.windows.get_mut(id) {
+            w.tree = tree;
+        }
+        request
     }
 
     /// Draws the windows of panes of the workspace.
@@ -140,17 +153,16 @@ impl App {
                 .with_min_inner_size([320.0, 240.0])
                 // Only the main window has the title bar of the app.
                 .with_decorations(true);
-            let mut tree = std::mem::replace(&mut w.tree, egui_tiles::Tree::empty(egui::Id::unique("pane_window_swap")));
             let mut request = None;
             let mut closed = false;
             let mut shown = None;
-            // The window's tree is out of `windows`: what its panes and keys ask for
-            // waits until it is back (`deferred`).
+            // What the ribbon, the keys and the panes of the window ask for waits until
+            // the frame is done (`deferred`).
             self.in_dock = true;
             ctx.show_viewport_immediate(viewport_id(id), builder, |ui, class| {
                 if class == egui::ViewportClass::EmbeddedWindow {
                     ui.set_min_size(egui::vec2(480.0, 320.0));
-                    request = self.tree_ui(ui, idx, &mut tree, Some(id));
+                    request = self.window_tree_ui(ui, idx, id);
                     return;
                 }
                 let vctx = ui.ctx().clone();
@@ -161,11 +173,14 @@ impl App {
                 }));
                 // The keys of the commands work in the window too.
                 self.window_keys(&vctx);
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| request = self.tree_ui(ui, idx, &mut tree, Some(id)));
+                // Every window has the ribbon: its commands act on the shared session.
+                self.ribbon_window = true;
+                egui::Panel::top(("pane_window_ribbon", id)).show(ui, |ui| self.ribbon_bar(ui));
+                self.ribbon_window = false;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| request = self.window_tree_ui(ui, idx, id));
             });
             self.in_dock = false;
             let Some(w) = self.shell.windows.get_mut(id) else { continue };
-            w.tree = tree;
             if let (Some(s), Some(placed)) = (shown, self.window_placed.get_mut(&id)) {
                 for c in follow_window(w, placed, s) {
                     ctx.send_viewport_cmd_to(viewport_id(id), c);

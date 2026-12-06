@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	フィルター (番号、タイ�
 Filter criteria	フィルター条件
 Fits these parts	これらの部品に適合
 Floor mounting	床置き
+Front cutout	前面の切り欠き
+Front cutouts	前面の切り欠き
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部品が提供する機能。デバイスの選択、接点イメージ (予備接点)、プロジェクトチェック、接続名称の割り当てに使用されます。名称はシンボルの接続順にスペース区切りで記載します。
 Generate from function template	機能テンプレートから生成
 Group by	グループ化
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	この部品を使�
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT をインポート…
 Import SVG…	SVG をインポート…
 Import its model…	モデルをインポート…
+In the door in front of the part when it is mounted on the mounting plate	取付板に取り付けたとき、その前の扉に
 In the door, when they differ from the cutouts	扉で、切り欠きと異なる場合
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN 部品交換の内部値 (0: 未定義)
 Isometric view, everything shown	等角ビュー、すべて表示

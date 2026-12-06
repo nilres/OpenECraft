@@ -269,7 +269,8 @@ página web (búsqueda, catálogos, panel, los detalles de un artículo con su v
 su modelo 3D), en el editor (*Datos maestros › Portal de datos*), en el gestor de artículos
 y en la línea de comandos o mediante agentes de IA. Es el servidor preestablecido de todos
 ellos (`openecraft_parts::api::PUBLIC_URL`): el editor y el gestor de artículos se inician
-con su dirección, la línea de comandos lo usa sin `--server` / `OPENECRAFT_SERVER`. Un
+con su dirección, la línea de comandos lo lee sin `--server` / `OPENECRAFT_SERVER` (los
+cambios solo los envía a un servidor indicado así). Un
 servidor propio se introduce en su lugar como URL del servidor (`--server`, o
 `parts_connect` con su `url`); se conserva la dirección introducida en último lugar. Es un
 lugar para probar el portal de datos y para llevar artículos a su propia base de datos; una

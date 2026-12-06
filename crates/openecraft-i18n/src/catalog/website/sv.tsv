@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Dra för att vrida, rulla för att zooma.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Rita kretsschemat och ge potentialerna deras ledarfärg och tvärsnitt i Förbindelser › Potentialer.
 Drawing (DXF or DWG)	Ritning (DXF eller DWG)
 Drawing electrical schematics with a collection of symbols	Rita elscheman med en symbolsamling
+Drawing elements	Ritelement
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Ritningar: DXF- och DWG-filer importeras som grafik på en schemasida, och varje sida kan exporteras som DXF eller DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Ritade av SVG-exporten i OpenECraft, så som projektet levereras.
 EDZ and parts file viewer	Visare för EDZ- och artikelfiler
@@ -236,7 +237,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Licens
 Licenses	Licenser
 Limit	Gräns
-Lines	Linjer
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	Linjer, polylinjer, cirklar, bågar, ellipser, splines, texter och block i DXF- och DWG-ritningar.
 Link copied	Länken har kopierats
 Live demo	Livedemo
@@ -481,7 +481,6 @@ Two bayed enclosures with rails, ducts and busbars	Två sammanbyggda kapslingar 
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Två fria program med öppen källkod för elscheman: vad QElectroTech är känt för och vad OpenECraft tillför med rapporter, skåplayout i 3D och kontroller.
 Type a command, or help	Skriv ett kommando, eller help
 Type help for the commands, or pick one on the right.	Skriv help för kommandona, eller välj ett till höger.
-Unknown command: {}	Okänt kommando: {}
 Use the tools	Använd verktygen
 Uses	Användning
 Voltage drop calculator	Spänningsfallsberäknare

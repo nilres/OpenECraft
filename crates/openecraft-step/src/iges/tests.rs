@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::export3d;
+use openecraft_formats::export3d;
 use openecraft_core::model::Project;
 use openecraft_core::panel::Enclosure;
 

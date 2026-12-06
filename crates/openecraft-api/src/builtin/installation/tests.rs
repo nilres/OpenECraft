@@ -336,3 +336,29 @@ fn the_levels_of_the_buildings_get_their_plan_pages() {
     assert!(run(&mut s, "add_installation_plan_pages", json!({})).unwrap()["pages"].as_array().unwrap().len() + pages.len() == levels.len());
     assert!(run(&mut s, "add_installation_plan_pages", json!({ "building": "+NONE" })).is_err());
 }
+
+#[test]
+fn the_installation_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let (mut s, room, at) = room_session();
+    let breakers = run(&mut s, "list_breakers", json!({})).unwrap();
+    let f2 = breakers.as_array().unwrap().iter().find(|b| b["breaker"].as_str().unwrap().ends_with("-F2")).unwrap().clone();
+    let q = at(s.project().unwrap(), 0.5, 0.5);
+    let prj = s.project().unwrap().clone();
+    // The glands that follow a new cable are added after the command, as a leftover: not listed in TYPED.
+    let placed = step(&p, &prj, "place_installation", json!({ "breaker": f2["breaker"], "room": room, "part": "GEN.LAMP-CEILING-LED", "x": q[0], "z": q[1] }), false, &[]);
+    step(&p, &placed, "write_circuit_cables", json!({}), true, &[]);
+    let symbol = openecraft_core::parts::PLAN_SYMBOLS.iter().find(|(k, _)| prj.symbol(k).is_some()).unwrap().0;
+    step(&p, &placed, "set_plan_symbol", json!({ "part": "GEN.LAMP-CEILING-LED", "symbol": symbol }), true, &[]);
+
+    let (s, room, at, _) = with_socket_circuit();
+    let q = at(s.project().unwrap(), 0.02, 0.5);
+    let prj = s.project().unwrap().clone();
+    step(&p, &prj, "place_circuit_device", json!({ "device": "+ER1-XD7", "room": room, "x": q[0], "z": q[1] }), true, &[]);
+
+    let s = with_project(openecraft_core::sample::example("office_building").unwrap());
+    let prj = s.project().unwrap().clone();
+    let building = openecraft_core::installation::plan_levels(&prj)[0].building.clone();
+    step(&p, &prj, "add_installation_plan_pages", json!({ "building": building }), true, &[]);
+}

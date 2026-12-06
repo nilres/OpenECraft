@@ -45,7 +45,7 @@ impl App {
     pub(super) fn frame_tab(&mut self, ui: &mut egui::Ui) {
         let names = frame::names(&self.session.prj);
         let pu = &mut self.pages_ui;
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         if !names.contains(&pu.frame) {
             pu.frame = frame::page_frame_name(prj, self.session.page).to_string();
             pu.rename = pu.frame.clone();
@@ -140,7 +140,13 @@ impl App {
                         }
                         ui.end_row();
                         ui.label(tr("Border distance (mm)"));
-                        ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5));
+                        ui.horizontal(|ui| {
+                            ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Left and right"));
+                            let mut y = f.margin_y.unwrap_or(f.margin);
+                            if ui.add(egui::DragValue::new(&mut y).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Top and bottom")).changed() {
+                                f.set_margin_y(Some(y));
+                            }
+                        });
                         ui.end_row();
                         ui.label(if f.artwork.is_empty() {tr("Show generated frame")} else {tr("Show frame artwork")});
                         ui.checkbox(&mut f.visible, "");
@@ -149,6 +155,12 @@ impl App {
                         ui.horizontal(|ui| {
                             ui.checkbox(&mut f.strips, "");
                             ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
+                        });
+                        ui.end_row();
+                        ui.label("");
+                        ui.add_enabled_ui(f.strips, |ui| {
+                            ui.checkbox(&mut f.right_strip, tr("Row labels also on the right"));
+                            ui.checkbox(&mut f.bottom_strip, tr("Column labels also at the bottom"));
                         });
                         ui.end_row();
                         ui.label(tr("Columns / rows"));
@@ -257,14 +269,14 @@ impl App {
             self.insert_template(&t);
         }
         if let Some(name) = remove {
-            page_templates::remove(&mut self.session.prj, &name);
+            page_templates::remove(self.session.prj.legacy_mut(), &name);
         }
         action
     }
 
     pub(super) fn insert_template(&mut self, t: &page_templates::PageTemplate) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        let i = page_templates::insert(&mut self.session.prj, t, at);
+        let i = page_templates::insert(self.session.prj.legacy_mut(), t, at);
         self.goto(i, 0);
     }
 
@@ -307,7 +319,7 @@ impl App {
         });
         if save {
             let t = page_templates::from_page(&self.session.prj, self.session.page, &name);
-            page_templates::save(&mut self.session.prj, t);
+            page_templates::save(self.session.prj.legacy_mut(), t);
             self.notify(ctx, tr_fmt!("Page template {} saved", name.trim()));
         } else if open && !cancel {
             self.pages_ui.template_name = Some(name);
@@ -320,10 +332,10 @@ impl App {
         let name = crate::io::short_name(&loaded.name).to_string();
         match self.pages_ui.replace_document.take() {
             Some(i) if i < self.session.prj.pages.len() && self.session.prj.pages[i].kind == PageKind::Document => {
-                self.session.prj.pages[i].document = Some(document::Document::new(&name, &loaded.bytes));
+                self.session.prj.legacy_mut().pages[i].document = Some(document::Document::new(&name, &loaded.bytes));
             }
             _ => {
-                let i = document::add_page(&mut self.session.prj, self.session.page, &name, &loaded.bytes);
+                let i = document::add_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
                 self.goto(i, 0);
             }
         }

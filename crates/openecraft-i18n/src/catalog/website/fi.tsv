@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Käännä vetämällä, zoomaa vierittämällä.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Piirrä piirikaavio ja anna potentiaaleille johdon väri ja poikkipinta-ala kohdassa Yhteydet › Potentiaalit.
 Drawing (DXF or DWG)	Piirustus (DXF tai DWG)
 Drawing electrical schematics with a collection of symbols	Sähköpiirikaavioiden piirtäminen symbolikokoelman avulla
+Drawing elements	Piirustuselementit
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Piirustukset: DXF- ja DWG-tiedostot tuodaan grafiikkana piirikaaviosivulle, ja jokaisen sivun voi viedä DXF- tai DWG-muodossa.
 Drawn by the SVG export of OpenECraft, as the project comes.	Piirretty OpenECraftin SVG-viennillä, sellaisena kuin projekti toimitetaan.
 EDZ and parts file viewer	EDZ- ja osatiedostojen katseluohjelma
@@ -236,7 +237,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Lisenssi
 Licenses	Lisenssit
 Limit	Raja-arvo
-Lines	Viivat
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF- ja DWG-piirustusten viivat, murtoviivat, ympyrät, kaaret, ellipsit, splinit, tekstit ja blokit.
 Link copied	Linkki kopioitu
 Live demo	Live-demo
@@ -481,7 +481,6 @@ Two bayed enclosures with rails, ducts and busbars	Kaksi rinnakkain asennettua k
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Kaksi ilmaista avoimen lähdekoodin ohjelmaa sähköpiirikaavioihin: mistä QElectroTech tunnetaan ja mitä OpenECraft lisää raporteilla, kaappiasennuksella 3D:nä ja tarkistuksilla.
 Type a command, or help	Kirjoita komento tai help
 Type help for the commands, or pick one on the right.	Kirjoita help nähdäksesi komennot tai valitse jokin oikealta.
-Unknown command: {}	Tuntematon komento: {}
 Use the tools	Käytä työkaluja
 Uses	Käyttökohteet
 Voltage drop calculator	Jännitteenaleneman laskin

@@ -10,7 +10,7 @@ use crate::frame::{Labels, Paper, PlotFrame};
 use crate::geom::{p, P};
 use crate::model::document::Document;
 use crate::model::forms::{Form, FormItem, Show};
-use crate::model::structure::{Aspect, Entry};
+use crate::model::structure::Aspect;
 use crate::model::symlib::{UserPin, UserSymbol};
 use crate::model::*;
 use crate::structure;
@@ -305,11 +305,10 @@ const TITLE_HEIGHT: f32 = 15.0;
 /// Font size of a text of a title block for the height of its line: letters four
 /// fifths of the line high.
 const TITLE_FILL: f32 = 0.64;
-/// What a text of a title block keeps free to the sides of its rectangle, in mm.
+/// What a text of a title block keeps free to the sides of its rectangle, in mm: forms
+/// measure a text by the letters the exports draw, the font of the editor is up to a
+/// few hundredths wider.
 const TITLE_PAD: f32 = 0.8;
-/// The part of the width of its rectangle a text may fill by the width forms reckon
-/// with: the font of the editor is wider than that, digits and capitals most of all.
-const TITLE_WIDTH: f32 = 0.9;
 const TITLE_LINE: f32 = 0.25;
 
 /// A text of a title block with the placeholders of this program; `plant` is what
@@ -654,7 +653,8 @@ impl<'a> Converter<'a> {
                         size,
                         anchor,
                         label: false,
-                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0) * TITLE_WIDTH,
+                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0),
+                        width_factor: 1.0,
                         bold: false,
                         italic: false,
                         angle: 0.0,
@@ -1273,7 +1273,7 @@ impl<'a> Converter<'a> {
             let name = plant.name.trim();
             let description = name.strip_prefix('=').map_or(name, |rest| rest.split_once(char::is_whitespace).map_or("", |(_, d)| d.trim()));
             if !description.is_empty() {
-                self.prj.structures.entries.push(Entry { aspect: Aspect::Function, id: function.clone(), description: description.to_string() });
+                self.prj.structures.define(Aspect::Function, function, description);
             }
         }
         self.functions = functions;
@@ -1282,9 +1282,9 @@ impl<'a> Converter<'a> {
         }
         self.assign_roles();
         self.pair_references();
-        for pi in 0..file.plants.len() {
+        for (pi, plant) in file.plants.iter().enumerate() {
             let mut names = BTreeSet::new();
-            for si in 0..file.plants[pi].sheets.len() {
+            for si in 0..plant.sheets.len() {
                 if let Some(page) = self.page((pi, si), &mut names) {
                     self.prj.pages.push(page);
                 }

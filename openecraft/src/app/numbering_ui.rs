@@ -87,7 +87,7 @@ impl App {
         });
         if apply {
             let opts = self.numbering_ui.devices.clone();
-            let n = numbering::renumber_devices(&mut self.session.prj, &opts).len();
+            let n = numbering::renumber_devices(self.session.prj.legacy_mut(), &opts).len();
             self.notify(ctx, if n == 1 { tr("1 device renamed").to_string() } else { tr_fmt!("{} devices renamed", n) });
         }
         self.numbering_ui.show_devices = open && !cancel;
@@ -129,7 +129,7 @@ impl App {
         });
         if apply {
             let opts = self.numbering_ui.pages.clone();
-            let n = numbering::renumber_pages(&mut self.session.prj, &opts);
+            let n = numbering::renumber_pages(self.session.prj.legacy_mut(), &opts);
             self.notify(ctx, if n == 1 { tr("1 page renamed").to_string() } else { tr_fmt!("{} pages renamed", n) });
         }
         self.numbering_ui.show_pages = open && !cancel;

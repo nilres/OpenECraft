@@ -201,7 +201,7 @@ impl App {
             let mut remove = false;
             let mut place = None;
             let here: Vec<String> = self.session.prj.field.places.iter().filter(|p| p.node == id).map(|p| p.tag.clone()).collect();
-            let n = self.session.prj.field.nodes.iter_mut().find(|n| n.id == id).expect("checked");
+            let n = self.session.prj.legacy_mut().field.nodes.iter_mut().find(|n| n.id == id).expect("checked");
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Name"));
                 ui.add(egui::TextEdit::singleline(&mut n.name).desired_width(80.0).hint_text(format!("N{id}")));
@@ -218,12 +218,12 @@ impl App {
                 remove = icons::text_button(ui, Icon::Delete, tr("Delete node")).clicked();
             });
             if let Some(tag) = place {
-                self.session.prj.field.places.retain(|p| p.tag != tag);
-                self.session.prj.field.places.push(Place { tag, node: id, drop: 0.0 });
+                self.session.prj.legacy_mut().field.places.retain(|p| p.tag != tag);
+                self.session.prj.legacy_mut().field.places.push(Place { tag, node: id, drop: 0.0 });
                 self.field_ui.tag.clear();
             }
             if remove {
-                self.session.prj.field.remove_node(id);
+                self.session.prj.legacy_mut().field.remove_node(id);
                 self.field_ui.node = None;
             }
         }
@@ -353,7 +353,7 @@ impl App {
             match (fu.dragging, &mut fu.outline_drag, pointer) {
                 (Some(id), _, Some(q)) => {
                     let (x, y) = to_world(q);
-                    if let Some(n) = self.session.prj.field.nodes.iter_mut().find(|n| n.id == id) {
+                    if let Some(n) = self.session.prj.legacy_mut().field.nodes.iter_mut().find(|n| n.id == id) {
                         (n.x, n.y) = (snap(x), snap(y));
                     }
                 }
@@ -373,7 +373,7 @@ impl App {
                         }
                         OutlineGesture::Turn(pivot, turn) => turn.to(ui.input(|i| i.modifiers.alt), *pivot, q).map(|deg| polygon::turned(&drag.from, *pivot, deg)),
                     };
-                    if let (Some(pts), Some(o)) = (pts, self.session.prj.field.outlines.iter_mut().find(|o| o.id == drag.id)) {
+                    if let (Some(pts), Some(o)) = (pts, self.session.prj.legacy_mut().field.outlines.iter_mut().find(|o| o.id == drag.id)) {
                         o.points = pts.iter().map(|c| [c.x, c.y]).collect();
                     }
                 }
@@ -393,9 +393,9 @@ impl App {
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
         if gestures.double_clicked(crate::gestures::MouseAction::FinishByDoubleClick, &resp, mods) && fu.tool == CanvasTool::Outline && fu.outline.len() >= 3 {
-            let id = self.session.prj.new_id();
+            let id = self.session.prj.legacy_mut().new_id();
             let name = format!("+M{}", self.session.prj.field.outlines.len() + 1);
-            self.session.prj.field.outlines.push(Outline { id, name, points: std::mem::take(&mut fu.outline), conductive: true });
+            self.session.prj.legacy_mut().field.outlines.push(Outline { id, name, points: std::mem::take(&mut fu.outline), conductive: true });
         } else if resp.clicked() {
             if let Some(q) = pointer {
                 let (x, y) = to_world(q);
@@ -405,15 +405,15 @@ impl App {
                         fu.outline_sel = if fu.node.is_some() { None } else { outline_at(&self.session.prj.field.outlines, p(x, y), tol) };
                     }
                     CanvasTool::Node => {
-                        let id = self.session.prj.new_id();
-                        self.session.prj.field.nodes.push(Node { id, name: String::new(), x: snap(x), y: snap(y), z: 0.0 });
+                        let id = self.session.prj.legacy_mut().new_id();
+                        self.session.prj.legacy_mut().field.nodes.push(Node { id, name: String::new(), x: snap(x), y: snap(y), z: 0.0 });
                         fu.node = Some(id);
                     }
                     CanvasTool::Segment => match (fu.start, hit(q)) {
                         (None, h) => fu.start = h,
                         (Some(a), Some(b)) if a != b => {
-                            let id = self.session.prj.new_id();
-                            self.session.prj.field.segments.push(Segment { id, a, b, kind: fu.kind, ..Default::default() });
+                            let id = self.session.prj.legacy_mut().new_id();
+                            self.session.prj.legacy_mut().field.segments.push(Segment { id, a, b, kind: fu.kind, ..Default::default() });
                             fu.start = Some(b);
                         }
                         _ => fu.start = None,
@@ -433,7 +433,7 @@ impl App {
     }
 
     fn field_network(&mut self, ui: &mut egui::Ui) {
-        let f = &mut self.session.prj.field;
+        let f = &mut self.session.prj.legacy_mut().field;
         let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
         let node_combo = |ui: &mut egui::Ui, salt: (&str, usize), v: &mut u64| {
             let shown = names.iter().find(|n| n.0 == *v).map(|n| n.1.clone()).unwrap_or_else(|| "?".into());
@@ -578,7 +578,7 @@ impl App {
         if let Some(tag) = self.field_ui.cable.clone().filter(|t| self.session.prj.cable(t).is_some()) {
             ui.separator();
             ui.label(RichText::new(tr_fmt!("Route definition of {}", tag)).strong());
-            let f = &mut self.session.prj.field;
+            let f = &mut self.session.prj.legacy_mut().field;
             let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
             let segs: Vec<(u64, String)> = f.segments.iter().map(|s| (s.id, f.segment_name(s.id))).collect();
             let def = f.route_mut(&tag);
@@ -619,7 +619,8 @@ impl App {
             f.routes.retain(|r| !r.is_empty());
         }
         if apply {
-            let n = field::apply_lengths(&mut self.session.prj, &self.session.analysis.field);
+            self.session.analysis_now(&self.plugins);
+            let n = field::apply_lengths(self.session.prj.legacy_mut(), &self.session.analysis.field);
             self.notify(ctx, tr_fmt!("{} cable lengths taken over", n));
         }
         if report {
@@ -641,10 +642,10 @@ impl App {
         let mut report = false;
         ui.horizontal(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Bonding conductor")).clicked() {
-                let id = self.session.prj.new_id();
+                let id = self.session.prj.legacy_mut().new_id();
                 let a = self.session.prj.field.rules.main_earth.clone();
                 let b = names.iter().find(|n| **n != a).cloned().unwrap_or_default();
-                self.session.prj.field.bonds.push(Bond { id, a, b, kind: BondKind::Main, cross_section: "6".into(), ..Default::default() });
+                self.session.prj.legacy_mut().field.bonds.push(Bond { id, a, b, kind: BondKind::Main, cross_section: "6".into(), ..Default::default() });
             }
             report = icons::text_button(ui, Icon::Report, tr("Report")).clicked();
         });
@@ -654,7 +655,7 @@ impl App {
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
-            for (i, b) in self.session.prj.field.bonds.iter_mut().enumerate() {
+            for (i, b) in self.session.prj.legacy_mut().field.bonds.iter_mut().enumerate() {
                 point_combo(ui, ("fba", i), &mut b.a);
                 point_combo(ui, ("fbb", i), &mut b.b);
                 egui::ComboBox::from_id_salt(("fbk", i)).selected_text(b.kind.title()).show_ui(ui, |ui| {
@@ -672,7 +673,7 @@ impl App {
             }
         });
         if let Some(i) = remove {
-            self.session.prj.field.bonds.remove(i);
+            self.session.prj.legacy_mut().field.bonds.remove(i);
         }
         ui.separator();
         ui.label(RichText::new(tr("Bonding points")).strong());
@@ -699,9 +700,9 @@ impl App {
         let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
         let ends = |cable: &str| self.session.analysis.field.cable(cable).map(|c| c.ends.clone());
         if ui.add_enabled_ui(!cables.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Accessory"))).inner.clicked() {
-            let id = self.session.prj.new_id();
+            let id = self.session.prj.legacy_mut().new_id();
             let cable = self.field_ui.cable.clone().filter(|c| cables.contains(c)).unwrap_or_else(|| cables[0].clone());
-            self.session.prj.field.accessories.push(Accessory { id, cable, count: 1, ..Default::default() });
+            self.session.prj.legacy_mut().field.accessories.push(Accessory { id, cable, count: 1, ..Default::default() });
         }
         let mut remove = None;
         egui::ScrollArea::vertical().id_salt("facc").show(ui, |ui| {
@@ -710,7 +711,7 @@ impl App {
                     ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-                for (i, a) in self.session.prj.field.accessories.iter_mut().enumerate() {
+                for (i, a) in self.session.prj.legacy_mut().field.accessories.iter_mut().enumerate() {
                     egui::ComboBox::from_id_salt(("fac", i)).width(80.0).selected_text(a.cable.clone()).show_ui(ui, |ui| {
                         for c in &cables {
                             ui.selectable_value(&mut a.cable, c.clone(), c);
@@ -738,7 +739,7 @@ impl App {
             });
         });
         if let Some(i) = remove {
-            self.session.prj.field.accessories.remove(i);
+            self.session.prj.legacy_mut().field.accessories.remove(i);
         }
         if self.session.prj.field.accessories.is_empty() {
             ui.weak(tr("No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable."));
@@ -746,7 +747,7 @@ impl App {
     }
 
     fn field_rules(&mut self, ui: &mut egui::Ui) {
-        let r = &mut self.session.prj.field.rules;
+        let r = &mut self.session.prj.legacy_mut().field.rules;
         egui::Grid::new("frules").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Reserve per cable end"));
             ui.add(egui::DragValue::new(&mut r.reserve).speed(0.1).range(0.0..=20.0).clamp_existing_to_range(false).suffix(" m"));

@@ -132,7 +132,7 @@ impl App {
             let mut devices: Vec<Entry> = Vec::new();
             let mut found = 0;
             for p in self.session.prj.parts.iter().chain(self.parts_db.parts.iter()) {
-                if p.functions.is_empty() && p.eplan_variants.is_empty() {
+                if p.functions.is_empty() && !p.has_eplan_representations() {
                     continue;
                 }
                 if searching && !self.insert_center.matches(&[&p.number, &p.description, &p.manufacturer, &p.group]) {
@@ -158,7 +158,7 @@ impl App {
                         egui::CollapsingHeader::new(tr("Representations")).id_salt(("variants",&part.number)).default_open(!plc).show(ui,|ui| {
                         for v in &part.eplan_variants {
                             let Some(key) = v["symbol"]["key"].as_str() else {
-                                ui.weak(v.to_string());
+                                ui.weak(v["error"].as_str().map_or_else(|| v.to_string(), str::to_owned));
                                 continue;
                             };
                             ui.horizontal(|ui| {
@@ -364,8 +364,12 @@ impl App {
             Entry::Macro(n) => {
                 let Some(m) = self.macro_lib.get(n).cloned() else { return };
                 let values = Default::default();
-                if m.kind == MacroKind::Page {
-                    let at = openecraft_core::macros::insert_page(&mut self.session.prj, self.session.page, &m, &values);
+                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| openecraft_core::macros::import_properties(prj, &m, true));
+                if !missing.is_empty() {
+                    // The dialog asks, then inserts the macro like the macro list does.
+                    self.ask_macro_properties(m, missing);
+                } else if m.kind == MacroKind::Page {
+                    let at = openecraft_core::macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &values);
                     self.goto(at, 0);
                 } else {
                     self.set_tool(Tool::Insert);
@@ -375,7 +379,7 @@ impl App {
             }
             Entry::Part(n) => {
                 let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), n).cloned() else { return };
-                if !p.eplan_variants.is_empty() {
+                if p.has_eplan_representations() {
                     self.insert_center.variant_part = Some(n.clone());
                     // The representation previews use the selected article's definitions.
                     for data in &p.eplan_variants {
@@ -383,7 +387,7 @@ impl App {
                             continue;
                         }
                         if let Ok(v) = serde::Deserialize::deserialize(data.as_ref()) {
-                            openecraft_core::symlib::ema::install(&mut self.session.prj.symbols, &[v]);
+                            openecraft_core::symlib::ema::install(&mut self.session.prj.legacy_mut().symbols, &[v]);
                         }
                     }
                 }
@@ -395,19 +399,16 @@ impl App {
 
     pub(super) fn arm_part(&mut self, number: &str, key: Option<&str>) {
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
-        if let Some(v) = p.eplan_variants.iter().find(|v| key.is_some() && v["symbol"]["key"].as_str() == key && v["devices"].is_array()) {
-            if let Ok(variant) = serde::Deserialize::deserialize(v.as_ref()) {
-                if let Some(m) = openecraft_core::macros::eplan_window(&variant) {
-                    openecraft_core::symlib::ema::install(&mut self.session.prj.symbols, &[variant]);
-                    let values = Default::default();
-                    self.set_tool(Tool::Insert);
-                    self.editor.insert = Some(m.resolve(&values));
-                    self.editor.insert_macro = Some((m, values));
-                    return;
-                }
-            }
+        let window = p.eplan_variants.iter().find(|v| key.is_some() && v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref()));
+        if let Some((variant, m)) = window {
+            openecraft_core::symlib::ema::install(&mut self.session.prj.legacy_mut().symbols, &[variant]);
+            let values = Default::default();
+            self.set_tool(Tool::Insert);
+            self.editor.insert = Some(m.resolve(&values));
+            self.editor.insert_macro = Some((m, values));
+            return;
         }
-        let choice = openecraft_core::symlib::ema::part_symbol(&mut self.session.prj, &p, key);
+        let choice = openecraft_core::symlib::ema::part_symbol(self.session.prj.legacy_mut(), &p, key);
         let Some((sym, pins)) = choice.or_else(|| if key.is_none() { openecraft_core::unplaced::part_symbol(&p) } else { None }) else { return };
         self.set_tool(Tool::Place(sym));
         self.editor.place_tag = None;

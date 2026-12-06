@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 额定功率的典型值
 0: no wrapping	0：不换行
 1 cable duct	1 条线槽
+1 connection drawn automatically	已自动绘制 1 个连接
 1 device	1 个设备
 1 door	1 扇门
 1 project on the server	服务器上有 1 个项目
@@ -78,6 +79,7 @@ A picture kept in the form, e.g. the company logo	保存在表单中的图像，
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A project definition based on this one, with its own defaults and scheme	基于此定义的项目定义，具有自己的默认值和方案
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	改为打开从文件管理器打开的项目文件。上次会话中未保存的更改绝不会在未询问的情况下被丢弃。
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	项目文件夹是一个包含多个文件的文件夹：浏览器无法打开。请先将其转换为项目文件（.oec）。
 A reference point at the origin of the plant	位于设施原点的参考点
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	报表块生成报表的页（例如每个端子排一个端子图）并更新这些页。
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	场景会操作设备、等待时间经过并说明预期结果；项目检查会运行每个场景。
@@ -111,6 +113,7 @@ Add filter	添加筛选
 Add folder…	添加文件夹…
 Add group	添加组
 Add missing parts of the example catalog	添加示例目录中缺少的部件
+Add pane	添加窗格
 Add part…	添加部件…
 Add profile for this connector	为此接口添加配置文件
 Add rule	添加规则
@@ -236,6 +239,7 @@ At the top level	在顶层
 Attach an enclosure here	在此处并接机柜
 Author	作者
 Auto-connect	自动连接
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	自动连接未找到正对其分支的空闲连接点：请将缺少的连接线画到此处，或将其放在与空闲连接点对齐的位置
 Auto-connect selection	自动连接所选内容
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	自动（来自电位定义）
@@ -463,6 +467,8 @@ Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	报表页的列、筛选、排序顺序和行
 Columns: {}	列：{}
 Comma	逗号
+Command line	命令行
+Command…	命令…
 Comment #{} – {} {}	批注 #{} – {} {}
 Comment on the current page	在当前页上批注
 Comments ({} open)	批注（{} 个未处理）
@@ -570,20 +576,20 @@ DC leads	直流电缆
 DRAFT	草稿
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	当前语言的“草稿”“待批准”“已批准”；发布后不显示
 DWG import failed: {}	DWG 导入失败：{}
-DWG imported as page {}: {} lines, {} texts	已将 DWG 导入为页 {}：{} 条直线，{} 个文本
-DWG imported as page {}: {} lines, {} texts (not imported: {})	已将 DWG 导入为页 {}：{} 条直线，{} 个文本（未导入：{}）
+DWG imported as page {}: {} drawing elements, {} texts	已将 DWG 导入为页 {}：{} 个图形元素，{} 个文本
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DWG 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
 DXF import failed: {}	DXF 导入失败：{}
-DXF imported as page {}: {} lines, {} texts	已将 DXF 导入为页 {}：{} 条线，{} 个文本
-DXF imported as page {}: {} lines, {} texts (not imported: {})	已将 DXF 导入为页 {}：{} 条线，{} 个文本（未导入：{}）
+DXF imported as page {}: {} drawing elements, {} texts	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
 Dash-dot	点划线
 Dashed	虚线
 Dead	不带电
 Decimals	小数位数
 Default	默认
-Default (part data or definition)	默认值（部件数据或定义）
 Default ({})	默认（{}）
 Default label	默认标签
 Default medium	默认介质
+Default of the definition	定义的默认值
 Default rules	默认规则
 Default values	默认值
 Define	定义
@@ -747,7 +753,7 @@ Draw inner walls	绘制内墙
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	在总平面图中绘制场地边界：单击其角点，单击第一个或按 Enter 闭合；所有建筑必须位于其内
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	在总平面图中绘制场地边界；所有建筑必须位于其内
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	自行绘制页：每页的图形，以及每行重复的行图形；文本将列用作占位符
-Draw the three wires of the T-junction to it: one in its direction and two across	将T型节点的三条连接线画到此处：一条沿其方向，两条横向
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	将T型节点的三条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	将拐角的两条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置
 Draw walls	绘制墙壁
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	向四个方向画连接线到此处，或开启自动连接并将其放在正对空闲连接点的位置
@@ -757,7 +763,7 @@ Drawing area {} x {} mm, column width {} mm	绘图区域 {} x {} mm，列宽 {} 
 Drawing as new page	图纸作为新页
 Drawn as a connection dot; the routing stays	绘制为连接点；走向保持不变
 Drawn form	绘制的表格
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	以图形方式绘制端子排及其端子和跳线，或电缆及其芯线，而不是绘制成表；不使用表格的列
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	以图形方式绘制端子排及其端子和跳线、电缆及其芯线，或供车间使用的铜排，而不是绘制成表；不使用表格的列
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	放大或缩小符号；其文字保持大小，连接的导线随之移动
 Drilling list (CSV)	钻孔列表 (CSV)
 Drilling list of this face (CSV)	此面的钻孔列表 (CSV)
@@ -926,7 +932,6 @@ Formula	公式
 Formulas	公式
 Form…	表单…
 Forward	正转
-Frame	外框
 Frame of all pages that do not choose one	所有未选择图框的页使用的图框
 Free air	自由布线
 Free air factor	自由布线系数
@@ -939,12 +944,12 @@ Freestanding PV array {}: {} modules, {} kWp	地面光伏阵列 {}：{} 块组�
 Freestanding PV arrays	地面光伏阵列
 Freeze all routes	冻结所有布线
 Freeze route	冻结布线
-Frequency	频率
 From / to	从 / 到
 From a template file…	来自模板文件…
 From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮挡
 From the function definition	来自功能定义
 From the left end	距左端
+From the part data	来自部件数据
 From the top left corner of the drawing area	从绘图区域左上角起
 From – to	从 – 到
 Full screen	全屏
@@ -1185,7 +1190,6 @@ Last save confirmed by the project server: {}	项目服务器确认的上次保�
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
-Layer	图层
 Layer {}	图层 {}
 Layer: {}	图层：{}
 Layers of graphics, texts, dimensions and images	图形、文本、尺寸标注和图像的图层
@@ -1511,7 +1515,7 @@ Node	节点
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 Not a page template file: {}	不是页模板文件：{}
-Not a point: type x y or @dx dy	不是点：请输入 x y 或 @dx dy
+Not a point: type x y, @dx dy or @length<angle	不是点：请输入 x y、@dx dy 或 @长度<角度
 Not a symbol library: {}	不是符号库：{}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	未更改，锁定被拒绝：{}。你的版本保留在项目服务器窗格中。
 Not changed: {}	未更改：{}
@@ -2571,7 +2575,8 @@ Twin ferrules where two wires share a connection point	两根导线共用一个�
 Two fingers	双指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	两扇门扇，各自在外侧边缘铰接；门上的设备随其中心下方的门扇一起转动
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	此处必须有两条连接线直角相交。开启自动连接时，正对其分支的连接点会接到它上。
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），或 @dx dy 表示相对于上一个点；其作用与当前工具的单击相同
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	在状态栏中按名称或短别名（l 直线，rec 矩形，sa 保存）输入编辑器或插件的命令，然后按 Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），@dx dy 表示相对于上一个点，或 @长度<角度（度）；其作用与当前工具的单击相同
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V，I {} A，{} kWp
 UI scale	界面缩放
 Understood	知道了
@@ -2733,6 +2738,7 @@ Wrap width (mm)	换行宽度 (mm)
 Write the file for the other system; later imports detect conflicts against this export	为其他系统写入文件；之后的导入将检测与此导出的冲突
 Writes the program into the project; a running simulation starts at rest with it	将程序写入项目；正在运行的仿真会使用该程序从初始状态重新开始
 Writing…	正在编写…
+Written by a newer version (format {}): open read-only	由较新版本写入（格式 {}）：以只读方式打开
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	您只能查看此项目。
@@ -2946,6 +2952,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜
+{} is not available now	{} 当前不可用
 {} is not in the disk image	磁盘映像中没有 {}
 {} is not in the parts database yet: import it, then drag it here	{} 尚不在部件数据库中：请先导入，然后拖到此处
 {} is not made for wall mounting: place it on a mounting rail	{} 不适合墙面安装：请将其放在安装导轨上

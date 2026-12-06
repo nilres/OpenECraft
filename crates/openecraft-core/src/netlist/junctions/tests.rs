@@ -1,7 +1,7 @@
 use super::*;
 use crate::geom::p;
 use crate::model::{Page, PageKind, Project, SymbolInst, Wire};
-use crate::netlist::{connections, pin_designation, Netlist, Scans};
+use crate::netlist::{connections, pin_designation, Netlist, NetQueries};
 use crate::ops;
 use std::collections::BTreeSet;
 
@@ -492,18 +492,21 @@ fn a_bridge_is_a_star_from_its_source_in_a_fixed_order() {
 #[test]
 fn a_crossing_placed_or_removed_scans_the_page_again() {
     let mut prj = four_devices();
-    let mut scans = Scans::default();
-    Netlist::build_with(&prj, true, &mut scans);
-    assert_eq!(scans.scanned, 1);
-    Netlist::build_with(&prj, true, &mut scans);
-    assert_eq!(scans.scanned, 0, "nothing changed");
+    let mut nq = NetQueries::default();
+    let mut scanning = |prj: &Project| {
+        nq.sync(prj);
+        let (nl, _) = nq.netlists(prj);
+        (nl, nq.scanned() / 2)
+    };
+    assert_eq!(scanning(&prj).1, 1);
+    assert_eq!(scanning(&prj).1, 0, "nothing changed");
     prj.pages[0].junctions.push(Junction::new(JunctionKind::Crossing, p(100.0, 60.0)));
-    let nl = Netlist::build_with(&prj, true, &mut scans);
-    assert_eq!(scans.scanned, 1, "the crossing connects, so the page is scanned again");
+    let (nl, scanned) = scanning(&prj);
+    assert_eq!(scanned, 1, "the crossing connects, so the page is scanned again");
     assert_eq!(nl.nets.iter().filter(|n| n.pins.len() == 4).count(), 1);
     prj.pages[0].junctions.push(Junction::corner(p(200.0, 200.0), TeeDir::Down, TeeDir::Right));
-    Netlist::build_with(&prj, true, &mut scans);
-    assert_eq!(scans.scanned, 0, "a corner changes no connectivity");
+    // The page is scanned again (it changed), but the netlist stays equal.
+    assert_eq!(scanning(&prj).0.nets.len(), nl.nets.len(), "a corner changes no connectivity");
 }
 
 #[test]

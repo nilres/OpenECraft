@@ -134,7 +134,7 @@ impl App {
         let names = forms::names(&self.session.prj);
         let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
         let fu = &mut self.forms_ui;
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         if !names.contains(&fu.form) {
             fu.form = if prj.forms.default_title_block.is_empty() { forms::STANDARD.into() } else { prj.forms.default_title_block.clone() };
             fu.item = None;
@@ -342,7 +342,7 @@ impl App {
             fu.scheme.clear();
             return action;
         }
-        let Some(table) = self.session.analysis.report(&self.session.prj, kind) else { return action };
+        let Some(table) = self.session.report(kind) else { return action };
         let headers: Vec<&str> = table.header_keys();
         let titles: Vec<&str> = table.header_texts();
         let stored = if fu.scheme.is_empty() {
@@ -354,13 +354,13 @@ impl App {
         let mut form = stored.clone();
         if new_scheme {
             let name = (1..).map(|i| tr_fmt!("Scheme {}", i)).find(|n| !schemes.contains(n)).unwrap_or_default();
-            self.session.prj.forms.schemes.push(forms::ReportScheme { name: name.clone(), kind, form: form.clone() });
+            self.session.prj.legacy_mut().forms.schemes.push(forms::ReportScheme { name: name.clone(), kind, form: form.clone() });
             fu.scheme = name;
             return action;
         }
         if delete_scheme {
             let name = std::mem::take(&mut fu.scheme);
-            self.session.prj.forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
+            self.session.prj.legacy_mut().forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
             return action;
         }
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
@@ -369,7 +369,7 @@ impl App {
                     ui.label(tr("Scheme name"));
                     let mut name = fu.scheme.clone();
                     let resp = ui.add(egui::TextEdit::singleline(&mut name).desired_width(320.0));
-                    if resp.lost_focus() && name != fu.scheme && forms::rename_scheme(&mut self.session.prj, kind, &fu.scheme, &name) {
+                    if resp.lost_focus() && name != fu.scheme && forms::rename_scheme(self.session.prj.legacy_mut(), kind, &fu.scheme, &name) {
                         fu.scheme = name.trim().to_string();
                     }
                     ui.end_row();
@@ -377,13 +377,7 @@ impl App {
                 ui.label(tr("Page heading"));
                 ui.add(egui::TextEdit::singleline(&mut form.title).hint_text(kind_title.clone()).desired_width(320.0));
                 ui.end_row();
-                ui.label(tr("Rows per page"));
-                let default_rows = openecraft_core::report_blocks::rows_per_page(kind, None);
-                let mut rows = if form.rows == 0 { default_rows } else { form.rows };
-                if ui.add(egui::DragValue::new(&mut rows).range(5..=80).clamp_existing_to_range(false)).changed() {
-                    form.rows = if rows == default_rows { 0 } else { rows };
-                }
-                ui.end_row();
+                rows_field(ui, &mut form, kind);
                 ui.label(tr("Text size"));
                 ui.add(egui::DragValue::new(&mut form.text_size).speed(0.05).range(0.0..=5.0).clamp_existing_to_range(false).suffix(" mm"))
                     .on_hover_text(tr("0 = fitted to the rows per page"));
@@ -417,7 +411,7 @@ impl App {
                 if openecraft_core::report_blocks::has_graphic(kind) && form.layout.is_none() {
                     ui.label("");
                     ui.checkbox(&mut form.graphic, tr("Graphical form"))
-                        .on_hover_text(tr("Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used"));
+                        .on_hover_text(tr("Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used"));
                     ui.end_row();
                 }
             });
@@ -442,17 +436,31 @@ impl App {
         });
         if form != stored {
             if !fu.scheme.is_empty() {
-                if let Some(s) = self.session.prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == fu.scheme) {
+                if let Some(s) = self.session.prj.legacy_mut().forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == fu.scheme) {
                     s.form = form;
                 }
             } else if form == ReportForm::default() {
-                self.session.prj.forms.reports.remove(&kind);
+                self.session.prj.legacy_mut().forms.reports.remove(&kind);
             } else {
-                self.session.prj.forms.reports.insert(kind, form);
+                self.session.prj.legacy_mut().forms.reports.insert(kind, form);
             }
         }
         action
     }
+}
+
+/// The rows per page of a report form: the default of the form being edited, as a
+/// table or as its graphic; fixed for a graphic with a fixed number of rows.
+fn rows_field(ui: &mut egui::Ui, form: &mut ReportForm, kind: ReportId) {
+    ui.label(tr("Rows per page"));
+    let graphic = form.graphic && form.layout.is_none() && openecraft_core::report_blocks::has_graphic(kind);
+    let default_rows = openecraft_core::report_blocks::page_rows(kind, None, graphic);
+    let fixed = openecraft_core::report_blocks::fixed_rows(kind, graphic);
+    let mut rows = fixed.unwrap_or(if form.rows == 0 { default_rows } else { form.rows });
+    if ui.add_enabled(fixed.is_none(), egui::DragValue::new(&mut rows).range(5..=80).clamp_existing_to_range(false)).changed() {
+        form.rows = if rows == default_rows { 0 } else { rows };
+    }
+    ui.end_row();
 }
 
 /// Title of a column stored in a form (its key, or the name of an older file).
@@ -783,7 +791,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             ui.add(egui::DragValue::new(size).speed(0.5).range(5.0..=200.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
         }
-        FormItem::Text { pos, text, size, anchor, label, max_width, bold, italic, angle, color, .. } => {
+        FormItem::Text { pos, text, size, anchor, label, max_width, width_factor, bold, italic, angle, color, .. } => {
             ui.label(tr("Text"));
             ui.add(egui::TextEdit::multiline(text).desired_rows(2).desired_width(220.0));
             ui.end_row();
@@ -807,6 +815,10 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             ui.label(tr("Max. width"));
             ui.add(egui::DragValue::new(max_width).speed(0.5).range(0.0..=f32::INFINITY).clamp_existing_to_range(false).suffix(" mm"))
                 .on_hover_text(tr("Longer values are drawn smaller (0 = no limit)"));
+            ui.end_row();
+            ui.label(tr("Width factor"));
+            ui.add(egui::DragValue::new(width_factor).range(openecraft_core::model::WIDTH_FACTOR).clamp_existing_to_range(false).speed(0.01).max_decimals(2))
+                .on_hover_text(tr("Width of the letters to their usual width (0.8: narrow lettering)"));
             ui.end_row();
             ui.label(tr("Font"));
             ui.horizontal(|ui| {

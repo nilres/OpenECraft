@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Voltage factors of IEC 60909-0 for low voltage (tolerance ±10 %).
 const C_MAX: f32 = 1.1;
-const C_MIN: f32 = 0.95;
+pub const C_MIN: f32 = 0.95;
 /// Reactance of a conductor, Ω/m.
 const X_CABLE: f32 = 0.08e-3;
 /// Locked-rotor to rated current and peak factor of low-voltage motors
@@ -177,6 +177,9 @@ pub struct Fault {
     pub trip_current: f32,
     /// Longest disconnection time at the lowest fault current, s.
     pub time: f32,
+    /// The lowest fault current lies beyond the curve of a fuse: it disconnects in
+    /// less than `time`, the shortest time of the curve.
+    pub beyond_curve: bool,
     /// Rated residual current of a residual current device protecting the circuit, mA.
     pub residual: Option<f32>,
     /// TT system without a residual current device: the earth fault loop is unknown.
@@ -438,6 +441,7 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
                 limit: Some(limit),
                 trip_current,
                 time,
+                beyond_curve: p.beyond_curve(ik_min_end),
                 residual: c.residual,
                 needs_rcd: tt && c.residual.is_none(),
                 energy,

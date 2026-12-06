@@ -215,7 +215,7 @@ fn values_fall_back_to_function_definition_and_part_data() {
     let mut prj = project();
     let dev = Object::Device("-M1".into());
     assert_eq!(get(&prj, &dev, "device.rated_voltage"), "400");
-    assert_eq!(origin(&prj, &dev, "device.rated_voltage"), Origin::Default);
+    assert_eq!(origin(&prj, &dev, "device.rated_voltage"), Origin::Part);
     assert_eq!(get(&prj, &dev, "device.weight"), "12.5");
     assert_eq!(get(&prj, &dev, "device.total_weight"), "25");
     assert_eq!(get(&prj, &dev, "device.datasheet"), "motor.pdf");
@@ -284,9 +284,9 @@ fn libraries_round_trip_and_merge() {
     let mut other = Library::default();
     let mut foreign = lib.clone();
     foreign.properties.push(PropDef { key: "device.note".into(), name: "Shadow".into(), ..Default::default() });
-    assert_eq!(other.merge(foreign), 2);
+    assert_eq!(other.merge(foreign, 0), 2);
     assert_eq!(other.properties.len(), 1);
-    assert_eq!(other.merge(lib), 2);
+    assert_eq!(other.merge(lib, 0), 2);
     assert_eq!(other.functions.len(), 1);
 }
 
@@ -332,4 +332,478 @@ fn the_rating_of_a_part_is_a_property_that_can_be_set() {
     assert!(set(&mut prj, &part, "part.weight", "3").is_err(), "the catalog data stays read only");
     set(&mut prj, &part, "part.current", "").unwrap();
     assert_eq!(get(&prj, &part, "part.current"), "");
+}
+
+#[test]
+fn builtin_property_ids_never_change() {
+    // The table is append only: a line per built-in property, in the order of `ROWS`.
+    let pinned = include_str!("builtin_ids.tsv");
+    let defs = builtin();
+    assert_eq!(defs.len(), pinned.lines().count(), "pin the new built-in in builtin_ids.tsv");
+    for line in pinned.lines() {
+        let (id, key) = line.split_once('\t').unwrap();
+        let d = &defs[id.parse::<usize>().unwrap() - 1];
+        assert_eq!((d.id, d.key.as_str()), (PropId(id.parse().unwrap()), key), "id {id} moved");
+        assert!(d.id.is_builtin());
+    }
+    assert!(defs.len() < PropId::FIRST_CUSTOM as usize);
+}
+
+#[test]
+fn custom_properties_get_ids_of_the_client_range() {
+    let mut prj = project();
+    prj.client = 2;
+    for key in ["user.a", "user.b"] {
+        define(&mut prj, PropDef { key: key.into(), name: key.into(), ..Default::default() }).unwrap();
+    }
+    let ids: Vec<u32> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
+    assert_eq!(ids, vec![3 << 16, (3 << 16) + 1]);
+    define(&mut prj, PropDef { key: "user.a".into(), name: "A2".into(), ..Default::default() }).unwrap();
+    assert_eq!(prj.property_db.properties[0].id.0, 3 << 16, "a redefinition keeps the id");
+    undefine(&mut prj, "user.b").unwrap();
+    define(&mut prj, PropDef { key: "user.c".into(), name: "C".into(), ..Default::default() }).unwrap();
+    // shortcut: the highest id in use plus one, so the id of the last one removed is reused.
+    assert_eq!(prj.property_db.properties[1].id.0, (3 << 16) + 1);
+}
+
+#[test]
+fn old_library_json_loads_and_new_fields_are_kept() {
+    let old = r#"{ "properties": [ { "key": "user.x", "name": "X", "type": "Real", "unit": "kW" },
+        { "key": "user.y", "name": "Y", "type": "Hologram" } ] }"#;
+    let mut lib = Library::from_json(old).unwrap();
+    assert_eq!(lib.properties[0].id, PropId(0));
+    assert_eq!(lib.properties[1].ty, DataType::Text, "an unknown type is read as text");
+    assert_eq!(lib.assign_ids(0), 2);
+    assert_eq!((lib.properties[0].id.0, lib.properties[1].id.0), (1 << 16, (1 << 16) + 1));
+    assert_eq!(lib.assign_ids(0), 0);
+
+    let d = PropDef {
+        key: "user.p".into(),
+        ty: DataType::Quantity,
+        kinds: vec![ObjectClass::Device, ObjectClass::Cable],
+        unit_group: "power".into(),
+        bounds: Some(Bounds { min: Some(0.0), max: None }),
+        protection: Protection::Locked,
+        deprecated: true,
+        ..Default::default()
+    };
+    let json = serde_json::to_string(&d).unwrap();
+    assert_eq!(serde_json::from_str::<PropDef>(&json).unwrap(), d);
+    assert!(!serde_json::to_string(&PropDef::default()).unwrap().contains("bounds"));
+    assert_eq!(DataType::from_key("datetime"), Some(DataType::DateTime));
+}
+
+#[test]
+fn merging_libraries_matches_by_id_first_then_key() {
+    let def = |id: u32, key: &str, name: &str| PropDef { id: PropId(id), key: key.into(), name: name.into(), ..Default::default() };
+    let mut mine = Library { properties: vec![def(70000, "user.a", "A"), def(70001, "user.b", "B")], ..Default::default() };
+    // Same id, renamed key: replaces the entry of that id.
+    assert_eq!(mine.merge(Library { properties: vec![def(70000, "user.a2", "A renamed")], ..Default::default() }, 0), 1);
+    assert_eq!(mine.properties.len(), 2);
+    assert_eq!((mine.properties[0].key.as_str(), mine.properties[0].id), ("user.a2", PropId(70000)));
+    // No id: matched by key, the id is kept.
+    assert_eq!(mine.merge(Library { properties: vec![def(0, "user.b", "B new")], ..Default::default() }, 0), 1);
+    assert_eq!((mine.properties[1].name.as_str(), mine.properties[1].id), ("B new", PropId(70001)));
+    // A new id with a new key is added.
+    assert_eq!(mine.merge(Library { properties: vec![def(70002, "user.c", "C")], ..Default::default() }, 0), 1);
+    assert_eq!(mine.properties.len(), 3);
+    // The id of one entry on the key of another: the key match is replaced and loses the clashing id.
+    assert_eq!(mine.merge(Library { properties: vec![def(70002, "user.b", "B again")], ..Default::default() }, 0), 1);
+    assert_eq!(mine.properties.len(), 3);
+    assert_eq!(mine.properties.iter().filter(|d| d.key == "user.b").count(), 1);
+    assert_eq!(mine.properties[1].id, PropId(70001), "the entry keeps its own id");
+    // An entry without an id gets one of the client's range at once.
+    mine.merge(Library { properties: vec![def(0, "user.d", "D")], ..Default::default() }, 0);
+    assert!(!mine.properties[3].id.is_none());
+    assert_eq!(Library { properties: vec![def(0, "user.e", "E")], ..Default::default() }.assign_ids(u16::MAX), 0);
+}
+
+#[test]
+fn decimal_is_a_real_number() {
+    let d: PropDef = serde_json::from_str(r#"{ "key": "user.x", "type": "Decimal" }"#).unwrap();
+    assert_eq!(d.ty, DataType::Real);
+    assert_eq!(DataType::from_key("Decimal"), Some(DataType::Real));
+}
+
+fn typed(key: &str, ty: DataType, group: &str, unit: &str) -> (Project, Object) {
+    let mut prj = project();
+    let d = PropDef { key: key.into(), name: "Typed".into(), class: ObjectClass::Device, ty, unit_group: group.into(), unit: unit.into(), ..Default::default() };
+    define(&mut prj, d).unwrap();
+    (prj, Object::Device("-M1".into()))
+}
+
+#[test]
+fn quantity_is_parsed_with_its_unit_stored_in_si_and_shown_in_the_unit_asked() {
+    let (mut prj, dev) = typed("user.power", DataType::Quantity, "power", "kW");
+    set(&mut prj, &dev, "user.power", "5,5 kW").unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "5500");
+    let v = get_value(&prj, &dev, "user.power");
+    assert_eq!(v, PropValue::Quantity { si: 5500.0, group: crate::units::UnitGroup::Power });
+    assert_eq!(display(&prj, &dev, "user.power"), "5.5 kW");
+    assert_eq!(v.display_in("W").as_deref(), Some("5500 W"));
+    assert_eq!(v.display_in("hp").as_deref(), Some("7.375621 hp"));
+    assert_eq!(v.display_in("m"), None);
+    set(&mut prj, &dev, "user.power", "2 hp").unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "1491.399744");
+    set(&mut prj, &dev, "user.power", "300").unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "300000", "no unit means the unit of the property");
+    set(&mut prj, &dev, "user.power", "5.5").unwrap();
+    assert_eq!(display(&prj, &dev, "user.power"), "5.5 kW");
+    set_value(&mut prj, &dev, "user.power", &PropValue::Quantity { si: 750.0, group: crate::units::UnitGroup::Power }).unwrap();
+    assert_eq!(display(&prj, &dev, "user.power"), "0.75 kW");
+    set(&mut prj, &dev, "user.power", "").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.power"), PropValue::None);
+}
+
+#[test]
+fn quantity_of_another_group_or_unknown_unit_is_refused_and_leaves_the_value() {
+    let (mut prj, dev) = typed("user.power", DataType::Quantity, "power", "");
+    set(&mut prj, &dev, "user.power", "1 kW").unwrap();
+    assert!(set(&mut prj, &dev, "user.power", "5 m").is_err());
+    assert!(set(&mut prj, &dev, "user.power", "five kW").is_err());
+    assert_eq!(get(&prj, &dev, "user.power"), "1000");
+    assert_eq!(display(&prj, &dev, "user.power"), "1000 W", "base unit while none is chosen");
+}
+
+#[test]
+fn quantity_without_a_known_unit_group_stays_text() {
+    let (mut prj, dev) = typed("user.q", DataType::Quantity, "", "");
+    set(&mut prj, &dev, "user.q", "5 m").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.q"), PropValue::Text("5 m".into()));
+}
+
+#[test]
+fn temperature_quantity_converts_with_its_offset() {
+    let (mut prj, dev) = typed("user.t", DataType::Quantity, "temperature", "degC");
+    set(&mut prj, &dev, "user.t", "25 °C").unwrap();
+    assert_eq!(get(&prj, &dev, "user.t"), "298.15");
+    assert_eq!(display(&prj, &dev, "user.t"), "25 degC");
+    assert_eq!(get_value(&prj, &dev, "user.t").display_in("degF").as_deref(), Some("77 degF"));
+}
+
+#[test]
+fn plain_types_have_typed_values() {
+    let (mut prj, dev) = typed("user.i", DataType::Integer, "", "");
+    set(&mut prj, &dev, "user.i", "42").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.i"), PropValue::Int(42));
+    assert!(set(&mut prj, &dev, "user.i", "4.2").is_err());
+    let (mut prj, dev) = typed("user.r", DataType::Real, "", "A");
+    set(&mut prj, &dev, "user.r", "1,5").unwrap();
+    assert_eq!(get(&prj, &dev, "user.r"), "1.5", "legacy real text is kept");
+    assert_eq!(get_value(&prj, &dev, "user.r"), PropValue::Real(1.5));
+    assert_eq!(display(&prj, &dev, "user.r"), "1.5 A");
+    let (mut prj, dev) = typed("user.b", DataType::Bool, "", "");
+    set(&mut prj, &dev, "user.b", "yes").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.b"), PropValue::Bool(true));
+    set_value(&mut prj, &dev, "user.b", &PropValue::Bool(false)).unwrap();
+    assert_eq!(get(&prj, &dev, "user.b"), "false");
+    let (mut prj, dev) = typed("user.d", DataType::Date, "", "");
+    set(&mut prj, &dev, "user.d", "2026-12-01").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.d"), PropValue::Date("2026-12-01".into()));
+    assert!(set(&mut prj, &dev, "user.d", "01.12.2026").is_err());
+    let (mut prj, dev) = typed("user.dt", DataType::DateTime, "", "");
+    set(&mut prj, &dev, "user.dt", "2026-12-01 14:30").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.dt"), PropValue::DateTime("2026-12-01T14:30".into()));
+    assert!(set(&mut prj, &dev, "user.dt", "2026-12-01").is_err());
+    let (mut prj, dev) = typed("user.m", DataType::MultiText, "", "");
+    set(&mut prj, &dev, "user.m", "en: Pump\nde: Pumpe  ").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.m"), PropValue::Text("en: Pump\nde: Pumpe".into()));
+    let (mut prj, dev) = typed("user.c", DataType::Choice, "", "");
+    prj.property_db.properties[0].choices = vec!["A".into(), "B".into()];
+    set(&mut prj, &dev, "user.c", "b").unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.c"), PropValue::Text("B".into()));
+    assert!(set(&mut prj, &dev, "user.c", "C").is_err());
+}
+
+#[test]
+fn unit_group_keys_round_trip() {
+    for g in crate::units::UnitGroup::ALL {
+        assert_eq!(crate::units::UnitGroup::from_key(g.key()), Some(*g));
+    }
+    assert_eq!(crate::units::UnitGroup::from_key("nonsense"), None);
+}
+
+#[test]
+fn small_and_large_numbers_keep_their_digits_without_float_noise() {
+    let (mut prj, dev) = typed("user.r", DataType::Real, "", "");
+    set_value(&mut prj, &dev, "user.r", &PropValue::Real(1e-12)).unwrap();
+    assert_eq!(get_value(&prj, &dev, "user.r"), PropValue::Real(1e-12));
+    let (mut prj, dev) = typed("user.a", DataType::Quantity, "area", "mm2");
+    set(&mut prj, &dev, "user.a", "0.0001 mm2").unwrap();
+    assert_ne!(get(&prj, &dev, "user.a"), "0");
+    assert_eq!(value::number_text(1.1 * 3.6e9), "3960000000");
+}
+
+#[test]
+fn unknown_unit_group_is_refused_when_defined() {
+    let mut prj = Project::default();
+    let d = |g: &str| PropDef { key: "user.p".into(), name: "P".into(), class: ObjectClass::Device, ty: DataType::Quantity, unit_group: g.into(), ..Default::default() };
+    assert!(define(&mut prj, d("Power")).is_err());
+    assert!(define(&mut prj, d("pwr")).is_err());
+    assert!(define(&mut prj, d("power")).is_ok());
+}
+
+#[test]
+fn stored_text_that_does_not_fit_a_date_type_stays_text() {
+    let dt = PropDef { ty: DataType::DateTime, ..Default::default() };
+    let d = PropDef { ty: DataType::Date, ..Default::default() };
+    assert_eq!(dt.parse_value("next week"), PropValue::Text("next week".into()));
+    assert_eq!(d.parse_value("soon"), PropValue::Text("soon".into()));
+    assert_eq!(dt.parse_value("2026-12-01 10:30"), PropValue::DateTime("2026-12-01T10:30".into()));
+}
+
+/// The order of `get` before the resolution chain (kept as the reference of the golden test).
+mod frozen {
+    use super::*;
+
+    pub fn get(prj: &Project, obj: &Object, key: &str) -> String {
+        let Some(d) = def(prj, key) else { return String::new() };
+        if let Object::Function(id) = obj {
+            if let Some((field, index)) = crate::model::plc_hw::bindings::property(key) {
+                if let Some(value) = crate::model::plc_hw::bindings::value(prj, *id, index, field) {
+                    return value;
+                }
+            }
+        }
+        if d.class == ObjectClass::Part {
+            return part_value(prj, obj, key);
+        }
+        if d.read_only || d.field {
+            return computed(prj, obj, key).unwrap_or_default();
+        }
+        if let Some(v) = stored(prj, obj, key) {
+            return v.to_string();
+        }
+        if let Some(v) = function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()) {
+            return v.clone();
+        }
+        if !d.fallback.is_empty() {
+            let v = get(prj, obj, &d.fallback);
+            if !v.is_empty() {
+                return v;
+            }
+        }
+        d.default.clone()
+    }
+
+    pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
+        let Some(d) = def(prj, key) else { return Origin::None };
+        if d.read_only || d.field || d.class == ObjectClass::Part {
+            return if get(prj, obj, key).is_empty() { Origin::None } else { Origin::Model };
+        }
+        if stored(prj, obj, key).is_some() {
+            Origin::Stored
+        } else if function_def(prj, obj).and_then(|f| f.defaults.get(key)).is_some_and(|v| !v.is_empty()) {
+            Origin::FunctionDefinition
+        } else if !get(prj, obj, key).is_empty() {
+            Origin::Default
+        } else {
+            Origin::None
+        }
+    }
+}
+
+fn objects_of(prj: &Project) -> Vec<Object> {
+    let mut v = vec![Object::Project];
+    v.extend(prj.pages.iter().map(|p| Object::Page(p.id)));
+    v.extend(prj.devices.keys().map(|t| Object::Device(t.clone())));
+    for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+        v.push(Object::Function(s.id));
+        if !s.tag.is_empty() {
+            v.push(Object::Device(s.tag.clone()));
+        }
+    }
+    v.extend(prj.cables.iter().map(|c| Object::Cable(c.tag.clone())));
+    v.extend(prj.parts.iter().map(|p| Object::Part(p.number.clone())));
+    v
+}
+
+fn assert_chain_equals_frozen(name: &str, prj: &Project) {
+    let defs: Vec<PropDef> = all_defs(prj).cloned().collect();
+    for obj in objects_of(prj) {
+        let classes = obj.classes(prj);
+        // A block property has no frozen value: its format computes it.
+        for d in defs.iter().filter(|d| d.format.is_empty() && classes.contains(&d.class)) {
+            let key = d.key.as_str();
+            let (old, new) = (frozen::get(prj, &obj, key), get(prj, &obj, key));
+            assert_eq!(new, old, "{name}: {key} of {obj:?}");
+            assert_eq!(get_value(prj, &obj, key), d.parse_value(&old), "{name}: typed {key}");
+            let (old_o, new_o) = (frozen::origin(prj, &obj, key), origin(prj, &obj, key));
+            let same = match (old_o, new_o) {
+                (a, b) if a == b => true,
+                (Origin::Default, Origin::Part) => !d.fallback.is_empty(),
+                (Origin::Default, Origin::Model) => crate::model::plc_hw::bindings::property(key).is_some(),
+                _ => false,
+            };
+            assert!(same, "{name}: origin of {key} of {obj:?}: {old_o:?} -> {new_o:?}");
+        }
+    }
+}
+
+#[test]
+fn chain_equals_the_old_order_on_the_demo_and_every_example() {
+    assert_chain_equals_frozen("demo", &crate::sample::demo_project());
+    for e in crate::sample::EXAMPLES.iter() {
+        assert_chain_equals_frozen(e.key, &(e.build)());
+    }
+}
+
+#[test]
+fn every_level_of_the_chain_present_or_absent() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let key = "device.rated_voltage";
+    let set_default = |prj: &mut Project, v: &str| {
+        let mut f = functions::derive(prj, functions::builtin_def("fn.motor3").unwrap());
+        if !v.is_empty() {
+            f.defaults.insert(key.into(), v.into());
+        }
+        let k = f.key.clone();
+        functions::define(prj, f).unwrap();
+        functions::assign(prj, 10, &k).unwrap();
+    };
+    let seen = |prj: &Project, k: &str| (get(prj, &dev, k), origin(prj, &dev, k));
+    assert_eq!(seen(&prj, key), ("400".to_string(), Origin::Part));
+    set_default(&mut prj, "230");
+    assert_eq!(seen(&prj, key), ("230".to_string(), Origin::FunctionDefinition));
+    set(&mut prj, &dev, key, "690").unwrap();
+    assert_eq!(seen(&prj, key), ("690".to_string(), Origin::Stored));
+    set(&mut prj, &dev, key, "").unwrap();
+    assert_eq!(get(&prj, &dev, key), "230");
+    prj.devices.get_mut("-M1").unwrap().parts.clear();
+    assert_eq!(seen(&prj, key), ("230".to_string(), Origin::FunctionDefinition));
+    set_default(&mut prj, "");
+    assert_eq!(seen(&prj, key), (String::new(), Origin::None));
+    let d = PropDef { key: "custom.level".into(), name: "Level".into(), class: ObjectClass::Device, default: "7".into(), ..Default::default() };
+    define(&mut prj, d).unwrap();
+    assert_eq!(seen(&prj, "custom.level"), ("7".to_string(), Origin::Default));
+    set(&mut prj, &dev, "custom.level", "8").unwrap();
+    assert_eq!(seen(&prj, "custom.level"), ("8".to_string(), Origin::Stored));
+    assert!(stored(&prj, &dev, key).is_none(), "the resolved value is never stored");
+}
+
+#[test]
+fn an_own_plc_channel_value_reports_stored() {
+    let mut prj = project();
+    let ch = crate::symbols::PlcChannelDef { key: "ch0".into(), index: 0, input: Some(true), data_type: "Bool".into(), ..Default::default() };
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:module1".into(), func: crate::symbols::Func::Plc, plc_channels: vec![ch], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 100, sym: "user:module1".into(), tag: "-A1".into(), ..Default::default() });
+    let f = Object::Function(100);
+    set(&mut prj, &f, "function.plc_address[1]", "I0.0").unwrap();
+    assert!(stored(&prj, &f, "function.plc_address[1]").is_some());
+    assert_eq!(get(&prj, &f, "function.plc_address[1]"), "I0.0");
+    assert_eq!(origin(&prj, &f, "function.plc_address[1]"), Origin::Stored);
+}
+
+#[test]
+fn the_order_of_the_chain_is_fixed_in_code() {
+    let pos = |l: Level| CHAIN.iter().position(|c| *c == l).unwrap();
+    assert_eq!(pos(Level::Own), 0);
+    assert_eq!(pos(Level::Default), CHAIN.len() - 1);
+    assert!(pos(Level::Device) < pos(Level::Symbol) && pos(Level::Symbol) < pos(Level::Part) && pos(Level::Part) < pos(Level::Page));
+    assert!(pos(Level::Page) < pos(Level::Project) && pos(Level::Project) + 1 == pos(Level::Default), "the project default sits just above the definition default");
+}
+
+#[test]
+fn value_editor_reads_5_5_kw_and_a_bare_number_in_the_unit_chosen() {
+    let (mut prj, dev) = typed("user.power", DataType::Quantity, "power", "kW");
+    let d = def(&prj, "user.power").unwrap().clone();
+    // A unit typed with the number wins over the chooser; a bare number takes the chosen unit.
+    assert_eq!(d.entry_text("5.5 kW", "W"), "5.5 kW");
+    assert_eq!(d.entry_text("5,5", "kW"), "5,5 kW");
+    assert_eq!(d.entry_text("300", "W"), "300 W");
+    assert_eq!(d.entry_text("", "W"), "");
+    set(&mut prj, &dev, "user.power", &d.entry_text("5.5 kW", "W")).unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "5500");
+    set(&mut prj, &dev, "user.power", &d.entry_text("300", "W")).unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "300");
+    // The field shows the number in the unit of the chooser; an unknown unit falls back to the display unit.
+    assert_eq!(d.edit_text("5500", "kW"), "5.5");
+    assert_eq!(d.edit_text("5500", "W"), "5500");
+    assert_eq!(d.edit_text("5500", "m"), "5.5");
+    assert_eq!(d.format_in("5500", "W"), "5500 W");
+    assert_eq!(d.format_in("5500", ""), "5.5 kW");
+    assert_eq!(d.format_in("", "W"), "");
+    let text = PropDef { ty: DataType::Text, ..d };
+    assert_eq!(text.entry_text("12", "kW"), "12");
+}
+
+#[test]
+fn the_project_level_sits_between_the_function_definition_and_the_definition_default() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let key = "device.efficiency_class";
+    assert_eq!(origin(&prj, &dev, key), Origin::None);
+    set_project_default(&mut prj, key, "IE2").unwrap();
+    assert_eq!((get(&prj, &dev, key), origin(&prj, &dev, key)), ("IE2".to_string(), Origin::Project));
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert(key.into(), "IE4".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    functions::assign(&mut prj, 10, &k).unwrap();
+    assert_eq!((get(&prj, &dev, key), origin(&prj, &dev, key)), ("IE4".to_string(), Origin::FunctionDefinition));
+    assert_eq!(inherited(&prj, &dev, key).as_deref(), Some("IE4"));
+    set(&mut prj, &dev, key, "IE3").unwrap();
+    assert!(overridden(&prj, &dev, key));
+    set(&mut prj, &dev, key, "").unwrap();
+    assert!(!overridden(&prj, &dev, key));
+}
+
+#[test]
+fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enforced() {
+    let mut prj = project();
+    prj.devices.insert("-M2".into(), DeviceData::default());
+    prj.pages[0].symbols.push(SymbolInst { id: 13, sym: "motor3".into(), tag: "-M2".into(), ..Default::default() });
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    let (m1, m2) = (Object::Device("-M1".into()), Object::Device("-M2".into()));
+    set_project_default(&mut prj, "custom.zone", "B").unwrap();
+    set(&mut prj, &m1, "custom.zone", "Z").unwrap();
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
+    assert_eq!((get(&prj, &m1, "custom.zone"), origin(&prj, &m1, "custom.zone")), ("Z".to_string(), Origin::Stored));
+    assert_eq!((get(&prj, &m2, "custom.zone"), origin(&prj, &m2, "custom.zone")), ("C".to_string(), Origin::Project));
+    // Renaming and removing the property take the project default with them.
+    let id = def(&prj, "custom.zone").unwrap().id;
+    crate::schema::rename(&mut prj, id, "custom.area").unwrap();
+    assert_eq!(project_default(&prj, "custom.area"), "C");
+    assert_eq!(project_default(&prj, "custom.zone"), "");
+    undefine(&mut prj, "custom.area").unwrap();
+    assert!(prj.property_db.project_defaults.is_empty());
+    // An old file has no levels and no project defaults: every level is allowed.
+    let old: PropDef = serde_json::from_str(r#"{"key":"custom.x","name":"X"}"#).unwrap();
+    assert!(OverrideLevel::ALL.into_iter().all(|l| old.allows(l)));
+    let narrow = PropDef { override_levels: vec!["object".into()], ..d };
+    assert!(narrow.allows(OverrideLevel::Object) && !narrow.allows(OverrideLevel::Project) && !narrow.allows(OverrideLevel::Function));
+    assert_eq!(OverrideLevel::parse_list("project, function,object").unwrap(), Vec::<String>::new());
+    assert_eq!(OverrideLevel::parse_list("library").unwrap(), ["library"]);
+    assert!(OverrideLevel::parse_list("sometimes").is_err());
+    // Built-in properties keep their levels, so none loses an editable value.
+    assert!(builtin().iter().all(|d| d.override_levels.is_empty()));
+}
+
+#[test]
+fn a_project_default_keeps_the_unit_group_of_a_quantity() {
+    let mut prj = project();
+    let d = PropDef { key: "user.power".into(), name: "Power".into(), class: ObjectClass::Device, ty: DataType::Quantity, unit_group: "power".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set_project_default(&mut prj, "user.power", "5 kW").unwrap();
+    assert!(define(&mut prj, PropDef { unit_group: "length".into(), ..d.clone() }).is_err());
+    assert!(define(&mut prj, PropDef { ty: DataType::Text, unit_group: String::new(), ..d }).is_err());
+}
+
+#[test]
+fn project_defaults_come_along_with_a_merge_without_replacing_the_projects_own() {
+    let mut prj = project();
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set_project_default(&mut prj, "custom.zone", "B").unwrap();
+    let mut other = project();
+    define(&mut other, d).unwrap();
+    set_project_default(&mut other, "custom.zone", "X").unwrap();
+    let lib = prj.property_db.clone();
+    merge_library(&mut other, lib.clone());
+    assert_eq!(project_default(&other, "custom.zone"), "X", "the project's own value wins");
+    let mut third = project();
+    merge_library(&mut third, lib);
+    assert_eq!(project_default(&third, "custom.zone"), "B");
 }

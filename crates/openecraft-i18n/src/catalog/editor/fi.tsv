@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = mitoitustehon tyypillinen arvo
 0: no wrapping	0: ei rivitystä
 1 cable duct	1 johtokouru
+1 connection drawn automatically	1 yhteys piirretty automaattisesti
 1 device	1 laite
 1 door	1 ovi
 1 project on the server	1 projekti palvelimella
@@ -79,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva,
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Tiedostonhallinnasta avattu projektitiedosto avautuu sen sijaan. Viime istunnon tallentamattomia muutoksia ei koskaan hylätä kysymättä.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Projektikansio on tiedostokansio: selain ei voi avata sitä. Muunna se ensin projektitiedostoksi (.oec).
 A reference point at the origin of the plant	Vertailupiste laitoksen origossa
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Raporttilohko luo raportin sivut, esim. yhden riviliitinkaavion rimaa kohden, ja päivittää ne.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Skenaario käyttää laitteita, antaa ajan kulua ja kertoo, mitä odotetaan; projektin tarkistus toistaa jokaisen skenaarion.
@@ -112,6 +114,7 @@ Add filter	Lisää suodatin
 Add folder…	Lisää kansio…
 Add group	Lisää ryhmä
 Add missing parts of the example catalog	Lisää esimerkkiluettelosta puuttuvat osat
+Add pane	Lisää ruutu
 Add part…	Lisää osa…
 Add profile for this connector	Lisää profiili tälle konnektorille
 Add rule	Lisää sääntö
@@ -238,6 +241,7 @@ At the top level	Ylimmällä tasolla
 Attach an enclosure here	Liitä kotelo tähän
 Author	Tekijä
 Auto-connect	Automaattiyhdistys
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automaattiyhdistys ei löytänyt vapaata liitäntäpistettä sen haarojen vastapäätä: piirrä puuttuvat johtimet siihen tai sijoita se samalle linjalle vapaiden liitäntäpisteiden kanssa
 Auto-connect selection	Yhdistä valinta automaattisesti
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automaattinen (potentiaalin määrityksestä)
@@ -473,6 +477,8 @@ Columns × rows	Sarakkeet × rivit
 Columns, filter, sort order and rows of the report pages	Raporttisivujen sarakkeet, suodatin, lajittelujärjestys ja rivit
 Columns: {}	Sarakkeet: {}
 Comma	Pilkku
+Command line	Komentorivi
+Command…	Komento…
 Comment #{} – {} {}	Kommentti #{} – {} {}
 Comment on the current page	Kommentti nykyiselle sivulle
 Comments ({} open)	Kommentit ({} avoinna)
@@ -585,21 +591,21 @@ DC leads	DC-johtimet
 DRAFT	LUONNOS
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	LUONNOS, HYVÄKSYTTÄVÄNÄ ja HYVÄKSYTTY nykyisellä kielellä; ei mitään julkaisun jälkeen
 DWG import failed: {}	DWG-tuonti epäonnistui: {}
-DWG imported as page {}: {} lines, {} texts	DWG tuotiin sivuksi {}: {} viivaa, {} tekstiä
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG tuotiin sivuksi {}: {} viivaa, {} tekstiä (ei tuotu: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG tuotiin sivuksi {}: {} piirustuselementtiä, {} tekstiä
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG tuotiin sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
 DXF import failed: {}	DXF-tuonti epäonnistui: {}
-DXF imported as page {}: {} lines, {} texts	DXF tuotu sivuksi {}: {} viivaa, {} tekstiä
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} viivaa, {} tekstiä (ei tuotu: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
 Dash-dot	Pistekatkoviiva
 Dashed	Katkoviiva
 Dead	Jännitteetön
 Decimals	Desimaalit
 Default	Oletus
-Default (part data or definition)	Oletus (osan tiedot tai määrittely)
 Default ({})	Oletus ({})
 Default for new projects	Oletus uusille projekteille
 Default label	Oletusnimitys
 Default medium	Oletusväliaine
+Default of the definition	Määrittelyn oletus
 Default rules	Oletussäännöt
 Default values	Oletusarvot
 Define	Määritä
@@ -766,7 +772,7 @@ Draw inner walls	Piirrä väliseinät
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen: napsauta kulmia, ensimmäistä tai paina Enter sulkeaksesi; kaikkien rakennusten on oltava sisäpuolella
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen; kaikkien rakennusten on oltava sen sisällä
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Piirrä sivu itse: grafiikka jokaiselle sivulle ja rivipiirros, joka toistetaan jokaiselle riville; tekstit käyttävät sarakkeita paikkamerkkeinä
-Draw the three wires of the T-junction to it: one in its direction and two across	Piirrä T-haaran kolme johdinta siihen: yksi sen suunnassa ja kaksi poikittain
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Piirrä T-haaran kolme johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Piirrä kulman kaksi johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
 Draw walls	Piirrä seinät
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Piirrä siihen johtimet kaikista neljästä suunnasta tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
@@ -776,7 +782,7 @@ Drawing area {} x {} mm, column width {} mm	Piirustusalue {} x {} mm, sarakkeen 
 Drawing as new page	Piirustus uutena sivuna
 Drawn as a connection dot; the routing stays	Piirretään liitospisteenä; reititys säilyy
 Drawn form	Piirretty lomake
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Piirtää riman riviliittimineen ja siltoineen tai kaapelit johtimineen taulukon sijaan; lomakkeen sarakkeita ei käytetä
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Piirtää riman riviliittimineen ja siltoineen, kaapelit johtimineen tai kuparikiskot työpajaa varten taulukon sijaan; lomakkeen sarakkeita ei käytetä
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Piirtää symbolin suurempana tai pienempänä; sen tekstit säilyttävät kokonsa ja liitetyt johdot seuraavat
 Drilling list (CSV)	Porausluettelo (CSV)
 Drilling list of this face (CSV)	Tämän pinnan porausluettelo (CSV)
@@ -949,7 +955,6 @@ Formula	Kaava
 Formulas	Kaavat
 Form…	Lomake…
 Forward	Eteenpäin
-Frame	Kehys
 Frame of all pages that do not choose one	Kaikkien niiden sivujen kehys, jotka eivät valitse omaa
 Free air	Vapaa reititys
 Free air factor	Vapaan reitityksen kerroin
@@ -962,13 +967,13 @@ Freestanding PV array {}: {} modules, {} kWp	Maa-asennettu aurinkopaneelikenttä
 Freestanding PV arrays	Maa-asennetut aurinkopaneelikentät
 Freeze all routes	Lukitse kaikki reitit
 Freeze route	Lukitse reitti
-Frequency	Taajuus
 From / to	Mistä / mihin
 From a template file…	Mallitiedostosta…
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
 From the function definition	Toimintomäärittelystä
 From the left end	Vasemmasta päästä
+From the part data	Osan tiedoista
 From the top left corner of the drawing area	Piirustusalueen vasemmasta yläkulmasta
 From – to	Mistä – mihin
 Full screen	Koko näyttö
@@ -1217,7 +1222,6 @@ Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvi
 Last {} s	Viimeiset {} s
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
-Layer	Taso
 Layer {}	Taso {}
 Layer: {}	Taso: {}
 Layers of graphics, texts, dimensions and images	Grafiikan, tekstien, mitoitusten ja kuvien tasot
@@ -1549,7 +1553,7 @@ Node	Solmu
 None – draw it with the redline / greenline tools of the toolbar.	Ei mitään – piirrä ne työkalurivin redline- / greenline-työkaluilla.
 None – editing a page or the project data locks it.	Ei mitään – sivun tai projektin tietojen muokkaaminen lukitsee ne.
 Not a page template file: {}	Ei sivumallitiedosto: {}
-Not a point: type x y or @dx dy	Ei piste: kirjoita x y tai @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ei piste: kirjoita x y, @dx dy tai @pituus<kulma
 Not a symbol library: {}	Ei symbolikirjasto: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Ei muutettu, lukitus evättiin: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not changed: {}	Ei muutettu: {}
@@ -2653,7 +2657,8 @@ Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun
 Two fingers	Kaksi sormea
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Kaksi lehteä, kumpikin saranoitu ulkoreunastaan; oven laitteet kulkevat keskikohtansa alla olevan lehden mukana
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tässä on kohdattava kaksi johdinta suorassa kulmassa. Automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Kirjoita piste ja paina Enter: x y millimetreinä tai @dx dy suhteessa edelliseen pisteeseen; toimii kuin nykyisen työkalun napsautus
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Kirjoita editorin tai lisäosan komento tilariville sen nimellä tai lyhyellä aliaksella (l viiva, rec suorakulmio, sa tallenna) ja paina Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Kirjoita piste ja paina Enter: x y millimetreinä, @dx dy suhteessa edelliseen pisteeseen tai @pituus<kulma (asteina); toimii kuin nykyisen työkalun napsautus
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Käyttöliittymän koko
 Understood	Selvä
@@ -2819,6 +2824,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writing…	Kirjoittaa…
+Written by a newer version (format {}): open read-only	Uudemman version kirjoittama (muoto {}): avattu vain luku -tilassa
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP
 You may only view this project.	Voit vain katsella tätä projektia.
@@ -3040,6 +3046,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella
 {} is not an enclosure: only enclosures can be dropped here	{} ei ole kotelo: tähän voi pudottaa vain koteloita
+{} is not available now	{} ei ole nyt käytettävissä
 {} is not in the disk image	{} ei ole levykuvassa
 {} is not in the parts database yet: import it, then drag it here	{} ei ole vielä osatietokannassa: tuo se ja vedä se sitten tähän
 {} is not made for wall mounting: place it on a mounting rail	{} ei ole tarkoitettu seinäasennukseen: aseta se asennuskiskoon

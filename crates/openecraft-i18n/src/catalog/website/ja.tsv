@@ -74,6 +74,7 @@ Drag to turn, pinch with two fingers to zoom.	ドラッグで回転、2 本指�
 Drag to turn, scroll to zoom.	ドラッグで回転、スクロールでズーム。
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	回路図を描き、「接続 › 電位」で電位に電線の色と断面積を設定します。
 Drawing (DXF or DWG)	図面 (DXF または DWG)
+Drawing elements	図形要素
 Drawn by the SVG export of OpenECraft, as the project comes.	プロジェクトをそのまま、OpenECraft の SVG エクスポートで描画しています。
 EDZ and parts file viewer	EDZ と部品ファイルのビューアー
 EDZ archives as manufacturers offer them for download, with the data of their parts.	メーカーがダウンロード用に提供している、部品データ入りの EDZ アーカイブ。
@@ -170,7 +171,6 @@ Lamp	ランプ
 Length, one way (m)	長さ、片方向 (m)
 Licenses	ライセンス
 Limit	上限
-Lines	線
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF と DWG の図面の線、ポリライン、円、円弧、楕円、スプライン、テキスト、ブロック。
 Link copied	リンクをコピーしました
 Live demo	ライブデモ
@@ -365,7 +365,6 @@ Two bayed enclosures with rails, ducts and busbars	レール、ダクト、ブ�
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	電気回路図のための 2 つの無料オープンソースプログラム: QElectroTech が知られている点と、OpenECraft がレポート、3D の盤レイアウト、チェックで追加するもの。
 Type a command, or help	コマンドまたは help を入力
 Type help for the commands, or pick one on the right.	help と入力するとコマンドが表示されます。右から選ぶこともできます。
-Unknown command: {}	不明なコマンド：{}
 Use the tools	ツールを使う
 Voltage drop calculator	電圧降下計算ツール
 Voltage drop calculator for cables – OpenECraft	ケーブルの電圧降下計算ツール – OpenECraft

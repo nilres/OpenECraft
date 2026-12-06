@@ -201,7 +201,7 @@ impl App {
                 actions.push(Action::Scheme(si, st.scheme));
                 st.scheme = old_scheme;
             }
-            self.session.prj.plc.stations[si] = st.clone();
+            self.session.prj.legacy_mut().plc.stations[si] = st.clone();
         }
         ui.horizontal(|ui| {
             if icons::text_button(ui, Icon::Delete, tr("Remove station")).clicked() {
@@ -296,7 +296,7 @@ impl App {
             }
         });
         if nets != self.session.prj.plc.networks {
-            self.session.prj.plc.networks = nets;
+            self.session.prj.legacy_mut().plc.networks = nets;
         }
         ui.separator();
         ui.horizontal(|ui| {
@@ -431,66 +431,68 @@ impl App {
     fn plc_action(&mut self, ctx: &egui::Context, a: Action) {
         match a {
             Action::Auto => {
-                let r = plc_hw::auto_configure(&mut self.session.prj, !self.plc_ui.no_cables);
+                let r = plc_hw::auto_configure(self.session.prj.legacy_mut(), !self.plc_ui.no_cables);
                 self.notify(ctx, tr_fmt!("{} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables", r.stations, r.networks, r.assigned, r.addresses, r.connections, r.cables));
             }
             Action::ExportAml => {
+                self.session.analysis_now(&self.plugins);
                 let text = aml::export(&self.session.prj, &self.session.analysis.netlist);
                 self.export(ctx, format!("{}.aml", self.session.prj.info.name), ("AutomationML", "aml"), text);
             }
             Action::ImportAml => self.io.open(ctx, Purpose::Aml),
             Action::ExportIec => {
+                self.session.analysis_now(&self.plugins);
                 let text = plc::global_variables(&self.session.prj, &self.session.analysis.netlist);
                 self.export(ctx, "plc_variables.st".into(), ("IEC 61131-3", "st"), text);
             }
             Action::ImportDescriptions => self.io.open(ctx, Purpose::DeviceDescription),
             Action::AddStation => {
                 let name = (1..).map(|i| format!("PLC{i}")).find(|n| self.session.prj.plc.station(n).is_none()).unwrap();
-                self.session.prj.plc.stations.push(Station { name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() });
+                self.session.prj.legacy_mut().plc.stations.push(Station { name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() });
                 self.plc_ui.station = name.clone();
                 self.plc_ui.rename = name;
             }
-            Action::RemoveStation(name) => plc_hw::remove_station(&mut self.session.prj, &name),
+            Action::RemoveStation(name) => plc_hw::remove_station(self.session.prj.legacy_mut(), &name),
             Action::Rename(old, new) => {
-                plc_hw::rename_station(&mut self.session.prj, &old, &new);
+                plc_hw::rename_station(self.session.prj.legacy_mut(), &old, &new);
                 self.plc_ui.station = new;
             }
             Action::Scheme(i, scheme) => {
-                self.session.prj.plc.stations[i].scheme = scheme;
-                let n = plc_hw::convert_addresses(&mut self.session.prj);
+                self.session.prj.legacy_mut().plc.stations[i].scheme = scheme;
+                let n = plc_hw::convert_addresses(self.session.prj.legacy_mut());
                 self.notify(ctx, tr_fmt!("{} addresses changed", n));
             }
             Action::AddCard(card) => {
                 let station = self.plc_ui.station.clone();
                 let slot = plc_hw::modules(&self.session.prj, &station).iter().map(|m| m.slot + 1).max();
                 let first = self.session.prj.plc.station(&station).map(|s| plc_hw::head_slot(s) + 1).unwrap_or(1);
-                let c = self.session.prj.plc_cards.entry(card.clone()).or_default();
+                let c = self.session.prj.legacy_mut().plc_cards.entry(card.clone()).or_default();
                 c.station = station;
                 c.rack = "0".into();
                 c.slot = slot.unwrap_or(first).to_string();
-                plc::readdress(&mut self.session.prj, &card);
+                plc::readdress(self.session.prj.legacy_mut(), &card);
             }
             Action::Card(card, data) => {
-                plc::set_card(&mut self.session.prj, &card, data);
+                plc::set_card(self.session.prj.legacy_mut(), &card, data);
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();
-                self.session.prj.plc.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() });
+                self.session.prj.legacy_mut().plc.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() });
             }
-            Action::RemoveNetwork(name) => plc_hw::remove_network(&mut self.session.prj, &name),
+            Action::RemoveNetwork(name) => plc_hw::remove_network(self.session.prj.legacy_mut(), &name),
             Action::Connect => {
                 let (a, b, cable) = (self.plc_ui.new_a.clone(), self.plc_ui.new_b.clone(), self.plc_ui.new_cable.clone());
-                if let Err(e) = plc_hw::connect(&mut self.session.prj, a, b, &cable) {
+                if let Err(e) = plc_hw::connect(self.session.prj.legacy_mut(), a, b, &cable) {
                     self.notify(ctx, e);
                 }
             }
             Action::CreateCables => {
-                let n = plc_hw::create_cables(&mut self.session.prj);
+                let n = plc_hw::create_cables(self.session.prj.legacy_mut());
                 self.notify(ctx, tr_fmt!("{} bus cables created", n));
             }
             Action::Disconnect(i) => {
                 if i < self.session.prj.plc.connections.len() {
-                    self.session.prj.plc.connections.remove(i);
+                    self.session.prj.legacy_mut().plc.connections.remove(i);
                 }
             }
         }
@@ -499,14 +501,14 @@ impl App {
     /// Loaded AutomationML or device description file.
     pub(super) fn plc_file_loaded(&mut self, ctx: &egui::Context, purpose: Purpose, name: &str, text: &str) {
         match purpose {
-            Purpose::Aml => match aml::import(&mut self.session.prj, text) {
+            Purpose::Aml => match aml::import(self.session.prj.legacy_mut(), text) {
                 Ok(r) => self.notify(ctx, tr_fmt!("Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed", r.stations, r.modules, r.networks, r.connections, r.addresses, r.texts)),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
             },
             _ => match openecraft_core::devdesc::import(text, crate::io::short_name(name)) {
                 Ok(list) => {
                     let n = list.len();
-                    self.session.prj.plc.add_descriptions(list);
+                    self.session.prj.legacy_mut().plc.add_descriptions(list);
                     self.notify(ctx, tr_fmt!("{} device descriptions imported", n));
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),

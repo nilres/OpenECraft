@@ -24,6 +24,8 @@ openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --pa
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path drive.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part BEC.EK1100
+openecraft-cli --project drawing.oec import_eplan_symbols --path Macros
+openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --part ACME.RELAY
 ```
 
 - On the command line every change is written back to `--project` at once. In an MCP
@@ -43,6 +45,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- A **project folder** `Name.oecproj` keeps the project as readable files: the file
+  `Name.oecproj` (name, file format, project ID, standards), `project.oecdb` (the pages and data in a SQLite database), and the folders `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme and macro in `library/general/<kind>/`). Give a `.oecproj` file as
+  `--project` or `path`: every command that changes the project writes the changed files
+  at once, so there is nothing to save. `convert_project --format oecproj` writes one,
+  `--format oecz` packs it with its `library` files, `--format oec` exports it. A
+  `new_project` with a path without extension makes a project folder. Limits: the files
+  of one change are written one after the other and not journaled across files yet (a
+  crash in between can leave a mix, unlike a split project); the SQLite store
+  (`openecraft-store-sqlite`) is not used by the folder yet.
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind
@@ -109,6 +120,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   languages are separated by commas or blanks. Values outside their range are refused
   with the allowed range, not clamped, and a command that fails leaves the project
   unchanged. Numbers in answers are rounded to the precision they are stored with.
+- A command that changes the project takes the parameter `start_revision` (`--start_revision true`):
+  when the change would edit released pages, the next revision is started in the same step (it
+  keeps what the released pages look like, as a draft; only the pages the refusal names are
+  unlocked) and the command runs again, one undo step. Without it the command is refused with
+  the names of the pages and the parameter. Pages a subproject holds are never unlocked.
 - Parameters renamed since earlier versions are still taken under their old names:
   `rename_device` `old` / `new` (now `tag` / `new_tag`), `rename` of `set_potential`,
   `set_fluid_group` and `set_pct_loop` (now `new_name`), `replace_text` `text` / `with`
@@ -116,7 +132,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`
-  ([public parts server](parts-server.md#public-parts-server)). `parts_connect` with `kind: Eplan` reads the EPLAN
+  ([public parts server](parts-server.md#public-parts-server)), for reading only: changes
+  (`parts_import`, `parts_save`, `parts_attach`, …) go only to a server named with
+  `--server`, `OPENECRAFT_SERVER` or `parts_connect` / `parts_sign_in_access` with its `url`, so that a company's
+  parts file never ends up on the public server by mistake. Sign-in data (`--token`,
+  `parts_connect` with `user` or `token`) go there only too. `parts_connect` with `kind: Eplan` reads the EPLAN
   Data Portal instead (the token is the personal access token; searching, `parts_get`,
   `parts_file` and `parts_check_updates` only). The data portal tools search with facets
   (`parts_search`), manage catalogs, files, favorites and users (`parts_catalog_save`,

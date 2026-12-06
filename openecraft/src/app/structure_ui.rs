@@ -7,6 +7,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::io::Purpose;
+use openecraft_core::engine::Origin;
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, Aspect, Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS, TEMPLATES};
@@ -80,7 +81,7 @@ impl App {
         let codes = structure::code_overview(&self.session.prj);
         let letter_rows = letter_codes::code_rows(&self.session.prj);
         let st = &mut self.structure_ui;
-        let structures = &mut self.session.prj.structures;
+        let structures = &mut self.session.prj.legacy_mut().structures;
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Template"));
@@ -242,7 +243,7 @@ impl App {
                                 });
                             }
                         }
-                        match structures.entries.iter_mut().find(|e| e.aspect == aspect && e.id == *id) {
+                        match structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
                             Some(e) => {
                                 ui.add(egui::TextEdit::singleline(&mut e.description).min_size(egui::vec2(220.0, 0.0)));
                             }
@@ -300,7 +301,7 @@ impl App {
                     st.new_description.clear();
                 }
             });
-            if !structures.entries.is_empty() {
+            if structures.entries().next().is_some() {
                 ui.weak(tr("Identifiers in use that are not defined are reported by the check."));
             }
             ui.separator();
@@ -343,7 +344,7 @@ impl App {
         });
         match action {
             Some(Action::Template) => {
-                let n = structure::apply_template(&mut self.session.prj.structures, &TEMPLATES[self.structure_ui.template]);
+                let n = structure::apply_template(&mut self.session.prj.legacy_mut().structures, &TEMPLATES[self.structure_ui.template]);
                 self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
             }
             Some(Action::LoadTemplate) => self.io.open(ctx, Purpose::StructureTemplate),
@@ -352,34 +353,58 @@ impl App {
                 self.export(ctx, "structure.json".into(), (tr("OpenECraft structure template"), "json"), json);
             }
             Some(Action::DefineUsed) => {
-                let n = structure::define_used(&mut self.session.prj);
+                let n = structure::define_used(self.session.prj.legacy_mut());
                 self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
             }
             Some(Action::RemoveUnused) => {
-                let n = structure::remove_unused(&mut self.session.prj);
+                let n = structure::remove_unused(self.session.prj.legacy_mut());
                 self.notify(ctx, tr_fmt!("{} unused structure identifiers removed", n));
             }
-            Some(Action::Rename(a, old, new)) => match structure::rename(&mut self.session.prj, a, &old, &new) {
-                Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", a.format(&old), n)),
-                Err(e) => self.notify_error(ctx, e),
-            },
-            Some(Action::Letters(None, _)) => self.session.prj.structures.letters = None,
-            Some(Action::Letters(Some(s), false)) => self.session.prj.structures.letters = Some(letter_codes::stored(&s)),
-            Some(Action::Letters(Some(s), true)) => match letter_codes::convert(&mut self.session.prj, &s) {
-                Ok(renamed) => self.notify(ctx, tr_fmt!("{} devices renamed", renamed.len())),
-                Err(e) => self.notify_error(ctx, e),
-            },
+            Some(Action::Rename(a, old, new)) => self.rename_level(ctx, a, old, new),
+            Some(Action::Letters(None, _)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = None),
+            Some(Action::Letters(Some(s), false)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = Some(letter_codes::stored(&s))),
+            Some(Action::Letters(Some(s), true)) => self.convert_letter_codes(ctx, s),
             Some(Action::LetterCode(class, code)) => {
-                if let Err(e) = letter_codes::set_code(&mut self.session.prj, &class, Some(&code)) {
+                if let Err(e) = self.session.edit(Origin::Editor, "set_letter_code", |prj| letter_codes::set_code(prj, &class, Some(&code))) {
                     self.notify_error(ctx, e);
                 }
             }
-            Some(Action::RenameCode(kind, old, new)) => match structure::check_code(kind, &new).and_then(|new| structure::rename_code(&mut self.session.prj, kind, &old, &new)) {
+            Some(Action::RenameCode(kind, old, new)) => match structure::check_code(kind, &new).and_then(|new| structure::rename_code(self.session.prj.legacy_mut(), kind, &old, &new)) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", kind.format(&old), n)),
                 Err(e) => self.notify_error(ctx, e),
             },
             Some(Action::SortPages) => self.run(ctx, crate::commands::Cmd::SortPages),
             None => {}
+        }
+    }
+}
+
+impl App {
+    /// Renames a level of the structure; on released pages the prompt offers the next revision, which takes the rename.
+    pub(super) fn rename_level(&mut self, ctx: &egui::Context, a: Aspect, old: String, new: String) {
+        openecraft_core::model::released::clear();
+        match self.session.edit(Origin::Editor, "rename_structure", |prj| structure::rename(prj, a, &old, &new)) {
+            Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", a.format(&old), n)),
+            Err(e) => {
+                let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("rename_structure", refusal, move |prj| structure::rename(prj, a, &old, &new).map(|_| ())));
+                if !asked {
+                    self.notify_error(ctx, e);
+                }
+            }
+        }
+    }
+
+    /// Renames the devices to the letter codes of the scheme `s`; released pages are offered the next revision.
+    pub(super) fn convert_letter_codes(&mut self, ctx: &egui::Context, s: LetterScheme) {
+        openecraft_core::model::released::clear();
+        match self.session.edit(Origin::Editor, "convert_letter_codes", |prj| letter_codes::convert(prj, &s)) {
+            Ok(renamed) => self.notify(ctx, tr_fmt!("{} devices renamed", renamed.len())),
+            Err(e) => {
+                let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("convert_letter_codes", refusal, move |prj| letter_codes::convert(prj, &s).map(|_| ())));
+                if !asked {
+                    self.notify_error(ctx, e);
+                }
+            }
         }
     }
 }

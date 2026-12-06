@@ -50,7 +50,7 @@ fn values_arriving_after_a_change_do_not_replace_it() {
     store.store(PARTS, b"{}".to_vec());
     let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
     let mut session = Session::new(named("start"), None);
-    session.prj.info.name = "edited".into();
+    session.prj.legacy_mut().info.name = "edited".into();
     session.commit(true);
     let mut parts = PartsDb::default();
     parts.parts.push(openecraft_parts::Part { number: "new".into(), ..Default::default() });
@@ -93,9 +93,9 @@ fn later_saves_are_written_on_another_thread() {
     let mut session = Session::new(named("first"), None);
     autosave.poll(&mut session, &mut PartsDb::default());
     assert!(autosave.save(&session, &PartsDb::default()), "the first write is made at once");
-    session.prj.info.name = "second".into();
+    session.prj.legacy_mut().info.name = "second".into();
     assert!(autosave.save(&session, &PartsDb::default()));
-    session.prj.info.name = "third".into();
+    session.prj.legacy_mut().info.name = "third".into();
     autosave.save(&session, &PartsDb::default());
     autosave.finish();
     // The next run gets the last state saved.
@@ -122,7 +122,7 @@ fn a_recovery_copy_is_claimed_only_once_it_is_written() {
     let state = session.history.state();
     assert_eq!(autosave.backup().map(|(s, _)| *s), Some(state));
     // A later change is not in it until the next write.
-    session.prj.info.name = "more".into();
+    session.prj.legacy_mut().info.name = "more".into();
     session.commit(true);
     assert_ne!(autosave.backup().map(|(s, _)| *s), Some(session.history.state()));
 }

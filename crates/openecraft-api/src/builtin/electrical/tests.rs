@@ -14,6 +14,8 @@ fn settings_and_calculations_of_the_demo() {
     let devices = sc["devices"].as_array().unwrap();
     assert!(!devices.is_empty());
     assert!(devices.iter().all(|d| d["breaks"] == true && d["ik_max_a"].as_f64() == Some(6000.0)));
+    // Whether a fuse disconnects faster than the shortest time of its curve.
+    assert!(devices.iter().all(|d| d["disconnection_below_curve"].is_boolean()));
     // TT: final circuits within 0.2 s, by a residual current device.
     assert!(devices.iter().all(|d| (d["permitted_s"].as_f64().unwrap() - 0.2).abs() < 1e-6 && d["disconnects"] == false));
 
@@ -109,4 +111,20 @@ fn inspection_results_are_set_and_checked() {
     let r = run(&mut s, "inspection_report", json!({ "source": source, "source_results": { "measure": "pelv", "insulation_voltage": 250, "insulation": 2 } })).unwrap();
     assert_eq!((r["sources"][0]["result"]["measure"].as_str(), r["sources"][0]["verdict"].as_str()), (Some("pelv"), Some("passed")));
     assert!(run(&mut s, "inspection_report", json!({ "source": "-X9", "source_results": { "measure": "pelv" } })).unwrap_err().contains("-X9"));
+}
+
+#[test]
+fn the_electrical_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "electrical_settings", json!({ "earthing": "tt", "ik_max": 6.0, "ambient": 50.0, "insulation": "xlpe" }), true, &[]);
+    let function = json!({ "name": "SF1", "required": "C", "subsystems": [{ "name": "Output", "devices": ["-K1"], "category": "One", "operations": 1000.0 }] });
+    let prj = step(&p, &prj, "safety_functions", json!({ "set": function }), true, &[]);
+    step(&p, &prj, "safety_functions", json!({ "remove": "SF1" }), true, &[]);
+    let prj = step(&p, &prj, "rule_sets", json!({ "enable": "ul508a" }), true, &[]);
+    let custom = json!({ "name": "ACME", "active": true, "checks": [{ "scope": "Project", "require": { "field": "company", "op": "Equals", "value": "ACME" }, "level": "Error", "message": "Made by ACME" }] });
+    step(&p, &prj, "rule_sets", json!({ "add": custom, "disable": "ul508a" }), true, &[]);
+    let results = json!({ "continuity": "0.3", "insulation_voltage": 500, "insulation": 500, "loop_impedance": "0,9", "polarity": "ok", "function": "ok", "tester": "Kim" });
+    let measured = step(&p, &prj, "inspection_report", json!({ "circuit": "-F1", "results": results }), true, &[]);
+    step(&p, &measured, "inspection_report", json!({ "header": { "inspector": "Kim", "check.fire": "failed", "ze": 0.3 } }), true, &[]);
 }

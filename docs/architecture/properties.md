@@ -147,12 +147,21 @@ as `connection_points[kind = "PE"]`, and aggregates.
 **Replacement tables.** A table maps values to other texts, such as `PE` to `green-yellow`. Tables exist at three
 levels: global (a library item shared by every project that uses the library), project and local (written in the
 format). The most specific one wins, and a table can fall back to the next level for values it does not list.
+A local table is a list of pairs, `replace(core, [["PE", "gn-ye"]], "colours")`; the optional third value names the stored
+table the local one falls back to. `replace(core, "colours")` asks the project's table of that name, then the global one
+(a project table with `fallback` also asks it for the values it lacks). A value no table lists stays as it is and a blank
+stays blank. The global tables are `Library.replacements` and travel with the property library file; the project's are
+`Library.project_replacements` and stay out of it. A table that a format names cannot be removed while it is the last of
+its name.
 
 **Regular expressions.** Full regular expressions: character classes, Unicode categories, anchors, alternatives,
 repetition with limits, groups, named groups, case-insensitive and multi-line flags, and replacements that use the
 groups (`regex_replace(name, "^(\D+)(\d+)$", "$1-$2")`). Expressions are compiled once and run in linear time, so
 no input can make them slow. Backreferences and look-arounds, which need backtracking, are allowed within the step
-budget of the evaluation, never a time limit, so the result is the same on every computer.
+budget of the evaluation, never a time limit, so the result is the same on every computer: the backtrack limit of a
+pattern is the steps left times 64 (rounded down to a power of two), and a pattern that exceeds it gives the error of a
+format over its budget. A pattern written in the format is compiled when the format is parsed, so a bad one is an error of
+the format; a text or a pattern that is blank gives a blank.
 
 **Calculations**
 

@@ -33,8 +33,8 @@ pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Documents"), &["html", "pdf", "dictionary", "device_tags"]),
     (tr_const!("Drawings"), &["dxf", "dwg", "kicad_symbols"]),
     (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
-    (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "aml"]),
-    (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "harness_gltf", "harness_jt", "harness_solidcraft"]),
+    (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "plc_plcnext", "aml"]),
+    (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "copper_bar_program"]),
     (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx"]),
     (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
@@ -93,6 +93,7 @@ impl Studio {
         self.sim.stop();
         self.example = example.key;
         self.editor.selection.clear();
+        self.editor.project_replaced();
         self.editor.set_tool(Tool::Select);
         self.editor.fit_pending = true;
         let view = self.panel.view;
@@ -118,7 +119,7 @@ impl Studio {
     /// the routings of the examples from its build, `routing/`).
     fn project(&self) -> Value {
         let example = (!self.session.history.can_undo()).then_some(self.example);
-        json!({ "search": self.search, "lang": openecraft_i18n::lang().code(), "example": example, "project": serde_json::to_string(&self.session.prj).unwrap_or_default() })
+        json!({ "search": self.search, "lang": openecraft_i18n::lang().code(), "example": example, "project": serde_json::to_string(&*self.session.prj).unwrap_or_default() })
     }
 
     /// The answer of the worker: the number of the search, then in a line of its own
@@ -432,7 +433,7 @@ impl Studio {
         // Renamed parameters are taken by their old names as well, as on the command line.
         let pairs: Vec<_> = pairs.into_iter().map(|(k, v)| (openecraft_api::builtin::renamed_param(&name, &k).map_or(k.clone(), String::from), v)).collect();
         let args = params::from_cli(&command.params, None, &pairs)?;
-        let answer = self.plugins.run(&command, &mut self.session.prj, &args)?;
+        let answer = self.session.run_command(&self.plugins, &command, openecraft_core::engine::Origin::Editor, &args)?;
         self.session.clamp_page();
         // The answers that follow (state, reports) are of the project as the command left it.
         self.settle();
@@ -536,7 +537,7 @@ impl Studio {
                 Ok(Value::Null)
             }
             "project" => Ok(self.project()),
-            "routing" => search_routing(&serde_json::to_string(&self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), "").map(Value::String),
+            "routing" => search_routing(&serde_json::to_string(&*self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), "").map(Value::String),
             "routed" => {
                 self.routed(arg);
                 Ok(Value::Null)

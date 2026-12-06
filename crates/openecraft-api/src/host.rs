@@ -3,12 +3,19 @@
 use crate::params::{self, Args};
 use crate::{Check, Command, DeviceModel, Exporter, Importer, LetterScheme, Prompt, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
+use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
+use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
+use openecraft_core::ext::CheckQueries;
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
+
+/// The parameter every built-in command that changes the project takes: yes to starting the next revision when the
+/// edit would change released pages (see [`Plugins::run_txn`]).
+pub const START_REVISION: &str = "start_revision";
 
 /// Environment variable with folders of external plugins (separated like `PATH`).
 pub const PLUGIN_PATH_VAR: &str = "OPENECRAFT_PLUGINS";
@@ -34,6 +41,8 @@ pub struct Plugins {
     pub errors: Vec<String>,
     /// Command names of the front end itself, which plugins must not take.
     reserved: Vec<String>,
+    /// Today's date for a revision a command starts (`start_revision`); the front end sets it, this crate reads no clock.
+    pub today: Option<fn() -> String>,
     /// The device models of the enabled plugins, for the built-in simulation.
     models: crate::builtin::simulation::Models,
 }
@@ -65,6 +74,12 @@ impl Plugins {
             // The built-in commands are classified in one table.
             for c in &mut registry.commands {
                 c.effect = crate::builtin::effect(&c.name);
+                if c.effect == crate::Effect::Change && !c.params.iter().any(|p| p.name == START_REVISION) {
+                    c.params.push(params::optional(START_REVISION, params::Kind::Bool, openecraft_i18n::tr_const!("Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now")));
+                }
+                if c.ctx.is_none() && crate::builtin::TYPED.contains(&c.name.as_str()) {
+                    return Err(tr_fmt!("Plugin {}: command {} is listed in builtin::TYPED but has no context body", info.id, c.name));
+                }
             }
         }
         let mut seen: Vec<(&str, &str)> = Vec::new();
@@ -219,16 +234,158 @@ impl Plugins {
     }
 
     /// Checks the arguments (renamed parameters are also taken by their old names) and
-    /// runs the command. A command that fails leaves the project as it was.
+    /// runs the command. A command that fails leaves the project as it was. The change
+    /// is not recorded anywhere: front ends with a history use [`Plugins::run_txn`].
     pub fn run(&self, command: &Command, prj: &mut Project, args: &Map<String, Value>) -> Result<Value, String> {
         let args = crate::builtin::current_names(&command.name, args);
         params::check(&command.params, &args)?;
         let before = prj.clone();
+        openecraft_core::model::released::clear();
         let result = (command.run)(prj, &Args(&args));
         if result.is_err() {
             *prj = before;
         }
-        result
+        result.map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
+    }
+
+    /// Like [`Plugins::run`], as one transaction of `history` named after the command and
+    /// made by `origin`: a failing command changes neither the project nor the log, a
+    /// successful one is one undo step together with the fixups that follow it (ids of new
+    /// devices with `sync_ids`, structure boxes, cable glands). The answer names what they
+    /// did (`structure_kept`, `glands_added`, `glands_missing`); the devices that could not
+    /// follow their structure box are also returned. `prj` is the working copy: the command
+    /// runs on it and a failure puts it back as it was.
+    pub fn run_txn(&self, command: &Command, history: &mut History, prj: &mut Project, origin: EngineOrigin, sync_ids: bool, args: &Map<String, Value>) -> Result<(Value, Vec<String>), String> {
+        let args = crate::builtin::current_names(&command.name, args);
+        params::check(&command.params, &args)?;
+        // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
+        let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
+        let before = (command.ctx.is_none() || again).then(|| {
+            openecraft_core::engine::stats::cloned_project();
+            prj.clone()
+        });
+        history.set_typed(crate::builtin::TYPED);
+        openecraft_core::model::released::clear();
+        let mut run = Self::attempt(command, history, prj, sync_ids, &args, None);
+        // An edit of released pages: with `start_revision` the next revision is started in the same step and the command runs again.
+        if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
+            if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
+                *prj = before.clone();
+                let date = self.today.map(|f| f()).unwrap_or_default();
+                run = Self::attempt(command, history, prj, sync_ids, &args, Some((&refusal.pages, &date)));
+            }
+        }
+        let (result, ops, fixups) = run;
+        let mut value = match result {
+            Ok(v) => v,
+            Err(e) => {
+                if let Some(before) = before {
+                    *prj = before;
+                }
+                // An edit of released pages that was not started: the error names the parameter.
+                return Err(openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()));
+            }
+        };
+        if sync_ids {
+            prj.sync_device_ids();
+        }
+        let (kept, glands) = fixups.unwrap_or_else(|| {
+            let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
+            let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
+            if sync_ids {
+                prj.sync_device_ids();
+            }
+            (kept, glands)
+        });
+        if let Some(map) = value.as_object_mut() {
+            if !kept.is_empty() {
+                map.insert("structure_kept".into(), Value::from(kept.clone()));
+            }
+            if !glands.added.is_empty() {
+                map.insert("glands_added".into(), Value::from(glands.added));
+            }
+            if !glands.unplaced.is_empty() {
+                map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
+            }
+        }
+        let own = std::mem::replace(&mut history.origin, origin);
+        match ops {
+            Some(ops) => {
+                // The ops do not fit the committed project when an edit is still pending: commit the working copy whole, so nothing is lost.
+                // That patch holds the pending edit, not the command's own change, so it is no breach of TYPED.
+                if !history.track_ops(prj, ops, &command.name) {
+                    history.set_typed(&[]);
+                    history.track_as(prj, true, &command.name);
+                    history.set_typed(crate::builtin::TYPED);
+                }
+                true
+            }
+            None => history.track_as(prj, true, &command.name),
+        };
+        history.origin = own;
+        Ok((value, kept))
+    }
+
+    /// One run of `command` on `prj`, with the next revision started for the released pages `start` first. Gives its
+    /// result, the ops of a command with a context body and the fixups that followed it.
+    #[allow(clippy::type_complexity)]
+    fn attempt(command: &Command, history: &History, prj: &mut Project, sync_ids: bool, args: &Map<String, Value>, start: Option<(&[u64], &str)>) -> (Result<Value, String>, Option<Vec<openecraft_core::engine::Op>>, Option<(Vec<String>, openecraft_core::routing3d::glands::Glands)>) {
+        let mut fixups = None;
+        let (result, ops) = match &command.ctx {
+            Some(body) => {
+                let mut ctx = Ctx::new(prj);
+                let mut result = match start {
+                    Some((pages, date)) => ctx.edit(|p| {
+                        let author = p.info.creator.clone();
+                        openecraft_core::revision::start_next(p, pages, date, &author).map(|_| ())
+                    }),
+                    None => Ok(()),
+                }
+                .and_then(|()| body(&mut ctx, &Args(args)));
+                // The ids of new devices are part of the step (`names`), not a leftover of it; they change the fields beside the pages only.
+                if sync_ids {
+                    result = result.and_then(|v| ctx.beside_pages().edit(|p| { p.sync_device_ids(); Ok(()) }).map(|_| v));
+                }
+                // The fixups are part of the command's ops too, so they are no breach of TYPED.
+                if result.is_ok() {
+                    let before = history.committed();
+                    let mut done = None;
+                    // Without structure boxes the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
+                    let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+                    let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
+                    if named.is_some() {
+                        ctx.beside_pages();
+                    }
+                    let _ = ctx.edit(|p| {
+                        let kept = if named.is_some() { Vec::new() } else { openecraft_core::structure_boxes::follow(p, before) };
+                        let glands = openecraft_core::routing3d::glands::follow(p, before, named.as_deref());
+                        // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
+                        if sync_ids {
+                            p.sync_device_ids();
+                        }
+                        done = Some((kept, glands));
+                        Ok(())
+                    });
+                    fixups = done;
+                }
+                // A command that failed takes its ops back, so that the project is as it was.
+                if result.is_err() {
+                    ctx.rollback();
+                }
+                (result, Some(ctx.into_ops()))
+            }
+            None => {
+                let started = match start {
+                    Some((pages, date)) => {
+                        let author = prj.info.creator.clone();
+                        openecraft_core::revision::start_next(prj, pages, date, &author).map(|_| ())
+                    }
+                    None => Ok(()),
+                };
+                (started.and_then(|()| (command.run)(prj, &Args(args))), None)
+            }
+        };
+        (result, ops, fixups)
     }
 
     /// Issues of all checks; a failing check is reported as error.
@@ -238,26 +395,58 @@ impl Plugins {
     pub fn check(&self, prj: &Project, an: &Analysis) -> Vec<Issue> {
         run_checks(self.checks(), prj, an)
     }
+
+    /// Like [`Plugins::check`], keeping the results of the checks that declare what they read in `queries`.
+    pub fn check_in(&self, queries: &mut CheckQueries, prj: &Project, an: &Analysis) -> Vec<Issue> {
+        run_checks_in(queries, self.checks(), prj, an)
+    }
 }
 
 /// Runs `checks` that the project enables (e.g. the checks of [`Plugins::checks`] taken
 /// along to another thread) with the project's settings applied to what they find.
 pub fn run_checks<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis) -> Vec<Issue> {
+    run_checks_in(&mut CheckQueries::default(), checks, prj, an)
+}
+
+/// Like [`run_checks`], with the results of `queries` from the runs before: a check that
+/// declares what it reads runs again only when that changed; the others run now, at the
+/// same time where the platform has threads. The issues follow the order of the checks.
+pub fn run_checks_in<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis) -> Vec<Issue> {
+    run_checks_until(queries, checks, prj, an, &|| false).unwrap_or_default()
+}
+
+/// Like [`run_checks_in`], asking `cancelled` before each check: once it says yes no
+/// further check starts and the result is `None` (what ran is dropped), so a job whose
+/// project changed meanwhile stops at its next check instead of after the last one.
+pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
     let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).collect();
-    let found = openecraft_core::analysis::par_map(&checks, |c| {
-        let found = match (c.run)(prj, an) {
+    let mut found: Vec<Option<Vec<Issue>>> = Vec::with_capacity(checks.len());
+    for c in &checks {
+        if cancelled() {
+            return None;
+        }
+        found.push(queries.issues(c, prj));
+    }
+    let wrapped: Vec<usize> = (0..checks.len()).filter(|&i| found[i].is_none()).collect();
+    let ran = openecraft_core::analysis::par_map(&wrapped, |&i| {
+        if cancelled() {
+            return None;
+        }
+        Some(match (checks[i].run)(prj, an) {
             Ok(found) => found,
-            Err(e) => vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", c.name, e)],
-        };
-        found
-            .into_iter()
-            .map(|mut i| {
-                i.check = c.name.clone();
-                i
-            })
-            .collect::<Vec<_>>()
+            Err(e) => vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", checks[i].name, e)],
+        })
     });
-    openecraft_core::checks::apply_settings(prj, found.into_iter().flatten().collect())
+    for (i, issues) in wrapped.into_iter().zip(ran) {
+        found[i] = Some(issues?);
+    }
+    let labelled = checks.iter().zip(found).flat_map(|(c, issues)| {
+        issues.unwrap_or_default().into_iter().map(|mut i| {
+            i.check = c.name.clone();
+            i
+        })
+    });
+    Some(openecraft_core::checks::apply_settings(prj, labelled.collect()))
 }
 
 #[cfg(test)]

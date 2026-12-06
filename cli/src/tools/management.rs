@@ -5,7 +5,8 @@ use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
 use openecraft_core::projects::{self, Batch, Database, Entry};
-use openecraft_core::storage::{folder, merge, INDEX_EXT};
+use openecraft_core::storage::{merge, INDEX_EXT};
+use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::subproject;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -76,9 +77,9 @@ pub static TOOLS: &[Tool] = &[
         name: "convert_project",
         help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive"),
         params: &[
-            param("path", Kind::Str, tr_const!("Project file (.oec), index of a split project (.oecp) or archive (.oecz)")),
+            param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")),
             optional("output", Kind::Str, tr_const!("Project file to write (default: the file itself; archives: next to it as .oec)")),
-            optional("format", Kind::Str, tr_const!("What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output")),
+            optional("format", Kind::Str, tr_const!("What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output")),
         ],
         needs_project: false,
         run: convert_project,
@@ -118,9 +119,9 @@ pub static TOOLS: &[Tool] = &[
 ];
 
 /// Ways to store a project (`convert_project`).
-const FORMATS: [&str; 3] = ["oec", INDEX_EXT, ARCHIVE_EXT];
+const FORMATS: [&str; 4] = ["oec", INDEX_EXT, ARCHIVE_EXT, layout::EXT];
 
-fn today() -> String {
+pub(crate) fn today() -> String {
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     openecraft_parts::date_from_unix(secs)
 }
@@ -152,13 +153,13 @@ fn project_files(folder: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(out)
 }
 
-fn scan(folder: &str, verify: bool) -> Result<Vec<Entry>, String> {
+fn scan(folder: &str, verify: Option<openecraft_core::verify::Analyse>) -> Result<Vec<Entry>, String> {
     Ok(project_files(Path::new(folder))?.iter().map(|p| Entry::load(&p.display().to_string(), verify)).collect())
 }
 
 fn index_projects(_: &mut Session, a: &Args) -> Result<Value, String> {
     let folder = a.req("folder");
-    let found = scan(folder, a.flag("verify"))?;
+    let found = scan(folder, a.flag("verify").then_some(openecraft_analysis::checked_analysis as openecraft_core::verify::Analyse))?;
     let mut db = match a.str("database") {
         Some(path) if Path::new(path).exists() => Database::from_json(&String::from_utf8_lossy(&read(Path::new(path))?))?,
         _ => Database::default(),
@@ -175,7 +176,7 @@ fn search_projects(_: &mut Session, a: &Args) -> Result<Value, String> {
         (Some(path), _) => Database::from_json(&String::from_utf8_lossy(&read(Path::new(path))?))?,
         (None, folder) => {
             let folder = folder.unwrap_or(".");
-            Database { folders: vec![folder.into()], entries: scan(folder, false)? }
+            Database { folders: vec![folder.into()], entries: scan(folder, None)? }
         }
     };
     Ok(json!(db.search(a.str("query").unwrap_or_default())))
@@ -214,10 +215,10 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
     let mut out = Vec::new();
     for path in files {
         let name = path.display().to_string();
-        if !query.is_empty() && !Entry::load(&name, false).matches(query) {
+        if !query.is_empty() && !Entry::load(&name, None).matches(query) {
             continue;
         }
-        match b.apply_on_disk(&name, &date, !dry) {
+        match b.apply_on_disk(&name, &date, !dry, Some((openecraft_formats::pdf::document_with, openecraft_analysis::reports::builtin()))) {
             Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written.is_some() })),
             Err(e) => out.push(json!({ "file": name, "error": e })),
         }
@@ -226,8 +227,14 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf"), compact: a.flag("compact") };
-    let bytes = archive::archive_with(s.project()?, &opts, s.plugins.reports().cloned().collect());
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_formats::pdf::document_with), compact: a.flag("compact") };
+    let prj = s.project()?;
+    let reports: Vec<_> = s.plugins.reports().cloned().collect();
+    // A project folder is archived as the files of the folder.
+    let bytes = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
+        Some(folder) => ProjectFolder::open(folder)?.archive_with(prj, &opts, reports)?,
+        None => archive::archive_with(prj, &opts, reports),
+    };
     let path = Path::new(a.req("path"));
     write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;
@@ -242,17 +249,33 @@ fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
 fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
     let (prj, conv, is_archive) = crate::session::read_project(path)?;
+    if conv.newer() {
+        return Err(tr_fmt!("The file was written by a newer version (format {}) and is not converted", conv.from));
+    }
     let format = a.str("format");
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
-        return Err(tr_fmt!("Unknown format {}: give oec, oecp or oecz", f));
+        return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
+    }
+    // The converted file may replace the original: keep that as a backup.
+    if layout::is_manifest(path) {
+        layout::backup_original(path, &conv)?;
+    } else if !is_archive {
+        archive::backup_original(path, &std::fs::read(path).unwrap_or_default(), &conv)?;
     }
     let output = match (a.str("output"), format) {
         (Some(o), _) => PathBuf::from(o),
         // A split project gets a folder of its own, named like the file.
-        (None, Some(INDEX_EXT)) if !folder::is_index(path) => {
+        (None, Some(INDEX_EXT)) if !is_split_index(path) => {
             let stem = path.file_stem().unwrap_or_default();
             let mut file = stem.to_owned();
             file.push(format!(".{INDEX_EXT}"));
+            path.with_file_name(stem).join(file)
+        }
+        // A project folder too.
+        (None, Some(layout::EXT)) if !layout::is_manifest(path) => {
+            let stem = path.file_stem().unwrap_or_default();
+            let mut file = stem.to_owned();
+            file.push(format!(".{}", layout::EXT));
             path.with_file_name(stem).join(file)
         }
         (None, Some(f)) => path.with_extension(f),
@@ -262,9 +285,16 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
     let by_extension = || output.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     match format.map(String::from).unwrap_or_else(by_extension).as_str() {
         INDEX_EXT => {
-            folder::save(&output, &prj)?;
+            FolderStore::create(&output, &prj)?;
         }
-        ARCHIVE_EXT => write(&output, &archive::archive(&prj, &ArchiveOptions { date: today(), ..Default::default() }))?,
+        layout::EXT => {
+            ProjectFolderStore::create(&output, &prj)?;
+        }
+        ARCHIVE_EXT => {
+            let opts = ArchiveOptions { date: today(), ..Default::default() };
+            let bytes = if layout::is_manifest(path) { ProjectFolder::open(path)?.archive_with(&prj, &opts, openecraft_analysis::reports::builtin())? } else { archive::archive_with(&prj, &opts, openecraft_analysis::reports::builtin()) };
+            write(&output, &bytes)?
+        }
         _ => write(&output, prj.to_json().as_bytes())?,
     }
     Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "newer": conv.newer(), "output": output.display().to_string() }))
@@ -288,14 +318,17 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
     write(path, sub.to_json().as_bytes())?;
-    *s.project_mut()? = edited;
+    *s.legacy_mut()? = edited;
     s.commit();
     Ok(json!({ "path": path.display().to_string(), "pages": sub.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>(), "devices": sub.devices.len() }))
 }
 
 fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let (sub, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
-    let r = subproject::insert(s.project_mut()?, &sub, &today())?;
+    let (sub, conv, _) = crate::session::read_project(Path::new(a.req("path")))?;
+    if conv.newer() {
+        return Err(tr_fmt!("{} was written by a newer version (format {}): open it with that version", a.req("path"), conv.from));
+    }
+    let r = subproject::insert(s.legacy_mut()?, &sub, &today())?;
     s.commit();
     Ok(json!({ "name": r.name, "pages_removed": r.pages_removed, "pages_inserted": r.pages_inserted, "devices": r.devices, "parts": r.parts, "renumbered": r.renumbered }))
 }

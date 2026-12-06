@@ -14,6 +14,11 @@ cargo clippy --workspace --all-targets
 cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown
 ```
 
+- Speed budgets: `cargo bench -p openecraft-analysis --bench speed` measures open, edit + analysis
+  refresh, drawing and switching a page and the full checks on the generated 1,000-page project and exits
+  with an error over a limit (`-- all` or `-- 5000` adds the 5,000-page one, minutes and several
+  GB of memory); CI's job `bench` runs the 1,000-page one, `bench.yml` both nightly and on the
+  label `bench-5000` (`docs/architecture.md`, "Benchmarks")
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;
@@ -68,8 +73,11 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | Crate | Path | Purpose |
 | --- | --- | --- |
 | `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`) |
+| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, raster, wallscan), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
 | `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written) |
 | `openecraft-parts` | `crates/openecraft-parts` | Shared library: part model, function templates, CSV/JSON, catalog, EPLAN product groups, parts server API types, data portal rules (faceted search, lifecycle, update check), role based access control of both servers (`access`), the legal notice of who runs a web editor or a server (`legal`), the version history of `CHANGELOG.md` (`changelog`: editor and website) |
+| `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
+| `openecraft-formats` | `crates/openecraft-formats` | The output and exchange formats with heavy dependencies, read from `openecraft-core`: PDF (fonts, PNG), DWG (`acadrust`), the glTF / STEP / IGES / IFC / JT / Parasolid exports of the panel layout and the harnesses, and the registry entries of these exports (`exporters::builtin()` is core's list with them inserted); the server side builds without it |
 | `openecraft-i18n` | `crates/openecraft-i18n` | Languages and UI translations (English, German, French, Spanish and 16 further languages); no dependencies |
 | `openecraft-fonts` | `crates/openecraft-fonts` | Bundled Chinese, Japanese and Korean fonts (Noto Sans subsets, `subset.py`) and the order of the fallback fonts, used on screen (`openecraft-ui`) and in PDF exports (`openecraft-core`); no dependencies |
 | `openecraft-step` | `crates/openecraft-step` | STEP, IGES, Parasolid and SolidCraft import (B-rep → part mesh) with the `monstertruck` CAD kernel (Parasolid parsed by `parasolid-core`, SolidCraft designs read by `openecraft_core::solidcraft`); kept out of `openecraft-parts` because of its size |
@@ -77,12 +85,15 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-edz` | `crates/openecraft-edz` | EDZ import (EPLAN Data Portal archives): unpacks the 7-Zip archive and reads its parts XML with `openecraft-parts`; kept out of `openecraft-parts` because of the 7-Zip dependency |
 | `openecraft-jt` | `crates/openecraft-jt` | JT writer (panel layout export) and reader (part models) for triangle meshes |
 | `openecraft-xt` | `crates/openecraft-xt` | Parasolid XT writer (panel layout export): meshes as faceted B-rep bodies; no dependencies |
+| `openecraft-query` | `crates/openecraft-query` | Incremental query engine (roadmap 2.4): input keys with a fixed hash, recorded reads, memo with early cut-off, durability levels, cancellation token, recompute counters; no dependencies, no callers yet |
+| `openecraft-jobs` | `crates/openecraft-jobs` | Jobs API (roadmap 2.5): `Runner` (injected spawn and notify, `inline()` without threads), `Ctx` (cancel check, progress, partial results), `Handle` (cancel, progress, partials, `Outcome`), `Slots` (a newer job of a key cancels the older); no dependencies, no UI code; `openecraft-canvas` `jobs` runs it on the editor's thread |
+| `openecraft-store-sqlite` | `crates/openecraft-store-sqlite` | SQLite backend of `ProjectStore` (`project.oecdb`: pages, records, files as raw JSON rows, WAL, one writer thread); native only, not built for wasm; depends on `openecraft-core` and `openecraft-i18n` only |
 | `openecraft-api` | `crates/openecraft-api` | Extension API: `Plugin` trait, registry of commands, checks, reports, exporters and importers, external (process) plugins, built-in plugins, shared command parameters |
 | `openecraft-auth` | `crates/openecraft-auth` | Access control of the servers: password hashes (Argon2), session tokens, throttled sign-in, JSON error answers, Active Directory / LDAP sign-in, access settings file (roles and grants: `openecraft_parts::access`), configuration files of the servers (`server_config`, TOML) |
 | `openecraft-client` | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (`vault`) and decoding of their answers (ehttp), shared by the UI client and the command line; `eplan` wraps the EPLAN Data Portal API as a read-only parts server |
 | `openecraft-ui` | `crates/openecraft-ui` | Shared egui library: part tree / editor / previews, parts server client, file dialogs, language menu |
 | `openecraft-shell` | `crates/openecraft-shell` | The shell of the editor as tables without UI code: commands, ribbon, panes (`dock`), workspaces, keys, mouse gestures, state colours; read by the editor and by the views of `openecraft-canvas` |
-| `openecraft-assistant` | `crates/openecraft-assistant` | The AI assistant without UI: model providers (Anthropic, OpenAI and compatible services) and their streamed answers, the agent loop with approvals, the tools a host offers AI agents (`Host`; the editor's open project, the command line's file) and the MCP protocol of both; the editor's MCP endpoint for agents on this computer (`endpoint`) |
+| `openecraft-assistant` | `crates/openecraft-assistant` | The AI assistant without UI: model providers (Anthropic, OpenAI and compatible services) and their streamed answers, the agent loop with approvals, the tools a host offers AI agents (`Host`; the editor's open project, the command line's file) and the MCP protocol of both; the editor's MCP endpoint for agents on this computer (`endpoint`); the agent programs of subscriptions (Claude Code, Codex, Gemini CLI) that run a request with the editor's tools (`program`) |
 | `openecraft-session` | `crates/openecraft-session` | The open project of an application (`Session`): undo history, analysis with the checks and reports of the plugins, device index, saved state; no UI |
 | `openecraft-canvas` | `crates/openecraft-canvas` | The drawing views of the editor: page editor (`editor`), panel layout in 2D and 3D (`panel_ui`), background jobs; shared by the editor and the website |
 | `openecraft-site` | `crates/openecraft-site` | The pages of the website its build writes: symbol library with a page for every symbol, example projects with their sheets, documentation (Markdown of `docs/` and its translations), release notes with their feed, the content files of `website/content` (questions, guides, tools, reference tables, videos, comparisons), each in the frame of the site and in its languages, the pictures of links to the pages of the symbols and the examples, the page for a missing address, `llms.txt` and the days the pages last changed (`pages.tsv`); no UI (`docs/website.md`) |
@@ -254,10 +265,15 @@ violations. Do not weaken or delete that test to make a change pass.
   and a row in the README table.
 - **Rendering:** draw through the `render::Draw` trait so the canvas and SVG / print
   export stay identical.
-- **Undo:** today edits are captured by snapshot comparison (`history.rs`). This is being
-  replaced by typed operations ([ADR 0002](docs/adr/0002-operations-write-path.md), roadmap item
-  2.3): new code changes the project through an operation or `Ctx::edit`, never through a
-  new `&mut Project` outside an engine step (`legacy_writes.txt` takes no new entries).
+- **Project folder:** a project opened from or saved to a `.oecproj` folder is saved on
+  every change (no Save step; Save as makes a new folder); code that edits a project
+  must not assume a Save follows, and must not write the folder files by hand
+  (`store::layout`).
+- **Undo:** edits are captured by snapshot comparison (`history.rs`); just mutate the
+  `Project`, no explicit undo bookkeeping is needed. Writes to the project of a session
+  go through `Session::edit` or `prj.legacy_mut()`; the conventions test
+  `legacy_writes.txt` lists every `&mut Project` and `legacy_mut` site per file and
+  fails for a new one (and for a count that fell: lower it).
 - **Platform code:** keep `#[cfg(target_arch = "wasm32")]` branches confined to
   `crates/openecraft-ui/src/io.rs` and the `main.rs` files.
 - **Command line / MCP:** every operation on the project is a command of a built-in
@@ -293,11 +309,29 @@ violations. Do not weaken or delete that test to make a change pass.
   `parts-manager/src/session.rs` (no UI code, unit tested); `app.rs` only draws.
 - **Style:** match the surrounding code; keep comments as sparse as the existing ones.
 
+## Working on develop
+
+- Start from `develop`. Claim an item on the board (https://github.com/users/nilres/projects/1)
+  by a comment or by assigning it, before the work begins.
+- Open a draft pull request into `develop` with the label `agent` on the first day: one roadmap
+  item per pull request, its description saying what was tested.
+- Request the review of another contributor, a different one in turn.
+- Approved pull requests labelled `ready` are merged in batches, after the full checks above
+  pass on Windows and Linux.
+- `master` is merged into `develop` once a week.
+
 ## Commits
 
 - Commit only when asked. Use an imperative summary line and a short body listing
   the changes.
 - Never commit IDE folders (`.idea/` is ignored) or build output (`target/`, `dist/`).
+- On `develop`, a user-visible change adds a fragment
+  `changelog.d/<branch-key>.md` instead of editing `CHANGELOG.md`;
+  `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md` before a
+  release (`changelog.d/README.md`).
+- Faster test loop: `cargo nextest run --workspace --profile quick` skips the slow tests
+  listed in `.config/nextest.toml`; it never replaces `cargo test --workspace` as the
+  gate above.
 - Merging the base branch into a branch: when `CHANGELOG.md` is the only file with
   conflicts, keep the entries of both sides, commit and push; the tests and clippy do
   not have to run again for it. A conflict in any other file gets the checks above.

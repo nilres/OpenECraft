@@ -56,12 +56,14 @@ fn a_value_that_is_no_number_is_refused() {
 fn a_drawing_is_shown_and_converted() {
     with_lang(Lang::En, || {
         let project = sample::demo_project();
-        let dxf = openecraft_core::dxf::pages_dxf(&project, &[0]);
+        let dxf = openecraft_core::dxf::pages_dxf_with(&project, &openecraft_analysis::builtin_analysis(&project), &[0], true);
         let answer = call("drawing", "", dxf.as_bytes());
         assert!(answer["error"].is_null(), "{answer}");
         assert!(answer["svg"].as_str().unwrap().starts_with("<svg "));
         assert_eq!(answer["facts"][0], json!(["Format", "DXF"]));
-        assert!(answer["facts"][1][1].as_u64().unwrap() > 10, "lines of the page");
+        // The straight lines and all drawing elements (also polylines, circles, arcs).
+        assert_eq!((&answer["facts"][1][0], &answer["facts"][2][0]), (&json!("Lines"), &json!("Drawing elements")));
+        assert!(answer["facts"][2][1].as_u64().unwrap() > 10 && answer["facts"][2][1].as_u64() >= answer["facts"][1][1].as_u64(), "{answer}");
         assert_eq!(answer["files"], json!(["drawing_svg", "drawing_pdf", "drawing_dwg"]));
         assert!(file("drawing_svg", dxf.as_bytes()).unwrap().starts_with(b"<svg "));
         assert!(file("drawing_pdf", dxf.as_bytes()).unwrap().starts_with(b"%PDF"));
@@ -72,6 +74,14 @@ fn a_drawing_is_shown_and_converted() {
         assert_eq!(back["facts"][0], json!(["Format", "DWG"]));
         assert_eq!(back["files"], json!(["drawing_svg", "drawing_pdf", "drawing_dxf"]));
         assert!(String::from_utf8(file("drawing_dxf", &dwg).unwrap()).unwrap().contains("ENTITIES"));
+        // A DWG of AutoCAD 2004 with a Cyrillic text: the DXF keeps the code page it declares.
+        let dxf = "0\nSECTION\n2\nHEADER\n9\n$DWGCODEPAGE\n3\nANSI_1251\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nTEXT\n8\n0\n10\n10\n20\n10\n40\n2.5\n1\n\\U+041A\\U+043B\\U+0435\\U+043C\\U+043C\\U+0430\n0\nENDSEC\n0\nEOF\n";
+        let dwg = dwg::from_dxf(dxf).unwrap();
+        let converted = file("drawing_dxf", &dwg).unwrap();
+        assert!(converted.windows(9).any(|w| w == b"ANSI_1251") && converted.windows(6).any(|w| w == b"\xCA\xEB\xE5\xEC\xEC\xE0"));
+        let mut project = Project::default();
+        let import = dwg::import_drawing(&mut project, &converted, "", 0, DxfOptions::default()).unwrap();
+        assert!(project.pages[import.page].texts.iter().any(|t| t.text == "Клемма"), "{:?}", project.pages[import.page].texts);
         // No file, or one that is no drawing.
         assert_eq!(call("drawing", "", &[])["error"], "Choose a file first");
         assert!(call("drawing", "", b"no drawing")["error"].is_string());

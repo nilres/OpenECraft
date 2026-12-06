@@ -105,6 +105,13 @@ pub fn part_holes(part: &Part) -> Option<(String, Vec<P>)> {
     (!pts.is_empty()).then(|| (thread.trim().to_string(), pts))
 }
 
+impl Hole {
+    /// A hole of a plain diameter where a tapped one would be: it is only drilled.
+    pub fn only_drilled(&self) -> bool {
+        self.fastening == Fastening::Tapped && self.thread.is_empty()
+    }
+}
+
 fn hole_with(item: u64, pos: P, thread: &str, fastening: Fastening) -> Hole {
     let size = crate::parts::mechanics::thread(thread).unwrap_or("").to_string();
     let diameter = fastening.hole_diameter(thread).or_else(|| drill_diameter(thread)).unwrap_or(4.2);
@@ -161,7 +168,16 @@ fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
         }
         ItemKind::Device | ItemKind::Accessory | ItemKind::MountingPlate => {
             let part = parts.iter().find(|x| x.number == it.part).or_else(|| crate::parts::catalog().iter().find(|x| x.number == it.part));
-            match part.and_then(part_holes) {
+            // The drilling pattern the device is fitted with (it may have no holes),
+            // otherwise the part's own.
+            let spec = match part.and_then(|pd| pd.drilling_pattern(&it.pattern).map(|dp| (pd, dp))) {
+                Some((pd, dp)) => {
+                    let thread = if dp.hole_thread.is_empty() { &pd.mounting_data.hole_thread } else { &dp.hole_thread };
+                    Some((thread.clone(), dp.holes.iter().map(|[x, y]| p(*x, *y)).collect()))
+                }
+                None => part.and_then(part_holes),
+            };
+            match spec {
                 Some((thread, pts)) => {
                     // Turned devices (width and height swapped) turn their pattern.
                     let pd = part.unwrap();
@@ -365,9 +381,32 @@ pub fn door_cutouts(part: Option<&Part>, it: &PanelItem) -> Vec<PlacedCutout> {
     vec![PlacedCutout::centered(Cutout::Rect { w: (w - 4.0).max(1.0), h: (h - 4.0).max(1.0) })]
 }
 
-/// Openings of a face: cutout items, one per door device on the door, and the
-/// cutouts of accessories and devices whose parts have one (`Cutout: 177 x 177`, fans,
-/// cable glands).
+/// The cutouts of a device or accessory in the face it is mounted on: those of the
+/// drilling pattern it is fitted with, otherwise its part's; a device in the door keeps
+/// its [`door_cutouts`] unless its pattern has cutouts.
+fn item_cutouts(part: Option<&Part>, it: &PanelItem) -> Vec<PlacedCutout> {
+    let door = it.kind == ItemKind::Device && it.face == Face::Door;
+    match part.and_then(|p| p.drilling_pattern(&it.pattern)) {
+        Some(dp) if !door || !dp.cutouts.is_empty() => dp.cutouts.clone(),
+        _ if door => door_cutouts(part, it),
+        _ => part.map(|p| p.cutouts(false)).unwrap_or_default(),
+    }
+}
+
+/// The cutouts in the door in front of a device on the mounting plate: the front cutouts
+/// of its part (typed, otherwise `Front cutout` of the technical data), none for most.
+/// Not its door cutouts: those are its cutout when it is mounted in the door.
+fn front_cutouts(part: &Part) -> Vec<PlacedCutout> {
+    match &part.mounting_data.front_cutouts {
+        typed if !typed.is_empty() => typed.clone(),
+        _ => part.tech_value("Front cutout").and_then(crate::parts::parse_cutouts).unwrap_or_default(),
+    }
+}
+
+/// Openings of a face: cutout items, one per door device on the door, the cutouts of
+/// accessories and devices whose parts have one (`Cutout: 177 x 177`, fans, cable
+/// glands), and in the door those of the devices on the mounting plate behind it whose
+/// parts have a front cutout.
 pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
@@ -383,8 +422,17 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
             continue;
         }
         let part = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
-        let cutouts = if it.kind == ItemKind::Device && face == Face::Door { door_cutouts(part, it) } else { part.map(|p| p.cutouts(false)).unwrap_or_default() };
-        v.extend(cutouts.iter().map(|c| place_cutout(it, part, c)));
+        v.extend(item_cutouts(part, it).iter().map(|c| place_cutout(it, part, c)));
+    }
+    // An assembly has no door.
+    if face == Face::Door && e.faces().contains(&Face::Door) {
+        let (plate, door) = (e.face_offset(Face::Plate), e.face_offset(Face::Door));
+        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device) {
+            let Some(part) = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part) else { continue };
+            // Where the device is, seen in the door.
+            let front = PanelItem { x: it.x + plate.x - door.x, y: it.y + plate.y - door.y, ..it.clone() };
+            v.extend(front_cutouts(part).iter().map(|c| place_cutout(&front, Some(part), c)));
+        }
     }
     v
 }
@@ -584,9 +632,12 @@ impl DrillKind {
         }
     }
 
-    /// How it is made, in the current language: the fastening of a hole, `Cutout`.
+    /// How it is made, in the current language: the fastening of a hole (a hole of a
+    /// plain diameter where a tapped one would be is only drilled: `Through hole`),
+    /// `Cutout`.
     pub fn operation(&self) -> &'static str {
         match &self.hole {
+            Some(h) if h.only_drilled() => tr("Through hole"),
             Some(h) => h.fastening.title(),
             None => tr("Cutout"),
         }
@@ -701,7 +752,7 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).or_else(|| crate::panel::plane(e, id).map(|pl| pl.name.clone())).unwrap_or_default();
     let mut out = String::from("Enclosure;Face;Item;Operation;X;Y;Diameter;Thread;Width;Height;Angle;Radius\n");
     for h in sheet_holes(e, &prj.parts, sheet) {
-        let op = h.fastening.operation();
+        let op = if h.only_drilled() { "Drill" } else { h.fastening.operation() };
         let thread = if h.fastening == Fastening::Tapped { &h.thread } else { &h.thread_size };
         let _ = writeln!(out, "{};{title};{};{op};{};{};{};{};;;;", e.name, name(h.item), csv_num(h.pos.x), csv_num(fh - h.pos.y), csv_num(h.diameter), thread);
     }
@@ -1385,7 +1436,7 @@ pub struct Twin {
 
 /// The wires ending at each connection point, to tell which of them share a twin
 /// ferrule: the termination of a wire end with all it depends on.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,

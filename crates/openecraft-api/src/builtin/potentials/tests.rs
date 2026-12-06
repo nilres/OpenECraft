@@ -56,3 +56,18 @@ fn pages_show_the_resulting_wire_properties() {
     assert_eq!(w["resulting_color"], "BU");
     assert_eq!(w["resulting_cross_section"], "2.5 mm²");
 }
+
+#[test]
+fn the_potential_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, _) = setup();
+    let s = new_session();
+    let prj = s.project().unwrap().clone();
+    let prj = step(&p, &prj, "set_potential", json!({ "name": "+48V", "kind": "dc_plus", "color": "RD" }), true, &[]);
+    let prj = step(&p, &prj, "set_potential", json!({ "name": "+48V", "new_name": "+48VDC" }), true, &[]);
+    let prj = step(&p, &prj, "set_wire_defaults", json!({ "color": "RD" }), true, &[]);
+    let colors = !prj.wire_colors;
+    let prj = step(&p, &prj, "set_wire_colors", json!({ "enabled": colors }), true, &[]);
+    let prj = step(&p, &prj, "load_potential_preset", json!({ "preset": "iec60445" }), true, &[]);
+    step(&p, &prj, "delete_potential", json!({ "name": "+48VDC" }), true, &[]);
+}

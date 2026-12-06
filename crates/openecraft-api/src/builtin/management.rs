@@ -2,8 +2,8 @@
 //! subprojects, model options, archives, version conversion and verification.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::issue::Severity;
 use openecraft_core::model::Project;
 use openecraft_core::{options, subproject, verify};
@@ -18,7 +18,8 @@ impl Plugin for Management {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -30,22 +31,10 @@ pub static COMMANDS: &[Spec] = &[
         run: share_link,
     },
     Spec {
-        name: "check_project_data",
-        help: tr_const!("Verifies the project data (ids, references, options, subprojects) and runs the checks; optionally repairs what can be repaired"),
-        params: &[optional("repair", Kind::Bool, tr_const!("Repair the repairable findings"))],
-        run: check_project_data,
-    },
-    Spec {
         name: "list_subprojects",
         help: tr_const!("Lists the subprojects taken out of the project, or the project it was taken from"),
         params: &[],
         run: list_subprojects,
-    },
-    Spec {
-        name: "discard_subproject",
-        help: tr_const!("Gives up a subproject: its pages are unlocked again"),
-        params: &[param("name", Kind::Str, tr_const!("Subproject name"))],
-        run: discard_subproject,
     },
     Spec {
         name: "list_model_options",
@@ -53,7 +42,23 @@ pub static COMMANDS: &[Spec] = &[
         params: &[],
         run: list_model_options,
     },
-    Spec {
+];
+
+/// The commands that change the project, through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "check_project_data",
+        help: tr_const!("Verifies the project data (ids, references, options, subprojects) and runs the checks; optionally repairs what can be repaired"),
+        params: &[optional("repair", Kind::Bool, tr_const!("Repair the repairable findings"))],
+        run: check_project_data,
+    },
+    CtxSpec {
+        name: "discard_subproject",
+        help: tr_const!("Gives up a subproject: its pages are unlocked again"),
+        params: &[param("name", Kind::Str, tr_const!("Subproject name"))],
+        run: discard_subproject,
+    },
+    CtxSpec {
         name: "define_model_option",
         help: tr_const!("Adds a project option or changes its description and condition"),
         params: &[
@@ -63,13 +68,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: define_model_option,
     },
-    Spec {
+    CtxSpec {
         name: "remove_model_option",
         help: tr_const!("Removes a project option; its content stays in the project"),
         params: &[param("name", Kind::Str, tr_const!("Option name"))],
         run: remove_model_option,
     },
-    Spec {
+    CtxSpec {
         name: "assign_model_option",
         help: tr_const!("Makes pages or page items content of a project option"),
         params: &[
@@ -79,19 +84,25 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: assign_model_option,
     },
-    Spec {
+    CtxSpec {
         name: "unassign_model_option",
         help: tr_const!("Takes pages or page items out of their project option (hidden content is shown again)"),
         params: &[optional("ids", Kind::Ids, tr_const!("Ids of page items")), optional("pages", Kind::Str, tr_const!("Page names, separated by ','"))],
         run: unassign_model_option,
     },
-    Spec {
+    CtxSpec {
         name: "set_model_option",
         help: tr_const!("Activates (shows) or deactivates (hides) the content of a project option"),
         params: &[param("name", Kind::Str, tr_const!("Option name")), param("active", Kind::Bool, tr_const!("Show the content"))],
         run: set_model_option,
     },
-    Spec {
+    CtxSpec {
+        name: "set_accept_properties_from_macros",
+        help: tr_const!("Sets whether macros bring their property definitions along when inserted (ask, always or never; ask counts as always here)"),
+        params: &[optional("value", Kind::Str, tr_const!("ask, always or never; empty: only report the setting"))],
+        run: set_accept_properties_from_macros,
+    },
+    CtxSpec {
         name: "apply_model_options",
         help: tr_const!("Switches the project options with a condition by the configurator options"),
         params: &[],
@@ -113,15 +124,17 @@ fn share_link(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "link": link, "characters": link.len(), "long": link.len() > openecraft_core::share::LONG }))
 }
 
-fn check_project_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let repaired = if a.flag("repair") { verify::repair(prj) } else { Vec::new() };
-    let v = verify::verify(prj);
-    let findings: Vec<Value> = v
-        .findings
-        .iter()
-        .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
-        .collect();
-    Ok(json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired }))
+fn check_project_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let repaired = if a.flag("repair") { verify::repair(prj) } else { Vec::new() };
+        let v = verify::verify_with(prj, &openecraft_analysis::checked_analysis(prj));
+        let findings: Vec<Value> = v
+            .findings
+            .iter()
+            .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
+            .collect();
+        Ok(json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired }))
+    })
 }
 
 fn list_subprojects(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -140,9 +153,11 @@ pub fn page_list(a: &Args) -> Vec<String> {
     a.str("pages").unwrap_or_default().split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
 }
 
-fn discard_subproject(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    subproject::discard(prj, a.req("name"))?;
-    list_subprojects(prj, a)
+fn discard_subproject(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        subproject::discard(prj, a.req("name"))?;
+        list_subprojects(prj, a)
+    })
 }
 
 fn options_json(prj: &Project) -> Value {
@@ -158,17 +173,21 @@ fn list_model_options(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(options_json(prj))
 }
 
-fn define_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let old = prj.model_options.get(a.req("name"));
-    let description = a.str("description").map(String::from).or_else(|| old.map(|o| o.description.clone())).unwrap_or_default();
-    let condition = a.str("condition").map(String::from).or_else(|| old.map(|o| o.condition.clone())).unwrap_or_default();
-    options::define(prj, a.req("name"), &description, &condition)?;
-    Ok(options_json(prj))
+fn define_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let old = prj.model_options.get(a.req("name"));
+        let description = a.str("description").map(String::from).or_else(|| old.map(|o| o.description.clone())).unwrap_or_default();
+        let condition = a.str("condition").map(String::from).or_else(|| old.map(|o| o.condition.clone())).unwrap_or_default();
+        options::define(prj, a.req("name"), &description, &condition)?;
+        Ok(options_json(prj))
+    })
 }
 
-fn remove_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    options::remove(prj, a.req("name"))?;
-    Ok(options_json(prj))
+fn remove_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        options::remove(prj, a.req("name"))?;
+        Ok(options_json(prj))
+    })
 }
 
 /// Item ids and the ids of the named pages.
@@ -183,36 +202,56 @@ fn targets(prj: &Project, a: &Args) -> Result<Vec<u64>, String> {
     Ok(ids)
 }
 
-fn assign_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ids = targets(prj, a)?;
-    let n = options::assign(prj, a.req("name"), &ids)?;
-    Ok(json!({ "assigned": n, "options": options_json(prj) }))
+fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ids = targets(prj, a)?;
+        let n = options::assign(prj, a.req("name"), &ids)?;
+        Ok(json!({ "assigned": n, "options": options_json(prj) }))
+    })
 }
 
-fn unassign_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let mut ids = a.ids("ids");
-    // Pages of inactive options are not in the page list: look them up in the parked content.
-    for n in page_list(a) {
-        let parked = prj.model_options.options.iter().flat_map(|o| &o.parked).find_map(|p| match &p.item {
-            options::Item::Page(pg) if pg.name == n || openecraft_core::structure::page_full_name(pg) == n => Some(pg.id),
-            _ => None,
-        });
-        ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(parked).ok_or_else(|| tr_fmt!("No page {}", n))?);
-    }
-    if ids.is_empty() {
-        return Err(tr("Pass ids or pages").into());
-    }
-    let n = options::unassign(prj, &ids);
-    Ok(json!({ "unassigned": n, "options": options_json(prj) }))
+fn unassign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let mut ids = a.ids("ids");
+        // Pages of inactive options are not in the page list: look them up in the parked content.
+        for n in page_list(a) {
+            let parked = prj.model_options.options.iter().flat_map(|o| &o.parked).find_map(|p| match &p.item {
+                options::Item::Page(pg) if pg.name == n || openecraft_core::structure::page_full_name(pg) == n => Some(pg.id),
+                _ => None,
+            });
+            ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(parked).ok_or_else(|| tr_fmt!("No page {}", n))?);
+        }
+        if ids.is_empty() {
+            return Err(tr("Pass ids or pages").into());
+        }
+        let n = options::unassign(prj, &ids);
+        Ok(json!({ "unassigned": n, "options": options_json(prj) }))
+    })
 }
 
-fn set_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let moved = options::set_active(prj, a.req("name"), a.flag("active"))?;
-    Ok(json!({ "moved": moved, "options": options_json(prj) }))
+fn set_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let moved = options::set_active(prj, a.req("name"), a.flag("active"))?;
+        Ok(json!({ "moved": moved, "options": options_json(prj) }))
+    })
 }
 
-fn apply_model_options(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let switched = options::apply_conditions(prj)?;
-    let switched: Vec<Value> = switched.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
-    Ok(json!({ "switched": switched, "options": options_json(prj) }))
+fn set_accept_properties_from_macros(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        if let Some(v) = a.str("value").filter(|v| !v.trim().is_empty()) {
+            prj.accept_properties_from_macros = openecraft_core::properties::AcceptProperties::from_key(v).ok_or_else(|| tr_fmt!("Unknown setting {}: use ask, always or never", v))?;
+        }
+        Ok(json!({ "accept_properties_from_macros": prj.accept_properties_from_macros.key() }))
+    })
 }
+
+fn apply_model_options(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let switched = options::apply_conditions(prj)?;
+        let switched: Vec<Value> = switched.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
+        Ok(json!({ "switched": switched, "options": options_json(prj) }))
+    })
+}
+
+#[cfg(test)]
+mod tests;

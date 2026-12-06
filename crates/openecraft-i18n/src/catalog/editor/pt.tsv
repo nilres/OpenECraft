@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = valor típico da potência nominal
 0: no wrapping	0: sem quebra de linha
 1 cable duct	1 canaleta
+1 connection drawn automatically	1 conexão desenhada automaticamente
 1 device	1 dispositivo
 1 door	1 porta
 1 project on the server	1 projeto no servidor
@@ -79,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Uma imagem guardada no formul�
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Um arquivo de projeto aberto pelo gerenciador de arquivos abre em seu lugar. Alterações não salvas da última sessão nunca são descartadas sem perguntar.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Uma pasta de projeto é uma pasta de arquivos: o navegador não consegue abri-la. Converta-a primeiro em um arquivo de projeto (.oec).
 A reference point at the origin of the plant	Um ponto de referência na origem da instalação
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Um bloco de relatório gera as páginas de um relatório, por exemplo, um diagrama de bornes por régua, e as atualiza.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Um cenário aciona dispositivos, deixa o tempo passar e diz o que é esperado; a verificação do projeto executa cada cenário.
@@ -112,6 +114,7 @@ Add filter	Adicionar filtro
 Add folder…	Adicionar pasta…
 Add group	Adicionar grupo
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
+Add pane	Adicionar painel
 Add part…	Adicionar peça…
 Add profile for this connector	Adicionar perfil para este conector
 Add rule	Adicionar regra
@@ -238,6 +241,7 @@ At the top level	No nível superior
 Attach an enclosure here	Acoplar um gabinete aqui
 Author	Autor
 Auto-connect	Conexão automática
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	A conexão automática não encontrou nenhum ponto de conexão livre voltado para os seus braços: desenhe os fios que faltam até ele, ou coloque-o alinhado com pontos de conexão livres
 Auto-connect selection	Conectar seleção automaticamente
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automático (a partir da definição do potencial)
@@ -469,6 +473,8 @@ Columns × rows	Colunas × linhas
 Columns, filter, sort order and rows of the report pages	Colunas, filtro, ordem de classificação e linhas das páginas de relatório
 Columns: {}	Colunas: {}
 Comma	Vírgula
+Command line	Linha de comando
+Command…	Comando…
 Comment #{} – {} {}	Comentário nº {} – {} {}
 Comment on the current page	Comentário na página atual
 Comments ({} open)	Comentários ({} abertos)
@@ -576,21 +582,21 @@ DC leads	Cabos CC
 DRAFT	RASCUNHO
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	RASCUNHO, PARA APROVAÇÃO e APROVADO no idioma atual; nada depois de liberado
 DWG import failed: {}	Falha na importação DWG: {}
-DWG imported as page {}: {} lines, {} texts	DWG importado como página {}: {} linhas, {} textos
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG importado como página {}: {} linhas, {} textos (não importado: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG importado como página {}: {} elementos de desenho, {} textos
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importado como página {}: {} elementos de desenho, {} textos (não importado: {})
 DXF import failed: {}	Falha na importação do DXF: {}
-DXF imported as page {}: {} lines, {} texts	DXF importado como página {}: {} linhas, {} textos
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importado como página {}: {} linhas, {} textos (não importado: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF importado como página {}: {} elementos de desenho, {} textos
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importado como página {}: {} elementos de desenho, {} textos (não importado: {})
 Dash-dot	Traço-ponto
 Dashed	Tracejado
 Dead	Desenergizado
 Decimals	Casas decimais
 Default	Padrão
-Default (part data or definition)	Padrão (dados da peça ou definição)
 Default ({})	Padrão ({})
 Default for new projects	Padrão para novos projetos
 Default label	Rótulo padrão
 Default medium	Meio padrão
+Default of the definition	Padrão da definição
 Default rules	Regras padrão
 Default values	Valores padrão
 Define	Definir
@@ -757,7 +763,7 @@ Draw inner walls	Desenhar paredes internas
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Desenhar o limite do terreno na planta de situação: clique nos vértices, no primeiro ou pressione Enter para fechar; todos os edifícios devem ficar dentro
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Desenhar o limite do terreno na planta de situação; todos os edifícios devem ficar dentro dele
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Desenhe a página você mesmo: gráficos para cada página e um desenho de linha repetido para cada linha; os textos usam as colunas como espaços reservados
-Draw the three wires of the T-junction to it: one in its direction and two across	Desenhe os três fios da peça em T até ela: um na sua direção e dois transversais
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Desenhe os três fios da peça em T até ela, ou ative a autoconexão e coloque-a voltada para pontos de conexão livres
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Desenhe os dois fios do canto até ele, ou ative a autoconexão e coloque-o voltado para pontos de conexão livres
 Draw walls	Desenhar paredes
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Desenhe fios nas quatro direções até ele, ou ative a autoconexão e coloque-o voltado para pontos de conexão livres
@@ -767,7 +773,7 @@ Drawing area {} x {} mm, column width {} mm	Área de desenho {} x {} mm, largura
 Drawing as new page	Desenho como nova página
 Drawn as a connection dot; the routing stays	Desenhada como ponto de conexão; o encaminhamento permanece
 Drawn form	Formulário desenhado
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Desenha a régua com seus bornes e pontes, ou os cabos com suas veias, em vez de uma tabela; as colunas do formulário não são usadas
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Desenha a régua com seus bornes e pontes, os cabos com suas veias, ou as barras de cobre para a oficina, em vez de uma tabela; as colunas do formulário não são usadas
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Desenha o símbolo maior ou menor; seus textos mantêm o tamanho e os fios conectados acompanham
 Drilling list (CSV)	Lista de furação (CSV)
 Drilling list of this face (CSV)	Lista de furação desta face (CSV)
@@ -938,7 +944,6 @@ Formula	Fórmula
 Formulas	Fórmulas
 Form…	Formulário…
 Forward	Sentido direto
-Frame	Moldura
 Frame of all pages that do not choose one	Moldura de todas as páginas que não escolhem uma
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
@@ -951,13 +956,13 @@ Freestanding PV array {}: {} modules, {} kWp	Arranjo FV no solo {}: {} módulos,
 Freestanding PV arrays	Arranjos FV no solo
 Freeze all routes	Congelar todas as rotas
 Freeze route	Congelar rota
-Frequency	Frequência
 From / to	De / para
 From a template file…	A partir de um arquivo de modelo…
 From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra no inverno
 From the 3D routing	Do roteamento 3D
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
+From the part data	Dos dados da peça
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
 From – to	De – até
 Full screen	Ecrã inteiro
@@ -1204,7 +1209,6 @@ Last save confirmed by the project server: {}	Último salvamento confirmado pelo
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
-Layer	Camada
 Layer {}	Camada {}
 Layer: {}	Camada: {}
 Layers of graphics, texts, dimensions and images	Camadas de gráficos, textos, cotas e imagens
@@ -1535,7 +1539,7 @@ Node	Nó
 None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – desenhe-as com as ferramentas redline / greenline da barra de ferramentas.
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 Not a page template file: {}	Não é um arquivo de modelos de página: {}
-Not a point: type x y or @dx dy	Não é um ponto: digite x y ou @dx dy
+Not a point: type x y, @dx dy or @length<angle	Não é um ponto: digite x y, @dx dy ou @comprimento<ângulo
 Not a symbol library: {}	Não é uma biblioteca de símbolos: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Não alterado, o bloqueio foi recusado: {}. Sua versão fica guardada no painel Servidor de projetos.
 Not changed: {}	Não alterado: {}
@@ -2611,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Terminais tubulares duplo
 Two fingers	Dois dedos
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Duas folhas, cada uma com dobradiça na sua aresta exterior; os dispositivos na porta acompanham a folha sob o seu centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Aqui devem encontrar-se dois fios em ângulo reto. Com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Digite um ponto e pressione Enter: x y em mm ou @dx dy em relação ao último ponto; funciona como um clique da ferramenta atual
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Digite na barra de status um comando do editor ou de um plugin pelo nome ou por um alias curto (l linha, rec retângulo, sa salvar) e pressione Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digite um ponto e pressione Enter: x y em mm, @dx dy em relação ao último ponto ou @comprimento<ângulo (graus); funciona como um clique da ferramenta atual
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Escala da interface
 Understood	Entendi
@@ -2776,6 +2781,7 @@ Wrap width (mm)	Largura de quebra (mm)
 Write the file for the other system; later imports detect conflicts against this export	Gravar o arquivo para o outro sistema; importações posteriores detectam conflitos em relação a esta exportação
 Writes the program into the project; a running simulation starts at rest with it	Grava o programa no projeto; uma simulação em andamento recomeça em repouso com ele
 Writing…	Escrevendo…
+Written by a newer version (format {}): open read-only	Escrito por uma versão mais recente (formato {}): aberto somente leitura
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD
 You may only view this project.	Você só pode visualizar este projeto.
@@ -2995,6 +3001,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} está no esquema: cabo {} de {}
 {} is neither in the parts database nor on the parts server	{} não está no banco de dados de peças nem no servidor de peças
 {} is not an enclosure: only enclosures can be dropped here	{} não é um gabinete: só gabinetes podem ser soltos aqui
+{} is not available now	{} não está disponível agora
 {} is not in the disk image	{} não está na imagem de disco
 {} is not in the parts database yet: import it, then drag it here	{} ainda não está no banco de dados de peças: importe-o e depois arraste-o para cá
 {} is not made for wall mounting: place it on a mounting rail	{} não é feito para montagem na parede: coloque-o em um trilho

@@ -45,8 +45,9 @@ const PATH_PARAMS: [&str; 12] = ["path", "output", "folder", "database", "target
 /// Parameters of the tools that name several files, separated by `;`.
 const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
-/// Parameters that are ids of the vault or a format, not files (tool, parameter).
-const NOT_PATHS: [(&str, &str); 3] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format")];
+/// Parameters that are ids of the vault, a format or the content of a file, not files
+/// (tool, parameter).
+const NOT_PATHS: [(&str, &str); 4] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
@@ -167,6 +168,7 @@ impl Host for Cli<'_> {
 }
 
 pub fn serve(session: &mut Session, input: impl BufRead, mut output: impl Write) -> Result<(), String> {
+    session.origin = openecraft_core::engine::Origin::Mcp;
     for line in input.lines() {
         let line = line.map_err(|e| e.to_string())?;
         if line.trim().is_empty() {

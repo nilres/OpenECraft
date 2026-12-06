@@ -34,7 +34,7 @@ pub fn tee_title(s: TeeStyle) -> &'static str {
 
 impl App {
     pub(super) fn wires_body(&mut self, ui: &mut egui::Ui) {
-        let s = &mut self.session.prj.wire_settings;
+        let s = &mut self.session.prj.legacy_mut().wire_settings;
         ui.label(RichText::new(tr("Wires crossing without connection")).strong());
         for v in JumpStyle::ALL {
             ui.radio_value(&mut s.jump, *v, jump_title(*v));
@@ -62,6 +62,8 @@ impl App {
         ui.label(RichText::new(tr("Moving")).strong());
         ui.checkbox(&mut s.reroute, tr("Route the connections of moved items anew"));
         ui.weak(tr("Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners."));
+        ui.checkbox(&mut s.warn_moved, tr("List a warning per line instead of reconnecting moved devices"));
+        ui.weak(tr("Moving a device leaves its lines where they are; the check \"Lines left by a move\" lists each one that still ends open."));
     }
 }
 

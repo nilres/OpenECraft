@@ -6,7 +6,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::forms::{self, ReportForm};
 use crate::model::*;
-use crate::reports::Table;
+use crate::table::Table;
 use crate::analysis::Analysis;
 use std::collections::VecDeque;
 pub use crate::model::report_blocks::{LineupBox, PageTable, ReportBlock, ReportPart};
@@ -32,7 +32,7 @@ impl Default for ReportBlock {
     }
 }
 
-fn column(table: &Table, name: &str) -> Option<usize> {
+pub fn column(table: &Table, name: &str) -> Option<usize> {
     table.column(name)
 }
 
@@ -87,6 +87,9 @@ pub fn rows_per_page(kind: impl Into<ReportId>, form: Option<&ReportForm>) -> us
 
 /// Rows per page of a report page drawn graphically or as a table.
 pub fn page_rows(kind: ReportId, form: Option<&ReportForm>, graphic: bool) -> usize {
+    if let Some(rows) = fixed_rows(kind, graphic) {
+        return rows;
+    }
     let default = if graphic {
         GRAPHIC_ROWS_PER_PAGE
     } else if kind == ReportId::from(ReportKind::TerminalLineup) {
@@ -97,20 +100,29 @@ pub fn page_rows(kind: ReportId, form: Option<&ReportForm>, graphic: bool) -> us
     form.map(|f| f.rows).filter(|r| *r > 0).unwrap_or(default)
 }
 
-/// Rows per page of graphical report pages.
-pub const GRAPHIC_ROWS_PER_PAGE: usize = 26;
-
-/// The report has a graphical form (terminal diagrams, cable and plug diagrams, PLC
-/// assignment).
-pub fn has_graphic(kind: impl Into<ReportId>) -> bool {
-    let kind = kind.into();
-    [ReportKind::TerminalDiagram, ReportKind::CableDiagram, ReportKind::PlugDiagram, ReportKind::PlcAssignment].into_iter().any(|k| kind == ReportId::from(k))
+/// Rows per page no report form changes: the drawing of the copper bars has room for
+/// [`BAR_DRAWINGS_PER_PAGE`] bars.
+pub fn fixed_rows(kind: ReportId, graphic: bool) -> Option<usize> {
+    (graphic && kind == ReportId::from(ReportKind::CopperBars)).then_some(BAR_DRAWINGS_PER_PAGE)
 }
 
-/// The report is drawn in its graphical form: as its form asks.
+/// Rows per page of graphical report pages.
+pub const GRAPHIC_ROWS_PER_PAGE: usize = 26;
+/// Bars per page of the drawing of the copper bars.
+pub const BAR_DRAWINGS_PER_PAGE: usize = 2;
+
+/// The report has a graphical form (terminal diagrams, cable and plug diagrams, PLC
+/// assignment, the drawing of the copper bars).
+pub fn has_graphic(kind: impl Into<ReportId>) -> bool {
+    let kind = kind.into();
+    [ReportKind::TerminalDiagram, ReportKind::CableDiagram, ReportKind::PlugDiagram, ReportKind::PlcAssignment, ReportKind::CopperBars].into_iter().any(|k| kind == ReportId::from(k))
+}
+
+/// The report is drawn in its graphical form: as its form asks; the copper bars are
+/// drawn without a form too.
 pub fn is_graphic(kind: impl Into<ReportId>, form: Option<&ReportForm>) -> bool {
     let kind = kind.into();
-    form.is_some_and(|f| f.graphic) && has_graphic(kind)
+    form.map_or(kind == ReportId::from(ReportKind::CopperBars), |f| f.graphic) && has_graphic(kind)
 }
 
 /// A page with `view` is drawn graphically: as the view says, else as [`is_graphic`].
@@ -129,11 +141,14 @@ pub fn graphic_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
 }
 
 /// The columns of a report only its graphic reads (the jumper kind and conductor as
-/// codes, the devices wired directly): the table form leaves them out unless its report
-/// form names them.
+/// codes, the devices wired directly, the geometry of a copper bar): the table form
+/// leaves them out unless its report form names them.
 pub fn helper_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
-    if kind.into() == ReportId::from(ReportKind::TerminalDiagram) {
+    let kind = kind.into();
+    if kind == ReportId::from(ReportKind::TerminalDiagram) {
         &["Jumper kind", "Conductor kind", "External wired", "Internal wired"]
+    } else if kind == ReportId::from(ReportKind::CopperBars) {
+        &["Geometry"]
     } else {
         &[]
     }
@@ -369,7 +384,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
 
 /// The page of the first schematic symbol of every device tag; with `parts`, also of
 /// the tag as the page shows it (when no other device is shown the same).
-fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
+pub fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
     let mut out = std::collections::BTreeMap::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
@@ -448,9 +463,14 @@ fn lineup_boxes(table: &Table, rows: &[usize]) -> Vec<LineupBox> {
 
 /// The pages of a block: (group, first row) per page.
 pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
+    block_pages_of(prj, an.report(prj, block.kind).as_deref(), block)
+}
+
+/// [`block_pages`] for a report table already made (none: the report is not there).
+pub fn block_pages_of(prj: &Project, table: Option<&Table>, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     let form = forms::report_form(prj, block.kind, &block.scheme);
-    let Some(table) = an.report(prj, block.kind) else { return vec![(None, 0)] };
-    let table = scheme_table(&table, form);
+    let Some(table) = table else { return vec![(None, 0)] };
+    let table = scheme_table(table, form);
     let per_page = page_rows(block.kind, form, form.is_none_or(|f| f.layout.is_none()) && view_graphic(block.kind, form, &block.view));
     let chunks = |n: usize| (0..n.div_ceil(per_page).max(1)).map(move |k| k * per_page);
     let gc = group_column(&table, form);
@@ -548,6 +568,8 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         r.scheme = b.scheme.clone();
         r.groups = if b.per_group { String::new() } else { b.groups.clone() };
     }
+    // Pages that went take their PDM links with them.
+    prj.integration.drop_deleted_pages(&prj.pages);
     Ok(want.len())
 }
 
@@ -649,11 +671,6 @@ pub fn rename_block(prj: &mut Project, old: &str, new: &str) -> bool {
     true
 }
 
-/// Generates all report blocks with the built-in reports. Returns the number of pages.
-pub fn generate_all(prj: &mut Project) -> Result<usize, String> {
-    generate_all_with(prj, crate::reports::builtin())
-}
-
 /// Generates all report blocks with the reports of a registry (built-in and of plugins).
 pub fn generate_all_with(prj: &mut Project, reports: Vec<crate::ext::Report>) -> Result<usize, String> {
     let mut an = Analysis::build(prj);
@@ -706,7 +723,7 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
 /// [`output_to_project`] on a project file: returns the changed file content.
 pub fn output_to_file(src: &Project, an: &Analysis, pages: &[usize], target: &str) -> Result<(String, usize), String> {
     // Not `Project::from_json`: that registers the symbols of the other project.
-    let mut prj: Project = serde_json::from_str(target).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
+    let mut prj = Project::read_json(target)?;
     let n = output_to_project(src, an, pages, &mut prj)?;
     Ok((prj.to_json(), n))
 }

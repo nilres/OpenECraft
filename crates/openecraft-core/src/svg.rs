@@ -2,6 +2,7 @@
 
 use crate::geom::P;
 use crate::model::Project;
+use crate::plotstyle::{OutputMode, PlotDraw};
 use crate::render::{draw_page, Draw, Ink, Opts, TextStyle, VAnchor};
 use crate::analysis::Analysis;
 use crate::symbols::Anchor;
@@ -84,6 +85,9 @@ impl Draw for SvgDraw {
         if st.underline {
             attrs.push_str(" text-decoration=\"underline\"");
         }
+        if st.font == crate::model::PropFont::Mono {
+            attrs.push_str(" font-family=\"monospace\"");
+        }
         // Narrow or wide letters: drawn at the origin, stretched, turned and moved there.
         let at = if st.width != 1.0 {
             // SVG rotates clockwise (y down); the text's angle is counter-clockwise.
@@ -163,17 +167,22 @@ pub fn drawing_svg(w: f32, h: f32, f: impl FnOnce(&mut SvgDraw)) -> String {
     d.out
 }
 
-pub fn page_svg(prj: &Project, page_i: usize) -> String {
-    page_svg_with(prj, &Analysis::with_builtin(prj), page_i)
-}
-
 /// One page as SVG, drawn with the host's analysis (its reports, its index).
 pub fn page_svg_with(prj: &Project, an: &Analysis, page_i: usize) -> String {
-    page_svg_drawn(prj, an, page_i, &Opts::default(), &|_| {})
+    page_svg_mode(prj, an, page_i, OutputMode::Colour)
+}
+
+/// One page as SVG in the output mode, through the plot style table of the project.
+pub fn page_svg_mode(prj: &Project, an: &Analysis, page_i: usize, mode: OutputMode) -> String {
+    page_svg_in(prj, an, page_i, mode, &Opts::default(), &|_| {})
 }
 
 /// One page as SVG, drawn with `opts` and with what `over` draws on top of it.
 pub fn page_svg_drawn(prj: &Project, an: &Analysis, page_i: usize, opts: &Opts, over: &dyn Fn(&mut dyn Draw)) -> String {
+    page_svg_in(prj, an, page_i, OutputMode::Colour, opts, over)
+}
+
+fn page_svg_in(prj: &Project, an: &Analysis, page_i: usize, mode: OutputMode, opts: &Opts, over: &dyn Fn(&mut dyn Draw)) -> String {
     let idx = &an.index;
     let mut d = SvgDraw { out: String::new() };
     let (w, h) = crate::frame::of_page(prj, page_i).size();
@@ -182,25 +191,25 @@ pub fn page_svg_drawn(prj: &Project, an: &Analysis, page_i: usize, opts: &Opts, 
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}mm\" height=\"{h}mm\" viewBox=\"0 0 {w} {h}\" font-family=\"Arial, Helvetica, sans-serif\">"
     );
     let _ = writeln!(d.out, "<rect x=\"0\" y=\"0\" width=\"{w}\" height=\"{h}\" fill=\"#fff\"/>");
-    draw_page(&mut d, prj, idx, an, page_i, opts);
-    over(&mut d);
+    if PlotDraw::needed(prj, mode) {
+        let mut plot = PlotDraw::new(&mut d, prj, mode);
+        draw_page(&mut plot, prj, idx, an, page_i, opts);
+        over(&mut plot);
+    } else {
+        draw_page(&mut d, prj, idx, an, page_i, opts);
+        over(&mut d);
+    }
     d.out.push_str("</svg>\n");
     d.out
 }
 
-/// All pages in one HTML file, one page per printed sheet (A3 landscape).
-/// Open in a browser and print to PDF.
-pub fn print_document(prj: &Project) -> String {
-    print_document_with(prj, &Analysis::with_builtin(prj))
-}
-
 /// All pages as HTML, drawn with the host's analysis.
 pub fn print_document_with(prj: &Project, an: &Analysis) -> String {
-    print_document_pages(prj, an, &(0..prj.pages.len()).collect::<Vec<_>>())
+    print_document_pages(prj, an, &(0..prj.pages.len()).collect::<Vec<_>>(), OutputMode::Colour)
 }
 
-/// The print document of the pages `sel` (indices in project order).
-pub fn print_document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
+/// The print document of the pages `sel` (indices in project order) in the output mode.
+pub fn print_document_pages(prj: &Project, an: &Analysis, sel: &[usize], mode: OutputMode) -> String {
     let mut out = String::new();
     let _ = writeln!(
         out,
@@ -228,7 +237,7 @@ pub fn print_document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> Stri
         let i = sel[k];
         let n = distinct.iter().position(|s| s == &(*w, *h)).unwrap_or(0);
         let _ = writeln!(out, "<div class=\"page\" style=\"page: s{n}; width: {w}mm; height: {h}mm\">");
-        out.push_str(&page_svg_with(prj, an, i));
+        out.push_str(&page_svg_mode(prj, an, i, mode));
         out.push_str("</div>\n");
     }
     out.push_str("</body></html>\n");

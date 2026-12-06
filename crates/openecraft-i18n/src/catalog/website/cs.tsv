@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Tažením otáčíte, posouváním přibližujete.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Nakreslete schéma a v nabídce Spojení › Potenciály přidělte potenciálům barvu a průřez vodiče.
 Drawing (DXF or DWG)	Výkres (DXF nebo DWG)
 Drawing electrical schematics with a collection of symbols	Kreslení elektrických schémat se sbírkou symbolů
+Drawing elements	Prvky výkresu
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Výkresy: soubory DXF a DWG se importují jako grafika na stránku schématu a každou stránku lze exportovat jako DXF nebo DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Nakresleno exportem SVG programu OpenECraft, tak jak je projekt dodáván.
 EDZ and parts file viewer	Prohlížeč souborů EDZ a souborů artiklů
@@ -236,7 +237,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Licence
 Licenses	Licence
 Limit	Mezní hodnota
-Lines	Čáry
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	Čáry, křivky, kružnice, oblouky, elipsy, spline křivky, texty a bloky výkresů DXF a DWG.
 Link copied	Odkaz zkopírován
 Live demo	Živá ukázka
@@ -481,7 +481,6 @@ Two bayed enclosures with rails, ducts and busbars	Dvě sestavené skříně s l
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Dva bezplatné open source programy pro elektrická schémata: čím je známý QElectroTech a co přidává OpenECraft s výkazy, rozvržením rozváděče ve 3D a kontrolami.
 Type a command, or help	Zadejte příkaz, nebo help
 Type help for the commands, or pick one on the right.	Zadejte help pro seznam příkazů, nebo některý vyberte vpravo.
-Unknown command: {}	Neznámý příkaz: {}
 Use the tools	Použít nástroje
 Uses	Použití
 Voltage drop calculator	Kalkulačka úbytku napětí

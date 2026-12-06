@@ -24,6 +24,8 @@ openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --pa
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path drive.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part BEC.EK1100
+openecraft-cli --project drawing.oec import_eplan_symbols --path Macros
+openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --part ACME.RELAY
 ```
 
 - Auf der Kommandozeile wird jede Änderung sofort nach `--project` zurückgeschrieben. In
@@ -44,6 +46,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
+  `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.oecdb` (die Seiten und Daten in einer SQLite-Datenbank) und die Ordner `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Geben Sie eine
+  `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
+  schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
+  `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
+  `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
+  Endung erzeugt einen Projektordner. Grenzen: Die Dateien einer Änderung werden nacheinander
+  geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
+  eine Mischung hinterlassen, anders als bei einem geteilten Projekt); der SQLite-Speicher
+  (`openecraft-store-sqlite`) wird vom Ordner noch nicht genutzt.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
@@ -123,6 +135,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   außerhalb ihres Bereichs werden mit dem zulässigen Bereich abgelehnt, nicht begrenzt,
   und ein Befehl, der fehlschlägt, lässt das Projekt unverändert. Zahlen in Antworten
   werden auf die Genauigkeit gerundet, mit der sie gespeichert sind.
+- Ein Befehl, der das Projekt ändert, nimmt den Parameter `start_revision` (`--start_revision true`):
+  Würde die Änderung freigegebene Seiten ändern, wird im selben Schritt die nächste Revision
+  gestartet (als Entwurf, sie behält den Stand der freigegebenen Seiten; nur die Seiten, die die
+  Ablehnung nennt, werden entsperrt) und der Befehl läuft erneut, ein Rückgängig-Schritt. Ohne ihn
+  wird der Befehl mit den Namen der Seiten und dem Parameter abgelehnt. Seiten, die ein Teilprojekt
+  hält, werden nie entsperrt.
 - Seit früheren Versionen umbenannte Parameter werden weiterhin unter ihren alten Namen
   angenommen: `rename_device` `old` / `new` (jetzt `tag` / `new_tag`), `rename` von
   `set_potential`, `set_fluid_group` und `set_pct_loop` (jetzt `new_name`),
@@ -130,7 +148,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
 - Artikelserver: `--server` / `--token`, die Umgebungsvariablen `OPENECRAFT_SERVER` /
   `OPENECRAFT_TOKEN` oder das Werkzeug `parts_connect` (auch mit `user` / `password`);
   Standard ist der öffentliche Artikelserver `https://parts-server.openecraft.org`
-  ([öffentlicher Artikelserver](parts-server.md#öffentlicher-artikelserver)).
+  ([öffentlicher Artikelserver](parts-server.md#öffentlicher-artikelserver)), nur zum
+  Lesen: Änderungen (`parts_import`, `parts_save`, `parts_attach`, …) gehen nur an einen
+  Server, der mit `--server`, `OPENECRAFT_SERVER` oder `parts_connect` / `parts_sign_in_access` mit seiner `url`
+  genannt wurde, damit die Artikeldatei einer Firma nie aus Versehen auf dem öffentlichen
+  Server landet. Auch Anmeldedaten (`--token`, `parts_connect` mit `user` oder `token`)
+  gehen nur dorthin.
   `parts_connect` mit `kind: Eplan` liest stattdessen das EPLAN Data Portal (das Token
   ist das persönliche Zugriffstoken; nur Suche, `parts_get`, `parts_file` und
   `parts_check_updates`). Die Werkzeuge des Data Portals suchen mit Facetten

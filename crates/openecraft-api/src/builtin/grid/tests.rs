@@ -46,3 +46,13 @@ fn the_wizard_plans_and_generates_a_project() {
     assert_eq!(set["operator"].as_str(), Some("de-bs-netz"));
     assert!(run(&mut s, "plan_meter_cabinet", json!({ "wizard": { "building": "castle" } })).unwrap_err().contains("castle"));
 }
+
+#[test]
+fn the_grid_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "grid_settings", json!({ "operator": "de-netze-bw", "postcode": "70173", "reserve": 20.0 }), true, &[]);
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "meter_mountings": ["three_point"] } }]);
+    let prj = step(&p, &prj, "import_grid_profiles", json!({ "json": mine.to_string() }), true, &[]);
+    step(&p, &prj, "grid_settings", json!({ "operator_name": "Stadtwerke Müllheim" }), true, &[]);
+}

@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Перетаскивание поворачива�
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Начертите схему и задайте потенциалам цвет и сечение провода в Соединения › Потенциалы.
 Drawing (DXF or DWG)	Чертёж (DXF или DWG)
 Drawing electrical schematics with a collection of symbols	Рисование электрических схем с набором символов
+Drawing elements	Элементы чертежа
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Чертежи: файлы DXF и DWG импортируются как графика на страницу схемы, и каждую страницу можно экспортировать в DXF или DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Нарисовано экспортом SVG программы OpenECraft, в том виде, в каком поставляется проект.
 EDZ and parts file viewer	Просмотр файлов EDZ и файлов изделий
@@ -236,7 +237,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Лицензия
 Licenses	Лицензии
 Limit	Предел
-Lines	Линии
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	Линии, полилинии, окружности, дуги, эллипсы, сплайны, тексты и блоки чертежей DXF и DWG.
 Link copied	Ссылка скопирована
 Live demo	Живая демонстрация
@@ -481,7 +481,6 @@ Two bayed enclosures with rails, ducts and busbars	Два состыкованн
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Две бесплатные программы с открытым исходным кодом для электрических схем: чем известен QElectroTech и что добавляет OpenECraft с отчётами, компоновкой шкафа в 3D и проверками.
 Type a command, or help	Введите команду или help
 Type help for the commands, or pick one on the right.	Введите help, чтобы увидеть команды, или выберите одну справа.
-Unknown command: {}	Неизвестная команда: {}
 Use the tools	Использовать инструменты
 Uses	Применение
 Voltage drop calculator	Калькулятор падения напряжения

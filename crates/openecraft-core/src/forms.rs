@@ -46,7 +46,7 @@ impl FormItem {
 
     /// A plain text (no label, no limit, not rotated).
     pub fn text(pos: P, text: &str, size: f32, anchor: Anchor) -> FormItem {
-        FormItem::Text { pos, text: text.into(), size, anchor, label: false, max_width: 0.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() }
+        FormItem::Text { pos, text: text.into(), size, anchor, label: false, max_width: 0.0, width_factor: 1.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() }
     }
 
     /// A label: a text in the frame colour.
@@ -102,8 +102,8 @@ impl FormItem {
                 let dy = (lo.y - q.y).max(q.y - hi.y).max(0.0);
                 (dx * dx + dy * dy).sqrt()
             }
-            FormItem::Text { pos, text, size, anchor, .. } => {
-                let w = text_width(text, *size);
+            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
+                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
                 let x0 = match anchor {
                     Anchor::Left => pos.x,
                     Anchor::Center => pos.x - w / 2.0,
@@ -129,7 +129,7 @@ impl FormItem {
 
 /// Page types of the conditions of elements and of the title blocks by page type:
 /// (key, title).
-pub const PAGE_TYPES: [(&str, &str); 9] = [
+pub const PAGE_TYPES: [(&str, &str); 10] = [
     ("schematic", tr_const!("Schematic")),
     ("cover", tr_const!("Cover")),
     ("report", tr_const!("Report")),
@@ -139,6 +139,7 @@ pub const PAGE_TYPES: [(&str, &str); 9] = [
     ("graphic", tr_const!("Graphics")),
     ("document", tr_const!("Document")),
     ("installation_plan", tr_const!("Installation plan")),
+    ("model_view", tr_const!("Model view")),
 ];
 
 /// Key of the page type of a page kind (`PAGE_TYPES`).
@@ -153,6 +154,7 @@ pub fn page_type(kind: PageKind) -> &'static str {
         PageKind::Graphic => "graphic",
         PageKind::Document => "document",
         PageKind::InstallationPlan(_) => "installation_plan",
+        PageKind::Model(_) => "model_view",
     }
 }
 
@@ -415,7 +417,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
     let rev = crate::revision::last_released(prj);
     let v = match name {
         "project" => info.name.clone(),
-        "project.description" => info.description.lines().collect::<Vec<_>>().join(" "),
+        "project.description" => info.description.clone(),
+        "project.description.line" => info.description.lines().collect::<Vec<_>>().join(" "),
         "company" => info.company.clone(),
         "creator" => info.creator.clone(),
         "date" => info.date.clone(),
@@ -442,6 +445,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             PageKind::Graphic => tr("Graphics"),
             PageKind::Document => tr("Document"),
             PageKind::InstallationPlan(_) => tr("Installation plan"),
+            PageKind::Model(_) => tr("Model view"),
         }
         .into(),
         "sheet" => (page_i + 1).to_string(),
@@ -547,18 +551,23 @@ pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
 /// `{prop:key}`: a project or page property of the database (shown with its unit),
 /// otherwise a free project property by name.
 fn prop_placeholder(prj: &Project, page: &crate::model::Page, key: &str) -> String {
-    use crate::properties::{self, ObjectClass, Object};
-    match properties::valid_key(prj, key).map(|d| d.class) {
-        Some(ObjectClass::Project) => properties::display(prj, &Object::Project, key),
-        Some(ObjectClass::Page) => properties::display(prj, &Object::Page(page.id), key),
+    use crate::properties::{self, Object, ObjectClass};
+    use crate::schema::{applies, Schema};
+    // A free project property of that name wins over a short name of the registry.
+    let by_short = |class| if prj.info.properties.contains_key(key) { None } else { Schema::of(prj).by_short_name(class, key).ok().flatten() };
+    let def = properties::valid_key(prj, key).or_else(|| by_short(ObjectClass::Project)).or_else(|| by_short(ObjectClass::Page));
+    match def {
+        Some(d) if applies(d, ObjectClass::Project) => properties::display(prj, &Object::Project, &d.key),
+        Some(d) if applies(d, ObjectClass::Page) => properties::display(prj, &Object::Page(page.id), &d.key),
         _ => prj.info.properties.get(key).cloned().unwrap_or_default(),
     }
 }
 
 /// Placeholders offered in the title block editor: (placeholder, meaning).
-pub const PLACEHOLDERS: [(&str, &str); 40] = [
+pub const PLACEHOLDERS: [(&str, &str); 41] = [
     ("{project}", tr_const!("Project name")),
     ("{project.description}", tr_const!("Project description")),
+    ("{project.description.line}", tr_const!("Project description on one line")),
     ("{company}", tr_const!("Company")),
     ("{creator}", tr_const!("Created by")),
     ("{date}", tr_const!("Date")),
@@ -625,9 +634,9 @@ pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
     out
 }
 
-/// Estimated width of a text (same estimate as the canvas hit tests).
-pub fn text_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.62
+/// Width of a text as the exports draw it ([`crate::text::drawn_width`]).
+pub fn text_width(text: &str, size: f32, bold: bool) -> f32 {
+    crate::text::drawn_width(text, size, bold)
 }
 
 /// Draws a title block for a page into the title block area of its plot frame.
@@ -760,19 +769,20 @@ pub fn draw_items(d: &mut dyn Draw, items: &[FormItem], o: P, k: f32, ctx: &Cont
                     d.rect(at(*a), at(*b), width * k, ink, false);
                 }
             }
-            FormItem::Text { pos, text, size, anchor, label, max_width, bold, italic, angle, color, .. } => {
+            FormItem::Text { pos, text, size, anchor, label, max_width, width_factor, bold, italic, angle, color, .. } => {
                 let ink = color.map(Ink::Color).unwrap_or(if *label { Ink::FrameText } else { Ink::Text });
                 let value = value(text);
+                let wf = crate::model::width_factor(*width_factor);
                 // Further lines follow below the first one in the text's direction.
                 let (sin, cos) = angle.to_radians().sin_cos();
                 for (i, l) in value.lines().enumerate() {
-                    let w = text_width(l, *size);
+                    let w = text_width(l, *size, *bold) * wf;
                     let size = if *max_width > 0.0 && w > *max_width { (size * max_width / w).max(1.0) } else { *size };
                     let dy = i as f32 * size * 1.4;
                     let pos = at(*pos + p(dy * sin, dy * cos));
-                    if *bold || *italic || *angle != 0.0 {
+                    if *bold || *italic || *angle != 0.0 || wf != 1.0 {
                         let plain = crate::render::TextStyle::plain(size * k, *anchor, VAnchor::Middle);
-                        let style = crate::render::TextStyle { angle: *angle, bold: *bold, italic: *italic, ..plain };
+                        let style = crate::render::TextStyle { angle: *angle, bold: *bold, italic: *italic, width: wf, ..plain };
                         d.styled_text(pos, l, &style, ink);
                     } else {
                         d.text(pos, l, size * k, *anchor, VAnchor::Middle, ink);
@@ -848,8 +858,8 @@ pub fn items_bounds(items: &[FormItem]) -> Option<(P, P)> {
         match it {
             FormItem::Line { a, b, .. } | FormItem::Rect { a, b, .. } | FormItem::Image { a, b, .. } => pts.extend([*a, *b]),
             FormItem::Qr { a, size, .. } => pts.extend([*a, *a + p(*size, *size)]),
-            FormItem::Text { pos, text, size, anchor, .. } => {
-                let w = text_width(text, *size);
+            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
+                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
                 let x = match anchor {
                     Anchor::Left => pos.x,
                     Anchor::Center => pos.x - w / 2.0,

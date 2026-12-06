@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Döndürmek için sürükleyin, yakınlaştırmak 
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Şemayı çizin ve Bağlantılar › Potansiyeller içinde potansiyellere tel rengini ve kesitini verin.
 Drawing (DXF or DWG)	Çizim (DXF veya DWG)
 Drawing electrical schematics with a collection of symbols	Bir sembol koleksiyonuyla elektrik şemaları çizme
+Drawing elements	Çizim öğeleri
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Çizimler: DXF ve DWG dosyaları bir şema sayfasına grafik olarak içe aktarılır ve her sayfa DXF veya DWG olarak dışa aktarılabilir.
 Drawn by the SVG export of OpenECraft, as the project comes.	OpenECraft'ın SVG dışa aktarımıyla, proje geldiği haliyle çizilmiştir.
 EDZ and parts file viewer	EDZ ve parça dosyası görüntüleyici
@@ -236,7 +237,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Lisans
 Licenses	Lisanslar
 Limit	Sınır
-Lines	Çizgiler
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF ve DWG çizimlerindeki çizgiler, çoklu çizgiler, daireler, yaylar, elipsler, spline eğrileri, metinler ve bloklar.
 Link copied	Bağlantı kopyalandı
 Live demo	Canlı demo
@@ -481,7 +481,6 @@ Two bayed enclosures with rails, ducts and busbars	Raylar, kanallar ve baralarla
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Elektrik şemaları için iki ücretsiz, açık kaynaklı program: QElectroTech neyle tanınır ve OpenECraft raporlar, 3D pano yerleşimi ve kontrollerle neler ekler.
 Type a command, or help	Bir komut veya help yazın
 Type help for the commands, or pick one on the right.	Komutlar için help yazın veya sağdan birini seçin.
-Unknown command: {}	Bilinmeyen komut: {}
 Use the tools	Araçları kullanın
 Uses	Kullanım alanları
 Voltage drop calculator	Gerilim düşümü hesaplayıcı

@@ -58,7 +58,7 @@ pub fn show(ui: &mut egui::Ui, kind: Kind, studio: &mut Studio, gl: bool) {
                 studio.panel.gpu_3d = gl;
                 studio.panel.keys_active = true;
                 let s = &mut studio.session;
-                studio.panel.canvas(ui, &mut s.prj, &s.analysis, &studio.parts);
+                studio.panel.canvas(ui, s.prj.legacy_mut(), &s.analysis, &studio.parts);
             }
         }
     });
@@ -79,7 +79,7 @@ fn schematic(ui: &mut egui::Ui, studio: &mut Studio) {
     let s = &mut studio.session;
     studio.editor.keys_active = true;
     let index = std::mem::take(&mut s.index);
-    let out = studio.editor.ui(ui, &mut s.prj, s.page, &index, &s.analysis);
+    let out = studio.editor.ui(ui, s.prj.legacy_mut(), s.page, &index, &s.analysis);
     s.index = index;
     if let Some(message) = out.message {
         studio.message = message;

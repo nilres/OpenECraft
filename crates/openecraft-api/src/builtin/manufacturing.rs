@@ -4,9 +4,9 @@
 
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Registry, Table};
+use crate::{Ctx, Registry, Table};
 use crate::{Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production;
 use openecraft_core::panel::{self, Face};
@@ -35,7 +35,7 @@ impl Plugin for PanelManufacturing {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
             .command("cnc_machines", tr_const!("Lists the CNC machines (built-in and of the project) with their tools and the machine of every face"), vec![], |prj, _| Ok(machines_json(prj)))
-            .command(
+            .command_ctx(
                 "set_cnc_machine",
                 tr_const!("Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it"),
                 vec![
@@ -56,7 +56,7 @@ impl Plugin for PanelManufacturing {
                 ],
                 set_machine,
             )
-            .command(
+            .command_ctx(
                 "machining_strategy",
                 tr_const!("Shows or changes the machining strategy and which machine makes which face"),
                 vec![
@@ -86,7 +86,7 @@ impl Plugin for PanelManufacturing {
                 vec![param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
                 |prj, a| plan_json(prj, a, true),
             )
-            .command(
+            .command_ctx(
                 "add_copper_bar",
                 tr_const!("Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)"),
                 vec![
@@ -97,20 +97,41 @@ impl Plugin for PanelManufacturing {
                     optional("width", Kind::Num, tr_const!("Bar width, mm (default 20)")),
                     optional("thickness", Kind::Num, tr_const!("Bar thickness, mm (default 5)")),
                     optional("count", Kind::Int, tr_const!("Number of equal bars")),
-                    optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11")),
+                    optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30")),
                     optional("end_holes", Kind::Num, tr_const!("Diameter of a hole at both ends (0: none)")),
                 ],
                 add_bar,
             )
-            .command("remove_copper_bar", tr_const!("Removes a copper bar"), vec![param("id", Kind::Int, tr_const!("Bar id"))], |prj, a| {
-                let id = a.int("id").unwrap_or(0) as u64;
-                let bars = &mut prj.layout.manufacturing.bars;
-                let i = bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
-                bars.remove(i);
-                Ok(json!({ "removed": id }))
+            .command_ctx(
+                "place_copper_bar",
+                tr_const!("Places a copper bar in its enclosure: the start of the bar on a face or at a connection point of a device, the direction of its first segment and of its width"),
+                vec![
+                    param("id", Kind::Int, tr_const!("Bar id")),
+                    optional("face", Kind::Str, FACE),
+                    optional("x", Kind::Num, tr_const!("x of the start (the middle of the bar's end) on the face, mm")),
+                    optional("y", Kind::Num, tr_const!("y of the start on the face, mm")),
+                    optional("z", Kind::Num, tr_const!("Distance of the start from the face, mm (default: half the thickness, lying on the face)")),
+                    optional("to", Kind::Str, tr_const!("Start at a connection point of a device instead, on the device's face, joined to the device: tag:point, e.g. -Q1:2")),
+                    optional("along", Kind::Str, tr_const!("Direction of the first segment on the face: x, -x, y, -y, z (into the enclosure), -z or three numbers (default x)")),
+                    optional("across", Kind::Str, tr_const!("Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)")),
+                    optional("pitch", Kind::Str, tr_const!("Offset of each further bar of the count on the face: three numbers, mm (default: side by side across the bar, the busbar distance of the class rules apart, otherwise the bar's width; at most 16 bars are placed)")),
+                    optional("start_joint", Kind::Str, tr_const!("What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)")),
+                    optional("end_joint", Kind::Str, tr_const!("What the end of the bar is joined to: a device tag or another copper bar's name")),
+                    optional("clear", Kind::Bool, tr_const!("Removes the place: the bar is only made")),
+                ],
+                |ctx, a| ctx.edit(|prj| place_bar(prj, a)),
+            )
+            .command_ctx("remove_copper_bar", tr_const!("Removes a copper bar"), vec![param("id", Kind::Int, tr_const!("Bar id"))], |ctx, a| {
+                ctx.edit(|prj| {
+                    let id = a.int("id").unwrap_or(0) as u64;
+                    let bars = &mut prj.layout.manufacturing.bars;
+                    let i = bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
+                    bars.remove(i);
+                    Ok(json!({ "removed": id }))
+                })
             })
             .command("copper_bars", tr_const!("Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths"), vec![], |prj, _| Ok(bars_json(prj)))
-            .command(
+            .command_ctx(
                 "copper_bar_rules",
                 tr_const!("Shows or changes the rules of copper bars; lengths in mm"),
                 vec![
@@ -122,6 +143,7 @@ impl Plugin for PanelManufacturing {
                     optional("stock_length", Kind::Num, tr_const!("Stock length of the bars")),
                     optional("kerf", Kind::Num, tr_const!("Saw cut")),
                     optional("end_distance", Kind::Num, tr_const!("End holes from the bar end as a multiple of the width")),
+                    optional("min_web", Kind::Num, tr_const!("Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)")),
                     optional("reset", Kind::Bool, tr_const!("Back to the default rules first")),
                 ],
                 bar_rules,
@@ -135,43 +157,47 @@ impl Plugin for PanelManufacturing {
             .command("export_enclosure_configuration", tr_const!("Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining"), vec![param("enclosure", Kind::Str, ENCLOSURE)], |prj, a| {
                 Ok(configurator::export(prj, enclosure(prj, a)?))
             })
-            .command(
+            .command_ctx(
                 "import_enclosure_configuration",
                 tr_const!("Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts"),
                 vec![param("text", Kind::Str, tr_const!("The configuration (JSON)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
                 import_configuration,
             )
-            .command(
+            .command_ctx(
                 "configure_enclosure",
                 tr_const!("Finds the smallest standard size of an enclosure system that holds the layout and applies it"),
                 vec![param("enclosure", Kind::Str, ENCLOSURE), optional("system", Kind::Str, tr_const!("Enclosure system (default: the enclosure's)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
                 configure,
             )
-            .command(
+            .command_ctx(
                 "manufacturing_handoff",
                 tr_const!("Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars"),
                 vec![param("enclosure", Kind::Str, ENCLOSURE), optional("date", Kind::Str, DATE), optional("dry_run", Kind::Bool, tr_const!("Only shows the package, no job is recorded"))],
                 handoff_cmd,
             )
-            .command(
+            .command_ctx(
                 "production_feedback",
                 tr_const!("Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message"),
                 vec![param("text", Kind::Str, tr_const!("The feedback (CSV with header or JSON)"))],
-                |prj, a| {
-                    let n = feedback::import(prj, a.req("text"))?;
-                    Ok(json!({ "imported": n, "jobs": status_json(prj), "problems": feedback::problems(prj) }))
+                |ctx, a| {
+                    ctx.edit(|prj| {
+                        let n = feedback::import(prj, a.req("text"))?;
+                        Ok(json!({ "imported": n, "jobs": status_json(prj), "problems": feedback::problems(prj) }))
+                    })
                 },
             )
             .command("production_status", tr_const!("State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off"), vec![], |prj, _| {
                 Ok(json!({ "jobs": status_json(prj), "problems": feedback::problems(prj), "changed": changed_json(prj) }))
             })
-            .command(
+            .command_ctx(
                 "calibrate_machines",
                 tr_const!("Calibrates the time estimate of the machines from the actual times of the production feedback"),
                 vec![optional("apply", Kind::Bool, tr_const!("Stores the calibrated factors"))],
-                |prj, a| {
-                    let v = feedback::calibrate(prj, a.flag("apply"));
-                    Ok(Value::Array(v.into_iter().map(|(id, old, new, n)| json!({ "machine": id, "factor": old, "calibrated": (new * 1000.0).round() / 1000.0, "programs": n })).collect()))
+                |ctx, a| {
+                    ctx.edit(|prj| {
+                        let v = feedback::calibrate(prj, a.flag("apply"));
+                        Ok(Value::Array(v.into_iter().map(|(id, old, new, n)| json!({ "machine": id, "factor": old, "calibrated": (new * 1000.0).round() / 1000.0, "programs": n })).collect()))
+                    })
                 },
             )
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
@@ -243,54 +269,56 @@ fn machines_json(prj: &Project) -> Value {
     })
 }
 
-fn set_machine(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = a.req("id").trim().to_string();
-    if !crate::is_snake_case(&id) {
-        return Err(tr_fmt!("Machine id {} is not snake_case", id));
-    }
-    if a.flag("remove") {
-        let m = &prj.layout.manufacturing;
-        if m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id) {
-            return Err(tr_fmt!("Machine {} is in use", id));
+fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = a.req("id").trim().to_string();
+        if !crate::is_snake_case(&id) {
+            return Err(tr_fmt!("Machine id {} is not snake_case", id));
+        }
+        if a.flag("remove") {
+            let m = &prj.layout.manufacturing;
+            if m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id) {
+                return Err(tr_fmt!("Machine {} is in use", id));
+            }
+            let own = &mut prj.layout.manufacturing.machines;
+            let i = own.iter().position(|m| m.id == id).ok_or_else(|| tr_fmt!("No machine {}", id))?;
+            own.remove(i);
+            return Ok(machines_json(prj));
+        }
+        let mut m = machines::find(prj, &id).unwrap_or(Machine { id: id.clone(), name: id.clone(), ..Default::default() });
+        if let Some(v) = a.str("name") {
+            m.name = v.to_string();
+        }
+        if let Some(v) = a.str("kind") {
+            m.kind = machines::MachineKind::from_key(v).ok_or_else(|| tr_fmt!("Unknown machine kind {}", v))?;
+        }
+        if let Some(v) = a.str("dialect") {
+            m.dialect = machines::Dialect::from_key(v).ok_or_else(|| tr_fmt!("Unknown program format {}", v))?;
+        }
+        if let Some(v) = a.str("tools") {
+            m.tools = machines::parse_tools(v)?;
+        }
+        for (name, field) in [
+            ("area_x", &mut m.area.0),
+            ("area_y", &mut m.area.1),
+            ("max_thickness", &mut m.max_thickness),
+            ("rapid", &mut m.rapid),
+            ("feed", &mut m.feed),
+            ("hit_time", &mut m.hit_time),
+            ("tool_change", &mut m.tool_change),
+            ("time_factor", &mut m.time_factor),
+        ] {
+            if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
+                *field = v;
+            }
         }
         let own = &mut prj.layout.manufacturing.machines;
-        let i = own.iter().position(|m| m.id == id).ok_or_else(|| tr_fmt!("No machine {}", id))?;
-        own.remove(i);
-        return Ok(machines_json(prj));
-    }
-    let mut m = machines::find(prj, &id).unwrap_or(Machine { id: id.clone(), name: id.clone(), ..Default::default() });
-    if let Some(v) = a.str("name") {
-        m.name = v.to_string();
-    }
-    if let Some(v) = a.str("kind") {
-        m.kind = machines::MachineKind::from_key(v).ok_or_else(|| tr_fmt!("Unknown machine kind {}", v))?;
-    }
-    if let Some(v) = a.str("dialect") {
-        m.dialect = machines::Dialect::from_key(v).ok_or_else(|| tr_fmt!("Unknown program format {}", v))?;
-    }
-    if let Some(v) = a.str("tools") {
-        m.tools = machines::parse_tools(v)?;
-    }
-    for (name, field) in [
-        ("area_x", &mut m.area.0),
-        ("area_y", &mut m.area.1),
-        ("max_thickness", &mut m.max_thickness),
-        ("rapid", &mut m.rapid),
-        ("feed", &mut m.feed),
-        ("hit_time", &mut m.hit_time),
-        ("tool_change", &mut m.tool_change),
-        ("time_factor", &mut m.time_factor),
-    ] {
-        if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
-            *field = v;
+        match own.iter_mut().find(|x| x.id == id) {
+            Some(x) => *x = m.clone(),
+            None => own.push(m.clone()),
         }
-    }
-    let own = &mut prj.layout.manufacturing.machines;
-    match own.iter_mut().find(|x| x.id == id) {
-        Some(x) => *x = m.clone(),
-        None => own.push(m.clone()),
-    }
-    Ok(machine_json(&m))
+        Ok(machine_json(&m))
+    })
 }
 
 fn strategy_json(prj: &Project) -> Value {
@@ -309,56 +337,58 @@ fn strategy_json(prj: &Project) -> Value {
     })
 }
 
-fn set_strategy(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    for key in ["sheet_machine", "bar_machine"] {
-        if let Some(id) = a.str(key) {
+fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        for key in ["sheet_machine", "bar_machine"] {
+            if let Some(id) = a.str(key) {
+                machines::get(prj, id)?;
+            }
+        }
+        let face = a.str("face").map(|k| Face::from_key(k).ok_or_else(|| tr_fmt!("Unknown face {}", k))).transpose()?;
+        if let Some(id) = a.str("machine").filter(|s| !s.is_empty()) {
             machines::get(prj, id)?;
         }
-    }
-    let face = a.str("face").map(|k| Face::from_key(k).ok_or_else(|| tr_fmt!("Unknown face {}", k))).transpose()?;
-    if let Some(id) = a.str("machine").filter(|s| !s.is_empty()) {
-        machines::get(prj, id)?;
-    }
-    let m = &mut prj.layout.manufacturing;
-    if a.flag("reset") {
-        m.strategy = Strategy::default();
-    }
-    if let Some(id) = a.str("sheet_machine") {
-        m.sheet_machine = id.into();
-    }
-    if let Some(id) = a.str("bar_machine") {
-        m.bar_machine = id.into();
-    }
-    if let Some(f) = face {
-        match a.str("machine").filter(|s| !s.is_empty()) {
-            Some(id) => {
-                m.face_machines.insert(f.key().into(), id.into());
-            }
-            None => {
-                m.face_machines.remove(f.key());
+        let m = &mut prj.layout.manufacturing;
+        if a.flag("reset") {
+            m.strategy = Strategy::default();
+        }
+        if let Some(id) = a.str("sheet_machine") {
+            m.sheet_machine = id.into();
+        }
+        if let Some(id) = a.str("bar_machine") {
+            m.bar_machine = id.into();
+        }
+        if let Some(f) = face {
+            match a.str("machine").filter(|s| !s.is_empty()) {
+                Some(id) => {
+                    m.face_machines.insert(f.key().into(), id.into());
+                }
+                None => {
+                    m.face_machines.remove(f.key());
+                }
             }
         }
-    }
-    let s = &mut m.strategy;
-    if let Some(v) = a.str("cutouts") {
-        s.cutouts = Method::from_key(v).ok_or_else(|| tr_fmt!("Unknown method {}", v))?;
-    }
-    if a.value("tap").is_some() {
-        s.tap = a.flag("tap");
-    }
-    if a.value("optimize").is_some() {
-        s.optimize = a.flag("optimize");
-    }
-    if let Some(v) = num_in(a, "drill_max", 0.0, NO_MAX)? {
-        s.drill_max = v;
-    }
-    if let Some(v) = num_in(a, "tolerance", 0.0, 5.0)? {
-        s.tolerance = v;
-    }
-    if let Some(v) = num_in(a, "nibble_overlap", 0.0, 0.9)? {
-        s.nibble_overlap = v;
-    }
-    Ok(strategy_json(prj))
+        let s = &mut m.strategy;
+        if let Some(v) = a.str("cutouts") {
+            s.cutouts = Method::from_key(v).ok_or_else(|| tr_fmt!("Unknown method {}", v))?;
+        }
+        if a.value("tap").is_some() {
+            s.tap = a.flag("tap");
+        }
+        if a.value("optimize").is_some() {
+            s.optimize = a.flag("optimize");
+        }
+        if let Some(v) = num_in(a, "drill_max", 0.0, NO_MAX)? {
+            s.drill_max = v;
+        }
+        if let Some(v) = num_in(a, "tolerance", 0.0, 5.0)? {
+            s.tolerance = v;
+        }
+        if let Some(v) = num_in(a, "nibble_overlap", 0.0, 0.9)? {
+            s.nibble_overlap = v;
+        }
+        Ok(strategy_json(prj))
+    })
 }
 
 fn plan_json(prj: &mut Project, a: &Args, with_program: bool) -> Result<Value, String> {
@@ -411,7 +441,11 @@ fn plan_json(prj: &mut Project, a: &Args, with_program: bool) -> Result<Value, S
     Ok(v)
 }
 
-fn add_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn add_bar(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| add_bar_in(prj, a))
+}
+
+fn add_bar_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let enc = enclosure(prj, a)?;
     let mut b = CopperBar {
         enclosure: prj.layout.enclosures[enc].name.clone(),
@@ -436,7 +470,9 @@ fn add_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(i) => prj.layout.manufacturing.bars[i].id,
         None => prj.new_id(),
     };
-    let out = bar_json(&b, &prj.layout.manufacturing.bar_rules);
+    // A bar made anew stays where it was placed.
+    b.place = existing.and_then(|i| prj.layout.manufacturing.bars[i].place.clone());
+    let out = bar_json(prj, &b);
     match existing {
         Some(i) => prj.layout.manufacturing.bars[i] = b,
         None => prj.layout.manufacturing.bars.push(b),
@@ -444,8 +480,83 @@ fn add_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-fn bar_json(b: &CopperBar, rules: &BarRules) -> Value {
-    let f = b.flat(rules);
+/// A direction (or offset) on the command line: `x`, `-y`, `z`, … or three numbers.
+fn direction(s: &str, zero: bool) -> Result<[f32; 3], String> {
+    let t = s.trim().to_ascii_lowercase();
+    let (sign, axis) = match t.strip_prefix('-') {
+        Some(rest) => (-1.0, rest),
+        None => (1.0, t.strip_prefix('+').unwrap_or(&t)),
+    };
+    if let Some(k) = ["x", "y", "z"].iter().position(|n| *n == axis) {
+        let mut v = [0.0; 3];
+        v[k] = sign;
+        return Ok(v);
+    }
+    let v: Vec<f32> = t.split(',').map(|c| c.trim().parse::<f32>()).collect::<Result<_, _>>().map_err(|_| tr_fmt!("Not a direction: {}", s))?;
+    match v.as_slice() {
+        [x, y, z] if [x, y, z].iter().all(|c| c.is_finite()) && (zero || x * x + y * y + z * z > 1e-6) => Ok([*x, *y, *z]),
+        _ => Err(tr_fmt!("Not a direction: {}", s)),
+    }
+}
+
+fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or(0) as u64;
+    let bi = prj.layout.manufacturing.bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
+    if a.flag("clear") {
+        prj.layout.manufacturing.bars[bi].place = None;
+        return Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]));
+    }
+    let bar = &prj.layout.manufacturing.bars[bi];
+    let e = &prj.layout.enclosures[mf::enclosure_index(prj, &bar.enclosure).ok_or_else(|| tr_fmt!("No enclosure named {}", bar.enclosure))?];
+    let along = direction(a.str("along").unwrap_or("x"), false)?;
+    let pitch = a.str("pitch").map(|s| direction(s, true)).transpose()?;
+    if bar.count > 1 && pitch.is_some_and(|p| p.iter().all(|c| c.abs() < 1e-3)) {
+        return Err(tr("The bars of a count need a pitch").to_string());
+    }
+    let mut start_joint = String::new();
+    let (face, at) = match a.str("to") {
+        // Snapped to a connection point of a device: on the device's face, joined to it.
+        Some(to) => {
+            let (tag, pin) = to.rsplit_once(':').ok_or_else(|| tr_fmt!("No connection point {}", to))?;
+            start_joint = tag.trim().to_string();
+            e.items
+                .iter()
+                .filter(|i| i.kind == panel::ItemKind::Device && i.tag == tag.trim())
+                .find_map(|it| panel::device_points(prj, it).into_iter().find(|q| q.pin == pin.trim()).map(|q| (it.face, q.pos)))
+                .ok_or_else(|| tr_fmt!("No connection point {}", to))?
+        }
+        None => {
+            let face = match a.str("face") {
+                Some(f) => e.face_from_key(f).ok_or_else(|| tr_fmt!("Unknown face: {}", f))?,
+                None => Face::Plate,
+            };
+            let (Some(x), Some(y)) = (a.num("x"), a.num("y")) else { return Err(tr("Give x and y or a connection point (to)").to_string()) };
+            let z = num_in(a, "z", 0.0, NO_MAX)?.unwrap_or(bar.thickness / 2.0);
+            (face, [x, y, z])
+        }
+    };
+    let across = match a.str("across") {
+        Some(s) => direction(s, false)?,
+        None => panel::copper::default_across(e, face, along),
+    };
+    let unit = |v: [f32; 3]| (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    if (along[0] * across[0] + along[1] * across[1] + along[2] * across[2]).abs() > 0.01 * unit(along) * unit(across) {
+        return Err(tr("Along and across must be at right angles").to_string());
+    }
+    let pitch = pitch.unwrap_or_else(|| panel::copper::default_pitch(&prj.layout.checks, bar, across));
+    let joint = |k: &str, or: String| a.str(k).map_or(or, |s| s.trim().to_string());
+    let (start_joint, end_joint) = (joint("start_joint", start_joint), joint("end_joint", String::new()));
+    let bar = &mut prj.layout.manufacturing.bars[bi];
+    bar.place = Some(BarPlace { face, at, along, across, pitch, start_joint, end_joint });
+    Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]))
+}
+
+fn bar_json(prj: &Project, b: &CopperBar) -> Value {
+    let f = b.flat(&prj.layout.manufacturing.bar_rules);
+    let place = b.place.as_ref().map(|pl| {
+        let face = mf::enclosure_index(prj, &b.enclosure).map_or_else(|| pl.face.key().to_string(), |i| prj.layout.enclosures[i].face_key(pl.face));
+        json!({ "face": face, "at": pl.at, "along": pl.along, "across": pl.across, "pitch": pl.pitch, "start_joint": pl.start_joint, "end_joint": pl.end_joint })
+    });
     json!({
         "id": b.id,
         "enclosure": b.enclosure,
@@ -457,8 +568,9 @@ fn bar_json(b: &CopperBar, rules: &BarRules) -> Value {
             let x = &f.bends[i];
             json!({ "bend": x.index + 1, "at": r1(x.at), "angle": x.angle, "set_angle": r1(x.set_angle), "radius": r1(x.radius), "edgewise": x.edgewise })
         }).collect::<Vec<_>>(),
-        "holes": f.holes.iter().map(|(x, d)| json!({ "at": r1(*x), "diameter": d })).collect::<Vec<_>>(),
+        "holes": f.holes.iter().map(|h| json!({ "at": r1(h.at), "across": r1(h.across), "diameter": h.diameter, "slot": r1(h.slot) })).collect::<Vec<_>>(),
         "problems": f.problems,
+        "place": place,
     })
 }
 
@@ -466,7 +578,7 @@ fn bars_json(prj: &Project) -> Value {
     let m = &prj.layout.manufacturing;
     let (stock, too_long) = bars::cutting(&bars::pieces(prj), &m.bar_rules);
     json!({
-        "bars": m.bars.iter().map(|b| bar_json(b, &m.bar_rules)).collect::<Vec<_>>(),
+        "bars": m.bars.iter().map(|b| bar_json(prj, b)).collect::<Vec<_>>(),
         "stock_bars": stock.iter().map(|s| json!({
             "profile": format!("{}x{}", mf::num(s.width), mf::num(s.thickness)),
             "pieces": s.pieces.iter().map(|p| json!({ "bar": p.label, "length": r1(p.length) })).collect::<Vec<_>>(),
@@ -476,7 +588,11 @@ fn bars_json(prj: &Project) -> Value {
     })
 }
 
-fn bar_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn bar_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| bar_rules_in(prj, a))
+}
+
+fn bar_rules_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let r = &mut prj.layout.manufacturing.bar_rules;
     if a.flag("reset") {
         *r = BarRules::default();
@@ -490,6 +606,7 @@ fn bar_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
         ("stock_length", &mut r.stock_length),
         ("kerf", &mut r.kerf),
         ("end_distance", &mut r.end_distance),
+        ("min_web", &mut r.min_web),
     ] {
         if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
             *field = v;
@@ -498,7 +615,7 @@ fn bar_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
     r.k_factor = r.k_factor.min(1.0);
     Ok(json!({
         "k_factor": r.k_factor, "radius": r.radius, "min_radius": r.min_radius, "min_flange": r.min_flange,
-        "springback": r.springback, "stock_length": r.stock_length, "kerf": r.kerf, "end_distance": r.end_distance,
+        "springback": r.springback, "stock_length": r.stock_length, "kerf": r.kerf, "end_distance": r.end_distance, "min_web": r.min_web,
     }))
 }
 
@@ -514,46 +631,52 @@ fn bar_program(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 
-fn import_configuration(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let dry = a.flag("dry_run");
-    let mut work = prj.clone();
-    let r = configurator::import(&mut work, a.req("text"))?;
-    if !dry {
-        *prj = work;
-    }
-    Ok(json!({ "enclosure": r.enclosure, "created": r.created, "accessories": r.accessories, "cutouts": r.cutouts, "skipped": r.skipped, "dry_run": dry }))
+fn import_configuration(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let dry = a.flag("dry_run");
+        let mut work = prj.clone();
+        let r = configurator::import(&mut work, a.req("text"))?;
+        if !dry {
+            *prj = work;
+        }
+        Ok(json!({ "enclosure": r.enclosure, "created": r.created, "accessories": r.accessories, "cutouts": r.cutouts, "skipped": r.skipped, "dry_run": dry }))
+    })
 }
 
-fn configure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let enc = enclosure(prj, a)?;
-    let e = &prj.layout.enclosures[enc];
-    let system = a.str("system").filter(|s| !s.is_empty()).unwrap_or(&e.build.system).to_string();
-    if system.is_empty() {
-        return Err(tr_fmt!("{} has no enclosure system; give one", e.name));
-    }
-    if panel::SYSTEMS.iter().all(|s| s.id() != system) {
-        return Err(tr_fmt!("Unknown enclosure system: {}", system));
-    }
-    let need = configurator::needed(e);
-    let size = configurator::suggest(e, &system).ok_or_else(|| tr_fmt!("No standard size of {} holds the layout of {}", system, e.name))?;
-    let before = [e.width, e.height, e.depth];
-    if !a.flag("dry_run") {
-        let e = &mut prj.layout.enclosures[enc];
-        panel::apply_system(e, &system, Some(size));
-        panel::apply_anchors(e);
-    }
-    let e = &prj.layout.enclosures[enc];
-    Ok(json!({ "enclosure": e.name, "system": system, "needed": [r1(need.0), r1(need.1), r1(need.2)], "before": before, "size": [size.0, size.1, size.2], "part": e.part, "dry_run": a.flag("dry_run") }))
+fn configure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let enc = enclosure(prj, a)?;
+        let e = &prj.layout.enclosures[enc];
+        let system = a.str("system").filter(|s| !s.is_empty()).unwrap_or(&e.build.system).to_string();
+        if system.is_empty() {
+            return Err(tr_fmt!("{} has no enclosure system; give one", e.name));
+        }
+        if panel::SYSTEMS.iter().all(|s| s.id() != system) {
+            return Err(tr_fmt!("Unknown enclosure system: {}", system));
+        }
+        let need = configurator::needed(e);
+        let size = configurator::suggest(e, &system).ok_or_else(|| tr_fmt!("No standard size of {} holds the layout of {}", system, e.name))?;
+        let before = [e.width, e.height, e.depth];
+        if !a.flag("dry_run") {
+            let e = &mut prj.layout.enclosures[enc];
+            panel::apply_system(e, &system, Some(size));
+            panel::apply_anchors(e);
+        }
+        let e = &prj.layout.enclosures[enc];
+        Ok(json!({ "enclosure": e.name, "system": system, "needed": [r1(need.0), r1(need.1), r1(need.2)], "before": before, "size": [size.0, size.1, size.2], "part": e.part, "dry_run": a.flag("dry_run") }))
+    })
 }
 
-fn handoff_cmd(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let enc = enclosure(prj, a)?;
-    if a.flag("dry_run") {
-        let list = handoff::programs(prj, enc)?;
-        return Ok(handoff::package(prj, None, &list));
-    }
-    let (job, list) = handoff::release(prj, enc, a.str("date").unwrap_or(""))?;
-    Ok(handoff::package(prj, Some(&job), &list))
+fn handoff_cmd(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let enc = enclosure(prj, a)?;
+        if a.flag("dry_run") {
+            let list = handoff::programs(prj, enc)?;
+            return Ok(handoff::package(prj, None, &list));
+        }
+        let (job, list) = handoff::release(prj, enc, a.str("date").unwrap_or(""))?;
+        Ok(handoff::package(prj, Some(&job), &list))
+    })
 }
 
 fn status_json(prj: &Project) -> Vec<Value> {

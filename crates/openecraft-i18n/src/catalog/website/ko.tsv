@@ -74,6 +74,7 @@ Drag to turn, pinch with two fingers to zoom.	드래그하여 회전, 두 손가
 Drag to turn, scroll to zoom.	드래그하여 회전, 스크롤하여 확대/축소.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	회로도를 그리고 연결 › 전위에서 전위에 전선 색상과 단면적을 지정합니다.
 Drawing (DXF or DWG)	도면(DXF 또는 DWG)
+Drawing elements	도면 요소
 Drawn by the SVG export of OpenECraft, as the project comes.	프로젝트를 있는 그대로 OpenECraft의 SVG 내보내기로 그렸습니다.
 EDZ and parts file viewer	EDZ 및 부품 파일 뷰어
 EDZ archives as manufacturers offer them for download, with the data of their parts.	제조업체가 다운로드용으로 제공하는, 부품 데이터가 담긴 EDZ 아카이브.
@@ -170,7 +171,6 @@ Lamp	램프
 Length, one way (m)	길이, 편도(m)
 Licenses	라이선스
 Limit	한계
-Lines	선
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF 및 DWG 도면의 선, 폴리라인, 원, 호, 타원, 스플라인, 텍스트 및 블록.
 Link copied	링크를 복사했습니다
 Live demo	라이브 데모
@@ -365,7 +365,6 @@ Two bayed enclosures with rails, ducts and busbars	레일, 덕트, 부스바가 
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	전기 회로도를 위한 두 가지 무료 오픈 소스 프로그램: QElectroTech가 무엇으로 알려져 있는지, OpenECraft가 보고서, 3D 패널 레이아웃, 검사로 무엇을 더하는지.
 Type a command, or help	명령 또는 help 입력
 Type help for the commands, or pick one on the right.	help를 입력하면 명령이 표시됩니다. 오른쪽에서 고를 수도 있습니다.
-Unknown command: {}	알 수 없는 명령: {}
 Use the tools	도구 사용하기
 Voltage drop calculator	전압 강하 계산기
 Voltage drop calculator for cables – OpenECraft	케이블 전압 강하 계산기 – OpenECraft

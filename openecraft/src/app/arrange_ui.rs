@@ -49,7 +49,7 @@ impl App {
     pub(super) fn coordinate_field(&mut self, ui: &mut egui::Ui) {
         let r = ui
             .add(egui::TextEdit::singleline(&mut self.arrange_ui.coord).desired_width(80.0).hint_text(tr("x y")))
-            .on_hover_text(tr("Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool"));
+            .on_hover_text(tr("Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool"));
         if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
             match arrange::parse_point(&self.arrange_ui.coord, self.editor.last_point) {
                 Some(q) => {
@@ -58,7 +58,7 @@ impl App {
                 }
                 None => {
                     let ctx = ui.ctx().clone();
-                    self.notify(&ctx, tr("Not a point: type x y or @dx dy"));
+                    self.notify(&ctx, tr("Not a point: type x y, @dx dy or @length<angle"));
                 }
             }
         }
@@ -107,7 +107,7 @@ impl App {
             self.editor.core_label_preview_page = Some(page_id);
         });
         if apply && self.page_editable() {
-            render::align_core_labels(&mut self.session.prj, pi, id, before, gap);
+            render::align_core_labels(self.session.prj.legacy_mut(), pi, id, before, gap);
         }
         if !open || apply || cancel {
             self.arrange_ui.core_labels = None;
@@ -141,7 +141,7 @@ impl App {
             if apply && !self.editor.selection.is_empty() && self.page_editable() {
                 let (dx, dy) = self.arrange_ui.move_by;
                 let items = self.editor.items(&self.session.prj, page);
-                routing::move_selection_keeping(&mut self.session.prj, page, &items, p(dx, dy), self.editor.keep_connections);
+                routing::move_selection_keeping(self.session.prj.legacy_mut(), page, &items, p(dx, dy), self.editor.keep_connections);
             }
             self.arrange_ui.show_move = open && !apply && !cancel;
         }
@@ -172,7 +172,7 @@ impl App {
             if apply && !self.editor.selection.is_empty() && self.page_editable() {
                 let (count, (dx, dy)) = (self.arrange_ui.count, self.arrange_ui.copy_by);
                 let items = self.editor.items(&self.session.prj, page);
-                let ids = arrange::multiple_copy(&mut self.session.prj, page, &items, count, p(dx, dy));
+                let ids = arrange::multiple_copy(self.session.prj.legacy_mut(), page, &items, count, p(dx, dy));
                 self.notify(ctx, if ids.len() == 1 { tr("1 item copied").to_string() } else { tr_fmt!("{} items copied", ids.len()) });
                 self.editor.selection = ids;
             }

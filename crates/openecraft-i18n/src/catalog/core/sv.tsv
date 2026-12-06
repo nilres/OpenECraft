@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Alla apparater på sidan {} 
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
+Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
 An address expected instead of {}	En adress förväntas i stället för {}
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
@@ -84,6 +85,7 @@ Analysis	Analys
 Another section here has this number	Ett annat avsnitt här har redan detta nummer
 Antenna outlet	Antennuttag
 Anticlockwise	Moturs
+Apparent power	Skenbar effekt
 Apparent power (kVA)	Skenbar effekt (kVA)
 Applied directives	Tillämpade direktiv
 Approval date	Godkännandedatum
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Hjälpfunktion: huvudkontakt
 Auxiliary relay coil R (JIS)	Hjälpreläspole R (JIS)
 B10d	B10d
 Ball valve	Kulventil
+Bar	Bar
 Bare conductor	Avskalad ledare
 Bars needed	Behövda stänger
 Basis	Grund
@@ -211,6 +214,7 @@ Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
+Centimetre	Centimeter
 Centre horizontally	Centrera horisontellt
 Centre vertically	Centrera vertikalt
 Centrifugal pump	Centrifugalpump
@@ -326,6 +330,7 @@ Conveyors	Transportörer
 Coolant	Kylmedel
 Cooler	Kylare
 Cooling method	Kylmetod
+Copper bar	Kopparskena
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Kopparskena {}: bockning {} har en radie på {} mm, minst {} mm
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Kopparskena {}: hålet Ø{} vid {} mm ligger utanför skenan
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Kopparskena {}: hålet Ø{} vid {} mm ligger för nära bockning {}
@@ -355,6 +360,8 @@ Creation date	Skapandedatum
 Cross-section of the motor circuit	Motorkretsens tvärsnitt
 Cross-section {} carries {} A, less than the {} A of {}	Tvärsnitt {} klarar {} A, mindre än {} A för {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Korsningen på sida {} passar inte sina ledare: den behöver en ledare i alla fyra riktningar och ingen anslutningspunkt där
+Cubic metre per hour	Kubikmeter per timme
+Cubic metre per second	Kubikmeter per sekund
 Current capacity (A)	Strömbelastningsförmåga (A)
 Current consumption	Strömförbrukning
 Current of the mains and delta contactor	Ström för nät- och triangelkontaktorn
@@ -390,6 +397,9 @@ Data sheet	Datablad
 Date of the approval of the last revision	Datum för godkännandet av den senaste revisionen
 Date of the last revision	Datum för den senaste revisionen
 Default {} ({})	Standard {} ({})
+Degree	Grad
+Degree Celsius	Grad Celsius
+Degree Fahrenheit	Grad Fahrenheit
 Degree of protection	Kapslingsklass
 Delete projects	Ta bort projekt
 Delivery date	Leveransdatum
@@ -417,7 +427,7 @@ Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
 Device tag {} must not contain blanks or the separators ; | ,	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | ,
-Device tag {} must start with -, = or +	Beteckningen {} måste börja med -, = eller +
+Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte
 Devices and connection points	Apparater och anslutningspunkter
@@ -538,6 +548,7 @@ End of a suite, wall mounted	Ände av en skåprad, väggmonterad
 End plate	Gavelplatta
 End sleeve	Ändhylsa
 End treatment	Ändbehandling
+Energy	Energi
 Energy limitation class	Energibegränsningsklass
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
@@ -691,6 +702,8 @@ Generic digital module 8 inputs / 8 outputs	Generisk digital modul 8 ingångar /
 Generic digital output module 16 channels	Generisk digital utgångsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digital utgångsmodul 8 kanaler
 Generic function	Allmän funktion
+Geometry	Geometri
+Gram	Gram
 Graphics A4 portrait	Grafik A4 stående
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Nät- och anläggningsskyddsrelä (spänning och frekvens)
@@ -713,6 +726,7 @@ Heating (W)	Värme (W)
 Heating element	Värmeelement
 Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
+Hertz	Hertz
 Higher-level product (-)	Överordnad produkt (-)
 Higher-level product of the page	Sidans överordnade produkt
 Highest (°C)	Högst (°C)
@@ -730,6 +744,7 @@ Horn / buzzer	Signalhorn / summer
 Horn / buzzer HA (GB)	Signalhorn / summer HA (GB)
 Horn / buzzer HA (GOST)	Signalhorn / summer HA (GOST)
 Horn, buzzer, bell	Signalhorn, summer, klocka
+Horsepower	Hästkraft (mekanisk)
 Hose	Slang
 Hose configuration	Slangkonfiguration
 Hose defaults	Standardvärden för slangar
@@ -741,6 +756,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: olika nominella sto
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: längden {} m är kortare än dess 3D-dragning på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: tryckledning {} ansluten till retur / avluft {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: dimensionerad för {} bar, drifttryck {} bar
+Hour	Timme
 Hour meter	Drifttidsmätare
 House connection box	Anslutningsskåp
 Housing colour	Kapslingens färg
@@ -771,6 +787,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
 In the floor, along the walls	I golvet, längs väggarna
+Inch	Tum
 Incoming supply	Inkommande matning
 Indicator lamp	Signallampa
 Indicator lamp HL (GB)	Signallampa HL (GB)
@@ -814,6 +831,7 @@ Intermediate relay coil KA (GB)	Hjälpreläspole KA (GB)
 Intermediate switch, manually operated	Korskopplare, handmanövrerad
 Internal	Intern
 Internal target	Internt mål
+International foot	Internationell fot
 Interruption point '{}' has no counterpart	Avbrottspunkt '{}' saknar motsvarighet
 Invalid bend {}	Ogiltig bockning {}
 Invalid configuration: {}	Ogiltig konfiguration: {}
@@ -829,9 +847,11 @@ Item	Objekt
 Item ID	Artikel-ID
 Items	Objekt
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Byglar
 Junction box	Kopplingsdosa
 Keep free	Håll fritt
+Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande
 Key switch NC, latching	Nyckelbrytare, brytande, låsande
 Key switch NO	Nyckelomkopplare slutande
@@ -840,6 +860,17 @@ Keywords	Nyckelord
 KiCad netlist (.net)	KiCad-nätlista (.net)
 KiCad netlist of the devices and potentials (.net)	KiCad-nätlista över apparaterna och potentialerna (.net)
 KiCad symbol library (.kicad_sym)	KiCad-symbolbibliotek (.kicad_sym)
+Kiloampere	Kiloampere
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometer
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltampere
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowattimme
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Märkningsschema (standard: det schema som valts i projektet)
 Lamp voltage	Lampspänning
@@ -875,6 +906,8 @@ Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
 Literal braces	Klammerparenteser (bokstavliga)
+Litre per minute	Liter per minut
+Litre per second	Liter per sekund
 Load calculation	Lastberäkning
 Loads and power supplies	Laster och strömförsörjning
 Loads behind it: {}	Laster efter den: {}
@@ -922,6 +955,7 @@ Mains frequency	Nätfrekvens
 Mains voltage	Nätspänning
 Maintenance	Underhåll
 Maintenance interval	Underhållsintervall
+Maker's enclosure models	Tillverkarens kapslingsmodeller
 Manage project access	Hantera projektåtkomst
 Manifold	Fördelarblock
 Manual	Handbok
@@ -934,6 +968,7 @@ Manufacturer's table	Tillverkarens tabell
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
+Mass	Massa
 Mating faces	Anslutningssidor
 Max. pressure (bar)	Max. tryck (bar)
 Maximum ambient temperature	Högsta omgivningstemperatur
@@ -955,15 +990,28 @@ Mechanical endurance (operating cycles)	Mekanisk livslängd (kopplingscykler)
 Medium temperature range	Medietemperaturområde
 Medium voltage	Mellanspänning
 Medium voltage switchgear	Mellanspänningsställverk
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltampere
+Megawatt	Megawatt
+Megawatt-hour	Megawattimme
 Message levels	Meddelandenivåer
 Metal cable carrier	Metallisk kabelbärare
 Meter	Mätare
 Meters, current transformers and drives in the main circuit	Mätinstrument, strömtransformatorer och drivenheter i huvudkretsen
+Metre	Meter
+Metric horsepower	Hästkraft (metrisk)
+Milliampere	Milliampere
+Millibar	Millibar
+Millimetre	Millimeter
+Millisecond	Millisekund
+Millivolt	Millivolt
 Minimum ambient temperature	Lägsta omgivningstemperatur
 Minimum bending radius	Minsta böjradie
 Minimum clearance	Minsta avstånd
 Minimum conductor cross-section	Minsta ledararea
 Minimum operating temperature	Lägsta drifttemperatur
+Minute	Minut
 Mirror contacts	Spegelkontakter
 Mirrored	Speglad
 Mission time	Uppdragstid
@@ -1067,7 +1115,6 @@ No such object: {}	Inget sådant objekt: {}
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
-No user defined property {}	Ingen användardefinierad egenskap {}
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
@@ -1114,6 +1161,7 @@ Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
+Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
 One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
@@ -1207,6 +1255,7 @@ PLC symbol table (CSV)	PLC-symboltabell (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symboltabell för Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-taggtabell för Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	PLC-taggar för Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	PLC-variabler för Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	PLC-variabler för Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstycklista (JSON)
@@ -1222,6 +1271,8 @@ Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
+Page {} is locked	Sida {} är låst
+Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
@@ -1242,7 +1293,6 @@ Panel layout settings	Inställningar för skåplayout
 Panel legend	Teckenförklaring för skåp
 Parallel to the roof on roof hooks	Parallellt med taket på takkrokar
 Part accessories	Artikeltillbehör
-Part data is maintained in the parts management	Artikeldata underhålls i artikelhanteringen
 Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
@@ -1251,6 +1301,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (a
 Partial	Delvis
 Partition {}	Skiljevägg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artiklar behöver data om effektförlust för verifieringen av temperaturstegring (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
 Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
 Passing NO contact, on release	Impulskontakt slutande, vid återgång
@@ -1327,6 +1378,8 @@ Potential {} defined {} times	Potential {} definierad {} gånger
 Potentials / Connectors	Potentialer / kontaktdon
 Potentials, interruption points	Potentialer, brytpunkter
 Potentiometer	Potentiometer
+Pound	Pund
+Pound per square inch	Pund per kvadrattum
 Power (kWp)	Effekt (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Huvud- och manöverkrets på flera sidor: huvudbrytare, motorskydd, tre kontaktorer med förreglingar, tillslagsfördröjt tidrelä, avbrottspunkter, potentialer med ledarfärger, motorkabel och kabelrapporter.
 Power circuit {}	Kraftkrets {}
@@ -1373,6 +1426,7 @@ Production line 1	Produktionslinje 1
 Production of {}{} failed: {}	Tillverkningen av {}{} misslyckades: {}
 Production wire list (CSV)	Tillverkningsledningslista (CSV)
 Project description	Projektbeskrivning
+Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
@@ -1427,6 +1481,7 @@ Pyramid roof	Tälttak
 QR code	QR-kod
 Qty	Antal
 RCD {} mA	RCD {} mA
+Radian	Radian
 Radiation	Strålning
 Rails, ducts and busbars	Skenor, kanaler och samlingsskenor
 Ramp-down time	Retardationstid
@@ -1484,6 +1539,7 @@ Residual current device 2-pole	Jordfelsbrytare 2-polig
 Residual current device 3-pole	Jordfelsbrytare 3-polig
 Residual current device 4-pole	Jordfelsbrytare 4-polig
 Residual current type	Jordfelsbrytartyp
+Resistance	Resistans
 Response time	Reaktionstid
 Return / exhaust line	Retur- / avluftsledning
 Revision overview (changes)	Revisionsöversikt (ändringar)
@@ -1547,10 +1603,10 @@ Scenario	Scenario
 Scenario step	Scenariosteg
 Schematic (multi-line)	Kretsschema (flerlinje)
 Schematic A4 portrait	Kretsschema A4 stående
+Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
 Segregation: {} run together with power conductors over {} mm	Separation: {} löper tillsammans med kraftledare över {} mm
-Selection list	Vallista
 Selective up to (A)	Selektiv upp till (A)
 Selectivity	Selektivitet
 Selector switch (NFPA)	Väljarbrytare (NFPA)
@@ -1670,6 +1726,9 @@ Spare part	Reservdel
 Spare terminal	Reservplint
 Speed	Varvtal
 Spiral	Spiraltrappa
+Square centimetre	Kvadratcentimeter
+Square metre	Kvadratmeter
+Square millimetre	Kvadratmillimeter
 Stainless steel	Rostfritt stål
 Stainless steel V4A	Rostfritt stål V4A
 Star	Stjärna
@@ -1729,6 +1788,7 @@ Supply network	Nätsystem
 Supply voltage	Matningsspänning
 Supply {} V / 50 Hz, TN-S	Matning {} V / 50 Hz, TN-S
 Surface (m²)	Yta (m²)
+Surface area	Area
 Surface-mounted	Utanpåliggande
 Surge protection type	Typ av överspänningsskydd
 Surge protection where required	Överspänningsskydd där det krävs
@@ -1747,6 +1807,7 @@ Switches / Sensors	Brytare / givare
 Switches, pushbuttons	Brytare, tryckknappar
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enskilda linjer och texter i stället för block med apparatbeteckningar och anslutningspunkter som attribut
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
 Tabloid landscape	Tabloid liggande
@@ -1805,6 +1866,7 @@ The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
 The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
 The comment does not end	Kommentaren avslutas inte
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
+The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
 The coordinates of the reference point must be numbers	Referenspunktens koordinater måste vara tal
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
@@ -1815,6 +1877,7 @@ The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till går förlorade vid sparande
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till kan gå förlorade vid sparande
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen har skrivits av en nyare version av OpenECraft (format {}) som den här versionen inte kan läsa. Uppdatera OpenECraft för att öppna den. ({})
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
@@ -1877,6 +1940,7 @@ Thermometer / pyrometer	Termometer / pyrometer
 This format needs a page	Det här formatet kräver en sida
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
+Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds
 Through-beam receiver, 4-wire	Envägsfotocell, mottagare, 4-tråds
@@ -1904,6 +1968,7 @@ Timer relay coil, off-delay	Tidreläspole, frånslagsfördröjd
 Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title blocks and report forms	Namnrutor och rapportformulär
 To order	Att beställa
+Tonne	Ton
 Total length (m)	Total längd (m)
 Total length (mm)	Total längd (mm)
 Total price	Totalpris
@@ -1949,6 +2014,7 @@ Twin ferrule with (from)	Dubbel ändhylsa med (från)
 Twin ferrule with (to)	Dubbel ändhylsa med (till)
 Twin ferrule {} mm² {}	Dubbel ändhylsa {} mm² {}
 Twin ferrules	Dubbla ändhylsor
+Two connection points are named {}.	Två anslutningspunkter heter {}.
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
 Two-way switch (installation)	Trappströmställare (installation)
 Type designation (%)	Typbeteckning (%)
@@ -2003,6 +2069,8 @@ Vibration	Vibration
 Vibration resistance	Vibrationstålighet
 View projects	Visa projekt
 Violations	Överträdelser
+Volt	Volt
+Volt-ampere	Voltampere
 Voltage drop (V)	Spänningsfall (V)
 Voltage protection level	Skyddsnivå
 Voltage range	Spänningsområde
@@ -2015,6 +2083,8 @@ Wall {} is shorter than {} mm	Vägg {} är kortare än {} mm
 Walls {} and {} cross	Väggarna {} och {} korsar varandra
 Warranty until	Garanti till
 Water	Vatten
+Watt	Watt
+Watt-hour	Wattimme
 Watt-hour meter	Aktiv energimätare
 Watt-hour meter with maximum demand indicator	Aktiv energimätare med maxeffektindikator
 Watt-hour meter with maximum demand recorder	Aktiv energimätare med maxeffektregistrering
@@ -2373,6 +2443,7 @@ yellow	gul
 {}: terminal {} is on level {}, but no terminal block is before it	{}: plint {} ligger på våning {}, men det finns inget plintblock före den
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
+{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
