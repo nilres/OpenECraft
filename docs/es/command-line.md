@@ -80,7 +80,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--format oec` o `--format oecz` lo convierten de vuelta, y `--project
   plant/plant.oecp` trabaja con él como con un archivo de proyecto: un cambio reescribe
   solo los archivos a los que afecta. Cada archivo es JSON con una propiedad por línea (un
-  punto queda en una línea) y depende solo del contenido del proyecto, de modo que guardar un proyecto sin cambios no modifica nada. Un
+  punto queda en una línea) y depende solo del contenido del proyecto, de modo que guardar un proyecto sin cambios no modifica nada. El primer
+  guardado o confirmación tras abrir una carpeta de proyecto o un proyecto dividido de
+  una versión anterior vuelve a escribir cada archivo en esta forma, y las versiones
+  anteriores no pueden abrir el resultado: actualice todas las copias a la vez, por
+  ejemplo en un solo commit en la rama principal. Un
   proyecto dividido necesita una carpeta propia; los demás archivos que haya en ella (un
   README, `.gitattributes`) no se tocan. Una carpeta que no tiene índice pero ya contiene
   archivos JSON en `pages`, `data` o `files` se rechaza: son de otro y se sustituirían o

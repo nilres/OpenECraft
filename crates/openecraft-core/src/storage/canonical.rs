@@ -57,9 +57,10 @@ impl<'de> Deserialize<'de> for Node {
                 Ok(Node::Value(v.into()))
             }
             fn visit_f64<E>(self, v: f64) -> Result<Node, E> {
-                // -0.0 keeps its sign (it is no whole number written as one).
-                let whole = v.fract() == 0.0 && v.abs() < EXACT && !(v == 0.0 && v.is_sign_negative());
-                Ok(Node::Value(if whole { (v as i64).into() } else { v.into() }))
+                Ok(Node::Value(match whole(v) {
+                    Some(n) => n.into(),
+                    None => v.into(),
+                }))
             }
             fn visit_str<E>(self, v: &str) -> Result<Node, E> {
                 Ok(Node::Value(v.into()))
@@ -83,6 +84,15 @@ impl<'de> Deserialize<'de> for Node {
             }
         }
         d.deserialize_any(V)
+    }
+}
+
+impl Node {
+    /// A point: the object of the numbers `x`, `y` and maybe `z`, written on one line.
+    pub(crate) fn is_point(&self) -> bool {
+        let Node::Map(fields) = self else { return false };
+        let keys = || fields.iter().map(|(key, _)| key.as_str());
+        (keys().eq(["x", "y"]) || keys().eq(["x", "y", "z"])) && fields.iter().all(|(_, value)| matches!(value, Node::Value(Value::Number(_))))
     }
 }
 
@@ -122,8 +132,6 @@ pub(crate) fn written(node: &Node) -> Vec<u8> {
 /// The value written by [`Ser`] straight from its `Serialize`, without the text of its JSON
 /// in between.
 fn bytes<T: Serialize + ?Sized>(value: &T) -> Result<Vec<u8>, Error> {
-    // The levels are kept for the next file: a project is thousands of small files.
-    thread_local! { static LEVELS: Cell<Vec<Level>> = const { Cell::new(Vec::new()) }; }
     let mut w = Writer { levels: LEVELS.with(Cell::take) };
     if w.levels.is_empty() {
         w.levels.push(Level::default());
@@ -131,11 +139,26 @@ fn bytes<T: Serialize + ?Sized>(value: &T) -> Result<Vec<u8>, Error> {
     w.levels[0].text.clear();
     let written = value.serialize(Ser { w: &mut w, depth: 0 });
     let mut out = std::mem::take(&mut w.levels[0].text);
+    // What a large file needed is not kept.
+    for level in &mut w.levels {
+        level.text.clear();
+        level.text.shrink_to(KEPT);
+        level.items.clear();
+        level.items.shrink_to(KEPT / std::mem::size_of::<Item>());
+    }
     LEVELS.with(|levels| levels.set(w.levels));
     written?;
     out.push(b'\n');
     Ok(out)
 }
+
+thread_local! {
+    /// The levels are kept for the next file: a project is thousands of small files.
+    static LEVELS: Cell<Vec<Level>> = const { Cell::new(Vec::new()) };
+}
+
+/// Bytes a level keeps of its text (and its items) for the next file.
+const KEPT: usize = 64 * 1024;
 
 #[derive(Debug)]
 struct Error(String);

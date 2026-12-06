@@ -556,23 +556,7 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
     // Layout 2 wrote every file on one line, the whole numbers of floats with `.0`.
     let prj = project_with_files();
     let files = split(&prj).unwrap();
-    // The records serialized without leaving out their defaults.
-    let (spelled, _) = split_files(&prj, None).unwrap();
-    let mut old = Files::new();
-    for (path, content) in &spelled {
-        let content = if path.starts_with(EMBEDDED) {
-            content.clone()
-        } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("pages/{}.json", pg.id)) {
-            structure_refs::store_form(&Rows::of_project(&prj.complete()), || structure_refs::pages_scope(|| line(pg))).unwrap()
-        } else {
-            let mut node: serde_json::Value = serde_json::from_slice(content).unwrap();
-            if path == INDEX {
-                node["layout"] = 2.into();
-            }
-            line(&node).unwrap()
-        };
-        old.insert(path.clone(), content);
-    }
+    let old = layout_2_files(&prj);
     // The values at their default spelled out, as layout 2 wrote them.
     let page = text(&old, &format!("pages/{}.json", prj.pages[1].id));
     assert!(!page.trim_end().contains('\n') && page.contains(".0,"), "{page}");

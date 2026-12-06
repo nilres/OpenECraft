@@ -83,7 +83,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Projektdatei – eine Änderung schreibt nur die Dateien neu, die sie betrifft. Jede
   Datei ist JSON mit einer Eigenschaft je Zeile (ein Punkt bleibt auf einer Zeile)
   und hängt nur vom Inhalt des Projekts ab, sodass das
-  Speichern eines unveränderten Projekts nichts ändert. Ein geteiltes Projekt braucht
+  Speichern eines unveränderten Projekts nichts ändert. Das erste Speichern oder
+  Übernehmen nach dem Öffnen eines Projektordners oder geteilten Projekts einer
+  früheren Version schreibt jede Datei in dieser Form neu, und frühere Versionen können
+  das Ergebnis nicht öffnen: Aktualisieren Sie alle Kopien auf einmal, zum Beispiel in
+  einem Commit auf dem Hauptzweig. Ein geteiltes Projekt braucht
   einen eigenen Ordner; andere Dateien darin (eine README, `.gitattributes`) bleiben
   unberührt. Ein Ordner, der keinen Index hat, aber schon JSON-Dateien in `pages`,
   `data` oder `files` enthält, wird abgelehnt: Sie gehören jemand anderem und würden

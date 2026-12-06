@@ -81,7 +81,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `plant/plant.oecp`, `--format oec` ou `--format oecz` reconvertissent, et `--project
   plant/plant.oecp` y travaille comme sur un fichier de projet – une modification ne réécrit
   que les fichiers qu'elle concerne. Chaque fichier est du JSON avec une propriété par
-  ligne (un point reste sur une ligne) et ne dépend que du contenu du projet, de sorte qu'enregistrer un projet inchangé ne modifie rien. Un
+  ligne (un point reste sur une ligne) et ne dépend que du contenu du projet, de sorte qu'enregistrer un projet inchangé ne modifie rien. Le premier
+  enregistrement ou la première validation après l'ouverture d'un dossier de projet ou
+  d'un projet fractionné d'une version antérieure réécrit chaque fichier sous cette
+  forme, et les versions antérieures ne peuvent plus ouvrir le résultat : mettez à jour
+  toutes les copies en une fois, par exemple dans un seul commit sur la branche
+  principale. Un
   projet fractionné a besoin d'un dossier à lui ; les autres fichiers qui s'y trouvent (un
   README, `.gitattributes`) ne sont pas touchés. Un dossier qui n'a pas d'index mais
   contient déjà des fichiers JSON dans `pages`, `data` ou `files` est refusé : ils

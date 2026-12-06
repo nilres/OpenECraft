@@ -125,7 +125,7 @@ pub fn devices(prj: &Project, idx: &Index) -> Vec<Device> {
         let status = match (&single, &multi) {
             (None, None) => continue,
             (None, Some(_)) => Status::NotInSingleLine,
-            (Some((s, _)), Some((m, _))) if single_of(&m.sym) != Some(s.sym.as_str()) => Status::Mismatch,
+            (Some((s, _)), Some((m, _))) if multi_of(&s.sym).is_some() && single_of(&m.sym) != Some(s.sym.as_str()) => Status::Mismatch,
             (Some(_), _) if engineered(dev) => Status::Engineered,
             (Some(_), _) => Status::Planned,
         };
@@ -166,6 +166,9 @@ impl Points {
 
 /// Connected pins of the single-line symbols of a page: groups of (symbol id, pin).
 fn single_line_nets(prj: &Project, page: &Page) -> Vec<Vec<(u64, usize)>> {
+    if !page.symbols.iter().any(|s| is_single_line(prj, &s.sym)) {
+        return Vec::new();
+    }
     let mut pts = Points::default();
     let ends: Vec<P> = page.wires.iter().flat_map(|w| [w.a, w.b]).collect();
     for w in &page.wires {
@@ -211,6 +214,69 @@ pub fn single_line_links(prj: &Project) -> Vec<(String, String, (usize, u64))> {
         }
     }
     v
+}
+
+/// Whether the connection points of a single-line symbol name its poles: an imported
+/// one carries a designation per pole on each drawn point (`1/3/5` on top, `2/4/6`
+/// below), a built-in one stands for a power symbol (`MAPPING`).
+fn names_poles(sym: &str) -> bool {
+    crate::symbols::builtin(sym).is_none()
+}
+
+/// A connection point of a device: (tag, designation).
+pub type DevicePin = (String, String);
+
+/// Conductors of the single-line diagram between symbols that name their poles: a
+/// wire between two points with the same number of poles stands for one conductor per
+/// pole, the first designation of one point to the first of the other and so on
+/// (`1/3/5` – `2/4/6`: 1–2, 3–4, 5–6). (pin, pin, location of the first).
+pub fn single_line_conductors(prj: &Project) -> Vec<(DevicePin, DevicePin, (usize, u64))> {
+    let mut seen = BTreeSet::new();
+    let mut v = Vec::new();
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview)) {
+        for net in single_line_nets(prj, page) {
+            // The pins of each symbol on the net, in the order of its designations.
+            let mut points: Vec<(&SymbolInst, Vec<usize>)> = Vec::new();
+            for (id, pin) in net {
+                let Some(s) = page.symbols.iter().find(|s| s.id == id) else { continue };
+                match points.iter_mut().find(|(t, _)| t.id == id) {
+                    Some((_, pins)) => pins.push(pin),
+                    None => points.push((s, vec![pin])),
+                }
+            }
+            points.retain(|(s, _)| !s.tag.is_empty() && names_poles(&s.sym));
+            for (i, (a, pa)) in points.iter().enumerate() {
+                for (b, pb) in &points[i + 1..] {
+                    if a.tag == b.tag || pa.len() != pb.len() {
+                        continue;
+                    }
+                    for (&x, &y) in pa.iter().zip(pb) {
+                        let designation = |s: &SymbolInst, pin: usize| s.pins.get(pin).filter(|d| !d.is_empty()).cloned();
+                        let (Some(da), Some(db)) = (designation(a, x), designation(b, y)) else { continue };
+                        let (ka, kb) = ((a.tag.clone(), da), (b.tag.clone(), db));
+                        let key = if ka < kb { (ka.clone(), kb.clone()) } else { (kb.clone(), ka.clone()) };
+                        if seen.insert(key) {
+                            v.push((ka, kb, (pi, a.id)));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    v
+}
+
+/// Net of each connection point of the devices in the schematic.
+fn device_pin_nets(prj: &Project, nl: &Netlist) -> HashMap<DevicePin, usize> {
+    let mut nets = HashMap::new();
+    for s in prj.pages.iter().filter(|pg| pg.kind == PageKind::Schematic).flat_map(|pg| &pg.symbols).filter(|s| !s.tag.is_empty()) {
+        for (i, d) in s.pins.iter().enumerate().filter(|(_, d)| !d.is_empty()) {
+            if let Some(&n) = nl.pin_net.get(&(s.id, i)) {
+                nets.entry((s.tag.clone(), d.clone())).or_insert(n);
+            }
+        }
+    }
+    nets
 }
 
 /// Nets of the pins of all power symbols of a device.
@@ -261,6 +327,18 @@ pub fn problems(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Problem> {
         let (na, nb) = (power_nets(prj, nl, da), power_nets(prj, nl, db));
         if !na.is_empty() && !nb.is_empty() && na.is_disjoint(&nb) {
             v.push((Severity::Warning, tr_fmt!("{} – {}: connected in the single-line diagram but not in the schematic", a, b), Some(at)));
+        }
+    }
+    let conductors = single_line_conductors(prj);
+    if !conductors.is_empty() {
+        let nets = device_pin_nets(prj, nl);
+        for (a, b, at) in conductors {
+            if let (Some(na), Some(nb)) = (nets.get(&a), nets.get(&b)) {
+                if na != nb {
+                    let (a, b) = (format!("{}:{}", a.0, a.1), format!("{}:{}", b.0, b.1));
+                    v.push((Severity::Warning, tr_fmt!("{} – {}: connected in the single-line diagram but not in the schematic", a, b), Some(at)));
+                }
+            }
         }
     }
     v

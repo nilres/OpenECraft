@@ -85,9 +85,9 @@ pub fn is_file(rel: &str) -> bool {
     }
 }
 
-/// The file of an item.
-fn wrap(kind: &Kind, key: &str, item: Box<RawValue>) -> Result<Vec<u8>, String> {
-    let name = text_of(&item, "name").unwrap_or_else(|| key.to_string());
+/// The file of an item with its name (none: the key).
+fn wrap(kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>) -> Result<Vec<u8>, String> {
+    let name = name.unwrap_or_else(|| key.to_string());
     let id = crate::storage::sha256(format!("{STANDARD}/{}/{key}", kind.name).as_bytes())[..32].to_string();
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: STANDARD.into(), key: key.into(), name, item };
     canonical(&envelope)
@@ -97,9 +97,29 @@ fn order_file(stems: &[String]) -> Result<Vec<u8>, String> {
     canonical(stems)
 }
 
-/// The text of the field `key` of an item, if it is one.
-fn text_of(item: &RawValue, key: &str) -> Option<String> {
-    serde_json::from_str::<BTreeMap<String, Value>>(item.get()).ok()?.remove(key)?.as_str().map(String::from)
+/// The fields of an item that name it, read without the rest.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Head {
+    name: Option<Value>,
+    number: Option<Value>,
+    key: Option<Value>,
+}
+
+impl Head {
+    fn of(item: &RawValue) -> Head {
+        serde_json::from_str(item.get()).unwrap_or_default()
+    }
+
+    /// The text of the field `key`, if it is one.
+    fn text(&self, key: &str) -> Option<String> {
+        let value = match key {
+            "name" => &self.name,
+            "number" => &self.number,
+            _ => &self.key,
+        };
+        value.as_ref()?.as_str().map(String::from)
+    }
 }
 
 fn stem_of_path(path: &str) -> &str {
@@ -126,9 +146,10 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                         continue;
                     }
                     let item: Box<RawValue> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
-                    let Some(text) = text_of(&item, key) else { continue };
+                    let head = Head::of(&item);
+                    let Some(text) = head.text(key) else { continue };
                     let file = format!("{}{}.json", item_dir(kind), stem_of_path(&path));
-                    let content = wrap(kind, &text, item)?;
+                    let content = wrap(kind, &text, head.text("name"), item)?;
                     files.remove(&path);
                     files.insert(file, content);
                     moved.push(path);
@@ -138,14 +159,14 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                 let Some(content) = files.get(file) else { continue };
                 let mut fields: BTreeMap<String, Box<RawValue>> = serde_json::from_slice(content).map_err(|e| e.to_string())?;
                 let Some(list) = fields.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok()) else { continue };
-                let names: Vec<Option<String>> = list.iter().map(|item| text_of(item, "name").filter(|n| !n.is_empty())).collect();
+                let names: Vec<Option<String>> = list.iter().map(|item| Head::of(item).text("name").filter(|n| !n.is_empty())).collect();
                 let stems: Vec<String> = names.iter().flatten().map(|n| stem_of(n)).collect();
                 // Items without a unique name stay in the forms.
                 if list.is_empty() || stems.len() != list.len() || stems.iter().collect::<BTreeSet<_>>().len() != list.len() {
                     continue;
                 }
                 for ((item, name), stem) in list.into_iter().zip(&names).zip(&stems) {
-                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, name.as_deref().unwrap_or_default(), item)?);
+                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, name.as_deref().unwrap_or_default(), name.clone(), item)?);
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
                 fields.remove(field);
