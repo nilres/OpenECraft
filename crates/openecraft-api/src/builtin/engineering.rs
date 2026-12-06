@@ -1,6 +1,6 @@
 //! Engineering calculations: enclosure climate and electrical sizing.
 
-use crate::builtin::common::{num_in, NO_MAX};
+use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
@@ -40,8 +40,17 @@ pub static COMMANDS: &[Spec] = &[
             optional("altitude", Kind::Num, tr_const!("Altitude of the site in m")),
             optional("sealed", Kind::Bool, tr_const!("Keep the degree of protection: heat exchanger or cooling unit instead of filter fans")),
             optional("humidity", Kind::Num, tr_const!("Relative humidity of the ambient air in % (0: no condensation check)")),
+            optional("partitions", Kind::Int, tr_const!("Horizontal partitions inside the enclosure, 0 to 3 (IEC/TR 60890)")),
+            optional("inlet", Kind::Num, tr_const!("Air inlet openings in cm² (0: no ventilation openings)")),
+            optional("outlet", Kind::Num, tr_const!("Air outlet openings in cm²")),
         ],
         run: enclosure_climate,
+    },
+    Spec {
+        name: "temperature_rise",
+        help: tr_const!("Temperature-rise verification of the enclosures by calculation (IEC 61439-1, 10.10.4): power loss at 80 % of the rated currents against the permissible loss of the enclosure, or the air temperature rise of IEC/TR 60890 at every device"),
+        params: &[],
+        run: temperature_rise,
     },
     Spec {
         name: "electrical_sizing",
@@ -82,6 +91,15 @@ fn enclosure_climate(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         num_in(a, "humidity", 0.0, 100.0)?;
         num_in(a, "extra_loss", 0.0, NO_MAX)?;
+        if let Some(n) = int_in(a, "partitions", 0, 3)? {
+            c.partitions = n as u8;
+        }
+        if let Some(v) = num_in(a, "inlet", 0.0, NO_MAX)? {
+            c.inlet = v;
+        }
+        if let Some(v) = num_in(a, "outlet", 0.0, NO_MAX)? {
+            c.outlet = v;
+        }
         for (name, field) in [
             ("ambient_max", &mut c.ambient_max),
             ("ambient_min", &mut c.ambient_min),
@@ -132,6 +150,45 @@ fn enclosure_climate(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "heating_w": r.heating,
                 "dew_point": r.dew_point,
                 "devices_without_power_loss": r.without_data,
+                "partitions": c.partitions,
+                "inlet_cm2": c.inlet,
+                "outlet_cm2": c.outlet,
+            })
+        })
+        .collect();
+    Ok(Value::Array(out))
+}
+
+fn temperature_rise(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    use climate::rise::{self, Method};
+    let round = |v: f32| (v * 10.0).round() / 10.0;
+    let out: Vec<Value> = prj
+        .layout
+        .enclosures
+        .iter()
+        .filter(|e| !e.is_room())
+        .map(|e| {
+            let v = rise::verify(prj, e);
+            json!({
+                "enclosure": e.name,
+                "method": match v.method { Method::Permissible => "permissible_power_loss", Method::Calculation => "iec_tr_60890", Method::Test => "test" },
+                "rated_current_a": v.current,
+                "power_loss_rated_w": round(v.rated_loss),
+                "power_loss_w": round(v.loss),
+                "permissible_w": v.permissible.map(|p| p.0),
+                "permissible_rise_k": v.permissible.and_then(|p| p.1),
+                "reason": v.reason,
+                "calculation": v.calculation.map(|c| json!({
+                    "surface_m2": round(c.surface * 100.0) / 100.0,
+                    "k": c.k, "c": c.c, "d": c.d, "x": c.x,
+                    "shape": c.shape,
+                    "rise_half_k": round(c.half),
+                    "rise_top_k": round(c.top),
+                    "beyond_curves": c.beyond_curves,
+                })),
+                "devices": v.devices.iter().map(|d| json!({ "device": d.tag, "height": round(d.height * 100.0) / 100.0, "air_c": round(d.air), "limit_c": round(d.limit), "limit_from_part": d.from_part, "too_warm": d.too_warm() })).collect::<Vec<_>>(),
+                "verified": v.passed(),
+                "devices_without_power_loss": v.without_data,
             })
         })
         .collect();

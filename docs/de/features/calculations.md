@@ -68,6 +68,38 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
   darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
   peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
   Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
+- *Erwärmungsnachweis* (IEC 61439-1, 10.10.4), je Gehäuse des Aufbaus und getrennt
+  von seiner Kühlungsabschätzung: jeder Stromkreis ist mit 80 % des Bemessungsstroms
+  seiner Betriebsmittel belastet, ein Betriebsmittel, dessen Artikel einen
+  `Rated current` hat, zählt also mit 0,8² = 64 % seiner `Power loss` (die Verluste
+  wachsen mit I²), andere Betriebsmittel mit ihrer ganzen Verlustleistung, die
+  zusätzliche Verlustleistung des Gehäuses ganz. Ein einzelnes Abteil bis 630 A, dessen
+  Gehäuseartikel seine zulässige Verlustleistung angibt (`Permissible power loss: 250 W`
+  oder `Power loss at 20 K: 87.2 W`), ist nachgewiesen, wenn die Verlustleistung darin
+  bleibt und die Betriebsmittel die Luft bei der Erwärmung vertragen, die der Hersteller
+  angibt (10.10.4.2). Sonst, bis 1600 A, das Verfahren von IEC/TR 60890 (10.10.4.3): die
+  wirksame Kühlfläche Ae aus den Flächen des Gehäuses und ihren Flächenfaktoren (Dach
+  1,4, abgedecktes Dach 0,7, freie Seiten 0,9, Seiten an einer Wand oder einem Nachbarn
+  0,5, kein Boden), die Lufterwärmung auf halber Höhe Δt0.5 = d · k · P^x und oben
+  Δt1.0 = c · Δt0.5 (x = 0,804 ohne und 0,715 mit Lüftungsöffnungen, d aus den
+  waagerechten Zwischenböden, k und c aus den Kurven des Berichts nach Ae, dem
+  Lufteintritt und der Form des Gehäuses; bis Ae = 1,25 m² Δt0.75 bis zum Dach; breiter
+  als 1,5 m oder über 11,5 m² in gedachten Abschnitten) und die Lufttemperatur (35 °C
+  Umgebung oder die höchste Umgebungstemperatur des Gehäuses, wenn sie höher ist) an
+  der Oberkante jedes Betriebsmittels gegen die höchste Umgebungstemperatur seines
+  Artikels (`Max temperature`, `Operating temperature`) oder, ohne sie, die höchste
+  Lufttemperatur der Aufbauprüfungen für Betriebsmittel ohne Daten. Über 1600 A, mit
+  mehr als drei Zwischenböden oder einem Luftaustritt kleiner als das 1,1-Fache des
+  Eintritts muss die Erwärmung durch Prüfung nachgewiesen werden. Näherungen: der
+  Bemessungsstrom eines Gehäuses ist der größte Bemessungsstrom seiner Betriebsmittel,
+  die Stromkreise werden zusammen nicht auf ihn begrenzt, unter halber Höhe wird die
+  Gerade fortgesetzt, Lüftungsöffnungen von Gehäusen bis 1,25 m² zählen nicht (alles
+  auf der sicheren Seite), und k und c sind aus den Kurven von IEC/TR 60890 abgelesene
+  Punkte (wie im Electrical installation handbook von ABB tabelliert), linear
+  interpoliert.
+  Auswertung *Erwärmungsnachweis (IEC 61439-1)*; die Prüfung warnt, wenn die
+  Verlustleistung oder die Luft an einem Betriebsmittel zu hoch ist, der Befehl
+  `temperature_rise` gibt die Faktoren aus;
 - *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`), die Last jeder Schutzeinrichtung, Bedarf mit dem

@@ -355,7 +355,7 @@ Counter switch NO	Łącznik licznikowy, zwierny
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
 Cover and front matter	Strona tytułowa i część wstępna
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy i zwarć
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy, przyrostu temperatury i zwarć
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
 Create projects	Tworzenie projektów
 Creation date	Data utworzenia
@@ -1855,12 +1855,12 @@ The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego,
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
+The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
+The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The PLC has no input or output {}	PLC nie ma wejścia ani wyjścia {}
 The SolidCraft design has no bodies	Projekt SolidCraft nie zawiera brył
 The SolidCraft design is damaged	Projekt SolidCraft jest uszkodzony
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Projekt SolidCraft zapisano bez modelu: zapisz go w SolidCraft z pamięcią podręczną modelu
-The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
-The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu
