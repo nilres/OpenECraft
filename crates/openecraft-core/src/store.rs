@@ -7,6 +7,7 @@
 //! [`conformance`] suite.
 
 use crate::archive::Conversion;
+use crate::fsys::{self, Fs};
 use crate::model::{Page, Project};
 use crate::storage::{self, folder, Files};
 use openecraft_i18n::tr_fmt;
@@ -14,6 +15,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 pub mod conformance;
+pub mod integrity;
 pub mod layout;
 
 pub use crate::storage::folder::Saved;
@@ -37,6 +39,10 @@ pub type Revision = u64;
 pub struct Loaded {
     pub project: Project,
     pub conversion: Conversion,
+    /// Files changed since this app last wrote the store (a git merge or pull, another
+    /// program), by path; empty when nothing is known (`integrity`). Run the project data
+    /// check (`check_project_data`) when there are any.
+    pub changed: Vec<String>,
 }
 
 /// What a store holds besides the project.
@@ -120,7 +126,7 @@ pub trait ProjectStore {
 
     /// Makes the store hold `prj`: one commit of what differs from the stored project.
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
-        let Loaded { project: old, conversion } = self.load()?;
+        let Loaded { project: old, conversion, .. } = self.load()?;
         let stale = conversion.converted() || self.pages_stale(&old)?;
         self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
     }
@@ -182,7 +188,7 @@ impl Core {
     }
 
     fn load(&self) -> Result<Loaded, String> {
-        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion })
+        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion, changed: Vec::new() })
     }
 
     fn read_page(&self, id: u64) -> Result<Option<Page>, String> {
@@ -227,6 +233,7 @@ impl MemoryStore {
 /// A store backed by a split project folder: every commit makes the folder hold
 /// the files of the store (`storage::folder::write` writes only what differs).
 pub struct FolderStore {
+    fs: Fs,
     index: PathBuf,
     core: Core,
 }
@@ -234,14 +241,24 @@ pub struct FolderStore {
 impl FolderStore {
     /// Opens the project of an index file.
     pub fn open(index: &Path) -> Result<FolderStore, String> {
-        Ok(FolderStore { index: index.to_path_buf(), core: Core { files: folder::read(index)?, ..Default::default() } })
+        FolderStore::open_in(&fsys::native(), index)
+    }
+
+    /// [`FolderStore::open`] on the file system `fs`.
+    pub fn open_in(fs: &Fs, index: &Path) -> Result<FolderStore, String> {
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core: Core { files: folder::read_in(&**fs, index)?, ..Default::default() } })
     }
 
     /// Writes the project into the folder of the index file and opens it.
     pub fn create(index: &Path, prj: &Project) -> Result<FolderStore, String> {
+        FolderStore::create_in(&fsys::native(), index, prj)
+    }
+
+    /// [`FolderStore::create`] on the file system `fs`.
+    pub fn create_in(fs: &Fs, index: &Path, prj: &Project) -> Result<FolderStore, String> {
         let core = Core::from_project(prj)?;
-        folder::write(index, &core.files)?;
-        Ok(FolderStore { index: index.to_path_buf(), core })
+        folder::write_in(&**fs, index, &core.files)?;
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core })
     }
 }
 
@@ -285,7 +302,7 @@ impl ProjectStore for FolderStore {
         let mut next = Core { files: self.core.files.clone(), revision: self.core.revision, last: Saved::default() };
         let revision = next.apply(changes);
         self.core.last = Saved::default();
-        folder::write(&self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
+        folder::write_in(&*self.fs, &self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
         self.core = next;
         Ok(revision)
     }

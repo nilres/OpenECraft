@@ -85,11 +85,6 @@ pub mod extra;
 /// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
 /// ([`crate::archive::convert`]).
 pub const FORMAT: u32 = 8;
-/// Ids between the places a working copy starts its new ids at ([`Project::scatter_ids`]).
-pub const ID_SLOT: u64 = 1024;
-/// Number of those places.
-pub const ID_SLOTS: u64 = 1 << 16;
-
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -98,13 +93,6 @@ impl PartialEq for IdFloor {
     fn eq(&self, _: &IdFloor) -> bool {
         true
     }
-}
-
-/// A random number (the seed of the hash maps of this process, which differs from
-/// map to map).
-fn random() -> u64 {
-    use std::hash::{BuildHasher, Hasher};
-    std::collections::hash_map::RandomState::new().build_hasher().finish()
 }
 
 fn legacy_format() -> u32 {
@@ -279,8 +267,10 @@ pub struct Project {
     /// Client this working copy creates objects for (not stored; 0: a local install).
     #[serde(skip)]
     pub client: u16,
-    /// First id this working copy of a split project gives to a new object (not
-    /// stored, never compared; 0: none): see [`Project::scatter_ids`].
+    /// Counter below which this working copy gives no new id (not stored, never
+    /// compared): what the computer gave before ([`crate::working_copy`]) and, after an
+    /// undo, what was given before it, so that neither undo nor a branch switch gives an
+    /// id twice.
     #[serde(skip)]
     pub id_floor: IdFloor,
     /// Lookup table of the user symbols (not stored, never compared).
@@ -565,6 +555,9 @@ pub enum ReportKind {
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
     Climate,
+    /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
+    /// 10.10.4: permissible power loss, IEC/TR 60890).
+    TemperatureRise,
     Marking,
     HoseList,
     PctLoops,
@@ -603,10 +596,12 @@ pub enum ReportKind {
     BoardOverview,
     /// The copper bars developed flat; its graphical form draws each bar.
     CopperBars,
+    /// The ratings of each assembly (IEC 61439) with what it is built into.
+    AssemblyRatings,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 53] = [
+    pub const ALL: [ReportKind; 55] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -635,6 +630,7 @@ impl ReportKind {
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
         ReportKind::Climate,
+        ReportKind::TemperatureRise,
         ReportKind::Marking,
         ReportKind::HoseList,
         ReportKind::PctLoops,
@@ -660,6 +656,7 @@ impl ReportKind {
         ReportKind::PvStrings,
         ReportKind::InstallationCircuits,
         ReportKind::BoardOverview,
+        ReportKind::AssemblyRatings,
     ];
 
     /// English catalog key of the title.
@@ -689,6 +686,7 @@ impl ReportKind {
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
+            ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
             ReportKind::HoseList => tr_const!("Hose list"),
             ReportKind::PctLoops => tr_const!("PCT loop overview"),
@@ -718,6 +716,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
             ReportKind::CopperBars => tr_const!("Copper bars"),
+            ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
         }
     }
 
@@ -753,6 +752,7 @@ impl ReportKind {
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
             ReportKind::Climate => "climate",
+            ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
             ReportKind::HoseList => "hose_list",
             ReportKind::PctLoops => "pct_loops",
@@ -782,6 +782,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => "ducts_rails_totals",
             ReportKind::BoardOverview => "board_overview",
             ReportKind::CopperBars => "copper_bars",
+            ReportKind::AssemblyRatings => "assembly_ratings",
         }
     }
 
@@ -1358,6 +1359,10 @@ pub struct SymbolInst {
     /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
     #[serde(skip)]
     pub device: device_ref::DeviceRef,
+    /// The hidden id of the cable of a cable symbol ([`SymbolInst::is_cable_symbol`]), in memory
+    /// only; a cable symbol has no device.
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Symbol specific designation: terminal number, potential name, PLC address,
     /// interruption point name, ...
     pub label: String,
@@ -1467,6 +1472,7 @@ impl SymbolInst {
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
         self.device = Default::default();
+        self.cable_ref = Default::default();
     }
 
     /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
@@ -1594,6 +1600,7 @@ impl Default for SymbolInst {
             mirror: false,
             tag: String::new(),
             device: Default::default(),
+            cable_ref: Default::default(),
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
@@ -1933,6 +1940,9 @@ pub struct Wire {
     /// Tag of the cable this wire is a core of, and the core designation.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`Wire::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     /// Core designation placed by hand: offset from its automatic position.
@@ -1948,6 +1958,13 @@ pub struct Wire {
 }
 
 impl Wire {
+    /// Sets the cable tag. The wire is unbound until [`Project::bind_devices`] (which every
+    /// commit runs) looks the tag up: a tag that is a cable joins that cable.
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+
     /// Cubic handle vectors relative to the corresponding sheet endpoints.
     pub fn bezier_offsets(&self) -> [P; 2] {
         self.bend.unwrap_or([(self.b - self.a) * (1.0 / 3.0), (self.a - self.b) * (1.0 / 3.0)])
@@ -2699,6 +2716,9 @@ pub struct ConnDef {
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`ConnDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -2977,9 +2997,28 @@ pub struct CableDef {
     pub b: P,
     /// Complete tag of the cable.
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`CableDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+}
+
+impl ConnDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+}
+
+impl CableDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -3048,27 +3087,13 @@ impl Project {
         self.symbol_cache.table(&self.symbols)
     }
 
+    /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
+    /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0);
+        self.next_id = self.next_id.max(self.id_floor.0).max(u64::from(self.client == 0));
         let id = crate::objectid::make(self.client, self.next_id);
         self.next_id += 1;
         id
-    }
-
-    /// Makes the ids of new objects start at a random place above the ids in use.
-    ///
-    /// Copies of a split project under version control are edited apart and merged
-    /// later; counting on from the same id, two copies would give the same ids to
-    /// different objects. With starts [`ID_SLOT`] apart, picked from [`ID_SLOTS`]
-    /// places, two copies that each add fewer objects than a slot holds meet with a
-    /// chance of 2 in [`ID_SLOTS`]; the verification finds and repairs what is left
-    /// (`crate::verify`). Nothing changes before the first new object, and a
-    /// subproject keeps to the ids reserved for it.
-    pub fn scatter_ids(&mut self) {
-        if self.id_floor.0 == 0 && self.subprojects.parent.is_none() {
-            self.fix_next_id();
-            self.id_floor.0 = self.next_id + (random() % ID_SLOTS + 1) * ID_SLOT;
-        }
     }
 
     /// In a project template, a text holding a placeholder `{NAME}` of its parameters
@@ -3138,7 +3163,7 @@ impl Project {
         self.format = self.file_format();
         self.fix_next_id();
         if self.clients.get(0).is_none() {
-            self.clients.0.insert(0, crate::objectid::Client { number: 0, name: "local".into() });
+            self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
         }
         self.sync_device_ids();
         let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
@@ -3164,10 +3189,16 @@ impl Project {
         }
     }
 
-    /// Makes `next_id` larger than the counter of every id of this client in use.
+    /// Makes `next_id` larger than the counter of every id of this client in use (and,
+    /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
-        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max().unwrap_or(0);
-        self.next_id = self.next_id.max(max + 1);
+        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
+        self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
+        // Client 0 skips the ids reserved for subprojects: a working copy that took one
+        // out keeps no counter of client 0 in the files.
+        if self.client == 0 {
+            self.next_id = self.next_id.max(self.subprojects.reserved_end());
+        }
     }
 
     /// Converts single part assignments of older files to part lists; old generic

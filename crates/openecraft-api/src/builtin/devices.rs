@@ -3,7 +3,7 @@
 use crate::builtin::common::{check_placeholders, int_in, page_index};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::index::Index;
 use openecraft_core::letter_codes;
 use openecraft_core::model::Project;
@@ -21,36 +21,34 @@ impl Plugin for Devices {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_devices",
         help: tr_const!("Lists the devices with cross references and assigned parts"),
         params: &[],
-        run: list_devices,
+        run: |c, a| list_devices(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_accessories",
         help: tr_const!("Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)"),
         params: &[
             optional("tag", Kind::Str, tr_const!("Device tag: the accessories that can still be added to its parts")),
             optional("part", Kind::Str, tr_const!("Part number")),
         ],
-        run: list_accessories,
+        run: |c, a| list_accessories(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_unplaced",
         help: tr_const!("Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol"),
         params: &[],
-        run: list_unplaced,
+        run: |c, a| list_unplaced(c.project(), a),
     },
-];
-
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name:"add_device_part",
         help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
@@ -156,7 +154,7 @@ fn brief(p: &parts::Part) -> Value {
     json!({ "number": p.number, "description": p.description, "mount": p.accessory_mount.key() })
 }
 
-fn list_accessories(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_accessories(prj: &Project, a: &Args) -> Result<Value, String> {
     let db = accessory_db();
     if let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) {
         if !prj.devices.contains_key(tag) {
@@ -183,7 +181,7 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_unplaced(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_unplaced(prj: &Project, _: &Args) -> Result<Value, String> {
     let item = |kind: &str, u: openecraft_core::unplaced::Unplaced| json!({ "kind": kind, "tag": u.tag, "symbol": u.symbol, "label": u.label, "pins": u.pins, "title": u.title });
     let mut v: Vec<Value> = openecraft_core::unplaced::plc_channels(prj).into_iter().map(|u| item("plc_channel", u)).collect();
     v.extend(openecraft_core::unplaced::device_functions(prj, None).into_iter().map(|u| item("function", u)));
@@ -228,7 +226,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_devices(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     let idx = Index::build(prj);
     let refs = |locs: &[openecraft_core::index::Loc]| locs.iter().map(|l| l.reference(prj)).collect::<Vec<_>>();
     let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(d)).map(|(tag,_)|tag));

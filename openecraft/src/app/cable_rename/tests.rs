@@ -154,7 +154,7 @@ fn project() -> Project {
     };
     for (i, pg) in prj.pages.iter_mut().enumerate() {
         pg.wires.push(Wire { id: 20 + i as u64, a: p(40., 40.), b: p(40., 80.), cable: "=A+CC-W1".into(), core: "BN".into(), ..Default::default() });
-        pg.cable_defs.push(CableDef { id: 30 + i as u64, a: p(30., 60.), b: p(50., 60.), cable: "=A+CC-W1".into(), shield: false });
+        pg.cable_defs.push(CableDef { id: 30 + i as u64, a: p(30., 60.), b: p(50., 60.), cable: "=A+CC-W1".into(), shield: false, ..Default::default() });
     }
     prj.normalize();
     prj

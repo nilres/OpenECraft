@@ -863,8 +863,8 @@ fn shafts_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
                 ui.add(egui::DragValue::new(&mut s.depth).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm"));
             });
             ui.horizontal(|ui| {
-                for (salt, value) in [("bot", &mut s.bottom), ("top", &mut s.top)] {
-                    egui::ComboBox::from_id_salt(("bldshaft", salt, k)).selected_text(level_name(*value)).width(60.0).show_ui(ui, |ui| {
+                for (id_source, value) in [("bot", &mut s.bottom), ("top", &mut s.top)] {
+                    egui::ComboBox::from_id_salt(("bldshaft", id_source, k)).selected_text(level_name(*value)).width(60.0).show_ui(ui, |ui| {
                         for (id, n) in &levels {
                             ui.selectable_value(value, *id, n.as_str());
                         }
@@ -895,9 +895,9 @@ fn shafts_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
 }
 
 /// A choice of a level of building `bi` by its id.
-fn level_combo(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, levels: &[(u64, String)], value: &mut u64) {
+fn level_combo(ui: &mut egui::Ui, id_source: impl std::hash::Hash + std::fmt::Debug, levels: &[(u64, String)], value: &mut u64) {
     let name = levels.iter().find(|l| l.0 == *value).map_or_else(String::new, |l| l.1.clone());
-    egui::ComboBox::from_id_salt(salt).selected_text(name).width(60.0).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id_source).selected_text(name).width(60.0).show_ui(ui, |ui| {
         for (id, n) in levels {
             ui.selectable_value(value, *id, n.as_str());
         }
@@ -1185,8 +1185,8 @@ fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi) {
         return;
     }
     ui.horizontal_wrapped(|ui| {
-        for (salt, value) in [("from", &mut st.link.0), ("to", &mut st.link.1)] {
-            egui::ComboBox::from_id_salt(("bldnewlink", salt)).selected_text(entry_label(&choices, *value)).width(180.0).show_ui(ui, |ui| {
+        for (id_source, value) in [("from", &mut st.link.0), ("to", &mut st.link.1)] {
+            egui::ComboBox::from_id_salt(("bldnewlink", id_source)).selected_text(entry_label(&choices, *value)).width(180.0).show_ui(ui, |ui| {
                 for (id, label) in &choices {
                     ui.selectable_value(value, *id, label.as_str());
                 }
@@ -1547,9 +1547,9 @@ fn parts_of(prj: &Project, subgroup: &str, mounting: Option<&str>) -> Vec<(Strin
 }
 
 /// A choice of a part: empty for the one chosen automatically (`auto`, shown).
-fn part_combo(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &mut String, auto: &str, parts: &[(String, String)]) {
+fn part_combo(ui: &mut egui::Ui, id_source: impl std::hash::Hash + std::fmt::Debug, value: &mut String, auto: &str, parts: &[(String, String)]) {
     let shown = if value.is_empty() { tr_fmt!("Automatic: {}", auto) } else { value.clone() };
-    egui::ComboBox::from_id_salt(salt).selected_text(shown).width(230.0).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id_source).selected_text(shown).width(230.0).show_ui(ui, |ui| {
         ui.selectable_value(value, String::new(), tr_fmt!("Automatic: {}", auto));
         for (n, d) in parts {
             ui.selectable_value(value, n.clone(), n.as_str()).on_hover_text(d.as_str());
@@ -1558,8 +1558,8 @@ fn part_combo(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, v
 }
 
 /// A choice of a material.
-fn material_combo(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &mut Option<panel::Material>, current: panel::Material) {
-    egui::ComboBox::from_id_salt(salt).selected_text(tr(current.title())).width(230.0).show_ui(ui, |ui| {
+fn material_combo(ui: &mut egui::Ui, id_source: impl std::hash::Hash + std::fmt::Debug, value: &mut Option<panel::Material>, current: panel::Material) {
+    egui::ComboBox::from_id_salt(id_source).selected_text(tr(current.title())).width(230.0).show_ui(ui, |ui| {
         for m in panel::Material::ALL {
             if ui.selectable_label(current == m, tr(m.title())).clicked() {
                 *value = Some(m);
@@ -1569,8 +1569,8 @@ fn material_combo(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debu
 }
 
 /// The material list of `rows` (part, quantity, description).
-fn material_rows(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, rows: &[(String, f32, String)]) {
-    egui::Grid::new(salt).num_columns(3).striped(true).spacing([12.0, 3.0]).show(ui, |ui| {
+fn material_rows(ui: &mut egui::Ui, id_source: impl std::hash::Hash + std::fmt::Debug, rows: &[(String, f32, String)]) {
+    egui::Grid::new(id_source).num_columns(3).striped(true).spacing([12.0, 3.0]).show(ui, |ui| {
         ui.label(RichText::new(tr("Part number")).weak());
         ui.label(RichText::new(tr("Description")).weak());
         ui.label(RichText::new(tr("Quantity")).weak());

@@ -63,14 +63,6 @@ fn wire_markers_by_number_or_destination() {
 }
 
 #[test]
-fn tags_leave_out_the_enclosure() {
-    assert_eq!(marked_tag("=A1+CAB1-K1", "+CAB1"), "=A1-K1");
-    assert_eq!(marked_tag("+CAB1-K1", "+CAB1"), "-K1");
-    assert_eq!(marked_tag("+CAB2-K1", "+CAB1"), "+CAB2-K1");
-    assert_eq!(marked_tag("-K1", ""), "-K1");
-}
-
-#[test]
 fn csv_grouped_by_material() {
     let m = |category, material: &str, text: &str| Marker { category, material: material.into(), text: text.into(), count: 1, enclosure: "+CAB1".into(), group: "g".into() };
     let markers = [m(Category::Device, "DEV", "-K1"), m(Category::Wire, "WIRE", "1;2"), m(Category::Device, "DEV", "-K2")];

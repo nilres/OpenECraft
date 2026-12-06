@@ -4,7 +4,7 @@
 use crate::builtin::common::{int_in, NO_LIMIT};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::plc_hw::{self, BusKind, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,33 +18,30 @@ impl Plugin for Plc {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"get_plc_points",
         help:tr_const!("Lists every PLC channel with its module, address, symbol name and physical pins"),
-        params:&[optional("representations",Kind::Bool,tr_const!("Include every graphical representation of each logical PLC channel"))],run:get_plc_points,
+        params:&[optional("representations",Kind::Bool,tr_const!("Include every graphical representation of each logical PLC channel"))],run: |c, a| get_plc_points(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_plc_hardware",
         help: tr_const!("Shows the PLC hardware configuration: stations with racks, slots, modules and address ranges, bus systems, port connections and the problems found"),
         params: &[],
-        run: get_plc_hardware,
+        run: |c, a| get_plc_hardware(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_device_descriptions",
         help: tr_const!("Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones"),
         params: &[optional("filter", Kind::Str, tr_const!("Text in id, name or order number"))],
-        run: list_device_descriptions,
+        run: |c, a| list_device_descriptions(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name:"set_plc_channel",
         help:tr_const!("Changes one channel of a complete PLC module symbol"),
@@ -212,11 +209,11 @@ pub fn hardware_json(prj: &Project) -> Value {
     })
 }
 
-fn get_plc_hardware(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_plc_hardware(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(hardware_json(prj))
 }
 
-fn get_plc_points(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
     let nl=openecraft_core::netlist::Netlist::build(prj,true);
     let points=if a.flag("representations") {openecraft_core::plc::representations(prj,&nl)} else {openecraft_core::plc::points(prj,&nl)};
     Ok(json!(points.iter().map(|p| {
@@ -421,7 +418,7 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_device_descriptions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_device_descriptions(prj: &Project, a: &Args) -> Result<Value, String> {
     let f = a.str("filter").unwrap_or("").to_lowercase();
     Ok(plc_hw::descriptions(prj)
         .iter()

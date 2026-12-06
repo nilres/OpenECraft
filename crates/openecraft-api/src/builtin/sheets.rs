@@ -5,7 +5,7 @@
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::dxf_import::title_block;
 use openecraft_core::forms::{self, Form};
 use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
@@ -24,7 +24,6 @@ impl Plugin for Sheets {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.check("title_blocks", tr_const!("Title blocks and plot frames"), |prj, _| Ok(title_block_issues(prj)));
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -51,29 +50,27 @@ pub fn title_block_issues(prj: &Project) -> Vec<Issue> {
     v
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_frames",
         help: tr_const!("Lists the plot frames (paper format, orientation, columns and rows) and the project default"),
         params: &[],
-        run: list_frames,
+        run: |c, a| list_frames(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_title_blocks",
         help: tr_const!("Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders"),
         params: &[],
-        run: list_title_blocks,
+        run: |c, a| list_title_blocks(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_page_templates",
         help: tr_const!("Lists the page templates (built-in and the project's own)"),
         params: &[],
-        run: list_page_templates,
+        run: |c, a| list_page_templates(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_frame",
         help: tr_const!("Creates or changes a plot frame of the project (built-in frames are copied under a new name)"),
@@ -220,7 +217,7 @@ fn labels(s: &str) -> Result<Labels, String> {
     }
 }
 
-fn list_frames(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_frames(prj: &Project, _: &Args) -> Result<Value, String> {
     let frames: Vec<Value> = frame::names(prj).iter().map(|n| frame_json(&frame::find(prj, n))).collect();
     Ok(json!({ "default": frame::project_default(prj).name, "frames": frames }))
 }
@@ -334,7 +331,7 @@ fn title_block_json(prj: &Project, f: &Form) -> Value {
     })
 }
 
-fn list_title_blocks(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_title_blocks(prj: &Project, _: &Args) -> Result<Value, String> {
     let blocks: Vec<Value> = forms::names(prj).iter().map(|n| title_block_json(prj, &forms::find(prj, n))).collect();
     let default = if prj.forms.default_title_block.is_empty() { forms::STANDARD } else { prj.forms.default_title_block.as_str() };
     let placeholders: Vec<Value> = forms::PLACEHOLDERS.iter().map(|(ph, meaning)| json!({ "placeholder": ph, "meaning": tr(meaning) })).collect();
@@ -511,7 +508,7 @@ fn set_stamp(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_page_templates(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_page_templates(prj: &Project, _: &Args) -> Result<Value, String> {
     let list = page_templates::all(prj).into_iter().map(|t| {
         json!({
             "name": t.name,

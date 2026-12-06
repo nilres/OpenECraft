@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::BTreeSet;
 use crate::geom::p;
 use crate::parts::{FunctionTemplate, PartRef};
 use crate::analysis::Analysis;
@@ -141,6 +142,79 @@ fn meters_are_no_loads_of_their_cable() {
     let an = Analysis::build(&prj);
     let d = cable_drops(&prj, &an.connections);
     assert_eq!((d[0].load.as_str(), d[0].current), ("-M1", Some(1.9)));
+}
+
+/// L1 → -F1 (63 A) → `tap` → -F2 (`smaller`) → 1.5 mm² → lamp -P1.
+fn tap(tap: &str, smaller: &str) -> Project {
+    let mut prj = Project::default();
+    sym(&mut prj, "pot_l1", 100.0, 76.0, "", "L1");
+    wire(&mut prj, 100.0, 80.0, 100.0, 96.0, "16 mm²");
+    sym(&mut prj, "cb1", 100.0, 100.0, "-F1", "");
+    wire(&mut prj, 100.0, 104.0, 100.0, 116.0, tap);
+    sym(&mut prj, "cb1", 100.0, 120.0, "-F2", "");
+    wire(&mut prj, 100.0, 124.0, 100.0, 136.0, "1.5 mm²");
+    sym(&mut prj, "lamp", 100.0, 140.0, "-P1", "");
+    assign(&mut prj, "-F1", "ACME.MCB63", FnKind::Breaker1, "1 2", "63 A", "");
+    assign(&mut prj, "-F2", "ACME.MCB", FnKind::Breaker1, "1 2", smaller, "");
+    prj
+}
+
+fn overloaded_by(prj: &Project) -> Vec<String> {
+    overloads(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)).into_iter().map(|o| o.device).collect()
+}
+
+#[test]
+fn a_tap_to_a_smaller_protective_device_is_protected_at_its_end() {
+    // 1.5 mm² behind 63 A, ending at a breaker of 10 A (IEC 60364-4-43, 433.2.2).
+    assert!(overloaded_by(&tap("1.5 mm²", "10 A")).is_empty());
+    // A breaker of 16 A does not protect 13.5 A.
+    assert_eq!(overloaded_by(&tap("1.5 mm²", "16 A")), ["-F1", "-F2"]);
+    // A tap that feeds a contactor too is not protected by the breaker at its end.
+    let mut prj = tap("1.5 mm²", "10 A");
+    wire(&mut prj, 100.0, 110.0, 140.0, 110.0, "1.5 mm²");
+    wire(&mut prj, 140.0, 110.0, 140.0, 116.0, "1.5 mm²");
+    sym(&mut prj, "main1", 140.0, 120.0, "-K1", "");
+    assert!(overloaded_by(&prj).iter().any(|d| d == "-F1"), "{:?}", overloaded_by(&prj));
+}
+
+#[test]
+fn a_device_fed_at_its_even_connection_points_protects_its_odd_ones() {
+    // The breaker turned over: the supply comes to 2 at the top, the tap leaves at 1.
+    let mut prj = tap("1.5 mm²", "16 A");
+    let f1 = prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F1").unwrap();
+    f1.pins = vec!["2".into(), "1".into()];
+    let id = f1.id;
+    let nl = Netlist::build(&prj, true);
+    let turned = fed_at_even(&prj, &nl);
+    assert_eq!(turned, BTreeSet::from([id]));
+    let (f1, f2) = (&prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap(), prj.pages[0].symbols.iter().find(|s| s.tag == "-F2").unwrap());
+    assert_eq!((on_line_side(f1, 0, &turned), on_line_side(f1, 1, &turned)), (Some(true), Some(false)));
+    assert_eq!((on_line_side(f2, 0, &turned), on_line_side(f2, 1, &turned)), (Some(true), Some(false)));
+    // The tap behind it is protected by it and ends at the breaker of 16 A.
+    let sym = prj.pages[0].symbols.iter().position(|s| s.id == id).unwrap();
+    assert!(protected_nets(&prj, &nl, 0, sym, &turned).contains(&nl.pin_net[&(id, 1)]));
+    assert_eq!(overloaded_by(&prj), ["-F1", "-F2"]);
+    assert!(overloaded_by(&tap("1.5 mm²", "10 A")).is_empty());
+    // Fed at 1 again, nothing is turned.
+    let prj = tap("1.5 mm²", "16 A");
+    assert!(fed_at_even(&prj, &Netlist::build(&prj, true)).is_empty());
+}
+
+#[test]
+fn the_primary_of_a_current_transformer_passes_the_current() {
+    let ct = SymbolInst { sym: "ct".into(), pins: ["P1", "P2", "S1", "S2"].map(String::from).to_vec(), ..Default::default() };
+    assert_eq!((primary_partner(&ct, 0), primary_partner(&ct, 1), primary_partner(&ct, 2)), (Some(1), Some(0), None));
+    let cb = SymbolInst { sym: "cb1".into(), pins: vec!["1".into(), "2".into()], ..Default::default() };
+    assert_eq!(primary_partner(&cb, 0), None);
+    // The conductor behind the transformer is protected by the breaker before it.
+    let (mut prj, _, _) = circuit("2.5 mm²", "2.5 mm²", "16 A");
+    sym(&mut prj, "ct", 160.0, 120.0, "-T1", "");
+    wire(&mut prj, 100.0, 110.0, 160.0, 110.0, "2.5 mm²");
+    wire(&mut prj, 160.0, 110.0, 160.0, 112.0, "2.5 mm²");
+    let behind = wire(&mut prj, 160.0, 128.0, 160.0, 140.0, "1.5 mm²");
+    sym(&mut prj, "lamp", 160.0, 144.0, "-P2", "");
+    let o = overloads(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+    assert_eq!(o.iter().map(|o| (o.device.as_str(), o.target.1)).collect::<Vec<_>>(), [("-F1", behind)]);
 }
 
 #[test]

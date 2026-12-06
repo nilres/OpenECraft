@@ -98,3 +98,42 @@ fn numbers_are_printed_without_float_noise() {
     let strips = cli(&["-p", &file, "list_strips"]).unwrap();
     assert!(!strips.contains("99999"), "{strips}");
 }
+
+/// A project folder of the demo whose second page got the id of the first in a merge; its manifest.
+fn merged_folder(name: &str) -> std::path::PathBuf {
+    let dir = temp_dir(name).join("plant");
+    openecraft_core::store::layout::ProjectFolder::create(&dir, &openecraft_core::sample::demo_project()).unwrap();
+    let mut pages: Vec<_> = std::fs::read_dir(dir.join("pages")).unwrap().flatten().map(|e| e.path()).filter(|p| !p.to_string_lossy().ends_with(".graphics.json")).collect();
+    pages.sort();
+    let id = |text: &str| text.split(',').next().unwrap().to_string();
+    let (first, second) = (std::fs::read_to_string(&pages[0]).unwrap(), std::fs::read_to_string(&pages[1]).unwrap());
+    std::fs::write(&pages[1], second.replacen(&id(&second), &id(&first), 1)).unwrap();
+    std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap()
+}
+
+#[test]
+fn a_command_on_a_merged_folder_reports_the_changed_files_it_writes() {
+    let manifest = merged_folder("one-shot-merged");
+    let path = manifest.to_str().unwrap();
+    let out: serde_json::Value = serde_json::from_str(&cli(&["--project", path, "set_project_info", "--description", "after the merge"]).unwrap()).unwrap();
+    assert_eq!(out["changed_files"].as_array().map(Vec::len), Some(1), "{out}");
+    assert_eq!(out["data_check"]["passed"], false, "{out}");
+    // Written by this app now: the next command reports nothing.
+    let next: serde_json::Value = serde_json::from_str(&cli(&["--project", path, "project_info"]).unwrap()).unwrap();
+    assert!(next.get("changed_files").is_none(), "{next}");
+}
+
+#[test]
+fn the_changes_found_on_open_do_not_replace_those_the_command_reports() {
+    let found = json!({ "changed_files": ["pages/a.json"], "data_check": { "passed": false } });
+    let own = json!({ "path": "p.oecproj", "changed_files": ["pages/b.json"], "data_check": { "passed": true } });
+    let mut saved = own.clone();
+    add_found_changes(&mut saved, found.clone());
+    assert_eq!(saved, own);
+    let mut info = json!({ "pages": 3 });
+    add_found_changes(&mut info, found);
+    assert_eq!(info["changed_files"], json!(["pages/a.json"]));
+    let mut text = json!("done");
+    add_found_changes(&mut text, json!({}));
+    assert_eq!(text, json!("done"));
+}

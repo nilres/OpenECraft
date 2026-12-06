@@ -98,7 +98,16 @@ pub fn read_zip(bytes: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
     read_zip_limited(bytes, MAX_UNPACKED)
 }
 
+/// One file of a ZIP archive by its name, the others left packed.
+pub fn read_entry(bytes: &[u8], wanted: &str) -> Result<Option<Vec<u8>>, String> {
+    Ok(read_zip_where(bytes, MAX_UNPACKED, &|name| name == wanted)?.into_iter().next().map(|(_, data)| data))
+}
+
 fn read_zip_limited(bytes: &[u8], limit: usize) -> Result<Vec<(String, Vec<u8>)>, String> {
+    read_zip_where(bytes, limit, &|_| true)
+}
+
+fn read_zip_where(bytes: &[u8], limit: usize, wanted: &dyn Fn(&str) -> bool) -> Result<Vec<(String, Vec<u8>)>, String> {
     let damaged = || tr("The archive is damaged").to_string();
     let u16_at = |i: usize| bytes.get(i..i + 2).map(|b| u16::from_le_bytes([b[0], b[1]])).ok_or_else(damaged);
     let u32_at = |i: usize| bytes.get(i..i + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).ok_or_else(damaged);
@@ -124,6 +133,9 @@ fn read_zip_limited(bytes: &[u8], limit: usize) -> Result<Vec<(String, Vec<u8>)>
         let local = u32_at(at + 42)? as usize;
         let name = String::from_utf8_lossy(bytes.get(at + 46..at + 46 + name_len).ok_or_else(damaged)?).into_owned();
         at += 46 + name_len + extra + comment;
+        if !wanted(&name) {
+            continue;
+        }
         if u32_at(local)? != 0x0403_4b50 {
             return Err(damaged());
         }

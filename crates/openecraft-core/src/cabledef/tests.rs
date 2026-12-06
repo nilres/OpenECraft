@@ -211,9 +211,9 @@ fn existing_cable_keeps_used_cores() {
 #[test]
 fn problems_unknown_cable_and_nothing_crossed() {
     let mut prj = project();
-    prj.pages[0].cable_defs.push(CableDef { id: 1, a: p(0.0, 0.0), b: p(4.0, 0.0), cable: "-W9".into(), shield: false });
+    prj.pages[0].cable_defs.push(CableDef { id: 1, a: p(0.0, 0.0), b: p(4.0, 0.0), cable: "-W9".into(), shield: false, ..Default::default() });
     prj.cables.push(Cable { id: 90, tag: "-W5".into(), ..Default::default() });
-    prj.pages[0].cable_defs.push(CableDef { id: 2, a: p(0.0, 0.0), b: p(4.0, 0.0), cable: "-W5".into(), shield: false });
+    prj.pages[0].cable_defs.push(CableDef { id: 2, a: p(0.0, 0.0), b: p(4.0, 0.0), cable: "-W5".into(), shield: false, ..Default::default() });
     let issues = problems(&prj);
     assert_eq!(issues.len(), 2);
     assert_eq!(issues[0].severity, Severity::Error);

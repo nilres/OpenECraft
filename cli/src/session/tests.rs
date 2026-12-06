@@ -99,10 +99,6 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     assert_eq!(check.project().unwrap().pages[1].description, "Theirs again");
     // Under another name the project can still be saved.
     mine.save(Some(dir.join("mine").join("demo.oecp").to_str().unwrap())).unwrap();
-
-    // New objects of two copies get different ids.
-    let (a, b) = (mine.legacy_mut().unwrap().new_id(), theirs.legacy_mut().unwrap().new_id());
-    assert_ne!(a, b);
 }
 
 #[test]

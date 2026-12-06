@@ -7,7 +7,8 @@ use openecraft_core::model::Project;
 use openecraft_core::store::layout::{self, ProjectFolderStore};
 use openecraft_core::store::ProjectStore as _;
 use openecraft_core::store::split_folder::{self as folder, Tracked};
-use openecraft_i18n::tr;
+use openecraft_core::verify;
+use openecraft_i18n::{tr, tr_fmt};
 use std::path::Path;
 use openecraft_ui::io::{FileKind, Guard, Handle, Write};
 use openecraft_core::storage::Files;
@@ -147,6 +148,28 @@ pub type Loaded = openecraft_ui::io::Loaded<Purpose>;
 pub const PROJECT_EXT: &str = "oec";
 pub use openecraft_core::storage::INDEX_EXT;
 
+/// Puts the record of this computer's working copies in place
+/// ([`openecraft_core::working_copy`]), made with a new computer ID the first time: on
+/// the desktop the file in the local data folder the command line shares, in the browser
+/// its storage. Where it cannot be kept (no folder, a browser that keeps no storage), a
+/// record of this run alone, which registers no client number.
+pub fn install_computer() {
+    use openecraft_core::working_copy::{self, Computer, Store, FILE};
+    use openecraft_ui::io::{read_setting, write_setting};
+    if openecraft_ui::io::has_file_system() {
+        if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
+            log::error!("{e}");
+        }
+        return;
+    }
+    let stored = Computer::parse(read_setting(FILE).as_deref());
+    let kept = stored.is_some();
+    let computer = stored.unwrap_or_else(|| Computer::new(openecraft_ui::io::random));
+    let store = (kept || write_setting(FILE, &computer.to_json()).is_ok())
+        .then(|| Store { read: Box::new(|| read_setting(FILE)), write: Box::new(|c| write_setting(FILE, &c.merged(read_setting(FILE).as_deref()))) });
+    working_copy::install(computer, store);
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))
@@ -155,28 +178,52 @@ pub fn is_split(path: &str) -> bool {
 /// The project of a file the user opened: a project file or an archive (`true`)
 /// from its content, a split project from the folder of its index file.
 pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool), String> {
-    open_project(name, bytes).map(|(prj, conv, archive, _)| (prj, conv, archive))
+    open_project(name, bytes).map(|o| (o.project, o.conversion, o.archive))
+}
+
+/// A project opened to edit ([`open_project`]).
+pub struct Opened {
+    pub project: Project,
+    pub conversion: Conversion,
+    /// Read from an archive: saving writes a project file.
+    pub archive: bool,
+    /// The files of a split project as they were read, for saving it.
+    pub tracked: Option<Tracked>,
+    /// Files of a project folder changed since this app last wrote it (a merge, a pull).
+    pub changed: Vec<String>,
 }
 
 /// Like [`read_project`], for the project to edit: with the files of a split
 /// project as they were read, for saving it.
-pub fn open_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool, Option<Tracked>), String> {
+pub fn open_project(name: &str, bytes: &[u8]) -> Result<Opened, String> {
     if layout::is_manifest(Path::new(name)) {
         if !openecraft_ui::io::has_file_system() {
             return Err(tr("A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.").into());
         }
         let loaded = ProjectFolderStore::open(Path::new(name))?.load()?;
-        return Ok((loaded.project, loaded.conversion, false, None));
+        return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, changed: loaded.changed });
     }
     if !is_split(name) {
-        let (prj, conv) = archive::read_project(bytes)?;
-        return Ok((prj, conv, archive::is_archive(bytes), None));
+        let (project, conversion) = archive::read_project(bytes)?;
+        return Ok(Opened { project, conversion, archive: archive::is_archive(bytes), tracked: None, changed: Vec::new() });
     }
     if !openecraft_ui::io::has_file_system() {
         return Err(tr("A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.").into());
     }
-    let (prj, conv, tracked) = folder::open_tracked(Path::new(name))?;
-    Ok((prj, conv, false, Some(tracked)))
+    let (project, conversion, tracked) = folder::open_tracked(Path::new(name))?;
+    Ok(Opened { project, conversion, archive: false, tracked: Some(tracked), changed: Vec::new() })
+}
+
+/// The note for a project folder whose files changed since this app last wrote them (a
+/// merge, a pull): the data check of `check_project_data` ([`verify`] without the other
+/// checks) runs on them, as the command line's `open_project` (`data_check` of
+/// `openecraft_api::builtin::management`); none when it finds no error.
+pub fn changed_note(prj: &Project, changed: &[String]) -> Option<String> {
+    if changed.is_empty() {
+        return None;
+    }
+    let found = verify::verify_data(prj).count(openecraft_core::issue::Severity::Error);
+    (found > 0).then(|| tr_fmt!("{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them", changed.len(), found))
 }
 
 /// The project of a folder picked in the browser: the split project of the index

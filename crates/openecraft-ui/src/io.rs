@@ -788,6 +788,61 @@ pub fn has_file_system() -> bool {
     cfg!(not(target_arch = "wasm32"))
 }
 
+/// A small setting of this computer that every app reads at once: a file in the local
+/// data folder of the apps, which a roaming profile does not carry to other computers
+/// and the command line shares (`openecraft_client::places::machine_data_dir`), the
+/// browser's local storage.
+pub fn read_setting(name: &str) -> Option<Vec<u8>> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::read(openecraft_client::places::machine_data_dir("OpenECraft")?.join(name)).ok()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let storage = web_sys::window()?.local_storage().ok()??;
+        storage.get_item(&format!("OpenECraft/{name}")).ok()?.map(String::into_bytes)
+    }
+}
+
+/// A random number. The browser's own: the hash seeds of std are the same in every
+/// browser that runs the page.
+pub fn random() -> u64 {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        use std::hash::{BuildHasher, Hasher};
+        std::collections::hash_map::RandomState::new().build_hasher().finish()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let half = || (js_sys::Math::random() * f64::from(u32::MAX)) as u64;
+        half() << 32 | half()
+    }
+}
+
+/// Writes a setting of [`read_setting`]; a failure is logged and returned.
+pub fn write_setting(name: &str, value: &[u8]) -> Result<(), String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") else {
+            return Err(openecraft_i18n::tr_fmt!("Cannot write {}: {}", name, openecraft_i18n::io_error(&std::io::Error::from(std::io::ErrorKind::NotFound))));
+        };
+        let (path, tmp) = (dir.join(name), dir.join(format!("{name}.{}.tmp", std::process::id())));
+        std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&tmp, value)).and_then(|()| std::fs::rename(&tmp, &path)).map_err(|e| {
+            log::error!("Could not write {}: {e}", path.display());
+            openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e))
+        })
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let stored = web_sys::window().and_then(|w| w.local_storage().ok().flatten()).map(|s| s.set_item(&format!("OpenECraft/{name}"), &String::from_utf8_lossy(value)));
+        if matches!(stored, Some(Ok(()))) {
+            return Ok(());
+        }
+        log::error!("Could not write {name} to the local storage");
+        Err(openecraft_i18n::tr_fmt!("Cannot write {} to the storage of the browser", name))
+    }
+}
+
 /// Asks for a folder (desktop only).
 pub fn pick_folder() -> Option<String> {
     #[cfg(not(target_arch = "wasm32"))]

@@ -42,8 +42,9 @@ fn clients_take_the_next_number_and_never_collide() {
     let second = prj.join_as("agent").unwrap();
     let b = prj.new_id();
     assert_eq!((first, second), (1, 2));
-    assert_eq!((client_of(a), counter_of(a)), (1, 1));
-    assert_eq!((client_of(b), counter_of(b)), (2, 1));
+    // The counter of every client but 0 starts at 0 (ADR 0001, roadmap 3.28).
+    assert_eq!((client_of(a), counter_of(a)), (1, 0));
+    assert_eq!((client_of(b), counter_of(b)), (2, 0));
     assert!(!before.contains(&a) && !before.contains(&b) && a != b);
     assert_eq!(prj.clients.get(2).map(|c| c.name.as_str()), Some("agent"));
     // Back as the local client the counter goes on after the ids of client 0.
@@ -52,6 +53,16 @@ fn clients_take_the_next_number_and_never_collide() {
     assert_eq!(client_of(c), 0);
     assert!(!before.contains(&c));
     assert!(prj.clients.0.len() == 3 && Clients::default().join("x") == Ok(1));
+}
+
+#[test]
+fn a_join_takes_the_lowest_unused_number() {
+    let mut clients = Clients::default();
+    clients.add(crate::objectid::Client { number: 40_000, computer: "far".into(), ..Default::default() });
+    clients.add(crate::objectid::Client { number: 2, ..Default::default() });
+    assert_eq!(clients.join("server").unwrap(), 1);
+    assert_eq!(clients.join("agent").unwrap(), 3);
+    assert_eq!(clients.0.iter().map(|c| c.number).collect::<Vec<_>>(), [0, 1, 2, 3, 40_000]);
 }
 
 #[test]

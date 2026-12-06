@@ -84,6 +84,13 @@ fn unused<'a, V>(map: &'a ByDevice<V>, tags: &BTreeSet<String>, field: &str) -> 
 /// The analysis with the reports and checks of the host, the check results of a verification come from.
 pub type Analyse = fn(&Project) -> Analysis;
 
+/// The data check alone (ids, references, options, subprojects), without the issues of
+/// the other checks: what opening a project folder that changed since this app wrote it
+/// (a merge, a pull) runs, in the editor and on the command line.
+pub fn verify_data(prj: &Project) -> Verification {
+    verify_with(prj, &Analysis::default())
+}
+
 /// The verification with the issues of the analysis `an` (its checks have run).
 pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut v = Vec::new();
@@ -91,16 +98,17 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
 
     // Ids.
     let mut seen = BTreeMap::new();
-    let mut max = 0;
+    // The highest counter of this working copy's client in use (none: it has no object yet).
+    let mut max = None;
     for (id, pi) in ids(prj) {
         if crate::objectid::client_of(id) == prj.client {
-            max = max.max(crate::objectid::counter_of(id));
+            max = max.max(Some(crate::objectid::counter_of(id)));
         }
         if seen.insert(id, pi).is_some() {
             push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
         }
     }
-    if prj.next_id <= max {
+    if max.is_some_and(|max| prj.next_id.max(prj.id_floor.0) <= max) {
         push(Severity::Error, tr("The next free id is already in use").into(), None, true);
     }
 
@@ -145,8 +153,18 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     if !prj.device_tables_agree() {
         push(Severity::Warning, tr("Rows of the device tables are not kept under the ids of their device names").to_string(), None, true);
     }
-    if !prj.device_refs_agree() {
+    let (devices_agree, cables_agree, layout_agrees, harnesses_agree) = prj.refs_agree();
+    if !devices_agree {
         push(Severity::Warning, tr("A symbol shows a tag other than the name of its device").to_string(), None, true);
+    }
+    if !cables_agree {
+        push(Severity::Warning, tr("A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable").to_string(), None, true);
+    }
+    if !layout_agrees {
+        push(Severity::Warning, tr("An enclosure or panel item shows a tag other than the name of its device").to_string(), None, true);
+    }
+    if !harnesses_agree {
+        push(Severity::Warning, tr("A harness or a cable accessory shows a tag other than the name of its device").to_string(), None, true);
     }
 
     // Device data.
@@ -230,7 +248,8 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
                 renumbered += 1;
             }
         };
-        let mut next = prj.next_id;
+        // Not below the floor: the ids under it were given before (another branch, an undo).
+        let mut next = prj.next_id.max(prj.id_floor.0);
         let pg = &mut prj.pages[pi];
         fresh(&mut pg.id, &mut next);
         macro_rules! renumber {
@@ -247,9 +266,21 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         prj.adopt_device_ids();
         done.push(tr("Rows of the device tables moved under the ids of their device names").to_string());
     }
-    if !prj.device_refs_agree() {
+    let (devices, cables, layout, harnesses) = prj.refs_agree();
+    if !devices || !cables || !layout || !harnesses {
         prj.bind_devices();
+    }
+    if !devices {
         done.push(tr("Symbols bound to the device of their tag").to_string());
+    }
+    if !cables {
+        done.push(tr("Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag").to_string());
+    }
+    if !layout {
+        done.push(tr("Enclosures and panel items bound to the device of their tag").to_string());
+    }
+    if !harnesses {
+        done.push(tr("Harnesses and cable accessories bound to the device of their tag").to_string());
     }
 
     let tags = used_tags(prj);

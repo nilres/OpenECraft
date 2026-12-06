@@ -315,13 +315,31 @@ done before it is, a bad text merge, or a project copied while it is open. Again
 
 - **Integrity check on open:** the hashes of the files against the index, a parse of every file read, and the
   checks of `check_project_data` (IDs used twice, references to missing objects); a full check can be run by hand.
+  Built (3.17a): every save and commit records the hashes of the files in `journal/folded.json`, the file the
+  operation journal (3.26) takes over, out of git so two branches never conflict on it; opening parses the files
+  whose hash differs (all of them without a record) for conflict markers and names the first file the reader
+  cannot parse; a record that did not change is not written again, and one that cannot be written does not fail
+  the write. Files that differ are listed on every open until this app writes the folder. The hashes are
+  SHA-256 like the rest of the folder code until the operation journal brings BLAKE3.
 - **After a git merge** a file that git merged as text, with both versions in it, is named on open, and
-  `check_project_data --repair` renumbers IDs used twice.
+  `check_project_data --repair` renumbers IDs used twice. Built (3.17a): the files that differ from the recorded
+  hashes come with the loaded project (`Loaded::changed`); the command line answers `open_project`, a
+  `save_project` that read changed files in and a command run with `--project` with them and the data check of
+  `check_project_data` (`management::data_check`, read only), the editor runs the same check and warns when it
+  finds errors. A folder that fails to open at the start is detached from the project the editor restored.
 - **One daily backup:** once a day while the project is edited, `backup.oecz` is replaced by a fresh archive of the
   project, written from memory while people keep working. Only this one backup is kept in the project folder;
-  keeping older copies is left to git or to the storage the project sits on.
+  keeping older copies is left to git or to the storage the project sits on. Built (3.17a): taken before the first
+  save or commit of the day from the project files on disk (those `archive_with` takes), on the calling thread; a
+  folder with a damaged file keeps the backup it has, a failed backup is tried again ten minutes later, and a
+  folder larger than an archive can be read back with (1 GB) gets none. Reading the date of a backup unpacks its
+  `manifest.json` alone.
 - **Before an upgrade** the backup is refreshed, and it is then not replaced for seven days, so the state before the
-  upgrade stays at hand.
+  upgrade stays at hand. Built (3.17a): a backup written by another version of the app counts as an upgrade (also
+  a step back), as does the first backup of a folder without a record (written by a version before 3.17a); a
+  backup dated after today (a clock set wrong) is replaced; the
+  new backup is taken before the new version writes anything and its `manifest.json` names the date it is kept
+  until (`keep_until`).
 - **Repair:** a damaged file is restored from the backup and the operations made since are replayed from the
   operation journal and `history/`, so at most the last moment of work is lost.
 - **Copying safely:** copying or archiving a project from the app first folds the journal; the `.lock` file warns

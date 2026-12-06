@@ -48,6 +48,19 @@ fn the_wizard_plans_and_generates_a_project() {
 }
 
 #[test]
+fn a_generated_project_goes_on_as_the_working_copy_it_replaces() {
+    let mut copy = openecraft_core::sample::demo_project();
+    copy.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
+    let (client, clients) = (copy.client, copy.clients.clone());
+    let mut s = with_project(copy);
+    let answers = json!({ "building": "two_family", "units": 2, "operator": "de-bs-netz", "site": { "street": "Bohlweg 1", "postcode": "38100", "town": "Braunschweig" } });
+    run(&mut s, "generate_meter_cabinet", json!({ "wizard": answers })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!((prj.client, &prj.clients), (client, &clients));
+    assert_eq!(openecraft_core::objectid::client_of(prj.clone().new_id()), client);
+}
+
+#[test]
 fn the_grid_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();

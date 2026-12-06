@@ -18,7 +18,13 @@ Sicherungslasttrennschalter, der mit Trennmessern bestückt ist (Artikel-Untergr
 Er schützt nichts, hat keine eigene Selektivität und der Strom fließt durch ihn
 hindurch; die Last eines Kabels ist der Bemessungsstrom des Artikels, der die Funktion
 an seinem Ende bereitstellt (der Motorantrieb an einem Leistungsschalter, nicht der
-Schalter).
+Schalter). Der Strom fließt durch die Primärseite von Stromwandlern. Die Netzseite
+eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
+die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
+eingebauten Sicherungslasttrennschalters. Eine Leitung, die
+an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
+einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
+(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter.
 
 ## Elektrische Berechnungen und Nachweise
 
@@ -29,7 +35,8 @@ Schalter).
   IEC 60364-4-41, -4-43): die Quelle aus den Kurzschlussströmen am Einspeisepunkt (mit
   ihrem R/X) oder aus einem Transformator (Bemessungsleistung, uk, Kurzschlussverluste,
   Korrekturfaktor KT) und dem vorgelagerten Netz (S''kQ); die Kabel von der Einspeisung
-  zu jeder Schutzeinrichtung und weiter bis zum Ende ihres Stromkreises;
+  zu jeder Schutzeinrichtung und weiter bis zum Ende ihres Stromkreises (durch
+  Sicherungslasttrennschalter und die Primärseite von Stromwandlern);
   Asynchronmotoren am Netz tragen ILR / IrM = 5 (oder `Locked rotor current`) bei, wenn
   sie 1 % des Stroms der Einspeisung überschreiten. Die Schutzeinrichtungen des Netzes
   mit ihren Zeit-Strom-Bändern (IEC 60898-1 B / C / D / K / Z, Motorschutz Klasse 10,
@@ -54,6 +61,60 @@ Schalter).
   ab. Die Koordinationstabellen (Selektivitäts- und Back-up-Grenzen in kA nach
   Artikelnummer) werden im Fenster und mit `coordination_table` bearbeitet. Auswertungen
   *Kurzschluss und Abschaltung*, *Selektivität* (mit ihrer Grundlage);
+- *Bemessungswerte der Sammelschienen* (IEC 61439-1): jedes Sammelschienensystem des
+  Schaltschrankaufbaus gegen die Kurzschlussströme an seinen Schienen (die an den von
+  ihnen gespeisten Betriebsmitteln, sonst die am vorgelagerten Schutzorgan oder der
+  Einspeisung) mit seinem `Rated short-time withstand current: 25 kA 1 s` (`Icw`;
+  darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
+  peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
+  Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
+- *Bemessungswerte der Schaltgerätekombination (IEC 61439)* (IEC 61439-1, -2): jede
+  Schaltgerätekombination des Schaltschrankaufbaus (eine Anreihung oder ein einzelner
+  Schrank) mit den in ihren Eigenschaften angegebenen Bemessungswerten
+  (Bemessungsstrom InA, Bemessungsbelastungsfaktor, Icw mit seiner Zeit, Ipk, Icc mit
+  der größten Schutzeinrichtung, für die er gilt, Schutzart, Form der inneren
+  Unterteilung): InA gegen die Bemessungsströme ihrer Einspeise-Schutzeinrichtungen
+  und gegen den Strom, der einfließen kann (durch sie, sonst durch die vorgelagerten
+  Schutzeinrichtungen oder von der Einspeisung), die Abgänge mit dem
+  Bemessungsbelastungsfaktor (sonst dem der Tabelle 101 nach ihrer Anzahl) gegen InA;
+  Icw (darüber zählt die Energie, die die Schutzeinrichtung an oder vor den
+  Einspeiseklemmen durchlässt), Ipk und Icc gegen die Kurzschlussströme an den
+  Einspeiseklemmen und an ihren Sammelschienen, Icc nur mit einer Schutzeinrichtung an
+  oder vor den Einspeiseklemmen, die nicht größer ist als die, für die er gilt.
+  Auswertung *Bemessungswerte der Schaltgerätekombination (IEC 61439)*, Befehl
+  `assembly_ratings`;
+- *Erwärmungsnachweis* (IEC 61439-1, 10.10.4), je Gehäuse des Aufbaus und getrennt
+  von seiner Kühlungsabschätzung: jeder Stromkreis ist mit 80 % des Bemessungsstroms
+  seiner Betriebsmittel belastet, ein Betriebsmittel, dessen Artikel einen
+  `Rated current` hat, zählt also mit 0,8² = 64 % seiner `Power loss` (die Verluste
+  wachsen mit I²), andere Betriebsmittel mit ihrer ganzen Verlustleistung, die
+  zusätzliche Verlustleistung des Gehäuses ganz. Ein einzelnes Abteil bis 630 A, dessen
+  Gehäuseartikel seine zulässige Verlustleistung angibt (`Permissible power loss: 250 W`
+  oder `Power loss at 20 K: 87.2 W`), ist nachgewiesen, wenn die Verlustleistung darin
+  bleibt und die Betriebsmittel die Luft bei der Erwärmung vertragen, die der Hersteller
+  angibt (10.10.4.2). Sonst, bis 1600 A, das Verfahren von IEC/TR 60890 (10.10.4.3): die
+  wirksame Kühlfläche Ae aus den Flächen des Gehäuses und ihren Flächenfaktoren (Dach
+  1,4, abgedecktes Dach 0,7, freie Seiten 0,9, Seiten an einer Wand oder einem Nachbarn
+  0,5, kein Boden), die Lufterwärmung auf halber Höhe Δt0.5 = d · k · P^x und oben
+  Δt1.0 = c · Δt0.5 (x = 0,804 ohne und 0,715 mit Lüftungsöffnungen, d aus den
+  waagerechten Zwischenböden, k und c aus den Kurven des Berichts nach Ae, dem
+  Lufteintritt und der Form des Gehäuses; bis Ae = 1,25 m² Δt0.75 bis zum Dach; breiter
+  als 1,5 m oder über 11,5 m² in gedachten Abschnitten) und die Lufttemperatur (35 °C
+  Umgebung oder die höchste Umgebungstemperatur des Gehäuses, wenn sie höher ist) an
+  der Oberkante jedes Betriebsmittels gegen die höchste Umgebungstemperatur seines
+  Artikels (`Max temperature`, `Operating temperature`) oder, ohne sie, die höchste
+  Lufttemperatur der Aufbauprüfungen für Betriebsmittel ohne Daten. Über 1600 A, mit
+  mehr als drei Zwischenböden oder einem Luftaustritt kleiner als das 1,1-Fache des
+  Eintritts muss die Erwärmung durch Prüfung nachgewiesen werden. Näherungen: der
+  Bemessungsstrom eines Gehäuses ist der größte Bemessungsstrom seiner Betriebsmittel,
+  die Stromkreise werden zusammen nicht auf ihn begrenzt, unter halber Höhe wird die
+  Gerade fortgesetzt, Lüftungsöffnungen von Gehäusen bis 1,25 m² zählen nicht (alles
+  auf der sicheren Seite), und k und c sind aus den Kurven von IEC/TR 60890 abgelesene
+  Punkte (wie im Electrical installation handbook von ABB tabelliert), linear
+  interpoliert.
+  Auswertung *Erwärmungsnachweis (IEC 61439-1)*; die Prüfung warnt, wenn die
+  Verlustleistung oder die Luft an einem Betriebsmittel zu hoch ist, der Befehl
+  `temperature_rise` gibt die Faktoren aus;
 - *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`), die Last jeder Schutzeinrichtung, Bedarf mit dem

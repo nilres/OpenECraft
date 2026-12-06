@@ -99,6 +99,9 @@ pub fn paste_items(prj: &mut Project, enc: usize, clip: &PanelClip, face: Face, 
     for src in &clip.items {
         let id = mapping[&src.id];
         let mut it = PanelItem { id, x: src.x + at.x, y: src.y + at.y, face, group: groups.get(&src.group).copied().unwrap_or(0), ..src.clone() };
+        // The clip may come from another project: its devices are looked up here by their tags.
+        it.set_tag(src.tag.clone());
+        it.set_owner_device(src.owner_device.clone());
         if it.mounted_on != 0 {
             it.mounted_on = mapping.get(&it.mounted_on).copied().unwrap_or(0);
         }

@@ -54,6 +54,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project` with a path without extension makes a project folder. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/` and `data/`. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
+- **Integrity and backups of a project folder:** every write records the hashes of the
+  files in `journal/folded.json` (kept out of git). `open_project` checks the files that
+  differ from them: a file git merged as text with both versions in it, or one that is
+  no valid JSON, is named and the project is not opened. When files changed since this
+  app last wrote the folder (a merge, a pull), the answer of `open_project`, of
+  `save_project` that read them in and of a command run with `--project` lists them
+  (`changed_files`) and holds the data check of `check_project_data` (`data_check`: ids,
+  references, options, subprojects, without the other checks; nothing is written); they
+  are listed on every open until the folder is written again. `--repair` renumbers ids
+  used twice. Before the first change of a day the folder gets one backup of its project
+  files, `backup.oecz`, replaced at the first change of a later day; the backup taken when
+  another version (an upgrade or a step back) or the first version with backups changes
+  the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
+  like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind
@@ -91,22 +105,33 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the files as text and writes both versions into them; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
-- **Ids of new objects.** Every copy of a split project starts the ids of its new
-  objects at a random place above the ids in use, so that two people who add objects
-  on their branches do not give them the same ids (ids therefore grow in steps, by up
-  to 67 million per editing session that adds objects). This is a safeguard with
-  limits, not a guarantee:
-  - The chance of about 1 in 30 000 for two copies edited at the same time holds while
-    each adds fewer than 1 024 objects. A session that imports a large macro or copies
-    many pages spans many of the places ids start at: two copies that each add about
-    50 000 objects meet roughly 1 time in 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` reports ids used more than
-    once and `--repair` renumbers them: run it after a merge. A reference to such an id
-    (a connection to an object) cannot tell which of the two objects it meant and may
-    end up on the wrong one, so look at what the repair names.
-  - Only the session that edits a project starts its ids anew; reading one (the
-    comparison, a template, the project database) does not, and a project made from a
-    template counts on.
+- **Ids of new objects.** Every computer that edits a split project or project folder
+  creates its objects under a client number of its own, so two people who add objects
+  on their branches do not give them the same ids. The number is picked at random among
+  the unused ones of 1 to 63 the first time a computer edits the project and is
+  registered in `data/clients/<n>.json` with an ID made from a random ID of the computer
+  and the project, so a new clone on the same computer takes it again. The counter of
+  the ids of a working copy is not part of the project files: each computer keeps it in
+  `computer.json` in its local data folder (on Windows `%LOCALAPPDATA%`, which a roaming
+  profile does not take along), which the editor and the command line share, so an id
+  is not given twice after a branch switch or an undo either. Where that file cannot be
+  written (no data folder, a browser that keeps no storage), a run takes an unused
+  number for itself and registers none.
+  - Two computers that picked the same number before either pushed (about 1 in 63 for
+    two copies) meet in a merge conflict of `data/clients/<n>.json`. The local copy is
+    not renumbered yet: close the project in the editor and end any MCP session on it,
+    abort the merge (`git merge --abort`), reset the branch to the one pulled, open the
+    project again and make the local changes again; the computer then takes another
+    number.
+  - Two copies of one project edited at the same time on one computer (two clones or
+    worktrees open in two editors, or the editor and an MCP session) share its number
+    and can give the same ids. Run `openecraft-cli -p plant/plant.oecp check_project_data`
+    after merging them: it reports ids used more than once and `--repair` renumbers
+    them.
+  - Only the session that edits a project takes a number; reading one (the comparison,
+    a template, the project database) does not. A project made from a template counts
+    on as client 0 until it is saved as a project folder or split project; then it takes
+    the computer's number like any working copy. A single project file stays client 0.
 - **Changes of another program while the project is open** (a `git pull`, a second
   editor): saving writes only the files this side changed and keeps the others; the
   editor and an MCP session then read the project again, so that it shows both. A

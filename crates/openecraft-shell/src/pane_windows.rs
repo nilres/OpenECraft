@@ -268,6 +268,24 @@ impl PaneWindows {
         }
     }
 
+    /// Closes the window `id` with its panes (the close button of the window), like the
+    /// close buttons of its tabs: none of them goes back into the main window but the
+    /// page, which is never closed. A window of a project is closed with `close`: the
+    /// caller may keep its project (unsaved changes) and its window comes back.
+    pub fn discard(&mut self, main: &mut Tree<Pane>, id: u32) {
+        let Some(w) = self.get(id) else { return };
+        if w.project().is_some() {
+            return self.close(main, id);
+        }
+        let page = w.panes().contains(&Pane::Page);
+        self.list.retain(|w| w.id != id);
+        if page {
+            dock::show(main, Pane::Page);
+            self.drop_start(main);
+            main.make_active(|_, tile| matches!(tile, Tile::Pane(Pane::Page)));
+        }
+    }
+
     /// Closes every window (Reset pane layout, Gather windows of a missing monitor).
     pub fn close_all(&mut self, main: &mut Tree<Pane>) {
         for id in self.ids() {
