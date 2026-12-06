@@ -649,6 +649,16 @@ fn folders_of_two_file_systems_at_one_path_keep_apart() {
 }
 
 #[test]
+fn folders_of_two_file_systems_at_one_path_are_not_equal() {
+    let (a, b): (Fs, Fs) = (fsys::MemoryFs::shared(), fsys::MemoryFs::shared());
+    let manifest = PathBuf::from("/mem/equal/plant/Plant.oecproj");
+    let folder = ProjectFolder::create_at_in(&a, &manifest, &demo_project()).unwrap();
+    assert_eq!(ProjectFolder::open_in(&a, &manifest).unwrap(), folder);
+    let elsewhere = ProjectFolder { fs: b, ..folder.clone() };
+    assert_ne!(elsewhere, folder, "the same path on another file system is another folder");
+}
+
+#[test]
 fn an_import_on_a_memory_file_system_keeps_its_backup_there() {
     let memory = fsys::MemoryFs::shared();
     let mem: Fs = memory.clone();

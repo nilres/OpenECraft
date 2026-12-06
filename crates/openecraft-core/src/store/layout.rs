@@ -161,7 +161,7 @@ pub struct ProjectFolder {
 
 impl PartialEq for ProjectFolder {
     fn eq(&self, other: &ProjectFolder) -> bool {
-        self.manifest_path == other.manifest_path && self.manifest == other.manifest
+        self.fs.id() == other.fs.id() && self.manifest_path == other.manifest_path && self.manifest == other.manifest
     }
 }
 
