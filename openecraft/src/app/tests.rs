@@ -247,13 +247,15 @@ fn a_stored_project_that_cannot_be_read_leaves_the_demo_without_the_file() {
     let app = App::new(&cc);
     // Saving the demo must not replace the file the copy belonged to.
     assert_eq!(app.session.file_name, None);
-    // A readable copy keeps its file. (The project shown may be the copy of the app's
-    // store, which `App::new` reads too.)
-    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    assert_eq!(app.session.prj.info.name, openecraft_core::sample::demo_project().info.name);
+    // A readable copy is shown and keeps its file.
+    let mut prj = Project::default();
+    prj.info.name = "Stored".into();
+    storage.set_string("project_packed", openecraft_core::archive::pack(&prj));
     let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
     cc.storage = Some(&storage);
     let app = App::new(&cc);
-    assert_eq!(app.session.file_name.as_deref(), Some("plant.oec"));
+    assert_eq!((app.session.prj.info.name.as_str(), app.session.file_name.as_deref()), ("Stored", Some("plant.oec")));
 }
 
 #[test]

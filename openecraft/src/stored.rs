@@ -4,6 +4,17 @@
 
 use serde::{de::DeserializeOwned, Serialize};
 
+/// The app's store: the autosaved project, chats, sign-ins and kept changes. The tests
+/// of this crate get one of their own per test (thread), never the user's.
+pub fn app_store() -> openecraft_ui::io::Store {
+    if cfg!(test) {
+        let dir = std::env::temp_dir().join(format!("openecraft-test-store-{}-{:?}", std::process::id(), std::thread::current().id()));
+        openecraft_ui::io::Store::at(dir.display().to_string())
+    } else {
+        openecraft_ui::io::Store::new("OpenECraft")
+    }
+}
+
 pub fn get<T: DeserializeOwned>(storage: &dyn eframe::Storage, key: &str) -> Option<T> {
     storage.get_string(key).and_then(|text| openecraft_ui::io::stored(&text))
 }

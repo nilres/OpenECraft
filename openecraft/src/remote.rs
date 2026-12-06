@@ -307,7 +307,7 @@ impl Remote {
         self.ctx = Some(ctx.clone());
         self.sign_in.attach(ctx);
         if self.kept_store.is_none() {
-            let store = Store::new("OpenECraft");
+            let store = crate::stored::app_store();
             store.load(ctx, KEPT_KEY);
             self.kept_store = Some(store);
         }
