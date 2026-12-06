@@ -8,6 +8,7 @@
 //!
 //! Part models come from FreeCAD as STEP files, like those of every other MCAD system.
 
+use openecraft_core::panel::EnclosureExt;
 use crate::export3d::{self, Solid};
 use crate::model::Project;
 use crate::panel::{self, Enclosure, ItemKind, PanelItem};

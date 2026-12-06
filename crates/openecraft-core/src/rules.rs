@@ -15,182 +15,11 @@ use crate::issue::{Issue, Severity};
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::rules::{Check, Condition, Level, LimitOverrides, Limits, Op, RuleSet, Scope};
 
-impl Default for Limits {
-    fn default() -> Self {
-        Limits {
-            voltage_drop: crate::sizing::VOLTAGE_DROP_LIMIT,
-            disconnect_final: 0.4,
-            disconnect_distribution: 5.0,
-            min_cross_section_power: 0.0,
-            min_cross_section_control: 0.0,
-            load_reserve: 0.0,
-            max_unbalance: 0.0,
-            total_selectivity: false,
-            shield_drive_cables: true,
-            shield_analog_cables: false,
-            surge_protection: false,
-        }
-    }
-}
-
-impl Limits {
-    /// Takes over the stricter values of a rule set.
-    fn tighten(&mut self, o: &LimitOverrides) {
-        let lower = |v: &mut f32, o: Option<f32>| {
-            if let Some(x) = o.filter(|x| *x > 0.0) {
-                *v = if *v > 0.0 { v.min(x) } else { x };
-            }
-        };
-        lower(&mut self.voltage_drop, o.voltage_drop);
-        lower(&mut self.disconnect_final, o.disconnect_final);
-        lower(&mut self.disconnect_distribution, o.disconnect_distribution);
-        lower(&mut self.max_unbalance, o.max_unbalance);
-        for (v, x) in [
-            (&mut self.min_cross_section_power, o.min_cross_section_power),
-            (&mut self.min_cross_section_control, o.min_cross_section_control),
-            (&mut self.load_reserve, o.load_reserve),
-        ] {
-            *v = v.max(x.unwrap_or(0.0));
-        }
-        for (v, x) in [
-            (&mut self.total_selectivity, o.total_selectivity),
-            (&mut self.shield_drive_cables, o.shield_drive_cables),
-            (&mut self.shield_analog_cables, o.shield_analog_cables),
-            (&mut self.surge_protection, o.surge_protection),
-        ] {
-            *v |= x.unwrap_or(false);
-        }
-    }
-
-    /// Share of a rating that may be used, 0 … 1.
-    pub fn usable(&self) -> f32 {
-        (1.0 - self.load_reserve / 100.0).clamp(0.0, 1.0)
-    }
-}
-
-impl Scope {
-    pub const ALL: [Scope; 7] = [Scope::Project, Scope::Page, Scope::Device, Scope::Part, Scope::Cable, Scope::Connection, Scope::Potential];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Scope::Project => tr("Project"),
-            Scope::Page => tr("Pages"),
-            Scope::Device => tr("Devices"),
-            Scope::Part => tr("Parts"),
-            Scope::Cable => tr("Cables"),
-            Scope::Connection => tr("Connections"),
-            Scope::Potential => tr("Potentials"),
-        }
-    }
-
-    /// Fields of the items (besides `tech:<name>` of parts and `prop:<name>` of the project).
-    pub fn fields(self) -> &'static [&'static str] {
-        match self {
-            Scope::Project => &["name", "description", "company", "creator", "date", "revision"],
-            Scope::Page => &["name", "description", "function", "location", "kind"],
-            Scope::Device => &["tag", "description", "part", "parts", "manufacturer"],
-            Scope::Part => &["number", "type_number", "order_number", "manufacturer", "supplier", "description", "group", "certificates", "voltage", "current", "power", "datasheet"],
-            Scope::Cable => &["tag", "type", "cores", "cross_section", "length", "part", "shielded", "bus"],
-            Scope::Connection => &["potential", "kind", "color", "cross_section", "cable", "number", "from", "to"],
-            Scope::Potential => &["name", "kind", "voltage", "color", "cross_section", "description"],
-        }
-    }
-}
-
-impl Op {
-    pub const ALL: [Op; 11] = [Op::NotEmpty, Op::Empty, Op::Equals, Op::NotEquals, Op::Contains, Op::NotContains, Op::StartsWith, Op::OneOf, Op::NoneOf, Op::AtLeast, Op::AtMost];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Op::NotEmpty => tr("is not empty"),
-            Op::Empty => tr("is empty"),
-            Op::Equals => tr("equals"),
-            Op::NotEquals => tr("does not equal"),
-            Op::Contains => tr("contains"),
-            Op::NotContains => tr("does not contain"),
-            Op::StartsWith => tr("starts with"),
-            Op::OneOf => tr("is one of"),
-            Op::NoneOf => tr("is none of"),
-            Op::AtLeast => tr("is at least"),
-            Op::AtMost => tr("is at most"),
-        }
-    }
-
-    pub fn needs_value(self) -> bool {
-        !matches!(self, Op::NotEmpty | Op::Empty)
-    }
-}
-
 /// First number of a text ("1.5 mm²" → 1.5).
 fn number(text: &str) -> Option<f32> {
     let start = text.find(|c: char| c.is_ascii_digit())?;
     let num: String = text[start..].chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
     num.replace(',', ".").parse().ok()
-}
-
-impl Condition {
-    pub fn new(field: &str, op: Op, value: &str) -> Condition {
-        Condition { field: field.into(), op, value: value.into() }
-    }
-
-    pub fn holds(&self, item: &Item) -> bool {
-        let v = item.get(&self.field);
-        let (lv, want) = (v.to_lowercase(), self.value.trim().to_lowercase());
-        let list = || want.split(',').map(str::trim).filter(|s| !s.is_empty()).any(|w| w == lv.trim());
-        match self.op {
-            Op::NotEmpty => !v.trim().is_empty(),
-            Op::Empty => v.trim().is_empty(),
-            Op::Equals => lv.trim() == want,
-            Op::NotEquals => lv.trim() != want,
-            Op::Contains => lv.contains(&want),
-            Op::NotContains => !lv.contains(&want),
-            Op::StartsWith => lv.trim().starts_with(&want),
-            Op::OneOf => list(),
-            Op::NoneOf => !list(),
-            Op::AtLeast => matches!((number(&v), number(&want)), (Some(a), Some(b)) if a >= b - 1e-6),
-            Op::AtMost => matches!((number(&v), number(&want)), (Some(a), Some(b)) if a <= b + 1e-6),
-        }
-    }
-
-    pub fn text(&self) -> String {
-        if self.op.needs_value() {
-            format!("{} {} {}", self.field, self.op.title(), self.value)
-        } else {
-            format!("{} {}", self.field, self.op.title())
-        }
-    }
-}
-
-impl Level {
-    pub const ALL: [Level; 3] = [Level::Error, Level::Warning, Level::Info];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Level::Error => tr("Error"),
-            Level::Warning => tr("Warning"),
-            Level::Info => tr("Info"),
-        }
-    }
-
-    pub fn severity(self) -> Severity {
-        match self {
-            Level::Error => Severity::Error,
-            Level::Warning => Severity::Warning,
-            Level::Info => Severity::Info,
-        }
-    }
-}
-
-impl Check {
-    pub fn new(scope: Scope, when: &[(&str, Op, &str)], require: (&str, Op, &str), level: Level, message: &str) -> Check {
-        Check {
-            scope,
-            when: when.iter().map(|w| Condition::new(w.0, w.1, w.2)).collect(),
-            require: Condition::new(require.0, require.1, require.2),
-            level,
-            message: message.into(),
-        }
-    }
 }
 
 /// Built-in rule libraries.
@@ -505,6 +334,47 @@ pub fn import(text: &str) -> Result<Vec<RuleSet>, String> {
 
 pub fn export(sets: &[RuleSet]) -> String {
     serde_json::to_string_pretty(sets).unwrap_or_default()
+}
+
+/// Behaviour of [`Level`] that needs more than the model.
+pub trait LevelExt {
+    fn severity(self) -> Severity;
+}
+
+impl LevelExt for Level {
+    fn severity(self) -> Severity {
+        match self {
+            Level::Error => Severity::Error,
+            Level::Warning => Severity::Warning,
+            Level::Info => Severity::Info,
+        }
+    }
+}
+
+/// Behaviour of [`Condition`] that needs more than the model.
+pub trait ConditionExt {
+    fn holds(&self, item: &Item) -> bool;
+}
+
+impl ConditionExt for Condition {
+    fn holds(&self, item: &Item) -> bool {
+        let v = item.get(&self.field);
+        let (lv, want) = (v.to_lowercase(), self.value.trim().to_lowercase());
+        let list = || want.split(',').map(str::trim).filter(|s| !s.is_empty()).any(|w| w == lv.trim());
+        match self.op {
+            Op::NotEmpty => !v.trim().is_empty(),
+            Op::Empty => v.trim().is_empty(),
+            Op::Equals => lv.trim() == want,
+            Op::NotEquals => lv.trim() != want,
+            Op::Contains => lv.contains(&want),
+            Op::NotContains => !lv.contains(&want),
+            Op::StartsWith => lv.trim().starts_with(&want),
+            Op::OneOf => list(),
+            Op::NoneOf => !list(),
+            Op::AtLeast => matches!((number(&v), number(&want)), (Some(a), Some(b)) if a >= b - 1e-6),
+            Op::AtMost => matches!((number(&v), number(&want)), (Some(a), Some(b)) if a <= b + 1e-6),
+        }
+    }
 }
 
 #[cfg(test)]

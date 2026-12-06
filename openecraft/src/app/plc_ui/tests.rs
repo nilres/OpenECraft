@@ -1,3 +1,4 @@
+use openecraft_core::plc_hw::HardwareExt;
 use super::*;
 
 #[test]

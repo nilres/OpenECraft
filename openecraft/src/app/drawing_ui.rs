@@ -2,6 +2,7 @@
 //! images, connection and cable definitions, property placement, and the
 //! connection / cable / layer navigators.
 
+use openecraft_core::ops::ClipExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;

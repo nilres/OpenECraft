@@ -3,6 +3,7 @@
 //! lists of [`crate::production`]); the programs carry no date, so that unchanged
 //! machining gives the same program (checksums of the hand-off).
 
+use crate::manufacturing::machines::ToolExt;
 use super::machines::{Dialect, Machine};
 use super::num;
 use super::strategy::{OpKind, Plan};

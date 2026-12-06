@@ -32,6 +32,7 @@
 //! cabinet a way along its back and its sides costs less than one through the air in
 //! front of the devices.
 
+use crate::panel::EnclosureExt;
 use super::{Class, PathKind, ReserveMode, RouteKind, RoutingRules};
 use crate::model::Project;
 use crate::panel::{self, Enclosure, ItemKind, PanelItem, PLATE_Z};

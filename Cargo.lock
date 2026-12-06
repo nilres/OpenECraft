@@ -3608,7 +3608,9 @@ dependencies = [
  "openecraft-integration",
  "openecraft-jobs",
  "openecraft-parts",
+ "openecraft-query",
  "openecraft-session",
+ "serde",
  "serde_json",
 ]
 
@@ -3746,6 +3748,7 @@ dependencies = [
  "miniz_oxide 0.8.9",
  "openecraft-base",
  "openecraft-i18n",
+ "openecraft-model",
  "openecraft-parts",
  "openecraft-query",
  "png 0.18.1",
@@ -3881,6 +3884,22 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-parts",
  "serde_json",
+]
+
+[[package]]
+name = "openecraft-model"
+version = "0.1.5"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "openecraft-base",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "openecraft-query",
+ "rstar",
+ "serde",
+ "serde_json",
+ "serde_path_to_error",
+ "sha2 0.10.9",
 ]
 
 [[package]]

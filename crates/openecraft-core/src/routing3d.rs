@@ -16,11 +16,12 @@
 //! coordinates ([`crate::panel::positions`]: enclosure coordinates of the whole layout,
 //! x right, y down, z from the rear walls).
 
+use crate::panel::EnclosureExt;
 use crate::model::{Cable, Project};
 use crate::netlist::{Connection, Netlist, PinRef};
 use crate::panel::{self, Face, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
 use crate::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, HashMap};
 
 pub mod bundles;
@@ -36,281 +37,9 @@ pub use controls::{add_control, control_points, move_control, remove_control};
 pub use shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
 pub use crate::model::routing3d::ShieldEnds;
 pub use crate::model::routing3d::{Class, ControlPoint, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, RoutingPath, RoutingRules, ZoneKind};
+pub use crate::model::routing3d::german_zones;
 
 // ---------------------------------------------------------------------- rules
-
-impl Class {
-    pub const ALL: [Class; 4] = [Class::Power, Class::Control, Class::Signal, Class::Fluid];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Class::Power => tr("Power"),
-            Class::Control => tr("Control"),
-            Class::Signal => tr("Signal"),
-            Class::Fluid => tr("Fluid"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Class::Power => "power",
-            Class::Control => "control",
-            Class::Signal => "signal",
-            Class::Fluid => "fluid",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Class> {
-        Class::ALL.into_iter().find(|c| c.key() == key.trim().to_ascii_lowercase())
-    }
-
-    pub fn bit(self) -> u8 {
-        1 << self as u8
-    }
-
-    /// The two classes must be kept apart: power from signals and from fluids.
-    pub fn keeps_apart(self, other: Class) -> bool {
-        matches!((self, other), (Class::Power, Class::Signal) | (Class::Signal, Class::Power) | (Class::Power, Class::Fluid) | (Class::Fluid, Class::Power))
-    }
-
-    /// Bits of the classes this one keeps apart from.
-    pub fn apart_bits(self) -> u8 {
-        Class::ALL.into_iter().filter(|c| self.keeps_apart(*c)).fold(0, |m, c| m | c.bit())
-    }
-}
-
-impl RouteKind {
-    pub fn title(self) -> &'static str {
-        match self {
-            RouteKind::Wire => tr("Wire"),
-            RouteKind::Cable => tr("Cable"),
-            RouteKind::Tube => tr("Tube"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            RouteKind::Wire => "wire",
-            RouteKind::Cable => "cable",
-            RouteKind::Tube => "tube",
-        }
-    }
-}
-
-impl PathKind {
-    pub const ALL: [PathKind; 4] = [PathKind::Any, PathKind::Wires, PathKind::Cables, PathKind::Tubes];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            PathKind::Any => tr("Wires, cables and tubes"),
-            PathKind::Wires => tr("Wires"),
-            PathKind::Cables => tr("Cables"),
-            PathKind::Tubes => tr("Tubes"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            PathKind::Any => "any",
-            PathKind::Wires => "wires",
-            PathKind::Cables => "cables",
-            PathKind::Tubes => "tubes",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<PathKind> {
-        PathKind::ALL.into_iter().find(|k| k.key() == key.trim().to_ascii_lowercase())
-    }
-
-    pub fn accepts(self, kind: RouteKind) -> bool {
-        matches!((self, kind), (PathKind::Any, _) | (PathKind::Wires, RouteKind::Wire) | (PathKind::Cables, RouteKind::Cable) | (PathKind::Tubes, RouteKind::Tube))
-    }
-}
-
-impl RoutingPath {
-    /// Usable cross-section in mm² (without the reserve).
-    pub fn capacity(&self) -> f32 {
-        std::f32::consts::PI / 4.0 * self.width * self.width * (1.0 - self.reserve.clamp(0.0, 100.0) / 100.0)
-    }
-
-    pub fn length(&self) -> f32 {
-        grid::length(&self.points)
-    }
-}
-
-impl ReserveMode {
-    pub fn title(self) -> String {
-        match self {
-            ReserveMode::Keepout => tr("Keep free").to_string(),
-            ReserveMode::For(c) => tr_fmt!("Only {}", c.title()),
-        }
-    }
-}
-
-impl ShieldEnds {
-    pub const ALL: [ShieldEnds; 4] = [ShieldEnds::Both, ShieldEnds::First, ShieldEnds::Second, ShieldEnds::None];
-
-    pub fn is_both(&self) -> bool {
-        *self == ShieldEnds::Both
-    }
-
-    pub fn title(self) -> &'static str {
-        match self {
-            ShieldEnds::Both => tr("Both ends"),
-            ShieldEnds::First => tr("First end only"),
-            ShieldEnds::Second => tr("Second end only"),
-            ShieldEnds::None => tr("Not connected"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            ShieldEnds::Both => "both",
-            ShieldEnds::First => "first",
-            ShieldEnds::Second => "second",
-            ShieldEnds::None => "none",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<ShieldEnds> {
-        ShieldEnds::ALL.into_iter().find(|k| k.key() == key.trim().to_ascii_lowercase())
-    }
-
-    /// The shield is connected at end 0 or 1.
-    pub fn connects(self, end: usize) -> bool {
-        matches!((self, end), (ShieldEnds::Both, _) | (ShieldEnds::First, 0) | (ShieldEnds::Second, 1))
-    }
-}
-
-impl Default for RoutingRules {
-    fn default() -> Self {
-        RoutingRules {
-            grid: 25.0,
-            clearance: 5.0,
-            free_factor: 2.0,
-            segregation: 100.0,
-            segregation_factor: 4.0,
-            wires_3d: false,
-            reuse_failed_searches: false,
-            bend_wire: 4.0,
-            bend_cable: 4.0,
-            bend_tube: 5.0,
-            cut_wire: 10.0,
-            cut_cable: 100.0,
-            cut_tube: 50.0,
-            cable_reserve: 300.0,
-            pigtail: 50.0,
-            laying: Laying::Surface,
-            slot_depth: 30.0,
-            floor_depth: 60.0,
-            zones: german_zones(),
-        }
-    }
-}
-
-/// The installation zones of DIN 18015-3:2016 for the walls (horizontal 15 - 45 cm above
-/// the floor and below the ceiling, the middle one 100 - 130 cm above the floor for
-/// rooms with worktops, switched off; vertical 10 - 30 cm beside doors, windows and
-/// corners) and the ceiling (20 - 50 cm from the walls), and a zone in the floor like
-/// the one of the ceiling (the standard has none in the floor).
-pub fn german_zones() -> Vec<InstallationZone> {
-    let z = |name: &str, kind: ZoneKind, from: f32, to: f32, on: bool| InstallationZone { name: name.into(), kind, from, to, on };
-    vec![
-        z("ZW-o", ZoneKind::BelowCeiling, 150.0, 450.0, true),
-        z("ZW-m", ZoneKind::AboveFloor, 1000.0, 1300.0, false),
-        z("ZW-u", ZoneKind::AboveFloor, 150.0, 450.0, true),
-        z("ZS-t", ZoneKind::BesideDoors, 100.0, 300.0, true),
-        z("ZS-f", ZoneKind::BesideWindows, 100.0, 300.0, true),
-        z("ZS-e", ZoneKind::BesideCorners, 100.0, 300.0, true),
-        z("ZD-r", ZoneKind::Ceiling, 200.0, 500.0, true),
-        z("ZF", ZoneKind::Floor, 200.0, 500.0, true),
-    ]
-}
-
-impl Laying {
-    pub const ALL: [Laying; 3] = [Laying::Surface, Laying::Wall, Laying::Floor];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            Laying::Surface => "surface",
-            Laying::Wall => "wall",
-            Laying::Floor => "floor",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Laying> {
-        Self::ALL.into_iter().find(|l| l.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            Laying::Surface => tr_const!("Surface-mounted"),
-            Laying::Wall => tr_const!("Flush-mounted in the wall"),
-            Laying::Floor => tr_const!("Flush-mounted in the floor"),
-        }
-    }
-}
-
-impl ZoneKind {
-    pub const ALL: [ZoneKind; 7] = [ZoneKind::AboveFloor, ZoneKind::BelowCeiling, ZoneKind::BesideCorners, ZoneKind::BesideDoors, ZoneKind::BesideWindows, ZoneKind::Floor, ZoneKind::Ceiling];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            ZoneKind::AboveFloor => "above_floor",
-            ZoneKind::BelowCeiling => "below_ceiling",
-            ZoneKind::BesideCorners => "beside_corners",
-            ZoneKind::BesideDoors => "beside_doors",
-            ZoneKind::BesideWindows => "beside_windows",
-            ZoneKind::Floor => "floor",
-            ZoneKind::Ceiling => "ceiling",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<ZoneKind> {
-        Self::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            ZoneKind::AboveFloor => tr_const!("Horizontal, above the floor"),
-            ZoneKind::BelowCeiling => tr_const!("Horizontal, below the ceiling"),
-            ZoneKind::BesideCorners => tr_const!("Vertical, beside the corners"),
-            ZoneKind::BesideDoors => tr_const!("Vertical, beside the doors"),
-            ZoneKind::BesideWindows => tr_const!("Vertical, beside the windows"),
-            ZoneKind::Floor => tr_const!("In the floor, along the walls"),
-            ZoneKind::Ceiling => tr_const!("In the ceiling, along the walls"),
-        }
-    }
-}
-
-impl RoutingRules {
-    pub fn is_default(&self) -> bool {
-        *self == RoutingRules::default()
-    }
-
-    /// Smallest bend radius (mm) of a route of `kind` with the outer `diameter`.
-    pub fn bend_radius(&self, kind: RouteKind, diameter: f32) -> f32 {
-        self.bend(kind) * diameter
-    }
-
-    fn bend(&self, kind: RouteKind) -> f32 {
-        match kind {
-            RouteKind::Wire => self.bend_wire,
-            RouteKind::Cable => self.bend_cable,
-            RouteKind::Tube => self.bend_tube,
-        }
-    }
-
-    fn cut(&self, kind: RouteKind) -> f32 {
-        match kind {
-            RouteKind::Wire => self.cut_wire,
-            RouteKind::Cable => self.cut_cable,
-            RouteKind::Tube => self.cut_tube,
-        }
-    }
-}
 
 // ---------------------------------------------------------------------- results
 
@@ -2228,6 +1957,17 @@ pub fn release(prj: &mut Project, keys: &[String]) -> usize {
     let before = prj.layout.frozen.len();
     prj.layout.frozen.retain(|f| !keys.is_empty() && !keys.contains(&f.key));
     before - prj.layout.frozen.len()
+}
+
+/// Behaviour of [`RoutingPath`] that needs more than the model.
+pub trait RoutingPathExt {
+    fn length(&self) -> f32;
+}
+
+impl RoutingPathExt for RoutingPath {
+    fn length(&self) -> f32 {
+        grid::length(&self.points)
+    }
 }
 
 #[cfg(test)]

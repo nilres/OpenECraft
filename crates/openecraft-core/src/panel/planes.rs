@@ -9,12 +9,13 @@
 //! seen, `z` away from the sheet); the sides of a horizontal plane are seen from above
 //! and from below, the front at the bottom and at the top.
 
+use crate::panel::EnclosureExt;
 use super::{face_frame, in_frame, item_box, item_name, CheckKind, DoorHinge, Enclosure, Face, ItemKind, PLATE_MARGIN, PLATE_THICKNESS};
 use crate::geom::{p, P};
 use crate::issue::Severity;
 use crate::model::Project;
 use crate::parts::vec3::V3;
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 pub use crate::model::panel::{MountingPlane, PlaneKind};
 
 /// Distance of a new plate from its base face (the length of its stand-offs), mm.
@@ -32,40 +33,6 @@ pub const SWING_LOOP: f32 = 150.0;
 
 /// The faces of a cabinet a plane can be parallel to.
 pub const PLANE_BASES: [Face; 6] = [Face::Plate, Face::Left, Face::Right, Face::Rear, Face::Roof, Face::Bottom];
-
-impl PlaneKind {
-    pub const ALL: [PlaneKind; 4] = [PlaneKind::Plate, PlaneKind::Partition, PlaneKind::SwingFrame, PlaneKind::Barrier];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            PlaneKind::Plate => tr("Plate on stand-offs"),
-            PlaneKind::Partition => tr("Partition"),
-            PlaneKind::SwingFrame => tr("Swing frame"),
-            PlaneKind::Barrier => tr("Barrier"),
-        }
-    }
-
-    /// Key in files and on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            PlaneKind::Plate => "plate",
-            PlaneKind::Partition => "partition",
-            PlaneKind::SwingFrame => "swing_frame",
-            PlaneKind::Barrier => "barrier",
-        }
-    }
-
-    /// Partitions and barriers divide the cabinet into compartments
-    /// ([`super::separation`]); plates and swing frames do not.
-    pub fn separates(self) -> bool {
-        matches!(self, PlaneKind::Partition | PlaneKind::Barrier)
-    }
-
-    pub fn from_key(key: &str) -> Option<PlaneKind> {
-        let k = key.trim().to_lowercase().replace(['-', ' '], "_");
-        PlaneKind::ALL.into_iter().find(|x| x.key() == k)
-    }
-}
 
 /// The plane of an enclosure with this id.
 pub fn plane(e: &Enclosure, id: u64) -> Option<&MountingPlane> {

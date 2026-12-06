@@ -3,102 +3,10 @@
 //! and the figures of the time estimate.
 
 use crate::model::Project;
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 pub use crate::model::manufacturing::{Dialect, Machine, MachineKind, Tool, ToolKind};
 
-pub const DEFAULT_SHEET: &str = "drill_mill_iso";
-pub const DEFAULT_BAR: &str = "busbar_cnc";
-
-impl MachineKind {
-    pub const ALL: [MachineKind; 3] = [MachineKind::Machining, MachineKind::Punching, MachineKind::Busbar];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            MachineKind::Machining => tr("Drilling and milling centre"),
-            MachineKind::Punching => tr("Punching machine"),
-            MachineKind::Busbar => tr("Busbar machine"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            MachineKind::Machining => "machining",
-            MachineKind::Punching => "punching",
-            MachineKind::Busbar => "busbar",
-        }
-    }
-
-    pub fn from_key(s: &str) -> Option<MachineKind> {
-        MachineKind::ALL.into_iter().find(|k| k.key() == s.trim())
-    }
-}
-
-impl Dialect {
-    pub const ALL: [Dialect; 4] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv];
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Dialect::Iso => "iso",
-            Dialect::Heidenhain => "heidenhain",
-            Dialect::Punch => "punch",
-            Dialect::Csv => "csv",
-        }
-    }
-
-    pub fn from_key(s: &str) -> Option<Dialect> {
-        Dialect::ALL.into_iter().find(|d| d.key() == s.trim())
-    }
-
-    /// File extension of the programs.
-    pub fn extension(self) -> &'static str {
-        match self {
-            Dialect::Iso => "nc",
-            Dialect::Heidenhain => "h",
-            Dialect::Punch => "pun",
-            Dialect::Csv => "csv",
-        }
-    }
-}
-
-impl ToolKind {
-    pub fn title(self) -> &'static str {
-        match self {
-            ToolKind::Drill => tr("Drill"),
-            ToolKind::Tap => tr("Tap"),
-            ToolKind::Mill => tr("End mill"),
-            ToolKind::PunchRound => tr("Round punch"),
-            ToolKind::PunchRect => tr("Rectangular punch"),
-        }
-    }
-
-    /// Letter of the tool lists (`D4.2`, `M5`, `F10`, `R22.5`, `Q92x92`).
-    fn letter(self) -> char {
-        match self {
-            ToolKind::Drill => 'D',
-            ToolKind::Tap => 'M',
-            ToolKind::Mill => 'F',
-            ToolKind::PunchRound => 'R',
-            ToolKind::PunchRect => 'Q',
-        }
-    }
-}
-
-impl Tool {
-    /// Short name: `D4.2`, `M5`, `F10`, `R22.5`, `Q92x92`.
-    pub fn name(&self) -> String {
-        let n = super::num;
-        match self.kind {
-            ToolKind::PunchRect => format!("Q{}x{}", n(self.diameter), n(self.height)),
-            k => format!("{}{}", k.letter(), n(self.diameter)),
-        }
-    }
-
-    /// A rectangular punch fits a w × h opening (either way round).
-    pub fn fits_rect(&self, w: f32, h: f32) -> bool {
-        let close = |a: f32, b: f32| (a - b).abs() < 0.05;
-        self.kind == ToolKind::PunchRect && ((close(self.diameter, w) && close(self.height, h)) || (close(self.diameter, h) && close(self.height, w)))
-    }
-}
+pub use crate::model::manufacturing::{DEFAULT_BAR, DEFAULT_SHEET};
 
 /// Tool list of the form `D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120` (tool
 /// numbers optional, counted from 1).
@@ -137,44 +45,6 @@ pub fn parse_tools(text: &str) -> Result<Vec<Tool>, String> {
 /// Tool list as text (the inverse of [`parse_tools`]).
 pub fn tools_text(tools: &[Tool]) -> String {
     tools.iter().map(|t| format!("{} T{}", t.name(), t.number)).collect::<Vec<_>>().join("; ")
-}
-
-impl Default for Machine {
-    fn default() -> Self {
-        Machine {
-            id: String::new(),
-            name: String::new(),
-            kind: MachineKind::Machining,
-            dialect: Dialect::Iso,
-            area: (2000.0, 1500.0),
-            max_thickness: 4.0,
-            tools: Vec::new(),
-            rapid: 20000.0,
-            feed: 600.0,
-            hit_time: 2.0,
-            tool_change: 8.0,
-            time_factor: 1.0,
-        }
-    }
-}
-
-impl Machine {
-    /// The tool of a kind whose size is closest to `size` within `tolerance`.
-    pub fn tool(&self, kind: ToolKind, size: f32, tolerance: f32) -> Option<&Tool> {
-        self.tools
-            .iter()
-            .filter(|t| t.kind == kind && (t.diameter - size).abs() <= tolerance + 1e-4)
-            .min_by(|a, b| (a.diameter - size).abs().total_cmp(&(b.diameter - size).abs()))
-    }
-
-    /// The largest tool of a kind not larger than `max`.
-    pub fn largest(&self, kind: ToolKind, max: f32) -> Option<&Tool> {
-        self.tools.iter().filter(|t| t.kind == kind && t.diameter <= max + 1e-4 && (kind != ToolKind::PunchRect || t.height <= max + 1e-4)).max_by(|a, b| a.diameter.total_cmp(&b.diameter))
-    }
-
-    pub fn tool_by_number(&self, number: u32) -> Option<&Tool> {
-        self.tools.iter().find(|t| t.number == number)
-    }
 }
 
 fn tools(list: &str) -> Vec<Tool> {
@@ -231,6 +101,22 @@ pub fn find(prj: &Project, id: &str) -> Option<Machine> {
 /// The machine of an id, or an error naming it.
 pub fn get(prj: &Project, id: &str) -> Result<Machine, String> {
     find(prj, id).ok_or_else(|| tr_fmt!("No machine {}", id))
+}
+
+/// Behaviour of [`Tool`] that needs more than the model.
+pub trait ToolExt {
+    /// Short name: `D4.2`, `M5`, `F10`, `R22.5`, `Q92x92`.
+    fn name(&self) -> String;
+}
+
+impl ToolExt for Tool {
+    fn name(&self) -> String {
+        let n = super::num;
+        match self.kind {
+            ToolKind::PunchRect => format!("Q{}x{}", n(self.diameter), n(self.height)),
+            k => format!("{}{}", k.letter(), n(self.diameter)),
+        }
+    }
 }
 
 #[cfg(test)]

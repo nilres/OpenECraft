@@ -10,6 +10,7 @@
 //! dimensions with the default tolerances. Element order, ids and references follow
 //! the schema (checked against it in the tests).
 
+use openecraft_core::production::FerruleCodeExt;
 use crate::analysis::Analysis;
 use crate::harness::topology;
 use crate::harness::{self, Harness, HarnessWire};

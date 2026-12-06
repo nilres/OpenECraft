@@ -3,95 +3,13 @@
 //! changes size, rectangular patterns of copies, aligning and distributing items and
 //! lining devices up on a mounting rail.
 
+use crate::panel::EnclosureExt;
 use super::{snap_to_rail, Enclosure, ItemKind, PanelItem, SNAP};
 use crate::geom::R;
 use crate::model::Project;
 use openecraft_i18n::tr;
 use std::collections::HashMap;
 pub use crate::model::panel::{Align, Anchor};
-
-impl Align {
-    pub const KINDS: [Align; 5] = [Align::Free, Align::Start(0.0), Align::Center(0.0), Align::End(0.0), Align::Stretch(0.0, 0.0)];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Align::Free => tr("Free"),
-            Align::Start(_) => tr("From start"),
-            Align::Center(_) => tr("Centred"),
-            Align::End(_) => tr("From end"),
-            Align::Stretch(..) => tr("Stretched"),
-        }
-    }
-
-    pub fn same_kind(self, other: Align) -> bool {
-        std::mem::discriminant(&self) == std::mem::discriminant(&other)
-    }
-
-    /// Position and length along an axis of length `len` for an item at `pos` of length
-    /// `size`.
-    pub fn place(self, len: f32, pos: f32, size: f32) -> (f32, f32) {
-        match self {
-            Align::Free => (pos, size),
-            Align::Start(m) => (m, size),
-            Align::Center(o) => ((len - size) / 2.0 + o, size),
-            Align::End(m) => (len - m - size, size),
-            Align::Stretch(a, b) => (a, (len - a - b).max(SNAP)),
-        }
-    }
-
-    /// The same kind of placement for an item where it is now.
-    pub fn capture(self, len: f32, pos: f32, size: f32) -> Align {
-        match self {
-            Align::Free => Align::Free,
-            Align::Start(_) => Align::Start(pos),
-            Align::Center(_) => Align::Center(pos + size / 2.0 - len / 2.0),
-            Align::End(_) => Align::End(len - pos - size),
-            Align::Stretch(..) => Align::Stretch(pos, len - pos - size),
-        }
-    }
-
-    /// Command line form: `free`, `start:20`, `center:0`, `end:20`, `stretch:10,10`.
-    pub fn parse(s: &str) -> Option<Align> {
-        let (kind, rest) = s.trim().split_once(':').unwrap_or((s.trim(), "0"));
-        let nums: Vec<f32> = rest.split(',').filter_map(|v| v.trim().parse().ok()).collect();
-        let a = nums.first().copied().unwrap_or(0.0);
-        Some(match kind.to_lowercase().as_str() {
-            "free" => Align::Free,
-            "start" => Align::Start(a),
-            "center" | "centre" => Align::Center(a),
-            "end" => Align::End(a),
-            "stretch" => Align::Stretch(a, nums.get(1).copied().unwrap_or(a)),
-            _ => return None,
-        })
-    }
-
-    pub fn text(self) -> String {
-        match self {
-            Align::Free => "free".into(),
-            Align::Start(v) => format!("start:{v}"),
-            Align::Center(v) => format!("center:{v}"),
-            Align::End(v) => format!("end:{v}"),
-            Align::Stretch(a, b) => format!("stretch:{a},{b}"),
-        }
-    }
-}
-
-impl Anchor {
-    pub fn is_free(&self) -> bool {
-        self.x == Align::Free && self.y == Align::Free
-    }
-
-    /// Moves (and stretches) an item on a face of size `face`.
-    pub fn apply(&self, it: &mut PanelItem, face: (f32, f32)) {
-        (it.x, it.w) = self.x.place(face.0, it.x, it.w);
-        (it.y, it.h) = self.y.place(face.1, it.y, it.h);
-    }
-
-    /// The anchor of the same kinds for an item where it is now (after moving it).
-    pub fn capture(&self, it: &PanelItem, face: (f32, f32)) -> Anchor {
-        Anchor { x: self.x.capture(face.0, it.x, it.w), y: self.y.capture(face.1, it.y, it.h) }
-    }
-}
 
 /// Places one item by its anchor on its face.
 pub fn apply_one_anchor(e: &Enclosure, it: &mut PanelItem) {
@@ -274,6 +192,45 @@ pub fn arrange_on_rail(e: &mut Enclosure, rail: u64, ids: &[u64], gap: f32) -> b
     capture_anchors(e, ids);
     super::carry_mounts(e,&before,ids);
     at <= if r.horizontal() {r.x+r.w+0.01} else {r.y+r.h+0.01}
+}
+
+/// Behaviour of [`Anchor`] that needs more than the model.
+pub trait AnchorExt {
+    /// Moves (and stretches) an item on a face of size `face`.
+    fn apply(&self, it: &mut PanelItem, face: (f32, f32));
+
+    /// The anchor of the same kinds for an item where it is now (after moving it).
+    fn capture(&self, it: &PanelItem, face: (f32, f32)) -> Anchor;
+}
+
+impl AnchorExt for Anchor {
+    fn apply(&self, it: &mut PanelItem, face: (f32, f32)) {
+        (it.x, it.w) = self.x.place(face.0, it.x, it.w);
+        (it.y, it.h) = self.y.place(face.1, it.y, it.h);
+    }
+
+    fn capture(&self, it: &PanelItem, face: (f32, f32)) -> Anchor {
+        Anchor { x: self.x.capture(face.0, it.x, it.w), y: self.y.capture(face.1, it.y, it.h) }
+    }
+}
+
+/// Behaviour of [`Align`] that needs more than the model.
+pub trait AlignExt {
+    /// Position and length along an axis of length `len` for an item at `pos` of length
+    /// `size`.
+    fn place(self, len: f32, pos: f32, size: f32) -> (f32, f32);
+}
+
+impl AlignExt for Align {
+    fn place(self, len: f32, pos: f32, size: f32) -> (f32, f32) {
+        match self {
+            Align::Free => (pos, size),
+            Align::Start(m) => (m, size),
+            Align::Center(o) => ((len - size) / 2.0 + o, size),
+            Align::End(m) => (len - m - size, size),
+            Align::Stretch(a, b) => (a, (len - a - b).max(SNAP)),
+        }
+    }
 }
 
 #[cfg(test)]

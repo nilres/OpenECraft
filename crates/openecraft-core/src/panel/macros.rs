@@ -4,6 +4,8 @@
 //! point, anchored items at their place on their face. Device items of a macro take
 //! an unplaced device with the same part, otherwise they become accessories.
 
+use crate::panel::EnclosureExt;
+use crate::panel::placement::AnchorExt;
 use super::{apply_one_anchor, part_by_number, snap_to_rail, Align, Anchor, Face, ItemKind, PanelItem, DUCT_PART, DUCT_PROFILE, RAIL_PART, RAIL_PROFILE};
 use crate::geom::P;
 use crate::model::Project;
@@ -19,17 +21,6 @@ const BUILTIN: [&str; 5] = [
     tr_const!("Door handle and document holder"),
     tr_const!("Enclosure light"),
 ];
-
-impl PanelMacro {
-    /// Name to show: built-in macros are translated.
-    pub fn title(&self) -> &str {
-        BUILTIN.iter().find(|n| **n == self.name).map(|n| tr(n)).unwrap_or(&self.name)
-    }
-
-    pub fn is_builtin(&self) -> bool {
-        BUILTIN.contains(&self.name.as_str())
-    }
-}
 
 fn anchored(kind: ItemKind, part: &str, face: Face, (w, h, d): (f32, f32, f32), z: f32, x: Align, y: Align) -> PanelItem {
     PanelItem { kind, part: part.into(), w, h, d, z, face, anchor: Anchor { x, y }, ..Default::default() }
@@ -190,6 +181,24 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
         e.items.push(it);
     }
     ids
+}
+
+/// Behaviour of [`PanelMacro`] that needs more than the model.
+pub trait PanelMacroExt {
+    /// Name to show: built-in macros are translated.
+    fn title(&self) -> &str;
+
+    fn is_builtin(&self) -> bool;
+}
+
+impl PanelMacroExt for PanelMacro {
+    fn title(&self) -> &str {
+        BUILTIN.iter().find(|n| **n == self.name).map(|n| tr(n)).unwrap_or(&self.name)
+    }
+
+    fn is_builtin(&self) -> bool {
+        BUILTIN.contains(&self.name.as_str())
+    }
 }
 
 #[cfg(test)]

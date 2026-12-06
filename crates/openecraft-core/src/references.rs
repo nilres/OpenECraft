@@ -6,7 +6,7 @@ use crate::netlist::PinRef;
 use crate::symbols::{BlockRow, Func, Prim, SymbolDef};
 use std::cell::OnceCell;
 
-pub const PROPERTY: &str = "function.cross_references";
+pub const PROPERTY: &str = crate::properties::CROSS_REFERENCES;
 
 /// The cross reference text of an interruption point that differs from the project's
 /// ([`crate::model::CrossRefs::interruption_text`]).

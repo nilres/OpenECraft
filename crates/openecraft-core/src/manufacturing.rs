@@ -22,36 +22,7 @@ pub use machines::{Dialect, Machine, MachineKind, Tool, ToolKind};
 pub use strategy::{Method, OpKind, Operation, Plan, Strategy};
 
 use crate::model::Project;
-use crate::panel::Face;
-use std::collections::BTreeMap;
 pub use crate::model::manufacturing::Manufacturing;
-
-impl Default for Manufacturing {
-    fn default() -> Self {
-        Manufacturing {
-            machines: Vec::new(),
-            sheet_machine: machines::DEFAULT_SHEET.into(),
-            face_machines: BTreeMap::new(),
-            bar_machine: machines::DEFAULT_BAR.into(),
-            strategy: Strategy::default(),
-            bars: Vec::new(),
-            bar_rules: BarRules::default(),
-            jobs: Vec::new(),
-            feedback: Vec::new(),
-        }
-    }
-}
-
-impl Manufacturing {
-    pub fn is_default(&self) -> bool {
-        *self == Manufacturing::default()
-    }
-
-    /// Id of the machine a face is made on.
-    pub fn machine_of(&self, face: Face) -> &str {
-        self.face_machines.get(face.key()).unwrap_or(&self.sheet_machine)
-    }
-}
 
 /// Index of an enclosure by name.
 pub fn enclosure_index(prj: &Project, name: &str) -> Option<usize> {

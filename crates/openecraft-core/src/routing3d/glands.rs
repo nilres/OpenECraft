@@ -10,6 +10,7 @@
 //!
 //! [`Layout::auto_glands`]: crate::panel::Layout::auto_glands
 
+use crate::panel::EnclosureExt;
 use super::{accessories, cable_diameter, cable_end_tags};
 use crate::geom::p;
 use crate::model::Project;

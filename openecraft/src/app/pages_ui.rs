@@ -335,7 +335,7 @@ impl App {
                 self.session.prj.legacy_mut().pages[i].document = Some(document::Document::new(&name, &loaded.bytes));
             }
             _ => {
-                let i = document::add_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
+                let i = openecraft_core::ops::add_document_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
                 self.goto_page(i, 0);
             }
         }

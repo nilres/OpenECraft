@@ -12,61 +12,16 @@
 //! sheet: its own housing closes the opening (IEC 61439-2, 8.101: separation by the
 //! integral housing of a device).
 
+use crate::panel::EnclosureExt;
 use super::{busbars, item_box, Enclosure, ItemKind, PanelItem};
 use crate::issue::{Issue, Severity};
 use crate::model::{PageKind, Project};
 use crate::netlist::Netlist;
 use crate::parts::vec3::V3;
 use crate::symbols::Func;
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::panel::Separation;
-
-impl Separation {
-    /// "Form 2b".
-    pub fn title(self) -> String {
-        tr_fmt!("Form {}", self.code())
-    }
-
-    /// What the form separates, in a sentence.
-    pub fn description(self) -> &'static str {
-        match self {
-            Separation::Form1 => tr("No internal separation"),
-            Separation::Form2a => tr("Busbars separated from the functional units; terminals not separated from the busbars"),
-            Separation::Form2b => tr("Busbars separated from the functional units; terminals separated from the busbars"),
-            Separation::Form3a => tr("Busbars separated from the functional units, the functional units from each other and the terminals from the functional units; terminals not separated from the busbars"),
-            Separation::Form3b => tr("Busbars separated from the functional units, the functional units from each other and the terminals from the functional units and the busbars"),
-            Separation::Form4a => tr("Busbars and functional units separated from each other; the terminals of each unit in its compartment, separated from the terminals of the other units"),
-            Separation::Form4b => tr("Busbars and functional units separated from each other; the terminals of each unit in a compartment of their own, separated from the unit"),
-        }
-    }
-
-    /// The busbars are separated from the functional units.
-    pub fn busbars_from_units(self) -> bool {
-        self != Separation::Form1
-    }
-
-    /// The functional units are separated from each other.
-    pub fn units_from_each_other(self) -> bool {
-        matches!(self, Separation::Form3a | Separation::Form3b | Separation::Form4a | Separation::Form4b)
-    }
-
-    /// The terminals for external conductors are separated from the busbars.
-    pub fn terminals_from_busbars(self) -> bool {
-        matches!(self, Separation::Form2b | Separation::Form3b | Separation::Form4a | Separation::Form4b)
-    }
-
-    /// The terminals are separated from all functional units (form 3) or from those of
-    /// other units (form 4a) or from all of them (form 4b).
-    pub fn terminals_from_units(self) -> bool {
-        matches!(self, Separation::Form3a | Separation::Form3b | Separation::Form4a | Separation::Form4b)
-    }
-
-    /// The terminals of different units are separated from each other.
-    pub fn terminals_from_each_other(self) -> bool {
-        matches!(self, Separation::Form4a | Separation::Form4b)
-    }
-}
 
 /// The compartments of a cabinet: the cells of its inside between the sheets of its
 /// separating planes, joined where no sheet lies between them.

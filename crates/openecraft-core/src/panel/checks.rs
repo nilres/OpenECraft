@@ -4,6 +4,7 @@
 //! between configurable collision classes and the hot spots of the thermal simulation
 //! ([`super::thermal`]). Manufacturability: [`super::manufacturing`].
 
+use crate::panel::EnclosureExt;
 use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::geom::R;
 use crate::model::Project;
@@ -12,53 +13,6 @@ use crate::issue::Severity;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{BTreeSet, HashMap};
 pub use crate::model::panel::{ClassRule, PanelRules};
-
-impl Default for PanelRules {
-    fn default() -> Self {
-        PanelRules {
-            device_gap: 0.0,
-            duct_gap: 0.0,
-            edge_distance: 0.0,
-            service_space: 0.0,
-            operating_min: 400.0,
-            operating_max: 2000.0,
-            actuator_min: 600.0,
-            actuator_max: 1700.0,
-            terminal_min: 200.0,
-            device_temperature: 55.0,
-            stratification: 1.4,
-            hole_web: 3.0,
-            hole_edge: 3.0,
-            cutout_web: 5.0,
-            min_profile: 50.0,
-            stock_length: 2000.0,
-            busbars_in_totals: false,
-            classes: vec![ClassRule::distance("drive", "signal", 100.0)],
-        }
-    }
-}
-
-impl PanelRules {
-    pub fn is_default(&self) -> bool {
-        *self == PanelRules::default()
-    }
-
-    /// The rule for two classes: the first that names both.
-    pub fn rule(&self, a: &str, b: &str) -> Option<&ClassRule> {
-        self.classes.iter().find(|r| r.matches(a, b))
-    }
-}
-
-impl ClassRule {
-    pub fn distance(a: &str, b: &str, distance: f32) -> ClassRule {
-        ClassRule { a: a.into(), b: b.into(), distance, ignore: false }
-    }
-
-    pub fn matches(&self, a: &str, b: &str) -> bool {
-        let m = |rule: &str, c: &str| rule.trim() == "*" || rule.trim().eq_ignore_ascii_case(c);
-        (m(&self.a, a) && m(&self.b, b)) || (m(&self.a, b) && m(&self.b, a))
-    }
-}
 
 /// The built-in collision classes: key and title.
 pub const CLASSES: [(&str, &str); 10] = [

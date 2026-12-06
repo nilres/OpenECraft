@@ -1,3 +1,4 @@
+use crate::production::SheetExt;
 use super::*;
 use crate::panel::{components, face_point, layout_material, mounting_area, outside, validate, PanelItem, Role, PLATE_Z};
 use crate::production::{drilling, holes_on, sheet_from_key, sheets};

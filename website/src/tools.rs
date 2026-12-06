@@ -5,6 +5,7 @@
 //! the DXF and DWG import with the SVG and PDF exports, the import of parts files.
 //! No UI code; the page shows the JSON answers and nothing is sent anywhere.
 
+use openecraft_core::electrical::ConditionsExt;
 use openecraft_dwg::dwg;
 use openecraft_dxf::dxf_import::DxfOptions;
 use openecraft_core::electrical::{Conditions, Insulation, Supply, Transformer};

@@ -22,6 +22,7 @@ mod installation;
 mod integration;
 mod loads;
 mod marking;
+mod model_crate;
 mod netlist_paths;
 mod panel;
 mod panel_fill;

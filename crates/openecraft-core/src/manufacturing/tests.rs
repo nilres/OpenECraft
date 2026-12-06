@@ -1,4 +1,5 @@
 use super::*;
+use crate::panel::Face;
 use crate::sample::demo_project;
 
 #[test]

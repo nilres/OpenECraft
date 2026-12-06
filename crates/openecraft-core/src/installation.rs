@@ -35,6 +35,7 @@
 //! ([`crate::electrical::circuits`]); a spare one feeds nothing yet: no other device on
 //! the nets behind it.
 
+use crate::panel::EnclosureExt;
 use crate::electrical;
 use crate::geom::{p, P, GRID};
 use crate::issue::{Issue, Severity};

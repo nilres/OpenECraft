@@ -10,6 +10,8 @@
 //! (`leaf_x`), its machining is that of each leaf (a straight cutout over the joint
 //! cut on both).
 
+use crate::production::SheetExt;
+use crate::panel::EnclosureExt;
 use crate::model::Project;
 use crate::panel::{self, doors, Enclosure, Face, Fastening, ItemKind, PanelItem, Sheet, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z, SYSTEMS};
 use crate::production::{sheet_from_key, sheet_holes, sheet_openings, sheets};

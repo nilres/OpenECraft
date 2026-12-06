@@ -2,6 +2,7 @@
 //! mounting assistants (checklist, workbench). They share `PanelUi`; what the panes ask
 //! for (go to the schematic, NC export, mounting page) is handled once per frame.
 
+use openecraft_core::production::SheetExt;
 use super::*;
 
 impl App {

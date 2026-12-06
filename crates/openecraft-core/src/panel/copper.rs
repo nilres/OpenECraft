@@ -4,6 +4,7 @@
 //! collision classes (the bars are of class `busbar`), the ventilation clearances and the
 //! service space of the devices.
 
+use crate::panel::EnclosureExt;
 use super::checks::{box_gap, class_title, clearances, device_kinds, item_class, item_name, service_zone, ventilation_zones, CheckKind, Clearances};
 use super::system::Role;
 use super::{face_frame, face_point, item_box, item_surface, part_by_number, Enclosure, ItemKind, PanelItem};
@@ -13,12 +14,6 @@ use crate::model::panel::{ClassRule, Face, PanelRules};
 use crate::model::Project;
 use crate::parts::vec3::{add, cross, dot, norm, scale, sub, surfaces_intersect, Tri, V3};
 use openecraft_i18n::tr_fmt;
-
-impl Default for BarPlace {
-    fn default() -> Self {
-        BarPlace { face: Face::Plate, at: [0.0; 3], along: [1.0, 0.0, 0.0], across: [0.0, -1.0, 0.0], pitch: [0.0; 3], start_joint: String::new(), end_joint: String::new() }
-    }
-}
 
 /// Collision class of the copper bars.
 pub const CLASS: &str = "busbar";

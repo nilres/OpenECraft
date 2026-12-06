@@ -8,7 +8,7 @@ use super::buildings::find_level;
 use crate::issue::{Issue, Severity};
 use crate::model::panel::{Building, Stair, StairKind, Turn};
 use crate::model::Project;
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::tr;
 
 /// Rise of a step aimed at, mm.
 pub const RISE: f32 = 175.0;
@@ -22,56 +22,6 @@ pub const NEWEL: f32 = 100.0;
 pub const WELL: f32 = 100.0;
 /// Thickness of a landing, mm.
 pub const LANDING_SLAB: f32 = 200.0;
-
-impl StairKind {
-    pub const ALL: [StairKind; 5] = [StairKind::Straight, StairKind::QuarterLanding, StairKind::TwoQuarterLandings, StairKind::HalfLanding, StairKind::Spiral];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            StairKind::Straight => "straight",
-            StairKind::QuarterLanding => "quarter_landing",
-            StairKind::TwoQuarterLandings => "two_quarter_landings",
-            StairKind::HalfLanding => "half_landing",
-            StairKind::Spiral => "spiral",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<StairKind> {
-        Self::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            StairKind::Straight => tr_const!("Straight"),
-            StairKind::QuarterLanding => tr_const!("Turned once (quarter landing)"),
-            StairKind::TwoQuarterLandings => tr_const!("Turned twice (two quarter landings)"),
-            StairKind::HalfLanding => tr_const!("Half landing (two flights)"),
-            StairKind::Spiral => tr_const!("Spiral"),
-        }
-    }
-}
-
-impl Turn {
-    pub fn key(&self) -> &'static str {
-        match self {
-            Turn::Left => "left",
-            Turn::Right => "right",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Turn> {
-        [Turn::Left, Turn::Right].into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            Turn::Left => tr_const!("Left"),
-            Turn::Right => tr_const!("Right"),
-        }
-    }
-}
 
 /// A step, a landing or the newel: a prism from `bottom` up to `top` (heights above the
 /// building's ground level) over a convex outline in the building's floor plan.

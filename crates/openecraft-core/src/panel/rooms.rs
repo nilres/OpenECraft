@@ -17,6 +17,7 @@
 //! Room coordinates (the enclosure coordinates of a room): x and z of the floor plan,
 //! y downwards from the ceiling (the floor at `height`).
 
+use crate::panel::EnclosureExt;
 use super::{item_name, lineup_of, new_profile, part_by_number, place_device_on, site_poses, snap, CheckKind, SitePose, Enclosure, EnclosureKind, Face, InnerWall, ItemKind, Layout, Opening, PanelItem, SitePlace, Swing};
 use crate::model::routing3d::{Class, PathKind, RoutingPath};
 use crate::geom::P;

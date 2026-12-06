@@ -414,10 +414,10 @@ impl App {
     /// Renames a level of the structure; on released pages the prompt offers the next revision, which takes the rename.
     pub(super) fn rename_level(&mut self, ctx: &egui::Context, a: Aspect, old: String, new: String) {
         openecraft_core::model::released::clear();
-        match self.session.edit(Origin::Editor, "rename_structure", |prj| structure::rename(prj, a, &old, &new)) {
+        match self.session.edit(Origin::Editor, "rename_structure", |prj| openecraft_core::ops::rename_level(prj, a, &old, &new)) {
             Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", a.format(&old), n)),
             Err(e) => {
-                let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("rename_structure", refusal, move |prj| structure::rename(prj, a, &old, &new).map(|_| ())));
+                let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("rename_structure", refusal, move |prj| openecraft_core::ops::rename_level(prj, a, &old, &new).map(|_| ())));
                 if !asked {
                     self.notify_error(ctx, e);
                 }

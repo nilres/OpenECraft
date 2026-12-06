@@ -8,48 +8,6 @@ use crate::model::Project;
 use openecraft_i18n::{tr, tr_fmt};
 pub use crate::model::manufacturing::{Feedback, Status};
 
-impl Status {
-    pub const ALL: [Status; 5] = [Status::Done, Status::Started, Status::Failed, Status::Rework, Status::Skipped];
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Status::Done => "done",
-            Status::Started => "started",
-            Status::Failed => "failed",
-            Status::Rework => "rework",
-            Status::Skipped => "skipped",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Status::Done => tr("Done"),
-            Status::Started => tr("Started"),
-            Status::Failed => tr("Failed"),
-            Status::Rework => tr("Rework"),
-            Status::Skipped => tr("Skipped"),
-        }
-    }
-
-    /// Status from the words of machines and MES systems.
-    pub fn parse(s: &str) -> Option<Status> {
-        match s.trim().to_lowercase().as_str() {
-            "done" | "ok" | "finished" | "completed" | "complete" | "fertig" | "1" => Some(Status::Done),
-            "started" | "running" | "in_progress" | "active" => Some(Status::Started),
-            "failed" | "error" | "nok" | "nio" | "fehler" | "0" => Some(Status::Failed),
-            "rework" | "repair" | "nacharbeit" => Some(Status::Rework),
-            "skipped" | "skip" | "cancelled" | "canceled" => Some(Status::Skipped),
-            _ => None,
-        }
-    }
-}
-
-impl Feedback {
-    pub fn deviation(&self) -> f32 {
-        (self.dx * self.dx + self.dy * self.dy).sqrt()
-    }
-}
-
 const COLUMNS: [(&str, &[&str]); 10] = [
     ("job", &["job", "order", "job_id", "auftrag"]),
     ("program", &["program", "file", "nc_program", "programm"]),

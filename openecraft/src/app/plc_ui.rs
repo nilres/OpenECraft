@@ -2,6 +2,7 @@
 //! connections and a topology view, device descriptions, automatic configuration and
 //! the exchange with PLC programming systems (AutomationML, IEC 61131-3).
 
+use openecraft_core::plc_hw::HardwareExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;

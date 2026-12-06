@@ -4,6 +4,7 @@
 //! A macro can have variants (A, B, …): the same function in other versions, e.g. a
 //! motor feeder direct on line or star-delta, chosen when inserting.
 
+use crate::ops::ClipExt;
 use openecraft_i18n::tr_fmt;
 use crate::model::*;
 use crate::ops::{self, Clip};

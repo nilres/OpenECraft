@@ -8,56 +8,7 @@ use crate::netlist::{pin_designation, Connection};
 use crate::panel::Face;
 use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
-use openecraft_i18n::tr;
 pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
-
-impl Default for Settings {
-    fn default() -> Self {
-        Settings {
-            wire_text: WireText::Number,
-            device_material: "GEN.MARK-DEV".into(),
-            door_material: "GEN.MARK-LEG".into(),
-            terminal_material: "GEN.MARK-TB-5".into(),
-            wire_material: "GEN.MARK-WIRE".into(),
-            cable_material: "GEN.MARK-CABLE".into(),
-            scheme: String::new(),
-            schemes: Vec::new(),
-        }
-    }
-}
-
-impl Settings {
-    pub fn is_default(&self) -> bool {
-        *self == Settings::default()
-    }
-}
-
-impl Category {
-    pub const ALL: [Category; 4] = [Category::Device, Category::Terminal, Category::Wire, Category::Cable];
-
-    pub fn parse(code: &str) -> Option<Category> {
-        Category::ALL.into_iter().find(|c| c.code() == code.trim())
-    }
-
-    /// Code in the CSV export.
-    pub fn code(self) -> &'static str {
-        match self {
-            Category::Device => "device",
-            Category::Terminal => "terminal",
-            Category::Wire => "wire",
-            Category::Cable => "cable",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Category::Device => tr("Device marker"),
-            Category::Terminal => tr("Terminal marker"),
-            Category::Wire => tr("Wire marker"),
-            Category::Cable => tr("Cable marker"),
-        }
-    }
-}
 
 /// A label (or several equal ones) to print.
 #[derive(Clone, Debug, PartialEq)]
@@ -139,39 +90,6 @@ pub fn material(markers: &[Marker]) -> Vec<(String, u32)> {
         }
     }
     v
-}
-
-impl Column {
-    pub const ALL: [Column; 7] = [Column::Material, Column::Category, Column::Text, Column::Count, Column::Enclosure, Column::Group, Column::Number];
-
-    /// Header in the export and code in commands (not translated).
-    pub fn code(self) -> &'static str {
-        match self {
-            Column::Material => "Material",
-            Column::Category => "Category",
-            Column::Text => "Text",
-            Column::Count => "Count",
-            Column::Enclosure => "Enclosure",
-            Column::Group => "Group",
-            Column::Number => "No",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Column::Material => tr("Material"),
-            Column::Category => tr("Category"),
-            Column::Text => tr("Text"),
-            Column::Count => tr("Count"),
-            Column::Enclosure => tr("Enclosure"),
-            Column::Group => tr("Group"),
-            Column::Number => tr("Number"),
-        }
-    }
-
-    pub fn parse(code: &str) -> Option<Column> {
-        Column::ALL.into_iter().find(|c| c.code().eq_ignore_ascii_case(code.trim()))
-    }
 }
 
 /// Name of the standard scheme (all columns, semicolon separated).

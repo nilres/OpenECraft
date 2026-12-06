@@ -17,7 +17,7 @@ use crate::model::panel::{Building, Electrode, ElectrodeKind, Material};
 use crate::parts::Part;
 use crate::model::Project;
 use crate::parts::vec3::{dist, V3};
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::tr;
 
 /// Concrete under a foundation earth electrode in the slab, mm.
 pub const COVER: f32 = 50.0;
@@ -25,48 +25,6 @@ pub const COVER: f32 = 50.0;
 pub const SPACER: f32 = 2000.0;
 /// Length of a section of an earth rod, mm.
 pub const ROD_SECTION: f32 = 1500.0;
-
-impl Material {
-    pub const ALL: [Material; 5] = [Material::GalvanisedSteel, Material::StainlessSteel, Material::Copper, Material::CopperBondedSteel, Material::Aluminium];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            Material::GalvanisedSteel => "galvanised_steel",
-            Material::StainlessSteel => "stainless_steel",
-            Material::Copper => "copper",
-            Material::CopperBondedSteel => "copper_bonded_steel",
-            Material::Aluminium => "aluminium",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Material> {
-        let key = key.trim().replace(['-', ' '], "_");
-        Self::ALL.into_iter().find(|m| m.key().eq_ignore_ascii_case(&key))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            Material::GalvanisedSteel => tr_const!("Steel, hot-dip galvanised"),
-            Material::StainlessSteel => tr_const!("Stainless steel V4A"),
-            Material::Copper => tr_const!("Copper"),
-            Material::CopperBondedSteel => tr_const!("Copper-bonded steel"),
-            Material::Aluminium => tr_const!("Aluminium"),
-        }
-    }
-
-    /// Whether the technical value `Material` of a part names this material.
-    pub fn names(&self, text: &str) -> bool {
-        let t = text.to_lowercase();
-        match self {
-            Material::GalvanisedSteel => t.contains("galvanised"),
-            Material::StainlessSteel => t.contains("stainless"),
-            Material::Copper => t.contains("copper") && !t.contains("copper-bonded"),
-            Material::CopperBondedSteel => t.contains("copper-bonded"),
-            Material::Aluminium => t.contains("aluminium"),
-        }
-    }
-}
 
 /// The diameter a part has by its technical data ("Diameter: 17.2 mm"), mm.
 pub fn part_diameter(p: &Part) -> Option<f32> {
@@ -109,56 +67,6 @@ pub fn diameter_of(e: &Electrode) -> f32 {
     match e.kind {
         ElectrodeKind::Rod if e.diameter <= 0.0 => 20.0,
         _ => e.diameter.max(0.0),
-    }
-}
-
-impl ElectrodeKind {
-    pub const ALL: [ElectrodeKind; 3] = [ElectrodeKind::Foundation, ElectrodeKind::Ring, ElectrodeKind::Rod];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            ElectrodeKind::Foundation => "foundation",
-            ElectrodeKind::Ring => "ring",
-            ElectrodeKind::Rod => "rod",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<ElectrodeKind> {
-        Self::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            ElectrodeKind::Foundation => tr_const!("Foundation earth electrode"),
-            ElectrodeKind::Ring => tr_const!("Ring earth electrode"),
-            ElectrodeKind::Rod => tr_const!("Earth rod"),
-        }
-    }
-
-    /// The generic part of its strip, wire or rod.
-    pub fn generic(&self) -> &'static str {
-        match self {
-            ElectrodeKind::Foundation => "GEN.ER-STRIP-FE30",
-            ElectrodeKind::Ring => "GEN.ER-STRIP-V4A30",
-            ElectrodeKind::Rod => "GEN.ER-ROD-1500",
-        }
-    }
-
-    /// The subgroup of the parts of its strip, wire or rod.
-    pub fn subgroup(&self) -> &'static str {
-        match self {
-            ElectrodeKind::Rod => "Earth rod",
-            _ => "Earth electrode material",
-        }
-    }
-
-    /// Default distance from the outer walls (foundation: inside, ring: outside), mm.
-    pub fn default_distance(&self) -> f32 {
-        match self {
-            ElectrodeKind::Ring => 1000.0,
-            _ => 100.0,
-        }
     }
 }
 

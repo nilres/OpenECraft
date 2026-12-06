@@ -15,6 +15,7 @@
 //! Room coordinates as in [`super::room`]: x and z of the floor plan, y down from the
 //! ceiling (the floor at the room's height).
 
+use crate::panel::EnclosureExt;
 use crate::model::routing3d::{Laying, RoutingRules, ZoneKind};
 use crate::model::Project;
 use crate::panel::{self, Enclosure, Face, Opening};

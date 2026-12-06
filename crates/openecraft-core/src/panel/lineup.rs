@@ -7,6 +7,7 @@
 //! In the room ([`site_poses`]) every line-up stands at its own place, turned about
 //! the vertical.
 
+use crate::panel::EnclosureExt;
 use super::{item_box, route_ends, Enclosure, Face, ItemKind, Layout, PanelItem, Route, WireEnd, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
 use crate::geom::{p, P};
 use crate::model::Project;

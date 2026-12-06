@@ -3,6 +3,8 @@
 //! nibbling with a smaller one), the order of the operations (by tool, shortest path)
 //! and the time estimate.
 
+use crate::production::SheetExt;
+use crate::panel::EnclosureExt;
 use super::machines::{Machine, MachineKind, Tool, ToolKind};
 use crate::geom::{p, P};
 use crate::model::Project;
@@ -10,50 +12,6 @@ use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
 use crate::production::{sheet_holes, sheet_openings};
 use openecraft_i18n::{tr, tr_fmt};
 pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
-
-impl Method {
-    pub fn key(self) -> &'static str {
-        match self {
-            Method::Auto => "auto",
-            Method::Contour => "contour",
-        }
-    }
-
-    pub fn from_key(s: &str) -> Option<Method> {
-        [Method::Auto, Method::Contour].into_iter().find(|m| m.key() == s.trim())
-    }
-}
-
-impl Default for Strategy {
-    fn default() -> Self {
-        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true }
-    }
-}
-
-impl OpKind {
-    /// Machine readable name (CSV lists, feedback).
-    pub fn key(&self) -> &'static str {
-        match self {
-            OpKind::Drill { .. } => "drill",
-            OpKind::Tap { .. } => "tap",
-            OpKind::Punch { .. } => "punch",
-            OpKind::Nibble { .. } => "nibble",
-            OpKind::MillCircle { .. } => "mill_circle",
-            OpKind::MillRect { .. } => "mill_rect",
-            OpKind::Stud { .. } => "stud",
-            OpKind::Manual { .. } => "manual",
-        }
-    }
-
-    /// Hits of drills, taps and punches (time estimate).
-    fn hits(&self) -> usize {
-        match self {
-            OpKind::Drill { .. } | OpKind::Tap { .. } | OpKind::Punch { .. } => 1,
-            OpKind::Nibble { hits } => hits.len(),
-            _ => 0,
-        }
-    }
-}
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
 #[derive(Clone, Debug, PartialEq)]

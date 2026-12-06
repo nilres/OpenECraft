@@ -2,88 +2,10 @@
 //! potential (L1, N, PE, +24V …). Wires without their own colour / cross-section
 //! take them from the potential of their net, otherwise from the project default.
 
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
 use crate::netlist::{Net, Netlist};
-pub use crate::model::potentials::{PotentialDef, PotentialKind, WireDefaults};
-
-impl PotentialKind {
-    pub const ALL: [PotentialKind; 7] = [
-        PotentialKind::L,
-        PotentialKind::N,
-        PotentialKind::Pe,
-        PotentialKind::DcPlus,
-        PotentialKind::DcMinus,
-        PotentialKind::Signal,
-        PotentialKind::Other,
-    ];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            PotentialKind::L => tr("Phase (L)"),
-            PotentialKind::N => tr("Neutral (N)"),
-            PotentialKind::Pe => tr("Protective earth (PE)"),
-            PotentialKind::DcPlus => tr("DC +"),
-            PotentialKind::DcMinus => tr("DC -"),
-            PotentialKind::Signal => tr("Signal"),
-            PotentialKind::Other => tr("Other"),
-        }
-    }
-}
-
-impl WireDefaults {
-    pub fn is_default(&self) -> bool {
-        *self == WireDefaults::default()
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Preset {
-    /// IEC 60204-1 (machinery): power circuits black, DC control blue.
-    Iec60204,
-    /// IEC 60445 phase colours: L1 brown, L2 black, L3 grey.
-    Iec60445,
-}
-
-impl Preset {
-    pub const ALL: [Preset; 2] = [Preset::Iec60204, Preset::Iec60445];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Preset::Iec60204 => tr("IEC 60204-1 (machinery: phases BK, DC control BU)"),
-            Preset::Iec60445 => tr("IEC 60445 (phases BN, BK, GY)"),
-        }
-    }
-
-    pub fn defs(self) -> Vec<PotentialDef> {
-        let phases = match self {
-            Preset::Iec60204 => ["BK", "BK", "BK"],
-            Preset::Iec60445 => ["BN", "BK", "GY"],
-        };
-        let def = |name: &str, kind, voltage: &str, color: &str, cs: &str| PotentialDef {
-            name: name.into(),
-            kind,
-            voltage: voltage.into(),
-            color: color.into(),
-            cross_section: cs.into(),
-            description: String::new(),
-        };
-        vec![
-            def("L1", PotentialKind::L, "400 V AC", phases[0], "2.5 mm²"),
-            def("L2", PotentialKind::L, "400 V AC", phases[1], "2.5 mm²"),
-            def("L3", PotentialKind::L, "400 V AC", phases[2], "2.5 mm²"),
-            def("N", PotentialKind::N, "230 V AC", "BU", "2.5 mm²"),
-            def("PE", PotentialKind::Pe, "", "GNYE", "2.5 mm²"),
-            def("+24V", PotentialKind::DcPlus, "24 V DC", "BU", "0.75 mm²"),
-            def("0V", PotentialKind::DcMinus, "24 V DC", "BU", "0.75 mm²"),
-        ]
-    }
-
-    /// Default for wires without a defined potential (DC control circuits).
-    pub fn wire_defaults(self) -> WireDefaults {
-        WireDefaults { color: "BU".into(), cross_section: "0.75 mm²".into() }
-    }
-}
+pub use crate::model::potentials::{PotentialDef, PotentialKind, Preset, WireDefaults};
 
 /// Wire colour codes of IEC 60757 with a display colour.
 pub const COLORS: [(&str, &str, [u8; 3]); 15] = [
@@ -175,30 +97,6 @@ impl WireProps {
             Source::Manual => tr_fmt!("{} (set on another wire of this connection)", value),
             Source::None => String::new(),
         }
-    }
-}
-
-impl Project {
-    pub fn potential(&self, name: &str) -> Option<&PotentialDef> {
-        self.potentials.iter().find(|p| p.name == name)
-    }
-
-    /// Starts the potential definitions of a new project.
-    pub fn apply_preset(&mut self, preset: Preset) {
-        for d in preset.defs() {
-            match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                Some(p) => *p = d,
-                None => self.potentials.push(d),
-            }
-        }
-        self.wire_defaults = preset.wire_defaults();
-    }
-
-    /// A new, empty project with the default potential definitions.
-    pub fn new_default() -> Project {
-        let mut prj = Project::default();
-        prj.apply_preset(Preset::Iec60204);
-        prj
     }
 }
 

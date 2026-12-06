@@ -9,6 +9,7 @@
 //! Building coordinates: x and z of the floor plan from the building's place in the
 //! plant ([`building_pose`]), y up from its ground level.
 
+use crate::panel::EnclosureExt;
 use super::rooms::{convex_overlap, PASS_OUT};
 use super::{entry_direction, entry_point, floor_footprint, footprint, inside_outline, outline, rooms, side, site_poses, cabinets_in, Enclosure, ItemKind, Layout, Opening, PanelItem, SitePlace, SitePose, Via, WallLink, Face};
 use crate::issue::{Issue, Severity};
@@ -30,32 +31,6 @@ pub const TRENCH_DEPTH: f32 = 800.0;
 /// Smallest height of a level and smallest width and depth of a shaft, mm.
 const MIN_LEVEL: f32 = 1000.0;
 const MIN_SHAFT: f32 = 100.0;
-
-impl LinkKind {
-    pub const ALL: [LinkKind; 3] = [LinkKind::Trench, LinkKind::Conduit, LinkKind::Bridge];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            LinkKind::Trench => tr("Cable trench"),
-            LinkKind::Conduit => tr("Conduit"),
-            LinkKind::Bridge => tr("Cable bridge"),
-        }
-    }
-
-    /// Key on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            LinkKind::Trench => "trench",
-            LinkKind::Conduit => "conduit",
-            LinkKind::Bridge => "bridge",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<LinkKind> {
-        let k = key.trim().to_lowercase();
-        LinkKind::ALL.into_iter().find(|x| x.key() == k)
-    }
-}
 
 /// Where a building stands in the plant: its origin on the ground, turned about the
 /// vertical.

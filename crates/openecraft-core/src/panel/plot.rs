@@ -5,6 +5,7 @@
 //! to easting, northing and height in its coordinate reference system and back
 //! ([`to_geo`], [`from_geo`]).
 
+use crate::panel::EnclosureExt;
 use super::{inside_outline, outline, roofs, site_poses, Layout, SitePose};
 use super::buildings::{building_of, building_pose};
 use crate::issue::{Issue, Severity};

@@ -405,7 +405,7 @@ fn pdfa_passes_verapdf() {
 #[test]
 fn document_pages_are_attached_to_their_pages() {
     let mut prj = Project::default();
-    let at = openecraft_core::document::add_page(&mut prj, 0, "manual.pdf", b"%PDF-1.4 test");
+    let at = openecraft_core::ops::add_document_page(&mut prj, 0, "manual.pdf", b"%PDF-1.4 test");
     assert_eq!(prj.pages[at].kind, PageKind::Document);
     let pdf = document(&prj);
     assert!(pdf.contains("/Subtype /FileAttachment") && pdf.contains("/EmbeddedFiles"));

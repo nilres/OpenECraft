@@ -4,7 +4,6 @@
 //! verified against. Also the circuits of the mains: the protective devices fed
 //! from the supply, the nets behind them and the device upstream of each.
 
-use openecraft_i18n::tr;
 use crate::model::*;
 use crate::netlist::Netlist;
 use crate::parts::{kind_of_symbol, FnKind};
@@ -14,149 +13,9 @@ use crate::sizing::{fed_at_even, is_protective, on_line_side, passes_current, pr
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::electrical::{Conditions, Coordination, Earthing, Electrical, Insulation, Material, Supply, Transformer};
 
-impl Earthing {
-    pub const ALL: [Earthing; 5] = [Earthing::TnS, Earthing::TnC, Earthing::TnCS, Earthing::Tt, Earthing::It];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Earthing::TnS => "TN-S",
-            Earthing::TnC => "TN-C",
-            Earthing::TnCS => "TN-C-S",
-            Earthing::Tt => "TT",
-            Earthing::It => "IT",
-        }
-    }
-}
-
-impl Default for Supply {
-    fn default() -> Self {
-        Supply {
-            voltage: 400.0,
-            frequency: 50.0,
-            earthing: Earthing::TnS,
-            ik_max: 10.0,
-            ik_min: 0.0,
-            rated_current: 0.0,
-            rx: 0.1,
-            transformer: None,
-            motors: true,
-            neutral: false,
-        }
-    }
-}
-
-impl Default for Transformer {
-    fn default() -> Self {
-        Transformer { power: 630.0, uk: 6.0, losses: 0.0, network: 500.0 }
-    }
-}
-
-impl Transformer {
-    /// Load losses: as given, otherwise about 1.1 % of the rated power (oil-immersed
-    /// distribution transformers of EN 50588-1).
-    pub fn load_losses(&self) -> f32 {
-        if self.losses > 0.0 {
-            self.losses
-        } else {
-            self.power * 11.0
-        }
-    }
-}
-
-impl Supply {
-    /// Line-to-earth voltage.
-    pub fn u0(&self) -> f32 {
-        self.voltage / 3f32.sqrt()
-    }
-}
-
-impl Material {
-    pub const ALL: [Material; 2] = [Material::Copper, Material::Aluminium];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Material::Copper => tr("Copper"),
-            Material::Aluminium => tr("Aluminium"),
-        }
-    }
-
-    /// Resistivity at 20 °C in Ω·mm²/m.
-    pub fn rho20(self) -> f32 {
-        match self {
-            Material::Copper => 0.018,
-            Material::Aluminium => 0.0288,
-        }
-    }
-}
-
-impl Insulation {
-    pub const ALL: [Insulation; 2] = [Insulation::Pvc, Insulation::Xlpe];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Insulation::Pvc => tr("PVC (70 °C)"),
-            Insulation::Xlpe => tr("XLPE / EPR (90 °C)"),
-        }
-    }
-
-    /// Highest conductor temperature in operation, °C.
-    pub fn max_temperature(self) -> f32 {
-        match self {
-            Insulation::Pvc => 70.0,
-            Insulation::Xlpe => 90.0,
-        }
-    }
-}
-
-impl Default for Conditions {
-    fn default() -> Self {
-        Conditions { ambient: 40.0, grouped: 1, material: Material::Copper, insulation: Insulation::Pvc }
-    }
-}
-
 /// Reduction factors for bunched circuits (IEC 60364-5-52, table B.52.17, item 1).
 const GROUPING: [(u32, f32); 12] =
     [(1, 1.0), (2, 0.8), (3, 0.7), (4, 0.65), (5, 0.6), (6, 0.57), (7, 0.54), (8, 0.52), (9, 0.5), (12, 0.45), (16, 0.41), (20, 0.38)];
-
-impl Conditions {
-    /// Factor applied to the current-carrying capacity of the table.
-    pub fn factor(&self) -> f32 {
-        let tmax = self.insulation.max_temperature();
-        let temp = ((tmax - self.ambient).max(0.0) / (tmax - 40.0)).sqrt();
-        let insulation = match self.insulation {
-            Insulation::Pvc => 1.0,
-            Insulation::Xlpe => 1.2,
-        };
-        let material = match self.material {
-            Material::Copper => 1.0,
-            Material::Aluminium => 0.78,
-        };
-        let group = GROUPING.iter().rev().find(|g| self.grouped.max(1) >= g.0).map_or(1.0, |g| g.1);
-        temp * insulation * material * group
-    }
-
-    /// Resistivity in operation (voltage drop, lowest fault current): 1.25 × ρ20
-    /// (IEC 60364-5-52, G.52.1), Ω·mm²/m.
-    pub fn rho_hot(&self) -> f32 {
-        self.material.rho20() * 1.25
-    }
-
-    /// Factor k of the adiabatic short-circuit withstand (IEC 60364-4-43, table 43A).
-    pub fn k(&self) -> f32 {
-        match (self.material, self.insulation) {
-            (Material::Copper, Insulation::Pvc) => 115.0,
-            (Material::Copper, Insulation::Xlpe) => 143.0,
-            (Material::Aluminium, Insulation::Pvc) => 76.0,
-            (Material::Aluminium, Insulation::Xlpe) => 94.0,
-        }
-    }
-}
-
-impl Electrical {
-    pub fn is_default(&self) -> bool {
-        *self == Electrical::default()
-    }
-}
 
 /// The net named `name` is a potential of the supply (L, N, PE …), not a net of its own.
 pub fn is_supply_potential(prj: &Project, name: &str) -> bool {
@@ -406,6 +265,29 @@ pub fn value_with_unit(text: &str, unit: &str) -> Option<f32> {
         rest = after;
     }
     None
+}
+
+/// Behaviour of [`Conditions`] that needs more than the model.
+pub trait ConditionsExt {
+    /// Factor applied to the current-carrying capacity of the table.
+    fn factor(&self) -> f32;
+}
+
+impl ConditionsExt for Conditions {
+    fn factor(&self) -> f32 {
+        let tmax = self.insulation.max_temperature();
+        let temp = ((tmax - self.ambient).max(0.0) / (tmax - 40.0)).sqrt();
+        let insulation = match self.insulation {
+            Insulation::Pvc => 1.0,
+            Insulation::Xlpe => 1.2,
+        };
+        let material = match self.material {
+            Material::Copper => 1.0,
+            Material::Aluminium => 0.78,
+        };
+        let group = GROUPING.iter().rev().find(|g| self.grouped.max(1) >= g.0).map_or(1.0, |g| g.1);
+        temp * insulation * material * group
+    }
 }
 
 #[cfg(test)]

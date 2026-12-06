@@ -8,13 +8,14 @@
 //! ceiling, the tops of the walls and the roof itself come out as exact flat pieces
 //! for the floor plans and the 3D view.
 
+use crate::panel::EnclosureExt;
 use super::buildings::{building_pose, find_level};
 use super::{cabinets_in, item_box, outline, rooms, site_poses, Face, ItemKind, Layout, SitePose};
 use crate::issue::{Issue, Severity};
 use crate::model::panel::{Building, Roof, RoofShape, RoofWindow};
 use crate::model::Project;
 use crate::parts::vec3::V3;
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::tr;
 
 /// Height of the eaves of a new roof above the top of the highest level, mm (a knee
 /// wall of the attic).
@@ -23,35 +24,6 @@ pub const KNEE_WALL: f32 = 0.0;
 pub const WINDOW_SIZE: (f32, f32) = (780.0, 1180.0);
 /// Thickness of the frame of a roof window, mm.
 pub const WINDOW_FRAME: f32 = 60.0;
-
-impl RoofShape {
-    pub const ALL: [RoofShape; 5] = [RoofShape::Flat, RoofShape::Shed, RoofShape::Gable, RoofShape::Hip, RoofShape::Pyramid];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            RoofShape::Flat => "flat",
-            RoofShape::Shed => "shed",
-            RoofShape::Gable => "gable",
-            RoofShape::Hip => "hip",
-            RoofShape::Pyramid => "pyramid",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<RoofShape> {
-        Self::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            RoofShape::Flat => tr_const!("Flat roof"),
-            RoofShape::Shed => tr_const!("Shed roof"),
-            RoofShape::Gable => tr_const!("Gable roof"),
-            RoofShape::Hip => tr_const!("Hip roof"),
-            RoofShape::Pyramid => tr_const!("Pyramid roof"),
-        }
-    }
-}
 
 /// A linear function `a·x + b·z + c` of the floor plan (a plane of heights).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

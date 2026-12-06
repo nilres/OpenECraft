@@ -1,3 +1,4 @@
+use crate::ops::ClipExt;
 use super::*;
 use crate::geom::p;
 use crate::model::{Junction,JunctionKind,TeeDir,SymbolInst,Wire};

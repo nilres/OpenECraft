@@ -12,12 +12,6 @@ use openecraft_i18n::tr_fmt;
 use std::fmt::Write;
 pub use crate::model::manufacturing::{BarHole, BarPlace, BarRules, Bend, CopperBar};
 
-impl Default for BarRules {
-    fn default() -> Self {
-        BarRules { k_factor: 0.0, radius: 1.0, min_radius: 1.0, min_flange: 25.0, springback: 2.0, stock_length: 4000.0, kerf: 3.0, end_distance: 1.0, min_web: 0.5 }
-    }
-}
-
 /// A bend on the flat bar.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FlatBend {
@@ -81,104 +75,6 @@ pub fn bend_allowance(r: f32, s: f32, deg: f32, k_factor: f32) -> (f32, f32) {
     let allowance = std::f32::consts::PI * (r + s / 2.0 * k) * beta / 180.0;
     let setback = crate::panel::copper::setback(r, s, deg);
     (allowance, setback)
-}
-
-impl CopperBar {
-    /// Thickness in the bending plane and inner radius of a bend.
-    fn bend_geometry(&self, b: &Bend, rules: &BarRules) -> (f32, f32) {
-        crate::panel::copper::bend_shape(self, b, rules)
-    }
-
-    /// The bar developed flat with its bends, holes and bending order.
-    pub fn flat(&self, rules: &BarRules) -> Flat {
-        let mut problems = Vec::new();
-        if self.bends.len() + 1 != self.segments.len() {
-            problems.push(tr_fmt!("Copper bar {}: {} segments need {} bends", self.name, self.segments.len(), self.segments.len().saturating_sub(1)));
-        }
-        let n = self.bends.len().min(self.segments.len().saturating_sub(1));
-        let geo: Vec<(f32, f32, f32, f32)> = self.bends[..n]
-            .iter()
-            .map(|b| {
-                let (s, r) = self.bend_geometry(b, rules);
-                let (a, sb) = bend_allowance(r, s, b.angle, rules.k_factor);
-                (s, r, a, sb)
-            })
-            .collect();
-        // Straight lengths on the flat bar: segment less the setbacks at its ends.
-        let straight: Vec<f32> = (0..self.segments.len())
-            .map(|i| self.segments[i] - if i > 0 && i - 1 < n { geo[i - 1].3 } else { 0.0 } - if i < n { geo[i].3 } else { 0.0 })
-            .collect();
-        let mut bends = Vec::new();
-        let mut at = 0.0;
-        for i in 0..self.segments.len() {
-            at += straight[i];
-            if i < n {
-                let (s, r, a, _) = geo[i];
-                let b = &self.bends[i];
-                if r < rules.min_radius * s - 1e-3 {
-                    problems.push(tr_fmt!("Copper bar {}: bend {} has a radius of {} mm, at least {} mm", self.name, i + 1, num(r), num(rules.min_radius * s)));
-                }
-                let set = b.angle.signum() * (b.angle.abs() * (1.0 + rules.springback / 100.0)).min(179.0);
-                bends.push(FlatBend { index: i, at: at + a / 2.0, zone: a, angle: b.angle, set_angle: set, radius: r, edgewise: b.edgewise });
-                at += a;
-            }
-        }
-        let length = at;
-        for (i, len) in straight.iter().enumerate() {
-            if n > 0 && *len < rules.min_flange - 1e-3 {
-                problems.push(tr_fmt!("Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending", self.name, i + 1, num(len.max(0.0)), num(rules.min_flange)));
-            }
-        }
-        let start_of = |seg: usize| -> f32 {
-            let mut x = 0.0;
-            for k in 0..seg.min(self.segments.len()) {
-                x += straight[k] + if k < n { geo[k].2 } else { 0.0 };
-            }
-            // Outer dimensions start at the virtual sharp, before the bending zone.
-            x - if seg > 0 && seg - 1 < n { geo[seg - 1].3 } else { 0.0 }
-        };
-        let mut holes: Vec<FlatHole> = self
-            .holes
-            .iter()
-            .filter(|h| h.segment < self.segments.len())
-            .map(|h| FlatHole { at: start_of(h.segment) + h.at, across: h.across, diameter: h.diameter, slot: h.slot })
-            .collect();
-        if self.end_holes > 0.0 {
-            let d = crate::panel::copper::end_hole_distance(self, rules).min(length / 2.0);
-            holes.push(FlatHole { at: d, diameter: self.end_holes, ..Default::default() });
-            holes.push(FlatHole { at: length - d, diameter: self.end_holes, ..Default::default() });
-        }
-        holes.sort_by(|a, b| a.at.total_cmp(&b.at).then(a.across.total_cmp(&b.across)));
-        // The web to the edges and between the holes ([`BarRules::min_web`]).
-        let web = (rules.min_web * self.thickness).max(1.0);
-        for h in &holes {
-            let (x, d, half) = (h.at, h.diameter, h.length() / 2.0);
-            if x - half < 0.0 || x + half > length {
-                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is outside the bar", self.name, num(d), num(x)));
-                continue;
-            }
-            if h.across.abs() + d / 2.0 + web > self.width / 2.0 + 1e-3 {
-                problems.push(if h.across == 0.0 {
-                    tr_fmt!("Copper bar {}: hole Ø{} is too large for a {} mm wide bar", self.name, num(d), num(self.width))
-                } else {
-                    tr_fmt!("Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar", self.name, num(d), num(x), num(h.across), num(self.width))
-                });
-            }
-            // Holes deform within the bending zone and one thickness next to it.
-            if let Some(b) = bends.iter().find(|b| (x - b.at).abs() < b.zone / 2.0 + self.thickness + half) {
-                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is too close to bend {}", self.name, num(d), num(x), b.index + 1));
-            }
-        }
-        for (i, a) in holes.iter().enumerate() {
-            for b in &holes[i + 1..] {
-                if hole_gap(a, b) < web - 1e-3 {
-                    problems.push(tr_fmt!("Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart", self.name, num(a.at), num(b.at), num(web)));
-                }
-            }
-        }
-        let sequence = bend_sequence(&bends, length);
-        Flat { length, bends, holes, sequence, problems }
-    }
 }
 
 /// Web between two holes or slots of a flat bar (negative where they overlap).
@@ -443,6 +339,111 @@ pub fn parse_holes(text: &str) -> Result<Vec<BarHole>, String> {
             hole().ok_or_else(|| tr_fmt!("Invalid hole {}", s))
         })
         .collect()
+}
+
+/// Behaviour of [`CopperBar`] that needs more than the model.
+pub trait CopperBarExt {
+    /// Thickness in the bending plane and inner radius of a bend.
+    fn bend_geometry(&self, b: &Bend, rules: &BarRules) -> (f32, f32);
+
+    /// The bar developed flat with its bends, holes and bending order.
+    fn flat(&self, rules: &BarRules) -> Flat;
+}
+
+impl CopperBarExt for CopperBar {
+    fn bend_geometry(&self, b: &Bend, rules: &BarRules) -> (f32, f32) {
+        crate::panel::copper::bend_shape(self, b, rules)
+    }
+
+    fn flat(&self, rules: &BarRules) -> Flat {
+        let mut problems = Vec::new();
+        if self.bends.len() + 1 != self.segments.len() {
+            problems.push(tr_fmt!("Copper bar {}: {} segments need {} bends", self.name, self.segments.len(), self.segments.len().saturating_sub(1)));
+        }
+        let n = self.bends.len().min(self.segments.len().saturating_sub(1));
+        let geo: Vec<(f32, f32, f32, f32)> = self.bends[..n]
+            .iter()
+            .map(|b| {
+                let (s, r) = self.bend_geometry(b, rules);
+                let (a, sb) = bend_allowance(r, s, b.angle, rules.k_factor);
+                (s, r, a, sb)
+            })
+            .collect();
+        // Straight lengths on the flat bar: segment less the setbacks at its ends.
+        let straight: Vec<f32> = (0..self.segments.len())
+            .map(|i| self.segments[i] - if i > 0 && i - 1 < n { geo[i - 1].3 } else { 0.0 } - if i < n { geo[i].3 } else { 0.0 })
+            .collect();
+        let mut bends = Vec::new();
+        let mut at = 0.0;
+        for i in 0..self.segments.len() {
+            at += straight[i];
+            if i < n {
+                let (s, r, a, _) = geo[i];
+                let b = &self.bends[i];
+                if r < rules.min_radius * s - 1e-3 {
+                    problems.push(tr_fmt!("Copper bar {}: bend {} has a radius of {} mm, at least {} mm", self.name, i + 1, num(r), num(rules.min_radius * s)));
+                }
+                let set = b.angle.signum() * (b.angle.abs() * (1.0 + rules.springback / 100.0)).min(179.0);
+                bends.push(FlatBend { index: i, at: at + a / 2.0, zone: a, angle: b.angle, set_angle: set, radius: r, edgewise: b.edgewise });
+                at += a;
+            }
+        }
+        let length = at;
+        for (i, len) in straight.iter().enumerate() {
+            if n > 0 && *len < rules.min_flange - 1e-3 {
+                problems.push(tr_fmt!("Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending", self.name, i + 1, num(len.max(0.0)), num(rules.min_flange)));
+            }
+        }
+        let start_of = |seg: usize| -> f32 {
+            let mut x = 0.0;
+            for k in 0..seg.min(self.segments.len()) {
+                x += straight[k] + if k < n { geo[k].2 } else { 0.0 };
+            }
+            // Outer dimensions start at the virtual sharp, before the bending zone.
+            x - if seg > 0 && seg - 1 < n { geo[seg - 1].3 } else { 0.0 }
+        };
+        let mut holes: Vec<FlatHole> = self
+            .holes
+            .iter()
+            .filter(|h| h.segment < self.segments.len())
+            .map(|h| FlatHole { at: start_of(h.segment) + h.at, across: h.across, diameter: h.diameter, slot: h.slot })
+            .collect();
+        if self.end_holes > 0.0 {
+            let d = crate::panel::copper::end_hole_distance(self, rules).min(length / 2.0);
+            holes.push(FlatHole { at: d, diameter: self.end_holes, ..Default::default() });
+            holes.push(FlatHole { at: length - d, diameter: self.end_holes, ..Default::default() });
+        }
+        holes.sort_by(|a, b| a.at.total_cmp(&b.at).then(a.across.total_cmp(&b.across)));
+        // The web to the edges and between the holes ([`BarRules::min_web`]).
+        let web = (rules.min_web * self.thickness).max(1.0);
+        for h in &holes {
+            let (x, d, half) = (h.at, h.diameter, h.length() / 2.0);
+            if x - half < 0.0 || x + half > length {
+                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is outside the bar", self.name, num(d), num(x)));
+                continue;
+            }
+            if h.across.abs() + d / 2.0 + web > self.width / 2.0 + 1e-3 {
+                problems.push(if h.across == 0.0 {
+                    tr_fmt!("Copper bar {}: hole Ø{} is too large for a {} mm wide bar", self.name, num(d), num(self.width))
+                } else {
+                    tr_fmt!("Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar", self.name, num(d), num(x), num(h.across), num(self.width))
+                });
+            }
+            // Holes deform within the bending zone and one thickness next to it.
+            if let Some(b) = bends.iter().find(|b| (x - b.at).abs() < b.zone / 2.0 + self.thickness + half) {
+                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is too close to bend {}", self.name, num(d), num(x), b.index + 1));
+            }
+        }
+        for (i, a) in holes.iter().enumerate() {
+            for b in &holes[i + 1..] {
+                if hole_gap(a, b) < web - 1e-3 {
+                    problems.push(tr_fmt!("Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart", self.name, num(a.at), num(b.at), num(web)));
+                }
+            }
+        }
+        let sequence = bend_sequence(&bends, length);
+        Flat { length, bends, holes, sequence, problems }
+    }
 }
 
 #[cfg(test)]

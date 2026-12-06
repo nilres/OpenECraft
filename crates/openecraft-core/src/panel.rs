@@ -10,6 +10,7 @@
 //! wall seen from the outside, `z` is the distance from the wall's inside surface
 //! into the enclosure (negative: sticking out).
 
+use crate::panel::fastening::FasteningExt;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::model::Project;
@@ -26,13 +27,13 @@ pub mod doors;
 mod clipboard;
 mod checks;
 mod drives;
-mod fastening;
+pub mod fastening;
 pub mod fill;
 mod lineup;
-mod macros;
+pub mod macros;
 mod manufacturing;
 mod mounting;
-mod placement;
+pub mod placement;
 pub mod earthing;
 pub mod fit;
 pub mod floorplan;
@@ -98,488 +99,6 @@ pub const BUSBAR_PART: &str = "GEN.BB-3X12X5";
 pub const DOOR_FRAME: f32 = 20.0;
 /// Wire loop across the door hinge.
 pub const DOOR_LOOP: f32 = 150.0;
-
-impl Face {
-    pub const ALL: [Face; 7] = [Face::Plate, Face::Door, Face::Left, Face::Right, Face::Rear, Face::Roof, Face::Bottom];
-    pub const WALLS: [Face; 5] = [Face::Left, Face::Right, Face::Rear, Face::Roof, Face::Bottom];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Face::Plate => tr("Mounting plate"),
-            Face::Door => tr("Door"),
-            Face::Left => tr("Left side"),
-            Face::Right => tr("Right side"),
-            Face::Rear => tr("Rear wall"),
-            Face::Roof => tr("Roof"),
-            Face::Bottom => tr("Bottom"),
-            Face::Wall(_) => tr("Wall"),
-            Face::Inner(..) => tr("Inner wall"),
-            Face::Outside(_) => tr("Outside wall"),
-            Face::RoofTop => tr("Roof top"),
-            Face::Plane(..) => tr("Mounting plane"),
-        }
-    }
-
-    /// Key of the face in files and on the command line (all walls of a room: `wall`,
-    /// see [`room_face_key`]).
-    pub fn key(self) -> &'static str {
-        match self {
-            Face::Plate => "plate",
-            Face::Door => "door",
-            Face::Left => "left",
-            Face::Right => "right",
-            Face::Rear => "rear",
-            Face::Roof => "roof",
-            Face::Bottom => "bottom",
-            Face::Wall(_) => "wall",
-            Face::Inner(..) => "inner",
-            Face::Outside(_) => "outside",
-            Face::RoofTop => "rooftop",
-            Face::Plane(..) => "plane",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Face> {
-        let k = key.trim().to_lowercase();
-        Face::ALL.into_iter().find(|f| f.key() == k)
-    }
-
-    /// Sort order of the faces: as in [`Face::ALL`], then the walls of a room.
-    pub fn order(self) -> u16 {
-        match self {
-            Face::Wall(n) => Face::ALL.len() as u16 + n,
-            Face::Inner(_, s) => u16::MAX - 4 + s as u16,
-            Face::Outside(n) => (u16::MAX / 2).saturating_add(n),
-            Face::RoofTop => u16::MAX - 1,
-            Face::Plane(id, s) => Face::ALL.len() as u16 + ((id % 8192) as u16) * 2 + s as u16,
-            f => Face::ALL.iter().position(|x| *x == f).unwrap_or(0) as u16,
-        }
-    }
-
-    /// Side, rear, roof or bottom wall (a mounting plane is none).
-    pub fn is_wall(self) -> bool {
-        !matches!(self, Face::Plate | Face::Door | Face::Plane(..))
-    }
-
-    /// Distance of the face's origin from the top left corner of the enclosure (front
-    /// view; walls are shown on their own).
-    pub fn origin(self) -> f32 {
-        match self {
-            Face::Plate => PLATE_MARGIN,
-            _ => 0.0,
-        }
-    }
-}
-
-impl Opening {
-    pub const ALL: [Opening; 5] = [Opening::Cutout, Opening::Door, Opening::Window, Opening::Penetration, Opening::Entry];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Opening::Cutout => tr("Cutout"),
-            Opening::Door => tr("Door"),
-            Opening::Window => tr("Window"),
-            Opening::Penetration => tr("Wall penetration"),
-            Opening::Entry => tr("Building entry"),
-        }
-    }
-
-    /// Key on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            Opening::Cutout => "cutout",
-            Opening::Door => "door",
-            Opening::Window => "window",
-            Opening::Penetration => "penetration",
-            Opening::Entry => "entry",
-        }
-    }
-
-    /// Default width and height in a wall.
-    pub fn size(self) -> (f32, f32) {
-        match self {
-            Opening::Door => DOOR_SIZE,
-            Opening::Penetration => PENETRATION_SIZE,
-            Opening::Entry => ENTRY_SIZE,
-            _ => WINDOW_SIZE,
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Opening> {
-        let k = key.trim().to_lowercase();
-        Opening::ALL.into_iter().find(|o| o.key() == k)
-    }
-}
-
-impl Swing {
-    pub const ALL: [Swing; 6] = [Swing::LeftIn, Swing::RightIn, Swing::LeftOut, Swing::RightOut, Swing::SlideLeft, Swing::SlideRight];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Swing::LeftIn => tr("Hinged left, opens inwards"),
-            Swing::RightIn => tr("Hinged right, opens inwards"),
-            Swing::LeftOut => tr("Hinged left, opens outwards"),
-            Swing::RightOut => tr("Hinged right, opens outwards"),
-            Swing::SlideLeft => tr("Sliding to the left"),
-            Swing::SlideRight => tr("Sliding to the right"),
-        }
-    }
-
-    /// Key on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            Swing::LeftIn => "left_in",
-            Swing::RightIn => "right_in",
-            Swing::LeftOut => "left_out",
-            Swing::RightOut => "right_out",
-            Swing::SlideLeft => "slide_left",
-            Swing::SlideRight => "slide_right",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Swing> {
-        let k = key.trim().to_lowercase();
-        Swing::ALL.into_iter().find(|o| o.key() == k)
-    }
-}
-
-impl ItemKind {
-    pub fn title(self) -> &'static str {
-        match self {
-            ItemKind::Device => tr("Device"),
-            ItemKind::Rail => tr("Mounting rail"),
-            ItemKind::Duct => tr("Cable duct"),
-            ItemKind::Busbar => tr("Busbar system"),
-            ItemKind::Cutout => tr("Cutout"),
-            ItemKind::Accessory => tr("Accessory"),
-            ItemKind::MountingPlate => tr("Mounting plate"),
-        }
-    }
-
-    /// Drawing / picking order: higher is on top.
-    pub fn layer(self) -> u8 {
-        match self {
-            ItemKind::Cutout => 1,
-            ItemKind::MountingPlate => 0,
-            ItemKind::Rail => 2,
-            ItemKind::Duct => 3,
-            ItemKind::Busbar => 4,
-            ItemKind::Accessory => 5,
-            ItemKind::Device => 6,
-        }
-    }
-
-    /// Profiles drawn from a start to an end point.
-    pub fn is_profile(self) -> bool {
-        matches!(self, ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar)
-    }
-}
-
-impl PanelItem {
-    pub fn rect(&self) -> R {
-        R::from_points(p(self.x, self.y), p(self.x + self.w, self.y + self.h))
-    }
-
-    pub fn center(&self) -> P {
-        p(self.x + self.w / 2.0, self.y + self.h / 2.0)
-    }
-
-    pub fn rail_anchor(&self) -> P {
-        self.rail_anchor_for(self.rail_vertical)
-    }
-
-    fn rail_anchor_for(&self,vertical:bool)->P {
-        self.center()+if vertical {p(self.rail_mount.center_offset,0.)} else {p(0.,self.rail_mount.center_offset)}
-    }
-
-    pub fn seated_on(&self, rail: &PanelItem) -> bool {
-        let anchor = self.rail_anchor();
-        self.kind == ItemKind::Device && rail.kind == ItemKind::Rail && self.rail_vertical!=rail.horizontal()
-            && self.face == rail.face && if rail.horizontal() {(rail.x..=rail.x+rail.w).contains(&anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
-            else {(rail.y..=rail.y+rail.h).contains(&anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
-            && (self.z + self.rail_mount.clip_on - rail.z - rail.d).abs() < 0.01
-    }
-
-    fn seat_on(&mut self, rail: &PanelItem) {
-        self.rail_vertical = !rail.horizontal();
-        if rail.horizontal() {self.y = rail.center().y - self.h / 2.0 - self.rail_mount.center_offset;}
-        else {self.x=rail.center().x-self.w/2.-self.rail_mount.center_offset;}
-        self.z = rail.z + rail.d - self.rail_mount.clip_on;
-        self.seated_on_rail = true;
-        self.mounted_on = rail.id;
-    }
-
-    pub fn horizontal(&self) -> bool {
-        self.w >= self.h
-    }
-
-    /// Rails and ducts: the running length.
-    pub fn length(&self) -> f32 {
-        self.w.max(self.h)
-    }
-
-    /// Rails and ducts: the shortest running length, longer than the cross-section
-    /// (a shorter one would turn the item round).
-    pub fn min_length(&self) -> f32 {
-        (self.w.min(self.h) + 1.0).max(10.0)
-    }
-
-    /// Rails and ducts: sets the running length and keeps the orientation.
-    pub fn set_length(&mut self, len: f32) {
-        let len = len.max(self.min_length());
-        if self.horizontal() {
-            self.w = len;
-        } else {
-            self.h = len;
-        }
-    }
-
-    /// Centre line of a rail / duct.
-    pub fn center_line(&self) -> (P, P) {
-        if self.horizontal() {
-            let y = self.y + self.h / 2.0;
-            (p(self.x, y), p(self.x + self.w, y))
-        } else {
-            let x = self.x + self.w / 2.0;
-            (p(x, self.y), p(x, self.y + self.h))
-        }
-    }
-
-    /// Rails, ducts and busbars: cross-section (width across × height) as written on
-    /// mounting layouts, e.g. "60 × 100".
-    pub fn profile_section(&self) -> String {
-        format!("{} × {}", mm_text(self.w.min(self.h)), mm_text(self.d))
-    }
-
-    /// Rails, ducts and busbars: cross-section and cut length for the drawing.
-    pub fn profile_label(&self) -> String {
-        tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()))
-    }
-
-    /// Rotates by 90° around the centre.
-    pub fn rotate(&mut self) {
-        let c = self.center();
-        self.rotation=self.rotation.map(PanelRotation::next);
-        std::mem::swap(&mut self.w, &mut self.h);
-        self.x = c.x - self.w / 2.0;
-        self.y = c.y - self.h / 2.0;
-    }
-}
-
-impl Default for Enclosure {
-    fn default() -> Self {
-        Enclosure {
-            id: 0,
-            name: "+CAB1".into(),
-            part: String::new(),
-            device_tag:String::new(),
-            owner_device:String::new(),
-            device: Default::default(),
-            owner: Default::default(),
-            bom_excluded:false,
-            width: 600.0,
-            height: 800.0,
-            depth: 250.0,
-            no_implicit_plate:false,
-            mounting_origin:None,
-            mounting_size: None,
-            door_clearance: 0.0,
-            door_hinge: DoorHinge::Left,
-            door_leaves: Vec::new(),
-            items: Vec::new(),
-            climate: Default::default(),
-            build: Default::default(),
-            groups: Vec::new(),
-            bayed_to: 0,
-            paths: Vec::new(),
-            reservations: Vec::new(),
-            elevation: None,
-            site: None,
-            kind: EnclosureKind::Cabinet,
-            room: 0,
-            outline: Vec::new(),
-            inner_walls: Vec::new(),
-            level: 0,
-            planes: Vec::new(),
-            ratings: Default::default(),
-            separation: None,
-        }
-    }
-}
-
-impl Enclosure {
-    pub fn is_assembly(&self)->bool {self.kind==EnclosureKind::Assembly}
-
-    pub fn is_room(&self) -> bool {
-        self.kind == EnclosureKind::Room
-    }
-
-    /// Faces items can be mounted on: all of a cabinet and both sides of its mounting
-    /// planes ([`plane_faces`]); the walls and the ceiling of a room ([`room_faces`]).
-    pub fn faces(&self) -> Vec<Face> {
-        if self.is_assembly() {vec![Face::Plate]}
-        else if self.is_room() {
-            room_faces(self)
-        } else {
-            Face::ALL.into_iter().chain(plane_faces(self)).collect()
-        }
-    }
-
-    /// Title of a face (see [`room_face_title`] for rooms, [`plane_face_title`] for
-    /// mounting planes).
-    pub fn face_title(&self, face: Face) -> String {
-        if self.is_room() {
-            room_face_title(self, face)
-        } else if matches!(face, Face::Plane(..)) {
-            plane_face_title(self, face)
-        } else {
-            face.title().to_string()
-        }
-    }
-
-    /// Key of a face on the command line (see [`room_face_key`] for rooms,
-    /// [`plane_face_key`] for mounting planes).
-    pub fn face_key(&self, face: Face) -> String {
-        if self.is_room() {
-            room_face_key(self, face)
-        } else {
-            plane_face_key(self, face)
-        }
-    }
-
-    /// A face from its key on the command line: a face of a room, a side of a mounting
-    /// plane (`plane1a`) or a face of a cabinet.
-    pub fn face_from_key(&self, key: &str) -> Option<Face> {
-        if self.is_room() {
-            room_face_from_key(self, key)
-        } else {
-            Face::from_key(key).or_else(|| plane_face_from_key(self, key))
-        }
-    }
-
-    /// The cable ducts of the face are channels of the 3D routing: on every face of a
-    /// room; in a cabinet on the mounting plate, the mounting planes and the walls (the
-    /// wires of the door run along the door to its hinge).
-    pub fn routes_in_ducts_of(&self, face: Face) -> bool {
-        self.is_room() || face != Face::Door
-    }
-
-    /// The face is one items can lie flat on like on the mounting plate: the mounting
-    /// plate or a side of a mounting plane.
-    pub fn is_plate_face(&self, face: Face) -> bool {
-        face == Face::Plate || matches!(face, Face::Plane(..))
-    }
-
-    pub fn plate_size(&self) -> (f32, f32) {
-        if let Some([w, h]) = self.mounting_size.filter(|_| !self.is_assembly()) {
-            return (w.max(10.0), h.max(10.0));
-        }
-        let offset=self.face_offset(Face::Plate);
-        ((self.width - 2.0 * offset.x).max(10.0), (self.height - 2.0 * offset.y).max(10.0))
-    }
-
-    pub fn face_offset(&self,face:Face)->P {
-        if face==Face::Plate {
-            if let Some(origin)=self.mounting_origin {return p(origin[0],origin[1]);}
-            if self.is_assembly() {return p(0.,0.);}
-        }
-        p(face.origin(),face.origin())
-    }
-
-    pub fn mounting_z(&self)->f32 {
-        self.mounting_origin.map(|o|o[2]).unwrap_or(if self.is_assembly() {0.} else {PLATE_Z})
-    }
-
-    /// A point of the mounting plate (plate x and y, height above its surface) in
-    /// enclosure coordinates.
-    pub fn plate_point(&self, q: P, z: f32) -> V3 {
-        let o = self.face_offset(Face::Plate);
-        [o.x + q.x, o.y + q.y, self.mounting_z() + z]
-    }
-
-    /// A point in enclosure coordinates over the mounting plate: its plate x and y and
-    /// its height above the surface of the plate (the inverse of [`Self::plate_point`]).
-    pub fn over_plate(&self, l: V3) -> (P, f32) {
-        let o = self.face_offset(Face::Plate);
-        (p(l[0] - o.x, l[1] - o.y), l[2] - self.mounting_z())
-    }
-
-    pub fn plate_rect(&self) -> R {
-        let (w, h) = self.plate_size();
-        R::from_points(p(0.0, 0.0), p(w, h))
-    }
-
-    pub fn item(&self, id: u64) -> Option<&PanelItem> {
-        self.items.iter().find(|i| i.id == id)
-    }
-
-    /// Size of a face (mounting plate, door or wall).
-    pub fn face_size(&self, face: Face) -> (f32, f32) {
-        if self.is_room() {
-            return rooms::face_size(self, face);
-        }
-        match face {
-            Face::Plate => self.plate_size(),
-            Face::Plane(..) => planes::face_size(self, face),
-            Face::Door | Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => (self.width, self.height),
-            Face::Left | Face::Right => (self.depth, self.height),
-            Face::Roof | Face::Bottom | Face::RoofTop => (self.width, self.depth),
-        }
-    }
-
-    /// Size of the front view of a face: the plate is shown inside the enclosure
-    /// front, the walls on their own.
-    pub fn view_size(&self, face: Face) -> (f32, f32) {
-        match face {
-            Face::Plate => (self.width, self.height),
-            f => self.face_size(f),
-        }
-    }
-
-    /// Room in front of a face: how far items may reach into the enclosure.
-    pub fn face_room(&self, face: Face) -> f32 {
-        if self.is_assembly() {return self.depth.max(0.0);}
-        let t = self.wall();
-        if self.is_room() {
-            return rooms::face_room(self, face);
-        }
-        match face {
-            Face::Plate => self.depth - self.mounting_z() - PLATE_THICKNESS - self.door_clearance,
-            Face::Plane(..) => planes::face_room(self, face),
-            Face::Door => self.depth - PLATE_Z,
-            Face::Left | Face::Right => self.width - 2.0 * t,
-            // A rack has no mounting plate before its rear wall: up to its door.
-            Face::Rear if is_rack(self) => self.depth - 2.0 * t,
-            Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => PLATE_Z - PLATE_THICKNESS - t,
-            Face::Roof | Face::Bottom | Face::RoofTop => self.height - 2.0 * t,
-        }
-    }
-
-    /// Sheet thickness of walls and door.
-    pub fn wall(&self) -> f32 {
-        if self.is_room() {
-            return ROOM_WALL;
-        }
-        self.system().map(|s| s.data.wall).unwrap_or(WALL)
-    }
-
-    /// Free edge of the door and the walls where nothing can be mounted (none in a
-    /// room).
-    pub fn flange(&self) -> f32 {
-        if self.is_room() {
-            return 0.0;
-        }
-        self.system().map(|s| s.data.flange).unwrap_or(DOOR_FRAME)
-    }
-
-    pub fn system(&self) -> Option<&'static System> {
-        system::by_id(&self.build.system)
-    }
-
-    pub fn group(&self, id: u64) -> Option<&ItemGroup> {
-        self.groups.iter().find(|g| g.id == id)
-    }
-}
 
 /// Sheet thickness of enclosures without a system.
 pub const WALL: f32 = 2.0;
@@ -695,52 +214,6 @@ pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part])
             let (min, max) = item_box(e, it);
             plate_box(min, max)
         }
-    }
-}
-
-impl Default for Layout {
-    fn default() -> Self {
-        Layout {
-            enclosures: Vec::new(),
-            wire_reserve: 100.0,
-            ferrules: true,
-            twin_ferrules: false,
-            ferrule_code: Default::default(),
-            terminations: Vec::new(),
-            duct_fill_limit: 70.0,
-            hardware: true,
-            auto_glands: true,
-            macros: Vec::new(),
-            routing: Default::default(),
-            frozen: Vec::new(),
-            controls: Vec::new(),
-            laying: Default::default(),
-            pv_design: Default::default(),
-            checks: PanelRules::default(),
-            manufacturing: Default::default(),
-            buildings: Vec::new(),
-            site_links: Vec::new(),
-            plot: Default::default(),
-            installation_pages: Vec::new(),
-        }
-    }
-}
-
-impl Layout {
-    pub fn placed_tags(&self) -> HashSet<&str> {
-        self.enclosures
-            .iter()
-            .flat_map(|e| e.items.iter())
-            .filter(|i| i.kind == ItemKind::Device)
-            .map(|i| i.tag.as_str())
-            .collect()
-    }
-
-    /// Enclosure index and item of a placed device.
-    pub fn find_device(&self, tag: &str) -> Option<(usize, &PanelItem)> {
-        self.enclosures.iter().enumerate().find_map(|(ei, e)| {
-            e.items.iter().find(|i| i.kind == ItemKind::Device && i.tag == tag).map(|i| (ei, i))
-        })
     }
 }
 
@@ -2840,6 +2313,241 @@ pub fn problem_items(prj: &Project, e: &Enclosure) -> BTreeSet<u64> {
 /// Item ids involved in the warnings among `findings` of the checks.
 pub fn problems_of(findings: &[Finding]) -> BTreeSet<u64> {
     findings.iter().filter(|f| f.severity == crate::issue::Severity::Warning).flat_map(|f| f.items.iter().copied()).collect()
+}
+
+/// Behaviour of [`PanelItem`] that needs more than the model.
+pub trait PanelItemExt {
+    /// Rails, ducts and busbars: cross-section (width across × height) as written on
+    /// mounting layouts, e.g. "60 × 100".
+    fn profile_section(&self) -> String;
+
+    /// Rails, ducts and busbars: cross-section and cut length for the drawing.
+    fn profile_label(&self) -> String;
+}
+
+impl PanelItemExt for PanelItem {
+    fn profile_section(&self) -> String {
+        format!("{} × {}", mm_text(self.w.min(self.h)), mm_text(self.d))
+    }
+
+    fn profile_label(&self) -> String {
+        tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()))
+    }
+}
+
+/// Behaviour of [`Face`] that needs more than the model.
+pub trait FaceExt {
+    /// Distance of the face's origin from the top left corner of the enclosure (front
+    /// view; walls are shown on their own).
+    fn origin(self) -> f32;
+}
+
+impl FaceExt for Face {
+    fn origin(self) -> f32 {
+        match self {
+            Face::Plate => PLATE_MARGIN,
+            _ => 0.0,
+        }
+    }
+}
+
+/// Behaviour of [`Enclosure`] that needs more than the model.
+pub trait EnclosureExt {
+    /// Faces items can be mounted on: all of a cabinet and both sides of its mounting
+    /// planes ([`plane_faces`]); the walls and the ceiling of a room ([`room_faces`]).
+    fn faces(&self) -> Vec<Face>;
+
+    /// Title of a face (see [`room_face_title`] for rooms, [`plane_face_title`] for
+    /// mounting planes).
+    fn face_title(&self, face: Face) -> String;
+
+    /// Key of a face on the command line (see [`room_face_key`] for rooms,
+    /// [`plane_face_key`] for mounting planes).
+    fn face_key(&self, face: Face) -> String;
+
+    /// A face from its key on the command line: a face of a room, a side of a mounting
+    /// plane (`plane1a`) or a face of a cabinet.
+    fn face_from_key(&self, key: &str) -> Option<Face>;
+
+    fn face_offset(&self,face:Face)->P;
+
+    fn mounting_z(&self)->f32;
+
+    /// A point of the mounting plate (plate x and y, height above its surface) in
+    /// enclosure coordinates.
+    fn plate_point(&self, q: P, z: f32) -> V3;
+
+    /// A point in enclosure coordinates over the mounting plate: its plate x and y and
+    /// its height above the surface of the plate (the inverse of [`Self::plate_point`]).
+    fn over_plate(&self, l: V3) -> (P, f32);
+
+    /// Size of a face (mounting plate, door or wall).
+    fn face_size(&self, face: Face) -> (f32, f32);
+
+    /// Room in front of a face: how far items may reach into the enclosure.
+    fn face_room(&self, face: Face) -> f32;
+
+    /// Sheet thickness of walls and door.
+    fn wall(&self) -> f32;
+
+    /// Free edge of the door and the walls where nothing can be mounted (none in a
+    /// room).
+    fn flange(&self) -> f32;
+
+    fn system(&self) -> Option<&'static System>;
+
+    fn plate_size(&self) -> (f32, f32);
+
+    /// Size of the front view of a face: the plate is shown inside the enclosure
+    /// front, the walls on their own.
+    fn view_size(&self, face: Face) -> (f32, f32);
+
+    fn plate_rect(&self) -> R;
+}
+
+impl EnclosureExt for Enclosure {
+    fn faces(&self) -> Vec<Face> {
+        if self.is_assembly() {vec![Face::Plate]}
+        else if self.is_room() {
+            room_faces(self)
+        } else {
+            Face::ALL.into_iter().chain(plane_faces(self)).collect()
+        }
+    }
+
+    fn face_title(&self, face: Face) -> String {
+        if self.is_room() {
+            room_face_title(self, face)
+        } else if matches!(face, Face::Plane(..)) {
+            plane_face_title(self, face)
+        } else {
+            face.title().to_string()
+        }
+    }
+
+    fn face_key(&self, face: Face) -> String {
+        if self.is_room() {
+            room_face_key(self, face)
+        } else {
+            plane_face_key(self, face)
+        }
+    }
+
+    fn face_from_key(&self, key: &str) -> Option<Face> {
+        if self.is_room() {
+            room_face_from_key(self, key)
+        } else {
+            Face::from_key(key).or_else(|| plane_face_from_key(self, key))
+        }
+    }
+
+    fn face_offset(&self,face:Face)->P {
+        if face==Face::Plate {
+            if let Some(origin)=self.mounting_origin {return p(origin[0],origin[1]);}
+            if self.is_assembly() {return p(0.,0.);}
+        }
+        p(face.origin(),face.origin())
+    }
+
+    fn mounting_z(&self)->f32 {
+        self.mounting_origin.map(|o|o[2]).unwrap_or(if self.is_assembly() {0.} else {PLATE_Z})
+    }
+
+    fn plate_point(&self, q: P, z: f32) -> V3 {
+        let o = self.face_offset(Face::Plate);
+        [o.x + q.x, o.y + q.y, self.mounting_z() + z]
+    }
+
+    fn over_plate(&self, l: V3) -> (P, f32) {
+        let o = self.face_offset(Face::Plate);
+        (p(l[0] - o.x, l[1] - o.y), l[2] - self.mounting_z())
+    }
+
+    fn face_size(&self, face: Face) -> (f32, f32) {
+        if self.is_room() {
+            return rooms::face_size(self, face);
+        }
+        match face {
+            Face::Plate => self.plate_size(),
+            Face::Plane(..) => planes::face_size(self, face),
+            Face::Door | Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => (self.width, self.height),
+            Face::Left | Face::Right => (self.depth, self.height),
+            Face::Roof | Face::Bottom | Face::RoofTop => (self.width, self.depth),
+        }
+    }
+
+    fn face_room(&self, face: Face) -> f32 {
+        if self.is_assembly() {return self.depth.max(0.0);}
+        let t = self.wall();
+        if self.is_room() {
+            return rooms::face_room(self, face);
+        }
+        match face {
+            Face::Plate => self.depth - self.mounting_z() - PLATE_THICKNESS - self.door_clearance,
+            Face::Plane(..) => planes::face_room(self, face),
+            Face::Door => self.depth - PLATE_Z,
+            Face::Left | Face::Right => self.width - 2.0 * t,
+            // A rack has no mounting plate before its rear wall: up to its door.
+            Face::Rear if is_rack(self) => self.depth - 2.0 * t,
+            Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => PLATE_Z - PLATE_THICKNESS - t,
+            Face::Roof | Face::Bottom | Face::RoofTop => self.height - 2.0 * t,
+        }
+    }
+
+    fn wall(&self) -> f32 {
+        if self.is_room() {
+            return ROOM_WALL;
+        }
+        self.system().map(|s| s.data.wall).unwrap_or(WALL)
+    }
+
+    fn flange(&self) -> f32 {
+        if self.is_room() {
+            return 0.0;
+        }
+        self.system().map(|s| s.data.flange).unwrap_or(DOOR_FRAME)
+    }
+
+    fn system(&self) -> Option<&'static System> {
+        system::by_id(&self.build.system)
+    }
+
+    fn plate_size(&self) -> (f32, f32) {
+        if let Some([w, h]) = self.mounting_size.filter(|_| !self.is_assembly()) {
+            return (w.max(10.0), h.max(10.0));
+        }
+        let offset=self.face_offset(Face::Plate);
+        ((self.width - 2.0 * offset.x).max(10.0), (self.height - 2.0 * offset.y).max(10.0))
+    }
+
+    fn view_size(&self, face: Face) -> (f32, f32) {
+        match face {
+            Face::Plate => (self.width, self.height),
+            f => self.face_size(f),
+        }
+    }
+
+    fn plate_rect(&self) -> R {
+        let (w, h) = self.plate_size();
+        R::from_points(p(0.0, 0.0), p(w, h))
+    }
+}
+
+/// Behaviour of [`Opening`] that needs more than the model.
+pub trait OpeningExt {
+    /// Default width and height in a wall.
+    fn size(self) -> (f32, f32);
+}
+
+impl OpeningExt for Opening {
+    fn size(self) -> (f32, f32) {
+        match self {
+            Opening::Door => DOOR_SIZE,
+            Opening::Penetration => PENETRATION_SIZE,
+            Opening::Entry => ENTRY_SIZE,
+            _ => WINDOW_SIZE,
+        }
+    }
 }
 
 #[cfg(test)]

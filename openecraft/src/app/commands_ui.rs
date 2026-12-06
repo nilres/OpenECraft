@@ -3,6 +3,7 @@
 //! command can run now, whether a toggle is on, the entries of the menus that change
 //! with the project, and the global shortcuts.
 
+use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
 use openecraft_core::arrange::{self, Align};

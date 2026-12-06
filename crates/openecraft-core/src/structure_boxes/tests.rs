@@ -214,7 +214,7 @@ fn identifiers_of_boxes_are_used_and_renamed() {
     let u = structure::overview(&prj);
     assert!(u.iter().any(|u| u.aspect == Aspect::Location && u.id == "FIELD" && u.pages == 1), "{u:?}");
     let coil = sym(&mut prj, "coil", 150.0, 150.0, "=SYS+FIELD-K1");
-    structure::rename(&mut prj, Aspect::Location, "FIELD", "OUT").unwrap();
+    crate::ops::rename_level(&mut prj, Aspect::Location, "FIELD", "OUT").unwrap();
     assert_eq!(prj.pages[0].structure_boxes[0].identifiers(), "+OUT");
     assert_eq!(tag(&prj, coil), "=SYS+OUT-K1");
 }

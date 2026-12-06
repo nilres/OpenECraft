@@ -1,3 +1,4 @@
+use crate::panel::EnclosureExt;
 use super::*;
 
 #[test]

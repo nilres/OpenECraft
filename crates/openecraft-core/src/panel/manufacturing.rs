@@ -3,6 +3,7 @@
 //! the stock, devices overhanging the end of their rail or rail devices without a
 //! rail, and the load on the mounting plate and the door.
 
+use crate::panel::EnclosureExt;
 use super::checks::{data_number, item_name, CheckKind};
 use super::{part_by_number, Enclosure, Face, ItemKind};
 use crate::geom::R;

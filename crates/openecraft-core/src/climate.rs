@@ -7,98 +7,11 @@
 //! assembly has no walls and no inside air: its devices give off their heat to the
 //! room air, so it needs neither cooling nor heating.
 
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 use crate::model::Project;
 use crate::panel::{Enclosure, ItemKind};
 pub mod rise;
 pub use crate::model::climate::{Climate, Installation, Material};
-
-impl Installation {
-    pub const ALL: [Installation; 7] = [
-        Installation::FreeStanding,
-        Installation::WallMounted,
-        Installation::EndFreeStanding,
-        Installation::EndWallMounted,
-        Installation::MiddleFreeStanding,
-        Installation::MiddleWallMounted,
-        Installation::MiddleWallMountedCovered,
-    ];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Installation::FreeStanding => tr("Single, free-standing"),
-            Installation::WallMounted => tr("Single, wall mounted"),
-            Installation::EndFreeStanding => tr("End of a suite, free-standing"),
-            Installation::EndWallMounted => tr("End of a suite, wall mounted"),
-            Installation::MiddleFreeStanding => tr("Within a suite, free-standing"),
-            Installation::MiddleWallMounted => tr("Within a suite, wall mounted"),
-            Installation::MiddleWallMountedCovered => tr("Within a suite, wall mounted, roof covered"),
-        }
-    }
-
-    /// Effective surface in m² (IEC/TR 60890) of an enclosure of width, height and
-    /// depth in m.
-    pub fn surface(self, w: f32, h: f32, d: f32) -> f32 {
-        match self {
-            Installation::FreeStanding => 1.8 * h * (w + d) + 1.4 * w * d,
-            Installation::WallMounted => 1.4 * w * (h + d) + 1.8 * d * h,
-            Installation::EndFreeStanding => 1.4 * d * (h + w) + 1.8 * w * h,
-            Installation::EndWallMounted => 1.4 * h * (w + d) + 1.4 * w * d,
-            Installation::MiddleFreeStanding => 1.8 * w * h + 1.4 * w * d + d * h,
-            Installation::MiddleWallMounted => 1.4 * w * (h + d) + d * h,
-            Installation::MiddleWallMountedCovered => 1.4 * w * h + 0.7 * w * d + d * h,
-        }
-    }
-}
-
-impl Material {
-    pub const ALL: [Material; 4] = [Material::SheetSteel, Material::StainlessSteel, Material::Aluminium, Material::Plastic];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Material::SheetSteel => tr("Sheet steel"),
-            Material::StainlessSteel => tr("Stainless steel"),
-            Material::Aluminium => tr("Aluminium"),
-            Material::Plastic => tr("Plastic"),
-        }
-    }
-
-    /// Heat transfer coefficient k in W/(m²·K).
-    pub fn k(self) -> f32 {
-        match self {
-            Material::SheetSteel => 5.5,
-            Material::StainlessSteel => 4.5,
-            Material::Aluminium => 12.0,
-            Material::Plastic => 3.5,
-        }
-    }
-}
-
-impl Default for Climate {
-    fn default() -> Self {
-        Climate {
-            installation: Installation::default(),
-            material: Material::default(),
-            ambient_max: 25.0,
-            ambient_min: 10.0,
-            inside_max: 35.0,
-            inside_min: 5.0,
-            extra_loss: 0.0,
-            altitude: 0.0,
-            sealed: false,
-            humidity: 0.0,
-            partitions: 0,
-            inlet: 0.0,
-            outlet: 0.0,
-        }
-    }
-}
-
-impl Climate {
-    pub fn is_default(&self) -> bool {
-        *self == Climate::default()
-    }
-}
 
 /// Air flow factor of filter fans at sea level (m³·K/(W·h)).
 const FAN_FACTOR: f32 = 3.1;

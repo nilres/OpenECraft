@@ -4,6 +4,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{on_segment_interior, P, R, GRID};
 use crate::model::*;
 use crate::model::released::Refusal;
+use crate::model::structure::Aspect;
 use crate::sections;
 use crate::symlib::Symbols;
 use crate::symbols::{ContactKind, Func, PinKind, SymbolDef};
@@ -676,269 +677,6 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         symbol_cache: Default::default(),
         junctions: page.junctions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         structure_boxes: page.structure_boxes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
-    }
-}
-
-impl Clip {
-    /// Turns the content by `rot` quarter turns clockwise around its origin after
-    /// mirroring it at the vertical axis through the origin (as [`P::transform`]); the
-    /// turns of symbols and connection symbols add to their own.
-    pub fn transform(&mut self, rot: u8, mirror: bool) {
-        if rot.is_multiple_of(4) && !mirror {
-            return;
-        }
-        let f = |q: P| q.transform(rot, mirror);
-        self.anchor = self.anchor.map(f);
-        for s in &mut self.symbols {
-            s.pos = f(s.pos);
-            // Mirroring reverses the turn the symbol had.
-            let own = if mirror { (4 - s.rot % 4) % 4 } else { s.rot % 4 };
-            s.rot = (own + rot) % 4;
-            s.mirror ^= mirror;
-        }
-        let angle = |a: f32| (a - 90.0 * f32::from(rot % 4)).rem_euclid(360.0);
-        for w in &mut self.wires {
-            w.a = f(w.a);
-            w.b = f(w.b);
-            if let Some(c) = &mut w.bend {
-                *c = c.map(f);
-            }
-            for label in &mut w.labels {
-                label.offset = f(label.offset);
-                label.angle = angle(label.angle);
-            }
-        }
-        for t in &mut self.texts {
-            t.pos = f(t.pos);
-            t.angle = angle(t.angle);
-        }
-        for s in &mut self.shapes {
-            crate::graphics::map_shape(s, f);
-        }
-        for d in &mut self.dimensions {
-            d.a = f(d.a);
-            d.b = f(d.b);
-        }
-        // Images keep their size and turn: their middle goes round.
-        for i in &mut self.images {
-            let half = (i.b - i.a) * 0.5;
-            let mid = f(i.a + half);
-            (i.a, i.b) = (mid - half, mid + half);
-            i.angle = angle(i.angle);
-        }
-        for c in &mut self.conn_defs {
-            c.pos = f(c.pos);
-        }
-        for c in &mut self.cable_defs {
-            c.a = f(c.a);
-            c.b = f(c.b);
-        }
-        for j in &mut self.junctions {
-            j.pos = f(j.pos);
-            if mirror {
-                j.mirror();
-            }
-            for _ in 0..rot % 4 {
-                j.turn();
-            }
-        }
-        for b in &mut self.structure_boxes {
-            let r = R::from_points(f(b.a), f(b.b));
-            (b.a, b.b) = (r.min, r.max);
-        }
-    }
-
-    /// Resolve a portable definition before consulting the destination project.
-    pub fn symbol(&self, project: &Project, key: &str) -> Option<crate::symbols::SymbolRef> {
-        self.symbol_cache.table(&self.symbol_defs).get(key).or_else(|| project.symbol(key))
-    }
-
-    /// Full visible extent for previews; insertion still uses the clip's anchor.
-    pub fn drawing_bounds(&self) -> R {
-        let mut bounds = self.bounds();
-        let symbols = self.symbol_cache.table(&self.symbol_defs);
-        for instance in &self.symbols {
-            if let Some(definition) = symbols.get(&instance.sym) {
-                let b = definition.bounds;
-                for q in [b.min, crate::geom::p(b.max.x,b.min.y), b.max, crate::geom::p(b.min.x,b.max.y)] {
-                    bounds.extend(instance.pos + q.transform(instance.rot,instance.mirror));
-                }
-            }
-        }
-        bounds
-    }
-    /// Carry the definitions and catalog records used by these copied instances.
-    pub fn include_project_data(&mut self, project: &Project) {
-        for instance in &self.symbols {
-            let key = crate::symlib::scale_of(&instance.sym).0;
-            if !self.symbol_defs.iter().any(|s| s.key == key) {
-                if let Some(definition) = project.symbols.iter().find(|s| s.key == key) {
-                    self.symbol_defs.push(definition.clone());
-                }
-            }
-            if let Some(device) = project.devices.get(&instance.tag) {
-                self.devices.entry(instance.tag.clone()).or_insert_with(|| device.clone());
-            } else if project.device_id(&instance.tag).is_some_and(|id| project.property_rows.has_object(id)) {
-                // A device with nothing but rows has no entry of its own.
-                self.devices.entry(instance.tag.clone()).or_default();
-            }
-        }
-        let cable_tags:BTreeSet<_>=self.symbols.iter().map(|s|s.tag.as_str())
-            .chain(self.symbols.iter().filter_map(|s|s.values.get("function.cable").map(String::as_str)))
-            .chain(self.wires.iter().map(|w|w.cable.as_str()))
-            .chain(self.conn_defs.iter().map(|x|x.cable.as_str()))
-            .chain(self.cable_defs.iter().map(|x|x.cable.as_str())).filter(|t|!t.is_empty()).collect();
-        for cable in &project.cables {
-            if cable_tags.contains(cable.tag.as_str()) && !self.cables.iter().any(|c|c.tag==cable.tag) {
-                self.cables.push(cable.clone());
-            }
-        }
-        for number in self.devices.values().flat_map(|d|d.parts.iter().map(|p|p.number.as_str()))
-            .chain(self.cables.iter().map(|c|c.part.as_str())).filter(|n|!n.is_empty()) {
-            if !self.parts.iter().any(|p| p.number == number) {
-                if let Some(part) = project.parts.iter().find(|p| p.number == number) {
-                    self.parts.push(part.clone());
-                }
-            }
-        }
-        // The rows of the copied objects travel as text in their values (a pasted object has
-        // new ids); the text is read like a row and becomes one again when it is changed.
-        if !project.property_rows.is_empty() {
-            for s in &mut self.symbols {
-                for (key, text) in crate::properties::row_texts(project, s.id) {
-                    s.values.entry(key).or_insert(text);
-                }
-            }
-            for (tag, device) in &mut self.devices {
-                for (key, text) in project.device_id(tag).map(|id| crate::properties::row_texts(project, id)).unwrap_or_default() {
-                    device.values.entry(key).or_insert(text);
-                }
-            }
-            for cable in &mut self.cables {
-                for (key, text) in crate::properties::row_texts(project, cable.id) {
-                    cable.values.entry(key).or_insert(text);
-                }
-            }
-        }
-        self.include_strip_plug_and_plc_data(project);
-    }
-
-    /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
-    /// a jumper keeps only its copied terminals and is left out with fewer than two.
-    fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
-        let labels = |tag: &str| -> BTreeSet<String> { self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.label.clone()).collect() };
-        let tags: BTreeSet<&str> = self.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
-        let mut strips = BTreeMap::new();
-        let mut plugs = BTreeMap::new();
-        for &tag in &tags {
-            if let (Some(data), false) = (project.strips.get(tag), self.strips.contains_key(tag)) {
-                let own = labels(tag);
-                let mut jumpers: BTreeMap<String, u32> = data.jumpers.iter().filter(|(l, _)| own.contains(*l)).map(|(l, n)| (l.clone(), *n)).collect();
-                let count = |n: u32, jumpers: &BTreeMap<String, u32>| jumpers.values().filter(|m| **m == n).count();
-                let single: Vec<u32> = jumpers.values().copied().filter(|n| count(*n, &jumpers) < 2).collect();
-                jumpers.retain(|_, n| !single.contains(n));
-                strips.insert(tag.to_string(), StripData {
-                    order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect(),
-                    jumper_kinds: data.jumper_kinds.iter().filter(|(n, _)| jumpers.values().any(|m| m == *n)).map(|(n, k)| (*n, *k)).collect(),
-                    jumpers,
-                    levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
-                    ..data.clone()
-                });
-            }
-            if let (Some(data), false) = (project.plugs.get(tag), self.plugs.contains_key(tag)) {
-                let own = labels(tag);
-                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect() });
-            }
-        }
-        let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
-        self.strips.extend(strips);
-        self.plugs.extend(plugs);
-        for (tag, card) in cards {
-            if let Some(station) = project.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
-                if !self.plc_stations.iter().any(|s| s.name == station.name) {
-                    self.plc_stations.push(station.clone());
-                }
-            }
-            self.plc_cards.entry(tag).or_insert(card);
-        }
-    }
-    /// An empty clip (to be filled with items to insert).
-    pub fn new() -> Clip {
-        Clip { magic: CLIP_MAGIC.into(), ..Default::default() }
-    }
-
-    /// Structure of the page the clip was copied from.
-    pub fn structure(&self) -> crate::structure::Dt {
-        crate::structure::Dt {
-            assignment: self.assignment.clone(),
-            function: self.function.clone(),
-            installation: self.installation.clone(),
-            location: self.location.clone(),
-            other: self.other.clone(),
-            product: self.product.clone(),
-            name: String::new(),
-        }
-    }
-
-    pub fn to_text(&self) -> String {
-        serde_json::to_string(self).unwrap_or_default()
-    }
-
-    pub fn from_text(s: &str) -> Option<Clip> {
-        let c: Clip = serde_json::from_str(s).ok()?;
-        (c.magic == CLIP_MAGIC).then_some(c)
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self.symbols.is_empty()
-            && self.wires.is_empty()
-            && self.texts.is_empty()
-            && self.shapes.is_empty()
-            && self.dimensions.is_empty()
-            && self.images.is_empty()
-            && self.conn_defs.is_empty()
-            && self.cable_defs.is_empty()
-            && self.junctions.is_empty()
-            && self.structure_boxes.is_empty()
-    }
-
-    pub fn bounds(&self) -> R {
-        let mut r = R::nothing();
-        for s in &self.symbols {
-            r.extend(s.pos);
-        }
-        for w in &self.wires {
-            r.extend(w.a);
-            r.extend(w.b);
-        }
-        for t in &self.texts {
-            r.extend(t.pos);
-        }
-        for s in &self.shapes {
-            r.union(crate::graphics::shape_bounds(s));
-        }
-        for d in &self.dimensions {
-            r.extend(d.a);
-            r.extend(d.b);
-        }
-        for i in &self.images {
-            r.extend(i.a);
-            r.extend(i.b);
-        }
-        for c in &self.conn_defs {
-            r.extend(c.pos);
-        }
-        for c in &self.cable_defs {
-            r.extend(c.a);
-            r.extend(c.b);
-        }
-        for j in &self.junctions {
-            r.extend(j.pos);
-        }
-        for b in &self.structure_boxes {
-            r.union(b.rect());
-        }
-        r
     }
 }
 
@@ -1860,6 +1598,92 @@ pub fn set_page_structure(prj: &mut Project, page: usize, structure: &crate::str
 
 mod emit;
 pub use emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
+
+/// Inserts a document page with the file after page `after`. Returns its index.
+pub fn add_document_page(prj: &mut Project, after: usize, name: &str, bytes: &[u8]) -> usize {
+    let at = add_page(prj, PageKind::Document, after + 1);
+    let doc = crate::document::Document::new(name, bytes);
+    prj.pages[at].description = name.rsplit_once('.').map(|(n, _)| n).unwrap_or(name).to_string();
+    prj.pages[at].document = Some(doc);
+    at
+}
+
+/// Renames an identifier and the levels below it (`A1` → `B1` also makes `A1.P2`
+/// `B1.P2`) in the whole project: pages, structure boxes, device tags (with all their
+/// data, see [`rename_device`]), cables, harnesses, definitions, work
+/// areas, report blocks and pre-planning. Returns the number of renamed pages and devices; fails without changes
+/// when a renamed device tag exists already.
+///
+/// The structure part (the texts of the holders and the rows, [`crate::model::structure_levels`])
+/// is [`Project::rename_level`] when nothing joins with an identifier that exists; the command
+/// `rename_structure` records it as one operation and [`crate::structure::rename_devices`] as the typed ops of the rest.
+pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result<usize, String> {
+    let (old, new) = (crate::structure::clean_aspect(old), crate::structure::clean_aspect(new));
+    if old.is_empty() || new.is_empty() {
+        return Err(tr("The identifier must not be empty").into());
+    }
+    if old == new {
+        return Ok(0);
+    }
+    let plan = crate::structure::plan_rename(prj, aspect, &old, &new)?;
+    // The rows of the levels exist before they are renamed, so that they keep their ids.
+    prj.sync_structure_ids();
+    prj.rename_level_texts(aspect, &old, &new);
+    rename_level_devices(prj, aspect, &old, &new, &plan);
+    prj.structures.rename_rows(aspect, &old, &new);
+    Ok(plan.count)
+}
+
+/// The device part of [`rename_level`]: the tags (with all their data), cables, harnesses and further
+/// designations that carry the level.
+pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &str, plan: &crate::structure::DeviceRenames) {
+    for (from, to) in &plan.renames {
+        rename_device(prj, from, to);
+        if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == *from) {
+            c.tag = to.clone();
+            rename_cable(prj, from, to);
+        }
+        for h in prj.harnesses.iter_mut().filter(|h| h.tag == *from) {
+            h.tag = to.clone();
+        }
+    }
+    for d in prj.devices.values_mut() {
+        let Some(v) = d.values.get_mut(crate::structure::FURTHER_DESIGNATIONS) else { continue };
+        let lines: Vec<String> = v
+            .lines()
+            .map(|l| {
+                let mut dt = crate::structure::Dt::parse(l.trim());
+                match crate::structure::renamed(aspect, dt.get(aspect), old, new) {
+                    Some(id) if crate::structure::is_designation(l.trim()) => {
+                        *dt.get_mut(aspect) = id;
+                        dt.tag()
+                    }
+                    _ => l.to_string(),
+                }
+            })
+            .collect();
+        *v = lines.join("\n");
+    }
+}
+
+/// Behaviour of [`Clip`] that needs more than the model.
+pub trait ClipExt {
+    /// An empty clip (to be filled with items to insert).
+    fn new() -> Clip;
+
+    fn from_text(s: &str) -> Option<Clip>;
+}
+
+impl ClipExt for Clip {
+    fn new() -> Clip {
+        Clip { magic: CLIP_MAGIC.into(), ..Default::default() }
+    }
+
+    fn from_text(s: &str) -> Option<Clip> {
+        let c: Clip = serde_json::from_str(s).ok()?;
+        (c.magic == CLIP_MAGIC).then_some(c)
+    }
+}
 
 #[cfg(test)]
 mod tests;

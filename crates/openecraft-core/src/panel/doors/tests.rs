@@ -1,3 +1,4 @@
+use crate::panel::EnclosureExt;
 use super::*;
 
 fn cabinet(width: f32, leaves: &str) -> Enclosure {

@@ -10,6 +10,7 @@
 //! -25 … 60 °C`). An open mounting assembly has no walls: the plate stands in the
 //! room air, which the devices do not heat up, only their plumes rise above them.
 
+use crate::panel::EnclosureExt;
 use super::checks::data_number;
 use super::{part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::climate::{self, Cooling};

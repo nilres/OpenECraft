@@ -6,6 +6,8 @@
 //! [`openecraft_core::panel::stairs`], [`openecraft_core::panel::roofs`],
 //! [`openecraft_core::panel::solar`]).
 
+use openecraft_core::panel::solar::PvMountingExt;
+use openecraft_core::panel::EnclosureExt;
 use super::App;
 use crate::panel_ui::SiteTool;
 use egui::RichText;

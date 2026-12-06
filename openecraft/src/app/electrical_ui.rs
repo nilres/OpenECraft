@@ -2,6 +2,7 @@
 //! selectivity, loads and power supply budgets, safety functions (ISO 13849-1) and
 //! the rule libraries / customer rule sets the project is verified against.
 
+use openecraft_core::electrical::ConditionsExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;

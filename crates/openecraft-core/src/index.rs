@@ -97,6 +97,8 @@ pub struct Index {
 
 impl Index {
     pub fn build(prj: &Project) -> Index {
+        // The model reads the cross references of a function through the index.
+        crate::properties::set_cross_reference_text(crate::references::property);
         let mut idx = Index::default();
         for (pi, page) in prj.pages.iter().enumerate() {
             for w in &page.wires {

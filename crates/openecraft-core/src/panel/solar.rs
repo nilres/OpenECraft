@@ -18,7 +18,7 @@ use crate::model::panel::{Building, Layout, PvArray, PvMounting, Roof};
 use crate::model::Project;
 use crate::parts::vec3::{add, cross, dot, norm, scale, sub, V3};
 use crate::parts::Part;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_fmt};
 
 pub mod cabling;
 pub mod strings;
@@ -53,50 +53,6 @@ pub const POST_INSET: f32 = 300.0;
 pub const EARTH_HEIGHT: f32 = 300.0;
 /// Free space in front of what stands in the plant for a new freestanding array, mm.
 pub const GROUND_GAP: f32 = 3000.0;
-
-impl PvMounting {
-    pub const ALL: [PvMounting; 4] = [PvMounting::Parallel, PvMounting::Tilted, PvMounting::EastWest, PvMounting::Ground];
-    /// The mountings on a roof (freestanding arrays stand on posts).
-    pub const ROOF: [PvMounting; 3] = [PvMounting::Parallel, PvMounting::Tilted, PvMounting::EastWest];
-
-    pub fn key(&self) -> &'static str {
-        match self {
-            PvMounting::Parallel => "parallel",
-            PvMounting::Tilted => "tilted",
-            PvMounting::EastWest => "east_west",
-            PvMounting::Ground => "ground",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<PvMounting> {
-        let key = key.trim().replace('-', "_");
-        Self::ALL.into_iter().find(|m| m.key().eq_ignore_ascii_case(&key))
-    }
-
-    /// Untranslated title (`tr` where shown).
-    pub fn title(&self) -> &'static str {
-        match self {
-            PvMounting::Parallel => tr_const!("Parallel to the roof on roof hooks"),
-            PvMounting::Tilted => tr_const!("Tilted on a flat roof"),
-            PvMounting::EastWest => tr_const!("East-west on a flat roof"),
-            PvMounting::Ground => tr_const!("Freestanding on posts"),
-        }
-    }
-
-    /// Tilted on mounting bases (flat roofs) or on posts (freestanding).
-    pub fn is_tilted(&self) -> bool {
-        *self != PvMounting::Parallel
-    }
-
-    /// The part a mounting system is named by: the rail, the mounting base or the post.
-    pub fn main_role(&self) -> Role {
-        match self {
-            PvMounting::Parallel => Role::Rail,
-            PvMounting::Tilted | PvMounting::EastWest => Role::Base,
-            PvMounting::Ground => Role::Post,
-        }
-    }
-}
 
 /// A part of the mounting of a PV array.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -978,6 +934,22 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     }
     ground_problems(prj, &mut out);
     out
+}
+
+/// Behaviour of [`PvMounting`] that needs more than the model.
+pub trait PvMountingExt {
+    /// The part a mounting system is named by: the rail, the mounting base or the post.
+    fn main_role(&self) -> Role;
+}
+
+impl PvMountingExt for PvMounting {
+    fn main_role(&self) -> Role {
+        match self {
+            PvMounting::Parallel => Role::Rail,
+            PvMounting::Tilted | PvMounting::EastWest => Role::Base,
+            PvMounting::Ground => Role::Post,
+        }
+    }
 }
 
 #[cfg(test)]

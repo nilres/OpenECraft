@@ -11,6 +11,8 @@
 //! [`super::PLATE_MARGIN`] inside the top left corner of the front; on the rear from the
 //! top left corner of the rear wall seen from behind.
 
+use crate::panel::EnclosureExt;
+use crate::panel::FaceExt;
 use super::{item_name, part_by_number, place_device_on, CheckKind, Enclosure, Face, Fastening, ItemKind, PanelItem, PLATE_MARGIN, PLATE_Z};
 use crate::issue::Severity;
 use crate::model::Project;

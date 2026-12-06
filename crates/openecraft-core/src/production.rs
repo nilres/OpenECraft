@@ -3,6 +3,8 @@
 //! (DXF / CSV), wire end treatment (stripping length, ferrules). The clearance checks are in
 //! [`crate::panel::validate`].
 
+use crate::panel::EnclosureExt;
+use crate::panel::fastening::FasteningExt;
 use crate::geom::{p, P, R};
 use crate::model::{natural_cmp, Project};
 use crate::panel::{doors, DoorLeaf, Enclosure, Face, Fastening, ItemKind, PanelItem, PanelRotation, Sheet};
@@ -439,90 +441,6 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
 
 // ---------------------------------------------------------------------- sheets
 
-impl From<Face> for Sheet {
-    /// The sheet of a face: of either side of a mounting plane its one sheet (side 0).
-    fn from(face: Face) -> Self {
-        let face = match face {
-            Face::Plane(id, _) => Face::Plane(id, 0),
-            f => f,
-        };
-        Sheet { face, leaf: None }
-    }
-}
-
-impl Sheet {
-    /// The leaf of the door of enclosure `e` this sheet is.
-    fn door_leaf(self, e: &Enclosure) -> Option<(usize, DoorLeaf)> {
-        let i = self.leaf.filter(|_| self.face == Face::Door)?;
-        doors::leaves(e).get(i).map(|l| (i, *l))
-    }
-
-    /// Where the sheet is across its face, and its size.
-    fn area(self, e: &Enclosure) -> (f32, f32, f32) {
-        let (fw, fh) = e.face_size(self.face);
-        match self.door_leaf(e) {
-            Some((_, l)) => (l.x, l.w, fh),
-            None => (0.0, fw, fh),
-        }
-    }
-
-    /// Its size (mm).
-    pub fn size(self, e: &Enclosure) -> (f32, f32) {
-        let (_, w, h) = self.area(e);
-        (w, h)
-    }
-
-    /// Its key in file names and parameters: the face's, `door_left` and `door_right` for
-    /// the leaves of a double door, `door_1`, `door_2`, … for more leaves.
-    pub fn key(self, e: &Enclosure) -> String {
-        match self.door_leaf(e) {
-            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { "door_left".into() } else { "door_right".into() },
-            Some((i, _)) => format!("door_{}", i + 1),
-            // The sheet of a mounting plane: `plane1`.
-            None if matches!(self.face, Face::Plane(..)) => e.face_key(Face::Plane(self.plane().unwrap_or(0), 0)).trim_end_matches('a').into(),
-            None => self.face.key().into(),
-        }
-    }
-
-    /// Its name in the current language.
-    pub fn title(self, e: &Enclosure) -> String {
-        match self.door_leaf(e) {
-            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf").into() } else { tr("Right door leaf").into() },
-            Some((i, _)) => tr_fmt!("Door leaf {}", i + 1),
-            None => self.plane_name(e).unwrap_or_else(|| self.face.title().into()),
-        }
-    }
-
-    /// The mounting plane this sheet is.
-    fn plane(self) -> Option<u64> {
-        match self.face {
-            Face::Plane(id, _) => Some(id),
-            _ => None,
-        }
-    }
-
-    /// The name of the mounting plane this sheet is.
-    fn plane_name(self, e: &Enclosure) -> Option<String> {
-        crate::panel::plane_of(e, self.face).map(|pl| pl.name.clone())
-    }
-
-    /// Its name over a drawing of its holes: the door and its leaves seen from the front.
-    pub fn front_title(self, e: &Enclosure) -> String {
-        match self.door_leaf(e) {
-            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf (front view)").into() } else { tr("Right door leaf (front view)").into() },
-            Some((i, _)) => tr_fmt!("Door leaf {} (front view)", i + 1),
-            None if self.face == Face::Door => tr("Door (front view)").into(),
-            None if matches!(self.face, Face::Plane(..)) => e.face_title(self.face),
-            None => self.face.title().into(),
-        }
-    }
-
-    /// True for the sheet `x` (face coordinates) is on.
-    fn holds(self, e: &Enclosure, x: f32) -> bool {
-        self.door_leaf(e).is_none_or(|(i, _)| doors::leaf_index(e, x) == i)
-    }
-}
-
 /// The sheets of an enclosure: its faces, a door of several leaves as one per leaf, and
 /// the sheets of its mounting planes (their side 0, with what is on their other side).
 pub fn sheets(e: &Enclosure) -> Vec<Sheet> {
@@ -947,54 +865,6 @@ pub const SPECIAL_FERRULES: [Ferrule; 15] = [
 /// (0.82 mm²) takes the ferrule of 0.75 mm², AWG 1/0 (53.5 mm²) the one of 50 mm².
 const FERRULE_OVERSIZE: f32 = 1.1;
 
-impl FerruleCode {
-    pub const ALL: [FerruleCode; 3] = [FerruleCode::Din, FerruleCode::French, FerruleCode::Special];
-
-    /// Key in the project file and on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            FerruleCode::Din => "din",
-            FerruleCode::French => "french",
-            FerruleCode::Special => "special",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<FerruleCode> {
-        let key = key.trim().to_ascii_lowercase();
-        FerruleCode::ALL.into_iter().find(|c| c.key() == key)
-    }
-
-    /// Name, translated.
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            FerruleCode::Din => tr_const!("DIN 46228-4 / UL 486F"),
-            FerruleCode::French => tr_const!("NF C 63-023 (French colour code)"),
-            FerruleCode::Special => tr_const!("Special colour series"),
-        })
-    }
-
-    /// Its ferrules, smallest first.
-    pub fn ferrules(self) -> &'static [Ferrule] {
-        match self {
-            FerruleCode::Din => &FERRULES,
-            FerruleCode::French => &FRENCH_FERRULES,
-            FerruleCode::Special => &SPECIAL_FERRULES,
-        }
-    }
-
-    /// The ferrule of a wire of `cross_section` mm²: the smallest that takes it, metric
-    /// and AWG wires alike ([`FERRULE_OVERSIZE`]); a twin ferrule only of a size there
-    /// are twin ferrules of. None for a wire larger than the largest one.
-    pub fn ferrule_for(self, cross_section: f32, twin: bool) -> Option<Ferrule> {
-        self.ferrules().iter().find(|f| cross_section <= f.cross_section * FERRULE_OVERSIZE + 1e-4).filter(|f| !twin || !f.twin.is_empty()).copied()
-    }
-
-    /// The colour code and ferrule of a part number (single or twin ferrule).
-    pub fn of_part(part: &str) -> Option<(FerruleCode, Ferrule)> {
-        FerruleCode::ALL.into_iter().find_map(|c| c.ferrules().iter().find(|f| f.part == part || f.twin == part).map(|f| (c, *f)))
-    }
-}
-
 impl Ferrule {
     /// Colour of its plastic collar.
     pub fn rgb(&self) -> [u8; 3] {
@@ -1020,44 +890,6 @@ impl Ferrule {
     /// Length of its plastic collar over the insulation (DIN 46228-4).
     pub fn collar(&self) -> f32 {
         if self.cross_section <= 4.0 { 6.0 } else if self.cross_section <= 6.0 { 8.0 } else if self.cross_section <= 16.0 { 10.0 } else { 12.0 }
-    }
-}
-
-impl Termination {
-    pub const ALL: [Termination; 8] =
-        [Termination::Bare, Termination::Ferrule, Termination::TwinFerrule, Termination::Ring, Termination::Fork, Termination::Pin, Termination::Blade, Termination::Receptacle];
-
-    /// Key in the project file and on the command line.
-    pub fn key(self) -> &'static str {
-        match self {
-            Termination::Bare => "bare",
-            Termination::Ferrule => "ferrule",
-            Termination::TwinFerrule => "twin_ferrule",
-            Termination::Ring => "ring",
-            Termination::Fork => "fork",
-            Termination::Pin => "pin",
-            Termination::Blade => "blade",
-            Termination::Receptacle => "receptacle",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<Termination> {
-        let key = key.trim().to_ascii_lowercase().replace([' ', '-'], "_");
-        Termination::ALL.into_iter().find(|t| t.key() == key)
-    }
-
-    /// Name, translated.
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            Termination::Bare => tr_const!("Bare conductor"),
-            Termination::Ferrule => tr_const!("Ferrule"),
-            Termination::TwinFerrule => tr_const!("Twin ferrule"),
-            Termination::Ring => tr_const!("Ring terminal"),
-            Termination::Fork => tr_const!("Fork terminal"),
-            Termination::Pin => tr_const!("Pin terminal"),
-            Termination::Blade => tr_const!("Flat plug"),
-            Termination::Receptacle => tr_const!("Flat receptacle"),
-        })
     }
 }
 
@@ -1566,6 +1398,122 @@ pub fn terminal_material(prj: &Project, ends: &Ends, wiring: &[crate::panel::Rou
         }
     }
     parts
+}
+
+/// Behaviour of [`Sheet`] that needs more than the model.
+pub trait SheetExt {
+    /// The leaf of the door of enclosure `e` this sheet is.
+    fn door_leaf(self, e: &Enclosure) -> Option<(usize, DoorLeaf)>;
+
+    /// Its key in file names and parameters: the face's, `door_left` and `door_right` for
+    /// the leaves of a double door, `door_1`, `door_2`, … for more leaves.
+    fn key(self, e: &Enclosure) -> String;
+
+    /// Its name in the current language.
+    fn title(self, e: &Enclosure) -> String;
+
+    /// The name of the mounting plane this sheet is.
+    fn plane_name(self, e: &Enclosure) -> Option<String>;
+
+    /// Its name over a drawing of its holes: the door and its leaves seen from the front.
+    fn front_title(self, e: &Enclosure) -> String;
+
+    /// True for the sheet `x` (face coordinates) is on.
+    fn holds(self, e: &Enclosure, x: f32) -> bool;
+
+    /// Where the sheet is across its face, and its size.
+    fn area(self, e: &Enclosure) -> (f32, f32, f32);
+
+    /// Its size (mm).
+    fn size(self, e: &Enclosure) -> (f32, f32);
+}
+
+impl SheetExt for Sheet {
+    fn door_leaf(self, e: &Enclosure) -> Option<(usize, DoorLeaf)> {
+        let i = self.leaf.filter(|_| self.face == Face::Door)?;
+        doors::leaves(e).get(i).map(|l| (i, *l))
+    }
+
+    fn key(self, e: &Enclosure) -> String {
+        match self.door_leaf(e) {
+            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { "door_left".into() } else { "door_right".into() },
+            Some((i, _)) => format!("door_{}", i + 1),
+            // The sheet of a mounting plane: `plane1`.
+            None if matches!(self.face, Face::Plane(..)) => e.face_key(Face::Plane(self.plane().unwrap_or(0), 0)).trim_end_matches('a').into(),
+            None => self.face.key().into(),
+        }
+    }
+
+    fn title(self, e: &Enclosure) -> String {
+        match self.door_leaf(e) {
+            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf").into() } else { tr("Right door leaf").into() },
+            Some((i, _)) => tr_fmt!("Door leaf {}", i + 1),
+            None => self.plane_name(e).unwrap_or_else(|| self.face.title().into()),
+        }
+    }
+
+    fn plane_name(self, e: &Enclosure) -> Option<String> {
+        crate::panel::plane_of(e, self.face).map(|pl| pl.name.clone())
+    }
+
+    fn front_title(self, e: &Enclosure) -> String {
+        match self.door_leaf(e) {
+            Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf (front view)").into() } else { tr("Right door leaf (front view)").into() },
+            Some((i, _)) => tr_fmt!("Door leaf {} (front view)", i + 1),
+            None if self.face == Face::Door => tr("Door (front view)").into(),
+            None if matches!(self.face, Face::Plane(..)) => e.face_title(self.face),
+            None => self.face.title().into(),
+        }
+    }
+
+    fn holds(self, e: &Enclosure, x: f32) -> bool {
+        self.door_leaf(e).is_none_or(|(i, _)| doors::leaf_index(e, x) == i)
+    }
+
+    fn area(self, e: &Enclosure) -> (f32, f32, f32) {
+        let (fw, fh) = e.face_size(self.face);
+        match self.door_leaf(e) {
+            Some((_, l)) => (l.x, l.w, fh),
+            None => (0.0, fw, fh),
+        }
+    }
+
+    fn size(self, e: &Enclosure) -> (f32, f32) {
+        let (_, w, h) = self.area(e);
+        (w, h)
+    }
+}
+
+/// Behaviour of [`FerruleCode`] that needs more than the model.
+pub trait FerruleCodeExt {
+    /// Its ferrules, smallest first.
+    fn ferrules(self) -> &'static [Ferrule];
+
+    /// The ferrule of a wire of `cross_section` mm²: the smallest that takes it, metric
+    /// and AWG wires alike ([`FERRULE_OVERSIZE`]); a twin ferrule only of a size there
+    /// are twin ferrules of. None for a wire larger than the largest one.
+    fn ferrule_for(self, cross_section: f32, twin: bool) -> Option<Ferrule>;
+
+    /// The colour code and ferrule of a part number (single or twin ferrule).
+    fn of_part(part: &str) -> Option<(FerruleCode, Ferrule)>;
+}
+
+impl FerruleCodeExt for FerruleCode {
+    fn ferrules(self) -> &'static [Ferrule] {
+        match self {
+            FerruleCode::Din => &FERRULES,
+            FerruleCode::French => &FRENCH_FERRULES,
+            FerruleCode::Special => &SPECIAL_FERRULES,
+        }
+    }
+
+    fn ferrule_for(self, cross_section: f32, twin: bool) -> Option<Ferrule> {
+        self.ferrules().iter().find(|f| cross_section <= f.cross_section * FERRULE_OVERSIZE + 1e-4).filter(|f| !twin || !f.twin.is_empty()).copied()
+    }
+
+    fn of_part(part: &str) -> Option<(FerruleCode, Ferrule)> {
+        FerruleCode::ALL.into_iter().find_map(|c| c.ferrules().iter().find(|f| f.part == part || f.twin == part).map(|f| (c, *f)))
+    }
 }
 
 #[cfg(test)]

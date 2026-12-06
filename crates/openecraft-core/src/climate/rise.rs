@@ -22,6 +22,7 @@
 //! mid-height the characteristic is the straight line continued (the report's curve
 //! falls towards 0 there: on the safe side).
 
+use crate::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const};
 use super::{Climate, Installation};
 use crate::issue::Issue;

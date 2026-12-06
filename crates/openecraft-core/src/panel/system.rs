@@ -4,6 +4,7 @@
 //! rear wall, gland plate, plinth and baying kits, each with its part and its
 //! geometry for the 3D view and the export.
 
+use crate::panel::EnclosureExt;
 use super::{Enclosure, Face, ItemKind, PLATE_THICKNESS};
 use crate::climate::Material;
 use crate::parts::mechanics::{self, SystemData};
@@ -55,12 +56,6 @@ impl System {
 
 pub fn by_id(id: &str) -> Option<&'static System> {
     SYSTEMS.iter().find(|s| s.data.id == id)
-}
-
-impl Build {
-    pub fn is_default(&self) -> bool {
-        *self == Build::default()
-    }
 }
 
 /// What a component of an enclosure is.

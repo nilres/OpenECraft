@@ -1,6 +1,7 @@
 //! Forms window: title block editor (lines, rectangles, texts with placeholders)
 //! and report forms (columns, order, rows per page, own drawn forms).
 
+use openecraft_core::forms::FormItemExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;

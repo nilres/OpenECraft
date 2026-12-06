@@ -6,35 +6,9 @@
 pub use crate::devdesc::{BusKind, DescPort, DeviceDescription, ModuleKind};
 use crate::model::*;
 use crate::issue::{Issue, Severity};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, HashMap};
 pub use crate::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
-
-impl Scheme {
-    pub const ALL: [Scheme; 3] = [Scheme::Siemens, Scheme::Iec, Scheme::Rockwell];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Scheme::Siemens => tr("Siemens (I0.0 / Q0.0)"),
-            Scheme::Iec => tr("IEC 61131-3 (%IX0.0 / %QX0.0)"),
-            Scheme::Rockwell => tr("Rockwell (Local:1:I.Data.0)"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Scheme::Siemens => "siemens",
-            Scheme::Iec => "iec",
-            Scheme::Rockwell => "rockwell",
-        }
-    }
-
-    pub fn parse(s: &str) -> Option<Scheme> {
-        Scheme::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(s.trim()))
-    }
-
-
-}
 
 /// Parses `I1.7`, `E1.7`, `%IX1.7`, `Q0.0`, `A0.0`, `%QX0.0`, `Local:3:I.Data.5`.
 pub fn parse_address(addr: &str) -> Option<Address> {
@@ -58,75 +32,6 @@ pub fn parse_address(addr: &str) -> Option<Address> {
     let (byte, bit) = a[prefix.len()..].split_once('.')?;
     let bit: u32 = bit.parse().ok()?;
     (bit < 8).then_some(Address { input, byte: byte.parse().ok()?, bit, slot: None })
-}
-
-impl StationKind {
-    pub const ALL: [StationKind; 5] = [StationKind::Controller, StationKind::IoDevice, StationKind::Drive, StationKind::Hmi, StationKind::Other];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            StationKind::Controller => tr("Controller"),
-            StationKind::IoDevice => tr("Remote I/O"),
-            StationKind::Drive => tr("Drive"),
-            StationKind::Hmi => tr("HMI"),
-            StationKind::Other => tr("Other bus device"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            StationKind::Controller => "controller",
-            StationKind::IoDevice => "io_device",
-            StationKind::Drive => "drive",
-            StationKind::Hmi => "hmi",
-            StationKind::Other => "other",
-        }
-    }
-
-    pub fn parse(s: &str) -> Option<StationKind> {
-        StationKind::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(s.trim()))
-    }
-}
-
-impl PortRef {
-    pub fn new(station: &str, port: &str) -> PortRef {
-        PortRef { station: station.into(), port: port.into() }
-    }
-}
-
-impl std::fmt::Display for PortRef {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}:{}", self.station, self.port)
-    }
-}
-
-impl Hardware {
-    pub fn is_empty(&self) -> bool {
-        self == &Hardware::default()
-    }
-
-    pub fn station(&self, name: &str) -> Option<&Station> {
-        self.stations.iter().find(|s| s.name == name)
-    }
-
-    pub fn network(&self, name: &str) -> Option<&BusSystem> {
-        self.networks.iter().find(|n| n.name == name)
-    }
-
-    /// Adds or replaces descriptions by id. Returns the number of new ones.
-    pub fn add_descriptions(&mut self, list: Vec<DeviceDescription>) -> usize {
-        let mut n = 0;
-        for d in list {
-            match self.descriptions.iter_mut().find(|x| x.id == d.id) {
-                Some(x) => *x = d,
-                None => {
-                    self.descriptions.push(d);
-                    n += 1;
-                }
-            }
-        }
-        n
-    }
 }
 
 // ------------------------------------------------------------------ descriptions
@@ -429,74 +334,6 @@ pub fn remove_network(prj: &mut Project, name: &str) {
 /// Connects two ports; replaces connections already on them.
 pub fn connect(prj: &mut Project, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
     prj.plc.connect(a, b, cable)
-}
-
-impl Hardware {
-    /// Renames a station everywhere (the cards of `cards`, controllers, connections).
-    pub fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str) {
-        if old == new || old.is_empty() {
-            return;
-        }
-        for st in &mut self.stations {
-            if st.name == old {
-                st.name = new.to_string();
-            }
-            if st.controller == old {
-                st.controller = new.to_string();
-            }
-        }
-        for c in cards.values_mut().filter(|c| c.station == old) {
-            c.station = new.to_string();
-        }
-        for p in self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]) {
-            if p.station == old {
-                p.station = new.to_string();
-            }
-        }
-    }
-
-    /// Removes a station; its cards of `cards` become unassigned, its connections are removed.
-    pub fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
-        self.stations.retain(|s| s.name != name);
-        for c in cards.values_mut().filter(|c| c.station == name) {
-            c.station.clear();
-        }
-        self.connections.retain(|c| c.a.station != name && c.b.station != name);
-    }
-
-    /// Removes a bus system with its connections.
-    pub fn remove_network(&mut self, name: &str) {
-        self.networks.retain(|n| n.name != name);
-        self.connections.retain(|c| c.network != name);
-        for st in self.stations.iter_mut().filter(|s| s.network == name) {
-            st.network.clear();
-        }
-    }
-
-    /// Connects two ports; replaces connections already on them.
-    pub fn connect(&mut self, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
-        for p in [&a, &b] {
-            if self.station(&p.station).is_none() {
-                return Err(tr_fmt!("No station {}", p.station));
-            }
-        }
-        if a == b {
-            return Err(tr("A port cannot be connected to itself").into());
-        }
-        let net = |name: &str| self.station(name).map(|s| s.network.clone()).unwrap_or_default();
-        let network = if net(&a.station).is_empty() { net(&b.station) } else { net(&a.station) };
-        self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
-        // A full port gives up its oldest cable.
-        let limit = self.network(&network).map(|n| n.kind.cables_per_port()).unwrap_or(1);
-        for p in [&a, &b] {
-            while self.connections.iter().filter(|c| c.a == *p || c.b == *p).count() >= limit {
-                let i = self.connections.iter().position(|c| c.a == *p || c.b == *p).unwrap();
-                self.connections.remove(i);
-            }
-        }
-        self.connections.push(BusConnection { network, a, b, cable: cable.into() });
-        Ok(())
-    }
 }
 
 /// Port with the device tag of its station if there is one (`-A0:X1 P1`).
@@ -876,6 +713,47 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         v.push(crate::issue!(Severity::Warning, None, "Cable {} is used for {} bus connections", cable, n));
     }
     v
+}
+
+/// Behaviour of [`Hardware`] that needs more than the model.
+pub trait HardwareExt {
+    /// Renames a station everywhere (the cards of `cards`, controllers, connections).
+    fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str);
+
+    /// Removes a station; its cards of `cards` become unassigned, its connections are removed.
+    fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str);
+}
+
+impl HardwareExt for Hardware {
+    fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str) {
+        if old == new || old.is_empty() {
+            return;
+        }
+        for st in &mut self.stations {
+            if st.name == old {
+                st.name = new.to_string();
+            }
+            if st.controller == old {
+                st.controller = new.to_string();
+            }
+        }
+        for c in cards.values_mut().filter(|c| c.station == old) {
+            c.station = new.to_string();
+        }
+        for p in self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]) {
+            if p.station == old {
+                p.station = new.to_string();
+            }
+        }
+    }
+
+    fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
+        self.stations.retain(|s| s.name != name);
+        for c in cards.values_mut().filter(|c| c.station == name) {
+            c.station.clear();
+        }
+        self.connections.retain(|c| c.a.station != name && c.b.station != name);
+    }
 }
 
 #[cfg(test)]

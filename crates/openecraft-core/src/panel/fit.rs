@@ -8,6 +8,7 @@
 //! accessory of a device's part onto the placed device. A panel with mounting rails (a
 //! distribution panel) carries them, so that devices go onto them.
 
+use crate::panel::EnclosureExt;
 use super::{allowed_faces, new_accessory, part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::geom::{p, R};
 use crate::model::Project;

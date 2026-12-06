@@ -1,3 +1,4 @@
+use crate::ops::ClipExt;
 use super::*;
 use crate::macros::from_selection;
 use crate::sample::demo_project;
