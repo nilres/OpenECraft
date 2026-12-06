@@ -19,7 +19,6 @@ use openecraft_i18n::tr_fmt;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    openecraft_store_sqlite::register();
     let argv: Vec<String> = std::env::args().skip(1).collect();
     match command_line::run(&argv) {
         Ok(out) => {
