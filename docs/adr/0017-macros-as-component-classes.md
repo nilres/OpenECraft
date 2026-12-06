@@ -42,7 +42,8 @@ instance underneath.
    A few parameters and a table of allowed combinations make a macro such as a socket outlet with its variants and options. Rules, child macros and generated pages
    make a motor starter, a loop or a bay. A symbol can be placed on its own: placing it makes the smallest macro for it
    automatically (its function, device and connection points, as the editor creates today), which can later get
-   parameters, a part, or be saved as a macro of its own.
+   parameters, a part, or be saved as a macro of its own. That smallest macro is not a library item until it is saved
+   as one.
 2. **No window, symbol or page macros.** EPLAN's three macro types are one thing (its API calls a symbol macro a window
    macro without further members, [E-12-003](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/12-macros.md)).
    Here there is only *macro*. What it holds decides how it inserts: a part of a page is placed at the cursor, one
@@ -50,24 +51,32 @@ instance underneath.
    hold any of these, one per representation type.
 3. **Parameters** are those of [configuration.md](../architecture/configuration.md): a choice list, number with unit,
    Boolean, text, or a reference to a part or macro. A variant is a value of a choice list, so there is no limit on the
-   number of variants and no letter naming.
+   number of variants and no letter naming. A parameter reaches the objects of the macro through bindings: a binding
+   writes a property path of a child (`function.text`, `part`, a symbol input) from an expression over the parameters,
+   the `children` bindings of configuration.md extended to properties. This is what EPLAN's placeholders do, for any
+   property of any object.
 4. **Combinations.** A macro can list its allowed combinations, each with its part; this is what value sets do. Rules in
    the format language ([ADR 0007](0007-format-language.md)) may compute values instead, so large macros need no table.
 5. **Symbols declare inputs and carry conditions.** A symbol lists the parameter names it reads, for example `outlets`,
    `usb`, `ip44`. Any of its elements (line, text, connection point) may carry a Boolean expression over those inputs,
-   such as `usb` or `poles >= 3`. A macro that uses the symbol supplies the inputs; a check reports a missing one. A
-   symbol never knows which macro draws it, so one symbol serves many macros.
+   such as `usb` or `poles >= 3`. A macro that uses the symbol supplies the inputs by bindings (point 3): an input reads
+   the macro parameter of the same name unless the macro binds it to another expression; a check reports an input
+   that is neither. A symbol never knows which macro draws it, so one symbol serves many macros.
 6. **Symbols are not macros.** One drawing has several meanings (the same circle is a lamp or a signal), a change of
    standard (IEC to NFPA) swaps symbols under unchanged macros, and EPLAN symbol libraries import one-to-one. Inputs and
    conditions give symbols everything useful from parameters without merging the two.
-7. **A placed macro stays live.** Placing makes a `config_instance` with its values. Changing a value in Properties
-   re-resolves the instance and changes its part, accessories, drawings and connection points in one operation batch
-   ([ADR 0002](0002-operations-write-path.md)). A small macro re-resolves at once; a large one runs as a job (ADR 0010).
+7. **A placed macro stays live.** Placing a macro with parameters makes a `config_instance` with its values. Changing a
+   value in Properties re-resolves the instance and changes its part, accessories, drawings and connection points in one
+   operation batch ([ADR 0002](0002-operations-write-path.md)). A small macro re-resolves at once; a large one runs as a
+   job (ADR 0010). A placement without parameters stores what the editor stores today and no instance, so a project
+   that uses no parameters costs nothing more to open, analyse or save; it gets an instance when its macro gains a
+   parameter.
 8. **Stable keys.** Every child of a macro and every connection point has a key local to the macro (`slot path`, point
    designation), not a list index. A change of value keeps the tags, wires and hand edits of the children that still
    exist; this is the unique macro ID per object that E-12-053 asks for.
 9. **Removed connection points are refused.** A change that would remove a point with a wire is rejected, and the
-   message names the wire.
+   message names the wire. This is deliberate for the first version: losing wires without a word is worse than one more
+   step. A command that disconnects the listed wires and continues may come later; undo remains the safety net.
 10. **Presets** are saved parameter values with a name ("Socket outlet, double, USB"). The Insert center shows presets;
    Properties shows parameters as ordinary fields with a live preview.
 11. **Shared machinery.** Macros, symbols, parts and the other library kinds share one item model: hidden ID and key,
@@ -75,9 +84,11 @@ instance underneath.
     role: compose, draw, order.
 12. **EPLAN import** maps symbol libraries onto symbols, window, symbol and page macros onto macros, variants A to Z onto a
     choice list, value sets onto the combinations table and placeholder bindings onto parameter bindings. Export to
-    EPLAN picks the file type by content (`.ema`, `.ems`, `.emp`), carries at most 26 variants and warns above that.
-13. **Project options** (the other half of AG-05) follow recommendation A of the gap: objects keep an option membership
-    and every query filters by the active options.
+    EPLAN picks the file type by content (`.ema`, `.ems`, `.emp`) and expands the macro: each allowed combination
+    becomes a variant, drawn with the symbols resolved for its values, since EPLAN symbols carry no conditions. A macro
+    with more than 26 combinations, or with free values (numbers, texts), exports its presets only and warns.
+13. **Project options are out of scope.** The other half of AG-05, how the content of a switched-off option is kept,
+    stays open in [D-AG05](../roadmap/decisions.md#d-ag05); this ADR neither depends on nor decides it.
 
 ## Consequences
 
@@ -87,6 +98,7 @@ instance underneath.
 - Negative: live re-resolution needs the format language (2.7) and the operations (2.3) first. Until then, features on
   master keep today's model and migrate later.
 - Negative: rules can grow complex. Rules are declarative expressions only, with no scripts and no side effects.
+- Negative: export to EPLAN is lossy for large macros; more than 26 combinations or free values leave only the presets.
 - Rules out: a separate kind for one trade (such as device families), a separate macro-parameter model, separate window, symbol and page macro
   types, symbols as classes, and a fixed number of variants.
 
@@ -107,8 +119,8 @@ instance underneath.
 | --- | --- |
 | Agree this ADR with the maintainer and [#277](https://github.com/nilres/OpenECraft/issues/277) | – |
 | Add `component_class` (shown as macro) to the library kinds of 3.4 | 3.4 |
-| Symbol inputs and element conditions ([2.48](../roadmap/phase-2-object-model.md#2-48)) | 2.7 |
-| Macros with parameters, combinations and presets; placing makes an instance ([2.49](../roadmap/phase-2-object-model.md#2-49)) | 2.3, 2.7, 3.4 |
+| Symbol inputs and element conditions ([2.48](../roadmap/phase-2-object-model.md#2-48)) | 2.7, 3.4 |
+| Macros with parameters, bindings, combinations and presets; placing makes an instance ([2.49](../roadmap/phase-2-object-model.md#2-49)) | 2.3, 2.7, 2.48, 3.4 |
 | Re-resolve on value change, stable keys, refused point removal | the step before |
 | Insert center presets, bare symbols as smallest macros, parameter fields in Properties | the step before |
 | EPLAN macro import onto classes; migrate today's macros and the macros of [#277](https://github.com/nilres/OpenECraft/issues/277) | the step before |
