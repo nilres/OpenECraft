@@ -135,6 +135,7 @@ Delete parts	Ștergere articole
 Delete user {}? Their open projects are closed.	Ștergeți utilizatorul {}? Proiectele sale deschise sunt închise.
 Delete user {}? Their sessions and favorites are removed.	Ștergeți utilizatorul {}? Sesiunile și favoritele sale sunt eliminate.
 Deleted	Șters
+Device description (GSD, ESI)	Descrierea dispozitivului (GSD, ESI)
 Digital sensor, general	Senzor digital, general
 Directional control valves	Distribuitoare
 Directional control valves, coaxial	Distribuitoare coaxiale
@@ -149,6 +150,7 @@ Discontinued	Scos din fabricație
 Display device	Aparat de afișare
 Document holder	Suport pentru documente
 Door handle	Mâner de ușă
+Download page	Pagină de descărcare
 Drawings box	Suport pentru desene
 Drilling pattern: {} holes	Șablon de găurire: {} găuri
 Dryer	Uscător
@@ -158,6 +160,7 @@ Duration	Durată
 EDZ archive (7-Zip)	Arhivă EDZ (7-Zip)
 EDZ archive (ZIP)	Arhivă EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Date EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} reprezentări, dintre care {} pentru schemă
 EPLAN parts XML	XML de articole EPLAN
 Edit catalog {}	Editare catalog {}
@@ -184,6 +187,7 @@ Engine	Mașină de antrenare
 Enter the address of an openecraft-parts-server and click Connect.	Introduceți adresa unui openecraft-parts-server și faceți clic pe Conectare.
 Environment variable with the password of the service account	Variabila de mediu cu parola contului de serviciu
 Evaporator	Evaporator
+Every link needs a web address (http, https)	Fiecare link are nevoie de o adresă web (http, https)
 Everybody who may read the parts sees it.	Îl vede oricine poate citi articolele.
 Excel	Excel
 Exhaust valves	Supape de evacuare
@@ -338,6 +342,7 @@ OpenECraft parts server	Server de articole OpenECraft
 OpenECraft project server	Server de proiecte OpenECraft
 Other file	Alt fișier
 Other labels	Alte etichete
+Other link	Alt link
 Others	Altele
 Outlet	Evacuare
 Outlet filter	Filtru de ieșire
@@ -394,6 +399,7 @@ Pressure intensifiers	Multiplicatoare de presiune
 Pressure switches	Presostate
 Pressure valves	Supape de presiune
 Previous	Anterior
+Product page	Pagina produsului
 Progressive feeders	Distribuitoare progresive
 Project {} not found	Proiectul {} nu a fost găsit
 Projects	Proiecte
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Grupele nu ar mai lăsa pe nimen
 The last administrator cannot lose the right to manage users	Ultimul administrator nu poate pierde dreptul de a gestiona utilizatorii
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logoul companiei: PNG, JPEG, GIF, WebP sau SVG, cel mult 512 kB
 The macro {} was not read completely: {}	Macroul {} nu a fost citit complet: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Paginile de descărcare, catalogul online și datele EPLAN ale producătorului pentru articolele catalogului
 The password needs at least {} characters	Parola trebuie să aibă cel puțin {} caractere
 The passwords do not match	Parolele nu se potrivesc
 The project has no devices	Proiectul nu are dispozitive

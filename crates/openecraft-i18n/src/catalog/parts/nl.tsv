@@ -135,6 +135,7 @@ Delete parts	Artikelen verwijderen
 Delete user {}? Their open projects are closed.	Gebruiker {} verwijderen? De geopende projecten van deze gebruiker worden gesloten.
 Delete user {}? Their sessions and favorites are removed.	Gebruiker {} verwijderen? De sessies en favorieten van deze gebruiker worden verwijderd.
 Deleted	Verwijderd
+Device description (GSD, ESI)	Apparaatbeschrijving (GSD, ESI)
 Digital sensor, general	Digitale sensor, algemeen
 Directional control valves	Wegventielen
 Directional control valves, coaxial	Coaxiale wegventielen
@@ -149,6 +150,7 @@ Discontinued	Niet meer leverbaar
 Display device	Weergaveapparaat
 Document holder	Documentenhouder
 Door handle	Deurgreep
+Download page	Downloadpagina
 Drawings box	Tekeningenhouder
 Drilling pattern: {} holes	Boorpatroon: {} gaten
 Dryer	Droger
@@ -158,6 +160,7 @@ Duration	Duur
 EDZ archive (7-Zip)	EDZ-archief (7-Zip)
 EDZ archive (ZIP)	EDZ-archief (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-gegevens (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-macro: {} weergaven, waarvan {} voor het schema
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Catalogus {} bewerken
@@ -184,6 +187,7 @@ Engine	Aandrijfmachine
 Enter the address of an openecraft-parts-server and click Connect.	Voer het adres van een openecraft-parts-server in en klik op Verbinden.
 Environment variable with the password of the service account	Omgevingsvariabele met het wachtwoord van het serviceaccount
 Evaporator	Verdamper
+Every link needs a web address (http, https)	Elke link heeft een webadres nodig (http, https)
 Everybody who may read the parts sees it.	Iedereen die de artikelen mag lezen, ziet het.
 Excel	Excel
 Exhaust valves	Ontluchtingsventielen
@@ -338,6 +342,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projectserver
 Other file	Ander bestand
 Other labels	Overige markeringen
+Other link	Andere link
 Others	Overige
 Outlet	Uitlaat
 Outlet filter	Uitlaatfilter
@@ -394,6 +399,7 @@ Pressure intensifiers	Drukomvormers
 Pressure switches	Drukschakelaars
 Pressure valves	Drukventielen
 Previous	Vorige
+Product page	Productpagina
 Progressive feeders	Progressieve verdelers
 Project {} not found	Project {} niet gevonden
 Projects	Projecten
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	De groepen zouden niemand overla
 The last administrator cannot lose the right to manage users	De laatste beheerder kan het recht om gebruikers te beheren niet verliezen
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Het logo van het bedrijf: PNG, JPEG, GIF, WebP of SVG, hoogstens 512 kB
 The macro {} was not read completely: {}	De macro {} is niet volledig gelezen: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Downloadpagina's, online catalogus en EPLAN-gegevens van de fabrikant voor de artikelen van de catalogus
 The password needs at least {} characters	Het wachtwoord moet minstens {} tekens hebben
 The passwords do not match	De wachtwoorden komen niet overeen
 The project has no devices	Het project heeft geen apparaten

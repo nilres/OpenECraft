@@ -3,9 +3,22 @@
     "id": "spelsberg",
     "name": "Spelsberg",
     "manufacturer": "Spelsberg",
-    "version": "2026.1",
-    "description": "Surface-mounted junction boxes Abox with self-sealing soft membranes, empty, for the wire connectors inside. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Surface-mounted junction boxes Abox with self-sealing soft membranes, empty, for the wire connectors inside. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.spelsberg.de/service/downloads/",
+        "title": "Spelsberg downloads"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.spelsberg.de/{order_number}/"
+    }
+  ],
   "parts": [
     {
       "number": "SPE.80240001",

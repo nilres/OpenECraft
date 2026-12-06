@@ -194,7 +194,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         },
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
-        PageKind::Model(id) => model_view::draw_page(d, prj, id, &page.model, &frame),
+        PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame),
         PageKind::Document => crate::document::draw(d, &frame, page.document.as_ref()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}

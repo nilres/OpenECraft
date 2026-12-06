@@ -220,3 +220,40 @@ fn a_save_that_meets_changes_of_another_program_lists_them() {
     assert_eq!(out["data_check"]["passed"], true, "{out}");
     assert_eq!(std::fs::read_to_string(&pages[0]).unwrap(), theirs);
 }
+
+#[test]
+fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
+    let dir = temp_dir("project-new-id");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    run(&mut s, "new_project", json!({ "demo": true, "path": path })).unwrap();
+    let before = openecraft_core::store::layout::project_key(&manifest).unwrap();
+    let project = s.project().unwrap().to_json();
+    let out = run(&mut s, "new_project_id", json!({})).unwrap();
+    let id = out["project_id"].as_str().unwrap();
+    assert_ne!(id, before);
+    assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
+    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    assert!(reopened.get("copy_of").is_none(), "{reopened}");
+    assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
+    // A project file has no project ID.
+    run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
+    assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}
+
+#[test]
+fn a_copy_names_its_original_only_inside_the_folder_of_the_mcp_server() {
+    let dir = temp_dir("project-copy-answer");
+    let inside = dir.join("work").join("Plant.oecproj");
+    let outside = dir.join("clients").join("Plant.oecproj");
+    std::fs::create_dir_all(dir.join("work")).unwrap();
+    let named = copy_answer(&inside, None);
+    assert_eq!(named["copy_of"], json!(openecraft_core::fsys::display_path(&inside)));
+    assert!(named["copy_note"].as_str().unwrap().contains("Plant.oecproj"));
+    assert!(copy_answer(&inside, Some(&dir.join("work"))).contains_key("copy_of"));
+    let hidden = copy_answer(&outside, Some(&dir.join("work")));
+    assert!(!hidden.contains_key("copy_of"), "{hidden:?}");
+    assert!(hidden["copy_note"].as_str().unwrap().contains("another folder on this computer"));
+}

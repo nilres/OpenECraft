@@ -135,6 +135,7 @@ Delete parts	Odstraňovat artikly
 Delete user {}? Their open projects are closed.	Odstranit uživatele {}? Jeho otevřené projekty budou zavřeny.
 Delete user {}? Their sessions and favorites are removed.	Odstranit uživatele {}? Jeho relace a oblíbené položky budou odebrány.
 Deleted	Odstraněno
+Device description (GSD, ESI)	Popis zařízení (GSD, ESI)
 Digital sensor, general	Digitální senzor, obecně
 Directional control valves	Rozváděcí ventily
 Directional control valves, coaxial	Rozváděcí ventily, koaxiální
@@ -149,6 +150,7 @@ Discontinued	Ukončená výroba
 Display device	Zobrazovací přístroj
 Document holder	Kapsa na dokumentaci
 Door handle	Klika dveří
+Download page	Stránka ke stažení
 Drawings box	Kapsa na výkresy
 Drilling pattern: {} holes	Vrtací schéma: otvory: {}
 Dryer	Sušárna
@@ -158,6 +160,7 @@ Duration	Doba trvání
 EDZ archive (7-Zip)	Archiv EDZ (7-Zip)
 EDZ archive (ZIP)	Archiv EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Data EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: zobrazení: {}, z toho pro schéma: {}
 EPLAN parts XML	XML artiklů EPLAN
 Edit catalog {}	Upravit katalog {}
@@ -184,6 +187,7 @@ Engine	Hnací stroj
 Enter the address of an openecraft-parts-server and click Connect.	Zadejte adresu serveru openecraft-parts-server a klikněte na Připojit.
 Environment variable with the password of the service account	Proměnná prostředí s heslem servisního účtu
 Evaporator	Odparka
+Every link needs a web address (http, https)	Každý odkaz potřebuje webovou adresu (http, https)
 Everybody who may read the parts sees it.	Vidí jej každý, kdo smí číst artikly.
 Excel	Excel
 Exhaust valves	Odvzdušňovací ventily
@@ -338,6 +342,7 @@ OpenECraft parts server	Server artiklů OpenECraft
 OpenECraft project server	Projektový server OpenECraft
 Other file	Jiný soubor
 Other labels	Další štítky
+Other link	Jiný odkaz
 Others	Ostatní
 Outlet	Výpusť
 Outlet filter	Výstupní filtr
@@ -394,6 +399,7 @@ Pressure intensifiers	Násobiče tlaku
 Pressure switches	Tlakové spínače
 Pressure valves	Tlakové ventily
 Previous	Předchozí
+Product page	Stránka produktu
 Progressive feeders	Progresivní rozdělovače
 Project {} not found	Projekt {} nebyl nalezen
 Projects	Projekty
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Skupiny by nenechaly nikoho, kdo
 The last administrator cannot lose the right to manage users	Poslední správce nemůže přijít o právo spravovat uživatele
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP nebo SVG, nejvýše 512 kB
 The macro {} was not read completely: {}	Makro {} nebylo načteno celé: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Stránky ke stažení, online katalog a data EPLAN výrobce k položkám katalogu
 The password needs at least {} characters	Heslo musí mít alespoň {} znaků
 The passwords do not match	Hesla se neshodují
 The project has no devices	Projekt nemá žádné přístroje

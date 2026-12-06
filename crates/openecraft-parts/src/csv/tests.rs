@@ -44,7 +44,7 @@ fn connection_points_in_csv() {
     ];
     let csv = to_csv(std::slice::from_ref(&part));
     let header = csv.lines().next().unwrap();
-    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Components;Accessory;Accessory mounting;Fits"));
+    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Components;Accessory;Accessory mounting;Fits;Links"));
     assert!(csv.contains("A1:5.5/0/60/up|14:40/74/55.25/down"));
     assert_eq!(from_csv(&csv).unwrap()[0].connection_points, part.connection_points);
     // Files without the column (older exports) have no points.
@@ -90,6 +90,16 @@ fn assembly_components_in_csv() {
     assert!(csv.contains("A:2|B"));
     assert_eq!(from_csv(&csv).unwrap()[0].components, part.components);
     assert_eq!(crate::components_from_text("X:1,5 | Y"), vec![crate::Component { number: "X".into(), quantity: 1.5 }, crate::Component { number: "Y".into(), quantity: 1.0 }]);
+}
+
+#[test]
+fn links_in_csv() {
+    let mut part = Part { number: "L.1".into(), datasheet: "https://example.com/l1.pdf".into(), ..Default::default() };
+    part.links = vec![crate::PartLink::new(crate::LinkKind::ProductPage, "https://example.com/p/L1"), crate::PartLink::new(crate::LinkKind::Edz, "https://example.com/L1.edz").titled("EPLAN macro")];
+    let csv = to_csv(std::slice::from_ref(&part));
+    assert!(csv.contains("ProductPage https://example.com/p/L1 | Edz https://example.com/L1.edz EPLAN macro"), "{csv}");
+    let back = &from_csv(&csv).unwrap()[0];
+    assert_eq!((back.datasheet.as_str(), &back.links), (part.datasheet.as_str(), &part.links));
 }
 
 #[test]

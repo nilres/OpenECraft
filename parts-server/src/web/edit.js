@@ -71,6 +71,8 @@ async function partForm(p) {
     }
     html += "</div></div>";
   }
+  html += '<div class="box wide"><h3>' + esc(t("Links")) + '</h3><p class="muted">' + esc(t("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.")) + "</p>" +
+    linksEditor("pf-links", part.links) + "</div>";
   html += '</div><div class="buttons sticky"><button class="primary">' + esc(t("Save")) + '</button><button type="button" id="pf-cancel">' + esc(t("Cancel")) + '</button><span id="pf-msg"></span></div></form>';
   html += datalist("pf-makers", values.manufacturer.concat(Object.values(catalogManufacturers))) + datalist("pf-groups", values.group) + datalist("pf-subgroups", values.subgroup);
   content(html);
@@ -78,6 +80,7 @@ async function partForm(p) {
   // Showing the part again also shows it when the address did not change.
   el("pf-back").onclick = e => { e.preventDefault(); p ? showPart(p.number) : history_back(); };
   el("pf-cancel").onclick = () => { p ? showPart(p.number) : history_back(); };
+  bindLinks("pf-links");
   (p ? el("pf-description") : el("pf-number")).focus();
   el("pf").onsubmit = async e => {
     e.preventDefault();
@@ -90,6 +93,8 @@ async function partForm(p) {
         next[f] = kind === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : kind === "int" ? Math.max(1, parseInt(v, 10) || 1) : kind === "area" ? v.trim() : v.trim();
       }
     }
+    next.links = readLinks("pf-links");
+    if (!next.links) { message("pf-msg", t("Every link needs a web address (http, https)")); return; }
     if (!mayOnPart("edit_parts", next)) { message("pf-msg", tp("You may not change parts of manufacturer {}", next.manufacturer || "–")); return; }
     const button = e.target.querySelector("button.primary");
     button.disabled = true;

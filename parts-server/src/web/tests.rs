@@ -39,6 +39,7 @@ fn names_and_titles_are_in_the_catalog() {
     names.extend(TopGroup::ALL.map(|t| t.title()));
     names.extend(Lifecycle::ALL.map(|l| l.title()));
     names.extend(AttachmentKind::ALL.map(|k| k.title()));
+    names.extend(openecraft_parts::LinkKind::ALL.map(|k| k.title()));
     names.extend(Sort::ALL.map(|s| s.title()));
     names.extend(Role::ALL.map(|r| r.title()));
     names.extend([ChangeKind::Created, ChangeKind::Changed, ChangeKind::Deleted].map(|c| c.title()));

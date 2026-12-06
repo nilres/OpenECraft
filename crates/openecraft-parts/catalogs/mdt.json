@@ -3,8 +3,15 @@
     "id": "mdt",
     "name": "MDT",
     "manufacturer": "MDT",
-    "version": "2026.2",
-    "description": "KNX switch actuators, IP interface, IP router and KNX power supply, KNX push buttons Plus and Smart 55, glass push button II Smart and room temperature controller Smart 55 for flush mounting. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.3",
+    "description": "KNX switch actuators, IP interface, IP router and KNX power supply, KNX push buttons Plus and Smart 55, glass push button II Smart and room temperature controller Smart 55 for flush mounting. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.mdt-group.com/for-professionals/downloads.html",
+        "title": "MDT downloads"
+      }
+    ]
   },
   "parts": [
     {

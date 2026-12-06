@@ -174,6 +174,15 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   count the material once); enclosures per piece. The panel legend lists every rail,
   duct and busbar system after the devices with its part number, cross-section
   (width × height) and cut length.
+- Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
+  enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
+  show the built panel. A page holds several views side by side at one scale (that of
+  the page or the largest that fits): front, rear, left or right side, top or
+  isometric, each with the doors closed or left out (*Doors closed*), the overall width
+  and height dimensioned (*Overall dimensions*) and, if wanted, placed at a point of the
+  page (*Placed*). The first view can be cut open, exploded and carry hand dimensions.
+  Commands: `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Jump between a device in the schematic and its place in the panel layout.
 
 ## Collision and boundary checks

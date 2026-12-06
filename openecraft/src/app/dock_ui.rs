@@ -869,8 +869,9 @@ impl App {
         if let Some((place, id)) = second {
             self.open_second_page(place, id);
         }
+        // Turning to another page tab leaves the page where it is.
         if let Some(i) = goto {
-            self.goto_page(i, 0);
+            self.turn_page(i, 0);
         }
         if let Some(id) = close {
             self.close_page_tab(id);

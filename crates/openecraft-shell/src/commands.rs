@@ -40,6 +40,7 @@ pub enum Cmd {
     PrintAll,
     PrintPage,
     ProjectProperties,
+    NewProjectId,
     Settings,
     Quit,
     // Home
@@ -139,6 +140,10 @@ pub enum Cmd {
     PreviousPane,
     HidePane,
     DockPane,
+    NextOpenPane,
+    PreviousOpenPane,
+    NextTab,
+    PreviousTab,
     NextPageTab,
     PreviousPageTab,
     ClosePageTab,
@@ -149,6 +154,7 @@ pub enum Cmd {
     RevisionMarks,
     MacroBoxes,
     WireColours,
+    HighlightDevice,
     Panes,
     WorkspaceSchematic,
     WorkspacePanel,
@@ -163,6 +169,7 @@ pub enum Cmd {
     View3dInWindow,
     PageInWindow,
     PageToMainWindow,
+    MainWorkingWindow,
     OpenInNewWindow,
     NewInNewWindow,
     PageBeside3d,
@@ -562,6 +569,8 @@ pub static ALL: &[Def] = &[
     d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the pages for printing in the browser with its print dialog")),
     d(C::PrintPage, "print_page", tr_const!("Print current page…"), I::Print),
     d(C::ProjectProperties, "project_properties", tr_const!("Project properties…"), I::Info),
+    d(C::NewProjectId, "new_project_id", tr_const!("New project ID"), I::Info)
+        .tip(tr_const!("Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own")),
     d(C::Settings, "settings", tr_const!("Settings…"), I::Settings).tip(tr_const!("Project and user settings in one dialog")),
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
@@ -689,6 +698,12 @@ pub static ALL: &[Def] = &[
     d(C::PreviousPane, "previous_pane", tr_const!("Previous pane"), I::Panes).keys("Shift+F6"),
     d(C::HidePane, "hide_pane", tr_const!("Hide pane to edge"), I::ChevronLeft).tip(tr_const!("Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab")),
     d(C::DockPane, "dock_pane", tr_const!("Dock pane"), I::Pin).tip(tr_const!("Puts a pane hidden to an edge back into the workspace")),
+    d(C::NextOpenPane, "next_open_pane", tr_const!("Next open pane"), I::Panes)
+        .keys("Ctrl+F6")
+        .tip(tr_const!("Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge")),
+    d(C::PreviousOpenPane, "previous_open_pane", tr_const!("Previous open pane"), I::Panes).keys("Ctrl+Shift+F6"),
+    d(C::NextTab, "next_tab", tr_const!("Next tab"), I::Next).keys("Ctrl+PageDown|Alt+PageDown").tip(tr_const!("Shows the next tab of the tabs the pane in use is one of")),
+    d(C::PreviousTab, "previous_tab", tr_const!("Previous tab"), I::Previous).keys("Ctrl+PageUp|Alt+PageUp"),
     d(C::NextPageTab, "next_page_tab", tr_const!("Next page tab"), I::Next).keys("Ctrl+Tab"),
     d(C::PreviousPageTab, "previous_page_tab", tr_const!("Previous page tab"), I::Previous).keys("Ctrl+Shift+Tab"),
     d(C::ClosePageTab, "close_page_tab", tr_const!("Close page tab"), I::Close).keys("Ctrl+W"),
@@ -703,6 +718,9 @@ pub static ALL: &[Def] = &[
     d(C::WireColours, "wire_colours", tr_const!("Wire colours"), I::WireColours)
         .toggle()
         .tip(tr_const!("Draw wires in their colour (also in PDF and SVG); saved with the project")),
+    d(C::HighlightDevice, "highlight_device", tr_const!("Highlight device"), I::Eye)
+        .toggle()
+        .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
     d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),
@@ -728,6 +746,9 @@ pub static ALL: &[Def] = &[
     d(C::NewInNewWindow, "new_in_new_window", tr_const!("New project in new window"), I::FileNew)
         .tip(tr_const!("Starts a project in a window of its own beside the open ones; the panes follow the window in front")),
     d(C::PageToMainWindow, "page_to_main_window", tr_const!("Page back to main window"), I::Panes).tip(tr_const!("Puts the page back into the main window")),
+    d(C::MainWorkingWindow, "main_working_window", tr_const!("Main working window"), I::Pin)
+        .toggle()
+        .tip(tr_const!("Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too")),
     d(C::PageBeside3d, "page_beside_3d", tr_const!("Page beside the 3D view"), I::SplitRight).tip(tr_const!("Shows the page and the 3D view side by side in this workspace")),
     d(C::SecondPageRight, "second_page_right", tr_const!("Second page on the right"), I::SplitRight)
         .tip(tr_const!("Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on")),

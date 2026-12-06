@@ -1584,7 +1584,7 @@ fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
             "part.accessories" => p.accessories.join(", "),
             "part.fits" => p.fits.join(", "),
             "part.certificates" => p.certificates.clone(),
-            "part.datasheet" => p.datasheet.clone(),
+            "part.datasheet" => p.datasheet_url().to_string(),
             _ => String::new(),
         }
     };

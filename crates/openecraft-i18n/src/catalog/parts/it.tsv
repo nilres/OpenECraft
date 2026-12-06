@@ -135,6 +135,7 @@ Delete parts	Elimina articoli
 Delete user {}? Their open projects are closed.	Eliminare l'utente {}? I suoi progetti aperti vengono chiusi.
 Delete user {}? Their sessions and favorites are removed.	Eliminare l'utente {}? Le sue sessioni e i suoi preferiti vengono rimossi.
 Deleted	Eliminato
+Device description (GSD, ESI)	Descrizione del dispositivo (GSD, ESI)
 Digital sensor, general	Sensore digitale, generico
 Directional control valves	Valvole distributrici
 Directional control valves, coaxial	Valvole distributrici coassiali
@@ -149,6 +150,7 @@ Discontinued	Fuori produzione
 Display device	Dispositivo di visualizzazione
 Document holder	Portadocumenti
 Door handle	Maniglia della porta
+Download page	Pagina di download
 Drawings box	Portadocumenti
 Drilling pattern: {} holes	Schema di foratura: {} fori
 Dryer	Essiccatore
@@ -158,6 +160,7 @@ Duration	Durata
 EDZ archive (7-Zip)	Archivio EDZ (7-Zip)
 EDZ archive (ZIP)	Archivio EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Dati EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} rappresentazioni, di cui {} per lo schema
 EPLAN parts XML	XML articoli EPLAN
 Edit catalog {}	Modifica catalogo {}
@@ -184,6 +187,7 @@ Engine	Macchina motrice
 Enter the address of an openecraft-parts-server and click Connect.	Immetti l'indirizzo di un openecraft-parts-server e fai clic su Connetti.
 Environment variable with the password of the service account	Variabile d'ambiente con la password dell'account di servizio
 Evaporator	Evaporatore
+Every link needs a web address (http, https)	Ogni link richiede un indirizzo web (http, https)
 Everybody who may read the parts sees it.	La vede chiunque possa leggere gli articoli.
 Excel	Excel
 Exhaust valves	Valvole di sfiato
@@ -338,6 +342,7 @@ OpenECraft parts server	Server articoli OpenECraft
 OpenECraft project server	Server di progetto OpenECraft
 Other file	Altro file
 Other labels	Altre targhette
+Other link	Altro link
 Others	Altri
 Outlet	Uscita
 Outlet filter	Filtro di uscita
@@ -394,6 +399,7 @@ Pressure intensifiers	Moltiplicatori di pressione
 Pressure switches	Pressostati
 Pressure valves	Valvole di pressione
 Previous	Indietro
+Product page	Pagina del prodotto
 Progressive feeders	Distributori progressivi
 Project {} not found	Progetto {} non trovato
 Projects	Progetti
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	I gruppi non lascerebbero nessun
 The last administrator cannot lose the right to manage users	L'ultimo amministratore non può perdere il diritto di gestire gli utenti
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Il logo dell'azienda: PNG, JPEG, GIF, WebP o SVG, al massimo 512 kB
 The macro {} was not read completely: {}	La macro {} non è stata letta completamente: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Pagine di download, catalogo online e dati EPLAN del produttore per gli articoli del catalogo
 The password needs at least {} characters	La password richiede almeno {} caratteri
 The passwords do not match	Le password non coincidono
 The project has no devices	Il progetto non ha dispositivi

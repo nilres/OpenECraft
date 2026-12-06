@@ -55,12 +55,14 @@ A cable of the bus type for every connection without cable	케이블이 없는 �
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	새 ID를 가진 복사본은 별도의 프로젝트이고, ID를 유지한 복사본은 같은 프로젝트로 이어집니다.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	인접 외함 측벽의 같은 위치에 있는 같은 크기의 컷아웃: 함께 케이블 통로를 이룹니다
 A drag to the side turns the 3D view the other way round	옆으로 끌면 3D 보기가 반대 방향으로 회전합니다
 A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D 보기가 반대 방향으로 기울어집니다
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	폴더에 같은 이름의 파일이 있으면 새 버전이 생성되고(체크 아웃 후 체크 인), 그렇지 않으면 파일이 추가됩니다
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
+A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다
@@ -124,6 +126,7 @@ Add the missing ones	누락된 것 추가
 Add to device	장치에 추가
 Add to the pre-planning	사전 계획에 추가
 Add user	사용자 추가
+Add view	뷰 추가
 Added to both ends of the length for the cut length (insertion depth)	절단 길이를 위해 길이의 양쪽 끝에 더해짐(삽입 깊이)
 Added to each cable end in the enclosure	외함 안의 각 케이블 끝에 더해짐
 Added {} to Vault	{}을(를) Vault에 추가했습니다
@@ -516,6 +519,7 @@ Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다�
 Control points: {}	경유점: {}
 Cooling estimate (IEC 60890)	냉각 추정(IEC 60890)
 Coordinate reference system	좌표 참조계
+Copied project folder	복사된 프로젝트 폴더
 Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
 Copies in rows and columns	행과 열로 복사
@@ -720,6 +724,7 @@ Door hinge	도어 힌지
 Door open	도어 열림
 Door opening angle	문 열림 각도
 Door: {} devices, {} cutouts	도어: 장치 {}개, 컷아웃 {}개
+Doors closed	문 닫힘
 Dot	점
 Double door	양문형
 Double-click	두 번 클릭
@@ -990,12 +995,15 @@ Generator junction box	접속함
 Generic	일반
 German zones (DIN 18015-3)	독일 구역 (DIN 18015-3)
 Getting started	시작하기
+Give new ID	새 ID 부여
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	문자가 맞지 않는 장치에 해당 클래스의 코드를 지정합니다(모든 기능). 이미 사용 중인 태그는 다음 번호를 받습니다
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	프로젝트 폴더에 새 프로젝트 ID를 부여합니다. 예: 직접 복사하여 별도 프로젝트로 만들 폴더
 Global variable list with direct addresses for CODESYS, TwinCAT and others	CODESYS, TwinCAT 등을 위한 직접 주소가 포함된 전역 변수 목록
 Go back to before this request: the project and the chat	이 요청 이전으로 되돌리기: 프로젝트와 채팅
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
 Go to page	페이지로 이동
 Goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아감
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	열려 있는 모든 창 중 다음 창으로 이동합니다: 다른 탭 뒤의 탭, 분리된 창, 자체 창에 있는 창, 가장자리에 숨긴 창
 Graphic line	그래픽 선
 Graphic rectangle	그래픽 사각형
 Graphical form	그래픽 양식
@@ -1040,6 +1048,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
+Highlight device	장치 강조 표시
 Hinge	힌지
 Holder distance	지지대 간격
 Holders on the roof	지붕 위 지지대
@@ -1295,6 +1304,7 @@ Macros ({})	매크로 ({})
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
+Main working window	주 작업 창
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
 Maker	제조업체
 Makes the current page content of the option	현재 페이지를 옵션의 내용으로 지정합니다
@@ -1311,6 +1321,7 @@ Markers	마커
 Marking…	마킹…
 Marks of items that no longer exist	더 이상 존재하지 않는 항목의 표시
 Marks of wires that no longer exist	더 이상 없는 전선의 표시
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	사용 중인 창을 여는 페이지가 가는 주 작업 창으로 표시합니다. 창의 창을 표시하면 새 창에서 페이지도 페이지를 그 창으로 보냅니다
 Markup	마크업
 Markup on this page	이 페이지의 마크업
 Markup text	마크업 텍스트
@@ -1434,6 +1445,7 @@ New partition	격벽 새로 만들기
 New plate on stand-offs	스페이서 위의 판 새로 만들기
 New potential	새 전위
 New project	새 프로젝트
+New project ID	새 프로젝트 ID
 New project from template	템플릿에서 새 프로젝트
 New project from {}	{}에서 새 프로젝트
 New project scheme from the selected one	선택한 스키마에서 새 프로젝트 스키마
@@ -1460,9 +1472,11 @@ New, empty placement scheme	새 빈 배치 스키마
 Newer version: {}	최신 버전: {}
 Next free contact numbers on this device	이 장치의 다음 빈 접점 번호
 Next item	다음 항목
+Next open pane	다음 열린 창
 Next page tab	다음 페이지 탭
 Next pane	다음 창
 Next row	다음 행
+Next tab	다음 탭
 Next wire	다음 전선
 No PLC cards in the project.	프로젝트에 PLC 카드가 없습니다.
 No PLC inputs / outputs placed.	배치된 PLC 입력 / 출력이 없습니다.
@@ -1575,13 +1589,13 @@ One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
 Only a join has separators	구분자는 join에만 있습니다
+Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
-Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 Only when filled	채워진 경우에만
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
@@ -1672,6 +1686,7 @@ Output to another project	다른 프로젝트로 출력
 Output to project…	프로젝트로 출력…
 Outputs	출력
 Outside the plot boundary: {}	부지 경계 밖: {}
+Overall dimensions	전체 치수
 Overhang	처마 내밀기
 Own colour	고유 색상
 Own drawn form	직접 그린 양식
@@ -1691,10 +1706,12 @@ PV array {} lies outside the protection of the air-termination system	태양광 
 PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
+Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
 Page graphics	페이지 그래픽
 Page heading	페이지 제목
+Page in new window	새 창에서 페이지
 Page list, devices, parts, panel layout and settings	페이지 목록, 장치, 부품, 패널 레이아웃 및 설정
 Page macro	페이지 매크로
 Page macro {} inserted as page {}	페이지 매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
@@ -1842,8 +1859,10 @@ Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
 Previous item	이전 항목
+Previous open pane	이전 열린 창
 Previous page tab	이전 페이지 탭
 Previous pane	이전 창
+Previous tab	이전 탭
 Previous wire	이전 전선
 Print	인쇄
 Print all pages…	모든 페이지 인쇄…
@@ -1892,6 +1911,7 @@ Put the pane back into the main window	창을 기본 창으로 되돌립니다
 Put the pane back into the workspace	창을 작업 공간으로 되돌리기
 Puts a pane hidden to an edge back into the workspace	가장자리에 숨긴 창을 작업 공간으로 되돌립니다
 Puts every device of the simulation back to rest and its time to zero	시뮬레이션의 모든 장치를 초기 상태로, 시간을 0으로 되돌립니다
+Puts the page back into the main window	페이지를 기본 창으로 되돌립니다
 Puts the project into the folder it was opened from	프로젝트를 연 폴더에 프로젝트를 넣습니다
 Quick guide	빠른 안내
 Quit	종료
@@ -2176,6 +2196,7 @@ Seconds from a change to its automatic save (10 to 600)	변경부터 자동 저�
 Section properties	구역 속성
 Section properties…	구역 속성…
 Section {} is now section {}	구역 {}은(는) 이제 구역 {}입니다
+Section, exploded view and dimensions below belong to view 1.	아래의 단면, 분해도 및 치수는 뷰 1에 속합니다.
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
@@ -2283,8 +2304,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	다른 뷰에서 표시: 패널 레이아웃 또는 회로도
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	패널 레이아웃의 3D 보기를 별도 창에 표시하여 다른 모니터로 옮기고 최대화할 수 있습니다
 Shows the differences of your version to the open project; selected ones can be taken over	내 버전과 열린 프로젝트의 차이를 표시합니다. 선택한 항목을 가져올 수 있습니다
+Shows the next tab of the tabs the pane in use is one of	사용 중인 창이 속한 탭 중 다음 탭을 표시합니다
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
 Shows the page as a second page in a window of its own, to move to another monitor	페이지를 두 번째 페이지로 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	페이지를 리본과 함께 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 편집은 기본 창과 동기화됩니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the window in use full screen; F11 again ends it	사용 중인 창을 전체 화면으로 표시합니다. F11을 다시 누르면 끝납니다
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	밖에서 본 측벽, 후면벽, 지붕 및 바닥: 팬, 케이블 글랜드, 컷아웃
@@ -2475,6 +2498,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
+The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
@@ -2495,6 +2519,7 @@ The logo of the project properties, e.g. the customer's	프로젝트 속성의 �
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	부품 서버에 있는 제조업체 카탈로그의 로고를 부품 세부 정보 옆에 표시
 The macro library has no page macros (Macros › Save page as macro…).	매크로 라이브러리에 페이지 매크로가 없습니다(매크로 › 페이지를 매크로로 저장…).
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
 The model declined the request.	모델이 요청을 거부했습니다.
 The model gave no answer.	모델이 응답하지 않았습니다.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	휠로 옆으로 이동하거나 확대/축소하는 보조키는 보조키에서 설정합니다.
@@ -2524,6 +2549,7 @@ The project changed since the search.	검색 이후 프로젝트가 변경되었
 The project check	프로젝트 검사
 The project data is locked by {}: the properties cannot be changed now.	프로젝트 데이터를 {}이(가) 잠갔습니다. 지금은 속성을 변경할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
+The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.
@@ -2540,6 +2566,7 @@ The report as tables and report pages	표와 보고서 페이지로 보는 보�
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	파일 탭이 있는 리본이 메뉴를 대신합니다. Ctrl+Shift+P로 모든 명령을 찾을 수 있습니다.
 The rooms of the level side by side; click the level again for all of the plant	층의 실을 나란히 표시. 층을 다시 클릭하면 설비 전체
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치
 The service answered with an error ({}): {}	서비스가 오류로 응답했습니다({}): {}
 The service answered with an error: {}	서비스가 오류로 응답했습니다: {}
@@ -2569,6 +2596,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
@@ -2676,6 +2704,7 @@ Vertically	세로
 Via:	경유:
 View	보기
 View buttons	보기 버튼
+View {}	뷰 {}
 Visible	표시
 Voltage (line to line)	전압(선간)
 Voltage at maximum power	최대 전력 시 전압
@@ -2713,6 +2742,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
+Whole line-up	전체 열
 Whole words	단어 단위로
 Width / going	폭 / 발판
 Width / height (mm)	너비 / 높이(mm)

@@ -111,6 +111,10 @@ impl PaneWindow {
     }
 }
 
+/// The number of the main window for `PaneWindows::main` (the windows of panes count
+/// from 2).
+pub const MAIN_WINDOW: u32 = 1;
+
 /// The windows of a workspace.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -119,6 +123,9 @@ pub struct PaneWindows {
     /// The start page was docked in the main window for the page that left it alone
     /// (`keep_document`); it goes again when a document comes back.
     pub start_for_page: bool,
+    /// The window marked as main working window, where opened pages go (`page_to_main`):
+    /// `MAIN_WINDOW` or a window of panes; `None`: the page stays where it is.
+    pub main: Option<u32>,
 }
 
 impl PaneWindows {
@@ -147,6 +154,47 @@ impl PaneWindows {
     /// The ids of the windows.
     pub fn ids(&self) -> Vec<u32> {
         self.list.iter().map(|w| w.id).collect()
+    }
+
+    /// Marks the window `id` as the main working window, or takes the mark off it; a
+    /// window of a project is not marked. Whether it is marked now.
+    pub fn toggle_main(&mut self, id: u32) -> bool {
+        if self.main == Some(id) {
+            self.main = None;
+        } else if id == MAIN_WINDOW || self.get(id).is_some_and(|w| w.project().is_none()) {
+            self.main = Some(id);
+        }
+        self.main == Some(id)
+    }
+
+    pub fn is_main(&self, id: u32) -> bool {
+        self.main == Some(id)
+    }
+
+    /// The window of panes marked as main working window (not the main window).
+    pub fn main_window(&self) -> Option<u32> {
+        self.main.filter(|id| *id != MAIN_WINDOW && self.get(*id).is_some())
+    }
+
+    /// Takes the page pane `page` (the page or a second page) into the window marked as
+    /// main working window when a page is opened in it; whether it moved.
+    pub fn page_to_main(&mut self, main: &mut Tree<Pane>, page: Pane) -> bool {
+        match self.main {
+            Some(MAIN_WINDOW) if self.find(page).is_some() => {
+                self.back(main, page);
+                true
+            }
+            Some(id) if id != MAIN_WINDOW && self.find(page) != Some(id) => self.move_to(main, page, id),
+            _ => false,
+        }
+    }
+
+    /// The mark of a window that closed goes with it (ids of closed windows are given
+    /// again).
+    fn keep_mark(&mut self) {
+        if self.main.is_some_and(|id| id != MAIN_WINDOW && self.get(id).is_none()) {
+            self.main = None;
+        }
     }
 
     /// A pane can go to a window of its own unless it is the last document of the main
@@ -188,6 +236,7 @@ impl PaneWindows {
             }
         }
         self.list.retain(|w| !w.panes().is_empty());
+        self.keep_mark();
     }
 
     /// Opens a pane in a new window; the window's id, `None` if the pane cannot move.
@@ -257,6 +306,7 @@ impl PaneWindows {
     pub fn close(&mut self, main: &mut Tree<Pane>, id: u32) {
         let Some(i) = self.list.iter().position(|w| w.id == id) else { return };
         let w = self.list.remove(i);
+        self.keep_mark();
         let shown = dock::visible(&w.tree);
         for p in w.panes().into_iter().filter(|p| !matches!(p, Pane::Project(_))) {
             dock::show(main, p);
@@ -279,6 +329,7 @@ impl PaneWindows {
         }
         let page = w.panes().contains(&Pane::Page);
         self.list.retain(|w| w.id != id);
+        self.keep_mark();
         if page {
             dock::show(main, Pane::Page);
             self.drop_start(main);
@@ -325,6 +376,7 @@ impl PaneWindows {
             }
         }
         self.list.retain(|w| w.tree.root().is_some() && !w.panes().is_empty());
+        self.keep_mark();
     }
 
     /// Brings windows whose place is on no monitor (a restored workspace of a setup

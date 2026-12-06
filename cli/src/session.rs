@@ -12,6 +12,7 @@ use openecraft_core::model::Project;
 use openecraft_core::working_copy;
 use openecraft_core::store::{layout, split_folder as folder, Changeset, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_session::copies::{self, CopyNotice};
 use std::path::{Path, PathBuf};
 
 pub struct Session {
@@ -25,6 +26,9 @@ pub struct Session {
     /// keys it by, and whether its client number was registered when it was read and is
     /// not in the files yet ([`openecraft_core::working_copy`]).
     working: Option<(String, bool)>,
+    /// Whether the project folder looks like a copy made by hand: `open_project` says so
+    /// and `new_project_id` gives it an ID of its own.
+    copies: CopyNotice,
     /// Project as last opened / saved; `None` if it was never saved.
     saved: Option<Project>,
     /// The files of the project folder were compared with `saved` since it was read: they are of
@@ -72,6 +76,7 @@ impl Session {
             archive: None,
             tracked: None,
             working: None,
+            copies: CopyNotice::default(),
             saved: None,
             rows_checked: false,
             history: None,
@@ -149,6 +154,7 @@ impl Session {
             let registered = prj.work_here(&key);
             (key, registered)
         });
+        self.copies.check(path.as_deref());
         self.tracked = tracked;
         match &mut self.history {
             Some(h) => {
@@ -252,6 +258,8 @@ impl Session {
             std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.saved = Some(prj.clone());
             self.path = Some(path.clone());
+            // A project file: no folder that could be a copy.
+            self.copies.check(Some(&path));
             return Ok(path);
         }
         let saved = folder::save_tracked(&path, prj, &mut self.tracked)?;
@@ -316,6 +324,7 @@ impl Session {
     /// registration is written with the next change.
     fn work_on_copy(&mut self) {
         self.working = None;
+        self.copies.check(self.path.as_deref());
         let Some(key) = self.path.as_deref().and_then(layout::project_key) else { return };
         let Some(prj) = self.project.as_mut() else { return };
         let registered = prj.work_here(&key);
@@ -326,6 +335,29 @@ impl Session {
             saved.next_id = prj.next_id;
         }
         self.working = Some((key, registered));
+    }
+
+    /// Gives the open project folder a new project ID; it then creates its objects under
+    /// a client number registered with the new ID. The counter of the old ID is kept
+    /// first: the folder it was copied from goes on with it. Returns the new ID.
+    pub fn new_project_id(&mut self) -> Result<String, String> {
+        self.refuse_write()?;
+        let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
+        self.work_on_copy();
+        Ok(id)
+    }
+
+    /// The copy keeps the project ID of its original: it is no longer told as a copy.
+    /// Returns whether the folder was told as a copy and is kept.
+    pub fn keep_project_id(&mut self) -> Result<bool, String> {
+        copies::project_folder(self.path.as_deref())?;
+        Ok(self.copies.keep())
+    }
+
+    /// The manifest of the folder this project folder looks like a copy of (canonical);
+    /// none for a project that is read only, which gets no new ID.
+    pub fn copy_of(&self) -> Option<&str> {
+        self.copies.of().filter(|_| self.newer.is_none())
     }
 
     /// Keeps the counter of a working copy in the computer's record.

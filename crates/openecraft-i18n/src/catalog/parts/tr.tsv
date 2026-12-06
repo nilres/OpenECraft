@@ -135,6 +135,7 @@ Delete parts	Parçaları sil
 Delete user {}? Their open projects are closed.	{} kullanıcısı silinsin mi? Açık projeleri kapatılır.
 Delete user {}? Their sessions and favorites are removed.	{} kullanıcısı silinsin mi? Oturumları ve sık kullanılanları kaldırılır.
 Deleted	Silindi
+Device description (GSD, ESI)	Cihaz açıklaması (GSD, ESI)
 Digital sensor, general	Dijital sensör, genel
 Directional control valves	Yön kontrol valfleri
 Directional control valves, coaxial	Yön kontrol valfleri, koaksiyel
@@ -149,6 +150,7 @@ Discontinued	Üretimi durduruldu
 Display device	Gösterge cihazı
 Document holder	Doküman cebi
 Door handle	Kapı kolu
+Download page	İndirme sayfası
 Drawings box	Çizim kutusu
 Drilling pattern: {} holes	Delik şablonu: {} delik
 Dryer	Kurutucu
@@ -158,6 +160,7 @@ Duration	Süre
 EDZ archive (7-Zip)	EDZ arşivi (7-Zip)
 EDZ archive (ZIP)	EDZ arşivi (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN verileri (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN makrosu: {} gösterim, bunların {} tanesi şema için
 EPLAN parts XML	EPLAN parça XML'i
 Edit catalog {}	{} kataloğunu düzenle
@@ -184,6 +187,7 @@ Engine	Tahrik makinesi
 Enter the address of an openecraft-parts-server and click Connect.	Bir openecraft-parts-server adresini girin ve Bağlan'a tıklayın.
 Environment variable with the password of the service account	Hizmet hesabının parolasını içeren ortam değişkeni
 Evaporator	Evaporatör
+Every link needs a web address (http, https)	Her bağlantının bir web adresi olmalıdır (http, https)
 Everybody who may read the parts sees it.	Parçaları okuyabilen herkes görür.
 Excel	Excel
 Exhaust valves	Tahliye valfleri
@@ -338,6 +342,7 @@ OpenECraft parts server	OpenECraft parça sunucusu
 OpenECraft project server	OpenECraft proje sunucusu
 Other file	Diğer dosya
 Other labels	Diğer etiketler
+Other link	Diğer bağlantı
 Others	Diğerleri
 Outlet	Çıkış
 Outlet filter	Çıkış filtresi
@@ -394,6 +399,7 @@ Pressure intensifiers	Basınç yükselticiler
 Pressure switches	Basınç şalterleri
 Pressure valves	Basınç valfleri
 Previous	Geri
+Product page	Ürün sayfası
 Progressive feeders	Progresif dağıtıcılar
 Project {} not found	{} projesi bulunamadı
 Projects	Projeler
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Gruplar, kullanıcıları yönet
 The last administrator cannot lose the right to manage users	Son yönetici, kullanıcıları yönetme hakkını kaybedemez
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Şirketin logosu: PNG, JPEG, GIF, WebP veya SVG, en fazla 512 kB
 The macro {} was not read completely: {}	{} makrosu tam olarak okunamadı: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Katalogdaki parçalar için üreticinin indirme sayfaları, çevrimiçi kataloğu ve EPLAN verileri
 The password needs at least {} characters	Parola en az {} karakter olmalıdır
 The passwords do not match	Parolalar eşleşmiyor
 The project has no devices	Projede cihaz yok

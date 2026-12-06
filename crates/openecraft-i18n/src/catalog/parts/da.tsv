@@ -135,6 +135,7 @@ Delete parts	Slet artikler
 Delete user {}? Their open projects are closed.	Vil du slette brugeren {}? Brugerens åbne projekter lukkes.
 Delete user {}? Their sessions and favorites are removed.	Vil du slette brugeren {}? Brugerens sessioner og favoritter fjernes.
 Deleted	Slettet
+Device description (GSD, ESI)	Enhedsbeskrivelse (GSD, ESI)
 Digital sensor, general	Digital sensor, generelt
 Directional control valves	Retningsventiler
 Directional control valves, coaxial	Retningsventiler, koaksiale
@@ -149,6 +150,7 @@ Discontinued	Udgået
 Display device	Visningsenhed
 Document holder	Dokumentlomme
 Door handle	Dørhåndtag
+Download page	Downloadside
 Drawings box	Tegningslomme
 Drilling pattern: {} holes	Boremønster: {} huller
 Dryer	Tørrer
@@ -158,6 +160,7 @@ Duration	Varighed
 EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
 EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-data (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} repræsentationer, heraf {} til diagrammet
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigér kataloget {}
@@ -184,6 +187,7 @@ Engine	Drivmaskine
 Enter the address of an openecraft-parts-server and click Connect.	Angiv adressen på en openecraft-parts-server, og klik på Forbind.
 Environment variable with the password of the service account	Miljøvariabel med tjenestekontoens adgangskode
 Evaporator	Fordamper
+Every link needs a web address (http, https)	Hvert link skal have en webadresse (http, https)
 Everybody who may read the parts sees it.	Alle, der må læse artiklerne, ser den.
 Excel	Excel
 Exhaust valves	Udluftningsventiler
@@ -338,6 +342,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projektserver
 Other file	Anden fil
 Other labels	Andre skilte
+Other link	Andet link
 Others	Andre
 Outlet	Udløb
 Outlet filter	Udgangsfilter
@@ -394,6 +399,7 @@ Pressure intensifiers	Trykforstærkere
 Pressure switches	Trykafbrydere
 Pressure valves	Trykventiler
 Previous	Forrige
+Product page	Produktside
 Progressive feeders	Progressive fordelere
 Project {} not found	Projektet {} blev ikke fundet
 Projects	Projekter
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Grupperne ville ikke efterlade n
 The last administrator cannot lose the right to manage users	Den sidste administrator kan ikke miste retten til at administrere brugere
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Virksomhedens logo: PNG, JPEG, GIF, WebP eller SVG, højst 512 kB
 The macro {} was not read completely: {}	Makroen {} blev ikke læst fuldstændigt: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Producentens downloadsider, onlinekatalog og EPLAN-data for katalogets artikler
 The password needs at least {} characters	Adgangskoden skal have mindst {} tegn
 The passwords do not match	Adgangskoderne er ikke ens
 The project has no devices	Projektet har ingen enheder

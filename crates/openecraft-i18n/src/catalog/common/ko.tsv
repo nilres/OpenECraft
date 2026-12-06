@@ -21,6 +21,7 @@ Add	추가
 Add a PDF of all pages	모든 페이지의 PDF 추가
 Add an item	항목 추가
 Add cable glands for new cables	새 케이블에 케이블 글랜드 추가
+Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
@@ -315,6 +316,8 @@ Linear motor	리니어 모터
 Lines	선
 Link	링크
 Linked	연결됨
+Links	링크
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	제조업체 페이지 및 파일 링크: 제품 페이지, 설명서, 인증서, 3D 모델, EPLAN 데이터 (EDZ), 장치 설명. 파일은 제조업체 사이트에 남아 있어 항상 최신 상태입니다.
 Load	부하
 Loaded circuits bunched together	함께 묶인 부하 회로
 Loading…	로드 중…
@@ -431,6 +434,7 @@ OK	OK
 Off	끄기
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
+Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft는 보증 없이 제공됩니다. 계산과 검사는 설계를 지원하는 것이며, 자격을 갖춘 사람이 적용되는 표준과 규정에 따라 결과를 확인해야 합니다.
 Operating pressure	작동 압력
@@ -560,6 +564,7 @@ Rated diversity factor	정격 부등률
 Rated power	정격 전력
 Rated voltage	정격 전압
 Read only	읽기 전용
+Rear	뒤
 Rear wall	후면벽
 Reason for the test	시험 사유
 Rectangle	사각형
@@ -713,10 +718,12 @@ Text	텍스트
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
+The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
 The macro needs a name	매크로에 이름이 필요합니다
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The sign-in was cancelled	로그인이 취소되었습니다

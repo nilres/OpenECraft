@@ -204,3 +204,10 @@ fn memory_times_count_up_with_each_write() {
     assert!(fs.stat(Path::new("a")).unwrap().modified > first);
     assert_eq!(fs.files(), vec![PathBuf::from("a")]);
 }
+
+#[test]
+fn display_paths_lose_the_verbatim_prefix_of_windows() {
+    assert_eq!(display_path(Path::new(r"\\?\C:\Projects\Plant\Plant.oecproj")), r"C:\Projects\Plant\Plant.oecproj");
+    assert_eq!(display_path(Path::new(r"\\?\UNC\server\share\Plant.oecproj")), r"\\server\share\Plant.oecproj");
+    assert_eq!(display_path(Path::new("/home/u/Plant.oecproj")), "/home/u/Plant.oecproj");
+}
