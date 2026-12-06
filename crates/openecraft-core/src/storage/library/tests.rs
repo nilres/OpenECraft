@@ -66,3 +66,16 @@ fn a_property_arrangement_is_a_library_file_of_its_own() {
     restore(&mut back, &library).unwrap();
     assert!(storage::join(&back).unwrap().0 == prj);
 }
+
+#[test]
+fn an_item_is_named_by_its_name_or_else_by_its_key() {
+    let mut files = Files::new();
+    files.insert("data/parts/a/P1.json".into(), br#"{"number":"P1","name":"Relay","data":{"a":[1,2]}}"#.to_vec());
+    files.insert("data/parts/a/P2.json".into(), br#"{"number":"P2","name":7}"#.to_vec());
+    files.insert("data/parts/a/P3.json".into(), br#"{"number":4}"#.to_vec());
+    extract(&mut files).unwrap();
+    let name = |stem: &str| serde_json::from_slice::<serde_json::Value>(&files[&format!("library/general/part/{stem}.json")]).unwrap()["name"].clone();
+    assert_eq!((name("P1"), name("P2")), ("Relay".into(), "P2".into()));
+    // Without a key that is a text the item stays where it was.
+    assert!(files.contains_key("data/parts/a/P3.json"));
+}
