@@ -148,6 +148,12 @@ pub type Loaded = openecraft_ui::io::Loaded<Purpose>;
 pub const PROJECT_EXT: &str = "oec";
 pub use openecraft_core::storage::INDEX_EXT;
 
+/// Gives the hidden IDs of library items (`openecraft_core::uuid`) the clock and the random
+/// numbers of the platform: std has neither in the browser.
+pub fn install_ids() {
+    openecraft_core::uuid::set_source(openecraft_ui::io::unix_millis, openecraft_ui::io::random);
+}
+
 /// Puts the record of this computer's working copies in place
 /// ([`openecraft_core::working_copy`]), made with a new computer ID the first time: on
 /// the desktop the file in the local data folder the command line shares, in the browser

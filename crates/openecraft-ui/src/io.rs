@@ -579,11 +579,16 @@ pub fn page_address() -> Option<String> {
 }
 
 fn unix_now() -> u64 {
+    unix_millis() / 1000
+}
+
+/// Milliseconds since 1970: the system's clock, the browser's in the browser (where std has none).
+pub fn unix_millis() -> u64 {
     #[cfg(not(target_arch = "wasm32"))]
-    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     #[cfg(target_arch = "wasm32")]
-    let secs = (js_sys::Date::now() / 1000.0) as u64;
-    secs
+    let ms = js_sys::Date::now() as u64;
+    ms
 }
 
 /// The system the app runs on, for bug reports: operating system with its version and
