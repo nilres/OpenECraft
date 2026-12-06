@@ -167,6 +167,7 @@ Only this device	Csak ez a készülék
 Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
 Open (true) or close (false) the registration	A regisztráció megnyitása (true) vagy lezárása (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
+Opens a project file or archive (one of an older file format only with upgrade)	Megnyit egy projektfájlt vagy archívumot (régebbi fájlformátumút csak upgrade kapcsolóval)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Megnyit egy projektfájlt vagy archívumot a vaultból; a cél nélküli vault_upload ennek új verzióját adja be
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Egy másik program, pl. az Elektroplanung (.epr) projektfájlját új projektként nyitja meg; nincs fájlja, amíg a save_project nem kap útvonalat
 Order: Number, Manufacturer, Description, Price or Modified	Sorrend: Number, Manufacturer, Description, Price vagy Modified
@@ -287,6 +288,7 @@ Unknown plugin: {}	Ismeretlen bővítmény: {}
 Unknown structure template: {}	Ismeretlen struktúrasablon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ismeretlen sablon: {}; adjon meg egy beépítettet ({}) vagy egy projektfájlt
 Unknown {}: {} (possible: {})	Ismeretlen {}: {} (lehetséges: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Régebbi fájlformátumú projekt frissítése a jelenlegire; az eredeti <file>.format<N>.bak néven megmarad
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Használat: openecraft-cli [--project <fájl>] [--server <url>] [--token <token>] [--lang <kód>] [--plugins <mappa>] <parancs> [--<paraméter> <érték>]…\n\nopenecraft-cli mcp        Model Context Protocol szervert futtat az stdin / stdout csatornán\nopenecraft-cli <parancs> --help   megjeleníti egy parancs paramétereit\n\nParancsok:\n
 User defined properties (name: value; an empty value removes it)	Felhasználó által definiált tulajdonságok (név: érték; üres érték eltávolítja)
 User name to sign in with	Bejelentkezési felhasználónév
@@ -316,8 +318,6 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user vagy group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	A(z) {} archívum, és nem változik: mentse a projektet projektfájlként (save_project --path <file>.oec), vagy alakítsa át az archívumot (convert_project)
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} a régebbi {} fájlformátumú: nyissa meg az upgrade kapcsolóval, vagy alakítsa át a fájlt a convert_project paranccsal a(z) {} formátumra (az eredeti megmarad)
 {} is not a device of the circuit	A(z) {} nem az áramkör készüléke
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ütközés, ennek az oldalnak az értékei megmaradtak: {}
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} a régebbi {} fájlformátumú: nyissa meg az upgrade kapcsolóval, vagy alakítsa át a fájlt a convert_project paranccsal a(z) {} formátumra (az eredeti megmarad)
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Régebbi fájlformátumú projekt frissítése a jelenlegire; az eredeti <file>.format<N>.bak néven megmarad
-Opens a project file or archive (one of an older file format only with upgrade)	Megnyit egy projektfájlt vagy archívumot (régebbi fájlformátumút csak upgrade kapcsolóval)

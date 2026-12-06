@@ -167,6 +167,7 @@ Only this device	Somente este dispositivo
 Only this further variant (default: the whole macro)	Somente esta outra variante (padrão: a macro inteira)
 Open (true) or close (false) the registration	Abrir (true) ou fechar (false) o cadastro
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Abrir o próprio modelo para alterá-lo: espaços reservados, parâmetros e condições de página são mantidos (save_project_template o salva)
+Opens a project file or archive (one of an older file format only with upgrade)	Abre um arquivo de projeto ou arquivo compactado (um de formato de arquivo antigo somente com upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Abre um arquivo de projeto ou arquivo compactado do vault; vault_upload sem destino faz check-in de uma nova versão dele
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Abre o arquivo de projeto de outro programa, p. ex. do Elektroplanung (.epr), como um novo projeto; ele não tem arquivo até que save_project receba um caminho
 Order: Number, Manufacturer, Description, Price or Modified	Ordem: Number, Manufacturer, Description, Price ou Modified
@@ -287,6 +288,7 @@ Unknown plugin: {}	Plug-in desconhecido: {}
 Unknown structure template: {}	Modelo de estrutura desconhecido: {}
 Unknown template {}: give a built-in one ({}) or a project file	Modelo desconhecido {}: informe um integrado ({}) ou um arquivo de projeto
 Unknown {}: {} (possible: {})	{} desconhecido: {} (possíveis: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Converter um projeto de um formato de arquivo antigo para o atual; o original é mantido como <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Uso: openecraft-cli [--project <arquivo>] [--server <url>] [--token <token>] [--lang <código>] [--plugins <pasta>] <comando> [--<parâmetro> <valor>]…\n\nopenecraft-cli mcp        executa um servidor Model Context Protocol em stdin / stdout\nopenecraft-cli <comando> --help   mostra os parâmetros de um comando\n\nComandos:\n
 User defined properties (name: value; an empty value removes it)	Propriedades definidas pelo usuário (nome: valor; um valor vazio a remove)
 User name to sign in with	Nome de usuário para entrar
@@ -316,8 +318,6 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user ou group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} é um arquivo compactado e permanece inalterado: salve o projeto como arquivo de projeto (save_project --path <file>.oec) ou converta o arquivo (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} é um arquivo compactado: informe um caminho para salvar o projeto como arquivo de projeto
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} está no formato de arquivo antigo {}: abra-o com upgrade ou converta o arquivo com convert_project para convertê-lo para o formato {} (o original é mantido)
 {} is not a device of the circuit	{} não é um dispositivo do circuito
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} está no formato de arquivo antigo {}: abra-o com upgrade ou converta o arquivo com convert_project para convertê-lo para o formato {} (o original é mantido)
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Converter um projeto de um formato de arquivo antigo para o atual; o original é mantido como <file>.format<N>.bak
-Opens a project file or archive (one of an older file format only with upgrade)	Abre um arquivo de projeto ou arquivo compactado (um de formato de arquivo antigo somente com upgrade)

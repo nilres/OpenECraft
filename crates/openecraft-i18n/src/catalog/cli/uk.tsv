@@ -167,6 +167,7 @@ Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
+Opens a project file or archive (one of an older file format only with upgrade)	Відкриває файл або архів проєкту (застарілого формату файлу лише з upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Відкриває файл або архів проєкту зі сховища; vault_upload без цілі повертає його нову версію
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт; він не має файла, доки save_project не отримає шлях
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price або Modified
@@ -287,6 +288,7 @@ Unknown plugin: {}	Невідомий плагін: {}
 Unknown structure template: {}	Невідомий шаблон структури: {}
 Unknown template {}: give a built-in one ({}) or a project file	Невідомий шаблон {}: вкажіть вбудований ({}) або файл проєкту
 Unknown {}: {} (possible: {})	Невідоме значення {}: {} (можливі: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
 User defined properties (name: value; an empty value removes it)	Користувацькі властивості (назва: значення; порожнє значення вилучає властивість)
 User name to sign in with	Ім’я користувача для входу
@@ -316,8 +318,6 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user або group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} має застарілий формат файлу {}: відкрийте його з upgrade або перетворіть файл за допомогою convert_project, щоб перевести його у формат {} (оригінал зберігається)
 {} is not a device of the circuit	{} не є пристроєм схеми
 {}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} має застарілий формат файлу {}: відкрийте його з upgrade або перетворіть файл за допомогою convert_project, щоб перевести його у формат {} (оригінал зберігається)
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak
-Opens a project file or archive (one of an older file format only with upgrade)	Відкриває файл або архів проєкту (застарілого формату файлу лише з upgrade)

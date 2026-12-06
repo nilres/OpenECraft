@@ -167,6 +167,7 @@ Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Open (true) or close (false) the registration	Öppna (true) eller stäng (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
+Opens a project file or archive (one of an older file format only with upgrade)	Öppnar en projektfil eller ett arkiv (ett i ett äldre filformat bara med upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Öppnar en projektfil eller ett arkiv från valvet; vault_upload utan mål checkar in en ny version av den
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Öppnar projektfilen från ett annat program, t.ex. Elektroplanung (.epr), som ett nytt projekt; det har ingen fil förrän save_project får en sökväg
 Order: Number, Manufacturer, Description, Price or Modified	Ordning: Number, Manufacturer, Description, Price eller Modified
@@ -287,6 +288,7 @@ Unknown plugin: {}	Okänt plugin: {}
 Unknown structure template: {}	Okänd strukturmall: {}
 Unknown template {}: give a built-in one ({}) or a project file	Okänd mall {}: ange en inbyggd ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Okänt värde för {}: {} (möjliga: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Uppgradera ett projekt i ett äldre filformat till det aktuella; originalet behålls som <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Användning: openecraft-cli [--project <fil>] [--server <url>] [--token <token>] [--lang <kod>] [--plugins <mapp>] <kommando> [--<parameter> <värde>]…\n\nopenecraft-cli mcp        kör en Model Context Protocol-server på stdin / stdout\nopenecraft-cli <kommando> --help   visar parametrarna för ett kommando\n\nKommandon:\n
 User defined properties (name: value; an empty value removes it)	Användardefinierade egenskaper (namn: värde; ett tomt värde tar bort den)
 User name to sign in with	Användarnamn för inloggning
@@ -316,8 +318,6 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} har det äldre filformatet {}: öppna det med upgrade eller konvertera filen med convert_project för att uppgradera det till format {} (originalet behålls)
 {} is not a device of the circuit	{} är ingen apparat i kretsen
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} har det äldre filformatet {}: öppna det med upgrade eller konvertera filen med convert_project för att uppgradera det till format {} (originalet behålls)
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Uppgradera ett projekt i ett äldre filformat till det aktuella; originalet behålls som <file>.format<N>.bak
-Opens a project file or archive (one of an older file format only with upgrade)	Öppnar en projektfil eller ett arkiv (ett i ett äldre filformat bara med upgrade)

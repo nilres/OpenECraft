@@ -167,6 +167,7 @@ Only this device	Pouze tento přístroj
 Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
 Open (true) or close (false) the registration	Otevřít (true) nebo uzavřít (false) registraci
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
+Opens a project file or archive (one of an older file format only with upgrade)	Otevře projektový soubor nebo archiv (ve starším formátu souboru jen s upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otevře projektový soubor nebo archiv z trezoru Vault; vault_upload bez cíle vrátí jeho novou verzi se změnami
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otevře soubor projektu jiného programu, např. Elektroplanung (.epr), jako nový projekt; nemá soubor, dokud save_project nedostane cestu
 Order: Number, Manufacturer, Description, Price or Modified	Pořadí: Number, Manufacturer, Description, Price nebo Modified
@@ -287,6 +288,7 @@ Unknown plugin: {}	Neznámý plugin: {}
 Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor
 Unknown {}: {} (possible: {})	Neznámá hodnota pro {}: {} (možné: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Převést projekt ve starším formátu souboru na aktuální; originál zůstane zachován jako <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Použití: openecraft-cli [--project <soubor>] [--server <url>] [--token <token>] [--lang <kód>] [--plugins <složka>] <příkaz> [--<parametr> <hodnota>]…\n\nopenecraft-cli mcp        spustí server Model Context Protocol na stdin / stdout\nopenecraft-cli <příkaz> --help   zobrazí parametry příkazu\n\nPříkazy:\n
 User defined properties (name: value; an empty value removes it)	Uživatelské vlastnosti (název: hodnota; prázdná hodnota vlastnost odebere)
 User name to sign in with	Uživatelské jméno pro přihlášení
@@ -316,8 +318,6 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user nebo group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} je ve starším formátu souboru {}: otevřete jej s upgrade nebo soubor převeďte pomocí convert_project, abyste jej převedli na formát {} (originál zůstane zachován)
 {} is not a device of the circuit	{} není přístrojem obvodu
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} je ve starším formátu souboru {}: otevřete jej s upgrade nebo soubor převeďte pomocí convert_project, abyste jej převedli na formát {} (originál zůstane zachován)
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Převést projekt ve starším formátu souboru na aktuální; originál zůstane zachován jako <file>.format<N>.bak
-Opens a project file or archive (one of an older file format only with upgrade)	Otevře projektový soubor nebo archiv (ve starším formátu souboru jen s upgrade)

@@ -1920,6 +1920,7 @@ The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio p�
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekti on tiedostomuodossa {}, jonka on kirjoittanut OpenECraftin uudempi versio; tämä versio ({}) avaa tiedostomuodot {} asti. Päivitä OpenECraft avataksesi sen.
+The project is in the older file format {}: upgrade it first (open it, or convert_project)	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin (avaa se tai convert_project)
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
@@ -2547,4 +2548,3 @@ yellow	keltainen
 {}{} is {} mm off its position (tolerance {} mm)	{}{} poikkeaa paikastaan {} mm (toleranssi {} mm)
 ~ length assumed: no wire of the connector has a length	~ pituus oletettu: millään liittimen johtimella ei ole pituutta
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
-The project is in the older file format {}: upgrade it first (open it, or convert_project)	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin (avaa se tai convert_project)

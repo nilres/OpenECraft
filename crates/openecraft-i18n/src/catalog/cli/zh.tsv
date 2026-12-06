@@ -162,6 +162,7 @@ Only this device	仅此设备
 Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
 Open (true) or close (false) the registration	开放 (true) 或关闭 (false) 注册
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
+Opens a project file or archive (one of an older file format only with upgrade)	打开项目文件或归档（较旧文件格式的仅在使用 upgrade 时打开）
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	从 Vault 打开项目文件或归档；不带目标的 vault_upload 会签入其新版本
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	将其他程序（例如 Elektroplanung (.epr)）的项目文件作为新项目打开；在 save_project 得到路径之前它没有文件
 Order: Number, Manufacturer, Description, Price or Modified	排序：Number, Manufacturer, Description, Price 或 Modified
@@ -280,6 +281,7 @@ Unknown plugin: {}	未知插件：{}
 Unknown structure template: {}	未知结构模板：{}
 Unknown template {}: give a built-in one ({}) or a project file	未知模板 {}：请指定内置模板（{}）或项目文件
 Unknown {}: {} (possible: {})	未知的 {}：{}（可能的值：{}）
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	将较旧文件格式的项目升级为当前格式；原文件保留为 <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	用法：openecraft-cli [--project <文件>] [--server <url>] [--token <令牌>] [--lang <代码>] [--plugins <文件夹>] <命令> [--<参数> <值>]…\n\nopenecraft-cli mcp        在 stdin / stdout 上运行 Model Context Protocol 服务器\nopenecraft-cli <命令> --help   显示命令的参数\n\n命令：\n
 User defined properties (name: value; an empty value removes it)	用户定义的属性（名称: 值；值为空时将其移除）
 User name to sign in with	用于登录的用户名
@@ -309,7 +311,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user 或 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} 是归档文件，保持不变：请将项目另存为项目文件 (save_project --path <file>.oec) 或转换归档 (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} 是归档文件：请指定路径以将项目另存为项目文件
-{} is not a device of the circuit	{} 不是电路中的设备
 {} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} 为较旧的文件格式 {}：请使用 upgrade 打开，或使用 convert_project 转换文件，以将其升级为格式 {}（原文件会保留）
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	将较旧文件格式的项目升级为当前格式；原文件保留为 <file>.format<N>.bak
-Opens a project file or archive (one of an older file format only with upgrade)	打开项目文件或归档（较旧文件格式的仅在使用 upgrade 时打开）
+{} is not a device of the circuit	{} 不是电路中的设备
