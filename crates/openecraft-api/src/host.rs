@@ -288,6 +288,9 @@ impl Plugins {
         };
         if sync_ids {
             prj.sync_device_ids();
+        } else {
+            // The setters leave a holder unbound; binding fills the in-memory ids only and adds no names rows.
+            prj.bind_devices();
         }
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
