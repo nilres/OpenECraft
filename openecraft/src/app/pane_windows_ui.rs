@@ -101,10 +101,11 @@ impl App {
         }
     }
 
-    /// The window with the focus: `MAIN_WINDOW` or a window of panes; without one (no
-    /// window of the system has it) the window of the pane in use.
+    /// The window in use: the one whose ribbon or keys are being drawn and read, else the
+    /// one with the focus (`MAIN_WINDOW` or a window of panes), else (no window of the
+    /// system has it) the window of the pane in use.
     pub(super) fn window_in_use(&self) -> u32 {
-        self.focused_window.or_else(|| self.active_pane.and_then(|p| self.shell.windows.find(p))).unwrap_or(crate::pane_windows::MAIN_WINDOW)
+        self.drawing_window.or(self.focused_window).or_else(|| self.active_pane.and_then(|p| self.shell.windows.find(p))).unwrap_or(crate::pane_windows::MAIN_WINDOW)
     }
 
     /// The window in use can be marked as main working window: the main window or a
@@ -148,6 +149,9 @@ impl App {
 
     /// Draws the windows of panes of the workspace.
     pub(super) fn pane_windows(&mut self, ctx: &egui::Context, idx: &Index) {
+        if std::mem::take(&mut self.raise_main) {
+            ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+        }
         if self.shell.windows.is_empty() {
             return;
         }
@@ -203,11 +207,13 @@ impl App {
                     Shown { outer: v.outer_rect, inner: v.inner_rect, maximized: v.maximized, fullscreen: v.fullscreen, minimized: v.minimized, pixels_per_point: i.pixels_per_point }
                 }));
                 // The keys of the commands work in the window too.
+                self.drawing_window = Some(id);
                 self.window_keys(&vctx);
                 // Every window has the ribbon: its commands act on the shared session.
                 self.ribbon_window = true;
                 egui::Panel::top(("pane_window_ribbon", id)).show(ui, |ui| self.ribbon_bar(ui));
                 self.ribbon_window = false;
+                self.drawing_window = None;
                 egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| request = self.window_tree_ui(ui, idx, id));
             });
             self.in_dock = false;

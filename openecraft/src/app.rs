@@ -289,8 +289,9 @@ enum Deferred {
     Cmd(Cmd),
     /// A device shown in the panel layout (`true`: in the 3D view).
     Focus(String, bool),
-    /// A page shown (and an item on it selected).
-    Goto(usize, u64),
+    /// A page shown (and an item on it selected); `true`: opened, not turned to
+    /// (`App::show_page`).
+    Goto(usize, u64, bool),
     /// A page shown with items on it selected (the first one shown).
     Select(usize, Vec<u64>),
     Show(Pane),
@@ -576,6 +577,10 @@ pub struct App {
     focus_pane: Option<Pane>,
     /// The window that had the focus this frame (`App::window_in_use`).
     focused_window: Option<u32>,
+    /// The window whose ribbon and keys are being drawn and read (`App::window_in_use`).
+    drawing_window: Option<u32>,
+    /// The main window comes to the front (a pane of it reached with Ctrl+F6).
+    raise_main: bool,
     /// The dark theme is shown.
     dark: bool,
     /// The selection changed: navigators scroll to it (this frame).
@@ -880,6 +885,8 @@ impl App {
             props_tab: Default::default(),
             focus_pane: None,
             focused_window: None,
+            drawing_window: None,
+            raise_main: false,
             scroll_nav: false,
             last_selection: (0, Vec::new()),
             tablet_applied: None,
@@ -1254,15 +1261,15 @@ impl App {
         self.show_page(page, id, true);
     }
 
-    /// Shows a page; `opened` (a page opened, not turned to with the page keys): in the
-    /// window marked as main working window.
+    /// Shows a page; `opened` (a page opened, not turned to with the page keys or the
+    /// page tabs): in the window marked as main working window.
     fn show_page(&mut self, page: usize, id: u64, opened: bool) {
         if page >= self.session.prj.pages.len() {
             return;
         }
         // While the panes are drawn the tree is not in `dock`: the page would seem closed.
         if self.in_dock {
-            self.deferred.push(Deferred::Goto(page, id));
+            self.deferred.push(Deferred::Goto(page, id, opened));
             return;
         }
         self.session.page = page;
@@ -1693,7 +1700,9 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
         egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
+        self.drawing_window = None;
         egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
         match self.backstage_page() {
             Some(page) => {
@@ -1712,7 +1721,7 @@ impl eframe::App for App {
             match d {
                 Deferred::Cmd(cmd) => self.run(&ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
-                Deferred::Goto(page, id) => self.goto(page, id),
+                Deferred::Goto(page, id, opened) => self.show_page(page, id, opened),
                 Deferred::Select(page, ids) => self.goto_items(page, ids),
                 Deferred::Show(pane) => self.show_pane(pane),
                 Deferred::Window(pane) => self.open_in_window(pane),

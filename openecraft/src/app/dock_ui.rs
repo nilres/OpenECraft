@@ -824,8 +824,9 @@ impl App {
                 }
             });
         });
+        // Turning to another page tab leaves the page where it is.
         if let Some(i) = goto {
-            self.goto(i, 0);
+            self.show_page(i, 0, false);
         }
         if let Some(id) = close {
             self.close_page_tab(id);

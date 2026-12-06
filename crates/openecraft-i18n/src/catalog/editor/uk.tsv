@@ -1327,7 +1327,7 @@ Markers	Маркери
 Marking…	Маркування…
 Marks of items that no longer exist	Позначки елементів, яких більше не існує
 Marks of wires that no longer exist	Позначки проводів, яких більше не існує
-Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Позначає вікно, що використовується, як головне робоче вікно: сторінки, які ви відкриваєте, також через Сторінка в новому вікні, потрапляють до нього
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Позначає вікно, що використовується, як головне робоче вікно, куди потрапляють сторінки, які ви відкриваєте; якщо позначено вікно панелей, Сторінка в новому вікні теж розміщує сторінку там
 Markup	Позначки
 Markup on this page	Розмітка на цій сторінці
 Markup text	Текст розмітки
@@ -1714,10 +1714,12 @@ PV array {} lies outside the protection of the air-termination system	Фотое
 PV array {} of building {}: {} modules	Фотоелектричне поле {} будівлі {}: {} модулів
 PV array {} of building {}: {} modules, {} kWp	Фотоелектричне поле {} будівлі {}: {} модулів, {} кВт пік
 PV arrays	Фотоелектричні поля
+Page back to main window	Сторінка назад у головне вікно
 Page beside the 3D view	Сторінка поруч із 3D-виглядом
 Page conditions	Умови сторінок
 Page graphics	Графіка сторінки
 Page heading	Заголовок сторінки
+Page in new window	Сторінка в новому вікні
 Page list, devices, parts, panel layout and settings	Список сторінок, пристрої, вироби, компонування шафи та параметри
 Page macro	Макрос сторінки
 Page macro {} inserted as page {}	Макрос сторінки {} вставлено як сторінку {}
@@ -1922,6 +1924,7 @@ Put the pane back into the main window	Повернути панель у гол
 Put the pane back into the workspace	Повернути панель у робочий простір
 Puts a pane hidden to an edge back into the workspace	Повертає сховану до краю панель у робочий простір
 Puts every device of the simulation back to rest and its time to zero	Повертає всі пристрої симуляції у стан спокою та обнулює її час
+Puts the page back into the main window	Повертає сторінку в головне вікно
 Puts the project into the folder it was opened from	Поміщає проєкт у папку, з якої його відкрито
 Quick guide	Короткий посібник
 Quit	Вийти
@@ -2312,6 +2315,7 @@ Shows the 3D view of the panel layout in a window of its own, to move to another
 Shows the differences of your version to the open project; selected ones can be taken over	Показує відмінності вашої версії від відкритого проєкту; вибрані можна перейняти
 Shows the next tab of the tabs the pane in use is one of	Показує наступну вкладку з вкладок, до яких належить панель, що використовується
 Shows the page and the 3D view side by side in this workspace	Показує сторінку та 3D-вигляд поруч у цій робочій області
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показує сторінку в окремому вікні зі стрічкою, яке можна перенести на інший монітор; зміни залишаються узгодженими з головним вікном
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показує властивості, збережені на сервері проєктів; ви змінюєте їх тут, якщо маєте право і ніхто не заблокував дані проєкту
 Shows the window in use full screen; F11 again ends it	Показує вікно, з яким ви працюєте, на весь екран; повторне F11 вимикає режим
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Бічні стінки, задня стінка, дах і дно ззовні: вентилятори, кабельні вводи, вирізи

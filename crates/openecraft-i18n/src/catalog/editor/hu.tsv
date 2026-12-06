@@ -1328,7 +1328,7 @@ Markers	Feliratok
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
 Marks of wires that no longer exist	Már nem létező vezetékek jelölései
-Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	A használt ablakot fő munkaablakként jelöli meg: a megnyitott oldalak, az Oldal új ablakban paranccsal is, oda kerülnek
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	A használt ablakot fő munkaablakként jelöli meg, ahová a megnyitott oldalak kerülnek; ha panelek ablaka van megjelölve, az Oldal új ablakban is oda teszi az oldalt
 Markup	Jelölés
 Markup on this page	Korrektúra ezen az oldalon
 Markup text	Korrektúraszöveg
@@ -1715,10 +1715,12 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
 Page graphics	Oldalgrafika
 Page heading	Oldalcím
+Page in new window	Oldal új ablakban
 Page list, devices, parts, panel layout and settings	Oldallista, készülékek, alkatrészek, szekrényelrendezés és beállítások
 Page macro	Oldalmakró
 Page macro {} inserted as page {}	A(z) {} oldalmakró beszúrva {}. oldalként
@@ -1923,6 +1925,7 @@ Put the pane back into the main window	A panel visszahelyezése a főablakba
 Put the pane back into the workspace	A panel visszahelyezése a munkaterületre
 Puts a pane hidden to an edge back into the workspace	Egy szélre rejtett panelt visszahelyez a munkaterületre
 Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
+Puts the page back into the main window	Visszateszi az oldalt a főablakba
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Quick guide	Gyors útmutató
 Quit	Kilépés
@@ -2313,6 +2316,7 @@ Shows the 3D view of the panel layout in a window of its own, to move to another
 Shows the differences of your version to the open project; selected ones can be taken over	Megmutatja a változata eltéréseit a megnyitott projekttől; a kijelöltek átvehetők
 Shows the next tab of the tabs the pane in use is one of	Megjeleníti a következő lapot azok közül a lapok közül, amelyekhez a használt panel tartozik
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Az oldalt saját ablakban mutatja a menüszalaggal, másik monitorra helyezhető; a szerkesztések összhangban maradnak a főablakkal
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the window in use full screen; F11 again ends it	A használt ablakot teljes képernyőn mutatja; újabb F11 kilép belőle
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Oldalfalak, hátfal, tető és fenék kívülről nézve: ventilátorok, kábeltömszelencék, kivágások

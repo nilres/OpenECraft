@@ -1341,7 +1341,7 @@ Markers	Merkinnät
 Marking…	Merkinnät…
 Marks of items that no longer exist	Merkinnät kohteista, joita ei enää ole
 Marks of wires that no longer exist	Merkinnät johdoista, joita ei enää ole
-Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Merkitsee käytössä olevan ikkunan päätyöikkunaksi: avaamasi sivut, myös toiminnolla Sivu uudessa ikkunassa, menevät siihen
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Merkitsee käytössä olevan ikkunan päätyöikkunaksi, johon avaamasi sivut menevät; kun ruutuikkuna on merkitty, myös Sivu uudessa ikkunassa vie sivun siihen
 Markup	Merkinnät
 Markup on this page	Korjausmerkinnät tällä sivulla
 Markup text	Korjausmerkinnän teksti
@@ -1734,10 +1734,12 @@ PV array {} lies outside the protection of the air-termination system	Aurinkopan
 PV array {} of building {}: {} modules	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia
 PV array {} of building {}: {} modules, {} kWp	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia, {} kWp
 PV arrays	Aurinkopaneelikentät
+Page back to main window	Sivu takaisin pääikkunaan
 Page beside the 3D view	Sivu 3D-näkymän vieressä
 Page conditions	Sivuehdot
 Page graphics	Sivun grafiikka
 Page heading	Sivun otsikko
+Page in new window	Sivu uudessa ikkunassa
 Page list, devices, parts, panel layout and settings	Sivuluettelo, laitteet, osat, kaappiasennus ja asetukset
 Page macro	Sivumakro
 Page macro {} inserted as page {}	Sivumakro {} lisätty sivuksi {}
@@ -1944,6 +1946,7 @@ Put the pane back into the main window	Palauta ruutu pääikkunaan
 Put the pane back into the workspace	Palauta ruutu työtilaan
 Puts a pane hidden to an edge back into the workspace	Palauttaa reunaan piilotetun ruudun työtilaan
 Puts every device of the simulation back to rest and its time to zero	Palauttaa simulaation jokaisen laitteen lepotilaan ja sen ajan nollaan
+Puts the page back into the main window	Palauttaa sivun pääikkunaan
 Puts the project into the folder it was opened from	Tallentaa projektin kansioon, josta se avattiin
 Quick guide	Pikaopas
 Quit	Lopeta
@@ -2337,6 +2340,7 @@ Shows the 3D view of the panel layout in a window of its own, to move to another
 Shows the differences of your version to the open project; selected ones can be taken over	Näyttää versiosi erot avoimeen projektiin; valitut voidaan ottaa käyttöön
 Shows the next tab of the tabs the pane in use is one of	Näyttää seuraavan välilehden niistä välilehdistä, joihin käytössä oleva ruutu kuuluu
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Näyttää sivun omassa ikkunassaan valintanauhan kanssa, siirrettäväksi toiselle näytölle; muokkaukset pysyvät pääikkunan tahdissa
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Näyttää projektipalvelimelle tallennetut ominaisuudet; muutat niitä tässä, jos sinulla on oikeus eikä kukaan ole lukinnut projektin tietoja
 Shows the window in use full screen; F11 again ends it	Näyttää käytössä olevan ikkunan koko näytöllä; F11 uudelleen lopettaa sen
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sivuseinät, takaseinä, katto ja pohja ulkoa katsottuna: tuulettimet, kaapeliläpiviennit, aukot

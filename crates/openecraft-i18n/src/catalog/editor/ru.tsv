@@ -1327,7 +1327,7 @@ Markers	Маркеры
 Marking…	Маркировка…
 Marks of items that no longer exist	Отметки элементов, которых больше нет
 Marks of wires that no longer exist	Отметки проводов, которых больше нет
-Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Отмечает используемое окно как главное рабочее окно: открываемые страницы, также через Страница в новом окне, попадают в него
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Отмечает используемое окно как главное рабочее окно, куда попадают открываемые страницы; если отмечено окно панелей, Лист в новом окне тоже помещает лист туда
 Markup	Пометки
 Markup on this page	Пометки на этом листе
 Markup text	Текст пометки
@@ -1714,10 +1714,12 @@ PV array {} lies outside the protection of the air-termination system	Фотоэ
 PV array {} of building {}: {} modules	Фотоэлектрическое поле {} здания {}: {} модулей
 PV array {} of building {}: {} modules, {} kWp	Фотоэлектрическое поле {} здания {}: {} модулей, {} кВт пик
 PV arrays	Фотоэлектрические поля
+Page back to main window	Лист обратно в главное окно
 Page beside the 3D view	Страница рядом с 3D-видом
 Page conditions	Условия листов
 Page graphics	Графика листа
 Page heading	Заголовок листа
+Page in new window	Лист в новом окне
 Page list, devices, parts, panel layout and settings	Список листов, устройства, изделия, компоновка шкафа и настройки
 Page macro	Макрос листа
 Page macro {} inserted as page {}	Макрос листа {} вставлен как лист {}
@@ -1922,6 +1924,7 @@ Put the pane back into the main window	Вернуть панель в главн
 Put the pane back into the workspace	Вернуть панель в рабочее пространство
 Puts a pane hidden to an edge back into the workspace	Возвращает скрытую к краю панель в рабочее пространство
 Puts every device of the simulation back to rest and its time to zero	Возвращает все устройства симуляции в состояние покоя и обнуляет её время
+Puts the page back into the main window	Возвращает лист в главное окно
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Quick guide	Краткое руководство
 Quit	Выход
@@ -2312,6 +2315,7 @@ Shows the 3D view of the panel layout in a window of its own, to move to another
 Shows the differences of your version to the open project; selected ones can be taken over	Показывает отличия вашей версии от открытого проекта; выбранные можно перенять
 Shows the next tab of the tabs the pane in use is one of	Показывает следующую вкладку из вкладок, к которым относится используемая панель
 Shows the page and the 3D view side by side in this workspace	Показывает страницу и 3D-вид рядом в этой рабочей области
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показывает лист в отдельном окне с лентой, которое можно перенести на другой монитор; изменения остаются согласованными с главным окном
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показывает свойства, сохранённые на сервере проектов; вы изменяете их здесь, если имеете право и никто не заблокировал данные проекта
 Shows the window in use full screen; F11 again ends it	Показывает используемое окно во весь экран; повторное F11 выключает режим
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Боковые стенки, задняя стенка, крыша и дно снаружи: вентиляторы, кабельные вводы, вырезы

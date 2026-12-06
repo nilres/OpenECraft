@@ -1328,7 +1328,7 @@ Markers	Marcatori
 Marking…	Marcatura…
 Marks of items that no longer exist	Contrassegni di elementi che non esistono più
 Marks of wires that no longer exist	Contrassegni di conduttori che non esistono più
-Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Contrassegna la finestra in uso come finestra di lavoro principale: le pagine che apri, anche con Pagina in nuova finestra, vanno lì
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Contrassegna la finestra in uso come finestra di lavoro principale, dove vanno le pagine che apri; se è contrassegnata una finestra di riquadri, anche Pagina in una nuova finestra vi mette la pagina
 Markup	Marcatura
 Markup on this page	Annotazioni su questa pagina
 Markup text	Testo dell'annotazione
@@ -1715,10 +1715,12 @@ PV array {} lies outside the protection of the air-termination system	Il campo F
 PV array {} of building {}: {} modules	Campo FV {} dell'edificio {}: {} moduli
 PV array {} of building {}: {} modules, {} kWp	Campo FV {} dell'edificio {}: {} moduli, {} kWp
 PV arrays	Campi fotovoltaici
+Page back to main window	Pagina nella finestra principale
 Page beside the 3D view	Pagina accanto alla vista 3D
 Page conditions	Condizioni di pagina
 Page graphics	Grafica della pagina
 Page heading	Intestazione pagina
+Page in new window	Pagina in una nuova finestra
 Page list, devices, parts, panel layout and settings	Elenco pagine, dispositivi, articoli, layout quadro e impostazioni
 Page macro	Macro di pagina
 Page macro {} inserted as page {}	Macro di pagina {} inserita come pagina {}
@@ -1923,6 +1925,7 @@ Put the pane back into the main window	Rimetti il riquadro nella finestra princi
 Put the pane back into the workspace	Riporta il riquadro nell'area di lavoro
 Puts a pane hidden to an edge back into the workspace	Riporta nell'area di lavoro un riquadro nascosto su un bordo
 Puts every device of the simulation back to rest and its time to zero	Riporta a riposo ogni dispositivo della simulazione e ne azzera il tempo
+Puts the page back into the main window	Rimette la pagina nella finestra principale
 Puts the project into the folder it was opened from	Inserisce il progetto nella cartella da cui è stato aperto
 Quick guide	Guida rapida
 Quit	Esci
@@ -2313,6 +2316,7 @@ Shows the 3D view of the panel layout in a window of its own, to move to another
 Shows the differences of your version to the open project; selected ones can be taken over	Mostra le differenze della tua versione rispetto al progetto aperto; quelle selezionate possono essere riprese
 Shows the next tab of the tabs the pane in use is one of	Mostra la scheda successiva delle schede di cui fa parte il riquadro in uso
 Shows the page and the 3D view side by side in this workspace	Mostra la pagina e la vista 3D affiancate in questo spazio di lavoro
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Mostra la pagina in una finestra propria con la barra multifunzione, da spostare su un altro monitor; le modifiche restano allineate con la finestra principale
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra le proprietà salvate sul server di progetto; le modifichi qui se ne hai il diritto e se nessuno ha bloccato i dati del progetto
 Shows the window in use full screen; F11 again ends it	Mostra a schermo intero la finestra in uso; F11 di nuovo lo termina
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Pareti laterali, parete posteriore, tetto e fondo visti dall'esterno: ventilatori, pressacavi, aperture

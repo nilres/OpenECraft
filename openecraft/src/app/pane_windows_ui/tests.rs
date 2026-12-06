@@ -285,6 +285,21 @@ fn the_cycle_key_visits_every_pane() {
     open.extend(app.floating.iter().copied());
     open.extend(app.shell.windows.panes());
     open.extend(app.shell.hidden.panes());
+    // From a window of panes to a pane of the main window: the main window comes to the front.
+    let library = app.shell.windows.find(Pane::Library).unwrap();
+    app.active_pane = Some(Pane::Library);
+    app.focused_window = Some(library);
+    let after = crate::dock::step(&crate::dock::cycle_order(&app.dock, &app.floating, &app.shell.windows, &app.shell.hidden), Some(Pane::Library), true).unwrap();
+    assert!(app.shell.windows.find(after).is_none(), "{after:?} is a pane of the main window");
+    app.run(&ctx, Cmd::NextOpenPane);
+    assert_eq!(app.active_pane, Some(after));
+    assert!(app.raise_main);
+    app.raise_main = false;
+    app.focused_window = Some(crate::pane_windows::MAIN_WINDOW);
+    app.run(&ctx, Cmd::NextOpenPane);
+    assert!(!app.raise_main, "the main window has the focus already");
+    app.focused_window = None;
+
     let mut seen = Vec::new();
     for _ in 0..open.len() {
         app.run(&ctx, Cmd::NextOpenPane);
@@ -385,4 +400,63 @@ fn a_page_opened_with_open_in_new_window_lands_in_the_window_marked_as_main() {
     app.goto(0, 0);
     assert!(app.shell.windows.find(Pane::Page).is_none());
     assert!(dock::find(&app.dock, Pane::Page).is_some());
+}
+
+#[test]
+fn page_tabs_turn_pages_without_moving_the_page_to_the_marked_window() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    let view = app.shell.windows.find(Pane::LayoutView).unwrap();
+    app.shell.windows.toggle_main(view);
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+    let ids: Vec<u64> = app.session.prj.pages.iter().take(2).map(|p| p.id).collect();
+    assert_eq!(ids.len(), 2, "the demo has two pages");
+    app.page_tabs = ids.clone();
+    app.session.page = 0;
+
+    // Closing the current page tab shows the next one where the page is.
+    app.close_page_tab(ids[0]);
+    assert_eq!(app.session.page, 1);
+    assert!(dock::find(&app.dock, Pane::Page).is_some(), "Ctrl+W does not move the page");
+    assert!(app.shell.windows.find(Pane::Page).is_none());
+
+    // A click on a page tab, deferred while the panes are drawn, keeps that it turns.
+    app.in_dock = true;
+    app.show_page(0, 0, false);
+    app.in_dock = false;
+    assert!(matches!(app.deferred.last(), Some(crate::app::Deferred::Goto(0, 0, false))));
+}
+
+#[test]
+fn each_ribbon_shows_and_sets_the_mark_of_its_own_window() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    let view = app.shell.windows.find(Pane::LayoutView).unwrap();
+    let main = crate::pane_windows::MAIN_WINDOW;
+    app.focused_window = Some(main);
+    app.run(&ctx, Cmd::MainWorkingWindow);
+    assert!(app.shell.windows.is_main(main));
+
+    // The ribbon of the 3D view's window, drawn while the main window has the focus.
+    app.drawing_window = Some(view);
+    assert_eq!(app.cmd_checked(Cmd::MainWorkingWindow), Some(false), "its own window is not marked");
+    app.in_dock = true;
+    app.run(&ctx, Cmd::MainWorkingWindow);
+    app.in_dock = false;
+    assert!(app.shell.windows.is_main(view), "marked from its ribbon while the window is drawn");
+    assert_eq!(app.cmd_checked(Cmd::MainWorkingWindow), Some(true));
+    app.drawing_window = Some(main);
+    assert_eq!(app.cmd_checked(Cmd::MainWorkingWindow), Some(false));
+}
+
+#[test]
+fn a_mark_on_the_main_window_is_kept_in_a_saved_layout_without_windows() {
+    let (mut app, ctx) = app();
+    assert!(app.shell.windows.is_empty());
+    app.focused_window = Some(crate::pane_windows::MAIN_WINDOW);
+    app.run(&ctx, Cmd::MainWorkingWindow);
+    let layout = app.current_layout("marked");
+    app.shell.windows.main = None;
+    app.apply_windows(&layout);
+    assert!(app.shell.windows.is_main(crate::pane_windows::MAIN_WINDOW));
 }

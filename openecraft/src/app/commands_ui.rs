@@ -229,6 +229,12 @@ impl App {
         if !self.cmd_enabled(cmd) {
             return;
         }
+        // The mark goes on the window whose ribbon or keys ran it, also while it is drawn.
+        if cmd == Cmd::MainWorkingWindow {
+            let id = self.window_in_use();
+            self.shell.windows.toggle_main(id);
+            return;
+        }
         // From a docked pane (a context menu): once the panes are back in the dock.
         if self.in_dock {
             self.deferred.push(super::Deferred::Cmd(cmd));
@@ -567,10 +573,6 @@ impl App {
             Cmd::PageToMainWindow => {
                 self.shell.windows.back(&mut self.dock, Pane::Page);
                 self.show_pane(Pane::Page);
-            }
-            Cmd::MainWorkingWindow => {
-                let id = self.window_in_use();
-                self.shell.windows.toggle_main(id);
             }
             Cmd::PageBeside3d => {
                 if self.workspace.is_workshop() {
@@ -1120,6 +1122,12 @@ impl App {
         if self.peek.pane().is_some_and(|p| p != pane) {
             self.peek.close();
         }
+        // A pane of the main window reached from a window of panes: the main window comes
+        // to the front (`show_pane` raises only windows of panes).
+        let main = crate::pane_windows::MAIN_WINDOW;
+        if self.shell.windows.find(pane).is_none() && self.window_in_use() != main {
+            self.raise_main = true;
+        }
         self.show_pane(pane);
         self.focus_pane = Some(pane);
     }
@@ -1171,7 +1179,7 @@ impl App {
         if self.session.prj.pages.get(self.session.page).map(|p| p.id) == Some(id) {
             let next = self.page_tabs[at.min(self.page_tabs.len() - 1)];
             if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-                self.goto(i, 0);
+                self.show_page(i, 0, false);
             }
         }
     }

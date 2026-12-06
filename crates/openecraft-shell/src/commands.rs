@@ -693,8 +693,8 @@ pub static ALL: &[Def] = &[
         .keys("Ctrl+F6")
         .tip(tr_const!("Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge")),
     d(C::PreviousOpenPane, "previous_open_pane", tr_const!("Previous open pane"), I::Panes).keys("Ctrl+Shift+F6"),
-    d(C::NextTab, "next_tab", tr_const!("Next tab"), I::Next).keys("Ctrl+PageDown").tip(tr_const!("Shows the next tab of the tabs the pane in use is one of")),
-    d(C::PreviousTab, "previous_tab", tr_const!("Previous tab"), I::Previous).keys("Ctrl+PageUp"),
+    d(C::NextTab, "next_tab", tr_const!("Next tab"), I::Next).keys("Ctrl+PageDown|Alt+PageDown").tip(tr_const!("Shows the next tab of the tabs the pane in use is one of")),
+    d(C::PreviousTab, "previous_tab", tr_const!("Previous tab"), I::Previous).keys("Ctrl+PageUp|Alt+PageUp"),
     d(C::NextPageTab, "next_page_tab", tr_const!("Next page tab"), I::Next).keys("Ctrl+Tab"),
     d(C::PreviousPageTab, "previous_page_tab", tr_const!("Previous page tab"), I::Previous).keys("Ctrl+Shift+Tab"),
     d(C::ClosePageTab, "close_page_tab", tr_const!("Close page tab"), I::Close).keys("Ctrl+W"),
@@ -733,7 +733,7 @@ pub static ALL: &[Def] = &[
     d(C::PageToMainWindow, "page_to_main_window", tr_const!("Page back to main window"), I::Panes).tip(tr_const!("Puts the page back into the main window")),
     d(C::MainWorkingWindow, "main_working_window", tr_const!("Main working window"), I::Pin)
         .toggle()
-        .tip(tr_const!("Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it")),
+        .tip(tr_const!("Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too")),
     d(C::PageBeside3d, "page_beside_3d", tr_const!("Page beside the 3D view"), I::SplitRight).tip(tr_const!("Shows the page and the 3D view side by side in this workspace")),
     d(C::GatherWindows, "gather_windows", tr_const!("Gather windows"), I::Windows)
         .tip(tr_const!("Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)")),
