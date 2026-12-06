@@ -118,6 +118,7 @@ Add missing parts of the example catalog	Lägg till saknade artiklar från exemp
 Add pane	Lägg till panel
 Add part…	Lägg till artikel…
 Add profile for this connector	Lägg till profil för den här anslutningen
+Add property	Lägg till egenskap
 Add rule	Lägg till regel
 Add sort key	Lägg till sorteringsnyckel
 Add the facing cutout in {}	Lägg till motstående urtag i {}
@@ -517,6 +518,7 @@ Consecutive addresses from the start byte, in schematic order	Löpande adresser 
 Contact image	Kontaktavbildning
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
+Contacts with connection points	Kontakter med anslutningspunkter
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
@@ -542,6 +544,7 @@ Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
+Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
 Counter-clockwise, e.g. 90 for texts running upwards	Moturs, t.ex. 90 för text som löper uppåt
 Cover sheet, overview, graphics, report, mounting layout or a page template	Försättsblad, översikt, grafik, rapport, monteringslayout eller en sidmall
 Covers	Täcker
@@ -561,6 +564,7 @@ Created {} as a copy of {} and opened it	{} skapades som kopia av {} och öppnad
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Skapar ett nytt projekt på servern från det sparade läget för det här projektet; du anger först dess namn och egenskaper
 Creating {} as a copy of {}…	Skapar {} som kopia av {}…
 Cross references…	Korsreferenser…
+Cross with cross references	Kors med korsreferenser
 Cross-select mode	Korsmarkeringsläge
 Cross-select mode off	Korsmarkeringsläge av
 Cross-select mode on: the schematic and the panel layout select the same	Korsmarkeringsläge på: schemat och skåplayouten markerar samma sak
@@ -821,11 +825,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Redigera mall
 Editable copy of this plot frame	Redigerbar kopia av den här ritningsramen
 Editable copy of this title block	Redigerbar kopia av den här namnrutan
+Edits the format of a block property as text or as a list of elements	Redigerar formatet för en blockegenskap som text eller som en lista med element
 Effective surface	Effektiv yta
 Electrical calculations	Elektriska beräkningar
 Electrical devices	Elektriska apparater
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriska apparater som manövrerar eller övervakar en fluidapparat (magnetspolar, gränslägesbrytare och tryckvakter); båda scheman visar korsreferenser till varandra.
 Electro-fluid	Elektro-fluid
+Elements	Element
 Ellipse	Ellips
 Embed as document page	Bädda in som dokumentsida
 Embeds a file (PDF, Word, Excel, image …) as a page	Bäddar in en fil (PDF, Word, Excel, bild …) som en sida
@@ -882,6 +888,7 @@ Export the messages as CSV	Exportera meddelandena som CSV
 Exported {}	{} exporterad
 Exporting {}	Exporterar {}
 Export…	Exportera…
+Expression	Uttryck
 Extend guides to canvas edges	Dra ut hjälplinjerna till arbetsytans kanter
 Extras	Extra
 FOR APPROVAL	FÖR GODKÄNNANDE
@@ -943,6 +950,7 @@ For parts without Stock length; longer profiles have to be joined	För artiklar 
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	För import i EPLAN-artikelhanteringen (P_ARTICLE_*-attribut, texter på en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Format för korsreferenser, målsidans struktur, avbrottspunkter, kontaktavbildningar
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spikbräderitning av kabelstammen i skala med grenlängder och stifttabellerna för kontaktdonen
 Forms	Formulär
 Formula	Formel
@@ -960,6 +968,8 @@ Freestanding PV array {}: {} modules	Markmonterat solcellsfält {}: {} moduler
 Freestanding PV array {}: {} modules, {} kWp	Markmonterat solcellsfält {}: {} moduler, {} kWp
 Freestanding PV arrays	Markmonterade solcellsfält
 Freeze all routes	Frys alla dragningar
+Freeze page	Lås sida
+Freeze page: cross references and jumps from the navigators open their target in a second page	Lås sida: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Freeze route	Frys dragning
 From / to	Från / till
 From a template file…	Från en mallfil…
@@ -1195,6 +1205,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med
 Keep the degree of protection	Behåll kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
@@ -1599,6 +1610,7 @@ One leaf	Ett blad
 One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
+Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
@@ -2152,6 +2164,7 @@ Save file…	Spara fil…
 Save locally	Spara lokalt
 Save locally to {}	Spara lokalt i {}
 Save locally; {} on the project server stays unchanged	Spara lokalt; {} på projektservern förblir oförändrat
+Save or cancel the changes to edit another property.	Spara eller avbryt ändringarna för att redigera en annan egenskap.
 Save page as macro…	Spara sida som makro…
 Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
@@ -2201,6 +2214,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Sök 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Sök på artikelservern efter katalog, produktgrupp och tekniska data, lägg till artiklar och kontrollera om databasen har uppdateringar
 Search…	Sök…
 Second channel	Andra kanalen
+Second page	Andra sida
+Second page below	Andra sida nedanför
+Second page in new window	Andra sida i nytt fönster
+Second page on the right	Andra sida till höger
 Seconds from a change to its automatic save (10 to 600)	Sekunder från en ändring till dess automatiska sparning (10 till 600)
 Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
@@ -2239,6 +2256,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Semikolon
 Send	Skicka
 Separator	Avskiljare
+Separator text	Avgränsartext
 Server URL	Server-URL
 Server address and sign-in	Serveradress och inloggning
 Server project properties	Egenskaper för serverprojektet
@@ -2307,10 +2325,14 @@ Shown instead of the measured value	Visas i stället för det uppmätta värdet
 Shown now: {}	Visas nu: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Visas på försättsbladet och av bildelementen i namnrutor som visar projektets logotyp
 Shows	Visar
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Visar en andra sida av projektet under sidan, med egen zoom; menyfliksområdet arbetar på sidan som klickades senast
+Shows a second page of the project in a window of its own, to move to another monitor	Visar en andra sida av projektet i ett eget fönster som kan flyttas till en annan skärm
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Visar en andra sida av projektet till höger om sidan, med egen zoom; menyfliksområdet arbetar på sidan som klickades senast
 Shows it in the other view: the panel layout or the schematic	Visar den i den andra vyn: skåplayouten eller schemat
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Visar 3D-vyn av skåpslayouten i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Shows the differences of your version to the open project; selected ones can be taken over	Visar skillnaderna mellan din version och det öppna projektet; valda kan tas över
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
+Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidoväggar, bakvägg, tak och botten sedda utifrån: fläktar, kabelförskruvningar, urtag
@@ -2509,10 +2531,13 @@ The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
+The format changed while this dialog was open. Reopen it to edit the format.	Formatet ändrades medan dialogrutan var öppen. Öppna den igen för att redigera formatet.
+The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
 The horizontal wire	Den vågräta ledningen
 The input reads its connection again, the output follows the program	Ingången läser sin anslutning igen, utgången följer programmet
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
 The items selected on the page go along with the request	Objekten som är markerade på sidan följer med förfrågan
+The key {} cannot be written in a format.	Nyckeln {} kan inte skrivas i ett format.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
@@ -2542,6 +2567,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
+The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The point's coordinates in the coordinate reference system	Punktens koordinater i referenssystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
@@ -2578,6 +2604,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The symbol is placed in the project	Symbolen är placerad i projektet
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Plintartiklarna anger inga ändstopp eller gavelplattor (tekniska data End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Texten har ett fel: rätta det på fliken Text för att redigera dess element.
 The timing diagram follows this value now	Tidsdiagrammet följer nu det här värdet
 The update failed	Uppdateringen misslyckades
 The vertical wire	Den lodräta ledningen
@@ -2590,6 +2617,7 @@ Theme	Tema
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
 Thickness	Tjocklek
 Thinner air needs more air flow	Tunnare luft kräver större luftflöde
+This format is saved when the property is saved in the property database.	Det här formatet sparas när egenskapen sparas i egenskapsdatabasen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Den här grafikdrivrutinen ritar ett fönster utan systemets namnlist förskjutet mot muspekaren: OpenECraft behåller den
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Den här installationen uppdateras av dess pakethanterare eller för hand: OpenECraft meddelar bara en ny version.
 This page	Den här sidan
@@ -2682,6 +2710,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilterminaler, luftberedningsaggregat och fördelarblock: deras fluidapparater i platsordning, åtskilda med blanksteg.
 Variable	Variabel
 Variable of the program	Variabel i programmet
+Variables	Variabler
 Variant	Variant
 Variant {} of macro {} replaced	Variant {} av makro {} ersatt
 Variant {} of macro {} saved	Variant {} av makro {} sparad

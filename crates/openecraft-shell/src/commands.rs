@@ -143,6 +143,7 @@ pub enum Cmd {
     NextPageTab,
     PreviousPageTab,
     ClosePageTab,
+    FreezePage,
     Grid,
     GridSize,
     ConnectionPoints,
@@ -166,6 +167,9 @@ pub enum Cmd {
     OpenInNewWindow,
     NewInNewWindow,
     PageBeside3d,
+    SecondPageRight,
+    SecondPageBelow,
+    SecondPageInWindow,
     GatherWindows,
     FullScreen,
     Theme,
@@ -224,6 +228,7 @@ pub enum Cmd {
     ProjectManagement,
     Structure,
     PropertyDatabase,
+    EditFormat,
     SymbolEditor,
     Forms,
     ReportBlocks,
@@ -690,6 +695,9 @@ pub static ALL: &[Def] = &[
     d(C::NextPageTab, "next_page_tab", tr_const!("Next page tab"), I::Next).keys("Ctrl+Tab"),
     d(C::PreviousPageTab, "previous_page_tab", tr_const!("Previous page tab"), I::Previous).keys("Ctrl+Shift+Tab"),
     d(C::ClosePageTab, "close_page_tab", tr_const!("Close page tab"), I::Close).keys("Ctrl+W"),
+    d(C::FreezePage, "freeze_page", tr_const!("Freeze page"), I::Pin)
+        .toggle()
+        .tip(tr_const!("Keeps the page where it is: cross references and jumps from the navigators open their target in a second page")),
     d(C::Grid, "grid", tr_const!("Grid"), I::Grid).toggle(),
     d(C::GridSize, "grid_size", tr_const!("Grid size"), I::Grid).menu(),
     d(C::ConnectionPoints, "connection_points", tr_const!("Connection points"), I::Pins).toggle(),
@@ -724,6 +732,12 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Starts a project in a window of its own beside the open ones; the panes follow the window in front")),
     d(C::PageToMainWindow, "page_to_main_window", tr_const!("Page back to main window"), I::Panes).tip(tr_const!("Puts the page back into the main window")),
     d(C::PageBeside3d, "page_beside_3d", tr_const!("Page beside the 3D view"), I::SplitRight).tip(tr_const!("Shows the page and the 3D view side by side in this workspace")),
+    d(C::SecondPageRight, "second_page_right", tr_const!("Second page on the right"), I::SplitRight)
+        .tip(tr_const!("Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on")),
+    d(C::SecondPageBelow, "second_page_below", tr_const!("Second page below"), I::SplitDown)
+        .tip(tr_const!("Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on")),
+    d(C::SecondPageInWindow, "second_page_in_window", tr_const!("Second page in new window"), I::Float)
+        .tip(tr_const!("Shows a second page of the project in a window of its own, to move to another monitor")),
     d(C::GatherWindows, "gather_windows", tr_const!("Gather windows"), I::Windows)
         .tip(tr_const!("Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)")),
     d(C::FullScreen, "full_screen", tr_const!("Full screen"), I::FullScreen).keys("F11").tip(tr_const!("Shows the window in use full screen; F11 again ends it")),
@@ -813,6 +827,7 @@ pub static ALL: &[Def] = &[
     d(C::PropertyDatabase, "property_database", tr_const!("Property database"), I::Database)
         .tool(ToolPane::PropertyDatabase)
         .tip(tr_const!("Property definitions, function definitions, placement schemes and the values of all objects")),
+    d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),

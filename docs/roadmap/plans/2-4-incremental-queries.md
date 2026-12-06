@@ -8,7 +8,7 @@ them; it says how to get there from the code as it is.
 Assumed base: item 2.1 (hidden `ObjectId`s, file format 3, branch `feat/object-ids-format-3`) has landed. Code cited
 below is from the `objectids` checkout (`fe9b5020`), read-only.
 
-**State on `arch/next` `0f05c9ad` (2026-12-03).** A1 to C3 are merged ([lane A](../progress/lane-a.md)):
+**State on `arch/next` `0f05c9ad` (2026-12-03).** A1 to C3 are merged:
 `openecraft-query` exists, `Session` owns a `QueryDb` (`session.rs`), change sets come from operations
 (`ChangeSet::of_ops`, `history.rs`), and `Scans`, `page_fingerprint` and `build_with` are gone, so the *Current state*
 below describes the code before the work. Still open: `routing3d::Cache` and the `kept`, `rerouted` and

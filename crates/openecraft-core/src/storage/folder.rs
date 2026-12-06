@@ -124,14 +124,22 @@ pub fn changed_by_both(names: &[&str]) -> String {
     tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", names.iter().take(5).copied().collect::<Vec<_>>().join(", "), more)
 }
 
-/// The files this version writes of the project of `files` if they are of an older layout or
-/// format (none otherwise): a save that would write one of them unchanged changes only its form.
+/// The files this version writes of the project of `files` if they differ from them in their
+/// form only (`storage::form_only`: an older layout, no conversion; none otherwise): a save that
+/// would write one of them unchanged changes only its form.
 pub fn reformed(files: &Files) -> Files {
-    if !super::older(files.get(INDEX).map(Vec::as_slice)) {
+    let (index, structures) = (files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice));
+    if !super::older(index) {
         return Files::new();
     }
-    join(files).and_then(|(prj, _)| split(&prj)).unwrap_or_default()
+    match join(files) {
+        Ok((prj, _)) if super::form_only(index, structures, &prj) => split(&prj).unwrap_or_default(),
+        _ => Files::new(),
+    }
 }
+
+/// The file of the structure rows.
+const STRUCTURES: &str = "data/structures.json";
 
 /// What a save of the files `new` changes in a folder that holds `old`: the names of
 /// the files to write (new or changed) and of those to remove.
@@ -160,10 +168,11 @@ pub struct Tracked {
     /// The files another program had changed at the last save.
     #[serde(skip)]
     foreign: BTreeSet<String>,
-    /// Files of an older layout that were read: the hashes of the files this version writes
-    /// of the project as it was read. A file the first save changes only in its form was not
-    /// changed by the user.
-    #[serde(skip)]
+    /// Files of an older layout that were read without a conversion (`storage::form_only`):
+    /// the hashes of the files this version writes of the project as it was read. A file the
+    /// first save changes only in its form was not changed by the user. Stored with the
+    /// stamps: the first save may come in a later run.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     reformed: BTreeMap<String, String>,
 }
 
@@ -237,7 +246,7 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
         read_file(fs, index)?;
     }
     let (prj, conv) = join(&files)?;
-    let reformed = if super::pages_stale(files.get(INDEX).map(Vec::as_slice), files.get("data/structures.json").map(Vec::as_slice), &prj) {
+    let reformed = if super::form_only(files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice), &prj) {
         split(&prj)?.iter().map(|(name, content)| (name.clone(), hash(name, content))).collect()
     } else {
         BTreeMap::new()

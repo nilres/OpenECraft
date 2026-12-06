@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Tömlőszám-előtag, pl. H
 Hoses / pipes: length in m	Tömlők / csövek: hossz m-ben
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Tömlők / csövek: közeg (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; üres = projekt alapértelmezése)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Tömlők, fluidhálózatok és -csoportok, elektro-fluid kapcsolatok és PCT-körök
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Hogyan rajzolódnak az érintkezőtükrök: mirror (az érintkezők a csatlakozási pontjaikkal, alapértelmezés) vagy cross (a kereszthivatkozások egy záró- és egy nyitóérintkező alatt)
 Hyperlink (URL)	Hivatkozás (URL)
 IP address or bus address	IP-cím vagy buszcím
 IT system with distributed neutral	IT-rendszer kivezetett nullavezetővel

@@ -117,6 +117,7 @@ Add missing parts of the example catalog	添加示例目录中缺少的部件
 Add pane	添加窗格
 Add part…	添加部件…
 Add profile for this connector	为此接口添加配置文件
+Add property	添加属性
 Add rule	添加规则
 Add sort key	添加排序键
 Add the facing cutout in {}	在 {} 中添加相对的开孔
@@ -510,6 +511,7 @@ Consecutive addresses from the start byte, in schematic order	从起始字节开
 Contact image	触点映像
 Contact image of coils and overload relays	线圈和热过载继电器的触点映像
 Contact image placed by hand	手动放置的触点映像
+Contacts with connection points	带连接点的触点
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	未激活选项的内容将被隐藏：不会被绘制、评估、生成报表或导出。
 Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
@@ -535,6 +537,7 @@ Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
+Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
 Cover sheet, overview, graphics, report, mounting layout or a page template	封面、概览、图形、报表、安装布局或页模板
 Covers	覆盖
@@ -554,6 +557,7 @@ Created {} as a copy of {} and opened it	已将 {} 创建为 {} 的副本并打�
 Creates a new project on the server from the saved state of this one; you set its name and properties first	根据此项目已保存的状态在服务器上创建新项目；您先设置其名称和属性
 Creating {} as a copy of {}…	正在将 {} 创建为 {} 的副本…
 Cross references…	交叉引用…
+Cross with cross references	交叉引用十字
 Cross-select mode	交叉选择模式
 Cross-select mode off	交叉选择模式已关闭
 Cross-select mode on: the schematic and the panel layout select the same	交叉选择模式已开启：原理图和安装板布局选中相同的内容
@@ -810,11 +814,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
 Editable copy of this title block	此标题栏的可编辑副本
+Edits the format of a block property as text or as a list of elements	以文本或元素列表编辑块属性的格式
 Effective surface	有效表面积
 Electrical calculations	电气计算
 Electrical devices	电气设备
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	驱动或监视流体设备的电气设备（电磁线圈、位置开关和压力开关）；两种原理图都显示相互之间的交叉引用。
 Electro-fluid	电气-流体
+Elements	元素
 Ellipse	椭圆
 Embed as document page	嵌入为文档页
 Embeds a file (PDF, Word, Excel, image …) as a page	将文件（PDF、Word、Excel、图像 …）作为页嵌入
@@ -870,6 +876,7 @@ Export symbol table (CSV)…	导出符号表 (CSV)…
 Export the messages as CSV	将消息导出为 CSV
 Exported {}	已导出 {}
 Export…	导出…
+Expression	表达式
 Extend guides to canvas edges	将辅助线延伸到画布边缘
 Extras	附加功能
 FOR APPROVAL	待批准
@@ -930,6 +937,7 @@ For parts without Stock length; longer profiles have to be joined	适用于无 S
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
 Format of cross references, structure of the target page, interruption points, contact images	交叉引用的格式、目标页的结构、中断点、触点映像
+Format…	格式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	按比例绘制的线束钉板图，含分支长度和连接器的插针表
 Forms	表单
 Formula	公式
@@ -947,6 +955,8 @@ Freestanding PV array {}: {} modules	地面光伏阵列 {}：{} 块组件
 Freestanding PV array {}: {} modules, {} kWp	地面光伏阵列 {}：{} 块组件，{} kWp
 Freestanding PV arrays	地面光伏阵列
 Freeze all routes	冻结所有布线
+Freeze page	冻结页
+Freeze page: cross references and jumps from the navigators open their target in a second page	冻结页：交叉引用和导航器中的跳转在第二页中打开其目标
 Freeze route	冻结布线
 From / to	从 / 到
 From a template file…	来自模板文件…
@@ -1178,6 +1188,7 @@ Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Kept changes	保留的更改
 Key tips of the ribbon	功能区访问键
 Key: {}	键：{}
@@ -1571,6 +1582,7 @@ One leaf	单扇
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
+Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
@@ -2118,6 +2130,7 @@ Save file…	保存文件…
 Save locally	保存到本地
 Save locally to {}	保存到本地 {}
 Save locally; {} on the project server stays unchanged	保存到本地；项目服务器上的 {} 保持不变
+Save or cancel the changes to edit another property.	请保存或取消更改以编辑其他属性。
 Save page as macro…	将页另存为宏…
 Save page as template	将页另存为模板
 Save page as template…	将页另存为模板…
@@ -2164,6 +2177,10 @@ Search the enclosures of the parts database and the catalogs for a new one	在�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	按目录、产品组和技术数据搜索部件服务器，添加部件并检查数据库更新
 Search…	搜索…
 Second channel	第二通道
+Second page	第二页
+Second page below	第二页在下方
+Second page in new window	第二页在新窗口中
+Second page on the right	第二页在右侧
 Seconds from a change to its automatic save (10 to 600)	从更改到自动保存的秒数（10 到 600）
 Section properties	分节属性
 Section properties…	分节属性…
@@ -2201,6 +2218,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	分号
 Send	发送
 Separator	分离器
+Separator text	分隔文本
 Server URL	服务器 URL
 Server address and sign-in	服务器地址和登录
 Server project properties	服务器项目属性
@@ -2268,10 +2286,14 @@ Shown instead of the measured value	代替测量值显示
 Shown now: {}	当前显示：{}
 Shown on the cover page and by the image elements of title blocks that show the project logo	显示在封面上以及显示项目标志的标题栏图像元素中
 Shows	显示
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	在页的下方显示项目的第二页，具有自己的缩放；功能区作用于最后单击的页
+Shows a second page of the project in a window of its own, to move to another monitor	在单独的窗口中显示项目的第二页，可移到另一台显示器
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	在页的右侧显示项目的第二页，具有自己的缩放；功能区作用于最后单击的页
 Shows it in the other view: the panel layout or the schematic	在另一个视图中显示：安装板布局或原理图
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	在单独的窗口中显示机柜布置的 3D 视图，可移到另一台显示器并最大化
 Shows the differences of your version to the open project; selected ones can be taken over	显示你的版本与打开的项目之间的差异；可以接受所选的差异
 Shows the page and the 3D view side by side in this workspace	在此工作区中并排显示页面和 3D 视图
+Shows the page as a second page in a window of its own, to move to another monitor	将该页作为第二页显示在单独的窗口中，可移到另一台显示器
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	显示项目服务器上保存的属性；如果您有权限且没有人锁定项目数据，可在此处更改
 Shows the window in use full screen; F11 again ends it	以全屏显示正在使用的窗口；再按 F11 退出
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	从外部看到的侧板、后板、顶板和底板：风扇、电缆密封接头、开孔
@@ -2466,10 +2488,13 @@ The endpoint cannot start: {}	端点无法启动：{}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板所平行的机柜面：其位置和距离在该面上并从该面量起
 The file could not be imported as parts.	无法将该文件作为部件导入。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	该文件不属于读取部件所支持的任何格式：CSV、JSON、BMEcat、EPLAN XML、EDZ 或机柜配置器的 ZIP 包。
+The format changed while this dialog was open. Reopen it to edit the format.	此对话框打开期间格式已更改。请重新打开以编辑格式。
+The format is empty: add its first part.	格式为空：请添加第一部分。
 The horizontal wire	水平导线
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
 The items are selected and moved together	这些元素将一起被选择和移动
 The items selected on the page go along with the request	页上所选对象随请求一起发送
+The key {} cannot be written in a format.	键 {} 无法写入格式。
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	上次保存失败：{}。您的更改未保存到项目服务器；自动保存将重试。
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
@@ -2499,6 +2524,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
 The plastic covers of all panels of the field grids of every enclosure	每个机柜区域网格中所有面板的塑料盖板
+The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
 The point's coordinates in the coordinate reference system	该点在坐标参考系中的坐标
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
@@ -2535,6 +2561,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
+The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The timing diagram follows this value now	时序图现在跟踪此值
 The update failed	更新失败
 The vertical wire	垂直导线
@@ -2547,6 +2574,7 @@ Theme	主题
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
 Thickness	厚度
 Thinner air needs more air flow	空气越稀薄，所需风量越大
+This format is saved when the property is saved in the property database.	在属性数据库中保存该属性时，此格式才会保存。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	此显卡驱动会将没有系统标题栏的窗口绘制在偏离鼠标指针的位置：OpenECraft 会保留系统标题栏
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	此安装由其软件包管理器或手动更新：OpenECraft 只会提示新版本。
 This page	此页
@@ -2637,6 +2665,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	阀岛、气源处理单元和汇流板：其流体设备按位置顺序排列，以空格分隔。
 Variable	变量
 Variable of the program	程序的变量
+Variables	变量列表
 Variant	变体
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}

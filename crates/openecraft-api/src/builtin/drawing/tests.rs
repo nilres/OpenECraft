@@ -1465,3 +1465,14 @@ fn a_symbol_made_from_a_picture_can_be_placed_and_wired() {
     assert!(run(&mut s, "create_symbol_from_image", json!({"name": "Box", "file": "box.svg", "data": marked, "width": 20})).is_ok());
     assert!(run(&mut s, "create_symbol_from_image", json!({"name": "Notes", "file": "notes.txt", "data": "bm90ZXM=", "width": 20})).is_err());
 }
+
+#[test]
+fn a_symbol_placed_onto_a_wire_is_inserted_into_it() {
+    let mut s = new_session();
+    run(&mut s, "add_wire", json!({"page":"1","points":[[40,20],[40,100]]})).unwrap();
+    let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"prox","x":40,"y":60})).unwrap();
+    assert_eq!(placed["wires_cut"], 1);
+    let mut ends: Vec<(P, P)> = s.project().unwrap().pages[0].wires.iter().map(|w| (w.a, w.b)).collect();
+    ends.sort_by(|x, y| x.0.y.total_cmp(&y.0.y));
+    assert_eq!(ends, vec![(p(40., 20.), p(40., 56.)), (p(40., 64.), p(40., 100.))]);
+}

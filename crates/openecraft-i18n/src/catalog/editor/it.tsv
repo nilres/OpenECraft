@@ -118,6 +118,7 @@ Add missing parts of the example catalog	Aggiungi gli articoli mancanti del cata
 Add pane	Aggiungi riquadro
 Add part…	Aggiungi articolo…
 Add profile for this connector	Aggiungi profilo per questo connettore
+Add property	Aggiungi proprietà
 Add rule	Aggiungi regola
 Add sort key	Aggiungi criterio di ordinamento
 Add the facing cutout in {}	Aggiungi l'apertura affacciata in {}
@@ -517,6 +518,7 @@ Consecutive addresses from the start byte, in schematic order	Indirizzi consecut
 Contact image	Immagine dei contatti
 Contact image of coils and overload relays	Immagine dei contatti di bobine e relè termici
 Contact image placed by hand	Immagine dei contatti posizionata manualmente
+Contacts with connection points	Contatti con punti di connessione
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Il contenuto di un'opzione non attiva è nascosto: non viene disegnato, valutato, incluso nei report o esportato.
 Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
@@ -542,6 +544,7 @@ Core designations separated by blanks	Designazioni delle anime separate da spazi
 Core labels placed by hand	Diciture delle anime posizionate manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Anime 1, 2, 3 … per i conduttori attraversati, più GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
+Correct the element in its field, or switch to the Text tab to drop it.	Correggi l'elemento nel suo campo o passa alla scheda Testo per scartarlo.
 Counter-clockwise, e.g. 90 for texts running upwards	In senso antiorario, ad es. 90 per testi che salgono
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertina, panoramica, grafica, report, layout di montaggio o un modello di pagina
 Covers	Copre
@@ -561,6 +564,7 @@ Created {} as a copy of {} and opened it	{} creato come copia di {} e aperto
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Crea sul server un nuovo progetto dallo stato salvato di questo; prima ne imposti il nome e le proprietà
 Creating {} as a copy of {}…	Creazione di {} come copia di {}…
 Cross references…	Riferimenti incrociati…
+Cross with cross references	Croce con riferimenti incrociati
 Cross-select mode	Modalità selezione incrociata
 Cross-select mode off	Modalità selezione incrociata disattivata
 Cross-select mode on: the schematic and the panel layout select the same	Modalità selezione incrociata attiva: lo schema e il layout del quadro selezionano la stessa cosa
@@ -821,11 +825,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Modifica modello
 Editable copy of this plot frame	Copia modificabile di questa cornice di stampa
 Editable copy of this title block	Copia modificabile di questo cartiglio
+Edits the format of a block property as text or as a list of elements	Modifica il formato di una proprietà di blocco come testo o come elenco di elementi
 Effective surface	Superficie efficace
 Electrical calculations	Calcoli elettrici
 Electrical devices	Dispositivi elettrici
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispositivi elettrici che azionano o monitorano un dispositivo fluidico (bobine, interruttori di posizione e pressostati); entrambi gli schemi mostrano riferimenti incrociati reciproci.
 Electro-fluid	Elettro-fluidico
+Elements	Elementi
 Ellipse	Ellisse
 Embed as document page	Incorpora come pagina di documento
 Embeds a file (PDF, Word, Excel, image …) as a page	Incorpora un file (PDF, Word, Excel, immagine …) come pagina
@@ -882,6 +888,7 @@ Export the messages as CSV	Esporta i messaggi come CSV
 Exported {}	{} esportato
 Exporting {}	Esportazione di {}
 Export…	Esporta…
+Expression	Espressione
 Extend guides to canvas edges	Estendi le guide fino ai bordi dell'area di disegno
 Extras	Extra
 FOR APPROVAL	PER APPROVAZIONE
@@ -943,6 +950,7 @@ For parts without Stock length; longer profiles have to be joined	Per articoli s
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Per articoli senza dati di temperatura (Max temperature, Operating temperature); 0: non verificato
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Per l'importazione nella gestione articoli di EPLAN (attributi P_ARTICLE_*, testi in en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Formato dei riferimenti incrociati, struttura della pagina di destinazione, punti di interruzione, immagini dei contatti
+Format…	Formato…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Disegno in scala della tavola chiodata del cablaggio con lunghezze delle diramazioni e tabelle dei pin dei connettori
 Forms	Moduli
 Formula	Formula
@@ -960,6 +968,8 @@ Freestanding PV array {}: {} modules	Campo FV a terra {}: {} moduli
 Freestanding PV array {}: {} modules, {} kWp	Campo FV a terra {}: {} moduli, {} kWp
 Freestanding PV arrays	Campi FV a terra
 Freeze all routes	Congela tutti i percorsi
+Freeze page	Blocca pagina
+Freeze page: cross references and jumps from the navigators open their target in a second page	Blocca pagina: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Freeze route	Congela percorso
 From / to	Da / a
 From a template file…	Da un file modello…
@@ -1195,6 +1205,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1
 Keep the degree of protection	Mantieni il grado di protezione
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Kept changes	Modifiche conservate
 Key tips of the ribbon	Tasti di accesso della barra multifunzione
 Key: {}	Chiave: {}
@@ -1599,6 +1610,7 @@ One leaf	Un'anta
 One level down	Un livello più in basso
 One level up	Un livello più in alto
 One row per label	Una riga per etichetta
+Only a join has separators	Solo un join ha separatori
 Only a project folder (.oecproj) has a project ID	Solo una cartella di progetto (.oecproj) ha un ID progetto
 Only devices on the current page	Solo i dispositivi sulla pagina corrente
 Only frames no page uses can be deleted	Possono essere eliminate solo le cornici non utilizzate da alcuna pagina
@@ -2152,6 +2164,7 @@ Save file…	Salva file…
 Save locally	Salva in locale
 Save locally to {}	Salva in locale in {}
 Save locally; {} on the project server stays unchanged	Salva in locale; {} sul server dei progetti resta invariato
+Save or cancel the changes to edit another property.	Salva o annulla le modifiche per modificare un'altra proprietà.
 Save page as macro…	Salva pagina come macro…
 Save page as template	Salva pagina come modello
 Save page as template…	Salva pagina come modello…
@@ -2201,6 +2214,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Cerca
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Cerca nel server articoli per catalogo, gruppo di prodotti e dati tecnici, aggiungi articoli e verifica la presenza di aggiornamenti nel database
 Search…	Cerca…
 Second channel	Secondo canale
+Second page	Seconda pagina
+Second page below	Seconda pagina sotto
+Second page in new window	Seconda pagina in una nuova finestra
+Second page on the right	Seconda pagina a destra
 Seconds from a change to its automatic save (10 to 600)	Secondi tra una modifica e il suo salvataggio automatico (da 10 a 600)
 Section properties	Proprietà della sezione
 Section properties…	Proprietà della sezione…
@@ -2239,6 +2256,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Punto e virgola
 Send	Invia
 Separator	Separatore
+Separator text	Testo separatore
 Server URL	URL del server
 Server address and sign-in	Indirizzo del server e accesso
 Server project properties	Proprietà del progetto del server
@@ -2307,10 +2325,14 @@ Shown instead of the measured value	Mostrato al posto del valore misurato
 Shown now: {}	Mostrato ora: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Mostrato nel frontespizio e dagli elementi immagine dei cartigli che mostrano il logo del progetto
 Shows	Mostra
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Mostra una seconda pagina del progetto sotto la pagina, con il proprio zoom; la barra multifunzione agisce sull'ultima pagina cliccata
+Shows a second page of the project in a window of its own, to move to another monitor	Mostra una seconda pagina del progetto in una finestra propria, da spostare su un altro monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Mostra una seconda pagina del progetto a destra della pagina, con il proprio zoom; la barra multifunzione agisce sull'ultima pagina cliccata
 Shows it in the other view: the panel layout or the schematic	Lo mostra nell'altra vista: il layout del quadro o lo schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Mostra la vista 3D del layout del quadro in una finestra propria, da spostare su un altro monitor e ingrandire
 Shows the differences of your version to the open project; selected ones can be taken over	Mostra le differenze della tua versione rispetto al progetto aperto; quelle selezionate possono essere riprese
 Shows the page and the 3D view side by side in this workspace	Mostra la pagina e la vista 3D affiancate in questo spazio di lavoro
+Shows the page as a second page in a window of its own, to move to another monitor	Mostra la pagina come seconda pagina in una finestra propria, da spostare su un altro monitor
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra le proprietà salvate sul server di progetto; le modifichi qui se ne hai il diritto e se nessuno ha bloccato i dati del progetto
 Shows the window in use full screen; F11 again ends it	Mostra a schermo intero la finestra in uso; F11 di nuovo lo termina
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Pareti laterali, parete posteriore, tetto e fondo visti dall'esterno: ventilatori, pressacavi, aperture
@@ -2509,10 +2531,13 @@ The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	La faccia dell'armadio a cui la lamiera è parallela: la sua posizione e la sua distanza si misurano su quella faccia e a partire da essa
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
+The format changed while this dialog was open. Reopen it to edit the format.	Il formato è cambiato mentre questa finestra era aperta. Riaprila per modificarlo.
+The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
 The horizontal wire	Il filo orizzontale
 The input reads its connection again, the output follows the program	L'ingresso legge di nuovo il suo collegamento, l'uscita segue il programma
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
 The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
+The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
@@ -2542,6 +2567,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
+The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
 The point's coordinates in the coordinate reference system	Le coordinate del punto nel sistema di riferimento delle coordinate
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
@@ -2578,6 +2604,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Gli articoli morsetto non indicano supporti terminali né coperchi terminali (dati tecnici End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Il testo contiene un errore: correggilo nella scheda Testo per modificarne gli elementi.
 The timing diagram follows this value now	Il diagramma temporale ora segue questo valore
 The update failed	L'aggiornamento non è riuscito
 The vertical wire	Il filo verticale
@@ -2590,6 +2617,7 @@ Theme	Tema
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
 Thickness	Spessore
 Thinner air needs more air flow	L'aria più rarefatta richiede una maggiore portata d'aria
+This format is saved when the property is saved in the property database.	Questo formato viene salvato quando la proprietà viene salvata nel database delle proprietà.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Questo driver grafico disegna una finestra senza la barra del titolo del sistema spostata rispetto al puntatore del mouse: OpenECraft la mantiene
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Questa installazione viene aggiornata dal suo gestore di pacchetti o a mano: OpenECraft segnala solo una nuova versione.
 This page	Questa pagina
@@ -2682,6 +2710,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Isole di valvole, gruppi trattamento aria e collettori: i loro dispositivi fluidici nell'ordine dei posti, separati da spazi.
 Variable	Variabile
 Variable of the program	Variabile del programma
+Variables	Variabili
 Variant	Variante
 Variant {} of macro {} replaced	Variante {} della macro {} sostituita
 Variant {} of macro {} saved	Variante {} della macro {} salvata

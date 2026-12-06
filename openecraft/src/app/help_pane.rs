@@ -59,7 +59,7 @@ fn chapter_of(pane: Pane) -> usize {
     use ToolPane as T;
     match pane {
         Pane::Navigator(LeftTab::Pages) => 2,
-        Pane::Page | Pane::Library | Pane::Navigator(LeftTab::Devices | LeftTab::Unplaced) | Pane::Properties => 3,
+        Pane::Page | Pane::PageView(_) | Pane::Library | Pane::Navigator(LeftTab::Devices | LeftTab::Unplaced) | Pane::Properties => 3,
         Pane::Navigator(LeftTab::Connections | LeftTab::Cables) | Pane::Tool(T::Potentials | T::Cables) => 4,
         Pane::Tool(T::Parts | T::DataPortal) => 5,
         Pane::Navigator(LeftTab::Strips) | Pane::Tool(T::TerminalStrips | T::Plugs) => 6,

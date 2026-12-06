@@ -853,7 +853,11 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(e);
         }
     }
-    let out = symbol_json(&symbols, prj.pages[i].symbols.last().expect("placed"));
+    let mut out = symbol_json(&symbols, prj.pages[i].symbols.last().expect("placed"));
+    let cut = routing::insert_into_wires(prj, i, &BTreeSet::from([id]));
+    if cut > 0 {
+        out["wires_cut"] = json!(cut);
+    }
     if let Some(tag) = plc_tag {
         parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
     }
@@ -1002,6 +1006,10 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     out["part"] = json!(number);
     prj.pages[i].symbols.push(sym);
     parts::assign_placed_function_part(prj, &db, i, id, &number);
+    let cut = routing::insert_into_wires(prj, i, &BTreeSet::from([id]));
+    if cut > 0 {
+        out["wires_cut"] = json!(cut);
+    }
     Ok(out)
 }
 

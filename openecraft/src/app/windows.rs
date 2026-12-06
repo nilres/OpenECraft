@@ -526,6 +526,7 @@ impl App {
         self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.format_window(ctx);
         self.released_window(ctx);
         self.parts_import_window(ctx);
         self.bug_report_window(ctx);
@@ -564,7 +565,7 @@ impl App {
     pub(super) fn page_properties_request(&mut self) {
         if let Some(pi) = self.page_props.take() {
             if pi != self.session.page {
-                self.goto(pi, 0);
+                self.goto_page(pi, 0);
             }
             self.show_pane(Pane::Tool(ToolPane::PageProperties));
         }

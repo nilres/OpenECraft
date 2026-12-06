@@ -118,6 +118,7 @@ Add missing parts of the example catalog	Lisää esimerkkiluettelosta puuttuvat 
 Add pane	Lisää ruutu
 Add part…	Lisää osa…
 Add profile for this connector	Lisää profiili tälle konnektorille
+Add property	Lisää ominaisuus
 Add rule	Lisää sääntö
 Add sort key	Lisää lajitteluavain
 Add the facing cutout in {}	Lisää vastakkainen aukko kohteeseen {}
@@ -525,6 +526,7 @@ Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoi
 Contact image	Kosketinkuvio
 Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
+Contacts with connection points	Koskettimet liitäntäpisteineen
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Ei-aktiivisen vaihtoehdon sisältö on piilotettu: sitä ei piirretä, arvioida, raportoida eikä viedä.
 Context	Konteksti
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
@@ -550,6 +552,7 @@ Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotett
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
+Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
 Counter-clockwise, e.g. 90 for texts running upwards	Vastapäivään, esim. 90 ylöspäin kulkeville teksteille
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kansilehti, yleiskuva, grafiikka, raportti, asennuskuva tai sivumalli
@@ -570,6 +573,7 @@ Created {} as a copy of {} and opened it	{} luotiin projektin {} kopiona ja avat
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Luo palvelimelle uuden projektin tämän projektin tallennetusta tilasta; määrität ensin sen nimen ja ominaisuudet
 Creating {} as a copy of {}…	Luodaan {} projektin {} kopiona…
 Cross references…	Ristiviittaukset…
+Cross with cross references	Risti ristiviittauksineen
 Cross-select mode	Ristivalintatila
 Cross-select mode off	Ristivalintatila pois
 Cross-select mode on: the schematic and the panel layout select the same	Ristivalintatila päällä: kaavio ja kaappiasennus valitsevat saman
@@ -830,11 +834,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Muokkaa mallia
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
 Editable copy of this title block	Tämän nimiön muokattava kopio
+Edits the format of a block property as text or as a list of elements	Muokkaa lohko-ominaisuuden muotoa tekstinä tai elementtien luettelona
 Effective surface	Tehollinen pinta-ala
 Electrical calculations	Sähkölaskelmat
 Electrical devices	Sähkölaitteet
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Sähkölaitteet, jotka ohjaavat tai valvovat fluidilaitetta (magneettikelat, raja- ja painekytkimet); molemmat kaaviot näyttävät ristiviittaukset toisiinsa.
 Electro-fluid	Sähkö-fluidi
+Elements	Elementit
 Ellipse	Ellipsi
 Embed as document page	Upota asiakirjasivuksi
 Embeds a file (PDF, Word, Excel, image …) as a page	Upottaa tiedoston (PDF, Word, Excel, kuva …) sivuksi
@@ -893,6 +899,7 @@ Export the messages as CSV	Vie ilmoitukset CSV-muodossa
 Exported {}	Viety {}
 Exporting {}	Viedään {}
 Export…	Vie…
+Expression	Lauseke
 Extend guides to canvas edges	Jatka apuviivat piirtoalueen reunoihin
 Extras	Lisätoiminnot
 FOR APPROVAL	HYVÄKSYTTÄVÄNÄ
@@ -954,6 +961,7 @@ For parts without Stock length; longer profiles have to be joined	Osille, joilla
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Tuontiin EPLANin osien hallintaan (P_ARTICLE_*-attribuutit, tekstit kielellä en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Ristiviittausten muoto, kohdesivun rakenne, katkoskohdat, kosketinkuviot
+Format…	Muoto…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Johtosarjan naulalautapiirustus mittakaavassa haarojen pituuksineen ja liittimien nastataulukoineen
 Forms	Lomakkeet
 Formula	Kaava
@@ -971,6 +979,8 @@ Freestanding PV array {}: {} modules	Maa-asennettu aurinkopaneelikenttä {}: {} 
 Freestanding PV array {}: {} modules, {} kWp	Maa-asennettu aurinkopaneelikenttä {}: {} moduulia, {} kWp
 Freestanding PV arrays	Maa-asennetut aurinkopaneelikentät
 Freeze all routes	Lukitse kaikki reitit
+Freeze page	Lukitse sivu
+Freeze page: cross references and jumps from the navigators open their target in a second page	Lukitse sivu: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Freeze route	Lukitse reitti
 From / to	Mistä / mihin
 From a template file…	Mallitiedostosta…
@@ -1208,6 +1218,7 @@ Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -1616,6 +1627,7 @@ One leaf	Yksi lehti
 One level down	Taso alemmas
 One level up	Taso ylemmäs
 One row per label	Yksi rivi merkintäkilpeä kohden
+Only a join has separators	Vain joinilla on erottimia
 Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
@@ -2175,6 +2187,7 @@ Save file…	Tallenna tiedosto…
 Save locally	Tallenna paikallisesti
 Save locally to {}	Tallenna paikallisesti kohteeseen {}
 Save locally; {} on the project server stays unchanged	Tallenna paikallisesti; {} projektipalvelimella pysyy ennallaan
+Save or cancel the changes to edit another property.	Tallenna tai peruuta muutokset muokataksesi toista ominaisuutta.
 Save page as macro…	Tallenna sivu makrona…
 Save page as template	Tallenna sivu mallina
 Save page as template…	Tallenna sivu mallina…
@@ -2225,6 +2238,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Etsi 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Hae osapalvelimelta luettelon, tuoteryhmän ja teknisten tietojen mukaan, lisää osia ja tarkista tietokannan päivitykset
 Search…	Hae…
 Second channel	Toinen kanava
+Second page	Toinen sivu
+Second page below	Toinen sivu alle
+Second page in new window	Toinen sivu uuteen ikkunaan
+Second page on the right	Toinen sivu oikealle
 Seconds from a change to its automatic save (10 to 600)	Sekunnit muutoksesta sen automaattiseen tallennukseen (10–600)
 Section properties	Osion ominaisuudet
 Section properties…	Osion ominaisuudet…
@@ -2263,6 +2280,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Puolipiste
 Send	Lähetä
 Separator	Erotin
+Separator text	Erotinteksti
 Server URL	Palvelimen URL
 Server address and sign-in	Palvelimen osoite ja kirjautuminen
 Server project properties	Palvelinprojektin ominaisuudet
@@ -2331,10 +2349,14 @@ Shown instead of the measured value	Näytetään mitatun arvon sijaan
 Shown now: {}	Näytetään nyt: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Näytetään kansilehdellä ja niiden nimiöiden kuvaelementeissä, jotka näyttävät projektin logon
 Shows	Näyttää
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Näyttää projektin toisen sivun sivun alla omalla zoomauksellaan; valintanauha toimii viimeksi napsautetulla sivulla
+Shows a second page of the project in a window of its own, to move to another monitor	Näyttää projektin toisen sivun omassa ikkunassaan, jonka voi siirtää toiselle näytölle
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Näyttää projektin toisen sivun sivun oikealla puolella omalla zoomauksellaan; valintanauha toimii viimeksi napsautetulla sivulla
 Shows it in the other view: the panel layout or the schematic	Näyttää sen toisessa näkymässä: kaappiasennuksessa tai kaaviossa
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Näyttää keskuksen asettelun 3D-näkymän omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Shows the differences of your version to the open project; selected ones can be taken over	Näyttää versiosi erot avoimeen projektiin; valitut voidaan ottaa käyttöön
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
+Shows the page as a second page in a window of its own, to move to another monitor	Näyttää sivun toisena sivuna omassa ikkunassaan, jonka voi siirtää toiselle näytölle
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Näyttää projektipalvelimelle tallennetut ominaisuudet; muutat niitä tässä, jos sinulla on oikeus eikä kukaan ole lukinnut projektin tietoja
 Shows the window in use full screen; F11 again ends it	Näyttää käytössä olevan ikkunan koko näytöllä; F11 uudelleen lopettaa sen
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sivuseinät, takaseinä, katto ja pohja ulkoa katsottuna: tuulettimet, kaapeliläpiviennit, aukot
@@ -2539,10 +2561,13 @@ The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Tiedosto ei ole missään muodoista, joista osia luetaan: CSV, JSON, BMEcat, EPLAN XML, EDZ tai kotelokonfiguraattorin ZIP-paketti.
+The format changed while this dialog was open. Reopen it to edit the format.	Muoto muuttui, kun tämä ikkuna oli auki. Avaa se uudelleen muokataksesi muotoa.
+The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäinen osa.
 The horizontal wire	Vaakasuora johdin
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
+The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
@@ -2572,6 +2597,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
 The post; its accessories are the table beams, rails and clamps	Paalu; sen tarvikkeita ovat pöydän palkit, kiskot ja kiinnittimet
@@ -2618,6 +2644,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
 The symbol is placed in the project	Symbolia käytetään projektissa
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Riviliitinosissa ei ole mainittu päätypidikkeitä tai päätylevyjä (tekniset tiedot End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Tekstissä on virhe: korjaa se Teksti-välilehdellä muokataksesi sen elementtejä.
 The timing diagram follows this value now	Ajoituskaavio seuraa nyt tätä arvoa
 The update failed	Päivitys epäonnistui
 The vertical wire	Pystysuora johdin
@@ -2630,6 +2657,7 @@ Theme	Teema
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 Thickness	Paksuus
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
+This format is saved when the property is saved in the property database.	Tämä muoto tallennetaan, kun ominaisuus tallennetaan ominaisuustietokantaan.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tämä näytönohjaimen ajuri piirtää ikkunan ilman järjestelmän otsikkopalkkia siirrettynä hiiren osoittimeen nähden: OpenECraft pitää sen
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tämä asennus päivitetään paketinhallinnalla tai käsin: OpenECraft vain ilmoittaa uudesta versiosta.
 This page	Tämä sivu
@@ -2725,6 +2753,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Venttiiliterminaalit, huoltoyksiköt ja jakotukit: niiden fluidilaitteet paikkajärjestyksessä välilyönneillä erotettuina.
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
+Variables	Muuttujat
 Variant	Muunnelma
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
