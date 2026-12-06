@@ -35,3 +35,23 @@ fn the_engineering_commands_make_typed_steps_that_undo() {
     thin.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.cross_section = "0.05 mm²".into());
     step(&p, &thin, "size_wires", json!({}), true, &[]);
 }
+
+#[test]
+fn assembly_ratings_are_set_and_verified() {
+    let t = openecraft_core::project_templates::builtin("Distribution board (IEC 61439)").unwrap();
+    let mut s = with_project(t);
+    let r = run(&mut s, "assembly_ratings", json!({})).unwrap();
+    let a = &r["assemblies"][0];
+    assert_eq!((a["assembly"].as_str(), a["rated_current_a"].as_f64(), &a["separation"]), (Some("+DB1"), Some(32.0), &json!(["1"])));
+    assert_eq!(a["incoming"][0]["device"], "+DB1-F1");
+    assert_eq!(a["outgoing"].as_array().unwrap().len(), 3);
+    assert_eq!(r["issues"], json!([]));
+    // A rated current below the incoming fuse.
+    let r = run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "current": 25.0, "ip": "IP54" })).unwrap();
+    let a = &r["assemblies"][0];
+    assert_eq!((a["rated_current_a"].as_f64(), a["ip"].as_str()), (Some(25.0), Some("IP54")));
+    let issues = r["issues"].as_array().unwrap();
+    assert!(issues.iter().any(|i| i["severity"] == "warning" && i["message"].as_str().unwrap().contains("+DB1-F1 let 32 A flow in")), "{issues:?}");
+    assert!(run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "diversity": 1.5 })).is_err());
+    assert!(run(&mut s, "assembly_ratings", json!({ "enclosure": "+XX" })).unwrap_err().contains("No enclosure"));
+}

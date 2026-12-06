@@ -121,9 +121,9 @@ it carries on without a message. A newer release is downloaded, checked against 
 
 | Installation | Update |
 | --- | --- |
-| Windows setup | `OpenECraft-<version>-setup.exe` runs silently (`/SILENT`) when the editor is closed, in the folder and with the components of the installation; *Restart and update* starts the editor again afterwards |
+| Windows setup | `OpenECraft-<version>-setup.exe` runs silently (`/SILENT`) when the editor is closed, in the folder and with the components of the installation; *Restart and update* starts the editor again afterwards. Programs of the installation that are still running (another OpenECraft window, the command line or an MCP server of an AI client) are moved aside and keep running until they end; the setup writes its log to `%TEMP%\openecraft-update\setup.log` |
 | AppImage | the AppImage file is replaced at once; the new version starts next time (AppImageUpdate and similar tools update it too) |
-| macOS app | `OpenECraft.app` (and `OpenECraft Parts Manager.app` next to it) are replaced from the disk image at once |
+| macOS app | `OpenECraft.app` (and `OpenECraft Parts Manager.app` next to it) are replaced from the disk image at once; an app the editor cannot write (started from the disk image, not moved to *Applications* with the Finder, or in an *Applications* folder of a standard user) is only told of the new version. When macOS refuses the replacement (*System Settings › Privacy & Security › App Management*), the disk image is kept: *Install OpenECraft … by hand* opens it to drag the app into *Applications*, *Install update* tries again |
 | deb, rpm, Flatpak, Snap, tar.gz, own build | the status bar only tells of the new version and links its release page |
 
 The status bar shows the download and *Restart and update*; *File › Help › Check for

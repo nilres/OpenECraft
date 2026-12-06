@@ -367,7 +367,14 @@ l'altitude du site), échangeur de chaleur air/air (W/K, lorsque le degré de pr
 doit être conservé) ou puissance du climatiseur, puissance de chauffage qui maintient
 aussi l'intérieur au-dessus du point de rosée de l'air ambiant (humidité relative) ;
 rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidissement
-est nécessaire.
+est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
+ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
+vérification de l'échauffement selon la CEI 61439-1, 10.10.
+Celle-ci est le panneau *Vérification de l'échauffement (IEC 61439-1)* à côté, avec
+les cloisons horizontales et les ouvertures d'entrée et de sortie d'air de l'armoire
+(IEC/TR 60890) et le résultat : la puissance dissipée à 80 % des courants assignés face
+à la puissance dissipée admissible de l'article d'enveloppe, ou l'échauffement de l'air
+à mi-hauteur et en haut avec les appareils trop chauds.
 
 La carte thermique de la plaque de montage stratifie la température moyenne et ajoute
 un panache au-dessus de chaque appareil ayant des données de puissance dissipée ; les
@@ -384,6 +391,25 @@ montre tout l'ensemble, les fils passent d'une armoire à la suivante. La vue *s
 montre toutes les armoires côte à côte à leurs emplacements, chaque ensemble à sa
 position et avec sa rotation, fixées à la main ou reprises de l'implantation de
 l'installation.
+
+## Caractéristiques assignées de l'ensemble
+
+Les caractéristiques assignées d'un ensemble (CEI 61439) sont des propriétés de son
+armoire, de l'armoire de gauche d'une juxtaposition pour toute la juxtaposition
+(panneau *Caractéristiques assignées de l'ensemble (IEC 61439)*) : courant assigné InA,
+facteur de diversité assigné, courant assigné de courte durée admissible Icw avec sa
+durée, courant de crête assigné admissible Ipk, courant de court-circuit conditionnel
+assigné Icc avec le plus grand dispositif de protection pour lequel il est valable,
+indice de protection (code IP) ; la forme de séparation est celle de ses sections. La vérification
+*Caractéristiques assignées de l'ensemble (IEC 61439)* les contrôle face à
+l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit
+aux bornes d'arrivée (*Dimensionnement électrique, calculs et vérification*) ; le
+rapport du même nom les liste pour chaque ensemble comme une plaque signalétique, avec
+la tension assignée et la fréquence de l'alimentation, les appareils d'arrivée, les
+départs avec le facteur de diversité et les courants de court-circuit aux bornes
+d'arrivée. Le modèle de projet *Tableau de distribution (IEC 61439)* commence avec un
+tel ensemble : l'armoire +DB1 avec ses caractéristiques assignées, l'alimentation, un
+fusible d'arrivée et trois départs.
 
 ## Salles
 
@@ -1244,14 +1270,16 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   de la face située dessous et dans celui de la plaque.
 - Une **séparation** est fixée aux parois qui l'entourent et divise l'armoire : une tôle
   parallèle à un côté entre deux compartiments, ou une tablette parallèle au fond.
+- Une **barrière** en matériau isolant sépare comme une séparation, devant des jeux de
+  barres ou entre des bornes ; la vue 3D la dessine couleur ambre.
 - Un **cadre pivotant** est parallèle à la face avant et monté sur charnières à son bord
   gauche ou droit. Le contrôle signale un cadre qui ne peut pas pivoter parce que son
   bord libre, ou un appareil sur sa face arrière, heurterait le côté de l'armoire.
   *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
   de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
   charnière.
-- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation* et
-  *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
+- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation*,
+  *Barrière* et *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
   de montage, une paroi, le toit ou le fond de l'armoire place le plan devant cette face
   (son contour suit le pointeur) ; dans une vue de face, un clic le place parallèlement
   à la face affichée. Un clic sur la tôle d'un plan dans la vue 3D le sélectionne et
@@ -1291,6 +1319,47 @@ montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dan
 format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
+
+## Séparation interne (IEC 61439-2)
+
+Les séparations et les barrières d'une armoire divisent son intérieur en
+**compartiments** : les espaces entre leurs tôles et les parois. Une tôle qui n'atteint
+ni une paroi ni une autre tôle, ou une découpe dans celle-ci, laisse un passage qui relie
+les espaces des deux côtés. Les vues de face dessinent les séparations et les barrières
+vues par la tranche comme des bandes pleines. Un jeu de barres, un appareil ou une borne
+est dans le compartiment du milieu de son volume ; un appareil sur un jeu de barres peut
+traverser une séparation ou une barrière, son propre boîtier ferme l'ouverture.
+
+La section *Plans de montage* dans les propriétés d'une armoire définit sa **forme de
+séparation interne** (IEC 61439-2, 8.101) et affiche le nombre de ses compartiments ; en
+ligne de commande, `set_enclosure` la prend comme `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, vide : non déclarée) et `list_compartments` liste les compartiments
+avec leur contenu. Chaque armoire d'une juxtaposition est une colonne avec sa propre
+forme.
+
+| Forme | Séparés |
+| --- | --- |
+| 1 | rien |
+| 2a | jeux de barres des unités fonctionnelles |
+| 2b | jeux de barres des unités fonctionnelles et des bornes |
+| 3a | jeux de barres des unités fonctionnelles, les unités entre elles, les bornes des unités |
+| 3b | comme 3a, et les bornes des jeux de barres |
+| 4a | comme 3b, les bornes de chaque unité dans son compartiment et séparées de celles des autres unités |
+| 4b | comme 3b, les bornes de chaque unité dans un compartiment propre |
+
+Une **unité fonctionnelle** est déduite du schéma : les disjoncteurs, fusibles,
+interrupteurs-sectionneurs, interrupteurs différentiels et contacts principaux reliés par
+les conducteurs de leur circuit principal (pas par les barres), pour autant que l'un
+d'eux soit monté sur un jeu de barres ou relié à ses conducteurs. Une borne appartient à
+l'unité dont elle porte les conducteurs ; les bornes sont les appareils dont toutes les
+fonctions sont des bornes. La vérification *Séparation interne* signale chaque jeu de
+barres, appareil ou borne dans un compartiment que la forme n'admet pas, à l'élément sur
+la page d'implantation de l'armoire.
+
+L'exemple `industrial_main_distribution` déclare la forme 2b pour son armoire `+HV2` :
+des barrières entourent le jeu de barres de distribution, les réglettes NH traversent
+celle de devant, les compteurs et les bornes au-dessus et les interrupteurs
+différentiels en dessous restent à l'extérieur.
 
 ## Baies 19 pouces
 

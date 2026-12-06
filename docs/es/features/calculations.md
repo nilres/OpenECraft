@@ -18,7 +18,14 @@ cuchillas seccionadoras (subgrupo de artículos `Solid link`, el seccionamiento 
 después de los transformadores de una medida) solo secciona: no protege nada, no tiene
 selectividad propia y la corriente lo atraviesa; la carga de un cable es la corriente
 asignada del artículo que aporta la función en su extremo (el mando motorizado de un
-interruptor automático, no el interruptor).
+interruptor automático, no el interruptor). La corriente atraviesa el primario de los
+transformadores de corriente. El lado de red de un dispositivo es el que mira al
+suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un dispositivo
+alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés. Un
+conductor que termina en un dispositivo de protección
+más pequeño – una derivación de un embarrado a un interruptor automático – queda
+protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que
+alimente también un contacto o un interruptor.
 
 ## Cálculos eléctricos y verificación
 
@@ -30,7 +37,9 @@ interruptor automático, no el interruptor).
   IEC 60364-4-41, -4-43): la fuente a partir de las corrientes de cortocircuito en el
   punto de suministro (con su R/X) o de un transformador (potencia asignada, uk, pérdidas
   en carga, factor de corrección KT) y de la red aguas arriba (S''kQ); los cables desde
-  el suministro hasta cada dispositivo de protección y hasta el final de su circuito; los
+  el suministro hasta cada dispositivo de protección y hasta el final de su circuito (a
+  través de los interruptores-seccionadores con fusibles y el primario de los
+  transformadores de corriente); los
   motores asíncronos conectados a la red añaden ILR / IrM = 5 (o `Locked rotor current`)
   cuando superan el 1 % de la corriente del suministro. Los dispositivos de protección de
   la red con sus bandas tiempo-corriente (IEC 60898-1 B / C / D / K / Z, protección de
@@ -56,6 +65,59 @@ interruptor automático, no el interruptor).
   de protección de acompañamiento en kA por número de artículo) se editan en la ventana
   y con `coordination_table`. Informes *Cortocircuito y desconexión*, *Selectividad*
   (con su fundamento);
+- *Valores asignados de los embarrados* (IEC 61439-1): cada sistema de embarrado del
+  diseño del armario frente a las corrientes de cortocircuito en sus barras (las de los
+  equipos alimentados desde ellas, si no las del dispositivo aguas arriba o de la
+  alimentación) con su `Rated short-time withstand current: 25 kA 1 s` (`Icw`; por
+  encima cuenta la energía que deja pasar el dispositivo aguas arriba) y su `Rated peak
+  withstand current: 52.5 kA` (`Ipk`), y las corrientes asignadas de los equipos que
+  alimenta con el factor de diversidad frente a su `Rated current`;
+- *Valores asignados del conjunto (IEC 61439)* (IEC 61439-1, -2): cada conjunto del
+  diseño del armario (una alineación o un armario solo) con los valores asignados
+  declarados en sus propiedades (corriente asignada InA, factor de simultaneidad
+  nominal, Icw con su duración, Ipk, Icc con el mayor dispositivo de protección para
+  el que vale, grado de protección, forma de separación): InA frente a las corrientes
+  asignadas de sus dispositivos de protección de entrada y frente a la corriente que
+  puede entrar (por ellos, si no por los dispositivos de protección aguas arriba o
+  desde la alimentación), las salidas con el factor de simultaneidad nominal (si no el
+  de la tabla 101 según su número) frente a InA; Icw (por encima cuenta la energía que
+  deja pasar el dispositivo de protección en los bornes de entrada o aguas arriba), Ipk
+  e Icc frente a las corrientes de cortocircuito en los bornes de entrada y en sus
+  embarrados, Icc solo con un dispositivo de protección en los bornes de entrada o
+  aguas arriba que no sea mayor que aquel para el que vale. Informe *Valores asignados
+  del conjunto (IEC 61439)*, comando `assembly_ratings`;
+- *Verificación del calentamiento* (IEC 61439-1, 10.10.4), por envolvente del
+  diseño y aparte de su estimación de la refrigeración: cada circuito se carga al 80 %
+  de la intensidad asignada de sus dispositivos, de modo que un dispositivo cuyo
+  artículo tiene una `Rated current` cuenta con 0,8² = 64 % de su `Power loss` (las
+  pérdidas crecen con I²), los demás dispositivos con toda su potencia disipada, la
+  pérdida adicional de la envolvente entera. Un único compartimento hasta 630 A cuyo
+  artículo de envolvente indica su potencia disipada admisible
+  (`Permissible power loss: 250 W` o `Power loss at 20 K: 87.2 W`) queda verificado
+  cuando las pérdidas no la superan y los dispositivos soportan el aire al
+  calentamiento que indica el fabricante (10.10.4.2). Si no, hasta 1600 A, el método de
+  IEC/TR 60890 (10.10.4.3): la superficie de refrigeración efectiva Ae a partir de las
+  caras de la envolvente y sus factores de superficie (techo 1,4, techo cubierto 0,7,
+  laterales libres 0,9, laterales contra una pared o un vecino 0,5, sin suelo), el
+  calentamiento del aire a media altura Δt0.5 = d · k · P^x y arriba Δt1.0 = c · Δt0.5
+  (x = 0,804 sin y 0,715 con aberturas de ventilación, d según las separaciones
+  horizontales, k y c según las curvas del informe por Ae, la entrada de aire y la
+  forma de la envolvente; hasta Ae = 1,25 m² Δt0.75 hasta el techo; con más de 1,5 m
+  de ancho o más de 11,5 m² en secciones ficticias) y la temperatura del aire (35 °C
+  de ambiente, o la temperatura ambiente máxima de la envolvente si es mayor) en el
+  borde superior de cada dispositivo frente a la temperatura ambiente máxima de su
+  artículo (`Max temperature`, `Operating temperature`) o, sin ella, la temperatura
+  del aire máxima de las comprobaciones del diseño para dispositivos sin datos. Por
+  encima de 1600 A, con más de tres separaciones o una salida de aire menor que 1,1
+  veces la entrada, el calentamiento debe verificarse mediante ensayo.
+  Aproximaciones: la intensidad asignada de una envolvente es la mayor intensidad
+  asignada de sus dispositivos, los circuitos no se limitan juntos a ella, por debajo
+  de media altura se prolonga la recta, las aberturas de ventilación de envolventes
+  de hasta 1,25 m² no cuentan (todo del lado de la seguridad), y k y c son puntos
+  leídos en las curvas de IEC/TR 60890 (tal como los tabula el Electrical installation
+  handbook de ABB), interpolados linealmente. Informe *Verificación del
+  calentamiento (IEC 61439-1)*; la comprobación advierte cuando las pérdidas o el aire
+  en un dispositivo son demasiado altos, el comando `temperature_rise` da los factores;
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
   `Current`, `Power factor`, `Efficiency`), la carga de cada dispositivo de protección, la

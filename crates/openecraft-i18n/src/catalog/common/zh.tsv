@@ -140,6 +140,7 @@ Data portal	数据门户
 Data type	数据类型
 Date	日期
 Default value	默认值
+Degree of protection	防护等级
 Delete	删除
 Deny	拒绝
 Depth	深度
@@ -553,6 +554,7 @@ Rack	机架
 Rail	导轨
 Range	范围
 Rated current	额定电流
+Rated diversity factor	额定分散系数
 Rated power	额定功率
 Rated voltage	额定电压
 Read only	只读
@@ -693,6 +695,7 @@ Table of contents	目录
 Tables	表格
 Tag	标识符
 Technical data	技术数据
+Temperature-rise verification (IEC 61439-1)	温升验证 (IEC 61439-1)
 Terminal	端子
 Terminal diagram	端子图
 Terminal level	端子的层

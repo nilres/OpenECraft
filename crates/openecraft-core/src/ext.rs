@@ -10,7 +10,7 @@ use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::issue::Issue;
-use crate::report_queries::Reader;
+use crate::report_queries::{Area, Reader};
 use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
@@ -25,6 +25,8 @@ pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + S
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
 /// A report that declares what it reads ([`Report::reads`]).
 pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
+/// What a report reads that is neither the project nor its analysis: a number that is another when it changed.
+pub type StampFn = dyn Fn() -> u64 + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 pub type ReadFn = dyn Fn(&Project) -> Slice + Send + Sync;
@@ -208,6 +210,11 @@ pub struct Report {
     /// that its table is kept while that stays as it is. Without it `run` is wrapped and
     /// counts as reading everything (computed again for every analysis).
     pub reads: Option<Arc<ReadsFn>>,
+    /// The parts of the project and the analysis `reads` takes from its [`Reader`]; empty for a report that reads everything.
+    pub areas: Vec<Area>,
+    /// A number for what the report reads besides those (the device models of the simulation): the
+    /// table is computed again when it changes.
+    pub stamp: Option<Arc<StampFn>>,
 }
 
 impl Report {
@@ -346,7 +353,20 @@ impl Registry {
     }
 
     pub fn report(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
-        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None });
+        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None, areas: Vec::new(), stamp: None });
+        self
+    }
+
+    /// Makes the report added last a query that declares what it reads: `reads` is its table from the `areas` of
+    /// its [`Reader`], and the table is kept while those and the language stay as they are. `stamp` is a number
+    /// for what it reads beside them (the device models of the simulation). Without this a report added with
+    /// [`Registry::report`] reads everything.
+    pub fn reads(&mut self, areas: &[Area], stamp: Option<Arc<StampFn>>, reads: impl Fn(&Reader) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(r) = self.reports.last_mut() {
+            r.reads = Some(Arc::new(reads));
+            r.areas = areas.to_vec();
+            r.stamp = stamp;
+        }
         self
     }
 

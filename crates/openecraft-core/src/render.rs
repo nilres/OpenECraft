@@ -2364,6 +2364,15 @@ pub fn draw_enclosure(
         }
         d.text(s + p(2.0 * k.max(0.2), 2.0 * k.max(0.2)), &pl.name, 3.0 * k.max(0.2), Anchor::Left, VAnchor::Top, Ink::Text);
     }
+    // The partitions and barriers seen edge on: their sheets where they divide the
+    // space in front of this face into compartments (not on the door).
+    if face != Face::Door {
+        for (lo, hi) in panel::separation::sheets_across(e, face) {
+            let (s, t) = (tf(lo[0], lo[1]), tf(hi[0], hi[1]));
+            let r = R::from_points(s, t);
+            d.rect(r.min, r.max, 0.0, Ink::Frame, true);
+        }
+    }
     // The restricted areas of the enclosure (its maker's data): placing areas hatched
     // rising, cut-out areas falling.
     for (kind, rising) in [(crate::parts::Restriction::Placing, true), (crate::parts::Restriction::Cutout, false)] {

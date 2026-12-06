@@ -435,9 +435,9 @@ impl App {
     fn field_network(&mut self, ui: &mut egui::Ui) {
         let f = &mut self.session.prj.legacy_mut().field;
         let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
-        let node_combo = |ui: &mut egui::Ui, salt: (&str, usize), v: &mut u64| {
+        let node_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut u64| {
             let shown = names.iter().find(|n| n.0 == *v).map(|n| n.1.clone()).unwrap_or_else(|| "?".into());
-            egui::ComboBox::from_id_salt(salt).width(70.0).selected_text(shown).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt(id_source).width(70.0).selected_text(shown).show_ui(ui, |ui| {
                 for (id, name) in &names {
                     ui.selectable_value(v, *id, name);
                 }
@@ -632,8 +632,8 @@ impl App {
     fn field_bonding(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let points = field::bonding::points(&self.session.prj);
         let names: Vec<String> = points.iter().map(|p| p.name.clone()).collect();
-        let point_combo = |ui: &mut egui::Ui, salt: (&str, usize), v: &mut String| {
-            egui::ComboBox::from_id_salt(salt).width(100.0).selected_text(v.clone()).show_ui(ui, |ui| {
+        let point_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut String| {
+            egui::ComboBox::from_id_salt(id_source).width(100.0).selected_text(v.clone()).show_ui(ui, |ui| {
                 for n in &names {
                     ui.selectable_value(v, n.clone(), n);
                 }

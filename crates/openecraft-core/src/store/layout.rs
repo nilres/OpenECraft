@@ -36,7 +36,7 @@ const PDF_FILE: &str = "project.pdf";
 const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
-const NON_PROJECT_FILE: &str = "backup.oecz";
+const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
 const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
@@ -174,7 +174,7 @@ impl ProjectFolder {
     /// Opens the folder of a manifest.
     pub fn open(manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
-        integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes)?;
+        integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes).map_err(|e| integrity::with_backup(folder_of(manifest), e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
         // A layout the folder format never had: the database folder of a develop build.
         if data.layout == DB_LAYOUT && folder_of(manifest).join("project.oecdb").exists() {
@@ -236,12 +236,12 @@ impl ProjectFolder {
         let mut json = Vec::new();
         for (rel, content) in files.iter().map(|(n, c)| (disk_name(n), c)).chain(items.iter().map(|(n, c)| (n.clone(), c))).filter(|(rel, _)| rel.ends_with(".json")) {
             if recorded.is_none() || changed.binary_search(&rel).is_ok() {
-                integrity::check_markers(&rel, content).map_err(|e| self.with_backup(e))?;
+                integrity::check_markers(&rel, content).map_err(|e| integrity::with_backup(dir, e))?;
             }
             json.push(rel);
         }
         let name_damaged = |e: String| match json.iter().find_map(|rel| std::fs::read(dir.join(rel)).ok().and_then(|c| integrity::check_file(rel, &c).err())) {
-            Some(damaged) => self.with_backup(damaged),
+            Some(damaged) => integrity::with_backup(dir, damaged),
             None => e,
         };
         library::restore(&mut files, &items).map_err(name_damaged)?;
@@ -266,15 +266,6 @@ impl ProjectFolder {
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
         remember(&self.manifest_path, seen);
         Ok(Loaded { project, conversion, changed })
-    }
-
-    /// An error of opening, with the date of the daily backup when there is one.
-    fn with_backup(&self, error: String) -> String {
-        let backup = std::fs::read(self.dir().join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
-        match backup {
-            Some(m) => format!("{error}\n{}", tr_fmt!("The project folder holds a backup of {}: {}", m.archived, BACKUP)),
-            None => error,
-        }
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as

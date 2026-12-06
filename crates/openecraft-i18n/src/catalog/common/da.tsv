@@ -36,6 +36,7 @@ At rest	I hvile
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjælpe
+Barrier	Afskærmning
 Below	Under
 Bill of materials	Stykliste
 Bold	Fed
@@ -143,6 +144,7 @@ Data portal	Dataportal
 Data type	Datatype
 Date	Dato
 Default value	Standardværdi
+Degree of protection	Kapslingsklasse
 Delete	Slet
 Deny	Afvis
 Depth	Dybde
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Isolationsmodstand (MΩ)
 Insulation test voltage (V)	Prøvespænding isolation (V)
 Integration	Integration
 Internal (bottom)	Intern (nederst)
+Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Skinne
 Range	Område
 Rated current	Mærkestrøm
+Rated diversity factor	Mærkesamtidighedsfaktor
 Rated power	Mærkeeffekt
 Rated voltage	Mærkespænding
 Read only	Skrivebeskyttet
@@ -698,6 +702,7 @@ Table of contents	Indholdsfortegnelse
 Tables	Tabeller
 Tag	Betegnelse
 Technical data	Tekniske data
+Temperature-rise verification (IEC 61439-1)	Eftervisning af temperaturstigning (IEC 61439-1)
 Terminal	Klemme
 Terminal diagram	Klemdiagram
 Terminal level	Klemmeetage

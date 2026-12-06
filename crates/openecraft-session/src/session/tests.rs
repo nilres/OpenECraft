@@ -1787,6 +1787,57 @@ fn a_report_is_made_beside_the_window_and_follows_the_edits() {
     assert!(calls.lock().unwrap().iter().all(|(t, _)| *t != here), "no report ran on the thread of the window");
 }
 
+/// A report that declares that it reads the pages; counts how often its table is made.
+struct PagesTally(Arc<std::sync::atomic::AtomicUsize>);
+
+impl openecraft_api::Plugin for PagesTally {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "pages_tally".into(), name: openecraft_api::Text::Borrowed("Pages tally"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        use openecraft_core::report_queries::Area;
+        let made = self.0.clone();
+        reg.report("pages_tally", "Pages", |_, _| Ok(openecraft_core::table::Table::default()));
+        reg.reads(&[Area::Pages], None, move |rd| {
+            made.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let mut table = openecraft_core::table::Table::new(["Pages"]);
+            table.push(vec![rd.view(&[Area::Pages]).pages.len().to_string()], None);
+            Ok(table)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_report_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
+    let made = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let count = || made.load(std::sync::atomic::Ordering::Relaxed);
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&PagesTally(made.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let id = openecraft_core::model::ReportId::new("pages_tally");
+    assert!(s.report(id).is_none());
+    settle(&mut s, &plugins, &queue);
+    let first = s.report(id).expect("the table is ready");
+    assert_eq!(count(), 1);
+    // The project info is not read: the build of the edit keeps the table.
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    assert!(Arc::ptr_eq(&first, &s.report(id).expect("the table")));
+    assert_eq!(count(), 1, "the build beside the window kept the table");
+    // A page is read: made again.
+    s.edit(openecraft_core::engine::Origin::default(), "describe_page", |p| p.pages[0].description.push('x'));
+    settle(&mut s, &plugins, &queue);
+    s.report(id).expect("the new table");
+    assert_eq!(count(), 2);
+}
+
 #[test]
 fn without_a_runner_a_report_is_made_at_once() {
     let calls = Calls::default();
@@ -1891,4 +1942,36 @@ fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
     s.refresh(&plugins, false);
     s.commit(true);
     assert_eq!(mine(&s), 0, "back before the block");
+}
+
+#[test]
+fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    let mut prj = demo_project();
+    prj.sync_device_ids();
+    let mut swapped = prj.clone();
+    openecraft_core::ops::rename_device(&mut swapped, "-K1", "-TMP");
+    openecraft_core::ops::rename_device(&mut swapped, "-F1", "-K1");
+    openecraft_core::ops::rename_device(&mut swapped, "-TMP", "-F1");
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    let (k1, f1) = (prj.names["-K1"], prj.names["-F1"]);
+    let mut ops: Vec<Op> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter_map(|s| {
+        let to = match s.tag.as_str() {
+            "-K1" => "-F1",
+            "-F1" => "-K1",
+            _ => return None,
+        };
+        TypedOp::set(&prj, s.id, PropRef::SymbolTag, Value::Text(to.into())).map(Op::Typed)
+    }).collect();
+    ops.extend([(k1, "-K1", "-TMP"), (f1, "-F1", "-K1"), (k1, "-TMP", "-F1")].map(|(id, b, a)| Op::Typed(TypedOp::RenameDevice { id, before: b.into(), after: a.into() })));
+    let before = tags(&prj);
+    let mut s = Session::new(prj, None);
+    // Open ops: the working copy is bound before the commit (which would bind it again).
+    s.apply_ops(ops).unwrap();
+    assert_eq!(tags(&s.prj.project), tags(&swapped));
+    s.commit_as(true, "swap");
+    assert_eq!(tags(&s.prj.project), tags(&swapped));
+    assert_eq!(tags(s.history.committed()), tags(&swapped));
+    s.undo();
+    assert_eq!(tags(&s.prj.project), before);
 }

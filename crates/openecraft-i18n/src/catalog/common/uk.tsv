@@ -36,6 +36,7 @@ At rest	У спокої
 Automatic	Автоматично
 Automation	Автоматизація
 Aux	Доп.
+Barrier	Огородження
 Below	Знизу
 Bill of materials	Специфікація
 Bold	Жирний
@@ -143,6 +144,7 @@ Data portal	Портал даних
 Data type	Тип даних
 Date	Дата
 Default value	Значення за замовчуванням
+Degree of protection	Ступінь захисту
 Delete	Видалити
 Deny	Заборонити
 Depth	Глибина
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Опір ізоляції (МОм)
 Insulation test voltage (V)	Випробувальна напруга ізоляції (В)
 Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
+Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
@@ -557,6 +560,7 @@ Rack	Монтажний каркас
 Rail	Рейка
 Range	Діапазон
 Rated current	Номінальний струм
+Rated diversity factor	Номінальний коефіцієнт одночасності
 Rated power	Номінальна потужність
 Rated voltage	Номінальна напруга
 Read only	Лише читання
@@ -698,6 +702,7 @@ Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
 Technical data	Технічні дані
+Temperature-rise verification (IEC 61439-1)	Перевірка перевищення температури (IEC 61439-1)
 Terminal	Клема
 Terminal diagram	Схема клем
 Terminal level	Ярус клеми
