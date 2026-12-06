@@ -1126,6 +1126,7 @@ Inserted {}	{}에 삽입됨
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
 Install OpenECraft {}	OpenECraft {} 설치
+Install OpenECraft {} by hand	OpenECraft {} 직접 설치
 Install update	업데이트 설치
 Install updates automatically	업데이트 자동 설치
 Installation conditions of the conductors	도체의 설치 조건
@@ -1581,6 +1582,7 @@ Open or create a project first	먼저 프로젝트를 열거나 만드세요
 Open project	프로젝트 열기
 Open project server	프로젝트 서버 열기
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault에서 프로젝트와 파일을 열고, 프로젝트, 내보내기 및 3D 모델을 Vault에 넣습니다
+Open the disk image	디스크 이미지 열기
 Open the project	프로젝트 열기
 Open the selection: its properties, in the floor plan its face	선택 항목 열기: 속성, 평면도에서는 해당 면
 Open to {}: wires cross beside the mounting plates	{}(으)로 개방됨: 전선이 장착 플레이트 옆으로 지나감
@@ -1608,6 +1610,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft가 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft가 버전 {}(으)로 업데이트되었습니다. 마지막으로 사용한 버전 이후 각 버전의 새 기능은 다음과 같습니다:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {}을(를) 사용할 수 있습니다
+OpenECraft {} is downloaded but could not be installed	OpenECraft {}을(를) 다운로드했지만 설치할 수 없습니다
 OpenECraft {} is installed and starts next time	OpenECraft {}이(가) 설치되었으며 다음 실행 시 시작됩니다
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}은(는) OpenECraft를 닫으면 설치됩니다
 OpenECraft {} is not installed when you close OpenECraft this time	이번에 OpenECraft를 닫을 때 OpenECraft {}이(가) 설치되지 않습니다
@@ -1622,6 +1625,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} 여는 중…
 Opens	열림 방식
 Opens its properties (in the 3D view: turns the view to it)	속성을 엽니다 (3D 뷰에서: 뷰를 그쪽으로 돌림)
+Opens the downloaded disk image: drag OpenECraft into Applications	다운로드한 디스크 이미지를 엽니다: OpenECraft를 응용 프로그램으로 드래그하십시오
 Opens the page of the release	릴리스 페이지를 엽니다
 Opens the pages for printing in the browser with its print dialog	브라우저의 인쇄 대화 상자로 인쇄할 페이지를 엽니다
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr)과 같은 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다
@@ -2438,6 +2442,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
 The dictionary is empty: collect the texts from the project.	사전이 비어 있습니다. 프로젝트에서 텍스트를 수집하세요.
+The disk image could not be opened	디스크 이미지를 열 수 없습니다
 The door seen from the front: door devices and cutouts	앞에서 본 도어: 도어 장치 및 컷아웃
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	안쪽에서 본 도어(좌우 반전): 케이블 덕트 및 도어 뒤 배선
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)
@@ -2799,6 +2804,7 @@ inherited: {}	상속됨: {}
 kW	kW
 known	알려짐
 low side at the rear	낮은 쪽 뒤
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS가 OpenECraft의 {} 교체를 허용하지 않습니다: 시스템 설정 › 개인정보 보호 및 보안 › 앱 관리에서 OpenECraft를 허용하거나 다운로드한 버전을 직접 설치하십시오
 male	수
 manual	수동
 max. {} °C	최대 {} °C
