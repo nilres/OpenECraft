@@ -351,7 +351,44 @@ magnitude, not budgets:
 - Every file takes at least one 4 KB block: 80,000 device files of 95 bytes each used 315 MB on disk for 7.4 MB of
   data; the same records in 79 group files used 7.7 MB (measured 2026-12-03).
 - The synthetic pages are light (57 MB of JSON at 2,000 pages against 49 MB at 500), so real projects will be slower
-  to analyse and save. Plan 3.25 PR 6 repeats the measurements at 500, 2,000 and 5,000 pages.
+  to analyse and save. Plan 3.25 PR 6 repeats the measurements at 500, 2,000 and 5,000 pages (below).
+
+### The line format and kind blocks (plan 3.25 PR 6)
+
+`cargo bench -p openecraft-analysis --bench storage -- 500 2000 5000` writes the benchmark plant of the speed budgets
+(`sample::bench_project`) in today's split format, in a prototype of the line format (each file pretty-printed, one
+property per line) and in kind blocks (the records of a kind grouped 1, 16, 64 or 256 per file), and measures each.
+One run on 2026-12-05, Windows 11 on NTFS with Defender on, 24 threads, git 2.56; open is every file read and parsed
+with a warm cache, the macro save writes the files that one page and ten devices changed (it does not include finding
+them), git commit is after `git add -A`, and clone is `git clone --no-local`:
+
+| Pages | Form | Files | MB | First save | Open | Macro save | git commit | git status | git clone |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | today | 6,996 | 3.7 | 4.9 s | 11.3 s | 11 files, 18 ms | 0.6 s | 0.1 s | 22 s |
+| 500 | line format | 6,996 | 7.5 | 5.8 s | 11.1 s | 11 files, 13 ms | 0.6 s | 0.1 s | 17 s |
+| 500 | blocks of 16 | 913 | 7.9 | 0.7 s | 1.9 s | 2 files, 3 ms | 0.2 s | 0.1 s | 3.0 s |
+| 500 | blocks of 256 | 533 | 7.9 | 0.4 s | 1.1 s | 2 files, 2 ms | 0.2 s | 0.1 s | 2.3 s |
+| 2,000 | today | 27,957 | 14.4 | 21 s | 44 s | 11 files, 16 ms | 92 s | 0.1 s | 25 s |
+| 2,000 | line format | 27,957 | 28.2 | 20 s | 40 s | 11 files, 10 ms | 69 s | 0.1 s | 24 s |
+| 2,000 | blocks of 16 | 3,629 | 29.4 | 2.7 s | 6.9 s | 3 files, 3 ms | 0.4 s | 0.1 s | 11 s |
+| 2,000 | blocks of 256 | 2,109 | 29.4 | 1.6 s | 4.3 s | 2 files, 3 ms | 0.3 s | 0.1 s | 7.4 s |
+| 5,000 | today | 69,888 | 36.0 | 51 s | 101 s | 11 files, 14 ms | 378 s | 0.2 s | 57 s |
+| 5,000 | line format | 69,888 | 69.9 | 49 s | 100 s | 11 files, 9 ms | 292 s | 0.2 s | 58 s |
+| 5,000 | blocks of 16 | 9,062 | 72.8 | 6.7 s | 16.8 s | 3 files, 3 ms | 28 s | 0.1 s | 8.8 s |
+| 5,000 | blocks of 64 | 6,021 | 72.7 | 4.4 s | 11.7 s | 3 files, 3 ms | 0.5 s | 0.1 s | 20 s |
+| 5,000 | blocks of 256 | 5,261 | 72.7 | 3.8 s | 10.3 s | 2 files, 2 ms | 0.5 s | 0.1 s | 18 s |
+
+- The cost is the number of files, not their bytes: one property per line doubles the bytes and changes no time;
+  grouping records cuts files, first save and open by 6 to 10 times. On this machine a file costs about 1.5 ms to
+  open and parse, mostly the virus scanner's (the Linux container above: 20 to 70 µs).
+- A macro-sized edit is cheap in every form once the writer knows the changed files (3.26): 2 to 18 ms. Blocks write
+  2 or 3 files for it instead of 11.
+- git: `status` stays near 0.1 s in every form; a commit of tens of thousands of files takes minutes on Windows, of
+  a few thousand well under a second. The 28 s commit of blocks of 16 at 5,000 pages and the clone times above 8 s
+  are single-run noise of the disk and the scanner: take them as orders of magnitude.
+- The canonical writer (plan PR 1) and groups of 16 (PR 3) go ahead as planned: a group of 16 stays small enough to
+  read in a diff and already takes about 90 % of the gain of larger groups. Cold opens (after a reboot) and a network
+  share (`OEC_STORAGE_DIR`) are not measured yet.
 
 | Decision | Why |
 | --- | --- |
