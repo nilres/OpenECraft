@@ -3,13 +3,14 @@
 //! thread of its own, downloads the file of the installation, checks it against the
 //! `SHA256SUMS` of the release and installs it: an AppImage and the macOS app bundles
 //! are replaced at once (the running program keeps its files), the Windows setup runs
-//! silently when the editor ends ([`Updater::finish`]). Other installations (packages
-//! of a distribution, the Linux archive, a build of the sources) are only told of the
-//! new version. Nothing waits for the network: without a connection the check ends
-//! quietly. The [`Policy`] of the user decides whether a check at start installs, only
-//! offers or does not happen; a release can be skipped ([`Wish::skip`]) and a ready
-//! Windows setup held back for one session ([`Updater::hold`]). No UI code; `App` shows
-//! the [`State`].
+//! silently when the editor ends ([`Updater::finish`]). A disk image macOS does not let
+//! replace the bundles is kept for the user to install by hand ([`State::Downloaded`]).
+//! Other installations (packages of a distribution, the Linux archive, a build of the
+//! sources, an app bundle the user cannot write) are only told of the new version.
+//! Nothing waits for the network: without a connection the check ends quietly. The
+//! [`Policy`] of the user decides whether a check at start installs, only offers or does
+//! not happen; a release can be skipped ([`Wish::skip`]) and a ready Windows setup held
+//! back for one session ([`Updater::hold`]). No UI code; `App` shows the [`State`].
 
 use openecraft_client::ehttp;
 use openecraft_client::update::{self, Package, Version};
@@ -22,7 +23,8 @@ use std::sync::{Arc, Mutex};
 pub const DISABLE_VAR: &str = "OPENECRAFT_NO_UPDATE_CHECK";
 
 /// The setup runs without questions but with its progress; Inno Setup closes what still
-/// uses the files and keeps the folder, components and tasks of the installation.
+/// uses the files and keeps the folder, components and tasks of the installation
+/// (programs that do not close are moved aside: `installer/windows/openecraft.iss`).
 const SETUP_ARGS: [&str; 5] = ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/CLOSEAPPLICATIONS"];
 
 /// What the editor does about new releases (Settings › Updates).
@@ -76,7 +78,7 @@ pub enum Install {
     WindowsSetup(PathBuf),
     /// The AppImage file (`$APPIMAGE`).
     AppImage(PathBuf),
-    /// The app bundle (`…/OpenECraft.app`).
+    /// The app bundle (`…/OpenECraft.app`) in a folder the editor can write.
     MacBundle(PathBuf),
     /// Packages of a distribution, the archives, a build of the sources.
     Other,
@@ -95,7 +97,7 @@ impl Install {
         match os {
             "windows" => setup_dir(exe).map_or(Install::Other, Install::WindowsSetup),
             "linux" => appimage.filter(|p| p.is_file()).map_or(Install::Other, Install::AppImage),
-            "macos" => bundle_of(exe).map_or(Install::Other, Install::MacBundle),
+            "macos" => bundle_of(exe).filter(|b| replaceable(b)).map_or(Install::Other, Install::MacBundle),
             _ => Install::Other,
         }
     }
@@ -119,9 +121,10 @@ impl Install {
             Install::AppImage(path) => replace_file(path, bytes).map(|()| None),
             Install::MacBundle(bundle) => {
                 let dmg = save(staging, file, bytes)?;
-                let done = install_disk_image(&dmg, bundle, staging);
+                // Kept when it fails: the user installs it by hand.
+                install_disk_image(&dmg, bundle, staging)?;
                 let _ = std::fs::remove_file(&dmg);
-                done.map(|()| None)
+                Ok(None)
             }
             Install::Other => Ok(None),
         }
@@ -146,6 +149,27 @@ fn bundle_of(exe: &Path) -> Option<PathBuf> {
     (macos.file_name()? == "MacOS" && contents.file_name()? == "Contents" && bundle.extension()? == "app").then(|| bundle.to_path_buf())
 }
 
+/// A bundle the editor can replace: not the read-only copy Gatekeeper starts of an app
+/// that was not moved out of its download (App Translocation), nor one on the disk
+/// image or in a folder the user cannot write (`/Applications` of a standard user).
+fn replaceable(bundle: &Path) -> bool {
+    !translocated(bundle) && bundle.parent().is_some_and(writable)
+}
+
+fn translocated(bundle: &Path) -> bool {
+    bundle.components().any(|c| c.as_os_str() == "AppTranslocation")
+}
+
+/// A file can be made in `dir` (the permissions do not tell of read-only volumes).
+fn writable(dir: &Path) -> bool {
+    let probe = dir.join(format!(".openecraft-update-{}", std::process::id()));
+    let made = std::fs::OpenOptions::new().write(true).create_new(true).open(&probe).is_ok();
+    if made {
+        let _ = std::fs::remove_file(&probe);
+    }
+    made
+}
+
 /// Where the update of an installation is shown in the editor.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub enum State {
@@ -162,6 +186,9 @@ pub enum State {
     Downloading { version: String },
     /// Installed (AppImage, app bundle) or installed when the editor ends (Windows).
     Ready { version: String, page: String },
+    /// The disk image could not replace the app bundles (`error`): `file` waits for the
+    /// user to install it by hand ([`Updater::open_download`]).
+    Downloaded { version: String, page: String, file: PathBuf, error: String },
     /// The check or the installation failed; `page` of the release if it was found.
     Failed { error: String, page: String },
 }
@@ -222,7 +249,7 @@ impl Updater {
     /// are replaced at once).
     pub fn skippable(&self) -> Option<String> {
         match self.state() {
-            State::Offered { version, .. } | State::Available { version, .. } => Some(version),
+            State::Offered { version, .. } | State::Available { version, .. } | State::Downloaded { version, .. } => Some(version),
             State::Ready { version, .. } if matches!(self.install, Install::WindowsSetup(_)) => Some(version),
             _ => None,
         }
@@ -239,12 +266,19 @@ impl Updater {
         self.hold = true;
         if let Ok(mut s) = self.shared.lock() {
             let page = match &s.state {
-                State::Offered { page, .. } | State::Available { page, .. } | State::Ready { page, .. } => page.clone(),
+                State::Offered { page, .. } | State::Available { page, .. } | State::Ready { page, .. } | State::Downloaded { page, .. } => page.clone(),
                 _ => String::new(),
             };
             s.state = State::Skipped { version: version.to_string(), page };
             s.setup = None;
         }
+    }
+
+    /// Opens the disk image macOS did not let install: the Finder shows the new app
+    /// beside a link to Applications.
+    pub fn open_download(&self) -> Result<(), String> {
+        let State::Downloaded { file, .. } = self.state() else { return Ok(()) };
+        Command::new("open").arg(&file).spawn().map(drop).map_err(|e| io_error(&file, e))
     }
 
     /// Looks for an update in the background; false if one is being looked for or is
@@ -298,15 +332,7 @@ impl Updater {
             return;
         }
         let started = match (&self.install, &shared.setup) {
-            (Install::WindowsSetup(_), Some(setup)) => {
-                let mut cmd = Command::new(setup);
-                cmd.args(SETUP_ARGS);
-                if self.restart {
-                    // `[Run]` of `installer/windows/openecraft.iss`.
-                    cmd.arg("/RESTART=1");
-                }
-                cmd.spawn()
-            }
+            (Install::WindowsSetup(_), Some(setup)) => setup_command(setup, self.restart).spawn(),
             (Install::AppImage(path), _) if self.restart => Command::new(path).spawn(),
             (Install::MacBundle(bundle), _) if self.restart => Command::new("open").arg("-n").arg(bundle).spawn(),
             _ => return,
@@ -315,6 +341,21 @@ impl Updater {
             log::warn!("update: {e}");
         }
     }
+}
+
+/// The silent run of the downloaded setup; its log `setup.log` stays beside it (removed
+/// with the download once the update is installed).
+fn setup_command(setup: &Path, restart: bool) -> Command {
+    let mut cmd = Command::new(setup);
+    cmd.args(SETUP_ARGS);
+    let mut log = std::ffi::OsString::from("/LOG=");
+    log.push(setup.with_file_name("setup.log"));
+    cmd.arg(log);
+    if restart {
+        // `[Run]` of `installer/windows/openecraft.iss`.
+        cmd.arg("/RESTART=1");
+    }
+    cmd
 }
 
 /// Where downloads wait to be installed.
@@ -363,20 +404,28 @@ fn run(install: &Install, current: &Version, wish: &Wish, fetch: Fetch, staging:
         return (State::Offered { version: version.to_string(), page }, None);
     }
     report(State::Downloading { version: version.to_string() });
-    let installed = (|| {
+    let downloaded = (|| {
         let sums = update::download(sums).run(fetch)?;
         let sums = String::from_utf8_lossy(&sums);
-        // A download of an earlier start that waited for the end of the editor.
+        // A download of an earlier start that waited for the end of the editor or was
+        // not installed.
         let kept = std::fs::read(staging.join(&file)).ok().filter(|b| update::verify(b, &sums, &file).is_ok());
         let bytes = match kept {
             Some(bytes) => bytes,
             None => update::download(asset).run(fetch)?,
         };
         update::verify(&bytes, &sums, &file)?;
-        install.apply(&bytes, &file, staging)
+        Ok(bytes)
     })();
-    match installed {
+    let bytes = match downloaded {
+        Ok(bytes) => bytes,
+        Err(error) => return (State::Failed { error, page }, None),
+    };
+    match install.apply(&bytes, &file, staging) {
         Ok(setup) => (State::Ready { version: version.to_string(), page }, setup),
+        Err(error) if matches!(install, Install::MacBundle(_)) && staging.join(&file).is_file() => {
+            (State::Downloaded { version: version.to_string(), page, file: staging.join(&file), error }, None)
+        }
         Err(error) => (State::Failed { error, page }, None),
     }
 }
@@ -434,7 +483,9 @@ fn replace_bundles(volume: &Path, bundle: &Path) -> Result<(), String> {
             let _ = std::fs::remove_dir_all(&new);
             // `ditto` keeps the signature, links and attributes of the bundle.
             tool(Command::new("ditto").arg(&source).arg(&new))?;
-            swap_in(&new, &target)?;
+            swap_in(&new, &target).inspect_err(|_| {
+                let _ = std::fs::remove_dir_all(&new);
+            })?;
             editor |= target == bundle;
         }
     }
@@ -456,13 +507,24 @@ fn sibling(path: &Path, suffix: &str) -> PathBuf {
 fn swap_in(new: &Path, target: &Path) -> Result<(), String> {
     let old = sibling(target, "old");
     let _ = std::fs::remove_dir_all(&old);
-    std::fs::rename(target, &old).map_err(|e| io_error(target, e))?;
+    std::fs::rename(target, &old).map_err(|e| move_error(target, e))?;
     if let Err(e) = std::fs::rename(new, target) {
         let _ = std::fs::rename(&old, target);
-        return Err(io_error(target, e));
+        return Err(move_error(target, e));
     }
     let _ = std::fs::remove_dir_all(&old);
     Ok(())
+}
+
+/// A bundle that could not be moved; EPERM is the App Management protection of macOS
+/// (13 and later), which keeps apps from changing other apps unless the user allows it.
+fn move_error(path: &Path, e: std::io::Error) -> String {
+    const EPERM: i32 = 1;
+    if e.raw_os_error() == Some(EPERM) {
+        tr_fmt!("macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand", path.display())
+    } else {
+        io_error(path, e)
+    }
 }
 
 /// Runs a program of the system; its error output if it fails.

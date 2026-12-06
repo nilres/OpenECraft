@@ -1143,6 +1143,7 @@ Inserted {}	Indsat {}
 Inside temperature	Indvendig temperatur
 Inside without cooling	Indvendig uden køling
 Install OpenECraft {}	Installer OpenECraft {}
+Install OpenECraft {} by hand	Installer OpenECraft {} manuelt
 Install update	Installer opdatering
 Install updates automatically	Installer opdateringer automatisk
 Installation conditions of the conductors	Installationsforhold for lederne
@@ -1609,6 +1610,7 @@ Open or create a project first	Åbn eller opret først et projekt
 Open project	Åbn projekt
 Open project server	Åbn projektserveren
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Åbn projekter og filer fra Autodesk Vault, læg projektet, eksporter og 3D-modeller i vaulten
+Open the disk image	Åbn diskbilledet
 Open the project	Åbn projektet
 Open the selection: its properties, in the floor plan its face	Åbn markeringen: dens egenskaber, i plantegningen dens side
 Open to {}: wires cross beside the mounting plates	Åben mod {}: Ledninger krydser ved siden af monteringspladerne
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft er 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft er opdateret til version {}. Det er de nye funktioner i versionerne siden den, du brugte sidst:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} er tilgængelig
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} er hentet, men kunne ikke installeres
 OpenECraft {} is installed and starts next time	OpenECraft {} er installeret og starter næste gang
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} installeres, når du lukker OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} installeres ikke, når du lukker OpenECraft denne gang
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Åbner {}…
 Opens	Åbner
 Opens its properties (in the 3D view: turns the view to it)	Åbner dens egenskaber (i 3D-visningen: drejer visningen mod den)
+Opens the downloaded disk image: drag OpenECraft into Applications	Åbner det hentede diskbillede: træk OpenECraft til Programmer
 Opens the page of the release	Åbner versionens side
 Opens the pages for printing in the browser with its print dialog	Åbner siderne til udskrivning i browseren med dens udskriftsdialog
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Åbner projektfilen fra et andet program, f.eks. Elektroplanung (.epr), som et nyt projekt
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordbogen er tom: Indsaml teksterne fra projektet.
+The disk image could not be opened	Diskbilledet kunne ikke åbnes
 The door seen from the front: door devices and cutouts	Døren set forfra: dørenheder og udskæringer
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Døren set indefra (spejlvendt): kabelkanaler og ledningsføringen bag døren
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet tegnes kun, når denne tekst med sine pladsholdere ikke er tom, f.eks. rækkerne i en revisionstabel
@@ -2846,6 +2851,7 @@ inherited: {}	arvet: {}
 kW	kW
 known	kendt
 low side at the rear	lav side bagved
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS lader ikke OpenECraft erstatte {}: tillad OpenECraft under Systemindstillinger › Anonymitet & sikkerhed › Appadministration, eller installer den hentede version manuelt
 male	han
 manual	manuel
 max. {} °C	maks. {} °C
