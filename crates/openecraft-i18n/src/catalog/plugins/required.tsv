@@ -1655,8 +1655,8 @@ The copies would leave the page	Die Kopien würden die Seite verlassen	Les copie
 The counting step must be at least 1	Die Schrittweite muss mindestens 1 sein	Le pas de comptage doit être d'au moins 1	El paso de conteo debe ser al menos 1
 The cycle time has to be between 1 and 10000 ms	Die Zykluszeit muss zwischen 1 und 10000 ms liegen	Le temps de cycle doit être compris entre 1 et 10000 ms	El tiempo de ciclo tiene que estar entre 1 y 10000 ms
 The devices do not fit onto rail {}	Die Geräte passen nicht auf Schiene {}	Les appareils ne tiennent pas sur le rail {}	Los aparatos no caben en el carril {}
-The drawing as DXF text	Die Zeichnung als DXF-Text	Le dessin en texte DXF	El dibujo como texto DXF
 The direction the view looks from: front, back, left, right, top or iso	Die Blickrichtung der Ansicht: front, back, left, right, top oder iso	La direction du regard de la vue : front, back, left, right, top ou iso	La dirección de la mirada de la vista: front, back, left, right, top o iso
+The drawing as DXF text	Die Zeichnung als DXF-Text	Le dessin en texte DXF	El dibujo como texto DXF
 The end: from or to	Das Ende: from oder to	L'extrémité : from ou to	El extremo: from o to
 The feedback (CSV with header or JSON)	Die Rückmeldung (CSV mit Kopfzeile oder JSON)	Le retour (CSV avec en-tête ou JSON)	La retroalimentación (CSV con encabezado o JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Die Datei, aus der der neue Stand gelesen wurde, um stattdessen sie zu verknüpfen (Standard: die verknüpfte Datei bleibt)	Le fichier dont la nouvelle révision a été lue, à lier à la place (par défaut : le fichier lié reste)	El archivo del que se leyó la nueva revisión, para vincularlo en su lugar (por defecto: el archivo vinculado se mantiene)

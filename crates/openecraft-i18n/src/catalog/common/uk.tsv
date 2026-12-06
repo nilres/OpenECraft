@@ -733,8 +733,8 @@ The freestanding PV array {} stands outside the plot boundary	Наземне ф�
 The identifier must not be empty	Позначення не може бути порожнім
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
-The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу

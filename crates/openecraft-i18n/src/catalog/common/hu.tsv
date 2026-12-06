@@ -733,8 +733,8 @@ The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföl
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
-The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
