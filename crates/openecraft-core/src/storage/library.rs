@@ -13,17 +13,18 @@
 //! back, so that `Project` and its callers do not change. An item has the stem of its
 //! record file in `data/`, so a folder written before has the same items under
 //! `data/`: both are read (the library file wins) and the next save moves them.
-//! The ID is the item's hidden UUIDv7 (`Project::library_ids`, kept by kind and key
-//! and following a rename): the split files hold the IDs in the index, [`extract`]
-//! moves them into the envelopes and [`restore`] back. An item the project has no ID
-//! for (a project not edited since it was read or built) is written with the ID derived
-//! from standard, kind and key, which is all files of version 1 named: such an ID is not
-//! kept in the project, so the first edit that adds, removes or renames an item
-//! (`Project::follow_library_ids`) gives every item of the project a UUIDv7, which then
-//! stays.
+//! The ID is the item's hidden ID (`Project::library_ids`, kept by kind and key and
+//! following a rename): the split files hold the IDs in the index, [`extract`] moves
+//! them into the envelopes and [`restore`] back; those of a kind whose items stay in
+//! their record (an empty or a repeated key) stay in the index. An item the project has
+//! no ID for is written with the ID derived from standard, kind and key
+//! (`Project::derived_library_id`), which is all files of version 1 named; it keeps that
+//! ID, also through a rename (`Project::follow_library_ids`), and an item added gets a
+//! UUIDv7.
 //! The standard is `general` until the standards of a project are used (3.4).
 
-use crate::storage::{canonical, edit_index, file_stem as stem_of, record_path, Files, INDEX};
+use crate::model::Project;
+use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, record_path, Files, INDEX};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -108,11 +109,9 @@ pub fn is_file(rel: &str) -> bool {
     }
 }
 
-/// The ID files of version 1 gave an item: derived from standard, kind and key. Still
-/// that of an item the project has no ID for (a project not read through
-/// `Project::normalize`), so that its file stays the same.
+/// The ID an item without one of its own has: that of version 1.
 fn derived_id(kind: &Kind, key: &str) -> String {
-    crate::storage::sha256(format!("{STANDARD}/{}/{key}", kind.name).as_bytes())[..32].to_string()
+    Project::derived_library_id(kind.name, key)
 }
 
 /// The file of an item with its name (none: the key).
@@ -156,18 +155,20 @@ fn stem_of_path(path: &str) -> &str {
     path.rsplit('/').next().and_then(|f| f.strip_suffix(".json")).unwrap_or_default()
 }
 
+type Fields = BTreeMap<String, Box<RawValue>>;
+
 /// The fields of the object `file` of `files` (the project's fields for the index);
 /// empty when there is no such file.
-fn fields_of(files: &Files, file: &str) -> Result<BTreeMap<String, Box<RawValue>>, String> {
-    let Some(content) = files.get(file) else { return Ok(BTreeMap::new()) };
+fn fields_of(files: &Files, file: &str) -> Result<Fields, String> {
+    let Some(content) = files.get(file) else { return Ok(Fields::new()) };
     if file == INDEX {
-        return edit_index(content, |fields| Ok(std::mem::take(fields))).map(|(_, fields)| fields);
+        return index_fields(content);
     }
     serde_json::from_slice(content).map_err(|e| e.to_string())
 }
 
 /// Writes the fields of the object `file` (those of the project in the index).
-fn put_fields(files: &mut Files, file: &str, mut fields: BTreeMap<String, Box<RawValue>>) -> Result<(), String> {
+fn put_fields(files: &mut Files, file: &str, mut fields: Fields) -> Result<(), String> {
     let content = match files.get(file).filter(|_| file == INDEX) {
         Some(index) => {
             edit_index(index, |own| {
@@ -182,21 +183,35 @@ fn put_fields(files: &mut Files, file: &str, mut fields: BTreeMap<String, Box<Ra
     Ok(())
 }
 
-/// The list of the items of a whole-file record, if it has them.
-fn list_of(files: &Files, file: &str, field: &str) -> Result<Option<Vec<Box<RawValue>>>, String> {
-    if field.is_empty() {
-        return Ok(files.get(file).and_then(|content| serde_json::from_slice::<Vec<Box<RawValue>>>(content).ok()));
+/// The records of the whole-file kinds and the index, each read once and written once
+/// when it changed.
+#[derive(Default)]
+struct Records(BTreeMap<&'static str, (Fields, bool)>);
+
+impl Records {
+    fn get(&mut self, files: &Files, file: &'static str) -> Result<&mut (Fields, bool), String> {
+        Ok(match self.0.entry(file) {
+            std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),
+            std::collections::btree_map::Entry::Vacant(e) => e.insert((fields_of(files, file)?, false)),
+        })
     }
-    Ok(fields_of(files, file)?.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok()))
+
+    fn write(self, files: &mut Files) -> Result<(), String> {
+        for (file, (fields, changed)) in self.0 {
+            if changed {
+                put_fields(files, file, fields)?;
+            }
+        }
+        Ok(())
+    }
 }
 
-/// Takes the IDs of the items out of the index of `files`.
-fn take_ids(files: &mut Files) -> Result<Ids, String> {
-    let Some(index) = files.get(INDEX) else { return Ok(Ids::new()) };
-    let (content, raw) = edit_index(index, |fields| Ok(fields.remove(IDS)))?;
-    let Some(raw) = raw else { return Ok(Ids::new()) };
-    files.insert(INDEX.into(), content);
-    serde_json::from_str(raw.get()).map_err(|e| e.to_string())
+fn ids_of(raw: Option<&RawValue>) -> Result<Ids, String> {
+    raw.map_or(Ok(Ids::new()), |raw| serde_json::from_str(raw.get()).map_err(|e| e.to_string()))
+}
+
+fn to_raw<T: Serialize + ?Sized>(value: &T) -> Result<Box<RawValue>, String> {
+    serde_json::value::to_raw_value(value).map_err(|e| e.to_string())
 }
 
 /// Takes the items out of the files of the split format and puts them into library
@@ -204,8 +219,22 @@ fn take_ids(files: &mut Files) -> Result<Ids, String> {
 /// paths in `data/` the items came from. An item without a usable key stays where it
 /// was.
 pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
+    extract_with(files, |_| true)
+}
+
+/// [`extract`] of some of the files of a project: `on_disk` tells whether the folder
+/// holds library files of a kind (by its folder) whose record `files` lack, so that the
+/// IDs of a kind whose items stay in their record stay in the index.
+pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
     let mut moved = Vec::new();
-    let ids = take_ids(files)?;
+    let mut records = Records::default();
+    let mut ids = {
+        let (index, changed) = records.get(files, INDEX)?;
+        let raw = index.remove(IDS);
+        *changed |= raw.is_some();
+        ids_of(raw.as_deref())?
+    };
+    let mut left = Ids::new();
     for kind in &KINDS {
         match kind.source {
             Source::List { folder, key } => {
@@ -230,12 +259,25 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                 }
             }
             Source::Whole { file, field, key } => {
-                let Some(list) = list_of(files, file, field)? else { continue };
+                let list = if field.is_empty() {
+                    files.get(file).and_then(|content| serde_json::from_slice::<Vec<Box<RawValue>>>(content).ok())
+                } else {
+                    let (fields, _) = records.get(files, file)?;
+                    fields.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok())
+                };
+                let Some(list) = list else {
+                    // A record not written now: the IDs of its items are where the folder has them.
+                    if !on_disk(&item_dir(kind)) {
+                        left.extend(ids.remove_entry(kind.name));
+                    }
+                    continue;
+                };
                 let heads: Vec<Head> = list.iter().map(|item| Head::of(item)).collect();
                 let keys: Vec<Option<String>> = heads.iter().map(|head| head.text(key).filter(|n| !n.is_empty())).collect();
                 let stems: Vec<String> = keys.iter().flatten().map(|n| stem_of(n)).collect();
-                // Items without a unique key stay in their record.
+                // Items without a unique key stay in their record, their IDs in the index.
                 if list.is_empty() || stems.len() != list.len() || stems.iter().collect::<BTreeSet<_>>().len() != list.len() {
+                    left.extend(ids.remove_entry(kind.name));
                     continue;
                 }
                 for (((item, head), key), stem) in list.into_iter().zip(&heads).zip(&keys).zip(&stems) {
@@ -246,13 +288,19 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                     files.remove(file);
                     moved.push(file.to_string());
                 } else {
-                    let mut fields = fields_of(files, file)?;
+                    let (fields, changed) = records.get(files, file)?;
                     fields.remove(field);
-                    put_fields(files, file, fields)?;
+                    *changed = true;
                 }
             }
         }
     }
+    if !left.is_empty() {
+        let (index, changed) = records.get(files, INDEX)?;
+        index.insert(IDS.into(), to_raw(&left)?);
+        *changed = true;
+    }
+    records.write(files)?;
     Ok(moved)
 }
 
@@ -296,7 +344,10 @@ pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, kno
 /// the split format, which `storage::join` reads. Items of the same stem replace
 /// those of `data/`; the order of a kind replaces its order.
 pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
-    let mut ids = Ids::new();
+    let mut records = Records::default();
+    let mut ids = ids_of(records.get(files, INDEX)?.0.get(IDS).map(|raw| &**raw))?;
+    // The IDs the envelopes name: kind, key, ID and whether the file is that of the key.
+    let mut claims: Vec<(&'static str, String, String, bool)> = Vec::new();
     for kind in &KINDS {
         let dir = item_dir(kind);
         let mut items: Vec<(String, Envelope)> = Vec::new();
@@ -311,10 +362,9 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         let (Source::List { key: field_key, .. } | Source::Whole { key: field_key, .. }) = kind.source;
         for (_, envelope) in &items {
             let key = Head::of(&envelope.item).text(field_key).unwrap_or_else(|| envelope.key.clone());
-            let key = key.as_str();
-            // The derived id is that of an item without one: the project keeps none for it.
-            if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, key) {
-                ids.entry(kind.name.to_string()).or_default().insert(key.to_string(), envelope.id.clone());
+            // A derived ID is that of an item without one; that of the key a file names, of a copied file.
+            if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, &key) && envelope.id != derived_id(kind, &envelope.key) {
+                claims.push((kind.name, key.clone(), envelope.id.clone(), envelope.key == key));
             }
         }
         let order: Option<Vec<String>> = match library.get(&order_path(kind)) {
@@ -344,18 +394,26 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                     files.insert(file.into(), canonical(&list)?);
                     continue;
                 }
-                let mut fields = fields_of(files, file)?;
-                fields.insert(field.into(), serde_json::value::to_raw_value(&list).map_err(|e| e.to_string())?);
-                put_fields(files, file, fields)?;
+                let (fields, changed) = records.get(files, file)?;
+                fields.insert(field.into(), to_raw(&list)?);
+                *changed = true;
             }
         }
     }
-    if !ids.is_empty() && files.contains_key(INDEX) {
-        let mut fields = fields_of(files, INDEX)?;
-        fields.insert(IDS.into(), serde_json::value::to_raw_value(&ids).map_err(|e| e.to_string())?);
-        put_fields(files, INDEX, fields)?;
+    // An ID two files name (a copy, a merge) stays with the file of its key, else with the first.
+    claims.sort_by_key(|claim| !claim.3);
+    let mut taken: BTreeSet<String> = ids.values().flat_map(|ids| ids.values().cloned()).collect();
+    for (kind, key, id, _) in claims {
+        if taken.insert(id.clone()) {
+            ids.entry(kind.to_string()).or_default().insert(key, id);
+        }
     }
-    Ok(())
+    if !ids.is_empty() && files.contains_key(INDEX) {
+        let (index, changed) = records.get(files, INDEX)?;
+        index.insert(IDS.into(), to_raw(&ids)?);
+        *changed = true;
+    }
+    records.write(files)
 }
 
 #[cfg(test)]

@@ -86,7 +86,7 @@ fn with_every_kind() -> Project {
     prj.page_templates.push(serde_json::from_str(r#"{"name": "PT"}"#).unwrap());
     prj.layers.push(serde_json::from_str(r#"{"name": "LY1"}"#).unwrap());
     prj.normalize();
-    prj.sync_library_ids();
+    prj.sync_library_ids(&Project::default());
     prj
 }
 
@@ -139,12 +139,12 @@ fn every_kind_is_a_file_with_its_id_and_the_same_bytes_under_every_save() {
 #[test]
 fn a_renamed_item_keeps_its_id_in_its_new_file() {
     let mut prj = with_every_kind();
-    let before = prj.library_ids.clone();
+    let (was, before) = (prj.clone(), prj.library_ids.clone());
     prj.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().name = "TB new".into();
     prj.layers[0].name = "LY2".into();
     let number = prj.parts[0].number.clone();
     prj.parts[0].number.push_str("-B");
-    prj.sync_library_ids();
+    prj.follow_library_ids(&was);
     assert_eq!(prj.library_ids["title_block"]["TB new"], before["title_block"]["TB"]);
     assert_eq!(prj.library_ids["layer"]["LY2"], before["layer"]["LY1"]);
     assert_eq!(prj.library_ids["part"][&format!("{number}-B")], before["part"][&number]);
@@ -160,15 +160,17 @@ fn a_renamed_item_keeps_its_id_in_its_new_file() {
 #[test]
 fn a_new_item_gets_a_new_id_and_a_shared_id_stays_with_one_item() {
     let mut prj = with_every_kind();
+    let was = prj.clone();
     prj.layers.push(serde_json::from_str(r#"{"name": "LY9"}"#).unwrap());
     prj.forms.title_blocks.push(crate::model::forms::Form { name: "TB2".into(), ..Default::default() });
-    prj.sync_library_ids();
+    prj.follow_library_ids(&was);
     let (l9, tb2) = (prj.library_ids["layer"]["LY9"].clone(), prj.library_ids["title_block"]["TB2"].clone());
     assert!(crate::uuid::is_v7(&l9) && l9 != tb2);
     // A copied item file names the id of its original: the copy gets an id of its own.
     let tb = prj.library_ids["title_block"]["TB"].clone();
     prj.library_ids.get_mut("title_block").unwrap().insert("TB2".into(), tb.clone());
-    prj.sync_library_ids();
+    let was = prj.clone();
+    prj.sync_library_ids(&was);
     let ids = &prj.library_ids["title_block"];
     assert_eq!(ids["TB"], tb);
     assert!(ids["TB2"] != tb && crate::uuid::is_v7(&ids["TB2"]));
@@ -176,33 +178,135 @@ fn a_new_item_gets_a_new_id_and_a_shared_id_stays_with_one_item() {
 
 /// The file of an item as version 1 wrote it: the id derived from standard, kind and key.
 #[test]
-fn an_item_file_of_version_1_reads_and_its_id_turns_into_a_uuid_with_the_first_edit() {
-    let prj = with_every_kind();
+fn an_item_file_of_version_1_keeps_its_derived_id_through_a_rename() {
+    let mut prj = with_every_kind();
+    prj.library_ids.clear();
     let mut files = storage::split(&prj).unwrap();
     extract(&mut files).unwrap();
     let path = format!("library/general/title_block/{}.json", storage::file_stem("TB"));
     let derived = derived_id(&KINDS[2], "TB");
     assert_eq!(derived.len(), 32);
-    let old = String::from_utf8(files[&path].clone()).unwrap().replace(&prj.library_ids["title_block"]["TB"], &derived);
-    files.insert(path.clone(), old.clone().into_bytes());
+    let envelope: Envelope = serde_json::from_slice(&files[&path]).unwrap();
+    assert_eq!(envelope.id, derived);
     let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&files)).unwrap();
-    let mut read = storage::join(&back).unwrap().0;
-    // Read: the project keeps no id for it, and the file stays as it is under a save.
-    assert!(read.library_ids.get("title_block").is_none_or(|ids| !ids.contains_key("TB")));
+    let read = storage::join(&back).unwrap().0;
+    // Read: the project keeps no id for it, and the files stay as they are under a save.
+    assert!(read.library_ids.is_empty());
     let mut again = storage::split(&read).unwrap();
     extract(&mut again).unwrap();
-    assert_eq!(std::str::from_utf8(&again[&path]).unwrap(), old);
-    // The first edit gives it a UUIDv7, which then stays.
-    read.sync_library_ids();
-    let id = read.library_ids["title_block"]["TB"].clone();
-    assert!(crate::uuid::is_v7(&id) && id != derived);
-    let mut edited = storage::split(&read).unwrap();
-    extract(&mut edited).unwrap();
-    assert!(std::str::from_utf8(&edited[&path]).unwrap().contains(&id));
-    let mut twice = storage::split(&read).unwrap();
-    extract(&mut twice).unwrap();
-    assert_eq!(twice, edited);
+    assert_eq!(again, files);
+    // A rename keeps the derived id; an item added gets a UUIDv7; the files of the others stay.
+    let mut edited = read.clone();
+    edited.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().name = "TB new".into();
+    edited.layers.push(serde_json::from_str(r#"{"name": "LY9"}"#).unwrap());
+    edited.follow_library_ids(&read);
+    assert_eq!(edited.library_ids["title_block"]["TB new"], derived);
+    assert!(crate::uuid::is_v7(&edited.library_ids["layer"]["LY9"]));
+    assert_eq!(edited.library_ids.values().map(BTreeMap::len).sum::<usize>(), 2, "{:?}", edited.library_ids);
+    let mut written = storage::split(&edited).unwrap();
+    extract(&mut written).unwrap();
+    let renamed = format!("library/general/title_block/{}.json", storage::file_stem("TB new"));
+    assert!(std::str::from_utf8(&written[&renamed]).unwrap().contains(&derived) && !written.contains_key(&path));
+    assert!(written.contains_key(&format!("library/general/layer/{}.json", storage::file_stem("LY9"))));
+    let others: Vec<&String> = files.keys().filter(|p| is_file(p) && !p.ends_with(".order.json") && **p != path).collect();
+    assert!(others.len() > 10);
+    for p in others {
+        assert_eq!(written.get(p), files.get(p), "{p}");
+    }
+}
+
+#[test]
+fn a_reorder_of_the_items_gives_no_ids() {
+    let mut prj = with_every_kind();
+    prj.library_ids.clear();
+    let mut edited = prj.clone();
+    edited.parts.reverse();
+    edited.forms.title_blocks.reverse();
+    assert!(edited.parts.len() > 1 && edited.library_keys() != prj.library_keys());
+    edited.follow_library_ids(&prj);
+    assert!(edited.library_ids.is_empty(), "{:?}", edited.library_ids);
+}
+
+#[test]
+fn the_ids_of_a_kind_left_in_its_record_stay_in_the_index() {
+    let mut prj = with_every_kind();
+    let was = prj.clone();
+    prj.layout.macros.push(serde_json::from_str(r#"{"name": "M1"}"#).unwrap());
+    prj.forms.title_blocks.push(crate::model::forms::Form { name: String::new(), ..Default::default() });
+    prj.follow_library_ids(&was);
+    let (m1, tb) = (prj.library_ids["macro"]["M1"].clone(), prj.library_ids["title_block"]["TB"].clone());
+    assert!(crate::uuid::is_v7(&m1) && crate::uuid::is_v7(&tb));
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    assert!(!files.keys().any(|p| p.starts_with("library/general/macro/") || p.starts_with("library/general/title_block/")));
+    let index = std::str::from_utf8(&files[storage::INDEX]).unwrap();
+    assert!(index.contains(&m1) && index.contains(&tb) && !index.contains(&prj.library_ids["layer"]["LY1"]), "{index}");
+    // Read back and saved again: the same ids, the same files.
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.library_ids, prj.library_ids);
+    let mut again = storage::split(&read).unwrap();
+    extract(&mut again).unwrap();
+    assert_eq!(again, files);
+    // A commit without the record of the kind: its ids stay in the index unless the folder has its files.
+    let mut some = storage::split(&prj).unwrap();
+    some.remove("data/layout.json");
+    extract_with(&mut some, |_| false).unwrap();
+    assert!(std::str::from_utf8(&some[storage::INDEX]).unwrap().contains(&m1));
+    let mut some = storage::split(&prj).unwrap();
+    some.remove("data/layout.json");
+    extract_with(&mut some, |dir| dir.ends_with("/macro/")).unwrap();
+    assert!(!std::str::from_utf8(&some[storage::INDEX]).unwrap().contains(&m1));
+}
+
+/// The project read from `files` with a copy of the file of the title block `TB` whose item is named `TB copy`.
+fn with_a_copy(files: &Files) -> Project {
+    let path = format!("library/general/title_block/{}.json", storage::file_stem("TB"));
+    let mut envelope: serde_json::Value = serde_json::from_slice(&files[&path]).unwrap();
+    envelope["item"]["name"] = "TB copy".into();
+    let mut library = library_of(files);
+    library.insert(format!("library/general/title_block/{}.json", storage::file_stem("TB copy")), serde_json::to_vec(&envelope).unwrap());
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library).unwrap();
+    storage::join(&back).unwrap().0
+}
+
+#[test]
+fn a_copied_item_file_does_not_take_over_the_id_of_its_original() {
+    // With an id of its own.
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let read = with_a_copy(&files);
+    let id = &prj.library_ids["title_block"]["TB"];
+    assert_eq!(&read.library_id("title_block", "TB"), id);
+    assert_ne!(&read.library_id("title_block", "TB copy"), id);
+    // With the derived id of version 1.
+    let mut prj = with_every_kind();
+    prj.library_ids.clear();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let read = with_a_copy(&files);
+    assert!(read.library_ids.is_empty(), "{:?}", read.library_ids);
+    assert_ne!(read.library_id("title_block", "TB copy"), read.library_id("title_block", "TB"));
+    // Two files of their own keys that name one id (a merge): one of them keeps it.
+    let mut prj = with_every_kind();
+    let was = prj.clone();
+    prj.forms.title_blocks.push(crate::model::forms::Form { name: "TB2".into(), ..Default::default() });
+    prj.follow_library_ids(&was);
+    let tb = prj.library_ids["title_block"]["TB"].clone();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let second = format!("library/general/title_block/{}.json", storage::file_stem("TB2"));
+    let text = String::from_utf8(files[&second].clone()).unwrap().replace(&prj.library_ids["title_block"]["TB2"], &tb);
+    files.insert(second, text.into_bytes());
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    let (one, two) = (read.library_id("title_block", "TB"), read.library_id("title_block", "TB2"));
+    assert!(one != two && (one == tb || two == tb), "{one} {two}");
 }
 
 #[test]

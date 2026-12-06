@@ -2149,11 +2149,13 @@ fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     s.edit(Origin::Editor, "edit_part", |p| p.parts[0].description.push_str(" (edited)"));
     assert!(s.prj.library_ids.is_empty(), "an edit of an item's content gives no ids");
     s.edit(Origin::Editor, "add_layer", |p| p.layers.push(serde_json::from_str(r#"{"name": "Hidden"}"#).unwrap()));
-    let id = s.prj.library_ids["part"][&s.prj.parts[0].number].clone();
-    assert!(openecraft_core::uuid::is_v7(&id));
-    let number = format!("{}-NEW", s.prj.parts[0].number);
+    assert!(openecraft_core::uuid::is_v7(&s.prj.library_ids["layer"]["Hidden"]));
+    assert!(!s.prj.library_ids.contains_key("part"), "the items read keep the ids their files name");
+    let old = s.prj.parts[0].number.clone();
+    let number = format!("{old}-NEW");
     let renamed = number.clone();
     s.edit(Origin::Editor, "rename_part", move |p| p.parts[0].number = renamed);
+    let id = openecraft_core::model::Project::derived_library_id("part", &old);
     assert_eq!(s.prj.library_ids["part"][&number], id);
     let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!(stored.library_ids["part"][&number], id);

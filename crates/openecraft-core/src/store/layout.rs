@@ -494,7 +494,8 @@ impl ProjectFolder {
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
         let mut removed = changes.removed.clone();
-        removed.extend(library::extract(&mut records)?);
+        let on_disk = |dir: &str| seen.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
+        removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
         let all = [&changes.pages, &records, &changes.files];
@@ -534,7 +535,7 @@ impl ProjectFolder {
     /// [`ProjectFolder::import`] on the file system `fs`.
     pub fn import_in(fs: &Fs, source: &Path, dir: &Path) -> Result<(ProjectFolder, Conversion, Option<PathBuf>), String> {
         let packed = fs.read(source).ok().filter(|b| archive::is_archive(b));
-        if let Some(bytes) = packed.filter(|b| archive::manifest(b).is_ok_and(|m| m.version >= archive::ARCHIVE_VERSION)) {
+        if let Some(bytes) = packed.filter(|b| archive::manifest(b).is_ok_and(|m| m.version >= archive::FOLDER_ARCHIVE)) {
             let (folder, conv) = ProjectFolder::unpack_in(fs, &bytes, dir)?;
             return Ok((folder, conv, None));
         }
@@ -700,9 +701,10 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// split layout 1 with library files, or the split layout 2 (`storage::LAYOUT`) without
 /// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
-/// library files. A save or commit of an older folder raises it: the versions before do
-/// not take the files of this one.
-const FOLDER_LAYOUT: u32 = 5;
+/// library files; 6 the library files of the twelve kinds with their hidden IDs
+/// (roadmap 3.4). A save or commit of an older folder raises it and writes every file:
+/// the versions before do not take the files of this one.
+const FOLDER_LAYOUT: u32 = 6;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -910,6 +912,7 @@ impl ProjectStore for ProjectFolderStore {
     fn commit(&mut self, changes: &Changeset) -> Result<Revision, String> {
         self.last = Saved::default();
         self.last = self.folder.commit(changes)?;
+        self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
         self.finished()
     }
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
@@ -919,6 +922,11 @@ impl ProjectStore for ProjectFolderStore {
     }
     fn saved(&self) -> Saved {
         self.last
+    }
+    // A folder of an older layout gets the files of this one with the first commit.
+    fn pages_stale(&self, base: &Project) -> Result<bool, String> {
+        let (index, structures) = (self.read_file(storage::INDEX)?, self.read_file("data/structures.json")?);
+        Ok(self.folder.manifest.layout < FOLDER_LAYOUT || storage::pages_stale(index.as_deref(), structures.as_deref(), base))
     }
     // shortcut: loads the whole project for one page, until pages are read on demand (roadmap 3.3)
     fn read_page(&self, id: u64) -> Result<Option<Page>, String> {

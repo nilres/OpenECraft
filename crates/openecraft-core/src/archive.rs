@@ -17,8 +17,11 @@ use serde_json::Value;
 
 pub const ARCHIVE_EXT: &str = "oecz";
 /// Version of the archives of a project folder (`ProjectFolder::archive`): its files as
-/// they are on disk. The newest version this one reads.
-pub const ARCHIVE_VERSION: u32 = 3;
+/// they are on disk. The newest version this one reads. 3 was the first; 4 has the
+/// library files of the twelve kinds (roadmap 3.4), which the versions before miss.
+pub const ARCHIVE_VERSION: u32 = 4;
+/// The first version of the archives of a project folder.
+pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
 const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.

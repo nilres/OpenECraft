@@ -157,6 +157,11 @@ pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String,
     Ok((canonical(&index)?, out))
 }
 
+/// The fields of the project that the index `content` holds, read without writing it again.
+pub(crate) fn index_fields(content: &[u8]) -> Result<BTreeMap<String, Raw>, String> {
+    serde_json::from_slice::<Index>(content).map(|index| index.project).map_err(|e| e.to_string())
+}
+
 /// The files [`split_since`] left out: they are as the project before has them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Kept {

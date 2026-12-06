@@ -386,13 +386,15 @@ impl Session {
 
     /// Makes the changes of a tool one undo step.
     pub fn commit(&mut self) {
-        if self.path.as_deref().is_some_and(layout::is_manifest) {
+        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        if let Some(prj) = &mut self.project {
             // Devices placed in any way get their hidden id now, so it stays the same in every write.
-            if let Some(prj) = &mut self.project {
+            if folder {
                 prj.sync_device_ids();
-                if let Some(h) = &self.history {
-                    prj.follow_library_ids(h.committed());
-                }
+            }
+            // Library items added, removed or renamed get and keep their ids, as in the editor.
+            if let Some(h) = &self.history {
+                prj.follow_library_ids(h.committed());
             }
         }
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {

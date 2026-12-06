@@ -124,72 +124,71 @@ impl Project {
         ]
     }
 
-    /// Whether every library item has its own hidden id and no id is left over.
-    fn library_ids_current(&self) -> bool {
-        let mut seen = BTreeSet::new();
-        let mut kinds = 0;
-        for (kind, keys) in self.library_keys() {
-            if keys.is_empty() {
-                continue;
-            }
-            kinds += 1;
-            let Some(ids) = self.library_ids.get(kind) else { return false };
-            if !keys.iter().all(|k| ids.contains_key(*k)) || ids.len() != keys.iter().collect::<BTreeSet<_>>().len() || !ids.values().all(|id| !id.is_empty() && seen.insert(id.as_str())) {
-                return false;
-            }
-        }
-        kinds == self.library_ids.len()
+    /// The ID of a library item without one of its own in [`Project::library_ids`]: derived
+    /// from the standard `general`, the kind and the key, as the library files of the first
+    /// version named every item (`storage::library`).
+    pub fn derived_library_id(kind: &str, key: &str) -> String {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(format!("general/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
     }
 
-    /// Gives every library item without one a hidden id (a UUIDv7) and drops the ids of
-    /// items that are gone. When the keys of a kind lost one key and gained one since
-    /// the last call, that is a rename: the id goes along. An id two items share stays
-    /// with the first. Called where an edit is committed ([`Project::follow_library_ids`]),
-    /// not when a project is read or built: an item without an id is written with the id
-    /// derived from its key (`storage::library`), so the files of a project stay the same
-    /// until its items are added, removed or renamed.
-    /// shortcut: a rename is told from the keys alone (one gone, one new); the typed ops of 3.5 carry the id instead
-    pub fn sync_library_ids(&mut self) {
-        if self.library_ids_current() {
-            return;
-        }
+    /// The hidden ID of the library item `key` of `kind`: its own, or else the derived one.
+    pub fn library_id(&self, kind: &str, key: &str) -> String {
+        self.library_ids.get(kind).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| Project::derived_library_id(kind, key))
+    }
+
+    /// Gives the library items added since `before` a hidden ID (a UUIDv7) and drops the
+    /// IDs of items that are gone. An item of `before` keeps its ID, also the derived one
+    /// of an item without its own, which [`Project::library_ids`] does not hold: the files
+    /// of the other items stay as they are. When the keys of a kind lost one key and
+    /// gained one, that is a rename and the ID goes along; the typed operations of 3.5 will
+    /// carry the ID instead. An ID two items share stays with the item it is derived
+    /// from, else with the first; the other gets a new one.
+    pub fn sync_library_ids(&mut self, before: &Project) {
+        let prior: BTreeMap<&str, BTreeSet<&str>> = before.library_keys().into_iter().map(|(kind, keys)| (kind, keys.into_iter().collect())).collect();
         let mut old = std::mem::take(&mut self.library_ids);
-        let mut used = BTreeSet::new();
-        let mut out = BTreeMap::new();
+        // The ID of every item by kind and key, and whether it is the one derived from that key.
+        let mut found: Vec<(&'static str, String, String, bool)> = Vec::new();
         for (kind, keys) in self.library_keys() {
-            let mut ids = old.remove(kind).unwrap_or_default();
+            let stored = old.remove(kind).unwrap_or_default();
             let keys: BTreeSet<&str> = keys.into_iter().collect();
-            if keys.is_empty() {
+            let known: BTreeSet<&str> = prior.get(kind).into_iter().flatten().copied().chain(stored.keys().map(String::as_str)).collect();
+            let had = |key: &str| stored.get(key).cloned().unwrap_or_else(|| Project::derived_library_id(kind, key));
+            let gone: Vec<&str> = known.difference(&keys).copied().collect();
+            let new: Vec<&str> = keys.difference(&known).copied().collect();
+            let renamed = match (&gone[..], &new[..]) {
+                ([gone], [new]) => Some((*new, had(gone))),
+                _ => None,
+            };
+            for key in keys {
+                let id = match &renamed {
+                    Some((new, id)) if *new == key => id.clone(),
+                    _ if known.contains(key) => had(key),
+                    _ => String::new(),
+                };
+                let own = id == Project::derived_library_id(kind, key);
+                found.push((kind, key.to_string(), id, own));
+            }
+        }
+        let mut used: BTreeSet<String> = found.iter().filter(|f| f.3).map(|f| f.2.clone()).collect();
+        for (kind, key, id, own) in found {
+            if own {
                 continue;
             }
-            let gone: Vec<String> = ids.keys().filter(|k| !keys.contains(k.as_str())).cloned().collect();
-            let new: Vec<&str> = keys.iter().filter(|k| !ids.contains_key(**k)).copied().collect();
-            if let ([gone], [new]) = (&gone[..], &new[..]) {
-                if let Some(id) = ids.remove(gone) {
-                    ids.insert((*new).to_string(), id);
-                }
-            }
-            let mut kept = BTreeMap::new();
-            for key in keys {
-                let id = ids.remove(key).filter(|id| !id.is_empty() && !used.contains(id)).unwrap_or_else(crate::uuid::v7);
-                used.insert(id.clone());
-                kept.insert(key.to_string(), id);
-            }
-            out.insert(kind.to_string(), kept);
+            let id = if id.is_empty() || !used.insert(id.clone()) { crate::uuid::v7() } else { id };
+            used.insert(id.clone());
+            self.library_ids.entry(kind.to_string()).or_default().insert(key, id);
         }
-        self.library_ids = out;
     }
 
     /// [`Project::sync_library_ids`] after an edit from `before`, when it added, removed or
-    /// renamed library items: an edit of their content alone leaves the ids as they are,
-    /// so that a project read with the ids derived from the keys keeps its files.
+    /// renamed library items: an edit of their content or their order alone leaves the IDs
+    /// as they are.
     pub fn follow_library_ids(&mut self, before: &Project) {
-        if !self.library_ids.is_empty() && self.library_ids_current() {
+        if self.library_ids == before.library_ids && same_library_keys(self, before) {
             return;
         }
-        if self.library_ids != before.library_ids || self.library_keys() != before.library_keys() {
-            self.sync_library_ids();
-        }
+        self.sync_library_ids(before);
     }
 
     /// Calls `sym` with every symbol on a page and parked in an option, `cable` with the text and
@@ -606,6 +605,11 @@ fn page_refs(
     for c in pg.cable_defs.iter_mut().filter(|c| !c.cable.is_empty() || c.cable_ref.id().is_some()) {
         cable(cables, &mut c.cable, &mut c.cable_ref);
     }
+}
+
+/// Whether `a` and `b` hold the same library items by kind and key, in any order.
+fn same_library_keys(a: &Project, b: &Project) -> bool {
+    a.library_keys().into_iter().zip(b.library_keys()).all(|((_, x), (_, y))| x == y || x.iter().collect::<BTreeSet<_>>() == y.iter().collect::<BTreeSet<_>>())
 }
 
 #[cfg(test)]

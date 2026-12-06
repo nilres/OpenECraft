@@ -257,7 +257,8 @@ pub struct Project {
     #[serde(rename = "names", skip_serializing_if = "names::Stored::skip")]
     pub stored_names: names::Stored,
     /// The hidden IDs of the library items (UUIDv7, roadmap 3.4) by kind and key
-    /// ([`Project::sync_library_ids`]): the ID follows a rename. A project folder writes
+    /// ([`Project::sync_library_ids`]): the ID follows a rename. An item without one has
+    /// the ID derived from its key ([`Project::library_id`]). A project folder writes
     /// them into the library files (`storage::library`), not into `project.json`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub library_ids: BTreeMap<String, BTreeMap<String, String>>,
