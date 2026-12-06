@@ -25,6 +25,10 @@ pub struct Session {
     /// keys it by, and whether its client number was registered when it was read and is
     /// not in the files yet ([`openecraft_core::working_copy`]).
     working: Option<(String, bool)>,
+    /// The project folder looks like a copy made by hand of the folder of this manifest
+    /// (`layout::recognise`): `open_project` says so and `new_project_id` gives it an ID
+    /// of its own.
+    pub copy_of: Option<String>,
     /// Project as last opened / saved; `None` if it was never saved.
     saved: Option<Project>,
     /// The pages of the project folder were compared with `saved` since it was read: they name
@@ -71,6 +75,7 @@ impl Session {
             archive: None,
             tracked: None,
             working: None,
+            copy_of: None,
             saved: None,
             rows_checked: false,
             history: None,
@@ -148,6 +153,7 @@ impl Session {
             let registered = prj.work_here(&key);
             (key, registered)
         });
+        self.copy_of = copy_of(path.as_deref());
         self.tracked = tracked;
         match &mut self.history {
             Some(h) => {
@@ -315,6 +321,7 @@ impl Session {
     /// registration is written with the next change.
     fn work_on_copy(&mut self) {
         self.working = None;
+        self.copy_of = copy_of(self.path.as_deref());
         let Some(key) = self.path.as_deref().and_then(layout::project_key) else { return };
         let Some(prj) = self.project.as_mut() else { return };
         let registered = prj.work_here(&key);
@@ -325,6 +332,26 @@ impl Session {
             saved.next_id = prj.next_id;
         }
         self.working = Some((key, registered));
+    }
+
+    /// Gives the open project folder a new project ID; it then creates its objects under
+    /// a client number registered with the new ID. The counter of the old ID is kept
+    /// first: the folder it was copied from goes on with it. Returns the new ID.
+    pub fn new_project_id(&mut self) -> Result<String, String> {
+        self.refuse_write()?;
+        let manifest = self.path.clone().filter(|p| layout::is_manifest(p)).ok_or_else(|| tr("Only a project folder (.oecproj) has a project ID").to_string())?;
+        self.keep_counter()?;
+        let id = layout::renew_id(&manifest)?;
+        self.work_on_copy();
+        Ok(id)
+    }
+
+    /// The copy keeps the project ID of its original: it is no longer told as a copy.
+    pub fn keep_project_id(&mut self) -> Result<(), String> {
+        let manifest = self.path.clone().filter(|p| layout::is_manifest(p)).ok_or_else(|| tr("Only a project folder (.oecproj) has a project ID").to_string())?;
+        layout::keep_place(&manifest);
+        self.copy_of = None;
+        Ok(())
     }
 
     /// Keeps the counter of a working copy in the computer's record.
@@ -440,6 +467,15 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
 
 fn no_project() -> String {
     tr("No project is open: use open_project or new_project first").to_string()
+}
+
+/// The manifest of the folder the project folder `path` looks like a copy of
+/// (`layout::recognise`, which records the place of the folder otherwise).
+fn copy_of(path: Option<&Path>) -> Option<String> {
+    match path.filter(|p| layout::is_manifest(p)).map(layout::recognise)? {
+        openecraft_core::working_copy::Place::Copy { of } => Some(of),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

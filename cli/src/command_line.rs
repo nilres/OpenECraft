@@ -94,6 +94,8 @@ pub fn run(argv: &[String]) -> Result<String, String> {
             let mut changed = json!({});
             tools::project::add_changed(&session, &mut changed)?;
             let mut result = tools::call(&mut session, tool, &params)?;
+            // A folder copied by hand, unless the command gave it an ID or kept it.
+            tools::project::add_copy(&session, &mut changed);
             session.write_back()?;
             if let (Some(found), serde_json::Value::Object(out)) = (changed.as_object().filter(|c| !c.is_empty()), &mut result) {
                 out.extend(found.clone());
