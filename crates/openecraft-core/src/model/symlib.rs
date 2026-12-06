@@ -52,6 +52,10 @@ pub struct UserSymbol {
     pub class: String,
     pub func: Func,
     pub domain: SymbolDomain,
+    /// A single-line representation: one drawn point stands for the conductors of all
+    /// poles (`crate::singleline`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub single_line: bool,
     /// Direction and signal of a PLC connection point without channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plc_point: Option<crate::symbols::PlcPoint>,
