@@ -564,6 +564,7 @@ Rated diversity factor	定格分散係数
 Rated power	定格出力
 Rated voltage	定格電圧
 Read only	読み取り専用
+Rear	背面
 Rear wall	背板
 Reason for the test	試験の理由
 Rectangle	四角形
@@ -717,10 +718,12 @@ Text	テキスト
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
+The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The sign-in was cancelled	サインインはキャンセルされました

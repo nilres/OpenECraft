@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag 
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Een bestand met dezelfde naam in de map krijgt een nieuwe versie (uit- en ingecheckt), anders wordt het bestand toegevoegd
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Een map met één klein bestand per pagina, apparaat en artikel in plaats van één projectbestand, voor versiebeheer zoals git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Frame achter de deur dat op zijn scharnieren uitzwenkt: klik in de 3D-weergave op de kast (of op het getoonde vlak) om het te plaatsen en sleep daarna de grepen om het te verplaatsen
+A further view of the model beside the others, at the same scale	Nog een aanzicht van het model naast de andere, op dezelfde schaal
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
 A level on top of the highest one	Een verdieping boven de hoogste
 A local file opens locally, a server project is opened on the project server again	Een lokaal bestand opent lokaal, een serverproject wordt opnieuw op de projectserver geopend
@@ -126,6 +127,7 @@ Add the missing ones	Ontbrekende toevoegen
 Add to device	Aan apparaat toevoegen
 Add to the pre-planning	Aan de voorplanning toevoegen
 Add user	Gebruiker toevoegen
+Add view	Aanzicht toevoegen
 Added to both ends of the length for the cut length (insertion depth)	Wordt voor de snijlengte aan beide uiteinden bij de lengte opgeteld (insteekdiepte)
 Added to each cable end in the enclosure	Wordt aan elk kabeleinde in de behuizing toegevoegd
 Added {} to Vault	{} toegevoegd aan Vault
@@ -735,6 +737,7 @@ Door hinge	Deurscharnieren
 Door open	Deur open
 Door opening angle	Openingshoek van de deur
 Door: {} devices, {} cutouts	Deur: {} apparaten, {} uitsparingen
+Doors closed	Deuren gesloten
 Dot	Punt
 Double door	Dubbele deur
 Double-click	Dubbelklik
@@ -1709,6 +1712,7 @@ Output to another project	Uitvoer naar een ander project
 Output to project…	Uitvoeren naar project…
 Outputs	Uitgangen
 Outside the plot boundary: {}	Buiten de perceelgrens: {}
+Overall dimensions	Buitenmaten
 Overhang	Overstek
 Own colour	Eigen kleur
 Own drawn form	Zelf getekend formulier
@@ -2222,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Seconden van een wijzigi
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
 Section {} is now section {}	Sectie {} is nu sectie {}
+Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengewerkt aanzicht en maten hieronder horen bij aanzicht 1.
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment {}	Segment {}
@@ -2527,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
+The enclosures bayed with this one beside it, as they stand in the line-up	De kasten die naast deze zijn aangebouwd, zoals ze in de rij staan
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
@@ -2547,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	Het logo uit de projecte
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	De logo's van de catalogi van de fabrikanten op de artikelserver, naast de details van een artikel
 The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
 The model declined the request.	Het model heeft de aanvraag geweigerd.
 The model gave no answer.	Het model gaf geen antwoord.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	De combinatietoetsen waarmee het wiel zijwaarts verschuift of zoomt, stelt u in onder Combinatietoetsen.
@@ -2734,6 +2741,7 @@ Vertically	Verticaal
 Via:	Via:
 View	Beeld
 View buttons	Weergaveknoppen
+View {}	Aanzicht {}
 Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
@@ -2771,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
 Whole building	Heel gebouw
+Whole line-up	Hele rij
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)

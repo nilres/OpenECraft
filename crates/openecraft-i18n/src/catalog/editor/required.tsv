@@ -99,6 +99,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Ein Ordner mit je einer kleinen Datei pro Seite, Betriebsmittel und Artikel statt einer Projektdatei, für die Versionsverwaltung wie git	Un dossier avec un petit fichier par page, appareil et article au lieu d'un seul fichier de projet, pour la gestion de versions comme git	Una carpeta con un archivo pequeño por página, dispositivo y artículo en lugar de un único archivo de proyecto, para el control de versiones como git
 A format of more than {} steps is slow; one may take at most {}	Ein Format mit mehr als {} Schritten ist langsam; höchstens {} sind erlaubt	Un format de plus de {} étapes est lent ; il peut en prendre {} au plus	Un formato de más de {} pasos es lento; puede usar {} como máximo
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rahmen hinter der Tür, der an seinen Scharnieren ausschwenkt: in der 3D-Ansicht auf den Schrank klicken (oder auf die gezeigte Fläche), um ihn einzusetzen; danach an seinen Griffen ziehen, um ihn zu verschieben	Cadre derrière la porte qui pivote sur ses charnières : cliquez sur l'armoire dans la vue 3D (ou sur la face affichée) pour le poser, puis faites glisser ses poignées pour le déplacer	Bastidor detrás de la puerta que pivota sobre sus bisagras: haga clic en el armario en la vista 3D (o en la cara mostrada) para colocarlo y arrastre después sus tiradores para moverlo
+A further view of the model beside the others, at the same scale	Eine weitere Ansicht des Modells neben den anderen, im gleichen Maßstab	Une vue supplémentaire du modèle à côté des autres, à la même échelle	Otra vista del modelo junto a las demás, a la misma escala
 A hidden or locked layer cannot take new items	Eine ausgeblendete oder gesperrte Ebene nimmt keine neuen Elemente auf	Un calque masqué ou verrouillé ne peut pas recevoir de nouveaux éléments	Una capa oculta o bloqueada no puede recibir elementos nuevos
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Ein großer Text quer über jede Seite, z. B. ENTWURF, während eine Revision vorbereitet wird; Texte nehmen Platzhalter, leer: kein Stempel.	Un grand texte en travers de chaque page, p. ex. BROUILLON pendant la préparation d'une révision ; les textes acceptent des variables, vide : pas de tampon.	Un texto grande a través de cada página, p. ej. BORRADOR mientras se prepara una revisión; los textos admiten marcadores, vacío: sin sello.
 A level below the lowest one	Eine Ebene unter der untersten	Un niveau sous le plus bas	Un nivel bajo el más bajo
@@ -181,6 +182,7 @@ Add the missing ones	Fehlende hinzufügen	Ajouter ceux qui manquent	Añadir los 
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
 Add to the pre-planning	In die Vorplanung übernehmen	Ajouter à la pré-étude	Añadir a la preplanificación
 Add user	Benutzer hinzufügen	Ajouter un utilisateur	Añadir usuario
+Add view	Ansicht hinzufügen	Ajouter une vue	Añadir vista
 Added to both ends of the length for the cut length (insertion depth)	Wird für die Schnittlänge an beiden Enden zur Länge addiert (Einstecktiefe)	Ajoutée aux deux extrémités pour la longueur de coupe (profondeur d'insertion)	Se suma a ambos extremos para la longitud de corte (profundidad de inserción)
 Added to each cable end in the enclosure	Wird jedem Kabelende im Schrank hinzugefügt	Ajoutée à chaque extrémité de câble dans l'armoire	Se añade a cada extremo de manguera en el armario
 Added {} symbols. {} variants have unresolved graphics or functions.	{} Symbole hinzugefügt. {} Varianten enthalten ungeklärte Grafiken oder Funktionen.	{} symboles ajoutés. {} variantes contiennent des graphiques ou fonctions non résolus.	{} símbolos añadidos. {} variantes contienen gráficos o funciones sin resolver.
@@ -937,6 +939,7 @@ Door in a wall of the room: click on the wall in the floor plan or in the view o
 Door open	Tür offen	Porte ouverte	Puerta abierta
 Door opening angle	Öffnungswinkel der Tür	Angle d'ouverture de la porte	Ángulo de apertura de la puerta
 Door: {} devices, {} cutouts	Tür: {} Betriebsmittel, {} Ausschnitte	Porte : {} appareils, {} découpes	Puerta: {} dispositivos, {} recortes
+Doors closed	Türen geschlossen	Portes fermées	Puertas cerradas
 Dot	Punkt	Point	Punto
 Double door	Zweiflügelig	Porte double	Puerta doble
 Double-click	Doppelklick	Double-clic	Doble clic
@@ -2114,6 +2117,7 @@ Outputs	Ausgänge	Sorties	Salidas
 Outside the curves of IEC/TR 60890: their last value is taken	Außerhalb der Kurven von IEC/TR 60890: ihr letzter Wert wird genommen	En dehors des courbes de l'IEC/TR 60890 : leur dernière valeur est prise	Fuera de las curvas de IEC/TR 60890: se toma su último valor
 Outside the plot boundary: {}	Außerhalb der Grundstücksgrenze: {}	Hors de la limite du terrain : {}	Fuera del límite de la parcela: {}
 Over the rooms of the building with its eaves on top of the highest level	Über den Räumen des Gebäudes mit der Traufe auf der obersten Ebene	Au-dessus des salles du bâtiment, l'égout sur le niveau le plus haut	Sobre las salas del edificio con el alero sobre el nivel más alto
+Overall dimensions	Gesamtmaße	Cotes hors tout	Dimensiones totales
 Overhang	Überstand	Débord	Vuelo
 Overridden: inherited value is {}	Überschrieben: geerbter Wert ist {}	Remplacé : la valeur héritée est {}	Anulado: el valor heredado es {}
 Own arrangement	Eigene Anordnung	Disposition propre	Disposición propia
@@ -2722,6 +2726,7 @@ Section properties	Abschnittseigenschaften	Propriétés de la section	Propiedade
 Section properties…	Abschnittseigenschaften…	Propriétés de la section…	Propiedades de la sección…
 Section view on or off	Schnittansicht ein oder aus	Vue en coupe activée ou désactivée	Vista en corte activada o desactivada
 Section {} is now section {}	Abschnitt {} ist jetzt Abschnitt {}	La section {} est maintenant la section {}	La sección {} ahora es la sección {}
+Section, exploded view and dimensions below belong to view 1.	Schnitt, Explosionsansicht und Bemaßungen darunter gehören zu Ansicht 1.	La coupe, la vue éclatée et les cotes ci-dessous appartiennent à la vue 1.	La sección, la vista explosionada y las cotas de abajo pertenecen a la vista 1.
 See through the walls and floors of the rooms in the 3D view: the flush-mounted lines in them are seen	Durch die Wände und Böden der Räume in der 3D-Ansicht sehen: die Unterputzleitungen darin werden sichtbar	Voir à travers les murs et les sols des salles dans la vue 3D : les lignes encastrées y sont visibles	Ver a través de las paredes y suelos de las salas en la vista 3D: se ven las líneas empotradas en ellos
 See-through PV modules	PV-Module durchsichtig	Modules photovoltaïques transparents	Módulos fotovoltaicos transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Ansicht auf die Steckseiten; die Farben sind die der Adern und Kabeladern an den Pins.	Vue sur les faces d'accouplement ; les couleurs sont celles des fils et des conducteurs de câble aux broches.	Vista de las caras de acoplamiento; los colores son los de los cables y conductores en los pines.
@@ -3097,6 +3102,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Das Element wird nur gezeichnet, wenn dieser Text mit seinen Platzhaltern nicht leer ist, z. B. die Zeilen einer Revisionstabelle	L'élément n'est dessiné que si ce texte avec ses variables n'est pas vide, p. ex. les lignes d'un tableau des révisions	El elemento solo se dibuja si este texto con sus marcadores no está vacío, p. ej. las filas de una tabla de revisiones
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Der gezeigte Schrank oder Raum (sein Name) und seine Ansicht: eine Seite, der Grundriss oder 3D	L'armoire ou la pièce affichée (son nom) et sa vue : une face, le plan ou la 3D	El armario o la sala mostrados (su nombre) y su vista: una cara, la planta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Der Schrank steht mit seiner linken Seite an der rechten Seite des gewählten; Drähte laufen durch Kabeldurchführungen hinüber	L'armoire est placée avec son côté gauche contre le côté droit de celle choisie ; les fils passent par des passages de câbles	El armario se coloca con su lado izquierdo contra el lado derecho del elegido; los cables pasan por pasos de cables
+The enclosures bayed with this one beside it, as they stand in the line-up	Die an dieses Gehäuse angereihten Gehäuse daneben, wie sie in der Anreihung stehen	Les armoires juxtaposées à celle-ci à côté d'elle, telles qu'elles se trouvent dans la juxtaposition	Las envolventes acopladas a esta a su lado, tal como están en la fila
 The endpoint cannot start: {}	Der Endpunkt kann nicht starten: {}	Le point d'accès ne peut pas démarrer : {}	El punto de acceso no puede iniciarse: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Die Fläche des Schaltschranks, zu der das Blech parallel liegt: Lage und Abstand werden auf und von dieser Fläche gemessen	La face de l'armoire à laquelle la tôle est parallèle : sa position et sa distance sont mesurées sur cette face et à partir d'elle	La cara del armario a la que la chapa es paralela: su posición y su distancia se miden sobre esa cara y desde ella
 The file could not be imported as parts.	Die Datei konnte nicht als Artikel importiert werden.	Le fichier n'a pas pu être importé comme articles.	El archivo no se pudo importar como artículos.
@@ -3128,6 +3134,7 @@ The low eaves at the rear or left instead of the front or right	Die niedrige Tra
 The macro library has no page macros (Macros › Save page as macro…).	Die Makrobibliothek hat keine Seitenmakros (Makros › Seite als Makro speichern…).	La bibliothèque de macros n'a pas de macros de page (Macros › Enregistrer la page comme macro…).	La biblioteca de macros no tiene macros de página (Macros › Guardar página como macro…).
 The macro {} uses {} property definitions the project does not have:	Das Makro {} verwendet {} Eigenschaftsdefinitionen, die das Projekt nicht hat:	La macro {} utilise {} définitions de propriétés que le projet n'a pas :	La macro {} usa {} definiciones de propiedades que el proyecto no tiene:
 The messages of the project check go along with the request	Die Meldungen der Projektprüfung gehen mit der Anfrage mit	Les messages du contrôle du projet accompagnent la requête	Los mensajes de la comprobación del proyecto acompañan a la solicitud
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Die Mitte der Ansicht auf der Seite in mm von der linken oberen Ecke des Zeichnungsbereichs; sonst neben den anderen Ansichten	Le milieu de la vue sur la page en mm depuis le coin supérieur gauche de la zone de dessin ; sinon à côté des autres vues	El centro de la vista en la página en mm desde la esquina superior izquierda del área de dibujo; si no, junto a las demás vistas
 The model declined the request.	Das Modell hat die Anfrage abgelehnt.	Le modèle a refusé la requête.	El modelo rechazó la solicitud.
 The model gave no answer.	Das Modell hat nicht geantwortet.	Le modèle n'a pas répondu.	El modelo no dio ninguna respuesta.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Die Zusatztasten, mit denen das Mausrad seitwärts verschiebt oder zoomt, werden unter Zusatztasten eingestellt.	Les touches de modification qui font défiler la molette latéralement ou zoomer se règlent sous Touches de modification.	Las teclas modificadoras que hacen que la rueda desplace hacia los lados o haga zoom se ajustan en Teclas modificadoras.
@@ -3376,6 +3383,7 @@ Vertically	Vertikal	Verticalement	Verticalmente
 Via:	Über:	Via :	Por:
 View	Ansicht	Affichage	Ver
 View buttons	Ansichtsschaltflächen	Boutons d'affichage	Botones de vista
+View {}	Ansicht {}	Vue {}	Vista {}
 Visibility	Sichtbarkeit	Visibilité	Visibilidad
 Visible	Sichtbar	Visible	Visible
 Voltage (line to line)	Spannung (Außenleiter)	Tension (entre phases)	Tensión (entre fases)
@@ -3421,6 +3429,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Wo die Verbindung beginnt und endet: ein Anschluss aus den Artikeldaten, ein aus der Funktionsschablone erzeugter oder die Gerätemitte, wenn kein Anschluss passt	Où le fil commence et se termine : un point de connexion des données de l'article, un point généré à partir du modèle de fonctions ou le centre de l'appareil si aucun point ne correspond	Dónde empieza y termina el cable: un punto de conexión de los datos del artículo, uno generado a partir de la plantilla de funciones o el centro del equipo si no coincide ningún punto
 Who created the project on the project server and when; not the drawing author below	Wer das Projekt wann auf dem Projektserver angelegt hat; nicht der Ersteller der Zeichnung unten	Qui a créé le projet sur le serveur de projets et quand ; pas l'auteur du dessin ci-dessous	Quién creó el proyecto en el servidor de proyectos y cuándo; no el autor del dibujo de abajo
 Whole building	Ganzes Gebäude	Bâtiment entier	Edificio completo
+Whole line-up	Ganze Anreihung	Juxtaposition entière	Fila completa
 Whole words	Ganze Wörter	Mots entiers	Palabras completas
 Width / going	Breite / Auftritt	Largeur / giron	Ancho / huella
 Width / height (mm)	Breite / Höhe (mm)	Largeur / hauteur (mm)	Ancho / alto (mm)

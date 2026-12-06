@@ -564,6 +564,7 @@ Rated diversity factor	정격 부등률
 Rated power	정격 전력
 Rated voltage	정격 전압
 Read only	읽기 전용
+Rear	뒤
 Rear wall	후면벽
 Reason for the test	시험 사유
 Rectangle	사각형
@@ -717,10 +718,12 @@ Text	텍스트
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
+The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
 The macro needs a name	매크로에 이름이 필요합니다
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The sign-in was cancelled	로그인이 취소되었습니다

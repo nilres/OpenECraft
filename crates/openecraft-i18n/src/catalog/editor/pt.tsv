@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Arrastar para cima ou pa
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Um arquivo de mesmo nome na pasta recebe uma nova versão (check-out e check-in), caso contrário o arquivo é adicionado
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Uma pasta com um arquivo pequeno por página, dispositivo e artigo em vez de um único arquivo de projeto, para controle de versão como o git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Quadro atrás da porta que bascula nas dobradiças: clique no armário na vista 3D (ou na face mostrada) para colocá-lo e depois arraste as alças para movê-lo
+A further view of the model beside the others, at the same scale	Outra vista do modelo ao lado das demais, na mesma escala
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Um texto grande em cada página, p. ex. RASCUNHO enquanto uma revisão é preparada; os textos aceitam marcadores, vazio: sem carimbo.
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
@@ -126,6 +127,7 @@ Add the missing ones	Adicionar os que faltam
 Add to device	Adicionar ao dispositivo
 Add to the pre-planning	Adicionar ao pré-planejamento
 Add user	Adicionar usuário
+Add view	Adicionar vista
 Added to both ends of the length for the cut length (insertion depth)	Adicionada às duas extremidades do comprimento para o comprimento de corte (profundidade de inserção)
 Added to each cable end in the enclosure	Adicionada a cada extremidade de cabo no gabinete
 Added {} to Vault	{} adicionado ao Vault
@@ -735,6 +737,7 @@ Door hinge	Dobradiças da porta
 Door open	Porta aberta
 Door opening angle	Ângulo de abertura da porta
 Door: {} devices, {} cutouts	Porta: {} dispositivos, {} recortes
+Doors closed	Portas fechadas
 Dot	Ponto
 Double door	Porta dupla
 Double-click	Clique duplo
@@ -1709,6 +1712,7 @@ Output to another project	Emitir para outro projeto
 Output to project…	Emitir para projeto…
 Outputs	Saídas
 Outside the plot boundary: {}	Fora do limite do terreno: {}
+Overall dimensions	Dimensões totais
 Overhang	Beiral saliente
 Own colour	Cor própria
 Own drawn form	Formulário desenhado próprio
@@ -2222,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Segundos entre uma alter
 Section properties	Propriedades da seção
 Section properties…	Propriedades da seção…
 Section {} is now section {}	A seção {} agora é a seção {}
+Section, exploded view and dimensions below belong to view 1.	Corte, vista explodida e cotas abaixo pertencem à vista 1.
 See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment {}	Segmento {}
@@ -2527,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
+The enclosures bayed with this one beside it, as they stand in the line-up	Os invólucros acoplados a este ao seu lado, como estão na fila
 The endpoint cannot start: {}	O endpoint não pode iniciar: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
@@ -2547,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	O logotipo das proprieda
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Os logotipos dos catálogos dos fabricantes no servidor de peças, ao lado dos detalhes de uma peça
 The macro library has no page macros (Macros › Save page as macro…).	A biblioteca de macros não tem macros de página (Macros › Salvar página como macro…).
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
 The model declined the request.	O modelo recusou a solicitação.
 The model gave no answer.	O modelo não deu resposta.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	As teclas modificadoras que fazem a roda mover para os lados ou aplicar zoom são definidas em Teclas modificadoras.
@@ -2734,6 +2741,7 @@ Vertically	Verticalmente
 Via:	Via:
 View	Exibir
 View buttons	Botões de visualização
+View {}	Vista {}
 Visible	Visível
 Voltage (line to line)	Tensão (entre fases)
 Voltage at maximum power	Tensão na potência máxima
@@ -2771,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Onde o fio começa e termina: um ponto de conexão dos dados da peça, um gerado a partir do modelo de função ou o centro do dispositivo, se nenhum ponto de conexão corresponder
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Whole building	Edifício inteiro
+Whole line-up	Fila inteira
 Whole words	Palavras inteiras
 Width / going	Largura / piso
 Width / height (mm)	Largura / altura (mm)

@@ -62,6 +62,7 @@ A drag up or down tilts the 3D view the other way round	上下にドラッグす
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	フォルダー内に同名のファイルがある場合は新しいバージョンになり (チェックアウトとチェックイン)、ない場合はファイルが追加されます
 A folder with one small file per page, device and part instead of one project file, for version control such as git	1 つのプロジェクトファイルの代わりに、ページ、機器、部品ごとに小さなファイルを持つフォルダー。git などのバージョン管理用
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
+A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
@@ -125,6 +126,7 @@ Add the missing ones	不足分を追加
 Add to device	デバイスに追加
 Add to the pre-planning	事前計画に追加
 Add user	ユーザーを追加
+Add view	ビューを追加
 Added to both ends of the length for the cut length (insertion depth)	切断長を求めるために長さの両端に加算されます (差し込み深さ)
 Added to each cable end in the enclosure	エンクロージャー内の各ケーブル端に加算されます
 Added {} to Vault	{} を Vault に追加しました
@@ -723,6 +725,7 @@ Door hinge	扉のヒンジ
 Door open	扉を開く
 Door opening angle	ドアの開き角度
 Door: {} devices, {} cutouts	扉: デバイス {} 個、切り欠き {} 個
+Doors closed	扉を閉じる
 Dot	点
 Double door	両開き
 Double-click	ダブルクリック
@@ -1680,6 +1683,7 @@ Output to another project	別のプロジェクトに出力
 Output to project…	プロジェクトに出力…
 Outputs	出力
 Outside the plot boundary: {}	敷地境界の外：{}
+Overall dimensions	外形寸法
 Overhang	軒の出
 Own colour	独自の色
 Own drawn form	独自に描画したフォーム
@@ -2185,6 +2189,7 @@ Seconds from a change to its automatic save (10 to 600)	変更から自動保存
 Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
 Section {} is now section {}	セクション {} はセクション {} になりました
+Section, exploded view and dimensions below belong to view 1.	下の断面、分解図、寸法はビュー 1 に属します。
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}
@@ -2484,6 +2489,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
+The enclosures bayed with this one beside it, as they stand in the line-up	この盤に連結された盤を、列に並んでいるとおりに横に表示
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
@@ -2504,6 +2510,7 @@ The logo of the project properties, e.g. the customer's	プロジェクトのプ
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部品サーバーにあるメーカーのカタログのロゴを、部品の詳細の横に表示します
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。
 The model gave no answer.	モデルから回答がありませんでした。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	ホイールで横にパンまたはズームするモディファイアキーは「モディファイアキー」で設定します。
@@ -2689,6 +2696,7 @@ Vertically	垂直方向
 Via:	経由:
 View	表示
 View buttons	表示ボタン
+View {}	ビュー {}
 Visible	表示
 Voltage (line to line)	電圧 (線間)
 Voltage at maximum power	最大出力時の電圧
@@ -2726,6 +2734,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	電線の始点と終点: 部品データの接続ポイント、機能テンプレートから生成された接続ポイント、または一致する接続ポイントがない場合はデバイスの中心
 Who created the project on the project server and when; not the drawing author below	プロジェクトサーバーでプロジェクトを作成したユーザーと日時。下の図面作成者ではありません
 Whole building	建物全体
+Whole line-up	列全体
 Whole words	単語単位
 Width / going	幅 / 踏面
 Width / height (mm)	幅 / 高さ (mm)

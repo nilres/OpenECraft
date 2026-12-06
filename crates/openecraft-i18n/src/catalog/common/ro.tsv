@@ -570,6 +570,7 @@ Rated diversity factor	Factor nominal de diversitate
 Rated power	Putere nominală
 Rated voltage	Tensiune nominală
 Read only	Doar citire
+Rear	Spate
 Rear wall	Perete din spate
 Reason for the test	Motivul verificării
 Rectangle	Dreptunghi
@@ -724,10 +725,12 @@ Text	Text
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
+The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The sign-in was cancelled	Autentificarea a fost anulată

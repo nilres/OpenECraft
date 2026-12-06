@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Felfelé vagy lefelé h�
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	A mappában lévő azonos nevű fájl új verziót kap (kivétel és beadás), különben a fájl hozzáadódik
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Mappa oldalanként, készülékenként és cikkenként egy kis fájllal egyetlen projektfájl helyett, verziókezeléshez, például githez
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
+A further view of the model beside the others, at the same scale	A modell egy további nézete a többi mellett, azonos léptékben
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Nagy szöveg minden oldalon keresztben, pl. TERVEZET, amíg egy revízió készül; a szövegek helyőrzőket fogadnak, üres: nincs bélyegző.
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
@@ -126,6 +127,7 @@ Add the missing ones	A hiányzók hozzáadása
 Add to device	Hozzáadás a készülékhez
 Add to the pre-planning	Hozzáadás az előtervezéshez
 Add user	Felhasználó hozzáadása
+Add view	Nézet hozzáadása
 Added to both ends of the length for the cut length (insertion depth)	A vágási hosszhoz a hossz mindkét végén hozzáadódik (bedugási mélység)
 Added to each cable end in the enclosure	A szekrényben minden kábelvéghez hozzáadódik
 Added {} to Vault	{} hozzáadva a Vaulthoz
@@ -735,6 +737,7 @@ Door hinge	Ajtózsanérok
 Door open	Ajtó nyitva
 Door opening angle	Ajtó nyitási szöge
 Door: {} devices, {} cutouts	Ajtó: {} készülék, {} kivágás
+Doors closed	Ajtók csukva
 Dot	Pont
 Double door	Kétszárnyú ajtó
 Double-click	Dupla kattintás
@@ -1709,6 +1712,7 @@ Output to another project	Kiadás másik projektbe
 Output to project…	Kiadás projektbe…
 Outputs	Kimenetek
 Outside the plot boundary: {}	A telekhatáron kívül: {}
+Overall dimensions	Befoglaló méretek
 Overhang	Túlnyúlás
 Own colour	Saját szín
 Own drawn form	Saját rajzolt űrlap
@@ -2222,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Másodpercek egy módos�
 Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
+Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
@@ -2527,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	A megjelenített szekrény vagy helyiség (a neve) és a nézete: egy oldal, az alaprajz vagy a 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	A szekrény bal oldalával a kiválasztott szekrény jobb oldalához áll; a vezetékek kábelátvezetéseken át futnak közöttük
+The enclosures bayed with this one beside it, as they stand in the line-up	Az ehhez sorolt szekrények mellette, ahogy a sorban állnak
 The endpoint cannot start: {}	A végpont nem tud elindulni: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A szekrény felülete, amellyel a lemez párhuzamos: helyét és távolságát ezen a felületen és ettől mérik
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
@@ -2547,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	A projekt tulajdonságai
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	A gyártói katalógusok logói az alkatrész-kiszolgálón, egy alkatrész részletei mellett
 The macro library has no page macros (Macros › Save page as macro…).	A makrókönyvtárban nincsenek oldalmakrók (Makrók › Oldal mentése makróként…).
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	A nézet közepe az oldalon mm-ben a rajzterület bal felső sarkától; különben a többi nézet mellett
 The model declined the request.	A modell elutasította a kérést.
 The model gave no answer.	A modell nem adott választ.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	A módosítóbillentyűk, amelyekkel a görgő oldalra mozgat vagy nagyít, a Módosítóbillentyűk részben állíthatók be.
@@ -2734,6 +2741,7 @@ Vertically	Függőlegesen
 Via:	Érintendő:
 View	Nézet
 View buttons	Nézetgombok
+View {}	{}. nézet
 Visible	Látható
 Voltage (line to line)	Feszültség (vonali)
 Voltage at maximum power	Feszültség maximális teljesítménynél
@@ -2771,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	A vezeték kezdete és vége: az alkatrészadatokból származó csatlakozási pont, a funkciósablonból generált pont, vagy a készülék közepe, ha egyik csatlakozási pont sem egyezik
 Who created the project on the project server and when; not the drawing author below	Ki és mikor hozta létre a projektet a projektszerveren; nem a lenti rajz szerzője
 Whole building	Egész épület
+Whole line-up	Teljes sor
 Whole words	Csak teljes szavak
 Width / going	Szélesség / fellépő
 Width / height (mm)	Szélesség / magasság (mm)

@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Yukarı veya aşağı s�
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Klasörde aynı adlı bir dosya varsa yeni bir sürüm alır (kullanıma alınıp iade edilir), aksi halde dosya eklenir
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Tek bir proje dosyası yerine her sayfa, cihaz ve parça başına küçük bir dosya içeren klasör, git gibi sürüm denetimi için
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
+A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
@@ -126,6 +127,7 @@ Add the missing ones	Eksikleri ekle
 Add to device	Cihaza ekle
 Add to the pre-planning	Ön planlamaya ekle
 Add user	Kullanıcı ekle
+Add view	Görünüş ekle
 Added to both ends of the length for the cut length (insertion depth)	Kesim uzunluğu için uzunluğun her iki ucuna eklenir (yerleştirme derinliği)
 Added to each cable end in the enclosure	Pano içindeki her kablo ucuna eklenir
 Added {} to Vault	{} Vault'a eklendi
@@ -735,6 +737,7 @@ Door hinge	Kapı menteşesi
 Door open	Kapı açık
 Door opening angle	Kapı açılma açısı
 Door: {} devices, {} cutouts	Kapı: {} cihaz, {} kesim
+Doors closed	Kapılar kapalı
 Dot	Nokta
 Double door	Çift kanatlı
 Double-click	Çift tıklama
@@ -1709,6 +1712,7 @@ Output to another project	Başka bir projeye çıktı
 Output to project…	Projeye çıktı al…
 Outputs	Çıkışlar
 Outside the plot boundary: {}	Arsa sınırının dışında: {}
+Overall dimensions	Toplam ölçüler
 Overhang	Taşma
 Own colour	Özel renk
 Own drawn form	Kendi çizilmiş form
@@ -2222,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Bir değişiklikten otom
 Section properties	Bölüm özellikleri
 Section properties…	Bölüm özellikleri…
 Section {} is now section {}	{} bölümü artık {} bölümü
+Section, exploded view and dimensions below belong to view 1.	Aşağıdaki kesit, patlatılmış görünüş ve ölçüler görünüş 1'e aittir.
 See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
 Segment {}	Segment {}
@@ -2527,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Öğe yalnızca yer tutucularıyla bu metin boş değilse çizilir, ör. bir revizyon tablosunun satırları
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Gösterilen pano veya oda (adı) ve görünümü: bir yüz, kat planı veya 3B
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Pano sol tarafıyla seçilen panonun sağ tarafına dayanır; teller aralarında kablo geçişlerinden geçer
+The enclosures bayed with this one beside it, as they stand in the line-up	Bu kabine yan yana eklenmiş kabinler, sırada durdukları gibi
 The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
@@ -2547,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	Proje özelliklerindeki 
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Parça sunucusundaki üretici kataloglarının logoları, bir parçanın ayrıntılarının yanında
 The macro library has no page macros (Macros › Save page as macro…).	Makro kütüphanesinde sayfa makrosu yok (Makrolar › Sayfayı makro olarak kaydet…).
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm cinsinden; aksi halde diğer görünüşlerin yanında
 The model declined the request.	Model isteği reddetti.
 The model gave no answer.	Model yanıt vermedi.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Tekerleğin yana kaydırmasını veya yakınlaştırmasını sağlayan değiştiriciler Değiştirici tuşlar altında ayarlanır.
@@ -2734,6 +2741,7 @@ Vertically	Dikey
 Via:	Üzerinden:
 View	Görünüm
 View buttons	Görünüm düğmeleri
+View {}	Görünüş {}
 Visible	Görünür
 Voltage (line to line)	Gerilim (fazlar arası)
 Voltage at maximum power	Maksimum güçteki gerilim
@@ -2771,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Telin başladığı ve bittiği yer: parça verilerinden bir bağlantı noktası, fonksiyon şablonundan oluşturulan bir nokta veya eşleşen bağlantı noktası yoksa cihaz merkezi
 Who created the project on the project server and when; not the drawing author below	Projeyi proje sunucusunda kimin ne zaman oluşturduğu; aşağıdaki çizim yazarı değildir
 Whole building	Tüm bina
+Whole line-up	Tüm sıra
 Whole words	Tam sözcükler
 Width / going	Genişlik / basamak
 Width / height (mm)	Genişlik / yükseklik (mm)

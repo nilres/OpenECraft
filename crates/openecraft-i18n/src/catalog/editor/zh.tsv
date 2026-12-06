@@ -62,6 +62,7 @@ A drag up or down tilts the 3D view the other way round	向上或向下拖动时
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	文件夹中的同名文件将获得新版本（签出后签入），否则添加该文件
 A folder with one small file per page, device and part instead of one project file, for version control such as git	一个文件夹，每个页面、设备和部件各有一个小文件，而不是单个项目文件，用于 git 等版本控制
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	门后可绕铰链转出的框架：在 3D 视图中单击机柜（或当前显示的面）将其装入，然后拖动夹点移动
+A further view of the model beside the others, at the same scale	在其他视图旁边以相同比例添加模型的另一个视图
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	每页上的大号文字，例如准备修订时的“草稿”；文字可含占位符，空 = 无水印。
 A level on top of the highest one	在最高楼层之上添加一层
 A local file opens locally, a server project is opened on the project server again	本地文件在本地打开，服务器项目在项目服务器上重新打开
@@ -125,6 +126,7 @@ Add the missing ones	添加缺少的
 Add to device	添加到设备
 Add to the pre-planning	添加到预规划
 Add user	添加用户
+Add view	添加视图
 Added to both ends of the length for the cut length (insertion depth)	计算下料长度时加到长度两端（插入深度）
 Added to each cable end in the enclosure	加到机柜内每个电缆端
 Added {} to Vault	已将 {} 添加到 Vault
@@ -724,6 +726,7 @@ Door hinge	柜门铰链
 Door open	门打开
 Door opening angle	门的打开角度
 Door: {} devices, {} cutouts	柜门：{} 个设备，{} 个开孔
+Doors closed	门关闭
 Dot	点
 Double door	双开门
 Double-click	双击
@@ -1681,6 +1684,7 @@ Output to another project	输出到另一个项目
 Output to project…	输出到项目…
 Outputs	输出
 Outside the plot boundary: {}	场地边界之外：{}
+Overall dimensions	外形尺寸
 Overhang	挑檐
 Own colour	自定义颜色
 Own drawn form	自绘表格
@@ -2185,6 +2189,7 @@ Seconds from a change to its automatic save (10 to 600)	从更改到自动保存
 Section properties	分节属性
 Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
+Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
@@ -2484,6 +2489,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	仅当此文字（含占位符）不为空时才绘制该元素，例如修订表的行
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	所显示的机柜或房间（其名称）及其视图：某个面、平面图或 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	该机柜的左侧紧靠所选机柜的右侧；导线通过电缆过孔在它们之间穿过
+The enclosures bayed with this one beside it, as they stand in the line-up	与此机柜并柜的机柜在其旁边，按并柜排列
 The endpoint cannot start: {}	端点无法启动：{}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板所平行的机柜面：其位置和距离在该面上并从该面量起
 The file could not be imported as parts.	无法将该文件作为部件导入。
@@ -2504,6 +2510,7 @@ The logo of the project properties, e.g. the customer's	项目属性中的标志
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部件服务器上制造商目录的标志，显示在部件详细信息旁边
 The macro library has no page macros (Macros › Save page as macro…).	宏库没有页宏（宏 › 将页另存为宏…）。
 The messages of the project check go along with the request	项目检查的消息随请求一起发送
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	视图中心在页面上的位置（mm，从绘图区左上角起算）；否则在其他视图旁边
 The model declined the request.	模型拒绝了请求。
 The model gave no answer.	模型没有回答。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	使滚轮横向平移或缩放的组合键在“组合键”中设置。
@@ -2689,6 +2696,7 @@ Vertically	垂直
 Via:	经过：
 View	视图
 View buttons	视图按钮
+View {}	视图 {}
 Visible	可见
 Voltage (line to line)	电压（线电压）
 Voltage at maximum power	最大功率点电压
@@ -2725,6 +2733,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	导线的起点和终点：部件数据中的连接点、由功能模板生成的连接点，或在没有匹配的连接点时使用设备中心
 Who created the project on the project server and when; not the drawing author below	谁在何时在项目服务器上创建了该项目；不是下方的图纸作者
 Whole building	整个建筑
+Whole line-up	整排
 Whole words	全字匹配
 Width / going	宽度 / 踏步
 Width / height (mm)	宽度 / 高度 (mm)

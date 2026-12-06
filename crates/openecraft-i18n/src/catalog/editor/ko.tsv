@@ -62,6 +62,7 @@ A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D �
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	폴더에 같은 이름의 파일이 있으면 새 버전이 생성되고(체크 아웃 후 체크 인), 그렇지 않으면 파일이 추가됩니다
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
+A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다
@@ -125,6 +126,7 @@ Add the missing ones	누락된 것 추가
 Add to device	장치에 추가
 Add to the pre-planning	사전 계획에 추가
 Add user	사용자 추가
+Add view	뷰 추가
 Added to both ends of the length for the cut length (insertion depth)	절단 길이를 위해 길이의 양쪽 끝에 더해짐(삽입 깊이)
 Added to each cable end in the enclosure	외함 안의 각 케이블 끝에 더해짐
 Added {} to Vault	{}을(를) Vault에 추가했습니다
@@ -722,6 +724,7 @@ Door hinge	도어 힌지
 Door open	도어 열림
 Door opening angle	문 열림 각도
 Door: {} devices, {} cutouts	도어: 장치 {}개, 컷아웃 {}개
+Doors closed	문 닫힘
 Dot	점
 Double door	양문형
 Double-click	두 번 클릭
@@ -1678,6 +1681,7 @@ Output to another project	다른 프로젝트로 출력
 Output to project…	프로젝트로 출력…
 Outputs	출력
 Outside the plot boundary: {}	부지 경계 밖: {}
+Overall dimensions	전체 치수
 Overhang	처마 내밀기
 Own colour	고유 색상
 Own drawn form	직접 그린 양식
@@ -2182,6 +2186,7 @@ Seconds from a change to its automatic save (10 to 600)	변경부터 자동 저�
 Section properties	구역 속성
 Section properties…	구역 속성…
 Section {} is now section {}	구역 {}은(는) 이제 구역 {}입니다
+Section, exploded view and dimensions below belong to view 1.	아래의 단면, 분해도 및 치수는 뷰 1에 속합니다.
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
@@ -2481,6 +2486,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
+The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
@@ -2501,6 +2507,7 @@ The logo of the project properties, e.g. the customer's	프로젝트 속성의 �
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	부품 서버에 있는 제조업체 카탈로그의 로고를 부품 세부 정보 옆에 표시
 The macro library has no page macros (Macros › Save page as macro…).	매크로 라이브러리에 페이지 매크로가 없습니다(매크로 › 페이지를 매크로로 저장…).
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
 The model declined the request.	모델이 요청을 거부했습니다.
 The model gave no answer.	모델이 응답하지 않았습니다.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	휠로 옆으로 이동하거나 확대/축소하는 보조키는 보조키에서 설정합니다.
@@ -2685,6 +2692,7 @@ Vertically	세로
 Via:	경유:
 View	보기
 View buttons	보기 버튼
+View {}	뷰 {}
 Visible	표시
 Voltage (line to line)	전압(선간)
 Voltage at maximum power	최대 전력 시 전압
@@ -2722,6 +2730,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
+Whole line-up	전체 열
 Whole words	단어 단위로
 Width / going	폭 / 발판
 Width / height (mm)	너비 / 높이(mm)

@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Перетягуванн
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Однойменний файл у папці отримує нову версію (отримання для редагування й повернення), інакше файл додається
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка з одним невеликим файлом на кожну сторінку, пристрій і виріб замість одного файлу проєкту, для систем керування версіями, як-от git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверима, що повертається на петлях: клацніть по шафі у 3D-вигляді (або по показаній поверхні), щоб установити її, потім перетягніть маркери, щоб перемістити
+A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
 A level on top of the highest one	Поверх над найвищим
 A local file opens locally, a server project is opened on the project server again	Локальний файл відкривається локально, проєкт сервера знову відкривається на сервері проєктів
@@ -126,6 +127,7 @@ Add the missing ones	Додати відсутні
 Add to device	Додати до пристрою
 Add to the pre-planning	Додати до попереднього планування
 Add user	Додати користувача
+Add view	Додати вигляд
 Added to both ends of the length for the cut length (insertion depth)	Додається до обох кінців довжини для довжини відрізання (глибина вставлення)
 Added to each cable end in the enclosure	Додається до кожного кінця кабелю в корпусі
 Added {} to Vault	{} додано до Vault
@@ -734,6 +736,7 @@ Door hinge	Петлі дверей
 Door open	Двері відчинені
 Door opening angle	Кут відчинення дверей
 Door: {} devices, {} cutouts	Двері: пристроїв – {}, вирізів – {}
+Doors closed	Двері зачинені
 Dot	Точка
 Double door	Двостулкові
 Double-click	Подвійне клацання
@@ -1708,6 +1711,7 @@ Output to another project	Виведення в інший проєкт
 Output to project…	Вивести в проєкт…
 Outputs	Виходи
 Outside the plot boundary: {}	За межею ділянки: {}
+Overall dimensions	Габаритні розміри
 Overhang	Звис
 Own colour	Власний колір
 Own drawn form	Власна накреслена форма
@@ -2221,6 +2225,7 @@ Seconds from a change to its automatic save (10 to 600)	Секунди від з
 Section properties	Властивості розділу
 Section properties…	Властивості розділу…
 Section {} is now section {}	Розділ {} тепер розділ {}
+Section, exploded view and dimensions below belong to view 1.	Розріз, рознесений вигляд і розміри нижче належать до вигляду 1.
 See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
 Segment {}	Сегмент {}
@@ -2526,6 +2531,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показана шафа чи приміщення (назва) та вигляд: сторона, план або 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
+The enclosures bayed with this one beside it, as they stand in the line-up	Шафи, приєднані до цієї, поруч із нею, як вони стоять у ряду
 The endpoint cannot start: {}	Кінцева точка не може запуститися: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
@@ -2546,6 +2552,7 @@ The logo of the project properties, e.g. the customer's	Логотип із вл
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипи каталогів виробників на сервері виробів, поруч із відомостями про виріб
 The macro library has no page macros (Macros › Save page as macro…).	Бібліотека макросів не містить макросів сторінок (Макроси › Зберегти сторінку як макрос…).
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вигляду на сторінці в мм від лівого верхнього кута області креслення; інакше поруч з іншими виглядами
 The model declined the request.	Модель відхилила запит.
 The model gave no answer.	Модель не дала відповіді.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Модифікатори, з якими коліщатко зсуває вбік або масштабує, задаються в розділі «Клавіші-модифікатори».
@@ -2733,6 +2740,7 @@ Vertically	По вертикалі
 Via:	Через:
 View	Вигляд
 View buttons	Кнопки вигляду
+View {}	Вигляд {}
 Visible	Видимий
 Voltage (line to line)	Напруга (лінійна)
 Voltage at maximum power	Напруга за максимальної потужності
@@ -2770,6 +2778,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Де провід починається й закінчується: точка підключення з даних виробу, згенерована із шаблону функцій або центр пристрою, якщо жодна точка підключення не підходить
 Who created the project on the project server and when; not the drawing author below	Хто і коли створив проєкт на сервері проєктів; це не автор креслення нижче
 Whole building	Уся будівля
+Whole line-up	Увесь ряд
 Whole words	Цілі слова
 Width / going	Ширина / проступ
 Width / height (mm)	Ширина / висота (мм)

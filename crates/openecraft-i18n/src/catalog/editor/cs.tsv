@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Tažení nahoru nebo dol
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Soubor se stejným názvem ve složce dostane novou verzi (rezervace a vrácení se změnami), jinak se soubor přidá
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Složka s jedním malým souborem pro každou stránku, přístroj a artikl místo jednoho souboru projektu, pro správu verzí jako git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rám za dveřmi, který se vyklápí na závěsech: klikněte ve 3D pohledu na skříň (nebo na zobrazenou plochu), tím jej vložíte; pak jej přesunete tažením za úchyty
+A further view of the model beside the others, at the same scale	Další pohled na model vedle ostatních, ve stejném měřítku
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
@@ -126,6 +127,7 @@ Add the missing ones	Přidat chybějící
 Add to device	Přidat k přístroji
 Add to the pre-planning	Převzít do předběžného návrhu
 Add user	Přidat uživatele
+Add view	Přidat pohled
 Added to both ends of the length for the cut length (insertion depth)	Přičte se k délce na obou koncích pro délku řezu (hloubka zasunutí)
 Added to each cable end in the enclosure	Přičte se ke každému konci kabelu ve skříni
 Added {} to Vault	{} přidáno do Vault
@@ -735,6 +737,7 @@ Door hinge	Závěsy dveří
 Door open	Dveře otevřené
 Door opening angle	Úhel otevření dveří
 Door: {} devices, {} cutouts	Dveře: přístroje: {}, výřezy: {}
+Doors closed	Dveře zavřené
 Dot	Bod
 Double door	Dvoukřídlé dveře
 Double-click	Dvojklik
@@ -1709,6 +1712,7 @@ Output to another project	Vydání do jiného projektu
 Output to project…	Vydat do projektu…
 Outputs	Výstupy
 Outside the plot boundary: {}	Mimo hranici pozemku: {}
+Overall dimensions	Celkové rozměry
 Overhang	Přesah
 Own colour	Vlastní barva
 Own drawn form	Vlastní kreslený formulář
@@ -2222,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Sekundy od změny do jej
 Section properties	Vlastnosti oddílu
 Section properties…	Vlastnosti oddílu…
 Section {} is now section {}	Oddíl {} je nyní oddíl {}
+Section, exploded view and dimensions below belong to view 1.	Řez, rozložený pohled a kóty níže patří k pohledu 1.
 See-through PV modules	Průhledné FV moduly
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Pohled na čelní strany konektorů; barvy jsou barvy vodičů a žil kabelů na pinech.
 Segment {}	Segment {}
@@ -2527,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Prvek se kreslí jen tehdy, když tento text se zástupnými symboly není prázdný, např. řádky tabulky revizí
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
+The enclosures bayed with this one beside it, as they stand in the line-up	Skříně přiřazené k této vedle ní, jak stojí v řadě
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
@@ -2547,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	Logo z vlastností proje
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Loga katalogů výrobců na serveru artiklů, vedle podrobností artiklu
 The macro library has no page macros (Macros › Save page as macro…).	Knihovna maker neobsahuje žádná makra stránek (Makra › Uložit stránku jako makro…).
 The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Střed pohledu na stránce v mm od levého horního rohu kreslicí plochy; jinak vedle ostatních pohledů
 The model declined the request.	Model požadavek odmítl.
 The model gave no answer.	Model neodpověděl.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikační klávesy, se kterými kolečko posouvá do strany nebo přibližuje, se nastavují v části Modifikační klávesy.
@@ -2734,6 +2741,7 @@ Vertically	Svisle
 Via:	Přes:
 View	Zobrazení
 View buttons	Tlačítka zobrazení
+View {}	Pohled {}
 Visible	Viditelná
 Voltage (line to line)	Napětí (sdružené)
 Voltage at maximum power	Napětí při maximálním výkonu
@@ -2771,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Kde vodič začíná a končí: přípojný bod z dat artiklu, bod vygenerovaný ze šablony funkce, nebo střed přístroje, pokud žádný přípojný bod neodpovídá
 Who created the project on the project server and when; not the drawing author below	Kdo a kdy vytvořil projekt na projektovém serveru; nejde o autora výkresu níže
 Whole building	Celá budova
+Whole line-up	Celá řada
 Whole words	Celá slova
 Width / going	Šířka / stupeň
 Width / height (mm)	Šířka / výška (mm)

@@ -137,15 +137,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cabinet_scale", Kind::Num, tr_const!("Installation plan: size of the cabinet symbols in % (100: their footprint)")),
             optional("rooms", Kind::Str, tr_const!("Installation plan: the rooms the page is about, comma separated (the rest of the level is cut off at the edge); empty: the whole level")),
             optional("tag_parts", Kind::Str, tr_const!("Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag")),
-            optional("view", Kind::Str, tr_const!("Model view: the direction it looks from: front, right, top or iso")),
+            optional("view", Kind::Str, tr_const!("Model view: the direction its first view looks from: front, back, left, right, top or iso (set_model_view for further views)")),
             optional("section_axis", Kind::Str, tr_const!("Model view: the axis (x, y or z) of the plane the model is cut at; none: no section")),
             optional("section_at", Kind::Num, tr_const!("Model view: where the section plane cuts its axis in mm (what lies beyond is left out)")),
             optional("section_flip", Kind::Bool, tr_const!("Model view: leave out what lies before the section plane instead")),
             optional("explode", Kind::Num, tr_const!("Model view: how far the parts move apart (0: not exploded, 1: twice as far from the middle)")),
             optional("explode_axis", Kind::Str, tr_const!("Model view: the axis (x, y or z) the parts move apart along")),
             optional("dimension", Kind::Str, tr_const!("Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions")),
+            optional("lineup", Kind::Bool, tr_const!("Model view: the whole line-up the enclosure is bayed in instead of the enclosure alone")),
         ],
         run: set_page,
+    },
+    CtxSpec {
+        name: "set_model_view",
+        help: tr_const!("Changes, adds or removes a view of a model view page: direction, doors, overall dimensions and place on the page (all views at the scale of the page, set_page --scale)"),
+        params: &[
+            PAGE,
+            optional("view", Kind::Int, tr_const!("Number of the view: 1 is the first one, with the section, the explosion and the hand dimensions; none: a new view")),
+            optional("dir", Kind::Str, tr_const!("The direction the view looks from: front, back, left, right, top or iso")),
+            optional("doors", Kind::Bool, tr_const!("The doors shown closed (otherwise they are left out and the inside shows)")),
+            optional("overall_dimensions", Kind::Bool, tr_const!("The overall width and height dimensioned (the depth in a top view; not in an isometric view)")),
+            optional("at", Kind::Str, tr_const!("The middle of the view on the page in mm from the top left corner of the drawing area: x,y; auto: beside the other views")),
+            optional("remove", Kind::Bool, tr_const!("Removes the view (not the first one)")),
+        ],
+        run: set_model_view,
     },
     CtxSpec {
         name: "delete_page",
@@ -373,7 +388,7 @@ fn plan_of(prj: &Project, i: usize, a: &Args) -> Result<Option<PlanView>, String
 }
 
 /// The keys of [`set_page`] for the options of a model view page.
-const MODEL_KEYS: [&str; 7] = ["view", "section_axis", "section_at", "section_flip", "explode", "explode_axis", "dimension"];
+const MODEL_KEYS: [&str; 8] = ["view", "section_axis", "section_at", "section_flip", "explode", "explode_axis", "dimension", "lineup"];
 
 fn axis(t: &str) -> Result<Axis3, String> {
     Axis3::ALL.into_iter().find(|x| x.key().eq_ignore_ascii_case(t.trim())).ok_or_else(|| tr_fmt!("Unknown axis: {} (x, y or z)", t))
@@ -389,7 +404,7 @@ fn model_of(prj: &Project, i: usize, a: &Args) -> Result<Option<ModelView>, Stri
     }
     let mut m = prj.pages[i].model.clone();
     if let Some(v) = a.str("view") {
-        m.dir = ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(v.trim())).ok_or_else(|| tr_fmt!("Unknown view: {} (front, right, top or iso)", v))?;
+        m.dir = view_dir(v)?;
     }
     if let Some(t) = a.str("section_axis") {
         m.section = match t.trim().to_ascii_lowercase().as_str() {
@@ -417,6 +432,9 @@ fn model_of(prj: &Project, i: usize, a: &Args) -> Result<Option<ModelView>, Stri
     if let Some(t) = a.str("explode_axis") {
         m.explode_axis = axis(t)?;
     }
+    if let Some(on) = a.value("lineup").and_then(Value::as_bool) {
+        m.lineup = on;
+    }
     if let Some(t) = a.str("dimension") {
         if t.trim().eq_ignore_ascii_case("none") {
             m.dimensions.clear();
@@ -429,6 +447,64 @@ fn model_of(prj: &Project, i: usize, a: &Args) -> Result<Option<ModelView>, Stri
         }
     }
     Ok(Some(m))
+}
+
+fn view_dir(t: &str) -> Result<ViewDir, String> {
+    ViewDir::of_key(t).ok_or_else(|| tr_fmt!("Unknown view: {} (front, back, left, right, top or iso)", t))
+}
+
+fn set_model_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = unlocked(ctx.project(), a.req("page"))?;
+    let pg = &ctx.project().pages[i];
+    if !matches!(pg.kind, PageKind::Model(_)) {
+        return Err(tr_fmt!("Page {} is no model view", pg.name));
+    }
+    let (id, mut m) = (pg.id, pg.model.clone());
+    let count = m.views.len() + 1;
+    let n = int_in(a, "view", 1, count as i64)?.map_or(count + 1, |n| n as usize);
+    if a.value("remove").and_then(Value::as_bool) == Some(true) {
+        match n {
+            1 => return Err(tr("The first view of a model view page cannot be removed").to_string()),
+            n if n > count => return Err(tr("Name the view to remove (view)").to_string()),
+            n => {
+                m.views.remove(n - 2);
+            }
+        }
+    } else {
+        let mut v = match m.places().get(n - 1) {
+            Some(v) => *v,
+            None => ViewPlace { dir: view_dir(a.str("dir").ok_or_else(|| tr("A new view needs its direction (dir)").to_string())?)?, ..ViewPlace::default() },
+        };
+        if let Some(t) = a.str("dir") {
+            v.dir = view_dir(t)?;
+        }
+        if let Some(on) = a.value("doors").and_then(Value::as_bool) {
+            v.doors = on;
+        }
+        if let Some(on) = a.value("overall_dimensions").and_then(Value::as_bool) {
+            v.overall = on;
+        }
+        if let Some(t) = a.str("at") {
+            v.at = match t.trim().to_ascii_lowercase().as_str() {
+                "" | "auto" => None,
+                _ => {
+                    let xy: Vec<f32> = t.split(',').map(|n| n.trim().parse::<f32>()).collect::<Result<_, _>>().map_err(|_| tr_fmt!("Not two numbers x,y: {}", t))?;
+                    match xy[..] {
+                        [x, y] if x.is_finite() && y.is_finite() => Some([x, y]),
+                        _ => return Err(tr_fmt!("Not two numbers x,y: {}", t)),
+                    }
+                }
+            };
+        }
+        if n > count {
+            m.views.push(v);
+        } else {
+            m.set_place(n - 1, v);
+        }
+    }
+    let views = model_views_json(&m);
+    ctx.set(id, PropRef::PageModel, Prop::Model(Box::new(m)))?;
+    Ok(json!({ "page": ctx.project().pages[i].name, "views": views }))
 }
 
 fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
