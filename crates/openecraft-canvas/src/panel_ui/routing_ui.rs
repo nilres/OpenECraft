@@ -447,8 +447,8 @@ pub(super) fn draw_handle(painter: &egui::Painter, s: Pos2, h: &Handle) {
     }
 }
 
-fn mode_choice(ui: &mut egui::Ui, salt: impl egui::AsIdSalt, mode: &mut ReserveMode) {
-    egui::ComboBox::from_id_salt(salt).selected_text(mode.title()).show_ui(ui, |ui| {
+fn mode_choice(ui: &mut egui::Ui, id_source: impl egui::AsIdSalt, mode: &mut ReserveMode) {
+    egui::ComboBox::from_id_salt(id_source).selected_text(mode.title()).show_ui(ui, |ui| {
         ui.selectable_value(mode, ReserveMode::Keepout, ReserveMode::Keepout.title());
         for c in Class::ALL {
             ui.selectable_value(mode, ReserveMode::For(c), ReserveMode::For(c).title());
@@ -456,8 +456,8 @@ fn mode_choice(ui: &mut egui::Ui, salt: impl egui::AsIdSalt, mode: &mut ReserveM
     });
 }
 
-fn kind_choice(ui: &mut egui::Ui, salt: &str, kind: &mut PathKind) {
-    egui::ComboBox::from_id_salt(salt).selected_text(kind.title()).show_ui(ui, |ui| {
+fn kind_choice(ui: &mut egui::Ui, id_source: &str, kind: &mut PathKind) {
+    egui::ComboBox::from_id_salt(id_source).selected_text(kind.title()).show_ui(ui, |ui| {
         for k in PathKind::ALL {
             ui.selectable_value(kind, k, k.title());
         }

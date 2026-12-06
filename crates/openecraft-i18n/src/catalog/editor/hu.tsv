@@ -183,6 +183,7 @@ Always allowed:	Mindig engedélyezett:
 An AI agent asks to change the project: see the AI assistant.	Egy MI-ügynök a projekt módosítását kéri: lásd az MI-asszisztenst.
 An AI agent connected over MCP wants to change the project: {}	Egy MCP-n keresztül kapcsolódó MI-ügynök módosítani szeretné a projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Az archívum (.oecz) egy ZIP-fájl, amely a projektet, egy manifestet, valamint a beágyazott dokumentumokat és képeket külön fájlokként tartalmazza.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Becslés ventilátorok és hűtőkészülékek méretezéséhez (lineáris hőmérleg), nem az IEC 61439-1, 10.10 szerinti melegedésigazolás
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	A bemenet vagy kimenet úgy marad, ahogy be van állítva, amíg fel nem szabadítják – ez az oldalon lévő szimbólumára kattintva is megtehető; a program változója egyszer íródik.
 An interruption point can have its own in its property Cross reference text	Egy megszakítási pontnak saját is lehet a Kereszthivatkozás szövege tulajdonságában
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Régi rajz grafikaként egy új kapcsolásirajz-oldalon (vonalak, ívek, szövegek, blokkok)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Kattintás mozgatás közben
 Click, or drag it into the page	Kattintson rá, vagy húzza az oldalra
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Kattintás itt: x {} mm, z {} mm az épület alaprajzán; oda kerül egy új tetőablak vagy PV-mező.
-Climate (IEC 60890)	Klimatizálás (IEC 60890)
 Clipboard	Vágólap
 Close door	Ajtó bezárása
 Close page tab	Oldallap bezárása
@@ -486,6 +486,7 @@ Compare	Összehasonlítás
 Compare and baselines	Összehasonlítás és alapállapotok
 Compare with	Összehasonlítás ezzel
 Compare with a baseline, a revision or another project file and take differences over	Összehasonlítás egy alapállapottal, revízióval vagy másik projektfájllal, és a különbségek átvétele
+Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
 Concrete base	Betontalp
 Condition	Feltétel
@@ -520,6 +521,7 @@ Context	Kontextus
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
 Control point {} of {} moved: routing again…	{}. támpont ({}) áthelyezve: újrafektetés…
 Control points: {}	Támpontok: {}
+Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
 Copies	Másolatok
 Copies function texts between both representations where one is empty	Funkciószövegeket másol a két ábrázolás között, ahol az egyik üres
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Az űrlap elnevezett másolata kimuta
 Navigators	Navigátorok
 Neutral exchange file…	Semleges cserefájl…
 New	Új
+New barrier	Új védőburkolat
 New block	Új blokk
 New building	Új épület
 New cable	Új kábel
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nem módosult: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nem módosult: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Még nincs bekötve: nincs készülék, nincs kábel. Válassza ki az áramköre védőkészülékét.
+Not declared	Nincs megadva
 Not found: {}	Nem található: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket

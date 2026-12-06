@@ -19,6 +19,9 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   with an error over a limit (`-- all` or `-- 5000` adds the 5,000-page one, minutes and several
   GB of memory); CI's job `bench` runs the 1,000-page one, `bench.yml` both nightly and on the
   label `bench-5000` (`docs/architecture.md`, "Benchmarks")
+- `cargo bench -p openecraft-analysis --bench reads` times every built-in check and report that still reads
+  everything on the 2,000-page project: the lines of `openecraft/src/conventions/reads_everything.txt`,
+  slowest first
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;
@@ -76,7 +79,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, raster, wallscan, fsys), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
 | `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written) |
 | `openecraft-parts` | `crates/openecraft-parts` | Shared library: part model, function templates, CSV/JSON, catalog, EPLAN product groups, parts server API types, data portal rules (faceted search, lifecycle, update check), role based access control of both servers (`access`), the legal notice of who runs a web editor or a server (`legal`), the version history of `CHANGELOG.md` (`changelog`: editor and website) |
-| `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
+| `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`), the benchmark of what still reads everything (`benches/reads.rs`: the times of `openecraft/src/conventions/reads_everything.txt`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
 | `openecraft-formats` | `crates/openecraft-formats` | The output and exchange formats with heavy dependencies, read from `openecraft-core`: PDF (fonts, PNG), DWG (`acadrust`), the glTF / STEP / IGES / IFC / JT / Parasolid exports of the panel layout and the harnesses, and the registry entries of these exports (`exporters::builtin()` is core's list with them inserted); the server side builds without it |
 | `openecraft-i18n` | `crates/openecraft-i18n` | Languages and UI translations (English, German, French, Spanish and 16 further languages); no dependencies |
 | `openecraft-fonts` | `crates/openecraft-fonts` | Bundled Chinese, Japanese and Korean fonts (Noto Sans subsets, `subset.py`) and the order of the fallback fonts, used on screen (`openecraft-ui`) and in PDF exports (`openecraft-core`); no dependencies |
@@ -269,15 +272,20 @@ violations. Do not weaken or delete that test to make a change pass.
   must not assume a Save follows, and must not write the folder files by hand
   (`store::layout`).
 - **Undo:** edits are captured by snapshot comparison (`history.rs`); just mutate the
-  `Project`, no explicit undo bookkeeping is needed. Writes to the project of a session
-  go through `Session::edit` or `prj.legacy_mut()`; the conventions test
-  `legacy_writes.txt` lists every `&mut Project` and `legacy_mut` site per file and
-  fails for a new one (and for a count that fell: lower it).
+  `Project`, no explicit undo bookkeeping is needed. New writes to the project of a session
+  go through typed ops (`Session::edit_ops`) or a command with a context body (`CtxSpec`,
+  `Ctx::edit`); the conventions test `legacy_writes.txt` lists the real bypasses per file
+  (`legacy_mut()`, `Session::edit`, `edit_in_next_revision`, `plugins_and_project()`,
+  commands without a context body, comparisons by `track` / `track_as` / `amend`; not
+  `&mut Project` parameters or `Ctx::edit`) and fails for a new one (and for a count that
+  fell: lower it).
 - **Platform code:** keep `#[cfg(target_arch = "wasm32")]` branches confined to
   `crates/openecraft-ui/src/io.rs` and the `main.rs` files.
 - **Command line / MCP:** every operation on the project is a command of a built-in
-  plugin in `crates/openecraft-api/src/builtin/<area>.rs` (an entry of the area's
-  `COMMANDS` table: name, help text, parameters, `fn(&mut Project, &Args)`); the command
+  plugin in `crates/openecraft-api/src/builtin/<area>.rs` (a new one is a `CtxSpec`
+  entry: name, help text, parameters and a body that reads through `ctx.project()` and
+  writes through `ctx.set` / `create` / `delete` / `ctx.edit`; the older `Spec` entries of
+  the `COMMANDS` tables, `fn(&mut Project, &Args)`, are counted bypasses); the command
   line, the MCP server and the editor's Plugins tab take it from there, so add new
   functions there once. Only tools that need the session or the machine (project files,
   undo, exports to files, the parts server, plugins) are `Tool`s in

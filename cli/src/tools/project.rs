@@ -101,7 +101,7 @@ fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
 fn summary(s: &mut Session) -> Result<Value, String> {
     let an = s.checked()?;
     let prj = s.project()?;
-    let count = |sev| an.issues.iter().filter(|i| i.severity == sev).count();
+    let count = |sev| an.issues.iter().filter(|i| i.severity == sev && !i.accepted).count();
     let i = &prj.info;
     Ok(json!({
         "name": i.name,

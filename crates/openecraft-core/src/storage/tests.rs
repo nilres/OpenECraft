@@ -423,3 +423,14 @@ fn files_taken_over_without_the_client_file_keep_the_number_of_the_working_copy(
     assert_eq!(out.clients.get(prj.client), prj.clients.get(prj.client));
     assert!(split(&out).unwrap().contains_key(&own), "the next save writes it again");
 }
+
+#[test]
+fn a_counter_of_client_0_raised_by_another_program_is_taken_over() {
+    let ours = demo_project();
+    let mut theirs = ours.clone();
+    theirs.next_id += 1000;
+    let names: BTreeSet<String> = ["data/next_id.json".to_string()].into();
+    assert_eq!(take_over(&ours, &theirs, &names).next_id, theirs.next_id);
+    // Not changed by them: ours stays.
+    assert_eq!(take_over(&ours, &theirs, &BTreeSet::new()).next_id, ours.next_id);
+}

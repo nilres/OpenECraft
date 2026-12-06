@@ -77,7 +77,11 @@ fn a_number_is_picked_at_random_among_the_unused_ones_and_never_0() {
     assert_eq!(choose(&full, "a", 7), None);
     // Computers with different IDs start at different numbers.
     let (a, b) = (computer(1), computer(2));
-    assert_ne!(choose(&Clients::default(), &a.id, a.seed()), choose(&Clients::default(), &b.id, b.seed()));
+    assert_ne!(choose(&Clients::default(), &a.id, a.seed(KEY)), choose(&Clients::default(), &b.id, b.seed(KEY)));
+    // One computer starts at another number in each project, so that two computers
+    // that meet in one project do not meet in every other one.
+    let starts: BTreeSet<Option<u16>> = (0..8).map(|n| choose(&Clients::default(), &a.id, a.seed(&format!("project {n}")))).collect();
+    assert!(starts.len() > 1, "{starts:?}");
     // Without a number the project stays as it is.
     let mut prj = Project { clients: full, ..Default::default() };
     assert!(!prj.work_as(&computer(1), KEY, 7));

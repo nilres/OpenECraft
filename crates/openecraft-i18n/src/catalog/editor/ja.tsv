@@ -181,6 +181,7 @@ Always allowed:	常に許可:
 An AI agent asks to change the project: see the AI assistant.	AI エージェントがプロジェクトの変更を求めています: AI アシスタントを参照してください。
 An AI agent connected over MCP wants to change the project: {}	MCP で接続された AI エージェントがプロジェクトを変更しようとしています: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	アーカイブ (.oecz) は、プロジェクト、マニフェスト、埋め込みドキュメントと画像を個別のファイルとして含む ZIP ファイルです。
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	ファンと冷却装置を選ぶための概算（線形の熱収支）であり、IEC 61439-1, 10.10 の温度上昇の検証ではありません
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	入力または出力は、解放されるまで設定された状態を保ちます。ページ上のシンボルのクリックでも同様です。プログラムの変数は 1 回だけ書き込まれます。
 An interruption point can have its own in its property Cross reference text	中断ポイントはプロパティ 相互参照テキスト で個別に設定できます
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	古い図面を新しい回路図ページに図形として取り込みます (線、円弧、テキスト、ブロック)
@@ -439,7 +440,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	移動中にクリック
 Click, or drag it into the page	クリックするか、ページにドラッグします
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	建物の平面図の x {} mm、z {} mm をクリックしました。新しい天窓またはPVアレイがそこに置かれます。
-Climate (IEC 60890)	温度管理 (IEC 60890)
 Clipboard	クリップボード
 Close door	扉を閉じる
 Close page tab	ページタブを閉じる
@@ -514,6 +514,7 @@ Context	コンテキスト
 Control point {} added to {}: routing again…	経由点 {}（{}）を追加しました: 再配線中…
 Control point {} of {} moved: routing again…	経由点 {}（{}）を移動しました: 再配線中…
 Control points: {}	経由点: {}
+Cooling estimate (IEC 60890)	冷却の概算 (IEC 60890)
 Coordinate reference system	座標参照系
 Copies	コピー数
 Copies function texts between both representations where one is empty	一方が空の場合、両方の表現の間で機能テキストをコピーします

@@ -181,6 +181,7 @@ Always allowed:	始终允许：
 An AI agent asks to change the project: see the AI assistant.	AI 智能体请求更改项目：请查看 AI 助手。
 An AI agent connected over MCP wants to change the project: {}	通过 MCP 连接的 AI 智能体请求更改项目：{}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	归档 (.oecz) 是一个 ZIP 文件，包含项目、清单以及作为独立文件的嵌入文档和图像。
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	用于选择风扇和冷却装置的估算（线性热平衡），不是 IEC 61439-1, 10.10 的温升验证
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	输入或输出会保持所设置的状态直到被释放，单击页上的符号也可以这样操作；程序的变量只写入一次。
 An interruption point can have its own in its property Cross reference text	中断点可在属性 交叉引用文本 中设置自己的文本
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	将旧图纸作为图形放到新的原理图页上（线、圆弧、文本、块）
@@ -439,7 +440,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	移动时单击
 Click, or drag it into the page	单击，或将其拖到页中
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	在建筑物平面图中单击于 x {} mm，z {} mm：新的屋顶窗或光伏阵列将放在该处。
-Climate (IEC 60890)	温控 (IEC 60890)
 Clipboard	剪贴板
 Close door	关闭柜门
 Close page tab	关闭页选项卡
@@ -514,6 +514,7 @@ Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
 Control point {} of {} moved: routing again…	已移动控制点 {}（{}）：正在重新布线…
 Control points: {}	控制点：{}
+Cooling estimate (IEC 60890)	冷却估算 (IEC 60890)
 Coordinate reference system	坐标参考系
 Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）

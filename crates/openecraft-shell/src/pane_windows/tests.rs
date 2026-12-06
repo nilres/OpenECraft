@@ -134,6 +134,55 @@ fn closing_the_last_pane_of_a_window_closes_it() {
 }
 
 #[test]
+fn the_close_button_of_a_window_closes_its_panes() {
+    // #469: the symbol editor came back as a tab of the main window.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Tool(ToolPane::SymbolEditor)).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::Reports), a);
+    let b = w.open(&mut main, Pane::Navigator(LeftTab::Devices)).unwrap();
+    w.discard(&mut main, a);
+    assert_eq!(w.ids(), vec![b], "the other window stays");
+    for p in [Pane::Tool(ToolPane::SymbolEditor), Pane::Tool(ToolPane::Reports)] {
+        assert!(dock::find(&main, p).is_none(), "{p:?} closed, not docked");
+        assert_eq!(w.find(p), None);
+    }
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_close_button_of_a_window_puts_the_page_back() {
+    // The page is never closed: the other panes of its window are.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Page).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::Reports), a);
+    w.discard(&mut main, a);
+    assert!(w.is_empty());
+    assert!(dock::find(&main, Pane::Page).is_some(), "the page is back");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Reports)).is_none(), "closed, not docked");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_none(), "the start page was only there for the page");
+    assert_eq!(dock::visible(&main).iter().filter(|p| **p == Pane::Page).count(), 1, "the page is seen");
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_close_button_of_a_project_window_keeps_its_other_panes() {
+    // The caller may keep the project (unsaved changes): the panes moved into its
+    // window go back into the main window, not away.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Project(1)).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::SymbolEditor), a);
+    w.discard(&mut main, a);
+    assert!(w.is_empty());
+    assert_eq!(w.of_project(1), None, "the caller closes the project or opens its window again");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::SymbolEditor)).is_some(), "docked, not lost");
+    assert!(dock::find(&main, Pane::Project(1)).is_none());
+    assert_once(&main, &w);
+}
+
+#[test]
 fn saved_windows_are_read_and_tidied() {
     let mut main = default_tree_for(Workspace::Panel);
     let mut w = PaneWindows::default();

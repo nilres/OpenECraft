@@ -183,6 +183,7 @@ Always allowed:	Aina sallittu:
 An AI agent asks to change the project: see the AI assistant.	Tekoälyagentti pyytää lupaa muuttaa projektia: katso tekoälyavustaja.
 An AI agent connected over MCP wants to change the project: {}	MCP:n kautta yhdistetty tekoälyagentti haluaa muuttaa projektia: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arkisto (.oecz) on ZIP-tiedosto, joka sisältää projektin, manifestin sekä upotetut asiakirjat ja kuvat omina tiedostoinaan.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Arvio puhaltimien ja jäähdytyslaitteiden mitoitukseen (lineaarinen lämpötase), ei IEC 61439-1, 10.10:n mukainen lämpenemän todentaminen
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Tulo tai lähtö pysyy asetetussa tilassa, kunnes se vapautetaan, myös napsauttamalla sen symbolia sivulla; ohjelman muuttuja kirjoitetaan kerran.
 An interruption point can have its own in its property Cross reference text	Katkospisteellä voi olla oma ominaisuudessa Ristiviittauksen teksti
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Vanha piirustus grafiikkana uudella piirikaaviosivulla (viivat, kaaret, tekstit, lohkot)
@@ -448,7 +449,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Napsautus siirrettäessä
 Click, or drag it into the page	Napsauta tai vedä sivulle
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Napsautettu kohdassa x {} mm, z {} mm rakennuksen pohjapiirroksessa: uusi kattoikkuna tai aurinkopaneelikenttä tulee siihen.
-Climate (IEC 60890)	Ilmastointi (IEC 60890)
 Clipboard	Leikepöytä
 Close door	Sulje ovi
 Close page tab	Sulje sivuvälilehti
@@ -490,6 +490,7 @@ Compare	Vertaa
 Compare and baselines	Vertailu ja lähtötasot
 Compare with	Vertaa kohteeseen
 Compare with a baseline, a revision or another project file and take differences over	Vertaa lähtötasoon, revisioon tai toiseen projektitiedostoon ja ota erot käyttöön
+Compartments: {}	Osastot: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Täydellinen tunnus: {}\nTästä puuttuvat aspektit otetaan sivulta (=toiminto +sijainti) tai rakennelaatikosta, jossa symboli on.
 Concrete base	Betonijalka
 Condition	Ehto
@@ -528,6 +529,7 @@ Context	Konteksti
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
 Control point {} of {} moved: routing again…	Ohjauspiste {} kohteelle {} siirretty: reititetään uudelleen…
 Control points: {}	Ohjauspisteet: {}
+Cooling estimate (IEC 60890)	Jäähdytysarvio (IEC 60890)
 Coordinate reference system	Koordinaattijärjestelmä
 Copies	Kopiot
 Copies function texts between both representations where one is empty	Kopioi toimintotekstit esitystapojen välillä, kun toinen on tyhjä
@@ -1429,6 +1431,7 @@ Named copy of this form, for report blocks	Tämän lomakkeen nimetty kopio rapor
 Navigators	Navigaattorit
 Neutral exchange file…	Neutraali siirtotiedosto…
 New	Uusi
+New barrier	Uusi suojus
 New block	Uusi lohko
 New building	Uusi rakennus
 New cable	Uusi kaapeli
@@ -1560,6 +1563,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ei muutettu: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ei muutettu: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ei vielä liitetty: ei laitetta, ei kaapelia. Valitse sen ryhmän suojalaite.
+Not declared	Ei ilmoitettu
 Not found: {}	Ei löytynyt: {}
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
 Not led through its control points: see the messages	Ei kulje ohjauspisteidensä kautta: katso viestit

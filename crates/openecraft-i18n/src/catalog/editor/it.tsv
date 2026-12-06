@@ -183,6 +183,7 @@ Always allowed:	Sempre consentito:
 An AI agent asks to change the project: see the AI assistant.	Un agente IA chiede di modificare il progetto: vedi l'assistente IA.
 An AI agent connected over MCP wants to change the project: {}	Un agente IA connesso tramite MCP vuole modificare il progetto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Un archivio (.oecz) è un file ZIP con il progetto, un manifest e i documenti e le immagini incorporati come file separati.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Una stima per dimensionare ventilatori e condizionatori (bilancio termico lineare), non la verifica della sovratemperatura secondo IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Un ingresso o un'uscita resta come è stato impostato finché non viene rilasciato, anche con un clic sul suo simbolo nella pagina; una variabile del programma viene scritta una volta.
 An interruption point can have its own in its property Cross reference text	Un punto di interruzione può avere il proprio nella proprietà Testo del riferimento incrociato
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un vecchio disegno come grafica su una nuova pagina di schema (linee, archi, testi, blocchi)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Clic durante lo spostamento
 Click, or drag it into the page	Fai clic o trascinalo nella pagina
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Clic in x {} mm, z {} mm nella pianta dell'edificio: lì va una nuova finestra da tetto o un nuovo campo FV.
-Climate (IEC 60890)	Climatizzazione (IEC 60890)
 Clipboard	Appunti
 Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
@@ -486,6 +486,7 @@ Compare	Confronta
 Compare and baselines	Confronto e baseline
 Compare with	Confronta con
 Compare with a baseline, a revision or another project file and take differences over	Confronta con una baseline, una revisione o un altro file di progetto e acquisisci le differenze
+Compartments: {}	Scomparti: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Sigla completa: {}\nGli aspetti mancanti qui vengono presi dalla pagina (=funzione +luogo) o dal riquadro di struttura in cui si trova il simbolo.
 Concrete base	Base in calcestruzzo
 Condition	Condizione
@@ -520,6 +521,7 @@ Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
 Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spostato: nuovo instradamento…
 Control points: {}	Punti di passaggio: {}
+Cooling estimate (IEC 60890)	Stima del raffreddamento (IEC 60890)
 Coordinate reference system	Sistema di riferimento delle coordinate
 Copies	Copie
 Copies function texts between both representations where one is empty	Copia i testi di funzione tra le due rappresentazioni dove una è vuota
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Copia con nome di questo modulo, per 
 Navigators	Navigatori
 Neutral exchange file…	File di scambio neutro…
 New	Nuovo
+New barrier	Nuova barriera
 New block	Nuovo blocco
 New building	Nuovo edificio
 New cable	Nuovo cavo
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
+Not declared	Non dichiarata
 Not found: {}	Non trovato: {}
 Not in the project parts – synchronize in parts management	Non presente negli articoli del progetto – sincronizza in Gestione articoli
 Not led through its control points: see the messages	Non passa per i suoi punti di passaggio: vedere i messaggi

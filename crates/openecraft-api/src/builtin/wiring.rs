@@ -4,7 +4,7 @@
 use crate::builtin::common::{check_placeholders, int_in};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{NumberPer, NumberScheme, Project};
@@ -23,13 +23,14 @@ impl Plugin for Wiring {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "wiring_list",
         help: tr_const!("Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress"),
         params: &[
@@ -37,36 +38,32 @@ pub static COMMANDS: &[Spec] = &[
             optional("order", Kind::Str, tr_const!("device (default), position, cross_section or number")),
             optional("status", Kind::Str, tr_const!("Only wires with this state: open, wired, changed or problem")),
         ],
-        run: wiring_list,
+        run: |c, a| wiring_list(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "harness_nailboard",
         help: tr_const!("Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale"),
         params: &[param("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1"))],
-        run: harness_nailboard,
+        run: |c, a| harness_nailboard(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "marking_schemes",
         help: tr_const!("Lists the labeling schemes for marking programs (built-in and of the project) and the selected one"),
         params: &[],
-        run: marking_schemes,
+        run: |c, a| marking_schemes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "mounting_list",
         help: tr_const!("Lists the items of the panel layout in mounting order with place, size, part and mounting state"),
         params: &[optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)"))],
-        run: mounting_list,
+        run: |c, a| mounting_list(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "terminations",
         help: tr_const!("Lists the terminations chosen for wire ends and the kinds there are"),
         params: &[],
-        run: terminations,
+        run: |c, a| terminations(c.project(), a),
     },
-];
-
-/// The commands that change the wiring settings and marks through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "renumber_wires",
         help: tr_const!("Numbers the wires by the numbering scheme of the project"),
@@ -229,7 +226,7 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn harness_nailboard(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn harness_nailboard(prj: &Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("harness");
     let an = openecraft_analysis::checked_analysis(prj);
     let nb = openecraft_core::nailboard::layout(prj, &an, tag).ok_or_else(|| tr_fmt!("Harness {} has no wires", tag))?;
@@ -256,7 +253,7 @@ fn scheme_json(s: &marking::Scheme) -> Value {
     })
 }
 
-fn marking_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn marking_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     let selected = marking::scheme(&prj.marking, None).map(|s| s.name).unwrap_or_default();
     Ok(json!({ "selected": selected, "schemes": marking::schemes(&prj.marking).iter().map(scheme_json).collect::<Vec<_>>() }))
 }
@@ -317,7 +314,7 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn mounting_list(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_core::mounting;
     let enclosure = match a.str("enclosure") {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| tr_fmt!("No enclosure named {}", name))?),
@@ -369,7 +366,7 @@ fn status_code(s: Status) -> &'static str {
     }
 }
 
-fn wiring_list(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let enclosure = match a.str("enclosure") {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| tr_fmt!("No enclosure named {}", name))?),
@@ -481,7 +478,7 @@ fn set_termination(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn terminations(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn terminations(prj: &Project, _: &Args) -> Result<Value, String> {
     let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key() })).collect();
     let kinds: Vec<Value> = Termination::ALL.iter().map(|k| json!({ "key": k.key(), "name": k.title() })).collect();
     let codes: Vec<Value> = FerruleCode::ALL.iter().map(|c| json!({ "key": c.key(), "name": c.title() })).collect();

@@ -183,6 +183,7 @@ Always allowed:	Permis întotdeauna:
 An AI agent asks to change the project: see the AI assistant.	Un agent IA cere să modifice proiectul: vedeți asistentul IA.
 An AI agent connected over MCP wants to change the project: {}	Un agent IA conectat prin MCP vrea să modifice proiectul: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	O arhivă (.oecz) este un fișier ZIP cu proiectul, un manifest și documentele și imaginile încorporate ca fișiere separate.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	O estimare pentru dimensionarea ventilatoarelor și a unităților de răcire (bilanț termic liniar), nu verificarea încălzirii conform IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	O intrare sau o ieșire rămâne așa cum este setată până când este eliberată, și cu un clic pe simbolul ei din pagină; o variabilă a programului este scrisă o singură dată.
 An interruption point can have its own in its property Cross reference text	Un punct de întrerupere poate avea propriul text în proprietatea Textul referinței încrucișate
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un desen vechi ca grafică pe o pagină de schemă nouă (linii, arce, texte, blocuri)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Clic în timpul mutării
 Click, or drag it into the page	Faceți clic sau trageți în pagină
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Clic la x {} mm, z {} mm în planul clădirii: acolo vine o nouă fereastră de mansardă sau un nou câmp PV.
-Climate (IEC 60890)	Climatizare (IEC 60890)
 Clipboard	Clipboard
 Close door	Închidere ușă
 Close page tab	Închidere filă de pagină
@@ -486,6 +486,7 @@ Compare	Comparare
 Compare and baselines	Comparare și versiuni de referință
 Compare with	Comparare cu
 Compare with a baseline, a revision or another project file and take differences over	Comparare cu o versiune de referință, o revizie sau alt fișier de proiect și preluarea diferențelor
+Compartments: {}	Compartimente: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Identificator complet: {}\nAspectele care lipsesc aici se preiau de la pagină (=funcție +loc de montare) sau de la caseta de structură în care se află simbolul.
 Concrete base	Bază din beton
 Condition	Condiție
@@ -520,6 +521,7 @@ Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
 Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fost mutat: se pozează din nou…
 Control points: {}	Puncte de trecere: {}
+Cooling estimate (IEC 60890)	Estimarea răcirii (IEC 60890)
 Coordinate reference system	Sistem de coordonate de referință
 Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Copie denumită a acestui formular, p
 Navigators	Navigatoare
 Neutral exchange file…	Fișier de schimb neutru…
 New	Nou
+New barrier	Barieră nouă
 New block	Bloc nou
 New building	Clădire nouă
 New cable	Cablu nou
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nemodificat: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
+Not declared	Nedeclarată
 Not found: {}	Negăsit: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele

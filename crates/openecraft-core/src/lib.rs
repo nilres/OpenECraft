@@ -9,6 +9,7 @@ pub use openecraft_base::{
 };
 
 pub mod archive;
+pub mod assembly;
 pub mod arrange;
 pub mod climate;
 pub mod collab;

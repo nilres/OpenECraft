@@ -25,12 +25,6 @@ impl Plugin for ReportBlocks {
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
-        name: "list_report_blocks",
-        help: tr_const!("Lists the report blocks with their report, scheme, groups and generated pages"),
-        params: &[],
-        run: list_report_blocks,
-    },
-    Spec {
         name: "set_report_page",
         help: tr_const!("Sets how a report page shows its rows: the groups (boards, strips …), hidden columns, the aspects of the device tags, the tree, the graphical form and its colours"),
         params: &[
@@ -57,16 +51,23 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: continue_report_page,
     },
-    Spec {
+];
+
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "list_report_blocks",
+        help: tr_const!("Lists the report blocks with their report, scheme, groups and generated pages"),
+        params: &[],
+        run: |c, a| list_report_blocks(c.project(), a),
+    },
+    CtxSpec {
         name: "list_report_schemes",
         help: tr_const!("Lists the report schemes (named report forms) with their settings"),
         params: &[],
-        run: list_report_schemes,
+        run: |c, a| list_report_schemes(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "remove_report_block",
         help: tr_const!("Removes a report block; the pages it generated stay"),
@@ -90,7 +91,7 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
     })
 }
 
-fn list_report_blocks(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_report_blocks(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(prj.report_blocks.iter().map(|b| block_json(prj, b)).collect()))
 }
 
@@ -103,7 +104,7 @@ fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_report_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_report_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(prj.forms.schemes.iter().map(|s| json!({ "name": s.name, "kind": s.kind.as_str(), "form": s.form })).collect()))
 }
 

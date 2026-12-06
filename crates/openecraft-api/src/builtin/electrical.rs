@@ -32,12 +32,6 @@ impl Plugin for Electrical {
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
-        name: "short_circuit",
-        help: tr_const!("Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices"),
-        params: &[],
-        run: short_circuit,
-    },
-    Spec {
         name: "coordination_table",
         help: tr_const!("Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry"),
         params: &[
@@ -49,28 +43,35 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: coordination_table,
     },
-    Spec {
+];
+
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "short_circuit",
+        help: tr_const!("Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices"),
+        params: &[],
+        run: |c, a| short_circuit(c.project(), a),
+    },
+    CtxSpec {
         name: "load_calculation",
         help: tr_const!("Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets"),
         params: &[],
-        run: load_calculation,
+        run: |c, a| load_calculation(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "emc_check",
         help: tr_const!("EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems"),
         params: &[],
-        run: emc_check,
+        run: |c, a| emc_check(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "verify_project",
         help: tr_const!("Verifies the project against the enabled rule libraries and customer rule sets"),
         params: &[],
-        run: verify_project,
+        run: |c, a| verify_project(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "electrical_settings",
         help: tr_const!("Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values"),
@@ -266,7 +267,7 @@ fn inspection_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn short_circuit(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let faults: Vec<Value> = shortcircuit::faults(prj, &an.netlist, &an.connections)
         .iter()
@@ -342,7 +343,7 @@ fn coordination_table(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(prj.electrical.coordination.iter().map(|c| json!({ "upstream": c.upstream, "downstream": c.downstream, "selectivity_ka": c.selectivity, "backup_ka": c.backup })).collect()))
 }
 
-fn load_calculation(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn load_calculation(prj: &Project, _: &Args) -> Result<Value, String> {
     let c = loads::calculate(prj, &Analysis::build(prj).netlist);
     let loads: Vec<Value> = c
         .loads
@@ -369,7 +370,7 @@ fn load_calculation(prj: &mut Project, _: &Args) -> Result<Value, String> {
     }))
 }
 
-fn emc_check(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn emc_check(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let cables: Vec<Value> = emc::classes(prj, &an.netlist, &an.connections)
         .iter()
@@ -481,7 +482,7 @@ fn rule_sets(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn verify_project(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn verify_project(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let results = rules::verify(prj, &an.connections);
     let failed = results.iter().filter(|r| !r.failed.is_empty()).count();

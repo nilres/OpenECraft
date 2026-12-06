@@ -5,7 +5,7 @@
 use crate::builtin::common::{editable, page_index, xy, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
@@ -26,46 +26,43 @@ impl Plugin for Structure {
         for s in letter_codes::builtin() {
             reg.letter_scheme(s);
         }
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_structure",
         help: tr_const!("Lists the structure management: aspects of the pages, defined and used identifiers, work areas"),
         params: &[],
-        run: list_structure,
+        run: |c, a| list_structure(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_structure_boxes",
         help: tr_const!("Lists the structure boxes of a page (or of all pages) with the devices whose main function lies in them"),
         params: &[optional("page", Kind::Str, tr_const!("Page name; empty = all pages"))],
-        run: list_structure_boxes,
+        run: |c, a| list_structure_boxes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_type_designations",
         help: tr_const!("Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part"),
         params: &[],
-        run: list_type_designations,
+        run: |c, a| list_type_designations(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_letter_classes",
         help: tr_const!("Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme"),
         params: &[],
-        run: list_letter_classes,
+        run: |c, a| list_letter_classes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_letter_codes",
         help: tr_const!("Lists the letter-code classes with the letters of their symbols and their code in the project's scheme"),
         params: &[],
-        run: list_letter_codes,
+        run: |c, a| list_letter_codes(c.project(), a),
     },
-];
-
-/// The commands that change the structure management through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_letter_code",
         help: tr_const!("Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on"),
@@ -228,7 +225,7 @@ fn work_area_json(w: &WorkArea) -> Value {
     json!({ "name": w.name, "filter": w.filter.structure() })
 }
 
-fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = structure::overview(prj)
         .into_iter()
         .map(|u| {
@@ -265,13 +262,13 @@ fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(v)
 }
 
-fn list_type_designations(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_type_designations(prj: &Project, _: &Args) -> Result<Value, String> {
     let tags: Vec<String> = structure::device_tags(prj).into_iter().collect();
     let groups: Vec<Value> = structure::type_groups(prj, &tags).into_iter().map(|(ty, tags)| json!({ "type": ty, "devices": tags })).collect();
     Ok(Value::Array(groups))
 }
 
-fn list_letter_classes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_letter_classes(prj: &Project, _: &Args) -> Result<Value, String> {
     let scheme = letter_codes::scheme(prj);
     let devices: Vec<Value> = letter_codes::device_classes(prj)
         .into_iter()
@@ -289,7 +286,7 @@ fn letter_scheme_json(prj: &Project) -> Value {
     letter_codes::scheme(prj).map_or(Value::Null, |s| json!({ "name": s.name, "title": letter_codes::title(&s) }))
 }
 
-fn list_letter_codes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_letter_codes(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = letter_codes::code_rows(prj).into_iter().map(|r| json!({ "class": r.class, "title": r.title, "symbols": r.symbols, "code": r.code })).collect();
     Ok(json!({ "scheme": letter_scheme_json(prj), "classes": rows }))
 }
@@ -530,12 +527,11 @@ fn box_json(prj: &Project, page: usize, b: &StructureBox) -> Value {
     })
 }
 
-fn list_structure_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_structure_boxes(prj: &Project, a: &Args) -> Result<Value, String> {
     let pages: Vec<usize> = match a.str("page").filter(|s| !s.is_empty()) {
         Some(name) => vec![page_index(prj, name)?],
         None => (0..prj.pages.len()).collect(),
     };
-    let prj = &*prj;
     let list: Vec<Value> = pages.into_iter().flat_map(|i| prj.pages[i].structure_boxes.iter().map(move |b| box_json(prj, i, b))).collect();
     Ok(Value::Array(list))
 }
