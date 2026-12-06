@@ -272,8 +272,9 @@ violations. Do not weaken or delete that test to make a change pass.
 - **Undo:** edits are captured by snapshot comparison (`history.rs`); just mutate the
   `Project`, no explicit undo bookkeeping is needed. Writes to the project of a session
   go through `Session::edit` or `prj.legacy_mut()`; the conventions test
-  `legacy_writes.txt` lists every `&mut Project` and `legacy_mut` site per file and
-  fails for a new one (and for a count that fell: lower it).
+  `legacy_writes.txt` lists the real bypasses per file (`legacy_mut()`, `Session::edit`,
+  commands without a context body, comparisons by `track` / `amend`; not `&mut Project`
+  parameters or `Ctx::edit`) and fails for a new one (and for a count that fell: lower it).
 - **Platform code:** keep `#[cfg(target_arch = "wasm32")]` branches confined to
   `crates/openecraft-ui/src/io.rs` and the `main.rs` files.
 - **Command line / MCP:** every operation on the project is a command of a built-in
