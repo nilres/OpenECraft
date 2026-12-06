@@ -1909,6 +1909,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The project cannot be written as files: {}	Projektia ei voi kirjoittaa tiedostoina: {}
 The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen

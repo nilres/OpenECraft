@@ -42,17 +42,40 @@ fn backup(generator: &str, archived: &str, keep_until: &str) -> archive::Manifes
 #[test]
 fn a_backup_is_due_once_a_day_and_kept_a_week_after_an_upgrade() {
     let ours = generator();
-    assert_eq!(backup_due(None, "2026-12-05", &ours), Some(false));
+    assert_eq!(backup_due(None, "2026-12-05", &ours, false), Some(false));
     // Today's stays, yesterday's is replaced.
-    assert_eq!(backup_due(Some(&backup(&ours, "2026-12-05", "")), "2026-12-05", &ours), None);
-    assert_eq!(backup_due(Some(&backup(&ours, "2026-12-04", "")), "2026-12-05", &ours), Some(false));
+    assert_eq!(backup_due(Some(&backup(&ours, "2026-12-05", "")), "2026-12-05", &ours, false), None);
+    assert_eq!(backup_due(Some(&backup(&ours, "2026-12-04", "")), "2026-12-05", &ours, false), Some(false));
     // Another version wrote it: the backup before the upgrade is taken and held.
-    assert_eq!(backup_due(Some(&backup("OpenECraft 0.0.1", "2026-12-05", "")), "2026-12-05", &ours), Some(true));
+    assert_eq!(backup_due(Some(&backup("OpenECraft 0.0.1", "2026-12-05", "")), "2026-12-05", &ours, false), Some(true));
     let held = backup(&ours, "2026-12-05", "2026-12-12");
     for day in ["2026-12-06", "2026-12-09", "2026-12-11"] {
-        assert_eq!(backup_due(Some(&held), day, &ours), None, "{day}");
+        assert_eq!(backup_due(Some(&held), day, &ours, false), None, "{day}");
     }
-    assert_eq!(backup_due(Some(&held), "2026-12-12", &ours), Some(false));
+    assert_eq!(backup_due(Some(&held), "2026-12-12", &ours, false), Some(false));
     // Held also when another version writes the folder within the week.
-    assert_eq!(backup_due(Some(&backup("OpenECraft 0.0.1", "2026-12-05", "2026-12-12")), "2026-12-08", &ours), None);
+    assert_eq!(backup_due(Some(&backup("OpenECraft 0.0.1", "2026-12-05", "2026-12-12")), "2026-12-08", &ours, false), None);
+}
+
+#[test]
+fn the_first_backup_of_a_folder_an_older_version_wrote_is_held() {
+    let ours = generator();
+    // No backup and no record of the hashes: written last by a version without them.
+    assert_eq!(backup_due(None, "2026-12-05", &ours, true), Some(true));
+    // A record without a backup (a new folder): an ordinary daily backup.
+    assert_eq!(backup_due(None, "2026-12-05", &ours, false), Some(false));
+}
+
+#[test]
+fn a_backup_dated_in_the_future_is_replaced() {
+    let ours = generator();
+    // A clock set a year ahead wrote it: the backup is taken today, not a year later.
+    assert_eq!(backup_due(Some(&backup(&ours, "2027-12-06", "")), "2026-12-05", &ours, false), Some(false));
+    assert_eq!(backup_due(Some(&backup(&ours, "2027-12-06", "2027-12-13")), "2026-12-05", &ours, false), Some(false));
+}
+
+#[test]
+fn markers_alone_are_checked_without_parsing() {
+    assert!(check_markers("pages/1.json", b"{ not json").is_ok());
+    assert!(check_markers("pages/1.json", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n").unwrap_err().contains("pages/1.json"));
 }

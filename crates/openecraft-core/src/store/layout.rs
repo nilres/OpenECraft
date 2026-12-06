@@ -49,9 +49,22 @@ type Seen = BTreeMap<String, String>;
 /// save, so the files read must outlive a `ProjectFolder`.
 static SEEN: Mutex<BTreeMap<PathBuf, Seen>> = Mutex::new(BTreeMap::new());
 
-/// The day the daily backup of each manifest was last looked at, so a commit opens the
-/// backup once a day at most.
-static BACKED: Mutex<BTreeMap<PathBuf, String>> = Mutex::new(BTreeMap::new());
+/// The day the daily backup of each manifest was last taken or found not due, so a
+/// commit opens the backup once a day at most, and when a backup that failed that day is
+/// tried again (`u64::MAX` after one that did not fail).
+static BACKED: Mutex<BTreeMap<PathBuf, (String, u64)>> = Mutex::new(BTreeMap::new());
+
+/// Seconds after which a daily backup that failed (a file held by another program, a
+/// full disk) is tried again.
+const BACKUP_RETRY: u64 = 600;
+
+/// The hash of the record of the hashes of each folder as this process last wrote or
+/// found it: an unchanged record is not written again.
+static RECORDED: Mutex<BTreeMap<PathBuf, String>> = Mutex::new(BTreeMap::new());
+
+/// The lines of `IGNORE` for the files of this app in the folder that are no part of the
+/// project, added to a `.gitignore` an older version wrote (also found without the `/`).
+const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -162,14 +175,22 @@ impl ProjectFolder {
         Ok(ProjectFolder { manifest_path: manifest.to_path_buf(), manifest: data })
     }
 
+    /// The manifest on disk: none when there is none, an error when it is damaged or
+    /// half-merged (it is never written over then).
+    fn disk_manifest(&self) -> Result<Option<Manifest>, String> {
+        if !self.manifest_path.is_file() {
+            return Ok(None);
+        }
+        ProjectFolder::open(&self.manifest_path).map(|f| Some(f.manifest))
+    }
+
     /// Raises the layout of the manifest on disk before library files appear.
     fn stamp(&self, layout: u32) -> Result<(), String> {
-        let base = ProjectFolder::open(&self.manifest_path).map_or_else(|_| self.manifest.clone(), |f| f.manifest);
+        let base = self.disk_manifest()?.unwrap_or_else(|| self.manifest.clone());
         if base.layout >= layout {
             return Ok(());
         }
-        let json = serde_json::to_string_pretty(&Manifest { layout, ..base }).map_err(|e| e.to_string())? + "
-";
+        let json = serde_json::to_string_pretty(&Manifest { layout, ..base }).map_err(|e| e.to_string())? + "\n";
         write_atomic(&self.manifest_path, json.as_bytes())
     }
 
@@ -196,12 +217,20 @@ impl ProjectFolder {
         // merge may have left both versions in one, a disk or a copy may have damaged it.
         let recorded = integrity::read_hashes(dir);
         let changed = integrity::changed(recorded.as_ref(), &seen);
-        for (rel, content) in files.iter().map(|(n, c)| (disk_name(n), c)).chain(items.iter().map(|(n, c)| (n.clone(), c))) {
-            if rel.ends_with(".json") && (recorded.is_none() || changed.binary_search(&rel).is_ok()) {
-                integrity::check_file(&rel, content).map_err(|e| self.with_backup(e))?;
+        // The markers here; the JSON is parsed once, by the reader, and a file is named
+        // only when that fails.
+        let mut json = Vec::new();
+        for (rel, content) in files.iter().map(|(n, c)| (disk_name(n), c)).chain(items.iter().map(|(n, c)| (n.clone(), c))).filter(|(rel, _)| rel.ends_with(".json")) {
+            if recorded.is_none() || changed.binary_search(&rel).is_ok() {
+                integrity::check_markers(&rel, content).map_err(|e| self.with_backup(e))?;
             }
+            json.push(rel);
         }
-        library::restore(&mut files, &items)?;
+        let name_damaged = |e: String| match json.iter().find_map(|rel| std::fs::read(dir.join(rel)).ok().and_then(|c| integrity::check_file(rel, &c).err())) {
+            Some(damaged) => self.with_backup(damaged),
+            None => e,
+        };
+        library::restore(&mut files, &items).map_err(name_damaged)?;
         let named = format!("\"{FILE_REF}{EMBEDDED}");
         let mut wanted = BTreeSet::new();
         for content in files.values() {
@@ -220,8 +249,9 @@ impl ProjectFolder {
                 files.insert(format!("{EMBEDDED}{name}"), content);
             }
         }
+        let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
         remember(&self.manifest_path, seen);
-        storage::join(&files).map(|(project, conversion)| Loaded { project, conversion, changed })
+        Ok(Loaded { project, conversion, changed })
     }
 
     /// An error of opening, with the date of the daily backup when there is one.
@@ -240,40 +270,64 @@ impl ProjectFolder {
     fn backup_at(&self, now: u64) -> Result<bool, String> {
         let today = openecraft_parts::date_from_unix(now);
         let looked = BACKED.lock().ok().and_then(|b| b.get(&self.manifest_path).cloned());
-        if looked.as_deref() == Some(today.as_str()) || !self.manifest_path.is_file() {
+        if looked.is_some_and(|(day, retry)| day == today && now < retry) || !self.manifest_path.is_file() {
             return Ok(false);
         }
+        let done = self.backup_due_at(now, &today);
+        // A backup that failed is tried again a little later the same day.
+        let retry = if done.is_ok() { u64::MAX } else { now + BACKUP_RETRY };
         if let Ok(mut b) = BACKED.lock() {
-            b.insert(self.manifest_path.clone(), today.clone());
+            b.insert(self.manifest_path.clone(), (today, retry));
         }
-        let path = self.dir().join(BACKUP);
+        done
+    }
+
+    fn backup_due_at(&self, now: u64, today: &str) -> Result<bool, String> {
+        let dir = self.dir();
+        let _ = ignore_own_files(dir);
+        let path = dir.join(BACKUP);
         let existing = std::fs::read(&path).ok().and_then(|b| archive::manifest(&b).ok());
-        let Some(held) = integrity::backup_due(existing.as_ref(), &today, &integrity::generator()) else { return Ok(false) };
+        let unrecorded = !dir.join(integrity::HASHES).is_file();
+        let Some(held) = integrity::backup_due(existing.as_ref(), today, &integrity::generator(), unrecorded) else { return Ok(false) };
         let keep_until = if held { openecraft_parts::date_from_unix(now + integrity::KEEP_DAYS * 86_400) } else { String::new() };
-        write_atomic(&path, &self.backup_archive(&today, keep_until)?)?;
+        write_atomic(&path, &self.backup_archive(today, keep_until, zip::MAX_UNPACKED)?)?;
         Ok(true)
     }
 
-    /// The archive (`.oecz`) of the files of the folder as they are, as [`ProjectFolder::unpack`] reads it.
-    fn backup_archive(&self, today: &str, keep_until: String) -> Result<Vec<u8>, String> {
+    /// The archive (`.oecz`) of the files of the project in the folder as they are, as
+    /// [`ProjectFolder::unpack`] reads it: the manifest, `project.json`, `.gitattributes`,
+    /// `.gitignore` and the files below `pages/`, `data/`, `documents/`, `models/`,
+    /// `library/` and `history/`, the files [`ProjectFolder::archive_with`] takes. A
+    /// folder larger than an archive can be read back with (`limit` bytes,
+    /// `zip::MAX_UNPACKED`) gets no backup.
+    fn backup_archive(&self, today: &str, keep_until: String, limit: usize) -> Result<Vec<u8>, String> {
         let dir = self.dir();
-        let top = std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_file());
-        let mut paths: Vec<PathBuf> = top.collect();
-        paths.sort();
-        for sub in ["pages", "data", DOCUMENTS, MODELS, LIBRARY] {
+        let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let mut paths: Vec<PathBuf> = [manifest_name.as_str(), INDEX_FILE, ".gitattributes", ".gitignore"].iter().map(|n| dir.join(n)).filter(|p| p.is_file()).collect();
+        for sub in ["pages", "data", DOCUMENTS, MODELS, LIBRARY, "history"] {
             paths.extend(walk(&dir.join(sub)));
         }
-        let mut zip = ZipWriter::new(today);
-        let (mut files, mut pages) = (Vec::new(), 0);
+        let (mut entries, mut size) = (Vec::new(), 0);
         for path in paths {
             let rel = rel_path(dir, &path);
-            if rel == BACKUP || !in_folder(&rel) {
+            // Names the reader of an archive refuses (`archive::folder_files`) stay out.
+            if volatile(&rel) || rel.contains([':', '\\']) {
                 continue;
             }
             let content = std::fs::read(&path).map_err(|e| cannot_read(&path, &e))?;
-            if rel.ends_with(".json") || is_manifest(Path::new(&rel)) {
+            let rows = rel == INDEX_FILE || rel.starts_with("pages/") || rel.starts_with("data/") || library::is_file(&rel);
+            if rel == manifest_name || rows && rel.ends_with(".json") {
                 integrity::check_file(&rel, &content)?;
             }
+            size += content.len();
+            if size > limit || entries.len() + 2 > usize::from(u16::MAX) {
+                return Err(tr_fmt!("The project folder is too large for the daily backup (more than {} MB)", limit >> 20));
+            }
+            entries.push((rel, content));
+        }
+        let mut zip = ZipWriter::new(today);
+        let (mut files, mut pages) = (Vec::new(), 0);
+        for (rel, content) in entries {
             if rel.starts_with("pages/") && !rel.ends_with(".graphics.json") {
                 pages += 1;
             }
@@ -295,12 +349,21 @@ impl ProjectFolder {
         Ok(zip.finish())
     }
 
-    /// Records the hashes of the files as this save or commit left them.
+    /// Records the hashes of the files as this save or commit left them; a record that
+    /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
         let json = integrity::hashes_json(seen);
-        if std::fs::read(&path).map_or(true, |old| old != json.as_bytes()) {
+        let hash = storage::sha256(json.as_bytes());
+        let last = RECORDED.lock().ok().and_then(|r| r.get(&path).cloned());
+        if last.as_ref() == Some(&hash) {
+            return Ok(());
+        }
+        if last.is_some() || std::fs::read(&path).map_or(true, |old| old != json.as_bytes()) {
             write_atomic(&path, json.as_bytes())?;
+        }
+        if let Ok(mut r) = RECORDED.lock() {
+            r.insert(path, hash);
         }
         Ok(())
     }
@@ -353,20 +416,25 @@ impl ProjectFolder {
                 }
             }
         }
-        for (name, content) in [(".gitattributes", ATTRIBUTES), (".gitignore", IGNORE)] {
-            if !dir.join(name).exists() {
-                write_atomic(&dir.join(name), content.as_bytes())?;
+        if !dir.join(".gitattributes").exists() {
+            write_atomic(&dir.join(".gitattributes"), ATTRIBUTES.as_bytes())?;
+        }
+        ignore_own_files(dir)?;
+        // The ID and the standards may have been changed on disk meanwhile; a manifest
+        // left damaged or half-merged is kept for the user to resolve.
+        match self.disk_manifest() {
+            Err(_) => saved.foreign += 1,
+            Ok(base) => {
+                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout, ..base.unwrap_or_else(|| self.manifest.clone()) };
+                let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
+                if std::fs::read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
+                    write_atomic(&self.manifest_path, json.as_bytes())?;
+                    saved.changed += 1;
+                }
             }
         }
-        // The ID and the standards may have been changed on disk meanwhile.
-        let base = ProjectFolder::open(&self.manifest_path).map_or_else(|_| self.manifest.clone(), |f| f.manifest);
-        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout, ..base };
-        let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
-        if std::fs::read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
-            write_atomic(&self.manifest_path, json.as_bytes())?;
-            saved.changed += 1;
-        }
-        self.record(&seen)?;
+        // The record is a cache: a failure to write it does not fail the save.
+        let _ = self.record(&seen);
         remember(&self.manifest_path, seen);
         Ok(saved)
     }
@@ -410,7 +478,7 @@ impl ProjectFolder {
                 saved.foreign += 1;
             }
         }
-        self.record(&seen)?;
+        let _ = self.record(&seen);
         remember(&self.manifest_path, seen);
         Ok(saved)
     }
@@ -524,6 +592,29 @@ impl ProjectFolder {
         let json = self.load()?.project.to_json();
         std::fs::write(file, json).map_err(|e| tr_fmt!("Cannot write {}: {}", file.display(), io_error(&e)))
     }
+}
+
+/// Adds the lines of [`OWN_FILES`] a `.gitignore` of the folder lacks, or writes the
+/// whole `.gitignore` when there is none; one that is no text stays as it is.
+fn ignore_own_files(dir: &Path) -> Result<(), String> {
+    let path = dir.join(".gitignore");
+    if !path.exists() {
+        return write_atomic(&path, IGNORE.as_bytes());
+    }
+    let Ok(mut text) = std::fs::read_to_string(&path) else { return Ok(()) };
+    let listed = |own: &str| text.lines().any(|l| l.trim() == own || l.trim() == own.trim_start_matches('/'));
+    let missing: Vec<&str> = OWN_FILES.iter().copied().filter(|own| !listed(own)).collect();
+    if missing.is_empty() {
+        return Ok(());
+    }
+    if !text.is_empty() && !text.ends_with('\n') {
+        text.push('\n');
+    }
+    for own in missing {
+        text.push_str(own);
+        text.push('\n');
+    }
+    write_atomic(&path, text.as_bytes())
 }
 
 /// Files of an archive that belong into a project folder.

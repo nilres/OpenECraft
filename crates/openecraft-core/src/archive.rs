@@ -317,9 +317,9 @@ pub(crate) fn folder_files(entries: &[(String, Vec<u8>)]) -> Result<Option<(Stri
 
 /// Manifest of an archive (without reading the project).
 pub fn manifest(bytes: &[u8]) -> Result<Manifest, String> {
-    let entries = read_zip(bytes)?;
-    let m = entries.iter().find(|(n, _)| n == MANIFEST_FILE).ok_or_else(|| tr("The archive has no manifest").to_string())?;
-    serde_json::from_slice(&m.1).map_err(|e| e.to_string())
+    // Only the manifest is unpacked: an archive larger than the reader accepts still names its date.
+    let m = crate::zip::read_entry(bytes, MANIFEST_FILE)?.ok_or_else(|| tr("The archive has no manifest").to_string())?;
+    serde_json::from_slice(&m).map_err(|e| e.to_string())
 }
 
 /// Prefix of a packed project (see [`pack`]).
