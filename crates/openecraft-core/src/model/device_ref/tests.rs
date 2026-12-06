@@ -859,7 +859,7 @@ fn the_rename_of_a_device_moves_its_layout_references_and_keeps_the_agreement_wi
 }
 
 #[test]
-fn entering_an_existing_tag_into_a_panel_item_joins_that_device() {
+fn entering_an_existing_tag_into_a_panel_item_or_an_enclosure_owner_joins_that_device() {
     let mut prj = laid_out();
     let i = item_of(&prj, "-F1");
     let k = prj.names["-K1"];
@@ -871,6 +871,12 @@ fn entering_an_existing_tag_into_a_panel_item_joins_that_device() {
     prj.layout.enclosures[0].set_owner_device("-NOROW");
     prj.sync_device_ids();
     assert_eq!(prj.layout.enclosures[0].owner.id(), None);
+    assert!(prj.refs_agree().2);
+    prj.layout.enclosures[0].items[i].set_tag("-NOROW");
+    prj.sync_device_ids();
+    let row = prj.names.get("-NOROW").copied();
+    assert!(row.is_some(), "the tag of a panel item is a device");
+    assert_eq!((prj.layout.enclosures[0].owner.id(), prj.layout.enclosures[0].items[i].device.id()), (row, row));
     assert!(prj.refs_agree().2);
 }
 
