@@ -76,8 +76,7 @@ fn an_action_on_a_missing_item_writes_nothing() {
 fn undo_drops_the_open_edit() {
     let (_, mut app) = app();
     let start = app.session.prj.electrical.clone();
-    app.electrical_action(Action::AddCoordination);
-    let mut el = app.session.prj.electrical.clone();
+    let mut el = start.clone();
     el.diversity = 0.5;
     app.open_electrical(el);
     app.session.undo();
@@ -130,12 +129,6 @@ fn showing_the_pane_writes_nothing() {
 }
 
 #[test]
-fn device_lists_are_split_at_blanks() {
-    assert_eq!(parse_tags(" -S1  -K1 "), ["-S1", "-K1"]);
-    assert!(parse_tags("  ").is_empty());
-}
-
-#[test]
 fn a_limit_switched_off_stays_while_shown() {
     let ctx = egui::Context::default();
     let mut v = Some(false);
@@ -144,15 +137,4 @@ fn a_limit_switched_off_stays_while_shown() {
     })
     .drop_without_applying_deltas();
     assert_eq!(v, Some(false));
-}
-
-#[test]
-fn a_typed_device_list_gives_way_to_a_changed_value() {
-    let norm = |t: &str| parse_tags(t).join(" ");
-    // As typed while it still means the stored list: the blank before the next tag stays.
-    assert_eq!(shown_text(Some("-S1 ".into()), "-S1", norm), "-S1 ");
-    assert_eq!(shown_text(Some("-S1  -K1".into()), "-S1 -K1", norm), "-S1  -K1");
-    // An undo or another pane changed the list meanwhile: the stored list is shown.
-    assert_eq!(shown_text(Some("-S1 ".into()), "-S2", norm), "-S2");
-    assert_eq!(shown_text(None, "-S2", norm), "-S2");
 }

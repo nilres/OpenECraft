@@ -739,6 +739,21 @@ mod typed {
     }
 
     #[test]
+    fn undo_drops_the_open_edit_with_no_step_to_take_back() {
+        let (mut s, id) = session();
+        let start = pos(&s, id);
+        assert!(!s.history.can_undo());
+        let op = set_pos(&s, id, 42.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.undo();
+        assert!(!s.has_open_ops());
+        assert_eq!(pos(&s, id), start, "the open edit is taken back");
+        s.commit(true);
+        assert_eq!(pos(&s, id), start);
+        assert!(!s.history.can_undo(), "no step of the dropped edit");
+    }
+
+    #[test]
     fn a_drag_is_one_undo_step_however_many_frames_it_took() {
         let (mut s, id) = session();
         let start = pos(&s, id);

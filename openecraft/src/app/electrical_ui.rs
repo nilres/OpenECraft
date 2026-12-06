@@ -5,6 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use super::typed_text::{parse_tags, typed_text};
 use openecraft_core::electrical::{Coordination, Earthing, Electrical, Insulation, Material, Transformer};
 use openecraft_core::engine::{FieldValue, Op as EngineOp, Origin, TypedOp};
 use openecraft_core::shortcircuit::Source;
@@ -14,7 +15,6 @@ use openecraft_core::table::Table;
 use openecraft_core::rules::{self, Check, Condition, Level, LimitOverrides, Op, RuleSet, Scope};
 use openecraft_core::safety::{self, Category, Pl, SafetyFunction, Subsystem};
 use egui::{Color32, RichText};
-use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tab {
@@ -102,35 +102,6 @@ fn limit_flag(ui: &mut egui::Ui, label: &str, v: &mut Option<bool>) {
     ui.end_row();
 }
 
-/// A single-line field over `value`, the text as the project holds it: `norm` of what was typed
-/// (tags joined by blanks). While the field has the focus it shows the text as typed, kept in
-/// egui's temporary memory, so that a blank typed between two words survives the splitting of
-/// each frame; a typed text that no longer means `value` (undo, a change from elsewhere) gives way
-/// to it. Gives the text as typed when it changed in this frame.
-fn typed_text(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &str, norm: impl Fn(&str) -> String, hint: &str, width: f32) -> (egui::Response, Option<String>) {
-    let id = ui.make_persistent_id(salt);
-    let typed = id.with("typed");
-    let mut text = shown_text(ui.data(|d| d.get_temp::<String>(typed)), value, norm);
-    let r = ui.add(egui::TextEdit::singleline(&mut text).id(id).hint_text(hint).desired_width(width));
-    let changed = r.changed().then(|| text.clone());
-    if r.has_focus() {
-        ui.data_mut(|d| d.insert_temp(typed, text));
-    } else {
-        ui.data_mut(|d| d.remove::<String>(typed));
-    }
-    (r, changed)
-}
-
-/// The text a field over `value` shows: the text `typed` while `norm` of it is still `value`.
-fn shown_text(typed: Option<String>, value: &str, norm: impl Fn(&str) -> String) -> String {
-    typed.filter(|t| norm(t) == value).unwrap_or_else(|| value.to_string())
-}
-
-/// The device tags of a text, separated by blanks.
-fn parse_tags(text: &str) -> Vec<String> {
-    text.split_whitespace().map(String::from).collect()
-}
-
 fn condition_edit(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug + Copy, c: &mut Condition, scope: Scope) {
     egui::ComboBox::from_id_salt((id, "field")).selected_text(&c.field).width(110.0).show_ui(ui, |ui| {
         for f in scope.fields() {
@@ -180,7 +151,7 @@ enum Action {
 
 /// The op that sets the electrical data of the project, now `before`, to `after`.
 fn electrical_op(before: Electrical, after: Electrical) -> EngineOp {
-    EngineOp::Typed(TypedOp::SetField { before: Arc::new(FieldValue::electrical(before)), after: Arc::new(FieldValue::electrical(after)) })
+    EngineOp::Typed(TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after)))
 }
 
 /// Customer rule sets `sets` in `el`: they replace those of the same name.
