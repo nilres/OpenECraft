@@ -996,7 +996,7 @@ Generator junction box	Generátor csatlakozódoboz
 Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
-Give new ID	Új azonosító
+Give new ID	Új azonosító kiosztása
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Új projektazonosítót ad a projektmappának, pl. egy kézzel másolt mappának, amelyből önálló projekt lesz
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globális változólista közvetlen címekkel a CODESYS, a TwinCAT és más rendszerek számára
