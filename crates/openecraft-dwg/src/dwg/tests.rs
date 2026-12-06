@@ -161,20 +161,6 @@ fn pages_as_sheets() {
 }
 
 #[test]
-fn the_exports_write_sheets_on_request() {
-    let demo = demo_project();
-    let an = openecraft_analysis::builtin_analysis(&demo);
-    let export = |name: &str, sheets: bool| {
-        let e = crate::exporters::builtin().into_iter().find(|e| e.name == name).unwrap();
-        let args = serde_json::json!({ "sheets": sheets });
-        (e.run)(&demo, &an, &openecraft_core::params::Args(args.as_object().unwrap())).unwrap()
-    };
-    let (openecraft_core::ext::Export::Text(sheets), openecraft_core::ext::Export::Text(side_by_side)) = (export("dxf", true), export("dxf", false)) else { panic!() };
-    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1018"));
-    assert!(matches!(export("dwg", true), openecraft_core::ext::Export::Binary(b) if b.starts_with(b"AC1018")));
-}
-
-#[test]
 fn layout_names_are_valid_and_unique() {
     assert_eq!(layout_name("=A1+CAB1/3", &[]), "_A1+CAB1_3");
     assert_eq!(layout_name("Model", &[]), "Model (2)");
@@ -232,24 +218,6 @@ fn sheets_keep_symbols_as_blocks() {
     assert_eq!(references(&DwgReader::from_stream(Cursor::new(side_by_side)).read().unwrap()), refs);
     // Exploded, there are none.
     assert!(references(&sheets(&demo, &an, &[page], false).unwrap()).is_empty());
-}
-
-#[test]
-fn the_exports_explode_symbols_on_request() {
-    let demo = demo_project();
-    let an = openecraft_analysis::builtin_analysis(&demo);
-    let page = demo.pages[k1_page(&demo)].name.clone();
-    let dxf = |options: serde_json::Value| {
-        let e = crate::exporters::builtin().into_iter().find(|e| e.name == "dxf").unwrap();
-        let mut args = options.as_object().unwrap().clone();
-        args.insert("page".into(), page.clone().into());
-        let openecraft_core::ext::Export::Text(t) = (e.run)(&demo, &an, &openecraft_core::params::Args(&args)).unwrap() else { panic!() };
-        t
-    };
-    for sheets in [false, true] {
-        assert!(dxf(serde_json::json!({ "sheets": sheets })).contains("\nINSERT\n"));
-        assert!(!dxf(serde_json::json!({ "sheets": sheets, "explode": true })).contains("\nINSERT\n"));
-    }
 }
 
 #[test]

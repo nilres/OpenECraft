@@ -355,7 +355,7 @@ fn a_repeated_aspect_keeps_the_last_one_today() {
 /// `Struct.field` of every text field, list or map of texts of `model.rs` and `model/`
 /// with a name of [`WATCHED`] or a comment that speaks of a tag or a device.
 fn candidates() -> Vec<(String, String)> {
-    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/src");
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../openecraft-model/src");
     let mut files = vec![format!("{root}/model.rs")];
     for entry in std::fs::read_dir(format!("{root}/model")).unwrap() {
         let path = entry.unwrap().path();

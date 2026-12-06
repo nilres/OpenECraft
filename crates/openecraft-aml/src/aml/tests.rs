@@ -119,7 +119,7 @@ fn function_texts_of_a_macro_card_survive_automationml() {
     <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="9" A186="U1-"><S61x183 A1061="1"/><P11 P20407="AI Standard Channel 1.Value"/><S40x1201 A762="8/0"/></O17>
     <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
     </O26></O4></MacroVariant></EplanPxfRoot>"#;
-    let vs = ema::decode(&source).unwrap();
+    let vs = ema::decode(source).unwrap();
     let mut prj = Project::new_default();
     ema::import_project(&mut prj, &vs);
     let def = prj.symbol(&vs[0].symbol.key).unwrap();

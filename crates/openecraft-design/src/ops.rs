@@ -1671,13 +1671,13 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
 /// Behaviour of [`Clip`] that needs more than the model.
 pub trait ClipExt {
     /// An empty clip (to be filled with items to insert).
-    fn new() -> Clip;
+    fn new() -> Self;
 
     fn from_text(s: &str) -> Option<Clip>;
 }
 
 impl ClipExt for Clip {
-    fn new() -> Clip {
+    fn new() -> Self {
         Clip { magic: CLIP_MAGIC.into(), ..Default::default() }
     }
 

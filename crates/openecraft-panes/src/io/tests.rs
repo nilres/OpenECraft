@@ -58,7 +58,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
 
 #[test]
 fn the_web_page_names_itself_to_search_engines_and_link_previews() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../openecraft");
     let read = |path: &str| std::fs::read_to_string(dir.join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n");
     let html = read("index.html");
     let content = |tag: &str| html.split(tag).nth(1).and_then(|rest| rest.split('"').next()).unwrap_or_else(|| panic!("no {tag}")).to_string();
@@ -89,7 +89,7 @@ fn the_web_page_names_itself_to_search_engines_and_link_previews() {
 
 #[test]
 fn the_worker_of_the_web_page_searches_with_the_module() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../openecraft");
     let read = |path: &str| std::fs::read_to_string(dir.join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n");
     // The page has the worker beside it, which starts the module of the page and has
     // it search the routing (`openecraft_ui::io::RoutingWorker` sends the jobs).
