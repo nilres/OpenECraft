@@ -18,7 +18,7 @@ use crate::production::Ends;
 use crate::table::Table;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::cell::Cell;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex};
 
 /// A part of the project or of its analysis a report or a check can declare to read ([`Report::areas`],
@@ -51,9 +51,6 @@ pub enum Area {
     /// The project template: its parameters and formulas (`Project::template`), not part of [`Area::Rest`].
     Template,
 }
-
-/// How many areas there are: [`Area::Template`] stays the last one.
-const AREAS: usize = Area::Template as usize + 1;
 
 /// The pages and the sections, one input.
 type Pages = (Vec<Page>, Vec<Section>);
@@ -188,7 +185,7 @@ impl<'a> Reader<'a> {
     }
 
     /// The part of the project a check made with [`crate::ext::Check::declared`] reads.
-    pub fn slice<V: 'static>(&self) -> &'a V {
+    pub(crate) fn slice<V: 'static>(&self) -> &'a V {
         self.slice.expect("a slice is read by a check of Check::declared").get()
     }
 }
@@ -265,9 +262,9 @@ fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl F
 #[derive(Clone, Default)]
 pub(crate) struct Areas {
     copies: Copies,
-    numbers: [u64; AREAS],
-    /// The analysis each copy (in the order of [`Area`]) was last compared for.
-    compared: [u64; AREAS],
+    numbers: BTreeMap<Area, u64>,
+    /// The analysis each copy was last compared for.
+    compared: BTreeMap<Area, u64>,
 }
 
 impl Areas {
@@ -278,7 +275,7 @@ impl Areas {
     pub(crate) fn sync(&mut self, prj: &Project, an: &Analysis, areas: &[Area]) {
         let c = &mut self.copies;
         for area in areas {
-            if an.id != 0 && std::mem::replace(&mut self.compared[*area as usize], an.id) == an.id {
+            if an.id != 0 && self.compared.insert(*area, an.id) == Some(an.id) {
                 continue;
             }
             let new = match area {
@@ -299,7 +296,7 @@ impl Areas {
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
             };
             if new {
-                self.numbers[*area as usize] += 1;
+                *self.numbers.entry(*area).or_default() += 1;
             }
         }
     }
@@ -307,7 +304,7 @@ impl Areas {
     /// Sets the inputs of `areas` in `db` to their numbers.
     pub(crate) fn set(&self, db: &mut Db, areas: &[Area]) {
         for area in areas {
-            db.set_input("area", &(*area as u64), self.numbers[*area as usize], Durability::Low);
+            db.set_input("area", &(*area as u64), self.numbers.get(area).copied().unwrap_or_default(), Durability::Low);
         }
     }
 }

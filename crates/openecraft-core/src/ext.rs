@@ -157,7 +157,7 @@ pub enum Reads {
 pub struct Declared {
     pub areas: Vec<Area>,
     /// A part of the project compared by value ([`Check::declared`]), given to `run` by
-    /// [`Reader::slice`]: finer than the areas.
+    /// the reader (`Reader::slice`, inside this crate only): finer than the areas.
     pub slice: Option<Arc<SliceFn>>,
     pub run: Arc<DeclaredFn>,
 }
