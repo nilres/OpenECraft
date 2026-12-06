@@ -24,8 +24,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Names of devices, cables and harnesses saved as rows:** project files now keep the own part of each tag (`-K1`) once, beside the ids of its structure levels, so a renamed level changes one row and no tag; older files are upgraded when opened.
 - **Check for irregular tags:** the project check lists device, cable and harness tags that cannot be built from structure and name (an aspect twice, the aspects in another order, blanks around the tag); they are kept as written.
 - **Symbols name their device by its hidden id:** the tag a device symbol shows now follows the device, so a renamed device shows its new tag on every symbol of every page, and a tag typed into a symbol that exists joins that device. Files and exchange formats are unchanged.
-- **Project folder in a database:** in the desktop editor and the command line a project folder `Name.oecproj` keeps the pages and data of the project in one SQLite database `project.oecdb` and writes every change as one transaction, so a crash during a save leaves the project as it was or as it is saved. `library/`, `documents/` and `models/` stay files. The browser keeps its single file.
-- **Older project folders convert:** a folder of split files (`project.json`, `pages/`, `data/`) converts when it is opened or saved, after a copy of the whole folder as `<folder>.split.bak` beside it. An older version refuses the converted folder instead of reading stale files. The split files can be written again as an export; `.oec`, `.oecp` and `.oecz` files still open, and an archive of a project folder still holds the split files.
 - **Compiled formats:** every format of a block property now runs as a compiled program (constant work is
   folded and a `let` value is computed once), kept by the bound text so it is compiled once and again only
   when the format changes. The estimated cost of a format, the steps of its longest way through the program
@@ -183,6 +181,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   German, French and Spanish) gives its key, permanent id, object classes, data type, unit,
   selection list and whether it is read only; a new property gets its page with the next
   build, a test fails otherwise.
+- **Polish texts of copper bars and drilling patterns:** the checks of copper bars and
+  busbars, the drilling pattern report (holes, slotted holes, threads, holes and
+  cutouts) and the bill of materials options of assigned parts are translated into
+  Polish.
 - **Title blocks from DXF and DWG drawings** (#420): `title_block_from_dxf` (a command
   of the sheets plugin, with the `content` of a DXF file; `title_block_from_file` reads
   a DXF or DWG file on the command line) makes a title block of the project from a
@@ -452,9 +454,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   files are saved by Save as before, and the web editor keeps its single file. Limit: the files
   of one save are written one after the other and not journaled across files yet (unlike a
   split project), so a crash in the middle of a save can leave a mix of old and new files.
-- **SQLite project store (library):** the new crate `openecraft-store-sqlite` keeps a project in one
-  database (`project.oecdb`, WAL) behind `ProjectStore`; the project folder does not use it yet
-  and no front end does either.
 - **Model view pages with section, exploded view and hand dimensions:** *Layout
   space › Production › New model view page* adds a page with a parallel projection of
   the enclosure and everything in it (front, right side, top or isometric). The page
@@ -618,6 +617,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   shows the wires Auto-connect will draw. Without anything to connect, the message
   says that Auto-connect found nothing instead of asking for the three wires by hand,
   and "1 connection drawn automatically" is translated into all languages.
+- **Updates on macOS that cannot replace the app** (#506): an app the editor cannot
+  write (started from the disk image, from the read-only copy macOS starts of an app
+  not moved to Applications with the Finder, or in an Applications folder of a
+  standard user) is only told of a new release instead of failing to replace it. When
+  macOS refuses the replacement, the downloaded disk image is kept: *Install OpenECraft
+  … by hand* in the status bar opens it to drag the new app into Applications, the
+  message names the setting that allows it (System Settings › Privacy & Security ›
+  App Management) and *Install update* tries again without downloading it again.
+- **Windows updates with OpenECraft programs still running** (#509): the silent setup
+  of an update could not close a program of the installation that went on running (the
+  command line or an MCP server of an AI client, another OpenECraft window asking about
+  unsaved changes), so it rolled back and the editor stayed at its version without a
+  word. The setup now moves the running programs aside first: they keep running until
+  they end, the new version is installed, and the next setup removes the old files. It
+  writes its log to `%TEMP%\openecraft-update\setup.log`.
 
 ## [0.1.5] - 2026-12-04
 

@@ -3577,7 +3577,6 @@ dependencies = [
  "openecraft-session",
  "openecraft-shell",
  "openecraft-step",
- "openecraft-store-sqlite",
  "openecraft-ui",
  "openecraft-view",
  "serde",
@@ -3695,7 +3694,6 @@ dependencies = [
  "openecraft-parts",
  "openecraft-scan",
  "openecraft-session",
- "openecraft-store-sqlite",
  "serde",
  "serde_json",
  "sevenz-rust2",
@@ -3931,15 +3929,6 @@ dependencies = [
  "openecraft-parts",
  "openecraft-xt",
  "parasolid-core",
-]
-
-[[package]]
-name = "openecraft-store-sqlite"
-version = "0.1.5"
-dependencies = [
- "openecraft-core",
- "openecraft-i18n",
- "rusqlite",
 ]
 
 [[package]]
