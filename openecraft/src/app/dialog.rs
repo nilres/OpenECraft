@@ -45,11 +45,11 @@ impl Dialogs {
         !self.open.contains(&id)
     }
 
-    /// The window of the dialog `salt` titled `title`: centred over the editor the first
+    /// The window of the dialog `id_source` titled `title`: centred over the editor the first
     /// time, then where the user left it; a dialog with `at` opens with its top left
     /// corner there every time. The bool is true when Esc closes the dialog in this frame.
-    pub fn window(&mut self, ctx: &egui::Context, title: impl Into<egui::WidgetText>, salt: &str, at: Option<egui::Pos2>) -> (egui::Window<'static>, bool) {
-        let id = egui::Id::unique(("dialog", salt));
+    pub fn window(&mut self, ctx: &egui::Context, title: impl Into<egui::WidgetText>, id_source: &str, at: Option<egui::Pos2>) -> (egui::Window<'static>, bool) {
+        let id = egui::Id::unique(("dialog", id_source));
         // Recover dialogs collapsed by a command in older versions: these windows
         // have no collapse button with which to reopen their contents.
         if let Some(mut state) = egui::collapsing_header::CollapsingState::load(ctx, id.with("collapsing")) {

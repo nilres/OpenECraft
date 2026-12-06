@@ -8,6 +8,10 @@ on:
   workflow_dispatch:
   workflow_call:
 
+# The jobs only read the repository; docker adds packages: write for its images.
+permissions:
+  contents: read
+
 # Release builds are reproducible: the Rust version (dtolnay/rust-toolchain@<version>) and
 # the versions of cargo-about and trunk are pinned, cargo runs with --locked.
 #
