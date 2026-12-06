@@ -74,7 +74,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
-  Bilder einer Seite, die solche hat), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
+  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
   projektweiten Daten; die Dateien einer Art sind auf 16 Ordner verteilt, damit keiner
   zu groß wird) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
   daneben. Es enthält dasselbe Projekt wie die `.oec`-Datei:
@@ -118,7 +118,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
-  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
+  die Datei aus. Die ersten Linien, die auf zwei Zweigen auf dieselbe Seite gezeichnet
+  werden, sind ein solcher Konflikt: Jeder fügt die `<id>.graphics.json` der Seite hinzu.
+  Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
   Zeile: Änderungen auf getrennten Zeilen werden stillschweigend zusammengeführt, auch
   wenn sie zusammen falsch sind (zwei Objekte mit derselben ID), und Änderungen auf
   derselben oder benachbarten Zeilen hinterlassen beide Fassungen in der Datei; eine
