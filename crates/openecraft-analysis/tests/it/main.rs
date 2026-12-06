@@ -8,6 +8,7 @@ mod by_device;
 mod check_queries;
 mod climate;
 mod cross_select_probe;
+mod design_crate;
 mod device_boxes;
 mod drilling;
 mod dxf;
