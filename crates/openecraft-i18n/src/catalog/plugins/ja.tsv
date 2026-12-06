@@ -846,7 +846,7 @@ Remove the scheme from the project	スキームをプロジェクトから削除
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
-Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移動します
+Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移ります
 Removes a mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	ノード (区間と配置を含む)、区間、配置、輪郭、ボンディング導体、または付属品を削除します
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
