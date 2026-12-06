@@ -10,13 +10,18 @@
 //!   startbit, bitsize)` uses only the bits `startbit` to `startbit + bitsize - 1` of every
 //!   byte (`address_add("0.5", 5, 4, 4)` is `1.6`) and refuses an address outside them;
 //!   without `bitsize` the bits run from `startbit` to the end of the byte
-//!   (`address_add("0.7", 1, 4)` is `1.4`).
+//!   (`address_add("0.7", 1, 4)` is `1.4`), so the start bit is then 0 to 7.
 //! - `address_byte_add(a, bytes)` moves the byte and keeps the bit.
 //! - `address_word_add(a, bits)` counts word by word: 16 bits to a word, two bytes to a
 //!   word, so the bit runs to 15 and the byte keeps its parity (`address_word_add("0.0", 20)`
 //!   is `2.4`).
 //! - `address_next_even_byte(a)` is the next even byte after the address, at bit 0, also
 //!   from an even byte (`0.0` gives `2.0`, `1.5` gives `2.0`).
+//!
+//! Reading an address checks no bit, since a word address has bits up to 15: only the
+//! functions that count bits refuse one outside the bits they count (`address_add` and
+//! `address_word_add`); `address_byte`, `address_bit`, `address_byte_add` and
+//! `address_next_even_byte` take any bit (`address_byte_add("2.9", 1)` is `3.9`).
 
 use super::{cheap, function, whole, Function};
 use crate::format_lang::value::Value;
@@ -81,6 +86,9 @@ fn add(a: &[Value]) -> Result<Value, String> {
     let (operand, byte, bit) = parse(&a[0])?;
     let bits = amount(&a[1])?;
     let start = a.get(2).map_or(Ok(0), amount)?;
+    if a.len() < 4 && start >= 8 {
+        return Err(tr_fmt!("Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}", start));
+    }
     let size = a.get(3).map_or(Ok(8 - start), amount)?;
     if start < 0 || size < 1 {
         return Err(tr_fmt!("The bits of an address must start at 0 or above and be at least 1"));

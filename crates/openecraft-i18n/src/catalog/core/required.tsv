@@ -2532,6 +2532,7 @@ Wiring the panels	Schaltschränke werden verdrahtet	Câblage des armoires	Cablea
 Within a suite, free-standing	Innerhalb einer Reihe, freistehend	Au milieu d'une rangée, autoportante	Dentro de una fila, autoportante
 Within a suite, wall mounted	Innerhalb einer Reihe, Wandmontage	Au milieu d'une rangée, montage mural	Dentro de una fila, montaje mural
 Within a suite, wall mounted, roof covered	Innerhalb einer Reihe, Wandmontage, Dach abgedeckt	Au milieu d'une rangée, montage mural, toit couvert	Dentro de una fila, montaje mural, techo cubierto
+Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}	Ohne Bitbreite ist das Startbit eines der Bits eines Bytes, 0 bis 7, nicht {}	Sans largeur de bits, le bit de départ est l'un des bits d'un octet, de 0 à 7, et non {}	Sin ancho de bits, el bit inicial es uno de los bits de un byte, de 0 a 7, no {}
 Word document	Word-Dokument	Document Word	Documento de Word
 Working line	Arbeitsleitung	Conduite de travail	Línea de trabajo
 Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de valeurs pour {}	Número de valores incorrecto para {}

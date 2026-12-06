@@ -2181,6 +2181,10 @@ address_add("0.0", 20, 0, 16) & " " & address_add("0.0", 5, 0, 4) & " " & addres
 address_add("0.7", 1, 4) & " " & address_add("0.4", 6, 4)
 => 1.4 1.6
 
+## address_add without a bit width refuses a start bit past the end of the byte
+address_add("0.0", 1, 9)
+=> error: the start bit is one of the bits of a byte, 0 to 7, not 9
+
 ## address_add refuses a bit that is not in use
 address_add("0.3", 1, 4, 4)
 => error: outside the bits 4 to 7
