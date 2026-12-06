@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	Um valor é esperado no fim do programa
 A value expected instead of {}	Um valor é esperado em vez de {}
 A whole number expected instead of {}	Um número inteiro é esperado em vez de {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Um fio, símbolo de cabo, definição de conexão ou definição de cabo mostra um identificador diferente do nome do seu cabo
 A0 landscape	A0 paisagem
 A1 landscape	A1 paisagem
 A2 landscape	A2 paisagem
@@ -2122,6 +2123,7 @@ Wire no.	Nº do fio
 Wire number {} is used for {} different potentials	O número de fio {} é usado para {} potenciais diferentes
 Wire {} – {} changed after it was wired	O fio {} – {} foi alterado após a fiação
 Wires at connection points	Fios nos pontos de conexão
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão e definições de cabo vinculados ao cabo do seu identificador
 Wires, cables and tubes	Fios, cabos e tubos
 Wiring machine	Máquina de processamento de fios
 Wiring machine job list (CSV)	Lista de ordens para máquina de processamento de fios (CSV)

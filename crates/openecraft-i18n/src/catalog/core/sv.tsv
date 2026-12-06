@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	Ett värde förväntas i slutet av programmet
 A value expected instead of {}	Ett värde förväntas i stället för {}
 A whole number expected instead of {}	Ett heltal förväntas i stället för {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	En ledning, en kabelsymbol, en förbindelsedefinition eller en kabeldefinition visar en annan beteckning än namnet på sin kabel
 A0 landscape	A0 liggande
 A1 landscape	A1 liggande
 A2 landscape	A2 liggande
@@ -2122,6 +2123,7 @@ Wire no.	Ledn.nr
 Wire number {} is used for {} different potentials	Ledningsnummer {} används för {} olika potentialer
 Wire {} – {} changed after it was wired	Ledning {} – {} ändrades efter att den kopplats in
 Wires at connection points	Ledningar vid anslutningspunkter
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledningar, kabelsymboler, förbindelsedefinitioner och kabeldefinitioner bundna till kabeln för sin beteckning
 Wires, cables and tubes	Ledningar, kablar och slangar
 Wiring machine	Kabelbearbetningsmaskin
 Wiring machine job list (CSV)	Orderlista för kabelbearbetningsmaskin (CSV)

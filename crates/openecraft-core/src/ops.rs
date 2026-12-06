@@ -1488,7 +1488,6 @@ pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
     if let Some(id)=sole_cable_id(prj,old) {
         prj.cables.iter_mut().find(|cable|cable.id==id).unwrap().tag=new.into();
         rename_cable(prj,old,new);
-        prj.bind_devices();
         return;
     }
     // Every field that names a device (`structure::tag_fields`); a request record that
@@ -1565,8 +1564,11 @@ pub fn rename_project_cable(prj:&mut Project,id:u64,new:&str)->Result<bool,Strin
         Ok(())=>{}
     }
     prj.cables[index].tag=new.into();
-    // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`.
-    if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
+    // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`, unless
+    // an ordinary device holds the tag too: the id is that device's then.
+    if !ordinary_device_identity(prj,&old) {
+        if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
+    }
     rename_cable(prj,&old,new);
     Ok(true)
 }

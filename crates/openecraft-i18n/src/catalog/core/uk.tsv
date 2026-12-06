@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	У кінці програми очікується значення
 A value expected instead of {}	Замість {} очікується значення
 A whole number expected instead of {}	Замість {} очікується ціле число
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання або визначення кабелю показує позначення, відмінне від імені свого кабелю
 A0 landscape	A0 альбомна
 A1 landscape	A1 альбомна
 A2 landscape	A2 альбомна
@@ -2122,6 +2123,7 @@ Wire no.	№ проводу
 Wire number {} is used for {} different potentials	Номер проводу {} використовується для {} різних потенціалів
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
 Wires at connection points	Проводи в точках підключення
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань і визначення кабелів прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги
 Wiring machine	Автомат обробки проводів
 Wiring machine job list (CSV)	Список завдань для автомата обробки проводів (CSV)

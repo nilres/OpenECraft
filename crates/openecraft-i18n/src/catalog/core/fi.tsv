@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	Ohjelman lopussa odotetaan arvoa
 A value expected instead of {}	Odotetaan arvoa eikä {}
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely tai kaapelimäärittely näyttää muun tunnuksen kuin kaapelinsa nimen
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -2124,6 +2125,7 @@ Wire no.	Johtonro
 Wire number {} is used for {} different potentials	Johtonumeroa {} käytetään {} eri potentiaalille
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)

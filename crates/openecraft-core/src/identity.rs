@@ -293,29 +293,6 @@ impl Project {
         self.harnesses.iter_mut().flat_map(|h| &mut h.connections).for_each(crate::model::harness::sort_ends);
     }
 
-    /// Whether the text and the id of every symbol agree: a bound symbol shows the tag of its
-    /// device, and a tag that names a device is bound.
-    pub fn device_refs_agree(&self) -> bool {
-        self.refs_agree().0
-    }
-
-    /// The same for the cable symbols, wires, connection definitions and cable definitions and
-    /// their cables.
-    pub fn cable_refs_agree(&self) -> bool {
-        self.refs_agree().1
-    }
-
-    /// The same for the enclosures and panel items of the cabinet layouts and their devices.
-    pub fn layout_refs_agree(&self) -> bool {
-        self.refs_agree().2
-    }
-
-    /// The same for the connectors, ends and connections of the harnesses and the accessories of
-    /// field cables and their devices.
-    pub fn harness_refs_agree(&self) -> bool {
-        self.refs_agree().3
-    }
-
     /// Whether the symbols agree with their devices, the cable holders with their cables, the
     /// layout devices and the harness and accessory devices with their devices, in one walk over
     /// the project: `(devices, cables, layout, harnesses)`.
@@ -452,9 +429,16 @@ impl<'a> Cables<'a> {
         self.maps.get_or_init(|| {
             let mut by_tag = std::collections::HashMap::with_capacity(self.cables.len());
             let mut by_id = std::collections::HashMap::with_capacity(self.cables.len());
+            let mut shared = std::collections::HashSet::new();
             for c in self.cables.iter().filter(|c| c.id != 0) {
+                if by_id.insert(c.id, c.tag.as_str()).is_some() {
+                    shared.insert(c.id);
+                }
+            }
+            // An id of two cables binds no holder: they stay with their texts.
+            by_id.retain(|id, _| !shared.contains(id));
+            for c in self.cables.iter().filter(|c| by_id.contains_key(&c.id)) {
                 by_tag.entry(c.tag.as_str()).or_insert(c.id);
-                by_id.insert(c.id, c.tag.as_str());
             }
             (by_tag, by_id)
         })
