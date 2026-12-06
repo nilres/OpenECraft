@@ -21,6 +21,7 @@ Add	Adicionar
 Add a PDF of all pages	Adicionar um PDF de todas as páginas
 Add an item	Adicionar um item
 Add cable glands for new cables	Adicionar prensa-cabos para cabos novos
+Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
@@ -321,6 +322,8 @@ Linear motor	Motor linear
 Lines	Linhas
 Link	Vínculo
 Linked	Vinculado
+Links	Links
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Links para as páginas e arquivos do fabricante: página do produto, manuais, certificados, modelos 3D, dados EPLAN (EDZ), descrições de dispositivos. Os arquivos ficam no site do fabricante e estão sempre atualizados.
 Load	Carga
 Loaded circuits bunched together	Circuitos carregados agrupados
 Loading…	Carregando…
@@ -437,6 +440,7 @@ OK	OK
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
+Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	O OpenECraft é fornecido sem garantia. Seus cálculos e verificações apoiam o projeto; uma pessoa qualificada precisa conferir os resultados com as normas e os regulamentos aplicáveis.
 Operating pressure	Pressão de operação

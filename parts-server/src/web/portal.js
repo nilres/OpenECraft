@@ -76,6 +76,41 @@ function go() {
 function money(p) { return p.price ? p.price.toLocaleString(T.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + esc(p.currency) : ""; }
 /// Only web addresses become links (no javascript: or data: addresses of the data).
 function webLink(url) { return /^https?:\/\/[^\s]+$/i.test(String(url ?? "").trim()); }
+/// The kinds of links in the order of `openecraft_parts::LinkKind::ALL`.
+const LINK_KINDS = ["ProductPage", "Datasheet", "Manual", "Certificate", "Drawing", "Model3d", "Edz", "DeviceDescription", "Downloads", "Other"];
+/// The site of an address (`www.example.com`), shown for a link without a name.
+function site(url) { return String(url ?? "").trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0]; }
+/// The links of a part or a catalog as rows: kind, then the name or the site, opened in a new tab.
+function linkRows(links) {
+  return (links || []).filter(l => webLink(l.url)).map(l => [key("link", l.kind || "Other"),
+    '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.url.trim()) + '">' + esc((l.title || "").trim() || site(l.url)) + "</a>"]);
+}
+/// The datasheet field as the first datasheet link, then the links, each address once.
+function allLinks(p) {
+  const out = webLink(p.datasheet) ? [{ kind: "Datasheet", url: p.datasheet.trim() }] : [];
+  for (const l of p.links || []) if (!out.some(o => o.url.trim() === (l.url || "").trim())) out.push(l);
+  return out;
+}
+/// One row of the link editor: kind, address, name.
+function linkRow(l) {
+  return '<div class="link-row"><select aria-label="' + esc(t("Kind")) + '">' + LINK_KINDS.map(k => '<option value="' + k + '"' + (k === (l.kind || "Other") ? " selected" : "") + ">" + esc(key("link", k)) + "</option>").join("") +
+    '</select><input class="link-url" inputmode="url" placeholder="https://…" aria-label="' + esc(t("Address")) + '" value="' + esc(l.url || "") + '"><input class="link-title" placeholder="' + esc(t("Name")) +
+    '" aria-label="' + esc(t("Name")) + '" value="' + esc(l.title || "") + '"><button type="button" class="link-remove" title="' + esc(t("Remove")) + '">✕</button></div>';
+}
+/// The editor of the links of a part or a catalog (`id`: its element); `bindLinks` makes it work.
+function linksEditor(id, links) {
+  return '<div id="' + id + '" class="links">' + (links || []).map(linkRow).join("") + '</div><button type="button" id="' + id + '-add">' + esc(t("Add link")) + "</button>";
+}
+function bindLinks(id) {
+  const box = document.getElementById(id);
+  box.onclick = e => { if (e.target.classList.contains("link-remove")) e.target.closest(".link-row").remove(); };
+  document.getElementById(id + "-add").onclick = () => { box.insertAdjacentHTML("beforeend", linkRow({})); box.lastElementChild.querySelector(".link-url").focus(); };
+}
+/// The links of the editor; null if one is no web address.
+function readLinks(id) {
+  const links = Array.from(document.querySelectorAll("#" + id + " .link-row")).map(r => ({ kind: r.querySelector("select").value, url: r.querySelector(".link-url").value.trim(), title: r.querySelector(".link-title").value.trim() })).filter(l => l.url);
+  return links.every(l => webLink(l.url)) ? links : null;
+}
 function partLink(n) { return '<a href="#part=' + encodeURIComponent(n) + '">' + esc(n) + "</a>"; }
 /// Image files a catalog logo may be.
 const LOGO_TYPES = ".png,.jpg,.jpeg,.gif,.webp,.svg";
@@ -272,7 +307,7 @@ async function showPart(number) {
     ["Last change", esc(date(p.modified))]]));
   html += box(t("Technical data"), rows([
     ["Voltage", esc(p.voltage)], ["Current", esc(p.current)], ["Power", esc(p.power)], ["Technical data", esc(p.tech_data)], ["Certificates", esc(p.certificates)],
-    ["Datasheet", webLink(p.datasheet) ? '<a href="' + esc(p.datasheet) + '" target="_blank" rel="noopener noreferrer">' + esc(p.datasheet) + "</a>" : esc(p.datasheet)],
+    ["Datasheet", webLink(p.datasheet) ? "" : esc(p.datasheet)],
     ["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]]));
   html += box(t("Commercial data") + " / " + t("Mounting data"), rows([
     ["Price", money(p) + (p.price_unit > 1 ? " / " + p.price_unit + " " + esc(p.quantity_unit) : "")], ["Width", mm(p.width)], ["Height", mm(p.height)], ["Depth", mm(p.depth)],
@@ -281,6 +316,7 @@ async function showPart(number) {
     ["Mounting holes", (md.holes || []).length ? esc((md.hole_thread || "") + ": " + md.holes.map(h => h[0] + "," + h[1]).join("; ")) : ""],
     ["Door cutout", cutout(md.door_cutout)], ["Cutout", cutout(md.cutout)]]));
   const relatedList = list => list.map(a => partLink(a.number) + (a.description ? ' <span class="muted">' + esc(a.description) + "</span>" : "")).join("<br>");
+  html += box(t("Links"), rows(linkRows(allLinks(p))));
   html += box(t("Accessories"), rows([
     ["Accessory", p.accessory ? esc(t("Yes")) + " · " + esc(key("mount", p.accessory_mount || "Auto")) : ""],
     ["Accessories", relatedList(related.accessories || [])], ["Fits", relatedList(related.fits || [])]]));
@@ -462,7 +498,7 @@ async function showCatalogs() {
   if (!list.length) { content('<div class="status">–</div>'); return; }
   list.forEach(rememberCatalog);
   content('<div class="cards">' + list.map((c, i) => '<div class="box">' + (c.logo ? '<div class="card-logo">' + logoImg(c, "logo-large") + "</div>" : "") + "<h3>" + esc(c.manufacturer) + "</h3><strong>" + esc(c.name) + "</strong>" +
-    rows([["Version", esc(c.version)], ["Parts", String(c.parts)], ["Last change", esc(date(c.modified))]]) + (c.description ? '<p class="muted">' + esc(c.description) + "</p>" : "") +
+    rows([["Version", esc(c.version)], ["Parts", String(c.parts)], ["Last change", esc(date(c.modified))]]) + (c.description ? '<p class="muted">' + esc(c.description) + "</p>" : "") + rows(linkRows(c.links)) +
     '<button data-c="' + i + '">' + esc(t("Show parts")) + "</button></div>").join("") + "</div>");
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
     const c = list[+b.dataset.c];

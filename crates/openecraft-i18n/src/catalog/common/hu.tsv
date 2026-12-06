@@ -21,6 +21,7 @@ Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
 Add an item	Pont hozzáadása
 Add cable glands for new cables	Kábeltömszelencék hozzáadása az új kábelekhez
+Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
@@ -321,6 +322,8 @@ Linear motor	Lineáris motor
 Lines	Vonalak
 Link	Hivatkozás
 Linked	Kapcsolva
+Links	Hivatkozások
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Hivatkozások a gyártó oldalaira és fájljaira: termékoldal, kézikönyvek, tanúsítványok, 3D-modellek, EPLAN-adatok (EDZ), eszközleírások. A fájlok a gyártó webhelyén maradnak, és mindig naprakészek.
 Load	Fogyasztó
 Loaded circuits bunched together	Együtt fektetett terhelt áramkörök
 Loading…	Betöltés…
@@ -437,6 +440,7 @@ OK	OK
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
 Operating pressure	Üzemi nyomás

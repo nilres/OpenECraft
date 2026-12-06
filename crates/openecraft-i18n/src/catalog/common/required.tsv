@@ -23,6 +23,7 @@ Add	Hinzufügen	Ajouter	Añadir
 Add a PDF of all pages	Ein PDF aller Seiten hinzufügen	Ajouter un PDF de toutes les pages	Añadir un PDF de todas las páginas
 Add an item	Punkt hinzufügen	Ajouter un point	Añadir un punto
 Add cable glands for new cables	Kabelverschraubungen für neue Kabel hinzufügen	Ajouter des presse-étoupes pour les nouveaux câbles	Añadir prensaestopas para cables nuevos
+Add link	Link hinzufügen	Ajouter un lien	Añadir enlace
 Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favoritos
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
@@ -352,6 +353,8 @@ Lines	Linien	Lignes	Líneas
 Lines run in the zone	Leitungen verlaufen in der Zone	Les lignes passent dans la zone	Las líneas van por la zona
 Link	Verknüpfung	Lien	Enlace
 Linked	Verknüpft	Lié	Vinculado
+Links	Links	Liens	Enlaces
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Links zu Seiten und Dateien des Herstellers: Produktseite, Handbücher, Zertifikate, 3D-Modelle, EPLAN-Daten (EDZ), Gerätebeschreibungen. Die Dateien bleiben auf der Seite des Herstellers und sind immer aktuell.	Liens vers les pages et fichiers du fabricant : page produit, manuels, certificats, modèles 3D, données EPLAN (EDZ), descriptions d'appareil. Les fichiers restent sur le site du fabricant et sont toujours à jour.	Enlaces a las páginas y archivos del fabricante: página del producto, manuales, certificados, modelos 3D, datos EPLAN (EDZ), descripciones de dispositivos. Los archivos permanecen en el sitio del fabricante y siempre están actualizados.
 Load	Verbraucher	Charge	Carga
 Loaded circuits bunched together	Gehäufte belastete Stromkreise	Circuits chargés groupés	Circuitos cargados agrupados
 Loading…	Wird geladen…	Chargement…	Cargando…
@@ -484,6 +487,7 @@ Off	Aus	Désactivé	Desactivado
 On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Nur Zeilen mit diesem Text oder Zeilen, deren Eigenschaft einen Vergleich wie power > 2 kW erfüllt	Seulement les lignes contenant ce texte ou dont la propriété satisfait une comparaison comme power > 2 kW	Solo filas que contienen este texto o cuya propiedad cumple una comparación como power > 2 kW
+Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wird ohne Gewährleistung bereitgestellt. Seine Berechnungen und Prüfungen unterstützen die Planung; eine Fachkraft muss die Ergebnisse anhand der geltenden Normen und Vorschriften prüfen.	OpenECraft est fourni sans garantie. Ses calculs et ses contrôles assistent l'étude ; une personne qualifiée doit vérifier les résultats au regard des normes et des règlements applicables.	OpenECraft se ofrece sin garantía. Sus cálculos y comprobaciones ayudan en el diseño; una persona cualificada debe verificar los resultados conforme a las normas y los reglamentos aplicables.
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio

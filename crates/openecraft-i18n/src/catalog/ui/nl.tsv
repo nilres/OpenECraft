@@ -75,6 +75,7 @@ Isometric view, everything shown	Isometrische weergave, alles zichtbaar
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Het maakt alleen verbinding met de artikelserver die u opgeeft; die ontvangt uw verzoeken, uw aanmelding en de artikelen die u opslaat. De exploitant daarvan heeft een eigen privacyverklaring.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Het werkt alleen bevestigd aan een van de artikelen waarop het past; de projectcontrole meldt het bij een apparaat zonder zo'n artikel
 Largest conductor the clamp takes (0: not known)	Grootste geleider die de klem opneemt (0: onbekend)
+Links of the catalog {}	Links van de catalogus {}
 Loaded the library {}	Bibliotheek {} geladen
 Loaded {} parts (revision {})	{} artikelen geladen (revisie {})
 Loading catalogs…	Catalogi laden…

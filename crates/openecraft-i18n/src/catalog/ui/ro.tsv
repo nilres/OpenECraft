@@ -75,6 +75,7 @@ Isometric view, everything shown	Vedere izometrică, totul vizibil
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Se conectează numai la serverul de articole pe care îl indicați, care primește cererile dumneavoastră, datele de conectare și articolele pe care le salvați. Operatorul acestuia are propria notificare de confidențialitate.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Funcționează doar montat pe unul dintre articolele cu care se potrivește; verificarea proiectului îl semnalează la un aparat fără un astfel de articol
 Largest conductor the clamp takes (0: not known)	Cel mai mare conductor pe care îl primește clema (0: necunoscut)
+Links of the catalog {}	Linkurile catalogului {}
 Loaded the library {}	Biblioteca {} a fost încărcată
 Loaded {} parts (revision {})	S-au încărcat {} articole (revizia {})
 Loading catalogs…	Se încarcă cataloagele…

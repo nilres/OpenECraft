@@ -27,6 +27,8 @@ pub struct Coverage {
     pub model_3d: usize,
     pub files: usize,
     pub datasheet: usize,
+    /// Parts with links to the manufacturer's pages and files.
+    pub links: usize,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -159,7 +161,8 @@ impl Tally {
         c.model_2d += usize::from(p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty()));
         c.model_3d += usize::from(p.model_3d.as_ref().is_some_and(|m| !m.triangles.is_empty()));
         c.files += usize::from(!p.attachments.is_empty());
-        c.datasheet += usize::from(!p.datasheet.trim().is_empty() || p.attachments.iter().any(|a| a.kind == crate::portal::AttachmentKind::Datasheet));
+        c.links += usize::from(!p.links.is_empty());
+        c.datasheet += usize::from(!p.datasheet_url().is_empty() || p.attachments.iter().any(|a| a.kind == crate::portal::AttachmentKind::Datasheet));
         d.files += p.attachments.len();
         d.file_size += p.attachments.iter().map(|a| a.size).sum::<u64>();
         if p.modified > 0 {

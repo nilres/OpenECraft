@@ -21,6 +21,7 @@ Add	Dodaj
 Add a PDF of all pages	Dodaj PDF wszystkich stron
 Add an item	Dodaj punkt
 Add cable glands for new cables	Dodawaj dławnice dla nowych kabli
+Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
@@ -325,6 +326,8 @@ Linear motor	Silnik liniowy
 Lines	Linie
 Link	Łącze
 Linked	Powiązane
+Links	Linki
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Linki do stron i plików producenta: strona produktu, instrukcje, certyfikaty, modele 3D, dane EPLAN (EDZ), opisy urządzeń. Pliki pozostają na stronie producenta i są zawsze aktualne.
 Load	Odbiornik
 Loaded circuits bunched together	Obciążone obwody ułożone wspólnie
 Loading…	Ładowanie…
@@ -441,6 +444,7 @@ OK	OK
 Off	Wył.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
+Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Operating pressure	Ciśnienie robocze

@@ -75,6 +75,7 @@ Isometric view, everything shown	İzometrik görünüm, her şey görünür
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Yalnızca sizin belirttiğiniz parça sunucusuna bağlanır; bu sunucu isteklerinizi, oturum açma bilgilerinizi ve kaydettiğiniz parçaları alır. İşletmecisinin kendi gizlilik bildirimi vardır.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Yalnızca uyduğu parçalardan birine takılıyken çalışır; proje kontrolü böyle bir parçası olmayan cihazda bunu bildirir
 Largest conductor the clamp takes (0: not known)	Klemensin aldığı en büyük iletken (0: bilinmiyor)
+Links of the catalog {}	{} kataloğunun bağlantıları
 Loaded the library {}	{} kütüphanesi yüklendi
 Loaded {} parts (revision {})	{} parça yüklendi (revizyon {})
 Loading catalogs…	Kataloglar yükleniyor…

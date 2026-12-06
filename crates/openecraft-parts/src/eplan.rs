@@ -17,7 +17,7 @@
 
 use crate::productgroups::{self, Classification};
 use crate::xml::{self, Element};
-use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, Part, PlacedCutout};
+use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, LinkKind, Part, PartLink, PlacedCutout};
 use std::collections::HashMap;
 use std::fmt::Write;
 
@@ -368,8 +368,13 @@ fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
         tech.push(format!("GTIN: {}", text("P_ARTICLE_IDENTCODE")));
     }
     part.tech_data = tech.join("\n");
-    // The first line of an external document is its address, the rest its name.
-    part.datasheet = get("P_ARTICLE_EXTERNAL_DOCUMENT_1").and_then(|d| d.lines().next()).map(str::trim).filter(|d| d.starts_with("http")).unwrap_or_default().to_string();
+    for l in (1..=MAX_DOCUMENTS).filter_map(|i| get(&format!("P_ARTICLE_EXTERNAL_DOCUMENT_{i}")).and_then(external_document)) {
+        if l.kind == LinkKind::Datasheet && part.datasheet.is_empty() {
+            part.datasheet = l.url;
+        } else {
+            part.add_link(l);
+        }
+    }
     let md = &mut part.mounting_data;
     md.clearance_top = num(get("P_ARTICLE_SPACING_ABOVE"));
     md.clearance_bottom = num(get("P_ARTICLE_SPACING_BELOW"));
@@ -388,6 +393,25 @@ fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
     let texts = [part.description.clone(), part.note.clone()];
     crate::filter::complete_enclosure(&mut part, &[&texts[0], &texts[1]]);
     Some(part)
+}
+
+/// Most external documents of a part read and written.
+const MAX_DOCUMENTS: usize = 20;
+
+/// An external document of a part (`https://…&#10;en_US@@Datasheet;`): the first line
+/// is its address, the rest its name in several languages. Only web addresses.
+fn external_document(value: &str) -> Option<PartLink> {
+    let (url, name) = value.split_once('\n').unwrap_or((value, ""));
+    let url = url.trim();
+    if !crate::api::is_web_link(url) || !url.starts_with("http") {
+        return None;
+    }
+    let name = language_text(name);
+    // The name may start with the language of the document (`en@@Datasheet`).
+    let name = name.rsplit("@@").next().unwrap_or_default().trim_start_matches('@').trim();
+    let kind = LinkKind::guess_named(url, name);
+    let title = if name.eq_ignore_ascii_case(kind.title()) || name.eq_ignore_ascii_case(kind.key()) { "" } else { name };
+    Some(PartLink::new(kind, url).titled(title))
 }
 
 /// The elements named `name` (the root or below, not inside one another).
@@ -529,9 +553,13 @@ pub fn to_eplan_xml(parts: &[Part]) -> String {
             ("P_ARTICLE_PRODUCTSUBGROUP", c.subgroup.to_string()),
             ("P_ARTICLE_ISACCESSORY", if p.accessory { "1".into() } else { String::new() }),
         ];
+        let documents = p.all_links().into_iter().filter(PartLink::is_web).take(MAX_DOCUMENTS).enumerate().map(|(i, l)| {
+            let name = if l.title.is_empty() { l.kind.title() } else { &l.title };
+            (format!("P_ARTICLE_EXTERNAL_DOCUMENT_{}", i + 1), format!("{}\n{}", l.url.trim(), lang(name)))
+        });
         out.push_str("  <part");
-        for (k, v) in attrs.iter().filter(|(_, v)| !v.is_empty()) {
-            let _ = write!(out, " {k}=\"{}\"", esc(v));
+        for (k, v) in attrs.iter().map(|(k, v)| (k.to_string(), v.clone())).chain(documents).filter(|(_, v)| !v.is_empty()) {
+            let _ = write!(out, " {k}=\"{}\"", esc(&v));
         }
         out.push_str(" />\n");
     }

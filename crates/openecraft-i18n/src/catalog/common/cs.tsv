@@ -21,6 +21,7 @@ Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
 Add an item	Přidat bod
 Add cable glands for new cables	Přidávat kabelové vývodky pro nové kabely
+Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
@@ -321,6 +322,8 @@ Linear motor	Lineární motor
 Lines	Čáry
 Link	Odkaz
 Linked	Propojeno
+Links	Odkazy
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Odkazy na stránky a soubory výrobce: stránka produktu, návody, certifikáty, 3D modely, data EPLAN (EDZ), popisy zařízení. Soubory zůstávají na webu výrobce a jsou vždy aktuální.
 Load	Spotřebič
 Loaded circuits bunched together	Seskupené zatížené obvody
 Loading…	Načítání…
@@ -437,6 +440,7 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
 Operating pressure	Provozní tlak

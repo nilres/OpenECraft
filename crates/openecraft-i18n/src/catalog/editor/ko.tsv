@@ -1581,7 +1581,6 @@ Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
-Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 Only when filled	채워진 경우에만
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금

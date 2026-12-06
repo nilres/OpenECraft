@@ -21,6 +21,7 @@ Add	Adăugare
 Add a PDF of all pages	Adăugare PDF cu toate paginile
 Add an item	Adaugă un punct
 Add cable glands for new cables	Adaugă presetupe pentru cablurile noi
+Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
@@ -321,6 +322,8 @@ Linear motor	Motor liniar
 Lines	Linii
 Link	Legătură
 Linked	Legat
+Links	Linkuri
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Linkuri către paginile și fișierele producătorului: pagina produsului, manuale, certificate, modele 3D, date EPLAN (EDZ), descrieri de dispozitive. Fișierele rămân pe site-ul producătorului și sunt mereu actuale.
 Load	Consumator
 Loaded circuits bunched together	Circuite încărcate grupate împreună
 Loading…	Se încarcă…
@@ -437,6 +440,7 @@ OK	OK
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
+Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
 Operating pressure	Presiune de lucru

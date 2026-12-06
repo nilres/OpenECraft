@@ -144,6 +144,7 @@ Delete parts	Artikel löschen	Supprimer des articles	Eliminar artículos
 Delete user {}? Their open projects are closed.	Benutzer {} löschen? Seine offenen Projekte werden geschlossen.	Supprimer l'utilisateur {} ? Ses projets ouverts sont fermés.	¿Eliminar el usuario {}? Sus proyectos abiertos se cierran.
 Delete user {}? Their sessions and favorites are removed.	Benutzer {} löschen? Seine Sitzungen und Favoriten werden entfernt.	Supprimer l'utilisateur {} ? Ses sessions et favoris seront supprimés.	¿Eliminar el usuario {}? Se eliminarán sus sesiones y favoritos.
 Deleted	Gelöscht	Supprimé	Eliminado
+Device description (GSD, ESI)	Gerätebeschreibung (GSD, ESI)	Description d'appareil (GSD, ESI)	Descripción del dispositivo (GSD, ESI)
 Digital sensor, general	Digitaler Sensor, allgemein	Capteur numérique, général	Sensor digital, general
 Directional control valves	Wegeventile	Distributeurs	Válvulas de distribución
 Directional control valves, coaxial	Wegekoaxialventile	Distributeurs coaxiaux	Válvulas coaxiales de vías
@@ -158,6 +159,7 @@ Discontinued	Abgekündigt	Arrêté	Descatalogado
 Display device	Anzeigegerät	Afficheur	Indicador
 Document holder	Schaltplantasche	Porte-documents	Portadocumentos
 Door handle	Türgriff	Poignée de porte	Manija de puerta
+Download page	Download-Seite	Page de téléchargement	Página de descargas
 Drawings box	Zeichnungsbehälter	Boîtes graphiques	Cajas de diseño
 Drilling pattern: {} holes	Bohrbild: {} Bohrungen	Plan de perçage : {} trous	Patrón de taladrado: {} taladros
 Dryer	Trockner	Dessicateur	Secador
@@ -167,6 +169,7 @@ Duration	Dauer	Durée	Duración
 EDZ archive (7-Zip)	EDZ-Archiv (7-Zip)	Archive EDZ (7-Zip)	Archivo EDZ (7-Zip)
 EDZ archive (ZIP)	EDZ-Archiv (ZIP)	Archive EDZ (ZIP)	Archivo EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-Daten (EDZ)	Données EPLAN (EDZ)	Datos EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-Makro: {} Darstellungen, davon {} für den Schaltplan	Macro EPLAN : {} représentations, dont {} pour le schéma	Macro EPLAN: {} representaciones, {} de ellas para el esquema
 EPLAN parts XML	EPLAN-Artikel-XML	XML d'articles EPLAN	XML de artículos de EPLAN
 Edit catalog {}	Katalog {} bearbeiten	Modifier le catalogue {}	Editar el catálogo {}
@@ -193,6 +196,7 @@ Engine	Antriebsmaschine	Moteur d'entraînement	Accionamiento
 Enter the address of an openecraft-parts-server and click Connect.	Geben Sie die Adresse eines openecraft-parts-server ein und klicken Sie auf Verbinden.	Saisissez l'adresse d'un openecraft-parts-server et cliquez sur Connecter.	Introduce la dirección de un openecraft-parts-server y haz clic en Conectar.
 Environment variable with the password of the service account	Umgebungsvariable mit dem Passwort des Dienstkontos	Variable d'environnement contenant le mot de passe du compte de service	Variable de entorno con la contraseña de la cuenta de servicio
 Evaporator	Verdampfer	Evaporateur	Evaporador
+Every link needs a web address (http, https)	Jeder Link braucht eine Webadresse (http, https)	Chaque lien doit avoir une adresse web (http, https)	Cada enlace necesita una dirección web (http, https)
 Everybody who may read the parts sees it.	Alle, die die Artikel lesen dürfen, sehen es.	Toute personne autorisée à lire les articles le voit.	Lo ve todo el que puede leer los artículos.
 Excel	Excel	Excel	Excel
 Exhaust valves	Entlüftungsventile	Soupapes de décharge	Válvulas de ventilación
@@ -347,6 +351,7 @@ OpenECraft parts server	OpenECraft-Artikelserver	Serveur d'articles OpenECraft	S
 OpenECraft project server	OpenECraft-Projektserver	Serveur de projets OpenECraft	Servidor de proyectos OpenECraft
 Other file	Andere Datei	Autre fichier	Otro archivo
 Other labels	Weitere Schilder	Autres plaques	Otros rótulos
+Other link	Anderer Link	Autre lien	Otro enlace
 Others	Weitere	Autres	Otros
 Outlet	Auslass	Sortie	Descarga
 Outlet filter	Austrittsfilter	Filtre de sortie	Filtro de salida
@@ -403,6 +408,7 @@ Pressure intensifiers	Druckübersetzer	Surpresseurs	Traductores de presión
 Pressure switches	Druckschalter	Interrupteurs de pression	Pulsador de presión
 Pressure valves	Druckventile	Vannes de pression	Válvulas de presión
 Previous	Zurück	Précédent	Anterior
+Product page	Produktseite	Page produit	Página del producto
 Progressive feeders	Progressivverteiler	Distributeurs progressifs	Distribuidor progresivo
 Project {} not found	Projekt {} nicht gefunden	Projet {} introuvable	Proyecto {} no encontrado
 Projects	Projekte	Projets	Proyectos
@@ -555,6 +561,7 @@ The groups would leave nobody who manages users	Die Gruppen ließen niemanden ü
 The last administrator cannot lose the right to manage users	Der letzte Administrator kann das Recht, Benutzer zu verwalten, nicht verlieren	Le dernier administrateur ne peut pas perdre le droit de gérer les utilisateurs	El último administrador no puede perder el derecho a gestionar usuarios
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Das Logo des Unternehmens: PNG, JPEG, GIF, WebP oder SVG, höchstens 512 kB	Le logo de l'entreprise : PNG, JPEG, GIF, WebP ou SVG, 512 Ko au plus	El logotipo de la empresa: PNG, JPEG, GIF, WebP o SVG, como máximo 512 kB
 The macro {} was not read completely: {}	Das Makro {} wurde nicht vollständig gelesen: {}	La macro {} n'a pas été lue entièrement : {}	La macro {} no se leyó por completo: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Download-Seiten, Online-Katalog und EPLAN-Daten des Herstellers zu den Artikeln des Katalogs	Pages de téléchargement, catalogue en ligne et données EPLAN du fabricant pour les articles du catalogue	Páginas de descarga, catálogo en línea y datos EPLAN del fabricante para los artículos del catálogo
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
 The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.

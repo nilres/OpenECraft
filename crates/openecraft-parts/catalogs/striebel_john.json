@@ -3,9 +3,22 @@
     "id": "striebel_john",
     "name": "Striebel & John",
     "manufacturer": "Striebel & John",
-    "version": "2026.1",
-    "description": "Wall cabinets ComfortLine A of ABB Striebel & John, 5 to 9 rows and 1 to 5 field widths (A15 to A59), with the panels of their height and the accessories of the cabinet A37 (3 field widths, 7 rows): joining sets and insulating frames, wall fixing lugs, trim frame for flush mounting, flanges, locks, handles and doors, partitions, covers and labelling, N/PE Quick plug-in terminals, busbar connectors and feed-in housings, the distribution, media, meter, blind and mounting plate panels of 5 to 9 rows, the complete, wired meter panels for electronic meters (BKE-I) and for 3-point mounting with 1 to 6 meter places on 1 to 3 field widths, conversion kits, combination sets and the EDF profile rails for CombiLine N modules. Types, order numbers, EAN and list prices from the main catalogue 2025/2026, the online catalogue and the data sheets of the manufacturer; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Wall cabinets ComfortLine A of ABB Striebel & John, 5 to 9 rows and 1 to 5 field widths (A15 to A59), with the panels of their height and the accessories of the cabinet A37 (3 field widths, 7 rows): joining sets and insulating frames, wall fixing lugs, trim frame for flush mounting, flanges, locks, handles and doors, partitions, covers and labelling, N/PE Quick plug-in terminals, busbar connectors and feed-in housings, the distribution, media, meter, blind and mounting plate panels of 5 to 9 rows, the complete, wired meter panels for electronic meters (BKE-I) and for 3-point mounting with 1 to 6 meter places on 1 to 3 field widths, conversion kits, combination sets and the EDF profile rails for CombiLine N modules. Types, order numbers, EAN and list prices from the main catalogue 2025/2026, the online catalogue and the data sheets of the manufacturer; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://library.abb.com/",
+        "title": "ABB Library"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://new.abb.com/products/{order_number}"
+    }
+  ],
   "parts": [
     {
       "number": "SJ.2CPX052032R9999",

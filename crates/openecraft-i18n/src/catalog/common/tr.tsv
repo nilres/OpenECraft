@@ -21,6 +21,7 @@ Add	Ekle
 Add a PDF of all pages	Tüm sayfaların PDF'ini ekle
 Add an item	Madde ekle
 Add cable glands for new cables	Yeni kablolar için kablo rakorları ekle
+Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
@@ -321,6 +322,8 @@ Linear motor	Lineer motor
 Lines	Çizgiler
 Link	Bağlantı
 Linked	İlişkilendirilmiş
+Links	Bağlantılar
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Üreticinin sayfa ve dosyalarına bağlantılar: ürün sayfası, kılavuzlar, sertifikalar, 3D modeller, EPLAN verileri (EDZ), cihaz açıklamaları. Dosyalar üreticinin sitesinde kalır ve her zaman günceldir.
 Load	Yük
 Loaded circuits bunched together	Bir arada gruplanmış yüklü devreler
 Loading…	Yükleniyor…
@@ -437,6 +440,7 @@ OK	Tamam
 Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
+Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
 Operating pressure	Çalışma basıncı

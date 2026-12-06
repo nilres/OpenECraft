@@ -76,7 +76,7 @@ async function showDashboard() {
   let html = '<div class="tiles">' + tile(number(d.parts), "Parts") + tile(number(d.catalogs), "Catalogs") + tile(number(d.manufacturers), "Manufacturers") +
     tile(number(d.files), "Files") + tile(esc(size(d.file_size || 0)), "Size of the files") + tile(number(d.revision), "Revision") + "</div>";
   const c = d.coverage || {};
-  const coverage = [["Description", c.description], ["Price", c.price], ["Dimensions", c.dimensions], ["Front view (2D)", c.model_2d], ["3D model", c.model_3d], ["Files", c.files], ["Datasheet", c.datasheet]]
+  const coverage = [["Description", c.description], ["Price", c.price], ["Dimensions", c.dimensions], ["Front view (2D)", c.model_2d], ["3D model", c.model_3d], ["Files", c.files], ["Datasheet", c.datasheet], ["Links", c.links || 0]]
     .map(([label, n]) => ({ value: t(label), count: n || 0 }));
   html += '<div class="charts">';
   html += chart(t("Parts per manufacturer"), hbars(d.by_manufacturer, "manufacturer", "manufacturer", d.parts));

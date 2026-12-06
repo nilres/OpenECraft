@@ -135,6 +135,7 @@ Delete parts	Видаляти вироби
 Delete user {}? Their open projects are closed.	Видалити користувача {}? Його відкриті проєкти буде закрито.
 Delete user {}? Their sessions and favorites are removed.	Видалити користувача {}? Його сеанси та вибране буде вилучено.
 Deleted	Видалено
+Device description (GSD, ESI)	Опис пристрою (GSD, ESI)
 Digital sensor, general	Цифровий датчик, загальний
 Directional control valves	Розподільники
 Directional control valves, coaxial	Розподільники коаксіальні
@@ -149,6 +150,7 @@ Discontinued	Знято з виробництва
 Display device	Пристрій індикації
 Document holder	Кишеня для документації
 Door handle	Дверна ручка
+Download page	Сторінка завантажень
 Drawings box	Кишеня для документації
 Drilling pattern: {} holes	Схема свердління: отворів: {}
 Dryer	Сушарка
@@ -158,6 +160,7 @@ Duration	Тривалість
 EDZ archive (7-Zip)	Архів EDZ (7-Zip)
 EDZ archive (ZIP)	Архів EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Дані EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Макрос EPLAN: представлень: {}, з них для схеми: {}
 EPLAN parts XML	XML виробів EPLAN
 Edit catalog {}	Редагувати каталог {}
@@ -184,6 +187,7 @@ Engine	Приводна машина
 Enter the address of an openecraft-parts-server and click Connect.	Введіть адресу openecraft-parts-server і натисніть «Підключитися».
 Environment variable with the password of the service account	Змінна середовища з паролем службового облікового запису
 Evaporator	Випарник
+Every link needs a web address (http, https)	Кожному посиланню потрібна вебадреса (http, https)
 Everybody who may read the parts sees it.	Її бачать усі, хто може читати вироби.
 Excel	Excel
 Exhaust valves	Клапани для випуску повітря
@@ -338,6 +342,7 @@ OpenECraft parts server	Сервер виробів OpenECraft
 OpenECraft project server	Сервер проєктів OpenECraft
 Other file	Інший файл
 Other labels	Інші таблички
+Other link	Інше посилання
 Others	Інші
 Outlet	Випуск
 Outlet filter	Випускний фільтр
@@ -394,6 +399,7 @@ Pressure intensifiers	Мультиплікатори тиску
 Pressure switches	Реле тиску
 Pressure valves	Клапани тиску
 Previous	Назад
+Product page	Сторінка продукту
 Progressive feeders	Прогресивні розподільники
 Project {} not found	Проєкт {} не знайдено
 Projects	Проєкти
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Після зміни груп �
 The last administrator cannot lose the right to manage users	Останній адміністратор не може втратити право керувати користувачами
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Логотип компанії: PNG, JPEG, GIF, WebP або SVG, не більше 512 кБ
 The macro {} was not read completely: {}	Макрос {} прочитано не повністю: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Сторінки завантажень, онлайн-каталог і дані EPLAN виробника для виробів каталогу
 The password needs at least {} characters	Пароль має містити щонайменше {} символів
 The passwords do not match	Паролі не збігаються
 The project has no devices	У проєкті немає пристроїв

@@ -411,7 +411,12 @@ pub struct Part {
     pub power: String,
     pub tech_data: String,
     pub certificates: String,
+    /// Address of the datasheet (see also [`Part::datasheet_url`]).
     pub datasheet: String,
+    /// Links to the manufacturer's pages and files: product page, manuals, EDZ, 3D
+    /// models, … ([`crate::LinkKind`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<crate::PartLink>,
     // Mounting
     pub width: f32,
     pub height: f32,
@@ -563,6 +568,7 @@ impl Default for Part {
             tech_data: String::new(),
             certificates: String::new(),
             datasheet: String::new(),
+            links: Vec::new(),
             width: 0.0,
             height: 0.0,
             depth: 0.0,

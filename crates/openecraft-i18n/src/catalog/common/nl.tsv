@@ -21,6 +21,7 @@ Add	Toevoegen
 Add a PDF of all pages	Een PDF van alle pagina's toevoegen
 Add an item	Punt toevoegen
 Add cable glands for new cables	Kabelwartels voor nieuwe kabels toevoegen
+Add link	Link toevoegen
 Add to favorites	Toevoegen aan favorieten
 Address	Adres
 Administrator	Beheerder
@@ -321,6 +322,8 @@ Linear motor	Lineaire motor
 Lines	Lijnen
 Link	Koppeling
 Linked	Gekoppeld
+Links	Links
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Links naar de pagina's en bestanden van de fabrikant: productpagina, handleidingen, certificaten, 3D-modellen, EPLAN-gegevens (EDZ), apparaatbeschrijvingen. De bestanden blijven op de site van de fabrikant en zijn altijd actueel.
 Load	Belasting
 Loaded circuits bunched together	Gebundelde belaste stroomkringen
 Loading…	Laden…
@@ -437,6 +440,7 @@ OK	OK
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
+Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Operating pressure	Werkdruk

@@ -75,6 +75,7 @@ Isometric view, everything shown	Vista isometrica, tutto visibile
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Si collega solo al server articoli che Lei indica, il quale riceve le Sue richieste, il Suo accesso e gli articoli che Lei salva. Il suo gestore ha una propria informativa sulla privacy.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Funziona solo montato su uno degli articoli con cui è compatibile; la verifica del progetto lo segnala su un dispositivo senza tale articolo
 Largest conductor the clamp takes (0: not known)	Conduttore più grande accettato dal morsetto (0: sconosciuto)
+Links of the catalog {}	Link del catalogo {}
 Loaded the library {}	Libreria {} caricata
 Loaded {} parts (revision {})	{} articoli caricati (revisione {})
 Loading catalogs…	Caricamento dei cataloghi…

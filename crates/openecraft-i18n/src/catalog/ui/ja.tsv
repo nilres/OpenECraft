@@ -75,6 +75,7 @@ Isometric view, everything shown	等角ビュー、すべて表示
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	ご自身が指定した部品サーバーにのみ接続し、そのサーバーはリクエスト、サインイン情報、および保存した部品を受け取ります。その運営者には独自のプライバシーに関する通知があります。
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	適合する部品のいずれかに取り付けた場合にのみ機能します。そのような部品のない機器ではプロジェクトチェックが報告します
 Largest conductor the clamp takes (0: not known)	端子が接続できる最大の導体（0：不明）
+Links of the catalog {}	カタログ {} のリンク
 Loaded the library {}	ライブラリ {} を読み込みました
 Loaded {} parts (revision {})	{} 個の部品を読み込みました (リビジョン {})
 Loading catalogs…	カタログを読み込んでいます…
