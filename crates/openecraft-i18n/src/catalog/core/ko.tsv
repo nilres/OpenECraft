@@ -413,7 +413,7 @@ Device group {}: {} is not in the schematic	장치 그룹 {0}: {1}이(가) 회�
 Device list	장치 목록
 Device marker	장치 마커
 Device model {}: the symbols or the paths are missing	장치 모델 {}: 심볼 또는 경로가 없습니다
-Device tag {} must not contain blanks or the separators ; | ,	장치 태그 {}에는 공백이나 구분 기호 ; | , 를 사용할 수 없습니다
+Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}에는 공백이나 구분 기호 ; | , : 를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} already exists	장치 {}이(가) 이미 있습니다
 Device {} does not exist	장치 {}이(가) 없습니다

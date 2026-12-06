@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	{} készülékcsoport: {} nincs a ka
 Device list	Készüléklista
 Device marker	Készülékjelölő
 Device model {}: the symbols or the paths are missing	{} készülékmodell: hiányoznak a szimbólumok vagy az utak
-Device tag {} must not contain blanks or the separators ; | ,	A(z) {} azonosító nem tartalmazhat szóközt és ; | , elválasztót
+Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosító nem tartalmazhat szóközt és ; | , : elválasztót
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} already exists	A(z) {} készülék már létezik
 Device {} does not exist	A(z) {} készülék nem létezik

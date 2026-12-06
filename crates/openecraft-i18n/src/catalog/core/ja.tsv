@@ -418,7 +418,7 @@ Device group {}: {} is not in the schematic	デバイスグループ {}: {} が�
 Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
-Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
+Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} に空白や区切り文字 ; | , : は使えません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません

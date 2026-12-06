@@ -520,7 +520,7 @@ Device list	Betriebsmittelliste	Liste des appareils	Lista de dispositivos
 Device marker	Betriebsmittelschild	Repère d'appareil	Marcador de equipo
 Device model {}: the symbols or the paths are missing	Gerätemodell {}: Die Symbole oder die Pfade fehlen	Modèle d'appareil {} : les symboles ou les chemins manquent	Modelo de dispositivo {}: faltan los símbolos o las rutas
 Device only	Nur Gerät	Appareil seul	Solo el equipo
-Device tag {} must not contain blanks or the separators ; | ,	Betriebsmittelkennzeichen {} darf keine Leerzeichen und keine Trennzeichen ; | , enthalten	Le repère {} ne doit contenir ni espaces ni les séparateurs ; | ,	La designación {} no debe contener espacios ni los separadores ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Betriebsmittelkennzeichen {} darf keine Leerzeichen und keine Trennzeichen ; | , : enthalten	Le repère {} ne doit contenir ni espaces ni les séparateurs ; | , :	La designación {} no debe contener espacios ni los separadores ; | , :
 Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit -, =, + oder # beginnen	Le repère {} doit commencer par -, =, + ou #	La designación {} debe empezar por -, =, + o #
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe

@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Apparaatgroep {}: {} staat niet in h
 Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
-Device tag {} must not contain blanks or the separators ; | ,	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , bevatten
+Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , : bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet

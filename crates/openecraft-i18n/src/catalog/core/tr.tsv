@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Cihaz grubu {}: {} şemada değil
 Device list	Cihaz listesi
 Device marker	Cihaz işareti
 Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
-Device tag {} must not contain blanks or the separators ; | ,	{} etiketi boşluk veya ; | , ayırıcılarını içeremez
+Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşluk veya ; | , : ayırıcılarını içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil

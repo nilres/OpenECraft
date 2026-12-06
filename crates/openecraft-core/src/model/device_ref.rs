@@ -136,8 +136,8 @@ impl PartialEq<&str> for DeviceText {
     }
 }
 
-/// The device tag of a connection point `tag:pin` (the whole text without a pin): the identifiers
-/// of a tag never hold a `:` (`structure::check_identifier`).
+/// The device tag of a connection point `tag:pin` (the whole text without a pin): a device tag
+/// holds no `:` ([`crate::ops::check_tag`]).
 pub fn point_tag(point: &str) -> &str {
     point.split_once(':').map_or(point, |(tag, _)| tag)
 }

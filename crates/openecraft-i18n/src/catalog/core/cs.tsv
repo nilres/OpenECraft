@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Skupina přístrojů {}: {} není ve
 Device list	Seznam přístrojů
 Device marker	Štítek přístroje
 Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
-Device tag {} must not contain blanks or the separators ; | ,	Označení {} nesmí obsahovat mezery ani oddělovače ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Označení {} nesmí obsahovat mezery ani oddělovače ; | , :
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} already exists	Přístroj {} již existuje
 Device {} does not exist	Přístroj {} neexistuje

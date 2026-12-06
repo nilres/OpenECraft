@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Apparatgrupp {}: {} finns inte i sch
 Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
-Device tag {} must not contain blanks or the separators ; | ,	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | , :
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte

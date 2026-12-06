@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Grupo de dispositivos {}: {} não es
 Device list	Lista de dispositivos
 Device marker	Marcador de dispositivo
 Device model {}: the symbols or the paths are missing	Modelo de dispositivo {}: faltam os símbolos ou os caminhos
-Device tag {} must not contain blanks or the separators ; | ,	A identificação {} não pode conter espaços nem os separadores ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	A identificação {} não pode conter espaços nem os separadores ; | , :
 Device tag {} must start with -, =, + or #	A identificação {} deve começar com -, =, + ou #
 Device {} already exists	O dispositivo {} já existe
 Device {} does not exist	O dispositivo {} não existe

@@ -429,7 +429,7 @@ Device group {}: {} is not in the schematic	Grupa urządzeń {}: {} nie jest na 
 Device list	Lista urządzeń
 Device marker	Oznacznik urządzenia
 Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak symboli lub ścieżek
-Device tag {} must not contain blanks or the separators ; | ,	Oznaczenie {} nie może zawierać spacji ani separatorów ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} nie może zawierać spacji ani separatorów ; | , :
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje

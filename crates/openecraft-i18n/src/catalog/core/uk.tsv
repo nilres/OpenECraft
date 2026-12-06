@@ -428,7 +428,7 @@ Device group {}: {} is not in the schematic	Група пристроїв {}: {}
 Device list	Перелік пристроїв
 Device marker	Табличка пристрою
 Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
-Device tag {} must not contain blanks or the separators ; | ,	Позначення {} не повинно містити пробіли та роздільники ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Позначення {} не повинно містити пробіли та роздільники ; | , :
 Device tag {} must start with -, =, + or #	Позначення {} має починатися з -, =, + або #
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує

@@ -412,7 +412,7 @@ Device group {}: {} is not in the schematic	设备组 {}：{} 不在原理图中
 Device list	设备列表
 Device marker	设备标牌
 Device model {}: the symbols or the paths are missing	设备模型 {}：缺少符号或路径
-Device tag {} must not contain blanks or the separators ; | ,	设备标识 {} 不能包含空格或分隔符 ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 不能包含空格或分隔符 ; | , :
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} already exists	设备 {} 已存在
 Device {} does not exist	设备 {} 不存在
