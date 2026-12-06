@@ -512,3 +512,27 @@ fn a_names_only_patch_or_field_op_decides_the_text_forward_and_back_and_loses_no
     prj.settle_device_refs();
     check(&prj, &tag, &new, "op back");
 }
+
+#[test]
+fn a_swap_of_two_tags_set_as_whole_fields_binds_by_the_new_names_forward_and_back() {
+    let before = crate::sample::demo_project();
+    let mut after = before.clone();
+    crate::ops::rename_device(&mut after, "-K1", "-TMP");
+    crate::ops::rename_device(&mut after, "-F1", "-K1");
+    crate::ops::rename_device(&mut after, "-TMP", "-F1");
+    let field = |b: FieldValue, a: FieldValue| TypedOp::SetField { before: std::sync::Arc::new(b), after: std::sync::Arc::new(a) };
+    // The order of `engine::diff` where it sets the objects whole.
+    let ops = [
+        field(FieldValue::pages(before.pages.clone()), FieldValue::pages(after.pages.clone())),
+        field(FieldValue::devices(before.devices.clone()), FieldValue::devices(after.devices.clone())),
+        field(FieldValue::names(before.names.clone()), FieldValue::names(after.names.clone())),
+    ];
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    let mut prj = before.clone();
+    ops.iter().for_each(|op| op.apply(&mut prj).unwrap());
+    prj.settle_device_refs();
+    assert_eq!(tags(&prj), tags(&after));
+    ops.iter().rev().for_each(|op| op.inverse().apply(&mut prj).unwrap());
+    prj.settle_device_refs();
+    assert_eq!(tags(&prj), tags(&before));
+}

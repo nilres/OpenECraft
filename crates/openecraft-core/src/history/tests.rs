@@ -519,3 +519,54 @@ fn an_amended_change_is_undone_with_the_step_before() {
     h.redo(&mut prj);
     assert_eq!(prj.info.description, "follows from A");
 }
+
+#[test]
+fn a_step_that_swaps_two_device_tags_is_undone_and_redone() {
+    let mut prj = crate::sample::demo_project();
+    prj.sync_device_ids();
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let (k1, f1) = (prj.names["-K1"], prj.names["-F1"]);
+    let shows = |p: &Project, tag: &str| p.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).map(|s| s.device.0).collect::<Vec<_>>();
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    assert!(!shows(&prj, "-K1").is_empty() && !shows(&prj, "-F1").is_empty());
+    // As renumbering does: through a temporary tag, all in one step.
+    crate::ops::rename_device(&mut prj, "-K1", "-TMP");
+    crate::ops::rename_device(&mut prj, "-F1", "-K1");
+    crate::ops::rename_device(&mut prj, "-TMP", "-F1");
+    // Typed ops, no field set whole.
+    assert!(!crate::engine::diff(&before, &prj).iter().any(|o| o.is_whole_objects()));
+    assert!(h.track(&prj, true));
+    let swapped = prj.clone();
+    let c = h.committed();
+    assert_eq!((c.names["-K1"], c.names["-F1"]), (f1, k1));
+    assert!(c.device_refs_agree());
+    assert!(shows(c, "-K1").iter().all(|id| *id == f1) && shows(c, "-F1").iter().all(|id| *id == k1));
+    assert_eq!(tags(c), tags(&swapped));
+    assert!(*c == swapped);
+    h.undo(&mut prj);
+    assert_eq!(tags(&prj), tags(&before));
+    assert!(prj == before);
+    h.redo(&mut prj);
+    assert_eq!(tags(&prj), tags(&swapped));
+    assert!(prj == swapped);
+}
+
+#[test]
+fn a_step_that_renames_a_device_to_the_old_tag_of_another_is_undone_and_redone() {
+    let mut prj = crate::sample::demo_project();
+    prj.sync_device_ids();
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    crate::ops::rename_device(&mut prj, "-F1", "-F9");
+    crate::ops::rename_device(&mut prj, "-K1", "-F1");
+    assert!(h.track(&prj, true));
+    let renamed = prj.clone();
+    assert_eq!(tags(h.committed()), tags(&renamed));
+    h.undo(&mut prj);
+    assert_eq!(tags(&prj), tags(&before));
+    assert!(prj == before);
+    h.redo(&mut prj);
+    assert_eq!(tags(&prj), tags(&renamed));
+}
