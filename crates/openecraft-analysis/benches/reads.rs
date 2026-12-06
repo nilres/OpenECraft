@@ -54,7 +54,31 @@ fn main() {
         println!("# total {kind} {total:.1} ms of {} entries on {pages} pages", rows.iter().filter(|r| r.0 == kind).count());
     }
     drop(an);
+    declared_checks(&plugins, &prj, pages);
     declared(&plugins, prj, pages);
+}
+
+/// The checks that declare their reads: all of them run through the queries the first time, then again after an
+/// edit of what they do not read (the project info): the areas they read compared with the copies, then the issues
+/// kept.
+fn declared_checks(plugins: &Plugins, prj: &openecraft_core::model::Project, pages: usize) {
+    let checks: Vec<&openecraft_core::ext::Check> = plugins.checks().filter(|c| matches!(&c.reads, Reads::Declared(d) if !d.areas.is_empty())).collect();
+    let mut cache = QueryDb::default();
+    let mut prj = prj.clone();
+    let an = cache.analyse(&prj);
+    let at = Instant::now();
+    openecraft_api::run_checks_in(cache.checks_mut(), checks.iter().copied(), &prj, &an);
+    let cold = at.elapsed().as_secs_f64() * 1000.0;
+    prj.info.name.push('x');
+    let an = cache.analyse(&prj);
+    let at = Instant::now();
+    cache.checks_mut().prepare(checks.iter().copied(), &prj, &an);
+    let compared = at.elapsed().as_secs_f64() * 1000.0;
+    let at = Instant::now();
+    openecraft_api::run_checks_in(cache.checks_mut(), checks.iter().copied(), &prj, &an);
+    let kept = at.elapsed().as_secs_f64() * 1000.0;
+    let names: Vec<&str> = checks.iter().map(|c| c.name.as_str()).collect();
+    println!("# declared checks on {pages} pages ({}): first {cold:.1} ms, after an unrelated edit {compared:.1} ms to compare what they read and {kept:.1} ms to keep their issues", names.join(", "));
 }
 
 /// The reports that declare their reads: the table asked for the first time, then after an edit of what they do

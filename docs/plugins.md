@@ -103,17 +103,24 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()` and `index()` are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()` and `ends()` are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
 `Analysis::reports_undeclared`, which the tests of the reports check to be empty. Checks are queries the same way: `reg.check(…)` reads
-everything and runs for every analysis, `Check::declared` names what it reads and its issues
-are kept in the `CheckQueries` of the session's `QueryDb` until that changes. A registry
+everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)`
+(or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
+`Check::declared` compares a slice of the project instead; their issues are kept in the
+`CheckQueries` of the session's `QueryDb` while what they read and the language do not
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms` and `Area::Template` serve
+reports and checks alike. A read of an area a check did not declare is named by
+`CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of
 `layout`, `parts`, `pages` and `rest`. The `report` request then carries the project with only those
 areas, and the table is kept while they stay; without `reads`, or with a name the host does not
-know, the report reads everything. An external plugin has no `stamp`.
+know, the report reads everything. An external plugin has no `stamp`. A check of an external plugin
+declares its reads the same way, with `reads` in its entry of `describe`: the `check` request then
+carries the project with only those areas, and its issues are kept while they stay.
 
 Texts given as `&'static str` are English catalog entries (`tr_const!`, see AGENTS.md)
 and are shown translated. Issues of a check carry either a finished text
@@ -223,7 +230,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title", "scope"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -279,7 +286,8 @@ tool (`readOnlyHint`, `destructiveHint`), by which a client decides whether to a
 user before a call; a plugin in Rust says it with `.effect(Effect::Read)` after
 `reg.command(…)`; `.scope(Scope::Local)` after `reg.check(…)` says that a check reads
 only what it is near, and `Check::declared(name, title, read, run)` makes a check that
-runs again only when its slice of the project (what `read` returns) changes. The title of a tool is its name as words (`set_spares`: *Set spares*).
+runs again only when its slice of the project (what `read` returns) changes; `.check_reads(areas, run)`
+after `reg.check(…)` makes one that runs again only when those areas change. The title of a tool is its name as words (`set_spares`: *Set spares*).
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly

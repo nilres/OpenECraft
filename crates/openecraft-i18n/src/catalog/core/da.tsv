@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
+A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Amperemeter, reaktiv strøm
 Ampere	Ampere
 Ampere-hour meter	Amperetimetæller
 An address expected instead of {}	Der forventes en adresse i stedet for {}
+An enclosure or panel item shows a tag other than the name of its device	En kapsling eller et layoutelement viser en anden betegnelse end navnet på sin enhed
 An option cannot hide all pages	En option kan ikke skjule alle sider
 Analog input module	Analogt indgangsmodul
 Analog output module	Analogt udgangsmodul
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Enhedsgruppe {}: {} er ikke i diagra
 Device list	Enhedsliste
 Device marker	Enhedsskilt
 Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
-Device tag {} must not contain blanks or the separators ; | ,	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | , :
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} already exists	Enheden {} findes allerede
 Device {} does not exist	Enheden {} findes ikke
@@ -543,6 +545,7 @@ Enclosure body	Kapslingskrop
 Enclosure climate	Kapslingsklimatisering
 Enclosure light	Tavlelampe
 Enclosure not found - choose another one in the page properties	Kapslingen blev ikke fundet - vælg en anden i sideegenskaberne
+Enclosures and panel items bound to the device of their tag	Kapslinger og layoutelementer bundet til enheden for deres betegnelse
 Encoder	Encoder
 End bracket	Endeholder
 End customer	Slutkunde
@@ -723,6 +726,7 @@ Hand	Hånd
 Hardware version	Hardwareversion
 Harness nailboard drawing to scale (SVG)	Sømbrætstegning af ledningsnet i målestok (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}: Forbindelsen {} – {} findes ikke i diagrammet
+Harnesses and cable accessories bound to the device of their tag	Ledningsnet og kabeltilbehør bundet til enheden for deres betegnelse
 Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Varmeveksler
@@ -1912,6 +1916,8 @@ The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project file {} is missing	Projektfilen {} mangler
+The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
 The project has no panel layout	Projektet har intet tavlelayout
 The project was written by a newer version (file layout {})	Projektet er skrevet af en nyere version (fillayout {})
 The property needs a name	Egenskaben skal have et navn
@@ -2278,11 +2284,13 @@ yellow	gul
 {} has nothing to manufacture	{} har intet at producere
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} indeholder en uløst flettekonflikt fra git: filen blev flettet som tekst. Tag én version af filen (git checkout --ours eller --theirs), og sæt derefter flettedriveren til opdelte projekter op (merge_project_file), før du fletter igen
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} indeholder begge sider af en flettekonflikt: løs konflikten i git, og åbn derefter projektet igen
 {} is a built-in function definition	{} er en indbygget funktionsdefinition
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is above the last step	{} ligger over det sidste trin
+{} is damaged: {}	{} er beskadiget: {}
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}

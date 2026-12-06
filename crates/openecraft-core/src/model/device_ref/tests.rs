@@ -351,7 +351,8 @@ fn wire_mut(prj: &mut Project, i: usize) -> &mut crate::model::Wire {
 }
 
 fn all_agree(prj: &Project) -> bool {
-    prj.refs_agree() == (true, true)
+    let (d, c, _, _) = prj.refs_agree();
+    d && c
 }
 
 #[test]
@@ -755,6 +756,655 @@ fn a_symbol_that_stopped_being_a_cable_symbol_is_unbound_from_the_cable() {
     assert!(all_agree(&prj));
 }
 
+// ---- Enclosures and panel items name their devices by id ----
+
+/// The kind, text and bound id of every device text of the cabinet layouts.
+fn layout_holders(prj: &Project) -> Vec<(&'static str, String, Option<u64>)> {
+    let mut v = Vec::new();
+    for e in &prj.layout.enclosures {
+        v.push(("enclosure", e.device_tag.clone(), e.device.id()));
+        v.push(("enclosure owner", e.owner_device.clone(), e.owner.id()));
+        for it in &e.items {
+            v.push(("item", it.tag.clone(), it.device.id()));
+            v.push(("item owner", it.owner_device.clone(), it.owner.id()));
+        }
+    }
+    v.retain(|h| !h.1.is_empty());
+    v
+}
+
+/// The demo project whose enclosure is the article of `-Q1`, owned by `-K1`, and whose rails are
+/// owned by `-K1` too.
+fn laid_out() -> Project {
+    let mut prj = sample::demo_project();
+    let e = &mut prj.layout.enclosures[0];
+    e.set_device_tag("-Q1");
+    e.set_owner_device("-K1");
+    for it in e.items.iter_mut().filter(|it| it.kind == crate::panel::ItemKind::Rail) {
+        it.set_owner_device("-K1");
+    }
+    prj.sync_device_ids();
+    prj
+}
+
+fn all_three_agree(prj: &Project) -> bool {
+    prj.refs_agree() == (true, true, true, true)
+}
+
+/// The index of the item of device `tag` in the first enclosure.
+fn item_of(prj: &Project, tag: &str) -> usize {
+    prj.layout.enclosures[0].items.iter().position(|it| it.tag == tag).unwrap()
+}
+
+#[test]
+fn every_example_agrees_on_its_layout_after_building_and_reading_and_its_exchange_form_is_unchanged() {
+    let mut with_items = 0;
+    for (key, prj) in examples() {
+        assert!(prj.refs_agree().2, "{key} built");
+        let mut unbound = prj.clone();
+        for e in &mut unbound.layout.enclosures {
+            (e.device, e.owner) = Default::default();
+            e.items.iter_mut().for_each(|it| (it.device, it.owner) = Default::default());
+        }
+        assert_eq!(prj.to_json(), unbound.to_json(), "{key}");
+        assert_eq!(prj, unbound, "{key}: ids take no part in ==");
+        let back = Project::from_json(&prj.to_json()).unwrap();
+        assert!(back.refs_agree().2, "{key} read");
+        assert_eq!(layout_holders(&back), layout_holders(&prj), "{key} read: the same holders are bound");
+        for (kind, tag, id) in layout_holders(&back) {
+            assert_eq!(id, back.names.get(tag.as_str()).copied(), "{key} {kind} {tag}");
+        }
+        with_items += usize::from(layout_holders(&prj).iter().any(|h| h.2.is_some()));
+    }
+    assert!(with_items > 0, "an example has panel items");
+}
+
+#[test]
+fn the_layout_fixture_binds_enclosure_items_and_owners() {
+    let prj = laid_out();
+    assert!(all_three_agree(&prj));
+    let holders = layout_holders(&prj);
+    for kind in ["enclosure", "enclosure owner", "item", "item owner"] {
+        assert!(holders.iter().any(|h| h.0 == kind && h.2.is_some()), "{kind}: {holders:?}");
+    }
+}
+
+#[test]
+fn renaming_a_device_row_shows_the_new_tag_on_its_enclosure_and_panel_items_without_a_text_edit() {
+    let mut prj = laid_out();
+    let id = prj.names["-K1"];
+    prj.names.rename("-K1", "-K1X");
+    assert!(!prj.refs_agree().2, "the texts are behind the row");
+    prj.refresh_device_tags();
+    assert!(prj.refs_agree().2);
+    let shown: Vec<_> = layout_holders(&prj).into_iter().filter(|h| h.2 == Some(id)).collect();
+    for kind in ["enclosure owner", "item", "item owner"] {
+        assert!(shown.iter().any(|h| h.0 == kind), "{kind}: {shown:?}");
+    }
+    assert!(shown.iter().all(|h| h.1 == "-K1X"), "{shown:?}");
+    assert!(layout_holders(&prj).iter().all(|h| h.1 != "-K1"));
+}
+
+#[test]
+fn the_rename_of_a_device_moves_its_layout_references_and_keeps_the_agreement_with_no_sync() {
+    let mut prj = laid_out();
+    let (q, k) = (prj.names["-Q1"], prj.names["-K1"]);
+    crate::ops::rename_device(&mut prj, "-K1", "-K7");
+    crate::ops::rename_device(&mut prj, "-Q1", "-Q7");
+    assert!(all_three_agree(&prj));
+    let e = &prj.layout.enclosures[0];
+    assert_eq!((e.device_tag.as_str(), e.device.id()), ("-Q7", Some(q)));
+    assert_eq!((e.owner_device.as_str(), e.owner.id()), ("-K7", Some(k)));
+    assert!(layout_holders(&prj).iter().filter(|h| h.2 == Some(k)).all(|h| h.1 == "-K7"));
+}
+
+#[test]
+fn entering_an_existing_tag_into_a_panel_item_or_an_enclosure_owner_joins_that_device() {
+    let mut prj = laid_out();
+    let i = item_of(&prj, "-F1");
+    let k = prj.names["-K1"];
+    prj.layout.enclosures[0].items[i].set_owner_device("-K1");
+    assert_eq!(prj.layout.enclosures[0].items[i].owner.id(), None, "the setter leaves the item unbound");
+    prj.sync_device_ids();
+    assert_eq!(prj.layout.enclosures[0].items[i].owner.id(), Some(k));
+    // A tag without a row stays unbound; one that becomes a device is joined by the next sync.
+    prj.layout.enclosures[0].set_owner_device("-NOROW");
+    prj.sync_device_ids();
+    assert_eq!(prj.layout.enclosures[0].owner.id(), None);
+    assert!(prj.refs_agree().2);
+    prj.layout.enclosures[0].items[i].set_tag("-NOROW");
+    prj.sync_device_ids();
+    let row = prj.names.get("-NOROW").copied();
+    assert!(row.is_some(), "the tag of a panel item is a device");
+    assert_eq!((prj.layout.enclosures[0].owner.id(), prj.layout.enclosures[0].items[i].device.id()), (row, row));
+    assert!(prj.refs_agree().2);
+}
+
+#[test]
+fn a_layout_text_that_bypassed_the_setter_is_repaired() {
+    let mut prj = laid_out();
+    let i = item_of(&prj, "-F1");
+    prj.layout.enclosures[0].items[i].tag = "-T1".into();
+    prj.layout.enclosures[0].owner_device = "-Q1".into();
+    assert!(!prj.refs_agree().2);
+    let done = crate::verify::repair(&mut prj);
+    assert!(done.iter().any(|d| d == "Enclosures and panel items bound to the device of their tag"), "{done:?}");
+    assert!(all_three_agree(&prj));
+    assert_eq!(prj.layout.enclosures[0].owner.id(), prj.names.get("-Q1").copied());
+}
+
+/// A device renamed only in its row, forward and back, by a patch of the names alone, and by
+/// whole-field ops of the layout and the names in either order.
+#[test]
+fn a_layout_or_names_change_decides_the_text_forward_and_back() {
+    use crate::engine::{FieldValue, Op, Patch, TypedOp};
+    use std::sync::Arc;
+    let before = laid_out();
+    let id = before.names["-K1"];
+    let n = layout_holders(&before).iter().filter(|h| h.2 == Some(id)).count();
+    let bound = |prj: &Project, tag: &str| layout_holders(prj).iter().filter(|h| h.1 == tag && h.2 == Some(id)).count();
+    let check = |prj: &Project, shows: &str, gone: &str, what: &str| {
+        assert!(all_three_agree(prj), "{what}");
+        assert_eq!((bound(prj, shows), bound(prj, gone)), (n, 0), "{what}: {:?}", layout_holders(prj));
+    };
+    let mut after = before.clone();
+    after.names.rename("-K1", "-K1X");
+    let patch = Patch::between(&before, &after).unwrap();
+    let mut prj = before.clone();
+    Op::Rebase(Box::new(patch.clone())).apply(&mut prj).unwrap();
+    check(&prj, "-K1X", "-K1", "names patch forward");
+    Op::Rebase(Box::new(patch.inverse())).apply(&mut prj).unwrap();
+    check(&prj, "-K1", "-K1X", "names patch back");
+    // The layout and the names, in either order, after a rename that changed both.
+    let mut both = before.clone();
+    crate::ops::rename_device(&mut both, "-K1", "-K1Y");
+    for order in [[true, false], [false, true]] {
+        let ops: Vec<TypedOp> = order
+            .iter()
+            .map(|layout| {
+                let (b, a) = if *layout { (FieldValue::layout(before.layout.clone()), FieldValue::layout(both.layout.clone())) } else { (FieldValue::names(before.names.clone()), FieldValue::names(both.names.clone())) };
+                TypedOp::SetField { before: Arc::new(b), after: Arc::new(a) }
+            })
+            .collect();
+        let mut prj = before.clone();
+        ops.iter().for_each(|op| Op::Typed(op.clone()).apply(&mut prj).unwrap());
+        prj.settle_device_refs();
+        check(&prj, "-K1Y", "-K1", &format!("fields forward {order:?}"));
+        ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+        prj.settle_device_refs();
+        check(&prj, "-K1", "-K1Y", &format!("fields back {order:?}"));
+    }
+}
+
+#[test]
+fn a_panel_item_pasted_from_another_project_keeps_its_owner_when_an_id_there_names_another_device_here() {
+    // The other project has the ids of this one, under other tags: its -K1, which owns the rails, is -KX.
+    let mut other = laid_out();
+    crate::ops::rename_device(&mut other, "-K1", "-KX");
+    let e = &other.layout.enclosures[0];
+    let rail = e.items.iter().find(|it| it.owner_device == "-KX").unwrap();
+    assert!(rail.owner.id().is_some());
+    let clip = crate::panel::copy_items(e, &[rail.id]);
+    let mut prj = laid_out();
+    let ids = crate::panel::paste_items(&mut prj, 0, &clip, crate::panel::Face::Plate, crate::geom::p(300.0, 600.0));
+    // A rename before the next sync shows the rows on the bound holders first.
+    crate::ops::rename_device(&mut prj, "-T1", "-T9");
+    let pasted = prj.layout.enclosures[0].items.iter().find(|it| it.id == ids[0]).unwrap();
+    assert_eq!(pasted.owner_device, "-KX", "the id of the other project names -K1 here");
+    assert!(all_three_agree(&prj));
+}
+
+#[test]
+fn a_panel_macro_leaves_the_items_without_a_free_device_without_a_tag() {
+    let mut prj = laid_out();
+    let i = item_of(&prj, "-K1");
+    let m = crate::panel::macro_from_items(&prj.layout.enclosures[0], &[prj.layout.enclosures[0].items[i].id], "m").unwrap();
+    assert!(m.items.iter().all(|it| it.tag.is_empty() && it.owner_device.is_empty()));
+    // -K1 is placed: the copy of its item finds no free device and becomes an accessory.
+    let ids = crate::panel::insert_macro(&mut prj, 0, &m, crate::panel::Face::Plate, crate::geom::p(300.0, 600.0));
+    prj.settle_device_refs();
+    let new = prj.layout.enclosures[0].items.iter().find(|it| it.id == ids[0]).unwrap();
+    assert_eq!(new.tag, "", "a tag cleared stays cleared");
+    assert_eq!(prj.layout.enclosures[0].items.iter().filter(|it| it.tag == "-K1").count(), 1);
+    assert!(all_three_agree(&prj));
+}
+
+#[test]
+fn a_snapshot_keeps_its_layout_texts_when_the_project_renames_a_device() {
+    let mut prj = laid_out();
+    let mut history = History::new(&prj);
+    let snapshot = prj.clone();
+    crate::ops::rename_device(&mut prj, "-K1", "-K1Q");
+    assert!(layout_holders(&snapshot).iter().any(|h| h.1 == "-K1") && layout_holders(&snapshot).iter().all(|h| h.1 != "-K1Q"));
+    assert!(snapshot.refs_agree().2);
+    history.track(&prj, true);
+    assert!(history.committed().refs_agree().2);
+    assert!(layout_holders(history.committed()).iter().all(|h| h.1 != "-K1"));
+    history.undo(&mut prj);
+    assert!(all_three_agree(&prj));
+    assert!(layout_holders(&prj).iter().any(|h| h.1 == "-K1"));
+}
+
+/// Text and id of every holder agree after every step of a random run: tags and owners typed into
+/// panel items and the enclosure, devices renamed (also into each other), a text that bypasses the
+/// setter, undo and redo; no sync after a rename.
+#[test]
+fn id_and_text_of_the_layout_agree_after_every_step_of_a_random_run() {
+    let mut prj = laid_out();
+    let mut history = History::new(&prj);
+    let mut seed = 11u64;
+    let mut next = move || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) as usize
+    };
+    for step in 0..400 {
+        let items = prj.layout.enclosures[0].items.len();
+        let tags: Vec<String> = prj.names.keys().cloned().collect();
+        let tag = if next() % 3 > 0 { tags[next() % tags.len()].clone() } else { format!("-QL{step}") };
+        match next() % 12 {
+            0 | 1 => {
+                let i = next() % items;
+                prj.layout.enclosures[0].items[i].set_tag(tag);
+                prj.sync_device_ids();
+            }
+            2 => {
+                let i = next() % items;
+                prj.layout.enclosures[0].items[i].set_owner_device(tag);
+                prj.sync_device_ids();
+            }
+            3 => {
+                if next() % 2 == 0 {
+                    prj.layout.enclosures[0].set_device_tag(tag);
+                } else {
+                    prj.layout.enclosures[0].set_owner_device(tag);
+                }
+                prj.sync_device_ids();
+            }
+            4 | 5 => {
+                let old = tags[next() % tags.len()].clone();
+                let new = if next() % 3 == 0 { tags[next() % tags.len()].clone() } else { format!("{old}x") };
+                if crate::ops::rename_problem(&prj, &old, &new).is_none() {
+                    crate::ops::rename_device(&mut prj, &old, &new);
+                }
+            }
+            6 => {
+                let i = next() % items;
+                prj.layout.enclosures[0].items[i].tag = format!("-QD{step}");
+                prj.sync_device_ids();
+            }
+            7..=8 => history.undo(&mut prj),
+            _ => history.redo(&mut prj),
+        }
+        assert!(all_three_agree(&prj), "after step {step}");
+        history.track(&prj, true);
+        assert!(all_three_agree(history.committed()), "committed after step {step}");
+    }
+}
+
+// ---- Harnesses and cable accessories name their devices by id ----
+
+/// The kind, the device tag and the bound id of every device text of the harnesses and the cable
+/// accessories (a connection point by its tag part).
+fn harness_holders(prj: &Project) -> Vec<(&'static str, String, Option<u64>)> {
+    let mut v = Vec::new();
+    for h in &prj.harnesses {
+        for c in h.connections.iter().flatten() {
+            v.push(("connection", point_tag(c).to_string(), c.id()));
+        }
+        for c in h.nodes.iter().flat_map(|n| &n.connectors) {
+            v.push(("connector", c.to_string(), c.id()));
+        }
+        for e in &h.ends {
+            v.push(("end", e.device.clone(), e.device_ref.id()));
+        }
+    }
+    for a in &prj.field.accessories {
+        v.push(("accessory", a.at.clone(), a.at_device.id()));
+    }
+    v.retain(|h| !h.1.is_empty());
+    v
+}
+
+/// The demo project whose door harness -WH1 has its connectors -S1 and -P1 at a node, an end
+/// treatment at -S1, and whose motor cable -W1 has a gland at -M1.
+fn harnessed() -> Project {
+    let mut prj = sample::demo_project();
+    let h = prj.harnesses.iter_mut().find(|h| h.tag == "-WH1").unwrap();
+    h.nodes.push(crate::model::harness::Node { id: "N1".into(), connectors: vec!["-S1".into(), "-P1".into()], ..Default::default() });
+    h.ends.push(crate::model::harness::End { device: "-S1".into(), terminal: "CRIMP".into(), ..Default::default() });
+    prj.field.accessories.push(crate::model::field::Accessory { id: 1, cable: "-W1".into(), at: "-M1".into(), count: 1, ..Default::default() });
+    prj.sync_device_ids();
+    prj
+}
+
+fn four_agree(prj: &Project) -> bool {
+    prj.refs_agree() == (true, true, true, true)
+}
+
+/// The texts of the connections of -WH1.
+fn wh1(prj: &Project) -> Vec<[String; 2]> {
+    prj.harnesses.iter().find(|h| h.tag == "-WH1").unwrap().connections.iter().map(crate::harness::texts).collect()
+}
+
+#[test]
+fn every_example_agrees_on_its_harnesses_after_building_and_reading_and_its_exchange_form_is_unchanged() {
+    let mut bound = 0;
+    for (key, prj) in examples().into_iter().chain([("demo", sample::demo_project()), ("harnessed", harnessed())]) {
+        assert!(prj.refs_agree().3, "{key} built");
+        let mut unbound = Project::from_json(&prj.to_json()).unwrap();
+        for h in &mut unbound.harnesses {
+            h.ends.iter_mut().for_each(|e| e.device_ref = Default::default());
+            h.connections.iter_mut().flatten().for_each(|c| *c = c.to_string().into());
+            h.nodes.iter_mut().flat_map(|n| &mut n.connectors).for_each(|c| *c = c.to_string().into());
+        }
+        unbound.field.accessories.iter_mut().for_each(|a| a.at_device = Default::default());
+        assert!(harness_holders(&unbound).iter().all(|h| h.2.is_none()), "{key}: unbound");
+        assert_eq!(prj.to_json(), unbound.to_json(), "{key}");
+        assert_eq!(prj, unbound, "{key}: ids take no part in ==");
+        let back = Project::from_json(&prj.to_json()).unwrap();
+        assert!(back.refs_agree().3, "{key} read");
+        assert_eq!(harness_holders(&back), harness_holders(&prj), "{key} read: the same holders are bound");
+        for (kind, tag, id) in harness_holders(&back) {
+            assert_eq!(id, back.names.get(tag.as_str()).copied(), "{key} {kind} {tag}");
+        }
+        if key != "harnessed" {
+            bound += harness_holders(&prj).iter().filter(|h| h.2.is_some()).count();
+        }
+    }
+    assert!(bound > 0, "an example or the demo has a bound harness holder");
+}
+
+#[test]
+fn the_harness_fixture_binds_connections_connectors_ends_and_accessories() {
+    let prj = harnessed();
+    assert!(four_agree(&prj));
+    let holders = harness_holders(&prj);
+    for kind in ["connection", "connector", "end", "accessory"] {
+        assert!(holders.iter().any(|h| h.0 == kind && h.2.is_some()), "{kind}: {holders:?}");
+    }
+    // A connection point that names no device (a potential, an interruption) stays unbound.
+    let mut prj = prj;
+    prj.harnesses[0].connections.push(["=L1".into(), "»X1".into()]);
+    prj.sync_device_ids();
+    assert!(prj.harnesses[0].connections.last().unwrap().iter().all(|c| c.id().is_none()));
+    assert!(four_agree(&prj));
+}
+
+#[test]
+fn renaming_a_device_row_shows_the_new_tag_on_its_harness_and_accessories_keeping_the_pins_and_the_key_order() {
+    let mut prj = harnessed();
+    let s1 = prj.names["-S1"];
+    let before = wh1(&prj);
+    // -S1 sorts before the other end of its connections; -Z1 after it.
+    assert!(before.iter().any(|c| point_tag(&c[0]) == "-S1"));
+    prj.names.rename("-S1", "-Z1");
+    prj.names.rename("-M1", "-M9");
+    assert!(!prj.refs_agree().3, "the texts are behind the rows");
+    prj.refresh_device_tags();
+    assert!(prj.refs_agree().3);
+    let shown: Vec<_> = harness_holders(&prj).into_iter().filter(|h| h.2 == Some(s1)).collect();
+    for kind in ["connection", "connector", "end"] {
+        assert!(shown.iter().any(|h| h.0 == kind), "{kind}: {shown:?}");
+    }
+    assert!(shown.iter().all(|h| h.1 == "-Z1"), "{shown:?}");
+    assert_eq!(prj.field.accessories[0].at, "-M9");
+    let after = wh1(&prj);
+    let renamed = |c: &[String; 2]| c.clone().map(|e| e.strip_prefix("-S1:").map_or(e.clone(), |pin| format!("-Z1:{pin}")));
+    for c in &before {
+        let k = crate::harness::key(&renamed(c)[0], &renamed(c)[1]);
+        assert!(after.contains(&k), "{c:?} kept its pins and is found under its key");
+        assert_eq!(crate::harness::of(&prj, &k[1], &k[0]), "-WH1");
+    }
+    assert!(after.iter().all(|c| *c == crate::harness::key(&c[0], &c[1])), "{after:?}");
+}
+
+/// The schematic and the harness follow a device renamed in its row alone (a names patch of
+/// another client): the harness connections are still those of the schematic.
+#[test]
+fn a_device_renamed_in_its_row_leaves_no_harness_connection_stale() {
+    use crate::engine::{Op, Patch};
+    let before = harnessed();
+    assert!(crate::harness::stale(&before, &crate::analysis::Analysis::build(&before)).is_empty());
+    let mut after = before.clone();
+    after.names.rename("-S1", "-Z1");
+    let patch = Patch::between(&before, &after).unwrap();
+    let mut prj = before.clone();
+    Op::Rebase(Box::new(patch)).apply(&mut prj).unwrap();
+    assert!(four_agree(&prj));
+    assert!(wh1(&prj).iter().any(|c| point_tag(&c[1]) == "-Z1"));
+    assert_eq!(crate::harness::stale(&prj, &crate::analysis::Analysis::build(&prj)), vec![]);
+}
+
+#[test]
+fn the_rename_of_a_device_moves_its_harness_references_and_keeps_the_agreement_with_no_sync() {
+    let mut prj = harnessed();
+    let (s, m) = (prj.names["-S1"], prj.names["-M1"]);
+    crate::ops::rename_device(&mut prj, "-S1", "-S7");
+    crate::ops::rename_device(&mut prj, "-M1", "-M7");
+    assert!(four_agree(&prj));
+    assert!(harness_holders(&prj).iter().filter(|h| h.2 == Some(s)).all(|h| h.1 == "-S7"));
+    assert_eq!((prj.field.accessories[0].at.as_str(), prj.field.accessories[0].at_device.id()), ("-M7", Some(m)));
+    // A rename into a device that exists merges: the holders join that device.
+    let p1 = prj.names["-P1"];
+    crate::ops::rename_device(&mut prj, "-S7", "-P1");
+    assert!(four_agree(&prj));
+    assert!(harness_holders(&prj).iter().filter(|h| h.1 == "-P1").all(|h| h.2 == Some(p1)));
+}
+
+#[test]
+fn entering_an_existing_tag_into_a_harness_or_an_accessory_joins_that_device() {
+    let mut prj = harnessed();
+    let k = prj.names["-K1"];
+    let h = &mut prj.harnesses[0];
+    h.ends[0].set_device("-K1");
+    h.nodes[0].connectors[1].set("-K1");
+    prj.field.accessories[0].set_at("-K1");
+    let typed = |prj: &Project| [prj.harnesses[0].ends[0].device_ref.id(), prj.harnesses[0].nodes[0].connectors[1].id(), prj.field.accessories[0].at_device.id()];
+    assert_eq!(typed(&prj), [None; 3], "the setters leave them unbound");
+    prj.sync_device_ids();
+    assert_eq!(typed(&prj), [Some(k); 3]);
+    // A tag without a row stays unbound.
+    prj.field.accessories[0].set_at("-NOROW");
+    prj.sync_device_ids();
+    assert_eq!(prj.field.accessories[0].at_device.id(), None);
+    assert!(four_agree(&prj));
+}
+
+#[test]
+fn a_harness_text_that_bypassed_the_setter_is_repaired() {
+    let mut prj = harnessed();
+    prj.harnesses[0].ends[0].device = "-P2".into();
+    prj.field.accessories[0].at = "-X1".into();
+    assert!(!prj.refs_agree().3);
+    let v = crate::verify::verify_with(&prj, &crate::analysis::Analysis::build(&prj));
+    assert!(v.findings.iter().any(|i| i.message == "A harness or a cable accessory shows a tag other than the name of its device"), "{:?}", v.findings);
+    let done = crate::verify::repair(&mut prj);
+    assert!(done.iter().any(|d| d == "Harnesses and cable accessories bound to the device of their tag"), "{done:?}");
+    assert!(four_agree(&prj));
+    assert_eq!(prj.harnesses[0].ends[0].device_ref.id(), prj.names.get("-P2").copied());
+    assert_eq!(prj.field.accessories[0].at_device.id(), prj.names.get("-X1").copied());
+}
+
+/// A device renamed only in its row by a patch of the names alone, forward and back, and by
+/// whole-field ops of the pages, the layout, the harnesses or the field and the names in either order.
+#[test]
+fn a_harness_field_or_names_change_decides_the_text_forward_and_back() {
+    use crate::engine::{FieldValue, Op, Patch, TypedOp};
+    use std::sync::Arc;
+    let before = harnessed();
+    let (s1, m1) = (before.names["-S1"], before.names["-M1"]);
+    let n = harness_holders(&before).iter().filter(|h| h.2 == Some(s1) || h.2 == Some(m1)).count();
+    let bound = |prj: &Project, suffix: &str| harness_holders(prj).iter().filter(|h| (h.2 == Some(s1) && h.1 == format!("-S1{suffix}")) || (h.2 == Some(m1) && h.1 == format!("-M1{suffix}"))).count();
+    let check = |prj: &Project, shows: &str, gone: &str, what: &str| {
+        assert!(four_agree(prj), "{what}");
+        assert_eq!((bound(prj, shows), bound(prj, gone)), (n, 0), "{what}: {:?}", harness_holders(prj));
+        assert!(wh1(prj).iter().all(|c| *c == crate::harness::key(&c[0], &c[1])), "{what}: key order");
+        // The symbols of the devices, on pages no op set, keep them too.
+        assert!(symbols(prj).filter(|s| s.device.id() == Some(s1)).count() > 0, "{what}: symbols of -S1");
+    };
+    let mut after = before.clone();
+    after.names.rename("-S1", "-S1X");
+    after.names.rename("-M1", "-M1X");
+    let patch = Patch::between(&before, &after).unwrap();
+    let mut prj = before.clone();
+    Op::Rebase(Box::new(patch.clone())).apply(&mut prj).unwrap();
+    check(&prj, "X", "", "names patch forward");
+    Op::Rebase(Box::new(patch.inverse())).apply(&mut prj).unwrap();
+    check(&prj, "", "X", "names patch back");
+    let mut both = before.clone();
+    crate::ops::rename_device(&mut both, "-S1", "-S1Y");
+    crate::ops::rename_device(&mut both, "-M1", "-M1Y");
+    // A field the ops put leaves the holders of the fields no op sets, whose texts are behind the
+    // names op of the step, with their ids (all four were unbound when the whole project was bound
+    // by text after a names op).
+    for field in ["pages", "layout", "harnesses", "field"] {
+        for order in [[true, false], [false, true]] {
+            let value = |p: &Project| match field {
+                "pages" => FieldValue::pages(p.pages.clone()),
+                "layout" => FieldValue::layout(p.layout.clone()),
+                "harnesses" => FieldValue::harnesses(p.harnesses.clone()),
+                _ => FieldValue::field(p.field.clone()),
+            };
+            let ops: Vec<TypedOp> = order
+                .iter()
+                .map(|first| {
+                    let (b, a) = if *first { (value(&before), value(&both)) } else { (FieldValue::names(before.names.clone()), FieldValue::names(both.names.clone())) };
+                    TypedOp::SetField { before: Arc::new(b), after: Arc::new(a) }
+                })
+                .collect();
+            let mut prj = before.clone();
+            ops.iter().for_each(|op| Op::Typed(op.clone()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            // The other field is not set by these ops: its holders follow the names row.
+            check(&prj, "Y", "", &format!("{field} forward {order:?}"));
+            ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            check(&prj, "", "Y", &format!("{field} back {order:?}"));
+        }
+    }
+}
+
+#[test]
+fn a_snapshot_keeps_its_harness_texts_when_the_project_renames_a_device() {
+    let mut prj = harnessed();
+    let mut history = History::new(&prj);
+    let snapshot = prj.clone();
+    crate::ops::rename_device(&mut prj, "-S1", "-S1Q");
+    assert!(harness_holders(&snapshot).iter().any(|h| h.1 == "-S1") && harness_holders(&snapshot).iter().all(|h| h.1 != "-S1Q"));
+    assert!(snapshot.refs_agree().3);
+    history.track(&prj, true);
+    assert!(history.committed().refs_agree().3);
+    assert!(harness_holders(history.committed()).iter().all(|h| h.1 != "-S1"));
+    history.undo(&mut prj);
+    assert!(four_agree(&prj));
+    assert!(harness_holders(&prj).iter().any(|h| h.1 == "-S1"));
+    history.redo(&mut prj);
+    assert!(four_agree(&prj));
+    assert!(harness_holders(&prj).iter().all(|h| h.1 != "-S1"));
+}
+
+/// Text and id of every harness and accessory holder agree after every step of a random run:
+/// connectors, ends and accessories typed, connections assigned and removed, devices renamed
+/// (also into each other), a text that bypasses the setter, undo and redo; no sync after a rename.
+#[test]
+fn id_and_text_of_the_harnesses_agree_after_every_step_of_a_random_run() {
+    let mut prj = harnessed();
+    let mut history = History::new(&prj);
+    let mut seed = 17u64;
+    let mut next = move || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) as usize
+    };
+    for step in 0..400 {
+        let tags: Vec<String> = prj.names.keys().cloned().collect();
+        let tag = if next() % 3 > 0 { tags[next() % tags.len()].clone() } else { format!("-HL{step}") };
+        match next() % 13 {
+            0 => {
+                let n = prj.harnesses[0].nodes[0].connectors.len();
+                if n > 0 && next() % 2 == 0 {
+                    let i = next() % n;
+                    prj.harnesses[0].nodes[0].connectors[i].set(tag);
+                } else {
+                    prj.harnesses[0].nodes[0].connectors.push(tag.into());
+                }
+                prj.sync_device_ids();
+            }
+            1 => {
+                let n = prj.harnesses[0].ends.len();
+                prj.harnesses[0].ends[next() % n].set_device(tag);
+                prj.sync_device_ids();
+            }
+            2 => {
+                prj.field.accessories[0].set_at(tag);
+                prj.sync_device_ids();
+            }
+            3 => {
+                // Remove one connection and assign one by text, so the list keeps its length.
+                let k = wh1(&prj);
+                if !k.is_empty() {
+                    let c = &k[next() % k.len()];
+                    crate::harness::assign(&mut prj, &c[0], &c[1], "");
+                }
+                crate::harness::assign(&mut prj, &format!("{tag}:{step}"), "-X1:1", "-WH1");
+                prj.sync_device_ids();
+            }
+            4 | 5 => {
+                let old = tags[next() % tags.len()].clone();
+                let new = if next() % 3 == 0 { tags[next() % tags.len()].clone() } else { format!("{old}x") };
+                if crate::ops::rename_problem(&prj, &old, &new).is_none() {
+                    crate::ops::rename_device(&mut prj, &old, &new);
+                }
+            }
+            6 => {
+                prj.harnesses[0].ends[0].device = format!("-HD{step}");
+                prj.sync_device_ids();
+            }
+            7 | 8 => history.undo(&mut prj),
+            9 | 10 => history.redo(&mut prj),
+            _ => {
+                let mut names = prj.names.clone();
+                let old = tags[next() % tags.len()].clone();
+                if !names.contains_key(format!("{old}r").as_str()) {
+                    names.rename(&old, &format!("{old}r"));
+                    prj.names = names;
+                    prj.settle_device_refs();
+                }
+            }
+        }
+        assert!(four_agree(&prj), "after step {step}");
+        assert!(wh1(&prj).iter().all(|c| *c == crate::harness::key(&c[0], &c[1])), "key order after step {step}");
+        history.track(&prj, true);
+        assert!(four_agree(history.committed()), "committed after step {step}");
+    }
+}
+
+/// Two devices with panel items swap their tags in one step (as a renumbering does through
+/// temporary names); taking the ops of the step back gives every item its own device, text and id.
+#[test]
+fn undoing_a_swap_of_two_device_tags_gives_each_panel_item_its_own_device_back() {
+    use crate::engine::{diff, Op};
+    let before = laid_out();
+    let (k, f) = (before.names["-K1"], before.names["-F1"]);
+    let mut after = before.clone();
+    crate::ops::rename_device(&mut after, "-K1", "-KTMP");
+    crate::ops::rename_device(&mut after, "-F1", "-K1");
+    crate::ops::rename_device(&mut after, "-KTMP", "-F1");
+    let (ik, i_f) = (item_of(&before, "-K1"), item_of(&before, "-F1"));
+    let shows = |prj: &Project, i: usize| {
+        let it = &prj.layout.enclosures[0].items[i];
+        (it.tag.clone(), it.device.id())
+    };
+    assert_eq!((shows(&after, ik), shows(&after, i_f)), (("-F1".into(), Some(k)), ("-K1".into(), Some(f))));
+    let ops = diff(&before, &after);
+    assert!(ops.iter().any(|op| matches!(op, crate::engine::TypedOp::SetField { after, .. } if after.name() == "layout")));
+    let mut prj = after.clone();
+    ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+    prj.settle_device_refs();
+    assert_eq!((shows(&prj, ik), shows(&prj, i_f)), (("-K1".into(), Some(k)), ("-F1".into(), Some(f))));
+    assert_eq!(layout_holders(&prj), layout_holders(&before));
+    assert!(all_three_agree(&prj));
+}
+
 #[test]
 fn a_tag_whose_first_cable_has_no_usable_id_binds_no_holder() {
     for first in [0, 1] {
@@ -770,4 +1420,63 @@ fn a_tag_whose_first_cable_has_no_usable_id_binds_no_holder() {
         assert!(holders.iter().any(|h| h.1 == "-WT1"));
         assert!(prj.refs_agree().1, "{first}");
     }
+}
+
+/// Two devices with harness holders and a cable accessory swap their tags in one step; taking the
+/// ops of the step back gives every connection, connector, end and accessory its own device back.
+#[test]
+fn undoing_a_swap_of_two_device_tags_gives_each_harness_holder_its_own_device_back() {
+    use crate::engine::{diff, Op, TypedOp};
+    let before = harnessed();
+    let mut after = before.clone();
+    crate::ops::rename_device(&mut after, "-S1", "-STMP");
+    crate::ops::rename_device(&mut after, "-M1", "-S1");
+    crate::ops::rename_device(&mut after, "-STMP", "-M1");
+    assert_ne!(harness_holders(&after), harness_holders(&before));
+    let ops = diff(&before, &after);
+    for field in ["harnesses", "field"] {
+        assert!(ops.iter().any(|op| matches!(op, TypedOp::SetField { after, .. } if after.name() == field)), "{field}");
+    }
+    let mut prj = after.clone();
+    ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+    prj.settle_device_refs();
+    assert_eq!(harness_holders(&prj), harness_holders(&before));
+    assert!(four_agree(&prj));
+}
+
+/// A stored connection out of key order (edited by hand or written by another tool) keeps its
+/// order when no end of it changes, so settling a step leaves it as the working copy has it; a
+/// renamed end puts it in key order.
+#[test]
+fn settling_reorders_only_the_connections_whose_ends_changed() {
+    let mut prj = harnessed();
+    prj.harnesses[0].connections.push(["-X1:1".into(), "-K1:13".into()]);
+    prj.sync_device_ids();
+    let last = |prj: &Project| prj.harnesses[0].connections.last().unwrap().clone().map(|c| c.to_string());
+    assert!(prj.harnesses[0].connections.last().unwrap().iter().all(|c| c.id().is_some()));
+    let before = prj.clone();
+    prj.settle_device_refs();
+    assert_eq!(prj.harnesses[0].connections, before.harnesses[0].connections);
+    assert_eq!(last(&prj), ["-X1:1", "-K1:13"]);
+    prj.names.rename("-X1", "-A9");
+    prj.settle_device_refs();
+    assert_eq!(last(&prj), ["-A9:1", "-K1:13"]);
+    prj.names.rename("-A9", "-Z9");
+    prj.settle_device_refs();
+    assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
+}
+
+/// Renaming a device puts only the connections with an end at it in key order: a stored
+/// connection out of key order that does not reach the device keeps its order.
+#[test]
+fn renaming_a_device_reorders_only_the_connections_at_it() {
+    let mut prj = harnessed();
+    prj.harnesses[0].connections.push(["-X1:1".into(), "-K1:13".into()]);
+    prj.sync_device_ids();
+    let last = |prj: &Project| prj.harnesses[0].connections.last().unwrap().clone().map(|c| c.to_string());
+    crate::ops::rename_device(&mut prj, "-S1", "-S9");
+    assert_eq!(last(&prj), ["-X1:1", "-K1:13"]);
+    crate::ops::rename_device(&mut prj, "-X1", "-Z9");
+    assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
+    assert!(four_agree(&prj));
 }

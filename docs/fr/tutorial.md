@@ -43,7 +43,14 @@ ci-dessous peuvent y être essayées.
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs
   fichiers l'un après l'autre et n'est pas encore journalisé sur l'ensemble, de sorte
   qu'un plantage au milieu peut laisser un mélange d'anciens et de nouveaux fichiers ;
-  gardez une copie ou utilisez git. La version web garde son fichier unique.
+  gardez une copie ou utilisez git. Avant la première modification d'un jour, le dossier
+  garde une sauvegarde de ses fichiers de projet, `backup.oecz` (elle s'ouvre comme toute
+  archive ; celle prise par une autre version est gardée sept jours). Un dossier dans
+  lequel une fusion git a laissé un fichier avec les deux versions, ou un fichier qui
+  n'est pas du JSON valide, n'est pas ouvert : le message nomme le fichier et la date de
+  la sauvegarde. Si des fichiers ont changé depuis la dernière écriture de l'application
+  (une fusion, un pull) et que les données du projet ont des erreurs, l'ouverture
+  avertit ; *Projets › Vérification › Vérifier le projet* les montre et les répare. La version web garde son fichier unique.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
   d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit

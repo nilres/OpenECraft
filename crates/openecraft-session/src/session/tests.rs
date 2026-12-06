@@ -775,6 +775,47 @@ mod typed {
         assert_eq!(s.history.undo_steps(), steps);
     }
 
+    fn plc_op(s: &Session, f: impl FnOnce(&mut openecraft_core::plc_hw::Hardware)) -> Op {
+        use openecraft_core::engine::FieldValue;
+        use std::sync::Arc;
+        let mut hw = s.prj.plc.clone();
+        f(&mut hw);
+        Op::Typed(TypedOp::SetField { before: Arc::new(FieldValue::plc(s.prj.plc.clone())), after: Arc::new(FieldValue::plc(hw)) })
+    }
+
+    fn set_comment(s: &Session, comment: &str) -> Op {
+        plc_op(s, |hw| hw.stations[0].comment = comment.into())
+    }
+
+    #[test]
+    fn typing_into_a_field_is_one_op() {
+        let (mut s, _) = session();
+        let op = plc_op(&s, |hw| hw.stations.push(openecraft_core::plc_hw::Station { name: "PLC1".into(), ..Default::default() }));
+        s.edit_ops(Origin::Editor, "set_station", vec![op]).unwrap();
+        let (before, steps) = (s.prj.plc.clone(), s.history.undo_steps());
+        for n in 1..=5 {
+            let op = set_comment(&s, &"x".repeat(n));
+            s.apply_ops(vec![op]).unwrap();
+        }
+        assert!(s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        let entry = s.history.log().entries().last().unwrap();
+        assert_eq!(entry.txn.ops.len(), 1, "the keystrokes are one op");
+        assert_eq!(s.prj.plc.stations[0].comment, "xxxxx");
+        s.undo();
+        assert!(s.prj.plc == before);
+        s.redo();
+        assert_eq!(s.prj.plc.stations[0].comment, "xxxxx");
+        // Typed back to where it began: no op, no step.
+        for c in ["y", "xxxxx"] {
+            let op = set_comment(&s, c);
+            s.apply_ops(vec![op]).unwrap();
+        }
+        assert!(!s.has_open_ops());
+        assert!(!s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+    }
+
     #[test]
     fn a_failing_op_changes_nothing() {
         let (mut s, id) = session();
@@ -1836,6 +1877,58 @@ fn a_report_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
     settle(&mut s, &plugins, &queue);
     s.report(id).expect("the new table");
     assert_eq!(count(), 2);
+}
+
+/// A check that declares that it reads the pages; counts how often it runs.
+struct PagesCheck(Arc<std::sync::atomic::AtomicUsize>);
+
+impl openecraft_api::Plugin for PagesCheck {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "pages_check".into(), name: openecraft_api::Text::Borrowed("Pages check"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        use openecraft_core::report_queries::Area;
+        let ran = self.0.clone();
+        reg.check("pages_check", "Pages", |_, _| Ok(Vec::new())).check_reads(&[Area::Pages], move |rd| {
+            ran.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Ok(vec![Issue::plain(openecraft_core::issue::Severity::Info, rd.view(&[Area::Pages]).pages[0].description.clone(), None)])
+        });
+        Ok(())
+    }
+}
+
+fn pages_check(s: &Session) -> Vec<String> {
+    s.analysis.issues.iter().filter(|i| i.check == "pages_check").map(|i| i.message()).collect()
+}
+
+#[test]
+fn a_check_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
+    let ran = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let count = || ran.load(std::sync::atomic::Ordering::Relaxed);
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&PagesCheck(ran.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    settle(&mut s, &plugins, &queue);
+    let ran_once = count();
+    assert!(ran_once >= 1);
+    // The project info is not read: neither the build nor the checks of the edit run it again.
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Edited again");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(count(), ran_once, "the checks beside the window kept its issues");
+    // A page is read: it runs again, and its issue is the new one.
+    s.edit(openecraft_core::engine::Origin::default(), "describe_page", |p| p.pages[0].description = "described".into());
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(count(), ran_once + 1);
+    assert_eq!(pages_check(&s), vec!["described".to_string()]);
 }
 
 #[test]

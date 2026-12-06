@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
+A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
 Ampere-hour meter	Licznik amperogodzin
 An address expected instead of {}	Oczekiwano adresu zamiast {}
+An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 Analog input module	Moduł wejść analogowych
 Analog output module	Moduł wyjść analogowych
@@ -437,7 +439,7 @@ Device group {}: {} is not in the schematic	Grupa urządzeń {}: {} nie jest na 
 Device list	Lista urządzeń
 Device marker	Oznacznik urządzenia
 Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak symboli lub ścieżek
-Device tag {} must not contain blanks or the separators ; | ,	Oznaczenie {} nie może zawierać spacji ani separatorów ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} nie może zawierać spacji ani separatorów ; | , :
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
@@ -550,6 +552,7 @@ Enclosure body	Korpus obudowy
 Enclosure climate	Klimatyzacja obudowy
 Enclosure light	Oświetlenie obudowy
 Enclosure not found - choose another one in the page properties	Nie znaleziono obudowy - wybierz inną we właściwościach strony
+Enclosures and panel items bound to the device of their tag	Obudowy i elementy zabudowy powiązane z urządzeniem swojego oznaczenia
 Encoder	Enkoder
 End bracket	Uchwyt końcowy
 End customer	Klient końcowy
@@ -731,6 +734,7 @@ Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
 Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle	Wiązka {}: promień gięcia {} mm w węźle {} jest mniejszy od najmniejszego promienia gięcia wiązki {} mm
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
+Harnesses and cable accessories bound to the device of their tag	Wiązki przewodów i akcesoria kabli powiązane z urządzeniem swojego oznaczenia
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
 Heat exchanger	Wymiennik ciepła
@@ -1929,6 +1933,8 @@ The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierz
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project file {} is missing	Brak pliku projektu {}
+The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
@@ -2297,11 +2303,13 @@ yellow	żółty
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has three phases: it needs a three-phase protective device	{} ma trzy fazy: wymaga trójfazowego urządzenia zabezpieczającego
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} zawiera nierozwiązany konflikt scalania git: plik został scalony jako tekst. Wybierz jedną wersję pliku (git checkout --ours lub --theirs), a następnie skonfiguruj sterownik scalania dla projektów podzielonych (merge_project_file) przed ponownym scaleniem
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} zawiera obie strony konfliktu scalania: rozwiąż konflikt w git, a następnie ponownie otwórz projekt
 {} is a built-in function definition	{} jest wbudowaną definicją funkcji
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is above the last step	{} leży powyżej ostatniego progu
+{} is damaged: {}	{} jest uszkodzony: {}
 {} is declared twice	{} zadeklarowano dwukrotnie
 {} is defined twice	{} zdefiniowano dwukrotnie
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}

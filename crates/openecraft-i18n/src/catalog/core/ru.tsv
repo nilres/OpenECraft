@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
+A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
@@ -81,6 +82,7 @@ Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
 An address expected instead of {}	Вместо {} ожидается адрес
+An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An option cannot hide all pages	Опция не может скрыть все листы
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Группа устройств {}: 
 Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
-Device tag {} must not contain blanks or the separators ; | ,	Обозначение {} не должно содержать пробелы и разделители ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Обозначение {} не должно содержать пробелы и разделители ; | , :
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
@@ -543,6 +545,7 @@ Enclosure body	Корпус шкафа
 Enclosure climate	Климат корпуса
 Enclosure light	Светильник шкафа
 Enclosure not found - choose another one in the page properties	Корпус не найден – выберите другой в свойствах листа
+Enclosures and panel items bound to the device of their tag	Корпуса и элементы компоновки привязаны к устройству своего обозначения
 Encoder	Энкодер
 End bracket	Концевой держатель
 End customer	Конечный заказчик
@@ -723,6 +726,7 @@ Hand	Ручное
 Hardware version	Версия аппаратного обеспечения
 Harness nailboard drawing to scale (SVG)	Чертёж плаза жгута в масштабе (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Жгут {}: соединение {} – {} отсутствует на схеме
+Harnesses and cable accessories bound to the device of their tag	Жгуты и принадлежности кабелей привязаны к устройству своего обозначения
 Harnesses in 3D (SolidCraft)	Жгуты в 3D (SolidCraft)
 Hazardous area zone	Взрывоопасная зона
 Heat exchanger	Теплообменник
@@ -1912,6 +1916,8 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project file {} is missing	Файл проекта {} отсутствует
+The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no panel layout	В проекте нет компоновки шкафа
 The project was written by a newer version (file layout {})	Проект записан более новой версией (структура файлов {})
 The property needs a name	Для свойства требуется имя
@@ -2279,11 +2285,13 @@ yellow	жёлтый
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} содержит обе стороны конфликта слияния: разрешите конфликт в git, затем снова откройте проект
 {} is a built-in function definition	{} – встроенное определение функции
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is above the last step	{} выше последней ступени
+{} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}

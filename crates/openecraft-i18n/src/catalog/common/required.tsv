@@ -84,6 +84,7 @@ Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
 Charging points	Ladepunkte	Points de charge	Puntos de carga
 Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comprobación
+Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
 Checks	Prüfungen	Vérifications	Comprobaciones
 Circuit	Stromkreis	Circuit	Circuito
@@ -288,6 +289,7 @@ Identifying letter	Kennbuchstabe	Lettre d'identification	Letra identificativa
 Image	Bild	Image	Imagen
 Images	Bilder	Images	Imágenes
 Import	Import	Import	Importación
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importiert eine SPS-Hardwarekonfiguration aus AutomationML (z. B. aus dem TIA Portal exportiert): Stationen, Baugruppen, Adressen, Subnetze, Portverbindungen und Variablenkommentare	Importe une configuration matérielle automate depuis AutomationML (p. ex. exportée de TIA Portal) : stations, modules, adresses, sous-réseaux, liaisons de ports et commentaires de variables	Importa una configuración de hardware PLC desde AutomationML (p. ej. exportada de TIA Portal): estaciones, módulos, direcciones, subredes, conexiones de puertos y comentarios de variables
 Incomplete	Unvollständig	Incomplet	Incompleto
 Infer panel rotation from part dimensions	Drehung aus Artikelabmessungen ableiten	Déduire la rotation des dimensions de l’article	Deducir la rotación de las dimensiones del artículo
 Input	Eingang	Entrée	Entrada
@@ -779,6 +781,7 @@ Text	Text	Texte	Texto
 Text to find	Zu suchender Text	Texte à rechercher	Texto a buscar
 Texts	Texte	Textes	Textos
 The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	Die PE-Klemmen kontaktieren die Tragschiene: untereinander und mit denen der anderen solchen Leisten des Verteilers verbunden	Les bornes PE touchent le rail de montage : reliées entre elles et à celles des autres borniers de ce type du tableau	Los bornes PE tocan el carril de montaje: unidos entre sí y con los de las demás regletas así del cuadro
+The PLC plugin is switched off	Das SPS-Plugin ist ausgeschaltet	Le plugin API est désactivé	El plugin de PLC está desactivado
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas

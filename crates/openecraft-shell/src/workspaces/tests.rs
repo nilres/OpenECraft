@@ -35,3 +35,15 @@ fn layouts_of_the_earlier_editor_are_read() {
     assert_eq!(l.workspace, "panel");
     assert!(l.dock.is_empty() && l.ribbon.is_empty());
 }
+
+#[test]
+fn layouts_keep_the_panes_hidden_to_an_edge() {
+    let old: Layout = serde_json::from_str(r#"{"name":"old","workspace":"schematic","left_tab":"pages","windows":[]}"#).unwrap();
+    assert!(old.hidden.is_empty());
+    let mut tree = crate::dock::default_tree_for(Workspace::Schematic);
+    let mut layout = Layout { name: "new".into(), ..Layout::default() };
+    assert!(layout.hidden.hide(&mut tree, crate::dock::Pane::Library));
+    let back: Layout = serde_json::from_str(&serde_json::to_string(&layout).unwrap()).unwrap();
+    assert!(back.hidden.contains(crate::dock::Pane::Library));
+    assert!(!serde_json::to_string(&old).unwrap().contains("hidden"), "older editors read it as before");
+}

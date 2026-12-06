@@ -4,6 +4,10 @@
 use crate::model::Project;
 use std::collections::BTreeSet;
 
+/// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
+/// and [`Project::bind_devices_of`] take.
+const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_options"];
+
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
@@ -94,34 +98,114 @@ impl Project {
         }
     }
 
-    /// Calls `sym` with every symbol on a page and parked in an option, and `cable` with the text and
-    /// the reference of every wire, connection definition and cable definition there (the references
-    /// that name a device or a cable by id, [`crate::model::device_ref`]). The cables are looked up
-    /// once, and only when a holder asks.
-    fn each_ref_mut(&mut self, mut sym: impl FnMut(&crate::model::name_table::NameTable, &Cables, &mut crate::model::SymbolInst), mut cable: impl FnMut(&Cables, &mut String, &mut crate::model::device_ref::CableRef)) {
+    /// Calls `sym` with every symbol on a page and parked in an option, `cable` with the text and
+    /// the reference of every wire, connection definition and cable definition there, and `device`
+    /// with the text and the reference of every device of the cabinet layouts (enclosures and panel
+    /// items, their device and their owner), of the harnesses (connectors at the nodes, end
+    /// treatments, and the device tag of both connection points of a connection, without the pin)
+    /// and of the accessories of field cables: the references that name a device or a cable by id,
+    /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
+    /// `only` names the one field of the project to walk (`pages`, `layout`, `harnesses`, `field`,
+    /// `model_options`); `None` walks them all.
+    fn each_ref_mut(
+        &mut self,
+        only: Option<&str>,
+        mut sym: impl FnMut(&crate::model::name_table::NameTable, &Cables, &mut crate::model::SymbolInst),
+        mut cable: impl FnMut(&Cables, &mut String, &mut crate::model::device_ref::CableRef),
+        mut device: impl FnMut(&crate::model::name_table::NameTable, &mut String, &mut crate::model::device_ref::DeviceRef),
+    ) {
         use crate::model::options::Item;
         let names = &self.names;
         let cables = Cables::of(&self.cables);
-        self.pages.iter_mut().for_each(|pg| page_refs(pg, names, &cables, &mut sym, &mut cable));
-        for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
-            match &mut parked.item {
-                Item::Symbol(s) => sym(names, &cables, s),
-                Item::Page(pg) => page_refs(pg, names, &cables, &mut sym, &mut cable),
-                Item::Wire(w) => cable(&cables, &mut w.cable, &mut w.cable_ref),
-                Item::ConnDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
-                Item::CableDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
-                _ => {}
+        debug_assert!(only.is_none_or(|o| REF_FIELDS.contains(&o)), "no device references in field {only:?}");
+        let walks = |field: &str| only.is_none_or(|o| o == field);
+        if walks("pages") {
+            self.pages.iter_mut().for_each(|pg| page_refs(pg, names, &cables, &mut sym, &mut cable));
+        }
+        let mut held = |text: &mut String, r: &mut crate::model::device_ref::DeviceRef| {
+            if !text.is_empty() || r.id().is_some() {
+                device(names, text, r);
+            }
+        };
+        if walks("layout") {
+            for e in &mut self.layout.enclosures {
+                held(&mut e.device_tag, &mut e.device);
+                held(&mut e.owner_device, &mut e.owner);
+                for crate::model::panel::PanelItem { tag, device, owner_device, owner, .. } in &mut e.items {
+                    held(tag, device);
+                    held(owner_device, owner);
+                }
+            }
+        }
+        if walks("harnesses") {
+            for h in &mut self.harnesses {
+                for c in &mut h.connections {
+                    let mut changed = false;
+                    for end in c.iter_mut() {
+                        let (text, r) = end.parts_mut();
+                        let tag = crate::model::device_ref::point_tag(text);
+                        let mut moved = tag.to_string();
+                        held(&mut moved, r);
+                        if moved != tag {
+                            text.replace_range(..tag.len(), &moved);
+                            changed = true;
+                        }
+                    }
+                    // A connection whose ends changed keeps the order of its key, so it is found by it; the others keep their order.
+                    if changed {
+                        crate::model::harness::sort_ends(c);
+                    }
+                }
+                for c in h.nodes.iter_mut().flat_map(|n| &mut n.connectors) {
+                    let (text, r) = c.parts_mut();
+                    held(text, r);
+                }
+                for crate::model::harness::End { device, device_ref, .. } in &mut h.ends {
+                    held(device, device_ref);
+                }
+            }
+        }
+        if walks("field") {
+            for crate::model::field::Accessory { at, at_device, .. } in &mut self.field.accessories {
+                held(at, at_device);
+            }
+        }
+        if walks("model_options") {
+            for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+                match &mut parked.item {
+                    Item::Symbol(s) => sym(names, &cables, s),
+                    Item::Page(pg) => page_refs(pg, names, &cables, &mut sym, &mut cable),
+                    Item::Wire(w) => cable(&cables, &mut w.cable, &mut w.cable_ref),
+                    Item::ConnDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
+                    Item::CableDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
+                    _ => {}
+                }
             }
         }
     }
 
-    /// Binds every symbol to the device of its tag (a cable symbol to the cable of its tag), and
-    /// every wire, connection definition and cable definition to the cable of its text: a tag that
+    /// Binds every symbol to the device of its tag (a cable symbol to the cable of its tag), every
+    /// wire, connection definition and cable definition to the cable of its text, and every
+    /// enclosure, panel item, harness connector, end and connection point and cable accessory to
+    /// the devices of its texts: a tag that
     /// has a row joins that device or cable, a reference that disagrees with its text (a copy from
     /// another project, a text set without the setter) is looked up again. Texts without a row
     /// stay unbound.
     pub fn bind_devices(&mut self) {
+        self.bind_devices_in(None);
+    }
+
+    /// [`Project::bind_devices`] for the holders of one field (`pages`, `layout`, `harnesses`,
+    /// `field`) only: a whole field that came back is bound by its texts, while the holders of the
+    /// other fields keep their ids even when their texts are behind a row that changed earlier in
+    /// the step ([`Project::settle_device_refs`] brings them up at its end).
+    pub fn bind_devices_of(&mut self, field: &str) {
+        self.bind_devices_in(Some(field));
+    }
+
+    fn bind_devices_in(&mut self, only: Option<&str>) {
         self.each_ref_mut(
+            only,
             |names, cables, s| {
                 let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
                 if s.tag.is_empty() || cable_symbol {
@@ -142,14 +226,22 @@ impl Project {
                     *r = crate::model::device_ref::CableRef(cables.id_of(text));
                 }
             },
+            |names, text, r| {
+                if text.is_empty() {
+                    *r = Default::default();
+                } else if names.tag_of(r.0) != Some(text.as_str()) {
+                    *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
+                }
+            },
         );
     }
 
-    /// Binds the symbols and cable holders that are not bound to the device or cable of their
+    /// Binds the symbols, cable holders and layout, harness and accessory devices that are not bound to the device or cable of their
     /// text, if it has a row; the bound ones keep their id even when their text is behind the row
     /// ([`Project::settle_device_refs`] brings it up).
     pub fn bind_unbound_devices(&mut self) {
         self.each_ref_mut(
+            None,
             |names, cables, s| {
                 if s.tag.is_empty() {
                     return;
@@ -167,6 +259,11 @@ impl Project {
                     *r = crate::model::device_ref::CableRef(cables.id_of(text));
                 }
             },
+            |names, text, r| {
+                if r.id().is_none() && !text.is_empty() {
+                    *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
+                }
+            },
         );
     }
 
@@ -176,11 +273,16 @@ impl Project {
         if tags.is_empty() || symbols.is_some_and(|ids| ids.is_empty()) {
             return;
         }
-        self.each_symbol_mut(|names, s| {
-            if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
-                s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
-            }
-        });
+        self.each_ref_mut(
+            None,
+            |names, _, s| {
+                if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
+                    s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+            |_, _, _| {},
+            |_, _, _| {},
+        );
     }
 
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
@@ -193,9 +295,11 @@ impl Project {
 
     /// Makes the text of every bound holder the tag of its device or cable: after the row of a
     /// device or a cable got another name, every symbol (a cable symbol also its `function.cable`
-    /// value), wire, connection definition and cable definition shows it without a text edit.
+    /// value), wire, connection definition, cable definition, enclosure, panel item, harness
+    /// connector, end and connection point and cable accessory shows it without a text edit.
     pub fn refresh_device_tags(&mut self) {
         self.each_ref_mut(
+            None,
             |names, cables, s| {
                 if s.device.id().is_none() && s.cable_ref.id().is_none() {
                     return;
@@ -216,12 +320,20 @@ impl Project {
                     }
                 }
             },
+            |names, text, r| {
+                if let Some(tag) = r.id().and_then(|id| names.tag_of(id)) {
+                    if text != tag {
+                        *text = tag.to_string();
+                    }
+                }
+            },
         );
     }
 
-    /// Whether the symbols agree with their devices and the cable holders with their cables, in
-    /// one walk over the project: `(devices, cables)`.
-    pub fn refs_agree(&self) -> (bool, bool) {
+    /// Whether the symbols agree with their devices, the cable holders with their cables, the
+    /// layout devices and the harness and accessory devices with their devices, in one walk over
+    /// the project: `(devices, cables, layout, harnesses)`.
+    pub fn refs_agree(&self) -> (bool, bool, bool, bool) {
         use crate::model::options::Item;
         use std::cell::Cell;
         let cables = Cables::of(&self.cables);
@@ -266,7 +378,19 @@ impl Project {
                 _ => {}
             }
         }
-        (devices.get(), with_cables.get())
+        let held = |text: &str, r: crate::model::device_ref::DeviceRef| match r.id() {
+            Some(id) => self.names.tag_of(id) == Some(text),
+            None => text.is_empty() || !self.names.contains_key(text),
+        };
+        let layout = self.layout.enclosures.iter().all(|e| {
+            held(&e.device_tag, e.device) && held(&e.owner_device, e.owner) && e.items.iter().all(|it| held(&it.tag, it.device) && held(&it.owner_device, it.owner))
+        });
+        let harnesses = self.harnesses.iter().all(|h| {
+            h.connections.iter().flatten().all(|c| held(crate::model::device_ref::point_tag(c), crate::model::device_ref::DeviceRef(c.id().unwrap_or(0))))
+                && h.nodes.iter().flat_map(|n| &n.connectors).all(|c| held(c, crate::model::device_ref::DeviceRef(c.id().unwrap_or(0))))
+                && h.ends.iter().all(|e| held(&e.device, e.device_ref))
+        }) && self.field.accessories.iter().all(|a| held(&a.at, a.at_device));
+        (devices.get(), with_cables.get(), layout, harnesses)
     }
 
     /// Keeps the rows of the four device tables under the ids `names` has for their tags.
@@ -309,7 +433,8 @@ impl Project {
     /// Makes this working copy create its objects as client `number`.
     pub fn use_client(&mut self, number: u16) {
         self.client = number;
-        self.next_id = 1;
+        self.next_id = u64::from(number == 0);
+        self.id_floor = Default::default();
         self.fix_next_id();
     }
 

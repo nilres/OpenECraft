@@ -174,7 +174,27 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }
+    add_changed(s, &mut out)?;
     Ok(out)
+}
+
+/// Files of a project folder changed since this app last wrote it (a merge, a pull), as
+/// the session read them: added to an answer (`changed_files`) with the data check of
+/// `check_project_data` (`data_check`, read only: nothing is written into the folder).
+/// An answer that is no object gets them on stderr.
+pub(crate) fn add_changed(s: &Session, out: &mut Value) -> Result<(), String> {
+    if s.changed.is_empty() {
+        return Ok(());
+    }
+    let check = openecraft_api::builtin::management::data_check(s.project()?);
+    match out {
+        Value::Object(map) => {
+            map.insert("changed_files".into(), json!(s.changed));
+            map.insert("data_check".into(), check);
+        }
+        _ => eprintln!("{}", json!({ "changed_files": s.changed, "data_check": check })),
+    }
+    Ok(())
 }
 
 fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -211,7 +231,10 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = s.save(a.str("path"))?;
-    Ok(json!({ "path": path.display().to_string() }))
+    let mut out = json!({ "path": path.display().to_string() });
+    // Files another program changed meanwhile were kept and read in.
+    add_changed(s, &mut out)?;
+    Ok(out)
 }
 
 fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {

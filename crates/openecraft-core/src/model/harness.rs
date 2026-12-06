@@ -3,6 +3,7 @@
 
 use openecraft_parts::vec3::V3;
 use serde::{Deserialize, Serialize};
+use super::device_ref::{DeviceRef, DeviceText};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -17,9 +18,10 @@ pub struct Harness {
     /// Part number of the finished harness (bill of materials).
     pub part: String,
     /// Connections of the harness: both ends as connection point designations
-    /// (`-S1:13`), in [`key`] order.
+    /// (`-S1:13`, the device tag and the pin), in [`crate::harness::key`] order; each end
+    /// holds the device of its tag by id in memory ([`DeviceText`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub connections: Vec<[String; 2]>,
+    pub connections: Vec<[DeviceText; 2]>,
     /// Stored 3D topology: nodes and the segments between them. Empty: the topology
     /// is derived from the panel layout or generated ([`crate::harness::topology`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -48,9 +50,9 @@ pub struct Node {
     pub id: String,
     /// Position, mm (layout coordinates: x right, y down, z from the rear wall).
     pub pos: V3,
-    /// Device tags of the connectors at this node.
+    /// Device tags of the connectors at this node, each with its device by id in memory.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub connectors: Vec<String>,
+    pub connectors: Vec<DeviceText>,
     /// Bend radius of the bundle at the node, mm; 0 = not given.
     pub bend_radius: f32,
 }
@@ -123,6 +125,9 @@ pub struct Fixing {
 pub struct End {
     /// Device tag of the connector.
     pub device: String,
+    /// The device of `device` by id, in memory only (set the text with [`End::set_device`]).
+    #[serde(skip)]
+    pub device_ref: DeviceRef,
     /// Connection point; empty: all pins of the device.
     pub pin: String,
     /// Part numbers of the terminal (crimp contact, ferrule, ring terminal) and of the
@@ -135,6 +140,23 @@ pub struct End {
     pub strip: f32,
     /// KBL connector usage: "", "no end", "ring terminal", "splice" or "dangler".
     pub usage: String,
+}
+
+impl End {
+    /// Sets the device tag. The end is unbound until [`crate::Project::bind_devices`] (which every
+    /// commit runs) looks the tag up: a tag that is a device joins that device.
+    pub fn set_device(&mut self, tag: impl Into<String>) {
+        self.device = tag.into();
+        self.device_ref = Default::default();
+    }
+}
+
+/// Puts the two ends of a stored connection in the order of [`crate::harness::key`] (each keeps
+/// its device).
+pub fn sort_ends(c: &mut [DeviceText; 2]) {
+    if super::natural_cmp(&c[0], &c[1]) == std::cmp::Ordering::Greater {
+        c.swap(0, 1);
+    }
 }
 
 /// Kind of a further harness part.

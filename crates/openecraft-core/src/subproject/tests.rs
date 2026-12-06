@@ -134,3 +134,62 @@ fn a_page_name_several_pages_share_is_refused() {
     assert!(select_pages(&prj, std::slice::from_ref(&a), "").unwrap_err().contains("=A2/"));
     assert_eq!(select_pages(&prj, &[format!("=A2/{a}")], "").unwrap(), vec![prj.pages[1].id]);
 }
+
+#[test]
+fn a_subproject_keeps_its_reserved_ids_through_a_project_folder_and_an_archive() {
+    use crate::store::ProjectFolder;
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // Saved as a project folder, then archived (both write the split files).
+    let dir = std::env::temp_dir().join(format!("openecraft-core-{}-subproject-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let folder = ProjectFolder::create(&dir, &sub).unwrap();
+    let from_folder = folder.load().unwrap().project;
+    assert_eq!(from_folder.next_id, sub.next_id);
+    let archive = crate::archive::archive_with(&from_folder, &Default::default(), Vec::new());
+    let (mut back, _, _) = crate::archive::restore(&archive).unwrap();
+    assert_eq!(back.next_id, sub.next_id, "the counter of the reserved range is kept");
+    let id = back.new_id();
+    back.pages[0].texts.push(TextItem { id, text: "edited".into(), ..Default::default() });
+    let r = insert(&mut prj, &back, "2026-10-24").unwrap();
+    assert_eq!(r.renumbered, 0);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_subproject_of_a_working_copy_reserves_ids_of_client_0() {
+    use crate::objectid::{client_of, counter_of};
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    assert_ne!(prj.client, 0);
+    let top = prj.object_ids().into_iter().filter(|id| client_of(*id) == 0).map(counter_of).max().unwrap();
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // The subproject creates ids of client 0, above those the project holds.
+    assert_eq!(sub.client, 0);
+    assert!(sub.next_id > top, "{} <= {top}", sub.next_id);
+    let id = sub.new_id();
+    assert_eq!(client_of(id), 0);
+    sub.pages[0].texts.push(TextItem { id, text: "edited".into(), ..Default::default() });
+    // Meanwhile the working copy goes on as its client.
+    let main = prj.new_id();
+    assert_eq!(client_of(main), prj.client);
+    let r = insert(&mut prj, &sub, "2026-10-24").unwrap();
+    assert_eq!(r.renumbered, 0);
+    assert_eq!(prj.new_id(), main + 1, "inserting moves no counter of the working copy");
+}
+
+#[test]
+fn client_0_skips_the_ids_a_working_copy_reserved_for_a_subproject() {
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // The files of the working copy hold no counter of client 0: read again, the project
+    // is client 0 and counts on past the reserved range, not into it.
+    let mut back = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap().0;
+    back.normalize();
+    assert_eq!(back.client, 0);
+    assert!(back.new_id() >= sub.next_id + ID_RANGE);
+}

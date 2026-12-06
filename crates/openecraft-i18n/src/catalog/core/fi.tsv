@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
+A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An address expected instead of {}	Odotetaan osoitetta eikä {}
+An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Laiteryhmä {}: {} ei ole piirikaavi
 Device list	Laiteluettelo
 Device marker	Laitekilpi
 Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
-Device tag {} must not contain blanks or the separators ; | ,	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | , :
 Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -, =, + tai #
 Device {} already exists	Laite {} on jo olemassa
 Device {} does not exist	Laitetta {} ei ole olemassa
@@ -543,6 +545,7 @@ Enclosure body	Kotelon runko
 Enclosure climate	Kotelon ilmastointi
 Enclosure light	Kotelon valaisin
 Enclosure not found - choose another one in the page properties	Koteloa ei löydy - valitse toinen sivun ominaisuuksissa
+Enclosures and panel items bound to the device of their tag	Kotelot ja asennusosat sidottu tunnuksensa laitteeseen
 Encoder	Enkooderi
 End bracket	Päätypidike
 End customer	Loppuasiakas
@@ -723,6 +726,7 @@ Hand	Käsi
 Hardware version	Laitteistoversio
 Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittakaavassa (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
+Harnesses and cable accessories bound to the device of their tag	Johtosarjat ja kaapelitarvikkeet sidottu tunnuksensa laitteeseen
 Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin
@@ -1914,6 +1918,8 @@ The plot boundary encloses no area	Tontin raja ei rajaa pinta-alaa
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tontin raja ei ole monikulmio: se leikkaa itsensä tai sillä on alle kolme kulmaa
 The project cannot be written as files: {}	Projektia ei voi kirjoittaa tiedostoina: {}
 The project file {} is missing	Projektitiedosto {} puuttuu
+The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
+The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
@@ -2281,11 +2287,13 @@ yellow	keltainen
 {} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} sisältää ratkaisemattoman gitin yhdistämisristiriidan: tiedosto yhdistettiin tekstinä. Ota tiedostosta yksi versio (git checkout --ours tai --theirs) ja määritä sitten jaettujen projektien yhdistämisajuri (merge_project_file) ennen uutta yhdistämistä
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} sisältää yhdistämisristiriidan molemmat puolet: ratkaise ristiriita gitissä ja avaa projekti sitten uudelleen
 {} is a built-in function definition	{} on sisäinen toimintomäärittely
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is above the last step	{} on viimeisen portaan yläpuolella
+{} is damaged: {}	{} on vioittunut: {}
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite

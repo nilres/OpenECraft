@@ -48,6 +48,7 @@ mod commands_ui;
 mod cross_select_ui;
 mod dialog;
 mod dock_ui;
+mod edge_tabs_ui;
 mod monitors_ui;
 mod pane_windows_ui;
 mod project_windows_ui;
@@ -150,6 +151,8 @@ struct ShellState {
     sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
     windows: crate::pane_windows::PaneWindows,
+    /// Panes hidden to an edge of the dock (current workspace).
+    hidden: crate::dock::Hidden,
     /// The wiring and mounting assistants hide the details of the current step.
     workbench_details_hidden: bool,
     /// Opacity of the walls in front in the 3D view of the panel layout, 0 … 1.
@@ -214,6 +217,7 @@ impl Default for ShellState {
             placement: crate::dock::Placement::default(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
+            hidden: crate::dock::Hidden::default(),
             workbench_details_hidden: false,
             wall_opacity: crate::panel_ui::WALL_OPACITY,
             view_3d: crate::panel_ui::Prefs3d::default(),
@@ -302,8 +306,9 @@ enum Deferred {
 enum Replace {
     /// A command that replaces the project (New, Open, demo, example, template file).
     Cmd(Cmd),
-    /// A project at hand (built-in template, project database).
-    Project(Box<Project>, Option<String>),
+    /// A project at hand (built-in template, project database), with the messages about
+    /// it, shown once it is open.
+    Project(Box<Project>, Option<String>, Vec<Message>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project of the project server.
@@ -360,6 +365,10 @@ pub struct App {
     floating: Vec<Pane>,
     /// The floating pane to bring to the front.
     raise: Option<Pane>,
+    /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
+    peek: crate::dock::Peek,
+    /// The dock without the edge tabs, where a hidden pane shows.
+    dock_rect: egui::Rect,
     /// The window of panes to bring to the front.
     raise_window: Option<u32>,
     /// The selections of the page and the panel layout, kept in step (`cross_select_ui`).
@@ -737,6 +746,8 @@ impl App {
             docks,
             floating: Vec::new(),
             raise: None,
+            peek: crate::dock::Peek::default(),
+            dock_rect: egui::Rect::NOTHING,
             raise_window: None,
             cross: cross_select_ui::CrossState::default(),
             window_placed: HashMap::new(),
@@ -890,9 +901,7 @@ impl App {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
             if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
-                if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                    app.session.attach_store_to(loaded.project);
-                }
+                app.reopen_folder(&cc.egui_ctx, path, true);
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
             if let Ok((prj, _, read)) = openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
@@ -900,14 +909,14 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
-            if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                app.session.replace(loaded.project, Some(path), None);
-            }
+            app.reopen_folder(&cc.egui_ctx, path, false);
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
         app.assistant.load_secrets(&cc.egui_ctx);
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
+        // A stored tree that could not be read is the default one, which has them.
+        app.shell.hidden.tidy(&app.dock);
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
@@ -1034,6 +1043,32 @@ impl App {
         self.plugins.report(id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title())
     }
 
+    /// The project folder of the last run read again at the start; `unsaved`: the project
+    /// restored has changes the folder lacks, which the next commit writes. A folder that
+    /// fails to open (a damaged or half-merged file) is named and the project is detached
+    /// from it: it holds the folder as it was before, so a Save would write the stale copy
+    /// over what the merge brought; Save asks for a new place.
+    fn reopen_folder(&mut self, ctx: &egui::Context, path: String, unsaved: bool) {
+        match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+            Ok(loaded) => {
+                let merged = io::changed_note(&loaded.project, &loaded.changed);
+                if unsaved {
+                    self.session.attach_store_to(loaded.project);
+                } else {
+                    self.session.replace(loaded.project, Some(path), None);
+                }
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
+            }
+            Err(e) => {
+                self.session.file_name = None;
+                self.session.attach_store();
+                self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+            }
+        }
+    }
+
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), ..Default::default() });
     }
@@ -1085,7 +1120,12 @@ impl App {
     fn perform(&mut self, ctx: &egui::Context, r: Replace) {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
-            Replace::Project(prj, file) => self.replace_project(*prj, file),
+            Replace::Project(prj, file, notes) => {
+                self.replace_project(*prj, file);
+                for note in notes {
+                    self.post(ctx, note);
+                }
+            }
             Replace::Path(path) => {
                 self.io.open_path(&path, Purpose::Project);
                 self.backstage = None;
@@ -1290,6 +1330,12 @@ impl App {
             self.active_pane = Some(pane);
             return;
         }
+        // A pane hidden to an edge shows over the dock.
+        if self.shell.hidden.contains(pane) {
+            self.peek.open(pane);
+            self.active_pane = Some(pane);
+            return;
+        }
         let docked = crate::dock::find(&self.dock, pane).is_some();
         if self.floating.contains(&pane) || (!docked && self.shell.placement.floats(pane)) {
             if !self.floating.contains(&pane) {
@@ -1307,7 +1353,7 @@ impl App {
     }
 
     pub(super) fn pane_shown(&self, pane: Pane) -> bool {
-        crate::dock::find(&self.dock, pane).is_some() || self.floating.contains(&pane) || self.shell.windows.find(pane).is_some()
+        crate::dock::find(&self.dock, pane).is_some() || self.floating.contains(&pane) || self.shell.windows.find(pane).is_some() || self.shell.hidden.contains(pane)
     }
 
     /// Shows a placed device in the panel layout (`three_d`: in the 3D view).
@@ -1370,7 +1416,12 @@ impl App {
     }
 
     fn take_side(&mut self) -> crate::dock::Side {
-        crate::dock::Side { placement: std::mem::take(&mut self.shell.placement), floating: std::mem::take(&mut self.floating), windows: std::mem::take(&mut self.shell.windows) }
+        crate::dock::Side {
+            placement: std::mem::take(&mut self.shell.placement),
+            floating: std::mem::take(&mut self.floating),
+            windows: std::mem::take(&mut self.shell.windows),
+            hidden: std::mem::take(&mut self.shell.hidden),
+        }
     }
 
     /// The side of the workspace shown; its windows open where they were.
@@ -1379,13 +1430,16 @@ impl App {
         self.floating = side.floating;
         self.shell.windows = side.windows;
         self.shell.windows.tidy(&self.dock);
+        self.shell.hidden = side.hidden;
+        self.shell.hidden.tidy(&self.dock);
+        self.peek.close();
         self.window_placed.clear();
     }
 
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
     /// flag follows whether its pane is shown.
     fn open_requests(&mut self, before: bool) {
-        let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).collect();
+        let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
         let mut show = Vec::new();
         for (flag, pane) in self.request_flags() {
             let is = shown.contains(&pane);

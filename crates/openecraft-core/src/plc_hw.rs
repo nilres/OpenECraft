@@ -413,68 +413,90 @@ pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
 
 /// Renames a station everywhere (cards, controllers, connections).
 pub fn rename_station(prj: &mut Project, old: &str, new: &str) {
-    if old == new || old.is_empty() {
-        return;
-    }
-    for st in &mut prj.plc.stations {
-        if st.name == old {
-            st.name = new.to_string();
-        }
-        if st.controller == old {
-            st.controller = new.to_string();
-        }
-    }
-    for c in prj.plc_cards.values_mut().filter(|c| c.station == old) {
-        c.station = new.to_string();
-    }
-    for p in prj.plc.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]) {
-        if p.station == old {
-            p.station = new.to_string();
-        }
-    }
+    prj.plc.rename_station(&mut prj.plc_cards, old, new);
 }
 
 /// Removes a station; its cards become unassigned, its connections are removed.
 pub fn remove_station(prj: &mut Project, name: &str) {
-    prj.plc.stations.retain(|s| s.name != name);
-    for c in prj.plc_cards.values_mut().filter(|c| c.station == name) {
-        c.station.clear();
-    }
-    prj.plc.connections.retain(|c| c.a.station != name && c.b.station != name);
+    prj.plc.remove_station(&mut prj.plc_cards, name);
 }
 
 /// Removes a bus system with its connections.
 pub fn remove_network(prj: &mut Project, name: &str) {
-    prj.plc.networks.retain(|n| n.name != name);
-    prj.plc.connections.retain(|c| c.network != name);
-    for st in prj.plc.stations.iter_mut().filter(|s| s.network == name) {
-        st.network.clear();
-    }
+    prj.plc.remove_network(name);
 }
 
 /// Connects two ports; replaces connections already on them.
 pub fn connect(prj: &mut Project, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
-    for p in [&a, &b] {
-        if prj.plc.station(&p.station).is_none() {
-            return Err(tr_fmt!("No station {}", p.station));
+    prj.plc.connect(a, b, cable)
+}
+
+impl Hardware {
+    /// Renames a station everywhere (the cards of `cards`, controllers, connections).
+    pub fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str) {
+        if old == new || old.is_empty() {
+            return;
+        }
+        for st in &mut self.stations {
+            if st.name == old {
+                st.name = new.to_string();
+            }
+            if st.controller == old {
+                st.controller = new.to_string();
+            }
+        }
+        for c in cards.values_mut().filter(|c| c.station == old) {
+            c.station = new.to_string();
+        }
+        for p in self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]) {
+            if p.station == old {
+                p.station = new.to_string();
+            }
         }
     }
-    if a == b {
-        return Err(tr("A port cannot be connected to itself").into());
+
+    /// Removes a station; its cards of `cards` become unassigned, its connections are removed.
+    pub fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
+        self.stations.retain(|s| s.name != name);
+        for c in cards.values_mut().filter(|c| c.station == name) {
+            c.station.clear();
+        }
+        self.connections.retain(|c| c.a.station != name && c.b.station != name);
     }
-    let net = |name: &str| prj.plc.station(name).map(|s| s.network.clone()).unwrap_or_default();
-    let network = if net(&a.station).is_empty() { net(&b.station) } else { net(&a.station) };
-    prj.plc.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
-    // A full port gives up its oldest cable.
-    let limit = prj.plc.network(&network).map(|n| n.kind.cables_per_port()).unwrap_or(1);
-    for p in [&a, &b] {
-        while prj.plc.connections.iter().filter(|c| c.a == *p || c.b == *p).count() >= limit {
-            let i = prj.plc.connections.iter().position(|c| c.a == *p || c.b == *p).unwrap();
-            prj.plc.connections.remove(i);
+
+    /// Removes a bus system with its connections.
+    pub fn remove_network(&mut self, name: &str) {
+        self.networks.retain(|n| n.name != name);
+        self.connections.retain(|c| c.network != name);
+        for st in self.stations.iter_mut().filter(|s| s.network == name) {
+            st.network.clear();
         }
     }
-    prj.plc.connections.push(BusConnection { network, a, b, cable: cable.into() });
-    Ok(())
+
+    /// Connects two ports; replaces connections already on them.
+    pub fn connect(&mut self, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
+        for p in [&a, &b] {
+            if self.station(&p.station).is_none() {
+                return Err(tr_fmt!("No station {}", p.station));
+            }
+        }
+        if a == b {
+            return Err(tr("A port cannot be connected to itself").into());
+        }
+        let net = |name: &str| self.station(name).map(|s| s.network.clone()).unwrap_or_default();
+        let network = if net(&a.station).is_empty() { net(&b.station) } else { net(&a.station) };
+        self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
+        // A full port gives up its oldest cable.
+        let limit = self.network(&network).map(|n| n.kind.cables_per_port()).unwrap_or(1);
+        for p in [&a, &b] {
+            while self.connections.iter().filter(|c| c.a == *p || c.b == *p).count() >= limit {
+                let i = self.connections.iter().position(|c| c.a == *p || c.b == *p).unwrap();
+                self.connections.remove(i);
+            }
+        }
+        self.connections.push(BusConnection { network, a, b, cable: cable.into() });
+        Ok(())
+    }
 }
 
 /// Port with the device tag of its station if there is one (`-A0:X1 P1`).

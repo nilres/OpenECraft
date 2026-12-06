@@ -153,7 +153,7 @@ pub static TABS: &[Tab] = &[
             g("zoom", tr_const!("Zoom"), &[L(C::FitPage), S(C::ZoomActual), S(C::ZoomIn), S(C::ZoomOut)]),
             g("pages", tr_const!("Pages"), &[S(C::PreviousPage), S(C::NextPage), S(C::NextPageTab), S(C::ClosePageTab)]),
             g("show", tr_const!("Show"), &[S(C::Grid), S(C::GridSize), S(C::ConnectionPoints), S(C::RevisionMarks), S(C::MacroBoxes), S(C::WireColours)]),
-            g("panes", tr_const!("Panes"), &[L(C::Panes), S(C::NextPane), S(C::PreviousPane), S(C::ResetLayout)]),
+            g("panes", tr_const!("Panes"), &[L(C::Panes), S(C::NextPane), S(C::PreviousPane), S(C::HidePane), S(C::DockPane), S(C::ResetLayout)]),
             g("windows", tr_const!("Windows"), &[S(C::View3dInWindow), S(C::PageInWindow), S(C::PageToMainWindow), S(C::OpenInNewWindow), S(C::NewInNewWindow), S(C::PageBeside3d), S(C::CrossSelect), S(C::GatherWindows), S(C::FullScreen)]),
             g(
                 "workspaces",

@@ -20,6 +20,7 @@
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
+A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -76,6 +77,7 @@ Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
 An address expected instead of {}	{} ではなくアドレスが必要です
+An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
@@ -418,7 +420,7 @@ Device group {}: {} is not in the schematic	デバイスグループ {}: {} が�
 Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
-Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
+Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} に空白や区切り文字 ; | , : は使えません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません
@@ -531,6 +533,7 @@ Enclosure body	エンクロージャー本体
 Enclosure climate	エンクロージャーの温度管理
 Enclosure light	盤内照明
 Enclosure not found - choose another one in the page properties	エンクロージャーが見つかりません - ページプロパティで別のエンクロージャーを選択してください
+Enclosures and panel items bound to the device of their tag	エンクロージャーと盤アイテムをタグのデバイスに結び付けました
 Encoder	エンコーダー
 End bracket	エンドクランプ
 End customer	エンドユーザー
@@ -705,6 +708,7 @@ Hand	手動
 Hardware version	ハードウェアバージョン
 Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どおり、SVG)
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
+Harnesses and cable accessories bound to the device of their tag	ハーネスとケーブルの付属品をタグのデバイスに結び付けました
 Hazardous area zone	危険区域
 Heat exchanger	熱交換器
 Heater	ヒーター
@@ -1862,6 +1866,8 @@ The pages were changed after the submission; submit the revision again	提出後
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
+The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
+The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
@@ -2225,11 +2231,13 @@ yellow	黄
 {} has no input {}	{} に入力 {} がありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
 {} is a built-in function definition	{} は組み込みの機能定義です
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is above the last step	{} が最後の段階を超えています
+{} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません

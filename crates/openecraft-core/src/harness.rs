@@ -9,7 +9,7 @@ use crate::model::{natural_cmp, Project};
 use crate::netlist::{pin_designation, PinRef};
 use crate::analysis::Analysis;
 use std::collections::{BTreeSet, HashSet};
-pub use crate::model::harness::{End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
+pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 
 pub mod topology;
 
@@ -109,6 +109,11 @@ pub fn end_parts(prj: &Project, h: &Harness, device: &str, pin: &str, cross_sect
     (terminal, e.map(|e| e.seal.clone()).unwrap_or_default(), strip)
 }
 
+/// The two texts of a stored connection.
+pub fn texts(c: &[crate::model::device_ref::DeviceText; 2]) -> [String; 2] {
+    [c[0].to_string(), c[1].to_string()]
+}
+
 /// Order independent key of a connection.
 pub fn key(a: &str, b: &str) -> [String; 2] {
     if natural_cmp(a, b) == std::cmp::Ordering::Greater { [b.into(), a.into()] } else { [a.into(), b.into()] }
@@ -117,7 +122,7 @@ pub fn key(a: &str, b: &str) -> [String; 2] {
 /// Harness of the connection between two connection points (empty: none).
 pub fn of(prj: &Project, a: &str, b: &str) -> String {
     let k = key(a, b);
-    prj.harnesses.iter().find(|h| h.connections.contains(&k)).map(|h| h.tag.clone()).unwrap_or_default()
+    prj.harnesses.iter().find(|h| h.connections.iter().any(|c| *c == k)).map(|h| h.tag.clone()).unwrap_or_default()
 }
 
 /// Assigns a connection to a harness (empty: to none).
@@ -127,13 +132,13 @@ pub fn assign(prj: &mut Project, a: &str, b: &str, tag: &str) {
         h.connections.retain(|c| *c != k);
     }
     if let Some(h) = prj.harnesses.iter_mut().find(|h| h.tag == tag) {
-        h.connections.push(k);
+        h.connections.push(k.map(Into::into));
     }
 }
 
 /// The connections assigned to any harness.
 pub fn assigned(prj: &Project) -> HashSet<[String; 2]> {
-    prj.harnesses.iter().flat_map(|h| h.connections.iter().cloned()).collect()
+    prj.harnesses.iter().flat_map(|h| h.connections.iter().map(texts)).collect()
 }
 
 /// Orders the connection points of a net (`pins`, in schematic order) so that the
@@ -205,7 +210,7 @@ pub fn stale(prj: &Project, an: &Analysis) -> Vec<(String, [String; 2])> {
     let existing: Vec<[String; 2]> = an.connections.iter().map(|c| key(&pin_designation(prj, c.a), &pin_designation(prj, c.b))).collect();
     prj.harnesses
         .iter()
-        .flat_map(|h| h.connections.iter().filter(|c| !existing.contains(c)).map(|c| (h.tag.clone(), c.clone())))
+        .flat_map(|h| h.connections.iter().filter(|c| !existing.iter().any(|e| *c == e)).map(|c| (h.tag.clone(), texts(c))))
         .collect()
 }
 

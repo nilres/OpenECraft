@@ -640,8 +640,8 @@ fn add_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(hinge) = door_hinge(a)? {e.door_hinge = hinge;}
         if let Some(implicit)=bool_arg(a,"implicit_plate") {e.no_implicit_plate = !implicit;}
         if a.flag("assembly") {e.kind=panel::EnclosureKind::Assembly;e.part.clear();e.build=Default::default();}
-        if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
-        if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
+        if let Some(tag)=a.str("device_tag") {e.set_device_tag(tag);}
+        if let Some(tag)=a.str("owner_device") {e.set_owner_device(tag);}
         if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
         prj.layout.enclosures.push(e);
         Ok(enclosure_json(prj, prj.layout.enclosures.last().unwrap()))
@@ -711,8 +711,8 @@ fn set_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         resize(e, a);
         if let Some(leaves) = leaves {panel::doors::set(e, &leaves);}
         if let Some(part)=a.str("part") {e.part=part.into();}
-        if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
-        if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
+        if let Some(tag)=a.str("device_tag") {e.set_device_tag(tag);}
+        if let Some(tag)=a.str("owner_device") {e.set_owner_device(tag);}
         if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
         if let Some(form) = separation {
             panel::separation::set_form(e, form)?;
@@ -1044,7 +1044,7 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let before=e.items.clone();
         if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
         if let Some(single)=bool_arg(a,"single_part") {it.single_part=single;}
-        if let Some(tag)=a.str("owner_device") {it.owner_device=tag.into();}
+        if let Some(tag)=a.str("owner_device") {it.set_owner_device(tag);}
         if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
         if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
         if let Some(parent)=a.int("mounted_on") {

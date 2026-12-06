@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A let line is a variable, not an element	Egy let sor változó, nem elem
+A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
@@ -81,6 +82,7 @@ Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
 Ampere-hour meter	Amperóra-számláló
 An address expected instead of {}	{} helyett cím várható
+An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	{} készülékcsoport: {} nincs a ka
 Device list	Készüléklista
 Device marker	Készülékjelölő
 Device model {}: the symbols or the paths are missing	{} készülékmodell: hiányoznak a szimbólumok vagy az utak
-Device tag {} must not contain blanks or the separators ; | ,	A(z) {} azonosító nem tartalmazhat szóközt és ; | , elválasztót
+Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosító nem tartalmazhat szóközt és ; | , : elválasztót
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} already exists	A(z) {} készülék már létezik
 Device {} does not exist	A(z) {} készülék nem létezik
@@ -543,6 +545,7 @@ Enclosure body	Szekrénytest
 Enclosure climate	Szekrényklimatizálás
 Enclosure light	Szekrényvilágítás
 Enclosure not found - choose another one in the page properties	A szekrény nem található – válasszon másikat az oldaltulajdonságokban
+Enclosures and panel items bound to the device of their tag	Szekrények és elrendezési elemek az azonosítójuk készülékéhez kötve
 Encoder	Jeladó
 End bracket	Végbak
 End customer	Végügyfél
@@ -723,6 +726,7 @@ Hand	Kézi
 Hardware version	Hardververzió
 Harness nailboard drawing to scale (SVG)	Kábelköteg szögestábla-rajza méretarányosan (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	{} kábelköteg: a(z) {} – {} összeköttetés nem létezik a kapcsolási rajzon
+Harnesses and cable accessories bound to the device of their tag	Kábelkötegek és kábeltartozékok az azonosítójuk készülékéhez kötve
 Harnesses in 3D (SolidCraft)	Kábelkötegek 3D-ben (SolidCraft)
 Hazardous area zone	Robbanásveszélyes zóna
 Heat exchanger	Hőcserélő
@@ -1912,6 +1916,8 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
+The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
+The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
@@ -2279,11 +2285,13 @@ yellow	sárga
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	A(z) {} feloldatlan git egyesítési ütközést tartalmaz: a fájl szövegként lett egyesítve. Vegye át a fájl egyik verzióját (git checkout --ours vagy --theirs), majd az újabb egyesítés előtt állítsa be a felosztott projektek egyesítő illesztőjét (merge_project_file)
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} egy egyesítési ütközés mindkét oldalát tartalmazza: oldja fel az ütközést a gitben, majd nyissa meg újra a projektet
 {} is a built-in function definition	{} beépített funkciódefiníció
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
+{} is damaged: {}	{} sérült: {}
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke

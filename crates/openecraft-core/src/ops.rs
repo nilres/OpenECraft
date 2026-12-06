@@ -1384,7 +1384,8 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
 }
 
 /// A device tag starts with its prefix (`-K1`, or with its structure `=A1+CAB1-K1`)
-/// and holds no blanks or list separators; the message says what is wrong.
+/// and holds no blanks, list separators or `:` (which separates the pin of a connection point,
+/// [`crate::model::device_ref::point_tag`]); the message says what is wrong.
 pub fn check_tag(tag: &str) -> Result<(), String> {
     if tag.trim().is_empty() {
         return Err(openecraft_i18n::tr("A device tag must not be empty").to_string());
@@ -1392,8 +1393,8 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
     if !tag.starts_with(['-', '=', '+', '#']) {
         return Err(openecraft_i18n::tr_fmt!("Device tag {} must start with -, =, + or #", tag));
     }
-    if tag.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | '|' | ',')) {
-        return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain blanks or the separators ; | ,", tag));
+    if tag.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | '|' | ',' | ':')) {
+        return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain blanks or the separators ; | , :", tag));
     }
     Ok(())
 }
@@ -1497,9 +1498,12 @@ pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
     for (r, named) in prj.review.requests.iter_mut().zip(named) {
         r.rev += u64::from(named);
     }
-    for c in prj.harnesses.iter_mut().flat_map(|h| h.connections.iter_mut()) {
-        *c = crate::harness::key(&c[0], &c[1]);
-    }
+    // Only a connection with an end at the new tag changed; the others keep their stored order.
+    prj.harnesses
+        .iter_mut()
+        .flat_map(|h| h.connections.iter_mut())
+        .filter(|c| c.iter().any(|e| crate::model::device_ref::point_tag(e) == new))
+        .for_each(crate::harness::sort_ends);
     // Every symbol of the device shows the text of its renamed row, with no text edit; a tag
     // renamed to one that exists joins that device (a merge), and a symbol set by text is bound.
     prj.refresh_device_tags();
@@ -1623,8 +1627,8 @@ fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
         if device.values.get("device.material_owner").is_some_and(|value|value==old) {device.values.insert("device.material_owner".into(),new.into());}
     }
     for enclosure in &mut prj.layout.enclosures {
-        if enclosure.owner_device==old {enclosure.owner_device=new.into();}
-        for item in &mut enclosure.items {if item.owner_device==old {item.owner_device=new.into();}}
+        if enclosure.owner_device==old {enclosure.set_owner_device(new);}
+        for item in &mut enclosure.items {if item.owner_device==old {item.set_owner_device(new);}}
     }
 }
 

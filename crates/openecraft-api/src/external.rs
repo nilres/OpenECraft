@@ -141,6 +141,15 @@ struct CheckDesc {
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
     #[serde(default)]
     scope: openecraft_core::ext::Scope,
+    /// The parts of the project the check reads, as those of a report ([`ReportDesc::reads`]).
+    #[serde(default)]
+    reads: Vec<String>,
+}
+
+/// The issues of a `check` answer.
+fn check_issues(mut answer: Value, pages: usize) -> Result<Vec<Issue>, String> {
+    let found: Vec<IssueDesc> = decode(answer.get_mut("issues").map(Value::take).unwrap_or(json!([])))?;
+    Ok(found.into_iter().map(|d| issue(d, pages)).collect())
 }
 
 #[derive(Deserialize)]
@@ -335,11 +344,13 @@ fn project_value(prj: &Project) -> Value {
 }
 
 /// The project a command answered with: the hidden ids of the structure identifiers come
-/// from the project that was sent, by aspect and identifier.
+/// from the project that was sent, by aspect and identifier, and it goes on as the
+/// working copy that was sent (`openecraft_core::working_copy`).
 fn answered_project(sent: &Project, text: &str) -> Result<Project, String> {
     let mut prj = Project::read_json(text).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
     prj.structures.carry_ids(&sent.structures);
     prj.fix_next_id();
+    prj.go_on_as(&sent.working_copy());
     prj.normalize();
     Ok(prj)
 }
@@ -401,12 +412,16 @@ impl Plugin for External {
         }
         for c in desc.checks {
             let (t, name) = (self.transport.clone(), c.name.clone());
-            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| {
-                let mut answer = ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?;
-                let found: Vec<IssueDesc> = decode(answer.get_mut("issues").map(Value::take).unwrap_or(json!([])))?;
-                Ok(found.into_iter().map(|d| issue(d, prj.pages.len())).collect())
-            })
-            .scope(c.scope);
+            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+                .scope(c.scope);
+            // Declared reads: the plugin gets the project with only those areas, and the issues are kept while they stay.
+            if let Some(areas) = project_areas(&c.reads) {
+                let (t, name, declared) = (self.transport.clone(), c.name.clone(), areas.clone());
+                reg.check_reads(&areas, move |rd| {
+                    let view = rd.view(&declared);
+                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                });
+            }
         }
         for r in desc.reports {
             let (t, name) = (self.transport.clone(), r.name.clone());

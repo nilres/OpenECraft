@@ -4,7 +4,7 @@
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::device_boxes as boxes;
 use openecraft_core::geom::{p, P, R, GRID};
 use openecraft_core::model::{DeviceBoxRole, PinLabel, Project, SymbolInst};
@@ -20,7 +20,6 @@ impl Plugin for DeviceBoxes {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -29,17 +28,15 @@ const ID: Param = param("id", Kind::Int, tr_const!("Item id"));
 const ROLE: Param = optional("role", Kind::Str, tr_const!("What the box is: device (default), extension (more connection points of a device placed elsewhere) or view (shows connection points a device placed elsewhere already has)"));
 const DIRECTION: Param = optional("direction", Kind::Str, tr_const!("Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_device_boxes",
         help: tr_const!("Lists the device boxes of a page with their outline and their device connection points"),
         params: &[PAGE],
-        run: list_device_boxes,
+        run: |c, a| list_device_boxes(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_device_box",
         help: tr_const!("Draws a device box of any size as a new device; device connection points placed on it belong to its device"),
@@ -341,7 +338,7 @@ fn update_device_connection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_device_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_device_boxes(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     Ok(Value::Array(boxes::boxes(&prj.pages[i]).into_iter().map(|(id, _, _)| box_json(prj, i, id)).collect()))
 }

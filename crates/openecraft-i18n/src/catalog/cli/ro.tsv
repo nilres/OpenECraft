@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Fișier arhivă (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribuie un articol unui dispozitiv (din proiect, din catalogul integrat sau de pe serverul de articole)
 Author of comments without one (default: the user name)	Autorul comentariilor fără autor (implicit: numele de utilizator)
-AutomationML content instead of a file	Conținut AutomationML în locul unui fișier
 AutomationML file	Fișier AutomationML
 CSV content instead of a file	Conținut CSV în locul unui fișier
 CSV file	Fișier CSV
@@ -101,7 +100,6 @@ Id of the plugin to disable	ID-ul pluginului de dezactivat
 Id of the plugin to enable	ID-ul pluginului de activat
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Importă un desen DWG (AutoCAD R12 … 2018) ca grafică (linii, arce, texte, blocuri) pe o pagină de schemă nouă
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Importă un desen DXF ca grafică (linii, arce, texte, blocuri) pe o pagină de schemă nouă
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importă un fișier de articole în serverul de articole; imaginile și macro-urile unui fișier EDZ se stochează împreună cu articolele lor
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importă descrieri de dispozitiv dintr-un fișier GSDML (PROFINET) sau ESI (EtherCAT) în proiect
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Nu importă nimic: spune ce trebuie știut înainte de import (de ex. câte foi nu încap pe pagina lor) și ce parametri are importatorul

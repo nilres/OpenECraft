@@ -5,7 +5,8 @@
 //! of the bundled Ubuntu font, embedded with a ToUnicode map so they can be searched
 //! and copied; characters it lacks come from a system fallback font or the bundled
 //! Chinese, Japanese and Korean fonts. The file is plain ASCII (non-ASCII text is written as WinAnsi octal
-//! escapes, attachments as hex, the font compressed and ASCII85 encoded).
+//! escapes, images, attachments and the font ASCII85 encoded); an image shown on several
+//! pages is written once.
 //!
 //! [`Options`] add what archives and viewers ask for. *PDF/A-3b* (ISO 19005-3, chosen
 //! over 2b because the files of document pages are attached, which only part 3 allows)
@@ -90,7 +91,7 @@ fn needs_unicode(text: &str) -> bool {
 }
 
 /// ASCII85 encoding (PDF filter `ASCII85Decode`), with the end marker.
-fn ascii85(data: &[u8]) -> String {
+pub(crate) fn ascii85(data: &[u8]) -> String {
     let mut out = String::with_capacity(data.len() * 5 / 4 + 4);
     for chunk in data.chunks(4) {
         let mut b = [0u8; 4];
@@ -218,20 +219,13 @@ fn x(v: f32) -> f32 {
 }
 
 
-/// A bitmap as PDF image: dictionary entries and the data as hex.
+/// A bitmap as PDF image: dictionary entries and the data in ASCII85. Equal images
+/// are written once and shared by the pages that show them.
+#[derive(PartialEq, Eq, Hash)]
 struct PdfImage {
     dict: String,
-    hex: String,
+    data: String,
     mask: Option<Box<PdfImage>>,
-}
-
-fn hex(data: &[u8]) -> String {
-    let mut out = String::with_capacity(data.len() * 2 + 1);
-    for b in data {
-        let _ = write!(out, "{b:02X}");
-    }
-    out.push('>');
-    out
 }
 
 /// JPEG files go into the PDF unchanged; PNG pixels and alpha become image streams.
@@ -254,8 +248,8 @@ fn pdf_image(bytes: &[u8]) -> Option<PdfImage> {
                     _ => return None,
                 };
                 return Some(PdfImage {
-                    dict: format!("/Width {w} /Height {h} /ColorSpace /{space} /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode]"),
-                    hex: hex(bytes),
+                    dict: format!("/Width {w} /Height {h} /ColorSpace /{space} /BitsPerComponent 8 /Filter [/ASCII85Decode /DCTDecode]"),
+                    data: ascii85(bytes),
                     mask: None,
                 });
             }
@@ -287,8 +281,8 @@ fn pdf_image(bytes: &[u8]) -> Option<PdfImage> {
         if alpha { mask.push(pixel[channels - 1]); }
     }
     let stream = |data: &[u8], space: &str| PdfImage {
-        dict: format!("/Width {} /Height {} /ColorSpace /{space} /BitsPerComponent 8 /Filter [/ASCIIHexDecode /FlateDecode]", info.width, info.height),
-        hex: hex(&miniz_oxide::deflate::compress_to_vec_zlib(data, 6)),
+        dict: format!("/Width {} /Height {} /ColorSpace /{space} /BitsPerComponent 8 /Filter [/ASCII85Decode /FlateDecode]", info.width, info.height),
+        data: ascii85(&miniz_oxide::deflate::compress_to_vec_zlib(data, 6)),
         mask: None,
     };
     let mut image = stream(&pixels, if channels <= 2 { "DeviceGray" } else { "DeviceRGB" });
@@ -775,13 +769,13 @@ fn write_attachment(w: &mut Writer, next: &mut usize, (file_name, mime): (&str, 
     let (min, max) = openecraft_core::document::icon_area(frame);
     let (file, spec, annot) = (*next, *next + 1, *next + 2);
     *next += 3;
-    let hex = hex(bytes);
+    let data = ascii85(bytes);
     w.obj(
         file,
-        &format!("<< /Type /EmbeddedFile /Subtype /{} /Filter /ASCIIHexDecode /Length {} /Params << /Size {} >> >>
+        &format!("<< /Type /EmbeddedFile /Subtype /{} /Filter /ASCII85Decode /Length {} /Params << /Size {} >> >>
 stream
-{hex}
-endstream", pdf_name(mime), hex.len(), bytes.len()),
+{data}
+endstream", pdf_name(mime), data.len(), bytes.len()),
     );
     let name = text_string(file_name);
     let relationship = if pdfa { " /AFRelationship /Data" } else { "" };
@@ -938,6 +932,8 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
     let mut files = Vec::new();
     // Annotations of PDF/A are printed.
     let flags = if pdfa { " /F 4" } else { "" };
+    // The image objects already written, so that a logo of the title block is written once.
+    let mut images: std::collections::HashMap<&PdfImage, usize> = std::collections::HashMap::new();
     for (k, d) in pages.iter().enumerate() {
         let i = sel[k];
         let frame = openecraft_core::frame::of_page(prj, i);
@@ -977,18 +973,21 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         }
         let mut xobjects = Vec::new();
         for (k, img) in d.images.iter().enumerate() {
-            let mask = if let Some(mask) = &img.mask {
-                w.obj(next, &format!("<< /Type /XObject /Subtype /Image {} /Length {} >>\nstream\n{}\nendstream", mask.dict, mask.hex.len(), mask.hex));
-                let reference = format!(" /SMask {next} 0 R");
+            let obj = *images.entry(img).or_insert_with(|| {
+                let mask = if let Some(mask) = &img.mask {
+                    w.obj(next, &format!("<< /Type /XObject /Subtype /Image {} /Length {} >>\nstream\n{}\nendstream", mask.dict, mask.data.len(), mask.data));
+                    let reference = format!(" /SMask {next} 0 R");
+                    next += 1;
+                    reference
+                } else { String::new() };
+                w.obj(
+                    next,
+                    &format!("<< /Type /XObject /Subtype /Image {}{} /Length {} >>\nstream\n{}\nendstream", img.dict, mask, img.data.len(), img.data),
+                );
                 next += 1;
-                reference
-            } else { String::new() };
-            w.obj(
-                next,
-                &format!("<< /Type /XObject /Subtype /Image {}{} /Length {} >>\nstream\n{}\nendstream", img.dict, mask, img.hex.len(), img.hex),
-            );
-            xobjects.push(format!("/Im{k} {next} 0 R"));
-            next += 1;
+                next - 1
+            });
+            xobjects.push(format!("/Im{k} {obj} 0 R"));
         }
         let xobject = if xobjects.is_empty() { String::new() } else { format!(" /XObject << {} >>", xobjects.join(" ")) };
         let po = page_obj(k);
