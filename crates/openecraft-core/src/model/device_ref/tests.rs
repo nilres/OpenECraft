@@ -1034,3 +1034,31 @@ fn id_and_text_of_the_layout_agree_after_every_step_of_a_random_run() {
         assert!(all_three_agree(history.committed()), "committed after step {step}");
     }
 }
+
+
+/// Two devices with panel items swap their tags in one step (as a renumbering does through
+/// temporary names); taking the ops of the step back gives every item its own device, text and id.
+#[test]
+fn undoing_a_swap_of_two_device_tags_gives_each_panel_item_its_own_device_back() {
+    use crate::engine::{diff, Op};
+    let before = laid_out();
+    let (k, f) = (before.names["-K1"], before.names["-F1"]);
+    let mut after = before.clone();
+    crate::ops::rename_device(&mut after, "-K1", "-KTMP");
+    crate::ops::rename_device(&mut after, "-F1", "-K1");
+    crate::ops::rename_device(&mut after, "-KTMP", "-F1");
+    let (ik, i_f) = (item_of(&before, "-K1"), item_of(&before, "-F1"));
+    let shows = |prj: &Project, i: usize| {
+        let it = &prj.layout.enclosures[0].items[i];
+        (it.tag.clone(), it.device.id())
+    };
+    assert_eq!((shows(&after, ik), shows(&after, i_f)), (("-F1".into(), Some(k)), ("-K1".into(), Some(f))));
+    let ops = diff(&before, &after);
+    assert!(ops.iter().any(|op| matches!(op, crate::engine::TypedOp::SetField { after, .. } if after.name() == "layout")));
+    let mut prj = after.clone();
+    ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+    prj.settle_device_refs();
+    assert_eq!((shows(&prj, ik), shows(&prj, i_f)), (("-K1".into(), Some(k)), ("-F1".into(), Some(f))));
+    assert_eq!(layout_holders(&prj), layout_holders(&before));
+    assert!(all_three_agree(&prj));
+}
