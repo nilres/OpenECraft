@@ -164,3 +164,18 @@ fn every_kind_of_value_is_written_as_its_json_is() {
     // A key that is no text is refused, as serde_json refuses it.
     assert!(canonical(&BTreeMap::from([(vec![1], 1)])).is_err());
 }
+
+#[test]
+fn a_large_file_leaves_no_large_buffers_behind() {
+    let large = json!({ "a": { "b": { "c": (0..100_000).map(|i| json!({ "id": i, "name": "x" })).collect::<Vec<_>>() } } });
+    assert!(text(&large).len() > 1_000_000);
+    let kept: usize = LEVELS.with(|levels| {
+        let all = levels.take();
+        let bytes = all.iter().map(|level| level.text.capacity() + level.items.capacity() * std::mem::size_of::<Item>()).sum();
+        levels.set(all);
+        bytes
+    });
+    assert!(kept <= 16 * KEPT, "{kept}");
+    // The levels are still there for the next file.
+    assert_eq!(text(&json!({ "a": [1] })), "{\n  \"a\": [1]\n}\n");
+}
