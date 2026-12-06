@@ -256,6 +256,7 @@ Identifier	識別子
 Identifying letter	識別文字
 Image	画像
 Import	インポート
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Incomplete	未完了
 Input	入力
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)

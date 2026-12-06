@@ -260,6 +260,7 @@ Identifier	Ідентифікатор
 Identifying letter	Літерний код
 Image	Зображення
 Import	Імпорт
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Імпортує апаратну конфігурацію ПЛК з AutomationML (напр. експортовану з TIA Portal): станції, модулі, адреси, підмережі, з’єднання портів і коментарі змінних
 Incomplete	Не завершено
 Input	Вхід
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)

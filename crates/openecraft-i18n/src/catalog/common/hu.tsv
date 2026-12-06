@@ -260,6 +260,7 @@ Identifier	Azonosító
 Identifying letter	Kódbetű
 Image	Kép
 Import	Importálás
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Incomplete	Hiányos
 Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)

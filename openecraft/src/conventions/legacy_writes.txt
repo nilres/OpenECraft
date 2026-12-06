@@ -68,7 +68,7 @@ openecraft/src/app/layout_panes.rs 8
 openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/pages_ui.rs 6
 openecraft/src/app/part_drop.rs 3
-openecraft/src/app/plc_ui.rs 18
+openecraft/src/app/plc_ui.rs 1
 openecraft/src/app/plugs_ui.rs 2
 openecraft/src/app/potentials_ui.rs 1
 openecraft/src/app/preplanning_ui.rs 8

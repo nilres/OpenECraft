@@ -260,6 +260,7 @@ Identifier	Identificator
 Identifying letter	Literă de identificare
 Image	Imagine
 Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Incomplete	Incomplet
 Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)

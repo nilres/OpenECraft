@@ -260,6 +260,7 @@ Identifier	Id
 Identifying letter	Kendebogstav
 Image	Billede
 Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Incomplete	Ufuldstændig
 Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)

@@ -101,7 +101,6 @@ Id of the plugin to disable	ID pluginu, který se má zakázat
 Id of the plugin to enable	ID pluginu, který se má povolit
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Importuje výkres DWG (AutoCAD R12 … 2018) jako grafiku (čáry, oblouky, texty, bloky) na novou stránku schématu
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Importuje výkres DXF jako grafiku (čáry, oblouky, texty, bloky) na novou stránku schématu
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importuje soubor artiklů na server artiklů; obrázky a makra souboru EDZ se uloží u příslušných artiklů
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importuje popisy zařízení ze souboru GSDML (PROFINET) nebo ESI (EtherCAT) do projektu
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Nic neimportuje: říká, co je třeba vědět před importem (např. kolik listů se nevejde na svou stránku) a jaké parametry importér má

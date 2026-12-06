@@ -98,3 +98,17 @@ fn the_plc_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_bus_system", json!({ "name": "BUS_1", "remove": true }), true, &[]);
     step(&p, &prj, "remove_station", json!({ "name": "ET1" }), true, &[]);
 }
+
+#[test]
+fn automationml_is_imported_as_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let configured = step(&p, &prj, "configure_plc_hardware", json!({}), true, &[]);
+    let aml = openecraft_core::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
+    let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
+    assert_eq!(after.plc.stations.len(), 1);
+    let mut s = with_project(prj);
+    let hw = run(&mut s, "import_automationml", json!({ "text": aml })).unwrap();
+    assert_eq!((hw["imported"]["stations"].as_u64(), hw["stations"][0]["modules"].as_array().map(Vec::len)), (Some(1), Some(2)));
+    assert!(run(&mut s, "import_automationml", json!({ "text": "<x/>" })).is_err());
+}

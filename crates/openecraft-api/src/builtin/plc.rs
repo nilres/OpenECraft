@@ -128,6 +128,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: create_bus_cables,
     },
     CtxSpec {
+        name: "import_automationml",
+        help: tr_const!("Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments"),
+        params: &[param("text", Kind::Str, tr_const!("AutomationML content"))],
+        run: import_automationml,
+    },
+    CtxSpec {
         name: "disconnect_port",
         help: tr_const!("Removes the bus connection of a port"),
         params: &[param("port", Kind::Str, tr_const!("Port as station:port"))],
@@ -415,6 +421,15 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Port {} is not connected", p));
         }
         Ok(hardware_json(prj))
+    })
+}
+
+fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let r = openecraft_core::aml::import(prj, a.req("text"))?;
+        let mut v = hardware_json(prj);
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts });
+        Ok(v)
     })
 }
 
