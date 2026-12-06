@@ -214,7 +214,7 @@ impl Patch {
 /// symbol, the pages were set whole). A text set binds against the names as they are then, and the names
 /// ops of the step may come after it (two tags swapped through a third). A symbol whose text the step did
 /// not set keeps its id: the row decides its text ([`Project::settle_device_refs`]).
-fn renamed(ops: &[Op]) -> (HashSet<&str>, Option<HashSet<u64>>) {
+pub(super) fn renamed(ops: &[Op]) -> (HashSet<&str>, Option<HashSet<u64>>) {
     let (mut tags, mut symbols) = (HashSet::new(), Some(HashSet::new()));
     for op in ops {
         match op {
@@ -251,7 +251,7 @@ pub(super) fn on_page(op: &Op) -> bool {
 impl Project {
     /// Binds the symbols whose text the ops `ops` of a step set and that show a tag they gave another id
     /// to the device it names now ([`renamed`]): one walk over the symbols, however many devices the step renamed.
-    pub fn bind_step(&mut self, ops: &[Op]) {
+    pub(crate) fn bind_step(&mut self, ops: &[Op]) {
         let (tags, symbols) = renamed(ops);
         self.bind_shown(&tags, symbols.as_ref());
     }
