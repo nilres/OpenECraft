@@ -125,7 +125,9 @@ pub fn macro_from_items(e: &super::Enclosure, ids: &[u64], name: &str) -> Option
     let out = items
         .into_iter()
         .map(|i| {
-            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, tag: String::new(), owner_device:String::new(),group: 0, ..i.clone() };
+            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, group: 0, ..i.clone() };
+            it.set_tag("");
+            it.set_owner_device("");
             if it.mounted_on!=0 {it.mounted_on=local.get(&it.mounted_on).copied().unwrap_or(0);it.mounting_explicit=true;}
             if it.face == face {
                 it.x -= if it.anchor.x == Align::Free { min_x } else { 0.0 };
@@ -172,12 +174,12 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
             match free {
                 Some(d) => {
                     taken.insert(d.tag.clone());
-                    it.tag = d.tag;
+                    it.set_tag(d.tag);
                     if !it.rail_mount_override {it.rail_mount = part_by_number(prj, &d.part).map(|p| p.effective_rail_mount()).unwrap_or_default();}
                 }
                 None => {
                     it.kind = ItemKind::Accessory;
-                    it.tag.clear();
+                    it.set_tag("");
                 }
             }
         }

@@ -788,12 +788,14 @@ pub fn has_file_system() -> bool {
     cfg!(not(target_arch = "wasm32"))
 }
 
-/// A small setting of this computer that every app reads at once: a file in the data
-/// folder of the editor (shared with the command line), the browser's local storage.
+/// A small setting of this computer that every app reads at once: a file in the local
+/// data folder of the apps, which a roaming profile does not carry to other computers
+/// and the command line shares (`openecraft_client::places::machine_data_dir`), the
+/// browser's local storage.
 pub fn read_setting(name: &str) -> Option<Vec<u8>> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        std::fs::read(data_dir("OpenECraft").join(name)).ok()
+        std::fs::read(openecraft_client::places::machine_data_dir("OpenECraft")?.join(name)).ok()
     }
     #[cfg(target_arch = "wasm32")]
     {
@@ -821,7 +823,9 @@ pub fn random() -> u64 {
 pub fn write_setting(name: &str, value: &[u8]) -> Result<(), String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let dir = data_dir("OpenECraft");
+        let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") else {
+            return Err(openecraft_i18n::tr_fmt!("Cannot write {}: {}", name, openecraft_i18n::io_error(&std::io::Error::from(std::io::ErrorKind::NotFound))));
+        };
         let (path, tmp) = (dir.join(name), dir.join(format!("{name}.{}.tmp", std::process::id())));
         std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&tmp, value)).and_then(|()| std::fs::rename(&tmp, &path)).map_err(|e| {
             log::error!("Could not write {}: {e}", path.display());
@@ -835,7 +839,7 @@ pub fn write_setting(name: &str, value: &[u8]) -> Result<(), String> {
             return Ok(());
         }
         log::error!("Could not write {name} to the local storage");
-        Err(openecraft_i18n::tr_fmt!("Cannot write {}: {}", name, "local storage"))
+        Err(openecraft_i18n::tr_fmt!("Cannot write {} to the storage of the browser", name))
     }
 }
 

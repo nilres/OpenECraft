@@ -619,6 +619,10 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     out.pages = pages;
     // The working copy goes on as the client it is, after the ids of its client it now holds.
     (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor);
+    // Client 0 (a subproject) keeps its counter in the files: one another program raised stays.
+    if prj.client == 0 && theirs(NEXT_ID) {
+        out.next_id = out.next_id.max(from.next_id);
+    }
     out.fix_next_id();
     // Its number stays registered when the files taken over lost the client file: the
     // next save writes it again.

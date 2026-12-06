@@ -260,6 +260,7 @@ pub enum Cmd {
     LayoutCutout,
     LayoutPlatePlane,
     LayoutPartition,
+    LayoutBarrier,
     LayoutSwingFrame,
     LayoutRoutingPath,
     LayoutReservation,
@@ -874,6 +875,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutPartition, "layout_partition", tr_const!("Partition"), I::Partition)
         .toggle()
         .tip(tr_const!("A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
+    d(C::LayoutBarrier, "layout_barrier", tr_const!("Barrier"), I::Barrier)
+        .toggle()
+        .tip(tr_const!("A cover of insulating material that separates like a partition (internal separation): click the mounting plate, a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
     d(C::LayoutSwingFrame, "layout_swing_frame", tr_const!("Swing frame"), I::SwingFrame)
         .toggle()
         .tip(tr_const!("A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it")),
@@ -1036,6 +1040,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutCutout
             | C::LayoutPlatePlane
             | C::LayoutPartition
+            | C::LayoutBarrier
             | C::LayoutSwingFrame
             | C::LayoutRoutingPath
             | C::LayoutReservation

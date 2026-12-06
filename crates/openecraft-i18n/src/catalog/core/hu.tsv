@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
+A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Közvetlenül bekapcsolt háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható sorkapocsterv, összeköttetéslista, készüléklista és anyagjegyzék
 A value expected at the end of the program	A program végén érték várható
 A value expected instead of {}	{} helyett érték várható
+A variable needs a name	Egy változónak név kell
 A whole number expected instead of {}	{} helyett egész szám várható
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Egy vezeték, kábelszimbólum, összeköttetés-definíció vagy kábeldefiníció a kábele nevétől eltérő azonosítót mutat
 A0 landscape	A0 fekvő
 A1 landscape	A1 fekvő
 A2 landscape	A2 fekvő
@@ -78,6 +81,7 @@ Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
 Ampere-hour meter	Amperóra-számláló
 An address expected instead of {}	{} helyett cím várható
+An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
@@ -113,6 +117,7 @@ B10d	B10d
 Ball valve	Golyóscsap
 Bar	Bar
 Bare conductor	Csupaszított vezető
+Barrier {}	Védőburkolat {}
 Bars needed	Szükséges szálak
 Basis	Alap
 Battery	Akkumulátor
@@ -161,6 +166,7 @@ Bus connection to {}: the station does not exist	Buszkapcsolat ehhez: {}: az ál
 Bus connection {} - {}: cable {} does not exist	{} - {} buszkapcsolat: a(z) {} kábel nem létezik
 Bus coupler	Buszcsatoló
 Busbar machine	Sínmegmunkáló gép
+Busbar ratings	Gyűjtősínek névleges értékei
 Busbar system	Gyűjtősínrendszer
 Busbar systems	Gyűjtősín-rendszerek
 Buzzer	Zümmer
@@ -353,7 +359,7 @@ Counter switch NO	Számlálókapcsoló, záróérintkező
 Country of origin	Származási ország
 Cover	Fedlap
 Cover and front matter	Fedlap és bevezető oldalak
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma- és zárlati kimutatások
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma-, melegedés- és zárlati kimutatások
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
 Creation date	Létrehozás dátuma
@@ -400,7 +406,6 @@ Default {} ({})	Alapértelmezés {} ({})
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
-Degree of protection	Védettségi fokozat
 Delete projects	Projektek törlése
 Delivery date	Szállítási határidő
 Delta	Delta
@@ -539,6 +544,7 @@ Enclosure body	Szekrénytest
 Enclosure climate	Szekrényklimatizálás
 Enclosure light	Szekrényvilágítás
 Enclosure not found - choose another one in the page properties	A szekrény nem található – válasszon másikat az oldaltulajdonságokban
+Enclosures and panel items bound to the device of their tag	Szekrények és elrendezési elemek az azonosítójuk készülékéhez kötve
 Encoder	Jeladó
 End bracket	Végbak
 End customer	Végügyfél
@@ -631,6 +637,7 @@ Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
 Force	Erő
 Fork terminal	Villás saru
+Form {}	{} forma
 Format (placeholders)	Formátum (helyőrzők)
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
@@ -1494,7 +1501,6 @@ Rated current (A)	Névleges áram (A)
 Rated current of the assembly	A kapcsolóberendezés névleges árama
 Rated current of the auxiliary contacts	A segédérintkezők névleges árama
 Rated current {} A, motor protection switch {}	Névleges áram {} A, motorvédő kapcsoló {}
-Rated diversity factor	Névleges egyidejűségi tényező
 Rated frequency	Névleges frekvencia
 Rated impulse withstand voltage	Névleges lökőfeszültség-állóság
 Rated insulation voltage	Névleges szigetelési feszültség
@@ -1863,6 +1869,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	A berendezés gyárt�
 The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az Edge.Cuts rétegen
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
+The change would change what {} stands for in another element	A módosítás megváltoztatná, mit jelent {} egy másik elemben
 The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The comment does not end	A megjegyzés nincs lezárva
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
@@ -1883,6 +1890,7 @@ The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
 The folder {} already holds the project {}: a split project needs a folder of its own	A(z) {} mappa már tartalmazza a(z) {} projektet: a felosztott projektnek saját mappa kell
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	A(z) {} mappa olyan fájlokat tartalmaz, amelyek egyik projekthez sem tartoznak ({}): a felosztott projektnek saját mappa kell
+The format ended with an error	A formátum hibával ért véget
 The formula ends too early	A képlet túl korán véget ér
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta
@@ -1914,17 +1922,20 @@ The property needs a name	A tulajdonsághoz név szükséges
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A szivattyútelep két sorolt álló szekrényben: gyűjtősín-rendszer, sínek és kábelcsatornák, ajtókészülékek és fogantyúk, szűrős ventilátor, lámpa, PE-sín, kábeltömszelencék, kábelátvezetés, klimatizálási számítás, csatornatöltöttség és 3D-útvonaltervezés.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	A 2. szint relés kapcsolása két szerelési szintű szekrénybe építve: kismegszakító és sorkapocsléc a szerelőlapon, a relé előtte távtartókon álló lapon saját szerelősínnel és kábelcsatornával, nyomógombok és lámpák az ajtóban; a két szint közötti vezetékek 3D-ben a lap körül futnak és megadják a hosszukat, a lapnak saját furatképe van, távtartóit pedig a szerelőlapba fúrják.
+The result of a format needs at least one part	Egy formátum eredményéhez legalább egy rész szükséges
 The revision is already released	A revízió már ki van adva
 The revision is not approved	A revízió nincs jóváhagyva
 The revision is not in review	A revízió nincs véleményezés alatt
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The row lies on a released page	A sor kiadott oldalon van
 The scheme needs a name	A sémához név szükséges
+The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
 The subproject needs a name	Az alprojekthez név szükséges
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
 The symbol has no name.	A szimbólumnak nincs neve.
 The workbook has no sheet	A munkafüzetben nincs munkalap
+There is no element at place {}	A(z) {}. helyen nincs elem
 Thermal overload relay	Hőkioldós túlterhelésrelé
 Thermal overload relay 1-pole	Termikus túlterhelésrelé, 1 pólusú
 Thermal overload relay 2-pole	Termikus túlterhelésrelé, 2 pólusú
@@ -2124,6 +2135,7 @@ Wire no.	Vezetékszám
 Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} különböző potenciálhoz használják
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók és kábeldefiníciók az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek
 Wiring machine	Huzalfeldolgozó automata
 Wiring machine job list (CSV)	Huzalfeldolgozó automata feladatlistája (CSV)
@@ -2245,6 +2257,7 @@ yellow	sárga
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
 {} and {} are not selective	{} és {} nem szelektív
+{} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
@@ -2283,6 +2296,7 @@ yellow	sárga
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
+{} is not a name	{} nem név
 {} is not a number	A(z) {} nem szám
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
 {} is not a time	A(z) {} nem időérték
@@ -2295,6 +2309,7 @@ yellow	sárga
 {} is planned twice ({} and {})	{} kétszer van tervezve ({} és {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0} csak {2} A-ig szelektív ehhez képest: {1} (zárlati áram {3} A)
 {} is used already	A(z) {} már használatban van
+{} is used before it is defined	{} a definiálása előtt van használva
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} megtartja a struktúráját: főfunkciói különböző struktúrakeretekben vannak ({})
 {} keeps its structure: {} exists already	{} megtartja a struktúráját: {} már létezik
 {} lies outside page {}	{} a(z) {} oldalon kívül esik
@@ -2414,6 +2429,7 @@ yellow	sárga
 {}: operations per year needed for the B10d of {}	{}: a(z) {} B10d-értékéhez szükséges az évenkénti kapcsolási szám
 {}: part {} is not in the project parts	{}: a(z) {} alkatrész nem szerepel a projekt alkatrészei között
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a(z) {} alkatrész nincs a projekt alkatrészei között (Alkatrészkezelés › szinkronizálás)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA csúcszárlati áram a(z) {} gyűjtősínrendszeren, a névleges csúcszárlatállósági áram ({} kA) felett
 {}: pin {} is not a pin of the part {}	{}: a(z) {} láb nem a(z) {} alkatrész lába
 {}: pin {} placed {} times	{}: a(z) {} érintkezőtű {}-szor van elhelyezve
 {}: pipe run {} crosses an opening ({})	{}: a(z) {} csővezeték-nyomvonal egy nyílást keresztez ({})
@@ -2426,6 +2442,7 @@ yellow	sárga
 {}: room {} stands outside the plot boundary	{}: a(z) {} helyiség a telekhatáron kívül áll
 {}: routing path {} is full ({} % of its usable cross-section)	{}: a(z) {} fektetési út megtelt (hasznos keresztmetszetének {} %-a)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a(z) {} A második hibaáram itt: {} nem kapcsol le {} s-on belül ({} A szükséges)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA zárlati áram a(z) {} gyűjtősínrendszeren, a névleges rövid idejű zárlatállósági áram ({} kA) felett
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: az egyvonalas szimbólum ('{}') nem egyezik a kapcsolási rajzzal ('{}')
 {}: slot {} of rack {} is used by {} and {}	{0}: a(z) {2} modultartó {1}. slotját {3} és {4} is foglalja
 {}: solenoid coil not linked to a valve	{}: a mágnestekercs nincs szelephez kapcsolva
@@ -2453,6 +2470,7 @@ yellow	sárga
 {}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
 {}: the device {} of PV array {} does not exist	{}: a(z) {} eszköz a(z) {} PV-mezőhöz nem létezik
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: a(z) {} gyűjtősínrendszeren lévő készülékek {} A-t vesznek fel {} egyidejűségi tényezővel, a névleges áram ({} A) felett
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
@@ -2496,6 +2514,7 @@ yellow	sárga
 {}: {} is not one of its choices	{}: a(z) {} nem tartozik a választható értékei közé
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} {} … {} mm-rel van a padló felett, megengedett {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg ezen: {} meghaladja a(z) {} kg-os teherbírást
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} {} A²s-t enged át {} kA-nél, a(z) {} gyűjtősínrendszer {} A²s-t bír ki
 {}: {} lies in a restricted placing area of the {}	{}: {} elhelyezésre tiltott területen van ezen: {}
 {}: {} modules of PV array {} are not connected to a string	{0}: a(z) {2} PV-mező {1} modulja nincs stringhez csatlakoztatva
 {}: {} modules, the head has {} slots	{}: {} modul, a fejegységnek {} slotja van

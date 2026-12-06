@@ -169,6 +169,10 @@ Root: HKA; Subkey: "Software\Classes\Applications\openecraft.exe\SupportedTypes"
 Root: HKA; Subkey: "Software\Classes\Applications\openecraft.exe\SupportedTypes"; ValueType: string; ValueName: ".oecz"; ValueData: ""; Components: main
 Root: HKA; Subkey: "Software\Classes\Applications\openecraft.exe\SupportedTypes"; ValueType: string; ValueName: ".oecp"; ValueData: ""; Components: main
 
+[UninstallDelete]
+; Programs a setup moved aside while they were running (MoveProgramsAside).
+Type: files; Name: "{app}\*.exe.*.old"
+
 [Run]
 Filename: "{app}\openecraft.exe"; Description: "{cm:LaunchProgram,OpenECraft}"; Flags: nowait postinstall skipifsilent
 ; The update of the editor runs the setup silently and with /RESTART=1 starts it again.
@@ -226,10 +230,104 @@ begin
   RegWriteExpandStringValue(EnvironmentRoot, EnvironmentKey, 'Path', Copy(Paths, 2, Length(Paths) - 2));
 end;
 
+// A program of the installation that still runs (another OpenECraft window, the
+// command line, an MCP server of an AI client, a server) keeps its file open: Setup
+// could not replace it and the update ended without effect. Windows lets a running
+// program be renamed, so before Setup copies the files (and looks for applications
+// to close) the programs are moved aside; they keep running from there and the moved
+// files are removed once they have ended.
+var
+  MovedFrom, MovedTo: TArrayOfString;
+
+function Programs: TArrayOfString;
+begin
+  SetArrayLength(Result, 5);
+  Result[0] := 'openecraft.exe';
+  Result[1] := 'openecraft-parts-manager.exe';
+  Result[2] := 'openecraft-cli.exe';
+  Result[3] := 'openecraft-parts-server.exe';
+  Result[4] := 'openecraft-project-server.exe';
+end;
+
+procedure MoveProgramsAside;
+var
+  Names: TArrayOfString;
+  I, N, Count: Integer;
+  Path, Target: String;
+begin
+  Names := Programs;
+  for I := 0 to GetArrayLength(Names) - 1 do
+  begin
+    Path := ExpandConstant('{app}\') + Names[I];
+    if FileExists(Path) then
+    begin
+      N := 0;
+      repeat
+        N := N + 1;
+        Target := Path + '.' + IntToStr(N) + '.old';
+      until not FileExists(Target);
+      if RenameFile(Path, Target) then
+      begin
+        Count := GetArrayLength(MovedFrom);
+        SetArrayLength(MovedFrom, Count + 1);
+        SetArrayLength(MovedTo, Count + 1);
+        MovedFrom[Count] := Path;
+        MovedTo[Count] := Target;
+      end
+      else
+        Log('Could not move ' + Path + ' aside');
+    end;
+  end;
+end;
+
+// Puts back a moved program Setup did not write again (an aborted setup, a component
+// not installed this time) and removes the moved programs that no longer run, also
+// those of earlier setups.
+procedure SettleMovedPrograms;
+var
+  I: Integer;
+  FindRec: TFindRec;
+  Dir: String;
+begin
+  for I := 0 to GetArrayLength(MovedFrom) - 1 do
+    if not FileExists(MovedFrom[I]) then
+      RenameFile(MovedTo[I], MovedFrom[I]);
+  SetArrayLength(MovedFrom, 0);
+  SetArrayLength(MovedTo, 0);
+  Dir := ExpandConstant('{app}\');
+  if FindFirst(Dir + '*.exe.*.old', FindRec) then
+  begin
+    try
+      repeat
+        if not DeleteFile(Dir + FindRec.Name) then
+          Log(FindRec.Name + ' still runs');
+      until not FindNext(FindRec);
+    finally
+      FindClose(FindRec);
+    end;
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  MoveProgramsAside;
+  Result := '';
+end;
+
+procedure DeinitializeSetup;
+begin
+  if GetArrayLength(MovedFrom) > 0 then
+    SettleMovedPrograms;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if (CurStep = ssPostInstall) and WizardIsTaskSelected('addtopath') then
-    AddToPath(ExpandConstant('{app}'));
+  if CurStep = ssPostInstall then
+  begin
+    SettleMovedPrograms;
+    if WizardIsTaskSelected('addtopath') then
+      AddToPath(ExpandConstant('{app}'));
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

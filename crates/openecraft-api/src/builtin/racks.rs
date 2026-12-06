@@ -4,7 +4,7 @@
 use crate::builtin::common::{enclosure_index, int_in};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, rack};
 use openecraft_core::parts::mechanics;
@@ -19,22 +19,19 @@ impl Plugin for Racks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_racks",
         help: tr_const!("Lists the 19-inch racks with their rack units, the parts on them from the top and the free units"),
         params: &[optional("rack", Kind::Str, RACK)],
-        run: list_racks,
+        run: |c, a| list_racks(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_rack",
         help: tr_const!("Adds a 19-inch rack: a frame with two pairs of 19-inch mounting rails, as many rack units high as fit (42 U in 2000 mm)"),
@@ -142,7 +139,7 @@ fn mount_in_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_racks(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_racks(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = match a.str("rack") {
         Some(name) => vec![rack_index(prj, name)?],
         None => (0..prj.layout.enclosures.len()).filter(|&i| panel::is_rack(&prj.layout.enclosures[i])).collect(),

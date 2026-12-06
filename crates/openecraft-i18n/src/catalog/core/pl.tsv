@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
+A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Silnik trójfazowy załączany bezpośrednio: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalnie schemat zacisków, lista połączeń, lista urządzeń i zestawienie materiałów
 A value expected at the end of the program	Na końcu programu oczekiwano wartości
 A value expected instead of {}	Oczekiwano wartości zamiast {}
+A variable needs a name	Zmienna wymaga nazwy
 A whole number expected instead of {}	Oczekiwano liczby całkowitej zamiast {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Przewód, symbol kabla, definicja połączenia lub definicja kabla pokazuje oznaczenie inne niż nazwa jego kabla
 A0 landscape	A0 poziomo
 A1 landscape	A1 poziomo
 A2 landscape	A2 poziomo
@@ -78,6 +81,7 @@ Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
 Ampere-hour meter	Licznik amperogodzin
 An address expected instead of {}	Oczekiwano adresu zamiast {}
+An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 Analog input module	Moduł wejść analogowych
 Analog output module	Moduł wyjść analogowych
@@ -113,6 +117,7 @@ B10d	B10d
 Ball valve	Zawór kulowy
 Bar	Bar
 Bare conductor	Goły przewód
+Barrier {}	Osłona {}
 Bars needed	Potrzebne sztangi
 Basis	Podstawa
 Battery	Akumulator
@@ -122,6 +127,7 @@ Baud rate	Szybkość transmisji
 Baying kit	Łącznik szeregowania
 Beacon, rotating	Lampa obrotowa
 Belongs to	Należy do
+Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
@@ -160,7 +166,9 @@ Bus address	Adres magistrali
 Bus connection to {}: the station does not exist	Połączenie magistrali z {}: stacja nie istnieje
 Bus connection {} - {}: cable {} does not exist	Połączenie magistrali {} - {}: kabel {} nie istnieje
 Bus coupler	Sprzęgło magistrali
+Busbar bridge	Mostek szynowy
 Busbar machine	Maszyna do obróbki szyn
+Busbar ratings	Wartości znamionowe szyn zbiorczych
 Busbar system	System szyn zbiorczych
 Busbar systems	Systemy szyn zbiorczych
 Buzzer	Brzęczyk
@@ -335,9 +343,12 @@ Copper bar	Szyna miedziana
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Szyna miedziana {}: gięcie {} ma promień {} mm, co najmniej {} mm
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Szyna miedziana {}: otwór Ø{} na {} mm znajduje się poza szyną
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Szyna miedziana {}: otwór Ø{} na {} mm jest zbyt blisko gięcia {}
+Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar	Szyna miedziana {}: otwór Ø{} na {} mm, {} mm od środka, jest zbyt blisko krawędzi szyny o szerokości {} mm
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Szyna miedziana {}: otwór Ø{} jest za duży dla szyny o szerokości {} mm
+Copper bar {}: no punch for the slot {} x {} mm on {}, cut it by hand	Szyna miedziana {}: brak stempla do otworu podłużnego {} x {} mm na {}, wykonać ręcznie
 Copper bar {}: no punch Ø{} on {}, drill by hand	Szyna miedziana {}: brak stempla Ø{} na {}, wiercić ręcznie
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Szyna miedziana {}: odcinek {} ma {} mm prostej długości, do gięcia potrzeba co najmniej {} mm
+Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart	Szyna miedziana {}: otwory na {} mm i {} mm są oddalone o mniej niż {} mm
 Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {}: {} mm to więcej niż długość handlowa {} mm
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
@@ -354,7 +365,7 @@ Counter switch NO	Łącznik licznikowy, zwierny
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
 Cover and front matter	Strona tytułowa i część wstępna
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy i zwarć
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy, przyrostu temperatury i zwarć
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
 Create projects	Tworzenie projektów
 Creation date	Data utworzenia
@@ -382,6 +393,7 @@ Customer phone	Telefon klienta
 Customs tariff number	Kod taryfy celnej
 Cut length (m)	Długość cięcia (m)
 Cut length (mm)	Długość cięcia (mm)
+Cut length {} mm	Długość cięcia {} mm
 Cylinder	Siłownik
 Cylinder, double-acting	Siłownik dwustronnego działania
 Cylinder, single-acting	Siłownik jednostronnego działania
@@ -401,7 +413,6 @@ Default {} ({})	Domyślnie {} ({})
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
-Degree of protection	Stopień ochrony
 Delete projects	Usuwanie projektów
 Delivery date	Termin dostawy
 Delta	Trójkąt
@@ -540,6 +551,7 @@ Enclosure body	Korpus obudowy
 Enclosure climate	Klimatyzacja obudowy
 Enclosure light	Oświetlenie obudowy
 Enclosure not found - choose another one in the page properties	Nie znaleziono obudowy - wybierz inną we właściwościach strony
+Enclosures and panel items bound to the device of their tag	Obudowy i elementy zabudowy powiązane z urządzeniem swojego oznaczenia
 Encoder	Enkoder
 End bracket	Uchwyt końcowy
 End customer	Klient końcowy
@@ -632,6 +644,7 @@ Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
 Force	Siła
 Fork terminal	Końcówka widełkowa
+Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
 Foundation earth electrode	Uziom fundamentowy
 Frame size	Wielkość mechaniczna
@@ -718,6 +731,7 @@ Halogen free	Bezhalogenowy
 Hand	Ręcznie
 Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
+Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle	Wiązka {}: promień gięcia {} mm w węźle {} jest mniejszy od najmniejszego promienia gięcia wiązki {} mm
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
@@ -738,6 +752,8 @@ Hinged right, opens outwards	Zawiasy z prawej, otwiera się na zewnątrz
 Hip roof	Dach czterospadowy
 Hold-up time	Czas podtrzymania
 Holding power	Moc trzymania
+Holes	Otwory
+Holes and cutouts {}	Otwory i wycięcia {}
 Horizontal, above the floor	Poziomo, nad podłogą
 Horizontal, below the ceiling	Poziomo, pod sufitem
 Horn (NFPA)	Syrena (NFPA)
@@ -1103,6 +1119,7 @@ No connection {}	Brak połączenia {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
+No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
 No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urządzenia.
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No option {}	Brak opcji {}
@@ -1496,7 +1513,6 @@ Rated current (A)	Prąd znamionowy (A)
 Rated current of the assembly	Prąd znamionowy zestawu
 Rated current of the auxiliary contacts	Prąd znamionowy styków pomocniczych
 Rated current {} A, motor protection switch {}	Prąd znamionowy {} A, wyłącznik silnikowy {}
-Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated frequency	Częstotliwość znamionowa
 Rated impulse withstand voltage	Znamionowe napięcie udarowe wytrzymywane
 Rated insulation voltage	Znamionowe napięcie izolacji
@@ -1705,6 +1721,7 @@ Size (mm)	Rozmiar (mm)
 Skipped	Pominięto
 Sliding to the left	Przesuwne w lewo
 Sliding to the right	Przesuwne w prawo
+Slotted holes	Otwory podłużne
 Smoke alarm	Czujka dymu
 Smoke detector	Czujka dymu
 Socket outlet	Gniazdo wtyczkowe
@@ -1869,6 +1886,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Należy podać produc
 The board has no outline on the layer Edge.Cuts	Płytka nie ma obrysu na warstwie Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Szereg szaf w swoim pomieszczeniu: rzut w kształcie litery L, ściana wewnętrzna, drzwi i okno, szereg szaf na swoim miejscu, szyna z gniazdem na ścianie, oprawa awaryjna montowana na ścianie i korytko kablowe pod sufitem.
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
+The change would change what {} stands for in another element	Zmiana zmieniłaby znaczenie {} w innym elemencie
 The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The comment does not end	Komentarz nie jest zakończony
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
@@ -1889,6 +1907,7 @@ The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Folder {} zawiera pliki, które nie należą do żadnego projektu ({}): projekt podzielony wymaga własnego folderu
+The format ended with an error	Format zakończył się błędem
 The formula ends too early	Formuła kończy się zbyt wcześnie
 The function definition needs a key and a name	Definicja funkcji wymaga klucza i nazwy
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
@@ -1920,17 +1939,20 @@ The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Przepompownia zabudowana w dwóch szeregowanych szafach stojących: system szyn zbiorczych, szyny i korytka, urządzenia na drzwiach i uchwyty, wentylator z filtrem, oświetlenie, szyna PE, dławnice kablowe, przepust kablowy, obliczenia klimatyzacji, zapełnienie korytek i trasowanie 3D.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Układ przekaźnikowy z poziomu 2 zabudowany w szafie na dwóch poziomach montażowych: wyłącznik nadprądowy i listwa zaciskowa na płycie montażowej, przekaźnik na płycie na kołkach dystansowych przed nią z własną szyną montażową i korytkiem kablowym, przyciski i lampki w drzwiach; przewody między dwoma poziomami są prowadzone w 3D wokół płyty i podają swoje długości, płyta ma własny plan wierceń, a jej kołki dystansowe są wiercone w płycie montażowej.
+The result of a format needs at least one part	Wynik formatu wymaga co najmniej jednej części
 The revision is already released	Rewizja jest już wydana
 The revision is not approved	Rewizja nie jest zatwierdzona
 The revision is not in review	Rewizja nie jest w przeglądzie
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The row lies on a released page	Wiersz znajduje się na wydanej stronie
 The scheme needs a name	Schemat wymaga nazwy
+The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
 The subproject needs a name	Podprojekt wymaga nazwy
 The symbol has no connection points.	Symbol nie ma punktów połączeń.
 The symbol has no name.	Symbol nie ma nazwy.
 The workbook has no sheet	Skoroszyt nie ma arkusza
+There is no element at place {}	Na pozycji {} nie ma elementu
 Thermal overload relay	Przekaźnik termiczny
 Thermal overload relay 1-pole	Przekaźnik przeciążeniowy termiczny 1-biegunowy
 Thermal overload relay 2-pole	Przekaźnik przeciążeniowy termiczny 2-biegunowy
@@ -1948,6 +1970,7 @@ Thermometer / pyrometer	Termometr / pirometr
 This format needs a page	Ten format wymaga strony
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
+Thread	Gwint
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
 Through-beam receiver, 3-wire	Odbiornik bariery jednodrożnej, 3-przewodowy
@@ -2130,6 +2153,7 @@ Wire no.	Nr przewodu
 Wire number {} is used for {} different potentials	Numer przewodu {} jest używany dla {} różnych potencjałów
 Wire {} – {} changed after it was wired	Przewód {} – {} został zmieniony po podłączeniu
 Wires at connection points	Przewody w punktach połączeń
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Przewody, symbole kabli, definicje połączeń i definicje kabli powiązane z kablem swojego oznaczenia
 Wires, cables and tubes	Przewody, kable i węże
 Wiring machine	Automat do obróbki przewodów
 Wiring machine job list (CSV)	Lista zleceń dla automatu do obróbki przewodów (CSV)
@@ -2251,6 +2275,7 @@ yellow	żółty
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nie jest przyłączone do połączeń wyrównawczych
 {} and {} are not selective	{} i {} nie są selektywne
+{} busbar systems have no short-circuit withstand data	{} systemów szyn zbiorczych nie ma danych o wytrzymałości zwarciowej
 {} cannot be changed	Nie można zmienić {}
 {} cannot be removed	Nie można usunąć {}
 {} cannot be renamed	Nie można zmienić nazwy {}
@@ -2289,6 +2314,7 @@ yellow	żółty
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
+{} is not a name	{} nie jest nazwą
 {} is not a number	{} nie jest liczbą
 {} is not a property of {}	{} nie jest właściwością {}
 {} is not a time	{} nie jest czasem
@@ -2301,6 +2327,7 @@ yellow	żółty
 {} is planned twice ({} and {})	{} jest zaplanowane dwukrotnie ({} i {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} jest selektywny względem {} tylko do {} A (prąd zwarciowy {} A)
 {} is used already	{} jest już używane
+{} is used before it is defined	{} jest używane przed zdefiniowaniem
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} zachowuje swoją strukturę: jego funkcje główne leżą w różnych ramkach struktury ({})
 {} keeps its structure: {} exists already	{} zachowuje swoją strukturę: {} już istnieje
 {} lies outside page {}	{} leży poza stroną {}
@@ -2361,6 +2388,7 @@ yellow	żółty
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has two terminals on level {}	{}: blok {} ma dwa zaciski na piętrze {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: zdolność wyłączania {} kA poniżej prądu zwarciowego {} kA
+{}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: szyna zbiorcza {} przechodzi nad zaciskami {}, które do niej nie należą: szyna zbiorcza styka się z każdym zaciskiem, na którym leży (dwie szyny zbiorcze albo zaciski w innym miejscu)
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kanał kablowy na {} mm wypełniony w {} % (wartość graniczna {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kanał kablowy na {} mm za mały: jego {} przewodów nie da się ułożyć obok siebie
 {}: category 1 needs a high MTTFd	{}: kategoria 1 wymaga wysokiego MTTFd
@@ -2368,6 +2396,11 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
+{}: copper bar {} collides with {}	{}: szyna miedziana {} koliduje z {}
+{}: copper bar {} reaches out of the enclosure or into the door clearance	{}: szyna miedziana {} wystaje poza obudowę lub w przestrzeń drzwi
+{}: copper bar {} runs through mounting plane {}	{}: szyna miedziana {} przechodzi przez płaszczyznę montażową {}
+{}: copper bar {} runs through the mounting plate	{}: szyna miedziana {} przechodzi przez płytę montażową
 {}: core {} is not a core of the cable ({})	{}: żyła {} nie jest żyłą kabla ({})
 {}: core {} of flat cable {} lands on pin {}	{}: żyła {} kabla płaskiego {} trafia na pin {}
 {}: core {} used for {} connections	{}: żyła {} użyta dla połączeń: {}
@@ -2420,6 +2453,7 @@ yellow	żółty
 {}: operations per year needed for the B10d of {}	{}: wymagana liczba cykli łączeniowych na rok dla B10d {}
 {}: part {} is not in the project parts	{}: artykułu {} nie ma wśród artykułów projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artykułu {} nie ma wśród artykułów projektu (Zarządzanie artykułami › synchronizuj)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: prąd udarowy zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu szczytowego wytrzymywanego {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} nie jest pinem części {}
 {}: pin {} placed {} times	{}: pin {} umieszczony {} razy
 {}: pipe run {} crosses an opening ({})	{}: trasa rurociągu {} przecina otwór ({})
@@ -2432,6 +2466,7 @@ yellow	żółty
 {}: room {} stands outside the plot boundary	{}: pomieszczenie {} stoi poza granicą działki
 {}: routing path {} is full ({} % of its usable cross-section)	{}: ścieżka prowadzenia {} jest pełna ({} % jej użytecznego przekroju)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: prąd podwójnego zwarcia {} A w {} nie powoduje wyłączenia w ciągu {} s (wymaga {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: prąd zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu krótkotrwałego wytrzymywanego {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: symbol jednokreskowy '{}' nie pasuje do schematu elektrycznego ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: gniazdo {} kasety {} jest zajęte przez {} i {}
 {}: solenoid coil not linked to a valve	{}: cewka elektromagnetyczna niepowiązana z zaworem
@@ -2459,6 +2494,7 @@ yellow	żółty
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device {} of PV array {} does not exist	{}: urządzenie {} instalacji PV {} nie istnieje
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: urządzenia na systemie szyn zbiorczych {} pobierają {} A przy współczynniku jednoczesności {}, powyżej jego prądu znamionowego {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: szyna uziemiająca {} pola PV {} nie istnieje
 {}: the freestanding PV array {} stands on {}	{}: naziemne pole PV {} stoi na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: naziemne pola PV {} i {} nachodzą na siebie
@@ -2471,6 +2507,8 @@ yellow	żółty
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}
+{}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: {} płaskowniki szyny miedzianej {} są oddalone o {} mm, wymagane co najmniej {} mm
+{}: the {} bars of copper bar {} collide with each other	{}: {} płaskowniki szyny miedzianej {} kolidują ze sobą
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %
@@ -2502,6 +2540,7 @@ yellow	żółty
 {}: {} is not one of its choices	{}: {} nie jest jedną z jego wartości do wyboru
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} znajduje się {} … {} mm nad podłogą, dopuszczalne {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} przekracza jej nośność {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} przepuszcza {} A²s przy {} kA, system szyn zbiorczych {} wytrzymuje {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} leży w obszarze zastrzeżonym dla montażu na {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} modułów instalacji PV {} nie jest podłączonych do łańcucha
 {}: {} modules, the head has {} slots	{}: moduły: {}, głowica ma {} gniazd

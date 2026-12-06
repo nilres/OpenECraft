@@ -116,16 +116,19 @@ fn conductor(prj: &Project, sym: &str, potential: &str) -> &'static str {
 }
 
 /// The outer conductor (`L1` …) of each net leaving a pole of a protective device on its
-/// load side (designation 2 on the first phase it is fed from, 4 on the second …): an L
-/// terminal behind a circuit breaker has a conductor without a named potential.
+/// load side (designation 2 on the first phase it is fed from, 4 on the second …; 1, 3 …
+/// of a device fed at its even designations): an L terminal behind a circuit breaker
+/// has a conductor without a named potential.
 pub(super) fn phases_by_net(prj: &Project, nl: &openecraft_core::netlist::Netlist) -> std::collections::BTreeMap<usize, String> {
     let mut out = std::collections::BTreeMap::new();
+    let turned = openecraft_core::sizing::fed_at_even(prj, nl);
     for f in openecraft_core::electrical::feeds(prj, nl) {
         let phases: Vec<&String> = f.phases.iter().collect();
         for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == f.device) {
             for pin in 0..s.pins.len() {
-                let Some(d) = openecraft_core::sizing::designation_number(s, pin).filter(|d| *d > 0 && d % 2 == 0) else { continue };
-                if let (Some(ph), Some(&n)) = (phases.get((d / 2 - 1) as usize), nl.pin_net.get(&(s.id, pin))) {
+                let load = openecraft_core::sizing::on_line_side(s, pin, &turned) == Some(false);
+                let Some(d) = openecraft_core::sizing::designation_number(s, pin).filter(|d| *d > 0 && load) else { continue };
+                if let (Some(ph), Some(&n)) = (phases.get(((d - 1) / 2) as usize), nl.pin_net.get(&(s.id, pin))) {
                     out.entry(n).or_insert_with(|| (*ph).clone());
                 }
             }

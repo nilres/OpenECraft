@@ -338,7 +338,7 @@ impl Converter<'_> {
         if self.prj.layout.find_device(tag).is_none() {
             if let Some(it) = self.prj.layout.enclosures[room].items.iter_mut().find(|i| i.id == item) {
                 it.kind = ItemKind::Device;
-                it.tag = tag.to_string();
+                it.set_tag(tag);
             }
         }
         let own = self.file.parts.iter().find(|q| pl.part != 0 && q.id == pl.part).map(part_number);

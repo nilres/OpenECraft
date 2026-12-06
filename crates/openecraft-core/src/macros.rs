@@ -227,11 +227,36 @@ fn fill(s: &str, values: &BTreeMap<String, String>) -> String {
     out
 }
 
-/// Every text of a clip that may hold placeholders.
+/// Calls `f` with every tag a clip names through the setter of its holder (a symbol's device, the
+/// cable of a wire, a connection definition and a cable definition), and sets what `f` made of it:
+/// [`texts_mut`] leaves them out, so that no holder stays bound to the device or cable its text was.
+fn each_named_tag(clip: &mut Clip, mut f: impl FnMut(&mut String)) {
+    for s in &mut clip.symbols {
+        let mut tag = s.tag.clone();
+        f(&mut tag);
+        s.set_tag(tag);
+    }
+    for w in &mut clip.wires {
+        let mut tag = w.cable.clone();
+        f(&mut tag);
+        w.set_cable(tag);
+    }
+    for c in &mut clip.conn_defs {
+        let mut tag = c.cable.clone();
+        f(&mut tag);
+        c.set_cable(tag);
+    }
+    for c in &mut clip.cable_defs {
+        let mut tag = c.cable.clone();
+        f(&mut tag);
+        c.set_cable(tag);
+    }
+}
+
+/// Every other text of a clip that may hold placeholders.
 fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
     let mut v: Vec<&mut String> = Vec::new();
     for s in &mut clip.symbols {
-        v.push(&mut s.tag);
         v.push(&mut s.label);
         v.push(&mut s.function_text);
         v.extend(s.values.values_mut());
@@ -257,7 +282,6 @@ fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
     for w in &mut clip.wires {
         v.push(&mut w.color);
         v.push(&mut w.cross_section);
-        v.push(&mut w.cable);
         v.push(&mut w.core);
     }
     for cable in &mut clip.cables {
@@ -266,10 +290,7 @@ fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
         v.extend(cable.values.values_mut());
     }
     for definition in &mut clip.conn_defs {
-        v.extend([&mut definition.cable,&mut definition.core]);
-    }
-    for definition in &mut clip.cable_defs {
-        v.push(&mut definition.cable);
+        v.push(&mut definition.core);
     }
     v.extend(clip.texts.iter_mut().map(|t| &mut t.text));
     for device in clip.devices.values_mut() {
@@ -292,6 +313,7 @@ impl Macro {
         for t in texts_mut(&mut clip) {
             scan(t, &mut set);
         }
+        each_named_tag(&mut clip, |t| scan(t, &mut set));
         for tag in clip.devices.keys() {
             scan(tag, &mut set);
         }
@@ -309,6 +331,7 @@ impl Macro {
         for t in texts_mut(&mut clip) {
             *t = fill(t, values);
         }
+        each_named_tag(&mut clip, |t| *t = fill(t, values));
         clip.devices = clip.devices.into_iter().map(|(tag, data)| (fill(&tag, values), data)).collect();
         let labels = |v: Vec<String>| v.into_iter().map(|l| fill(&l, values)).collect();
         clip.strips = clip.strips.into_iter().map(|(tag, s)| (fill(&tag, values), crate::model::StripData {

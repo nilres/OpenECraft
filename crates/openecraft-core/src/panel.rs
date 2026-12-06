@@ -43,6 +43,7 @@ pub mod planes;
 pub mod plot;
 mod points;
 pub mod rack;
+pub mod separation;
 pub mod roofs;
 pub mod solar;
 mod rooms;
@@ -59,7 +60,7 @@ pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
-pub use planes::{base_at, drag_plane, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
+pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
@@ -373,6 +374,8 @@ impl Default for Enclosure {
             part: String::new(),
             device_tag:String::new(),
             owner_device:String::new(),
+            device: Default::default(),
+            owner: Default::default(),
             bom_excluded:false,
             width: 600.0,
             height: 800.0,
@@ -398,6 +401,8 @@ impl Default for Enclosure {
             inner_walls: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            ratings: Default::default(),
+            separation: None,
         }
     }
 }
@@ -2411,6 +2416,8 @@ pub struct OpenWire {
     pub from: String,
     pub to: String,
     pub net: String,
+    /// Wire number of the connection.
+    pub number: String,
     pub reason: &'static str,
 }
 
@@ -2461,7 +2468,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             continue;
         }
         let (Some((ea, ia)), Some((eb, ib))) = (locate_symbol(prj, sa), locate_symbol(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), reason: "device not placed" });
+            open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason: "device not placed" });
             open_at.push(n);
             continue;
         };
@@ -2512,7 +2519,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
                     (r, plate + la + lb, (ra, rb), legs)
                 }
                 Err(reason) => {
-                    open.push(OpenWire { from, to, net: c.net.clone(), reason });
+                    open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason });
                     open_at.push(n);
                     continue;
                 }

@@ -8,7 +8,7 @@
 use crate::builtin::common::{int_in, num_in, NO_LIMIT, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::wallscan;
 use openecraft_core::panel::buildings::{self as bld, SHAFT_SIZE};
@@ -25,7 +25,6 @@ impl Plugin for Buildings {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -90,20 +89,22 @@ const PV_PARALLEL: &str = tr_const!("Strings of this kind in parallel (default 1
 const PV_INVERTER: &str = tr_const!("Device tag of the inverter or charge controller");
 const PV_MPPT: &str = tr_const!("Its MPP tracker (input), from 1");
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_buildings",
         help: tr_const!("Lists the buildings with their levels, the rooms on them, their shafts and the rooms these join, and the links between buildings"),
         params: &[optional("building", Kind::Str, BUILDING)],
-        run: list_buildings,
+        run: |c, a| list_buildings(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "plot",
         help: tr_const!("Shows the plot: its boundary with area and length, the reference point and what stands outside the boundary"),
         params: &[],
-        run: plot,
+        run: |c, a| plot(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "locate",
         help: tr_const!("Gives the coordinates of a point: from x and z of the plant its easting, northing and height, or from easting and northing its place in the plant; and whether it lies on the plot"),
         params: &[
@@ -113,18 +114,14 @@ pub static COMMANDS: &[Spec] = &[
             optional("easting", Kind::Num, tr_const!("Easting in m")),
             optional("northing", Kind::Num, tr_const!("Northing in m")),
         ],
-        run: locate,
+        run: |c, a| locate(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "measure",
         help: tr_const!("Measures from one point of the plant to another: distance, how far east and north, and the direction from grid north"),
         params: &[param("points", Kind::Points, tr_const!("The two points in the plant (x, z in mm)"))],
-        run: measure,
+        run: |c, a| measure(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_building",
         help: tr_const!("Adds a building with one level at ground level; without x and z it goes beside what stands in the plant already"),
@@ -944,7 +941,7 @@ fn link_json(prj: &Project, link: &openecraft_core::panel::SiteLink) -> Value {
     })
 }
 
-fn list_buildings(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_buildings(prj: &Project, a: &Args) -> Result<Value, String> {
     let list: Vec<usize> = match a.str("building") {
         Some(_) => vec![building_arg(prj, a, "building")?],
         None => (0..prj.layout.buildings.len()).collect(),
@@ -1597,7 +1594,7 @@ fn plot_json(prj: &Project) -> Value {
     })
 }
 
-fn plot(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn plot(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(plot_json(prj))
 }
 
@@ -1646,7 +1643,7 @@ fn set_reference_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn locate(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn locate(prj: &Project, a: &Args) -> Result<Value, String> {
     let r = plot::reference(&prj.layout);
     let q = match (a.real("easting"), a.real("northing")) {
         (Some(e), Some(n)) => {
@@ -1781,7 +1778,7 @@ fn trace_floor_plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn measure(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn measure(prj: &Project, a: &Args) -> Result<Value, String> {
     let [pa, pb] = a.points("points")[..] else { return Err(tr("Give two points").to_string()) };
     let m = plot::measure(&prj.layout, pa, pb);
     let r3 = |v: f64| (v * 1000.0).round() / 1000.0;

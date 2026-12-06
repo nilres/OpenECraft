@@ -251,7 +251,7 @@ impl App {
 }
 
 /// The tools of the panel layout whose tooltip says what they expect.
-const LAYOUT_TOOLS: [Cmd; 20] = [
+const LAYOUT_TOOLS: [Cmd; 21] = [
     Cmd::LayoutPlotBoundary,
     Cmd::LayoutReferencePoint,
     Cmd::LayoutMeasure,
@@ -262,6 +262,7 @@ const LAYOUT_TOOLS: [Cmd; 20] = [
     Cmd::LayoutCutout,
     Cmd::LayoutPlatePlane,
     Cmd::LayoutPartition,
+    Cmd::LayoutBarrier,
     Cmd::LayoutSwingFrame,
     Cmd::LayoutRoutingPath,
     Cmd::LayoutReservation,

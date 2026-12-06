@@ -136,7 +136,7 @@ fn check_project_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// not the other checks), read only, in its answer: what opening a project folder that
 /// changed since this app wrote it (a merge, a pull) reports, in the editor too.
 pub fn data_check(prj: &Project) -> Value {
-    verification_json(prj, &verify::verify_with(prj, &openecraft_core::analysis::Analysis::default()), Vec::new())
+    verification_json(prj, &verify::verify_data(prj), Vec::new())
 }
 
 fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<String>) -> Value {
