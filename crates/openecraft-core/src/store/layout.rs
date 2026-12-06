@@ -104,19 +104,17 @@ pub fn project_key(path: &Path) -> Option<String> {
 
 /// What this computer knows of the place of the project folder of `manifest`
 /// ([`working_copy::Place`]): a copy made by hand when another folder with its ID is
-/// still where it was opened before. A folder in a git work tree is a clone and goes on
-/// as the same project; a folder without an ID tells nothing.
+/// still where it was opened before (the folder opened first counts as the original).
+/// A folder in a git work tree is never told, since it cannot be told from a clone,
+/// which goes on as the same project; a folder without an ID tells nothing.
 pub fn recognise(manifest: &Path) -> Place {
-    match whereabouts(manifest) {
-        Some((id, at, clone)) => working_copy::place_here(&id, &at, clone, |other| holds(other, &id)),
-        None => Place::Known,
-    }
+    working_copy::with_installed(|record| recognise_in(record, manifest)).unwrap_or(Place::Known)
 }
 
 /// [`recognise`] with the record `record`.
-pub fn recognise_in(record: &mut working_copy::Installed, manifest: &Path) -> Place {
+pub(crate) fn recognise_in(record: &mut working_copy::Installed, manifest: &Path) -> Place {
     match whereabouts(manifest) {
-        Some((id, at, clone)) => record.place(&id, &at, clone, |other| holds(other, &id)),
+        Some((id, at, clone)) => record.place(&id, &at, clone, |other| held(other, &id), |other| same_folder(&at, other)),
         None => Place::Known,
     }
 }
@@ -124,13 +122,11 @@ pub fn recognise_in(record: &mut working_copy::Installed, manifest: &Path) -> Pl
 /// Keeps the copy of `manifest` as a place of its project: [`recognise`] no longer
 /// tells it.
 pub fn keep_place(manifest: &Path) {
-    if let Some((id, at, _)) = whereabouts(manifest) {
-        working_copy::accept_here(&id, &at);
-    }
+    working_copy::with_installed(|record| keep_place_in(record, manifest));
 }
 
 /// [`keep_place`] with the record `record`.
-pub fn keep_place_in(record: &mut working_copy::Installed, manifest: &Path) {
+pub(crate) fn keep_place_in(record: &mut working_copy::Installed, manifest: &Path) {
     if let Some((id, at, _)) = whereabouts(manifest) {
         record.accept(&id, &at);
     }
@@ -151,9 +147,38 @@ fn whereabouts(manifest: &Path) -> Option<(String, String, bool)> {
     Some((id, at.display().to_string(), clone))
 }
 
-/// The manifest `manifest` is there and has the project ID `id`.
-fn holds(manifest: &str, id: &str) -> bool {
-    ProjectFolder::open(Path::new(manifest)).is_ok_and(|f| f.manifest.id == id)
+/// What the recorded place `manifest` of the project `id` holds now: gone only when its
+/// manifest is not there while the folder around the project folder is (a folder moved or
+/// deleted), or when it names another project; anything else (a drive not mounted, a
+/// server offline, a locked or damaged file) cannot be told.
+fn held(manifest: &str, id: &str) -> working_copy::Held {
+    use working_copy::Held;
+    let fs = fsys::Native;
+    let path = Path::new(manifest);
+    match fs.read(path) {
+        Ok(bytes) => match serde_json::from_slice::<Manifest>(&bytes) {
+            Ok(m) if m.id == id => Held::Project,
+            Ok(_) => Held::Gone,
+            Err(_) => Held::Unknown,
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && path.parent().and_then(Path::parent).is_some_and(|around| fs.is_dir(around)) => Held::Gone,
+        Err(_) => Held::Unknown,
+    }
+}
+
+/// The manifests `at` and `other` lie in the same folder under two spellings (a share
+/// reached by two names, a drive mounted twice): a file with a random name written beside
+/// `at` is seen beside `other`.
+fn same_folder(at: &str, other: &str) -> bool {
+    let fs = fsys::Native;
+    let (Some(here), Some(there)) = (Path::new(at).parent(), Path::new(other).parent()) else { return false };
+    let name = format!(".oecprobe-{:016x}.tmp", working_copy::random());
+    if fs.write(&here.join(&name), b"").is_err() {
+        return false;
+    }
+    let seen = fs.exists(&there.join(&name));
+    let _ = fs.remove_file(&here.join(&name));
+    seen
 }
 
 /// The key of the projects that name no ID ([`project_key`]).

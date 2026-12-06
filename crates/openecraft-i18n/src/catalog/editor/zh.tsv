@@ -55,6 +55,7 @@ A cable of the bus type for every connection without cable	为每个没有电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	具有新 ID 的副本是独立的项目；保留 ID 的副本作为同一项目继续。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	在相邻机柜侧板的相同位置开一个相同大小的孔：两者共同构成电缆过孔
 A drag to the side turns the 3D view the other way round	向侧面拖动时 3D 视图反向旋转
 A drag up or down tilts the 3D view the other way round	向上或向下拖动时 3D 视图反向倾斜
@@ -515,6 +516,7 @@ Control point {} added to {}: routing again…	已添加控制点 {}（{}）：�
 Control point {} of {} moved: routing again…	已移动控制点 {}（{}）：正在重新布线…
 Control points: {}	控制点：{}
 Coordinate reference system	坐标参考系
+Copied project folder	已复制的项目文件夹
 Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
@@ -981,7 +983,9 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
+Give new ID	分配新 ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	为项目文件夹分配新的项目 ID，例如手动复制、要作为独立项目的文件夹
 Global variable list with direct addresses for CODESYS, TwinCAT and others	带直接地址的全局变量列表，用于 CODESYS、TwinCAT 等
 Go back to before this request: the project and the chat	回到此请求之前的状态：项目和对话
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
@@ -1421,6 +1425,7 @@ New partition	新建隔板
 New plate on stand-offs	新建支座上的板
 New potential	新建电位
 New project	新建项目
+New project ID	新的项目 ID
 New project from template	从模板新建项目
 New project from {}	从 {} 新建项目
 New project scheme from the selected one	根据所选方案新建项目方案
@@ -1561,6 +1566,7 @@ One leaf	单扇
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
+Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only messages of the current page	仅限当前页的消息
@@ -2491,6 +2497,7 @@ The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
 The project data is locked by {}: the properties cannot be changed now.	项目数据已被 {} 锁定：现在无法更改属性。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
+The project folder has a new project ID	项目文件夹已有新的项目 ID
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
@@ -2535,6 +2542,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	此页
 This page contains schematic content which is not evaluated on non-schematic pages.	此页包含原理图内容，这些内容在非原理图页上不会被评估。
 This page in the simulated state (SVG)	仿真状态下的此页 (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	此项目文件夹可能是 {} 的副本。是否为其分配新的项目 ID？
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置

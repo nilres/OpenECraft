@@ -234,7 +234,7 @@ impl App {
     /// Asks, without stopping the work, whether a project folder copied by hand gets a
     /// project ID of its own.
     pub(super) fn copied_folder_window(&mut self, ctx: &egui::Context) {
-        let Some(of) = self.session.copy_of().map(str::to_string) else { return };
+        let Some(of) = self.session.copy_of() else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Copied project folder"), "copied_folder", None);
         let mut open = !esc;
         let (mut renew, mut keep) = (false, false);

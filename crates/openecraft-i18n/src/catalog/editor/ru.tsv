@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Кабель шинн
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Изменённый код делает систему собственной системой проекта; шаблон проекта передаёт её дальше. Устройства сохраняют обозначения, пока их не переименуют.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Копия с новым ID — отдельный проект; копия, сохранившая ID, продолжает тот же проект.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход
 A drag to the side turns the 3D view the other way round	Перетаскивание в сторону вращает 3D-вид в обратную сторону
 A drag up or down tilts the 3D view the other way round	Перетаскивание вверх или вниз наклоняет 3D-вид в обратную сторону
@@ -520,6 +521,7 @@ Control point {} added to {}: routing again…	Опорная точка {} до
 Control point {} of {} moved: routing again…	Опорная точка {} для {} перемещена: повторная прокладка…
 Control points: {}	Опорные точки: {}
 Coordinate reference system	Система координат
+Copied project folder	Скопированная папка проекта
 Copies	Копии
 Copies function texts between both representations where one is empty	Копирует тексты функций между обоими представлениями, если одно из них пусто
 Copies in rows and columns	Копии в строках и столбцах
@@ -993,7 +995,9 @@ Generator junction box	Генераторная соединительная к�
 Generic	Универсальный
 German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
+Give new ID	Присвоить новый ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Присваивает папке проекта новый ID проекта, например папке, скопированной вручную, которая должна стать отдельным проектом
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Список глобальных переменных с прямыми адресами для CODESYS, TwinCAT и других
 Go back to before this request: the project and the chat	Вернуться к состоянию до этого запроса: проект и чат
 Go on working locally; Save saves to a local file	Продолжить работу локально; «Сохранить» сохраняет в локальный файл
@@ -1443,6 +1447,7 @@ New partition	Новая перегородка
 New plate on stand-offs	Новая панель на стойках
 New potential	Новый потенциал
 New project	Новый проект
+New project ID	Новый ID проекта
 New project from template	Новый проект из шаблона
 New project from {}	Новый проект из {}
 New project scheme from the selected one	Новая схема проекта на основе выбранной
@@ -1585,6 +1590,7 @@ One leaf	Одна створка
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only messages of the current page	Только сообщения текущего листа
@@ -2530,6 +2536,7 @@ The project changed since the search.	Проект изменился после
 The project check	Проверка проекта
 The project data is locked by {}: the properties cannot be changed now.	Данные проекта заблокированы пользователем {}: свойства сейчас изменить нельзя.
 The project database needs the desktop version: the browser cannot search folders.	Для базы данных проектов требуется настольная версия: браузер не может просматривать папки.
+The project folder has a new project ID	У папки проекта новый ID проекта
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
@@ -2574,6 +2581,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Этот лист
 This page contains schematic content which is not evaluated on non-schematic pages.	Этот лист содержит элементы схемы, которые не обрабатываются на листах, не являющихся схемами.
 This page in the simulated state (SVG)	Этот лист с состоянием симуляции (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Эта папка проекта похожа на копию {}. Присвоить ей новый ID проекта?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Этот проект – подпроект {} проекта {} (вынесен {}). Сохраните его и после завершения работы вставьте в основной проект.
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную

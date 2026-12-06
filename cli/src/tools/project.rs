@@ -187,18 +187,33 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 /// A project folder that looks like a copy made by hand of another one (`copy_of`, the
-/// manifest of the other), added to an answer with what to do about it; an answer that
-/// is no object gets it on stderr.
+/// manifest of the other), added to an answer with what to do about it (`copy_note`);
+/// an answer that is no object gets it on stderr. An MCP server confined to a folder
+/// does not name another folder outside it.
 pub(crate) fn add_copy(s: &Session, out: &mut Value) {
-    let Some(of) = &s.copy_of else { return };
-    let note = tr_fmt!("This project folder looks like a copy of {}: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID", of);
+    let Some(of) = s.copy_of() else { return };
+    let found = copy_answer(std::path::Path::new(of), s.mcp_root.as_deref());
     match out {
-        Value::Object(map) => {
-            map.insert("copy_of".into(), json!(of));
-            map.insert("copy_note".into(), json!(note));
-        }
-        _ => eprintln!("{}", json!({ "copy_of": of, "copy_note": note })),
+        Value::Object(map) => map.extend(found),
+        _ => eprintln!("{}", Value::Object(found)),
     }
+}
+
+/// What [`add_copy`] adds for a copy of the folder of the manifest `of`, by an MCP server
+/// confined to `root` if it is.
+fn copy_answer(of: &std::path::Path, root: Option<&std::path::Path>) -> serde_json::Map<String, Value> {
+    let visible = root.is_none_or(|root| crate::mcp::resolve(of).starts_with(crate::mcp::resolve(root)));
+    let shown = openecraft_core::fsys::display_path(of);
+    let note = match visible {
+        true => tr_fmt!("This project folder looks like a copy of {}: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID", shown),
+        false => tr("This project folder looks like a copy of another folder on this computer: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID").to_string(),
+    };
+    let mut found = serde_json::Map::new();
+    if visible {
+        found.insert("copy_of".into(), json!(shown));
+    }
+    found.insert("copy_note".into(), json!(note));
+    found
 }
 
 /// Files of a project folder changed since this app last wrote it (a merge, a pull), as

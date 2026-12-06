@@ -28,13 +28,21 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   3.28 keeps the client-0 IDs it holds, registered in `data/clients/0.json`, but a working copy of it creates its new
   objects under a number of its own; a single project file stays client 0.
 - **Save as and copies made by hand** ([3.18](../roadmap/phase-3-project-file.md#3-18)): a project folder written by
-  Save as (also `save_project --path` of the command line) is a new project with a new project ID, written as client 0,
-  so it takes a number of its own under that ID and nothing of the counter it came from. `computer.json` also keeps
-  where each project ID was opened (`Computer::folders`): a folder whose ID another of those places still holds is a
-  copy made by hand and is offered a new ID (`layout::recognise`, the editor's question, `new_project_id`); a folder
-  that moved replaces its old place silently. A folder in a git work tree is taken for a clone and goes on as the same
-  project, as above: a copy made by hand of a whole work tree cannot be told from a clone, and taking it for one is the
-  safer error (a new ID for a clone would split the project).
+  Save as (also `save_project --path` of the command line) gets a new project ID and is written as client 0, so it
+  takes a number of its own under that ID and nothing of the counter it came from. `computer.json` also keeps where
+  each project ID was opened (`Computer::folders`, canonical manifest paths): a folder whose ID another of those places
+  still holds is a copy made by hand and is offered a new ID (`layout::recognise`, the editor's question,
+  `new_project_id`). A place counts as gone only when its manifest is not there while the folder around the project
+  folder is, or when it names another project; then the folder opened now is where the project moved, also beside a
+  copy that was kept. A place that cannot be read (a share offline, a drive not mounted, a locked or damaged file) is
+  kept, and the folder opened meanwhile is not recorded. Before a folder is called a copy, a file with a random name
+  written beside it is looked for beside the other place: one folder reached by two names (a share by its short and
+  its full name) is recorded under both and is no copy of itself. The record on disk counts: a program adds the
+  places it recorded and takes out those it forgot, a counter it keeps changes none. A folder in a git work tree is
+  never told: a copy made by hand there cannot be told from a clone, and taking it for one is the safer error (a new ID
+  for a clone would split the project). Known limit: the folder of an ID that this computer opened first counts as the
+  original, also when it was a copy made before this version (its places start empty), so the real original can be
+  the one called a copy.
 - **Why the client number comes first:** the IDs of each client form one continuous range, so new objects always
   come at the end of their range, records of one client are grouped in their own files and the order of the files
   stays stable.

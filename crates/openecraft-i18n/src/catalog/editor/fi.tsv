@@ -56,6 +56,7 @@ A cable of the bus type for every connection without cable	Väylätyypin kaapeli
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopio, jolla on uusi tunnus, on oma projektinsa; tunnuksen säilyttävä kopio jatkuu samana projektina.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Samankokoinen aukko samassa kohdassa naapurin sivuseinässä: yhdessä ne muodostavat kaapelin läpivientiaukon
 A drag to the side turns the 3D view the other way round	Sivulle vetäminen kääntää 3D-näkymää toiseen suuntaan
 A drag up or down tilts the 3D view the other way round	Ylös tai alas vetäminen kallistaa 3D-näkymää toiseen suuntaan
@@ -529,6 +530,7 @@ Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteesee
 Control point {} of {} moved: routing again…	Ohjauspiste {} kohteelle {} siirretty: reititetään uudelleen…
 Control points: {}	Ohjauspisteet: {}
 Coordinate reference system	Koordinaattijärjestelmä
+Copied project folder	Kopioitu projektikansio
 Copies	Kopiot
 Copies function texts between both representations where one is empty	Kopioi toimintotekstit esitystapojen välillä, kun toinen on tyhjä
 Copies in rows and columns	Kopiot riveihin ja sarakkeisiin
@@ -1005,7 +1007,9 @@ Generator junction box	Generaattorin liitäntäkotelo
 Generic	Yleinen
 German zones (DIN 18015-3)	Saksalaiset vyöhykkeet (DIN 18015-3)
 Getting started	Aloitus
+Give new ID	Anna uusi tunnus
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Antaa laitteille, joiden kirjaimet eivät sovi, niiden luokan tunnuksen (kaikki niiden toiminnot); varattu tunnus saa seuraavan numeron
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Antaa projektikansiolle uuden projektitunnuksen, esim. käsin kopioidulle kansiolle, josta on tarkoitus tulla oma projektinsa
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globaalien muuttujien luettelo suorilla osoitteilla CODESYSille, TwinCATille ja muille
 Go back to before this request: the project and the chat	Palaa tätä pyyntöä edeltävään tilaan: projekti ja keskustelu
 Go on working locally; Save saves to a local file	Jatka työtä paikallisesti; Tallenna tallentaa paikalliseen tiedostoon
@@ -1457,6 +1461,7 @@ New partition	Uusi väliseinä
 New plate on stand-offs	Uusi levy välitapeilla
 New potential	Uusi potentiaali
 New project	Uusi projekti
+New project ID	Uusi projektitunnus
 New project from template	Uusi projekti mallista
 New project from {}	Uusi projekti mallista {}
 New project scheme from the selected one	Uusi projektiskeema valitusta
@@ -1603,6 +1608,7 @@ One leaf	Yksi lehti
 One level down	Taso alemmas
 One level up	Taso ylemmäs
 One row per label	Yksi rivi merkintäkilpeä kohden
+Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only messages of the current page	Vain nykyisen sivun ilmoitukset
@@ -2561,6 +2567,7 @@ The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
 The project data is locked by {}: the properties cannot be changed now.	Projektin tiedot on lukinnut {}: ominaisuuksia ei voi nyt muuttaa.
 The project database needs the desktop version: the browser cannot search folders.	Projektitietokanta vaatii työpöytäversion: selain ei voi hakea kansioista.
+The project folder has a new project ID	Projektikansiolla on uusi projektitunnus
 The project is being saved.	Projektia tallennetaan.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Projekti on taas auki projektipalvelimella (uusi istunto). Muutoksesi säilyvät ja lukitaan tarvittaessa uudelleen.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Projekti on taas auki projektipalvelimella. Toinen käyttäjä muutti sillä välin: {}. Oma versiosi säilyy Projektipalvelin-paneelissa.
@@ -2615,6 +2622,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
 This page in the simulated state (SVG)	Tämä sivu simuloidussa tilassa (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Tämä projektikansio näyttää kopiolta kohteesta {}. Annetaanko sille uusi projektitunnus?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This value is no longer followed	Tätä arvoa ei enää seurata

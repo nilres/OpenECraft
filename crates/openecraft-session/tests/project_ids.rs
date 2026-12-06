@@ -82,7 +82,7 @@ fn a_copy_made_by_hand_is_told_and_gets_an_id_of_its_own() {
     copy_dir(&dir.join("plant"), &dir.join("copy"));
     let copy = manifest_in(&dir.join("copy"));
     let mut s = open(&copy);
-    assert_eq!(s.copy_of(), Some(std::fs::canonicalize(&original).unwrap().display().to_string().as_str()));
+    assert_eq!(s.copy_of(), Some(openecraft_core::fsys::display_path(&std::fs::canonicalize(&original).unwrap())));
     assert_eq!(s.prj.client, first.prj.client, "the same project until it gets an ID of its own");
     let pages = s.prj.pages.len();
     let id = s.new_project_id().unwrap();
@@ -112,5 +112,49 @@ fn a_copy_that_keeps_its_id_is_no_longer_told() {
     s.keep_project_id();
     assert_eq!(s.copy_of(), None);
     assert_eq!(open(&copy).copy_of(), None);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_closed_notice_stays_closed_for_the_folder_and_a_project_file_tells_none() {
+    install();
+    let dir = temp_dir("dismiss");
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    open(&manifest_in(&dir.join("plant")));
+    copy_dir(&dir.join("plant"), &dir.join("copy"));
+    let copy = manifest_in(&dir.join("copy"));
+    let mut s = open(&copy);
+    let shown = s.copy_of().unwrap();
+    assert!(!shown.starts_with(r"\\?\"), "{shown}");
+    s.dismiss_copy();
+    assert_eq!(s.copy_of(), None);
+    // A save in place and a reload of the same folder do not bring it back.
+    s.work_on_copy();
+    assert_eq!(s.copy_of(), None);
+    let loaded = ProjectFolder::open(&copy).unwrap().load().unwrap();
+    s.replace(loaded.project, Some(copy.display().to_string()), None);
+    assert_eq!(s.copy_of(), None);
+    // Another session (the next start) tells it again.
+    assert!(open(&copy).copy_of().is_some());
+    // Saved as a project file: no folder, no notice.
+    let mut s = open(&copy);
+    s.file_name = Some(dir.join("plant.oec").display().to_string());
+    s.work_on_copy();
+    assert_eq!(s.copy_of(), None);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_read_only_copy_is_not_offered_a_new_id() {
+    install();
+    let dir = temp_dir("read-only");
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    open(&manifest_in(&dir.join("plant")));
+    copy_dir(&dir.join("plant"), &dir.join("copy"));
+    let mut s = open(&manifest_in(&dir.join("copy")));
+    assert!(s.copy_of().is_some());
+    s.mark_newer(999);
+    assert_eq!(s.copy_of(), None);
+    assert!(s.new_project_id().is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -1078,14 +1078,58 @@ fn a_folder_copied_by_hand_is_recognised_and_a_moved_one_is_not() {
     let copy = manifest_in(&dir.join("plant copy"));
     assert_eq!(recognise_in(&mut record, &copy), Place::Copy { of: canonical(&original) });
     assert_eq!(recognise_in(&mut record, &original), Place::Known, "the original stays itself");
-    // Moved: the place it was opened at is gone.
+    // The copy is kept; then the original moves beside it: a move, not a copy of the kept one.
+    keep_place_in(&mut record, &copy);
+    assert_eq!(recognise_in(&mut record, &copy), Place::Known, "kept");
     std::fs::rename(dir.join("plant"), dir.join("moved")).unwrap();
     let moved = manifest_in(&dir.join("moved"));
-    // The copy is now the only other folder with the ID: the moved one looks like its copy.
-    keep_place_in(&mut record, &copy);
-    std::fs::remove_dir_all(dir.join("plant copy")).unwrap();
     assert_eq!(recognise_in(&mut record, &moved), Place::Moved);
     assert_eq!(recognise_in(&mut record, &moved), Place::Known, "the record names the new place");
+    assert_eq!(recognise_in(&mut record, &copy), Place::Known, "the kept copy stays kept");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_place_is_gone_only_when_its_folder_is_and_the_folder_around_it_is_not() {
+    let dir = temp_dir("held");
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    let manifest = canonical(&manifest_in(&dir.join("plant")));
+    let id = ProjectFolder::open(Path::new(&manifest)).unwrap().manifest.id;
+    assert_eq!(held(&manifest, &id), working_copy::Held::Project);
+    assert_eq!(held(&manifest, "another"), working_copy::Held::Gone, "another project");
+    // Damaged or half merged: kept.
+    let bytes = std::fs::read(&manifest).unwrap();
+    std::fs::write(&manifest, b"{ nope").unwrap();
+    assert_eq!(held(&manifest, &id), working_copy::Held::Unknown);
+    std::fs::write(&manifest, &bytes).unwrap();
+    // Moved or deleted while the folder around it is there: gone.
+    std::fs::rename(dir.join("plant"), dir.join("moved")).unwrap();
+    assert_eq!(held(&manifest, &id), working_copy::Held::Gone);
+    // A drive or share that is not there: kept.
+    let offline = dir.join("offline/plant/Plant.oecproj");
+    assert_eq!(held(&offline.display().to_string(), &id), working_copy::Held::Unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn one_folder_under_two_spellings_is_no_copy_of_itself() {
+    let dir = temp_dir("spellings");
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    copy_dir(&fsys::Native, &dir.join("plant"), &dir.join("copy")).unwrap();
+    let manifest = canonical(&manifest_in(&dir.join("plant")));
+    let name = Path::new(&manifest).file_name().unwrap().to_owned();
+    let other = dir.join("plant").join(".").join(&name).display().to_string();
+    assert_ne!(other, manifest);
+    assert!(same_folder(&manifest, &other));
+    assert!(!same_folder(&manifest, &canonical(&manifest_in(&dir.join("copy")))));
+    let left = std::fs::read_dir(dir.join("plant")).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("oecprobe"));
+    assert!(!left, "the probe is removed");
+    // Recorded under the other spelling, the folder is known, not a copy of itself.
+    let mut record = working_copy::Installed::new(working_copy::Computer::new(|| 1), None);
+    let id = ProjectFolder::open(Path::new(&manifest)).unwrap().manifest.id;
+    record.accept(&id, &other);
+    assert_eq!(recognise_in(&mut record, Path::new(&manifest)), Place::Known);
+    assert_eq!(recognise_in(&mut record, &manifest_in(&dir.join("copy"))), Place::Copy { of: other });
     let _ = std::fs::remove_dir_all(&dir);
 }
 

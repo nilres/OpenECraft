@@ -242,3 +242,18 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
 }
+
+#[test]
+fn a_copy_names_its_original_only_inside_the_folder_of_the_mcp_server() {
+    let dir = temp_dir("project-copy-answer");
+    let inside = dir.join("work").join("Plant.oecproj");
+    let outside = dir.join("clients").join("Plant.oecproj");
+    std::fs::create_dir_all(dir.join("work")).unwrap();
+    let named = copy_answer(&inside, None);
+    assert_eq!(named["copy_of"], json!(openecraft_core::fsys::display_path(&inside)));
+    assert!(named["copy_note"].as_str().unwrap().contains("Plant.oecproj"));
+    assert!(copy_answer(&inside, Some(&dir.join("work"))).contains_key("copy_of"));
+    let hidden = copy_answer(&outside, Some(&dir.join("work")));
+    assert!(!hidden.contains_key("copy_of"), "{hidden:?}");
+    assert!(hidden["copy_note"].as_str().unwrap().contains("another folder on this computer"));
+}
