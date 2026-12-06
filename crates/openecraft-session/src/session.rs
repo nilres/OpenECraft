@@ -612,8 +612,9 @@ impl Session {
     }
 
     /// The copy keeps the project ID of its original: it is no longer told as a copy.
-    pub fn keep_project_id(&mut self) {
-        self.copies.keep();
+    /// Returns whether the folder was told as a copy and is kept.
+    pub fn keep_project_id(&mut self) -> bool {
+        self.copies.keep()
     }
 
     /// Gives the project folder a new project ID: a project of its own, which creates its

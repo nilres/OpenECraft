@@ -70,8 +70,8 @@ pub struct Computer {
 pub enum Held {
     /// Its manifest has the project ID.
     Project,
-    /// It is gone (its manifest is not there while the folder around the project folder
-    /// is) or holds another project.
+    /// It is gone (its manifest is not there while its drive or share is) or holds
+    /// another project.
     Gone,
     /// It cannot be told (a drive not mounted, a server offline, a file locked or
     /// damaged): it is kept.

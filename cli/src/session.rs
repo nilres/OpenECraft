@@ -348,10 +348,10 @@ impl Session {
     }
 
     /// The copy keeps the project ID of its original: it is no longer told as a copy.
-    pub fn keep_project_id(&mut self) -> Result<(), String> {
+    /// Returns whether the folder was told as a copy and is kept.
+    pub fn keep_project_id(&mut self) -> Result<bool, String> {
         copies::project_folder(self.path.as_deref())?;
-        self.copies.keep();
-        Ok(())
+        Ok(self.copies.keep())
     }
 
     /// The manifest of the folder this project folder looks like a copy of (canonical);

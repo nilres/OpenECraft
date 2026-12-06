@@ -148,9 +148,10 @@ fn whereabouts(manifest: &Path) -> Option<(String, String, bool)> {
 }
 
 /// What the recorded place `manifest` of the project `id` holds now: gone only when its
-/// manifest is not there while the folder around the project folder is (a folder moved or
-/// deleted), or when it names another project; anything else (a drive not mounted, a
-/// server offline, a locked or damaged file) cannot be told.
+/// manifest is not there while its drive or share is ([`volume_there`]: a folder moved
+/// or deleted, also with the folders around it), or when it names another project;
+/// anything else (a drive not mounted, a server offline, a locked or damaged file)
+/// cannot be told.
 fn held(manifest: &str, id: &str) -> working_copy::Held {
     use working_copy::Held;
     let fs = fsys::Native;
@@ -161,9 +162,24 @@ fn held(manifest: &str, id: &str) -> working_copy::Held {
             Ok(_) => Held::Gone,
             Err(_) => Held::Unknown,
         },
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound && path.parent().and_then(Path::parent).is_some_and(|around| fs.is_dir(around)) => Held::Gone,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && volume_there(path) => Held::Gone,
         Err(_) => Held::Unknown,
     }
+}
+
+/// The drive or share of the missing `path` is there, so `path` was moved or deleted: a
+/// path of Windows (a drive letter, a share) has its root; elsewhere the nearest folder
+/// above it that exists holds something (a mount point without its file system is
+/// empty) and is no folder removable media are mounted in.
+fn volume_there(path: &Path) -> bool {
+    let fs = fsys::Native;
+    if matches!(path.components().next(), Some(std::path::Component::Prefix(_))) {
+        return path.ancestors().last().is_some_and(|root| fs.is_dir(root));
+    }
+    let Some(dir) = path.ancestors().skip(1).find(|dir| fs.is_dir(dir)) else { return false };
+    let media = ["/Volumes", "/media", "/run/media"].map(Path::new);
+    let mounts = media.iter().any(|m| dir == *m || dir.parent() == Some(*m));
+    !mounts && fs.list(dir).is_ok_and(|found| !found.is_empty())
 }
 
 /// The manifests `at` and `other` lie in the same folder under two spellings (a share

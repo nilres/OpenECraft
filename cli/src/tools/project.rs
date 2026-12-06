@@ -277,8 +277,8 @@ fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn new_project_id(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.flag("keep") {
-        s.keep_project_id()?;
-        return Ok(json!({ "kept": true }));
+        // False for a folder that was not told as a copy: nothing was recorded.
+        return Ok(json!({ "kept": s.keep_project_id()? }));
     }
     let id = s.new_project_id()?;
     Ok(json!({ "project_id": id }))

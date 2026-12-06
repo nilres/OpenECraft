@@ -109,7 +109,8 @@ fn a_copy_that_keeps_its_id_is_no_longer_told() {
     let copy = manifest_in(&dir.join("copy"));
     let mut s = open(&copy);
     assert!(s.copy_of().is_some());
-    s.keep_project_id();
+    assert!(s.keep_project_id());
+    assert!(!s.keep_project_id(), "told no more: nothing left to keep");
     assert_eq!(s.copy_of(), None);
     assert_eq!(open(&copy).copy_of(), None);
     let _ = std::fs::remove_dir_all(&dir);

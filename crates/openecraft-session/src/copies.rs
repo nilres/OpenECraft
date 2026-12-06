@@ -54,9 +54,14 @@ impl CopyNotice {
 
     /// The copy keeps the project ID of its original: it is no longer told, also in
     /// later sessions. Nothing is recorded for a folder that was not told as a copy.
-    pub fn keep(&mut self) {
-        if let (Some(_), Some(file)) = (self.of.take(), &self.file) {
-            layout::keep_place(Path::new(file));
+    /// Returns whether the folder was told as a copy and is kept.
+    pub fn keep(&mut self) -> bool {
+        match (self.of.take(), &self.file) {
+            (Some(_), Some(file)) => {
+                layout::keep_place(Path::new(file));
+                true
+            }
+            _ => false,
         }
     }
 }

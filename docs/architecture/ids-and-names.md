@@ -32,9 +32,11 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   takes a number of its own under that ID and nothing of the counter it came from. `computer.json` also keeps where
   each project ID was opened (`Computer::folders`, canonical manifest paths): a folder whose ID another of those places
   still holds is a copy made by hand and is offered a new ID (`layout::recognise`, the editor's question,
-  `new_project_id`). A place counts as gone only when its manifest is not there while the folder around the project
-  folder is, or when it names another project; then the folder opened now is where the project moved, also beside a
-  copy that was kept. A place that cannot be read (a share offline, a drive not mounted, a locked or damaged file) is
+  `new_project_id`). A place counts as gone only when its manifest is not there while its drive or share is (on
+  Windows the root of the path exists, elsewhere the nearest folder above it that exists is not empty and is no folder
+  removable media are mounted in), so also when the folders around it moved or were deleted, or when it names another
+  project; then the folder opened now is where the project moved, also beside a copy that was kept. A place that cannot
+  be read (a share offline, a drive not mounted, a mount point without its file system, a locked or damaged file) is
   kept, and the folder opened meanwhile is not recorded. Before a folder is called a copy, a file with a random name
   written beside it is looked for beside the other place: one folder reached by two names (a share by its short and
   its full name) is recorded under both and is no copy of itself. The record on disk counts: a program adds the

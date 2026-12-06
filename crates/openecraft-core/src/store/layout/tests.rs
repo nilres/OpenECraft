@@ -1176,8 +1176,20 @@ fn a_folder_copied_by_hand_is_recognised_and_a_moved_one_is_not() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A folder on a drive or share that is not there: a drive letter without a drive on
+/// Windows, a mount point without its file system (an empty folder) elsewhere.
+fn missing_volume(dir: &Path) -> PathBuf {
+    let letter = (b'D'..=b'Z').rev().map(|l| PathBuf::from(format!("{}:\\", l as char))).find(|root| cfg!(windows) && !root.exists());
+    if let Some(root) = letter {
+        return root.join("projects");
+    }
+    let mount = dir.join("mnt");
+    std::fs::create_dir_all(&mount).unwrap();
+    mount
+}
+
 #[test]
-fn a_place_is_gone_only_when_its_folder_is_and_the_folder_around_it_is_not() {
+fn a_place_is_gone_only_when_its_drive_or_share_is_there() {
     let dir = temp_dir("held");
     ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
     let manifest = canonical(&manifest_in(&dir.join("plant")));
@@ -1192,8 +1204,14 @@ fn a_place_is_gone_only_when_its_folder_is_and_the_folder_around_it_is_not() {
     // Moved or deleted while the folder around it is there: gone.
     std::fs::rename(dir.join("plant"), dir.join("moved")).unwrap();
     assert_eq!(held(&manifest, &id), working_copy::Held::Gone);
+    // Moved with the folder around it (a customer folder moved to the archive): gone too.
+    ProjectFolder::create(&dir.join("customer/plant"), &demo_project()).unwrap();
+    let deeper = canonical(&manifest_in(&dir.join("customer/plant")));
+    let deeper_id = ProjectFolder::open(Path::new(&deeper)).unwrap().manifest.id;
+    std::fs::rename(dir.join("customer"), dir.join("archive")).unwrap();
+    assert_eq!(held(&deeper, &deeper_id), working_copy::Held::Gone);
     // A drive or share that is not there: kept.
-    let offline = dir.join("offline/plant/Plant.oecproj");
+    let offline = missing_volume(&dir).join("plant/Plant.oecproj");
     assert_eq!(held(&offline.display().to_string(), &id), working_copy::Held::Unknown);
     let _ = std::fs::remove_dir_all(&dir);
 }

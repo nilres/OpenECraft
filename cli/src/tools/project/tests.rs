@@ -237,7 +237,7 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
     let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert!(reopened.get("copy_of").is_none(), "{reopened}");
-    assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], true);
+    assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
     // A project file has no project ID.
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
