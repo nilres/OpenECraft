@@ -144,6 +144,7 @@ Data portal	Dataportaal
 Data type	Gegevenstype
 Date	Datum
 Default value	Standaardwaarde
+Degree of protection	Beschermingsgraad
 Delete	Verwijderen
 Deny	Weigeren
 Depth	Diepte
@@ -559,6 +560,7 @@ Rack	Rack
 Rail	Rail
 Range	Bereik
 Rated current	Nominale stroom
+Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated power	Nominaal vermogen
 Rated voltage	Nominale spanning
 Read only	Alleen-lezen

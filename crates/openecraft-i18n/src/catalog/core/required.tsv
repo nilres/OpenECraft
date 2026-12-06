@@ -19,6 +19,7 @@
 3 · Star-delta motor starter	3 · Stern-Dreieck-Anlauf	3 · Démarreur étoile-triangle	3 · Arrancador estrella-triángulo
 3-point mounting	Dreipunktbefestigung	fixation 3 points	fijación de 3 puntos
 3/2 directional valve	3/2-Wegeventil	Distributeur 3/2	Válvula distribuidora 3/2
+3/N/PE AC 400 V 50 Hz, TN-S	3/N/PE AC 400 V 50 Hz, TN-S	3/N/PE CA 400 V 50 Hz, TN-S	3/N/PE CA 400 V 50 Hz, TN-S
 3/N/PE AC 400 V 50 Hz, {}; service fuse {} A	3/N/PE AC 400 V 50 Hz, {}; Hausanschlusssicherung {} A	3/N/PE CA 400 V 50 Hz, {} ; fusible de branchement {} A	3/N/PE CA 400 V 50 Hz, {}; fusible de acometida {} A
 4 · Conveyor with PLC and control cabinet	4 · Förderband mit SPS und Schaltschrank	4 · Convoyeur avec automate et armoire électrique	4 · Transportador con PLC y armario eléctrico
 4/2 directional valve	4/2-Wegeventil	Distributeur 4/2	Válvula direccional 4/2
@@ -54,6 +55,7 @@ A save of this project was stopped before it was finished. Open the project once
 A section number consists of letters and digits and does not start with 0	Eine Abschnittsnummer besteht aus Buchstaben und Ziffern und beginnt nicht mit 0	Un numéro de section se compose de lettres et de chiffres et ne commence pas par 0	Un número de sección consta de letras y dígitos y no empieza por 0
 A section number must not be empty or contain a dot	Eine Abschnittsnummer darf nicht leer sein und keinen Punkt enthalten	Un numéro de section ne doit pas être vide ni contenir de point	Un número de sección no puede estar vacío ni contener un punto
 A shaft is at least {} mm wide and deep	Ein Schacht ist mindestens {} mm breit und tief	Une gaine a au moins {} mm de large et de profondeur	Un patinillo tiene al menos {} mm de ancho y de fondo
+A small board in its enclosure: cover sheet, single-line overview, supply with incoming fuse, three outgoing circuits, mounting layout, the ratings of the assembly, bill of materials, enclosure climate, temperature-rise verification, short circuit and assembly ratings reports	Ein kleiner Verteiler in seinem Schrank: Deckblatt, Einlinienübersicht, Einspeisung mit Eingangssicherung, drei Abgänge, Montageplan, die Bemessungswerte der Schaltgerätekombination, Stückliste, Auswertungen zu Schrankklima, Erwärmungsnachweis, Kurzschluss und Bemessungswerten	Un petit tableau dans son armoire : page de garde, schéma unifilaire, alimentation avec fusible d'arrivée, trois départs, implantation, les caractéristiques assignées de l'ensemble, nomenclature, rapports de climatisation d'armoire, de vérification de l'échauffement, de court-circuit et des caractéristiques assignées	Un pequeño cuadro en su armario: portada, esquema unifilar, alimentación con fusible de entrada, tres salidas, distribución de montaje, los valores asignados del conjunto, lista de materiales, informes de clima del armario, de verificación del calentamiento, de cortocircuito y de valores asignados
 A stair leads up: its upper level must be above the one it starts on	Eine Treppe führt hinauf: ihre obere Ebene muss über der liegen, auf der sie beginnt	Un escalier monte : son niveau supérieur doit être au-dessus de celui où il commence	Una escalera sube: su nivel superior debe estar por encima de aquel en el que empieza
 A stair needs a level above the one it starts on	Eine Treppe braucht eine Ebene über der, auf der sie beginnt	Un escalier a besoin d'un niveau au-dessus de celui où il commence	Una escalera necesita un nivel por encima de aquel en el que empieza
 A structure identifier of a report block or of pre-planning names row {}, which the file lacks: set it again	Ein Strukturkennzeichen eines Berichtsblocks oder der Vorplanung nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Un identifiant de structure d'un bloc de rapport ou de la pré-planification désigne la ligne {}, absente du fichier : à redéfinir	Un identificador de estructura de un bloque de informe o de la planificación previa nombra la fila {}, que falta en el archivo: vuelva a definirlo
@@ -129,6 +131,7 @@ Approvals	Zulassungen	Homologations	Homologaciones
 Approved by	Freigegeben von	Approuvé par	Aprobado por
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
+Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
 Assigned part position {} does not exist on this device	Die Position {} des zugeordneten Artikels ist an diesem Gerät nicht vorhanden	La position {} de pièce affectée n’existe pas sur cet appareil	La posición {} de pieza asignada no existe en este dispositivo
@@ -501,7 +504,6 @@ Default {} ({})	Vorgabe {} ({})	Par défaut {} ({})	Por defecto {} ({})
 Degree	Grad	Degré	Grado
 Degree Celsius	Grad Celsius	Degré Celsius	Grado Celsius
 Degree Fahrenheit	Grad Fahrenheit	Degré Fahrenheit	Grado Fahrenheit
-Degree of protection	Schutzart	Indice de protection	Grado de protección
 Delete projects	Projekte löschen	Supprimer des projets	Eliminar proyectos
 Delivery date	Liefertermin	Date de livraison	Fecha de entrega
 Delta	Dreieck	Triangle	Triángulo
@@ -691,6 +693,7 @@ Fail-safe	Fehlersicher	Sécurité positive	A prueba de fallos
 Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
 Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
+Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
 Feeder 1	Abgang 1	Départ 1	Salida 1
 Feeder 2	Abgang 2	Départ 2	Salida 2
 Ferrule	Aderendhülse	Embout	Punta
@@ -762,6 +765,7 @@ Free air (mm)	Freie Verlegung (mm)	Air libre (mm)	Aire libre (mm)
 Free run	Freie Verlegung	Pose libre	Tendido libre
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-Schaltschrankaufbau (Makro, .FCStd)	Implantation d'armoire FreeCAD (macro, .FCStd)	Diseño de armario para FreeCAD (macro, .FCStd)
 Freestanding on posts	Freiflächenanlage auf Pfosten	Au sol sur pieux	Sobre suelo en postes
+Frequency (Hz)	Frequenz (Hz)	Fréquence (Hz)	Frecuencia (Hz)
 Frequency meter	Frequenzmesser	Fréquencemètre	Frecuencímetro
 From end	Vom Ende	Depuis la fin	Desde el final
 From start	Vom Anfang	Depuis le début	Desde el inicio
@@ -931,6 +935,8 @@ IEC 81346-2:2009, one letter	IEC 81346-2:2009, ein Buchstabe	IEC 81346-2:2009, u
 IEC 81346-2:2009, two letters	IEC 81346-2:2009, zwei Buchstaben	IEC 81346-2:2009, deux lettres	IEC 81346-2:2009, dos letras
 IEC 81346-2:2019	IEC 81346-2:2019	IEC 81346-2:2019	IEC 81346-2:2019
 IP address	IP-Adresse	Adresse IP	Dirección IP
+Icc (kA)	Icc (kA)	Icc (kA)	Icc (kA)
+Icw (kA)	Icw (kA)	Icw (kA)	Icw (kA)
 Id {} is used more than once	Die ID {} wird mehrfach verwendet	L'ID {} est utilisé plusieurs fois	El ID {} se usa más de una vez
 Ik max (A)	Ik max (A)	Ik max (A)	Ik máx (A)
 Ik max (kA)	Ik max (kA)	Ik max (kA)	Ik máx (kA)
@@ -944,7 +950,9 @@ In engineering	In Bearbeitung	En cours d'étude	En ingeniería
 In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
+InA (A)	InA (A)	InA (A)	InA (A)
 Inch	Zoll	Pouce	Pulgada
+Incoming	Einspeisung	Arrivée	Entrada
 Incoming supply	Einspeisung	Arrivée	Acometida
 Indicator lamp	Meldeleuchte	Voyant lumineux	Piloto luminoso
 Indicator lamp HL (GB)	Meldeleuchte HL (GB)	Voyant lumineux HL (GB)	Piloto luminoso HL (GB)
@@ -1011,6 +1019,7 @@ Inverter / charger	Wechselrichter / Ladegerät	Onduleur / chargeur	Inversor / ca
 Inverter DC/AC	Wechselrichter DC/AC	Onduleur DC/AC	Inversor DC/AC
 Inverter, DC/DC converter, charge controller	Wechselrichter, DC/DC-Wandler, Laderegler	Onduleur, convertisseur DC/DC, régulateur de charge	Inversor, convertidor CC/CC, regulador de carga
 Irregular tags of devices, cables and harnesses	Unregelmäßige Kennzeichen von Betriebsmitteln, Kabeln und Kabelbäumen	Repères d'appareils, de câbles et de faisceaux irréguliers	Designaciones irregulares de aparatos, cables y mazos
+Ipk (kA)	Ipk (kA)	Ipk (kA)	Ipk (kA)
 Isolating and switching devices in the right places	Trenn- und Schaltgeräte an den richtigen Stellen	Dispositifs de sectionnement et de commande aux bons endroits	Dispositivos de seccionamiento y maniobra en los lugares correctos
 Isometric	Isometrisch	Isométrique	Isométrica
 Item	Element	Élément	Elemento
@@ -1437,6 +1446,7 @@ Other module	Sonstige Baugruppe	Autre module	Otro módulo
 Other properties	Weitere Eigenschaften	Autres propriétés	Otras propiedades
 Outdoor area	Außenbereich	Zone extérieure	Zona exterior
 Outgoing circuits	Abgänge	Départs	Salidas
+Outgoing circuits (A)	Abgänge (A)	Départs (A)	Salidas (A)
 Output current	Ausgangsstrom	Courant de sortie	Corriente de salida
 Output frequency range	Ausgangsfrequenzbereich	Plage de fréquence de sortie	Rango de frecuencia de salida
 Output from project {}	Ausgegeben aus Projekt {}	Sortie du projet {}	Emitido desde el proyecto {}
@@ -1756,6 +1766,7 @@ Quantity with unit	Größe mit Einheit	Grandeur avec unité	Magnitud con unidad
 Quick coupling (outlet)	Schnellkupplung (Entnahmestelle)	Raccord rapide (prise)	Acoplamiento rápido (toma)
 RCBO	FI/LS-Schalter	Disjoncteur différentiel	Interruptor diferencial combinado
 RCD {} mA	RCD {} mA	DDR {} mA	DDR {} mA
+RDF	RDF	RDF	RDF
 Radian	Radiant	Radian	Radián
 Radiation	Strahlung	Rayonnement	Radiación
 Rails, ducts and busbars	Schienen, Kanäle und Sammelschienen	Rails, goulottes et jeux de barres	Carriles, canaletas y barras colectoras
@@ -1770,7 +1781,6 @@ Rated current above 1600 A	Bemessungsstrom über 1600 A	Courant assigné supéri
 Rated current of the assembly	Bemessungsstrom der Schaltgerätekombination	Courant assigné de l'ensemble	Corriente nominal del conjunto
 Rated current of the auxiliary contacts	Bemessungsstrom der Hilfskontakte	Courant assigné des contacts auxiliaires	Corriente nominal de los contactos auxiliares
 Rated current {} A, motor protection switch {}	Bemessungsstrom {} A, Motorschutzschalter {}	Courant assigné {} A, disjoncteur moteur {}	Corriente asignada {} A, guardamotor {}
-Rated diversity factor	Bemessungsbelastungsfaktor	Facteur de diversité assigné	Factor de simultaneidad nominal
 Rated frequency	Bemessungsfrequenz	Fréquence assignée	Frecuencia nominal
 Rated impulse withstand voltage	Bemessungsstoßspannungsfestigkeit	Tension assignée de tenue aux chocs	Tensión nominal soportada a impulsos
 Rated insulation voltage	Bemessungsisolationsspannung	Tension assignée d'isolement	Tensión nominal de aislamiento
@@ -1779,6 +1789,7 @@ Rated short-circuit breaking capacity	Bemessungskurzschlussausschaltvermögen	Po
 Rated short-time withstand current	Bemessungskurzzeitstromfestigkeit	Courant assigné de courte durée admissible	Corriente nominal de corta duración admisible
 Rated speed	Bemessungsdrehzahl	Vitesse assignée	Velocidad nominal
 Rated torque	Bemessungsmoment	Couple assigné	Par nominal
+Rated voltage (V)	Bemessungsspannung (V)	Tension assignée (V)	Tensión asignada (V)
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
 Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
 Rectifier	Gleichrichter	Redresseur	Rectificador
@@ -2008,6 +2019,8 @@ Socket outlet with PE	Steckdose mit Schutzkontakt	Prise avec terre	Toma con tier
 Socket outlet with switch	Steckdose mit Schalter	Prise avec interrupteur	Toma con interruptor
 Socket outlet, splash-proof	Steckdose, spritzwassergeschützt	Prise étanche aux projections	Toma protegida contra salpicaduras
 Socket outlets and power	Steckdosen und Kraft	Prises de courant et force	Tomas de corriente y fuerza
+Socket outlets office	Steckdosen Büro	Prises de courant bureau	Tomas de corriente oficina
+Socket outlets workshop	Steckdosen Werkstatt	Prises de courant atelier	Tomas de corriente taller
 Socket side (female)	Buchsenseite (weiblich)	Côté douilles (femelle)	Lado de casquillos (hembra)
 Sockets {}	Steckdosen {}	Prises {}	Enchufes {}
 Soft starter	Sanftanlasser	Démarreur progressif	Arrancador suave
@@ -2585,6 +2598,7 @@ black	schwarz	noir	negro
 blue	blau	bleu	azul
 break off at {}	ausbrechen bei {}	à casser en {}	romper en {}
 brown	braun	marron	marrón
+by table 101	nach Tabelle 101	selon le tableau 101	según la tabla 101
 changed	geändert	modifié	cambiado
 closed	geschlossen	clôturée	cerrada
 coding key	Kodiernase	détrompeur	clave de codificación
@@ -2688,6 +2702,7 @@ yellow	gelb	jaune	amarillo
 {} % of the module spaces of the distribution are free, {} % are to be kept free	{} % der Teilungseinheiten der Verteilung sind frei, {} % sollen frei bleiben	{} % des modules de la distribution sont libres, {} % doivent rester libres	El {} % de los módulos de la distribución están libres, el {} % debe quedar libre
 {} (at character {})	{} (bei Zeichen {})	{} (au caractère {})	{} (en el carácter {})
 {} (multi-line)	{} (allpolig)	{} (multifilaire)	{} (multifilar)
+{} (protective device up to {} A)	{} (Schutzeinrichtung bis {} A)	{} (dispositif de protection jusqu'à {} A)	{} (dispositivo de protección hasta {} A)
 {} (rear)	{} (hinten)	{} (arrière)	{} (detrás)
 {} (routed)	{} (verlegt)	{} (routé)	{} (tendido)
 {} (set on another wire of this connection)	{} (an einem anderen Draht dieser Verbindung gesetzt)	{} (défini sur un autre fil de cette liaison)	{} (definido en otro hilo de esta conexión)
@@ -2717,6 +2732,7 @@ yellow	gelb	jaune	amarillo
 {} expected instead of {}	{} wird statt {} erwartet	{} est attendu à la place de {}	Se espera {} en lugar de {}
 {} files were changed by another program and kept as they are	{} Dateien wurden von einem anderen Programm geändert und bleiben unverändert	{} fichiers ont été modifiés par un autre programme et restent tels quels	{} archivos fueron modificados por otro programa y se conservan como están
 {} fits none of the parts of {}	{} passt zu keinem Artikel von {}	{} ne convient à aucun article de {}	{} no es compatible con ningún artículo de {}
+{} for {} s	{} für {} s	{} pendant {} s	{} durante {} s
 {} found where {} is expected	{} gefunden, wo {} erwartet wird	{} trouvé là où {} est attendu	Se encontró {} donde se espera {}
 {} from above	{} von oben	{} vu de dessus	{} visto desde arriba
 {} from behind	{} von hinten	{} vu de l'arrière	{} visto desde atrás
@@ -2848,6 +2864,7 @@ yellow	gelb	jaune	amarillo
 {} {}: meter wiring {} mm² below {} mm² ({})	{} {}: Zählerverdrahtung {} mm² unter {} mm² ({})	{} {} : câblage du compteur {} mm² inférieur à {} mm² ({})	{} {}: cableado del contador {} mm² inferior a {} mm² ({})
 {} {}: no room for additional devices (RfZ) of {} mm ({})	{} {}: kein Raum für Zusatzanwendungen (RfZ) von {} mm ({})	{} {} : pas d'espace pour appareils supplémentaires (RfZ) de {} mm ({})	{} {}: sin espacio para aparatos adicionales (RfZ) de {} mm ({})
 {} {}: the panel is made for {}, the supply is {}	{} {}: das Feld ist für {} ausgelegt, die Einspeisung ist {}	{} {} : le panneau est prévu pour {}, l'alimentation est en {}	{} {}: el panel está hecho para {}, la alimentación es {}
+{} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: im Übersichtsschaltplan verbunden, aber nicht im Stromlaufplan	{} – {} : reliés dans le schéma unifilaire mais pas dans le schéma développé	{} – {}: conectados en el esquema unifilar pero no en el esquema desarrollado
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-Tracker {}: seine Strings unterscheiden sich in der Spannung ({} V und {} V)	{}, tracker MPP {} : ses chaînes diffèrent en tension ({} V et {} V)	{}, seguidor MPP {}: sus strings difieren en tensión ({} V y {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-Tracker {}: die Strings liefern {} A, mehr als die {} A, die er nutzt (die Leistung wird begrenzt)	{}, tracker MPP {} : les chaînes fournissent {} A, plus que les {} A qu'il utilise (la puissance est limitée)	{}, seguidor MPP {}: los strings entregan {} A, más que los {} A que usa (la potencia se limita)
@@ -2934,6 +2951,7 @@ yellow	gelb	jaune	amarillo
 {}: mounting plane {} reaches outside the enclosure	{}: Montageebene {} ragt aus dem Gehäuse heraus	{} : le plan de montage {} dépasse de l'enveloppe	{}: el plano de montaje {} sobresale de la envolvente
 {}: mounting planes {} and {} run into each other	{}: Die Montageebenen {} und {} durchdringen sich	{} : les plans de montage {} et {} se traversent	{}: los planos de montaje {} y {} se atraviesan
 {}: mounting problem {}: {}	{}: Montageproblem {}: {}	{} : problème de montage {} : {}	{}: problema de montaje {}: {}
+{}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: Weder ein Bemessungskurzzeitstrom (Icw) noch ein bedingter Bemessungskurzschlussstrom (Icc) ist angegeben	{} : ni courant assigné de courte durée admissible (Icw) ni courant de court-circuit conditionnel assigné (Icc) n'est déclaré	{}: no se declara ni una corriente asignada de corta duración admisible (Icw) ni una corriente de cortocircuito condicional asignada (Icc)
 {}: no consumption data for {}	{}: keine Verbrauchsangaben für {}	{} : pas de consommation pour {}	{}: sin datos de consumo para {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: kein Brückenartikel für Brücke {} (technische Daten Jumper des Klemmenartikels)	{} : aucun article de pont pour le pont {} (données techniques Jumper de l'article de borne)	{}: ningún artículo de puente para el puente {} (datos técnicos Jumper del artículo de borna)
 {}: no part assigned	{}: kein Artikel zugewiesen	{} : aucun article affecté	{}: ningún artículo asignado
@@ -2945,6 +2963,7 @@ yellow	gelb	jaune	amarillo
 {}: operations per year needed for the B10d of {}	{}: Schaltspiele pro Jahr für den B10d von {} nötig	{} : nombre de manœuvres par an nécessaire pour le B10d de {}	{}: se necesitan las maniobras por año para el B10d de {}
 {}: part {} is not in the project parts	{}: Artikel {} ist nicht in den Projektartikeln	{} : l'article {} n'est pas dans les articles du projet	{}: el artículo {} no está en los artículos del proyecto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artikel {} ist nicht in den Projektartikeln (Artikelverwaltung › synchronisieren)	{} : l'article {} n'est pas dans les articles du projet (Gestion des articles › synchroniser)	{}: el artículo {} no está en los artículos del proyecto (Gestión de artículos › sincronizar)
+{}: peak short-circuit current {} kA above the rated peak withstand current of the assembly {} kA	{}: Stoßkurzschlussstrom {} kA über dem Bemessungsstoßstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit de crête {} kA au-dessus du courant de crête assigné admissible de l'ensemble {} kA	{}: corriente de cortocircuito de cresta {} kA por encima de la corriente de cresta asignada admisible del conjunto {} kA
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: Stoßkurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Stoßstrom {} kA	{} : courant de crête de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de crête admissible {} kA	{}: corriente de cresta de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de cresta admisible {} kA
 {}: pin {} is not a pin of the part {}	{}: Pin {} ist kein Pin des Artikels {}	{} : la broche {} n'est pas une broche de l'article {}	{}: el pin {} no es un pin del artículo {}
 {}: pin {} placed {} times	{}: Stift {} ist {}-mal platziert	{} : broche {} placée {} fois	{}: pin {} colocado {} veces
@@ -2953,6 +2972,7 @@ yellow	gelb	jaune	amarillo
 {}: planned with part {}, the schematic uses another part	{}: geplant mit Artikel {}, der Schaltplan verwendet einen anderen Artikel	{} : planifié avec l'article {}, le schéma utilise un autre article	{}: planificado con el artículo {}, el esquema usa otro artículo
 {}: port {} is not a {} port	{}: Port {} ist kein {}-Port	{} : le port {} n'est pas un port {}	{}: el puerto {} no es un puerto {}
 {}: ports with different media ({})	{}: Anschlüsse mit verschiedenen Medien ({})	{} : raccords avec des fluides différents ({})	{}: conexiones con medios diferentes ({})
+{}: rated current of the assembly {} A above the rated current of its incoming devices {} ({} A)	{}: Bemessungsstrom der Schaltgerätekombination {} A über dem Bemessungsstrom ihrer Einspeisegeräte {} ({} A)	{} : courant assigné de l'ensemble {} A au-dessus du courant assigné de ses appareils d'arrivée {} ({} A)	{}: corriente asignada del conjunto {} A por encima de la corriente asignada de sus aparatos de entrada {} ({} A)
 {}: replace {} after {} years (T10d)	{}: {} nach {} Jahren austauschen (T10d)	{} : remplacer {} après {} ans (T10d)	{}: sustituir {} tras {} años (T10d)
 {}: residual current device {}	{}: Fehlerstromschutzschalter {}	{} : interrupteur différentiel {}	{}: interruptor diferencial {}
 {}: roof {} reaches over the plot boundary	{}: Dach {} ragt über die Grundstücksgrenze	{} : le toit {} dépasse la limite du terrain	{}: la cubierta {} sobresale del límite de la parcela
@@ -2966,6 +2986,8 @@ yellow	gelb	jaune	amarillo
 {}: shaft {} has no valid levels or size	{}: Schacht {} hat keine gültigen Ebenen oder Maße	{} : la gaine {} n'a pas de niveaux ou de dimensions valides	{}: el patinillo {} no tiene niveles o medidas válidos
 {}: shaft {} joins no two rooms	{}: Schacht {} verbindet keine zwei Räume	{} : la gaine {} ne relie pas deux pièces	{}: el patinillo {} no une dos salas
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: Kurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Kurzzeitstrom {} kA	{} : courant de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de courte durée admissible {} kA	{}: corriente de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de corta duración admisible {} kA
+{}: short-circuit current {} kA at the incoming terminals above the rated conditional short-circuit current of the assembly {} kA	{}: Kurzschlussstrom {} kA an den Einspeiseklemmen über dem bedingten Bemessungskurzschlussstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit {} kA aux bornes d'arrivée au-dessus du courant de court-circuit conditionnel assigné de l'ensemble {} kA	{}: corriente de cortocircuito {} kA en los bornes de entrada por encima de la corriente de cortocircuito condicional asignada del conjunto {} kA
+{}: short-circuit current {} kA at the incoming terminals above the rated short-time withstand current of the assembly {} kA	{}: Kurzschlussstrom {} kA an den Einspeiseklemmen über dem Bemessungskurzzeitstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit {} kA aux bornes d'arrivée au-dessus du courant assigné de courte durée admissible de l'ensemble {} kA	{}: corriente de cortocircuito {} kA en los bornes de entrada por encima de la corriente asignada de corta duración admisible del conjunto {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: einpoliges Symbol '{}' passt nicht zum Stromlaufplan ('{}')	{} : le symbole unifilaire '{}' ne correspond pas au schéma développé ('{}')	{}: el símbolo unifilar '{}' no coincide con el esquema desarrollado ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: Steckplatz {} von Baugruppenträger {} wird von {} und {} belegt	{} : l'emplacement {} du châssis {} est occupé par {} et {}	{}: el slot {} del bastidor {} lo ocupan {} y {}
 {}: solenoid coil not linked to a valve	{}: Magnetspule mit keinem Ventil verknüpft	{} : bobine liée à aucun distributeur	{}: bobina no vinculada a ninguna válvula
@@ -3011,14 +3033,17 @@ yellow	gelb	jaune	amarillo
 {}: the lightning protection has no earth electrode	{}: der Blitzschutz hat keinen Erder	{} : la protection contre la foudre n'a pas de prise de terre	{}: la protección contra el rayo no tiene electrodo de tierra
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: der Blitzschutz hat keine Wände, an denen er verläuft: das Gebäude hat keine Räume oder Dächer	{} : la protection contre la foudre n'a pas de murs à suivre : le bâtiment n'a ni pièces ni toits	{}: la protección contra el rayo no tiene muros que seguir: el edificio no tiene locales ni tejados
 {}: the module {} of PV array {} has no electrical data	{}: das Modul {} der PV-Anlage {} hat keine elektrischen Daten	{} : le module {} du champ photovoltaïque {} n'a pas de données électriques	{}: el módulo {} del campo fotovoltaico {} no tiene datos eléctricos
+{}: the rated conditional short-circuit current holds with a short-circuit protective device, but none is at or upstream of the incoming terminals	{}: Der bedingte Bemessungskurzschlussstrom gilt mit einer Kurzschlussschutzeinrichtung, aber an und vor den Einspeiseklemmen ist keine	{} : le courant de court-circuit conditionnel assigné suppose un dispositif de protection contre les courts-circuits, mais il n'y en a aucun aux bornes d'arrivée ni en amont	{}: la corriente de cortocircuito condicional asignada requiere un dispositivo de protección contra cortocircuitos, pero no hay ninguno en los bornes de entrada ni aguas arriba
 {}: the station has no port {}	{}: Die Station hat keinen Port {}	{} : la station n'a pas de port {}	{}: la estación no tiene el puerto {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}
+{}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: Die Einspeisung liefert {} A, mehr als der Bemessungsstrom der Schaltgerätekombination {} A, und keine Schutzeinrichtung begrenzt ihn	{} : l'alimentation fournit {} A, au-dessus du courant assigné de l'ensemble {} A, et aucun dispositif de protection ne le limite	{}: la alimentación suministra {} A, por encima de la corriente asignada del conjunto {} A, y ningún dispositivo de protección la limita
 {}: the temperature rise must be verified by test ({})	{}: Die Erwärmung muss durch Prüfung nachgewiesen werden ({})	{} : l'échauffement doit être vérifié par essai ({})	{}: el calentamiento debe verificarse mediante ensayo ({})
 {}: the terminals {} and {} of different functional units are both in compartment {}: form {} separates them	{}: Die Anschlüsse {} und {} verschiedener Funktionseinheiten sind beide in Abteil {}: Form {} trennt sie	{} : les bornes {} et {} d’unités fonctionnelles différentes sont toutes deux dans le compartiment {} : la forme {} les sépare	{}: los bornes {} y {} de unidades funcionales distintas están ambos en el compartimento {}: la forma {} los separa
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) ist größer als der Arbeitsbereich von {}	{} : {} ({} x {} mm) est plus grand que la zone de travail de {}	{}: {} ({} x {} mm) es mayor que el área de trabajo de {}
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: die {} Schienen der Kupferschiene {} sind {} mm voneinander entfernt, mindestens {} mm erforderlich	{} : les {} barres de la barre de cuivre {} sont à {} mm l'une de l'autre, au moins {} mm requis	{}: las {} pletinas de la pletina de cobre {} están a {} mm, se requieren al menos {} mm
 {}: the {} bars of copper bar {} collide with each other	{}: die {} Schienen der Kupferschiene {} kollidieren miteinander	{} : les {} barres de la barre de cuivre {} entrent en collision entre elles	{}: las {} pletinas de la pletina de cobre {} colisionan entre sí
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ist {} mm dick, {} nimmt höchstens {} mm	{} : {} a {} mm d'épaisseur, {} accepte au plus {} mm	{}: {} tiene {} mm de espesor, {} admite como máximo {} mm
+{}: the {} outgoing circuits take {} A with the diversity factor {}, above the rated current of the assembly {} A	{}: Die {} Abgänge nehmen {} A mit dem Belastungsfaktor {} auf, mehr als der Bemessungsstrom der Schaltgerätekombination {} A	{} : les {} départs absorbent {} A avec le facteur de diversité {}, au-dessus du courant assigné de l'ensemble {} A	{}: las {} salidas toman {} A con el factor de diversidad {}, por encima de la corriente asignada del conjunto {} A
 {}: there is no letter-code class {}	{}: Es gibt keine Kennbuchstabenklasse {}	{} : il n'existe pas de classe de codes lettres {}	{}: no existe la clase de código de letras {}
 {}: voltage drop {} V ({} %) above {} %	{}: Spannungsfall {} V ({} %) über {} %	{} : chute de tension {} V ({} %) au-dessus de {} %	{}: caída de tensión {} V ({} %) por encima del {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Aderfarbe {} weicht von der Potenzialdefinition ab ({})	{} : la couleur {} diffère de la définition du potentiel ({})	{}: el color {} difiere de la definición del potencial ({})
@@ -3055,9 +3080,12 @@ yellow	gelb	jaune	amarillo
 {}: {} is on the outside of a wall, but another room is behind it	{}: {} ist an der Außenseite einer Wand, aber dahinter liegt ein anderer Raum	{} : {} est sur la face extérieure d'un mur, mais une autre pièce se trouve derrière	{}: {} está en el exterior de un muro, pero detrás hay otra sala
 {}: {} is on the roof of the room, but another room is above it	{}: {} ist auf dem Dach des Raums, aber darüber liegt ein anderer Raum	{} : {} est sur la toiture de la pièce, mais une autre pièce se trouve au-dessus	{}: {} está en la cubierta de la sala, pero encima hay otra sala
 {}: {} is outside the rack units	{}: {} liegt außerhalb der Höheneinheiten	{} : {} est hors des unités de la baie	{}: {} está fuera de las unidades del rack
+{}: {} is rated {} A, the rated conditional short-circuit current of the assembly holds for protective devices up to {} A	{}: {} hat den Bemessungsstrom {} A, der bedingte Bemessungskurzschlussstrom der Schaltgerätekombination gilt für Schutzeinrichtungen bis {} A	{} : {} a un courant assigné de {} A, le courant de court-circuit conditionnel assigné de l'ensemble vaut pour des dispositifs de protection jusqu'à {} A	{}: {} tiene una corriente asignada de {} A, la corriente de cortocircuito condicional asignada del conjunto vale para dispositivos de protección hasta {} A
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} liegt {} … {} mm über dem Boden, zulässig {} … {} mm	{} : {} est à {} … {} mm au-dessus du sol, admis {} … {} mm	{}: {} está a {} … {} mm sobre el suelo, admisible {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg auf {} überschreiten die Traglast von {} kg	{} : {} kg sur {} dépassent sa charge de {} kg	{}: {} kg en {} superan su carga de {} kg
 {}: {} leads into no room	{}: {} führt in keinen Raum	{} : {} ne mène à aucune salle	{}: {} no lleva a ninguna sala
+{}: {} let {} A flow in, above the rated current of the assembly {} A	{}: {} lassen {} A einfließen, mehr als der Bemessungsstrom der Schaltgerätekombination {} A	{} : {} laissent entrer {} A, au-dessus du courant assigné de l'ensemble {} A	{}: {} dejan entrar {} A, por encima de la corriente asignada del conjunto {} A
+{}: {} lets through {} A²s at {} kA, the assembly withstands {} A²s (Icw {} kA for {} s)	{}: {} lässt {} A²s bei {} kA durch, die Schaltgerätekombination hält {} A²s stand (Icw {} kA für {} s)	{} : {} laisse passer {} A²s à {} kA, l'ensemble supporte {} A²s (Icw {} kA pendant {} s)	{}: {} deja pasar {} A²s a {} kA, el conjunto soporta {} A²s (Icw {} kA durante {} s)
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lässt {} A²s bei {} kA durch, das Sammelschienensystem {} hält {} A²s stand	{} : {} laisse passer {} A²s à {} kA, le jeu de barres {} supporte {} A²s	{}: {} deja pasar {} A²s a {} kA, el sistema de embarrado {} soporta {} A²s
 {}: {} lies above the sloped ceiling	{}: {} liegt über der Dachschräge	{} : {} se trouve au-dessus du plafond rampant	{}: {} queda por encima del techo inclinado
 {}: {} lies in a restricted placing area of the {}	{}: {} liegt in einer Sperrfläche für Geräte auf {}	{} : {} se trouve dans une zone interdite au placement sur {}	{}: {} está en una zona restringida para la colocación en {}

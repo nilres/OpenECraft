@@ -144,6 +144,7 @@ Data portal	Портал данных
 Data type	Тип данных
 Date	Дата
 Default value	Значение по умолчанию
+Degree of protection	Степень защиты
 Delete	Удалить
 Deny	Запретить
 Depth	Глубина
@@ -559,6 +560,7 @@ Rack	Стойка
 Rail	Рейка
 Range	Диапазон
 Rated current	Номинальный ток
+Rated diversity factor	Номинальный коэффициент разновременности
 Rated power	Номинальная мощность
 Rated voltage	Номинальное напряжение
 Read only	Только чтение

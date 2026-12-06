@@ -405,7 +405,6 @@ Default {} ({})	Standard {} ({})
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
-Degree of protection	Kapslingsklass
 Delete projects	Ta bort projekt
 Delivery date	Leveransdatum
 Delta	Triangel
@@ -1500,7 +1499,6 @@ Rated current (A)	Märkström (A)
 Rated current of the assembly	Kopplingsutrustningens märkström
 Rated current of the auxiliary contacts	Hjälpkontakternas märkström
 Rated current {} A, motor protection switch {}	Märkström {} A, motorskyddsbrytare {}
-Rated diversity factor	Märklastfaktor
 Rated frequency	Märkfrekvens
 Rated impulse withstand voltage	Märkstötspänningstålighet
 Rated insulation voltage	Märkisolationsspänning

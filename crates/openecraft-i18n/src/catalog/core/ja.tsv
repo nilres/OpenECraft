@@ -393,7 +393,6 @@ Default {} ({})	既定値 {} ({})
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
-Degree of protection	保護等級
 Delete projects	プロジェクトの削除
 Delivery date	納期
 Delta	デルタ
@@ -1463,7 +1462,6 @@ Rated current (A)	定格電流 (A)
 Rated current of the assembly	アセンブリの定格電流
 Rated current of the auxiliary contacts	補助接点の定格電流
 Rated current {} A, motor protection switch {}	定格電流 {} A、モーター保護スイッチ {}
-Rated diversity factor	定格分散係数
 Rated frequency	定格周波数
 Rated impulse withstand voltage	定格インパルス耐電圧
 Rated insulation voltage	定格絶縁電圧

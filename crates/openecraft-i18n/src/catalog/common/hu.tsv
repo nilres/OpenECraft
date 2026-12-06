@@ -144,6 +144,7 @@ Data portal	Adatportál
 Data type	Adattípus
 Date	Dátum
 Default value	Alapértelmezett érték
+Degree of protection	Védettségi fokozat
 Delete	Törlés
 Deny	Megtagadás
 Depth	Mélység
@@ -559,6 +560,7 @@ Rack	Modultartó
 Rail	Sín
 Range	Tartomány
 Rated current	Névleges áram
+Rated diversity factor	Névleges egyidejűségi tényező
 Rated power	Névleges teljesítmény
 Rated voltage	Névleges feszültség
 Read only	Csak olvasható

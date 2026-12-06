@@ -412,7 +412,6 @@ Default {} ({})	Domyślnie {} ({})
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
-Degree of protection	Stopień ochrony
 Delete projects	Usuwanie projektów
 Delivery date	Termin dostawy
 Delta	Trójkąt
@@ -1512,7 +1511,6 @@ Rated current (A)	Prąd znamionowy (A)
 Rated current of the assembly	Prąd znamionowy zestawu
 Rated current of the auxiliary contacts	Prąd znamionowy styków pomocniczych
 Rated current {} A, motor protection switch {}	Prąd znamionowy {} A, wyłącznik silnikowy {}
-Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated frequency	Częstotliwość znamionowa
 Rated impulse withstand voltage	Znamionowe napięcie udarowe wytrzymywane
 Rated insulation voltage	Znamionowe napięcie izolacji

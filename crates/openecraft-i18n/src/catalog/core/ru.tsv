@@ -405,7 +405,6 @@ Default {} ({})	По умолчанию {} ({})
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта
-Degree of protection	Степень защиты
 Delete projects	Удаление проектов
 Delivery date	Дата поставки
 Delta	Треугольник
@@ -1500,7 +1499,6 @@ Rated current (A)	Номинальный ток (A)
 Rated current of the assembly	Номинальный ток НКУ
 Rated current of the auxiliary contacts	Номинальный ток вспомогательных контактов
 Rated current {} A, motor protection switch {}	Номинальный ток {} A, автомат защиты двигателя {}
-Rated diversity factor	Номинальный коэффициент разновременности
 Rated frequency	Номинальная частота
 Rated impulse withstand voltage	Номинальное импульсное выдерживаемое напряжение
 Rated insulation voltage	Номинальное напряжение изоляции

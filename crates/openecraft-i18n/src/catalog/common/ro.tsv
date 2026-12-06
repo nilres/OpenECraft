@@ -144,6 +144,7 @@ Data portal	Portal de date
 Data type	Tip de date
 Date	Dată
 Default value	Valoare implicită
+Degree of protection	Grad de protecție
 Delete	Ștergere
 Deny	Refuzare
 Depth	Adâncime
@@ -559,6 +560,7 @@ Rack	Rack
 Rail	Șină
 Range	Domeniu
 Rated current	Curent nominal
+Rated diversity factor	Factor nominal de diversitate
 Rated power	Putere nominală
 Rated voltage	Tensiune nominală
 Read only	Doar citire

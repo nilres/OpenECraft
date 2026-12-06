@@ -144,6 +144,7 @@ Data portal	Portal de dados
 Data type	Tipo de dados
 Date	Data
 Default value	Valor padrão
+Degree of protection	Grau de proteção
 Delete	Excluir
 Deny	Negar
 Depth	Profundidade
@@ -559,6 +560,7 @@ Rack	Rack
 Rail	Trilho
 Range	Faixa
 Rated current	Corrente nominal
+Rated diversity factor	Fator de diversidade nominal
 Rated power	Potência nominal
 Rated voltage	Tensão nominal
 Read only	Somente leitura

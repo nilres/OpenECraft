@@ -145,6 +145,7 @@ Data portal	Portal danych
 Data type	Typ danych
 Date	Data
 Default value	Wartość domyślna
+Degree of protection	Stopień ochrony
 Delete	Usuń
 Deny	Odmów
 Depth	Głębokość
@@ -563,6 +564,7 @@ Rack	Kaseta
 Rail	Szyna
 Range	Zakres
 Rated current	Prąd znamionowy
+Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
 Rated voltage	Napięcie znamionowe
 Read only	Tylko do odczytu

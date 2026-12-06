@@ -140,6 +140,7 @@ Data portal	データポータル
 Data type	データ型
 Date	日付
 Default value	既定値
+Degree of protection	保護等級
 Delete	削除
 Deny	拒否
 Depth	奥行き
@@ -553,6 +554,7 @@ Rack	ラック
 Rail	レール
 Range	範囲
 Rated current	定格電流
+Rated diversity factor	定格分散係数
 Rated power	定格出力
 Rated voltage	定格電圧
 Read only	読み取り専用

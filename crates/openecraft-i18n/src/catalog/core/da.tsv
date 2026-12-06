@@ -405,7 +405,6 @@ Default {} ({})	Standard {} ({})
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
-Degree of protection	Kapslingsklasse
 Delete projects	Slet projekter
 Delivery date	Leveringsdato
 Delta	Trekant
@@ -1500,7 +1499,6 @@ Rated current (A)	Mærkestrøm (A)
 Rated current of the assembly	Tavlens mærkestrøm
 Rated current of the auxiliary contacts	Hjælpekontakternes mærkestrøm
 Rated current {} A, motor protection switch {}	Mærkestrøm {} A, motorværn {}
-Rated diversity factor	Mærkesamtidighedsfaktor
 Rated frequency	Mærkefrekvens
 Rated impulse withstand voltage	Mærkestødholdespænding
 Rated insulation voltage	Mærkeisolationsspænding

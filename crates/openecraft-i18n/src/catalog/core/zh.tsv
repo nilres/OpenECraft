@@ -388,7 +388,6 @@ Date of the approval of the last revision	最新修订的批准日期
 Date of the last revision	最新修订的日期
 Default {} ({})	默认 {} ({})
 Degree	度
-Degree of protection	防护等级
 Delete projects	删除项目
 Delivery date	交货日期
 Delta	三角形
@@ -1438,7 +1437,6 @@ Rated current (A)	额定电流 (A)
 Rated current of the assembly	成套设备额定电流
 Rated current of the auxiliary contacts	辅助触点额定电流
 Rated current {} A, motor protection switch {}	额定电流 {} A，电机保护开关 {}
-Rated diversity factor	额定分散系数
 Rated frequency	额定频率
 Rated impulse withstand voltage	额定冲击耐受电压
 Rated insulation voltage	额定绝缘电压
