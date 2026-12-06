@@ -865,6 +865,29 @@ mod typed {
     }
 
     #[test]
+    fn an_update_of_a_page_keeps_its_place_between_those_of_its_wire() {
+        use openecraft_core::engine::{Object, PROJECT};
+        let (mut s, _) = session();
+        let start = s.prj.project.clone();
+        let recolour = |s: &mut Session, color: &str| {
+            let op = colour_wires(s, color).remove(0);
+            s.apply_ops(vec![op]).unwrap();
+        };
+        recolour(&mut s, "B");
+        // The page as it is now holds the wire in that colour.
+        let pg = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap().clone();
+        let mut after = pg.clone();
+        after.description.push('x');
+        s.apply_ops(vec![Op::Typed(TypedOp::Update { object: pg.id, page: PROJECT, before: Object::Page(Box::new(pg)), after: Object::Page(Box::new(after)) })]).unwrap();
+        recolour(&mut s, "BU");
+        assert_eq!(s.open.len(), 3, "the wire is not merged past its page");
+        // In this order the ops still apply to the project they began with.
+        let mut again = start;
+        again.apply_step(&s.open).unwrap();
+        assert!(again.pages == s.prj.pages);
+    }
+
+    #[test]
     fn a_failing_op_changes_nothing() {
         let (mut s, id) = session();
         let before = s.prj.clone();

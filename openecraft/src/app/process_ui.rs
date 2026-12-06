@@ -51,14 +51,15 @@ fn status_color(s: Status) -> Color32 {
     }
 }
 
-/// A single-line field over `value`, the text as the project holds it (trimmed, tags joined by
-/// blanks). While the field has the focus it shows the text as typed, kept in egui's temporary
-/// memory, so that a blank typed between two words survives the trimming of each frame. Gives
-/// the text as typed when it changed in this frame.
-fn typed_text(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &str, hint: &str, width: f32) -> (egui::Response, Option<String>) {
+/// A single-line field over `value`, the text as the project holds it: `norm` of what was typed
+/// (trimmed, tags joined by blanks). While the field has the focus it shows the text as typed, kept
+/// in egui's temporary memory, so that a blank typed between two words survives the trimming of
+/// each frame; a typed text that no longer means `value` (undo, another hose, a change from
+/// elsewhere) gives way to it. Gives the text as typed when it changed in this frame.
+fn typed_text(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &str, norm: impl Fn(&str) -> String, hint: &str, width: f32) -> (egui::Response, Option<String>) {
     let id = ui.make_persistent_id(salt);
     let typed = id.with("typed");
-    let mut text = ui.data(|d| d.get_temp::<String>(typed)).unwrap_or_else(|| value.to_string());
+    let mut text = ui.data(|d| d.get_temp::<String>(typed)).filter(|t| norm(t) == value).unwrap_or_else(|| value.to_string());
     let r = ui.add(egui::TextEdit::singleline(&mut text).id(id).hint_text(hint).desired_width(width));
     let changed = r.changed().then(|| text.clone());
     if r.has_focus() {
@@ -74,8 +75,13 @@ fn parse_tags(text: &str) -> Vec<String> {
     text.split_whitespace().map(String::from).collect()
 }
 
+/// The text of a hose field as the wires hold it.
+fn trimmed(text: &str) -> String {
+    text.trim().to_string()
+}
+
 fn tags_edit(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, tags: &mut Vec<String>, hint: &str, width: f32) {
-    if let (_, Some(text)) = typed_text(ui, salt, &tags.join(" "), hint, width) {
+    if let (_, Some(text)) = typed_text(ui, salt, &tags.join(" "), |t| parse_tags(t).join(" "), hint, width) {
         *tags = parse_tags(&text);
     }
 }
@@ -127,7 +133,7 @@ impl App {
         let defaults = self.session.prj.fluid.clone();
         egui::Grid::new("hoseprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Hose number"));
-            number = typed_text(ui, "hnumber", &number_now, tr("not numbered"), 90.0).1;
+            number = typed_text(ui, "hnumber", &number_now, trimmed, tr("not numbered"), 90.0).1;
             ui.end_row();
             ui.label(tr("Type"));
             egui::ComboBox::from_id_salt("hline").selected_text(cfg.line.title()).show_ui(ui, |ui| {
@@ -140,12 +146,12 @@ impl App {
             medium_combo(ui, "hmedium", &mut m, defaults.medium);
             ui.end_row();
             ui.label(tr("Nominal size"));
-            let (r, typed) = typed_text(ui, "hsize", &s, &defaults.size, 90.0);
+            let (r, typed) = typed_text(ui, "hsize", &s, trimmed, &defaults.size, 90.0);
             r.on_hover_text(tr("Outer diameter (e.g. 8 mm) or DN"));
-            s = typed.map_or(s.clone(), |t| t.trim().to_string());
+            s = typed.map_or(s.clone(), |t| trimmed(&t));
             ui.end_row();
             ui.label(tr("Colour"));
-            c = typed_text(ui, "hcolor", &c, &defaults.color, 90.0).1.map_or(c.clone(), |t| t.trim().to_string());
+            c = typed_text(ui, "hcolor", &c, trimmed, &defaults.color, 90.0).1.map_or(c.clone(), |t| trimmed(&t));
             ui.end_row();
             ui.label(tr("Length"));
             ui.add(egui::DragValue::new(&mut l).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
@@ -211,7 +217,6 @@ pub(super) enum Action {
     DefineLoop(String),
     RemoveLoop(String),
 }
-
 
 /// The fluid settings `after` instead of the project's, as an edit that stays open while the user
 /// types or drags: one undo step at the commit after the gesture.

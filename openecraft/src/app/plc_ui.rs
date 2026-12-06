@@ -582,6 +582,5 @@ fn plc_op(before: &Hardware, after: Hardware) -> Op {
     Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
 }
 
-
 #[cfg(test)]
 mod tests;
