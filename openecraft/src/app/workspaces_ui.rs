@@ -21,6 +21,7 @@ impl App {
             crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
             self.shell.windows = crate::pane_windows::PaneWindows::from_json(&layout.pane_windows, &self.dock);
             self.shell.windows.adopt(projects);
+            self.shell.hidden.tidy(&self.dock);
             self.window_placed.clear();
         }
     }

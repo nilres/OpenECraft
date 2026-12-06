@@ -47,6 +47,7 @@ mod commands_ui;
 mod cross_select_ui;
 mod dialog;
 mod dock_ui;
+mod edge_tabs_ui;
 mod monitors_ui;
 mod pane_windows_ui;
 mod project_windows_ui;
@@ -149,6 +150,8 @@ struct ShellState {
     sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
     windows: crate::pane_windows::PaneWindows,
+    /// Panes hidden to an edge of the dock (current workspace).
+    hidden: crate::dock::Hidden,
     /// The wiring and mounting assistants hide the details of the current step.
     workbench_details_hidden: bool,
     /// Opacity of the walls in front in the 3D view of the panel layout, 0 … 1.
@@ -213,6 +216,7 @@ impl Default for ShellState {
             placement: crate::dock::Placement::default(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
+            hidden: crate::dock::Hidden::default(),
             workbench_details_hidden: false,
             wall_opacity: crate::panel_ui::WALL_OPACITY,
             view_3d: crate::panel_ui::Prefs3d::default(),
@@ -359,6 +363,10 @@ pub struct App {
     floating: Vec<Pane>,
     /// The floating pane to bring to the front.
     raise: Option<Pane>,
+    /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
+    peek: crate::dock::Peek,
+    /// The dock without the edge tabs, where a hidden pane shows.
+    dock_rect: egui::Rect,
     /// The window of panes to bring to the front.
     raise_window: Option<u32>,
     /// The selections of the page and the panel layout, kept in step (`cross_select_ui`).
@@ -734,6 +742,8 @@ impl App {
             docks,
             floating: Vec::new(),
             raise: None,
+            peek: crate::dock::Peek::default(),
+            dock_rect: egui::Rect::NOTHING,
             raise_window: None,
             cross: cross_select_ui::CrossState::default(),
             window_placed: HashMap::new(),
@@ -1285,6 +1295,12 @@ impl App {
             self.active_pane = Some(pane);
             return;
         }
+        // A pane hidden to an edge shows over the dock.
+        if self.shell.hidden.contains(pane) {
+            self.peek.open(pane);
+            self.active_pane = Some(pane);
+            return;
+        }
         let docked = crate::dock::find(&self.dock, pane).is_some();
         if self.floating.contains(&pane) || (!docked && self.shell.placement.floats(pane)) {
             if !self.floating.contains(&pane) {
@@ -1302,7 +1318,7 @@ impl App {
     }
 
     pub(super) fn pane_shown(&self, pane: Pane) -> bool {
-        crate::dock::find(&self.dock, pane).is_some() || self.floating.contains(&pane) || self.shell.windows.find(pane).is_some()
+        crate::dock::find(&self.dock, pane).is_some() || self.floating.contains(&pane) || self.shell.windows.find(pane).is_some() || self.shell.hidden.contains(pane)
     }
 
     /// Shows a placed device in the panel layout (`three_d`: in the 3D view).
@@ -1365,7 +1381,12 @@ impl App {
     }
 
     fn take_side(&mut self) -> crate::dock::Side {
-        crate::dock::Side { placement: std::mem::take(&mut self.shell.placement), floating: std::mem::take(&mut self.floating), windows: std::mem::take(&mut self.shell.windows) }
+        crate::dock::Side {
+            placement: std::mem::take(&mut self.shell.placement),
+            floating: std::mem::take(&mut self.floating),
+            windows: std::mem::take(&mut self.shell.windows),
+            hidden: std::mem::take(&mut self.shell.hidden),
+        }
     }
 
     /// The side of the workspace shown; its windows open where they were.
@@ -1374,13 +1395,16 @@ impl App {
         self.floating = side.floating;
         self.shell.windows = side.windows;
         self.shell.windows.tidy(&self.dock);
+        self.shell.hidden = side.hidden;
+        self.shell.hidden.tidy(&self.dock);
+        self.peek.close();
         self.window_placed.clear();
     }
 
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
     /// flag follows whether its pane is shown.
     fn open_requests(&mut self, before: bool) {
-        let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).collect();
+        let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
         let mut show = Vec::new();
         for (flag, pane) in self.request_flags() {
             let is = shown.contains(&pane);

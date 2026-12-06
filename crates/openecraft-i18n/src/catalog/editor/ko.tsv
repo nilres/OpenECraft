@@ -699,6 +699,7 @@ Divider	구분판
 Do not look for updates	업데이트 확인 안 함
 Do the gesture…	제스처를 하세요…
 Dock	도킹
+Dock pane	창 도킹
 Document {} embedded ({})	문서 {} 포함됨({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
@@ -1019,6 +1020,7 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
 Hide the groups you do not need and put the commands you use most into own groups.	필요 없는 그룹은 숨기고 자주 쓰는 명령은 자체 그룹에 넣습니다.

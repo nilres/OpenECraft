@@ -902,6 +902,7 @@ Do not look for updates	Nicht nach Updates suchen	Ne pas rechercher de mises à 
 Do not take over	Nicht übernehmen	Ne pas reprendre	No adoptar
 Do the gesture…	Geste ausführen…	Faites le geste…	Haga el gesto…
 Dock	Andocken	Ancrer	Acoplar
+Dock pane	Fenster andocken	Ancrer le panneau	Acoplar panel
 Docked to	Angedockt an	Ancré à	Acoplado a
 Document {} embedded ({})	Dokument {} eingebettet ({})	Document {} intégré ({})	Documento {} incrustado ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installiert das heruntergeladene Update nicht, wenn Sie OpenECraft diesmal schließen; es wird beim nächsten Start wieder angeboten	N'installe pas la mise à jour téléchargée quand vous fermez OpenECraft cette fois ; elle est proposée de nouveau au prochain démarrage	No instala la actualización descargada al cerrar OpenECraft esta vez; se ofrece de nuevo en el próximo inicio
@@ -1307,11 +1308,13 @@ Help	Hilfe	Aide	Ayuda
 Hide	Ausblenden	Masquer	Ocultar
 Hide PV modules	PV-Module ausblenden	Masquer les modules photovoltaïques	Ocultar los módulos fotovoltaicos
 Hide ceiling	Decke ausblenden	Masquer le plafond	Ocultar el techo
+Hide pane to edge	Fenster an den Rand ausblenden	Masquer le panneau sur le bord	Ocultar panel en el borde
 Hide the Discord button (shown again in Settings › Appearance)	Discord-Schaltfläche ausblenden (wieder einblenden unter Einstellungen › Erscheinungsbild)	Masquer le bouton Discord (réaffiché dans Paramètres › Apparence)	Ocultar el botón de Discord (se vuelve a mostrar en Ajustes › Apariencia)
 Hide the details, the buttons and the note	Die Einzelheiten, die Schaltflächen und die Notiz ausblenden	Masquer les détails, les boutons et la note	Ocultar los detalles, los botones y la nota
 Hide the groups you do not need and put the commands you use most into own groups.	Nicht benötigte Gruppen ausblenden und die meistgenutzten Befehle in eigene Gruppen legen.	Masquez les groupes inutiles et placez les commandes les plus utilisées dans vos propres groupes.	Oculte los grupos que no necesita y ponga los comandos que más usa en grupos propios.
 Hide the levels below	Ebenen darunter ausblenden	Masquer les niveaux en dessous	Ocultar los niveles inferiores
 Hide walls in front	Wände davor ausblenden	Masquer les murs de devant	Ocultar las paredes delante
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Blendet das aktive Fenster zu einem Reiter an seinem Rand des Editors aus; das Fenster erscheint, solange der Mauszeiger über dem Reiter ist	Masque le panneau actif dans un onglet sur son bord de la fenêtre ; le panneau s'affiche tant que le pointeur est sur l'onglet	Oculta el panel activo en una pestaña de su borde de la ventana; el panel se muestra mientras el puntero está sobre la pestaña
 Higher than its level ({} mm)	Höher als seine Ebene ({} mm)	Plus haute que son niveau ({} mm)	Más alta que su nivel ({} mm)
 Highest phase unbalance	Größte Phasenunsymmetrie	Déséquilibre des phases maximal	Desequilibrio de fases máximo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Höchste Spannung (Leerlauf bei der niedrigsten Temperatur), mittlere und niedrigste Spannung (bei maximaler Leistung bei der mittleren und der höchsten Temperatur), Strom bei maximaler Leistung, Spitzenleistung	Tension la plus haute (à vide à la température la plus basse), tension moyenne et la plus basse (à puissance maximale à la température moyenne et la plus haute), courant à puissance maximale, puissance crête	Tensión más alta (circuito abierto a la temperatura más baja), tensión media y más baja (a máxima potencia a la temperatura media y la más alta), corriente a máxima potencia, potencia pico
@@ -2332,6 +2335,7 @@ Put into the vault	Im Vault ablegen	Placer dans le Vault	Colocar en el Vault
 Put the pane back into the main window	Den Bereich wieder im Hauptfenster andocken	Remettre le panneau dans la fenêtre principale	Volver a colocar el panel en la ventana principal
 Put the pane back into the workspace	Das Fenster wieder im Arbeitsbereich andocken	Remettre le panneau dans l'espace de travail	Volver a acoplar el panel en el espacio de trabajo
 Put under the level	Unter die Ebene legen	Placer sous le niveau	Colocar bajo el nivel
+Puts a pane hidden to an edge back into the workspace	Setzt ein an den Rand ausgeblendetes Fenster wieder in den Arbeitsbereich	Remet dans l'espace de travail un panneau masqué sur un bord	Vuelve a poner en el espacio de trabajo un panel oculto en un borde
 Puts every device of the simulation back to rest and its time to zero	Setzt jedes Betriebsmittel der Simulation in den Ruhezustand und ihre Zeit auf null zurück	Remet chaque appareil de la simulation au repos et son temps à zéro	Devuelve cada dispositivo de la simulación al reposo y su tiempo a cero
 Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	Remet la page dans la fenêtre principale	Devuelve la página a la ventana principal
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes

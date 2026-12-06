@@ -267,6 +267,181 @@ impl Pane {
     pub fn floats(self) -> bool {
         matches!(self, Pane::Tool(t) if t.floats())
     }
+
+    /// The edge a side pane hides to (`Hidden`): the edge of its area. Documents stay.
+    pub fn edge(self) -> Option<Edge> {
+        match self.area() {
+            Area::Left => Some(Edge::Left),
+            Area::Right => Some(Edge::Right),
+            Area::Bottom => Some(Edge::Bottom),
+            Area::Center => None,
+        }
+    }
+}
+
+/// An edge of the dock where hidden panes keep their tabs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Edge {
+    Left,
+    Right,
+    Bottom,
+}
+
+/// Panes hidden to an edge of the dock (auto hide): out of the tree, a tab on their
+/// edge shows them over the dock (`Peek`) until the pointer leaves them.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Hidden(Vec<(Pane, Edge)>);
+
+impl Hidden {
+    /// Takes a pane out of the tree to its edge; `false` for a document, a pane not in
+    /// the tree or one that cannot be closed.
+    pub fn hide(&mut self, tree: &mut Tree<Pane>, pane: Pane) -> bool {
+        let (Some(edge), Some(id)) = (pane.edge(), find(tree, pane)) else { return false };
+        if !can_close(tree, pane) {
+            return false;
+        }
+        tree.remove_recursively(id);
+        self.0.retain(|(p, _)| *p != pane);
+        self.0.push((pane, edge));
+        true
+    }
+
+    /// Puts a hidden pane back into the tree where it opens (`show`); `false` if it was
+    /// not hidden.
+    pub fn restore(&mut self, tree: &mut Tree<Pane>, pane: Pane) -> bool {
+        if !self.remove(pane) {
+            return false;
+        }
+        show(tree, pane);
+        true
+    }
+
+    /// Forgets a hidden pane (closed from View › Panes).
+    pub fn remove(&mut self, pane: Pane) -> bool {
+        let before = self.0.len();
+        self.0.retain(|(p, _)| *p != pane);
+        self.0.len() != before
+    }
+
+    pub fn contains(&self, pane: Pane) -> bool {
+        self.0.iter().any(|(p, _)| *p == pane)
+    }
+
+    /// The hidden panes of an edge, in the order they were hidden.
+    pub fn on(&self, edge: Edge) -> Vec<Pane> {
+        self.0.iter().filter(|(_, e)| *e == edge).map(|(p, _)| *p).collect()
+    }
+
+    /// The edge a pane is hidden to.
+    pub fn edge_of(&self, pane: Pane) -> Option<Edge> {
+        self.0.iter().find(|(p, _)| *p == pane).map(|(_, e)| *e)
+    }
+
+    /// The pane hidden last.
+    pub fn last(&self) -> Option<Pane> {
+        self.0.last().map(|(p, _)| *p)
+    }
+
+    pub fn panes(&self) -> impl Iterator<Item = Pane> + '_ {
+        self.0.iter().map(|(p, _)| *p)
+    }
+
+    /// Drops the panes that are in `tree` again (an arrangement restored).
+    pub fn tidy(&mut self, tree: &Tree<Pane>) {
+        self.0.retain(|(p, _)| find(tree, *p).is_none());
+    }
+}
+
+/// The hidden pane shown over the dock. Hovering its edge tab shows it until the pointer
+/// has left the tab and the pane for `Peek::DELAY` seconds; a click on the tab, a click
+/// into the pane or a command (`open`) keeps it until a click elsewhere or Escape.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Peek {
+    pane: Option<Pane>,
+    pinned: bool,
+    away: Option<f64>,
+    /// The tab clicked to hide its pane: hovering it shows the pane again only after
+    /// the pointer left it.
+    shut: Option<Pane>,
+}
+
+/// What the pointer did in a frame, for `Peek::frame`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct PeekInput {
+    /// The hidden pane whose edge tab is hovered.
+    pub tab: Option<Pane>,
+    /// The hidden pane whose edge tab was clicked.
+    pub clicked: Option<Pane>,
+    /// The pointer is over the pane shown.
+    pub inside: bool,
+    /// A button was pressed (not on an edge tab).
+    pub pressed: bool,
+    /// The pane must stay (a menu is open, a button held since an earlier frame).
+    pub busy: bool,
+    /// Seconds.
+    pub now: f64,
+}
+
+impl Peek {
+    pub const DELAY: f64 = 0.4;
+
+    pub fn pane(&self) -> Option<Pane> {
+        self.pane
+    }
+
+    /// Shows a hidden pane until a click elsewhere or Escape.
+    pub fn open(&mut self, pane: Pane) {
+        *self = Peek { pane: Some(pane), pinned: true, away: None, shut: None };
+    }
+
+    pub fn close(&mut self) {
+        *self = Peek::default();
+    }
+
+    /// Follows the pointer; `true` while the pane waits to hide (repaint to see it go).
+    pub fn frame(&mut self, input: PeekInput) -> bool {
+        if let Some(p) = input.clicked {
+            if self.pane == Some(p) && self.pinned {
+                self.close();
+                self.shut = Some(p);
+            } else {
+                self.open(p);
+            }
+            return false;
+        }
+        if input.tab != self.shut {
+            self.shut = None;
+        }
+        if let Some(p) = input.tab.filter(|p| self.shut != Some(*p)) {
+            if self.pane != Some(p) {
+                *self = Peek { pane: Some(p), pinned: false, away: None, shut: None };
+            }
+            self.away = None;
+            return false;
+        }
+        if self.pane.is_none() {
+            return false;
+        }
+        if input.inside || input.busy {
+            self.pinned |= input.inside && input.pressed;
+            self.away = None;
+            return false;
+        }
+        if input.pressed {
+            self.close();
+            return false;
+        }
+        if self.pinned {
+            return false;
+        }
+        let since = *self.away.get_or_insert(input.now);
+        if input.now - since >= Peek::DELAY {
+            self.close();
+            return false;
+        }
+        true
+    }
 }
 
 /// The sections of View › Panes (title, panes): every pane is in one of them, so the menu
@@ -330,6 +505,8 @@ pub struct Side {
     #[serde(skip)]
     pub floating: Vec<Pane>,
     pub windows: crate::pane_windows::PaneWindows,
+    /// Panes hidden to an edge.
+    pub hidden: Hidden,
 }
 
 /// The `Side` of every workspace not shown (workspace key → side).

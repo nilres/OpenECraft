@@ -700,6 +700,7 @@ Divider	セパレーター
 Do not look for updates	更新を確認しない
 Do the gesture…	ジェスチャーを行ってください…
 Dock	ドッキング
+Dock pane	ペインをドッキング
 Document {} embedded ({})	ドキュメント {} を埋め込みました ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	今回 OpenECraft を閉じるときにはダウンロードした更新をインストールしません。次回の起動時に再び提示されます
 Does not offer this release of OpenECraft again; a newer one is offered as before	この OpenECraft のリリースを再び提示しません。より新しいリリースは今までどおり提示されます
@@ -1021,6 +1022,7 @@ Heights above floor (IEC 60204-1)	床面からの高さ (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	クリック、移動、スクロールの間押したままにします。macOS では Ctrl は Cmd です。
 Help	ヘルプ
 Hide PV modules	PVモジュールを非表示
+Hide pane to edge	ペインを端に隠す
 Hide the Discord button (shown again in Settings › Appearance)	Discord ボタンを隠す (設定 › 外観 で再表示)
 Hide the details, the buttons and the note	詳細、ボタン、メモを隠す
 Hide the groups you do not need and put the commands you use most into own groups.	不要なグループを非表示にし、よく使うコマンドを独自のグループにまとめます。

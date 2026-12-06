@@ -701,6 +701,7 @@ Divider	隔板
 Do not look for updates	不检查更新
 Do the gesture…	请做出动作…
 Dock	停靠
+Dock pane	停靠窗格
 Document {} embedded ({})	已嵌入文档 {}（{}）
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	这次关闭 OpenECraft 时不安装已下载的更新；下次启动时会再次提供
 Does not offer this release of OpenECraft again; a newer one is offered as before	不再提供此 OpenECraft 版本；更新的版本仍会照常提供
@@ -1022,6 +1023,7 @@ Heights above floor (IEC 60204-1)	离地高度 (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	在单击、移动或滚动时按住。在 macOS 上 Ctrl 为 Cmd。
 Help	帮助
 Hide PV modules	隐藏光伏组件
+Hide pane to edge	将窗格隐藏到边缘
 Hide the Discord button (shown again in Settings › Appearance)	隐藏 Discord 按钮 (可在 设置 › 外观 中重新显示)
 Hide the details, the buttons and the note	隐藏详细信息、按钮和备注
 Hide the groups you do not need and put the commands you use most into own groups.	隐藏不需要的组，并将最常用的命令放入自定义组。

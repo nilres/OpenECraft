@@ -1,0 +1,1 @@
+- **Panes hidden to an edge:** View › Hide pane to edge (or the pane menu) puts a side pane as a tab on the edge of the window; it opens over the workspace while the pointer is over its tab and hides again when the pointer leaves. Dock pane puts it back.

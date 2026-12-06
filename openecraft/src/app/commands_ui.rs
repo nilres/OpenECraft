@@ -64,6 +64,8 @@ impl App {
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
+            Cmd::HidePane => self.hide_target().is_some(),
+            Cmd::DockPane => self.dock_target().is_some(),
             Cmd::LayoutDoorInside | Cmd::LayoutDoor | Cmd::LayoutFront => self.panel_ui.view == crate::panel_ui::View::Front && !self.panel_ui.in_room,
             Cmd::LayoutWalls => self.panel_ui.view != crate::panel_ui::View::ThreeD,
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
@@ -505,6 +507,16 @@ impl App {
             Cmd::PreviousPage => self.goto(page - 1, 0),
             Cmd::NextPage => self.goto(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
+            Cmd::HidePane => {
+                if let Some(p) = self.hide_target() {
+                    self.hide_pane(p);
+                }
+            }
+            Cmd::DockPane => {
+                if let Some(p) = self.dock_target() {
+                    self.dock_hidden(p);
+                }
+            }
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
                 if let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) {
@@ -882,6 +894,7 @@ impl App {
                                 } else {
                                     self.floating.retain(|p| *p != pane);
                                     self.shell.windows.remove(pane);
+                                    self.shell.hidden.remove(pane);
                                     crate::dock::close(&mut self.dock, pane);
                                 }
                             }
