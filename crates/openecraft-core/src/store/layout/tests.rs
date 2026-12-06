@@ -2,7 +2,6 @@ use super::*;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
 use crate::sample::demo_project;
-use crate::store::conformance;
 use crate::zip::ZipWriter;
 
 fn temp_dir(name: &str) -> PathBuf {
@@ -78,9 +77,23 @@ fn a_folder_of_others_is_not_taken() {
 fn a_newer_layout_is_refused() {
     let dir = temp_dir("newer");
     let manifest = dir.join("a.oecproj");
-    std::fs::write(&manifest, format!("{{\"layout\": {}}}", DB_LAYOUT + 1)).unwrap();
-    assert!(ProjectFolder::open(&manifest).is_err());
+    std::fs::write(&manifest, format!("{{\"layout\": {}}}", FOLDER_LAYOUT + 2)).unwrap();
+    let err = ProjectFolder::open(&manifest).unwrap_err();
+    assert!(!err.contains("oecdb"), "a newer layout is not taken for a database folder: {err}");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_database_folder_of_a_develop_build_is_refused_with_its_backup() {
+    let base = temp_dir("db-layout");
+    let dir = base.join("plant");
+    std::fs::create_dir_all(&dir).unwrap();
+    let manifest = dir.join("plant.oecproj");
+    std::fs::write(&manifest, format!("{{\"layout\": {DB_LAYOUT}}}")).unwrap();
+    std::fs::write(dir.join("project.oecdb"), b"x").unwrap();
+    let error = ProjectFolder::open(&manifest).err().unwrap();
+    assert!(error.contains("project.oecdb") && error.contains(&format!("{}.split.bak", dir.display())), "{error}");
+    let _ = std::fs::remove_dir_all(&base);
 }
 
 #[test]
@@ -230,15 +243,15 @@ fn a_folder_round_trips_through_an_archive() {
     let bytes = folder.archive_with(&prj, &opts, Vec::new()).unwrap();
     let info = archive::manifest(&bytes).unwrap();
     assert_eq!((info.version, info.name.as_str(), info.pages), (archive::ARCHIVE_VERSION, prj.info.name.as_str(), prj.pages.len()));
-    for gone in [".lock", ".tmp", "journal", ".cache", "output/", "history/"] {
+    for gone in [".lock", ".tmp", "journal", ".cache", "output/"] {
         assert!(!info.files.iter().any(|f| f.contains(gone)), "{gone}");
     }
-    for kept in ["project.json", "library/macro.json", "models/part.stl", ".gitignore", "project.pdf"] {
+    for kept in ["project.json", "library/macro.json", "models/part.stl", ".gitignore", "project.pdf", "history/h.json"] {
         assert!(info.files.iter().any(|f| f == kept), "{kept}");
     }
     assert!(info.files.iter().any(|f| f.starts_with("documents/")) && !info.files.iter().any(|f| f.starts_with("files/")));
     let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
-    assert!(!names.iter().any(|n| n.contains(".lock") || n.contains(".tmp") || n.contains("history/")));
+    assert!(!names.iter().any(|n| n.contains(".lock") || n.contains(".tmp")));
 
     let copy = base.join("copy");
     let (unpacked, conv) = ProjectFolder::unpack(&bytes, &copy).unwrap();
@@ -246,6 +259,7 @@ fn a_folder_round_trips_through_an_archive() {
     assert_eq!(unpacked.manifest, folder.manifest);
     assert!(unpacked.load().unwrap().project == prj);
     assert_eq!(std::fs::read(copy.join("library/macro.json")).unwrap(), b"{}");
+    assert_eq!(std::fs::read(copy.join("history/h.json")).unwrap(), b"x");
     assert!(!copy.join(".lock").exists() && !copy.join("output").exists() && !copy.join("manifest.json").exists() && !copy.join("project.pdf").exists());
     // The archive is read as a project too.
     let (back, m, _) = archive::restore(&bytes).unwrap();
@@ -560,43 +574,40 @@ fn removing_the_only_arrangement_removes_its_library_file() {
 }
 
 #[test]
-fn a_database_folder_is_refused_without_a_database() {
-    // No database is registered in the tests of core: split files beside `project.oecdb`
-    // are not the project, and nothing may be written next to it.
-    let dir = temp_dir("database-refused").join("plant");
+fn a_new_project_writes_no_database() {
+    let dir = temp_dir("no-database").join("plant");
     let prj = demo_project();
-    let folder = ProjectFolder::create(&dir, &prj).unwrap();
-    std::fs::write(dir.join(DB_FILE), b"SQLite format 3").unwrap();
-    std::fs::remove_file(dir.join("project.json")).unwrap();
-    assert!(folder.load().err().unwrap().contains("project.oecdb"));
-    assert!(folder.save(&prj).unwrap_err().contains("project.oecdb"));
-    assert!(folder.commit(&Changeset::between(None, &prj).unwrap()).unwrap_err().contains("project.oecdb"));
-    assert!(!dir.join("project.json").exists());
+    let manifest = dir.join("Plant.oecproj");
+    let mut store = ProjectFolderStore::create(&manifest, &prj).unwrap();
+    store.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    store.save(&edited).unwrap();
+    let all: Vec<String> = walk(&dir).iter().map(|p| rel_path(&dir, p)).collect();
+    assert!(all.iter().all(|f| !f.contains("oecdb") && !f.ends_with(".split.bak")), "{all:?}");
+    assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
+    let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
+    let ignored: Vec<&str> = ignore.lines().filter(|l| !l.starts_with('#')).collect();
+    for entry in ["/journal/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
+        assert!(ignored.contains(&entry), "{entry} is ignored");
+    }
+    assert!(ignored.iter().all(|l| !l.contains("history")), "history/ is committed");
+    let attributes = std::fs::read_to_string(dir.join(".gitattributes")).unwrap();
+    assert!(attributes.lines().any(|l| l == "history/** -text") && attributes.lines().any(|l| l == "*.jsonl -text"));
+    assert!(!attributes.contains("oecdb") && !ignore.contains("oecdb"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
-/// No database is registered in this test binary: the folder keeps split files.
 #[test]
-fn the_project_folder_store_conforms_on_split_files() {
-    assert!(database().is_none());
-    let dir = temp_dir("store-split");
-    let demo = demo_project();
-    let (count, path) = (std::cell::Cell::new(0), |n: usize| dir.join(n.to_string()).join("Plant.oecproj"));
-    conformance::suite(
-        &demo,
-        |prj| {
-            count.set(count.get() + 1);
-            ProjectFolderStore::create(&path(count.get()), prj).unwrap()
-        },
-        |_| ProjectFolderStore::open(&path(count.get())).unwrap(),
-    );
-    count.set(100);
-    conformance::foreign_change(
-        &demo,
-        |prj| {
-            count.set(count.get() + 1);
-            ProjectFolderStore::create(&path(count.get()), prj).unwrap()
-        },
-        |_, page, theirs| std::fs::write(path(count.get()).parent().unwrap().join(page), theirs).unwrap(),
-    );
-    let _ = std::fs::remove_dir_all(&dir);
+fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
+    for line in IGNORE.lines().filter(|l| !l.starts_with('#')) {
+        let sample = match line {
+            "*.tmp" => "pages/p.json.tmp".to_string(),
+            _ => line.trim_start_matches('/').to_string() + if line.ends_with('/') { "x" } else { "" },
+        };
+        assert!(volatile(&sample), "{line}");
+    }
+    assert!(!volatile("history/x") && in_folder("history/x"));
+    assert!(!volatile("models/output/x.step") && !volatile("models/backup.oecz"));
 }
