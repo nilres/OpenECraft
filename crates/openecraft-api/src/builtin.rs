@@ -340,7 +340,7 @@ pub const TYPED: &[&str] = &[
     "set_frame", "delete_frame", "set_default_frame", "set_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template",
     "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_bus_system", "connect_ports", "create_bus_cables",
-    "disconnect_port",
+    "disconnect_port", "import_automationml",
     // terminals
     "set_terminal", "set_jumper_kind", "set_strip", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices

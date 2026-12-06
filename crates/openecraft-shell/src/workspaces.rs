@@ -88,6 +88,9 @@ pub struct Layout {
     /// Where the windows of projects are, by project number.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub project_windows: Vec<(u32, crate::pane_windows::WindowPlace)>,
+    /// The panes hidden to an edge of the dock.
+    #[serde(skip_serializing_if = "crate::dock::Hidden::is_empty")]
+    pub hidden: crate::dock::Hidden,
 }
 
 /// Adds a layout or replaces the one with the same name; names are trimmed, empty

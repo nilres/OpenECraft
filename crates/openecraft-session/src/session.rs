@@ -681,8 +681,21 @@ impl Session {
         !self.open.is_empty()
     }
 
-    /// Adds `op` to the open ones; setting a property twice (every frame of a drag) leaves one op.
+    /// Adds `op` to the open ones; setting a property or a field twice (every frame of a drag, every
+    /// keystroke) leaves one op.
     fn open_op(&mut self, op: Op) {
+        if let Op::Typed(TypedOp::SetField { before: field, after }) = &op {
+            let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetField { .. }))).map_or(0, |i| i + 1);
+            let same = self.open[found..].iter().rposition(|o| matches!(o, Op::Typed(TypedOp::SetField { before: x, .. }) if x.name() == field.name()));
+            if let Some(i) = same {
+                let Op::Typed(TypedOp::SetField { before, after: now }) = &mut self.open[found + i] else { return };
+                *now = after.clone();
+                if before == now {
+                    self.open.remove(found + i);
+                }
+                return;
+            }
+        }
         // shortcut: scans back over the open property ops, upgrade to an index when a drag of thousands of objects shows in a profile.
         if let Op::Typed(TypedOp::SetProp { object, prop, after, .. }) = &op {
             let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetProp { .. }))).map_or(0, |i| i + 1);

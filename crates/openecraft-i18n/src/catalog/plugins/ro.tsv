@@ -70,6 +70,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribuie o definiție de funcție unui simbol plasat (denumirile și schema sunt preluate)
 Asynchronous motors add to the short-circuit current	Motoarele asincrone contribuie la curentul de scurtcircuit
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configurare hardware automată: stații pentru CPU-uri și cuploare de magistrală, sisteme de magistrală, carduri la stații, sloturi, adrese de start, adrese de puncte, adrese IP și o topologie liniară
+AutomationML content	Conținut AutomationML
 Back to the default rules first	Mai întâi revenire la regulile implicite
 Back to the default strategy first	Mai întâi revenire la strategia implicită
 Back to the place above the project name	Înapoi la locul de deasupra numelui proiectului

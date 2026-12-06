@@ -22,8 +22,8 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
-A let line is a variable, not an element	Egy let sor változó, nem elem
 A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
+A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható

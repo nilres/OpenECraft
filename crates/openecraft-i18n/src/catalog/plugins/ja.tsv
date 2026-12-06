@@ -67,6 +67,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
 Asynchronous motors add to the short-circuit current	誘導電動機が短絡電流に寄与する
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	自動ハードウェア構成: CPU とバスカプラーのステーション、バスシステム、カードのステーションへの割り当て、スロット、開始アドレス、ポイントアドレス、IP アドレス、ライントポロジー
+AutomationML content	AutomationML の内容
 Back to the default rules first	先に既定のルールに戻す
 Back to the default strategy first	先に既定の加工方針に戻す
 Back to the place above the project name	プロジェクト名の上の位置に戻す

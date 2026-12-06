@@ -701,6 +701,7 @@ Divider	セパレーター
 Do not look for updates	更新を確認しない
 Do the gesture…	ジェスチャーを行ってください…
 Dock	ドッキング
+Dock pane	ペインをドッキング
 Document {} embedded ({})	ドキュメント {} を埋め込みました ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	今回 OpenECraft を閉じるときにはダウンロードした更新をインストールしません。次回の起動時に再び提示されます
 Does not offer this release of OpenECraft again; a newer one is offered as before	この OpenECraft のリリースを再び提示しません。より新しいリリースは今までどおり提示されます
@@ -1022,10 +1023,12 @@ Heights above floor (IEC 60204-1)	床面からの高さ (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	クリック、移動、スクロールの間押したままにします。macOS では Ctrl は Cmd です。
 Help	ヘルプ
 Hide PV modules	PVモジュールを非表示
+Hide pane to edge	ペインを端に隠す
 Hide the Discord button (shown again in Settings › Appearance)	Discord ボタンを隠す (設定 › 外観 で再表示)
 Hide the details, the buttons and the note	詳細、ボタン、メモを隠す
 Hide the groups you do not need and put the commands you use most into own groups.	不要なグループを非表示にし、よく使うコマンドを独自のグループにまとめます。
 Hide the levels below	下位の階層を隠す
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	アクティブなペインをウィンドウの端のタブに隠します。ポインターがタブの上にある間、ペインが表示されます
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
@@ -1878,6 +1881,7 @@ Put into the schematic	回路図に入れる
 Put into the vault	Vault に格納
 Put the pane back into the main window	ペインをメインウィンドウに戻します
 Put the pane back into the workspace	ペインをワークスペースに戻す
+Puts a pane hidden to an edge back into the workspace	端に隠したペインをワークスペースに戻します
 Puts every device of the simulation back to rest and its time to zero	シミュレーションのすべてのデバイスを初期状態に戻し、時間をゼロに戻します
 Puts the project into the folder it was opened from	プロジェクトを開いたフォルダーにプロジェクトを格納します
 Quick guide	クイックガイド

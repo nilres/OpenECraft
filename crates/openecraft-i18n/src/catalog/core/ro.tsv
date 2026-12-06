@@ -22,8 +22,8 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
-A let line is a variable, not an element	O linie let este o variabilă, nu un element
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
+A let line is a variable, not an element	O linie let este o variabilă, nu un element
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}

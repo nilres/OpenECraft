@@ -713,6 +713,7 @@ Divider	Skillevæg
 Do not look for updates	Søg ikke efter opdateringer
 Do the gesture…	Udfør bevægelsen…
 Dock	Fastgør
+Dock pane	Fastgør panel
 Document {} embedded ({})	Dokumentet {} er integreret ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installerer ikke den hentede opdatering, når du lukker OpenECraft denne gang; den tilbydes igen ved næste start
 Does not offer this release of OpenECraft again; a newer one is offered as before	Tilbyder ikke denne version af OpenECraft igen; en nyere tilbydes som før
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Højder over gulv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Holdes nede ved klik, flytning eller rulning. Ctrl er Cmd på macOS.
 Help	Hjælp
 Hide PV modules	Skjul solcellemoduler
+Hide pane to edge	Skjul panel ved kanten
 Hide the Discord button (shown again in Settings › Appearance)	Skjul Discord-knappen (vises igen under Indstillinger › Udseende)
 Hide the details, the buttons and the note	Skjul detaljerne, knapperne og noten
 Hide the groups you do not need and put the commands you use most into own groups.	Skjul de grupper, du ikke har brug for, og læg de mest brugte kommandoer i egne grupper.
 Hide the levels below	Skjul niveauerne nedenunder
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Skjuler det aktive panel til en fane ved dets kant af vinduet; panelet vises, mens markøren er over fanen
 Highest phase unbalance	Højeste faseubalance
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Højeste spænding (tomgang ved laveste temperatur), middel- og laveste spænding (ved maksimal effekt ved middel- og højeste temperatur), strøm ved maksimal effekt, spidseffekt
 Highest: the lowest voltage	Højeste: den laveste spænding
@@ -1911,6 +1914,7 @@ Put into the schematic	Sæt i diagrammet
 Put into the vault	Læg i vaulten
 Put the pane back into the main window	Sæt panelet tilbage i hovedvinduet
 Put the pane back into the workspace	Sæt panelet tilbage i arbejdsområdet
+Puts a pane hidden to an edge back into the workspace	Sætter et panel skjult ved en kant tilbage i arbejdsområdet
 Puts every device of the simulation back to rest and its time to zero	Sætter alle simuleringens enheder tilbage i hvile og dens tid til nul
 Puts the project into the folder it was opened from	Lægger projektet i den mappe, det blev åbnet fra
 Quick guide	Hurtigvejledning

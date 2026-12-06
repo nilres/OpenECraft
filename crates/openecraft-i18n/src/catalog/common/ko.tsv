@@ -258,6 +258,7 @@ Identifier	식별자
 Identifying letter	식별 문자
 Image	이미지
 Import	가져오기
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Incomplete	미완료
 Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
@@ -711,6 +712,7 @@ Tested by	시험자
 Text	텍스트
 Text to find	찾을 텍스트
 Texts	텍스트
+The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로

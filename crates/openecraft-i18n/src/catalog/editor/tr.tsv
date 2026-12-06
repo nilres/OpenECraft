@@ -713,6 +713,7 @@ Divider	Ayırıcı
 Do not look for updates	Güncelleme arama
 Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
+Dock pane	Paneli yerleştir
 Document {} embedded ({})	{} belgesi gömüldü ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
 Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Zeminden yükseklikler (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tıklarken, taşırken veya kaydırırken basılı tutulur. macOS'ta Ctrl, Cmd'dir.
 Help	Yardım
 Hide PV modules	PV modüllerini gizle
+Hide pane to edge	Paneli kenara gizle
 Hide the Discord button (shown again in Settings › Appearance)	Discord düğmesini gizle (Ayarlar › Görünüş altında yeniden gösterilir)
 Hide the details, the buttons and the note	Ayrıntıları, düğmeleri ve notu gizle
 Hide the groups you do not need and put the commands you use most into own groups.	İhtiyacınız olmayan grupları gizleyin, en çok kullandığınız komutları kendi gruplarınıza koyun.
 Hide the levels below	Alt seviyeleri gizle
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Etkin paneli penceredeki kendi kenarında bir sekmeye gizler; işaretçi sekmenin üzerindeyken panel görünür
 Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
@@ -1911,6 +1914,7 @@ Put into the schematic	Şemaya ekle
 Put into the vault	Kasaya koy
 Put the pane back into the main window	Paneli ana pencereye geri koy
 Put the pane back into the workspace	Paneli çalışma alanına geri koy
+Puts a pane hidden to an edge back into the workspace	Kenara gizlenmiş bir paneli çalışma alanına geri koyar
 Puts every device of the simulation back to rest and its time to zero	Simülasyonun tüm cihazlarını durağan duruma, zamanını da sıfıra döndürür
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Quick guide	Hızlı kılavuz
