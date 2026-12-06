@@ -910,7 +910,7 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
                 commit = Some(String::new());
             }
         }
-        if !d.format.is_empty() && origin == Origin::Model && failure.is_none() && d.allows(OverrideLevel::Object) && icons::button(ui, Icon::Lock, tr("Freeze the value of the format as a value of its own")).clicked() {
+        if !d.format.is_empty() && origin == Origin::Model && failure.is_none() && d.allows(OverrideLevel::Object) && icons::button(ui, Icon::Freeze, tr("Freeze the value of the format as a value of its own")).clicked() {
             freeze = true;
         }
     });
