@@ -20,7 +20,7 @@ jobs:
     if: ${{ github.event_name == 'release' && !github.event.release.prerelease && !github.event.repository.private }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
       - name: Post the release
@@ -33,10 +33,10 @@ jobs:
     runs-on: ubuntu-24.04
     concurrency: discord-youtube
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: youtube-seen.txt
           key: discord-youtube-${{ github.run_id }}
@@ -47,7 +47,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 .github/scripts/discord.py youtube youtube-seen.txt
       - if: ${{ steps.post.outputs.changed == 'true' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: youtube-seen.txt
           key: discord-youtube-${{ github.run_id }}

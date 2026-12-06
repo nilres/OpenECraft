@@ -1129,6 +1129,7 @@ Inserted {}	已插入 {}
 Inside temperature	内部温度
 Inside without cooling	无冷却时的内部温度
 Install OpenECraft {}	安装 OpenECraft {}
+Install OpenECraft {} by hand	手动安装 OpenECraft {}
 Install update	安装更新
 Install updates automatically	自动安装更新
 Installation conditions of the conductors	导体的敷设条件
@@ -1584,6 +1585,7 @@ Open or create a project first	请先打开或新建一个项目
 Open project	打开项目
 Open project server	打开项目服务器
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	从 Autodesk Vault 打开项目和文件，将项目、导出和 3D 模型放入 Vault
+Open the disk image	打开磁盘映像
 Open the project	打开项目
 Open the selection: its properties, in the floor plan its face	打开所选内容：其属性，在平面图中为其面
 Open to {}: wires cross beside the mounting plates	向 {} 开放：导线在安装板旁边穿过
@@ -1611,6 +1613,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft 已
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft 已更新到版本 {}。以下是自您上次使用的版本以来各版本的新功能：
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} 现已推出
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} 已下载，但无法安装
 OpenECraft {} is installed and starts next time	OpenECraft {} 已安装，将在下次启动时使用
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} 将在关闭 OpenECraft 时安装
 OpenECraft {} is not installed when you close OpenECraft this time	这次关闭 OpenECraft 时不会安装 OpenECraft {}
@@ -1625,6 +1628,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	正在打开 {}…
 Opens	开启方式
 Opens its properties (in the 3D view: turns the view to it)	打开其属性（在三维视图中：将视图转向它）
+Opens the downloaded disk image: drag OpenECraft into Applications	打开已下载的磁盘映像：将 OpenECraft 拖到“应用程序”中
 Opens the page of the release	打开该版本的页面
 Opens the pages for printing in the browser with its print dialog	在浏览器中打开页并使用其打印对话框打印
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	将其他程序（如 Elektroplanung (.epr)）的项目文件作为新项目打开
@@ -2441,6 +2445,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景
 The dictionary is empty: collect the texts from the project.	词典为空：请从项目中收集文本。
+The disk image could not be opened	无法打开磁盘映像
 The door seen from the front: door devices and cutouts	从正面看柜门：柜门设备和开孔
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	从内侧看柜门（镜像）：线槽和柜门后的接线
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	仅当此文字（含占位符）不为空时才绘制该元素，例如修订表的行
@@ -2802,6 +2807,7 @@ inherited: {}	继承：{}
 kW	kW
 known	已知
 low side at the rear	低侧在后
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS 不允许 OpenECraft 替换 {}：请在“系统设置 › 隐私与安全性 › App 管理”中允许 OpenECraft，或手动安装已下载的版本
 male	插针
 manual	手动
 max. {} °C	最高 {} °C
