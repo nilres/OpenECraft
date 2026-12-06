@@ -708,7 +708,7 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     prj.layout.enclosures.push(e);
     prj.pages.push(page);
     let pi = prj.pages.len() - 1;
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, pi, &Opts::default());
     let entries: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.contains("  -ADI")).collect();
@@ -745,7 +745,7 @@ fn a_mounting_page_lists_the_numbered_tags_in_a_legend() {
     prj.layout.enclosures.push(e);
     prj.pages.push(page);
     let pi = prj.pages.len() - 1;
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, pi, &Opts::default());
     let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();

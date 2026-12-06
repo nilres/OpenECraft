@@ -176,11 +176,14 @@ impl Project {
         if tags.is_empty() || symbols.is_some_and(|ids| ids.is_empty()) {
             return;
         }
-        self.each_symbol_mut(|names, s| {
-            if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
-                s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
-            }
-        });
+        self.each_ref_mut(
+            |names, _, s| {
+                if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
+                    s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+            |_, _, _| {},
+        );
     }
 
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
