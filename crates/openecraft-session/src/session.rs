@@ -677,6 +677,11 @@ impl Session {
         Ok(())
     }
 
+    /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
+    pub fn can_undo(&self) -> bool {
+        self.history.can_undo() || self.has_open_ops()
+    }
+
     /// Whether ops wait for the end of the gesture.
     pub fn has_open_ops(&self) -> bool {
         !self.open.is_empty()
@@ -1389,7 +1394,7 @@ impl Session {
     pub fn undo(&mut self) {
         if !self.open.is_empty() && !self.history.can_undo() {
             self.open.clear();
-            self.history.revert(&mut self.prj.project);
+            self.history.drop_uncommitted(&mut self.prj.project);
             return;
         }
         self.open.clear();

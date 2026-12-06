@@ -138,3 +138,24 @@ fn a_limit_switched_off_stays_while_shown() {
     .drop_without_applying_deltas();
     assert_eq!(v, Some(false));
 }
+
+#[test]
+fn undo_from_the_ribbon_drops_an_open_edit_of_a_fresh_project() {
+    use crate::commands::Cmd;
+    let (ctx, mut app) = app();
+    assert!(!app.session.history.can_undo());
+    let start = app.session.prj.electrical.clone();
+    let mut el = start.clone();
+    el.supply.voltage = 230.0;
+    app.open_electrical(el);
+    let rev = app.session.history.rev;
+    assert!(app.cmd_enabled(Cmd::Undo), "Undo is offered for the open edit");
+    app.run(&ctx, Cmd::Undo);
+    assert_eq!(app.session.prj.electrical, start);
+    assert!(!app.session.has_open_ops());
+    assert!(app.session.history.rev > rev, "a new revision for the caches");
+    assert!(!app.cmd_enabled(Cmd::Undo));
+    app.session.commit(true);
+    assert_eq!(app.session.prj.electrical, start);
+    assert!(!app.session.history.can_undo(), "no step of the dropped edit");
+}

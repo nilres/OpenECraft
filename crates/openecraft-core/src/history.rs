@@ -293,6 +293,20 @@ impl History {
         }
     }
 
+    /// Drops what was changed in `prj` since the last commit, as an undo does: `prj` back to the
+    /// committed project under a new revision whose change set names what came back, so that
+    /// caches built from the dropped changes are built again.
+    pub fn drop_uncommitted(&mut self, prj: &mut Project) {
+        let set = crate::engine::Patch::between(self.engine.project(), prj).map_or_else(ChangeSet::default, |p| ChangeSet::of_patch(&p));
+        self.revert(prj);
+        prj.settle_device_refs();
+        self.rev += 1;
+        self.changes.push((self.rev, set));
+        if self.changes.len() > MAX_CHANGES {
+            self.changes.remove(0);
+        }
+    }
+
     /// Puts `prj` back to the committed project, dropping what was changed since.
     pub fn revert(&self, prj: &mut Project) {
         // Undo takes objects away, not their ids: the counter goes on after them.

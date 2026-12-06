@@ -28,7 +28,7 @@ impl App {
             return false;
         }
         match cmd {
-            Cmd::Undo => self.session.history.can_undo(),
+            Cmd::Undo => self.session.can_undo(),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
