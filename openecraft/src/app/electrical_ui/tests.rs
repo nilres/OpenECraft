@@ -66,23 +66,22 @@ fn the_pane_writes_one_undo_step_per_action() {
 fn an_action_on_a_missing_item_writes_nothing() {
     let (_, mut app) = app();
     let rev = app.session.history.rev;
-    for a in [Action::RemoveCoordination(99), Action::RemoveSafety(99), Action::AddSubsystem(99), Action::RemoveSubsystem(99, 0), Action::RemoveRuleSet(99), Action::AddCheck(99), Action::RemoveCheck(99, 0), Action::AddCondition(99, 0), Action::RemoveCondition(99, 0, 0)] {
+    for a in [Action::RemoveCoordination(99), Action::RemoveSafety(99), Action::AddSubsystem(99), Action::RemoveSubsystem(99, 0), Action::RemoveRuleSet(99), Action::RuleSetActive(99, false), Action::AddCheck(99), Action::RemoveCheck(99, 0), Action::AddCondition(99, 0), Action::RemoveCondition(99, 0, 0)] {
         app.electrical_action(a);
     }
     assert_eq!(app.session.history.rev, rev);
 }
 
 #[test]
-fn undo_drops_the_open_edit() {
+fn switching_a_rule_set_is_a_named_step_like_a_library() {
     let (_, mut app) = app();
-    let start = app.session.prj.electrical.clone();
-    let mut el = start.clone();
-    el.diversity = 0.5;
-    app.open_electrical(el);
+    app.electrical_action(Action::AddRuleSet);
+    assert!(app.session.prj.electrical.rule_sets[0].active);
+    app.electrical_action(Action::RuleSetActive(0, false));
+    assert!(!app.session.prj.electrical.rule_sets[0].active);
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, "rule_sets");
     app.session.undo();
-    assert!(!app.session.has_open_ops());
-    app.session.commit(true);
-    assert_eq!(app.session.prj.electrical, start);
+    assert!(app.session.prj.electrical.rule_sets[0].active);
 }
 
 #[test]

@@ -139,6 +139,8 @@ enum Action {
     Library(String, bool),
     AddRuleSet,
     RemoveRuleSet(usize),
+    /// Verifies against the customer rule set (index) or no longer.
+    RuleSetActive(usize, bool),
     /// Adds a check to the rule set.
     AddCheck(usize),
     /// Removes the check (rule set, check).
@@ -279,6 +281,11 @@ impl App {
                 });
                 self.electrical_ui.rule_set = None;
             }
+            Action::RuleSetActive(i, on) => self.electrical_step("rule_sets", |el| {
+                if let Some(r) = el.rule_sets.get_mut(i) {
+                    r.active = on;
+                }
+            }),
             Action::AddCheck(ri) => self.electrical_step("rule_sets", |el| {
                 if let Some(r) = el.rule_sets.get_mut(ri) {
                     r.checks.push(Check { require: Condition { field: "description".into(), ..Default::default() }, ..Default::default() });
@@ -558,9 +565,12 @@ impl App {
                 self.export(ctx, "rule_sets.json".into(), (tr("OpenECraft rule sets"), "json"), json);
             }
         });
-        for (i, r) in el.rule_sets.iter_mut().enumerate() {
+        for (i, r) in el.rule_sets.iter().enumerate() {
             ui.horizontal(|ui| {
-                ui.checkbox(&mut r.active, "").on_hover_text(tr("Verify the project against it"));
+                let mut on = r.active;
+                if ui.checkbox(&mut on, "").on_hover_text(tr("Verify the project against it")).changed() {
+                    actions.push(Action::RuleSetActive(i, on));
+                }
                 let selected = self.electrical_ui.rule_set == Some(i);
                 if ui.selectable_label(selected, if r.name.is_empty() { "?" } else { r.name.as_str() }).clicked() {
                     self.electrical_ui.rule_set = if selected { None } else { Some(i) };
