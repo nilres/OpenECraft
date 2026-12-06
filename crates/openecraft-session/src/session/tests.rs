@@ -816,6 +816,54 @@ mod typed {
         assert_eq!(s.history.undo_steps(), steps + 1);
     }
 
+    /// The ops that replace the first two wires of the first page with wires of colour `color`.
+    fn colour_wires(s: &Session, color: &str) -> Vec<Op> {
+        use openecraft_core::engine::Object;
+        let pg = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap();
+        pg.wires[..2]
+            .iter()
+            .map(|w| {
+                let mut after = w.clone();
+                after.color = color.into();
+                Op::Typed(TypedOp::Update { object: w.id, page: pg.id, before: Object::Wire(Box::new(w.clone())), after: Object::Wire(Box::new(after)) })
+            })
+            .collect()
+    }
+
+    #[test]
+    fn typing_into_the_field_of_whole_objects_is_one_op_per_object() {
+        let (mut s, _) = session();
+        let steps = s.history.undo_steps();
+        let start = s.prj.pages.clone();
+        for color in ["B", "BU", "BU WH"] {
+            let ops = colour_wires(&s, color);
+            s.apply_ops(ops).unwrap();
+        }
+        assert!(s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        let entry = s.history.log().entries().last().unwrap();
+        assert_eq!(entry.txn.ops.len(), 2, "one op per wire");
+        s.undo();
+        assert!(s.prj.pages == start);
+        // Typed back to where it began: no op, no step.
+        let colors: Vec<String> = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap().wires[..2].iter().map(|w| w.color.clone()).collect();
+        let ops = colour_wires(&s, "RD");
+        s.apply_ops(ops).unwrap();
+        let back: Vec<Op> = colour_wires(&s, "")
+            .into_iter()
+            .zip(&colors)
+            .map(|(op, c)| match op {
+                Op::Typed(TypedOp::Update { object, page, before, after: openecraft_core::engine::Object::Wire(mut w) }) => {
+                    w.color = c.clone();
+                    Op::Typed(TypedOp::Update { object, page, before, after: openecraft_core::engine::Object::Wire(w) })
+                }
+                op => op,
+            })
+            .collect();
+        s.apply_ops(back).unwrap();
+        assert!(!s.has_open_ops());
+    }
+
     #[test]
     fn a_failing_op_changes_nothing() {
         let (mut s, id) = session();

@@ -51,10 +51,55 @@ fn status_color(s: Status) -> Color32 {
     }
 }
 
-fn tags_edit(ui: &mut egui::Ui, tags: &mut Vec<String>, hint: &str, width: f32) {
-    let mut text = tags.join(" ");
-    if ui.add(egui::TextEdit::singleline(&mut text).hint_text(hint).desired_width(width)).changed() {
-        *tags = text.split_whitespace().map(String::from).collect();
+/// A single-line field over `value`, the text as the project holds it (trimmed, tags joined by
+/// blanks). While the field has the focus it shows the text as typed, kept in egui's temporary
+/// memory, so that a blank typed between two words survives the trimming of each frame. Gives
+/// the text as typed when it changed in this frame.
+fn typed_text(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, value: &str, hint: &str, width: f32) -> (egui::Response, Option<String>) {
+    let id = ui.make_persistent_id(salt);
+    let typed = id.with("typed");
+    let mut text = ui.data(|d| d.get_temp::<String>(typed)).unwrap_or_else(|| value.to_string());
+    let r = ui.add(egui::TextEdit::singleline(&mut text).id(id).hint_text(hint).desired_width(width));
+    let changed = r.changed().then(|| text.clone());
+    if r.has_focus() {
+        ui.data_mut(|d| d.insert_temp(typed, text));
+    } else {
+        ui.data_mut(|d| d.remove::<String>(typed));
+    }
+    (r, changed)
+}
+
+/// The device tags of a text, separated by blanks.
+fn parse_tags(text: &str) -> Vec<String> {
+    text.split_whitespace().map(String::from).collect()
+}
+
+fn tags_edit(ui: &mut egui::Ui, salt: impl std::hash::Hash + std::fmt::Debug, tags: &mut Vec<String>, hint: &str, width: f32) {
+    if let (_, Some(text)) = typed_text(ui, salt, &tags.join(" "), hint, width) {
+        *tags = parse_tags(&text);
+    }
+}
+
+/// The values of the hose form that apply to every wire of the hose.
+#[derive(Clone, Debug, PartialEq)]
+struct HoseProps {
+    medium: Option<Medium>,
+    size: String,
+    color: String,
+    length: f32,
+    hose: Option<fluid::HoseConfig>,
+}
+
+/// Sets the hose form's values on a wire: the properties `props` (texts trimmed) where given, and
+/// the hose number `number` where given, fixed unless empty (as `wirenum::set`).
+fn set_hose(w: &mut Wire, props: Option<&HoseProps>, number: Option<&str>) {
+    if let Some(p) = props {
+        (w.medium, w.cross_section, w.color, w.length) = (p.medium, p.size.trim().to_string(), p.color.trim().to_string(), p.length);
+        w.hose = p.hose.clone();
+    }
+    if let Some(n) = number {
+        w.number = n.trim().to_string();
+        w.number_fixed = !w.number.is_empty();
     }
 }
 
@@ -74,7 +119,7 @@ impl App {
         }
         ui.separator();
         let number_now = openecraft_core::wirenum::number_of(&self.session.prj, &net);
-        let mut number = number_now.clone();
+        let mut number = None;
         let first = openecraft_core::wirenum::wires_of(&self.session.prj, &net).first().map(|w| (w.medium, w.cross_section.clone(), w.color.clone(), w.length));
         let (mut m, mut s, mut c, mut l) = first.clone().unwrap_or((None, String::new(), String::new(), 0.0));
         let config_now = fluid::config_of(&self.session.prj, &net);
@@ -82,7 +127,7 @@ impl App {
         let defaults = self.session.prj.fluid.clone();
         egui::Grid::new("hoseprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Hose number"));
-            ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0));
+            number = typed_text(ui, "hnumber", &number_now, tr("not numbered"), 90.0).1;
             ui.end_row();
             ui.label(tr("Type"));
             egui::ComboBox::from_id_salt("hline").selected_text(cfg.line.title()).show_ui(ui, |ui| {
@@ -95,10 +140,12 @@ impl App {
             medium_combo(ui, "hmedium", &mut m, defaults.medium);
             ui.end_row();
             ui.label(tr("Nominal size"));
-            ui.add(egui::TextEdit::singleline(&mut s).hint_text(&defaults.size).desired_width(90.0)).on_hover_text(tr("Outer diameter (e.g. 8 mm) or DN"));
+            let (r, typed) = typed_text(ui, "hsize", &s, &defaults.size, 90.0);
+            r.on_hover_text(tr("Outer diameter (e.g. 8 mm) or DN"));
+            s = typed.map_or(s.clone(), |t| t.trim().to_string());
             ui.end_row();
             ui.label(tr("Colour"));
-            ui.add(egui::TextEdit::singleline(&mut c).hint_text(&defaults.color).desired_width(90.0));
+            c = typed_text(ui, "hcolor", &c, &defaults.color, 90.0).1.map_or(c.clone(), |t| t.trim().to_string());
             ui.end_row();
             ui.label(tr("Length"));
             ui.add(egui::DragValue::new(&mut l).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
@@ -125,23 +172,13 @@ impl App {
                 ui.weak(tr_fmt!("Routed in {}: {} m, {} bends", r.enclosure, format!("{:.2}", r.length), r.bends));
             }
         }
-        let props = first != Some((m, s.clone(), c.clone(), l)) || cfg != config_now;
-        if !props && number == number_now {
+        let props = (first != Some((m, s.clone(), c.clone(), l)) || cfg != config_now).then(|| HoseProps { medium: m, size: s, color: c, length: l, hose: (!cfg.is_default()).then_some(cfg) });
+        let number = number.filter(|n| n.trim() != number_now);
+        if props.is_none() && number.is_none() {
             return;
         }
         // The hose and its number as one change of each wire, open while the user types or drags.
-        let hose = (!cfg.is_default()).then(|| cfg.clone());
-        let ops = wire_ops(&self.session.prj, &net, |w| {
-            if props {
-                (w.medium, w.cross_section, w.color, w.length) = (m, s.trim().to_string(), c.trim().to_string(), l);
-                w.hose = hose.clone();
-            }
-            if number != number_now {
-                // As `wirenum::set` with a fixed number.
-                w.number = number.trim().to_string();
-                w.number_fixed = !w.number.is_empty();
-            }
-        });
+        let ops = wire_ops(&self.session.prj, &net, |w| set_hose(w, props.as_ref(), number.as_deref()));
         // Made from the project's own wires: the ops fit.
         _ = self.session.apply_ops(ops);
     }
@@ -175,24 +212,20 @@ pub(super) enum Action {
     RemoveLoop(String),
 }
 
-/// The op that sets a field of the project, now `before`, to `after`.
-fn field_op(before: FieldValue, after: FieldValue) -> Op {
-    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) })
-}
 
 /// The fluid settings `after` instead of the project's, as an edit that stays open while the user
 /// types or drags: one undo step at the commit after the gesture.
 pub(super) fn open_fluid(session: &mut Session, after: fluid::FluidSettings) {
     if after != session.prj.fluid {
         // Made from the project's own field: the op fits.
-        _ = session.apply_ops(vec![field_op(FieldValue::fluid(session.prj.fluid.clone()), FieldValue::fluid(after))]);
+        _ = session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::fluid(session.prj.fluid.clone()), FieldValue::fluid(after)))]);
     }
 }
 
 /// The PCT loops `after` instead of the project's, as an open edit like [`open_fluid`].
 pub(super) fn open_loops(session: &mut Session, after: Vec<PctLoop>) {
     if after != session.prj.pct_loops {
-        _ = session.apply_ops(vec![field_op(FieldValue::pct_loops(session.prj.pct_loops.clone()), FieldValue::pct_loops(after))]);
+        _ = session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::pct_loops(session.prj.pct_loops.clone()), FieldValue::pct_loops(after)))]);
     }
 }
 
@@ -205,7 +238,7 @@ fn step(session: &mut Session, command: &str, before: FieldValue, after: FieldVa
         session.commit(true);
     }
     // Made from the project's own field: the op fits.
-    _ = session.edit_ops(Origin::Editor, command, vec![field_op(before, after)]);
+    _ = session.edit_ops(Origin::Editor, command, vec![Op::Typed(TypedOp::set_field(before, after))]);
 }
 
 /// Does what the user asked for in the pane.
@@ -382,7 +415,7 @@ fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<Repo
                 });
                 ui.add(egui::TextEdit::singleline(&mut g.description).desired_width(160.0));
                 ui.add(egui::DragValue::new(&mut g.slots).range(0..=128).clamp_existing_to_range(false)).on_hover_text(tr("0 = not limited"));
-                tags_edit(ui, &mut g.members, "-QM1 -QM2", 200.0);
+                tags_edit(ui, ("gmembers", i), &mut g.members, "-QM1 -QM2", 200.0);
                 ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
                 if icons::button(ui, Icon::Delete, tr("Delete group")).clicked() {
                     *action = Some(Action::RemoveGroup(i));
@@ -430,7 +463,7 @@ fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::U
                 ui.label(function);
                 let mut els = fluid.links.get(&tag).cloned().unwrap_or_default();
                 let before = els.clone();
-                tags_edit(ui, &mut els, "-MB1", 160.0);
+                tags_edit(ui, ("links", &tag), &mut els, "-MB1", 160.0);
                 if els != before {
                     if els.is_empty() {
                         fluid.links.remove(&tag);
@@ -481,7 +514,7 @@ fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
                         ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
                         ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
                         ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
-                        tags_edit(ui, &mut d.devices, "-KF101", 120.0);
+                        tags_edit(ui, ("ldevices", i), &mut d.devices, "-KF101", 120.0);
                     }
                     None => {
                         ui.label(&l.name);

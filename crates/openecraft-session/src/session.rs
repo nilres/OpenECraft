@@ -696,6 +696,19 @@ impl Session {
                 return;
             }
         }
+        // An object replaced whole every frame (typing into a field with no property): one op per object.
+        if let Op::Typed(TypedOp::Update { object, page, after, .. }) = &op {
+            let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::Update { .. }))).map_or(0, |i| i + 1);
+            let same = self.open[found..].iter().position(|o| matches!(o, Op::Typed(TypedOp::Update { object: x, page: y, .. }) if x == object && y == page));
+            if let Some(i) = same {
+                let Op::Typed(TypedOp::Update { before, after: now, .. }) = &mut self.open[found + i] else { return };
+                *now = after.clone();
+                if before == now {
+                    self.open.remove(found + i);
+                }
+                return;
+            }
+        }
         // shortcut: scans back over the open property ops, upgrade to an index when a drag of thousands of objects shows in a profile.
         if let Op::Typed(TypedOp::SetProp { object, prop, after, .. }) = &op {
             let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetProp { .. }))).map_or(0, |i| i + 1);
