@@ -22,8 +22,8 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
-A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
+A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
