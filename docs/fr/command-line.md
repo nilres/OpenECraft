@@ -46,15 +46,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
-  le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.oecdb` (les pages et les données dans une base SQLite) et les dossiers `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`). Indiquez un
+  le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`
+  et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`). Indiquez un
   fichier `.oecproj` comme `--project` ou `path` : chaque commande qui modifie le projet
   écrit aussitôt les fichiers modifiés, il n'y a donc rien à enregistrer.
   `convert_project --format oecproj` en écrit un, `--format oecz` l'emballe avec ses
   fichiers `library`, `--format oec` l'exporte. Un `new_project` avec un chemin sans
-  extension crée un dossier de projet. Limites : les fichiers d'une modification sont
+  extension crée un dossier de projet. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/` et `data/`. Limites : les fichiers d'une modification sont
   écrits l'un après l'autre et pas encore journalisés d'un fichier à l'autre (un plantage
-  entre deux peut laisser un mélange, contrairement à un projet fractionné) ; le stockage
-  SQLite (`openecraft-store-sqlite`) n'est pas encore utilisé par le dossier.
+  entre deux peut laisser un mélange, contrairement à un projet fractionné).
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page), `data` (un fichier par appareil, article, câble … et par domaine

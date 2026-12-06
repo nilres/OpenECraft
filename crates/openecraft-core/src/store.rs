@@ -2,8 +2,9 @@
 //! [`Changeset`]s of files and hands out single pages and embedded files. The units
 //! are those of the split format (`storage`): pages, records, embedded files.
 //! [`MemoryStore`] keeps them in memory (the browser and the website); [`FolderStore`]
-//! also keeps a split project folder (`storage::folder`) up to date. A database
-//! backend implements the same trait and runs the same [`conformance`] suite.
+//! also keeps a split project folder (`storage::folder`) up to date;
+//! [`ProjectFolderStore`] keeps a project folder. Every store runs the same
+//! [`conformance`] suite.
 
 use crate::archive::Conversion;
 use crate::model::{Page, Project};
@@ -13,10 +14,8 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 pub mod conformance;
-pub mod database;
 pub mod layout;
 
-pub use database::{database, set_database, RowDb};
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
 
