@@ -47,6 +47,17 @@ pub struct Child {
     pub first_id: u64,
 }
 
+/// Ids reserved for the new objects of one subproject.
+pub const ID_RANGE: u64 = 1 << 20;
+
+impl Subprojects {
+    /// The counter of client 0 after the ids reserved for the subprojects taken out
+    /// (0: none reserved).
+    pub fn reserved_end(&self) -> u64 {
+        self.children.iter().filter(|c| c.first_id > 0).map(|c| c.first_id + ID_RANGE).max().unwrap_or(0)
+    }
+}
+
 fn is_zero(v: &u64) -> bool {
     *v == 0
 }

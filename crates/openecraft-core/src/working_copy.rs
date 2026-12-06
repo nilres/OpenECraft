@@ -71,10 +71,13 @@ impl Computer {
         all.to_json()
     }
 
-    /// Where the computer starts to look for a client number: from its random ID, as
-    /// the browser has no random source of std.
-    pub fn seed(&self) -> u64 {
-        self.id.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+    /// Where the computer starts to look for a client number in `project`: from its ID
+    /// in the project ([`Computer::id_in`]), as the browser has no random source of std.
+    /// Each project starts elsewhere, so that two computers that meet in one project do
+    /// not meet in every other one too.
+    pub fn seed(&self, project: &str) -> u64 {
+        let own = self.id_in(project);
+        own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
     }
 
     /// The ID this computer registers its number with in `project`: made from its own ID
@@ -329,7 +332,7 @@ impl Project {
     /// of the computer may have gone on since. A record of this run alone registers
     /// nothing. Returns whether the client number was registered just now.
     pub fn work_with(&mut self, record: &mut Installed, project: &str) -> bool {
-        let random = record.computer.seed();
+        let random = record.computer.seed(project);
         let Some(store) = &record.store else {
             self.work_for_run(&record.computer, project, random);
             return false;

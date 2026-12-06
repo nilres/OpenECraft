@@ -3140,10 +3140,16 @@ impl Project {
         }
     }
 
-    /// Makes `next_id` larger than the counter of every id of this client in use.
+    /// Makes `next_id` larger than the counter of every id of this client in use (and,
+    /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
         let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
+        // Client 0 skips the ids reserved for subprojects: a working copy that took one
+        // out keeps no counter of client 0 in the files.
+        if self.client == 0 {
+            self.next_id = self.next_id.max(self.subprojects.reserved_end());
+        }
     }
 
     /// Converts single part assignments of older files to part lists; old generic

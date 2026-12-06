@@ -199,7 +199,7 @@ crates/openecraft-core/src/verify.rs 1
 crates/openecraft-core/src/wirenum.rs 3
 crates/openecraft-core/src/wiring.rs 2
 crates/openecraft-formats/src/dwg.rs 2
-crates/openecraft-session/src/session.rs 8
+crates/openecraft-session/src/session.rs 9
 openecraft/src/app.rs 3
 openecraft/src/app/arrange_ui.rs 3
 openecraft/src/app/assistant_ui.rs 4

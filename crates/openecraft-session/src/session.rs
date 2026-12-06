@@ -578,7 +578,7 @@ impl Session {
     /// (`file_name`): it creates its objects as this computer's client number. The number
     /// is no change of the project: the committed project and the undo steps take it too.
     pub fn work_on_copy(&mut self) {
-        self.working = work(&mut self.prj.project, self.file_name.as_deref());
+        self.working = work(self.prj.legacy_mut(), self.file_name.as_deref());
         let committed = self.history.committed();
         if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
             let copy = self.prj.working_copy();
