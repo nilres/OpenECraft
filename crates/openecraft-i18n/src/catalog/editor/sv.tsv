@@ -1143,6 +1143,7 @@ Inserted {}	Infogat {}
 Inside temperature	Innertemperatur
 Inside without cooling	Inne utan kylning
 Install OpenECraft {}	Installera OpenECraft {}
+Install OpenECraft {} by hand	Installera OpenECraft {} för hand
 Install update	Installera uppdatering
 Install updates automatically	Installera uppdateringar automatiskt
 Installation conditions of the conductors	Förläggningsförhållanden för ledarna
@@ -1609,6 +1610,7 @@ Open or create a project first	Öppna eller skapa ett projekt först
 Open project	Öppna projekt
 Open project server	Öppna projektservern
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Öppna projekt och filer från Autodesk Vault, lägg projektet, exporter och 3D-modeller i valvet
+Open the disk image	Öppna skivavbilden
 Open the project	Öppna projektet
 Open the selection: its properties, in the floor plan its face	Öppna markeringen: dess egenskaper, i planritningen dess sida
 Open to {}: wires cross beside the mounting plates	Öppen mot {}: ledningar går över bredvid monteringsplåtarna
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft har
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft har uppdaterats till version {}. Det här är de nya funktionerna i versionerna sedan den du använde senast:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} finns tillgänglig
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} har hämtats men kunde inte installeras
 OpenECraft {} is installed and starts next time	OpenECraft {} är installerat och startar nästa gång
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} installeras när du stänger OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} installeras inte när du stänger OpenECraft den här gången
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Öppnar {}…
 Opens	Öppnas
 Opens its properties (in the 3D view: turns the view to it)	Öppnar dess egenskaper (i 3D-vyn: vrider vyn mot den)
+Opens the downloaded disk image: drag OpenECraft into Applications	Öppnar den hämtade skivavbilden: dra OpenECraft till Program
 Opens the page of the release	Öppnar versionens sida
 Opens the pages for printing in the browser with its print dialog	Öppnar sidorna för utskrift i webbläsaren med dess utskriftsdialog
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öppnar projektfilen från ett annat program, till exempel Elektroplanung (.epr), som ett nytt projekt
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordlistan är tom: samla in texterna från projektet.
+The disk image could not be opened	Skivavbilden kunde inte öppnas
 The door seen from the front: door devices and cutouts	Dörren sedd framifrån: dörrapparater och urtag
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Dörren sedd inifrån (speglad): kabelkanaler och ledningarna bakom dörren
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
@@ -2846,6 +2851,7 @@ inherited: {}	ärvs: {}
 kW	kW
 known	känd
 low side at the rear	låg sida bak
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS låter inte OpenECraft ersätta {}: tillåt OpenECraft i Systeminställningar › Integritet och säkerhet › Apphantering eller installera den hämtade versionen för hand
 male	hane
 manual	manuell
 max. {} °C	max. {} °C

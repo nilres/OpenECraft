@@ -1143,6 +1143,7 @@ Inserted {}	Ingevoegd {}
 Inside temperature	Binnentemperatuur
 Inside without cooling	Binnen zonder koeling
 Install OpenECraft {}	OpenECraft {} installeren
+Install OpenECraft {} by hand	OpenECraft {} handmatig installeren
 Install update	Update installeren
 Install updates automatically	Updates automatisch installeren
 Installation conditions of the conductors	Installatieomstandigheden van de geleiders
@@ -1609,6 +1610,7 @@ Open or create a project first	Open of maak eerst een project
 Open project	Project openen
 Open project server	Projectserver openen
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projecten en bestanden openen vanuit Autodesk Vault, het project, exports en 3D-modellen in de vault plaatsen
+Open the disk image	Schijfkopie openen
 Open the project	Het project openen
 Open the selection: its properties, in the floor plan its face	De selectie openen: de eigenschappen, in de plattegrond het aanzicht
 Open to {}: wires cross beside the mounting plates	Open naar {}: draden lopen naast de montageplaten over
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft is 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft is bijgewerkt naar versie {}. Dit zijn de nieuwe functies van de versies sinds de versie die u het laatst gebruikte:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} is beschikbaar
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} is gedownload, maar kon niet worden geïnstalleerd
 OpenECraft {} is installed and starts next time	OpenECraft {} is geïnstalleerd en start de volgende keer
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} wordt geïnstalleerd wanneer u OpenECraft sluit
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} wordt niet geïnstalleerd wanneer u OpenECraft deze keer sluit
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} openen…
 Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
+Opens the downloaded disk image: drag OpenECraft into Applications	Opent de gedownloade schijfkopie: sleep OpenECraft naar Apps
 Opens the page of the release	Opent de pagina van de versie
 Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project
 The dictionary is empty: collect the texts from the project.	Het woordenboek is leeg: verzamel de teksten uit het project.
+The disk image could not be opened	Het schijfkopiebestand kon niet worden geopend
 The door seen from the front: door devices and cutouts	De deur gezien van voren: deurapparaten en uitsparingen
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	De deur gezien van binnen (gespiegeld): kabelgoten en de bedrading achter de deur
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
@@ -2846,6 +2851,7 @@ inherited: {}	geërfd: {}
 kW	kW
 known	bekend
 low side at the rear	lage kant achter
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS laat OpenECraft {} niet vervangen: sta OpenECraft toe in Systeeminstellingen › Privacy en beveiliging › Appbeheer of installeer de gedownloade versie handmatig
 male	pen
 manual	handmatig
 max. {} °C	max. {} °C

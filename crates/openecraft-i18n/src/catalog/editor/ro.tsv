@@ -1143,6 +1143,7 @@ Inserted {}	Inserat {}
 Inside temperature	Temperatură interioară
 Inside without cooling	Interior fără răcire
 Install OpenECraft {}	Instalează OpenECraft {}
+Install OpenECraft {} by hand	Instalați manual OpenECraft {}
 Install update	Instalează actualizarea
 Install updates automatically	Instalează automat actualizările
 Installation conditions of the conductors	Condiții de pozare ale conductoarelor
@@ -1609,6 +1610,7 @@ Open or create a project first	Deschideți sau creați mai întâi un proiect
 Open project	Deschidere proiect
 Open project server	Deschide serverul de proiecte
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Deschideți proiecte și fișiere din Autodesk Vault, plasați proiectul, exporturile și modelele 3D în vault
+Open the disk image	Deschide imaginea de disc
 Open the project	Deschiderea proiectului
 Open the selection: its properties, in the floor plan its face	Deschiderea selecției: proprietățile ei, în plan fața ei
 Open to {}: wires cross beside the mounting plates	Deschis spre {}: conductoarele trec pe lângă plăcile de montaj
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft a f
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft a fost actualizat la versiunea {}. Acestea sunt funcțiile noi ale versiunilor de după cea folosită ultima dată:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} este disponibil
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} a fost descărcat, dar nu a putut fi instalat
 OpenECraft {} is installed and starts next time	OpenECraft {} este instalat și pornește data viitoare
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} se instalează când închideți OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nu se instalează când închideți OpenECraft de data aceasta
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Se deschide {}…
 Opens	Deschidere
 Opens its properties (in the 3D view: turns the view to it)	Deschide proprietățile sale (în vederea 3D: rotește vederea spre el)
+Opens the downloaded disk image: drag OpenECraft into Applications	Deschide imaginea de disc descărcată: trageți OpenECraft în Aplicații
 Opens the page of the release	Deschide pagina versiunii
 Opens the pages for printing in the browser with its print dialog	Deschide paginile pentru tipărire în browser, cu dialogul de tipărire al acestuia
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Deschide fișierul de proiect al altui program, cum ar fi Elektroplanung (.epr), ca proiect nou
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Dispozitivele simulării cu starea, tensiunea și curentul lor, precum și scenariile proiectului
 The dictionary is empty: collect the texts from the project.	Dicționarul este gol: colectați textele din proiect.
+The disk image could not be opened	Imaginea de disc nu a putut fi deschisă
 The door seen from the front: door devices and cutouts	Ușa văzută din față: dispozitive de ușă și decupaje
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Ușa văzută din interior (în oglindă): canale de cablu și cablarea din spatele ușii
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementul este desenat doar când acest text cu substituenții săi nu este gol, de ex. rândurile unui tabel de revizii
@@ -2846,6 +2851,7 @@ inherited: {}	moștenit: {}
 kW	kW
 known	cunoscută
 low side at the rear	latura joasă în spate
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS nu permite OpenECraft să înlocuiască {}: permiteți OpenECraft în Configurări sistem › Confidențialitate și securitate › Gestionare aplicații sau instalați manual versiunea descărcată
 male	tată
 manual	manual
 max. {} °C	max. {} °C

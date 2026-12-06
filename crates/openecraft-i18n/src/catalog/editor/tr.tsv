@@ -1143,6 +1143,7 @@ Inserted {}	Eklendi {}
 Inside temperature	İç sıcaklık
 Inside without cooling	Soğutmasız iç sıcaklık
 Install OpenECraft {}	OpenECraft {} sürümünü yükle
+Install OpenECraft {} by hand	OpenECraft {} sürümünü elle yükle
 Install update	Güncellemeyi yükle
 Install updates automatically	Güncellemeleri otomatik yükle
 Installation conditions of the conductors	İletkenlerin kurulum koşulları
@@ -1609,6 +1610,7 @@ Open or create a project first	Önce bir proje açın veya oluşturun
 Open project	Proje aç
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
+Open the disk image	Disk görüntüsünü aç
 Open the project	Projeyi aç
 Open the selection: its properties, in the floor plan its face	Seçimi aç: özellikleri, kat planında yüzü
 Open to {}: wires cross beside the mounting plates	{} tarafına açık: teller montaj plakalarının yanından geçer
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft {} 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft {} sürümüne güncellendi. En son kullandığınız sürümden bu yana çıkan sürümlerin yeni özellikleri şunlardır:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} kullanılabilir
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} indirildi ancak yüklenemedi
 OpenECraft {} is installed and starts next time	OpenECraft {} yüklendi ve bir sonraki başlatmada açılacak
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}, OpenECraft'ı kapattığınızda yüklenecek
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}, OpenECraft'ı bu sefer kapattığınızda yüklenmez
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} açılıyor…
 Opens	Açılış
 Opens its properties (in the 3D view: turns the view to it)	Özelliklerini açar (3B görünümde: görünümü ona çevirir)
+Opens the downloaded disk image: drag OpenECraft into Applications	İndirilen disk görüntüsünü açar: OpenECraft'ı Uygulamalar'a sürükleyin
 Opens the page of the release	Sürümün sayfasını açar
 Opens the pages for printing in the browser with its print dialog	Sayfaları yazdırmak için tarayıcıda yazdırma iletişim kutusuyla açar
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) gibi başka bir programın proje dosyasını yeni proje olarak açar
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Cihazlar raya sığmıyor
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simülasyonun cihazları durum, gerilim ve akımlarıyla birlikte ve projenin senaryoları
 The dictionary is empty: collect the texts from the project.	Sözlük boş: metinleri projeden toplayın.
+The disk image could not be opened	Disk görüntüsü açılamadı
 The door seen from the front: door devices and cutouts	Önden görülen kapı: kapı cihazları ve kesimler
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	İçeriden görülen kapı (aynalanmış): kablo kanalları ve kapının arkasındaki kablolama
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Öğe yalnızca yer tutucularıyla bu metin boş değilse çizilir, ör. bir revizyon tablosunun satırları
@@ -2846,6 +2851,7 @@ inherited: {}	devralınır: {}
 kW	kW
 known	biliniyor
 low side at the rear	alçak taraf arkada
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS, OpenECraft'ın {} öğesini değiştirmesine izin vermiyor: Sistem Ayarları › Gizlilik ve Güvenlik › Uygulama Yönetimi'nde OpenECraft'a izin verin veya indirilen sürümü elle yükleyin
 male	erkek
 manual	manuel
 max. {} °C	maks. {} °C
