@@ -5,6 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use crate::session::Session;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::fluid::{self, LineType, Medium};
 use openecraft_core::model::{ReportId, ReportKind};
@@ -124,268 +125,275 @@ impl App {
         if first != Some((m, s.clone(), c.clone(), l)) || cfg != config_now {
             let hose = (!cfg.is_default()).then(|| cfg.clone());
             for (pi, wid) in &net.wires {
-                if let Some(w) = self.session.prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) {
+                if let Some(w) = self.session.prj.legacy_mut().pages[*pi].wires.iter_mut().find(|w| w.id == *wid) {
                     (w.medium, w.cross_section, w.color, w.length) = (m, s.trim().to_string(), c.trim().to_string(), l);
                     w.hose = hose.clone();
                 }
             }
         }
         if number != number_now {
-            openecraft_core::wirenum::set(&mut self.session.prj, &net, number.trim(), true);
-        }
-    }
-
-    pub(super) fn process_pane(&mut self, ui: &mut egui::Ui) {
-        let (mut jump, mut report) = (None, None);
-        ui.scope(|ui| {
-            ui.horizontal(|ui| {
-                let tab = &mut self.process_ui.tab;
-                ui.selectable_value(tab, Tab::Hoses, tr("Hoses and pipes"));
-                ui.selectable_value(tab, Tab::Groups, tr("Device groups"));
-                ui.selectable_value(tab, Tab::ElectroFluid, tr("Electro-fluid"));
-                ui.selectable_value(tab, Tab::Loops, tr("PCT loops (pre-planning)"));
-            });
-            ui.separator();
-            match self.process_ui.tab {
-                Tab::Hoses => self.hoses_tab(ui, &mut jump, &mut report),
-                Tab::Groups => self.groups_tab(ui, &mut report),
-                Tab::ElectroFluid => self.electro_fluid_tab(ui, &mut jump, &mut report),
-                Tab::Loops => self.loops_tab(ui, &mut jump, &mut report),
-            }
-        });
-        if let Some(k) = report {
-            self.report_kind = k;
-            self.show_reports = true;
-        }
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-    }
-
-    fn hoses_tab(&mut self, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
-        ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
-        let f = &mut self.session.prj.fluid;
-        ui.horizontal_wrapped(|ui| {
-            ui.label(tr("Default medium"));
-            let mut m = Some(f.medium);
-            egui::ComboBox::from_id_salt("fmedium").selected_text(f.medium.title()).show_ui(ui, |ui| {
-                for x in Medium::ALL {
-                    ui.selectable_value(&mut m, Some(x), x.title());
-                }
-            });
-            f.medium = m.unwrap_or_default();
-            ui.label(tr("Nominal size"));
-            ui.add(egui::TextEdit::singleline(&mut f.size).desired_width(70.0));
-            ui.label(tr("Colour"));
-            ui.add(egui::TextEdit::singleline(&mut f.color).desired_width(50.0));
-            ui.label(tr("Number prefix"));
-            ui.add(egui::TextEdit::singleline(&mut f.prefix).desired_width(40.0));
-        });
-        ui.horizontal_wrapped(|ui| {
-            ui.label(tr("Operating pressure"));
-            ui.add(egui::DragValue::new(&mut f.pressure).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" bar")).on_hover_text(tr("Hoses rated below it are errors; 0 = not checked"));
-            ui.label(tr("Cutting allowance per end"));
-            ui.add(egui::DragValue::new(&mut f.allowance).speed(1.0).range(-500.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Added to both ends of the length for the cut length (insertion depth)"));
-        });
-        ui.horizontal_wrapped(|ui| {
-            for (k, label) in [
-                (ReportKind::HoseList, tr("📊 Hose list")),
-                (ReportKind::HoseConfiguration, tr("📊 Hose configuration")),
-                (ReportKind::TubingList, tr("📊 Tubing / piping list")),
-                (ReportKind::FluidNetlist, tr("📊 Fluid netlist")),
-            ] {
-                if ui.button(label).clicked() {
-                    *report = Some(k.into());
-                }
-            }
-        });
-        ui.separator();
-        ui.label(RichText::new(tr("Fluid netlist")).strong());
-        let nets = fluid::fluid_nets(&self.session.prj, &self.session.analysis.open);
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("fluidnets").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Net"), tr("Hose no."), tr("Line"), tr("Medium"), tr("Nominal size"), tr("Ports")] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for n in &nets {
-                    ui.label(&n.net);
-                    ui.label(&n.number);
-                    ui.label(n.line.title());
-                    ui.label(n.medium.title());
-                    ui.label(&n.size);
-                    let ports: Vec<String> = n.ports.iter().map(|p| format!("{} ({})", p.designation, p.kind.title())).collect();
-                    if ui.link(ports.join(", ")).clicked() {
-                        *jump = n.ports.first().map(|p| (p.pin.page, self.session.prj.pages[p.pin.page].symbols[p.pin.sym].id));
-                    }
-                    ui.end_row();
-                }
-            });
-        });
-    }
-
-    fn groups_tab(&mut self, ui: &mut egui::Ui, report: &mut Option<ReportId>) {
-        let mut remove = None;
-        ui.horizontal_wrapped(|ui| {
-            if icons::text_button(ui, Icon::Plus, tr("Group")).clicked() {
-                let used = |t: &str| self.session.prj.fluid.groups.iter().any(|g| g.tag == t) || self.session.prj.all_tags().iter().any(|x| x == t);
-                let tag = (1..).map(|n| format!("-KH{n}")).find(|t| !used(t)).unwrap_or_default();
-                self.session.prj.fluid.groups.push(DeviceGroup { tag, ..Default::default() });
-            }
-            if icons::text_button(ui, Icon::Report, tr("Fluid device groups")).clicked() {
-                *report = Some(ReportKind::FluidDeviceGroups.into());
-            }
-        });
-        ui.weak(tr("Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks."));
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("fluidgroups").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Group"), tr("Kind"), tr("Description"), tr("Places"), tr("Devices"), tr("Part"), ""] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for (i, g) in self.session.prj.fluid.groups.iter_mut().enumerate() {
-                    ui.add(egui::TextEdit::singleline(&mut g.tag).desired_width(60.0));
-                    egui::ComboBox::from_id_salt(("gkind", i)).selected_text(g.kind.title()).show_ui(ui, |ui| {
-                        for k in GroupKind::ALL {
-                            ui.selectable_value(&mut g.kind, k, k.title());
-                        }
-                    });
-                    ui.add(egui::TextEdit::singleline(&mut g.description).desired_width(160.0));
-                    ui.add(egui::DragValue::new(&mut g.slots).range(0..=128).clamp_existing_to_range(false)).on_hover_text(tr("0 = not limited"));
-                    tags_edit(ui, &mut g.members, "-QM1 -QM2", 200.0);
-                    ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
-                    if icons::button(ui, Icon::Delete, tr("Delete group")).clicked() {
-                        remove = Some(i);
-                    }
-                    ui.end_row();
-                }
-            });
-        });
-        if let Some(i) = remove {
-            self.session.prj.fluid.groups.remove(i);
-        }
-    }
-
-    fn electro_fluid_tab(&mut self, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
-        ui.horizontal_wrapped(|ui| {
-            if icons::text_button(ui, Icon::Rotate, tr("Synchronize")).on_hover_text(tr("Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts")).clicked() {
-                let s = electrofluid::synchronize(&mut self.session.prj);
-                self.process_ui.message = tr_fmt!("{} links created, {} function texts copied", s.linked.len(), s.texts);
-            }
-            if icons::text_button(ui, Icon::Report, tr("Electro-fluid cross reference")).clicked() {
-                *report = Some(ReportKind::ElectroFluid.into());
-            }
-            if !self.process_ui.message.is_empty() {
-                ui.weak(&self.process_ui.message);
-            }
-        });
-        ui.weak(tr("Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other."));
-        let idx = openecraft_core::index::Index::build(&self.session.prj);
-        let rows: Vec<(String, String, usize, (usize, u64))> = idx
-            .sorted_tags()
-            .into_iter()
-            .filter_map(|t| {
-                let (def, _, loc) = electrofluid::main_of(&self.session.prj, &idx, t).filter(|(d, _, _)| d.category == Category::Fluid)?;
-                Some((t.clone(), tr(def.name).to_string(), electrofluid::solenoids(&def), (loc.page, loc.sym_id)))
-            })
-            .collect();
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("electrofluid").striped(true).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Fluid device"), tr("Function"), tr("Electrical devices"), tr("Status")] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for (tag, function, solenoids, target) in rows {
-                    if ui.link(&tag).clicked() {
-                        *jump = Some(target);
-                    }
-                    ui.label(function);
-                    let mut els = electrofluid::linked(&self.session.prj, &tag).to_vec();
-                    let before = els.clone();
-                    tags_edit(ui, &mut els, "-MB1", 160.0);
-                    if els != before {
-                        if els.is_empty() {
-                            self.session.prj.fluid.links.remove(&tag);
-                        } else {
-                            self.session.prj.fluid.links.insert(tag.clone(), els.clone());
-                        }
-                    }
-                    let missing: Vec<&String> = els.iter().filter(|e| !idx.devices.contains_key(*e)).collect();
-                    if solenoids > 0 && els.is_empty() {
-                        ui.colored_label(crate::style::warning(), tr("Solenoid not linked"));
-                    } else if !missing.is_empty() {
-                        ui.colored_label(crate::style::warning(), tr("Not in the schematic"));
-                    } else if !els.is_empty() {
-                        ui.colored_label(Color32::from_rgb(50, 170, 80), tr("Linked"));
-                    } else {
-                        ui.label("");
-                    }
-                    ui.end_row();
-                }
-            });
-        });
-    }
-
-    fn loops_tab(&mut self, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
-        let idx = openecraft_core::index::Index::build(&self.session.prj);
-        let loops = process::loops(&self.session.prj, &idx);
-        let (mut add, mut remove, mut define) = (false, None, None);
-        ui.horizontal_wrapped(|ui| {
-            add = icons::text_button(ui, Icon::Plus, tr("Loop")).clicked();
-            if icons::text_button(ui, Icon::Report, tr("PCT loop overview")).clicked() {
-                *report = Some(ReportKind::PctLoops.into());
-            }
-        });
-        ui.weak(tr("Instruments in the P&ID carry function letters and loop number in their label (TIC 101); their device tag links them with the schematic."));
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("pctloops").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("PCT loop"), tr("Description"), tr("Range"), tr("Further devices"), tr("Functions"), tr("Devices"), tr("Status"), ""] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for l in &loops {
-                    match self.session.prj.pct_loops.iter_mut().position(|d| d.name == l.name) {
-                        Some(i) => {
-                            let d = &mut self.session.prj.pct_loops[i];
-                            ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
-                            ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
-                            ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
-                            tags_edit(ui, &mut d.devices, "-KF101", 120.0);
-                        }
-                        None => {
-                            ui.label(&l.name);
-                            if ui.button(tr("Add to the pre-planning")).clicked() {
-                                define = Some(l.name.clone());
-                            }
-                            ui.label("");
-                            ui.label("");
-                        }
-                    }
-                    let funcs = l.functions.join(", ");
-                    if l.target.is_some() && ui.link(&funcs).clicked() {
-                        *jump = l.target;
-                    } else if l.target.is_none() {
-                        ui.weak(tr("not in the P&ID"));
-                    }
-                    let devices = l.devices.iter().map(|d| if l.missing.contains(d) { format!("{d}?") } else { d.clone() }).collect::<Vec<_>>().join(", ");
-                    ui.label(devices).on_hover_text(tr("? = not in the schematic yet"));
-                    ui.colored_label(status_color(l.status), l.status.title());
-                    if l.defined && icons::button(ui, Icon::Delete, tr("Delete loop")).clicked() {
-                        remove = Some(l.name.clone());
-                    }
-                    ui.end_row();
-                }
-            });
-        });
-        if add {
-            let next = (1..).map(|n| (100 + n).to_string()).find(|n| !loops.iter().any(|l| &l.name == n)).unwrap_or_default();
-            self.session.prj.pct_loops.push(PctLoop { name: next, ..Default::default() });
-        }
-        if let Some(name) = define {
-            self.session.prj.pct_loops.push(PctLoop { name, ..Default::default() });
-        }
-        if let Some(name) = remove {
-            self.session.prj.pct_loops.retain(|l| l.name != name);
+            openecraft_core::wirenum::set(self.session.prj.legacy_mut(), &net, number.trim(), true);
         }
     }
 }
+
+/// What the pane asks of the app after drawing.
+#[derive(Default)]
+pub(super) struct ProcessOut {
+    /// Show this report.
+    pub report: Option<ReportId>,
+    /// Select the page (index) and the element.
+    pub jump: Option<(usize, u64)>,
+}
+
+/// Draws the pane.
+pub(super) fn process_pane(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui) -> ProcessOut {
+    let (mut jump, mut report) = (None, None);
+    ui.scope(|ui| {
+        ui.horizontal(|ui| {
+            let tab = &mut st.tab;
+            ui.selectable_value(tab, Tab::Hoses, tr("Hoses and pipes"));
+            ui.selectable_value(tab, Tab::Groups, tr("Device groups"));
+            ui.selectable_value(tab, Tab::ElectroFluid, tr("Electro-fluid"));
+            ui.selectable_value(tab, Tab::Loops, tr("PCT loops (pre-planning)"));
+        });
+        ui.separator();
+        match st.tab {
+            Tab::Hoses => hoses_tab(session, ui, &mut jump, &mut report),
+            Tab::Groups => groups_tab(session, ui, &mut report),
+            Tab::ElectroFluid => electro_fluid_tab(session, st, ui, &mut jump, &mut report),
+            Tab::Loops => loops_tab(session, ui, &mut jump, &mut report),
+        }
+    });
+    ProcessOut { report, jump }
+}
+
+fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+    ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
+    let f = &mut session.prj.legacy_mut().fluid;
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Default medium"));
+        let mut m = Some(f.medium);
+        egui::ComboBox::from_id_salt("fmedium").selected_text(f.medium.title()).show_ui(ui, |ui| {
+            for x in Medium::ALL {
+                ui.selectable_value(&mut m, Some(x), x.title());
+            }
+        });
+        f.medium = m.unwrap_or_default();
+        ui.label(tr("Nominal size"));
+        ui.add(egui::TextEdit::singleline(&mut f.size).desired_width(70.0));
+        ui.label(tr("Colour"));
+        ui.add(egui::TextEdit::singleline(&mut f.color).desired_width(50.0));
+        ui.label(tr("Number prefix"));
+        ui.add(egui::TextEdit::singleline(&mut f.prefix).desired_width(40.0));
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Operating pressure"));
+        ui.add(egui::DragValue::new(&mut f.pressure).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" bar")).on_hover_text(tr("Hoses rated below it are errors; 0 = not checked"));
+        ui.label(tr("Cutting allowance per end"));
+        ui.add(egui::DragValue::new(&mut f.allowance).speed(1.0).range(-500.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Added to both ends of the length for the cut length (insertion depth)"));
+    });
+    ui.horizontal_wrapped(|ui| {
+        for (k, label) in [
+            (ReportKind::HoseList, tr("📊 Hose list")),
+            (ReportKind::HoseConfiguration, tr("📊 Hose configuration")),
+            (ReportKind::TubingList, tr("📊 Tubing / piping list")),
+            (ReportKind::FluidNetlist, tr("📊 Fluid netlist")),
+        ] {
+            if ui.button(label).clicked() {
+                *report = Some(k.into());
+            }
+        }
+    });
+    ui.separator();
+    ui.label(RichText::new(tr("Fluid netlist")).strong());
+    let nets = fluid::fluid_nets(&session.prj, &session.analysis.open);
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("fluidnets").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Net"), tr("Hose no."), tr("Line"), tr("Medium"), tr("Nominal size"), tr("Ports")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for n in &nets {
+                ui.label(&n.net);
+                ui.label(&n.number);
+                ui.label(n.line.title());
+                ui.label(n.medium.title());
+                ui.label(&n.size);
+                let ports: Vec<String> = n.ports.iter().map(|p| format!("{} ({})", p.designation, p.kind.title())).collect();
+                if ui.link(ports.join(", ")).clicked() {
+                    *jump = n.ports.first().map(|p| (p.pin.page, session.prj.pages[p.pin.page].symbols[p.pin.sym].id));
+                }
+                ui.end_row();
+            }
+        });
+    });
+}
+
+fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<ReportId>) {
+    let mut remove = None;
+    ui.horizontal_wrapped(|ui| {
+        if icons::text_button(ui, Icon::Plus, tr("Group")).clicked() {
+            let used = |t: &str| session.prj.fluid.groups.iter().any(|g| g.tag == t) || session.prj.all_tags().iter().any(|x| x == t);
+            let tag = (1..).map(|n| format!("-KH{n}")).find(|t| !used(t)).unwrap_or_default();
+            session.prj.legacy_mut().fluid.groups.push(DeviceGroup { tag, ..Default::default() });
+        }
+        if icons::text_button(ui, Icon::Report, tr("Fluid device groups")).clicked() {
+            *report = Some(ReportKind::FluidDeviceGroups.into());
+        }
+    });
+    ui.weak(tr("Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks."));
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("fluidgroups").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Group"), tr("Kind"), tr("Description"), tr("Places"), tr("Devices"), tr("Part"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, g) in session.prj.legacy_mut().fluid.groups.iter_mut().enumerate() {
+                ui.add(egui::TextEdit::singleline(&mut g.tag).desired_width(60.0));
+                egui::ComboBox::from_id_salt(("gkind", i)).selected_text(g.kind.title()).show_ui(ui, |ui| {
+                    for k in GroupKind::ALL {
+                        ui.selectable_value(&mut g.kind, k, k.title());
+                    }
+                });
+                ui.add(egui::TextEdit::singleline(&mut g.description).desired_width(160.0));
+                ui.add(egui::DragValue::new(&mut g.slots).range(0..=128).clamp_existing_to_range(false)).on_hover_text(tr("0 = not limited"));
+                tags_edit(ui, &mut g.members, "-QM1 -QM2", 200.0);
+                ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
+                if icons::button(ui, Icon::Delete, tr("Delete group")).clicked() {
+                    remove = Some(i);
+                }
+                ui.end_row();
+            }
+        });
+    });
+    if let Some(i) = remove {
+        session.prj.legacy_mut().fluid.groups.remove(i);
+    }
+}
+
+fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+    ui.horizontal_wrapped(|ui| {
+        if icons::text_button(ui, Icon::Rotate, tr("Synchronize")).on_hover_text(tr("Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts")).clicked() {
+            let s = electrofluid::synchronize(session.prj.legacy_mut());
+            st.message = tr_fmt!("{} links created, {} function texts copied", s.linked.len(), s.texts);
+        }
+        if icons::text_button(ui, Icon::Report, tr("Electro-fluid cross reference")).clicked() {
+            *report = Some(ReportKind::ElectroFluid.into());
+        }
+        if !st.message.is_empty() {
+            ui.weak(&st.message);
+        }
+    });
+    ui.weak(tr("Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other."));
+    let idx = openecraft_core::index::Index::build(&session.prj);
+    let rows: Vec<(String, String, usize, (usize, u64))> = idx
+        .sorted_tags()
+        .into_iter()
+        .filter_map(|t| {
+            let (def, _, loc) = electrofluid::main_of(&session.prj, &idx, t).filter(|(d, _, _)| d.category == Category::Fluid)?;
+            Some((t.clone(), tr(def.name).to_string(), electrofluid::solenoids(&def), (loc.page, loc.sym_id)))
+        })
+        .collect();
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("electrofluid").striped(true).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Fluid device"), tr("Function"), tr("Electrical devices"), tr("Status")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (tag, function, solenoids, target) in rows {
+                if ui.link(&tag).clicked() {
+                    *jump = Some(target);
+                }
+                ui.label(function);
+                let mut els = electrofluid::linked(&session.prj, &tag).to_vec();
+                let before = els.clone();
+                tags_edit(ui, &mut els, "-MB1", 160.0);
+                if els != before {
+                    if els.is_empty() {
+                        session.prj.legacy_mut().fluid.links.remove(&tag);
+                    } else {
+                        session.prj.legacy_mut().fluid.links.insert(tag.clone(), els.clone());
+                    }
+                }
+                let missing: Vec<&String> = els.iter().filter(|e| !idx.devices.contains_key(*e)).collect();
+                if solenoids > 0 && els.is_empty() {
+                    ui.colored_label(crate::style::warning(), tr("Solenoid not linked"));
+                } else if !missing.is_empty() {
+                    ui.colored_label(crate::style::warning(), tr("Not in the schematic"));
+                } else if !els.is_empty() {
+                    ui.colored_label(Color32::from_rgb(50, 170, 80), tr("Linked"));
+                } else {
+                    ui.label("");
+                }
+                ui.end_row();
+            }
+        });
+    });
+}
+
+fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+    let idx = openecraft_core::index::Index::build(&session.prj);
+    let loops = process::loops(&session.prj, &idx);
+    let (mut add, mut remove, mut define) = (false, None, None);
+    ui.horizontal_wrapped(|ui| {
+        add = icons::text_button(ui, Icon::Plus, tr("Loop")).clicked();
+        if icons::text_button(ui, Icon::Report, tr("PCT loop overview")).clicked() {
+            *report = Some(ReportKind::PctLoops.into());
+        }
+    });
+    ui.weak(tr("Instruments in the P&ID carry function letters and loop number in their label (TIC 101); their device tag links them with the schematic."));
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("pctloops").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("PCT loop"), tr("Description"), tr("Range"), tr("Further devices"), tr("Functions"), tr("Devices"), tr("Status"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for l in &loops {
+                match session.prj.legacy_mut().pct_loops.iter_mut().position(|d| d.name == l.name) {
+                    Some(i) => {
+                        let d = &mut session.prj.legacy_mut().pct_loops[i];
+                        ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
+                        ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
+                        ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
+                        tags_edit(ui, &mut d.devices, "-KF101", 120.0);
+                    }
+                    None => {
+                        ui.label(&l.name);
+                        if ui.button(tr("Add to the pre-planning")).clicked() {
+                            define = Some(l.name.clone());
+                        }
+                        ui.label("");
+                        ui.label("");
+                    }
+                }
+                let funcs = l.functions.join(", ");
+                if l.target.is_some() && ui.link(&funcs).clicked() {
+                    *jump = l.target;
+                } else if l.target.is_none() {
+                    ui.weak(tr("not in the P&ID"));
+                }
+                let devices = l.devices.iter().map(|d| if l.missing.contains(d) { format!("{d}?") } else { d.clone() }).collect::<Vec<_>>().join(", ");
+                ui.label(devices).on_hover_text(tr("? = not in the schematic yet"));
+                ui.colored_label(status_color(l.status), l.status.title());
+                if l.defined && icons::button(ui, Icon::Delete, tr("Delete loop")).clicked() {
+                    remove = Some(l.name.clone());
+                }
+                ui.end_row();
+            }
+        });
+    });
+    if add {
+        let next = (1..).map(|n| (100 + n).to_string()).find(|n| !loops.iter().any(|l| &l.name == n)).unwrap_or_default();
+        session.prj.legacy_mut().pct_loops.push(PctLoop { name: next, ..Default::default() });
+    }
+    if let Some(name) = define {
+        session.prj.legacy_mut().pct_loops.push(PctLoop { name, ..Default::default() });
+    }
+    if let Some(name) = remove {
+        session.prj.legacy_mut().pct_loops.retain(|l| l.name != name);
+    }
+}
+
+#[cfg(test)]
+mod tests;

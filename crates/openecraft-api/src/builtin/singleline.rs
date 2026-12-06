@@ -3,8 +3,8 @@
 
 use crate::builtin::common::{page_index, unlocked, PAGE};
 use crate::params::Args;
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
 use openecraft_core::singleline::{self, Generated, Status};
@@ -19,7 +19,8 @@ impl Plugin for SingleLine {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -30,19 +31,23 @@ pub static COMMANDS: &[Spec] = &[
         params: &[],
         run: list_single_line,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "single_line_to_schematic",
         help: tr_const!("Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it"),
         params: &[PAGE],
         run: to_schematic,
     },
-    Spec {
+    CtxSpec {
         name: "schematic_to_single_line",
         help: tr_const!("Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page"),
         params: &[PAGE],
         run: to_single_line,
     },
-    Spec {
+    CtxSpec {
         name: "sync_single_line",
         help: tr_const!("Copies function texts between the single-line diagram and the schematic where one side is empty"),
         params: &[],
@@ -74,19 +79,28 @@ fn generated(prj: &Project, g: Generated) -> Result<Value, String> {
     Ok(json!({ "page": page.name, "symbols": g.symbols, "wires": g.wires, "skipped": g.skipped }))
 }
 
-fn to_schematic(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let page = page_index(prj, a.req("page"))?;
-    let g = singleline::to_multiline(prj, page)?;
-    generated(prj, g)
+fn to_schematic(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let page = page_index(prj, a.req("page"))?;
+        let g = singleline::to_multiline(prj, page)?;
+        generated(prj, g)
+    })
 }
 
-fn to_single_line(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let page = unlocked(prj, a.req("page"))?;
-    let g = singleline::to_singleline(prj, page)?;
-    generated(prj, g)
+fn to_single_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let page = unlocked(prj, a.req("page"))?;
+        let g = singleline::to_singleline(prj, page)?;
+        generated(prj, g)
+    })
 }
 
-fn sync_single_line(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let copied = singleline::synchronize(prj);
-    Ok(json!({ "texts_copied": copied }))
+fn sync_single_line(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let copied = singleline::synchronize(prj);
+        Ok(json!({ "texts_copied": copied }))
+    })
 }
+
+#[cfg(test)]
+mod tests;

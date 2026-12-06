@@ -238,7 +238,7 @@ impl App {
                 });
             }
             if let Some((i, p)) = changed {
-                self.session.prj.integration.profiles[i] = p;
+                self.session.prj.legacy_mut().integration.profiles[i] = p;
             }
         });
     }
@@ -344,7 +344,8 @@ impl App {
         match a {
             Action::Export => {
                 let today = self.today();
-                let text = integration::export(&mut self.session.prj, &self.session.analysis, c, &today);
+                self.session.analysis_now(&self.plugins);
+                let text = integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today);
                 let name = format!("{}_{}.{}", self.session.prj.info.name, c.id, c.extension);
                 let filter = match c.extension {
                     "csv" => "CSV",
@@ -354,6 +355,7 @@ impl App {
                 self.export(ctx, name, (filter, c.extension), text);
             }
             Action::ExportExchange => {
+                self.session.analysis_now(&self.plugins);
                 let text = integration::exchange(&self.session.prj, &self.session.analysis);
                 self.export(ctx, format!("{}_exchange.json", self.session.prj.info.name), ("JSON", "json"), text);
             }
@@ -364,19 +366,20 @@ impl App {
                 let picked: Vec<_> = imp.checked.iter().filter_map(|&i| p.changes.get(i).cloned()).collect();
                 // Checked conflicts were chosen to overwrite the project's values.
                 let today = self.today();
-                let n = integration::apply(&mut self.session.prj, &self.session.analysis, &CONNECTORS[imp.connector], &picked, true, &today);
+                self.session.analysis_now(&self.plugins);
+                let n = integration::apply(self.session.prj.legacy_mut(), &self.session.analysis, &CONNECTORS[imp.connector], &picked, true, &today);
                 self.notify(ctx, tr_fmt!("{} values taken over", n));
             }
             Action::Discard => self.integration_ui.import = None,
             Action::AddProfile => {
                 let name = self.integration_ui.new_profile.trim().to_string();
-                self.session.prj.integration.profiles.push(Profile { name: name.clone(), connector: c.id.to_string(), mapping: BTreeMap::new() });
+                self.session.prj.legacy_mut().integration.profiles.push(Profile { name: name.clone(), connector: c.id.to_string(), mapping: BTreeMap::new() });
                 self.integration_ui.profile = name;
                 self.integration_ui.new_profile.clear();
             }
             Action::RemoveProfile(i) => {
                 if i < self.session.prj.integration.profiles.len() {
-                    self.session.prj.integration.profiles.remove(i);
+                    self.session.prj.legacy_mut().integration.profiles.remove(i);
                 }
             }
         }

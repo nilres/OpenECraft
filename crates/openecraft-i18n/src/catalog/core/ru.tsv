@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
+A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трёхфазный двигатель с прямым включением: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору схема клемм, список соединений, список устройств и спецификация
 A value expected at the end of the program	В конце программы ожидается значение
 A value expected instead of {}	Вместо {} ожидается значение
+A variable needs a name	Переменной нужно имя
 A whole number expected instead of {}	Вместо {} ожидается целое число
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения или определение кабеля показывает обозначение, отличное от имени своего кабеля
 A0 landscape	A0 альбомная
 A1 landscape	A1 альбомная
 A2 landscape	A2 альбомная
@@ -427,7 +430,7 @@ Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
 Device tag {} must not contain blanks or the separators ; | ,	Обозначение {} не должно содержать пробелы и разделители ; | ,
-Device tag {} must start with -, = or +	Обозначение {} должно начинаться с -, = или +
+Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
 Devices and connection points	Устройства и точки подключения
@@ -1115,7 +1118,6 @@ No such object: {}	Объект не найден: {}
 No surge protective device at the supply (IEC 60364-4-44)	Нет устройства защиты от перенапряжений на вводе питания (IEC 60364-4-44)
 No template of the user is named {}	Нет пользовательского шаблона с именем {}
 No terminal {}	Нет клеммы {}
-No user defined property {}	Нет пользовательского свойства {}
 No wires at the pins of {}	Нет проводов на контактах {}
 Nominal discharge current	Номинальный разрядный ток
 Non-return valve	Обратный клапан
@@ -1272,6 +1274,8 @@ Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
+Page {} is locked	Лист {} заблокирован
+Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
@@ -1292,7 +1296,6 @@ Panel layout settings	Настройки компоновки шкафа
 Panel legend	Легенда шкафа
 Parallel to the roof on roof hooks	Параллельно крыше на кровельных крюках
 Part accessories	Принадлежности изделий
-Part data is maintained in the parts management	Данные изделий ведутся в управлении изделиями
 Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
@@ -1607,7 +1610,6 @@ Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
 Segregation: {} run together with power conductors over {} mm	Разделение: {} проходят вместе с силовыми проводниками на протяжении {} мм
-Selection list	Список выбора
 Selective up to (A)	Селективен до (A)
 Selectivity	Селективность
 Selector switch (NFPA)	Переключатель (NFPA)
@@ -1864,6 +1866,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Должен быть
 The board has no outline on the layer Edge.Cuts	У платы нет контура на слое Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шкафов в своём помещении: Г-образный план, внутренняя стена, дверь и окно, ряд шкафов на своём месте, рейка с розеткой на стене, настенный аварийный светильник и кабельный лоток под потолком.
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
+The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
 The configuration is not a JSON object	Конфигурация не является объектом JSON
@@ -1878,11 +1881,13 @@ The embedded document {} is damaged	Встроенный документ {} п�
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записан более новой версией (формат {}): данные, неизвестные этой версии, будут потеряны при сохранении
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Файл записан более новой версией (формат {}): данные, неизвестные этой версии, могут быть потеряны при сохранении
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записан более новой версией OpenECraft (формат {}), которую эта версия не может прочитать. Обновите OpenECraft, чтобы открыть его. ({})
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} содержит файлы, не относящиеся ни к одному проекту ({}): разделённому проекту нужна собственная папка
+The format ended with an error	Формат завершился с ошибкой
 The formula ends too early	Формула заканчивается слишком рано
 The function definition needs a key and a name	Для определения функции требуются ключ и имя
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
@@ -1912,17 +1917,20 @@ The property needs a name	Для свойства требуется имя
 The protective measure is SELV, PELV, electrical separation or none, not {}	Мера защиты: БСНН, ЗСНН, электрическое разделение или нет, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосная станция в двух соединённых напольных шкафах: система сборных шин, рейки и кабель-каналы, устройства на двери и ручки, вентилятор с фильтром, светильник, шина PE, кабельные вводы, кабельный проход, расчёт климата, заполнение кабель-каналов и 3D-трассировка.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейная схема уровня 2, встроенная в шкаф на двух монтажных уровнях: автоматический выключатель и клеммная колодка на монтажной панели, реле на панели на стойках перед ней с собственной монтажной рейкой и кабельным каналом, кнопки и лампы в двери; провода между двумя уровнями прокладываются в 3D вокруг панели и дают свои длины, у панели свой чертёж сверления, а её стойки сверлятся в монтажной панели.
+The result of a format needs at least one part	Результату формата нужна хотя бы одна часть
 The revision is already released	Ревизия уже выпущена
 The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The row lies on a released page	Строка находится на выпущенном листе
 The scheme needs a name	Для схемы требуется имя
+The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя
 The symbol has no connection points.	У символа нет точек подключения.
 The symbol has no name.	У символа нет имени.
 The workbook has no sheet	В книге нет листа
+There is no element at place {}	На позиции {} нет элемента
 Thermal overload relay	Тепловое реле перегрузки
 Thermal overload relay 1-pole	Тепловое реле перегрузки 1-полюсное
 Thermal overload relay 2-pole	Тепловое реле перегрузки 2-полюсное
@@ -2122,6 +2130,7 @@ Wire no.	№ провода
 Wire number {} is used for {} different potentials	Номер провода {} используется для разных потенциалов ({})
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wires at connection points	Провода в точках подключения
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Провода, символы кабелей, определения соединений и определения кабелей привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов
 Wiring machine job list (CSV)	Список заданий для автомата обработки проводов (CSV)
@@ -2279,6 +2288,7 @@ yellow	жёлтый
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
+{} is not a name	{} не является именем
 {} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}
 {} is not a time	{} не является значением времени
@@ -2291,6 +2301,7 @@ yellow	жёлтый
 {} is planned twice ({} and {})	{} запланировано дважды ({} и {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективен по отношению к {} только до {} A (ток короткого замыкания {} A)
 {} is used already	{} уже используется
+{} is used before it is defined	{} используется до определения
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} сохраняет свою структуру: его главные функции находятся в разных рамках структуры ({})
 {} keeps its structure: {} exists already	{} сохраняет свою структуру: {} уже существует
 {} lies outside page {}	{} находится за пределами страницы {}

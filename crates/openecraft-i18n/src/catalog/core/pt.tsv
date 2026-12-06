@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
+A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Um motor trifásico com partida direta: circuito de potência e de comando dimensionados a partir da potência do motor, diagrama de bornes, lista de conexões, lista de dispositivos e lista de materiais opcionais
 A value expected at the end of the program	Um valor é esperado no fim do programa
 A value expected instead of {}	Um valor é esperado em vez de {}
+A variable needs a name	Uma variável precisa de um nome
 A whole number expected instead of {}	Um número inteiro é esperado em vez de {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Um fio, símbolo de cabo, definição de conexão ou definição de cabo mostra um identificador diferente do nome do seu cabo
 A0 landscape	A0 paisagem
 A1 landscape	A1 paisagem
 A2 landscape	A2 paisagem
@@ -427,7 +430,7 @@ Device list	Lista de dispositivos
 Device marker	Marcador de dispositivo
 Device model {}: the symbols or the paths are missing	Modelo de dispositivo {}: faltam os símbolos ou os caminhos
 Device tag {} must not contain blanks or the separators ; | ,	A identificação {} não pode conter espaços nem os separadores ; | ,
-Device tag {} must start with -, = or +	A identificação {} deve começar com -, = ou +
+Device tag {} must start with -, =, + or #	A identificação {} deve começar com -, =, + ou #
 Device {} already exists	O dispositivo {} já existe
 Device {} does not exist	O dispositivo {} não existe
 Devices and connection points	Dispositivos e pontos de conexão
@@ -1115,7 +1118,6 @@ No such object: {}	Objeto inexistente: {}
 No surge protective device at the supply (IEC 60364-4-44)	Nenhum dispositivo de proteção contra surtos na alimentação (IEC 60364-4-44)
 No template of the user is named {}	Nenhum modelo do usuário se chama {}
 No terminal {}	Nenhum borne {}
-No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 No wires at the pins of {}	Nenhum fio nos pinos de {}
 Nominal discharge current	Corrente nominal de descarga
 Non-return valve	Válvula de retenção
@@ -1272,6 +1274,8 @@ Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
 Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
+Page {} is locked	A página {} está bloqueada
+Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
 Page {} shows an enclosure that no longer exists	A página {} mostra um gabinete que não existe mais
 Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mais
@@ -1292,7 +1296,6 @@ Panel layout settings	Configurações do layout do painel
 Panel legend	Legenda do painel
 Parallel to the roof on roof hooks	Paralelo ao telhado sobre ganchos
 Part accessories	Acessórios de peças
-Part data is maintained in the parts management	Os dados de peças são mantidos no gerenciamento de peças
 Part description	Descrição da peça
 Part differs	Peça diferente
 Part note	Observação da peça
@@ -1607,7 +1610,6 @@ Second	Segundo
 Second end only	Somente a segunda extremidade
 Secondary voltage	Tensão secundária
 Segregation: {} run together with power conductors over {} mm	Segregação: {} passam junto com condutores de potência ao longo de {} mm
-Selection list	Lista de seleção
 Selective up to (A)	Seletivo até (A)
 Selectivity	Seletividade
 Selector switch (NFPA)	Chave seletora (NFPA)
@@ -1864,6 +1866,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	O fabricante do conju
 The board has no outline on the layer Edge.Cuts	A placa não tem contorno na camada Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Os painéis em linha em sua sala: planta em L, parede interna, porta e janela, a linha de painéis em seu lugar, um trilho com uma tomada em uma parede, uma luminária de emergência montada na parede e uma eletrocalha sob o teto.
 The cable of {} needs at least {} cores	O cabo de {} precisa de pelo menos {} veias
+The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
 The configuration is not a JSON object	A configuração não é um objeto JSON
@@ -1878,11 +1881,13 @@ The embedded document {} is damaged	O documento incorporado {} está danificado
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
 The file was written by a newer version (format {}): data this version does not know is lost when saving	O arquivo foi gravado por uma versão mais recente (formato {}): os dados que esta versão não conhece serão perdidos ao salvar
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	O arquivo foi gravado por uma versão mais recente (formato {}): os dados que esta versão não conhece podem ser perdidos ao salvar
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	O arquivo foi gravado por uma versão mais recente do OpenECraft (formato {}) que esta versão não consegue ler. Atualize o OpenECraft para abri-lo. ({})
 The first column must be Key	A primeira coluna deve ser Key
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	A pasta {} contém arquivos que não pertencem a nenhum projeto ({}): um projeto dividido precisa de uma pasta própria
+The format ended with an error	O formato terminou com um erro
 The formula ends too early	A fórmula termina cedo demais
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
@@ -1912,17 +1917,20 @@ The property needs a name	A propriedade precisa de um nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A estação de bombeamento montada em dois painéis de piso em linha: sistema de barramentos, trilhos e canaletas, dispositivos de porta e puxadores, ventilador com filtro, luminária, barra de terra, prensa-cabos, uma passagem de cabos, cálculo de climatização, ocupação das canaletas e roteamento 3D.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
+The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
 The revision is already released	A revisão já está liberada
 The revision is not approved	A revisão não está aprovada
 The revision is not in review	A revisão não está em análise
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The row lies on a released page	A linha está em uma página liberada
 The scheme needs a name	O esquema precisa de um nome
+The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
 The symbol has no name.	O símbolo não tem nome.
 The workbook has no sheet	A pasta de trabalho não tem planilha
+There is no element at place {}	Não há elemento na posição {}
 Thermal overload relay	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Relé de sobrecarga térmico unipolar
 Thermal overload relay 2-pole	Relé de sobrecarga térmico bipolar
@@ -2122,6 +2130,7 @@ Wire no.	Nº do fio
 Wire number {} is used for {} different potentials	O número de fio {} é usado para {} potenciais diferentes
 Wire {} – {} changed after it was wired	O fio {} – {} foi alterado após a fiação
 Wires at connection points	Fios nos pontos de conexão
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão e definições de cabo vinculados ao cabo do seu identificador
 Wires, cables and tubes	Fios, cabos e tubos
 Wiring machine	Máquina de processamento de fios
 Wiring machine job list (CSV)	Lista de ordens para máquina de processamento de fios (CSV)
@@ -2279,6 +2288,7 @@ yellow	amarelo
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
+{} is not a name	{} não é um nome
 {} is not a number	{} não é um número
 {} is not a property of {}	{} não é uma propriedade de {}
 {} is not a time	{} não é um tempo
@@ -2291,6 +2301,7 @@ yellow	amarelo
 {} is planned twice ({} and {})	{} está planejado duas vezes ({} e {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)
 {} is used already	{} já está em uso
+{} is used before it is defined	{} é usado antes de ser definido
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura diferentes ({})
 {} keeps its structure: {} exists already	{} mantém sua estrutura: {} já existe
 {} lies outside page {}	{} está fora da página {}

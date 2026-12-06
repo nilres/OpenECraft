@@ -4,7 +4,8 @@
 use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::{document, dwg};
+use openecraft_core::document;
+use openecraft_formats::dwg;
 use openecraft_core::forms::{self, FormItem, Picture};
 use openecraft_core::geom::p;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -72,7 +73,7 @@ fn add_title_block_image(s: &mut Session, a: &Args) -> Result<Value, String> {
     if w <= 0.0 || h <= 0.0 {
         return Err(tr("Width and height must be greater than 0").into());
     }
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let name = a.req("title_block");
     let Some(f) = prj.forms.title_blocks.iter_mut().find(|f| f.name == name) else {
         return Err(tr_fmt!("No title block of the project named {}", name));
@@ -91,13 +92,13 @@ fn title_block_from_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("path");
     args.insert("content".into(), json!(text));
-    openecraft_api::builtin::sheets::title_block_from_dxf(s.project_mut()?, &Args(&args))
+    s.edit("title_block_from_dxf", |prj| openecraft_api::builtin::sheets::title_block_from_dxf(prj, &Args(&args)))?
 }
 
 fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let after = match a.str("after") {
         Some(n) => page_index(prj, n)?,
         None => prj.pages.len() - 1,

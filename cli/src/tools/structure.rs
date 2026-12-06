@@ -17,6 +17,7 @@ pub static TOOLS: &[Tool] = &[
             optional("scheme", Kind::Str, tr_const!("Name of the scheme to choose; none = the letters of the symbols, unchecked")),
             optional("convert", Kind::Bool, tr_const!("Rename the devices whose letters do not fit the scheme")),
             optional("codes", Kind::Bool, tr_const!("Also list the code of every object class")),
+            optional(openecraft_api::START_REVISION, Kind::Bool, tr_const!("Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now")),
         ],
         needs_project: false,
         run: letter_schemes,
@@ -82,17 +83,20 @@ fn list_letter_schemes(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn set_letter_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = a.str("scheme").map(str::trim).unwrap_or_default().to_string();
     if name.is_empty() || name == "none" {
-        s.project_mut()?.structures.letters = None;
+        s.edit("set_letter_scheme", |prj| prj.structures.letters = None)?;
         return Ok(json!({ "scheme": Value::Null }));
     }
     let scheme = s.plugins.letter_scheme(&name).cloned().ok_or_else(|| tr_fmt!("Unknown letter code scheme: {}", name))?;
-    let prj = s.project_mut()?;
-    let renamed = if a.flag("convert") {
-        letter_codes::convert(prj, &scheme)?
-    } else {
-        prj.structures.letters = Some(letter_codes::stored(&scheme));
-        Vec::new()
-    };
+    let convert = a.flag("convert");
+    let (start, date) = (a.flag(openecraft_api::START_REVISION), crate::tools::today());
+    let renamed = s.edit("set_letter_scheme", |prj| {
+        if convert {
+            openecraft_core::revision::change_in_next_revision(prj, start, &date, |prj| letter_codes::convert(prj, &scheme))
+        } else {
+            prj.structures.letters = Some(letter_codes::stored(&scheme));
+            Ok(Vec::new())
+        }
+    })??;
     let issues = letter_codes::problems(s.project()?).len();
     let renamed: Vec<Value> = renamed.into_iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "scheme": name, "title": letter_codes::title(&scheme), "renamed": renamed, "not_fitting": issues }))
@@ -113,12 +117,12 @@ fn apply_template(s: &mut Session, a: &Args) -> Result<Value, String> {
     let added = match (a.str("template"), a.str("path")) {
         (Some(name), None) => {
             let t = structure::template(name).ok_or_else(|| tr_fmt!("Unknown structure template: {}", name))?;
-            structure::apply_template(&mut s.project_mut()?.structures, t)
+            structure::apply_template(&mut s.legacy_mut()?.structures, t)
         }
         (None, Some(path)) => {
             let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
             let file = Structures::from_json(&text)?;
-            s.project_mut()?.structures.merge(&file)
+            s.legacy_mut()?.structures.merge(&file)
         }
         _ => return Err(tr("Give either template or path").into()),
     };

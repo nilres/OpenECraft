@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva,
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Tiedostonhallinnasta avattu projektitiedosto avautuu sen sijaan. Viime istunnon tallentamattomia muutoksia ei koskaan hylätä kysymättä.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Projektikansio on tiedostokansio: selain ei voi avata sitä. Muunna se ensin projektitiedostoksi (.oec).
 A reference point at the origin of the plant	Vertailupiste laitoksen origossa
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Raporttilohko luo raportin sivut, esim. yhden riviliitinkaavion rimaa kohden, ja päivittää ne.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Skenaario käyttää laitteita, antaa ajan kulua ja kertoo, mitä odotetaan; projektin tarkistus toistaa jokaisen skenaarion.
@@ -600,11 +601,11 @@ Dashed	Katkoviiva
 Dead	Jännitteetön
 Decimals	Desimaalit
 Default	Oletus
-Default (part data or definition)	Oletus (osan tiedot tai määrittely)
 Default ({})	Oletus ({})
 Default for new projects	Oletus uusille projekteille
 Default label	Oletusnimitys
 Default medium	Oletusväliaine
+Default of the definition	Määrittelyn oletus
 Default rules	Oletussäännöt
 Default values	Oletusarvot
 Define	Määritä
@@ -954,7 +955,6 @@ Formula	Kaava
 Formulas	Kaavat
 Form…	Lomake…
 Forward	Eteenpäin
-Frame	Kehys
 Frame of all pages that do not choose one	Kaikkien niiden sivujen kehys, jotka eivät valitse omaa
 Free air	Vapaa reititys
 Free air factor	Vapaan reitityksen kerroin
@@ -973,6 +973,7 @@ From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvell
 From the 3D routing	3D-reitityksestä
 From the function definition	Toimintomäärittelystä
 From the left end	Vasemmasta päästä
+From the part data	Osan tiedoista
 From the top left corner of the drawing area	Piirustusalueen vasemmasta yläkulmasta
 From – to	Mistä – mihin
 Full screen	Koko näyttö
@@ -1153,6 +1154,7 @@ Inserted {}	Liitetty {}
 Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
 Install OpenECraft {}	Asenna OpenECraft {}
+Install OpenECraft {} by hand	Asenna OpenECraft {} käsin
 Install update	Asenna päivitys
 Install updates automatically	Asenna päivitykset automaattisesti
 Installation conditions of the conductors	Johtimien asennusolosuhteet
@@ -1221,7 +1223,6 @@ Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvi
 Last {} s	Viimeiset {} s
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
-Layer	Taso
 Layer {}	Taso {}
 Layer: {}	Taso: {}
 Layers of graphics, texts, dimensions and images	Grafiikan, tekstien, mitoitusten ja kuvien tasot
@@ -1626,6 +1627,7 @@ Open or create a project first	Avaa tai luo ensin projekti
 Open project	Avaa projekti
 Open project server	Avaa projektipalvelin
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Avaa projekteja ja tiedostoja Autodesk Vaultista, tallenna projekti, viennit ja 3D-mallit Vaultiin
+Open the disk image	Avaa levykuva
 Open the project	Avaa projekti
 Open the selection: its properties, in the floor plan its face	Avaa valinta: sen ominaisuudet, pohjapiirroksessa sen puoli
 Open to {}: wires cross beside the mounting plates	Avoin kohteeseen {}: johdot kulkevat asennuslevyjen vierestä
@@ -1653,6 +1655,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft on 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft on päivitetty versioon {}. Nämä ovat viimeksi käyttämäsi version jälkeen julkaistujen versioiden uudet ominaisuudet:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} on saatavilla
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} on ladattu, mutta sitä ei voitu asentaa
 OpenECraft {} is installed and starts next time	OpenECraft {} on asennettu ja käynnistyy seuraavalla kerralla
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} asennetaan, kun suljet OpenECraftin
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} ei asennu, kun suljet OpenECraftin tällä kertaa
@@ -1668,6 +1671,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Avataan {}…
 Opens	Avautuu
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
+Opens the downloaded disk image: drag OpenECraft into Applications	Avaa ladatun levykuvan: vedä OpenECraft Apit-kansioon
 Opens the page of the release	Avaa julkaisun sivun
 Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
@@ -2511,6 +2515,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Laitteet eivät mahdu kiskolle
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simulaation laitteet tiloineen, jännitteineen ja virtoineen sekä projektin skenaariot
 The dictionary is empty: collect the texts from the project.	Sanakirja on tyhjä: kerää tekstit projektista.
+The disk image could not be opened	Levykuvaa ei voitu avata
 The door seen from the front: door devices and cutouts	Ovi edestä katsottuna: ovilaitteet ja aukot
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Ovi sisältä katsottuna (peilattuna): johtokourut ja johdotus oven takana
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementti piirretään vain, kun tämä teksti paikkamerkkeineen ei ole tyhjä, esim. revisiotaulukon rivit
@@ -2824,6 +2829,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writing…	Kirjoittaa…
+Written by a newer version (format {}): open read-only	Uudemman version kirjoittama (muoto {}): avattu vain luku -tilassa
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP
 You may only view this project.	Voit vain katsella tätä projektia.
@@ -2889,6 +2895,7 @@ inherited: {}	peritty: {}
 kW	kW
 known	tunnettu
 low side at the rear	matala puoli takana
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS ei anna OpenECraftin korvata kohdetta {}: salli OpenECraft kohdassa Järjestelmäasetukset › Yksityisyys ja suojaus › Apin hallinta tai asenna ladattu versio käsin
 male	uros
 manual	manuaalinen
 max. {} °C	enint. {} °C

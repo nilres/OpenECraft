@@ -192,3 +192,23 @@ fn old_state_files_have_unknown_metadata() {
     assert_eq!(Store::open(&dir).unwrap().get("p").unwrap().meta, meta);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
+    let dir = temp_dir("newer");
+    let mut store = Store::open(&dir).unwrap();
+    let newer = Project { format: FORMAT + 1, ..Default::default() };
+    let err = store.create("Plant", newer.clone(), "anna", 100, None).unwrap_err();
+    assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+    assert!(store.get("Plant").is_none() && !dir.join("Plant").exists());
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    assert_eq!(store.save("Plant", newer, "anna", 200).unwrap_err().kind(), io::ErrorKind::InvalidInput);
+    assert_eq!(store.get("Plant").unwrap().revision, 1);
+    // A file of a newer version in the data directory is skipped and left alone; the other projects open.
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    assert!(text.contains(&format!("\"format\": {},", FORMAT + 1)));
+    std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
+    let reopened = Store::open(&dir).unwrap();
+    assert!(reopened.get("Legacy").is_none() && reopened.get("Plant").is_some());
+    assert_eq!(std::fs::read_to_string(dir.join("Legacy.oec")).unwrap(), text);
+}

@@ -56,9 +56,7 @@ fn cable_endpoints_resolve_individually_placed_terminal_numbers() {
     prj.layout.enclosures.push(other);
     assert!(device_end(&prj,&panel::positions(&prj.layout),"-X1",&pins).point.is_none());
 }
-use crate::model::ReportKind;
 use crate::analysis::Analysis;
-use crate::issue::Severity;
 use crate::sample::demo_project;
 
 #[test]
@@ -83,58 +81,11 @@ fn classes_diameters_and_kinds() {
 }
 
 #[test]
-fn field_cable_runs_to_its_gland() {
-    // Without the gland in the bottom of +CAB1 the motor cable enters through the
-    // middle of the bottom, which is reported; with it, through the gland.
-    let mut bare = demo_project();
-    let glands: Vec<u64> = entries(&bare, 0).iter().map(|g| g.id).collect();
-    assert_eq!(glands.len(), 1);
-    bare.layout.enclosures[0].items.retain(|i| !glands.contains(&i.id));
-    let an = Analysis::checked(&bare);
-    let w1 = an.routing.item("-W1").expect("motor cable");
-    assert_eq!((w1.kind, w1.class), (RouteKind::Cable, Class::Power));
-    assert!(w1.routed(), "{:?}", w1.status);
-    assert_eq!(w1.ends[0].tag, "-X1");
-    assert!(an.issues.iter().any(|i| i.message().contains("no cable gland")));
-    let an = Analysis::checked(&demo_project());
-    let w1 = an.routing.item("-W1").unwrap();
-    assert_eq!(w1.ends[1].tag, "-M1");
-    assert!(w1.ends[1].item.is_some());
-    assert!(!an.issues.iter().any(|i| i.message().contains("no cable gland")));
-    // Length with both cable end reserves, cut length in steps of 100 mm.
-    let rules = RoutingRules::default();
-    assert!(w1.length > 2.0 * rules.cable_reserve);
-    assert_eq!(w1.cut % rules.cut_cable, 0.0);
-    assert!(w1.cut >= w1.length && w1.cut < w1.length + rules.cut_cable);
-    assert_eq!(w1.enclosures, vec![0]);
-}
-
-#[test]
-fn wires_in_ducts_form_bundles_with_branches() {
-    let prj = demo_project();
-    let an = Analysis::checked(&prj);
-    let wires: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Wire).collect();
-    assert!(!wires.is_empty());
-    // Cores of -W1 are routed with their cable, not as wires.
-    assert!(!wires.iter().any(|w| w.label.contains("-M1")));
-    for w in &wires {
-        let rw = &an.wiring[w.wire.unwrap()];
-        assert_eq!(w.length, rw.length);
-        assert_eq!(w.free, 0.0);
-    }
-    assert!(an.routing.bundles.iter().any(|b| b.items.len() >= 3));
-    assert!(!an.routing.branches.is_empty());
-    let report = &an.report(&prj, ReportKind::RoutingList).unwrap();
-    assert_eq!(report.rows.len(), an.routing.items.len());
-    assert_eq!(an.report(&prj, ReportKind::BundleList).unwrap().rows.len(), an.routing.bundles.len());
-}
-
-#[test]
 fn wires_routed_in_3d_feed_the_duct_fill() {
     let mut prj = demo_project();
     prj.layout.routing.wires_3d = true;
-    let ducts = Analysis::checked(&demo_project());
-    let an = Analysis::checked(&prj);
+    let ducts = Analysis::build(&demo_project());
+    let an = Analysis::build(&prj);
     let free: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Wire && an.wiring[i.wire.unwrap()].door == (None, None)).collect();
     assert!(!free.is_empty());
     for it in &free {
@@ -153,40 +104,6 @@ fn wires_routed_in_3d_feed_the_duct_fill() {
 }
 
 #[test]
-fn frozen_routes_survive_recalculation_until_invalid() {
-    let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
-    let n = freeze(&mut prj, &an.routing, &[]);
-    // Wires that stay on the door have no route in the enclosure to freeze.
-    assert_eq!(n, an.routing.items.iter().filter(|i| i.routed() && !i.enclosures.is_empty()).count());
-    let an = Analysis::checked(&prj);
-    assert_eq!(an.routing.item("-W1").unwrap().status, Status::Frozen);
-    assert!(an.routing.changes.is_empty(), "{:?}", an.routing.changes);
-    // A keep-out across the frozen cable route: routed again, and reported.
-    let w1 = an.routing.item("-W1").unwrap().clone();
-    let mid = w1.points[w1.points.len() / 2];
-    prj.layout.enclosures[0].reservations.push(Reservation { id: 1, min: [mid[0] - 30.0, mid[1] - 30.0, 0.0], max: [mid[0] + 30.0, mid[1] + 30.0, 500.0], ..Default::default() });
-    let an = Analysis::checked(&prj);
-    let again = an.routing.item("-W1").unwrap();
-    assert!(matches!(again.status, Status::Rerouted | Status::Unrouted(_)), "{:?}", again.status);
-    assert!(an.issues.iter().any(|i| i.message().contains("Frozen route of -W1")));
-    // Moving the terminal strip changes the length of its wires: a change against the
-    // frozen length.
-    prj.layout.enclosures[0].reservations.clear();
-    let x1 = prj.layout.enclosures[0].items.iter().position(|i| i.tag == "-X1").unwrap();
-    prj.layout.enclosures[0].items[x1].x += 200.0;
-    let an = Analysis::checked(&prj);
-    assert!(!an.routing.changes.is_empty());
-    assert!(an.issues.iter().any(|i| i.message().contains("frozen routes changed")));
-    // Released routes are calculated afresh.
-    assert_eq!(release(&mut prj, &["-W1".to_string()]), 1);
-    assert!(prj.layout.frozen.iter().all(|f| f.key != "-W1"));
-    let all = prj.layout.frozen.len();
-    assert_eq!(release(&mut prj, &[]), all);
-    assert!(prj.layout.frozen.is_empty());
-}
-
-#[test]
 fn bayed_enclosures_route_cables_through_passages() {
     let mut prj = demo_project();
     let cab2 = crate::panel::new_enclosure(&mut prj, crate::panel::ENCLOSURE_PART, "+CAB2");
@@ -196,13 +113,13 @@ fn bayed_enclosures_route_cables_through_passages() {
     prj.layout.enclosures[1].items.push(x1);
     // The gland now in +CAB2 as well.
     crate::panel::place_accessory(&mut prj, 1, "GEN.GLAND-M25", Face::Bottom, crate::geom::p(80.0, 100.0)).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let k1 = an.routing.items.iter().find(|i| i.kind == RouteKind::Wire && i.label.contains("-X1")).map(|i| i.status.clone());
     assert!(k1.is_none(), "not bayed: the wires are not routed at all");
     crate::panel::bay_right_of(&mut prj, 1, 0);
     crate::panel::add_passage(&mut prj, 0, 600.0, 80.0, 60.0);
     prj.layout.routing.wires_3d = true;
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let across = an.routing.items.iter().find(|i| i.kind == RouteKind::Wire && i.enclosures.len() == 2).expect("a wire across");
     assert!(across.routed());
     let w = &an.wiring[across.wire.unwrap()];
@@ -216,7 +133,7 @@ fn rules_and_frozen_routes_round_trip() {
     prj.layout.routing.segregation = 150.0;
     prj.layout.enclosures[0].paths.push(RoutingPath { id: 5, name: "Tray".into(), kind: PathKind::Cables, points: vec![[50.0, 50.0, 100.0], [50.0, 700.0, 100.0]], width: 40.0, classes: vec![Class::Signal], reserve: 20.0, face: None });
     prj.layout.enclosures[0].reservations.push(Reservation { id: 6, name: "Spare".into(), min: [300.0, 600.0, 20.0], max: [500.0, 750.0, 200.0], mode: ReserveMode::For(Class::Power) });
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     freeze(&mut prj, &an.routing, &["-W1".to_string()]);
     let json = serde_json::to_string(&prj.layout).unwrap();
     let back: crate::panel::Layout = serde_json::from_str(&json).unwrap();
@@ -229,11 +146,11 @@ fn rules_and_frozen_routes_round_trip() {
 #[test]
 fn the_routing_is_reused_while_nothing_it_depends_on_changes() {
     let mut prj = demo_project();
-    let mut cache = crate::analysis::Cache::default();
+    let mut cache = crate::analysis::QueryDb::default();
     // Routes searched by a build (progress is told before each one).
-    let searched = |prj: &Project, cache: &mut crate::analysis::Cache| {
+    let searched = |prj: &Project, cache: &mut crate::analysis::QueryDb| {
         let routes = std::sync::atomic::AtomicUsize::new(0);
-        let an = Analysis::build_progress(prj, cache, &|p| {
+        let an = cache.analyse_progress(prj, &|p| {
             if p.step == crate::analysis::Step::Routing && p.total > 0 {
                 routes.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             }
@@ -258,7 +175,7 @@ fn the_routing_is_reused_while_nothing_it_depends_on_changes() {
 
 #[test]
 fn an_interim_routing_keeps_what_still_fits() {
-    let an = Analysis::checked(&demo_project());
+    let an = Analysis::build(&demo_project());
     let r = &an.routing;
     assert!(r.items.iter().any(|i| i.kind == RouteKind::Wire) && r.items.iter().any(|i| i.kind == RouteKind::Cable));
     let interim = r.interim(1);
@@ -273,18 +190,18 @@ fn an_interim_routing_keeps_what_still_fits() {
 #[test]
 fn a_kept_routing_is_only_taken_from_the_cache() {
     let mut prj = demo_project();
-    let mut cache = crate::analysis::Cache::default();
-    let full = Analysis::build_with(&prj, &mut cache);
+    let mut cache = crate::analysis::QueryDb::default();
+    let full = cache.analyse(&prj);
     let it = prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap();
     it.x += 25.0;
-    let kept = Analysis::build_kept(&prj, &mut cache, &full.routing);
+    let kept = cache.analyse_kept(&prj, &full.routing);
     assert!(kept.routes_pending);
     assert_eq!(kept.routing, full.routing.interim(prj.layout.enclosures.len()));
     // Once a build elsewhere routed the project, its routing is taken.
     let mut elsewhere = cache.clone();
-    let routed = Analysis::build_with(&prj, &mut elsewhere);
+    let routed = elsewhere.analyse(&prj);
     cache.keep_routing(elsewhere);
-    let kept = Analysis::build_kept(&prj, &mut cache, &full.routing);
+    let kept = cache.analyse_kept(&prj, &full.routing);
     assert!(!kept.routes_pending);
     assert!(kept.routing == routed.routing && kept.wiring == routed.wiring);
 }
@@ -389,39 +306,12 @@ fn cables_take_the_glands_that_fit_them() {
 }
 
 #[test]
-fn a_cable_without_a_free_gland_is_reported() {
-    // Two of the four cores of the demo's motor cable as a cable -W2 of its own: two
-    // cables out of +CAB1 through its one gland. A gland takes one cable, so one of
-    // them is not routed, with an error that names the cabinet; a second gland takes
-    // the other.
-    let mut prj = demo_project();
-    let part = prj.parts.iter().find(|p| p.number == "GEN.CBL-4G1.5").unwrap().clone();
-    let id = prj.new_id();
-    prj.cables.push(Cable { id, tag: "-W2".into(), cable_type: part.type_number.clone(), cores: part.tech_value("Cores").unwrap_or_default().into(), cross_section: part.tech_value("Cross-section").unwrap_or_default().into(), length: 15.0, part: part.number.clone(), ..Default::default() });
-    let page = prj.pages.iter().position(|p| p.name == "2").unwrap();
-    let wires: std::collections::BTreeSet<u64> = prj.pages[page].wires.iter().filter(|w| w.cable == "-W1").map(|w| w.id).take(2).collect();
-    assert_eq!(crate::ops::assign_cores(&mut prj, page, &wires, "-W2"), 2);
-    let an = Analysis::checked(&prj);
-    let (w1, w2) = (an.routing.item("-W1").unwrap(), an.routing.item("-W2").unwrap());
-    assert!(w1.routed() != w2.routed(), "{:?} {:?}", w1.status, w2.status);
-    let left = if w1.routed() { w2 } else { w1 };
-    assert_eq!(left.status, Status::Unrouted(tr("no free cable gland").to_string()));
-    let p = an.routing.problems.iter().find(|p| p.level == Level::Error && p.message.contains(&left.label)).unwrap_or_else(|| panic!("{:?}", an.routing.problems));
-    assert!(p.message.contains("every cable gland of +CAB1") && p.target.is_some(), "{}", p.message);
-    assert!(an.issues.iter().any(|i| i.severity == Severity::Error && i.message() == p.message));
-    crate::panel::place_accessory(&mut prj, 0, "GEN.GLAND-M25", Face::Bottom, crate::geom::p(160.0, 100.0)).unwrap();
-    let an = Analysis::checked(&prj);
-    assert!(["-W1", "-W2"].iter().all(|k| an.routing.item(k).unwrap().routed()), "{:?}", an.routing.problems);
-    assert!(an.routing.problems.iter().all(|p| !p.message.contains("every cable gland")), "{:?}", an.routing.problems);
-}
-
-#[test]
 fn a_wire_to_a_busbar_terminal_passes_the_strips_other_terminals_outside() {
     // The wire from the coupling switch to terminal 2 of =NA+HV1-X31 comes up past
     // terminal 3 (the lowest on the bars): round it, not through it; the cable of the
     // supply ends at all three terminals of X01 and may come up through them.
     let prj = crate::sample::example("industrial_main_distribution").unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let pos = panel::positions(&prj.layout);
     let (ei, x31) = panel::locate(&prj, "=NA+HV1-X31").unwrap();
     let e = &prj.layout.enclosures[ei];
@@ -446,22 +336,6 @@ fn a_wire_to_a_busbar_terminal_passes_the_strips_other_terminals_outside() {
 }
 
 #[test]
-fn an_unroutable_cable_is_reported_at_its_connection_point() {
-    // With half a metre of clearance nothing fits into the cabinet: the error names
-    // the cable and points at a connection point of it, and so does the issue of the
-    // project check.
-    let mut prj = demo_project();
-    prj.layout.routing.clearance = 500.0;
-    let an = Analysis::checked(&prj);
-    assert!(!an.routing.item("-W1").unwrap().routed());
-    let p = an.routing.problems.iter().find(|p| p.level == Level::Error && p.message.contains("-W1")).unwrap_or_else(|| panic!("{:?}", an.routing.problems));
-    let (page, id) = p.target.unwrap();
-    let sym = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap();
-    assert!(sym.tag == "-M1" || sym.tag == "-X1", "{}", sym.tag);
-    assert!(an.issues.iter().any(|i| i.severity == Severity::Error && i.message() == p.message && i.target == p.target));
-}
-
-#[test]
 fn cables_through_one_entry_flange_go_through_it_side_by_side() {
     let mut prj = Project::default();
     prj.parts.push(crate::parts::Part { number: "FLANGE".into(), subgroup: "Cable entry".into(), tech_data: "Cutout: 220 x 90".into(), ..Default::default() });
@@ -480,7 +354,7 @@ fn cables_through_one_entry_flange_go_through_it_side_by_side() {
     assert_eq!(glands.slot(&prj, &gland, 20.0, at, heading), [0.0; 3]);
     // The two supply cables of example 14 (56 mm thick) come up through one flange side
     // by side, each below its terminals.
-    let an = Analysis::checked(&crate::sample::example("industrial_main_distribution").unwrap());
+    let an = Analysis::build(&crate::sample::example("industrial_main_distribution").unwrap());
     let through = |key: &str| an.routing.item(key).unwrap().ends.iter().find(|e| e.tag.contains("+HAK")).and_then(|e| e.point).unwrap();
     assert!(through("=GRID-W1")[0] < 100.0 && through("=GRID-W2")[0] > 200.0, "{:?} {:?}", through("=GRID-W1"), through("=GRID-W2"));
 }
@@ -509,7 +383,7 @@ fn cables_in_the_ducts_count_in_their_fill() {
     // The cabinets of the line-up: cables enter their ducts through the slots and run
     // along them (the demo's motor cable goes over the bottom duct to its gland).
     let prj = (crate::sample::EXAMPLES.iter().find(|x| x.key == "cabinet_lineup").unwrap().build)();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let contents = duct_contents(&prj, &an.routing);
     assert!(!contents.is_empty(), "the cables run through the ducts");
     for c in &contents {
@@ -523,7 +397,7 @@ fn cables_in_the_ducts_count_in_their_fill() {
 #[test]
 fn cables_in_the_ducts_of_a_room_count_in_their_fill() {
     let prj = (crate::sample::EXAMPLES.iter().find(|x| x.key == "pump_room").unwrap().build)();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let in_room: Vec<&crate::panel::DuctFill> = an.duct_fill.iter().filter(|f| prj.layout.enclosures[f.enclosure].is_room()).collect();
     assert!(!in_room.is_empty(), "the cables along the ceiling of the room");
     for f in in_room {
@@ -553,7 +427,7 @@ fn nearest(a: (V3, V3), b: (V3, V3)) -> (V3, V3) {
 fn wires_of_cabinets_without_cable_ducts_run_from_point_to_point() {
     for key in ["pv_transformer_metering", "industrial_main_distribution"] {
         let prj = crate::sample::example(key).unwrap();
-        let an = Analysis::checked(&prj);
+        let an = Analysis::build(&prj);
         assert!(an.routing.items.iter().all(|i| i.routed()), "{key}: {:?}", an.routing.items.iter().filter(|i| !i.routed()).map(|i| &i.key).collect::<Vec<_>>());
         let wires: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Wire && an.wiring[i.wire.unwrap()].door == (None, None)).collect();
         assert!(wires.len() > 50, "{key}");
@@ -605,48 +479,8 @@ fn wires_of_cabinets_without_cable_ducts_run_from_point_to_point() {
     }
     // With cable ducts on the mounting plate the wires run through them.
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(an.wiring.iter().all(|w| !between_points(&prj.layout, w) && !wire_in_3d(&prj.layout, w)));
-}
-
-#[test]
-fn cables_between_cabinets_in_no_room_run_to_their_entries() {
-    let prj = crate::sample::example("pv_transformer_metering").unwrap();
-    let an = Analysis::checked(&prj);
-    // The cable from the transformers to the test terminal block of the meter cabinet.
-    let it = an.routing.item("=MS1-W2").unwrap();
-    assert!(it.routed(), "{:?}", it.status);
-    assert_eq!(it.legs.len(), 2);
-    let hv = prj.layout.enclosures.iter().position(|e| e.name == "+HV").unwrap();
-    let zs = prj.layout.enclosures.iter().position(|e| e.name == "+ZS1").unwrap();
-    assert_eq!((it.legs[0].enclosure, it.legs[1].enclosure), (hv, zs));
-    // Each stretch ends at a cable entry of its cabinet, in its bottom.
-    let pos = crate::panel::positions(&prj.layout);
-    for (leg, k, end) in [(&it.legs[0], hv, leg_end(&it.legs[0], true)), (&it.legs[1], zs, leg_end(&it.legs[1], false))] {
-        let e = &prj.layout.enclosures[k];
-        assert!((end[1] - pos[k][1] - e.height).abs() < 10.0, "{:?} of {}", leg.points, e.name);
-    }
-    assert!(an.issues.iter().any(|i| i.severity == Severity::Info && i.message().contains("=MS1-W2") && i.message().contains("cable entries")));
-    let warnings: Vec<String> = an.issues.iter().filter(|i| i.severity <= Severity::Warning).map(|i| i.message()).collect();
-    assert!(warnings.is_empty(), "{warnings:?}");
-    // Every cable through a cable entry of its own.
-    let cables: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Cable).collect();
-    let through = |i: &RoutedItem| -> Vec<[i32; 3]> { i.ends.iter().filter(|e| e.tag.contains("GLAND")).filter_map(|e| e.point).chain(i.legs.iter().flat_map(|l| [l.points[0], l.points[l.points.len() - 1]])).map(|q| q.map(|v| v.round() as i32)).collect() };
-    for (n, a) in cables.iter().enumerate() {
-        for b in &cables[n + 1..] {
-            assert!(!through(a).iter().any(|q| through(b).contains(q)), "{} and {} through one cable entry", a.label, b.label);
-        }
-    }
-}
-
-/// The end of a stretch of a route at the side of its cabinet: its last point, or its
-/// first.
-fn leg_end(leg: &RouteLeg, last: bool) -> V3 {
-    if last {
-        leg.points[leg.points.len() - 1]
-    } else {
-        leg.points[0]
-    }
 }
 
 #[test]
@@ -715,7 +549,7 @@ fn wires_and_cables_without_cable_ducts_are_tied_into_bundles_along_the_back() {
     // length along the mounting plate or a side wall.
     for (key, together, at_the_back) in [("pv_transformer_metering", 0.12, 0.2), ("industrial_main_distribution", 0.3, 0.2)] {
         let prj = crate::sample::example(key).unwrap();
-        let an = Analysis::checked(&prj);
+        let an = Analysis::build(&prj);
         assert!(an.routing.items.iter().all(|i| i.routed()), "{key}");
         let free: Vec<usize> = (0..an.routing.items.len()).filter(|&i| an.routing.items[i].wire.is_none_or(|wi| wire_in_3d(&prj.layout, &an.wiring[wi]))).collect();
         let length: f32 = free.iter().map(|&i| grid::length(&an.routing.items[i].points)).sum();
@@ -751,7 +585,7 @@ fn wires_and_cables_without_cable_ducts_are_tied_into_bundles_along_the_back() {
     }
     // With cable ducts on the mounting plates nothing is tied: the wires lie in them.
     let prj = crate::sample::example("cabinet_lineup").unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(!an.routing.bundles.is_empty() && an.routing.bundles.iter().all(|b| b.ties.is_empty()));
     assert!(prj.layout.enclosures.iter().all(|e| !runs_freely(e)));
 }
@@ -954,7 +788,7 @@ fn a_link_of_two_points_of_one_device_is_wired_but_not_laid_in_3d() {
         if !ducts {
             prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|i| i.kind != ItemKind::Duct));
         }
-        let an = Analysis::checked(&prj);
+        let an = Analysis::build(&prj);
         let (k, w) = an.wiring.iter().enumerate().find(|(_, w)| link(&w.from, &w.to)).expect("link in the wiring");
         assert!(w.links_one_device() && w.length > 0.0 && !wire_in_3d(&prj.layout, w), "ducts: {ducts}");
         assert!(an.routing.item(&wire_key(w)).is_none() && !an.routing.items.iter().any(|i| i.wire == Some(k)), "ducts: {ducts}");
@@ -971,7 +805,7 @@ fn a_wire_between_two_devices_on_one_item_is_laid_in_3d() {
     let e = crate::panel::new_enclosure(&mut prj, "", "+A");
     prj.layout.enclosures.push(e);
     crate::panel::place_device(&mut prj, 0, "-KH1", crate::geom::p(300.0, 300.0)).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let coils = |a: &str, b: &str| [a, b] == ["-MB1:A2", "-MB2:A2"] || [b, a] == ["-MB1:A2", "-MB2:A2"];
     let (k, w) = an.wiring.iter().enumerate().find(|(_, w)| coils(&w.from, &w.to)).expect("coil wire in the wiring");
     assert_eq!(w.items.0, w.items.1);

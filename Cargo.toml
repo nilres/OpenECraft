@@ -1,5 +1,5 @@
 [workspace]
-members = ["openecraft", "crates/openecraft-i18n", "crates/openecraft-fonts", "crates/openecraft-core", "crates/openecraft-client", "crates/openecraft-step", "crates/openecraft-edz", "crates/openecraft-scan", "crates/openecraft-jt", "crates/openecraft-xt", "crates/openecraft-parts", "crates/openecraft-ui", "crates/openecraft-api", "crates/openecraft-auth", "crates/openecraft-view", "crates/openecraft-web", "crates/openecraft-shell", "crates/openecraft-session", "crates/openecraft-canvas", "crates/openecraft-assistant", "crates/openecraft-site", "parts-server", "project-server", "parts-manager", "cli", "website"]
+members = ["openecraft", "crates/openecraft-i18n", "crates/openecraft-fonts", "crates/openecraft-base", "crates/openecraft-core", "crates/openecraft-analysis", "crates/openecraft-formats", "crates/openecraft-client", "crates/openecraft-step", "crates/openecraft-edz", "crates/openecraft-scan", "crates/openecraft-jt", "crates/openecraft-xt", "crates/openecraft-query", "crates/openecraft-jobs", "crates/openecraft-parts", "crates/openecraft-ui", "crates/openecraft-api", "crates/openecraft-auth", "crates/openecraft-view", "crates/openecraft-web", "crates/openecraft-shell", "crates/openecraft-session", "crates/openecraft-canvas", "crates/openecraft-assistant", "crates/openecraft-site", "parts-server", "project-server", "parts-manager", "cli", "website"]
 exclude = ["vendor"]
 resolver = "2"
 
@@ -19,6 +19,13 @@ inherits = "release"
 opt-level = "s"
 lto = "fat"
 codegen-units = 1
+
+# Tests and debug programs keep line tables (file and line in backtraces) but no full
+# debug info: with incremental builds, a rebuild of the test binaries after an edit of
+# openecraft-core took 32 s instead of 193 s, and target/ 14 GB instead of 22 GB
+# (2026-12-02, 4 cores). Release builds are not affected.
+[profile.dev]
+debug = "line-tables-only"
 
 [profile.dev.package."*"]
 opt-level = 2

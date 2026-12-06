@@ -75,7 +75,7 @@ File of the other program, e.g. a project of Elektroplanung (.epr)	Bestand van h
 File of the other side (%B of git)	Bestand van de andere kant (%B van git)
 File of this side, replaced by the result (%A of git)	Bestand van deze kant, vervangen door het resultaat (%A van git)
 File to embed	In te sluiten bestand
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	Bestand waarin het project wordt opgeslagen (.oec; .oecp: een gesplitst project in de map van het bestand)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Bestand waarin het project wordt opgeslagen (.oec; .oecproj: een projectmap; .oecp: een gesplitst project in de map van het bestand)
 File to upload	Te uploaden bestand
 File to write	Te schrijven bestand
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Zoekt projecten in de projectdatabase of een map: termen gescheiden door ';', elk sleutel=waarde, sleutel~tekst of gewone tekst
@@ -196,7 +196,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: El
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
 Project database file (JSON) to update	Bij te werken projectdatabasebestand (JSON)
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	Projectbestand (.oec), index van een gesplitst project (.oecp) of archief (.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projectbestand (.oec), projectmap (.oecproj), index van een gesplitst project (.oecp) of archief (.oecz)
 Project file that gets the pages	Projectbestand dat de pagina's ontvangt
 Project file to write (default: the file itself; archives: next to it as .oec)	Te schrijven projectbestand (standaard: het bestand zelf; archieven: ernaast als .oec)
 Project files, separated by ';'	Projectbestanden, gescheiden door ';'
@@ -300,6 +300,7 @@ Values to set (name: value; an empty value removes a property)	In te stellen waa
 Variant (default A): another variant of a macro of this name	Variant (standaard A): een andere variant van een macro met deze naam
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecproj (projectmap in een eigen map), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten
 Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
 Writes the check scheme of the project (checks switched off, message levels) to a file	Schrijft het controleschema van het project (uitgeschakelde controles, meldingsniveaus) naar een bestand

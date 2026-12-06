@@ -37,3 +37,18 @@ fn segments_and_planned_devices_through_commands() {
     assert_eq!(run(&p, &mut prj, "remove_segment", json!({ "segment": "Plant" })).unwrap()["removed"], 3);
     assert!(run(&p, &mut prj, "remove_segment", json!({ "segment": "Plant" })).is_err());
 }
+
+#[test]
+fn the_preplanning_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Area 1", "parent": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Area 2", "parent": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "set_segment", json!({ "segment": "Plant/Area 1", "function": "=A5", "location": "+L2" }), true, &[]);
+    let prj = step(&p, &prj, "plan_device", json!({ "segment": "Plant/Area 1", "tag": "-M1", "kind": "Motor", "power": 5.5 }), true, &[]);
+    let prj = step(&p, &prj, "save_segment_template", json!({ "segment": "Plant/Area 1", "name": "Drive" }), true, &[]);
+    let prj = step(&p, &prj, "apply_segment_template", json!({ "segment": "Plant/Area 2", "template": "Drive" }), true, &[]);
+    let prj = step(&p, &prj, "remove_planned_device", json!({ "segment": "Plant/Area 2", "tag": "-M1" }), true, &[]);
+    step(&p, &prj, "remove_segment", json!({ "segment": "Plant/Area 2" }), true, &[]);
+}

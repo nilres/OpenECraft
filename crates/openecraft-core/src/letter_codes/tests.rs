@@ -191,7 +191,7 @@ fn a_user_symbol_gives_its_class_to_its_devices() {
     assert_eq!(device_classes(&prj)["-H1"].class, "signal_lamp");
     assert_eq!(problems(&prj).len(), 1);
     let mut plain = project();
-    assert_eq!(plain.file_format(), crate::model::BASE_FORMAT);
+    assert_eq!(plain.file_format(), crate::model::FORMAT); // forward-only file versions: one format
     plain.symbols.push(crate::model::symlib::UserSymbol { key: "user:relay".into(), class: "relay".into(), ..Default::default() });
     assert_eq!(plain.file_format(), crate::model::FORMAT, "older versions would lose the class");
 }

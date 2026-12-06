@@ -11,6 +11,16 @@ definitions, pages and their properties) are listed, marked on the pages with a 
 triangle and reported in the *revision overview*; changed items name the changed
 properties with old and new value (`Device tag: -K1 › -K2; Position`).
 
+A change that would edit released pages (renaming a device or cable, an identifier of the
+structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
+editor says which pages are released and offers to start the next revision. Yes keeps what the
+released pages look like (a page locked without a revision gets its snapshot first), starts the
+next revision as a draft, unlocks only the pages named and makes the change, all as one undo
+step; release the revision again when you are done. Pages that a subproject holds are locked
+for another reason and are never unlocked this way. On the command line and in MCP every command
+that changes the project takes the parameter `start_revision` for that yes; without it the
+refusal names the pages and the parameter.
+
 ## Release workflow
 
 With approvers defined (*Project data › Revisions… › Approval

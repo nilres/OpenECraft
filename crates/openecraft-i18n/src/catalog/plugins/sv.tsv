@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Datum (ÅÅÅÅ-MM-DD)
 Date of the acceptance	Datum för godkännandet
 Default property values	Standardvärden för egenskaper
 Default symbol key	Nyckel för standardsymbol
-Default value	Standardvärde
 Define the identifiers in use (default: true)	Definiera de använda beteckningarna (standard: true)
 Defines a reusable project function definition or changes it	Definierar en återanvändbar funktionsdefinition i projektet eller ändrar den
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definierar en strukturbeteckning eller en kod för en sidaspekt (dokumentslag) eller ändrar dess beskrivning
@@ -313,7 +312,7 @@ Figure	Nyckeltal
 File to write (xlsx)	Fil som ska skrivas (xlsx)
 Files cannot be written here: leave out the path to get the content	Filer kan inte skrivas här: utelämna sökvägen för att få innehållet
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Söker efter och ersätter text i en kolumn för alla (filtrerade) rader; utan söktext fylls kolumnen med ersättningen
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Söker text i hela projektet: sidor, apparatbeteckningar, funktionstexter, fria texter, ledningsnummer, plintar, kablar, artiklar, beskrivningar
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Söker text i hela projektet: sidor, apparatbeteckningar, funktionstexter, fria texter, ledningsnummer, plintar, kablar, artiklar, beskrivningar och värdena för definierade egenskaper
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Söker den minsta standardstorleken i ett kapslingssystem som rymmer layouten och tillämpar den
 Fingerprint of the message as shown by check	Meddelandets fingeravtryck som det visas av check
 First address of the subnet, e.g. 192.168.0.0	Första adressen i subnätet, t.ex. 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Visar bara paketet, ingen order regis
 Only shows what would change	Visar bara vad som skulle ändras
 Only the pages of this work area (list_structure)	Endast sidorna i det här arbetsområdet (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these pages (names separated by commas)	Endast de här sidorna (namn åtskilda med kommatecken)
 Only this part number	Endast det här artikelnumret
@@ -718,7 +717,6 @@ Page name (default: next number)	Sidnamn (standard: nästa nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets sida: full (standard) eller local (nummer inom avsnittet om båda sidorna ligger i samma avsnitt)
 Page template (list_page_templates) instead of kind	Sidmall (list_page_templates) i stället för kind
 Page {} is generated and cannot be edited	Sida {} genereras och kan inte redigeras
-Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sidor med tillägg (3.a) förblir undersidor till föregående sida (standard true)
 Panel layout checks	Kontroller av skåplayout
 Panel manufacturing	Skåptillverkning
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	Meddelandetexten, som s
 The name must not be empty	Namnet får inte vara tomt
 The number of copies must be between 1 and 100	Antalet kopior måste ligga mellan 1 och 100
 The number of cores must be from 1 to 60	Antalet ledare måste vara från 1 till 60
+The page is released	Sidan är frisläppt
 The plinth height must not be negative	Sockelhöjden får inte vara negativ
 The plot frame {} is in use	Ritningsramen {} används
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarade inte inom {} s och stoppades
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc eller xlpe
 sequential, page_column, potential or format	sequential, page_column, potential eller format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium eller plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date eller link (standard text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link eller quantity (standard text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt eller it
 too long	för lång
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is the source language	{} är källspråket
 {} must be at least {}	{} måste vara minst {}
 {} must be between {} and {}	{} måste ligga mellan {} och {}
-{} must not be negative	{} får inte vara negativ
 {} of job {} changed since the hand-off	{} i order {} har ändrats sedan överlämningen
 {} segments need {} bends	{} avsnitt kräver {} bockningar
 {} would stand outside the room {}	{} skulle stå utanför rummet {}

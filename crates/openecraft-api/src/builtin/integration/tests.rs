@@ -87,3 +87,11 @@ fn kicad_symbols_are_added_and_replaced() {
     run(&mut s, "place_symbol", json!({ "page": page, "symbol": key, "x": 100, "y": 100 })).unwrap();
     assert!(run(&mut s, "import_kicad_symbols", json!({ "symbols": NETLIST })).is_err());
 }
+
+#[test]
+fn an_integration_profile_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "connector": "erp", "mapping": { "erp_number": "MATNR" } }), true, &[]);
+    step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "remove": true }), true, &[]);
+}

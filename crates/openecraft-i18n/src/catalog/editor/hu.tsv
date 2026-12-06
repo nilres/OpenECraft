@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl.
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
 A project definition based on this one, with its own defaults and scheme	Erre épülő projektdefiníció saját alapértékekkel és sémával
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Ehelyett a fájlkezelőből megnyitott projektfájl nyílik meg. Az utolsó munkamenet nem mentett módosításait soha nem veti el kérdés nélkül.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	A projektmappa egy fájlokat tartalmazó mappa: a böngésző nem tudja megnyitni. Először alakítsa projektfájllá (.oec).
 A reference point at the origin of the plant	Referenciapont a létesítmény origójában
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	A kimutatásblokk létrehozza egy kimutatás oldalait, pl. lécenként egy sorkapocstervet, és frissíti őket.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	A forgatókönyv készülékeket működtet, időt hagy eltelni, és megadja, mi az elvárt; a projektellenőrzés minden forgatókönyvet lejátszik.
@@ -591,11 +592,11 @@ Dashed	Szaggatott
 Dead	Feszültségmentes
 Decimals	Tizedesjegyek
 Default	Alapértelmezett
-Default (part data or definition)	Alapértelmezés (alkatrészadatok vagy definíció)
 Default ({})	Alapértelmezett ({})
 Default for new projects	Alapértelmezés új projektekhez
 Default label	Alapértelmezett felirat
 Default medium	Alapértelmezett közeg
+Default of the definition	A definíció alapértelmezése
 Default rules	Alapértelmezett szabályok
 Default values	Alapértelmezett értékek
 Define	Definiálás
@@ -943,7 +944,6 @@ Formula	Képlet
 Formulas	Képletek
 Form…	Űrlap…
 Forward	Előre
-Frame	Keret
 Frame of all pages that do not choose one	Az összes olyan oldal kerete, amely nem választ sajátot
 Free air	Szabad vezetés
 Free air factor	Szabad vezetés tényezője
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmen
 From the 3D routing	A 3D-nyomvonalból
 From the function definition	A funkciódefinícióból
 From the left end	A bal végtől
+From the part data	Az alkatrészadatokból
 From the top left corner of the drawing area	A rajzterület bal felső sarkától
 From – to	Tól – ig
 Full screen	Teljes képernyő
@@ -1142,6 +1143,7 @@ Inserted {}	Beillesztve: {}
 Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
 Install OpenECraft {}	OpenECraft {} telepítése
+Install OpenECraft {} by hand	Az OpenECraft {} telepítése kézzel
 Install update	Frissítés telepítése
 Install updates automatically	Frissítések automatikus telepítése
 Installation conditions of the conductors	A vezetők fektetési feltételei
@@ -1208,7 +1210,6 @@ Last save confirmed by the project server: {}	A projektszerver által utoljára 
 Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
 Latitude, longitude	Szélesség, hosszúság
-Layer	Réteg
 Layer {}	{} réteg
 Layer: {}	Réteg: {}
 Layers of graphics, texts, dimensions and images	Grafikák, szövegek, méretezések és képek rétegei
@@ -1609,6 +1610,7 @@ Open or create a project first	Először nyisson meg vagy hozzon létre egy proj
 Open project	Projekt megnyitása
 Open project server	Projektkiszolgáló megnyitása
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projektek és fájlok megnyitása az Autodesk Vaultból, a projekt, exportok és 3D-modellek elhelyezése a vaultban
+Open the disk image	Lemezkép megnyitása
 Open the project	A projekt megnyitása
 Open the selection: its properties, in the floor plan its face	A kijelölés megnyitása: tulajdonságai, az alaprajzon a nézete
 Open to {}: wires cross beside the mounting plates	Nyitott ehhez: {}: a vezetékek a szerelőlapok mellett haladnak át
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	Az OpenECraft 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	Az OpenECraft a(z) {} verzióra frissült. Ezek a legutóbb használt verzió óta megjelent verziók új funkciói:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Elérhető az OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	Az OpenECraft {} letöltődött, de nem sikerült telepíteni
 OpenECraft {} is installed and starts next time	Az OpenECraft {} telepítve, a következő indításkor elindul
 OpenECraft {} is installed when you close OpenECraft	Az OpenECraft {} az OpenECraft bezárásakor települ
 OpenECraft {} is not installed when you close OpenECraft this time	Az OpenECraft {} nem települ, amikor most bezárja az OpenECraftot
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} megnyitása…
 Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
+Opens the downloaded disk image: drag OpenECraft into Applications	Megnyitja a letöltött lemezképet: húzza az OpenECraftot az Alkalmazások mappába
 Opens the page of the release	Megnyitja a kiadás oldalát
 Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	A készülékek nem férnek el a sínen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei
 The dictionary is empty: collect the texts from the project.	A szótár üres: gyűjtse össze a szövegeket a projektből.
+The disk image could not be opened	A lemezképet nem sikerült megnyitni
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
@@ -2781,6 +2786,7 @@ Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
 Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writing…	Írás…
+Written by a newer version (format {}): open read-only	Újabb verzió írta (formátum: {}): csak olvasásra megnyitva
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 You may only view this project.	Ezt a projektet csak megtekintheti.
@@ -2845,6 +2851,7 @@ inherited: {}	öröklött: {}
 kW	kW
 known	ismert
 low side at the rear	alacsony oldal hátul
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	A macOS nem engedi, hogy az OpenECraft lecserélje ezt: {}. Engedélyezze az OpenECraftot a Rendszerbeállítások › Adatvédelem és biztonság › Alkalmazáskezelés alatt, vagy telepítse kézzel a letöltött verziót
 male	tű
 manual	kézi
 max. {} °C	max. {} °C

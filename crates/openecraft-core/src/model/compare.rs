@@ -17,6 +17,19 @@ pub struct Baseline {
 }
 
 /// Stored project. Shared, so that undo snapshots stay cheap.
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(transparent)]
+#[derive(Clone, Debug, Default)]
 pub struct Stored(pub Arc<Project>);
+
+/// A baseline has structure rows of its own: its pages keep their texts in the store form
+/// ([`super::structure_refs::nested`]).
+impl Serialize for Stored {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        super::structure_refs::nested(|| self.0.serialize(s))
+    }
+}
+
+impl<'de> Deserialize<'de> for Stored {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Stored, D::Error> {
+        super::structure_refs::nested(|| Arc::<Project>::deserialize(d)).map(Stored)
+    }
+}

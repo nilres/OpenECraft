@@ -5,11 +5,11 @@
 //! results. The same report and rules as the web page of the project server
 //! (`openecraft_core::inspection`); edits change the project (undo as usual).
 
-use super::App;
+use crate::session::Session;
+use openecraft_core::engine::Origin;
 use egui::collapsing_header::CollapsingState;
 use egui::{Color32, RichText, TextEdit};
 use openecraft_core::inspection::{self as insp, Field, HeaderField, Report, SourceField, Verdict};
-use openecraft_core::model::ReportKind;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use std::collections::HashMap;
@@ -34,88 +34,90 @@ enum Change {
     Sign,
 }
 
-impl App {
-    pub(super) fn inspection_pane(&mut self, ui: &mut egui::Ui) {
-        let ctx = ui.ctx().clone();
-        let report = {
-            let an = &self.session.analysis;
-            Report::of(&self.session.prj, &an.netlist, &an.connections)
-        };
-        let mut changes = Vec::new();
-        let (mut jump, mut excel, mut reports) = (None, false, false);
-        let st = &mut self.inspection_ui;
-        ui.horizontal_wrapped(|ui| {
-            ui.strong(tr_fmt!("{} circuits", report.circuits.len()));
-            for v in [Verdict::Failed, Verdict::Incomplete, Verdict::NotTested, Verdict::Passed] {
-                let n = report.circuits.iter().filter(|c| c.verdict == v).count();
-                if n > 0 {
-                    ui.label(RichText::new(format!("{} {n}", tr(v.title()))).color(verdict_color(ui, v)));
-                }
-            }
-            ui.weak(format!("U0 {} V · {}", report.u0.round(), report.earthing));
-            ui.separator();
-            ui.add(TextEdit::singleline(&mut st.filter).hint_text(tr("Filter circuits…")).desired_width(160.0));
-            if icons::text_button(ui, Icon::Download, tr("Export Excel")).on_hover_text(tr("Download the report as an Excel workbook")).clicked() {
-                excel = true;
-            }
-            if icons::text_button(ui, Icon::Report, tr("Reports")).on_hover_text(tr("The report as tables and report pages")).clicked() {
-                reports = true;
-            }
-        });
-        if let Some(e) = &st.error {
-            ui.colored_label(crate::style::error(), e);
-        }
-        ui.separator();
-        egui::ScrollArea::vertical().id_salt("inspection").auto_shrink([false, false]).show(ui, |ui| {
-            report_card(ui, st, &report, &mut changes);
-            if !report.sources.is_empty() {
-                ui.add_space(6.0);
-                ui.heading(tr("SELV, PELV and separation"));
-                for s in &report.sources {
-                    source_card(ui, st, s, &mut changes);
-                }
-                ui.add_space(6.0);
-                ui.heading(tr("Circuits"));
-            }
-            let f = st.filter.trim().to_lowercase();
-            let shown: Vec<&insp::Circuit> = report
-                .circuits
-                .iter()
-                .filter(|c| f.is_empty() || c.circuit.to_lowercase().contains(&f) || c.description.as_deref().is_some_and(|d| d.to_lowercase().contains(&f)))
-                .collect();
-            if shown.is_empty() {
-                ui.weak(if report.circuits.is_empty() { tr("The project has no circuits fed from the mains") } else { tr("No circuits found") });
-            }
-            for c in shown {
-                circuit_card(ui, st, c, &mut changes, &mut jump);
-            }
-        });
-        self.apply_inspection(changes, &report);
-        if excel {
-            let name: String = self.session.prj.info.name.chars().map(|c| if c.is_alphanumeric() || c == '-' { c } else { '_' }).collect();
-            let bytes = insp::workbook(&report);
-            self.export_bytes(&ctx, format!("{}-inspection.xlsx", if name.is_empty() { "project" } else { &name }), ("Excel", "xlsx"), &bytes);
-        }
-        if reports {
-            self.report_kind = ReportKind::InspectionSummary.into();
-            self.show_reports = true;
-        }
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-    }
+/// What the pane asks of the app after drawing.
+#[derive(Default, Debug, PartialEq)]
+pub(super) struct InspectionOut {
+    /// Select the item (page, id).
+    pub jump: Option<(usize, u64)>,
+    /// Show the inspection summary report.
+    pub reports: bool,
+    /// The report as a workbook to save (file name, bytes).
+    pub excel: Option<(String, Vec<u8>)>,
+}
 
-    /// Takes the changes over into the project; a new circuit gets who tests, the date
-    /// and the test voltage of the standard with its first value.
-    fn apply_inspection(&mut self, changes: Vec<Change>, report: &Report) {
-        if changes.is_empty() {
-            return;
+/// Draws the pane; `user` signs when the report names no inspector.
+pub(super) fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str, ui: &mut egui::Ui) -> InspectionOut {
+    let report = {
+        let an = &session.analysis;
+        Report::of(&session.prj, &an.netlist, &an.connections)
+    };
+    let mut changes = Vec::new();
+    let (mut jump, mut excel, mut reports) = (None, false, false);
+    ui.horizontal_wrapped(|ui| {
+        ui.strong(tr_fmt!("{} circuits", report.circuits.len()));
+        for v in [Verdict::Failed, Verdict::Incomplete, Verdict::NotTested, Verdict::Passed] {
+            let n = report.circuits.iter().filter(|c| c.verdict == v).count();
+            if n > 0 {
+                ui.label(RichText::new(format!("{} {n}", tr(v.title()))).color(verdict_color(ui, v)));
+            }
         }
-        let who = {
-            let h = &self.session.prj.inspection.header;
-            if h.inspector.trim().is_empty() { self.user_name() } else { h.inspector.clone() }
-        };
-        let prj = &mut self.session.prj;
+        ui.weak(format!("U0 {} V · {}", report.u0.round(), report.earthing));
+        ui.separator();
+        ui.add(TextEdit::singleline(&mut st.filter).hint_text(tr("Filter circuits…")).desired_width(160.0));
+        if icons::text_button(ui, Icon::Download, tr("Export Excel")).on_hover_text(tr("Download the report as an Excel workbook")).clicked() {
+            excel = true;
+        }
+        if icons::text_button(ui, Icon::Report, tr("Reports")).on_hover_text(tr("The report as tables and report pages")).clicked() {
+            reports = true;
+        }
+    });
+    if let Some(e) = &st.error {
+        ui.colored_label(crate::style::error(), e);
+    }
+    ui.separator();
+    egui::ScrollArea::vertical().id_salt("inspection").auto_shrink([false, false]).show(ui, |ui| {
+        report_card(ui, st, &report, &mut changes);
+        if !report.sources.is_empty() {
+            ui.add_space(6.0);
+            ui.heading(tr("SELV, PELV and separation"));
+            for s in &report.sources {
+                source_card(ui, st, s, &mut changes);
+            }
+            ui.add_space(6.0);
+            ui.heading(tr("Circuits"));
+        }
+        let f = st.filter.trim().to_lowercase();
+        let shown: Vec<&insp::Circuit> = report
+            .circuits
+            .iter()
+            .filter(|c| f.is_empty() || c.circuit.to_lowercase().contains(&f) || c.description.as_deref().is_some_and(|d| d.to_lowercase().contains(&f)))
+            .collect();
+        if shown.is_empty() {
+            ui.weak(if report.circuits.is_empty() { tr("The project has no circuits fed from the mains") } else { tr("No circuits found") });
+        }
+        for c in shown {
+            circuit_card(ui, st, c, &mut changes, &mut jump);
+        }
+    });
+    apply_inspection(session, st, user, changes, &report);
+    let excel = excel.then(|| {
+        let name: String = session.prj.info.name.chars().map(|c| if c.is_alphanumeric() || c == '-' { c } else { '_' }).collect();
+        (format!("{}-inspection.xlsx", if name.is_empty() { "project" } else { &name }), insp::workbook(&report))
+    });
+    InspectionOut { jump, reports, excel }
+}
+
+/// Takes the changes over into the project; a new circuit gets who tests, the date
+/// and the test voltage of the standard with its first value.
+fn apply_inspection(session: &mut Session, st: &mut InspectionUi, user: &str, changes: Vec<Change>, report: &Report) {
+    if changes.is_empty() {
+        return;
+    }
+    let who = {
+        let h = &session.prj.inspection.header;
+        if h.inspector.trim().is_empty() { user.to_string() } else { h.inspector.clone() }
+    };
+    let result = session.edit(Origin::Editor, "edit_inspection", |prj| {
         let mut result = Ok(());
         for change in changes {
             let done = match change {
@@ -145,8 +147,9 @@ impl App {
                 result = Err(e);
             }
         }
-        self.inspection_ui.error = result.err();
-    }
+        result
+    });
+    st.error = result.err();
 }
 
 fn verdict_color(ui: &egui::Ui, v: Verdict) -> Color32 {

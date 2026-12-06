@@ -1,0 +1,8 @@
+{
+  "format": 2,
+  "info": { "name": "Pump station (format 2)" },
+  "devices": { "-K1": { "parts": [] }, "-M1": { "parts": [] } },
+  "property_db": { "properties": [ { "key": "user.a", "name": "A" }, { "key": "user.b" } ] },
+  "pages": [ { "id": 1, "name": "1", "kind": "Schematic" } ],
+  "next_id": 2
+}

@@ -43,7 +43,7 @@ impl App {
 
     /// Whether the main window has the title bar of the app.
     pub(super) fn own_title_bar(&self) -> bool {
-        self.title_bar_choice() && !self.shell.system_title_bar && !self.driver_frame && !self.ribbon_window
+        self.title_bar_choice() && !self.shell.system_title_bar && !self.ribbon_window && !self.driver_frame
     }
 
     /// Reads the graphics card and driver once, on the first frame: for bug reports and

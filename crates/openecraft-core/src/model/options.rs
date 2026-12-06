@@ -44,7 +44,7 @@ pub struct Parked {
 /// Content of an inactive option.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Item {
-    Page(Box<Page>),
+    Page(#[serde(with = "super::structure_refs::pages")] Box<Page>),
     Symbol(Box<SymbolInst>),
     Wire(Box<Wire>),
     Text(TextItem),

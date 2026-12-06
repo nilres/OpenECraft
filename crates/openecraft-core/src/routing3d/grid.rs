@@ -2409,7 +2409,7 @@ fn unit(dir: usize) -> V3 {
     v
 }
 
-pub(super) fn dist_to_segment(q: V3, a: V3, b: V3) -> f32 {
+pub fn dist_to_segment(q: V3, a: V3, b: V3) -> f32 {
     let ab = sub(b, a);
     let l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2];
     let t = if l2 <= f32::EPSILON { 0.0 } else { (((q[0] - a[0]) * ab[0] + (q[1] - a[1]) * ab[1] + (q[2] - a[2]) * ab[2]) / l2).clamp(0.0, 1.0) };

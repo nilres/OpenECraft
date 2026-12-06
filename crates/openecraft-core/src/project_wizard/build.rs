@@ -20,7 +20,7 @@ pub fn build(w: &Wizard, parts: &[Part]) -> Result<Project, String> {
 }
 
 /// Tag of a device of a meter's function in the meter cabinet.
-pub(super) fn tag(function: &str, name: &str) -> String {
+pub fn tag(function: &str, name: &str) -> String {
     format!("={function}+ZS-{name}")
 }
 

@@ -204,3 +204,125 @@ fn a_level_that_did_not_fit_is_no_change_of_level() {
     let d = symbol_details(&o, &n);
     assert!(!d.iter().any(|d| d.field == "Terminal level" || d.new.contains("255")), "{:?}", d.iter().map(|d| (d.field, d.new.clone())).collect::<Vec<_>>());
 }
+
+fn released_demo() -> Project {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+    prj
+}
+
+#[test]
+fn the_next_revision_keeps_the_released_pages_and_unlocks_only_the_named_ones() {
+    let mut prj = released_demo();
+    let id = prj.pages[1].id;
+    let name = start_next(&mut prj, &[id], "2026-11-01", "T. Tester").unwrap();
+    assert_eq!(name, "B");
+    assert_eq!(prj.revisions.len(), 2);
+    assert_eq!((prj.revisions[1].state, prj.revisions[1].date.as_str()), (State::Draft, "2026-11-01"));
+    assert_eq!(open_revision(&prj), Some(1));
+    assert_eq!(prj.info.revision, "A");
+    assert!(prj.pages.iter().all(|p| p.locked == (p.id != id)));
+    assert!(pending(&prj).is_empty());
+    // The draft takes the next edit too.
+    let other = prj.pages[2].id;
+    assert_eq!(start_next(&mut prj, &[other], "", "").unwrap(), "B");
+    assert_eq!(prj.revisions.len(), 2);
+    assert_eq!(prj.pages.iter().filter(|p| !p.locked).count(), 2);
+}
+
+#[test]
+fn a_page_the_last_release_does_not_hold_is_added_to_it() {
+    let mut prj = released_demo();
+    let mut page = prj.pages[0].clone();
+    page.id = prj.new_id();
+    page.name = "99".into();
+    page.locked = true;
+    prj.pages.push(page.clone());
+    start_next(&mut prj, &[page.id], "", "").unwrap();
+    assert!(prj.revisions[0].pages.0.iter().any(|p| p.id == page.id && p.locked));
+    assert!(pending(&prj).is_empty());
+}
+
+#[test]
+fn pages_locked_without_a_release_are_released_as_a_revision_first() {
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|p| p.locked = true);
+    let id = prj.pages[0].id;
+    assert_eq!(start_next(&mut prj, &[id], "2026-11-01", "T. Tester").unwrap(), "B");
+    assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", State::Released), ("B", State::Draft)]);
+    assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("A", 1));
+    assert!(prj.revisions[0].pages.0.iter().all(|p| p.locked));
+}
+
+#[test]
+fn a_revision_in_review_or_a_subproject_stops_it() {
+    let mut prj = released_demo();
+    let id = prj.pages[0].id;
+    prj.workflow.approvers = vec!["M. Weber".into()];
+    start_next(&mut prj, &[id], "", "").unwrap();
+    submit(&mut prj, 1).unwrap();
+    let before = prj.clone();
+    let other = prj.pages[1].id;
+    let e = start_next(&mut prj, &[other], "", "").unwrap_err();
+    assert!(e.contains("in review"), "{e}");
+    assert_eq!(prj, before);
+
+    let mut prj = released_demo();
+    let id = prj.pages[0].id;
+    crate::subproject::extract(&mut prj, "sub", "", &[id], "2026-10-02").unwrap();
+    let before = prj.clone();
+    let e = start_next(&mut prj, &[id], "", "").unwrap_err();
+    assert!(e.contains("subproject sub"), "{e}");
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn the_name_for_a_change_is_the_one_start_next_gives() {
+    // Nothing released yet: A is released first, the change goes into B.
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|p| p.locked = true);
+    assert_eq!(next_name(&prj), "A");
+    assert_eq!(next_for_change(&prj), "B");
+    let id = prj.pages[0].id;
+    assert_eq!(start_next(&mut prj, &[id], "", "").unwrap(), "B");
+    // With a draft open, and after a release.
+    assert_eq!(next_for_change(&prj), "B");
+    let mut prj = released_demo();
+    let id = prj.pages[0].id;
+    assert_eq!(next_for_change(&prj), "B");
+    assert_eq!(start_next(&mut prj, &[id], "", "").unwrap(), "B");
+    assert_eq!(next_for_change(&prj), "B");
+}
+
+#[test]
+fn a_change_in_the_next_revision_needs_the_yes_and_is_all_or_nothing() {
+    use crate::model::released::Refusal;
+    let mut prj = released_demo();
+    let before = prj.clone();
+    let id = prj.pages[1].id;
+    let edit = |prj: &mut Project| {
+        let refusal = Refusal::of(prj, [id]);
+        if !refusal.is_empty() {
+            return Err(refusal.refuse());
+        }
+        prj.info.description = "changed".into();
+        Ok(())
+    };
+    let e = change_in_next_revision(&mut prj, false, "2026-12-01", edit).unwrap_err();
+    assert!(e.contains("start_revision"), "{e}");
+    assert_eq!(prj, before);
+    change_in_next_revision(&mut prj, true, "2026-12-01", edit).unwrap();
+    assert_eq!((prj.info.description.as_str(), prj.revisions[1].date.as_str()), ("changed", "2026-12-01"));
+    // A later error takes the revision back too.
+    let mut prj = before.clone();
+    let e = change_in_next_revision(&mut prj, true, "", |prj| {
+        let refusal = Refusal::of(prj, [id]);
+        if !refusal.is_empty() {
+            return Err(refusal.refuse());
+        }
+        Err::<(), _>("no".to_string())
+    })
+    .unwrap_err();
+    assert_eq!(e, "no");
+    assert_eq!(prj, before);
+}

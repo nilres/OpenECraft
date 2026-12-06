@@ -34,10 +34,6 @@ fn document_pages_are_inserted_and_exported() {
     let pg = &prj.pages[at];
     assert_eq!((pg.kind, pg.description.as_str()), (PageKind::Document, "manual"));
     assert!(!pg.is_editable());
-    let pdf = crate::pdf::document(&prj);
-    assert!(pdf.contains("/Subtype /FileAttachment") && pdf.contains("/EmbeddedFiles"));
-    // The file is stored ASCII85 encoded in the PDF.
-    assert!(pdf.contains("/Filter /ASCII85Decode") && pdf.contains(&format!("stream\n{}\nendstream", crate::pdf::ascii85(b"%PDF-1.4 test"))));
-    let svg = crate::svg::page_svg(&prj, at);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), at);
     assert!(svg.contains("manual.pdf"));
 }

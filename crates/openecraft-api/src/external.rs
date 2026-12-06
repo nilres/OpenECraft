@@ -13,6 +13,7 @@ use crate::params::{Param, Text};
 use crate::{Effect, Export, Imported, LetterScheme, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::Project;
+use openecraft_core::report_queries::Area;
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use serde::Deserialize;
@@ -48,7 +49,7 @@ fn api_version() -> u32 {
 #[serde(default)]
 struct Description {
     commands: Vec<CommandDesc>,
-    checks: Vec<Named>,
+    checks: Vec<CheckDesc>,
     reports: Vec<ReportDesc>,
     exporters: Vec<ExporterDesc>,
     importers: Vec<ImporterDesc>,
@@ -77,6 +78,48 @@ struct ReportDesc {
     title: String,
     #[serde(default)]
     keywords: Vec<String>,
+    /// The parts of the project the report reads (`layout`, `parts`, `pages`, `rest`); without them, or with a
+    /// name the host does not know, it reads everything.
+    #[serde(default)]
+    reads: Vec<String>,
+}
+
+/// The areas of `names`, when every one is a part of the project the host sends.
+fn project_areas(names: &[String]) -> Option<Vec<Area>> {
+    if names.is_empty() {
+        return None;
+    }
+    names
+        .iter()
+        .map(|n| match n.as_str() {
+            "layout" => Some(Area::Layout),
+            "parts" => Some(Area::Parts),
+            "pages" => Some(Area::Pages),
+            "rest" => Some(Area::Rest),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The table of a `report` answer; a target on a page the project does not have leads nowhere.
+fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
+    #[derive(Deserialize)]
+    struct Answer {
+        headers: Vec<String>,
+        #[serde(default)]
+        rows: Vec<Vec<String>>,
+        /// Per row.
+        #[serde(default)]
+        targets: Vec<Option<TargetDesc>>,
+    }
+    let a: Answer = decode(answer)?;
+    let mut table = Table::new(a.headers);
+    let mut targets = a.targets.into_iter();
+    for row in a.rows {
+        let target = targets.next().flatten().filter(|t| t.page < pages).map(|t| (t.page, t.item));
+        table.push(row, target);
+    }
+    Ok(table)
 }
 
 #[derive(Deserialize)]
@@ -91,10 +134,13 @@ struct CommandDesc {
 }
 
 #[derive(Deserialize)]
-struct Named {
+struct CheckDesc {
     name: String,
     #[serde(default)]
     title: String,
+    /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
+    #[serde(default)]
+    scope: openecraft_core::ext::Scope,
 }
 
 #[derive(Deserialize)]
@@ -273,8 +319,28 @@ fn ask(transport: &Transport, mut request: Value) -> Result<Value, String> {
     }
 }
 
+/// The project as plugins get it: the structures in the text form (the defined identifiers,
+/// `entries`), without the hidden ids, which stay with the host.
 fn project_value(prj: &Project) -> Value {
-    serde_json::to_value(prj).unwrap_or_default()
+    let mut v = serde_json::to_value(prj).unwrap_or_default();
+    if let Some(map) = v.as_object_mut() {
+        if prj.structures.is_default() {
+            map.remove("structures");
+        } else {
+            map.insert("structures".into(), serde_json::to_value(prj.structures.template()).unwrap_or_default());
+        }
+    }
+    v
+}
+
+/// The project a command answered with: the hidden ids of the structure identifiers come
+/// from the project that was sent, by aspect and identifier.
+fn answered_project(sent: &Project, text: &str) -> Result<Project, String> {
+    let mut prj = Project::read_json(text).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+    prj.structures.carry_ids(&sent.structures);
+    prj.fix_next_id();
+    prj.normalize();
+    Ok(prj)
 }
 
 fn decode<T: for<'a> Deserialize<'a>>(v: Value) -> Result<T, String> {
@@ -326,7 +392,7 @@ impl Plugin for External {
             reg.command(c.name.clone(), text(c.help, &c.name), c.params, move |prj, args| {
                 let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(prj) }))?;
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
-                    *prj = Project::from_json(&changed.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+                    *prj = answered_project(prj, &changed.to_string())?;
                 }
                 Ok(answer.get_mut("result").map(Value::take).unwrap_or(Value::Null))
             })
@@ -338,30 +404,21 @@ impl Plugin for External {
                 let mut answer = ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?;
                 let found: Vec<IssueDesc> = decode(answer.get_mut("issues").map(Value::take).unwrap_or(json!([])))?;
                 Ok(found.into_iter().map(|d| issue(d, prj.pages.len())).collect())
-            });
+            })
+            .scope(c.scope);
         }
         for r in desc.reports {
             let (t, name) = (self.transport.clone(), r.name.clone());
-            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| {
-                #[derive(Deserialize)]
-                struct Answer {
-                    headers: Vec<String>,
-                    #[serde(default)]
-                    rows: Vec<Vec<String>>,
-                    /// Per row; a page the project does not have leads nowhere.
-                    #[serde(default)]
-                    targets: Vec<Option<TargetDesc>>,
-                }
-                let a: Answer = decode(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj) }))?)?;
-                let mut table = Table::new(a.headers);
-                let mut targets = a.targets.into_iter();
-                for row in a.rows {
-                    let target = targets.next().flatten().filter(|t| t.page < prj.pages.len()).map(|t| (t.page, t.item));
-                    table.push(row, target);
-                }
-                Ok(table)
-            })
-            .keywords(r.keywords);
+            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+                .keywords(r.keywords);
+            // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
+            if let Some(areas) = project_areas(&r.reads) {
+                let (t, name, declared) = (self.transport.clone(), r.name.clone(), areas.clone());
+                reg.reads(&areas, None, move |rd| {
+                    let view = rd.view(&declared);
+                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                });
+            }
         }
         for e in desc.exporters {
             let (t, name) = (self.transport.clone(), e.name.clone());

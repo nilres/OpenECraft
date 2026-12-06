@@ -4,8 +4,8 @@
 
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Align, AlignTo, Anchor, Enclosure, Face, Fastening, ItemGroup, PanelItem};
@@ -20,12 +20,50 @@ impl Plugin for Panel {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
+        name:"get_panel_points",
+        help:tr_const!("Lists physical device connection points, including separately placed terminals"),
+        params:&[optional("enclosure",Kind::Str,ENCLOSURE),optional("id",Kind::Int,tr_const!("Item id"))],
+        run:get_panel_points,
+    },
+    Spec {
+        name: "list_enclosures",
+        help: tr_const!("Lists the enclosures with their system, components (assembly), items per face and assemblies"),
+        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
+        run: list_enclosures,
+    },
+    Spec {
+        name: "fitting_places",
+        help: tr_const!("Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("part", Kind::Str, tr_const!("Accessory part number, e.g. GEN.GLAND-M25")),
+        ],
+        run: fitting_places,
+    },
+    Spec {
+        name: "list_panel_macros",
+        help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
+        params: &[],
+        run: list_panel_macros,
+    },
+    Spec {
+        name: "list_mounting_planes",
+        help: tr_const!("Lists the mounting planes of the cabinets with their faces, sheets and stand-offs"),
+        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
+        run: list_mounting_planes,
+    },
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"place_panel_device",
         help:tr_const!("Places a device or an individual terminal with explicit physical dimensions"),
         params:&[
@@ -44,7 +82,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run:place_panel_device,
     },
-    Spec {
+    CtxSpec {
         name:"place_cabinet_device",
         help:tr_const!("Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves"),
         params:&[
@@ -56,31 +94,19 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run:place_cabinet_device,
     },
-    Spec {
+    CtxSpec {
         name: "set_auto_glands",
         help: tr_const!("Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)"),
         params: &[param("on", Kind::Bool, tr_const!("Add cable glands for new cables"))],
         run: set_auto_glands,
     },
-    Spec {
+    CtxSpec {
         name: "add_cable_glands",
         help: tr_const!("Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall"),
         params: &[],
         run: add_cable_glands,
     },
-    Spec {
-        name:"get_panel_points",
-        help:tr_const!("Lists physical device connection points, including separately placed terminals"),
-        params:&[optional("enclosure",Kind::Str,ENCLOSURE),optional("id",Kind::Int,tr_const!("Item id"))],
-        run:get_panel_points,
-    },
-    Spec {
-        name: "list_enclosures",
-        help: tr_const!("Lists the enclosures with their system, components (assembly), items per face and assemblies"),
-        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
-        run: list_enclosures,
-    },
-    Spec {
+    CtxSpec {
         name: "add_enclosure",
         help: tr_const!("Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part"),
         params: &[
@@ -102,7 +128,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_enclosure,
     },
-    Spec {
+    CtxSpec {
         name: "set_enclosure",
         help: tr_const!("Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow"),
         params: &[
@@ -128,7 +154,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_enclosure,
     },
-    Spec {
+    CtxSpec {
         name: "bay_enclosure",
         help: tr_const!("Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up"),
         params: &[
@@ -137,7 +163,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: bay_enclosure,
     },
-    Spec {
+    CtxSpec {
         name: "move_enclosure",
         help: tr_const!("Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)"),
         params: &[
@@ -147,7 +173,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: move_enclosure,
     },
-    Spec {
+    CtxSpec {
         name: "attach_enclosure",
         help: tr_const!("Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall"),
         params: &[
@@ -157,7 +183,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: attach_enclosure,
     },
-    Spec {
+    CtxSpec {
         name: "set_covers",
         help: tr_const!("Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off"),
         params: &[
@@ -166,7 +192,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_covers,
     },
-    Spec {
+    CtxSpec {
         name: "add_cable_passage",
         help: tr_const!("Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it"),
         params: &[
@@ -177,7 +203,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_cable_passage,
     },
-    Spec {
+    CtxSpec {
         name: "place_accessory",
         help: tr_const!("Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face"),
         params: &[
@@ -192,16 +218,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: place_accessory,
     },
-    Spec {
-        name: "fitting_places",
-        help: tr_const!("Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits"),
-        params: &[
-            param("enclosure", Kind::Str, ENCLOSURE),
-            param("part", Kind::Str, tr_const!("Accessory part number, e.g. GEN.GLAND-M25")),
-        ],
-        run: fitting_places,
-    },
-    Spec {
+    CtxSpec {
         name:"place_mounting_plate",
         help:tr_const!("Places an explicit mounting plate in a cabinet or open assembly"),
         params:&[
@@ -216,7 +233,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run:place_mounting_plate,
     },
-    Spec {
+    CtxSpec {
         name: "add_mounting_plane",
         help: tr_const!("Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)"),
         params: &[
@@ -234,9 +251,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("standoff_part", Kind::Str, PLANE_STANDOFF),
             optional("hinge", Kind::Str, PLANE_HINGE),
         ],
-        run: add_mounting_plane,
+        run: |c, a| c.edit(|p| add_mounting_plane(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "set_mounting_plane",
         help: tr_const!("Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it"),
         params: &[
@@ -255,21 +272,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("standoff_part", Kind::Str, PLANE_STANDOFF),
             optional("hinge", Kind::Str, PLANE_HINGE),
         ],
-        run: set_mounting_plane,
+        run: |c, a| c.edit(|p| set_mounting_plane(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "remove_mounting_plane",
         help: tr_const!("Removes a mounting plane with everything mounted on it"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("plane", Kind::Str, PLANE)],
-        run: remove_mounting_plane,
+        run: |c, a| c.edit(|p| remove_mounting_plane(p, a)),
     },
-    Spec {
-        name: "list_mounting_planes",
-        help: tr_const!("Lists the mounting planes of the cabinets with their faces, sheets and stand-offs"),
-        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
-        run: list_mounting_planes,
-    },
-    Spec {
+    CtxSpec {
         name: "set_panel_item",
         help: tr_const!("Changes position, face, fastening or anchors of a panel item"),
         params: &[
@@ -302,7 +313,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_panel_item,
     },
-    Spec {
+    CtxSpec {
         name: "arrange_panel_items",
         help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
         params: &[
@@ -318,7 +329,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: arrange_panel_items,
     },
-    Spec {
+    CtxSpec {
         name: "copy_panel_items",
         help: tr_const!("Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)"),
         params: &[
@@ -331,25 +342,19 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: copy_panel_items,
     },
-    Spec {
+    CtxSpec {
         name: "group_panel_items",
         help: tr_const!("Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("ids", Kind::Ids, IDS), optional("name", Kind::Str, tr_const!("Name of the assembly"))],
         run: group_panel_items,
     },
-    Spec {
-        name: "list_panel_macros",
-        help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
-        params: &[],
-        run: list_panel_macros,
-    },
-    Spec {
+    CtxSpec {
         name: "save_panel_macro",
         help: tr_const!("Saves items of an enclosure as a 3D macro of the project"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("ids", Kind::Ids, IDS), param("name", Kind::Str, tr_const!("Macro name"))],
         run: save_panel_macro,
     },
-    Spec {
+    CtxSpec {
         name: "insert_panel_macro",
         help: tr_const!("Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face"),
         params: &[
@@ -603,33 +608,35 @@ fn list_enclosures(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.into_iter().map(|e| enclosure_json(prj, e)).collect()))
 }
 
-fn add_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if let Some(e) = prj.layout.enclosures.iter().find(|e| e.name == name) {
-        return Err(if e.is_room() { tr_fmt!("{} is a room already", name) } else { tr_fmt!("Enclosure {} exists already", name) });
-    }
-    check_size(a)?;
-    let mut e = panel::new_enclosure(prj, a.str("part").unwrap_or(""), &name);
-    if let Some(system) = a.str("system") {
-        if panel::SYSTEMS.iter().all(|x| x.id() != system) {
-            return Err(tr_fmt!("Unknown enclosure system: {}", system));
+fn add_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if let Some(e) = prj.layout.enclosures.iter().find(|e| e.name == name) {
+            return Err(if e.is_room() { tr_fmt!("{} is a room already", name) } else { tr_fmt!("Enclosure {} exists already", name) });
         }
-        let size = e.system().filter(|x| x.id() == system).map(|_| (e.width, e.height, e.depth));
-        let size = size.or_else(|| panel::SYSTEMS.iter().find(|x| x.id() == system).and_then(|x| x.data.sizes.first().copied()));
-        panel::apply_system(&mut e, system, size);
-    }
-    resize(&mut e, a);
-    if let Some(leaves) = door_leaves(a)? {panel::doors::set(&mut e, &leaves);}
-    if a.value("mounting_origin").is_some() {e.mounting_origin=mounting_origin(a)?;}
-    if a.value("mounting_size").is_some() {e.mounting_size=mounting_size(a)?;}
-    if let Some(hinge) = door_hinge(a)? {e.door_hinge = hinge;}
-    if let Some(implicit)=bool_arg(a,"implicit_plate") {e.no_implicit_plate = !implicit;}
-    if a.flag("assembly") {e.kind=panel::EnclosureKind::Assembly;e.part.clear();e.build=Default::default();}
-    if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
-    if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
-    if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
-    prj.layout.enclosures.push(e);
-    Ok(enclosure_json(prj, prj.layout.enclosures.last().unwrap()))
+        check_size(a)?;
+        let mut e = panel::new_enclosure(prj, a.str("part").unwrap_or(""), &name);
+        if let Some(system) = a.str("system") {
+            if panel::SYSTEMS.iter().all(|x| x.id() != system) {
+                return Err(tr_fmt!("Unknown enclosure system: {}", system));
+            }
+            let size = e.system().filter(|x| x.id() == system).map(|_| (e.width, e.height, e.depth));
+            let size = size.or_else(|| panel::SYSTEMS.iter().find(|x| x.id() == system).and_then(|x| x.data.sizes.first().copied()));
+            panel::apply_system(&mut e, system, size);
+        }
+        resize(&mut e, a);
+        if let Some(leaves) = door_leaves(a)? {panel::doors::set(&mut e, &leaves);}
+        if a.value("mounting_origin").is_some() {e.mounting_origin=mounting_origin(a)?;}
+        if a.value("mounting_size").is_some() {e.mounting_size=mounting_size(a)?;}
+        if let Some(hinge) = door_hinge(a)? {e.door_hinge = hinge;}
+        if let Some(implicit)=bool_arg(a,"implicit_plate") {e.no_implicit_plate = !implicit;}
+        if a.flag("assembly") {e.kind=panel::EnclosureKind::Assembly;e.part.clear();e.build=Default::default();}
+        if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
+        if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
+        if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
+        prj.layout.enclosures.push(e);
+        Ok(enclosure_json(prj, prj.layout.enclosures.last().unwrap()))
+    })
 }
 
 /// Smallest width, height and depth of an enclosure (mm).
@@ -654,51 +661,53 @@ fn resize(e: &mut Enclosure, a: &Args) {
     panel::apply_anchors(e);
 }
 
-fn set_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    check_size(a)?;
-    let origin=mounting_origin(a)?;
-    let size=mounting_size(a)?;
-    let hinge=door_hinge(a)?;
-    let leaves=door_leaves(a)?;
-    let old_part=prj.layout.enclosures[ei].part.clone();let old_tag=prj.layout.enclosures[ei].device_tag.clone();
-    if a.num("plinth").is_some_and(|v| !(v >= 0.0 && v.is_finite())) {
-        return Err(tr("The plinth height must not be negative").to_string());
-    }
-    let e = &mut prj.layout.enclosures[ei];
-    if bool_arg(a,"assembly")==Some(true) && e.items.iter().any(|i|i.face!=Face::Plate) {return Err(tr("Open assemblies support only the mounting face").into());}
-    if let Some(system) = a.str("system") {
-        if !system.is_empty() && panel::SYSTEMS.iter().all(|x| x.id() != system) {
-            return Err(tr_fmt!("Unknown enclosure system: {}", system));
+fn set_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        check_size(a)?;
+        let origin=mounting_origin(a)?;
+        let size=mounting_size(a)?;
+        let hinge=door_hinge(a)?;
+        let leaves=door_leaves(a)?;
+        let old_part=prj.layout.enclosures[ei].part.clone();let old_tag=prj.layout.enclosures[ei].device_tag.clone();
+        if a.num("plinth").is_some_and(|v| !(v >= 0.0 && v.is_finite())) {
+            return Err(tr("The plinth height must not be negative").to_string());
         }
-        panel::apply_system(e, system, None);
-        if e.is_assembly() && !a.flag("assembly") {e.kind=panel::EnclosureKind::Cabinet;}
-    }
-    if let Some(value)=bool_arg(a,"assembly") {
-        if value {e.kind=panel::EnclosureKind::Assembly;}
-        else if e.is_assembly() {e.kind=panel::EnclosureKind::Cabinet;}
-    }
-    if let Some(implicit)=bool_arg(a,"implicit_plate") {e.no_implicit_plate = !implicit;}
-    if a.value("mounting_origin").is_some() {e.mounting_origin=origin;}
-    if a.value("mounting_size").is_some() {e.mounting_size=size;}
-    if let Some(hinge) = hinge {e.door_hinge = hinge;}
-    if let Some(v) = a.num("plinth") {
-        e.build.plinth = v;
-    }
-    for (name, field) in [("left_open", &mut e.build.left_open), ("right_open", &mut e.build.right_open), ("gland_plate", &mut e.build.gland_plate)] {
-        if let Some(v) = bool_arg(a, name) {
-            *field = v;
+        let e = &mut prj.layout.enclosures[ei];
+        if bool_arg(a,"assembly")==Some(true) && e.items.iter().any(|i|i.face!=Face::Plate) {return Err(tr("Open assemblies support only the mounting face").into());}
+        if let Some(system) = a.str("system") {
+            if !system.is_empty() && panel::SYSTEMS.iter().all(|x| x.id() != system) {
+                return Err(tr_fmt!("Unknown enclosure system: {}", system));
+            }
+            panel::apply_system(e, system, None);
+            if e.is_assembly() && !a.flag("assembly") {e.kind=panel::EnclosureKind::Cabinet;}
         }
-    }
-    resize(e, a);
-    if let Some(leaves) = leaves {panel::doors::set(e, &leaves);}
-    if let Some(part)=a.str("part") {e.part=part.into();}
-    if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
-    if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
-    if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
-    let new_part=e.part.clone();let new_tag=e.device_tag.clone();
-    openecraft_core::parts::replace_device_part(prj,if new_tag==old_tag {&old_tag} else {&new_tag},&old_part,&new_part);
-    Ok(enclosure_json(prj, &prj.layout.enclosures[ei]))
+        if let Some(value)=bool_arg(a,"assembly") {
+            if value {e.kind=panel::EnclosureKind::Assembly;}
+            else if e.is_assembly() {e.kind=panel::EnclosureKind::Cabinet;}
+        }
+        if let Some(implicit)=bool_arg(a,"implicit_plate") {e.no_implicit_plate = !implicit;}
+        if a.value("mounting_origin").is_some() {e.mounting_origin=origin;}
+        if a.value("mounting_size").is_some() {e.mounting_size=size;}
+        if let Some(hinge) = hinge {e.door_hinge = hinge;}
+        if let Some(v) = a.num("plinth") {
+            e.build.plinth = v;
+        }
+        for (name, field) in [("left_open", &mut e.build.left_open), ("right_open", &mut e.build.right_open), ("gland_plate", &mut e.build.gland_plate)] {
+            if let Some(v) = bool_arg(a, name) {
+                *field = v;
+            }
+        }
+        resize(e, a);
+        if let Some(leaves) = leaves {panel::doors::set(e, &leaves);}
+        if let Some(part)=a.str("part") {e.part=part.into();}
+        if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
+        if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
+        if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
+        let new_part=e.part.clone();let new_tag=e.device_tag.clone();
+        openecraft_core::parts::replace_device_part(prj,if new_tag==old_tag {&old_tag} else {&new_tag},&old_part,&new_part);
+        Ok(enclosure_json(prj, &prj.layout.enclosures[ei]))
+    })
 }
 
 fn mounting_origin(a:&Args)->Result<Option<[f32;3]>,String> {
@@ -741,65 +750,75 @@ fn mounting_size(a: &Args) -> Result<Option<[f32; 2]>, String> {
     }
 }
 
-fn bay_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    match a.str("right_of").filter(|n| !n.trim().is_empty()) {
-        Some(left) => {
-            let li = enclosure_index(prj, left.trim())?;
-            if let Some(room) = [ei, li].into_iter().find(|&i| prj.layout.enclosures[i].is_room()) {
-                return Err(tr_fmt!("{} is a room and cannot be bayed", prj.layout.enclosures[room].name));
+fn bay_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        match a.str("right_of").filter(|n| !n.trim().is_empty()) {
+            Some(left) => {
+                let li = enclosure_index(prj, left.trim())?;
+                if let Some(room) = [ei, li].into_iter().find(|&i| prj.layout.enclosures[i].is_room()) {
+                    return Err(tr_fmt!("{} is a room and cannot be bayed", prj.layout.enclosures[room].name));
+                }
+                if !panel::bay_right_of(prj, ei, li) {
+                    return Err(tr_fmt!("{} cannot be bayed to itself", prj.layout.enclosures[ei].name));
+                }
             }
-            if !panel::bay_right_of(prj, ei, li) {
-                return Err(tr_fmt!("{} cannot be bayed to itself", prj.layout.enclosures[ei].name));
+            None => panel::unbay(prj, ei),
+        }
+        let lineup: Vec<&str> = panel::lineup_of(&prj.layout, ei).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
+        Ok(json!({ "lineup": lineup }))
+    })
+}
+
+fn move_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let to = enclosure_index(prj, a.req("to"))?;
+        let at = panel::order::move_in_tree(prj, ei, to, a.flag("after"))?;
+        let order: Vec<&str> = prj.layout.enclosures.iter().map(|e| e.name.as_str()).collect();
+        let lineup: Vec<&str> = panel::lineup_of(&prj.layout, at).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
+        Ok(json!({ "index": at, "order": order, "lineup": lineup }))
+    })
+}
+
+fn attach_enclosure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let id = a.int("id").unwrap_or(0) as u64;
+        let other = match a.str("other").map(str::trim).filter(|n| !n.is_empty()) {
+            Some(name) => {
+                let other = enclosure_index(prj, name)?;
+                panel::fit::attach_at_frame(prj, ei, id, other)?;
+                other
             }
-        }
-        None => panel::unbay(prj, ei),
-    }
-    let lineup: Vec<&str> = panel::lineup_of(&prj.layout, ei).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
-    Ok(json!({ "lineup": lineup }))
+            None => panel::fit::attach_new_at_frame(prj, ei, id)?,
+        };
+        let lineup: Vec<&str> = panel::lineup_of(&prj.layout, ei).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
+        Ok(json!({ "attached": prj.layout.enclosures[other].name, "lineup": lineup }))
+    })
 }
 
-fn move_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let to = enclosure_index(prj, a.req("to"))?;
-    let at = panel::order::move_in_tree(prj, ei, to, a.flag("after"))?;
-    let order: Vec<&str> = prj.layout.enclosures.iter().map(|e| e.name.as_str()).collect();
-    let lineup: Vec<&str> = panel::lineup_of(&prj.layout, at).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
-    Ok(json!({ "index": at, "order": order, "lineup": lineup }))
+fn set_covers(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = a.str("enclosure").map(str::trim).filter(|n| !n.is_empty()).map(|n| enclosure_index(prj, n)).transpose()?;
+        let changed = panel::fit::set_covers(prj, ei, a.flag("cover"));
+        let (fitted, off) = panel::fit::covers(prj, ei);
+        Ok(json!({ "changed": changed, "fitted": fitted, "off": off }))
+    })
 }
 
-fn attach_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let id = a.int("id").unwrap_or(0) as u64;
-    let other = match a.str("other").map(str::trim).filter(|n| !n.is_empty()) {
-        Some(name) => {
-            let other = enclosure_index(prj, name)?;
-            panel::fit::attach_at_frame(prj, ei, id, other)?;
-            other
-        }
-        None => panel::fit::attach_new_at_frame(prj, ei, id)?,
-    };
-    let lineup: Vec<&str> = panel::lineup_of(&prj.layout, ei).into_iter().map(|i| prj.layout.enclosures[i].name.as_str()).collect();
-    Ok(json!({ "attached": prj.layout.enclosures[other].name, "lineup": lineup }))
-}
-
-fn set_covers(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = a.str("enclosure").map(str::trim).filter(|n| !n.is_empty()).map(|n| enclosure_index(prj, n)).transpose()?;
-    let changed = panel::fit::set_covers(prj, ei, a.flag("cover"));
-    let (fitted, off) = panel::fit::covers(prj, ei);
-    Ok(json!({ "changed": changed, "fitted": fitted, "off": off }))
-}
-
-fn add_cable_passage(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let Some(right) = panel::neighbours(&prj.layout, ei).1 else {
-        return Err(tr_fmt!("{} has no enclosure bayed to its right side", prj.layout.enclosures[ei].name));
-    };
-    let (y, z) = panel::next_passage_place(&prj.layout, ei);
-    let (y, z) = (a.num("y").unwrap_or(y), a.num("z").unwrap_or(z));
-    let ids = panel::add_passage(prj, ei, y, z, num_in(a, "diameter", 1.0, NO_MAX)?.unwrap_or(panel::PASSAGE_DIAMETER));
-    let (left_name, right_name) = (prj.layout.enclosures[ei].name.clone(), prj.layout.enclosures[right].name.clone());
-    Ok(json!({ "cutouts": ids, "from": left_name, "to": right_name, "lineup": lineup_json(prj, ei) }))
+fn add_cable_passage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let Some(right) = panel::neighbours(&prj.layout, ei).1 else {
+            return Err(tr_fmt!("{} has no enclosure bayed to its right side", prj.layout.enclosures[ei].name));
+        };
+        let (y, z) = panel::next_passage_place(&prj.layout, ei);
+        let (y, z) = (a.num("y").unwrap_or(y), a.num("z").unwrap_or(z));
+        let ids = panel::add_passage(prj, ei, y, z, num_in(a, "diameter", 1.0, NO_MAX)?.unwrap_or(panel::PASSAGE_DIAMETER));
+        let (left_name, right_name) = (prj.layout.enclosures[ei].name.clone(), prj.layout.enclosures[right].name.clone());
+        Ok(json!({ "cutouts": ids, "from": left_name, "to": right_name, "lineup": lineup_json(prj, ei) }))
+    })
 }
 
 /// An accessory part of the project, the example catalog or a shipped catalog.
@@ -829,64 +848,74 @@ fn fitting_places(prj: &mut Project, a: &Args) -> Result<Value, String> {
     ))
 }
 
-fn place_accessory(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
-    let part = a.req("part").to_string();
-    let pd = accessory_part(prj, &part)?;
-    // One of a shipped catalog comes into the project.
-    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.number == part) {
-        prj.parts.push(pd.clone());
-    }
-    if !panel::allowed_faces(&pd).contains(&face) {
-        return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
-    }
-    let mut it = panel::new_accessory(prj, &part, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
-    it.fastening = fastening_arg(a)?.unwrap_or_default();
-    it.anchor = Anchor { x: align_arg(a, "anchor_x")?.unwrap_or_default(), y: align_arg(a, "anchor_y")?.unwrap_or_default() };
-    panel::apply_one_anchor(&prj.layout.enclosures[ei], &mut it);
-    // A frame that joins two enclosures goes into the nearest opening made for it.
-    panel::fit::into_opening(prj, ei, &mut it);
-    let id = panel::fit::add_panel(prj, ei, it);
-    Ok(item_json(prj, prj.layout.enclosures[ei].item(id).unwrap()))
+fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
+        let part = a.req("part").to_string();
+        let pd = accessory_part(prj, &part)?;
+        // One of a shipped catalog comes into the project.
+        if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.number == part) {
+            prj.parts.push(pd.clone());
+        }
+        if !panel::allowed_faces(&pd).contains(&face) {
+            return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
+        }
+        let mut it = panel::new_accessory(prj, &part, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
+        it.fastening = fastening_arg(a)?.unwrap_or_default();
+        it.anchor = Anchor { x: align_arg(a, "anchor_x")?.unwrap_or_default(), y: align_arg(a, "anchor_y")?.unwrap_or_default() };
+        panel::apply_one_anchor(&prj.layout.enclosures[ei], &mut it);
+        // A frame that joins two enclosures goes into the nearest opening made for it.
+        panel::fit::into_opening(prj, ei, &mut it);
+        let id = panel::fit::add_panel(prj, ei, it);
+        Ok(item_json(prj, prj.layout.enclosures[ei].item(id).unwrap()))
+    })
 }
 
-fn place_mounting_plate(prj:&mut Project,a:&Args)->Result<Value,String> {
-    let ei=enclosure_index(prj,a.req("enclosure"))?;
-    let w=num_in(a,"width",1.,NO_MAX)?.unwrap_or(100.);
-    let h=num_in(a,"height",1.,NO_MAX)?.unwrap_or(100.);
-    let d=num_in(a,"thickness",0.,NO_MAX)?.unwrap_or(2.);
-    let item=PanelItem {id:prj.new_id(),kind:panel::ItemKind::MountingPlate,part:a.str("part").unwrap_or("").into(),
-        x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),w,h,d,..Default::default()};
-    prj.layout.enclosures[ei].items.push(item);
-    Ok(item_json(prj,prj.layout.enclosures[ei].items.last().unwrap()))
+fn place_mounting_plate(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei=enclosure_index(prj,a.req("enclosure"))?;
+        let w=num_in(a,"width",1.,NO_MAX)?.unwrap_or(100.);
+        let h=num_in(a,"height",1.,NO_MAX)?.unwrap_or(100.);
+        let d=num_in(a,"thickness",0.,NO_MAX)?.unwrap_or(2.);
+        let item=PanelItem {id:prj.new_id(),kind:panel::ItemKind::MountingPlate,part:a.str("part").unwrap_or("").into(),
+            x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),w,h,d,..Default::default()};
+        prj.layout.enclosures[ei].items.push(item);
+        Ok(item_json(prj,prj.layout.enclosures[ei].items.last().unwrap()))
+    })
 }
 
-fn place_panel_device(prj:&mut Project,a:&Args)->Result<Value,String> {
-    let ei=enclosure_index(prj,a.req("enclosure"))?;
-    let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
-    if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
-    let item=PanelItem {id:prj.new_id(),tag:a.req("tag").into(),terminal:a.str("terminal").unwrap_or("").into(),part:a.str("part").unwrap_or("").into(),
-        kind:panel::ItemKind::Device,face,x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),
-        w:num_in(a,"width",1e-3,NO_MAX)?.unwrap_or(1.),h:num_in(a,"height",1e-3,NO_MAX)?.unwrap_or(1.),d:num_in(a,"depth",0.,NO_MAX)?.unwrap_or(0.),
-        mounting_explicit:true,single_part:a.flag("single_part"),..Default::default()};
-    prj.layout.enclosures[ei].items.push(item);
-    Ok(item_json(prj,prj.layout.enclosures[ei].items.last().unwrap()))
+fn place_panel_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei=enclosure_index(prj,a.req("enclosure"))?;
+        let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
+        if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
+        let item=PanelItem {id:prj.new_id(),tag:a.req("tag").into(),terminal:a.str("terminal").unwrap_or("").into(),part:a.str("part").unwrap_or("").into(),
+            kind:panel::ItemKind::Device,face,x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),
+            w:num_in(a,"width",1e-3,NO_MAX)?.unwrap_or(1.),h:num_in(a,"height",1e-3,NO_MAX)?.unwrap_or(1.),d:num_in(a,"depth",0.,NO_MAX)?.unwrap_or(0.),
+            mounting_explicit:true,single_part:a.flag("single_part"),..Default::default()};
+        prj.layout.enclosures[ei].items.push(item);
+        Ok(item_json(prj,prj.layout.enclosures[ei].items.last().unwrap()))
+    })
 }
 
-fn set_auto_glands(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    prj.layout.auto_glands = a.value("on").and_then(Value::as_bool).unwrap_or(true);
-    Ok(json!({ "auto_glands": prj.layout.auto_glands }))
+fn set_auto_glands(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        prj.layout.auto_glands = a.value("on").and_then(Value::as_bool).unwrap_or(true);
+        Ok(json!({ "auto_glands": prj.layout.auto_glands }))
+    })
 }
 
-fn add_cable_glands(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let out = openecraft_core::routing3d::glands::add_missing(prj);
-    let glands: Vec<Value> = out
-        .added
-        .iter()
-        .filter_map(|id| prj.layout.enclosures.iter().find_map(|e| e.item(*id).map(|it| json!({ "id": id, "enclosure": e.name, "face": e.face_key(it.face), "part": it.part, "x": it.x, "y": it.y }))))
-        .collect();
-    Ok(json!({ "added": glands, "missing": unplaced_json(&out.unplaced) }))
+fn add_cable_glands(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let out = openecraft_core::routing3d::glands::add_missing(prj);
+        let glands: Vec<Value> = out
+            .added
+            .iter()
+            .filter_map(|id| prj.layout.enclosures.iter().find_map(|e| e.item(*id).map(|it| json!({ "id": id, "enclosure": e.name, "face": e.face_key(it.face), "part": it.part, "x": it.x, "y": it.y }))))
+            .collect();
+        Ok(json!({ "added": glands, "missing": unplaced_json(&out.unplaced) }))
+    })
 }
 
 /// The cables that found no place for a cable gland: cable, enclosure and why.
@@ -895,20 +924,22 @@ pub fn unplaced_json(list: &[openecraft_core::routing3d::glands::Unplaced]) -> V
     Value::from(list.iter().map(|u| json!({ "cable": u.cable, "enclosure": u.enclosure, "reason": reason })).collect::<Vec<_>>())
 }
 
-fn place_cabinet_device(prj:&mut Project,a:&Args)->Result<Value,String> {
-    let ei=enclosure_index(prj,a.req("enclosure"))?;
-    if prj.layout.enclosures[ei].is_room() {return Err(tr_fmt!("{} is a room: use mount_on_wall",prj.layout.enclosures[ei].name));}
-    let tag=a.req("tag").trim().to_string();
-    let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
-    if !known {return Err(tr_fmt!("Unknown device or part: {}",tag));}
-    let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
-    if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
-    let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.id));
-    let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
-    let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||tr_fmt!("No enclosure {}",a.req("enclosure")))?;
-    if let Some((oe,oid))=old {prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);}
-    let it=prj.layout.enclosures[ei].item(id).ok_or_else(||tr_fmt!("No enclosure {}",a.req("enclosure")))?;
-    Ok(item_json(prj,it))
+fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei=enclosure_index(prj,a.req("enclosure"))?;
+        if prj.layout.enclosures[ei].is_room() {return Err(tr_fmt!("{} is a room: use mount_on_wall",prj.layout.enclosures[ei].name));}
+        let tag=a.req("tag").trim().to_string();
+        let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
+        if !known {return Err(tr_fmt!("Unknown device or part: {}",tag));}
+        let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
+        if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
+        let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.id));
+        let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
+        let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||tr_fmt!("No enclosure {}",a.req("enclosure")))?;
+        if let Some((oe,oid))=old {prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);}
+        let it=prj.layout.enclosures[ei].item(id).ok_or_else(||tr_fmt!("No enclosure {}",a.req("enclosure")))?;
+        Ok(item_json(prj,it))
+    })
 }
 
 fn get_panel_points(prj:&mut Project,a:&Args)->Result<Value,String> {
@@ -924,142 +955,150 @@ fn get_panel_points(prj:&mut Project,a:&Args)->Result<Value,String> {
     Ok(json!(out))
 }
 
-fn set_panel_item(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let id = a.int("id").unwrap_or(0) as u64;
-    let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
-    let e = &mut prj.layout.enclosures[ei];
-    let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| tr_fmt!("No item {}", id))?;
-    let mut it = e.items[idx].clone();
-    if a.flag("infer_rotation") && a.int("rotation").is_some() {
-        return Err(tr("Choose explicit rotation or dimension inference").into());
-    }
-    if let Some(degrees)=a.int("rotation") {
-        it.rotation=Some(i32::try_from(degrees).ok().and_then(panel::PanelRotation::from_degrees)
-            .ok_or_else(||tr("Panel rotation must be a multiple of 90 degrees").to_string())?);
-    } else if a.flag("infer_rotation") {it.rotation=None;}
-    let old_part=it.part.clone();let tag=it.tag.clone();
-    if let Some(part)=a.str("part") {it.part=part.into();}
-    let before=e.items.clone();
-    if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
-    if let Some(single)=bool_arg(a,"single_part") {it.single_part=single;}
-    if let Some(tag)=a.str("owner_device") {it.owner_device=tag.into();}
-    if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
-    if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
-    if let Some(parent)=a.int("mounted_on") {
-        if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
-        it.mounted_on=parent as u64;
-        it.mounting_explicit=true;
-    }
-    if let Some(value)=bool_arg(a,"rail_mount_override") {it.rail_mount_override=value;}
-    if let Some(value)=bool_arg(a,"rail_vertical") {it.rail_vertical=value;}
-    if let Some(value)=a.num("rail_offset") {it.rail_mount.center_offset=value;it.rail_mount_override=true;}
-    if let Some(value)=a.num("clip_on") {it.rail_mount.clip_on=value;it.rail_mount_override=true;}
-    let moved = a.num("x").is_some() || a.num("y").is_some();
-    for (name, field) in [("x", &mut it.x), ("y", &mut it.y), ("z", &mut it.z)] {
-        if let Some(v) = a.num(name) {
-            *field = v;
+fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let id = a.int("id").unwrap_or(0) as u64;
+        let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
+        let e = &mut prj.layout.enclosures[ei];
+        let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| tr_fmt!("No item {}", id))?;
+        let mut it = e.items[idx].clone();
+        if a.flag("infer_rotation") && a.int("rotation").is_some() {
+            return Err(tr("Choose explicit rotation or dimension inference").into());
         }
-    }
-    for (name,field) in [("width",&mut it.w),("height",&mut it.h),("depth",&mut it.d)] {
-        if let Some(value)=num_in(a,name,0.,NO_MAX)? {*field=value;}
-    }
-    if let Some(f) = face {
-        it.face = f;
-    }
-    if let Some(f) = fastening {
-        if !panel::Fastening::choices(it.kind).contains(&f) {
-            return Err(tr("A mounting rail is screwed or riveted: auto, tapped, through, rivet_nut, rivet or stud").into());
+        if let Some(degrees)=a.int("rotation") {
+            it.rotation=Some(i32::try_from(degrees).ok().and_then(panel::PanelRotation::from_degrees)
+                .ok_or_else(||tr("Panel rotation must be a multiple of 90 degrees").to_string())?);
+        } else if a.flag("infer_rotation") {it.rotation=None;}
+        let old_part=it.part.clone();let tag=it.tag.clone();
+        if let Some(part)=a.str("part") {it.part=part.into();}
+        let before=e.items.clone();
+        if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
+        if let Some(single)=bool_arg(a,"single_part") {it.single_part=single;}
+        if let Some(tag)=a.str("owner_device") {it.owner_device=tag.into();}
+        if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
+        if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
+        if let Some(parent)=a.int("mounted_on") {
+            if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
+            it.mounted_on=parent as u64;
+            it.mounting_explicit=true;
         }
-        it.fastening = f;
-    }
-    // The drilling pattern: one of the item's part; a new part without it drops it.
-    let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
-    if let Some(name) = a.str("pattern").map(str::trim) {
-        if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
-            return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));
-        }
-        it.pattern = name.into();
-    } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
-        it.pattern.clear();
-    }
-    if moved && ax.is_none() && ay.is_none() {
-        it.anchor = it.anchor.capture(&it, e.face_size(it.face));
-    }
-    it.anchor = Anchor { x: ax.unwrap_or(it.anchor.x), y: ay.unwrap_or(it.anchor.y) };
-    panel::apply_one_anchor(e, &mut it);
-    if a.int("mounted_on").is_none() && (moved || a.num("z").is_some() || face.is_some() || ax.is_some() || ay.is_some()) {panel::snap_to_rail(e, &mut it);}
-    e.items[idx] = it;
-    panel::carry_mounts(e,&before,&[id]);
-    let part=e.items[idx].part.clone();
-    openecraft_core::parts::replace_device_part(prj,&tag,&old_part,&part);
-    Ok(item_json(prj, &prj.layout.enclosures[ei].items[idx]))
-}
-
-fn arrange_panel_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let ids = a.ids("ids");
-    let action = a.req("action").to_string();
-    let mut created = Vec::new();
-    let e = &mut prj.layout.enclosures[ei];
-    match action.as_str() {
-        "rotate" => panel::rotate_items(e,&ids),
-        "distribute_x" => panel::distribute(e, &ids, true),
-        "distribute_y" => panel::distribute(e, &ids, false),
-        "rail" => {
-            let rail = a.int("rail").unwrap_or(0) as u64;
-            if e.item(rail).is_none() {
-                return Err(tr_fmt!("No item {}", rail));
-            }
-            if !panel::arrange_on_rail(e, rail, &ids, a.num("gap").unwrap_or(0.0)) {
-                return Err(tr_fmt!("The devices do not fit onto rail {}", rail));
+        if let Some(value)=bool_arg(a,"rail_mount_override") {it.rail_mount_override=value;}
+        if let Some(value)=bool_arg(a,"rail_vertical") {it.rail_vertical=value;}
+        if let Some(value)=a.num("rail_offset") {it.rail_mount.center_offset=value;it.rail_mount_override=true;}
+        if let Some(value)=a.num("clip_on") {it.rail_mount.clip_on=value;it.rail_mount_override=true;}
+        let moved = a.num("x").is_some() || a.num("y").is_some();
+        for (name, field) in [("x", &mut it.x), ("y", &mut it.y), ("z", &mut it.z)] {
+            if let Some(v) = a.num(name) {
+                *field = v;
             }
         }
-        "pattern" => {
-            let (nx, ny) = (int_in(a, "columns", 1, 100)?.unwrap_or(1) as usize, int_in(a, "rows", 1, 100)?.unwrap_or(1) as usize);
-            created = panel::pattern_copy(prj, ei, &ids, nx, ny, a.num("pitch_x").unwrap_or(0.0), a.num("pitch_y").unwrap_or(0.0));
+        for (name,field) in [("width",&mut it.w),("height",&mut it.h),("depth",&mut it.d)] {
+            if let Some(value)=num_in(a,name,0.,NO_MAX)? {*field=value;}
         }
-        other => {
-            let to = AlignTo::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| tr_fmt!("Unknown action: {}", other))?;
-            panel::align(e, &ids, to);
+        if let Some(f) = face {
+            it.face = f;
         }
-    }
-    let e = &prj.layout.enclosures[ei];
-    let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
-    Ok(json!({ "items": items, "created": created }))
+        if let Some(f) = fastening {
+            if !panel::Fastening::choices(it.kind).contains(&f) {
+                return Err(tr("A mounting rail is screwed or riveted: auto, tapped, through, rivet_nut, rivet or stud").into());
+            }
+            it.fastening = f;
+        }
+        // The drilling pattern: one of the item's part; a new part without it drops it.
+        let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
+        if let Some(name) = a.str("pattern").map(str::trim) {
+            if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
+                return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));
+            }
+            it.pattern = name.into();
+        } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
+            it.pattern.clear();
+        }
+        if moved && ax.is_none() && ay.is_none() {
+            it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+        }
+        it.anchor = Anchor { x: ax.unwrap_or(it.anchor.x), y: ay.unwrap_or(it.anchor.y) };
+        panel::apply_one_anchor(e, &mut it);
+        if a.int("mounted_on").is_none() && (moved || a.num("z").is_some() || face.is_some() || ax.is_some() || ay.is_some()) {panel::snap_to_rail(e, &mut it);}
+        e.items[idx] = it;
+        panel::carry_mounts(e,&before,&[id]);
+        let part=e.items[idx].part.clone();
+        openecraft_core::parts::replace_device_part(prj,&tag,&old_part,&part);
+        Ok(item_json(prj, &prj.layout.enclosures[ei].items[idx]))
+    })
 }
 
-fn copy_panel_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let to = a.str("to").map(|t| enclosure_index(prj, t)).transpose()?.unwrap_or(ei);
-    let clip = panel::copy_items(&prj.layout.enclosures[ei], &a.ids("ids"));
-    if clip.is_empty() {
-        return Err(tr("Nothing to copy: devices are placed once").into());
-    }
-    let face = face_arg(&prj.layout.enclosures[to], a, "face")?.unwrap_or(clip.items[0].face);
-    let ids = panel::paste_items(prj, to, &clip, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
-    let e = &prj.layout.enclosures[to];
-    Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>(), "devices_left_out": clip.devices }))
+fn arrange_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let ids = a.ids("ids");
+        let action = a.req("action").to_string();
+        let mut created = Vec::new();
+        let e = &mut prj.layout.enclosures[ei];
+        match action.as_str() {
+            "rotate" => panel::rotate_items(e,&ids),
+            "distribute_x" => panel::distribute(e, &ids, true),
+            "distribute_y" => panel::distribute(e, &ids, false),
+            "rail" => {
+                let rail = a.int("rail").unwrap_or(0) as u64;
+                if e.item(rail).is_none() {
+                    return Err(tr_fmt!("No item {}", rail));
+                }
+                if !panel::arrange_on_rail(e, rail, &ids, a.num("gap").unwrap_or(0.0)) {
+                    return Err(tr_fmt!("The devices do not fit onto rail {}", rail));
+                }
+            }
+            "pattern" => {
+                let (nx, ny) = (int_in(a, "columns", 1, 100)?.unwrap_or(1) as usize, int_in(a, "rows", 1, 100)?.unwrap_or(1) as usize);
+                created = panel::pattern_copy(prj, ei, &ids, nx, ny, a.num("pitch_x").unwrap_or(0.0), a.num("pitch_y").unwrap_or(0.0));
+            }
+            other => {
+                let to = AlignTo::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| tr_fmt!("Unknown action: {}", other))?;
+                panel::align(e, &ids, to);
+            }
+        }
+        let e = &prj.layout.enclosures[ei];
+        let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
+        Ok(json!({ "items": items, "created": created }))
+    })
 }
 
-fn group_panel_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let ids = a.ids("ids");
-    let group = match a.str("name").filter(|n| !n.trim().is_empty()) {
-        Some(name) => {
-            let id = prj.new_id();
-            prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), source: String::new() });
-            id
+fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let to = a.str("to").map(|t| enclosure_index(prj, t)).transpose()?.unwrap_or(ei);
+        let clip = panel::copy_items(&prj.layout.enclosures[ei], &a.ids("ids"));
+        if clip.is_empty() {
+            return Err(tr("Nothing to copy: devices are placed once").into());
         }
-        None => 0,
-    };
-    let e = &mut prj.layout.enclosures[ei];
-    for it in e.items.iter_mut().filter(|i| ids.contains(&i.id)) {
-        it.group = group;
-    }
-    let used: Vec<u64> = e.items.iter().map(|i| i.group).collect();
-    e.groups.retain(|g| used.contains(&g.id));
-    Ok(json!({ "group": group, "items": panel::group_members(e, group) }))
+        let face = face_arg(&prj.layout.enclosures[to], a, "face")?.unwrap_or(clip.items[0].face);
+        let ids = panel::paste_items(prj, to, &clip, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
+        let e = &prj.layout.enclosures[to];
+        Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>(), "devices_left_out": clip.devices }))
+    })
+}
+
+fn group_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let ids = a.ids("ids");
+        let group = match a.str("name").filter(|n| !n.trim().is_empty()) {
+            Some(name) => {
+                let id = prj.new_id();
+                prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), source: String::new() });
+                id
+            }
+            None => 0,
+        };
+        let e = &mut prj.layout.enclosures[ei];
+        for it in e.items.iter_mut().filter(|i| ids.contains(&i.id)) {
+            it.group = group;
+        }
+        let used: Vec<u64> = e.items.iter().map(|i| i.group).collect();
+        e.groups.retain(|g| used.contains(&g.id));
+        Ok(json!({ "group": group, "items": panel::group_members(e, group) }))
+    })
 }
 
 fn list_panel_macros(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -1074,24 +1113,28 @@ fn list_panel_macros(prj: &mut Project, _: &Args) -> Result<Value, String> {
     ))
 }
 
-fn save_panel_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let name = a.req("name").trim().to_string();
-    let m = panel::macro_from_items(&prj.layout.enclosures[ei], &a.ids("ids"), &name).ok_or_else(|| tr_fmt!("No items to save in {}", name))?;
-    let n = m.items.len();
-    prj.layout.macros.retain(|x| x.name != name);
-    prj.layout.macros.push(m);
-    Ok(json!({ "name": name, "items": n }))
+fn save_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let name = a.req("name").trim().to_string();
+        let m = panel::macro_from_items(&prj.layout.enclosures[ei], &a.ids("ids"), &name).ok_or_else(|| tr_fmt!("No items to save in {}", name))?;
+        let n = m.items.len();
+        prj.layout.macros.retain(|x| x.name != name);
+        prj.layout.macros.push(m);
+        Ok(json!({ "name": name, "items": n }))
+    })
 }
 
-fn insert_panel_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let name = a.req("macro");
-    let m = panel::all_macros(prj).into_iter().find(|m| m.name == name || m.title() == name).ok_or_else(|| tr_fmt!("No macro named {}", name))?;
-    let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or(m.face);
-    let ids = panel::insert_macro(prj, ei, &m, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
-    let e = &prj.layout.enclosures[ei];
-    Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
+fn insert_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let name = a.req("macro");
+        let m = panel::all_macros(prj).into_iter().find(|m| m.name == name || m.title() == name).ok_or_else(|| tr_fmt!("No macro named {}", name))?;
+        let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or(m.face);
+        let ids = panel::insert_macro(prj, ei, &m, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
+        let e = &prj.layout.enclosures[ei];
+        Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
+    })
 }
 
 #[cfg(test)]

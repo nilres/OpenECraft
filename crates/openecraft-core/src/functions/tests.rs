@@ -78,3 +78,19 @@ fn semiconductor_definitions_are_not_passive_components() {
         assert_eq!(category(key), FnCategory::Passive, "{key}");
     }
 }
+
+#[test]
+fn a_function_default_at_a_level_the_property_does_not_allow_is_refused() {
+    let mut prj = Project::default();
+    let d = crate::properties::PropDef { key: "custom.zone".into(), name: "Zone".into(), class: crate::properties::ObjectClass::Device, override_levels: vec!["object".into()], ..Default::default() };
+    crate::properties::define(&mut prj, d).unwrap();
+    let mut f = derive(&prj, builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "B".into());
+    assert!(define(&mut prj, f.clone()).is_err());
+    f.defaults.clear();
+    define(&mut prj, f).unwrap();
+    let mut lib = prj.property_db.clone();
+    lib.functions[0].defaults.insert("custom.zone".into(), "B".into());
+    crate::properties::merge_library(&mut prj, lib);
+    assert!(prj.property_db.functions[0].defaults.is_empty());
+}

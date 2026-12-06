@@ -60,7 +60,7 @@ fn overview_symbols_refer_to_the_main_function_but_stay_out_of_the_netlist() {
     assert_eq!(nl.unconnected.len(), 4);
     assert!(nl.unconnected.iter().all(|(page, _, _)| *page == 0));
     // The overview shows the cross reference to the motor on page 1.
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert!(svg.contains("/1.3"), "cross reference missing");
 }
 

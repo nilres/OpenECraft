@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -126,6 +126,8 @@ fn external_plugins_answer_json_requests() {
     // A command that does not say what it does may change the project.
     assert_eq!((p.command("set_title").unwrap().effect, p.command("fail").unwrap().effect), (crate::Effect::Change, crate::Effect::Read));
 
+    let scope = |name: &str| p.checks().find(|c| c.name == name).unwrap().scope;
+    assert_eq!((scope("titled"), scope("global_one")), (crate::Scope::Local, crate::Scope::Global));
     let titles = p.report("titles").unwrap();
     assert_eq!(titles.keywords, ["ISO 7200"]);
     assert!(titles.matches("Titles", "iso 7200"));
@@ -282,6 +284,178 @@ fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
     assert!(pdf.contains("(Cover sheet) Tj") && pdf.contains("(Gone) Tj"));
     assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
     assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
+}
+
+/// A plugin with a report of the pages that declares it reads them, and one that names an area the host does
+/// not send (it reads everything). Records the requests.
+fn paged(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "paged".into(), name: Text::Owned("Paged".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "reports": [{ "name": "page_count", "reads": ["pages"] }, { "name": "netlist_count", "reads": ["pages", "netlist"] }] }),
+                _ => json!({
+                    "headers": ["Pages", "Name"],
+                    "rows": [[req["project"]["pages"].as_array().map_or(0, Vec::len).to_string(), req["project"]["info"]["name"].clone()]],
+                    "targets": [{ "page": 0 }],
+                }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn a_plugin_report_that_declares_its_reads_gets_only_those_and_is_kept_while_they_stay() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&paged(log.clone()), Origin::External("paged".into())).unwrap();
+    assert_eq!(p.report("page_count").unwrap().areas, [Area::Pages]);
+    assert!(p.report("page_count").unwrap().reads.is_some());
+    let other = p.report("netlist_count").unwrap();
+    assert!(other.reads.is_none() && other.areas.is_empty(), "an area the host does not send: reads everything");
+
+    let mut prj = demo_project();
+    prj.info.name = "Plant 7".into();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let reports = |log: &Arc<Mutex<Vec<Value>>>| log.lock().unwrap().iter().filter(|r| r["method"] == "report").count();
+    let ask = |prj: &Project, cache: &mut openecraft_core::analysis::QueryDb| {
+        let mut an = cache.analyse(prj);
+        an.set_reports(p.reports().cloned());
+        an.report(prj, openecraft_core::model::ReportId::new("page_count")).unwrap()
+    };
+    let table = ask(&prj, &mut cache);
+    assert_eq!(table.rows[0][0], prj.pages.len().to_string());
+    assert_ne!(table.rows[0][1], "Plant 7", "the pages, not the info");
+    assert_eq!(table.targets, [Some((0, 0))]);
+    assert_eq!(reports(&log), 1);
+    // The info is not read: no request; a page is.
+    prj.info.name = "Plant 8".into();
+    ask(&prj, &mut cache);
+    assert_eq!(reports(&log), 1);
+    prj.pages.pop();
+    assert_eq!(ask(&prj, &mut cache).rows[0][0], prj.pages.len().to_string());
+    assert_eq!(reports(&log), 2);
+    // Run on its own the report still gets the whole project.
+    let whole = (p.report("page_count").unwrap().run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(whole.rows[0][1], "Plant 8");
+}
+
+/// A plugin that answers with the project it got after `change` (on its JSON), and the
+/// structures it was sent.
+fn project_plugin(change: fn(&mut Value)) -> (External, Arc<Mutex<Vec<Value>>>) {
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let log = seen.clone();
+    let info = Info { id: "keep".into(), name: Text::Owned("Keep".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "keep", "params": [], "effect": "add" }] }),
+                _ => {
+                    log.lock().unwrap().push(req["project"]["structures"].clone());
+                    let mut prj = req["project"].clone();
+                    change(&mut prj);
+                    json!({ "result": null, "project": prj })
+                }
+            })
+        }),
+    );
+    (plugin, seen)
+}
+
+/// Runs the command of a plugin that changes the project JSON with `change`.
+fn run_keep(change: fn(&mut Value), prj: &mut openecraft_core::model::Project) -> (Result<Value, String>, Vec<Value>) {
+    let (plugin, seen) = project_plugin(change);
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("keep".into())).unwrap();
+    let r = p.run(p.command("keep").unwrap(), prj, &Map::new());
+    let seen = seen.lock().unwrap().clone();
+    (r, seen)
+}
+
+fn structured() -> openecraft_core::model::Project {
+    use openecraft_core::model::structure::Aspect;
+    let mut prj = demo_project();
+    prj.pages[0].function = "A1.P2".into();
+    prj.structures.define(Aspect::Function, "A1", "Conveyor");
+    prj.structures.define(Aspect::Function, "Z9", "Not used");
+    prj.sync_device_ids();
+    prj
+}
+
+#[test]
+fn external_plugins_get_the_structures_in_text_form_and_the_ids_stay_with_the_host() {
+    let mut prj = structured();
+    let before = prj.clone();
+    let (r, seen) = run_keep(|_| {}, &mut prj);
+    r.unwrap();
+    assert!(seen[0]["entries"].as_array().is_some_and(|e| e.len() == 2) && seen[0].get("segments").is_none(), "{}", seen[0]);
+    // A plugin that returns the project unchanged changes nothing, ids included.
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn external_plugins_get_the_texts_of_the_pages_not_the_ids_of_rows_and_may_set_them_by_text() {
+    use openecraft_core::model::structure::{Dt, StructureBox};
+    let mut prj = structured();
+    prj.pages[0].structure_boxes.push(StructureBox { id: 77, structure: Dt { function: "A1.P2".into(), ..Default::default() }, ..Default::default() });
+    prj.sync_device_ids();
+    let sent = Arc::new(Mutex::new(Value::Null));
+    let log = sent.clone();
+    let info = Info { id: "keep".into(), name: Text::Owned("Keep".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "keep", "params": [], "effect": "add" }] }),
+                _ => {
+                    *log.lock().unwrap() = req["project"].clone();
+                    let mut p = req["project"].clone();
+                    p["pages"][0]["location"] = json!("NEWPLACE");
+                    json!({ "result": null, "project": p })
+                }
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("keep".into())).unwrap();
+    p.run(p.command("keep").unwrap(), &mut prj, &Map::new()).unwrap();
+    let sent = sent.lock().unwrap().clone();
+    assert_eq!(sent["pages"][0]["function"], "A1.P2");
+    assert_eq!(sent["pages"][0]["structure_boxes"][0]["structure"]["function"], "A1.P2");
+    assert!(sent["pages"][0]["location"].is_string());
+    assert_eq!(prj.pages[0].location, "NEWPLACE");
+    assert!(prj.structures.segment(openecraft_core::model::structure::Aspect::Location, "NEWPLACE").is_some());
+}
+
+#[test]
+fn a_plugin_that_removes_an_entry_removes_the_definition_and_the_row_of_a_used_identifier_keeps_its_id() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    let id = prj.structures.segment(Function, "A1").unwrap().id;
+    let used = prj.structures.segment(Function, "A1.P2").unwrap().id;
+    let (r, _) = run_keep(|p| p["structures"]["entries"] = json!([{ "aspect": "Function", "id": "Z9", "description": "Not used" }]), &mut prj);
+    r.unwrap();
+    assert!(prj.structures.entry(Function, "A1").is_none() && prj.structures.entry(Function, "Z9").is_some());
+    assert_eq!((prj.structures.segment(Function, "A1").unwrap().id, prj.structures.segment(Function, "A1.P2").unwrap().id), (id, used));
+    // An unused definition that goes is gone.
+    let (r, _) = run_keep(|p| p["structures"]["entries"] = json!([]), &mut prj);
+    r.unwrap();
+    assert!(prj.structures.segment(Function, "Z9").is_none());
+}
+
+#[test]
+fn a_plugin_that_answers_with_rows_of_levels_still_works() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    let (r, _) = run_keep(|p| p["structures"] = json!({ "segments": [{ "id": 900_077, "aspect": 2, "text": "A1" }, { "id": 900_078, "aspect": 2, "parent": 900_077, "text": "P2", "defined": true, "description": "Pump" }] }), &mut prj);
+    r.unwrap();
+    assert_eq!(prj.structures.entry(Function, "A1.P2").unwrap().description, "Pump");
+    assert_eq!(prj.structures.segment(Function, "A1").unwrap().id, 900_077);
+    let ids = prj.object_ids();
+    assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len());
 }
 
 #[test]

@@ -6,9 +6,10 @@ use crate::parts_server::{Http, Server};
 use crate::vault::Vault;
 use openecraft_core::archive::{self, Conversion};
 use openecraft_api::Plugins;
+use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
-use openecraft_core::storage::folder;
+use openecraft_core::store::{layout, split_folder as folder, Changeset, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::{Path, PathBuf};
 
@@ -21,7 +22,15 @@ pub struct Session {
     tracked: Option<folder::Tracked>,
     /// Project as last opened / saved; `None` if it was never saved.
     saved: Option<Project>,
+    /// The pages of the project folder were compared with `saved` since it was read: they name
+    /// the rows it has (`ProjectStore::pages_stale`).
+    rows_checked: bool,
     history: Option<History>,
+    /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
+    queries: QueryDb,
+    /// The format of the newer version that wrote the file the project was read from:
+    /// the project is never written (this version would stamp it with its own format).
+    newer: Option<u32>,
     pub server: Server,
     pub vault: Vault,
     /// Built-in plugins; the command line adds the external ones (see `main`).
@@ -36,6 +45,8 @@ pub struct Session {
     /// `OPENECRAFT_TEMPLATES`, otherwise in the data folder of the editor); `None` in
     /// the tests.
     pub templates: Option<PathBuf>,
+    /// Where the changes of `edit` come from; the MCP server sets `Mcp`.
+    pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
     pub simulation: Option<openecraft_core::simulation::Run>,
 }
@@ -43,19 +54,25 @@ pub struct Session {
 impl Session {
     pub fn new(server: Server) -> Session {
         let vault = Vault::new(Box::new(Http));
+        let mut plugins = Plugins::new(crate::tools::names());
+        plugins.today = Some(crate::tools::today);
         Session {
             project: None,
             path: None,
             archive: None,
             tracked: None,
             saved: None,
+            rows_checked: false,
             history: None,
+            queries: QueryDb::default(),
+            newer: None,
             server,
             vault,
-            plugins: Plugins::new(crate::tools::names()),
+            plugins,
             mcp_tools: Vec::new(),
             mcp_root: None,
             templates: None,
+            origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
         }
     }
@@ -64,11 +81,41 @@ impl Session {
         self.project.as_ref().ok_or_else(no_project)
     }
 
-    pub fn project_mut(&mut self) -> Result<&mut Project, String> {
+    /// The analysis of the open project with the reports of the plugins, built on the
+    /// query databases of the session like the editor's (no checks: [`Session::checked`]).
+    pub fn analysis(&mut self) -> Result<Analysis, String> {
+        let prj = self.project.as_ref().ok_or_else(no_project)?;
+        Ok(openecraft_session::session::analyse(prj, &mut self.queries, None, self.plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {}))
+    }
+
+    /// Like [`Session::analysis`], with the issues of the checks of the plugins.
+    pub fn checked(&mut self) -> Result<Analysis, String> {
+        let prj = self.project.as_ref().ok_or_else(no_project)?;
+        let plugins = &self.plugins;
+        Ok(openecraft_session::session::analyse(prj, &mut self.queries, None, plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {}))
+    }
+
+    /// Writes to the project without naming the change; `commit` finds it by comparison.
+    /// The conventions test counts the calls (`legacy_writes.txt`).
+    pub fn legacy_mut(&mut self) -> Result<&mut Project, String> {
         self.project.as_mut().ok_or_else(no_project)
     }
 
-    /// The plugins and the open project, for tools that need both.
+    /// Changes the project by `f` and commits it at once as one undo step named `command`.
+    pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
+        let origin = self.origin;
+        let prj = self.project.as_mut().ok_or_else(no_project)?;
+        let r = f(prj);
+        if let Some(h) = &mut self.history {
+            let before = std::mem::replace(&mut h.origin, origin);
+            h.track_as(prj, true, command);
+            h.origin = before;
+        }
+        Ok(r)
+    }
+
+    /// The plugins and the open project, for the tools of `openecraft_api::output`;
+    /// their writes are found by comparison like those of `legacy_mut`.
     pub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {
         (&self.plugins, self.project.as_mut())
     }
@@ -84,11 +131,19 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
-        if path.as_deref().is_some_and(folder::is_index) {
+        self.rows_checked = false;
+        self.newer = None;
+        if path.as_deref().is_some_and(|p| folder::is_index(p) || layout::is_manifest(p)) {
             prj.scatter_ids();
         }
         self.tracked = tracked;
-        self.history = Some(History::new(&prj));
+        match &mut self.history {
+            Some(h) => {
+                h.origin = self.origin;
+                h.replace(&prj, "replace_project");
+            }
+            None => self.history = Some(History::new(&prj)),
+        }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -101,9 +156,17 @@ impl Session {
         if folder::is_index(Path::new(path)) {
             let (prj, conv, tracked) = folder::open_tracked(Path::new(path))?;
             self.replace_tracked(prj, Some(PathBuf::from(path)), Some(tracked));
+            self.newer = conv.newer().then_some(conv.from);
             return Ok(conv);
         }
         let (prj, conv, is_archive) = read_project(Path::new(path))?;
+        if layout::is_manifest(Path::new(path)) {
+            // The original folder stays as it was (`<folder>.format<N>.bak`).
+            layout::backup_original(Path::new(path), &conv)?;
+        } else if conv.converted() && !is_archive {
+            // The original stays as it was (`<file>.format<N>.bak`).
+            archive::backup_original(Path::new(path), &std::fs::read(path).unwrap_or_default(), &conv)?;
+        }
         // Saving writes a project file, not the archive.
         let file = (!is_archive).then(|| PathBuf::from(path));
         self.replace(prj, file);
@@ -112,17 +175,55 @@ impl Session {
             self.saved = self.project.clone();
             self.archive = Some(PathBuf::from(path));
         }
+        self.newer = conv.newer().then_some(conv.from);
         Ok(conv)
+    }
+
+    /// Marks the project as read from a file of a newer version (when it was not opened by [`Session::open`]).
+    pub(crate) fn mark_newer(&mut self, conv: &Conversion) {
+        self.newer = conv.newer().then_some(conv.from);
+    }
+
+    /// The error a save gets when a newer version wrote the project: there is no way to write its data correctly.
+    pub fn refuse_write(&self) -> Result<(), String> {
+        match self.newer {
+            Some(f) => Err(tr_fmt!("This project was written by a newer version (format {}) and cannot be saved: open it with that version", f)),
+            None => Ok(()),
+        }
     }
 
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
+        self.refuse_write()?;
+        self.legacy_mut()?.sync_device_ids();
         let prj = self.project.as_ref().ok_or_else(no_project)?;
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
+        if layout::is_manifest(&path) {
+            // A new manifest makes a folder of its own: `create` refuses one with other files in it.
+            let (path, saved) = if path.is_file() {
+                let saved = ProjectFolderStore::save_to(&path, prj)?;
+                (path, saved)
+            } else {
+                let path = layout::place(&path);
+                ProjectFolderStore::create(&path, prj)?;
+                (path, Saved::default())
+            };
+            if saved.foreign > 0 {
+                // Another program changed files of the folder meanwhile: they were
+                // kept, the project is read again with them.
+                let Loaded { project, .. } = ProjectFolderStore::open(&path)?.load()?;
+                self.replace_tracked(project, Some(path.clone()), None);
+            } else {
+                self.legacy_mut()?.scatter_ids();
+                self.saved = self.project.clone();
+                self.path = Some(path.clone());
+            }
+            return Ok(path);
+        }
         if !folder::is_index(&path) {
             std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.saved = Some(prj.clone());
@@ -141,10 +242,34 @@ impl Session {
             }
             self.tracked = Some(tracked);
         }
-        self.project_mut()?.scatter_ids();
+        self.legacy_mut()?.scatter_ids();
         self.saved = self.project.clone();
         self.path = Some(path.clone());
         Ok(path)
+    }
+
+    /// A project folder takes every change at once: the changes of `project` since
+    /// the last write go into the folder. A failed write leaves the project unsaved,
+    /// so that `write_back` tries again with a full save and reports the error.
+    fn write_folder(&mut self) {
+        if self.newer.is_some() {
+            return;
+        }
+        let (Some(path), Some(prj), Some(saved)) = (self.path.as_ref().filter(|p| layout::is_manifest(p) && p.is_file()), &self.project, &self.saved) else { return };
+        if prj == saved {
+            return;
+        }
+        // The files as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
+        let checked = self.rows_checked;
+        let done = ProjectFolderStore::open(path).and_then(|mut store| {
+            let stale = !checked && store.pages_stale(saved)?;
+            store.commit(&Changeset::between_as(Some(saved), prj, stale)?)
+        });
+        // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
+        if done.is_ok() {
+            self.saved = self.project.clone();
+            self.rows_checked = true;
+        }
     }
 
     /// The project has changes that are not in its file.
@@ -165,13 +290,30 @@ impl Session {
         }
     }
 
-    /// Runs a command of a plugin on the open project.
+    /// Runs a command of a plugin on the open project as one transaction of the history
+    /// (see [`Plugins::run_txn`]): the change is one undo step, a failure changes nothing.
     pub fn run_command(&mut self, command: &openecraft_api::Command, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
-        let prj = self.project.as_mut().ok_or_else(no_project)?;
-        self.plugins.run(command, prj, args)
+        let sync_ids = self.path.as_deref().is_some_and(layout::is_manifest);
+        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
+        let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
+        Ok(value)
     }
 
-    /// Puts back the project as it was before a failed command (no undo step).
+    /// Report blocks that follow the project get pages for the rows added or removed, in
+    /// the undo step of the command that moved the rows.
+    pub fn follow_report_blocks(&mut self) -> Result<(), String> {
+        if !self.project()?.report_blocks.iter().any(|b| b.auto) {
+            return Ok(());
+        }
+        let an = self.analysis()?;
+        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
+        if openecraft_core::report_blocks::follow(prj, &an) > 0 {
+            h.amend(prj);
+        }
+        Ok(())
+    }
+
+    /// Puts back the project as it was before a failed tool (no undo step).
     pub fn restore(&mut self, prj: Project) {
         if self.project.is_some() {
             self.project = Some(prj);
@@ -180,9 +322,16 @@ impl Session {
 
     /// Makes the changes of a tool one undo step.
     pub fn commit(&mut self) {
+        if self.path.as_deref().is_some_and(layout::is_manifest) {
+            // Devices placed in any way get their hidden id now, so it stays the same in every write.
+            if let Some(prj) = &mut self.project {
+                prj.sync_device_ids();
+            }
+        }
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
             h.track(prj, true);
         }
+        self.write_folder();
     }
 
     pub fn can_undo(&self) -> bool {
@@ -198,6 +347,7 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
         h.undo(prj);
+        self.write_folder();
         Ok(can)
     }
 
@@ -205,6 +355,7 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_redo();
         h.redo(prj);
+        self.write_folder();
         Ok(can)
     }
 }
@@ -212,7 +363,11 @@ impl Session {
 /// Reads a project file, the index of a split project or an archive (`true`).
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
     if folder::is_index(path) {
-        let (prj, conv) = folder::open(path)?;
+        let Loaded { project: prj, conversion: conv } = FolderStore::open(path)?.load()?;
+        return Ok((prj, conv, false));
+    }
+    if layout::is_manifest(path) {
+        let Loaded { project: prj, conversion: conv } = ProjectFolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

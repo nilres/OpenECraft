@@ -17,4 +17,8 @@ openecraft-parts = { path = "../openecraft-parts" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-ui = { path = "../openecraft-ui" }
 openecraft-core = { path = "../openecraft-core" }
+openecraft-jobs = { path = "../openecraft-jobs" }
 openecraft-shell = { path = "../openecraft-shell" }
+
+[dev-dependencies]
+openecraft-analysis = { path = "../openecraft-analysis" }

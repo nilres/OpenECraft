@@ -71,7 +71,7 @@ File id (see the attachments of parts_get)	ファイル ID (parts_get の attach
 File name in the vault	Vault 内のファイル名
 File of the other program, e.g. a project of Elektroplanung (.epr)	他のプログラムのファイル。例: Elektroplanung のプロジェクト (.epr)
 File to embed	埋め込むファイル
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	プロジェクトを保存するファイル（.oec、.oecp: ファイルのフォルダー内の分割プロジェクト）
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	プロジェクトを保存するファイル（.oec、.oecproj: プロジェクトフォルダー、.oecp: ファイルのフォルダー内の分割プロジェクト）
 File to upload	アップロードするファイル
 File to write	書き込むファイル
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	プロジェクトデータベースまたはフォルダー内のプロジェクトを検索します。条件は ';' で区切り、それぞれ キー=値、キー~テキスト、または単純なテキストで指定します
@@ -190,7 +190,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	製品トップグル
 Profile whose column mapping is used	列マッピングを使用するプロファイル
 Project database file (JSON)	プロジェクトデータベースファイル (JSON)
 Project database file (JSON) to update	更新するプロジェクトデータベースファイル (JSON)
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	プロジェクトファイル（.oec）、分割プロジェクトのインデックス（.oecp）、またはアーカイブ（.oecz）
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	プロジェクトファイル（.oec）、プロジェクトフォルダー（.oecproj）、分割プロジェクトのインデックス（.oecp）、またはアーカイブ（.oecz）
 Project file that gets the pages	ページを受け取るプロジェクトファイル
 Project file to write (default: the file itself; archives: next to it as .oec)	書き込むプロジェクトファイル (既定: ファイル自体。アーカイブの場合: 隣に .oec として)
 Project files, separated by ';'	プロジェクトファイル (';' 区切り)
@@ -293,6 +293,7 @@ Values to set (name: value; an empty value removes a property)	設定する値 (
 Variant (default A): another variant of a macro of this name	バリアント (既定 A): この名前のマクロの別バリアント
 Vault user name (signs in)	Vault のユーザー名 (サインイン)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecproj（専用フォルダー内のプロジェクトフォルダー）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	プロジェクトを開始せずに、指定したパラメーターでのプロジェクトテンプレートの値 (定格電流、設定範囲、部品) を計算します
 Write the table as CSV to this file	表を CSV としてこのファイルに書き込む
 Writes the check scheme of the project (checks switched off, message levels) to a file	プロジェクトのチェックスキーム (オフにしたチェック、メッセージレベル) をファイルに書き込みます

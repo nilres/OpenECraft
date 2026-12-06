@@ -101,6 +101,9 @@ pub struct Macro {
     /// The other variants.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub variants: Vec<MacroVariant>,
+    /// User defined property definitions the values of the clip use.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub properties: Vec<crate::properties::PropDef>,
     /// Inserting it draws the automatic connections of its items (EPLAN window macros
     /// hold no wires).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -145,7 +148,15 @@ impl MacroLibrary {
     pub fn upsert_variant(&mut self, mut m: Macro, variant: &str) -> bool {
         let variant = if variant.trim().is_empty() { FIRST_VARIANT } else { variant.trim() };
         match self.macros.iter_mut().find(|x| x.name == m.name) {
-            Some(x) => x.set_variant(variant, m.description, m.clip, m.page_description),
+            Some(x) => {
+                for d in std::mem::take(&mut m.properties) {
+                    match x.properties.iter_mut().find(|e| e.key == d.key) {
+                        Some(e) => *e = d,
+                        None => x.properties.push(d),
+                    }
+                }
+                x.set_variant(variant, m.description, m.clip, m.page_description)
+            }
             None => {
                 m.variant = if variant == FIRST_VARIANT { String::new() } else { variant.to_string() };
                 self.upsert(m);
@@ -216,11 +227,36 @@ fn fill(s: &str, values: &BTreeMap<String, String>) -> String {
     out
 }
 
-/// Every text of a clip that may hold placeholders.
+/// Calls `f` with every tag a clip names through the setter of its holder (a symbol's device, the
+/// cable of a wire, a connection definition and a cable definition), and sets what `f` made of it:
+/// [`texts_mut`] leaves them out, so that no holder stays bound to the device or cable its text was.
+fn each_named_tag(clip: &mut Clip, mut f: impl FnMut(&mut String)) {
+    for s in &mut clip.symbols {
+        let mut tag = s.tag.clone();
+        f(&mut tag);
+        s.set_tag(tag);
+    }
+    for w in &mut clip.wires {
+        let mut tag = w.cable.clone();
+        f(&mut tag);
+        w.set_cable(tag);
+    }
+    for c in &mut clip.conn_defs {
+        let mut tag = c.cable.clone();
+        f(&mut tag);
+        c.set_cable(tag);
+    }
+    for c in &mut clip.cable_defs {
+        let mut tag = c.cable.clone();
+        f(&mut tag);
+        c.set_cable(tag);
+    }
+}
+
+/// Every other text of a clip that may hold placeholders.
 fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
     let mut v: Vec<&mut String> = Vec::new();
     for s in &mut clip.symbols {
-        v.push(&mut s.tag);
         v.push(&mut s.label);
         v.push(&mut s.function_text);
         v.extend(s.values.values_mut());
@@ -246,7 +282,6 @@ fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
     for w in &mut clip.wires {
         v.push(&mut w.color);
         v.push(&mut w.cross_section);
-        v.push(&mut w.cable);
         v.push(&mut w.core);
     }
     for cable in &mut clip.cables {
@@ -255,10 +290,7 @@ fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
         v.extend(cable.values.values_mut());
     }
     for definition in &mut clip.conn_defs {
-        v.extend([&mut definition.cable,&mut definition.core]);
-    }
-    for definition in &mut clip.cable_defs {
-        v.push(&mut definition.cable);
+        v.push(&mut definition.core);
     }
     v.extend(clip.texts.iter_mut().map(|t| &mut t.text));
     for device in clip.devices.values_mut() {
@@ -281,6 +313,7 @@ impl Macro {
         for t in texts_mut(&mut clip) {
             scan(t, &mut set);
         }
+        each_named_tag(&mut clip, |t| scan(t, &mut set));
         for tag in clip.devices.keys() {
             scan(tag, &mut set);
         }
@@ -298,6 +331,7 @@ impl Macro {
         for t in texts_mut(&mut clip) {
             *t = fill(t, values);
         }
+        each_named_tag(&mut clip, |t| *t = fill(t, values));
         clip.devices = clip.devices.into_iter().map(|(tag, data)| (fill(&tag, values), data)).collect();
         let labels = |v: Vec<String>| v.into_iter().map(|l| fill(&l, values)).collect();
         clip.strips = clip.strips.into_iter().map(|(tag, s)| (fill(&tag, values), crate::model::StripData {
@@ -375,6 +409,81 @@ impl Macro {
     }
 }
 
+impl Macro {
+    /// Takes over the user defined definitions of `prj` whose keys the values of the
+    /// clip use, so that inserting the macro into another project can bring them along.
+    pub fn include_properties(&mut self, prj: &Project) {
+        let used: BTreeSet<&str> = std::iter::once(&self.clip)
+            .chain(self.variants.iter().map(|v| &v.clip))
+            .flat_map(|clip| {
+                clip.symbols
+                    .iter()
+                    .flat_map(|s| s.values.keys())
+                    .chain(clip.devices.values().flat_map(|d| d.values.keys()))
+                    .chain(clip.cables.iter().flat_map(|c| c.values.keys()))
+            })
+            .map(|k| crate::properties::split_key(k).0)
+            .collect();
+        let mut taken: Vec<&crate::properties::PropDef> = prj.property_db.properties.iter().filter(|d| used.contains(d.key.as_str())).collect();
+        // The properties the formats of those read come along, and those the formats of
+        // these read: the macro must compute the same values in the project it is put into.
+        let mut at = 0;
+        while at < taken.len() {
+            for b in &taken[at].format.bindings {
+                if let Some(d) = prj.property_db.properties.iter().find(|d| d.id == b.id && !b.id.is_none()) {
+                    if !taken.iter().any(|t| t.id == d.id) {
+                        taken.push(d);
+                    }
+                }
+            }
+            at += 1;
+        }
+        self.properties = taken.into_iter().cloned().collect();
+    }
+}
+
+/// The definitions of a macro that `prj` does not have yet.
+pub fn missing_properties(prj: &Project, m: &Macro) -> Vec<crate::properties::PropDef> {
+    m.properties.iter().filter(|d| !prj.property_db.properties.iter().any(|x| x.key == d.key)).cloned().collect()
+}
+
+/// Takes the missing definitions of a macro over into the project. Returns the number
+/// taken over.
+pub fn accept_properties(prj: &mut Project, m: &Macro) -> usize {
+    let mut properties = missing_properties(prj, m);
+    // What the formats of the macro's definitions read, by key, before the ids change: ids
+    // mean something only in the project the macro was made in.
+    let bound = crate::properties::Library { properties: m.properties.clone(), ..Default::default() }.bound_formats();
+    // Custom ids are per client: an id another definition of this project has must
+    // not match it in the merge, so a fresh one is assigned instead.
+    for d in &mut properties {
+        if prj.property_db.properties.iter().any(|x| x.id == d.id) {
+            d.id = crate::properties::PropId(0);
+        }
+    }
+    let lib = crate::properties::Library { properties, ..Default::default() };
+    crate::properties::merge_library_bound(prj, lib, bound)
+}
+
+/// Applies the project setting before a macro is inserted. With `interactive` and the
+/// setting "ask" nothing is taken over and the missing definitions are returned, for
+/// the front end to ask about ([`accept_properties`] after a yes); otherwise "ask"
+/// takes them over like "always".
+pub fn import_properties(prj: &mut Project, m: &Macro, interactive: bool) -> Vec<crate::properties::PropDef> {
+    use crate::properties::AcceptProperties;
+    match prj.accept_properties_from_macros {
+        AcceptProperties::Never => {}
+        AcceptProperties::Always => {
+            accept_properties(prj, m);
+        }
+        AcceptProperties::Ask if interactive => return missing_properties(prj, m),
+        AcceptProperties::Ask => {
+            accept_properties(prj, m);
+        }
+    }
+    Vec::new()
+}
+
 /// Window macro from the selected items of a page.
 pub fn from_selection(page: &Page, sel: &BTreeSet<u64>, name: &str) -> Macro {
     Macro { name: name.into(), kind: MacroKind::Window, clip: ops::copy(page, sel), ..Default::default() }
@@ -413,6 +522,7 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
         }
     };
     m.clip.include_project_data(prj);
+    m.include_properties(prj);
     Ok(m)
 }
 

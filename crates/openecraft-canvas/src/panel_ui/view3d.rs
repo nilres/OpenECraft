@@ -5,7 +5,7 @@
 //! to near.
 
 use openecraft_i18n::{tr, tr_fmt};
-use super::gpu3d::{Camera, Frame};
+use super::gpu3d::{Camera, Frame, NEAR};
 use super::nav3d;
 use crate::commands::Cmd;
 use crate::gestures::{MouseAction, Role};
@@ -229,9 +229,11 @@ impl PanelUi {
         let planning = matches!(self.tool, Tool::Plane(_));
         let prims = if self.gpu_3d && !self.gpu.failed() {
             painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background }));
-            // The faces under the pointer are only needed for a click, or for the part
-            // shown where it would go.
-            if picking || focusing || menu_pick || hover.is_some() || planning { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            // The faces under the pointer are only needed to focus on one, for the part
+            // shown where it would go, for the tool that places a mounting plane and for the
+            // sheets of the mounting planes clicked (a click picks through the tree of the boxes).
+            let sheets = picking && !prj.layout.enclosures[ei].planes.is_empty();
+            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
             let prims = project(&scene, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
@@ -418,7 +420,7 @@ impl PanelUi {
                         })
                     };
                     if !(self.control_key(an).is_some() && drawn_here(self)) {
-                        self.pick_3d(prj, an, &scene, &prims, &project_view, ptr);
+                        self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
                     }
                     if let Some(key) = self.control_key(an).filter(|_| drawn_here(self)) {
                         // Onto the route where it runs nearest to the pointer on the screen.
@@ -438,7 +440,7 @@ impl PanelUi {
         }
         // Picking: items of a neighbour in the line-up make it the current enclosure.
         if let Some(ptr) = resp.interact_pointer_pos().filter(|_| picking) {
-            if self.pick_3d(prj, an, &scene, &prims, &project_view, ptr) {
+            if self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr) {
                 return;
             }
             // Nothing else was clicked: the sheet of a mounting plane under the pointer.
@@ -618,21 +620,13 @@ impl PanelUi {
 
     /// Selects what was clicked at `ptr`: a device, a wire, a cable or tube, another item.
     /// True when the status shows what was picked.
-    fn pick_3d(&mut self, prj: &Project, an: &Analysis, scene: &Scene3d, prims: &[Prim], project_view: &dyn Fn(V3) -> Option<(Pos2, f32)>, ptr: Pos2) -> bool {
+    #[allow(clippy::too_many_arguments)]
+    fn pick_3d(&mut self, prj: &Project, an: &Analysis, scene: &Scene3d, camera: &Camera, rect: Rect, project_view: &dyn Fn(V3) -> Option<(Pos2, f32)>, ptr: Pos2) -> bool {
         // The sheet of a mounting plane is picked after everything else.
         self.selected_plane = None;
-        // Faces are in drawing order: the last one under the pointer is visible. A PV array
-        // (on the roof, drawn with it) nearer to the eye than that one is in front of it.
-        let under = |prim: &Prim| match prim {
-            Prim::Face { pts, z, n, item, pv, .. } if (item.is_some() || pv.is_some()) && point_in_convex(ptr, &pts[..*n as usize]) => Some((*item, *pv, depth_at(ptr, &pts[..*n as usize], z))),
-            _ => None,
-        };
-        let last = prims.iter().rev().find_map(under);
-        let nearest_pv = prims.iter().filter_map(under).filter(|t| t.1.is_some()).min_by(|a, b| a.2.total_cmp(&b.2));
-        let top = match (last, nearest_pv) {
-            (Some(l), Some(p)) if p.2 < l.2 => Some(p),
-            (l, p) => l.or(p),
-        };
+        // The nearest item or PV array under the pointer (a PV array nearer to the eye than
+        // an item is in front of it).
+        let top = pick_face(scene, camera, rect, ptr);
         let array = top.and_then(|t| t.1);
         let hit = top.and_then(|(item, _, z)| item.map(|i| (i, z)));
         let on_device = hit.and_then(|((k, id), _)| prj.layout.enclosures[k].item(id)).map(|i| i.kind == ItemKind::Device).unwrap_or(false);
@@ -715,6 +709,58 @@ impl PanelUi {
     }
 }
 
+/// Item, PV array and depth of what a pointer is on.
+type Picked = (Option<(usize, u64)>, Option<u64>, f32);
+
+/// The item or PV array nearest to the eye on the ray through `ptr` and its depth: the
+/// boxes of the equipment through the tree of the scene, the faces of what has no box
+/// (rails, cutouts, PV arrays) one by one. Items only; walls and wires never block.
+pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2) -> Option<Picked> {
+    let dir = camera.ray(ptr - rect.center());
+    // The step along the ray is one in depth: `t` is the depth `project` gives. The
+    // box of a model is larger than its faces: the nearest box met is tried on its faces,
+    // and the next ones as long as they begin before the nearest face found.
+    let mut best: Option<Picked> = None;
+    let mut tried: Vec<usize> = Vec::new();
+    while let Some((i, t)) = scene.bvh.ray(camera.eye, dir, |i| scene.object_item[i].is_some() && !tried.contains(&i)) {
+        if best.is_some_and(|b| t >= b.2) {
+            break;
+        }
+        tried.push(i);
+        let near = scene.object_faces[i].iter().filter_map(|&f| ray_face(camera.eye, dir, &scene.faces[f as usize])).reduce(f32::min);
+        if let Some(t) = near.filter(|t| best.is_none_or(|b| *t < b.2)) {
+            best = Some((scene.object_item[i], None, t));
+        }
+    }
+    for f in scene.loose_faces.iter().map(|&i| &scene.faces[i]) {
+        if let Some(t) = ray_face(camera.eye, dir, f).filter(|t| best.is_none_or(|b| *t < b.2)) {
+            best = Some((f.item, f.pv, t));
+        }
+    }
+    best
+}
+
+/// Where the ray meets a face seen from the front.
+fn ray_face(eye: V3, dir: V3, f: &super::scene3d::SceneFace) -> Option<f32> {
+    if dot(f.normal, sub(eye, f.pts[0])) <= 0.0 {
+        return None;
+    }
+    (1..f.n as usize - 1).find_map(|i| {
+        let (a, e1, e2) = (f.pts[0], sub(f.pts[i], f.pts[0]), sub(f.pts[i + 1], f.pts[0]));
+        let p = vec3::cross(dir, e2);
+        let det = dot(e1, p);
+        if det.abs() < 1e-12 {
+            return None;
+        }
+        let (s, inv) = (sub(eye, a), 1.0 / det);
+        let u = dot(s, p) * inv;
+        let q = vec3::cross(s, e1);
+        let v = dot(dir, q) * inv;
+        let t = dot(e2, q) * inv;
+        (u >= -1e-4 && v >= -1e-4 && u + v <= 1.0 + 1e-4 && t >= NEAR).then_some(t)
+    })
+}
+
 /// Where a click in the 3D view puts a part: the room whose wall or ceiling it met (none:
 /// the room the point lies in), the point of the plant (x, z) and its height above the
 /// room's floor (none: not on a wall or ceiling).
@@ -778,7 +824,7 @@ fn draw_ghost(painter: &egui::Painter, prj: &Project, k: usize, it: &panel::Pane
 pub(super) enum Prim {
     /// `item`: enclosure and item id for picking; `z`: depth of the corners.
     /// `pv`: the PV array (id) for picking.
-    Face { pts: [Pos2; 4], z: [f32; 4], n: u8, color: Color32, item: Option<(usize, u64)>, outline: bool, pv: Option<u64> },
+    Face { pts: [Pos2; 4], z: [f32; 4], n: u8, color: Color32, item: Option<(usize, u64)>, outline: bool, #[cfg_attr(not(test), allow(dead_code))] pv: Option<u64> },
     Line { a: Pos2, b: Pos2, color: Color32, width: f32 },
 }
 

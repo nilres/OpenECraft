@@ -432,7 +432,7 @@ impl App {
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), snapshot::pages_pdf(run, prj, an, &all)));
+            file = Some(("simulation.pdf", ("PDF", "pdf"), openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
             file = Some(("timing_diagram.svg", ("SVG", "svg"), snapshot::timing_svg(&self.simulation.sim.diagram(), run.time())));
@@ -752,7 +752,7 @@ impl App {
     /// Runs a command of the simulation plugin on the project.
     fn simulation_command(&mut self, name: &str, args: &Map<String, serde_json::Value>) -> Result<(), String> {
         let command = self.plugins.command(name).ok_or_else(|| tr("The plugin of the simulation is switched off").to_string())?;
-        self.plugins.run(command, &mut self.session.prj, args).map(|_| ())
+        self.session.run_command(&self.plugins, command, openecraft_core::engine::Origin::Editor, args).map(|_| ())
     }
 
     fn simulation_scenario_form(&mut self, ui: &mut egui::Ui) {

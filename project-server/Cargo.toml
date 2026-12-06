@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 openecraft-core = { path = "../crates/openecraft-core" }
+openecraft-analysis = { path = "../crates/openecraft-analysis" }
 openecraft-parts = { path = "../crates/openecraft-parts" }
 openecraft-auth = { path = "../crates/openecraft-auth" }
 openecraft-i18n = { path = "../crates/openecraft-i18n" }

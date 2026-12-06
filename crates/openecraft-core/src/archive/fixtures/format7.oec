@@ -1,0 +1,400 @@
+{
+  "cables": [],
+  "clients": [
+    {
+      "name": "local",
+      "number": 0
+    }
+  ],
+  "device_ids": {
+    "+CAB1-U1-M1": 70,
+    "-X1": 71,
+    "=A1-K1": 72,
+    "=A1.P2+CAB1-Q1": 73
+  },
+  "devices": {
+    "+CAB1-U1-M1": {
+      "description": "",
+      "parts": []
+    },
+    "-X1": {
+      "description": "",
+      "parts": []
+    },
+    "=A1-K1": {
+      "description": "",
+      "parts": []
+    },
+    "=A1.P2+CAB1-Q1": {
+      "description": "",
+      "parts": []
+    }
+  },
+  "format": 7,
+  "forms": {},
+  "info": {
+    "company": "",
+    "creator": "",
+    "date": "",
+    "description": "",
+    "name": "Hall (format 6)",
+    "revision": "A"
+  },
+  "layout": {
+    "duct_fill_limit": 70.0,
+    "enclosures": [],
+    "ferrules": true,
+    "hardware": true,
+    "wire_reserve": 100.0
+  },
+  "next_id": 74,
+  "pages": [
+    {
+      "assignment": {
+        "id": 54
+      },
+      "description": "Drive",
+      "function": {
+        "id": 56
+      },
+      "id": 1,
+      "kind": "Schematic",
+      "location": {
+        "id": 53
+      },
+      "name": "1",
+      "product": {
+        "id": 69
+      },
+      "shapes": [],
+      "symbols": [],
+      "texts": [],
+      "wires": []
+    },
+    {
+      "description": "Free",
+      "function": {
+        "id": 61
+      },
+      "id": 2,
+      "installation": {
+        "id": 63
+      },
+      "kind": "Schematic",
+      "location": {
+        "id": 65
+      },
+      "name": "2",
+      "other": {
+        "id": 66
+      },
+      "shapes": [],
+      "symbols": [],
+      "texts": [],
+      "wires": []
+    },
+    {
+      "assignment": {
+        "id": 55
+      },
+      "description": "Pump",
+      "function": {
+        "id": 58
+      },
+      "id": 3,
+      "installation": {
+        "id": 62
+      },
+      "kind": "Schematic",
+      "location": {
+        "id": 64
+      },
+      "name": "3",
+      "other": {
+        "id": 67
+      },
+      "product": {
+        "id": 68
+      },
+      "shapes": [],
+      "structure_boxes": [
+        {
+          "a": {
+            "x": 10.0,
+            "y": 10.0
+          },
+          "b": {
+            "x": 100.0,
+            "y": 80.0
+          },
+          "id": 50,
+          "structure": {
+            "function": {
+              "id": 56
+            },
+            "location": {
+              "id": 64
+            }
+          }
+        },
+        {
+          "a": {
+            "x": 10.0,
+            "y": 10.0
+          },
+          "b": {
+            "x": 100.0,
+            "y": 80.0
+          },
+          "id": 51,
+          "structure": {
+            "assignment": {
+              "id": 54
+            },
+            "installation": {
+              "id": 62
+            },
+            "other": {
+              "id": 66
+            },
+            "product": {
+              "id": 69
+            }
+          }
+        }
+      ],
+      "symbols": [],
+      "texts": [],
+      "wires": []
+    },
+    {
+      "assignment": {
+        "id": 54
+      },
+      "description": "Same",
+      "function": {
+        "id": 56
+      },
+      "id": 4,
+      "kind": "Schematic",
+      "location": {
+        "id": 53
+      },
+      "name": "4",
+      "shapes": [],
+      "symbols": [],
+      "texts": [],
+      "wires": []
+    }
+  ],
+  "parts": [],
+  "preplanning": {
+    "segments": [
+      {
+        "function": {
+          "id": 52
+        },
+        "id": 901,
+        "location": {
+          "id": 53
+        },
+        "name": "Plant",
+        "parent": 0
+      },
+      {
+        "function": {
+          "id": 56
+        },
+        "id": 902,
+        "name": "Area",
+        "parent": 901
+      },
+      {
+        "function": {
+          "id": 58
+        },
+        "id": 903,
+        "location": {
+          "id": 64
+        },
+        "name": "Unit",
+        "parent": 902
+      },
+      {
+        "function": {
+          "id": 60
+        },
+        "id": 904,
+        "location": {
+          "id": 65
+        },
+        "name": "Field",
+        "parent": 0
+      }
+    ]
+  },
+  "report_blocks": [
+    {
+      "function": {
+        "id": 56
+      },
+      "groups": "",
+      "kind": "terminal_diagram",
+      "location": {
+        "id": 53
+      },
+      "name": "Terminals A1.P2",
+      "per_group": true,
+      "scheme": ""
+    },
+    {
+      "function": {
+        "id": 58
+      },
+      "groups": "",
+      "kind": "terminal_diagram",
+      "location": {
+        "id": 64
+      },
+      "name": "Pump",
+      "per_group": true,
+      "scheme": ""
+    },
+    {
+      "function": {
+        "id": 61
+      },
+      "groups": "",
+      "kind": "terminal_diagram",
+      "location": {
+        "id": 65
+      },
+      "name": "Other",
+      "per_group": true,
+      "scheme": ""
+    },
+    {
+      "function": "",
+      "groups": "",
+      "kind": "terminal_diagram",
+      "location": "",
+      "name": "All",
+      "per_group": true,
+      "scheme": ""
+    }
+  ],
+  "structures": {
+    "segments": [
+      {
+        "aspect": 1,
+        "id": 54,
+        "text": "PRD"
+      },
+      {
+        "aspect": 1,
+        "id": 55,
+        "parent": 54,
+        "text": "L2"
+      },
+      {
+        "aspect": 2,
+        "defined": true,
+        "description": "Conveyor",
+        "id": 52,
+        "text": "A1"
+      },
+      {
+        "aspect": 2,
+        "id": 56,
+        "parent": 52,
+        "text": "P2"
+      },
+      {
+        "aspect": 2,
+        "id": 57,
+        "parent": 52,
+        "text": "P3"
+      },
+      {
+        "aspect": 2,
+        "id": 58,
+        "parent": 57,
+        "text": "M"
+      },
+      {
+        "aspect": 2,
+        "id": 59,
+        "text": "B7"
+      },
+      {
+        "aspect": 2,
+        "id": 60,
+        "parent": 59,
+        "text": "2"
+      },
+      {
+        "aspect": 2,
+        "id": 61,
+        "parent": 60,
+        "text": "1"
+      },
+      {
+        "aspect": 3,
+        "id": 62,
+        "text": "SITE"
+      },
+      {
+        "aspect": 3,
+        "id": 63,
+        "parent": 62,
+        "text": "N"
+      },
+      {
+        "aspect": 4,
+        "defined": true,
+        "description": "Main cabinet",
+        "id": 53,
+        "text": "CAB1"
+      },
+      {
+        "aspect": 4,
+        "id": 64,
+        "parent": 53,
+        "text": "L"
+      },
+      {
+        "aspect": 4,
+        "id": 65,
+        "text": "FIELD"
+      },
+      {
+        "aspect": 5,
+        "id": 66,
+        "text": "S1"
+      },
+      {
+        "aspect": 5,
+        "id": 67,
+        "parent": 66,
+        "text": "2"
+      },
+      {
+        "aspect": 6,
+        "id": 68,
+        "text": "U1"
+      },
+      {
+        "aspect": 6,
+        "id": 69,
+        "join": "-",
+        "parent": 68,
+        "text": "A3"
+      }
+    ]
+  },
+  "wire_numbering": {
+    "prefix": "",
+    "scheme": "Sequential",
+    "start": 1
+  }
+}

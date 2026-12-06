@@ -75,7 +75,7 @@ File of the other program, e.g. a project of Elektroplanung (.epr)	Toisen ohjelm
 File of the other side (%B of git)	Toisen puolen tiedosto (gitin %B)
 File of this side, replaced by the result (%A of git)	Tämän puolen tiedosto, korvataan tuloksella (gitin %A)
 File to embed	Upotettava tiedosto
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	Tiedosto, johon projekti tallennetaan (.oec; .oecp: jaettu projekti tiedoston kansiossa)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Tiedosto, johon projekti tallennetaan (.oec; .oecproj: projektikansio; .oecp: jaettu projekti tiedoston kansiossa)
 File to upload	Palvelimelle ladattava tiedosto
 File to write	Kirjoitettava tiedosto
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Etsii projekteja projektitietokannasta tai kansiosta: ehdot erotetaan merkillä ';', kukin muodossa avain=arvo, avain~teksti tai pelkkä teksti
@@ -196,7 +196,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	Tuotteen pääryhmä:
 Profile whose column mapping is used	Profiili, jonka sarakemääritystä käytetään
 Project database file (JSON)	Projektitietokantatiedosto (JSON)
 Project database file (JSON) to update	Päivitettävä projektitietokantatiedosto (JSON)
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	Projektitiedosto (.oec), jaetun projektin hakemisto (.oecp) tai arkisto (.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projektitiedosto (.oec), projektikansio (.oecproj), jaetun projektin hakemisto (.oecp) tai arkisto (.oecz)
 Project file that gets the pages	Projektitiedosto, joka saa sivut
 Project file to write (default: the file itself; archives: next to it as .oec)	Kirjoitettava projektitiedosto (oletus: tiedosto itse; arkistot: sen viereen .oec-tiedostona)
 Project files, separated by ';'	Projektitiedostot merkillä ';' erotettuina
@@ -301,6 +301,7 @@ Values to set (name: value; an empty value removes a property)	Asetettavat arvot
 Variant (default A): another variant of a macro of this name	Muunnelma (oletus A): toinen muunnelma samannimisestä makrosta
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecproj (projektikansio omassa kansiossaan), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Laskee projektimallin arvot annetuille parametreille (mitoitusvirta, asettelualueet, osat) aloittamatta projektia
 Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
 Writes the check scheme of the project (checks switched off, message levels) to a file	Kirjoittaa projektin tarkistusskeeman (käytöstä poistetut tarkistukset, ilmoitustasot) tiedostoon

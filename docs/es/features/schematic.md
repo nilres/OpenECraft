@@ -159,9 +159,7 @@ estructura elige los niveles de las páginas agrupadas por estructura (p. ej. `=
 `&`) para el navegador, la página web del servidor de proyectos, los marcadores PDF y el
 índice (una columna por nivel); los números de página pueden contar por designación, de
 modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* ordena las
-páginas según ella. Los archivos sin tipo de documento mantienen el formato de archivo 2;
-las versiones anteriores abren los archivos que lo tienen y avisan de que se pierde al
-guardar. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
+páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
 
 ## Referencias cruzadas en vivo
@@ -331,8 +329,9 @@ MCP: `add_text`, `update_text`.
 Líneas, rectángulos, círculos, elipses, arcos, polilíneas y
 polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
-**Capas** (navegador › Capas): visible, bloqueada, impresa, color; exportación DXF / DWG
-por capa. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+**Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
+negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
+predeterminada de su tipo; exportación DXF / DWG por capa. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al

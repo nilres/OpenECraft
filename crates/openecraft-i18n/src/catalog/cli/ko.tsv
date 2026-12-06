@@ -71,7 +71,7 @@ File id (see the attachments of parts_get)	파일 ID(parts_get의 attachments �
 File name in the vault	Vault 내 파일 이름
 File of the other program, e.g. a project of Elektroplanung (.epr)	다른 프로그램의 파일, 예: Elektroplanung 프로젝트 (.epr)
 File to embed	포함할 파일
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	프로젝트를 저장할 파일(.oec; .oecp: 파일의 폴더에 있는 분할 프로젝트)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	프로젝트를 저장할 파일(.oec; .oecproj: 프로젝트 폴더; .oecp: 파일의 폴더에 있는 분할 프로젝트)
 File to upload	업로드할 파일
 File to write	쓸 파일
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	프로젝트 데이터베이스 또는 폴더에서 프로젝트를 찾습니다. 검색어는 ';'으로 구분하며 각각 key=value, key~text 또는 일반 텍스트입니다
@@ -190,7 +190,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	제품 상위 그룹:
 Profile whose column mapping is used	열 매핑을 사용할 프로필
 Project database file (JSON)	프로젝트 데이터베이스 파일(JSON)
 Project database file (JSON) to update	업데이트할 프로젝트 데이터베이스 파일(JSON)
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	프로젝트 파일(.oec), 분할 프로젝트의 인덱스(.oecp) 또는 아카이브(.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	프로젝트 파일(.oec), 프로젝트 폴더(.oecproj), 분할 프로젝트의 인덱스(.oecp) 또는 아카이브(.oecz)
 Project file that gets the pages	페이지를 받을 프로젝트 파일
 Project file to write (default: the file itself; archives: next to it as .oec)	쓸 프로젝트 파일(기본값: 파일 자체, 아카이브의 경우 옆에 .oec로)
 Project files, separated by ';'	프로젝트 파일(';'으로 구분)
@@ -293,6 +293,7 @@ Values to set (name: value; an empty value removes a property)	설정할 값(이
 Variant (default A): another variant of a macro of this name	변형(기본값 A): 이 이름을 가진 매크로의 다른 변형
 Vault user name (signs in)	Vault 사용자 이름(로그인)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecproj(전용 폴더의 프로젝트 폴더), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	프로젝트를 시작하지 않고 주어진 매개 변수에 대한 프로젝트 템플릿의 값(정격 전류, 설정 범위, 부품)을 계산합니다
 Write the table as CSV to this file	이 파일에 표를 CSV로 쓰기
 Writes the check scheme of the project (checks switched off, message levels) to a file	프로젝트의 검사 스키마(꺼진 검사, 메시지 수준)를 파일에 씁니다

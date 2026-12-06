@@ -3,8 +3,8 @@
 //! codes and fingerprints these commands take, `list_checks` the checks.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::model::checks::{Accepted, Level};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,7 +18,8 @@ impl Plugin for CheckSettings {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -29,13 +30,17 @@ pub static COMMANDS: &[Spec] = &[
         params: &[],
         run: show,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "set_check",
         help: tr_const!("Switches a check on or off (names as shown by list_checks)"),
         params: &[param("name", Kind::Str, tr_const!("Name of the check")), param("enabled", Kind::Bool, tr_const!("Run the check"))],
         run: set_check,
     },
-    Spec {
+    CtxSpec {
         name: "set_message_level",
         help: tr_const!("Changes the level of a kind of message (code as shown by check)"),
         params: &[
@@ -44,7 +49,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_level,
     },
-    Spec {
+    CtxSpec {
         name: "accept_message",
         help: tr_const!("Accepts a message as checked, so that it is no longer counted until it changes"),
         params: &[
@@ -77,25 +82,27 @@ fn show(prj: &mut Project, _: &Args) -> Result<Value, String> {
     }))
 }
 
-fn set_check(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if !crate::is_snake_case(&name) {
-        return Err(tr_fmt!("Unknown check: {}", name));
-    }
-    let builtin = super::check_names().contains(&name);
-    let d = &mut prj.check_settings.disabled;
-    d.retain(|n| *n != name);
-    if !a.flag("enabled") {
-        d.push(name.clone());
-        d.sort();
-    }
-    let mut out = show(prj, a)?;
-    // Checks of external plugins are not known here: a name that is no built-in
-    // check is kept for them, but said.
-    if !builtin {
-        out["note"] = json!(tr_fmt!("No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)", name));
-    }
-    Ok(out)
+fn set_check(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if !crate::is_snake_case(&name) {
+            return Err(tr_fmt!("Unknown check: {}", name));
+        }
+        let builtin = super::check_names().contains(&name);
+        let d = &mut prj.check_settings.disabled;
+        d.retain(|n| *n != name);
+        if !a.flag("enabled") {
+            d.push(name.clone());
+            d.sort();
+        }
+        let mut out = show(prj, a)?;
+        // Checks of external plugins are not known here: a name that is no built-in
+        // check is kept for them, but said.
+        if !builtin {
+            out["note"] = json!(tr_fmt!("No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)", name));
+        }
+        Ok(out)
+    })
 }
 
 /// `devices.3f9a1c` or `routing_3d`: the code of a message as `check` shows it.
@@ -104,41 +111,45 @@ fn is_code(code: &str) -> bool {
     crate::is_snake_case(name) && !hash.is_empty() && hash.chars().all(|c| c.is_ascii_hexdigit())
 }
 
-fn set_level(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let code = a.req("code").trim().to_string();
-    if !is_code(&code) {
-        return Err(tr_fmt!("{} is not a message code as shown by check (e.g. wires.3f9a1c)", code));
-    }
-    let level = match a.req("level").trim().to_ascii_lowercase().as_str() {
-        "error" => Some(Level::Error),
-        "warning" => Some(Level::Warning),
-        "info" => Some(Level::Info),
-        "off" => Some(Level::Off),
-        "default" | "" => None,
-        other => return Err(tr_fmt!("Unknown level: {}", other)),
-    };
-    match level {
-        Some(l) => prj.check_settings.levels.insert(code, l),
-        None => prj.check_settings.levels.remove(&code),
-    };
-    show(prj, a)
+fn set_level(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let code = a.req("code").trim().to_string();
+        if !is_code(&code) {
+            return Err(tr_fmt!("{} is not a message code as shown by check (e.g. wires.3f9a1c)", code));
+        }
+        let level = match a.req("level").trim().to_ascii_lowercase().as_str() {
+            "error" => Some(Level::Error),
+            "warning" => Some(Level::Warning),
+            "info" => Some(Level::Info),
+            "off" => Some(Level::Off),
+            "default" | "" => None,
+            other => return Err(tr_fmt!("Unknown level: {}", other)),
+        };
+        match level {
+            Some(l) => prj.check_settings.levels.insert(code, l),
+            None => prj.check_settings.levels.remove(&code),
+        };
+        show(prj, a)
+    })
 }
 
-fn accept(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = a.req("fingerprint").trim().to_string();
-    // code:hash:item, as `check` shows it
-    let parts: Vec<&str> = id.split(':').collect();
-    let valid = matches!(parts.as_slice(), [code, hash, item] if is_code(code) && hash.len() == 8 && hash.chars().all(|c| c.is_ascii_hexdigit()) && item.parse::<u64>().is_ok());
-    if !valid {
-        return Err(tr_fmt!("{} is not a message fingerprint as shown by check (code:hash:item)", id));
-    }
-    let accepted = &mut prj.check_settings.accepted;
-    accepted.retain(|x| x.id != id);
-    if a.value("accept").and_then(Value::as_bool).unwrap_or(true) {
-        let s = |n: &str| a.str(n).unwrap_or_default().to_string();
-        accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date") });
-    }
-    show(prj, a)
+fn accept(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = a.req("fingerprint").trim().to_string();
+        // code:hash:item, as `check` shows it
+        let parts: Vec<&str> = id.split(':').collect();
+        let valid = matches!(parts.as_slice(), [code, hash, item] if is_code(code) && hash.len() == 8 && hash.chars().all(|c| c.is_ascii_hexdigit()) && item.parse::<u64>().is_ok());
+        if !valid {
+            return Err(tr_fmt!("{} is not a message fingerprint as shown by check (code:hash:item)", id));
+        }
+        let accepted = &mut prj.check_settings.accepted;
+        accepted.retain(|x| x.id != id);
+        if a.value("accept").and_then(Value::as_bool).unwrap_or(true) {
+            let s = |n: &str| a.str(n).unwrap_or_default().to_string();
+            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date") });
+        }
+        show(prj, a)
+    })
 }
 
 #[cfg(test)]

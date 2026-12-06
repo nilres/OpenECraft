@@ -60,7 +60,7 @@ impl App {
         let Some(pending) = self.pending_enclosure.clone() else { return };
         if self.parts_db.get(&pending.number).is_some() {
             self.pending_enclosure = None;
-            match self.panel_ui.drop_part(&mut self.session.prj, &self.parts_db, &pending.number, pending.room) {
+            match self.panel_ui.drop_part(self.session.prj.legacy_mut(), &self.parts_db, &pending.number, pending.room) {
                 Ok(ei) => {
                     let name = self.session.prj.layout.enclosures[ei].name.clone();
                     self.notify_ok(ctx, tr_fmt!("{} imported into the parts database and added as enclosure {}", pending.number, name));
@@ -76,11 +76,11 @@ impl App {
     /// Places the main function of a local part as a new device with the part.
     fn place_dropped(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool) {
         let Some(part) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
-        let Some((symbol, pins)) = openecraft_core::symlib::ema::part_symbol(&mut self.session.prj, &part, None).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
+        let Some((symbol, pins)) = openecraft_core::symlib::ema::part_symbol(self.session.prj.legacy_mut(), &part, None).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
             self.notify_warning(ctx, tr_fmt!("{} has no function with a symbol; assign it to a device in its properties", number));
             return;
         };
-        let out = self.editor.place_part_at(&mut self.session.prj, page_i, symbol, pins, number, at);
+        let out = self.editor.place_part_at(self.session.prj.legacy_mut(), page_i, symbol, pins, number, at);
         let Some(id) = out.placed else { return };
         self.placed(page_i, id, number);
         let tag = self.session.prj.pages[page_i].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();

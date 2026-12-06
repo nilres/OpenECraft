@@ -2,6 +2,7 @@
 //! the docked panes (page, navigators, Insert center, properties, panel layout, wiring
 //! assistant, tools), the status bar and the dialogs.
 
+use openecraft_core::store::ProjectStore as _;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::commands::Cmd;
 use crate::editor::{symbol_icon, Editor, Tool};
@@ -32,10 +33,12 @@ use serde_json::Map;
 use std::collections::HashMap;
 
 mod arrange_ui;
+mod arrangement_ui;
 mod assistant_ui;
 mod backstage;
 mod cables_ui;
 mod cable_rename;
+mod released_ui;
 mod bug_report_ui;
 mod parts_import_ui;
 mod check_ui;
@@ -343,7 +346,9 @@ pub struct App {
     current: u32,
     /// The files of the split project that was just read, until it becomes the open
     /// project (`replace_project`).
-    opened: Option<openecraft_core::storage::folder::Tracked>,
+    opened: Option<openecraft_core::store::split_folder::Tracked>,
+    /// The format of the newer version that wrote the file just opened: the project it becomes is read only.
+    opened_newer: Option<u32>,
     editor: Editor,
     io: FileIo,
     /// Arrangement of the panes of the current workspace.
@@ -386,6 +391,8 @@ pub struct App {
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// An edit of released pages waits for the answer whether to start the next revision.
+    released: Option<released_ui::Prompt>,
     /// Report a bug: the form and its screenshot.
     bug_report: openecraft_ui::bug_report::Report,
     /// Report a bug was chosen: the form opens when the frame's windows are drawn.
@@ -584,7 +591,7 @@ impl App {
         let system_fonts = openecraft_ui::fonts::system_fallbacks();
         openecraft_ui::fonts::install(&cc.egui_ctx, &system_fonts);
         for (_, bytes) in system_fonts {
-            if openecraft_core::pdf::set_fallback_font(bytes) {
+            if openecraft_formats::pdf::set_fallback_font(bytes) {
                 break;
             }
         }
@@ -699,6 +706,7 @@ impl App {
             shell.docks.iter().filter_map(|(k, json)| Some((Workspace::from_key(k)?, crate::dock::from_json(json)?))).filter(|(w, _)| *w != workspace).collect();
         // The tools of the AI assistant beside the commands keep their names.
         let mut plugins = openecraft_api::Plugins::new(openecraft_api::output::TOOLS.iter().map(|t| t.name));
+        plugins.today = Some(openecraft_ui::io::today);
         plugins.load_env();
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder));
@@ -714,6 +722,7 @@ impl App {
             parked: Vec::new(),
             current: crate::projects::MAIN,
             opened: None,
+            opened_newer: None,
             editor: {
                 let mut editor = Editor::default();
                 editor.shortcuts = shortcuts;
@@ -743,6 +752,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            released: None,
             bug_report: Default::default(),
             bug_report_wanted: false,
             bug_report_about: None,
@@ -874,9 +884,20 @@ impl App {
         app.session.restore_tracked(tracked);
         if unsaved {
             app.session.mark_unsaved();
+            // The folder as it is on disk is what the recovered changes are written against.
+            if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+                if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+                    app.session.attach_store_to(loaded.project);
+                }
+            }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
-            if let Ok((prj, _, read)) = openecraft_core::storage::folder::open_tracked(std::path::Path::new(&path)) {
+            if let Ok((prj, _, read)) = openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                 app.session.replace(prj, Some(path), Some(read));
+            }
+        } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+            // A project folder is read again, so that it is saved per operation from the start.
+            if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+                app.session.replace(loaded.project, Some(path), None);
             }
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
@@ -1120,13 +1141,16 @@ impl App {
         self.web_target = None;
         self.web_saving = None;
         self.session.replace(prj, file_name, tracked);
+        if let Some(format) = self.opened_newer.take() {
+            self.session.mark_newer(format);
+        }
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));
         }
         self.example = None;
         self.find_ui.clear_results();
-        parts::link_unassigned_plc_parts(&mut self.session.prj, &self.parts_db, None);
+        parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();
@@ -1134,6 +1158,14 @@ impl App {
         self.page_tabs.clear();
         self.backstage = None;
         self.simulation_follows_project();
+    }
+
+    /// The checks of the project run on a thread beside the window (where there are threads),
+    /// the window repainting when they end: an edit never waits for them.
+    pub(super) fn checks_beside(&mut self, ctx: &egui::Context) {
+        if !self.session.has_runner() && openecraft_core::analysis::threads() >= 2 {
+            self.session.set_runner(Some(crate::jobs::runner(ctx)));
+        }
     }
 
     /// In the browser the 3D routing of a project being opened, edited or shown in
@@ -1160,7 +1192,7 @@ impl App {
         }
         self.routing_search += 1;
         let example = self.example.filter(|_| !self.session.history.can_undo());
-        worker.search(self.routing_search, &serde_json::to_string(&self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), example);
+        worker.search(self.routing_search, &serde_json::to_string(&*self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), example);
         if opening {
             self.session.await_routing();
         } else {
@@ -1198,7 +1230,7 @@ impl App {
 
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        self.session.page = ops::add_page(&mut self.session.prj, kind, at);
+        self.session.page = ops::add_page(self.session.prj.legacy_mut(), kind, at);
         self.editor.selection.clear();
         self.show_pane(Pane::Page);
     }
@@ -1207,7 +1239,7 @@ impl App {
     /// after the page shown; the first of them is shown.
     fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        match openecraft_core::installation::add_plan_pages(&mut self.session.prj, Some(building), Some(at)) {
+        match openecraft_core::installation::add_plan_pages(self.session.prj.legacy_mut(), Some(building), Some(at)) {
             Ok(pages) => {
                 if let Some(first) = pages.first() {
                     self.session.page = *first;
@@ -1560,6 +1592,7 @@ impl eframe::App for App {
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
         let editing = self.input_busy(&ctx);
         self.route_elsewhere();
+        self.checks_beside(&ctx);
         self.session.refresh(&self.plugins, editing);
         self.simulation_frame(&ctx);
         // The routes searched in the background show as soon as they are ready.
@@ -1633,6 +1666,13 @@ impl eframe::App for App {
         for kept in std::mem::take(&mut self.session.structure_kept) {
             self.notify_warning(&ctx, kept);
         }
+        if let Some(e) = self.session.take_save_error() {
+            self.notify_error(&ctx, tr_fmt!("The changes could not be saved: {}", e));
+        }
+        let foreign = self.session.take_store_foreign();
+        if foreign > 0 {
+            self.notify_warning(&ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
+        }
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.remote.busy() || self.vault.busy()) {
             self.perform(&ctx, r);
@@ -1672,7 +1712,7 @@ impl eframe::App for App {
         if let Some(shutdown) = &self.shutdown {
             let Some(prepared) = &shutdown.prepared else { return };
             prepared.apply(storage);
-        } else if self.autosave.save(&self.session, &self.parts_db) {
+        } else if self.autosave.save(&self.session, &self.parts_db) || self.session.newer_format().is_some() {
             storage.set_string("project_packed", String::new());
             storage.set_string("parts_db", String::new());
         } else {
@@ -1680,7 +1720,7 @@ impl eframe::App for App {
             storage.set_string("parts_db", self.parts_db.to_json());
         }
         storage.set_string("project", String::new());
-        stored::set(storage, "file_name", &self.session.file_name);
+        stored::set(storage, "file_name", &self.session.file_name.clone().filter(|_| self.session.newer_format().is_none()));
         stored::set(storage, TRACKED_KEY, &self.session.tracked);
         stored::set(storage, "parts_server_url", &self.parts_ui.server.url_of(PortalKind::OpenECraft));
         stored::set(storage, "eplan_portal_url", &self.parts_ui.server.url_of(PortalKind::Eplan));

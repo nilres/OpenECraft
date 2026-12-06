@@ -189,56 +189,6 @@ fn routing_follows_the_ducts() {
 }
 
 #[test]
-fn virtual_wiring_of_demo() {
-    let prj = demo_project();
-    let an = Analysis::checked(&prj);
-    assert!(!an.wiring.is_empty());
-    for w in &an.wiring {
-        // Wires between door devices stay on the door.
-        assert_eq!(w.route.via_ducts, !w.on_door(), "{} - {}", w.from, w.to);
-        assert!(w.length > prj.layout.wire_reserve);
-    }
-    // Q1 feeds the main contacts of K1 inside the cabinet.
-    assert!(an.wiring.iter().any(|w| w.from.starts_with("-Q1") && w.to.starts_with("-K1")));
-    // The motor is in the field: its connections stay open.
-    let report = &an.report(&prj, crate::model::ReportKind::PanelWiring).unwrap();
-    assert!(report.rows.iter().any(|r| r[3].starts_with("-M1") && r[8] == "device not placed"));
-    // Plate ends know their connection point: above the start of the route on the plate.
-    let w = an.wiring.iter().find(|w| w.door.0.is_none() && !w.route.points.is_empty()).expect("plate wire");
-    let (t, q) = (w.terminals.0.expect("terminal"), w.route.points[0]);
-    assert!((t[0] - PLATE_MARGIN - q.x).abs() < 0.01 && (t[1] - PLATE_MARGIN - q.y).abs() < 0.01 && t[2] > PLATE_Z, "{t:?} {q:?}");
-}
-
-#[test]
-fn layout_material_in_bom() {
-    let prj = demo_project();
-    let material = layout_material(&prj);
-    let get = |n: &str| material.iter().find(|m| m.0 == n).map(|m| m.1);
-    assert_eq!(get(ENCLOSURE_PART), Some(1.0));
-    // Three rails of 430 mm, sold per metre
-    assert_eq!(get(RAIL_PART), Some(1.29));
-    // 3380 mm of duct in 2 m pieces
-    assert_eq!(get(DUCT_PART), Some(2.0));
-    let an = Analysis::checked(&prj);
-    let bom = &an.report(&prj, crate::model::ReportKind::BillOfMaterials).unwrap();
-    let rail = bom.rows.iter().find(|r| r[3] == RAIL_PART).unwrap();
-    assert_eq!((rail[1].as_str(), rail[2].as_str()), ("1.29", "m"));
-    // Below each profile the pieces to cut, without a part number of their own.
-    let below = |part: &str| {
-        let at = bom.rows.iter().position(|r| r[3] == part).unwrap();
-        bom.rows[at + 1..].iter().take_while(|r| r[3].is_empty() && r[0].contains('.')).map(|r| (r[0].clone(), r[1].clone(), r[6].clone(), r[7].clone())).collect::<Vec<_>>()
-    };
-    let rails = below(RAIL_PART);
-    assert_eq!(rails.len(), 1, "{rails:?}");
-    assert!(rails[0].0.ends_with(".1") && rails[0].1 == "3" && rails[0].2 == "Cut length 430 mm" && rails[0].3 == "+CAB1", "{rails:?}");
-    let ducts: Vec<(String, String)> = below(DUCT_PART).into_iter().map(|r| (r.1, r.2)).collect();
-    assert_eq!(ducts, [("2", "Cut length 670 mm"), ("2", "Cut length 550 mm"), ("2", "Cut length 470 mm")].map(|(n, t)| (n.to_string(), t.to_string())));
-    // Integration exports do not count the pieces as material of their own.
-    let lines = crate::integration::bom(&prj, &an);
-    assert_eq!(lines.iter().filter(|l| l.part == RAIL_PART).count(), 1);
-}
-
-#[test]
 fn cut_pieces_by_part_enclosure_and_length() {
     let mut prj = demo_project();
     let items = &mut prj.layout.enclosures[0].items;
@@ -304,7 +254,7 @@ fn rotate_keeps_centre() {
 fn mounting_page_renders() {
     let prj = demo_project();
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    let svg = crate::svg::page_svg(&prj, page);
+    let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page);
     assert!(svg.contains("+CAB1"));
     assert!(svg.contains("Scale 1:"));
     assert!(svg.contains("-K1"));
@@ -322,7 +272,7 @@ fn ducts_show_section_and_cut_length_on_the_mounting_page() {
 
     let prj = demo_project();
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    let svg = crate::svg::page_svg(&prj, page);
+    let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page);
     let ducts: Vec<&PanelItem> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).collect();
     assert!(ducts.iter().any(|d| !d.horizontal()) && ducts.iter().any(|d| d.horizontal()));
     for d in ducts {
@@ -367,7 +317,7 @@ fn a_full_rail_shows_its_length_beside_its_end() {
     e.items.push(PanelItem { id: 991, kind: ItemKind::Device, x: rail.x, y: rail.y - 20.0, w: rail.w, h: 75.0, ..Default::default() });
     assert_eq!(free_stretch(e, &rail).1 - free_stretch(e, &rail).0, 0.0);
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    let svg = crate::svg::page_svg(&prj, page);
+    let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page);
     assert!(svg.contains("Scale 1:10"));
     let x_of = |label: &str| {
         let at = svg.find(&format!(">{label}<")).unwrap_or_else(|| panic!("{label} missing"));
@@ -386,13 +336,13 @@ fn busbars_show_their_cut_length() {
     let e = &mut prj.layout.enclosures[0];
     e.items.push(PanelItem { id: 990, kind: ItemKind::Busbar, part: BUSBAR_PART.into(), x: 60.0, y: 640.0, w: 450.0, h: 60.0, d: 30.0, ..Default::default() });
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    assert!(crate::svg::page_svg(&prj, page).contains("60 × 30 mm, L = 450 mm"));
+    assert!(crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page).contains("60 × 30 mm, L = 450 mm"));
 }
 
 #[test]
 fn wire_hit_test_and_cycling() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     // Keys identify wires uniquely (selection survives re-analysis).
     let mut keys: Vec<_> = an.wiring.iter().map(|w| w.key()).collect();
     keys.sort();
@@ -501,11 +451,11 @@ fn model_size_is_used_without_mounting_data() {
 fn mounting_page_draws_part_models() {
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    let with = crate::svg::page_svg(&prj, page);
+    let with = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page);
     for p in &mut prj.parts {
         p.model_2d = None;
     }
-    let without = crate::svg::page_svg(&prj, page);
+    let without = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page);
     // Terminal screws of the generated front views are circles.
     assert!(with.matches("<circle").count() > without.matches("<circle").count() + 10);
 }
@@ -564,7 +514,7 @@ fn door_devices() {
 #[test]
 fn door_wires_run_over_the_hinge() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let e = &prj.layout.enclosures[0];
     let s2 = e.items.iter().find(|i| i.tag == "-S2").unwrap();
     let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap();
@@ -599,7 +549,7 @@ fn door_wires_run_over_the_hinge() {
     assert!(jumper.length < w.length);
     // The mounting layout page shows the door next to the plate.
     let page = prj.pages.iter().position(|p| matches!(p.kind, crate::model::PageKind::Mounting(_))).unwrap();
-    assert!(crate::svg::page_svg(&prj, page).contains("Door (front view)"));
+    assert!(crate::svg::page_svg_with(&prj, &Analysis::build(&prj), page).contains("Door (front view)"));
 }
 
 #[test]
@@ -640,7 +590,7 @@ fn routes_record_their_duct_runs() {
 #[test]
 fn demo_wires_start_at_the_connection_points() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let centre: Vec<String> = an.wiring.iter().filter(|w| w.ends.0 == EndKind::Centre || w.ends.1 == EndKind::Centre).map(|w| format!("{} - {}", w.from, w.to)).collect();
     assert!(centre.is_empty(), "wires from device centres: {centre:?}");
     // -K1:A1 is at the top edge of the contactor and leaves upwards.
@@ -656,13 +606,13 @@ fn demo_wires_start_at_the_connection_points() {
 #[test]
 fn own_connection_points_make_exact_ends() {
     let mut prj = demo_project();
-    let before = Analysis::checked(&prj).wiring;
+    let before = Analysis::build(&prj).wiring;
     let part = prj.parts.iter_mut().find(|p| p.number == "GEN.MCB-1P-C6").unwrap();
     part.connection_points = vec![
         crate::parts::ConnectionPoint { pin: "1".into(), pos: [9.0, 0.0, 10.0], exit: Exit::Up, ..Default::default() },
         crate::parts::ConnectionPoint { pin: "2".into(), pos: [9.0, 90.0, 10.0], exit: Exit::Down, ..Default::default() },
     ];
-    let after = Analysis::checked(&prj).wiring;
+    let after = Analysis::build(&prj).wiring;
     let f1 = |w: &&RoutedWire| w.from.starts_with("-F1:") || w.to.starts_with("-F1:");
     let w = after.iter().find(f1).unwrap();
     let kind = if w.from.starts_with("-F1:") { w.ends.0 } else { w.ends.1 };
@@ -1216,13 +1166,11 @@ fn a_wire_between_two_points_of_one_device_is_routed() {
     // The conveyor feeds the auxiliary contacts -K1:53 and -K1:83 from 24 V: a link
     // between two contacts of the placed contactor.
     let mut prj = crate::sample::example("conveyor").unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let link = |from: &str, to: &str| [from, to] == ["-K1:53", "-K1:83"] || [to, from] == ["-K1:53", "-K1:83"];
     let w = an.wiring.iter().find(|w| link(&w.from, &w.to)).expect("routed link");
     assert!(w.links_one_device());
     assert!(w.route.via_ducts && w.length > prj.layout.wire_reserve + 50.0, "{}", w.length);
-    let report = an.report(&prj, crate::model::ReportKind::PanelWiring).unwrap();
-    assert!(report.rows.iter().any(|r| r.iter().any(|c| c == "-K1:53") && r.iter().any(|c| c == "-K1:83")));
     // The same point drawn twice and two points bridged inside the symbol have no wire.
     let c = an.connections.iter().find(|c| link(&crate::netlist::pin_designation(&prj, c.a), &crate::netlist::pin_designation(&prj, c.b))).unwrap().clone();
     let twin = prj.pages[c.a.page].symbols[c.a.sym].clone();

@@ -37,7 +37,7 @@ impl Viewed {
 
     /// The analysis, built at the first call (takes a while for large projects).
     fn analysis(&self) -> &Analysis {
-        self.analysis.get_or_init(|| Analysis::with_builtin(&self.project))
+        self.analysis.get_or_init(|| openecraft_analysis::builtin_analysis(&self.project))
     }
 
     /// The inspection and test report.

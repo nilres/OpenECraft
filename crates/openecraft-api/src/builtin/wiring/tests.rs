@@ -227,3 +227,55 @@ fn ferrule_colour_code_is_set() {
     assert!(!parts.is_empty() && parts.iter().all(|p| p.starts_with("GEN.FERF-")), "{parts:?}");
     assert!(run(&mut s, "set_ferrules", json!({ "color_code": "pink" })).unwrap_err().contains("Unknown colour code"));
 }
+
+/// The wiring commands that change the project through typed ops.
+const TYPED_HERE: [&str; 8] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "mark_mounted", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+
+#[test]
+fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
+    let (p, _) = crate::builtin::step_testing::setup();
+    for name in TYPED_HERE {
+        assert!(crate::builtin::TYPED.contains(&name), "{name}");
+        assert!(p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}
+
+#[test]
+fn the_typed_wiring_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{changes, setup, step};
+    use openecraft_core::changes::Input;
+    let (p, prj) = setup();
+    let mut s = demo();
+    let wires = run(&mut s, "wiring_list", json!({})).unwrap()["wires"].as_array().unwrap().clone();
+    let (from, to) = (wires[0]["from"].as_str().unwrap().to_string(), wires[0]["to"].as_str().unwrap().to_string());
+    let item = run(&mut s, "mounting_list", json!({})).unwrap()["items"][0]["item"].clone();
+    let cases = [
+        ("set_wire_numbering", json!({ "scheme": "format", "format": "{page}.{n}", "digits": 2 }), "wire_numbering"),
+        ("renumber_wires", json!({ "overwrite_fixed": true }), "pages"),
+        ("mark_wire", json!({ "from": from, "to": to, "state": "problem", "note": "short" }), "wiring_marks"),
+        ("set_marking_scheme", json!({ "name": "Mine", "columns": "Text,Count", "select": true }), "marking"),
+        ("mark_mounted", json!({ "item": item, "state": "mounted" }), "mounting_marks"),
+        ("set_termination", json!({ "at": from, "to": to, "kind": "ring" }), "any"),
+        ("set_ferrules", json!({ "twin_ferrules": true }), "any"),
+    ];
+    // The demo is numbered already: a new prefix gives the wires new numbers.
+    let mut prefixed = prj.clone();
+    prefixed.wire_numbering.prefix = "W".into();
+    for (name, args, area) in cases {
+        let base = if name == "renumber_wires" { &prefixed } else { &prj };
+        step(&p, base, name, args.clone(), true, &[]);
+        let set = changes(&p, base, name, args);
+        if area == "pages" {
+            assert!(set.iter().any(|i| matches!(i, Input::Page(_))), "{name}");
+        } else if area == "any" {
+            assert!(set.iter().next().is_some(), "{name}");
+        } else {
+            assert!(set.contains(Input::Area(area)), "{name}");
+        }
+    }
+    // Removing the marks of wires that are gone.
+    let mut stale = prj.clone();
+    stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), number: String::new() });
+    let after = step(&p, &stale, "remove_old_wiring_marks", json!({}), true, &[]);
+    assert!(after.wiring_marks.is_empty());
+}

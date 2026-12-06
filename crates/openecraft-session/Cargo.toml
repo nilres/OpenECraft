@@ -8,5 +8,6 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 openecraft-core = { path = "../openecraft-core" }
 openecraft-api = { path = "../openecraft-api" }
+openecraft-jobs = { path = "../openecraft-jobs" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 serde_json = "1"

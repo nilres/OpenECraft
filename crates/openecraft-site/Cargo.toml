@@ -8,6 +8,7 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 openecraft-api = { path = "../openecraft-api" }
 openecraft-core = { path = "../openecraft-core" }
+openecraft-analysis = { path = "../openecraft-analysis" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-parts = { path = "../openecraft-parts" }
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }

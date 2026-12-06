@@ -500,17 +500,27 @@ pub fn print_html(html: &str) -> Result<(), String> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let path = std::env::temp_dir().join("openecraft_print.html");
+        let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+        let path = std::env::temp_dir().join(format!("openecraft_print_{stamp}.html"));
         std::fs::write(&path, html).map_err(|e| e.to_string())?;
         let file = path.to_string_lossy().to_string();
-        let status = if cfg!(target_os = "windows") {
-            std::process::Command::new("cmd").args(["/C", "start", "", &file]).spawn()
-        } else if cfg!(target_os = "macos") {
-            std::process::Command::new("open").arg(&file).spawn()
-        } else {
-            std::process::Command::new("xdg-open").arg(&file).spawn()
-        };
+        let (program, args) = open_command(&file);
+        let status = std::process::Command::new(program).args(args).spawn();
         status.map(|_| ()).map_err(|e| e.to_string())
+    }
+}
+
+/// The command that opens a file with the default application of the system: the
+/// browser for the print document, whose script opens the system print dialog.
+#[cfg(not(target_arch = "wasm32"))]
+fn open_command(file: &str) -> (&'static str, Vec<String>) {
+    if cfg!(target_os = "windows") {
+        // Not through cmd: it would read `&`, `^` and `%VAR%` of the path.
+        ("rundll32", vec!["url.dll,FileProtocolHandler".into(), file.into()])
+    } else if cfg!(target_os = "macos") {
+        ("open", vec![file.into()])
+    } else {
+        ("xdg-open", vec![file.into()])
     }
 }
 

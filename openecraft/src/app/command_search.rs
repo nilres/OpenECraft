@@ -222,10 +222,10 @@ impl App {
                 Entry::Cmd(c) => self.run(ctx, c),
                 Entry::Plugin(c) => self.start_plugin_command(c),
                 Entry::Align(a) => {
-                    openecraft_core::arrange::align(&mut self.session.prj, page, &self.editor.selection, a);
+                    openecraft_core::arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
                 }
                 Entry::Distribute(horizontal) => {
-                    openecraft_core::arrange::distribute(&mut self.session.prj, page, &self.editor.selection, horizontal);
+                    openecraft_core::arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
                 }
                 Entry::NewPage(kind) => self.add_page(kind),
             }

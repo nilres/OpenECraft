@@ -4,7 +4,7 @@ use crate::geom::p;
 use crate::model::routing3d::RouteKind;
 use crate::panel::{SitePlace, ENCLOSURE_PART};
 use crate::parts::FnKind;
-use crate::routing3d::{freeze, FrozenRoute, RoutedItem, Status};
+use crate::routing3d::{RoutedItem, Status};
 use crate::testkit::Kit;
 
 /// Room +ROOM1 (4 x 3 m, 2.8 m high) with the cabinet +CAB1 (600 x 800 x 250) against
@@ -70,44 +70,6 @@ fn the_room_space_is_free_inside_the_walls_only() {
 }
 
 #[test]
-fn a_hose_from_a_cabinet_to_the_wall_runs_through_its_gland() {
-    let (mut prj, r, c) = pump_room();
-    let an = Analysis::checked(&prj);
-    let h = tube(&an, "-QM1");
-    assert!(h.routed(), "{:?}", h.status);
-    // Without a gland through the middle of the roof, and reported.
-    assert_eq!(h.legs.len(), 2);
-    assert!(an.issues.iter().any(|i| i.message().contains("enters through the roof")), "{:?}", an.issues);
-    let gland = with_roof_gland(&mut prj, c);
-    let an = Analysis::checked(&prj);
-    assert!(!an.issues.iter().any(|i| i.message().contains("enters through the roof")));
-    let h = tube(&an, "-QM1");
-    assert!(h.routed(), "{:?}", h.status);
-    assert_eq!(h.legs.iter().map(|l| l.enclosure).collect::<Vec<_>>(), vec![c, r]);
-    assert_eq!(h.enclosures, vec![c, r]);
-    assert_eq!(h.points.len(), h.legs.iter().map(|l| l.points.len()).sum::<usize>());
-    // The cabinet leg ends at the gland, the room leg starts above the roof.
-    let pos = panel::positions(&prj.layout);
-    let poses = panel::site_poses(&prj);
-    let cab = &prj.layout.enclosures[c];
-    let g = cab.item(gland).unwrap();
-    let inside = add(panel::face_point(cab, Face::Roof, [g.x + g.w / 2.0, g.y + g.h / 2.0, 5.0]), pos[c]);
-    assert!(manhattan(*h.legs[0].points.last().unwrap(), inside) < 1.0);
-    let start = sub(h.legs[1].points[0], pos[r]);
-    assert!(start[1] < 2800.0 - 800.0, "above the cabinet: {start:?}");
-    let outside = panel::face_point(cab, Face::Roof, [g.x + g.w / 2.0, g.y + g.h / 2.0, -super::OUTSIDE]);
-    assert!(manhattan(start, cabinet_in_room(&prj, &poses, r, c, outside)) < 1.0);
-    // The length is that of both legs (less the rounded bends) and the allowances.
-    let legs: f32 = h.legs.iter().map(|l| grid_length(&l.points)).sum();
-    let extra = 2.0 * prj.fluid.allowance;
-    assert!(h.length <= legs + extra + 0.5 && h.length > 0.9 * legs, "{} {}", h.length, legs);
-    // The hose between the two wall valves stays in the room.
-    let h2 = tube(&an, "-QM3");
-    assert!(h2.routed() && h2.legs.is_empty());
-    assert_eq!(h2.enclosures, vec![r]);
-}
-
-#[test]
 fn a_cabinet_hanging_on_the_wall_is_left_through_its_bottom() {
     let (mut prj, r, c) = pump_room();
     prj.layout.enclosures[c].elevation = Some(1800.0);
@@ -125,7 +87,7 @@ fn a_cabinet_hanging_on_the_wall_is_left_through_its_bottom() {
     assert!(!s.blocked(add(pos[r], [800.0, 2500.0, 125.0])), "below the gland");
     assert!(s.blocked(add(pos[r], [600.0, 2500.0, 125.0])), "below the rest of the cabinet");
     assert!(s.blocked(add(pos[r], [800.0, 600.0, 125.0])));
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(!an.issues.iter().any(|i| i.message().contains("enters through the roof")), "{:?}", an.issues);
     let h = tube(&an, "-QM1");
     assert!(h.routed(), "{:?}", h.status);
@@ -149,7 +111,7 @@ fn routes_in_the_room_go_round_inner_walls_and_prefer_pipe_runs() {
     let (mut prj, r, _) = pump_room();
     // An inner wall from the right wall between both wall valves.
     let wall = panel::add_inner_wall(&mut prj, r, [3000.0, 1900.0], [4000.0, 1900.0], 100.0).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert!(h.routed(), "{:?}", h.status);
     let fp = panel::inner_footprint(prj.layout.enclosures[r].inner_walls.iter().find(|w| w.id == wall).unwrap());
@@ -163,37 +125,13 @@ fn routes_in_the_room_go_round_inner_walls_and_prefer_pipe_runs() {
     // Without the inner wall the hose runs in free air; a pipe run along the right wall
     // above the valves takes it.
     panel::remove_inner_wall(&mut prj.layout.enclosures[r], wall);
-    let free = tube(&Analysis::checked(&prj), "-QM3").free;
+    let free = tube(&Analysis::build(&prj), "-QM3").free;
     panel::add_pipe_run(&mut prj, r, Face::Wall(1), &[p(1000.0, 1000.0), p(2600.0, 1000.0)], None, None, None).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert!(h.routed() && h.free < free * 0.5, "{} {}", h.free, free);
     let path = an.routing.paths.iter().find(|u| u.enclosure == r).expect("the pipe run is used");
     assert!(path.items >= 1);
-}
-
-#[test]
-fn frozen_routes_through_the_room_keep_their_legs() {
-    let (mut prj, r, c) = pump_room();
-    with_roof_gland(&mut prj, c);
-    let an = Analysis::checked(&prj);
-    let key = tube(&an, "-QM1").key.clone();
-    assert_eq!(freeze(&mut prj, &an.routing, std::slice::from_ref(&key)), 1);
-    let f = prj.layout.frozen.iter().find(|f| f.key == key).unwrap();
-    assert_eq!(f.legs.len(), 2);
-    assert!(f.points.is_empty());
-    assert_eq!((f.legs[0].enclosure, f.legs[1].enclosure), (prj.layout.enclosures[c].id, prj.layout.enclosures[r].id));
-    let json = serde_json::to_string(&prj.layout.frozen).unwrap();
-    assert_eq!(serde_json::from_str::<Vec<FrozenRoute>>(&json).unwrap(), prj.layout.frozen);
-    let an = Analysis::checked(&prj);
-    let h = tube(&an, "-QM1");
-    assert_eq!(h.status, Status::Frozen);
-    assert!(an.routing.changes.is_empty(), "{:?}", an.routing.changes);
-    // The cabinet moves along the wall: its gland with it, the frozen route no longer fits.
-    panel::set_room(&mut prj, c, Some(r), Some(SitePlace { x: 1500.0, z: 0.0, angle: 0.0 })).unwrap();
-    let an = Analysis::checked(&prj);
-    assert_eq!(tube(&an, "-QM1").status, Status::Rerouted);
-    assert!(an.issues.iter().any(|i| i.message().contains("Frozen route of")));
 }
 
 #[test]
@@ -216,13 +154,13 @@ fn cables_from_a_cabinet_to_a_room_wall_and_ends_elsewhere() {
     panel::place_device_on(&mut prj, 1, "-F1", p(250.0, 300.0), Face::Plate).unwrap();
     panel::mount_on_wall(&mut prj, 0, "-E1", Face::Wall(3), p(1000.0, 1000.0)).unwrap();
     // The cabinet outside the room: not routed.
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let w1 = an.routing.item("-W1").expect("cable");
     assert_eq!(w1.status, Status::Unrouted(openecraft_i18n::tr("not in the same line-up or room").to_string()));
     // In the room: through the cabinet and the room.
     panel::set_room(&mut prj, 1, Some(0), Some(SitePlace { x: 1500.0, z: 0.0, angle: 0.0 })).unwrap();
     with_roof_gland(&mut prj, 1);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let w1 = an.routing.item("-W1").unwrap();
     assert!(w1.routed() && w1.legs.len() == 2, "{:?}", w1.status);
     let mut tags: Vec<&str> = w1.ends.iter().map(|e| e.tag.as_str()).collect();
@@ -231,7 +169,7 @@ fn cables_from_a_cabinet_to_a_room_wall_and_ends_elsewhere() {
     // A heater on the wall alone, with the breaker not placed: nothing to route.
     let i = prj.layout.enclosures[1].items.iter().position(|i| i.tag == "-F1").unwrap();
     prj.layout.enclosures[1].items.remove(i);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(an.routing.item("-W1").is_none());
 }
 
@@ -251,7 +189,7 @@ fn two_rooms() -> (Project, usize, usize) {
 #[test]
 fn routes_pass_from_room_to_room_through_wall_penetrations() {
     let (mut prj, r, r2) = two_rooms();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert_eq!(h.status, Status::Unrouted(openecraft_i18n::tr("no wall penetration leads from room to room").to_string()));
     // A penetration in the right wall of the first room leads into the second one.
@@ -264,7 +202,7 @@ fn routes_pass_from_room_to_room_through_wall_penetrations() {
     assert_eq!((l.from, l.to, l.item), (r, r2, pen));
     assert!((l.length - (200.0 + 120.0)).abs() <= 5.0, "{}", l.length);
     assert!((l.a[0] - 3940.0).abs() < 0.5 && (l.b[0] - 60.0).abs() <= 5.0, "{:?} {:?}", l.a, l.b);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert!(h.routed(), "{:?}", h.status);
     assert_eq!(h.legs.iter().map(|lg| lg.enclosure).collect::<Vec<_>>(), vec![r, r2]);
@@ -281,7 +219,7 @@ fn routes_pass_from_room_to_room_through_wall_penetrations() {
     assert!(!nowhere(&prj));
     // Moved away, the second room is out of reach and the penetration leads nowhere.
     panel::set_site(&mut prj, r2, Some(SitePlace { x: 6000.0, z: 0.0, angle: 0.0 }));
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(!tube(&an, "-QM3").routed());
     assert!(nowhere(&prj));
 }
@@ -304,7 +242,7 @@ fn routes_take_the_rooms_between_and_turned_rooms() {
     let chain = super::room_chain(&links, r, r2).unwrap();
     assert_eq!(chain.iter().map(|l| (l.from, l.to)).collect::<Vec<_>>(), vec![(r, r3), (r3, r2)]);
     assert!(super::room_chain(&links, r, r).unwrap().is_empty());
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert!(h.routed(), "{:?}", h.status);
     assert_eq!(h.enclosures, vec![r, r3, r2]);
@@ -339,7 +277,7 @@ fn lines_to_the_outside_run_to_a_building_entry() {
     let room = panel::new_room(&mut prj, "+ROOM1", 4000.0, 3000.0, 2800.0);
     prj.layout.enclosures.push(room);
     panel::mount_on_wall(&mut prj, 0, "-QM2", Face::Wall(1), p(1000.0, 1200.0)).unwrap();
-    let tubes = |prj: &Project| Analysis::checked(prj).routing.items.into_iter().filter(|i| i.kind == RouteKind::Tube).collect::<Vec<_>>();
+    let tubes = |prj: &Project| Analysis::build(prj).routing.items.into_iter().filter(|i| i.kind == RouteKind::Tube).collect::<Vec<_>>();
     // Without a building entry the line to the yard is not routed.
     assert!(tubes(&prj).is_empty());
     let entry = panel::add_opening(&mut prj, 0, panel::Opening::Entry, Face::Wall(3), Some(1000.0), None, None).unwrap();
@@ -373,7 +311,7 @@ fn pipes_between_devices_in_the_room_keep_to_the_ceiling() {
     prj.layout.enclosures.push(room);
     panel::mount_on_wall(&mut prj, 0, "-QM2", Face::Bottom, p(850.0, 1350.0)).unwrap();
     panel::mount_on_wall(&mut prj, 0, "-QM3", Face::Bottom, p(2850.0, 1350.0)).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let h = tube(&an, "-QM3");
     assert!(h.routed(), "{:?}", h.status);
     // Up from the one, along the ceiling, down to the other: not through the open room.

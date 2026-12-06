@@ -3,8 +3,8 @@
 
 use crate::builtin::common::{cross_section, wire_color};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::model::Project;
 use openecraft_core::potentials::{PotentialDef, PotentialKind, Preset};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,7 +18,8 @@ impl Plugin for Potentials {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -29,7 +30,11 @@ pub static COMMANDS: &[Spec] = &[
         params: &[],
         run: list_potentials,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "set_potential",
         help: tr_const!("Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire"),
         params: &[
@@ -43,13 +48,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_potential,
     },
-    Spec {
+    CtxSpec {
         name: "delete_potential",
         help: tr_const!("Deletes a potential definition"),
         params: &[param("name", Kind::Str, tr_const!("Potential name"))],
         run: delete_potential,
     },
-    Spec {
+    CtxSpec {
         name: "set_wire_defaults",
         help: tr_const!("Sets the wire colour and cross-section of nets without a defined potential (empty = none)"),
         params: &[
@@ -58,13 +63,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_wire_defaults,
     },
-    Spec {
+    CtxSpec {
         name: "set_wire_colors",
         help: tr_const!("Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black"),
         params: &[param("enabled", Kind::Bool, tr_const!("Draw wires in their colour"))],
         run: set_wire_colors,
     },
-    Spec {
+    CtxSpec {
         name: "load_potential_preset",
         help: tr_const!("Loads the potential definitions of a standard (replaces those of the same name)"),
         params: &[param("preset", Kind::Str, tr_const!("iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)"))],
@@ -109,82 +114,92 @@ fn list_potentials(prj: &mut Project, _: &Args) -> Result<Value, String> {
     list(prj)
 }
 
-fn set_potential(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if name.is_empty() {
-        return Err(tr_fmt!("Missing parameter: {}", "name"));
-    }
-    let kind = match a.str("kind") {
-        Some(k) => Some(KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| tr_fmt!("Unknown potential kind: {}", k))?),
-        None => None,
-    };
-    if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
-        if new.is_empty() || prj.potential(new).is_some() {
-            return Err(tr_fmt!("Potential {} already exists", new));
+fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if name.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
-    }
-    let color = a.str("color").map(wire_color).transpose()?;
-    let cross = a.str("cross_section").map(cross_section).transpose()?;
-    let i = match prj.potentials.iter().position(|p| p.name == name) {
-        Some(i) => i,
-        None => {
-            prj.potentials.push(PotentialDef { name: name.clone(), ..Default::default() });
-            prj.potentials.len() - 1
+        let kind = match a.str("kind") {
+            Some(k) => Some(KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| tr_fmt!("Unknown potential kind: {}", k))?),
+            None => None,
+        };
+        if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
+            if new.is_empty() || prj.potential(new).is_some() {
+                return Err(tr_fmt!("Potential {} already exists", new));
+            }
         }
-    };
-    let d = &mut prj.potentials[i];
-    if let Some(k) = kind {
-        d.kind = k;
-    }
-    for (field, value) in [("voltage", &mut d.voltage), ("description", &mut d.description)] {
-        if let Some(v) = a.str(field) {
-            *value = v.trim().into();
+        let color = a.str("color").map(wire_color).transpose()?;
+        let cross = a.str("cross_section").map(cross_section).transpose()?;
+        let i = match prj.potentials.iter().position(|p| p.name == name) {
+            Some(i) => i,
+            None => {
+                prj.potentials.push(PotentialDef { name: name.clone(), ..Default::default() });
+                prj.potentials.len() - 1
+            }
+        };
+        let d = &mut prj.potentials[i];
+        if let Some(k) = kind {
+            d.kind = k;
         }
-    }
-    if let Some(c) = color {
-        d.color = c;
-    }
-    if let Some(c) = cross {
-        d.cross_section = c;
-    }
-    if let Some(new) = a.str("new_name") {
-        d.name = new.trim().into();
-    }
-    Ok(def_json(d))
+        for (field, value) in [("voltage", &mut d.voltage), ("description", &mut d.description)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
+        }
+        if let Some(c) = color {
+            d.color = c;
+        }
+        if let Some(c) = cross {
+            d.cross_section = c;
+        }
+        if let Some(new) = a.str("new_name") {
+            d.name = new.trim().into();
+        }
+        Ok(def_json(d))
+    })
 }
 
-fn delete_potential(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    let i = prj.potentials.iter().position(|p| p.name == name).ok_or_else(|| tr_fmt!("No potential definition {}", name))?;
-    prj.potentials.remove(i);
-    list(prj)
+fn delete_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let i = prj.potentials.iter().position(|p| p.name == name).ok_or_else(|| tr_fmt!("No potential definition {}", name))?;
+        prj.potentials.remove(i);
+        list(prj)
+    })
 }
 
-fn set_wire_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let color = a.str("color").map(wire_color).transpose()?;
-    let cross = a.str("cross_section").map(cross_section).transpose()?;
-    if let Some(v) = color {
-        prj.wire_defaults.color = v;
-    }
-    if let Some(v) = cross {
-        prj.wire_defaults.cross_section = v;
-    }
-    list(prj)
+fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let color = a.str("color").map(wire_color).transpose()?;
+        let cross = a.str("cross_section").map(cross_section).transpose()?;
+        if let Some(v) = color {
+            prj.wire_defaults.color = v;
+        }
+        if let Some(v) = cross {
+            prj.wire_defaults.cross_section = v;
+        }
+        list(prj)
+    })
 }
 
-fn set_wire_colors(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    prj.wire_colors = a.flag("enabled");
-    list(prj)
+fn set_wire_colors(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        prj.wire_colors = a.flag("enabled");
+        list(prj)
+    })
 }
 
-fn load_preset(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let preset = match a.req("preset").trim().to_ascii_lowercase().replace(['-', ' '], "").as_str() {
-        "iec60204" | "iec602041" => Preset::Iec60204,
-        "iec60445" => Preset::Iec60445,
-        p => return Err(tr_fmt!("Unknown preset: {}", p)),
-    };
-    prj.apply_preset(preset);
-    list(prj)
+fn load_preset(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let preset = match a.req("preset").trim().to_ascii_lowercase().replace(['-', ' '], "").as_str() {
+            "iec60204" | "iec602041" => Preset::Iec60204,
+            "iec60445" => Preset::Iec60445,
+            p => return Err(tr_fmt!("Unknown preset: {}", p)),
+        };
+        prj.apply_preset(preset);
+        list(prj)
+    })
 }
 
 #[cfg(test)]

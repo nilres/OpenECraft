@@ -403,7 +403,8 @@ impl Draw for EguiDraw<'_> {
             return;
         }
         let color = self.color(ink);
-        let galley = self.painter.layout_no_wrap(text.to_string(), FontId::proportional(px), color);
+        let family = if st.font == openecraft_core::model::PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+        let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
         let size = vec2(galley.size().x * st.width, galley.size().y);
         // Top left corner of the text relative to its anchor, before the rotation.
         let off = vec2(
@@ -1330,12 +1331,13 @@ impl Editor {
             return Some(PropHandle::Wire(*id, *which));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
-            for (i, pp) in s.props.iter().enumerate() {
-                if render::prop_bounds(prj, page_i, s, pp).expand(0.3).contains(q) {
+            let def = prj.symbol(&s.sym);
+            for (i, r) in render::props_bounds(prj, page_i, s, def.as_deref()).into_iter().enumerate() {
+                if r.expand(0.3).contains(q) {
                     return Some(PropHandle::Symbol(s.id, Handle::Prop(i)));
                 }
             }
-            let Some(def) = prj.symbol(&s.sym) else { continue };
+            let Some(def) = def else { continue };
             if let Some(l) = render::pin_label_places(prj, idx, page_i, &def, s).iter().find(|l| l.bounds.expand(0.2).contains(q)) {
                 let pin = if def.pins.len() == 1 { Handle::OnlyPin } else { Handle::Pin(l.pin) };
                 return Some(PropHandle::Symbol(s.id, pin));
@@ -1746,7 +1748,7 @@ impl Editor {
             let page = &prj.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
             if let Some(s) = page.symbols.iter().find(|s| self.selection.contains(&s.id)) {
-                boxes.extend(s.props.iter().map(|pp| render::prop_bounds(prj, page_i, s, pp)));
+                boxes.extend(render::props_bounds(prj, page_i, s, prj.symbol(&s.sym).as_deref()));
                 if let Some(def) = prj.symbol(&s.sym) {
                     boxes.extend(render::tag_block_bounds(prj, idx, page_i, &def, s));
                     boxes.extend(render::pin_label_places(prj, idx, page_i, &def, s).into_iter().map(|l| l.bounds));
@@ -2194,7 +2196,8 @@ impl Editor {
         let needed = if kind == ShapeKind::Polygon { 3 } else { 2 };
         if pts.len() >= needed {
             let id = prj.new_id();
-            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer: self.active_layer.clone(), ..Default::default() });
+            let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
+            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer, ..Default::default() });
         }
     }
 
@@ -2202,9 +2205,10 @@ impl Editor {
     /// are clicked.
     fn complete(&mut self, prj: &mut Project, page_i: usize, out: &mut CanvasOutput) {
         let pts = std::mem::take(&mut self.pts);
-        let layer = self.active_layer.clone();
+        let active = self.active_layer.clone();
         match self.tool.clone() {
             Tool::Dimension(kind) => {
+                let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
                 let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale: graphics::page_scale(&prj.pages[page_i]), ..Default::default() };
                 dm.offset = graphics::dim_offset_through(&dm, pts[2]);
                 if graphics::dim_length(&dm).abs() > 0.01 {
@@ -2248,6 +2252,7 @@ impl Editor {
                     return;
                 }
                 let id = prj.new_id();
+                let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Shape);
                 prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
             }
         }
@@ -2300,7 +2305,7 @@ impl Editor {
             if def.func == Func::Connection && s.tag != *tag {
                 s.pins = vec![device_boxes::next_designation(prj, tag)];
             }
-            s.tag = tag.clone();
+            s.set_tag(tag.clone());
         }
         let once = self.place_once.take();
         if let Some((label, pins)) = &once {
@@ -2446,7 +2451,9 @@ impl Editor {
                 for _ in 0..if counter_clockwise { 3 } else { 1 } {
                     routing::rotate(prj, page_i, items);
                 }
-                **moving = routing::Moving::keeping(prj, page_i, items, moving.keeps());
+                let mut next = routing::Moving::keeping(prj, page_i, items, moving.keeps());
+                next.carry_warnings(moving);
+                **moving = next;
                 let page = &prj.pages[page_i];
                 *points = snap_lines::points_of(prj, page, items);
                 *lines = snap_lines::SnapLines::without(prj, page, self.grid, points);
@@ -2551,7 +2558,7 @@ impl Editor {
                     let mut t = self.text_proto.clone().unwrap_or_else(|| TextItem { text: "Text".into(), ..Default::default() });
                     t.id = id;
                     t.pos = sn;
-                    t.layer = self.active_layer.clone();
+                    t.layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Text);
                     prj.pages[page_i].texts.push(t);
                     // The tool stays for the next text; the properties show this one.
                     self.selection = BTreeSet::from([id]);
@@ -2646,7 +2653,7 @@ impl Editor {
                             prj.symbol(&s.sym).and_then(|def| render::tag_block_bounds(prj, idx, page_i, &def, s)).map(|r| r.min - s.pos).unwrap_or_default()
                         }),
                         (Some(s), Handle::Pin(i)) => pin_place(prj, idx, page_i, s, i).map(|l| l.shift).unwrap_or_default(),
-                        (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos).unwrap_or_default(),
+                        (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos - s.pin_text.as_ref().map_or_else(P::default, |a| a.offset)).unwrap_or_default(),
                         (Some(s), Handle::Intr(t)) => prj.symbol(&s.sym).map(|def| intr_place(&def, s, t).offset).unwrap_or_default(),
                         (Some(s), Handle::ContactImage) => prj.symbol(&s.sym).and_then(|def| render::contact_image(prj, idx, page_i, &def, s)).map(|c| c.origin - s.pos).unwrap_or_default(),
                         _ => P::default(),
