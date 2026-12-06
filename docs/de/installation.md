@@ -134,9 +134,9 @@ arbeitet er ohne Meldung weiter. Ein neueres Release wird heruntergeladen, gegen
 
 | Installation | Update |
 | --- | --- |
-| Windows-Setup | `OpenECraft-<version>-setup.exe` läuft still (`/SILENT`), wenn der Editor geschlossen wird, im Ordner und mit den Komponenten der Installation; *Neu starten und aktualisieren* startet den Editor danach wieder |
+| Windows-Setup | `OpenECraft-<version>-setup.exe` läuft still (`/SILENT`), wenn der Editor geschlossen wird, im Ordner und mit den Komponenten der Installation; *Neu starten und aktualisieren* startet den Editor danach wieder. Programme der Installation, die noch laufen (ein anderes OpenECraft-Fenster, die Kommandozeile oder ein MCP-Server eines KI-Clients), werden beiseitegeschoben und laufen weiter, bis sie enden; das Setup schreibt sein Protokoll nach `%TEMP%\openecraft-update\setup.log` |
 | AppImage | die AppImage-Datei wird sofort ersetzt; die neue Version startet beim nächsten Mal (AppImageUpdate und ähnliche Werkzeuge aktualisieren es ebenfalls) |
-| macOS-App | `OpenECraft.app` (und `OpenECraft Parts Manager.app` daneben) werden sofort aus dem Disk-Image ersetzt |
+| macOS-App | `OpenECraft.app` (und `OpenECraft Parts Manager.app` daneben) werden sofort aus dem Disk-Image ersetzt; eine App, die der Editor nicht schreiben kann (aus dem Disk-Image gestartet, nicht mit dem Finder nach *Programme* bewegt oder im Ordner *Programme* eines Standardbenutzers), meldet die neue Version nur. Lässt macOS das Ersetzen nicht zu (*Systemeinstellungen › Datenschutz & Sicherheit › App-Verwaltung*), bleibt das Disk-Image erhalten: *OpenECraft … von Hand installieren* öffnet es, um die App nach *Programme* zu ziehen, *Update installieren* versucht es erneut |
 | deb, rpm, Flatpak, Snap, tar.gz, eigener Build | die Statusleiste meldet nur die neue Version und verlinkt deren Release-Seite |
 
 Die Statusleiste zeigt den Download und *Neu starten und aktualisieren*; *Datei › Hilfe ›
