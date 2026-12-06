@@ -46,14 +46,18 @@ const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committ
 /// saved, by path in the folder (`documents/` files by their name: no hash).
 type Seen = BTreeMap<String, String>;
 
+/// A file of a file system ([`FileSystem::id`]): the caches of the process keep the
+/// folders of several file systems at one path apart.
+type Key = (u64, PathBuf);
+
 /// `Seen` of every opened manifest. A front end opens the folder again for every
 /// save, so the files read must outlive a `ProjectFolder`.
-static SEEN: Mutex<BTreeMap<PathBuf, Seen>> = Mutex::new(BTreeMap::new());
+static SEEN: Mutex<BTreeMap<Key, Seen>> = Mutex::new(BTreeMap::new());
 
 /// The day the daily backup of each manifest was last taken or found not due, so a
 /// commit opens the backup once a day at most, and when a backup that failed that day is
 /// tried again (`u64::MAX` after one that did not fail).
-static BACKED: Mutex<BTreeMap<PathBuf, (String, u64)>> = Mutex::new(BTreeMap::new());
+static BACKED: Mutex<BTreeMap<Key, (String, u64)>> = Mutex::new(BTreeMap::new());
 
 /// Seconds after which a daily backup that failed (a file held by another program, a
 /// full disk) is tried again.
@@ -61,7 +65,7 @@ const BACKUP_RETRY: u64 = 600;
 
 /// The hash of the record of the hashes of each folder as this process last wrote or
 /// found it: an unchanged record is not written again.
-static RECORDED: Mutex<BTreeMap<PathBuf, String>> = Mutex::new(BTreeMap::new());
+static RECORDED: Mutex<BTreeMap<Key, String>> = Mutex::new(BTreeMap::new());
 
 /// The lines of `IGNORE` for the files of this app in the folder that are no part of the
 /// project, added to a `.gitignore` an older version wrote (also found without the `/`).
@@ -103,11 +107,7 @@ pub const SHARED_KEY: &str = "*";
 /// Where a project folder saved as `chosen` goes: there, if the folder is empty or holds
 /// a project folder already, otherwise into a new folder named like the file.
 pub fn place(chosen: &Path) -> PathBuf {
-    place_in(&fsys::Native, chosen)
-}
-
-/// [`place`] on the file system `fs`.
-pub fn place_in(fs: &dyn FileSystem, chosen: &Path) -> PathBuf {
+    let fs = fsys::Native;
     let mut manifest = chosen.to_path_buf();
     if !is_manifest(chosen) {
         manifest.as_mut_os_string().push(format!(".{EXT}"));
@@ -124,11 +124,7 @@ pub fn place_in(fs: &dyn FileSystem, chosen: &Path) -> PathBuf {
 /// `<folder>.format<N>.bak` beside it (an earlier backup stays). Returns the copy, or
 /// none when nothing was converted.
 pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
-    backup_original_in(&fsys::Native, manifest, conv)
-}
-
-/// [`backup_original`] on the file system `fs`.
-pub fn backup_original_in(fs: &dyn FileSystem, manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
+    let fs: &dyn FileSystem = &fsys::Native;
     if !conv.converted() {
         return Ok(None);
     }
@@ -177,7 +173,7 @@ impl ProjectFolder {
     }
 
     /// [`ProjectFolder::create`] on the file system `fs`.
-    pub fn create_in(fs: &Fs, dir: &Path, prj: &Project) -> Result<ProjectFolder, String> {
+    pub(crate) fn create_in(fs: &Fs, dir: &Path, prj: &Project) -> Result<ProjectFolder, String> {
         ProjectFolder::create_at_in(fs, &dir.join(format!("{}.{EXT}", file_stem(&prj.info.name))), prj)
     }
 
@@ -187,7 +183,7 @@ impl ProjectFolder {
     }
 
     /// [`ProjectFolder::create_at`] on the file system `fs`.
-    pub fn create_at_in(fs: &Fs, manifest_path: &Path, prj: &Project) -> Result<ProjectFolder, String> {
+    pub(crate) fn create_at_in(fs: &Fs, manifest_path: &Path, prj: &Project) -> Result<ProjectFolder, String> {
         let dir = folder_of(manifest_path);
         if fs.list(dir).is_ok_and(|entries| !entries.is_empty()) {
             return Err(tr_fmt!("The folder {} is not empty: a project folder needs a folder of its own", dir.display()));
@@ -205,7 +201,7 @@ impl ProjectFolder {
     }
 
     /// [`ProjectFolder::open`] on the file system `fs`.
-    pub fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolder, String> {
+    pub(crate) fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = fs.read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes)?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
@@ -242,6 +238,11 @@ impl ProjectFolder {
 
     fn dir(&self) -> &Path {
         folder_of(&self.manifest_path)
+    }
+
+    /// The manifest in the caches of the process.
+    fn key(&self) -> Key {
+        (self.fs.id(), self.manifest_path.clone())
     }
 
     /// The project of the folder; the files it was read from are remembered for
@@ -296,7 +297,7 @@ impl ProjectFolder {
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        remember(&self.manifest_path, seen);
+        remember(self.key(), seen);
         Ok(Loaded { project, conversion, changed })
     }
 
@@ -315,7 +316,7 @@ impl ProjectFolder {
     /// shortcut: on the calling thread, from the disk; the target writes it from memory while people keep working
     fn backup_at(&self, now: u64) -> Result<bool, String> {
         let today = openecraft_parts::date_from_unix(now);
-        let looked = BACKED.lock().ok().and_then(|b| b.get(&self.manifest_path).cloned());
+        let looked = BACKED.lock().ok().and_then(|b| b.get(&self.key()).cloned());
         if looked.is_some_and(|(day, retry)| day == today && now < retry) || !self.fs.is_file(&self.manifest_path) {
             return Ok(false);
         }
@@ -323,7 +324,7 @@ impl ProjectFolder {
         // A backup that failed is tried again a little later the same day.
         let retry = if done.is_ok() { u64::MAX } else { now + BACKUP_RETRY };
         if let Ok(mut b) = BACKED.lock() {
-            b.insert(self.manifest_path.clone(), (today, retry));
+            b.insert(self.key(), (today, retry));
         }
         done
     }
@@ -361,7 +362,7 @@ impl ProjectFolder {
                 continue;
             }
             let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-            let rows =rel == INDEX_FILE || rel.starts_with("pages/") || rel.starts_with("data/") || library::is_file(&rel);
+            let rows = rel == INDEX_FILE || rel.starts_with("pages/") || rel.starts_with("data/") || library::is_file(&rel);
             if rel == manifest_name || rows && rel.ends_with(".json") {
                 integrity::check_file(&rel, &content)?;
             }
@@ -401,15 +402,16 @@ impl ProjectFolder {
         let path = self.dir().join(integrity::HASHES);
         let json = integrity::hashes_json(seen);
         let hash = storage::sha256(json.as_bytes());
-        let last = RECORDED.lock().ok().and_then(|r| r.get(&path).cloned());
+        let key = (self.fs.id(), path);
+        let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&hash) {
             return Ok(());
         }
-        if last.is_some() || self.fs.read(&path).map_or(true, |old| old != json.as_bytes()) {
-            write_atomic(&*self.fs, &path, json.as_bytes())?;
+        if last.is_some() || self.fs.read(&key.1).map_or(true, |old| old != json.as_bytes()) {
+            write_atomic(&*self.fs, &key.1, json.as_bytes())?;
         }
         if let Ok(mut r) = RECORDED.lock() {
-            r.insert(path, hash);
+            r.insert(key, hash);
         }
         Ok(())
     }
@@ -428,7 +430,7 @@ impl ProjectFolder {
         let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.manifest_path).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
         let layout = layout_of(files.keys());
         if layout > self.manifest.layout {
@@ -481,7 +483,7 @@ impl ProjectFolder {
         }
         // The record is a cache: a failure to write it does not fail the save.
         let _ = self.record(&seen);
-        remember(&self.manifest_path, seen);
+        remember(self.key(), seen);
         Ok(saved)
     }
 
@@ -493,7 +495,7 @@ impl ProjectFolder {
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.manifest_path).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
         // The items of the library go to their own files; their record files in `data/`
         // (a folder written before) go with them.
@@ -525,7 +527,7 @@ impl ProjectFolder {
             }
         }
         let _ = self.record(&seen);
-        remember(&self.manifest_path, seen);
+        remember(self.key(), seen);
         Ok(saved)
     }
 
@@ -550,7 +552,7 @@ impl ProjectFolder {
         } else {
             let bytes = fs.read(source).map_err(|e| cannot_read(source, &e))?;
             let (prj, conv) = archive::read_project(&bytes)?;
-            let backup = archive::backup_original(source, &bytes, &conv)?;
+            let backup = archive::backup_original_in(&**fs, source, &bytes, &conv)?;
             (prj, conv, backup)
         };
         Ok((ProjectFolder::create_in(fs, dir, &prj)?, conv, backup))
@@ -620,7 +622,7 @@ impl ProjectFolder {
     }
 
     /// [`ProjectFolder::unpack`] on the file system `fs`.
-    pub fn unpack_in(fs: &Fs, bytes: &[u8], dir: &Path) -> Result<(ProjectFolder, Conversion), String> {
+    pub(crate) fn unpack_in(fs: &Fs, bytes: &[u8], dir: &Path) -> Result<(ProjectFolder, Conversion), String> {
         let version = archive::manifest(bytes).map_or(0, |m| m.version);
         if version > archive::ARCHIVE_VERSION {
             return Err(tr_fmt!("The archive was written by a newer version (archive version {})", version));
@@ -773,9 +775,9 @@ fn folder_of(manifest: &Path) -> &Path {
     }
 }
 
-fn remember(manifest: &Path, seen: Seen) {
+fn remember(manifest: Key, seen: Seen) {
     if let Ok(mut all) = SEEN.lock() {
-        all.insert(manifest.to_path_buf(), seen);
+        all.insert(manifest, seen);
     }
 }
 
@@ -865,7 +867,6 @@ fn new_id(dir: &Path, name: &str) -> String {
 /// stores implement, so the engine and the conformance suite reach a folder like any
 /// store. Reads go to the files of the folder.
 pub struct ProjectFolderStore {
-    fs: Fs,
     folder: ProjectFolder,
     revision: Revision,
     last: Saved,
@@ -879,7 +880,7 @@ impl ProjectFolderStore {
 
     /// [`ProjectFolderStore::open`] on the file system `fs`.
     pub fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolderStore, String> {
-        Ok(ProjectFolderStore { fs: fs.clone(), folder: ProjectFolder::open_in(fs, manifest)?, revision: 0, last: Saved::default() })
+        Ok(ProjectFolderStore { folder: ProjectFolder::open_in(fs, manifest)?, revision: 0, last: Saved::default() })
     }
 
     /// Writes `prj` into the new or empty folder of `manifest` and opens it.
@@ -889,21 +890,16 @@ impl ProjectFolderStore {
 
     /// [`ProjectFolderStore::create`] on the file system `fs`.
     pub fn create_in(fs: &Fs, manifest: &Path, prj: &Project) -> Result<ProjectFolderStore, String> {
-        Ok(ProjectFolderStore { fs: fs.clone(), folder: ProjectFolder::create_at_in(fs, manifest, prj)?, revision: 0, last: Saved::default() })
+        Ok(ProjectFolderStore { folder: ProjectFolder::create_at_in(fs, manifest, prj)?, revision: 0, last: Saved::default() })
     }
 
     /// Saves `prj` as the project of `manifest`: a new folder is created, an existing one
     /// is saved over. Files another program changed are kept and counted in [`Saved::foreign`].
     pub fn save_to(manifest: &Path, prj: &Project) -> Result<Saved, String> {
-        ProjectFolderStore::save_to_in(&fsys::native(), manifest, prj)
-    }
-
-    /// [`ProjectFolderStore::save_to`] on the file system `fs`.
-    pub fn save_to_in(fs: &Fs, manifest: &Path, prj: &Project) -> Result<Saved, String> {
-        if fs.is_file(manifest) {
-            ProjectFolderStore::open_in(fs, manifest)?.save_counted(prj)
+        if fsys::Native.is_file(manifest) {
+            ProjectFolderStore::open(manifest)?.save_counted(prj)
         } else {
-            ProjectFolderStore::create_in(fs, manifest, prj).map(|_| Saved::default())
+            ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
         }
     }
 
@@ -950,12 +946,12 @@ impl ProjectStore for ProjectFolderStore {
     }
     fn get_file(&self, hash: &str) -> Result<Option<Vec<u8>>, String> {
         let prefix = format!("{hash}.");
-        let found = walk(&*self.fs, &self.folder.dir().join(DOCUMENTS)).into_iter().find(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&prefix)));
-        found.map(|p| self.fs.read(&p).map_err(|e| cannot_read(&p, &e))).transpose()
+        let found = walk(&*self.folder.fs, &self.folder.dir().join(DOCUMENTS)).into_iter().find(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&prefix)));
+        found.map(|p| self.folder.fs.read(&p).map_err(|e| cannot_read(&p, &e))).transpose()
     }
     fn read_file(&self, path: &str) -> Result<Option<Vec<u8>>, String> {
         let file = self.folder.dir().join(disk_name(path));
-        match self.fs.read(&file) {
+        match self.folder.fs.read(&file) {
             Ok(bytes) => Ok(Some(bytes)),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
             Err(e) => Err(cannot_read(&file, &e)),
@@ -963,7 +959,7 @@ impl ProjectStore for ProjectFolderStore {
     }
     // shortcut: `files` counts only `documents/`, until the metadata counts every file
     fn meta(&self) -> Meta {
-        Meta { revision: self.revision, layout: storage::LAYOUT, files: walk(&*self.fs, &self.folder.dir().join(DOCUMENTS)).len() }
+        Meta { revision: self.revision, layout: storage::LAYOUT, files: walk(&*self.folder.fs, &self.folder.dir().join(DOCUMENTS)).len() }
     }
 }
 

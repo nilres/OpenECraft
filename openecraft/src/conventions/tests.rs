@@ -106,20 +106,42 @@ fn names_project_folder(text: &str) -> bool {
 /// (`fsys`, roadmap 3.30), so that every store runs on every implementation of it (the
 /// desktop, memory, later the browser's private file system and the phone apps).
 const STORE_MODULES: &[&str] = &[
+    "crates/openecraft-core/src/archive.rs",
     "crates/openecraft-core/src/store.rs",
     "crates/openecraft-core/src/store/",
     "crates/openecraft-core/src/storage/folder.rs",
     "crates/openecraft-core/src/working_copy.rs",
 ];
 
-/// The file calls of the standard library a store module must not make: `std::fs`, and the
-/// methods of `Path` that ask the file system.
+/// The file calls of the standard library a store module must not make: `std::fs` (named
+/// in a path or imported), and the methods of `Path` that ask the file system.
 fn file_calls(text: &str) -> Vec<String> {
-    const CALLS: &[&str] = &["std::fs", "fs::read", "fs::write", "File::", "OpenOptions", ".is_file()", ".is_dir()", ".exists()", ".try_exists(", ".metadata()", ".read_dir()", ".canonicalize()"];
-    text.lines()
-        .filter(|l| !l.trim_start().starts_with("//"))
-        .flat_map(|l| CALLS.iter().filter(move |c| l.contains(**c)).map(move |c| format!("{c} in `{}`", l.trim())))
-        .collect()
+    const CALLS: &[&str] = &[
+        "File::",
+        "OpenOptions",
+        ".is_file()",
+        ".is_dir()",
+        ".exists()",
+        ".try_exists(",
+        ".metadata()",
+        ".symlink_metadata()",
+        ".read_dir()",
+        ".read_link()",
+        ".canonicalize()",
+        "Path::exists",
+        "Path::is_file",
+        "Path::is_dir",
+    ];
+    let mut found = Vec::new();
+    for line in text.lines() {
+        let code = line.split("//").next().unwrap_or_default();
+        // `fs::` of `std`, not `fsys::` or a field `self.fs`.
+        let std_fs = code.match_indices("fs::").any(|(at, _)| code[..at].chars().next_back().is_none_or(|c| !c.is_alphanumeric() && c != '_' && c != '.'));
+        let imports_fs = code.trim_start().trim_start_matches("pub ").starts_with("use std::") && code.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "fs");
+        let calls = CALLS.iter().copied().filter(|c| code.contains(c));
+        found.extend(std_fs.then_some("fs::").into_iter().chain(imports_fs.then_some("use std::fs")).chain(calls).map(|c| format!("{c} in `{}`", line.trim())));
+    }
+    found
 }
 
 #[test]
@@ -138,10 +160,25 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
 
 #[test]
 fn the_file_call_guard_finds_std_and_path_calls() {
-    assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 2);
+    assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 1);
     assert_eq!(file_calls("if path.is_file() {").len(), 1);
-    assert!(file_calls("fs.read(&p)?; fs.is_file(&p); fsys::native();").is_empty(), "calls through the layer pass");
+    for call in [
+        "use std::{fs, io};",
+        "use std::fs;",
+        "    fs::remove_file(p)?;",
+        "(fs::rename(a, b), fs::create_dir_all(d), fs::copy(a, b))",
+        "let m = p.symlink_metadata()?;",
+        "let to = p.read_link()?;",
+        "if Path::exists(&p) {",
+        "paths.filter(|p| Path::is_dir(p))",
+        "let x = 1;\nstd::fs::write(p, b)?; // the disk",
+    ] {
+        assert!(!file_calls(call).is_empty(), "{call}");
+    }
+    assert!(file_calls("fs.read(&p)?; fs.is_file(&p); fsys::native(); self.fs.write(&p, b); crate::fsys::Native; my_fs::x();").is_empty(), "calls through the layer pass");
+    assert!(file_calls("use std::path::{Path, PathBuf};").is_empty());
     assert!(file_calls("    // std::fs::read").is_empty(), "comments pass");
+    assert!(file_calls("let n = 1; // std::fs::read").is_empty(), "comments at the end pass");
 }
 
 /// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
@@ -430,7 +467,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
-    ("archive", &["analysis", "document", "ext", "model", "pdf", "storage", "zip"]),
+    ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "fsys", "model", "parallel"]),
     ("store", &["archive", "fsys", "model", "storage", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),

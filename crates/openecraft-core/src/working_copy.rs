@@ -13,7 +13,7 @@
 //! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
 
-use crate::fsys::FileSystem;
+use crate::fsys::{FileSystem, Native};
 use crate::model::Project;
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
@@ -93,27 +93,18 @@ impl Computer {
     /// The record in the file `path`, made with a new ID and written there if there is
     /// none yet.
     pub fn load(path: &std::path::Path) -> Result<Computer, String> {
-        Computer::load_in(&crate::fsys::Native, path)
-    }
-
-    /// [`Computer::load`] on the file system `fs`.
-    pub fn load_in(fs: &dyn FileSystem, path: &std::path::Path) -> Result<Computer, String> {
-        if let Some(computer) = Computer::parse(fs.read(path).ok().as_deref()) {
+        if let Some(computer) = Computer::parse(Native.read(path).ok().as_deref()) {
             return Ok(computer);
         }
         let computer = Computer::new(random);
-        computer.save_in(fs, path)?;
+        computer.save(path)?;
         Ok(computer)
     }
 
     /// Writes the record to `path` with the larger counters of what the file holds now
     /// (the editor and the command line share it).
     pub fn save(&self, path: &std::path::Path) -> Result<(), String> {
-        self.save_in(&crate::fsys::Native, path)
-    }
-
-    /// [`Computer::save`] on the file system `fs`.
-    pub fn save_in(&self, fs: &dyn FileSystem, path: &std::path::Path) -> Result<(), String> {
+        let fs = Native;
         let content = self.merged(fs.read(path).ok().as_deref());
         let fail = |e: std::io::Error| openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e));
         if let Some(dir) = path.parent() {

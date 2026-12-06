@@ -619,6 +619,41 @@ fn a_store_on_a_memory_file_system_writes_nothing_to_disk() {
     assert!(!manifest.exists() && !dir.exists() && !dir.parent().unwrap().exists());
 }
 
+#[test]
+fn folders_of_two_file_systems_at_one_path_keep_apart() {
+    let (a, b): (Fs, Fs) = (fsys::MemoryFs::shared(), fsys::MemoryFs::shared());
+    let manifest = PathBuf::from("/mem/twins/plant/Plant.oecproj");
+    let prj = demo_project();
+    let mut first = ProjectFolderStore::create_in(&a, &manifest, &prj).unwrap();
+    let mut second = ProjectFolderStore::create_in(&b, &manifest, &prj).unwrap();
+    let hashes = manifest.parent().unwrap().join(integrity::HASHES);
+    assert!(a.is_file(&hashes) && b.is_file(&hashes), "each folder gets its own record");
+    let mut theirs = prj.clone();
+    theirs.pages[0].name.push_str(" (second)");
+    second.commit(&Changeset::between(Some(&prj), &theirs).unwrap()).unwrap();
+    // What the second folder read and wrote is no reason to keep a file of the first.
+    let mut ours = prj.clone();
+    ours.pages[0].name.push_str(" (first)");
+    first.commit(&Changeset::between(Some(&prj), &ours).unwrap()).unwrap();
+    assert_eq!(first.saved().foreign, 0);
+    assert!(first.load().unwrap().project == ours && second.load().unwrap().project == theirs);
+}
+
+#[test]
+fn an_import_on_a_memory_file_system_keeps_its_backup_there() {
+    let memory = fsys::MemoryFs::shared();
+    let mem: Fs = memory.clone();
+    let oec = PathBuf::from("/mem/import/old.oec");
+    mem.create_dir_all(oec.parent().unwrap()).unwrap();
+    mem.write(&oec, old_json(2).as_bytes()).unwrap();
+    let (folder, conv, backup) = ProjectFolder::import_in(&mem, &oec, Path::new("/mem/import/plant")).unwrap();
+    assert!(conv.converted());
+    let backup = backup.unwrap();
+    assert!(backup.ends_with("old.oec.format2.bak") && mem.read(&backup).unwrap() == old_json(2).as_bytes());
+    assert!(memory.files().contains(&backup) && !backup.exists());
+    assert_eq!(folder.load().unwrap().project.pages.len(), demo_project().pages.len());
+}
+
 /// Seconds of noon on a day of December 2026.
 fn december(day: u64) -> u64 {
     // 2026-12-01T12:00:00Z
@@ -764,10 +799,10 @@ fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
     std::fs::write(dir.join(INDEX_FILE), "{").unwrap();
     // Another process (the editor restoring its last project at start) fails to open the
     // folder, so it never read it; then the user saves the project it has in memory.
-    SEEN.lock().unwrap().remove(&manifest);
+    SEEN.lock().unwrap().remove(&(0, manifest.clone()));
     let folder = ProjectFolder::open(&manifest).unwrap();
     assert!(folder.load().is_err());
-    SEEN.lock().unwrap().remove(&manifest);
+    SEEN.lock().unwrap().remove(&(0, manifest.clone()));
     let mut edited = prj.clone();
     edited.info.name.push_str(" (edited)");
     let saved = ProjectFolderStore::save_to(&manifest, &edited).unwrap();
@@ -867,7 +902,7 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let loaded = folder.load().unwrap().project;
     std::fs::write(dir.join(".gitignore"), ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm").unwrap();
-    BACKED.lock().unwrap().remove(&folder.manifest_path);
+    BACKED.lock().unwrap().remove(&folder.key());
     let mut edited = loaded.clone();
     edited.pages[0].name.push_str(" (edited)");
     folder.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();

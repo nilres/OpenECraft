@@ -1,16 +1,16 @@
 use super::*;
 
-/// A fresh folder of `fs` for one test: a temporary folder for [`Native`], a path for [`MemoryFs`].
-fn folder(fs: &dyn FileSystem, name: &str) -> PathBuf {
+/// A fresh temporary folder on the disk, for the tests of [`Native`] only.
+fn disk_folder(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("oec-fsys-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    fs.create_dir_all(&dir).unwrap();
     dir
 }
 
-/// The behaviour every implementation shares.
-fn contract(fs: &dyn FileSystem, name: &str) {
-    let dir = folder(fs, name);
+/// The behaviour every implementation shares, in the new folder `dir`.
+fn contract(fs: &dyn FileSystem, dir: &Path) {
+    fs.create_dir_all(dir).unwrap();
+    let dir = dir.to_path_buf();
     let a = dir.join("a.json");
     assert!(!fs.exists(&a));
     assert_eq!(fs.read(&a).unwrap_err().kind(), ErrorKind::NotFound);
@@ -61,27 +61,56 @@ fn contract(fs: &dyn FileSystem, name: &str) {
     assert_eq!(fs.remove_file(&moved).unwrap_err().kind(), ErrorKind::NotFound);
 }
 
-fn locks(fs: Fs, name: &str) {
-    let dir = folder(&*fs, name);
+fn locks(fs: Fs, dir: &Path) {
+    fs.create_dir_all(dir).unwrap();
     let path = dir.join(".lock");
     let lock = Lock::take(&fs, &path, "first").unwrap();
     assert_eq!(Lock::take(&fs, &path, "second").unwrap_err().kind(), ErrorKind::AlreadyExists);
     assert_eq!(Lock::holder(&*fs, &path).as_deref(), Some("first"));
     drop(lock);
     assert!(!fs.exists(&path), "dropping the lock removes its file");
-    let _again = Lock::take(&fs, &path, "second").unwrap();
+
+    // The lock file was removed by hand and taken by another holder: dropping the first
+    // lock leaves it.
+    let stale = Lock::take(&fs, &path, "stalled").unwrap();
+    fs.remove_file(&path).unwrap();
+    let other = Lock::take(&fs, &path, "other").unwrap();
+    drop(stale);
+    assert_eq!(Lock::holder(&*fs, &path).as_deref(), Some("other"), "another holder's lock file stays");
+    drop(other);
+    assert!(!fs.exists(&path));
 }
 
 #[test]
 fn native_keeps_the_contract() {
-    contract(&Native, "contract");
-    locks(native(), "locks");
+    let (dir, lock_dir) = (disk_folder("native-contract"), disk_folder("native-locks"));
+    contract(&Native, &dir);
+    locks(native(), &lock_dir);
+    let _ = std::fs::remove_dir_all(dir);
+    let _ = std::fs::remove_dir_all(lock_dir);
 }
 
 #[test]
 fn memory_keeps_the_contract() {
-    contract(&MemoryFs::new(), "contract");
-    locks(MemoryFs::shared(), "locks");
+    contract(&MemoryFs::new(), Path::new("/mem/memory-contract"));
+    locks(MemoryFs::shared(), Path::new("/mem/memory-locks"));
+}
+
+#[test]
+fn every_memory_file_system_has_an_id_of_its_own() {
+    let (a, b) = (MemoryFs::new(), MemoryFs::new());
+    assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());
+    assert_eq!(Native.id(), native().id(), "all of the disk is one file system");
+}
+
+#[test]
+fn memory_paths_are_made_canonical_as_given() {
+    let fs = MemoryFs::new();
+    fs.create_dir_all(Path::new("/mem/x")).unwrap();
+    let canonical = fs.canonicalize(Path::new("/mem/./y/../x")).unwrap();
+    assert_eq!(canonical, Path::new("/mem/x"));
+    assert_eq!(canonical.components().next(), Some(Component::RootDir), "no drive of the current folder: {canonical:?}");
+    assert_eq!(fs.canonicalize(Path::new("/mem/missing")).unwrap_err().kind(), ErrorKind::NotFound);
 }
 
 #[test]

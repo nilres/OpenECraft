@@ -52,11 +52,7 @@ pub fn is_index(path: &Path) -> bool {
 /// holds this project already, otherwise into a new folder named like the project (a
 /// split project needs a folder of its own).
 pub fn place(chosen: &Path) -> PathBuf {
-    place_in(&fsys::Native, chosen)
-}
-
-/// [`place`] on the file system `fs`.
-pub fn place_in(fs: &dyn FileSystem, chosen: &Path) -> PathBuf {
+    let fs = fsys::Native;
     let mut index = chosen.to_path_buf();
     if !is_index(chosen) {
         index.as_mut_os_string().push(format!(".{INDEX_EXT}"));
@@ -203,7 +199,7 @@ pub fn open(index: &Path) -> Result<(Project, Conversion), String> {
 }
 
 /// [`open`] on the file system `fs`.
-pub fn open_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion), String> {
+pub(crate) fn open_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion), String> {
     open_tracked_in(fs, index).map(|(prj, conv, _)| (prj, conv))
 }
 
@@ -212,8 +208,7 @@ pub fn open_tracked(index: &Path) -> Result<(Project, Conversion, Tracked), Stri
     open_tracked_in(&fsys::Native, index)
 }
 
-/// [`open_tracked`] on the file system `fs`.
-pub fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion, Tracked), String> {
+fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion, Tracked), String> {
     recover(fs, index)?;
     let (listed, _) = list(fs, index)?;
     let read = par_map(&listed, |file| read_file(fs, &file.path).map(|content| (hash(&file.name, &content), content)));
@@ -237,18 +232,13 @@ pub fn save(index: &Path, prj: &Project) -> Result<usize, String> {
     write(index, &split(prj)?)
 }
 
-/// [`save`] on the file system `fs`.
-pub fn save_in(fs: &dyn FileSystem, index: &Path, prj: &Project) -> Result<usize, String> {
-    write_in(fs, index, &split(prj)?)
-}
-
 /// The files of the project of an index file.
 pub fn read(index: &Path) -> Result<Files, String> {
     read_in(&fsys::Native, index)
 }
 
 /// [`read`] on the file system `fs`.
-pub fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String> {
+pub(crate) fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String> {
     recover(fs, index)?;
     let (listed, _) = list(fs, index)?;
     let read = par_map(&listed, |file| read_file(fs, &file.path));
@@ -264,11 +254,7 @@ pub fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String> {
 
 /// The files of the project folder as they are now.
 pub fn track(index: &Path) -> Result<Tracked, String> {
-    track_in(&fsys::Native, index)
-}
-
-/// [`track`] on the file system `fs`.
-pub fn track_in(fs: &dyn FileSystem, index: &Path) -> Result<Tracked, String> {
+    let fs = &fsys::Native;
     recover(fs, index)?;
     Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None)?, last: None, foreign: BTreeSet::new() })
 }
@@ -279,11 +265,7 @@ pub fn track_in(fs: &dyn FileSystem, index: &Path) -> Result<Tracked, String> {
 /// written and the files are named. Without `tracked` for this index (a new place)
 /// the folder is made to hold the project, like [`save`].
 pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
-    save_tracked_in(&fsys::Native, index, prj, tracked)
-}
-
-/// [`save_tracked`] on the file system `fs`.
-pub fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
+    let fs: &dyn FileSystem = &fsys::Native;
     recover(fs, index)?;
     let Some(base) = tracked.as_ref().filter(|t| t.index == index) else {
         let files = split(prj)?;
@@ -366,7 +348,7 @@ pub fn write(index: &Path, files: &Files) -> Result<usize, String> {
 }
 
 /// [`write`] on the file system `fs`.
-pub fn write_in(fs: &dyn FileSystem, index: &Path, files: &Files) -> Result<usize, String> {
+pub(crate) fn write_in(fs: &dyn FileSystem, index: &Path, files: &Files) -> Result<usize, String> {
     let dir = folder(index);
     check_folder(fs, dir, index)?;
     recover(fs, index)?;

@@ -1,13 +1,16 @@
-//! The file system layer (roadmap 3.30): the project folder store, the operation
-//! journal and the open cache read and write files through [`FileSystem`], never
-//! through `std::fs` (a convention test). [`Native`] is the file system of the
-//! desktop; [`MemoryFs`] keeps the files in memory (tests, and the browser until its
-//! private file system has an implementation of its own).
+//! The file system layer (roadmap 3.30): the project folder store, the split folder
+//! store and the working copy record read and write files through [`FileSystem`],
+//! never through `std::fs` (a convention test); the operation journal (roadmap 3.26),
+//! the open cache (3.27) and the browser's private file system are to come. [`Native`]
+//! is the file system of the desktop; [`MemoryFs`] keeps the files in memory (tests,
+//! stores kept in memory).
 
 use std::collections::BTreeMap;
 use std::fmt;
 use std::io::{self, ErrorKind};
 use std::path::{Component, Path, PathBuf};
+use std::hash::{BuildHasher, Hasher};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -55,22 +58,14 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
     fn stat(&self, path: &Path) -> io::Result<Stat>;
     /// Hands the content of a file, or the entries of a folder, to the disk.
     fn flush(&self, path: &Path) -> io::Result<()>;
+    /// The path of an existing file or folder without `.` and `..`; the desktop makes it
+    /// absolute and resolves links.
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf>;
 
-    /// The absolute path of an existing file or folder without `.` and `..`; the desktop
-    /// also resolves links.
-    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
-        let mut out = PathBuf::new();
-        for part in std::path::absolute(path)?.components() {
-            match part {
-                Component::CurDir => {}
-                Component::ParentDir => {
-                    out.pop();
-                }
-                part => out.push(part.as_os_str()),
-            }
-        }
-        self.stat(&out)?;
-        Ok(out)
+    /// Tells file systems apart in the caches of a process: 0 for the disk, however many
+    /// [`Native`] there are; every [`MemoryFs`] has its own.
+    fn id(&self) -> u64 {
+        0
     }
 
     fn is_file(&self, path: &Path) -> bool {
@@ -110,24 +105,33 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
 pub struct Lock {
     fs: Fs,
     path: PathBuf,
+    content: String,
 }
 
+static LOCKS: AtomicU64 = AtomicU64::new(0);
+
 impl Lock {
-    /// Creates the lock file with `holder` (who holds it, for the message of the next one).
+    /// Creates the lock file with `holder` (who holds it, for the message of the next one)
+    /// and a line of its own: dropping the lock never removes another holder's file.
     pub fn take(fs: &Fs, path: &Path, holder: &str) -> io::Result<Lock> {
-        fs.create_new(path, holder.as_bytes())?;
-        Ok(Lock { fs: fs.clone(), path: path.to_path_buf() })
+        // Random per process (the browser has no process id), counted within it.
+        let nonce = std::collections::hash_map::RandomState::new().build_hasher().finish();
+        let content = format!("{holder}\n{nonce:016x}-{}", LOCKS.fetch_add(1, Ordering::Relaxed));
+        fs.create_new(path, content.as_bytes())?;
+        Ok(Lock { fs: fs.clone(), path: path.to_path_buf(), content })
     }
 
     /// Who holds the lock file `path`, if it exists.
     pub fn holder(fs: &dyn FileSystem, path: &Path) -> Option<String> {
-        fs.read(path).ok().map(|b| String::from_utf8_lossy(&b).into_owned())
+        fs.read(path).ok().map(|b| String::from_utf8_lossy(&b).lines().next().unwrap_or_default().to_string())
     }
 }
 
 impl Drop for Lock {
     fn drop(&mut self) {
-        let _ = self.fs.remove_file(&self.path);
+        if self.fs.read(&self.path).is_ok_and(|b| b == self.content.as_bytes()) {
+            let _ = self.fs.remove_file(&self.path);
+        }
     }
 }
 
@@ -152,7 +156,12 @@ impl FileSystem for Native {
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         use std::io::Write;
         let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
-        file.write_all(bytes)
+        let written = file.write_all(bytes);
+        if written.is_err() {
+            drop(file);
+            let _ = std::fs::remove_file(path);
+        }
+        written
     }
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
@@ -171,13 +180,17 @@ impl FileSystem for Native {
         std::fs::create_dir_all(path)
     }
 
+    /// Names that are not valid UTF-8 are left out. The entries are taken as the listing
+    /// has them: a link is no folder (a listing never goes into one), and an entry whose
+    /// metadata fails is kept without length and time.
     fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
         let mut out = Vec::new();
         for entry in std::fs::read_dir(dir)? {
             let entry = entry?;
-            // A file removed between the listing and its metadata is left out.
-            let Ok(meta) = std::fs::metadata(entry.path()) else { continue };
-            out.push(Entry { name: entry.file_name().to_string_lossy().into_owned(), path: entry.path(), stat: stat_of(&meta) });
+            let Ok(name) = entry.file_name().into_string() else { continue };
+            let is_dir = entry.file_type().is_ok_and(|t| t.is_dir());
+            let stat = entry.metadata().map_or(Stat { is_dir, len: 0, modified: None }, |m| Stat { is_dir, ..stat_of(&m) });
+            out.push(Entry { name, path: entry.path(), stat });
         }
         Ok(out)
     }
@@ -188,6 +201,10 @@ impl FileSystem for Native {
 
     fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
         std::fs::canonicalize(path)
+    }
+
+    fn copy(&self, from: &Path, to: &Path) -> io::Result<u64> {
+        std::fs::copy(from, to)
     }
 
     fn flush(&self, path: &Path) -> io::Result<()> {
@@ -209,9 +226,18 @@ enum Node {
 /// Files in memory. Folders exist explicitly, as on a disk: a write into a missing
 /// folder fails. The change times count up from the epoch by one microsecond per
 /// write (the clock of the browser is not read).
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct MemoryFs {
+    id: u64,
     nodes: Mutex<(BTreeMap<PathBuf, Node>, u64)>,
+}
+
+static MEMORY_IDS: AtomicU64 = AtomicU64::new(1);
+
+impl Default for MemoryFs {
+    fn default() -> MemoryFs {
+        MemoryFs { id: MEMORY_IDS.fetch_add(1, Ordering::Relaxed), nodes: Mutex::default() }
+    }
 }
 
 fn not_found(path: &Path) -> io::Error {
@@ -383,6 +409,27 @@ impl FileSystem for MemoryFs {
 
     fn flush(&self, path: &Path) -> io::Result<()> {
         self.stat(path).map(|_| ())
+    }
+
+    /// Without `.` and `..`, taken away from the path as given: there is no current
+    /// folder (a rooted path stays without a drive on Windows).
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        let mut out = PathBuf::new();
+        for part in path.components() {
+            match part {
+                Component::CurDir => {}
+                Component::ParentDir => {
+                    out.pop();
+                }
+                part => out.push(part.as_os_str()),
+            }
+        }
+        self.stat(&out)?;
+        Ok(out)
+    }
+
+    fn id(&self) -> u64 {
+        self.id
     }
 }
 
