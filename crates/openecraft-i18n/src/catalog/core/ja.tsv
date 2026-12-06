@@ -19,6 +19,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
+A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -706,6 +707,7 @@ Hand	手動
 Hardware version	ハードウェアバージョン
 Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どおり、SVG)
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
+Harnesses and cable accessories bound to the device of their tag	ハーネスとケーブルの付属品をタグのデバイスに結び付けました
 Hazardous area zone	危険区域
 Heat exchanger	熱交換器
 Heater	ヒーター

@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
+A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
@@ -721,6 +722,7 @@ Hand	Ручное
 Hardware version	Версия аппаратного обеспечения
 Harness nailboard drawing to scale (SVG)	Чертёж плаза жгута в масштабе (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Жгут {}: соединение {} – {} отсутствует на схеме
+Harnesses and cable accessories bound to the device of their tag	Жгуты и принадлежности кабелей привязаны к устройству своего обозначения
 Harnesses in 3D (SolidCraft)	Жгуты в 3D (SolidCraft)
 Hazardous area zone	Взрывоопасная зона
 Heat exchanger	Теплообменник

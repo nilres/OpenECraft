@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
+A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
@@ -721,6 +722,7 @@ Hand	Hand
 Hardware version	Hardwareversie
 Harness nailboard drawing to scale (SVG)	Spijkerbordtekening van de kabelboom op schaal (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: verbinding {} – {} bestaat niet in het schema
+Harnesses and cable accessories bound to the device of their tag	Kabelbomen en kabeltoebehoren gekoppeld aan het apparaat van hun aanduiding
 Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Warmtewisselaar
