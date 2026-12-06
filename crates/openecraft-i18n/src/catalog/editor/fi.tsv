@@ -1154,6 +1154,7 @@ Inserted {}	Liitetty {}
 Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
 Install OpenECraft {}	Asenna OpenECraft {}
+Install OpenECraft {} by hand	Asenna OpenECraft {} käsin
 Install update	Asenna päivitys
 Install updates automatically	Asenna päivitykset automaattisesti
 Installation conditions of the conductors	Johtimien asennusolosuhteet
@@ -1626,6 +1627,7 @@ Open or create a project first	Avaa tai luo ensin projekti
 Open project	Avaa projekti
 Open project server	Avaa projektipalvelin
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Avaa projekteja ja tiedostoja Autodesk Vaultista, tallenna projekti, viennit ja 3D-mallit Vaultiin
+Open the disk image	Avaa levykuva
 Open the project	Avaa projekti
 Open the selection: its properties, in the floor plan its face	Avaa valinta: sen ominaisuudet, pohjapiirroksessa sen puoli
 Open to {}: wires cross beside the mounting plates	Avoin kohteeseen {}: johdot kulkevat asennuslevyjen vierestä
@@ -1653,6 +1655,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft on 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft on päivitetty versioon {}. Nämä ovat viimeksi käyttämäsi version jälkeen julkaistujen versioiden uudet ominaisuudet:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} on saatavilla
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} on ladattu, mutta sitä ei voitu asentaa
 OpenECraft {} is installed and starts next time	OpenECraft {} on asennettu ja käynnistyy seuraavalla kerralla
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} asennetaan, kun suljet OpenECraftin
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} ei asennu, kun suljet OpenECraftin tällä kertaa
@@ -1668,6 +1671,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Avataan {}…
 Opens	Avautuu
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
+Opens the downloaded disk image: drag OpenECraft into Applications	Avaa ladatun levykuvan: vedä OpenECraft Apit-kansioon
 Opens the page of the release	Avaa julkaisun sivun
 Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
@@ -2511,6 +2515,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Laitteet eivät mahdu kiskolle
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simulaation laitteet tiloineen, jännitteineen ja virtoineen sekä projektin skenaariot
 The dictionary is empty: collect the texts from the project.	Sanakirja on tyhjä: kerää tekstit projektista.
+The disk image could not be opened	Levykuvaa ei voitu avata
 The door seen from the front: door devices and cutouts	Ovi edestä katsottuna: ovilaitteet ja aukot
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Ovi sisältä katsottuna (peilattuna): johtokourut ja johdotus oven takana
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementti piirretään vain, kun tämä teksti paikkamerkkeineen ei ole tyhjä, esim. revisiotaulukon rivit
@@ -2890,6 +2895,7 @@ inherited: {}	peritty: {}
 kW	kW
 known	tunnettu
 low side at the rear	matala puoli takana
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS ei anna OpenECraftin korvata kohdetta {}: salli OpenECraft kohdassa Järjestelmäasetukset › Yksityisyys ja suojaus › Apin hallinta tai asenna ladattu versio käsin
 male	uros
 manual	manuaalinen
 max. {} °C	enint. {} °C
