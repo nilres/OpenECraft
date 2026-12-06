@@ -2229,7 +2229,7 @@ Section, exploded view and dimensions below belong to view 1.	Разрез, ра
 See-through PV modules	Прозрачные модули ФЭ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вид со стороны сочленения; цвета соответствуют проводам и жилам кабелей на контактах.
 Segment {}	Сегмент {}
-Segment {} shares its id with another segment and cannot be changed here	Участок {} имеет тот же ID, что и другой участок, и не может быть изменён здесь
+Segment {} shares its id with another segment and cannot be changed here	Сегмент {} имеет тот же ID, что и другой сегмент, и не может быть изменён здесь
 Segments	Участки
 Segregation	Разделение
 Segregation factor	Коэффициент разделения
@@ -2623,8 +2623,8 @@ The wires get the free cores of the cable in order (left to right)	Провод�
 The wires of the connection take these values again	Провода соединения снова получают эти значения
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
-There are several planned devices {} in the segment: change the tag of one of them	На участке несколько запланированных устройств {}: измените обозначение одного из них
-There are several segments {}: rename one of them	Есть несколько участков {}: переименуйте один из них
+There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
+There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 Thickness	Толщина
 Thinner air needs more air flow	Разреженный воздух требует большего расхода воздуха

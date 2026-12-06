@@ -2230,7 +2230,7 @@ Section, exploded view and dimensions below belong to view 1.	Sezione, vista esp
 See-through PV modules	Moduli FV trasparenti
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista sulle facce di accoppiamento; i colori sono quelli dei fili e dei conduttori del cavo ai pin.
 Segment {}	Segmento {}
-Segment {} shares its id with another segment and cannot be changed here	Il tratto {} ha lo stesso ID di un altro tratto e non può essere modificato qui
+Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
 Segments	Tratti
 Segregation	Separazione
 Segregation factor	Fattore di separazione
@@ -2624,8 +2624,8 @@ The wires get the free cores of the cable in order (left to right)	I conduttori 
 The wires of the connection take these values again	I conduttori del collegamento assumono di nuovo questi valori
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
-There are several planned devices {} in the segment: change the tag of one of them	Nel tratto ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
-There are several segments {}: rename one of them	Ci sono più tratti {}: rinominane uno
+There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
+There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
 Thickness	Spessore
 Thinner air needs more air flow	L'aria più rarefatta richiede una maggiore portata d'aria

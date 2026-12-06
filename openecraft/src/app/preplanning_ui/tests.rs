@@ -50,6 +50,13 @@ fn the_pane_shows_a_segment_without_asking_the_app_or_writing() {
     assert!(!out.import && out.export.is_none());
     assert_eq!(st.selected, Some(plant));
     assert_eq!((session.history.rev, session.has_open_ops()), (rev, false));
+    // A power that is no number (never equal to itself) is no edit of a frame.
+    session.prj.legacy_mut().preplanning.segments[0].devices[0].power = f32::NAN;
+    session.commit(true);
+    let rev = session.history.rev;
+    frame(&mut session, &plugins, &mut st, &macros);
+    frame(&mut session, &plugins, &mut st, &macros);
+    assert_eq!((session.history.rev, session.has_open_ops(), st.message.as_str()), (rev, false, ""));
 }
 
 #[test]
@@ -58,10 +65,10 @@ fn every_action_is_one_undo_step() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut st = PreplanningUi::default();
     let run = |session: &mut Session, st: &mut PreplanningUi, a: Action| one_step(session, &plugins, st, &macros, a);
-    run(&mut session, &mut st, Action::AddSegment(0));
+    run(&mut session, &mut st, Action::AddSegment(None));
     let top = st.selected.unwrap();
     assert_eq!(pp::path(&session.prj, top), tr_fmt!("Segment {}", 1));
-    run(&mut session, &mut st, Action::AddSegment(plant));
+    run(&mut session, &mut st, Action::AddSegment(Some(plant)));
     let sub = st.selected.unwrap();
     assert_eq!(pp::path(&session.prj, sub), format!("Plant/{}", tr_fmt!("Segment {}", 1)));
     run(&mut session, &mut st, Action::AddDevice(plant));
@@ -100,22 +107,34 @@ fn every_action_is_one_undo_step() {
 }
 
 #[test]
-fn typing_in_a_field_is_one_open_edit_and_one_undo_step() {
+fn typing_in_a_field_is_one_open_edit_and_one_undo_step_when_the_field_is_left() {
     let (mut session, plant, _) = setup();
     let before = project(&session);
     let rev = session.history.rev;
     let mut st = PreplanningUi::default();
-    for name in ["P", "Pu", "Pump house "] {
+    // Typing the name over several frames, then the next field takes the focus.
+    for (name, done) in [("P", false), ("Pu", false), ("Pump house", true)] {
         let mut pre = session.prj.preplanning.clone();
-        pre.segments[0].name = name.trim().into();
-        pre.segments[0].devices[0].power += 1.0;
-        open_edit(&mut session, &mut st, pre);
+        pre.segments[0].name = name.into();
+        Edited { changed: true, done: false }.apply(&mut session, &mut st, pre);
+        assert_eq!(session.history.rev, rev, "open while typing");
+        let same = session.prj.preplanning.clone();
+        Edited { changed: false, done }.apply(&mut session, &mut st, same);
     }
-    assert!(session.has_open_ops() && st.message.is_empty());
-    assert!(session.commit(true));
-    assert_eq!(session.history.rev, rev + 1);
+    assert_eq!((session.history.rev, session.has_open_ops()), (rev + 1, false));
+    let named = project(&session);
+    // Dragging the power: one more step.
+    for _ in 0..3 {
+        let mut pre = session.prj.preplanning.clone();
+        pre.segments[0].devices[0].power += 1.0;
+        Edited { changed: true, done: false }.apply(&mut session, &mut st, pre);
+    }
+    assert!(session.commit(true) && st.message.is_empty());
+    assert_eq!(session.history.rev, rev + 2);
     let s = pp::segment(&session.prj, plant).unwrap();
     assert_eq!((s.name.as_str(), s.devices[0].power), ("Pump house", 3.0));
+    session.undo();
+    assert_eq!(project(&session), named);
     session.undo();
     assert_eq!(project(&session), before);
 }
@@ -133,12 +152,17 @@ fn refused_actions_change_nothing_and_say_why() {
         pre.segments.push(Segment { id: 901, name: "Twin".into(), ..Default::default() });
         pre.segments.push(Segment { id: 0, name: "Zero".into(), ..Default::default() });
         pre.segments.push(Segment { id: 902, name: "Tags".into(), devices: vec![PlannedDevice { tag: "-M1".into(), ..Default::default() }; 2], ..Default::default() });
+        // The plugin trims the path it is given: "Unit " would name "Unit".
+        pre.segments.push(Segment { id: 903, name: "Unit ".into(), ..Default::default() });
+        pre.segments.push(Segment { id: 904, name: "Unit".into(), ..Default::default() });
     }
     session.commit(true);
     let (before, rev) = (project(&session), session.history.rev);
     let cases = [
         (Action::RemoveSegment(plant), tr_fmt!("There are several segments {}: rename one of them", "Plant")),
-        (Action::AddSegment(901), tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", "Twin")),
+        (Action::AddSegment(Some(901)), tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", "Twin")),
+        (Action::AddSegment(Some(0)), tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", "Zero")),
+        (Action::RemoveSegment(903), tr_fmt!("There are several segments {}: rename one of them", "Unit ")),
         (Action::Generate(Some(901)), tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", "Twin")),
         (Action::RemoveSegment(0), tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", "Zero")),
         (Action::RemoveDevice(902, 0), tr_fmt!("There are several planned devices {} in the segment: change the tag of one of them", "-M1")),
@@ -157,10 +181,10 @@ fn refused_actions_change_nothing_and_say_why() {
     st.selected = Some(901);
     let mut pre = session.prj.preplanning.clone();
     let mut actions = Vec::new();
-    egui::Context::default().run_ui(egui::RawInput::default(), |ui| preplanning_segment(&session, &mut st, &macros, &mut pre, &mut actions, ui)).drop_without_applying_deltas();
+    egui::Context::default().run_ui(egui::RawInput::default(), |ui| preplanning_segment(&session, &mut st, &macros, &mut pre, &mut Edited::default(), &mut actions, ui)).drop_without_applying_deltas();
     assert_eq!(pre, session.prj.preplanning);
     plugins.set_enabled("preplanning", false);
-    preplanning_action(&mut session, &plugins, &mut st, &macros, Action::AddSegment(0));
+    preplanning_action(&mut session, &plugins, &mut st, &macros, Action::AddSegment(None));
     assert_eq!(st.message, tr("The pre-planning plugin is switched off"));
     assert_eq!((project(&session), session.history.rev), (before, rev));
 }

@@ -2230,7 +2230,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
-Segment {} shares its id with another segment and cannot be changed here	A(z) {} szakasz azonosítója megegyezik egy másik szakaszéval, ezért itt nem módosítható
+Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
@@ -2624,8 +2624,8 @@ The wires get the free cores of the cable in order (left to right)	A vezetékek 
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
 Theme	Téma
-There are several planned devices {} in the segment: change the tag of one of them	A szakaszban több {} tervezett készülék van: módosítsa az egyik azonosítóját
-There are several segments {}: rename one of them	Több {} szakasz van: nevezze át az egyiket
+There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
+There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges

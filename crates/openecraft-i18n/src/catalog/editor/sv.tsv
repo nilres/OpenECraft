@@ -2230,7 +2230,7 @@ Section, exploded view and dimensions below belong to view 1.	Snitt, sprängvy o
 See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment {}	Segment {}
-Segment {} shares its id with another segment and cannot be changed here	Avsnitt {} har samma id som ett annat avsnitt och kan inte ändras här
+Segment {} shares its id with another segment and cannot be changed here	Segmentet {} har samma id som ett annat segment och kan inte ändras här
 Segments	Avsnitt
 Segregation	Separation
 Segregation factor	Separationsfaktor
@@ -2624,8 +2624,8 @@ The wires get the free cores of the cable in order (left to right)	Ledningarna f
 The wires of the connection take these values again	Förbindelsens ledningar får de här värdena igen
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
-There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i avsnittet: ändra beteckningen på en av dem
-There are several segments {}: rename one of them	Det finns flera avsnitt {}: byt namn på ett av dem
+There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
+There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
 Thickness	Tjocklek
 Thinner air needs more air flow	Tunnare luft kräver större luftflöde

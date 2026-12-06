@@ -2230,7 +2230,7 @@ Section, exploded view and dimensions below belong to view 1.	Corte, vista explo
 See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment {}	Segmento {}
-Segment {} shares its id with another segment and cannot be changed here	O trecho {} tem o mesmo ID de outro trecho e não pode ser alterado aqui
+Segment {} shares its id with another segment and cannot be changed here	O segmento {} tem o mesmo ID de outro segmento e não pode ser alterado aqui
 Segments	Trechos
 Segregation	Segregação
 Segregation factor	Fator de segregação
@@ -2624,8 +2624,8 @@ The wires get the free cores of the cable in order (left to right)	Os fios receb
 The wires of the connection take these values again	Os fios da conexão recebem esses valores novamente
 Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, medidas e barramentos são definidos no painel Edifícios.
 Theme	Tema
-There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no trecho: altere a identificação de um deles
-There are several segments {}: rename one of them	Há vários trechos {}: renomeie um deles
+There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
+There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:
 Thickness	Espessura
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar

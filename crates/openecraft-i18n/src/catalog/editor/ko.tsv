@@ -2190,7 +2190,7 @@ Section, exploded view and dimensions below belong to view 1.	아래의 단면, 
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
-Segment {} shares its id with another segment and cannot be changed here	구간 {}은(는) 다른 구간과 ID가 같아 여기서 변경할 수 없습니다
+Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
 Segments	구간
 Segregation	분리
 Segregation factor	분리 계수
@@ -2577,8 +2577,8 @@ The wires get the free cores of the cable in order (left to right)	전선은 케
 The wires of the connection take these values again	연결의 전선이 이 값을 다시 받습니다
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.
 Theme	테마
-There are several planned devices {} in the segment: change the tag of one of them	구간에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
-There are several segments {}: rename one of them	구간 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
+There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
+There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
 Thickness	두께
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다

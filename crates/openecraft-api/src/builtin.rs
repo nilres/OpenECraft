@@ -47,7 +47,7 @@ pub mod templates;
 pub mod terminals;
 pub mod wiring;
 mod lifecycle;
-mod preplanning;
+pub mod preplanning;
 #[cfg(test)]
 pub mod testing;
 #[cfg(test)]

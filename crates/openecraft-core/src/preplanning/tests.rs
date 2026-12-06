@@ -130,3 +130,13 @@ fn a_segment_of_id_0_is_not_the_parent_of_the_top_level() {
     assert_eq!(structure(&prj, unit), ("A1".to_string(), String::new()), "nothing inherited from the segment of id 0");
     assert_eq!(full_tag(&prj, unit, &d), full_tag(&prj, plant, &d));
 }
+
+#[test]
+fn a_power_that_is_no_number_is_imported_as_0() {
+    let mut prj = demo_project();
+    let row = |tag: &str, power: &str| ["Plant", tag, "", "", power, "", "", ""].map(String::from).to_vec();
+    let rows = vec![HEADER.map(String::from).to_vec(), row("-M1", "nan"), row("-M2", "inf"), row("-M3", "-2"), row("-M4", "1,5")];
+    assert_eq!(import_rows(&mut prj, &rows), Ok((1, 4, 0)));
+    let powers: Vec<f32> = prj.preplanning.segments[0].devices.iter().map(|d| d.power).collect();
+    assert_eq!(powers, [0.0, 0.0, 0.0, 1.5]);
+}

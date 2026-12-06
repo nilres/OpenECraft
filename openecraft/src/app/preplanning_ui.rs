@@ -44,8 +44,8 @@ pub(super) struct PreplanningOut {
 /// What the user did in the pane, done after drawing as one undo step each.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) enum Action {
-    /// Adds a segment below the segment (id; 0: at the top level).
-    AddSegment(u64),
+    /// Adds a segment below the segment (id; `None`: at the top level).
+    AddSegment(Option<u64>),
     /// Removes the segment with everything below it.
     RemoveSegment(u64),
     /// Adds a planned device to the segment.
@@ -66,14 +66,15 @@ pub(super) fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mu
     let mut export = None;
     let mut actions = Vec::new();
     let mut pre = session.prj.preplanning.clone();
+    let mut edited = Edited::default();
     ui.scope(|ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Segment")).on_hover_text(tr("At the top level")).clicked() {
-                actions.push(Action::AddSegment(0));
+                actions.push(Action::AddSegment(None));
             }
             let sel = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some());
             if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Plus, tr("Sub-segment"))).inner.clicked() {
-                actions.extend(sel.map(Action::AddSegment));
+                actions.extend(sel.map(|p| Action::AddSegment(Some(p))));
             }
             if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Remove segment"))).inner.on_hover_text(tr("With everything below it")).clicked() {
                 actions.extend(sel.map(Action::RemoveSegment));
@@ -100,7 +101,7 @@ pub(super) fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mu
                 preplanning_tree(session, st, ui);
             });
             ui.separator();
-            ui.vertical(|ui| preplanning_segment(session, st, macros, &mut pre, &mut actions, ui));
+            ui.vertical(|ui| preplanning_segment(session, st, macros, &mut pre, &mut edited, &mut actions, ui));
         });
     });
     match export {
@@ -111,11 +112,47 @@ pub(super) fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mu
         Some(false) => out.export = Some(("preplanning.csv".into(), ("CSV", "csv"), pp::csv(&session.prj).into_bytes())),
         None => {}
     }
-    open_edit(session, st, pre);
+    edited.apply(session, st, pre);
     for a in actions {
         preplanning_action(session, plugins, st, macros, a);
     }
     out
+}
+
+/// What the fields of the pane did in a frame: told by the widgets, not by comparing the
+/// pre-planning (a power that is no number never equals itself).
+#[derive(Default)]
+struct Edited {
+    /// A field changed its value.
+    changed: bool,
+    /// A field was left (another one took the focus, or a choice was made): the edit is done.
+    done: bool,
+}
+
+impl Edited {
+    /// Notes a text field of [`typed_text`]; gives its typed text when it changed.
+    fn text(&mut self, (r, typed): (egui::Response, Option<String>)) -> Option<String> {
+        self.changed |= typed.is_some();
+        self.done |= r.lost_focus();
+        typed
+    }
+
+    /// Notes another widget; `done`: its change is done at once.
+    fn widget(&mut self, r: &egui::Response, done: bool) {
+        self.changed |= r.changed();
+        self.done |= r.lost_focus() || (done && r.changed());
+    }
+
+    /// Opens the edit `after` when a field changed and commits it when a field was left, so that
+    /// tabbing from one field to the next makes one undo step per field.
+    fn apply(self, session: &mut Session, st: &mut PreplanningUi, after: Preplanning) {
+        if self.changed {
+            open_edit(session, st, after);
+        }
+        if self.done && session.has_open_ops() {
+            session.commit(true);
+        }
+    }
 }
 
 /// The pre-planning `after` instead of the project's, as an edit that stays open while the user
@@ -146,7 +183,8 @@ fn exact(prj: &Project, id: u64) -> Result<(), String> {
 fn path_of(prj: &Project, id: u64) -> Result<String, String> {
     exact(prj, id)?;
     let path = pp::path(prj, id);
-    if prj.preplanning.segments.iter().filter(|s| pp::path(prj, s.id) == path).count() > 1 {
+    // The plugin trims the path it is given: a name with outer blanks may name another segment, or none.
+    if openecraft_api::builtin::preplanning::find(prj, &path) != Ok(id) || prj.preplanning.segments.iter().filter(|s| pp::path(prj, s.id) == path).count() > 1 {
         return Err(tr_fmt!("There are several segments {}: rename one of them", path));
     }
     Ok(path)
@@ -203,13 +241,14 @@ pub(super) fn preplanning_action(session: &mut Session, plugins: &Plugins, st: &
     st.message = done.unwrap_or_else(|e| e);
 }
 
-/// Adds a segment below `parent` (0: at the top level) with the first free name; gives its id.
-fn add_segment(session: &mut Session, plugins: &Plugins, parent: u64) -> Result<u64, String> {
+/// Adds a segment below `parent` (`None`: at the top level) with the first free name; gives its id.
+fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>) -> Result<u64, String> {
     let prj = &session.prj;
     let mut args = json!({});
-    if parent != 0 {
-        args["parent"] = path_of(prj, parent)?.into();
+    if let Some(p) = parent {
+        args["parent"] = path_of(prj, p)?.into();
     }
+    let parent = parent.unwrap_or(0);
     let taken = |n: &str| prj.preplanning.segments.iter().any(|s| s.parent == parent && s.name == n);
     let name = (1..).map(|n| tr_fmt!("Segment {}", n)).find(|n| !taken(n)).unwrap_or_default();
     args["name"] = name.clone().into();
@@ -276,7 +315,7 @@ fn unsigned(t: &str) -> String {
 }
 
 /// Draws the selected segment into `pre`, the pre-planning as edited; buttons add to `actions`.
-fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &MacroLibrary, pre: &mut Preplanning, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
+fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &MacroLibrary, pre: &mut Preplanning, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
     let Some(id) = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some()) else {
         ui.weak(tr("Select a segment."));
         return;
@@ -307,7 +346,7 @@ fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &Macro
     ui.add_enabled_ui(editable.is_ok(), |ui| {
         egui::Grid::new("pp_seg").num_columns(2).show(ui, |ui| {
             ui.label(tr("Name"));
-            if let (_, Some(t)) = typed_text(ui, ("pp_name", id), &s.name, trimmed, "", 200.0) {
+            if let Some(t) = edited.text(typed_text(ui, ("pp_name", id), &s.name, trimmed, "", 200.0)) {
                 let t = trimmed(&t);
                 if !t.is_empty() && !t.contains(pp::PATH_SEP) {
                     s.name = t;
@@ -315,17 +354,17 @@ fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &Macro
             }
             ui.end_row();
             ui.label(tr("Description"));
-            if let (_, Some(t)) = typed_text(ui, ("pp_description", id), &s.description, trimmed, "", 200.0) {
+            if let Some(t) = edited.text(typed_text(ui, ("pp_description", id), &s.description, trimmed, "", 200.0)) {
                 s.description = trimmed(&t);
             }
             ui.end_row();
             ui.label(tr("Function (=)"));
-            if let (_, Some(t)) = typed_text(ui, ("pp_function", id), &s.function, unsigned, &inh_f, 200.0) {
+            if let Some(t) = edited.text(typed_text(ui, ("pp_function", id), &s.function, unsigned, &inh_f, 200.0)) {
                 s.function = unsigned(&t);
             }
             ui.end_row();
             ui.label(tr("Location (+)"));
-            if let (_, Some(t)) = typed_text(ui, ("pp_location", id), &s.location, unsigned, &inh_l, 200.0) {
+            if let Some(t) = edited.text(typed_text(ui, ("pp_location", id), &s.location, unsigned, &inh_l, 200.0)) {
                 s.location = unsigned(&t);
             }
             ui.end_row();
@@ -339,20 +378,26 @@ fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &Macro
                 ui.end_row();
                 for (i, d) in s.devices.iter_mut().enumerate() {
                     for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
-                        if let (_, Some(t)) = typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width) {
+                        if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
                             *field = trimmed(&t);
                         }
                     }
-                    ui.add(egui::DragValue::new(&mut d.power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
+                    // A power that is no number shows as 0 and is kept until the user sets one.
+                    let mut power = if d.power.is_finite() { d.power } else { 0.0 };
+                    let r = ui.add(egui::DragValue::new(&mut power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
+                    if r.changed() {
+                        d.power = power;
+                    }
+                    edited.widget(&r, false);
                     for (key, field, width) in [("voltage", &mut d.voltage, 55.0), ("part", &mut d.part, 90.0)] {
-                        if let (_, Some(t)) = typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width) {
+                        if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
                             *field = trimmed(&t);
                         }
                     }
                     egui::ComboBox::from_id_salt(("pp_macro", id, i)).width(110.0).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut d.macro_name, String::new(), "–");
+                        edited.widget(&ui.selectable_value(&mut d.macro_name, String::new(), "–"), true);
                         for m in &page_macros {
-                            ui.selectable_value(&mut d.macro_name, m.clone(), m);
+                            edited.widget(&ui.selectable_value(&mut d.macro_name, m.clone(), m), true);
                         }
                     });
                     match tags.get(i) {

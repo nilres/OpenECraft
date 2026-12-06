@@ -342,7 +342,7 @@ pub fn import_rows(prj: &mut Project, rows: &[Vec<String>]) -> Result<(usize, us
             }
             continue;
         }
-        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse().unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7) };
+        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse::<f32>().ok().filter(|p| p.is_finite() && *p >= 0.0).unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7) };
         match s.devices.iter_mut().find(|x| x.tag == tag) {
             Some(x) => {
                 if *x != d {
