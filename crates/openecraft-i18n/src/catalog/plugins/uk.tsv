@@ -70,6 +70,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Призначає визначення функції розміщеному символу (позначення та схема переносяться)
 Asynchronous motors add to the short-circuit current	Асинхронні двигуни збільшують струм короткого замикання
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Автоматична апаратна конфігурація: станції для CPU і шинних з’єднувачів, шинні системи, плати до станцій, слоти, початкові адреси, адреси точок, IP-адреси та лінійна топологія
+AutomationML content	Вміст AutomationML
 Back to the default rules first	Спочатку повернутися до стандартних правил
 Back to the default strategy first	Спочатку повернутися до стандартної стратегії
 Back to the place above the project name	Повернути на місце над назвою проєкту

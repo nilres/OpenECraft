@@ -215,14 +215,14 @@ impl Project {
                 }
                 if !cable_symbol {
                     s.cable_ref = Default::default();
-                } else if cables.tag_of(s.cable_ref.0) != Some(s.tag.as_str()) {
+                } else if cables.id_of(&s.tag) != s.cable_ref.0 {
                     s.cable_ref = crate::model::device_ref::CableRef(cables.id_of(&s.tag));
                 }
             },
             |cables, text, r| {
                 if text.is_empty() {
                     *r = Default::default();
-                } else if cables.tag_of(r.0) != Some(text.as_str()) {
+                } else if cables.id_of(text) != r.0 {
                     *r = crate::model::device_ref::CableRef(cables.id_of(text));
                 }
             },

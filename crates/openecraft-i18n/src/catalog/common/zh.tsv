@@ -258,6 +258,7 @@ Identifier	标识
 Identifying letter	标识字母
 Image	图像
 Import	导入
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Incomplete	不完整
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
@@ -711,6 +712,7 @@ Tested by	测试人
 Text	文本
 Text to find	要查找的文本
 Texts	文本
+The PLC plugin is switched off	PLC 插件已关闭
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向

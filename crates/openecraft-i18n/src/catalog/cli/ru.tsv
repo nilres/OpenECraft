@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Файл архива (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Назначает изделие устройству (из проекта, встроенного каталога или сервера изделий)
 Author of comments without one (default: the user name)	Автор комментариев без автора (по умолчанию: имя пользователя)
-AutomationML content instead of a file	Содержимое AutomationML вместо файла
 AutomationML file	Файл AutomationML
 CSV content instead of a file	Содержимое CSV вместо файла
 CSV file	Файл CSV
@@ -101,7 +100,6 @@ Id of the plugin to disable	Идентификатор отключаемого 
 Id of the plugin to enable	Идентификатор включаемого плагина
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Импортирует чертёж DWG (AutoCAD R12 … 2018) как графику (линии, дуги, тексты, блоки) на новый лист схемы
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Импортирует чертёж DXF как графику (линии, дуги, тексты, блоки) на новый лист схемы
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Импортирует файл изделий на сервер изделий; изображения и макросы файла EDZ сохраняются вместе с их изделиями
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Импортирует описания устройств из файла GSDML (PROFINET) или ESI (EtherCAT) в проект
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ничего не импортирует: сообщает, что нужно знать перед импортом (например, сколько листов не помещается в свою область чертежа) и какие параметры есть у импортёра

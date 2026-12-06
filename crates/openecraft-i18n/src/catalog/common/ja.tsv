@@ -258,6 +258,7 @@ Identifier	識別子
 Identifying letter	識別文字
 Image	画像
 Import	インポート
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Incomplete	未完了
 Input	入力
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
@@ -711,6 +712,7 @@ Tested by	試験者
 Text	テキスト
 Text to find	検索するテキスト
 Texts	テキスト
+The PLC plugin is switched off	PLCのプラグインがオフになっています
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる

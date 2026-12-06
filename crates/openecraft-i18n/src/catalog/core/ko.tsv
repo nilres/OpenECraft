@@ -19,8 +19,8 @@
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
-A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
+A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다

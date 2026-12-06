@@ -128,6 +128,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: create_bus_cables,
     },
     CtxSpec {
+        name: "import_automationml",
+        help: tr_const!("Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments"),
+        params: &[param("text", Kind::Str, tr_const!("AutomationML content"))],
+        run: import_automationml,
+    },
+    CtxSpec {
         name: "disconnect_port",
         help: tr_const!("Removes the bus connection of a port"),
         params: &[param("port", Kind::Str, tr_const!("Port as station:port"))],
@@ -251,8 +257,10 @@ fn configure_plc_hardware(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
-        if name.is_empty() {
+        // A station's own name as stored (an import keeps spaces) before the trimmed one of a new station.
+        let raw = a.req("name");
+        let name = if prj.plc.station(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.station(&name).is_none() {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
         let kind = a.str("kind").map(|k| StationKind::parse(k).ok_or_else(|| tr_fmt!("Unknown station kind: {}", k))).transpose()?;
@@ -355,7 +363,11 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
+        let raw = a.req("name");
+        let name = if prj.plc.network(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.network(&name).is_none() {
+            return Err(tr_fmt!("Missing parameter: {}", "name"));
+        }
         if a.flag("remove") {
             if prj.plc.network(&name).is_none() {
                 return Err(tr_fmt!("No bus system {}", name));
@@ -415,6 +427,15 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Port {} is not connected", p));
         }
         Ok(hardware_json(prj))
+    })
+}
+
+fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let r = openecraft_core::aml::import(prj, a.req("text"))?;
+        let mut v = hardware_json(prj);
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts });
+        Ok(v)
     })
 }
 

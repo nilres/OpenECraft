@@ -21,6 +21,8 @@ pub(super) enum PaneRequest {
     MoveTo(Pane, u32),
     /// Out of its window into the main window.
     Back(Pane),
+    /// To a tab on its edge of the dock.
+    Hide(Pane),
 }
 
 /// Draws the panes of the tile tree with the app.
@@ -60,7 +62,7 @@ impl egui_tiles::Behavior<Pane> for PlainTab {
 }
 
 /// The icon of a pane (of the command that shows it).
-fn pane_icon(pane: Pane) -> Icon {
+pub(super) fn pane_icon(pane: Pane) -> Icon {
     crate::commands::for_pane(pane).map(|c| crate::commands::def(c).icon).unwrap_or(Icon::File)
 }
 
@@ -165,6 +167,11 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
                 self.request = Some(PaneRequest::Float(pane));
                 ui.close();
             }
+            let hide = crate::commands::def(Cmd::HidePane);
+            if self.host.is_none() && closable && pane.edge().is_some() && icons::text_button(ui, hide.icon, tr(hide.title)).on_hover_text(tr(hide.tip)).clicked() {
+                self.request = Some(PaneRequest::Hide(pane));
+                ui.close();
+            }
             if own_windows && (closable || pane == Pane::Page) && !matches!(pane, Pane::Project(_)) {
                 let alone = self.host.is_some() && tabs.children.len() == 1 && self.documents_in_window(tiles) == 1;
                 if !alone && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
@@ -233,6 +240,7 @@ impl Docked<'_> {
 impl App {
     /// The panes of the workspace as the user arranged them.
     pub(super) fn docked(&mut self, ui: &mut egui::Ui, idx: &Index) {
+        let edges = self.edge_tabs(ui);
         let mut tree = std::mem::replace(&mut self.dock, egui_tiles::Tree::empty(egui::Id::unique("dock_swap")));
         let request = self.tree_ui(ui, idx, &mut tree, None);
         if tree.root().is_none() || dock::panes(&tree).is_empty() {
@@ -246,6 +254,7 @@ impl App {
         if let Some(r) = request {
             self.pane_request(r, None);
         }
+        self.edge_peek(ui.ctx(), idx, edges);
     }
 
     /// Draws a tree of panes: the main window's (`host` `None`) or a window's of panes.
@@ -316,6 +325,7 @@ impl App {
                 self.shell.windows.back(&mut self.dock, p);
                 self.show_pane(p);
             }
+            PaneRequest::Hide(p) => self.hide_pane(p),
         }
     }
 
@@ -327,7 +337,7 @@ impl App {
             self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
         } else {
             // A pane docked in the workspace switched to is shown there only.
-            self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none());
+            self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none() && !self.shell.hidden.contains(*p));
         }
         let idx = std::mem::take(&mut self.session.index);
         let screen = ctx.content_rect();

@@ -263,6 +263,7 @@ Identifier	Tunniste
 Identifying letter	Tunnuskirjain
 Image	Kuva
 Import	Tuonti
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Incomplete	Keskeneräinen
 Input	Tulo
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
@@ -718,6 +719,7 @@ Tested by	Testaaja
 Text	Teksti
 Text to find	Etsittävä teksti
 Texts	Tekstit
+The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti

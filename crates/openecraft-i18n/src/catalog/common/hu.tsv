@@ -263,6 +263,7 @@ Identifier	Azonosító
 Identifying letter	Kódbetű
 Image	Kép
 Import	Importálás
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Incomplete	Hiányos
 Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
@@ -718,6 +719,7 @@ Tested by	Vizsgálta
 Text	Szöveg
 Text to find	Keresendő szöveg
 Texts	Szövegek
+The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén

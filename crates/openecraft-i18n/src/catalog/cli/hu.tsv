@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Archívumfájl (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Alkatrészt rendel egy készülékhez (a projektből, a beépített katalógusból vagy az alkatrészszerverről)
 Author of comments without one (default: the user name)	A szerző nélküli megjegyzések szerzője (alapértelmezés: a felhasználónév)
-AutomationML content instead of a file	AutomationML-tartalom fájl helyett
 AutomationML file	AutomationML-fájl
 CSV content instead of a file	CSV-tartalom fájl helyett
 CSV file	CSV-fájl
@@ -101,7 +100,6 @@ Id of the plugin to disable	A letiltandó bővítmény azonosítója
 Id of the plugin to enable	Az engedélyezendő bővítmény azonosítója
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	DWG-rajzot (AutoCAD R12 … 2018) importál grafikaként (vonalak, ívek, szövegek, blokkok) egy új kapcsolásirajz-oldalra
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	DXF-rajzot importál grafikaként (vonalak, ívek, szövegek, blokkok) egy új kapcsolásirajz-oldalra
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Alkatrészfájlt importál az alkatrészszerverre; az EDZ-fájl képei és makrói az alkatrészeikkel együtt tárolódnak
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Eszközleírásokat importál GSDML- (PROFINET) vagy ESI- (EtherCAT) fájlból a projektbe
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Semmit sem importál: megmondja, mit kell tudni az importálás előtt (pl. hány lap nem fér el az oldalán), és milyen paraméterei vannak az importálónak

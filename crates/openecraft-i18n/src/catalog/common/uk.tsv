@@ -263,6 +263,7 @@ Identifier	Ідентифікатор
 Identifying letter	Літерний код
 Image	Зображення
 Import	Імпорт
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Імпортує апаратну конфігурацію ПЛК з AutomationML (напр. експортовану з TIA Portal): станції, модулі, адреси, підмережі, з’єднання портів і коментарі змінних
 Incomplete	Не завершено
 Input	Вхід
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
@@ -718,6 +719,7 @@ Tested by	Перевірив
 Text	Текст
 Text to find	Текст для пошуку
 Texts	Тексти
+The PLC plugin is switched off	Плагін ПЛК вимкнено
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The identifier must not be empty	Позначення не може бути порожнім
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
