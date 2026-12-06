@@ -58,16 +58,9 @@ fn utc(secs: u64) -> String {
 }
 
 impl App {
-    /// The project `name` the server opened becomes the open project, unless it is of a
-    /// newer format (D-R5): this version would drop what it does not know and save that.
+    /// The project `name` the server opened becomes the open project (one of a newer
+    /// format came as a refusal: `Reply::refuse_newer`).
     fn take_opened(&mut self, ctx: &egui::Context, name: &str, opened: Opened) {
-        if let Err(e) = openecraft_core::archive::refuse_newer(opened.snapshot.project.format) {
-            match self.reconnect.as_mut().filter(|r| r.project.name == name) {
-                Some(r) => r.state = ReconnectState::Failed(e),
-                None => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", name), e),
-            }
-            return;
-        }
         let (shared, prj) = Shared::open(name, opened);
         let next_id = prj.next_id;
         self.replace_project(prj, None);
@@ -128,12 +121,6 @@ impl App {
                     }
                 }
                 Reply::Reopened(_, Ok(opened)) => {
-                    // A server of a newer version (D-R5): the project open stays as it is.
-                    if let Err(e) = openecraft_core::archive::refuse_newer(opened.snapshot.project.format) {
-                        let name = self.remote.project().map(|p| p.name).unwrap_or_default();
-                        self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", name), e);
-                        continue;
-                    }
                     let taken = self.remote.take_reopened(&mut self.session, *opened, openecraft_ui::io::now_text());
                     if taken.kept.is_empty() {
                         self.notify_ok(ctx, tr("The project is open on the project server again (a new session). Your changes are kept and lock again as needed."));
@@ -181,7 +168,8 @@ impl App {
                     }
                 }
                 // Failures of the connection are told once, when its state changes.
-                Reply::Snapshot(_, Err(e)) if e.why == Failure::Refused => self.notify_error(ctx, self.remote.status.clone()),
+                // Why (a newer format, say): the change of the link only says that it was refused.
+                Reply::Snapshot(_, Err(e)) | Reply::Reopened(_, Err(e)) if e.why == Failure::Refused => self.notify_error(ctx, self.remote.status.clone()),
                 Reply::Snapshot(_, Err(_)) | Reply::Status(_, Err(_)) | Reply::Reopened(_, Err(_)) => {}
                 Reply::List(_) | Reply::Info(_) | Reply::SignedOut(_) | Reply::Restored(..) | Reply::Access(_, Ok(_)) | Reply::Closed(_) => {}
                 // Taken by the draft (`Remote::take_draft`).

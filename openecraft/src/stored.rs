@@ -8,7 +8,12 @@ use serde::{de::DeserializeOwned, Serialize};
 /// of this crate get one of their own per test (thread), never the user's.
 pub fn app_store() -> openecraft_ui::io::Store {
     if cfg!(test) {
+        thread_local!(static EMPTIED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
         let dir = std::env::temp_dir().join(format!("openecraft-test-store-{}-{:?}", std::process::id(), std::thread::current().id()));
+        // Process ids come again: what an earlier run left in the folder is not this test's.
+        if !EMPTIED.with(|emptied| emptied.replace(true)) {
+            let _ = std::fs::remove_dir_all(&dir);
+        }
         openecraft_ui::io::Store::at(dir.display().to_string())
     } else {
         openecraft_ui::io::Store::new("OpenECraft")

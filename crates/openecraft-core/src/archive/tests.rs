@@ -336,6 +336,10 @@ fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
     let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", FORMAT + 1), 1);
     let err = convert(&newer).unwrap_err();
     assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)) && !err.contains("Hatch"), "{err}");
+    // So is a recovery copy.
+    let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(newer.as_bytes(), 6)));
+    let err = unpack(&packed).unwrap_err();
+    assert!(err.contains("newer version") && !err.contains("Hatch"), "{err}");
     // In a file of a known format it is a broken file.
     let err = convert(&text).unwrap_err();
     assert!(!err.contains("newer version") && err.contains("Hatch"), "{err}");

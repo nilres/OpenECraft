@@ -101,13 +101,14 @@ impl Store {
             let invalid = |e: String| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", path.display()));
             let mut project = if old {
                 let file = dir.join(format!("{name}.{OLD_EXT}"));
-                let project = Project::read_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
-                if let Err(e) = refuse_newer(&project) {
+                let text = std::fs::read_to_string(&file)?;
+                // Before it is read: one of a newer format this version cannot read is skipped too.
+                if let Err(e) = openecraft_core::archive::refuse_newer_file(text.as_bytes()) {
                     log::error!("skipping {}: {e}", file.display());
                     skipped.push(name);
                     continue;
                 }
-                let mut project = project;
+                let mut project = Project::read_json(&text).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
                 project.normalize();
                 let mut files = None;
                 folder::save_tracked(&path, &project, &mut files).map_err(io::Error::other)?;

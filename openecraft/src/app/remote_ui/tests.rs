@@ -574,13 +574,15 @@ fn a_project_of_a_newer_format_from_the_server_is_not_opened() {
     let mut newer = project();
     newer.format = openecraft_core::model::FORMAT + 1;
     let opened = Opened { snapshot: Snapshot { project: newer, ..Default::default() }, ..Default::default() };
-    app.take_opened(&ctx, "Plant", opened.clone());
+    app.remote.deliver_for_test(Reply::Opened("Plant".into(), Ok(Box::new(opened.clone()))));
+    app.poll_remote(&ctx);
     assert!(app.session.prj == before && app.remote.shared.is_none());
     let message = app.messages.last().unwrap();
-    assert!(message.level == crate::style::Level::Error && message.detail.contains("newer version"), "{}", message.detail);
+    assert!(message.level == crate::style::Level::Error && message.text.contains("newer version"), "{}", message.text);
     // The project of the start: the reconnect dialog says why.
     app.reconnect = Some(Reconnect { project: ServerProject { url: String::new(), name: "Plant".into() }, state: ReconnectState::Connecting, ask_name: false });
-    app.take_opened(&ctx, "Plant", opened);
+    app.remote.deliver_for_test(Reply::Opened("Plant".into(), Ok(Box::new(opened))));
+    app.poll_remote(&ctx);
     assert!(matches!(&app.reconnect.as_ref().unwrap().state, ReconnectState::Failed(e) if e.contains("newer version")));
     assert!(app.session.prj == before && app.remote.shared.is_none());
 }

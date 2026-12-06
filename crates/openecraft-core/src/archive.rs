@@ -353,11 +353,9 @@ pub fn unpack(text: &str) -> Result<Project, String> {
     let data = text.strip_prefix(PACKED).ok_or_else(|| tr("Not a packed project").to_string())?;
     let bytes = crate::document::base64_decode(data).ok_or_else(|| tr("Not a packed project").to_string())?;
     let json = miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes, crate::zip::MAX_UNPACKED).map_err(|_| tr("Not a packed project").to_string())?;
-    // `Project::from_json`, with the format checked before `normalize` stamps its own.
-    let mut prj = Project::read_json(&String::from_utf8_lossy(&json))?;
-    refuse_newer(prj.format)?;
-    prj.normalize();
-    Ok(prj)
+    // Before the project is read: a newer format it cannot read is refused, not a broken copy.
+    refuse_newer_file(&json)?;
+    Project::from_json(&String::from_utf8_lossy(&json))
 }
 
 #[cfg(test)]
