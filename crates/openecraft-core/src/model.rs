@@ -1376,8 +1376,8 @@ pub struct SymbolInst {
     /// of the project ([`CrossRefs::contact_image_place`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_image_place: Option<ContactImagePlace>,
-    /// Contact image placed by hand: middle of the contact of its first row relative
-    /// to `pos`.
+    /// Contact image placed by hand: middle of the contact of its first row (a mirror)
+    /// or the point where its lines cross (a cross) relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_image_offset: Option<P>,
     /// Connection point designations placed by hand, one per symbol pin (missing or
@@ -2294,6 +2294,9 @@ pub struct CrossRefs {
     /// Where contact images are drawn unless a symbol has its own place.
     #[serde(skip_serializing_if = "is_zero")]
     pub contact_image_place: ContactImagePlace,
+    /// How contact images are drawn: rows of contacts or a cross of references.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub contact_image_form: ContactImageForm,
 }
 
 impl Default for CrossRefs {
@@ -2309,6 +2312,7 @@ impl Default for CrossRefs {
             hide_contact_image: false,
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,
+            contact_image_form: ContactImageForm::Mirror,
         }
     }
 }
@@ -2337,6 +2341,35 @@ impl ContactImagePlace {
 
     pub fn from_code(code: &str) -> Option<ContactImagePlace> {
         Self::ALL.into_iter().find(|p| p.code() == code)
+    }
+}
+
+/// How the contact image of a coil or another main function is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ContactImageForm {
+    /// A row per contact: a small contact symbol with its connection point designations
+    /// and its cross reference.
+    #[default]
+    Mirror,
+    /// A cross: the cross references below a normally open and a normally closed contact
+    /// (and the main contacts, if there are any), without connection points.
+    Cross,
+}
+
+impl ContactImageForm {
+    pub const ALL: [ContactImageForm; 2] = [ContactImageForm::Mirror, ContactImageForm::Cross];
+
+    /// Name in the command line and MCP.
+    pub fn code(self) -> &'static str {
+        match self {
+            ContactImageForm::Mirror => "mirror",
+            ContactImageForm::Cross => "cross",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<ContactImageForm> {
+        Self::ALL.into_iter().find(|f| f.code() == code)
     }
 }
 

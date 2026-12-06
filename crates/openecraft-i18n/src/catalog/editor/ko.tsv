@@ -507,6 +507,7 @@ Consecutive addresses from the start byte, in schematic order	시작 바이트�
 Contact image	접점 이미지
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
+Contacts with connection points	연결 지점이 있는 접점
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	비활성 옵션의 내용은 숨겨집니다. 그려지지 않고, 평가, 보고 또는 내보내기에서 제외됩니다.
 Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
@@ -550,6 +551,7 @@ Created {} as a copy of {} and opened it	{}을(를) {}의 사본으로 만들고
 Creates a new project on the server from the saved state of this one; you set its name and properties first	이 프로젝트의 저장된 상태로 서버에 새 프로젝트를 만듭니다. 먼저 이름과 속성을 설정합니다
 Creating {} as a copy of {}…	{}을(를) {}의 사본으로 만드는 중…
 Cross references…	상호 참조…
+Cross with cross references	상호 참조 십자
 Cross-select mode	교차 선택 모드
 Cross-select mode off	교차 선택 모드 꺼짐
 Cross-select mode on: the schematic and the panel layout select the same	교차 선택 모드 켜짐: 회로도와 패널 레이아웃이 같은 것을 선택합니다

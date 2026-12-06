@@ -165,7 +165,12 @@ auxiliary contacts* gives motor protection switches, circuit breakers and the ot
 functions one too, listing their contacts. *Below the symbol* or *At the bottom of the
 page* sets where it goes; a symbol can have its own place in *Property placement*, and
 dragging the contact image of a selected symbol places it by hand (*Reset* puts it back).
-Commands: `set_cross_references --contact_image_place`, `place_contact_image`.
+*Contacts with connection points* draws a row per contact with its connection points and
+its cross reference; *Cross with cross references* draws the classic cross instead: a
+normally open and a normally closed contact above a line (the main contacts left of them,
+if there are any) and the cross references of the contacts below it in their columns, a
+changeover contact in both. Commands:
+`set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow

@@ -515,6 +515,7 @@ Consecutive addresses from the start byte, in schematic order	Послідовн
 Contact image	Відображення контактів
 Contact image of coils and overload relays	Відображення контактів котушок і теплових реле
 Contact image placed by hand	Відображення контактів розміщено вручну
+Contacts with connection points	Контакти з точками підключення
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Вміст неактивної опції приховано: він не відображається, не обробляється, не потрапляє до звітів і не експортується.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
@@ -558,6 +559,7 @@ Created {} as a copy of {} and opened it	{} створено як копію {} 
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Створює на сервері новий проєкт зі збереженого стану цього проєкту; спочатку ви задаєте його назву та властивості
 Creating {} as a copy of {}…	Створення {} як копії {}…
 Cross references…	Перехресні посилання…
+Cross with cross references	Хрест із перехресними посиланнями
 Cross-select mode	Режим перехресного вибору
 Cross-select mode off	Режим перехресного вибору вимкнено
 Cross-select mode on: the schematic and the panel layout select the same	Режим перехресного вибору ввімкнено: схема й компонування шафи вибирають те саме

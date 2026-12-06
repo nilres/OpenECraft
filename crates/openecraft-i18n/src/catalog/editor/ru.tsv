@@ -515,6 +515,7 @@ Consecutive addresses from the start byte, in schematic order	Последова
 Contact image	Зеркало контактов
 Contact image of coils and overload relays	Зеркало контактов катушек и тепловых реле
 Contact image placed by hand	Зеркало контактов размещено вручную
+Contacts with connection points	Контакты с точками подключения
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Содержимое неактивной опции скрыто: оно не отображается, не обрабатывается, не включается в отчёты и не экспортируется.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
@@ -558,6 +559,7 @@ Created {} as a copy of {} and opened it	{} создан как копия {} и
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Создаёт на сервере новый проект из сохранённого состояния этого проекта; сначала вы задаёте его имя и свойства
 Creating {} as a copy of {}…	Создание {} как копии {}…
 Cross references…	Перекрёстные ссылки…
+Cross with cross references	Крест с перекрёстными ссылками
 Cross-select mode	Режим перекрёстного выбора
 Cross-select mode off	Режим перекрёстного выбора выключен
 Cross-select mode on: the schematic and the panel layout select the same	Режим перекрёстного выбора включён: схема и компоновка шкафа выбирают одно и то же

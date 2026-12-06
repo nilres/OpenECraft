@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Kolejne adresy od 
 Contact image	Obraz styków
 Contact image of coils and overload relays	Obraz styków cewek i przekaźników termicznych
 Contact image placed by hand	Obraz styków umieszczony ręcznie
+Contacts with connection points	Styki z punktami połączeń
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Zawartość nieaktywnej opcji jest ukryta: nie jest rysowana, oceniana, raportowana ani eksportowana.
 Context	Kontekst
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	Utworzono {} jako kopię {} i otwarto
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Tworzy na serwerze nowy projekt z zapisanego stanu tego projektu; najpierw ustalasz jego nazwę i właściwości
 Creating {} as a copy of {}…	Tworzenie {} jako kopii {}…
 Cross references…	Odsyłacze…
+Cross with cross references	Krzyż z odsyłaczami
 Cross-select mode	Tryb wyboru krzyżowego
 Cross-select mode off	Tryb wyboru krzyżowego wyłączony
 Cross-select mode on: the schematic and the panel layout select the same	Tryb wyboru krzyżowego włączony: schemat i zabudowa szafy zaznaczają to samo

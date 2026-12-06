@@ -2,7 +2,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::model::{ContactImageForm, ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
 use openecraft_core::references;
 use egui::RichText;
 
@@ -34,6 +34,13 @@ pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {
     match p {
         ContactImagePlace::Symbol => tr("Below the symbol"),
         ContactImagePlace::PageBottom => tr("At the bottom of the page"),
+    }
+}
+
+pub fn contact_image_form_title(f: ContactImageForm) -> &'static str {
+    match f {
+        ContactImageForm::Mirror => tr("Contacts with connection points"),
+        ContactImageForm::Cross => tr("Cross with cross references"),
     }
 }
 
@@ -109,6 +116,11 @@ impl App {
                 ui.horizontal(|ui| {
                     for p in ContactImagePlace::ALL {
                         ui.radio_value(&mut x.contact_image_place, p, contact_image_place_title(p));
+                    }
+                });
+                ui.horizontal(|ui| {
+                    for f in ContactImageForm::ALL {
+                        ui.radio_value(&mut x.contact_image_form, f, contact_image_form_title(f));
                     }
                 });
                 ui.label(RichText::new(tr("Drag the contact image of a selected symbol to place it by hand.")).small());

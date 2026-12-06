@@ -189,8 +189,13 @@ otros dispositivos con contactos auxiliares* da una también a los guardamotores
 interruptores automáticos y las demás funciones principales, con sus contactos. *Debajo
 del símbolo* o *En la parte inferior de la página* fija dónde va; un símbolo puede tener
 su propia posición en *Colocación de propiedades*, y arrastrar la imagen de contactos de
-un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). Comandos:
-`set_cross_references --contact_image_place`, `place_contact_image`.
+un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). *Contactos con
+puntos de conexión* dibuja una fila por contacto con sus puntos de conexión y su
+referencia cruzada; *Cruz con referencias cruzadas* dibuja en su lugar la cruz clásica: un
+contacto NA y un contacto NC sobre una línea (los contactos principales a su izquierda, si
+los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un contacto
+conmutado en ambas. Comandos:
+`set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y

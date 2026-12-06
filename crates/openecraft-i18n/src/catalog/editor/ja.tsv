@@ -509,6 +509,7 @@ Consecutive addresses from the start byte, in schematic order	開始バイトか
 Contact image	接点イメージ
 Contact image of coils and overload relays	コイルと熱動形過負荷継電器の接点イメージ
 Contact image placed by hand	手動で配置した接点イメージ
+Contacts with connection points	接続ポイント付きの接点
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	無効なオプションの内容は非表示になり、描画、評価、レポート、エクスポートの対象外になります。
 Context	コンテキスト
 Control point {} added to {}: routing again…	経由点 {}（{}）を追加しました: 再配線中…
@@ -552,6 +553,7 @@ Created {} as a copy of {} and opened it	{} を {} のコピーとして作成�
 Creates a new project on the server from the saved state of this one; you set its name and properties first	このプロジェクトの保存済みの状態からサーバーに新しいプロジェクトを作成します。先に名前とプロパティを設定します
 Creating {} as a copy of {}…	{} を {} のコピーとして作成しています…
 Cross references…	相互参照…
+Cross with cross references	相互参照の十字
 Cross-select mode	クロス選択モード
 Cross-select mode off	クロス選択モード オフ
 Cross-select mode on: the schematic and the panel layout select the same	クロス選択モード オン：回路図と盤レイアウトが同じものを選択します

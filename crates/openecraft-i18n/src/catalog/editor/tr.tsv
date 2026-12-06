@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Başlangıç bayt�
 Contact image	Kontak görüntüsü
 Contact image of coils and overload relays	Bobinlerin ve termik rölelerin kontak görüntüsü
 Contact image placed by hand	Kontak görüntüsü elle yerleştirildi
+Contacts with connection points	Bağlantı noktalı kontaklar
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Etkin olmayan bir seçeneğin içeriği gizlidir: çizilmez, değerlendirilmez, raporlanmaz veya dışa aktarılmaz.
 Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	{}, {} projesinin kopyası olarak oluş
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Bu projenin kayıtlı durumundan sunucuda yeni bir proje oluşturur; önce adını ve özelliklerini belirlersiniz
 Creating {} as a copy of {}…	{}, {} projesinin kopyası olarak oluşturuluyor…
 Cross references…	Çapraz referanslar…
+Cross with cross references	Çapraz referanslı haç
 Cross-select mode	Çapraz seçim modu
 Cross-select mode off	Çapraz seçim modu kapalı
 Cross-select mode on: the schematic and the panel layout select the same	Çapraz seçim modu açık: şema ve pano yerleşimi aynı şeyi seçer

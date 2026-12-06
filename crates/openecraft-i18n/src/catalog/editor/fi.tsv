@@ -524,6 +524,7 @@ Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoi
 Contact image	Kosketinkuvio
 Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
+Contacts with connection points	Koskettimet liitäntäpisteineen
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Ei-aktiivisen vaihtoehdon sisältö on piilotettu: sitä ei piirretä, arvioida, raportoida eikä viedä.
 Context	Konteksti
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
@@ -568,6 +569,7 @@ Created {} as a copy of {} and opened it	{} luotiin projektin {} kopiona ja avat
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Luo palvelimelle uuden projektin tämän projektin tallennetusta tilasta; määrität ensin sen nimen ja ominaisuudet
 Creating {} as a copy of {}…	Luodaan {} projektin {} kopiona…
 Cross references…	Ristiviittaukset…
+Cross with cross references	Risti ristiviittauksineen
 Cross-select mode	Ristivalintatila
 Cross-select mode off	Ristivalintatila pois
 Cross-select mode on: the schematic and the panel layout select the same	Ristivalintatila päällä: kaavio ja kaappiasennus valitsevat saman

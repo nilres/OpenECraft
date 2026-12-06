@@ -680,6 +680,7 @@ Contact image	Kontaktspiegel	Image de contacts	Imagen de contactos
 Contact image below coils	Kontaktspiegel unter Spulen	Image de contacts sous les bobines	Imagen de contactos bajo las bobinas
 Contact image of coils and overload relays	Kontaktspiegel von Spulen und Motorschutzrelais	Image de contacts des bobines et des relais thermiques	Imagen de contactos de bobinas y relés térmicos
 Contact image placed by hand	Kontaktspiegel von Hand platziert	Image de contacts placée manuellement	Imagen de contactos colocada a mano
+Contacts with connection points	Kontakte mit Anschlusspunkten	Contacts avec points de connexion	Contactos con puntos de conexión
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhalt einer inaktiven Option ist ausgeblendet: Er wird nicht gezeichnet, ausgewertet, berichtet oder exportiert.	Le contenu d'une option inactive est masqué : il n'est ni dessiné, ni évalué, ni listé dans les rapports, ni exporté.	El contenido de una opción inactiva está oculto: no se dibuja, evalúa, informa ni exporta.
 Context	Kontext	Contexte	Contexto
 Continue on following pages	Auf Folgeseiten fortsetzen	Continuer sur les pages suivantes	Continuar en las páginas siguientes
@@ -731,6 +732,7 @@ Created {} as a copy of {} and opened it	{} als Kopie von {} angelegt und geöff
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Legt auf dem Server ein neues Projekt aus dem gespeicherten Stand dieses Projekts an; Name und Eigenschaften legen Sie vorher fest	Crée sur le serveur un nouveau projet à partir de l'état enregistré de celui-ci ; vous définissez d'abord son nom et ses propriétés	Crea en el servidor un proyecto nuevo a partir del estado guardado de este; primero se definen su nombre y sus propiedades
 Creating {} as a copy of {}…	{} wird als Kopie von {} angelegt…	Création de {} comme copie de {}…	Creando {} como copia de {}…
 Cross references…	Querverweise…	Renvois…	Referencias cruzadas…
+Cross with cross references	Kreuz mit Querverweisen	Croix avec renvois	Cruz con referencias cruzadas
 Cross-select mode	Querauswahl-Modus	Mode de sélection croisée	Modo de selección cruzada
 Cross-select mode off	Querauswahl-Modus aus	Mode de sélection croisée désactivé	Modo de selección cruzada desactivado
 Cross-select mode on: the schematic and the panel layout select the same	Querauswahl-Modus an: Schaltplan und Schaltschrankaufbau markieren dasselbe	Mode de sélection croisée activé : le schéma et l'implantation d'armoire sélectionnent la même chose	Modo de selección cruzada activado: el esquema y el diseño del armario seleccionan lo mismo
