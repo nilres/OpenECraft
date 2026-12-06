@@ -143,3 +143,51 @@ fn set_pages(client: ClientId) -> Txn {
     let op = TypedOp::SetField { before: std::sync::Arc::new(FieldValue::pages(before.pages)), after: std::sync::Arc::new(FieldValue::pages(after.pages)) };
     Txn::new(client, Origin::Editor, "pages", 10, vec![Op::Typed(op)])
 }
+
+/// The demo project, it with -K1 and -F1 swapped, and the ops of the swap (texts first, then the tables, as `diff` makes them).
+fn swap() -> (Project, Project, Vec<Op>) {
+    let mut before = crate::sample::demo_project();
+    before.sync_device_ids();
+    let mut after = before.clone();
+    crate::ops::rename_device(&mut after, "-K1", "-TMP");
+    crate::ops::rename_device(&mut after, "-F1", "-K1");
+    crate::ops::rename_device(&mut after, "-TMP", "-F1");
+    let ops = diff(&before, &after).into_iter().map(Op::Typed).collect();
+    (before, after, ops)
+}
+
+fn tags(p: &Project) -> Vec<(u64, String, u64)> {
+    p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect()
+}
+
+#[test]
+fn an_undo_of_a_swap_that_fails_late_changes_nothing_and_leaves_every_symbol_on_its_device() {
+    let (before, _, ops) = swap();
+    let Some(Op::Typed(TypedOp::SetProp { object, .. })) = ops.first().cloned() else { panic!("the step starts with a text") };
+    let mut e = Engine::new(before);
+    e.apply(Txn::new(A, Origin::Editor, "swap", 1, ops)).unwrap();
+    // Another client retags the symbol whose text the undo sets last.
+    let mut theirs = e.project().clone();
+    theirs.pages.iter_mut().flat_map(|pg| &mut pg.symbols).find(|s| s.id == object).unwrap().tag = "-X9".into();
+    e.apply(Txn::new(B, Origin::Editor, "retag", 2, diff(e.project(), &theirs).into_iter().map(Op::Typed).collect())).unwrap();
+    let now = (e.project().clone(), tags(e.project()));
+    assert!(matches!(e.undo(A, 3), Err(EngineError::Stale(_))));
+    assert!(*e.project() == now.0);
+    assert!(e.project().device_refs_agree());
+    assert_eq!(tags(e.project()), now.1);
+}
+
+#[test]
+fn a_rebase_keeps_a_swap_of_device_tags_undoable_and_redoable() {
+    let (before, after, ops) = swap();
+    let mut e = Engine::new(before.clone());
+    e.apply(Txn::new(A, Origin::Editor, "swap", 1, ops)).unwrap();
+    let remote = |p: &Project| Project { info: crate::model::ProjectInfo { company: "remote".into(), ..p.info.clone() }, ..p.clone() };
+    e.rebase(A, Origin::Editor, 2, remote);
+    assert_eq!(tags(e.project()), tags(&after));
+    e.undo(A, 3).unwrap();
+    assert_eq!(tags(e.project()), tags(&before));
+    assert_eq!(e.project().info.company, "remote");
+    e.redo(A, 4).unwrap();
+    assert_eq!(tags(e.project()), tags(&after));
+}

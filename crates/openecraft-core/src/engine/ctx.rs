@@ -65,8 +65,11 @@ impl<'a> Ctx<'a> {
     pub fn apply(&mut self, op: TypedOp) -> Result<(), String> {
         op.apply(self.prj).map_err(|e| e.to_string())?;
         self.ops.push(Op::Typed(op));
-        // A names op applied alone binds the symbols of its tag at once (no walk for other ops).
-        self.prj.bind_shown(&super::op::renamed_tags(self.ops.last()));
+        // A names op binds the texts the command set so far (no walk for other ops).
+        // shortcut: each names op looks at all ops so far, upgrade to binding once at the end of the command if one applies many.
+        if matches!(self.ops.last(), Some(Op::Typed(TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::SetField { .. }))) {
+            self.prj.bind_step(&self.ops);
+        }
         Ok(())
     }
 
@@ -240,9 +243,10 @@ impl<'a> Ctx<'a> {
 
     /// Takes back the ops made so far, newest first (a command that failed).
     pub fn rollback(&mut self) {
-        for op in std::mem::take(&mut self.ops).iter().rev() {
-            _ = op.inverse().apply(self.prj);
-        }
+        let back: Vec<Op> = std::mem::take(&mut self.ops).iter().rev().map(Op::inverse).collect();
+        back.iter().for_each(|op| _ = op.apply(self.prj));
+        // The texts the ops taken back set bind to the names as they are again.
+        self.prj.bind_step(&back);
     }
 }
 

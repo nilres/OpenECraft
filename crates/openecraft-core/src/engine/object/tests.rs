@@ -528,16 +528,42 @@ fn a_swap_of_two_tags_set_as_whole_fields_binds_by_the_new_names_forward_and_bac
         field(FieldValue::names(before.names.clone()), FieldValue::names(after.names.clone())),
     ];
     let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
-    // As the engine runs a step: the ops, then the symbols of renamed tags bound, then settled.
-    let run = |prj: &mut Project, ops: &[Op]| {
-        ops.iter().for_each(|op| op.apply(prj).unwrap());
-        prj.bind_shown(&crate::engine::renamed_tags(ops));
-        prj.settle_device_refs();
-    };
-    let ops = ops.map(Op::Typed);
-    let mut prj = before.clone();
-    run(&mut prj, &ops);
-    assert_eq!(tags(&prj), tags(&after));
-    run(&mut prj, &ops.iter().rev().map(Op::inverse).collect::<Vec<_>>());
-    assert_eq!(tags(&prj), tags(&before));
+    let client = crate::engine::ClientId(1);
+    let mut e = crate::engine::Engine::new(before.clone());
+    e.apply(crate::engine::Txn::new(client, crate::engine::Origin::Editor, "swap", 1, ops.map(Op::Typed).to_vec())).unwrap();
+    assert_eq!(tags(e.project()), tags(&after));
+    e.undo(client, 2).unwrap();
+    assert_eq!(tags(e.project()), tags(&before));
+    e.redo(client, 3).unwrap();
+    assert_eq!(tags(e.project()), tags(&after));
+}
+
+#[test]
+fn a_names_only_chain_of_renames_keeps_every_binding_as_a_typed_field_or_patch_step() {
+    use crate::engine::Patch;
+    let before = crate::sample::demo_project();
+    let (k1, f1) = (before.names["-K1"], before.names["-F1"]);
+    // Only the rows move: -F1 to -F9, then -K1 to -F1; no page text is part of the step.
+    let mut after = before.clone();
+    after.names.rename("-F1", "-F9");
+    after.names.rename("-K1", "-F1");
+    let bound = |prj: &Project, id: u64| prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.device.id() == Some(id)).map(|s| (s.id, s.tag.clone())).collect::<Vec<_>>();
+    let shows = |prj: &Project, id: u64, tag: &str| bound(prj, id).into_iter().map(|(s, _)| (s, tag.to_string())).collect::<Vec<_>>();
+    let (on_k1, on_f1) = (shows(&before, k1, "-F1"), shows(&before, f1, "-F9"));
+    assert!(!on_k1.is_empty() && !on_f1.is_empty());
+    let field = |b: &Project, a: &Project| TypedOp::SetField { before: std::sync::Arc::new(FieldValue::names(b.names.clone())), after: std::sync::Arc::new(FieldValue::names(a.names.clone())) };
+    let steps: [(&str, Vec<Op>); 3] = [
+        ("typed", crate::engine::table_ops(&before, &after).into_iter().map(Op::Typed).collect()),
+        ("field", vec![Op::Typed(field(&before, &after))]),
+        ("patch", vec![Op::Rebase(Box::new(Patch::between(&before, &after).unwrap()))]),
+    ];
+    for (what, ops) in steps {
+        let mut prj = before.clone();
+        prj.apply_step(&ops).unwrap();
+        // The row decides the text: each device keeps its symbols, which show its new tag.
+        assert!(prj.device_refs_agree(), "{what}");
+        assert_eq!((bound(&prj, k1), bound(&prj, f1)), (on_k1.clone(), on_f1.clone()), "{what} forward");
+        prj.apply_step(&ops.iter().rev().map(Op::inverse).collect::<Vec<_>>()).unwrap();
+        assert_eq!((bound(&prj, k1), bound(&prj, f1)), (bound(&before, k1), bound(&before, f1)), "{what} back");
+    }
 }
