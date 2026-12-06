@@ -486,3 +486,59 @@ fn a_frozen_page_stays_and_the_page_pane_receiving_a_reference_goes_to_the_marke
     assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
     assert_eq!(app.session.page, 2);
 }
+
+#[test]
+fn the_tab_keys_leave_the_page_alone_while_a_floating_pane_is_in_use() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    // The page has tabs: a tool docked beside it.
+    dock::show(&mut app.dock, Pane::Tool(ToolPane::Revisions));
+    app.active_doc = Pane::Page;
+    app.active_pane = Some(Pane::Page);
+    assert!(app.cmd_enabled(Cmd::NextTab));
+
+    let reports = Pane::Tool(ToolPane::Reports);
+    app.show_pane(reports);
+    assert!(app.floating.contains(&reports));
+    app.active_pane = Some(reports);
+    assert!(!app.cmd_enabled(Cmd::NextTab), "a floating pane has no tabs");
+
+    app.active_pane = Some(Pane::Properties);
+    app.run(&ctx, Cmd::HidePane);
+    assert!(app.shell.hidden.contains(Pane::Properties));
+    app.active_pane = Some(Pane::Properties);
+    assert!(!app.cmd_enabled(Cmd::NextTab), "nor a pane hidden to an edge");
+
+    // No pane in use: the tabs of the document worked in.
+    app.active_pane = None;
+    assert!(app.cmd_enabled(Cmd::NextTab));
+}
+
+#[test]
+fn a_page_of_another_project_leaves_the_page_of_the_main_project_where_it_is() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    let view = app.shell.windows.find(Pane::LayoutView).unwrap();
+    app.shell.windows.toggle_main(view);
+
+    let mut prj = openecraft_core::model::Project::new_default();
+    openecraft_core::ops::add_page(&mut prj, openecraft_core::model::PageKind::Schematic, 0);
+    app.open_project_window(prj, None);
+    let n = *app.projects.ids().last().unwrap();
+    let window = app.shell.windows.of_project(n).unwrap();
+    app.projects.focus(&app.shell.windows, Some(window));
+    app.activate(app.projects.front);
+    assert_eq!(app.current, n);
+
+    // A page opened in the second project's navigator.
+    app.goto(0, 0);
+    assert_eq!(app.session.page, 0);
+    assert!(app.shell.windows.find(Pane::Page).is_none(), "not into the marked window");
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+
+    // Back in the main project, an opened page goes there.
+    app.projects.focus(&app.shell.windows, None);
+    app.activate(app.projects.front);
+    app.goto(0, 0);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
+}

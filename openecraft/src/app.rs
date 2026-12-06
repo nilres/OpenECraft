@@ -1316,8 +1316,9 @@ impl App {
         if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);
         }
-        // An opened page goes to the window marked as main working window.
-        if opened && self.shell.windows.page_to_main(&mut self.dock, pane) {
+        // An opened page goes to the window marked as main working window; the page panes
+        // are the main project's, a page of another project stays in its window.
+        if opened && self.current == crate::projects::MAIN && self.shell.windows.page_to_main(&mut self.dock, pane) {
             self.floating.retain(|p| *p != pane);
         }
         self.show_pane(self.page_pane_id());

@@ -1145,13 +1145,18 @@ impl App {
     }
 
     /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
-    /// for the main one): the pane in use, else the document worked in.
+    /// for the main one): the pane in use, else (none in use, or it closed) the document
+    /// worked in. A floating pane or one hidden to an edge has no tabs.
     fn tab_group_pane(&self) -> Option<(Pane, u32)> {
         let place = |p: Pane| match self.shell.windows.find(p) {
             Some(id) => Some((p, id)),
             None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
         };
-        self.active_pane.and_then(place).or_else(|| place(self.active_doc))
+        match self.active_pane {
+            Some(p) if self.floating.contains(&p) || self.shell.hidden.contains(p) => None,
+            Some(p) => place(p).or_else(|| place(self.active_doc)),
+            None => place(self.active_doc),
+        }
     }
 
     /// The tree of the main window or of a window of panes.
