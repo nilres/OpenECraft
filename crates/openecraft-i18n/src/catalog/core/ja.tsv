@@ -35,6 +35,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
 A whole number expected instead of {}	{} ではなく整数が必要です
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -1841,6 +1842,7 @@ The file was written by a newer version of OpenECraft (format {}) that this vers
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
+The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
@@ -2074,6 +2076,7 @@ Wire no.	電線番号
 Wire number {} is used for {} different potentials	電線番号 {} が {} 個の異なる電位に使用されています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)

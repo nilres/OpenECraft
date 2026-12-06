@@ -555,7 +555,7 @@ impl TypedOp {
                 // end of the step makes the row decide the text.
                 match after.name() {
                     "pages" => p.bind_devices(),
-                    "names" => p.bind_unbound_devices(),
+                    "names" | "cables" => p.bind_unbound_devices(),
                     _ => {}
                 }
                 if matches!(after.name(), "devices" | "strips" | "plugs" | "plc_cards" | "names") {

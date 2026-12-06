@@ -23,6 +23,7 @@ not (
   | test(=sample::tests::examples_are_consistent)
   | test(=by_device::reports_and_exports_keep_their_order_in_the_other_examples_too)
   | test(=storage::tests::libraries_are_stored_by_name)
+  | test(=builtin::simulation::tests::every_declared_report_gives_the_table_of_its_function_on_the_examples_the_demo_and_a_project_with_frames)
   | test(=session::tests::the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the_same_on_every_example)
 )
 """

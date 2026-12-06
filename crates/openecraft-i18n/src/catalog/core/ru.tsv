@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	В конце программы ожидается значение
 A value expected instead of {}	Вместо {} ожидается значение
 A whole number expected instead of {}	Вместо {} ожидается целое число
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения или определение кабеля показывает обозначение, отличное от имени своего кабеля
 A0 landscape	A0 альбомная
 A1 landscape	A1 альбомная
 A2 landscape	A2 альбомная
@@ -1883,6 +1884,7 @@ The first column must be Key	Первый столбец должен быть K
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} содержит файлы, не относящиеся ни к одному проекту ({}): разделённому проекту нужна собственная папка
+The format ended with an error	Формат завершился с ошибкой
 The formula ends too early	Формула заканчивается слишком рано
 The function definition needs a key and a name	Для определения функции требуются ключ и имя
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
@@ -2122,6 +2124,7 @@ Wire no.	№ провода
 Wire number {} is used for {} different potentials	Номер провода {} используется для разных потенциалов ({})
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wires at connection points	Провода в точках подключения
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Провода, символы кабелей, определения соединений и определения кабелей привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов
 Wiring machine job list (CSV)	Список заданий для автомата обработки проводов (CSV)

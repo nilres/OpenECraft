@@ -189,12 +189,9 @@ impl App {
                     ctx.request_repaint();
                 }
             }
-            // The close button of a tab closed its last pane.
-            if w.tree.root().is_none() || w.panes().is_empty() {
-                self.shell.windows.list.retain(|w| w.id != id);
-            }
-            if closed {
-                self.shell.windows.close(&mut self.dock, id);
+            // The close button of a tab closed its last pane, or the window's closed them all.
+            if closed || w.tree.root().is_none() || w.panes().is_empty() {
+                self.shell.windows.discard(&mut self.dock, id);
             }
             if let Some(r) = request {
                 self.pane_request(r, Some(id));

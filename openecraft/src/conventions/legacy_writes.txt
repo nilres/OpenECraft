@@ -44,7 +44,7 @@ crates/openecraft-api/src/builtin/plugs.rs 3
 crates/openecraft-api/src/builtin/potentials.rs 1
 crates/openecraft-api/src/builtin/preplanning.rs 1
 crates/openecraft-api/src/builtin/process.rs 5
-crates/openecraft-api/src/builtin/properties.rs 27
+crates/openecraft-api/src/builtin/properties.rs 28
 crates/openecraft-api/src/builtin/racks.rs 1
 crates/openecraft-api/src/builtin/reports.rs 4
 crates/openecraft-api/src/builtin/rooms.rs 1

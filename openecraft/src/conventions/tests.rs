@@ -359,7 +359,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
     ("checks", &["issue", "model"]),
     ("ext", &["analysis", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "model", "parts", "table"]),
+    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "table"]),
     ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
@@ -820,25 +820,53 @@ const TAG_TEXT_WRITES: &str = include_str!("structure_text.txt");
 /// Writes to `x.tag` of a source text, not counting comments: assignments, `&mut x.tag`
 /// (a reference that is written through) and `x.tag.clear()` / `push_str(…)` / `push(…)`.
 fn tag_text_writes(text: &str) -> usize {
+    field_text_writes(text, ".tag", true)
+}
+
+/// Writes to the text field `field` (`.tag`, `.cable`) of a source text; `&mut x.field` counts
+/// when `count_borrowed` is set. An element of a tuple that is assigned (`(w.cable, w.core) = …`)
+/// and `+=` count as assignments, the methods of `String` that change it as edits.
+fn field_text_writes(text: &str, field: &str, count_borrowed: bool) -> usize {
+    const EDITS: [&str; 14] = [
+        ".clear(", ".push_str(", ".push(", ".insert(", ".insert_str(", ".truncate(", ".retain(", ".replace_range(", ".drain(", ".extend(", ".pop(",
+        ".remove(", ".make_ascii_uppercase(", ".make_ascii_lowercase(",
+    ];
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
         let mut at = 0;
-        while let Some(i) = line[at..].find(".tag") {
+        while let Some(i) = line[at..].find(field) {
             let i = at + i;
-            at = i + 4;
+            at = i + field.len();
             let after = &line[at..];
             if after.starts_with(|c: char| c.is_alphanumeric() || c == '_') {
                 continue;
             }
             let after = after.trim_start_matches(' ');
             let holder = line[..i].trim_end_matches(|c: char| c.is_alphanumeric() || "_.[]".contains(c));
-            let assigned = after.starts_with('=') && !after.starts_with("==");
-            let borrowed = holder.ends_with("&mut ");
-            let edited = [".clear(", ".push_str(", ".push(", ".insert("].iter().any(|m| after.starts_with(m));
+            let assigned = (after.starts_with('=') && !after.starts_with("==")) || after.starts_with("+=") || in_assigned_tuple(line, i, at);
+            let borrowed = count_borrowed && holder.ends_with("&mut ");
+            let edited = EDITS.iter().any(|m| after.starts_with(m));
             n += usize::from(assigned || borrowed || edited);
         }
     }
     n
+}
+
+/// Whether `line[start..end]` is an element of a tuple on the left of `=`: `(a.x, b) = …`.
+fn in_assigned_tuple(line: &str, start: usize, end: usize) -> bool {
+    let element = |c: char| c.is_alphanumeric() || " _.,[]".contains(c);
+    let before = &line[..start];
+    let Some(open) = before.rfind('(') else { return false };
+    if !before[open + 1..].chars().all(element) {
+        return false;
+    }
+    let rest = &line[end..];
+    let Some(close) = rest.find(')') else { return false };
+    if !rest[..close].chars().all(element) || !(before[open + 1..].contains(',') || rest[..close].contains(',')) {
+        return false;
+    }
+    let after = rest[close + 1..].trim_start();
+    after.starts_with('=') && !after.starts_with("==")
 }
 
 #[test]
@@ -858,13 +886,78 @@ fn the_tag_text_guard_counts_assignments_only() {
     assert_eq!(tag_text_writes("s.tag = x;\nif a.tag == b {}\n// c.tag = 1\nlet d = e.tag.clone();\nf.tag=g;"), 2);
 }
 
+/// The ratchet of the cable texts (`cable_text.txt`, plan 2.2b PR 3): the cable a wire, a connection
+/// definition or a cable definition names is derived from the row of its cable (`Cable::id`), set
+/// through `set_cable`; `.cable = …`, `&mut x.cable` (a text field) and `x.cable.clear()` are
+/// counted per file. What is left are the setters themselves and the side tables of the next pull
+/// request (routes, accessories, bus connections).
+const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
+
+#[test]
+fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES));
+    assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_cable_text_guard_counts_assignments_and_borrows() {
+    assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();\nlet g = &h.cable;", ".cable", true), 3);
+}
+
+#[test]
+fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string() {
+    let writes = |text: &str| field_text_writes(text, ".cable", true);
+    assert_eq!(writes("(w.cable, w.core) = Default::default();"), 1);
+    assert_eq!(writes("(w.core, w.cable) = (a, b);"), 1);
+    assert_eq!(writes("w.cable += \"x\";"), 1);
+    assert_eq!(writes("w.cable.truncate(2);\nw.cable.retain(|c| c != ' ');\nw.cable.replace_range(..1, \"-\");\nw.cable.insert_str(0, \"=\");"), 4);
+    // Reading in a tuple, a call or a comparison writes nothing.
+    assert_eq!(writes("let t = (w.cable, w.core);\nf(w.cable, 1);\nif (a.cable, b) == c {}\nmatch (w.cable, x) {}"), 0);
+}
+
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
 /// without `Report::reads` is wrapped and counts as reading everything. One that is not
 /// on the list fails the test, so does one on the list that declares its reads now.
 const READS_EVERYTHING: &str = include_str!("reads_everything.txt");
 
+/// The entries of the list: kind, name and the measured time in milliseconds (`check cable_sizing 1199.6`).
+fn ratchet_entries(list: &str) -> Vec<(String, String, Option<f64>)> {
+    let words = |l: &str| l.split_whitespace().map(str::to_string).collect::<Vec<_>>();
+    list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(words).map(|w| (w[0].clone(), w.get(1).cloned().unwrap_or_default(), w.get(2).and_then(|t| t.parse().ok()))).collect()
+}
+
 fn listed_wrapped(list: &str, kind: &str) -> BTreeSet<String> {
-    list.lines().map(str::trim).filter_map(|l| l.strip_prefix(kind)?.strip_prefix(' ')).map(str::to_string).collect()
+    ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| e.1).collect()
+}
+
+/// What is wrong with the shape of the list: a line that is not `check|report <name> <ms>`, an entry twice, a
+/// faster entry before a slower one.
+fn ratchet_shape_problems(list: &str) -> Vec<String> {
+    let entries = ratchet_entries(list);
+    let mut problems = Vec::new();
+    for (kind, name, ms) in &entries {
+        if !matches!(kind.as_str(), "check" | "report") || name.is_empty() || ms.is_none_or(|t| t < 0.0 || !t.is_finite()) {
+            problems.push(format!("{kind} {name}: a line is `check <name> <milliseconds>` or `report <name> <milliseconds>`"));
+        }
+    }
+    for (i, e) in entries.iter().enumerate() {
+        if entries[..i].iter().any(|o| o.0 == e.0 && o.1 == e.1) {
+            problems.push(format!("{} {}: listed twice", e.0, e.1));
+        }
+    }
+    // A line without a time has its own problem above; the order is of the lines with times.
+    for w in entries.windows(2) {
+        if matches!((w[0].2, w[1].2), (Some(a), Some(b)) if a < b) {
+            problems.push(format!("{} {} is listed before the slower {} {}: slowest first", w[0].0, w[0].1, w[1].0, w[1].1));
+        }
+    }
+    problems
 }
 
 fn wrapped_problems(found: &BTreeSet<String>, listed: &BTreeSet<String>, kind: &str) -> Vec<String> {
@@ -879,8 +972,19 @@ fn built_in_reports_that_read_everything_are_on_the_list() {
     let found: BTreeSet<String> = plugins.reports().filter(|r| r.reads.is_none()).map(|r| r.name.clone()).collect();
     let problems = wrapped_problems(&found, &listed_wrapped(READS_EVERYTHING, "report"), "report");
     assert!(problems.is_empty(), "reads-everything ratchet (openecraft/src/conventions/reads_everything.txt):\n{}", problems.join("\n"));
-    let lines: Vec<&str> = READS_EVERYTHING.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).collect();
-    assert!(lines.windows(2).all(|w| w[0] <= w[1]), "reads_everything.txt is not sorted");
+    let shape = ratchet_shape_problems(READS_EVERYTHING);
+    assert!(shape.is_empty(), "reads_everything.txt:\n{}", shape.join("\n"));
+}
+
+#[test]
+fn the_ratchet_reads_times_and_wants_them_slowest_first() {
+    let list = "# c\nreport a 12.5\ncheck b 3\nreport c 3.0\n";
+    assert_eq!(listed_wrapped(list, "report"), BTreeSet::from(["a".to_string(), "c".to_string()]));
+    assert!(ratchet_shape_problems(list).is_empty());
+    let problems = ratchet_shape_problems("report a 1.0\ncheck b 3.0\nreport a 0.5\ncheck c\nother d 1\n");
+    assert_eq!(problems.len(), 4, "{problems:?}");
+    assert!(problems.iter().any(|p| p.starts_with("report a: listed twice")));
+    assert_eq!(problems.iter().filter(|p| p.contains("slowest first")).count(), 1, "only `report a 1.0` before `check b 3.0`: {problems:?}");
 }
 
 #[test]
@@ -897,10 +1001,11 @@ fn the_reads_everything_ratchet_fails_a_new_wrapper_and_a_migrated_report() {
 /// everything and runs again after every change; one that declares what it reads
 /// (`Check::declared`) leaves the list.
 fn listed_reads(list: &str, kind: &str) -> Vec<String> {
-    list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).filter(|l| l.split(' ').next() == Some(kind)).map(String::from).collect()
+    ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }
 
-/// The lines of the checks that read everything, sorted.
+/// The lines of the checks that read everything (`check <name>`, without times), for the comparison with the
+/// list; `built_in_reports_that_read_everything_are_on_the_list` checks the shape of the list.
 fn wrapped_checks() -> Vec<String> {
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let mut found: Vec<String> = plugins.checks().filter(|c| matches!(c.reads, openecraft_api::Reads::Everything)).map(|c| format!("check {}", c.name)).collect();
@@ -917,13 +1022,9 @@ fn reads_everything_problems(found: &[String], listed: &[String]) -> Vec<String>
 #[test]
 fn checks_that_read_everything_are_on_the_list() {
     let (found, listed) = (wrapped_checks(), listed_reads(READS_EVERYTHING, "check"));
-    assert!(listed.windows(2).all(|w| w[0] < w[1]), "reads_everything.txt: the `check` lines are sorted and unique");
     let problems = reads_everything_problems(&found, &listed);
-    assert!(problems.is_empty(), "reads_everything.txt (openecraft/src/conventions):
-{}
-list:
+    assert!(problems.is_empty(), "reads_everything.txt (openecraft/src/conventions; a line is `check <name> <milliseconds>`, slowest first, the times from `cargo bench -p openecraft-analysis --bench reads`):
 {}", problems.join("
-"), found.join("
 "));
 }
 

@@ -467,12 +467,12 @@ fn whole_field_ops_leave_no_old_device_text_behind() {
         for op in &ops {
             op.apply(&mut prj).unwrap();
         }
-        assert!(prj.device_refs_agree(), "forward {order:?}");
+        assert!(prj.refs_agree().0, "forward {order:?}");
         assert!(!shows(&prj, &tag) && shows(&prj, &format!("{tag}9")));
         for op in ops.iter().rev() {
             op.inverse().apply(&mut prj).unwrap();
         }
-        assert!(prj.device_refs_agree(), "back {order:?}");
+        assert!(prj.refs_agree().0, "back {order:?}");
         assert!(shows(&prj, &tag) && !shows(&prj, &format!("{tag}9")));
     }
 }
@@ -491,7 +491,7 @@ fn a_names_only_patch_or_field_op_decides_the_text_forward_and_back_and_loses_no
     let n = bound(&before, &tag);
     assert!(n > 0);
     let check = |prj: &Project, shows: &str, gone: &str, what: &str| {
-        assert!(prj.device_refs_agree(), "{what}");
+        assert!(prj.refs_agree().0, "{what}");
         assert_eq!((bound(prj, shows), bound(prj, gone)), (n, 0), "{what}: the row decides the text and the binding stays");
     };
     // A patch of the names alone, forward and back.
