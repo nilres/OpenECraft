@@ -467,3 +467,13 @@ fn list_structure_shows_the_manual_order() {
     let ids: Vec<&str> = list["identifiers"].as_array().unwrap().iter().filter_map(|r| r["id"].as_str()).filter(|id| id.starts_with('M')).collect();
     assert_eq!(ids, ["M3", "M1", "M2"]);
 }
+
+#[test]
+fn moving_a_code_before_itself_changes_nothing() {
+    let (p, _) = setup();
+    let prj = with_levels();
+    let mut work = prj.clone();
+    let args = json!({ "aspect": "document", "id": "EFS", "before": "EFS" });
+    p.run(p.command("move_structure").unwrap(), &mut work, args.as_object().unwrap()).unwrap();
+    assert_eq!(work.structures.page_aspects, prj.structures.page_aspects);
+}

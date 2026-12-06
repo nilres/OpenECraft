@@ -11,6 +11,12 @@ fn digit(c: u8) -> usize {
     DIGITS.iter().position(|&d| d == c).unwrap_or(0)
 }
 
+/// Whether `key` is a key of this module: not empty, base-62 digits only, not ending in
+/// `0` (a key read from a file may be anything).
+pub fn valid(key: &str) -> bool {
+    !key.is_empty() && key.bytes().all(|c| DIGITS.contains(&c)) && !key.ends_with('0')
+}
+
 /// A key between `a` and `b` (`a < b`); an empty `a` is the start, an empty `b` the end.
 pub fn between(a: &str, b: &str) -> String {
     debug_assert!(b.is_empty() || a < b, "{a:?} is not before {b:?}");

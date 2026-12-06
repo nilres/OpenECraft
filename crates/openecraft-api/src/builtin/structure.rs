@@ -374,7 +374,9 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if let Some(c) = std::iter::once(&id).chain(&before).find(|c| prj.structures.code(kind.key, c).is_none()) {
                 return Err(tr_fmt!("{} is not defined", kind.format(c)));
             }
-            prj.structures.move_code(kind.key, &id, before.as_deref());
+            if before.as_deref() != Some(id.as_str()) {
+                prj.structures.move_code(kind.key, &id, before.as_deref());
+            }
             return Ok(json!({ "moved": kind.format(&id), "before": before.map(|b| kind.format(&b)) }));
         }
         let aspect = aspect(a)?;

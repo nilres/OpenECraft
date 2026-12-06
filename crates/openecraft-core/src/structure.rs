@@ -738,7 +738,8 @@ impl Structures {
         }
         let up = parent(id);
         let level: Vec<usize> = (0..self.segments.len()).filter(|&i| self.segments[i].aspect == aspect && parent(&self.segments[i].identifier) == up).collect();
-        let keyed = level.windows(2).all(|w| self.segments[w[0]].sort_key < self.segments[w[1]].sort_key) && level.iter().all(|&i| !self.segments[i].sort_key.is_empty());
+        // Keys from a file may be anything: a level with a foreign key is keyed anew.
+        let keyed = level.windows(2).all(|w| self.segments[w[0]].sort_key < self.segments[w[1]].sort_key) && level.iter().all(|&i| sort_key::valid(&self.segments[i].sort_key));
         if !keyed {
             for (&i, key) in level.iter().zip(sort_key::spread(level.len())) {
                 self.segments[i].sort_key = key;
@@ -875,9 +876,13 @@ impl Structures {
         for e in other.entries() {
             if self.entry(e.aspect, &e.identifier).is_none() {
                 self.define(e.aspect, &e.identifier, &e.description);
+                if let Some(s) = self.segments.iter_mut().find(|s| s.aspect == e.aspect && s.identifier == e.identifier && s.sort_key.is_empty()) {
+                    s.sort_key = e.sort_key.clone();
+                }
                 n += 1;
             }
         }
+        self.sort();
         for w in &other.work_areas {
             if self.work_area(&w.name).is_none() {
                 self.work_areas.push(w.clone());
@@ -939,7 +944,7 @@ pub struct Template {
 
 use Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
 use crate::model::structure_levels::renamed;
-pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, PageAspect, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
+pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
     Template { name: tr_const!("Function and location"), aspects: &[F, L], entries: &[], scheme: "", codes: &[] },

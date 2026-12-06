@@ -145,6 +145,9 @@ struct OldEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    /// The manual place (template files and external plugins); none before 2.15.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    sort_key: String,
 }
 
 /// An identifier of an aspect named by its key (the versions before format 5 wrote the
@@ -156,6 +159,8 @@ struct KeyedEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    sort_key: String,
 }
 
 /// The aspects the first versions did not know, stored by their key in a template file.
@@ -203,20 +208,41 @@ pub(crate) type Place = (Aspect, Vec<(bool, String, String)>);
 impl Structures {
     /// The places of identifiers, with the keys of the rows of their levels.
     pub(crate) fn places<'a>(&self, items: impl Iterator<Item = (Aspect, &'a str)>) -> Vec<Place> {
-        let keys: HashMap<(Aspect, &str), &str> = self.segments.iter().filter(|s| !s.sort_key.is_empty()).map(|s| ((s.aspect, s.identifier.as_str()), s.sort_key.as_str())).collect();
-        items
-            .map(|(aspect, id)| {
-                let mut levels = Vec::new();
-                let mut up = Some(id).filter(|id| !id.is_empty());
-                while let Some(level) = up {
-                    let key = keys.get(&(aspect, level)).copied().unwrap_or_default();
-                    levels.push((key.is_empty(), key.to_string(), level.to_string()));
-                    up = split_level(aspect, level).map(|(above, _, _)| above);
-                }
-                levels.reverse();
-                (aspect, levels)
-            })
-            .collect()
+        let order = self.identifier_order();
+        items.map(|(aspect, id)| order.place(aspect, id)).collect()
+    }
+
+    /// The order of the identifiers, to compare many of them ([`IdentifierOrder::cmp`]).
+    pub fn identifier_order(&self) -> IdentifierOrder<'_> {
+        IdentifierOrder(self.segments.iter().filter(|s| !s.sort_key.is_empty()).map(|s| ((s.aspect, s.identifier.as_str()), s.sort_key.as_str())).collect())
+    }
+
+    /// The order of two identifiers of `aspect` in the structure management (by their
+    /// manual place, else by text), also for identifiers without a row.
+    pub fn cmp_identifiers(&self, aspect: Aspect, a: &str, b: &str) -> std::cmp::Ordering {
+        self.identifier_order().cmp(aspect, a, b)
+    }
+}
+
+/// The keys of the rows of a structure management, by aspect and identifier.
+pub struct IdentifierOrder<'a>(HashMap<(Aspect, &'a str), &'a str>);
+
+impl IdentifierOrder<'_> {
+    fn place(&self, aspect: Aspect, id: &str) -> Place {
+        let mut levels = Vec::new();
+        let mut up = Some(id).filter(|id| !id.is_empty());
+        while let Some(level) = up {
+            let key = self.0.get(&(aspect, level)).copied().unwrap_or_default();
+            levels.push((key.is_empty(), key.to_string(), level.to_string()));
+            up = split_level(aspect, level).map(|(above, _, _)| above);
+        }
+        levels.reverse();
+        (aspect, levels)
+    }
+
+    /// [`Structures::cmp_identifiers`].
+    pub fn cmp(&self, aspect: Aspect, a: &str, b: &str) -> std::cmp::Ordering {
+        cmp_place(&self.place(aspect, a), &self.place(aspect, b))
     }
 }
 
@@ -311,15 +337,18 @@ impl From<Stored> for Structures {
         aspects.dedup();
         let mut segments = read_rows(s.segments);
         if !s.entries.is_empty() || !s.more_entries.is_empty() {
-            let old = s.entries.into_iter().filter_map(|e| Some((e.aspect?, e.id, e.description)));
-            let keyed = s.more_entries.into_iter().filter_map(|e| Some((more_aspect(&e.aspect)?, e.id, e.description)));
-            for (aspect, identifier, description) in old.chain(keyed) {
+            let old = s.entries.into_iter().filter_map(|e| Some((e.aspect?, e.id, e.description, e.sort_key)));
+            let keyed = s.more_entries.into_iter().filter_map(|e| Some((more_aspect(&e.aspect)?, e.id, e.description, e.sort_key)));
+            for (aspect, identifier, description, sort_key) in old.chain(keyed) {
                 match segments.iter_mut().find(|x| x.aspect == aspect && x.identifier == identifier) {
                     Some(x) => {
                         x.defined = true;
                         x.description = description;
+                        if !sort_key.is_empty() {
+                            x.sort_key = sort_key;
+                        }
                     }
-                    None => segments.push(StructureSegment { id: 0, aspect, identifier, description, defined: true, sort_key: String::new() }),
+                    None => segments.push(StructureSegment { id: 0, aspect, identifier, description, defined: true, sort_key }),
                 }
             }
             // Back in the order of the aspects, as the structure management keeps them.
@@ -359,8 +388,11 @@ impl Structures {
         Stored {
             aspects,
             more_aspects: more.into_iter().filter_map(more_key).map(String::from).collect(),
-            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone() }).collect(),
-            more_entries: more_entries.into_iter().map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone() }).collect(),
+            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() }).collect(),
+            more_entries: more_entries
+                .into_iter()
+                .map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() })
+                .collect(),
             work_areas: self.work_areas.clone(),
             letters: self.letters.clone(),
             page_aspects: self.page_aspects.clone(),

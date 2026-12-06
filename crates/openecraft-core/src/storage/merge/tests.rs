@@ -218,3 +218,24 @@ fn two_sides_moving_different_identifiers_do_not_conflict() {
     assert!(conflicts.is_empty(), "{conflicts:?}");
     assert!(at(&merged, F, "M2") < at(&merged, F, "M3") && at(&merged, F, "M3") < at(&merged, F, "M1"));
 }
+
+/// The known limit: the first move keys the whole level, so two sides that each make the
+/// first move in one level that holds different rows on each side give its rows different
+/// keys, and the structure file conflicts (ours is kept).
+#[test]
+fn first_moves_in_one_level_with_different_rows_conflict() {
+    use crate::structure::Aspect::Function as F;
+    let mut base = demo_project();
+    for id in ["M1", "M2", "M3"] {
+        base.structures.define(F, id, "");
+    }
+    base.normalize();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.define(F, "M4", "");
+    ours.normalize();
+    ours.structures.move_segment(F, "M4", Some("M1")).unwrap();
+    theirs.structures.move_segment(F, "M3", Some("M1")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.contains("structures")), "{conflicts:?}");
+    assert_eq!(merged.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), ours.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), "ours is kept");
+}

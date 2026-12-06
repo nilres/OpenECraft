@@ -105,3 +105,16 @@ fn structures_form_a_tree_of_their_levels() {
     assert_eq!(outline(&p2.children[0]), ("+CAB1".into(), vec!["=A1.P2+CAB1-K1".to_string(), "=A1.P2+CAB1-K2".to_string()], 0));
     assert_eq!(outline(&a1.children[2]), (".P3".into(), vec!["=A1.P3-M1".to_string()], 0));
 }
+
+#[test]
+fn devices_of_a_moved_identifier_are_listed_first() {
+    use openecraft_core::structure::Aspect::Function;
+    let mut prj = Project::default();
+    prj.structures.define(Function, "A", "");
+    prj.structures.define(Function, "B", "");
+    let tags = ["=A-K1", "=B-K2", "-K3"].map(String::from);
+    let structures = |prj: &Project| device_groups_in(prj, &tags).into_iter().map(|g| g.0).collect::<Vec<String>>();
+    assert_eq!(structures(&prj), ["", "=A", "=B"]);
+    prj.structures.move_segment(Function, "B", Some("A")).unwrap();
+    assert_eq!(structures(&prj), ["", "=B", "=A"]);
+}

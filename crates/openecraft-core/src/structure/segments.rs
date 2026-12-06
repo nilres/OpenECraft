@@ -207,6 +207,9 @@ impl Structures {
             if let Some(f) = from.segments.iter().find(|f| f.aspect == s.aspect && f.identifier == s.identifier && !taken.contains(&f.id)) {
                 s.id = f.id;
                 taken.insert(f.id);
+                if s.sort_key.is_empty() {
+                    s.sort_key = f.sort_key.clone();
+                }
             }
         }
         for f in &from.segments {

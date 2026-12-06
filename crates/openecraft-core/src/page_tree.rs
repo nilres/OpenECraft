@@ -8,7 +8,7 @@
 
 use crate::model::{natural_cmp, Page, Project};
 use crate::sections;
-use crate::structure::{page_aspect, page_designation, Aspect, Dt, PageAspectKind, Structures, PAGE_ASPECTS};
+use crate::structure::{page_aspect, page_designation, Aspect, Dt, IdentifierOrder, PageAspectKind, Structures, PAGE_ASPECTS};
 use openecraft_i18n::{tr, tr_const};
 use std::cmp::Ordering;
 
@@ -81,14 +81,14 @@ impl Level {
         }
     }
 
-    /// Order of identifiers at this level: none first, then the defined codes of a
-    /// page aspect in their order, the rest naturally.
-    fn compare(self, s: &Structures, a: &str, b: &str) -> Ordering {
-        let rank = |id: &str| match self {
-            Level::Page(k) => s.code_rank(k.key, id),
-            Level::Aspect(_) => 0,
-        };
-        (!a.is_empty(), rank(a)).cmp(&(!b.is_empty(), rank(b))).then_with(|| natural_cmp(a, b))
+    /// Order of identifiers at this level: none first, then the identifiers of an aspect
+    /// in the order of the structure management (`order`), the defined codes of a page
+    /// aspect in their order, the rest naturally.
+    fn compare(self, s: &Structures, order: &IdentifierOrder, a: &str, b: &str) -> Ordering {
+        match self {
+            Level::Aspect(aspect) => (!a.is_empty()).cmp(&!b.is_empty()).then_with(|| order.cmp(aspect, a, b)),
+            Level::Page(k) => (!a.is_empty(), s.code_rank(k.key, a)).cmp(&(!b.is_empty(), s.code_rank(k.key, b))).then_with(|| natural_cmp(a, b)),
+        }
     }
 }
 
@@ -205,8 +205,9 @@ pub fn flatten(groups: &[Group]) -> Vec<(usize, &Group)> {
 }
 
 /// Sorts the pages by their designation within the section tree: by the levels of
-/// the page tree (all aspects and page aspects without), the identifiers naturally,
-/// the codes of a page aspect in the order of their definition, then by page number.
+/// the page tree (all aspects and page aspects without), the identifiers in the order of
+/// the structure management, the codes of a page aspect in the order of their
+/// definition, then by page number.
 /// Pages that compare equal keep their order. Returns whether the order changed.
 pub fn sort_pages(prj: &mut Project) -> bool {
     let mut levels = levels(&prj.structures);
@@ -217,11 +218,12 @@ pub fn sort_pages(prj: &mut Project) -> bool {
     let section = |prj: &Project, i: usize| rank.get(&sections::of_page(prj, i)).copied().unwrap_or(0);
     let mut order: Vec<usize> = (0..prj.pages.len()).collect();
     let s = &prj.structures;
+    let identifiers = s.identifier_order();
     order.sort_by(|&a, &b| {
         let (pa, pb) = (&prj.pages[a], &prj.pages[b]);
         section(prj, a)
             .cmp(&section(prj, b))
-            .then_with(|| levels.iter().map(|l| l.compare(s, &l.of(pa), &l.of(pb))).find(|o| o.is_ne()).unwrap_or(Ordering::Equal))
+            .then_with(|| levels.iter().map(|l| l.compare(s, &identifiers, &l.of(pa), &l.of(pb))).find(|o| o.is_ne()).unwrap_or(Ordering::Equal))
             .then_with(|| natural_cmp(sections::local_name(prj, a), sections::local_name(prj, b)))
     });
     if order.iter().enumerate().all(|(i, &j)| i == j) {

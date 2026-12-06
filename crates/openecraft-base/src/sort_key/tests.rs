@@ -63,3 +63,12 @@ fn spread_is_ordered_and_short() {
     }
     assert_eq!(spread(1), ["V"]);
 }
+
+#[test]
+fn only_keys_of_the_digits_without_a_trailing_zero_are_valid() {
+    assert!(valid("V") && valid("0V") && valid("az9"));
+    for bad in ["", "0", "10", "-", "a~", "Ä"] {
+        assert!(!valid(bad), "{bad:?}");
+    }
+    assert!(spread(100).iter().all(|k| valid(k)));
+}

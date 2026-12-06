@@ -278,7 +278,8 @@ impl App {
                                 }
                                 let level = siblings.get(&(aspect, parent(aspect, id))).map_or(&[][..], Vec::as_slice);
                                 let at = level.iter().position(|s| *s == id).unwrap_or(0);
-                                let movable = structures.segment(aspect, id).is_some();
+                                // Among the rows of the level, which a filter hides.
+                                let movable = f.is_empty() && structures.segment(aspect, id).is_some();
                                 if ui.add_enabled_ui(movable && at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
                                     action = Some(Action::Move(aspect, id.clone(), Some(level[at - 1].clone())));
                                 }

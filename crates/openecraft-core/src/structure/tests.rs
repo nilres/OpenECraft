@@ -612,3 +612,56 @@ fn a_moved_identifier_keeps_its_place_after_save_and_reload() {
     assert_eq!(order(&joined), want);
     assert_eq!(joined.structures, prj.structures);
 }
+
+#[test]
+fn foreign_keys_from_a_file_are_keyed_anew_at_the_next_move() {
+    let mut prj = ordered();
+    for (id, key) in [("A1", "0"), ("B", "1"), ("C", "2"), ("D", "3")] {
+        prj.structures.segments.iter_mut().find(|s| s.identifier == id).unwrap().sort_key = key.into();
+    }
+    prj.structures.move_segment(Aspect::Function, "D", Some("A1")).unwrap();
+    assert_eq!(order(&prj), ["D", "A1", "A1.P2", "A1.P10", "B", "C"]);
+    assert!(["A1", "B", "C", "D"].iter().all(|id| crate::sort_key::valid(key(&prj, id))));
+}
+
+#[test]
+fn a_rename_onto_another_level_drops_the_manual_place() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "A1.P10", Some("A1.P2")).unwrap();
+    prj.structures.move_segment(Aspect::Function, "D", Some("B")).unwrap();
+    // The typed rename refuses it: it could not give the key back.
+    let id = prj.structures.segment(Aspect::Function, "A1.P10").unwrap().id;
+    assert_eq!(prj.clone().rename_level(id, "A1.P10", "E"), Err(crate::model::structure_levels::RenameError::Invalid));
+    rename(&mut prj, Aspect::Function, "A1.P10", "E").unwrap();
+    assert_eq!(key(&prj, "E"), "", "no key of the level it came from");
+    assert_eq!(order(&prj), ["A1", "A1.P2", "D", "B", "C", "E"], "after the keyed rows of its new level");
+}
+
+#[test]
+fn pages_of_a_moved_identifier_sort_first() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A".into();
+    let mut second = Page::new(prj.new_id(), "2", "", PageKind::Schematic);
+    second.function = "B".into();
+    prj.pages.push(second);
+    prj.normalize();
+    crate::page_tree::sort_pages(&mut prj);
+    assert_eq!(prj.pages[0].function, "A");
+    prj.structures.move_segment(Aspect::Function, "B", Some("A")).unwrap();
+    assert!(prj.structures.cmp_identifiers(Aspect::Function, "B", "A").is_lt());
+    assert!(crate::page_tree::sort_pages(&mut prj));
+    assert_eq!(prj.pages[0].function, "B");
+    let all: Vec<usize> = (0..prj.pages.len()).collect();
+    assert_eq!(crate::page_tree::tree(&prj, &all)[0].designation, "=B");
+}
+
+#[test]
+fn a_template_keeps_the_manual_order() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "D", Some("A1")).unwrap();
+    let template = Structures::from_json(&prj.structures.to_json()).unwrap();
+    let mut other = Project::default();
+    other.structures.merge(&template);
+    let top: Vec<&str> = other.structures.segments.iter().filter(|s| !s.identifier.contains('.')).map(|s| s.identifier.as_str()).collect();
+    assert_eq!(top, ["D", "A1", "B", "C"]);
+}
