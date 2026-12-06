@@ -98,7 +98,7 @@ impl App {
     fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
         if m.kind == MacroKind::Page {
             let at = macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &self.eng.macro_values);
-            self.goto(at, 0);
+            self.goto_page(at, 0);
             self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
         } else {
             self.editor.insert = Some(m.resolve(&self.eng.macro_values));
@@ -425,7 +425,7 @@ impl App {
             }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {
-                    self.goto(pi, 0);
+                    self.goto_page(pi, 0);
                 }
                 if let Some(b) = self.session.prj.pages[pi].macro_boxes.iter().find(|b| b.id == id) {
                     self.editor.selection = macro_boxes::live_items(&self.session.prj.pages[pi], b);

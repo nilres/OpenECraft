@@ -734,6 +734,9 @@ pub struct Editor {
     pub clip_text: String,
     /// The page (id) the clip was copied or cut from.
     pub clip_page: Option<u64>,
+    /// Symbols of the page that belong to the devices selected in the page worked in (on
+    /// a second page): drawn highlighted.
+    pub linked: BTreeSet<u64>,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -833,6 +836,7 @@ impl Default for Editor {
             clip: None,
             clip_text: String::new(),
             clip_page: None,
+            linked: BTreeSet::new(),
         }
     }
 }
@@ -1173,6 +1177,60 @@ impl Editor {
                 self.zoom = 4.0;
             }
             self.center_on = Some(b.center());
+        }
+    }
+
+    /// An editor for a second page: the settings of the user and the clip of this one,
+    /// its own view and selection, fitted to the page when first drawn.
+    pub fn for_second_page(&self) -> Editor {
+        let mut e = Editor::default();
+        e.take_settings(self);
+        e
+    }
+
+    /// The settings of the user that all pages share (keys, gestures, grid, snaps,
+    /// connecting, what is shown, the active layer) and the clip, taken from `from`.
+    fn take_settings(&mut self, from: &Editor) {
+        self.shortcuts = from.shortcuts.clone();
+        self.gestures = from.gestures.clone();
+        self.show_grid = from.show_grid;
+        self.full_crosshair = from.full_crosshair;
+        self.grid = from.grid;
+        self.show_pins = from.show_pins;
+        self.snap_kinds = from.snap_kinds;
+        self.autoconnect = from.autoconnect;
+        self.keep_connections = from.keep_connections;
+        self.autoroute = from.autoroute;
+        self.show_macro_boxes = from.show_macro_boxes;
+        self.show_revision_marks = from.show_revision_marks;
+        self.review_layer = from.review_layer;
+        self.active_layer = from.active_layer.clone();
+        self.clip = from.clip.clone();
+        self.clip_text = from.clip_text.clone();
+        self.clip_page = from.clip_page;
+    }
+
+    /// Another page becomes the one worked in (a second page was clicked): `to` takes
+    /// the settings, the clip and the tool with what it places; this one stops what it
+    /// was doing and goes back to selecting. Its view and selection stay.
+    pub fn hand_over(&mut self, to: &mut Editor) {
+        self.cancel();
+        to.cancel();
+        to.take_settings(self);
+        to.tool = std::mem::replace(&mut self.tool, Tool::Select);
+        to.place_rot = self.place_rot;
+        to.place_mirror = self.place_mirror;
+        to.symbol_proto = self.symbol_proto.clone();
+        to.place_ctx = std::mem::take(&mut self.place_ctx);
+        to.insert = self.insert.take();
+        to.insert_macro = self.insert_macro.take();
+        to.text_proto = self.text_proto.take();
+        to.place_once = self.place_once.take();
+        to.place_tag = self.place_tag.take();
+        to.place_part = self.place_part.take();
+        to.linked.clear();
+        if to.tool != Tool::Select {
+            to.selection.clear();
         }
     }
 
@@ -1614,6 +1672,9 @@ impl Editor {
             if let Some(net) = an.netlist.net_of_wire(id) {
                 opts.highlight_wires = net.wires.iter().map(|w| w.1).collect::<HashSet<u64>>();
             }
+        }
+        for id in self.linked.iter().filter(|id| !opts.selected.contains(id)) {
+            opts.symbol_inks.insert(*id, Ink::Highlight);
         }
         if let Some(live) = &self.live {
             opts.selected.clear();

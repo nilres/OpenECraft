@@ -944,6 +944,8 @@ Freestanding PV array {}: {} modules	地面光伏阵列 {}：{} 块组件
 Freestanding PV array {}: {} modules, {} kWp	地面光伏阵列 {}：{} 块组件，{} kWp
 Freestanding PV arrays	地面光伏阵列
 Freeze all routes	冻结所有布线
+Freeze page	冻结页
+Freeze page: cross references and jumps from the navigators open their target in a second page	冻结页：交叉引用和导航器中的跳转在第二页中打开其目标
 Freeze route	冻结布线
 From / to	从 / 到
 From a template file…	来自模板文件…
@@ -1171,6 +1173,7 @@ Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Kept changes	保留的更改
 Key tips of the ribbon	功能区访问键
 Key: {}	键：{}
@@ -2154,6 +2157,10 @@ Search the enclosures of the parts database and the catalogs for a new one	在�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	按目录、产品组和技术数据搜索部件服务器，添加部件并检查数据库更新
 Search…	搜索…
 Second channel	第二通道
+Second page	第二页
+Second page below	第二页在下方
+Second page in new window	第二页在新窗口中
+Second page on the right	第二页在右侧
 Seconds from a change to its automatic save (10 to 600)	从更改到自动保存的秒数（10 到 600）
 Section properties	分节属性
 Section properties…	分节属性…
@@ -2258,10 +2265,14 @@ Shown instead of the measured value	代替测量值显示
 Shown now: {}	当前显示：{}
 Shown on the cover page and by the image elements of title blocks that show the project logo	显示在封面上以及显示项目标志的标题栏图像元素中
 Shows	显示
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	在页的下方显示项目的第二页，具有自己的缩放；功能区作用于最后单击的页
+Shows a second page of the project in a window of its own, to move to another monitor	在单独的窗口中显示项目的第二页，可移到另一台显示器
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	在页的右侧显示项目的第二页，具有自己的缩放；功能区作用于最后单击的页
 Shows it in the other view: the panel layout or the schematic	在另一个视图中显示：安装板布局或原理图
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	在单独的窗口中显示机柜布置的 3D 视图，可移到另一台显示器并最大化
 Shows the differences of your version to the open project; selected ones can be taken over	显示你的版本与打开的项目之间的差异；可以接受所选的差异
 Shows the page and the 3D view side by side in this workspace	在此工作区中并排显示页面和 3D 视图
+Shows the page as a second page in a window of its own, to move to another monitor	将该页作为第二页显示在单独的窗口中，可移到另一台显示器
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	显示项目服务器上保存的属性；如果您有权限且没有人锁定项目数据，可在此处更改
 Shows the window in use full screen; F11 again ends it	以全屏显示正在使用的窗口；再按 F11 退出
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	从外部看到的侧板、后板、顶板和底板：风扇、电缆密封接头、开孔

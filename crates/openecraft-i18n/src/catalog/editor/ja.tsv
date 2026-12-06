@@ -943,6 +943,8 @@ Freestanding PV array {}: {} modules	野立てPVアレイ {}：{} 枚のモジ�
 Freestanding PV array {}: {} modules, {} kWp	野立てPVアレイ {}：{} 枚のモジュール、{} kWp
 Freestanding PV arrays	野立てPVアレイ
 Freeze all routes	すべてのルートを固定
+Freeze page	ページを固定
+Freeze page: cross references and jumps from the navigators open their target in a second page	ページを固定：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Freeze route	ルートを固定
 From / to	接続元 / 接続先
 From a template file…	テンプレートファイルから…
@@ -1170,6 +1172,7 @@ Keep sub-pages (3.a, 3.1) with the page before	サブページ (3.a、3.1) を�
 Keep the degree of protection	保護等級を維持
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	キーをシステムの資格情報ストアに保存 (保存しない場合はエディターを閉じるまで有効)
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Kept changes	保管された変更
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
@@ -2154,6 +2157,10 @@ Search the enclosures of the parts database and the catalogs for a new one	部�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	カタログ、製品グループ、技術データで部品サーバーを検索し、部品を追加して、データベースの更新を確認します
 Search…	検索…
 Second channel	第 2 チャンネル
+Second page	2番目のページ
+Second page below	2番目のページを下に
+Second page in new window	2番目のページを新しいウィンドウで
+Second page on the right	2番目のページを右に
 Seconds from a change to its automatic save (10 to 600)	変更から自動保存までの秒数 (10 ～ 600)
 Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
@@ -2258,10 +2265,14 @@ Shown instead of the measured value	測定値の代わりに表示されます
 Shown now: {}	現在の表示: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	表紙と、プロジェクトのロゴを表示する表題欄の画像要素に表示されます
 Shows	表示
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	プロジェクトの2番目のページをページの下に独自のズームで表示します。リボンは最後にクリックしたページで動作します
+Shows a second page of the project in a window of its own, to move to another monitor	プロジェクトの2番目のページを独立したウィンドウで表示し、別のモニターに移せます
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	プロジェクトの2番目のページをページの右に独自のズームで表示します。リボンは最後にクリックしたページで動作します
 Shows it in the other view: the panel layout or the schematic	もう一方のビューで表示：盤レイアウトまたは回路図
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	盤レイアウトの 3D ビューを独立したウィンドウで表示し、別のモニターに移して最大化できます
 Shows the differences of your version to the open project; selected ones can be taken over	あなたの版と開いているプロジェクトの差分を表示します。選択したものを取り込めます
 Shows the page and the 3D view side by side in this workspace	このワークスペースでページと 3D ビューを並べて表示します
+Shows the page as a second page in a window of its own, to move to another monitor	ページを2番目のページとして独立したウィンドウで表示し、別のモニターに移せます
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	プロジェクトサーバーに保存されているプロパティを表示します。権限があり、誰もプロジェクトデータをロックしていなければ、ここで変更できます
 Shows the window in use full screen; F11 again ends it	使用中のウィンドウを全画面表示します。もう一度 F11 で終了します
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	外側から見た側板、背板、天板、底板: ファン、ケーブルグランド、切り欠き

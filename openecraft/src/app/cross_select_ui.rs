@@ -127,14 +127,14 @@ impl App {
         self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(done));
     }
 
-    /// Shows page `page` with the items `ids` selected, the first one in the middle.
+    /// Shows page `page` with the items `ids` selected, the first one in the middle (in
+    /// a second page while the page worked in is frozen).
     pub(super) fn goto_items(&mut self, page: usize, ids: Vec<u64>) {
         if self.in_dock {
             self.deferred.push(Deferred::Select(page, ids));
             return;
         }
-        self.goto(page, ids.first().copied().unwrap_or(0));
-        self.editor.selection.extend(ids);
+        self.jump(page, ids.first().copied().unwrap_or(0), ids);
         self.cross_in_step();
     }
 

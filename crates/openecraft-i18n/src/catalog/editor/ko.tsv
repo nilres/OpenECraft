@@ -941,6 +941,8 @@ Freestanding PV array {}: {} modules	지상형 태양광 어레이 {}: 모듈 {}
 Freestanding PV array {}: {} modules, {} kWp	지상형 태양광 어레이 {}: 모듈 {}개, {} kWp
 Freestanding PV arrays	지상형 태양광 어레이
 Freeze all routes	모든 경로 고정
+Freeze page	페이지 고정
+Freeze page: cross references and jumps from the navigators open their target in a second page	페이지 고정: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Freeze route	경로 고정
 From / to	시작 / 끝
 From a template file…	템플릿 파일에서…
@@ -1168,6 +1170,7 @@ Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
 Key tips of the ribbon	리본의 액세스 키
 Key: {}	키: {}
@@ -2151,6 +2154,10 @@ Search the enclosures of the parts database and the catalogs for a new one	부�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	카탈로그, 제품 그룹 및 기술 데이터로 부품 서버를 검색하고, 부품을 추가하며, 데이터베이스의 업데이트를 확인합니다
 Search…	검색…
 Second channel	두 번째 채널
+Second page	두 번째 페이지
+Second page below	아래에 두 번째 페이지
+Second page in new window	새 창에 두 번째 페이지
+Second page on the right	오른쪽에 두 번째 페이지
 Seconds from a change to its automatic save (10 to 600)	변경부터 자동 저장까지의 초 (10 ~ 600)
 Section properties	구역 속성
 Section properties…	구역 속성…
@@ -2255,10 +2262,14 @@ Shown instead of the measured value	측정값 대신 표시됨
 Shown now: {}	현재 표시: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	표지와 프로젝트 로고를 표시하는 표제란의 이미지 요소에 표시됩니다
 Shows	표시
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	프로젝트의 두 번째 페이지를 페이지 아래에 자체 확대/축소로 표시합니다. 리본은 마지막으로 클릭한 페이지에서 작동합니다
+Shows a second page of the project in a window of its own, to move to another monitor	프로젝트의 두 번째 페이지를 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	프로젝트의 두 번째 페이지를 페이지 오른쪽에 자체 확대/축소로 표시합니다. 리본은 마지막으로 클릭한 페이지에서 작동합니다
 Shows it in the other view: the panel layout or the schematic	다른 뷰에서 표시: 패널 레이아웃 또는 회로도
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	패널 레이아웃의 3D 보기를 별도 창에 표시하여 다른 모니터로 옮기고 최대화할 수 있습니다
 Shows the differences of your version to the open project; selected ones can be taken over	내 버전과 열린 프로젝트의 차이를 표시합니다. 선택한 항목을 가져올 수 있습니다
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
+Shows the page as a second page in a window of its own, to move to another monitor	페이지를 두 번째 페이지로 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the window in use full screen; F11 again ends it	사용 중인 창을 전체 화면으로 표시합니다. F11을 다시 누르면 끝납니다
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	밖에서 본 측벽, 후면벽, 지붕 및 바닥: 팬, 케이블 글랜드, 컷아웃

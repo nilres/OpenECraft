@@ -957,6 +957,8 @@ Freestanding PV array {}: {} modules	Arranjo FV no solo {}: {} módulos
 Freestanding PV array {}: {} modules, {} kWp	Arranjo FV no solo {}: {} módulos, {} kWp
 Freestanding PV arrays	Arranjos FV no solo
 Freeze all routes	Congelar todas as rotas
+Freeze page	Fixar página
+Freeze page: cross references and jumps from the navigators open their target in a second page	Fixar página: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Freeze route	Congelar rota
 From / to	De / para
 From a template file…	A partir de um arquivo de modelo…
@@ -1188,6 +1190,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com
 Keep the degree of protection	Manter o grau de proteção
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Kept changes	Alterações guardadas
 Key tips of the ribbon	Teclas de acesso da faixa de opções
 Key: {}	Chave: {}
@@ -2191,6 +2194,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Procu
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Pesquisar no servidor de peças por catálogo, grupo de produtos e dados técnicos, adicionar peças e verificar se há atualizações no banco de dados
 Search…	Pesquisar…
 Second channel	Segundo canal
+Second page	Segunda página
+Second page below	Segunda página abaixo
+Second page in new window	Segunda página em nova janela
+Second page on the right	Segunda página à direita
 Seconds from a change to its automatic save (10 to 600)	Segundos entre uma alteração e o seu salvamento automático (10 a 600)
 Section properties	Propriedades da seção
 Section properties…	Propriedades da seção…
@@ -2297,10 +2304,14 @@ Shown instead of the measured value	Exibido em vez do valor medido
 Shown now: {}	Mostrado agora: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Mostrado na capa e pelos elementos de imagem dos selos que mostram o logotipo do projeto
 Shows	Mostra
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Mostra uma segunda página do projeto abaixo da página, com zoom próprio; a faixa de opções atua na última página clicada
+Shows a second page of the project in a window of its own, to move to another monitor	Mostra uma segunda página do projeto em uma janela própria, para mover para outro monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Mostra uma segunda página do projeto à direita da página, com zoom próprio; a faixa de opções atua na última página clicada
 Shows it in the other view: the panel layout or the schematic	Mostra-o na outra vista: o layout do painel ou o esquema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Mostra a vista 3D do layout do painel numa janela própria, para mover para outro monitor e maximizar
 Shows the differences of your version to the open project; selected ones can be taken over	Mostra as diferenças da sua versão em relação ao projeto aberto; as selecionadas podem ser adotadas
 Shows the page and the 3D view side by side in this workspace	Mostra a página e a vista 3D lado a lado neste espaço de trabalho
+Shows the page as a second page in a window of its own, to move to another monitor	Mostra a página como segunda página em uma janela própria, para mover para outro monitor
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra as propriedades salvas no servidor de projetos; você as altera aqui se tiver permissão e se ninguém tiver bloqueado os dados do projeto
 Shows the window in use full screen; F11 again ends it	Mostra a janela em uso em ecrã inteiro; F11 novamente termina
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Paredes laterais, parede traseira, teto e fundo vistos de fora: ventiladores, prensa-cabos, recortes

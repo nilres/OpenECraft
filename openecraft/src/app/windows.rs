@@ -563,7 +563,7 @@ impl App {
     pub(super) fn page_properties_request(&mut self) {
         if let Some(pi) = self.page_props.take() {
             if pi != self.session.page {
-                self.goto(pi, 0);
+                self.goto_page(pi, 0);
             }
             self.show_pane(Pane::Tool(ToolPane::PageProperties));
         }

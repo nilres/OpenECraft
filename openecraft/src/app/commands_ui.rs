@@ -56,6 +56,9 @@ impl App {
             Cmd::PageInWindow => self.own_windows && self.shell.windows.find(Pane::Page).is_none(),
             Cmd::PageToMainWindow => self.shell.windows.find(Pane::Page).is_some(),
             Cmd::OpenInNewWindow | Cmd::NewInNewWindow => self.own_windows && !self.closed,
+            // The second pages are pages of the main project.
+            Cmd::SecondPageRight | Cmd::SecondPageBelow | Cmd::FreezePage => self.current == crate::projects::MAIN && pages > 0,
+            Cmd::SecondPageInWindow => self.own_windows && self.current == crate::projects::MAIN && pages > 0,
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
             Cmd::CheckForUpdates => crate::updater::supported() && !self.updater.busy(),
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
@@ -109,6 +112,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::Grid => self.editor.show_grid,
+            Cmd::FreezePage => self.page_frozen(),
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
@@ -354,7 +358,7 @@ impl App {
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
             Cmd::NewSubPage => {
                 let at = ops::add_subpage(self.session.prj.legacy_mut(), page);
-                self.goto(at, 0);
+                self.goto_page(at, 0);
             }
             Cmd::NewDocumentPage => {
                 self.pages_ui.replace_document = None;
@@ -503,8 +507,8 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
-            Cmd::PreviousPage => self.goto(page - 1, 0),
-            Cmd::NextPage => self.goto(page + 1, 0),
+            Cmd::PreviousPage => self.goto_page(page - 1, 0),
+            Cmd::NextPage => self.goto_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
@@ -512,6 +516,7 @@ impl App {
                     self.close_page_tab(id);
                 }
             }
+            Cmd::FreezePage => self.toggle_freeze(),
             Cmd::Grid => self.editor.show_grid = !self.editor.show_grid,
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
@@ -550,6 +555,9 @@ impl App {
                 crate::dock::side_by_side(&mut self.dock, Pane::Page, Pane::LayoutView);
                 self.active_doc = Pane::Page;
             }
+            Cmd::SecondPageRight => self.second_page_command(crate::page_views::Place::Right),
+            Cmd::SecondPageBelow => self.second_page_command(crate::page_views::Place::Below),
+            Cmd::SecondPageInWindow => self.second_page_command(crate::page_views::Place::Window),
             Cmd::GatherWindows => self.gather_windows(ctx),
             Cmd::FullScreen => self.toggle_full_screen(ctx),
             Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
@@ -1006,7 +1014,7 @@ impl App {
         if self.ribbon.tips.is_some() {
             return;
         }
-        let page_active = self.active_doc == Pane::Page && self.backstage.is_none();
+        let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
         self.shortcut_commands(ctx, page_active);
@@ -1077,7 +1085,7 @@ impl App {
         let n = self.page_tabs.len();
         let next = self.page_tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
         if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-            self.goto(i, 0);
+            self.goto_page(i, 0);
         }
     }
 
@@ -1090,7 +1098,7 @@ impl App {
         if self.session.prj.pages.get(self.session.page).map(|p| p.id) == Some(id) {
             let next = self.page_tabs[at.min(self.page_tabs.len() - 1)];
             if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-                self.goto(i, 0);
+                self.goto_page(i, 0);
             }
         }
     }

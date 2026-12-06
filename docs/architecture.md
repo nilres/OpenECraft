@@ -330,7 +330,11 @@ refer to each other (the registry kinds take an `&Analysis`).
   as windows (tools open floating unless the user docked them: `dock::Placement`);
   `app/pane_windows_ui.rs` draws the windows of their own with panes, for another
   monitor, as egui viewports (`openecraft_shell::pane_windows`: a tile tree per window,
-  each pane in one place, the page in the main window); `app/window_frame_ui.rs` makes
+  each pane in one place, the page in the main window); `app/page_views_ui.rs` keeps the
+  second pages (`openecraft_shell::page_views`): the page pane clicked last is in
+  `session.page` and `editor`, the others wait with their own page, view and tabs and
+  are swapped in while drawn, and `goto` sends reference jumps of a frozen page to
+  another one (`goto_page` moves the page worked in); `app/window_frame_ui.rs` makes
   the quick access row the title bar of the main window, which has no frame of the
   system on Windows and Linux. Each tool is a pane function (`fn …_pane(&mut self, ui)`) in its module
   under `app/` with a state struct; its `open` flag asks for the pane to be shown.

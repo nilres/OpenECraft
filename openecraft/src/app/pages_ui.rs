@@ -277,7 +277,7 @@ impl App {
     pub(super) fn insert_template(&mut self, t: &page_templates::PageTemplate) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let i = page_templates::insert(self.session.prj.legacy_mut(), t, at);
-        self.goto(i, 0);
+        self.goto_page(i, 0);
     }
 
     pub(super) fn template_action(&mut self, ctx: &egui::Context, action: TemplateAction) {
@@ -336,7 +336,7 @@ impl App {
             }
             _ => {
                 let i = document::add_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
-                self.goto(i, 0);
+                self.goto_page(i, 0);
             }
         }
         self.notify(ctx, tr_fmt!("Document {} embedded ({})", name, document::size_text(loaded.bytes.len())));

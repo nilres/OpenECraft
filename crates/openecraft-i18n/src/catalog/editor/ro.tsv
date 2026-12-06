@@ -957,6 +957,8 @@ Freestanding PV array {}: {} modules	Câmp PV la sol {}: {} module
 Freestanding PV array {}: {} modules, {} kWp	Câmp PV la sol {}: {} module, {} kWp
 Freestanding PV arrays	Câmpuri PV la sol
 Freeze all routes	Fixare toate traseele
+Freeze page	Fixează pagina
+Freeze page: cross references and jumps from the navigators open their target in a second page	Fixează pagina: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Freeze route	Fixare traseu
 From / to	De la / la
 From a template file…	Dintr-un fișier șablon…
@@ -1188,6 +1190,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1
 Keep the degree of protection	Menținerea gradului de protecție
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
@@ -2191,6 +2194,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Căut
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Căutați în serverul de articole după catalog, grupă de produse și date tehnice, adăugați articole și verificați baza de date pentru actualizări
 Search…	Căutare…
 Second channel	Al doilea canal
+Second page	A doua pagină
+Second page below	A doua pagină dedesubt
+Second page in new window	A doua pagină în fereastră nouă
+Second page on the right	A doua pagină la dreapta
 Seconds from a change to its automatic save (10 to 600)	Secunde de la o modificare până la salvarea ei automată (de la 10 la 600)
 Section properties	Proprietățile secțiunii
 Section properties…	Proprietățile secțiunii…
@@ -2297,10 +2304,14 @@ Shown instead of the measured value	Afișat în locul valorii măsurate
 Shown now: {}	Afișat acum: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Afișată pe copertă și de elementele imagine ale cartușelor care arată sigla proiectului
 Shows	Afișează
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Afișează o a doua pagină a proiectului sub pagină, cu propriul zoom; panglica lucrează pe pagina pe care s-a făcut clic ultima dată
+Shows a second page of the project in a window of its own, to move to another monitor	Afișează o a doua pagină a proiectului într-o fereastră proprie, de mutat pe alt monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Afișează o a doua pagină a proiectului la dreapta paginii, cu propriul zoom; panglica lucrează pe pagina pe care s-a făcut clic ultima dată
 Shows it in the other view: the panel layout or the schematic	Îl arată în cealaltă vedere: amplasarea în tablou sau schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Afișează vederea 3D a amplasării în dulap într-o fereastră proprie, de mutat pe alt monitor și maximizat
 Shows the differences of your version to the open project; selected ones can be taken over	Arată diferențele versiunii dvs. față de proiectul deschis; cele selectate pot fi preluate
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
+Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the window in use full screen; F11 again ends it	Afișează fereastra folosită pe tot ecranul; F11 din nou îl încheie
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Pereții laterali, peretele din spate, plafonul și baza văzute din exterior: ventilatoare, presetupe, decupaje

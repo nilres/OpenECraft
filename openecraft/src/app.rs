@@ -48,6 +48,7 @@ mod cross_select_ui;
 mod dialog;
 mod dock_ui;
 mod monitors_ui;
+mod page_views_ui;
 mod pane_windows_ui;
 mod project_windows_ui;
 mod files;
@@ -145,6 +146,8 @@ struct ShellState {
     docks: Vec<(String, String)>,
     /// Panes the user floated or docked against their default (current workspace).
     placement: crate::dock::Placement,
+    /// The pages of the second pages (number, page id).
+    page_views: Vec<(u32, u64)>,
     /// Placement and floating panes of the other workspaces.
     sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -211,6 +214,7 @@ impl Default for ShellState {
             workspace: "schematic".into(),
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
+            page_views: Vec::new(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             workbench_details_hidden: false,
@@ -285,8 +289,12 @@ enum Deferred {
     Cmd(Cmd),
     /// A device shown in the panel layout (`true`: in the 3D view).
     Focus(String, bool),
-    /// A page shown (and an item on it selected).
+    /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
+    /// A page shown in the page pane worked in, frozen or not.
+    GotoPage(usize, u64),
+    /// A page (id) opened as a second page.
+    SecondPage(crate::page_views::Place, u64),
     /// A page shown with items on it selected (the first one shown).
     Select(usize, Vec<u64>),
     Show(Pane),
@@ -383,8 +391,10 @@ pub struct App {
     active_doc: Pane,
     /// The pane last clicked (F6 cycles from it).
     active_pane: Option<Pane>,
-    /// Pages shown as tabs above the page (ids).
+    /// Pages shown as tabs above the page worked in (ids).
     page_tabs: Vec<u64>,
+    /// The second pages and the page panes that wait (`page_views_ui`).
+    views: page_views_ui::Views,
     lib_filter: String,
     device_filter: String,
     connection_filter: String,
@@ -747,6 +757,7 @@ impl App {
             active_doc: Pane::Page,
             active_pane: None,
             page_tabs: Vec::new(),
+            views: Default::default(),
             lib_filter: String::new(),
             device_filter: String::new(),
             connection_filter: String::new(),
@@ -901,6 +912,7 @@ impl App {
         app.assistant.load_secrets(&cc.egui_ctx);
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
+        app.views.stored = app.shell.page_views.clone();
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
@@ -1154,6 +1166,7 @@ impl App {
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
+        self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {
             self.recovery = None;
@@ -1235,22 +1248,31 @@ impl App {
         self.recent.truncate(12);
     }
 
+    /// Shows item `id` (0: the page only) of page `page`, reached by a reference: in the
+    /// page pane worked in, or in another one while it is frozen (`page_views_ui`).
     fn goto(&mut self, page: usize, id: u64) {
+        self.jump(page, id, Vec::new());
+    }
+
+    /// Shows page `page` in the page pane worked in, also while it is frozen: the page
+    /// tabs, Previous and Next page, the page navigator, a page just made.
+    fn goto_page(&mut self, page: usize, id: u64) {
         if page >= self.session.prj.pages.len() {
             return;
         }
         // While the panes are drawn the tree is not in `dock`: the page would seem closed.
         if self.in_dock {
-            self.deferred.push(Deferred::Goto(page, id));
+            self.deferred.push(Deferred::GotoPage(page, id));
             return;
         }
         self.session.page = page;
         self.editor.cancel();
         self.editor.selection.clear();
-        if self.workspace.is_workshop() || !self.pane_shown(Pane::Page) {
+        let pane = self.page_pane_id();
+        if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);
         }
-        self.show_pane(Pane::Page);
+        self.show_pane(self.page_pane_id());
         self.editor.show_item(&self.session.prj, page, id);
     }
 
@@ -1260,7 +1282,7 @@ impl App {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         self.session.page = ops::add_page(self.session.prj.legacy_mut(), kind, at);
         self.editor.selection.clear();
-        self.show_pane(Pane::Page);
+        self.show_pane(self.page_pane_id());
     }
 
     /// The installation plan pages of the levels of a building that have none yet,
@@ -1272,7 +1294,7 @@ impl App {
                 if let Some(first) = pages.first() {
                     self.session.page = *first;
                     self.editor.selection.clear();
-                    self.show_pane(Pane::Page);
+                    self.show_pane(self.page_pane_id());
                 }
                 self.notify_ok(ctx, tr_fmt!("{} installation plan pages added", pages.len()));
             }
@@ -1636,6 +1658,7 @@ impl eframe::App for App {
         self.finish_part_drop(&ctx);
         self.key_tips(&ctx);
         self.command_keys(&ctx);
+        self.views_frame();
         self.session.clamp_page();
         self.sync_page_tabs();
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
@@ -1673,6 +1696,10 @@ impl eframe::App for App {
                 Deferred::Cmd(cmd) => self.run(&ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
                 Deferred::Goto(page, id) => self.goto(page, id),
+                Deferred::GotoPage(page, id) => self.goto_page(page, id),
+                Deferred::SecondPage(place, page) => {
+                    self.open_second_page(place, page);
+                }
                 Deferred::Select(page, ids) => self.goto_items(page, ids),
                 Deferred::Show(pane) => self.show_pane(pane),
                 Deferred::Window(pane) => self.open_in_window(pane),
@@ -1781,6 +1808,7 @@ impl eframe::App for App {
         shell.closed = self.closed;
         shell.view_3d = self.panel_ui.prefs_3d;
         shell.workspace = self.workspace.key().to_string();
+        shell.page_views = self.views_to_store();
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);
         stored::set(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::chosen_lang().code());
