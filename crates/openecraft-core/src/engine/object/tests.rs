@@ -561,7 +561,7 @@ fn a_names_only_chain_of_renames_keeps_every_binding_as_a_typed_field_or_patch_s
         let mut prj = before.clone();
         prj.apply_step(&ops).unwrap();
         // The row decides the text: each device keeps its symbols, which show its new tag.
-        assert!(prj.device_refs_agree(), "{what}");
+        assert!(prj.refs_agree().0, "{what}");
         assert_eq!((bound(&prj, k1), bound(&prj, f1)), (on_k1.clone(), on_f1.clone()), "{what} forward");
         prj.apply_step(&ops.iter().rev().map(Op::inverse).collect::<Vec<_>>()).unwrap();
         assert_eq!((bound(&prj, k1), bound(&prj, f1)), (bound(&before, k1), bound(&before, f1)), "{what} back");

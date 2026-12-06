@@ -388,6 +388,6 @@ fn a_swap_through_ctx_apply_binds_every_symbol_and_a_rollback_restores_the_bindi
     ctx.apply(rename(k1, "-TMP", "-F1")).unwrap();
     assert_eq!(tags(ctx.project()), tags(&swapped));
     ctx.rollback();
-    assert!(prj.device_refs_agree());
+    assert!(prj.refs_agree().0);
     assert_eq!(tags(&prj), tags(&before));
 }

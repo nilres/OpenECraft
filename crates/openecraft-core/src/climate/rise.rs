@@ -24,6 +24,7 @@
 
 use openecraft_i18n::{tr, tr_const};
 use super::{Climate, Installation};
+use crate::issue::Issue;
 use crate::model::Project;
 use crate::panel::{part_by_number, Enclosure, ItemKind};
 use crate::table::Table;

@@ -540,7 +540,7 @@ fn a_step_that_swaps_two_device_tags_is_undone_and_redone() {
     let swapped = prj.clone();
     let c = h.committed();
     assert_eq!((c.names["-K1"], c.names["-F1"]), (f1, k1));
-    assert!(c.device_refs_agree());
+    assert!(c.refs_agree().0);
     assert!(shows(c, "-K1").iter().all(|id| *id == f1) && shows(c, "-F1").iter().all(|id| *id == k1));
     assert_eq!(tags(c), tags(&swapped));
     assert!(*c == swapped);
