@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Sala elétrica
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
+A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
 An address expected instead of {}	Um endereço é esperado em vez de {}
+An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
 Analog input module	Módulo de entrada analógica
 Analog output module	Módulo de saída analógica
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Grupo de dispositivos {}: {} não es
 Device list	Lista de dispositivos
 Device marker	Marcador de dispositivo
 Device model {}: the symbols or the paths are missing	Modelo de dispositivo {}: faltam os símbolos ou os caminhos
-Device tag {} must not contain blanks or the separators ; | ,	A identificação {} não pode conter espaços nem os separadores ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	A identificação {} não pode conter espaços nem os separadores ; | , :
 Device tag {} must start with -, =, + or #	A identificação {} deve começar com -, =, + ou #
 Device {} already exists	O dispositivo {} já existe
 Device {} does not exist	O dispositivo {} não existe
@@ -543,6 +545,7 @@ Enclosure body	Corpo do gabinete
 Enclosure climate	Climatização do gabinete
 Enclosure light	Luminária do gabinete
 Enclosure not found - choose another one in the page properties	Gabinete não encontrado - escolha outro nas propriedades da página
+Enclosures and panel items bound to the device of their tag	Gabinetes e itens do painel vinculados ao dispositivo do seu identificador
 Encoder	Encoder
 End bracket	Suporte final
 End customer	Cliente final
@@ -723,6 +726,7 @@ Hand	Manual
 Hardware version	Versão de hardware
 Harness nailboard drawing to scale (SVG)	Desenho do gabarito de montagem do chicote em escala (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Chicote {}: a conexão {} – {} não existe no esquema elétrico
+Harnesses and cable accessories bound to the device of their tag	Chicotes e acessórios de cabo vinculados ao dispositivo do seu identificador
 Harnesses in 3D (SolidCraft)	Chicotes em 3D (SolidCraft)
 Hazardous area zone	Zona de área classificada
 Heat exchanger	Trocador de calor

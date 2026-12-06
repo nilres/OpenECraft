@@ -20,6 +20,7 @@
 9 · Electrical room	9 · 전기실
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
+A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
@@ -76,6 +77,7 @@ Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
 Ampere-hour meter	암페어시 계량기
 An address expected instead of {}	{} 대신 주소가 필요합니다
+An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
 Analog input module	아날로그 입력 모듈
 Analog output module	아날로그 출력 모듈
@@ -414,7 +416,7 @@ Device group {}: {} is not in the schematic	장치 그룹 {0}: {1}이(가) 회�
 Device list	장치 목록
 Device marker	장치 마커
 Device model {}: the symbols or the paths are missing	장치 모델 {}: 심볼 또는 경로가 없습니다
-Device tag {} must not contain blanks or the separators ; | ,	장치 태그 {}에는 공백이나 구분 기호 ; | , 를 사용할 수 없습니다
+Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}에는 공백이나 구분 기호 ; | , : 를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} already exists	장치 {}이(가) 이미 있습니다
 Device {} does not exist	장치 {}이(가) 없습니다
@@ -527,6 +529,7 @@ Enclosure body	외함 본체
 Enclosure climate	외함 온도 관리
 Enclosure light	외함 조명
 Enclosure not found - choose another one in the page properties	외함을 찾을 수 없음 - 페이지 속성에서 다른 외함을 선택하세요
+Enclosures and panel items bound to the device of their tag	외함과 패널 항목을 태그의 장치에 연결했습니다
 Encoder	엔코더
 End bracket	엔드 브래킷
 End customer	최종 고객
@@ -702,6 +705,7 @@ Hand	수동
 Hardware version	하드웨어 버전
 Harness nailboard drawing to scale (SVG)	하네스 네일보드 도면, 실척(SVG)
 Harness {}: connection {} – {} does not exist in the schematic	하네스 {}: 연결 {} – {}이(가) 회로도에 없습니다
+Harnesses and cable accessories bound to the device of their tag	하네스와 케이블 부속품을 태그의 장치에 연결했습니다
 Hazardous area zone	위험 지역 구역
 Heat exchanger	열교환기
 Heater	히터

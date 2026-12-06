@@ -288,6 +288,9 @@ impl Plugins {
         };
         if sync_ids {
             prj.sync_device_ids();
+        } else {
+            // The setters leave a holder unbound: bind it, and look up a bound one whose text disagrees, as the sync does, without adding names rows.
+            prj.bind_devices();
         }
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());

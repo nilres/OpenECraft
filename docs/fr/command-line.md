@@ -113,24 +113,36 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sans le pilote, git fusionne les fichiers comme du texte et y écrit les deux versions ;
   un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
-- **Identifiants des nouveaux objets.** Chaque copie d'un projet fractionné fait commencer
-  les identifiants de ses nouveaux objets à un endroit aléatoire au-dessus des identifiants
-  utilisés, afin que deux personnes qui ajoutent des objets sur leurs branches ne leur
-  donnent pas les mêmes identifiants (les identifiants croissent donc par pas, jusqu'à 67
-  millions par session d'édition qui ajoute des objets). C'est un garde-fou qui a ses
-  limites, non une garantie :
-  - La probabilité d'environ 1 sur 30 000 pour deux copies modifiées en même temps vaut tant
-    que chacune ajoute moins de 1 024 objets. Une session qui importe une grande macro ou
-    copie de nombreuses pages couvre beaucoup des endroits où commencent les identifiants :
-    deux copies qui ajoutent chacune environ 50 000 objets se rencontrent à peu près 1 fois
-    sur 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` signale les identifiants utilisés
-    plus d'une fois et `--repair` les renumérote : lancez-le après une fusion. Une référence
-    à un tel identifiant (une connexion à un objet) ne peut pas dire lequel des deux objets
-    elle désignait et peut aboutir au mauvais : regardez donc ce que la réparation nomme.
-  - Seule la session qui modifie un projet fait repartir ses identifiants ; le lire (la
-    comparaison, un modèle, la base de données des projets) ne le fait pas, et un projet
-    créé à partir d'un modèle continue de compter.
+- **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
+  ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
+  sorte que deux personnes qui ajoutent des objets sur leurs branches ne leur donnent pas
+  les mêmes identifiants. Le numéro est tiré au hasard parmi ceux de 1 à 63 qui sont
+  libres la première fois qu'un ordinateur modifie le projet et inscrit dans
+  `data/clients/<n>.json` avec un identifiant formé d'un identifiant aléatoire de
+  l'ordinateur et du projet, de sorte qu'un nouveau clone sur le même ordinateur le
+  reprend. Le compteur des identifiants d'une copie de travail ne fait pas partie des
+  fichiers du projet : chaque ordinateur le tient dans `computer.json` dans son dossier de
+  données local (sous Windows `%LOCALAPPDATA%`, qu'un profil itinérant n'emporte pas), que
+  l'éditeur et la ligne de commande partagent, de sorte qu'aucun identifiant n'est donné
+  deux fois, même après un changement de branche ou une annulation. Là où ce fichier ne
+  peut pas être écrit (pas de dossier de données, un navigateur qui ne garde rien), une
+  exécution prend un numéro libre pour elle seule et n'en inscrit aucun.
+  - Deux ordinateurs qui ont tiré le même numéro avant que l'un d'eux ait poussé (environ
+    1 sur 63 pour deux copies) se rencontrent dans un conflit de fusion de
+    `data/clients/<n>.json`. La copie locale n'est pas encore renumérotée : fermez le
+    projet dans l'éditeur et terminez toute session MCP qui l'utilise, abandonnez la fusion
+    (`git merge --abort`), ramenez la branche à celle qui a été tirée, rouvrez le projet et
+    refaites les modifications locales ; l'ordinateur prend alors un autre numéro.
+  - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones ou
+    worktrees ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
+    numéro et peuvent donner les mêmes identifiants. Lancez
+    `openecraft-cli -p plant/plant.oecp check_project_data` après les avoir fusionnées : il
+    signale les identifiants utilisés plus d'une fois et `--repair` les renumérote.
+  - Seule la session qui modifie un projet prend un numéro ; le lire (la comparaison, un
+    modèle, la base de données des projets) ne le fait pas. Un projet créé à partir d'un
+    modèle continue de compter comme client 0 jusqu'à ce qu'il soit enregistré comme
+    dossier de projet ou projet fractionné ; il prend alors le numéro de l'ordinateur comme
+    toute copie de travail. Un fichier de projet unique reste client 0.
 - **Modifications d'un autre programme pendant que le projet est ouvert** (un `git pull`, un
   second éditeur) : l'enregistrement n'écrit que les fichiers que ce côté a modifiés et
   garde les autres ; l'éditeur et une session MCP relisent ensuite le projet, de sorte

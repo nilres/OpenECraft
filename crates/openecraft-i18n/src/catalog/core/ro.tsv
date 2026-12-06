@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Cameră electrică
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
+A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
+An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Grupul de dispozitive {}: {} nu este
 Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
-Device tag {} must not contain blanks or the separators ; | ,	Marcajul {} nu poate conține spații sau separatorii ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu poate conține spații sau separatorii ; | , :
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
@@ -543,6 +545,7 @@ Enclosure body	Corpul carcasei
 Enclosure climate	Climatizarea carcasei
 Enclosure light	Lampă de carcasă
 Enclosure not found - choose another one in the page properties	Carcasa nu a fost găsită - alegeți alta în proprietățile paginii
+Enclosures and panel items bound to the device of their tag	Carcase și elemente de tablou legate de dispozitivul identificatorului lor
 Encoder	Traductor
 End bracket	Opritor de capăt
 End customer	Client final
@@ -723,6 +726,7 @@ Hand	Manual
 Hardware version	Versiune hardware
 Harness nailboard drawing to scale (SVG)	Desen de planșetă a cablajului la scară (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Cablajul {}: conexiunea {} – {} nu există în schemă
+Harnesses and cable accessories bound to the device of their tag	Cablaje și accesorii de cablu legate de dispozitivul identificatorului lor
 Harnesses in 3D (SolidCraft)	Cablaje în 3D (SolidCraft)
 Hazardous area zone	Zonă cu pericol de explozie
 Heat exchanger	Schimbător de căldură

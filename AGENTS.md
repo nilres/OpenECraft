@@ -22,6 +22,9 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 - `cargo bench -p openecraft-analysis --bench reads` times every built-in check and report that still reads
   everything on the 2,000-page project: the lines of `openecraft/src/conventions/reads_everything.txt`,
   slowest first
+- `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` measures the project files on disk
+  (today's split format, the line format, kind blocks) saved, opened and committed to git; no limits,
+  not run by CI, over an hour at all three sizes (`docs/architecture/storage.md`)
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;
@@ -76,8 +79,8 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | Crate | Path | Purpose |
 | --- | --- | --- |
 | `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`) |
-| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, raster, wallscan), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
-| `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written) |
+| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, raster, wallscan, fsys), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
+| `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written), the storage benchmark of the file formats (`benches/storage.rs`) |
 | `openecraft-parts` | `crates/openecraft-parts` | Shared library: part model, function templates, CSV/JSON, catalog, EPLAN product groups, parts server API types, data portal rules (faceted search, lifecycle, update check), role based access control of both servers (`access`), the legal notice of who runs a web editor or a server (`legal`), the version history of `CHANGELOG.md` (`changelog`: editor and website) |
 | `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`), the benchmark of what still reads everything (`benches/reads.rs`: the times of `openecraft/src/conventions/reads_everything.txt`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
 | `openecraft-formats` | `crates/openecraft-formats` | The output and exchange formats with heavy dependencies, read from `openecraft-core`: PDF (fonts, PNG), DWG (`acadrust`), the glTF / STEP / IGES / IFC / JT / Parasolid exports of the panel layout and the harnesses, and the registry entries of these exports (`exporters::builtin()` is core's list with them inserted); the server side builds without it |

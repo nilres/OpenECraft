@@ -20,6 +20,7 @@
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
+A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -76,6 +77,7 @@ Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
 An address expected instead of {}	{} ではなくアドレスが必要です
+An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
@@ -418,7 +420,7 @@ Device group {}: {} is not in the schematic	デバイスグループ {}: {} が�
 Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
-Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
+Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} に空白や区切り文字 ; | , : は使えません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません
@@ -531,6 +533,7 @@ Enclosure body	エンクロージャー本体
 Enclosure climate	エンクロージャーの温度管理
 Enclosure light	盤内照明
 Enclosure not found - choose another one in the page properties	エンクロージャーが見つかりません - ページプロパティで別のエンクロージャーを選択してください
+Enclosures and panel items bound to the device of their tag	エンクロージャーと盤アイテムをタグのデバイスに結び付けました
 Encoder	エンコーダー
 End bracket	エンドクランプ
 End customer	エンドユーザー
@@ -705,6 +708,7 @@ Hand	手動
 Hardware version	ハードウェアバージョン
 Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どおり、SVG)
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
+Harnesses and cable accessories bound to the device of their tag	ハーネスとケーブルの付属品をタグのデバイスに結び付けました
 Hazardous area zone	危険区域
 Heat exchanger	熱交換器
 Heater	ヒーター

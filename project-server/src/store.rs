@@ -96,7 +96,7 @@ impl Store {
         for (name, old) in found {
             let path = index(dir, &name);
             let invalid = |e: String| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", path.display()));
-            let project = if old {
+            let mut project = if old {
                 let file = dir.join(format!("{name}.{OLD_EXT}"));
                 let project = Project::read_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
                 if project.format > FORMAT {
@@ -129,6 +129,8 @@ impl Store {
                 Err(e) => return Err(e),
             };
             let next_id = state.next_id.max(project.next_id);
+            // The project files no longer hold the counter: the state file does.
+            project.next_id = next_id;
             projects.insert(name, Entry { project, revision: state.revision.max(1), next_id, meta: state.meta, copied_from: state.copied_from });
         }
         Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked })

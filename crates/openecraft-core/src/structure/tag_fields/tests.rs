@@ -25,6 +25,8 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("UserSymbol.letter", "letters of new tags, not a tag"),
     ("Feedback.item", "record of the workshop as it came in"),
     ("PageTable.tag_pages", "pages of the devices a report graphic names, made again with the report and never stored"),
+    ("Bond.a", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
+    ("Bond.b", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("PlannedDevice.tag", "tag within the structure of a planned segment, not a device of the project (roadmap 2.2a PR 4)"),
 ];
 
@@ -48,8 +50,6 @@ const VISITED: &[&str] = &[
     "DeviceGroup.tag",
     "DeviceGroup.members",
     "Place.tag",
-    "Bond.a",
-    "Bond.b",
     "Accessory.cable",
     "Accessory.at",
     "RouteDef.cable",
@@ -63,6 +63,7 @@ const VISITED: &[&str] = &[
     "PvString.inverter",
     "Electrode.busbar",
     "Node.connectors",
+    "Harness.connections",
     "Enclosure.device_tag",
     "Enclosure.owner_device",
     "PanelItem.tag",
@@ -300,6 +301,17 @@ fn renaming_each_level_leaves_no_field_with_the_old_one() {
 }
 
 #[test]
+fn a_bond_end_is_no_device_and_stays_when_a_device_has_its_text() {
+    use crate::model::field::{Bond, BondKind};
+    let mut prj = project();
+    prj.devices.entry("MET".into()).or_default();
+    prj.field.bonds.push(Bond { id: 1, a: "MET".into(), b: "+CAB1".into(), kind: BondKind::Main, ..Default::default() });
+    crate::ops::rename_device(&mut prj, "MET", "-K92");
+    assert!(prj.devices.contains_key("-K92"));
+    assert_eq!((prj.field.bonds[0].a.as_str(), prj.field.bonds[0].b.as_str()), ("MET", "+CAB1"));
+}
+
+#[test]
 fn a_cable_route_stays_with_the_cable_when_a_device_has_its_tag() {
     let mut prj = project();
     prj.devices.entry("-W91".into()).or_default();
@@ -363,7 +375,7 @@ fn candidates() -> Vec<(String, String)> {
             } else if let Some(rest) = line.strip_prefix("pub ") {
                 let Some((name, ty)) = rest.split_once(':') else { continue };
                 let speaks = comment.split(|c: char| !c.is_alphanumeric()).any(|w| w == "tag" || w == "tags") || comment.contains("Device (");
-                if (ty.contains("String") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
+                if (ty.contains("String") || ty.contains("DeviceText") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
                     found.push((file.rsplit(['/', '\\']).next().unwrap().to_string(), format!("{current}.{name}")));
                 }
             }

@@ -12,6 +12,7 @@ use openecraft_core::index::Index;
 use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::{PageKind, Project, ReportId};
 use openecraft_core::table::Table;
+use openecraft_core::working_copy;
 use std::collections::{BTreeSet, HashMap, HashSet};
 use crate::shape;
 use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
@@ -105,6 +106,11 @@ pub struct Session {
     /// The files of a split project as they were when it was opened or last saved:
     /// a save writes what differs from them and leaves what another program changed.
     pub tracked: Option<Tracked>,
+    /// A working copy of a project folder or split project: what the computer's record
+    /// keys it by, and whether its client number was registered when it was opened, so
+    /// that the first write of the folder holds the client file
+    /// ([`openecraft_core::working_copy`]).
+    working: Option<(String, bool)>,
     /// The format of the file the project was read from when a newer version wrote it:
     /// the project is read only and never written, since this version would stamp
     /// data it does not know with its own format ([`Session::mark_newer`]).
@@ -245,20 +251,22 @@ struct Built {
     result: Option<Result<(Analysis, QueryDb), ()>>,
 }
 
-/// For a split project: its files as they are now. Its new objects get ids apart
-/// from those of other copies of the folder.
-fn track(prj: &mut Project, file_name: Option<&str>) -> Option<Tracked> {
-    // A project folder keeps what it read itself (`ProjectFolder`).
-    if file_name.is_some_and(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
-        prj.scatter_ids();
-        return None;
-    }
+/// For a split project: its files as they are now. (A project folder keeps what it
+/// read itself, `ProjectFolder`.)
+fn track(file_name: Option<&str>) -> Option<Tracked> {
     let index = std::path::Path::new(file_name.filter(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)))?);
-    prj.scatter_ids();
     // The project was not read from the folder just now (it is restored, or came
     // from elsewhere): nothing is known of the files, so a save replaces none that
     // differs from the project. The app puts the stamps of the last run in place.
     Some(Tracked::unknown(index))
+}
+
+/// For a project folder or split project: its new objects get ids of this computer's
+/// client number, apart from those of other copies of the folder.
+fn work(prj: &mut Project, file_name: Option<&str>) -> Option<(String, bool)> {
+    let key = layout::project_key(std::path::Path::new(file_name?))?;
+    let registered = prj.work_here(&key);
+    Some((key, registered))
 }
 
 impl Session {
@@ -267,7 +275,8 @@ impl Session {
     /// project at the start of the app, restored from the last session).
     pub fn new(mut prj: Project, file_name: Option<String>) -> Session {
         prj.normalize();
-        let tracked = track(&mut prj, file_name.as_deref());
+        let tracked = track(file_name.as_deref());
+        let working = work(&mut prj, file_name.as_deref());
         let history = History::new(&prj);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
@@ -291,6 +300,7 @@ impl Session {
             saved,
             file_name,
             tracked,
+            working,
             newer: None,
             stored: None,
             store_failed: None,
@@ -330,13 +340,8 @@ impl Session {
         self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1 };
         self.prj.legacy_mut().normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
-        self.tracked = match read {
-            Some(read) => {
-                self.prj.legacy_mut().scatter_ids();
-                Some(read)
-            }
-            None => track(self.prj.legacy_mut(), file_name.as_deref()),
-        };
+        self.tracked = read.or_else(|| track(file_name.as_deref()));
+        self.working = work(self.prj.legacy_mut(), file_name.as_deref());
         self.file_name = file_name;
         self.newer = None;
         self.attach_store();
@@ -470,7 +475,14 @@ impl Session {
     /// the project is saved only by Save.
     pub fn attach_store(&mut self) {
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
-        self.stored = folder.map(|_| self.prj.clone());
+        self.stored = folder.map(|_| {
+            let mut base = self.prj.clone();
+            // The client number registered on opening is not in the folder yet.
+            if let Some((_, true)) = self.working {
+                base.clients.0.retain(|c| c.number != base.client);
+            }
+            base
+        });
         self.stored_checked = false;
         self.store_failed = None;
     }
@@ -536,7 +548,8 @@ impl Session {
         if !self.dirty() || self.store_failed == Some(self.history.state()) {
             return;
         }
-        let folder = self.file_name.as_deref().map(std::path::Path::new).ok_or_else(String::new).and_then(ProjectFolderStore::open);
+        // The record of the counter before the files that hold the new ids: without it they are not written.
+        let folder = self.keep_counter().and_then(|()| self.file_name.as_deref().map(std::path::Path::new).ok_or_else(String::new)).and_then(ProjectFolderStore::open);
         let checked = self.stored_checked;
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let write = |mut store: ProjectFolderStore| {
@@ -547,6 +560,9 @@ impl Session {
             Ok(saved) => {
                 self.stored = Some(self.prj.clone());
                 self.stored_checked = true;
+                if let Some((_, registered)) = &mut self.working {
+                    *registered = false;
+                }
                 self.store_failed = None;
                 self.store_foreign += saved.foreign;
                 self.mark_saved();
@@ -555,6 +571,32 @@ impl Session {
                 self.store_failed = Some(self.history.state());
                 self.save_error = Some(e);
             }
+        }
+    }
+
+    /// The project became a working copy of the folder it was saved to or opened from
+    /// (`file_name`): it creates its objects as this computer's client number. The number
+    /// is no change of the project: the committed project and the undo steps take it too.
+    pub fn work_on_copy(&mut self) {
+        self.working = work(self.prj.legacy_mut(), self.file_name.as_deref());
+        let committed = self.history.committed();
+        if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
+            let copy = self.prj.working_copy();
+            self.history.rebase(&mut self.prj.project, |p| {
+                let mut p = p.clone();
+                p.go_on_as(&copy);
+                p
+            });
+        }
+    }
+
+    /// Keeps the counter of a working copy in the computer's record; done before every
+    /// write of the files, which must not be written after an error
+    /// ([`openecraft_core::working_copy`]).
+    pub fn keep_counter(&self) -> Result<(), String> {
+        match &self.working {
+            Some((key, _)) => working_copy::keep_here(&self.prj, key),
+            None => Ok(()),
         }
     }
 

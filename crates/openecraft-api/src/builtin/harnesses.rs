@@ -285,9 +285,9 @@ fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(list) = a.str("connectors") {
             let connectors: Vec<String> = crate::builtin::common::words(list).into_iter().map(String::from).collect();
             for other in h.nodes.iter_mut().filter(|n| n.id != id) {
-                other.connectors.retain(|c| !connectors.contains(c));
+                other.connectors.retain(|c| !connectors.iter().any(|t| c == t));
             }
-            h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors;
+            h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors.into_iter().map(Into::into).collect();
         }
         harness_topology(prj, a)
     })

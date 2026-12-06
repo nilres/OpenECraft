@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Elektrická místnost
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A let line is a variable, not an element	Řádek let je proměnná, ne prvek
+A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
@@ -81,6 +82,7 @@ Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
 Ampere-hour meter	Elektroměr ampérhodin
 An address expected instead of {}	Místo {} se očekává adresa
+An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 Analog input module	Modul analogových vstupů
 Analog output module	Modul analogových výstupů
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Skupina přístrojů {}: {} není ve
 Device list	Seznam přístrojů
 Device marker	Štítek přístroje
 Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
-Device tag {} must not contain blanks or the separators ; | ,	Označení {} nesmí obsahovat mezery ani oddělovače ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Označení {} nesmí obsahovat mezery ani oddělovače ; | , :
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} already exists	Přístroj {} již existuje
 Device {} does not exist	Přístroj {} neexistuje
@@ -543,6 +545,7 @@ Enclosure body	Tělo skříně
 Enclosure climate	Klimatizace skříně
 Enclosure light	Svítidlo rozváděče
 Enclosure not found - choose another one in the page properties	Skříň nenalezena - ve vlastnostech stránky vyberte jinou
+Enclosures and panel items bound to the device of their tag	Skříně a prvky rozváděče svázány s přístrojem svého označení
 Encoder	Snímač
 End bracket	Koncová příchytka
 End customer	Koncový zákazník
@@ -723,6 +726,7 @@ Hand	Ruční
 Hardware version	Verze hardwaru
 Harness nailboard drawing to scale (SVG)	Výkres formovací desky kabelového svazku v měřítku (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelový svazek {}: spojení {} – {} ve schématu neexistuje
+Harnesses and cable accessories bound to the device of their tag	Kabelové svazky a příslušenství kabelů svázány s přístrojem svého označení
 Harnesses in 3D (SolidCraft)	Svazky vodičů ve 3D (SolidCraft)
 Hazardous area zone	Zóna s nebezpečím výbuchu
 Heat exchanger	Výměník tepla

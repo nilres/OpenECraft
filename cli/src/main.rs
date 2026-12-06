@@ -20,6 +20,7 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let argv: Vec<String> = std::env::args().skip(1).collect();
+    install_computer();
     match command_line::run(&argv) {
         Ok(out) => {
             print!("{out}");
@@ -29,5 +30,15 @@ fn main() -> ExitCode {
             eprintln!("{}", tr_fmt!("Error: {}", e));
             ExitCode::FAILURE
         }
+    }
+}
+
+/// Puts the record of this computer's working copies in place, the file the editor
+/// shares ([`openecraft_core::working_copy`]); without one that can be written, a record
+/// of this run alone.
+fn install_computer() {
+    use openecraft_core::working_copy::{self, FILE};
+    if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
+        eprintln!("{e}");
     }
 }

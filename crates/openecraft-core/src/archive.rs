@@ -95,14 +95,19 @@ impl Conversion {
 /// beside it (an earlier backup stays: it is the older original). Returns the
 /// backup, or none when nothing was converted or the original is no file.
 pub fn backup_original(path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
-    if !conv.converted() || !path.is_file() {
+    backup_original_in(&crate::fsys::Native, path, bytes, conv)
+}
+
+/// [`backup_original`] on the file system `fs`.
+pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
+    if !conv.converted() || !fs.is_file(path) {
         return Ok(None);
     }
     let mut name = path.as_os_str().to_owned();
     name.push(format!(".format{}.bak", conv.from));
     let backup = std::path::PathBuf::from(name);
-    if !backup.exists() {
-        std::fs::write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
+    if !fs.exists(&backup) {
+        fs.write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
     }
     Ok(Some(backup))
 }

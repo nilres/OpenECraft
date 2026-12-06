@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
+A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -81,6 +82,7 @@ Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An address expected instead of {}	Odotetaan osoitetta eikä {}
+An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
@@ -430,7 +432,7 @@ Device group {}: {} is not in the schematic	Laiteryhmä {}: {} ei ole piirikaavi
 Device list	Laiteluettelo
 Device marker	Laitekilpi
 Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
-Device tag {} must not contain blanks or the separators ; | ,	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | , :
 Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -, =, + tai #
 Device {} already exists	Laite {} on jo olemassa
 Device {} does not exist	Laitetta {} ei ole olemassa
@@ -543,6 +545,7 @@ Enclosure body	Kotelon runko
 Enclosure climate	Kotelon ilmastointi
 Enclosure light	Kotelon valaisin
 Enclosure not found - choose another one in the page properties	Koteloa ei löydy - valitse toinen sivun ominaisuuksissa
+Enclosures and panel items bound to the device of their tag	Kotelot ja asennusosat sidottu tunnuksensa laitteeseen
 Encoder	Enkooderi
 End bracket	Päätypidike
 End customer	Loppuasiakas
@@ -723,6 +726,7 @@ Hand	Käsi
 Hardware version	Laitteistoversio
 Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittakaavassa (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
+Harnesses and cable accessories bound to the device of their tag	Johtosarjat ja kaapelitarvikkeet sidottu tunnuksensa laitteeseen
 Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin

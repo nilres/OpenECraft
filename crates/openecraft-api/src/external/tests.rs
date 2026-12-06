@@ -529,3 +529,14 @@ fn external_plugins_declare_device_models() {
     let e = p.add(&plugin(json!([])), Origin::External("lamps".into())).unwrap_err();
     assert!(e.contains("Device model beacon"), "{e}");
 }
+
+#[test]
+fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
+    let mut sent = demo_project();
+    sent.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
+    let given = sent.new_id();
+    // The plugin's answer is read like a project file: as client 0.
+    let mut prj = answered_project(&sent, &sent.to_json()).unwrap();
+    assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
+    assert_eq!(prj.new_id(), given + 1);
+}

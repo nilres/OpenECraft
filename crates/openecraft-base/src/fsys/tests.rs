@@ -1,0 +1,206 @@
+use super::*;
+
+/// A fresh temporary folder on the disk, for the tests of [`Native`] only.
+fn disk_folder(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("oec-fsys-{}-{name}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    dir
+}
+
+/// The behaviour every implementation shares, in the new folder `dir`.
+fn contract(fs: &dyn FileSystem, dir: &Path) {
+    fs.create_dir_all(dir).unwrap();
+    let dir = dir.to_path_buf();
+    let a = dir.join("a.json");
+    assert!(!fs.exists(&a));
+    assert_eq!(fs.read(&a).unwrap_err().kind(), ErrorKind::NotFound);
+    fs.write(&a, b"one").unwrap();
+    assert_eq!(fs.read(&a).unwrap(), b"one");
+    assert!(fs.is_file(&a) && !fs.is_dir(&a) && fs.is_dir(&dir));
+    assert_eq!(fs.stat(&a).unwrap().len, 3);
+
+    fs.write(&a, b"three").unwrap();
+    assert_eq!(fs.read(&a).unwrap(), b"three", "a write replaces the content");
+    assert_eq!(fs.create_new(&a, b"x").unwrap_err().kind(), ErrorKind::AlreadyExists, "create_new never replaces");
+    assert_eq!(fs.read(&a).unwrap(), b"three");
+
+    assert!(fs.write(&dir.join("missing").join("b.json"), b"").is_err(), "a write needs its folder");
+    let sub = dir.join("pages").join("deep");
+    fs.create_dir_all(&sub).unwrap();
+    fs.create_dir_all(&sub).unwrap();
+    fs.write(&sub.join("p.json"), b"p").unwrap();
+
+    let mut names: Vec<_> = fs.list(&dir).unwrap().into_iter().map(|e| (e.name, e.stat.is_dir)).collect();
+    names.sort();
+    assert_eq!(names, vec![("a.json".to_string(), false), ("pages".to_string(), true)], "a listing holds the direct entries only");
+
+    let b = dir.join("b.json");
+    fs.rename(&a, &b).unwrap();
+    assert!(!fs.exists(&a) && fs.read(&b).unwrap() == b"three");
+    fs.write(&a, b"new").unwrap();
+    fs.rename(&a, &b).unwrap();
+    assert_eq!(fs.read(&b).unwrap(), b"new", "a rename replaces the file at its target");
+
+    fs.write_atomic(&b, b"atomic").unwrap();
+    assert_eq!(fs.read(&b).unwrap(), b"atomic");
+    assert!(!fs.exists(&dir.join("b.json.tmp")));
+    assert_eq!(fs.copy(&b, &a).unwrap(), 6);
+    assert_eq!(fs.read(&a).unwrap(), b"atomic");
+    fs.flush(&a).unwrap();
+    fs.flush(&dir).unwrap();
+
+    let moved = dir.join("moved");
+    assert!(fs.rename(&dir.join("pages"), &sub.join("inner")).is_err(), "a folder never moves into itself");
+    assert_eq!(fs.read(&sub.join("p.json")).unwrap(), b"p", "a refused move leaves the folder as it was");
+    fs.rename(&dir.join("pages"), &moved).unwrap();
+    assert_eq!(fs.read(&moved.join("deep").join("p.json")).unwrap(), b"p", "a folder moves with its content");
+
+    assert!(fs.remove_dir(&moved).is_err(), "a folder with files is not removed");
+    fs.remove_file(&moved.join("deep").join("p.json")).unwrap();
+    fs.remove_dir(&moved.join("deep")).unwrap();
+    fs.remove_dir(&moved).unwrap();
+    assert!(!fs.exists(&moved));
+    assert_eq!(fs.remove_file(&moved).unwrap_err().kind(), ErrorKind::NotFound);
+}
+
+fn locks(fs: Fs, dir: &Path) {
+    fs.create_dir_all(dir).unwrap();
+    let path = dir.join(".lock");
+    let lock = Lock::take(&fs, &path, "first").unwrap();
+    assert_eq!(Lock::take(&fs, &path, "second").unwrap_err().kind(), ErrorKind::AlreadyExists);
+    assert_eq!(Lock::holder(&*fs, &path).as_deref(), Some("first"));
+    drop(lock);
+    assert!(!fs.exists(&path), "dropping the lock removes its file");
+
+    // The lock file was removed by hand and taken by another holder: dropping the first
+    // lock leaves it.
+    let stale = Lock::take(&fs, &path, "stalled").unwrap();
+    fs.remove_file(&path).unwrap();
+    let other = Lock::take(&fs, &path, "other").unwrap();
+    drop(stale);
+    assert_eq!(Lock::holder(&*fs, &path).as_deref(), Some("other"), "another holder's lock file stays");
+    drop(other);
+    assert!(!fs.exists(&path));
+}
+
+#[test]
+fn native_keeps_the_contract() {
+    let (dir, lock_dir) = (disk_folder("native-contract"), disk_folder("native-locks"));
+    contract(&Native, &dir);
+    locks(native(), &lock_dir);
+    let _ = std::fs::remove_dir_all(dir);
+    let _ = std::fs::remove_dir_all(lock_dir);
+}
+
+#[test]
+fn memory_keeps_the_contract() {
+    contract(&MemoryFs::new(), Path::new("/mem/memory-contract"));
+    locks(MemoryFs::shared(), Path::new("/mem/memory-locks"));
+}
+
+#[test]
+fn a_held_file_waits_for_its_holder() {
+    let dir = disk_folder("native-hold");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join("record.lock");
+    let held = Native.hold(&path).unwrap();
+    assert!(Native.is_file(&path), "the lock file is made");
+    let (sent, got) = std::sync::mpsc::channel();
+    let waiting = {
+        let path = path.clone();
+        std::thread::spawn(move || {
+            let _again = Native.hold(&path).unwrap();
+            sent.send(()).unwrap();
+        })
+    };
+    assert!(got.recv_timeout(Duration::from_millis(200)).is_err(), "a second holder waits");
+    drop(held);
+    got.recv_timeout(Duration::from_secs(10)).unwrap();
+    waiting.join().unwrap();
+    let _ = std::fs::remove_dir_all(dir);
+    assert!(MemoryFs::new().hold(Path::new("/mem/record.lock")).is_ok());
+}
+
+#[test]
+fn every_memory_file_system_has_an_id_of_its_own() {
+    let (a, b) = (MemoryFs::new(), MemoryFs::new());
+    assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());
+    assert_eq!(Native.id(), native().id(), "all of the disk is one file system");
+}
+
+/// A file system shared with other pages draws its own nonces; a lock never removes the
+/// file of a holder whose line is not its own.
+#[derive(Debug, Default)]
+struct Shared(MemoryFs, AtomicU64);
+
+impl FileSystem for Shared {
+    fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.0.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+        self.0.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> io::Result<()> {
+        self.0.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+        self.0.list(dir)
+    }
+    fn stat(&self, path: &Path) -> io::Result<Stat> {
+        self.0.stat(path)
+    }
+    fn flush(&self, path: &Path) -> io::Result<()> {
+        self.0.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        self.0.canonicalize(path)
+    }
+    fn nonce(&self) -> u64 {
+        self.1.fetch_add(1, Ordering::Relaxed) + 1000
+    }
+}
+
+#[test]
+fn a_lock_takes_its_nonce_from_the_file_system() {
+    let fs: Fs = Arc::new(Shared::default());
+    let path = Path::new("/mem/.lock");
+    fs.create_dir_all(path.parent().unwrap()).unwrap();
+    let lock = Lock::take(&fs, path, "page").unwrap();
+    let line = String::from_utf8(fs.read(path).unwrap()).unwrap();
+    assert!(line.starts_with(&format!("page
+{:016x}-", 1000)), "{line}");
+    drop(lock);
+    assert!(!fs.exists(path));
+}
+
+#[test]
+fn memory_paths_are_made_canonical_as_given() {
+    let fs = MemoryFs::new();
+    fs.create_dir_all(Path::new("/mem/x")).unwrap();
+    let canonical = fs.canonicalize(Path::new("/mem/./y/../x")).unwrap();
+    assert_eq!(canonical, Path::new("/mem/x"));
+    assert_eq!(canonical.components().next(), Some(Component::RootDir), "no drive of the current folder: {canonical:?}");
+    assert_eq!(fs.canonicalize(Path::new("/mem/missing")).unwrap_err().kind(), ErrorKind::NotFound);
+}
+
+#[test]
+fn memory_times_count_up_with_each_write() {
+    let fs = MemoryFs::new();
+    fs.write(Path::new("a"), b"1").unwrap();
+    let first = fs.stat(Path::new("a")).unwrap().modified;
+    fs.write(Path::new("a"), b"2").unwrap();
+    assert!(fs.stat(Path::new("a")).unwrap().modified > first);
+    assert_eq!(fs.files(), vec![PathBuf::from("a")]);
+}

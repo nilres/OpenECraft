@@ -116,24 +116,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   beide Fassungen hinein; eine solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
-- **IDs neuer Objekte.** Jede Kopie eines geteilten Projekts beginnt die IDs ihrer neuen
-  Objekte an einer zufälligen Stelle oberhalb der verwendeten IDs, damit zwei Personen,
-  die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben IDs geben (IDs wachsen
-  daher in Sprüngen, um bis zu 67 Millionen je Bearbeitungssitzung, die Objekte
-  hinzufügt). Dies ist eine Absicherung mit Grenzen, keine Garantie:
-  - Die Wahrscheinlichkeit von etwa 1 zu 30 000 für zwei gleichzeitig bearbeitete Kopien
-    gilt, solange jede weniger als 1 024 Objekte hinzufügt. Eine Sitzung, die ein großes
-    Makro importiert oder viele Seiten kopiert, überspannt viele der Stellen, an denen
-    IDs beginnen: Zwei Kopien, die je etwa 50 000 Objekte hinzufügen, treffen sich
-    ungefähr 1 Mal in 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` meldet mehrfach verwendete
-    IDs und `--repair` nummeriert sie neu: Führen Sie es nach einem Merge aus. Ein
-    Verweis auf eine solche ID (eine Verbindung zu einem Objekt) kann nicht erkennen,
-    welches der beiden Objekte gemeint war, und kann am falschen landen; sehen Sie sich
-    daher an, was die Reparatur nennt.
-  - Nur die Sitzung, die ein Projekt bearbeitet, beginnt ihre IDs neu; das Lesen (der
-    Vergleich, eine Vorlage, die Projektdatenbank) tut es nicht, und ein aus einer
-    Vorlage erstelltes Projekt zählt weiter.
+- **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
+  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
+  sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben
+  IDs geben. Die Nummer wird beim ersten Bearbeiten durch einen Computer zufällig unter
+  den unbenutzten von 1 bis 63 gewählt und in `data/clients/<n>.json` mit einer ID
+  eingetragen, die aus einer zufälligen ID des Computers und dem Projekt gebildet ist,
+  sodass ein neuer Klon auf demselben Computer sie wieder nimmt. Der Zähler der IDs
+  einer Arbeitskopie gehört nicht zu den Projektdateien: Jeder Computer führt ihn in
+  `computer.json` in seinem lokalen Datenordner (unter Windows `%LOCALAPPDATA%`, das ein
+  servergespeichertes Profil nicht mitnimmt), den Editor und Befehlszeile gemeinsam
+  nutzen, sodass auch nach einem Zweigwechsel oder einem Rückgängig keine ID zweimal
+  vergeben wird. Wo diese Datei nicht geschrieben werden kann (kein Datenordner, ein
+  Browser, der nichts speichert), nimmt ein Lauf eine unbenutzte Nummer nur für sich und
+  trägt keine ein.
+  - Zwei Computer, die dieselbe Nummer gewählt haben, bevor einer von beiden gepusht hat
+    (etwa 1 zu 63 für zwei Kopien), treffen sich in einem Merge-Konflikt von
+    `data/clients/<n>.json`. Die lokale Kopie wird noch nicht umnummeriert: Schließen Sie
+    das Projekt im Editor und beenden Sie jede MCP-Sitzung darauf, brechen Sie den Merge
+    ab (`git merge --abort`), setzen Sie den Zweig auf den geholten zurück, öffnen Sie das
+    Projekt erneut und nehmen Sie die lokalen Änderungen erneut vor; der Computer nimmt
+    dann eine andere Nummer.
+  - Zwei Kopien eines Projekts, die auf einem Computer gleichzeitig bearbeitet werden
+    (zwei Klone oder Worktrees in zwei Editoren, oder der Editor und eine MCP-Sitzung),
+    teilen sich seine Nummer und können dieselben IDs vergeben. Führen Sie nach ihrem
+    Merge `openecraft-cli -p plant/plant.oecp check_project_data` aus: Es meldet mehrfach
+    verwendete IDs, und `--repair` nummeriert sie neu.
+  - Nur die Sitzung, die ein Projekt bearbeitet, nimmt eine Nummer; das Lesen (der
+    Vergleich, eine Vorlage, die Projektdatenbank) tut es nicht. Ein aus einer Vorlage
+    erstelltes Projekt zählt als Client 0 weiter, bis es als Projektordner oder geteiltes
+    Projekt gespeichert wird; dann nimmt es wie jede Arbeitskopie die Nummer des
+    Computers. Eine einzelne Projektdatei bleibt Client 0.
 - **Änderungen eines anderen Programms, während das Projekt geöffnet ist**
   (ein `git pull`, ein zweiter Editor): Das Speichern schreibt nur die Dateien, die diese Seite
   geändert hat, und behält die anderen; der Editor und eine MCP-Sitzung lesen das

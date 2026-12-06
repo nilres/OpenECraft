@@ -344,11 +344,13 @@ fn project_value(prj: &Project) -> Value {
 }
 
 /// The project a command answered with: the hidden ids of the structure identifiers come
-/// from the project that was sent, by aspect and identifier.
+/// from the project that was sent, by aspect and identifier, and it goes on as the
+/// working copy that was sent (`openecraft_core::working_copy`).
 fn answered_project(sent: &Project, text: &str) -> Result<Project, String> {
     let mut prj = Project::read_json(text).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
     prj.structures.carry_ids(&sent.structures);
     prj.fix_next_id();
+    prj.go_on_as(&sent.working_copy());
     prj.normalize();
     Ok(prj)
 }

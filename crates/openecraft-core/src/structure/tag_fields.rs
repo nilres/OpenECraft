@@ -10,7 +10,7 @@
 //!
 //! Not visited: texts people typed, page codes (`&EFS`), revisions, baselines, the
 //! source records of importers, and names of enclosures and buildings (often a location,
-//! but free text).
+//! but free text), and the ends of field bonds (bonding points by name, not devices).
 
 use super::{Aspect, FURTHER_DESIGNATIONS};
 use crate::model::options::Item;
@@ -77,10 +77,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Cable, &mut h.tag);
         for c in &mut h.connections {
             for end in c.iter_mut() {
-                f(Kind::Pin, end);
+                f(Kind::Pin, end.parts_mut().0);
             }
         }
-        h.nodes.iter_mut().flat_map(|n| n.connectors.iter_mut()).for_each(|t| f(Kind::Device, t));
+        h.nodes.iter_mut().flat_map(|n| n.connectors.iter_mut()).for_each(|t| f(Kind::Device, t.parts_mut().0));
         for e in &mut h.ends {
             f(Kind::Device, &mut e.device);
         }
@@ -164,10 +164,6 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     }
     for p in &mut prj.field.places {
         f(Kind::Place, &mut p.tag);
-    }
-    for b in &mut prj.field.bonds {
-        f(Kind::Device, &mut b.a);
-        f(Kind::Device, &mut b.b);
     }
     for a in &mut prj.field.accessories {
         f(Kind::Cable, &mut a.cable);

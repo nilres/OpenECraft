@@ -7,6 +7,7 @@
 //! on them. shortcut: SHA-256 as the rest of the folder code, not BLAKE3 yet (ADR 0015)
 
 use crate::archive;
+use crate::fsys::FileSystem;
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -28,8 +29,8 @@ pub struct Folded {
 }
 
 /// The hashes recorded in the folder, if any.
-pub fn read_hashes(dir: &Path) -> Option<BTreeMap<String, String>> {
-    let bytes = std::fs::read(dir.join(HASHES)).ok()?;
+pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<BTreeMap<String, String>> {
+    let bytes = fs.read(&dir.join(HASHES)).ok()?;
     serde_json::from_slice::<Folded>(&bytes).ok().map(|f| f.hashes)
 }
 
@@ -96,8 +97,8 @@ pub fn backup_due(existing: Option<&archive::Manifest>, today: &str, generator: 
 }
 
 /// An error of opening the folder `dir`, with the date of its daily backup when there is one.
-pub fn with_backup(dir: &Path, error: String) -> String {
-    let backup = std::fs::read(dir.join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
+pub fn with_backup(fs: &dyn FileSystem, dir: &Path, error: String) -> String {
+    let backup = fs.read(&dir.join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
     match backup {
         Some(m) => format!("{error}\n{}", tr_fmt!("The project folder holds a backup of {}: {}", m.archived, BACKUP)),
         None => error,

@@ -47,6 +47,43 @@ fn every_store_conforms() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The folder stores on a memory file system run the same suite as on the disk.
+#[test]
+fn the_folder_stores_conform_on_a_memory_file_system() {
+    let demo = demo_project();
+    let mem: Fs = fsys::MemoryFs::shared();
+
+    let (root, count) = (PathBuf::from("/mem/split"), std::cell::Cell::new(0));
+    let index = |n: usize| root.join(n.to_string()).join("plant.oecp");
+    conformance::suite(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            FolderStore::create_in(&mem, &index(count.get()), prj).unwrap()
+        },
+        |_| FolderStore::open_in(&mem, &index(count.get())).unwrap(),
+    );
+
+    let (root, count) = (PathBuf::from("/mem/folder"), std::cell::Cell::new(0));
+    let manifest = |n: usize| root.join(n.to_string()).join("Plant.oecproj");
+    conformance::suite(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            ProjectFolderStore::create_in(&mem, &manifest(count.get()), prj).unwrap()
+        },
+        |_| ProjectFolderStore::open_in(&mem, &manifest(count.get())).unwrap(),
+    );
+    conformance::foreign_change(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            ProjectFolderStore::create_in(&mem, &manifest(count.get()), prj).unwrap()
+        },
+        |_, page, theirs| mem.write(&manifest(count.get()).parent().unwrap().join(page), theirs).unwrap(),
+    );
+}
+
 #[test]
 fn changes_between_match_the_split_files() {
     let old = demo_project();
