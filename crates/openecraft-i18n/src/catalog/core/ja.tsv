@@ -1824,7 +1824,7 @@ The archive was written by a newer version (archive version {})	このアーカ�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	アセンブリの製造者を明記する必要があります (IEC 61439-1、6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	部屋に設置した列盤：L 字形の平面図、内壁、扉とウィンドウ、所定の位置の列盤、壁のコンセント付きレール、壁付けの非常灯、天井下のケーブルラック。
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
-The change would change what {} stands for in another element	この変更により、別の要素での {} の意味が変わります
+The change would change what {} stands for in another element	この変更により、別の要素で {} が指すものが変わります
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The comment does not end	コメントが閉じられていません
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
