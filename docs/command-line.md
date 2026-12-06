@@ -102,7 +102,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Where both sides changed the same value, the file keeps the value of the current
   branch, the command names the places and git marks the file as conflicted: open the
   project, set what is right and `git add` the file. Without the driver git merges
-  the files as text and writes both versions into them; such a file is named when the
+  the files as text, line by line: changes on lines apart merge without a word, also
+  when together they are wrong (two objects with the same id), and changes on the same
+  or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
 - **Ids of new objects.** Every computer that edits a split project or project folder
