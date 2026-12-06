@@ -136,10 +136,10 @@ impl Project {
 
     /// Binds every symbol to the device of its tag (a cable symbol to the cable of its tag), every
     /// wire, connection definition and cable definition to the cable of its text, and every
-    /// enclosure and panel item to the devices of its texts: a tag that
-    /// has a row joins that device or cable, a reference that disagrees with its text (a copy from
-    /// another project, a text set without the setter) is looked up again. Texts without a row
-    /// stay unbound.
+    /// enclosure and panel item to the device of each of its texts (its device and its owner): a
+    /// tag that has a row joins that device or cable, a reference that disagrees with its text (a
+    /// copy from another project, a text set without the setter) is looked up again. Texts without
+    /// a row stay unbound.
     pub fn bind_devices(&mut self) {
         self.each_ref_mut(
             |names, cables, s| {
@@ -172,9 +172,9 @@ impl Project {
         );
     }
 
-    /// Binds the symbols, cable holders and layout devices that are not bound to the device or cable of their
-    /// text, if it has a row; the bound ones keep their id even when their text is behind the row
-    /// ([`Project::settle_device_refs`] brings it up).
+    /// Binds the symbols, cable holders and layout devices that are not bound to the device or
+    /// cable of their text, if it has a row; the bound ones keep their id even when their text is
+    /// behind the row ([`Project::settle_device_refs`] brings it up).
     pub fn bind_unbound_devices(&mut self) {
         self.each_ref_mut(
             |names, cables, s| {

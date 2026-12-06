@@ -1041,7 +1041,6 @@ fn id_and_text_of_the_layout_agree_after_every_step_of_a_random_run() {
     }
 }
 
-
 /// Two devices with panel items swap their tags in one step (as a renumbering does through
 /// temporary names); taking the ops of the step back gives every item its own device, text and id.
 #[test]

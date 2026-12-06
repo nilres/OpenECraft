@@ -829,8 +829,8 @@ fn the_cable_text_guard_counts_assignments_and_borrows() {
 /// device and the owner of an enclosure (`device_tag`, `owner_device`) and the owner of a panel item
 /// are derived from the name rows of their devices, set through `set_device_tag` and
 /// `set_owner_device`; assignments and `clear()` are counted per file (the walks of `identity.rs`
-/// and `tag_fields.rs` borrow them). The tag of a panel
-/// item is counted with the other tags (`structure_text.txt`). What is left are the setters.
+/// and `tag_fields.rs` borrow them). The tag of a panel item is counted with the other tags
+/// (`structure_text.txt`). What is left are the setters.
 const LAYOUT_TEXT_WRITES: &str = include_str!("layout_text.txt");
 
 #[test]
