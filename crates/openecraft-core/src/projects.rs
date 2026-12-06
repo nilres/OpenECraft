@@ -284,7 +284,8 @@ impl Batch {
     pub fn apply_on_disk(&self, path: &str, date: &str, write: bool, pdf: Option<(archive::PdfWriter, archive::Reports)>) -> Result<(Vec<Change>, Option<Entry>), String> {
         let file = std::path::Path::new(path);
         if is_split_index(file) {
-            let mut prj = FolderStore::open(file)?.load()?.project;
+            let Loaded { project: mut prj, conversion, .. } = FolderStore::open(file)?.load()?;
+            refuse_older(&conversion)?;
             let changes = self.apply(&mut prj)?;
             if changes.is_empty() || !write {
                 return Ok((changes, None));
@@ -306,7 +307,8 @@ impl Batch {
     /// content (none if nothing changed). Archives are written as archives again, with the PDF
     /// `pdf` writes if they had one.
     pub fn apply_to_file(&self, bytes: &[u8], date: &str, pdf: Option<(archive::PdfWriter, archive::Reports)>) -> Result<(Vec<Change>, Option<Vec<u8>>), String> {
-        let (mut prj, _) = archive::read_project(bytes)?;
+        let (mut prj, conversion) = archive::read_project(bytes)?;
+        refuse_older(&conversion)?;
         let changes = self.apply(&mut prj)?;
         if changes.is_empty() {
             return Ok((changes, None));
@@ -321,6 +323,14 @@ impl Batch {
         };
         Ok((changes, Some(out)))
     }
+}
+
+/// D-R5: a batch never upgrades a project of an older file format behind the user's back.
+fn refuse_older(conv: &archive::Conversion) -> Result<(), String> {
+    if conv.converted() {
+        return Err(tr_fmt!("The project is in the older file format {}: upgrade it first (open it, or convert_project)", conv.from));
+    }
+    Ok(())
 }
 
 /// Value of a field or a project property.

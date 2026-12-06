@@ -124,3 +124,17 @@ fn item_links_are_taken_over_from_vault_items() {
     assert_eq!((items[&numbers[0]].item_id.as_str(), items[&numbers[0]].revision.as_str()), (numbers[0].as_str(), "B"));
     assert_eq!((items[&numbers[1]].item_id.as_str(), items[&numbers[1]].lifecycle.as_str()), ("100023", "Work in Progress"));
 }
+
+#[test]
+fn a_project_of_an_older_format_opens_from_the_vault_only_with_upgrade() {
+    let vault = FakeVault::default();
+    vault.add("7", "Old.oec", br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#);
+    let version = vault.files.borrow()[0].versions[0].0.clone();
+    let mut s = connected(&vault);
+    let e = run(&mut s, "vault_open", json!({ "version": version })).unwrap_err();
+    assert!(e.contains("Old.oec") && e.contains("upgrade"), "{e}");
+    assert!(s.project().is_err(), "nothing is opened");
+    let opened = run(&mut s, "vault_open", json!({ "version": version, "upgrade": true })).unwrap();
+    assert_eq!(opened["project"], "Old");
+    assert!(opened["conversion"].is_string());
+}

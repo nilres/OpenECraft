@@ -34,6 +34,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   opens the project anew for every command. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
+- **Older file formats:** a project of an older file format opens only with
+  `open_project --upgrade` or `vault_open --upgrade`; the original is kept as
+  `<file>.format<N>.bak` (`<folder>.format<N>.bak` for a project folder). `--project`
+  refuses it: convert the file with `convert_project`, which keeps the original the same
+  way. `batch_project_properties` skips such a file with an error and leaves it as it is.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses

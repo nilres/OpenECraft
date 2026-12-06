@@ -257,3 +257,74 @@ fn a_copy_names_its_original_only_inside_the_folder_of_the_mcp_server() {
     assert!(!hidden.contains_key("copy_of"), "{hidden:?}");
     assert!(hidden["copy_note"].as_str().unwrap().contains("another folder on this computer"));
 }
+
+const OLD: &str = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+
+/// Makes the project data of a folder or split project (`file`, its `project`) look like the format before this one.
+fn make_older(file: &std::path::Path) {
+    let mut v: Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    v["project"]["format"] = (FORMAT - 1).into();
+    std::fs::write(file, serde_json::to_string_pretty(&v).unwrap()).unwrap();
+}
+
+#[test]
+fn a_project_file_of_an_older_format_is_opened_only_with_upgrade() {
+    let dir = temp_dir("project-older");
+    let file = dir.join("old.oec");
+    std::fs::write(&file, OLD).unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = new_session();
+    let e = run(&mut s, "open_project", json!({ "path": path })).unwrap_err();
+    assert!(e.contains("old.oec") && e.contains("upgrade") && e.contains("convert_project"), "{e}");
+    // The open project, the file and its folder stay as they were.
+    assert_eq!(s.project().unwrap().info.name, "Test");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    assert!(!dir.join("old.oec.format0.bak").exists());
+    let out = run(&mut s, "open_project", json!({ "path": path, "upgrade": true })).unwrap();
+    assert_eq!((out["name"].as_str(), out["format"].as_u64()), (Some("Old"), Some(0)));
+    assert!(out["conversion"].is_string());
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), OLD);
+}
+
+#[test]
+fn a_project_folder_of_an_older_format_is_opened_only_with_upgrade() {
+    let dir = temp_dir("project-older-folder");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
+    make_older(&dir.join("plant").join("project.json"));
+    drop(s);
+    let mut s = new_session();
+    let before = folder_bytes(&dir.join("plant"));
+    let e = run(&mut s, "open_project", json!({ "path": path })).unwrap_err();
+    assert!(e.contains("upgrade"), "{e}");
+    assert_eq!(s.project().unwrap().info.name, "Test");
+    assert_eq!(folder_bytes(&dir.join("plant")), before);
+    let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
+    assert!(!backup.exists());
+    let out = run(&mut s, "open_project", json!({ "path": path, "upgrade": true })).unwrap();
+    assert_eq!(out["format"].as_u64(), Some(u64::from(FORMAT - 1)));
+    assert!(backup.join("project.json").is_file());
+}
+
+#[test]
+fn a_split_project_of_an_older_format_is_opened_only_with_upgrade_and_its_index_kept() {
+    let dir = temp_dir("project-older-split");
+    let index = dir.join("plant.oecp");
+    let path = index.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
+    make_older(&index);
+    let old = std::fs::read(&index).unwrap();
+    drop(s);
+    let mut s = new_session();
+    let e = run(&mut s, "open_project", json!({ "path": path })).unwrap_err();
+    assert!(e.contains("upgrade"), "{e}");
+    assert_eq!(s.project().unwrap().info.name, "Test");
+    let backup = dir.join(format!("plant.oecp.format{}.bak", FORMAT - 1));
+    assert!(!backup.exists());
+    let out = run(&mut s, "open_project", json!({ "path": path, "upgrade": true })).unwrap();
+    assert_eq!(out["name"], "Plant");
+    assert_eq!(std::fs::read(&backup).unwrap(), old);
+}

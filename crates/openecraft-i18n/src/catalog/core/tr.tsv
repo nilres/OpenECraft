@@ -2544,3 +2544,4 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
+The project is in the older file format {}: upgrade it first (open it, or convert_project)	Proje eski dosya biçimi {} içinde: önce yükseltin (açın veya convert_project)

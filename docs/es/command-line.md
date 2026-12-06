@@ -34,6 +34,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un archivo comprimido
   indicado como `--project` no se modifica: guarde el proyecto como archivo de proyecto
   (`save_project --path <file>.oec`) o convierta el archivo comprimido (`convert_project`).
+- **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior solo
+  se abre con `open_project --upgrade` o `vault_open --upgrade`; el original se guarda
+  como `<file>.format<N>.bak` (`<folder>.format<N>.bak` en una carpeta de proyecto).
+  `--project` lo rechaza: convierta el archivo con `convert_project`, que guarda el
+  original de la misma forma. `batch_project_properties` omite ese archivo con un error y
+  lo deja como está.
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el

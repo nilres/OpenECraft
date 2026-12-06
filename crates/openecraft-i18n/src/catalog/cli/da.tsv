@@ -167,7 +167,6 @@ Only this device	Kun denne enhed
 Only this further variant (default: the whole macro)	Kun denne yderligere variant (standard: hele makroen)
 Open (true) or close (false) the registration	Åbn (true) eller luk (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Åbn selve skabelonen for at ændre den: pladsholdere, parametre og sidebetingelser bevares (save_project_template gemmer den)
-Opens a project file or archive (files of older versions are converted)	Åbner en projektfil eller et arkiv (filer fra ældre versioner konverteres)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Åbner en projektfil eller et arkiv fra vaulten; vault_upload uden mål tjekker en ny version af den ind
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Åbner projektfilen fra et andet program, f.eks. Elektroplanung (.epr), som et nyt projekt; det har ingen fil, før save_project får en sti
 Order: Number, Manufacturer, Description, Price or Modified	Rækkefølge: Number, Manufacturer, Description, Price eller Modified
@@ -319,3 +318,6 @@ user or group	user eller group
 {} is an archive: pass a path to save the project as a project file	{} er et arkiv: angiv en sti for at gemme projektet som projektfil
 {} is not a device of the circuit	{} er ikke en enhed i kredsløbet
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} har det ældre filformat {}: åbn det med upgrade, eller konvertér filen med convert_project for at opgradere det til format {} (originalen bevares)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Opgrader et projekt i et ældre filformat til det aktuelle; originalen bevares som <file>.format<N>.bak
+Opens a project file or archive (one of an older file format only with upgrade)	Åbner en projektfil eller et arkiv (et i et ældre filformat kun med upgrade)

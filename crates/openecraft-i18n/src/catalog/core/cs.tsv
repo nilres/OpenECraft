@@ -2545,3 +2545,4 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
+The project is in the older file format {}: upgrade it first (open it, or convert_project)	Projekt je ve starším formátu souboru {}: nejprve jej převeďte (otevřete jej nebo convert_project)

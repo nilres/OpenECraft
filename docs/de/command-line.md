@@ -35,6 +35,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).
+- **Ältere Dateiformate:** Ein Projekt eines älteren Dateiformats öffnet sich nur mit
+  `open_project --upgrade` oder `vault_open --upgrade`; das Original bleibt als
+  `<file>.format<N>.bak` erhalten (`<folder>.format<N>.bak` bei einem Projektordner).
+  `--project` lehnt es ab: Konvertieren Sie die Datei mit `convert_project`, das das
+  Original ebenso aufbewahrt. `batch_project_properties` überspringt eine solche Datei mit
+  einem Fehler und lässt sie unverändert.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).

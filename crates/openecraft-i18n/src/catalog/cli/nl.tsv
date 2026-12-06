@@ -167,7 +167,6 @@ Only this device	Alleen dit apparaat
 Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
-Opens a project file or archive (files of older versions are converted)	Opent een projectbestand of archief (bestanden van oudere versies worden geconverteerd)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Opent een projectbestand of archief uit de vault; vault_upload zonder doel checkt er een nieuwe versie van in
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Opent het projectbestand van een ander programma, bijv. van Elektroplanung (.epr), als nieuw project; het heeft geen bestand totdat save_project een pad krijgt
 Order: Number, Manufacturer, Description, Price or Modified	Volgorde: Number, Manufacturer, Description, Price of Modified
@@ -319,3 +318,6 @@ user or group	user of group
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan
 {} is not a device of the circuit	{} is geen apparaat van de schakeling
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} heeft het oudere bestandsformaat {}: open het met upgrade of converteer het bestand met convert_project om het naar formaat {} te converteren (het origineel blijft bewaard)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Een project van een ouder bestandsformaat naar het huidige converteren; het origineel blijft bewaard als <file>.format<N>.bak
+Opens a project file or archive (one of an older file format only with upgrade)	Opent een projectbestand of archief (een van een ouder bestandsformaat alleen met upgrade)

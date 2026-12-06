@@ -290,3 +290,18 @@ fn analysis_after_edits_equals_a_fresh_one() {
     run(&mut s, "undo", serde_json::json!({})).unwrap();
     assert_eq!(s.checked().unwrap().connections.len(), Analysis::build(s.project().unwrap()).connections.len());
 }
+
+#[test]
+fn the_project_option_refuses_an_older_format() {
+    let dir = temp_dir("session-older");
+    let file = dir.join("old.oec");
+    let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+    std::fs::write(&file, old).unwrap();
+    let mut s = session();
+    let e = s.open(file.to_str().unwrap()).unwrap_err();
+    assert!(e.contains("convert_project"), "{e}");
+    assert!(s.project().is_err());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
+    assert!(!dir.join("old.oec.format0.bak").exists());
+    assert_eq!(s.open_as(file.to_str().unwrap(), true).unwrap().from, 0);
+}

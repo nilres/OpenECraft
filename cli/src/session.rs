@@ -170,16 +170,26 @@ impl Session {
         self.simulation = None;
     }
 
-    /// Opens a project file or archive (converted to the current file format).
+    /// Opens a project file or archive; one of an older file format is refused ([`refuse_older`]).
     pub fn open(&mut self, path: &str) -> Result<Conversion, String> {
+        self.open_as(path, false)
+    }
+
+    /// Opens a project file or archive, one of an older file format only with `upgrade`
+    /// (converted to the current file format, the original kept as `<file>.format<N>.bak`).
+    pub fn open_as(&mut self, path: &str, upgrade: bool) -> Result<Conversion, String> {
         self.changed.clear();
         if folder::is_index(Path::new(path)) {
             let (prj, conv, tracked) = folder::open_tracked(Path::new(path))?;
+            refuse_older(path, &conv, upgrade)?;
+            // The index of the folder as it was (`<index>.format<N>.bak`).
+            archive::backup_original(Path::new(path), &std::fs::read(path).unwrap_or_default(), &conv)?;
             self.replace_tracked(prj, Some(PathBuf::from(path)), Some(tracked));
             return Ok(conv);
         }
         if layout::is_manifest(Path::new(path)) {
             let Loaded { project, conversion: conv, changed } = ProjectFolderStore::open(Path::new(path))?.load()?;
+            refuse_older(path, &conv, upgrade)?;
             // The original folder stays as it was (`<folder>.format<N>.bak`).
             layout::backup_original(Path::new(path), &conv)?;
             self.replace(project, Some(PathBuf::from(path)));
@@ -187,6 +197,7 @@ impl Session {
             return Ok(conv);
         }
         let (prj, conv, is_archive) = read_project(Path::new(path))?;
+        refuse_older(path, &conv, upgrade)?;
         if conv.converted() && !is_archive {
             // The original stays as it was (`<file>.format<N>.bak`).
             archive::backup_original(Path::new(path), &std::fs::read(path).unwrap_or_default(), &conv)?;
@@ -474,6 +485,14 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
 
 fn no_project() -> String {
     tr("No project is open: use open_project or new_project first").to_string()
+}
+
+/// D-R5: a project of an older file format is upgraded only when asked to (`upgrade`).
+pub(crate) fn refuse_older(name: &str, conv: &Conversion, upgrade: bool) -> Result<(), String> {
+    if upgrade || !conv.converted() {
+        return Ok(());
+    }
+    Err(tr_fmt!("{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)", name, conv.from, openecraft_core::model::FORMAT))
 }
 
 #[cfg(test)]

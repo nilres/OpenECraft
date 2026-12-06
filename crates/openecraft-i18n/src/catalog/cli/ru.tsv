@@ -167,7 +167,6 @@ Only this device	Только это устройство
 Only this further variant (default: the whole macro)	Только этот дополнительный вариант (по умолчанию: весь макрос)
 Open (true) or close (false) the registration	Открыть (true) или закрыть (false) регистрацию
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Открыть сам шаблон, чтобы изменить его: заполнители, параметры и условия листов сохраняются (save_project_template сохраняет его)
-Opens a project file or archive (files of older versions are converted)	Открывает файл проекта или архив (файлы старых версий преобразуются)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Открывает файл проекта или архив из хранилища; vault_upload без цели возвращает его новую версию
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект; у него нет файла, пока save_project не получит путь
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price или Modified
@@ -319,3 +318,6 @@ user or group	user или group
 {} is an archive: pass a path to save the project as a project file	{} — это архив: укажите путь, чтобы сохранить проект как файл проекта
 {} is not a device of the circuit	{} не является устройством схемы
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} имеет устаревший формат файла {}: откройте его с upgrade или преобразуйте файл с помощью convert_project, чтобы перевести его в формат {} (оригинал сохраняется)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Преобразовать проект устаревшего формата файла в текущий; оригинал сохраняется как <file>.format<N>.bak
+Opens a project file or archive (one of an older file format only with upgrade)	Открывает файл проекта или архив (устаревшего формата файла только с upgrade)

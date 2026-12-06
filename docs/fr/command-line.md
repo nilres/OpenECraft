@@ -34,6 +34,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
+- **Anciens formats de fichier :** un projet d'un ancien format de fichier ne s'ouvre
+  qu'avec `open_project --upgrade` ou `vault_open --upgrade` ; l'original est conservé
+  sous `<file>.format<N>.bak` (`<folder>.format<N>.bak` pour un dossier de projet).
+  `--project` le refuse : convertissez le fichier avec `convert_project`, qui conserve
+  l'original de la même façon. `batch_project_properties` ignore un tel fichier avec une
+  erreur et le laisse tel quel.
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur

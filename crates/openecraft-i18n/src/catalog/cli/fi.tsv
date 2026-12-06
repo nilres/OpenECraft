@@ -167,7 +167,6 @@ Only this device	Vain tämä laite
 Only this further variant (default: the whole macro)	Vain tämä lisämuunnelma (oletus: koko makro)
 Open (true) or close (false) the registration	Avaa (true) tai sulje (false) rekisteröityminen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Avaa itse malli muuttaaksesi sitä: paikkamerkit, parametrit ja sivuehdot säilyvät (save_project_template tallentaa sen)
-Opens a project file or archive (files of older versions are converted)	Avaa projektitiedoston tai arkiston (vanhempien versioiden tiedostot muunnetaan)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Avaa projektitiedoston tai arkiston Vaultista; vault_upload ilman kohdetta kirjaa siitä sisään uuden version
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Avaa toisen ohjelman, esim. Elektroplanungin (.epr), projektitiedoston uutena projektina; sillä ei ole tiedostoa ennen kuin save_project saa polun
 Order: Number, Manufacturer, Description, Price or Modified	Järjestys: Number, Manufacturer, Description, Price tai Modified
@@ -320,3 +319,6 @@ user or group	user tai group
 {} is an archive: pass a path to save the project as a project file	{} on arkisto: anna polku tallentaaksesi projektin projektitiedostona
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} on vanhemmassa tiedostomuodossa {}: avaa se valinnalla upgrade tai muunna tiedosto komennolla convert_project päivittääksesi sen muotoon {} (alkuperäinen säilyy)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak
+Opens a project file or archive (one of an older file format only with upgrade)	Avaa projektitiedoston tai arkiston (vanhemmassa tiedostomuodossa olevan vain valinnalla upgrade)

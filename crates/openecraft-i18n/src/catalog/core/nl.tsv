@@ -2546,3 +2546,4 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 … {} more rows – see Reports window / CSV export	… nog {} rijen – zie venster Rapporten / CSV-export
+The project is in the older file format {}: upgrade it first (open it, or convert_project)	Het project heeft het oudere bestandsformaat {}: converteer het eerst (open het of convert_project)

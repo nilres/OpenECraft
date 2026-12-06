@@ -429,3 +429,11 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     assert_eq!(conv.from, 3);
     check(&joined);
 }
+
+#[test]
+fn file_format_reads_the_top_level_format() {
+    assert_eq!(file_format(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#), 0);
+    assert_eq!(file_format(crate::model::Project::default().to_json().as_bytes()), crate::model::FORMAT);
+    assert_eq!(file_format(b"PK not json"), 0);
+    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::FORMAT + 1).as_bytes()).is_err());
+}

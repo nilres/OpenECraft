@@ -162,7 +162,6 @@ Only this device	このデバイスのみ
 Only this further variant (default: the whole macro)	この追加バリアントのみ (既定: マクロ全体)
 Open (true) or close (false) the registration	登録の受け付けを開始 (true) または停止 (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
-Opens a project file or archive (files of older versions are converted)	プロジェクトファイルまたはアーカイブを開きます (旧バージョンのファイルは変換されます)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault からプロジェクトファイルまたはアーカイブを開きます。ターゲットを指定しない vault_upload では、その新しいバージョンがチェックインされます
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます。save_project がパスを受け取るまでファイルはありません
 Order: Number, Manufacturer, Description, Price or Modified	並び順: Number、Manufacturer、Description、Price または Modified
@@ -311,3 +310,6 @@ user or group	user または group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください
 {} is not a device of the circuit	{} は回路のデバイスではありません
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} は古いファイル形式 {} です: upgrade を指定して開くか、convert_project でファイルを変換して形式 {} にアップグレードしてください (元のファイルは保持されます)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	古いファイル形式のプロジェクトを現在の形式にアップグレード。元のファイルは <file>.format<N>.bak として保持
+Opens a project file or archive (one of an older file format only with upgrade)	プロジェクトファイルまたはアーカイブを開きます (古いファイル形式のものは upgrade を指定した場合のみ)

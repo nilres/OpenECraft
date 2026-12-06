@@ -260,3 +260,17 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
         assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
     }
 }
+
+#[test]
+fn a_batch_skips_a_project_of_an_older_format() {
+    let dir = temp_dir("mgmt-batch-older");
+    let mut s = session();
+    let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+    let file = dir.join("old.oec");
+    std::fs::write(&file, old).unwrap();
+    let out = run(&mut s, "batch_project_properties", json!({ "folder": dir.display().to_string(), "set": { "creator": "NS" } })).unwrap();
+    assert_eq!(out.as_array().unwrap().len(), 1);
+    assert!(out[0]["error"].as_str().unwrap().contains("older file format 0"), "{out}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
+    assert!(!dir.join("old.oec.format0.bak").exists());
+}

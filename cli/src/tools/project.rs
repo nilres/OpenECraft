@@ -10,6 +10,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const DISCARD: Param = optional("discard", Kind::Bool, tr_const!("Discard unsaved changes of the open project"));
+pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -39,8 +40,8 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "open_project",
-        help: tr_const!("Opens a project file or archive (files of older versions are converted)"),
-        params: &[param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")), DISCARD],
+        help: tr_const!("Opens a project file or archive (one of an older file format only with upgrade)"),
+        params: &[param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")), DISCARD, UPGRADE],
         needs_project: false,
         run: open_project,
     },
@@ -175,7 +176,7 @@ fn list_examples(_: &mut Session, _: &Args) -> Result<Value, String> {
 
 fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
-    let conv = s.open(a.req("path"))?;
+    let conv = s.open_as(a.req("path"), a.flag("upgrade"))?;
     let mut out = summary(s)?;
     out["format"] = json!(conv.from);
     if let Some(note) = conv.message() {

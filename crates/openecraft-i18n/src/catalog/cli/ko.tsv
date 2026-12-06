@@ -162,7 +162,6 @@ Only this device	이 장치만
 Only this further variant (default: the whole macro)	이 추가 변형만(기본값: 매크로 전체)
 Open (true) or close (false) the registration	가입 열기(true) 또는 닫기(false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	템플릿 자체를 열어 변경합니다: 자리 표시자, 매개 변수 및 페이지 조건이 유지됩니다(save_project_template로 저장)
-Opens a project file or archive (files of older versions are converted)	프로젝트 파일 또는 아카이브를 엽니다(이전 버전의 파일은 변환됨)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault에서 프로젝트 파일 또는 아카이브를 엽니다. 대상 없이 vault_upload를 실행하면 해당 파일의 새 버전을 체크 인합니다
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) 등 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다. save_project가 경로를 받을 때까지 파일이 없습니다
 Order: Number, Manufacturer, Description, Price or Modified	정렬: Number, Manufacturer, Description, Price 또는 Modified
@@ -311,3 +310,6 @@ user or group	user 또는 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{}은(는) 아카이브이므로 변경되지 않습니다: 프로젝트를 프로젝트 파일로 저장(save_project --path <file>.oec)하거나 아카이브를 변환(convert_project)하십시오
 {} is an archive: pass a path to save the project as a project file	{}은(는) 아카이브입니다: 프로젝트를 프로젝트 파일로 저장하려면 경로를 지정하십시오
 {} is not a device of the circuit	{}은(는) 회로의 장치가 아닙니다
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{}은(는) 이전 파일 형식 {}입니다: upgrade로 열거나 convert_project로 파일을 변환하여 형식 {}(으)로 업그레이드하세요(원본은 유지됩니다)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	이전 파일 형식의 프로젝트를 현재 형식으로 업그레이드합니다. 원본은 <file>.format<N>.bak(으)로 유지됩니다
+Opens a project file or archive (one of an older file format only with upgrade)	프로젝트 파일 또는 아카이브를 엽니다(이전 파일 형식은 upgrade를 지정한 경우에만)

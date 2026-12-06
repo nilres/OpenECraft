@@ -118,3 +118,11 @@ fn the_backup_of_a_project_folder_is_no_project() {
     assert!(is_project_file(&loose.to_string_lossy()), "an archive of that name elsewhere is one");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn batch_refuses_a_file_of_an_older_format() {
+    let mut b = Batch::default();
+    b.set.insert("company".into(), "Other".into());
+    let e = b.apply_to_file(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#, "", None).unwrap_err();
+    assert!(e.contains("older file format 0"), "{e}");
+}

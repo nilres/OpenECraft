@@ -59,6 +59,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("version", Kind::Str, tr_const!("Id of the file version (version_id of vault_browse)")),
             optional("path", Kind::Str, tr_const!("Also save the project in this local file")),
+            super::project::UPGRADE,
         ],
         needs_project: false,
         run: open,
@@ -204,6 +205,7 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let file = s.vault.file_version(id)?;
     let bytes = s.vault.download(id)?;
     let (prj, conv) = archive::read_project(&bytes)?;
+    crate::session::refuse_older(&file.name, &conv, a.flag("upgrade"))?;
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });

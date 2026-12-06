@@ -2545,3 +2545,4 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 … {} more rows – see Reports window / CSV export	… mais {} linhas – consulte a janela Relatórios / exportação CSV
+The project is in the older file format {}: upgrade it first (open it, or convert_project)	O projeto está no formato de arquivo antigo {}: converta-o primeiro (abra-o ou convert_project)

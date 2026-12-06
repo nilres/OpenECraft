@@ -167,7 +167,6 @@ Only this device	Csak ez a készülék
 Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
 Open (true) or close (false) the registration	A regisztráció megnyitása (true) vagy lezárása (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
-Opens a project file or archive (files of older versions are converted)	Megnyit egy projektfájlt vagy archívumot (a régebbi verziók fájljai átalakításra kerülnek)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Megnyit egy projektfájlt vagy archívumot a vaultból; a cél nélküli vault_upload ennek új verzióját adja be
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Egy másik program, pl. az Elektroplanung (.epr) projektfájlját új projektként nyitja meg; nincs fájlja, amíg a save_project nem kap útvonalat
 Order: Number, Manufacturer, Description, Price or Modified	Sorrend: Number, Manufacturer, Description, Price vagy Modified
@@ -319,3 +318,6 @@ user or group	user vagy group
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez
 {} is not a device of the circuit	A(z) {} nem az áramkör készüléke
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ütközés, ennek az oldalnak az értékei megmaradtak: {}
+{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} a régebbi {} fájlformátumú: nyissa meg az upgrade kapcsolóval, vagy alakítsa át a fájlt a convert_project paranccsal a(z) {} formátumra (az eredeti megmarad)
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Régebbi fájlformátumú projekt frissítése a jelenlegire; az eredeti <file>.format<N>.bak néven megmarad
+Opens a project file or archive (one of an older file format only with upgrade)	Megnyit egy projektfájlt vagy archívumot (régebbi fájlformátumút csak upgrade kapcsolóval)
