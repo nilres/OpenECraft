@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Kulventil
 Bar	Bar
 Bare conductor	Avskalad ledare
+Barrier {}	Skydd {}
 Bars needed	Behövda stänger
 Basis	Grund
 Battery	Batteri
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Bussanslutning till {}: station
 Bus connection {} - {}: cable {} does not exist	Bussanslutning {} - {}: kabel {} finns inte
 Bus coupler	Busskopplare
 Busbar machine	Skenbearbetningsmaskin
+Busbar ratings	Märkdata för samlingsskenor
 Busbar system	Samlingsskenesystem
 Busbar systems	Skensystem
 Buzzer	Summer
@@ -356,7 +358,7 @@ Counter switch NO	Räknarbrytare, slutande
 Country of origin	Ursprungsland
 Cover	Försättsblad
 Cover and front matter	Försättsblad och inledande sidor
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Försättsblad, enlinjeöversikt, schemasidor, stycklista, rapporter för kapslingsklimat och kortslutning
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Försättsblad, enlinjeöversikt, schemasidor, stycklista, rapporter för kapslingsklimat, temperaturstegring och kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
 Creation date	Skapandedatum
@@ -403,7 +405,6 @@ Default {} ({})	Standard {} ({})
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
-Degree of protection	Kapslingsklass
 Delete projects	Ta bort projekt
 Delivery date	Leveransdatum
 Delta	Triangel
@@ -634,6 +635,7 @@ Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form {}	Form {}
 Format (placeholders)	Format (platshållare)
 Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek
@@ -1497,7 +1499,6 @@ Rated current (A)	Märkström (A)
 Rated current of the assembly	Kopplingsutrustningens märkström
 Rated current of the auxiliary contacts	Hjälpkontakternas märkström
 Rated current {} A, motor protection switch {}	Märkström {} A, motorskyddsbrytare {}
-Rated diversity factor	Märklastfaktor
 Rated frequency	Märkfrekvens
 Rated impulse withstand voltage	Märkstötspänningstålighet
 Rated insulation voltage	Märkisolationsspänning
@@ -2252,6 +2253,7 @@ yellow	gul
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
 {} and {} are not selective	{} och {} är inte selektiva
+{} busbar systems have no short-circuit withstand data	{} samlingsskensystem saknar uppgifter om kortslutningshållfasthet
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
 {} cannot be renamed	{} kan inte byta namn
@@ -2421,6 +2423,7 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: antal manövrer per år krävs för B10d för {}
 {}: part {} is not in the project parts	{}: artikel {} finns inte bland projektets artiklar
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} finns inte bland projektartiklarna (Artikelhantering › synkronisera)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stötkortslutningsström {} kA vid samlingsskensystemet {} över dess märktoppström {} kA
 {}: pin {} is not a pin of the part {}	{}: stift {} är inte ett stift i artikeln {}
 {}: pin {} placed {} times	{}: stift {} placerat {} gånger
 {}: pipe run {} crosses an opening ({})	{}: rörgatan {} korsar en öppning ({})
@@ -2433,6 +2436,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står utanför tomtgränsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: dragningsväg {} är full ({} % av dess användbara tvärsnitt)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbelfelsströmmen {} A vid {} kopplar inte bort inom {} s (behöver {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsström {} kA vid samlingsskensystemet {} över dess märkkorttidsström {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: enlinjesymbolen '{}' matchar inte kretsschemat ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: kortplats {} i rack {} används av {} och {}
 {}: solenoid coil not linked to a valve	{}: magnetspolen är inte länkad till en ventil
@@ -2460,6 +2464,7 @@ yellow	gul
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
 {}: the device {} of PV array {} does not exist	{}: enheten {} för solcellsfält {} finns inte
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: apparaterna på samlingsskensystemet {} tar {} A med sammanlagringsfaktorn {}, över dess märkström {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordningsskenan {} för solcellsfält {} finns inte
 {}: the freestanding PV array {} stands on {}	{}: det markmonterade solcellsfältet {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de markmonterade solcellsfälten {} och {} överlappar varandra
@@ -2503,6 +2508,7 @@ yellow	gul
 {}: {} is not one of its choices	{}: {} är inte ett av dess val
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligger {} … {} mm över golvet, tillåtet {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} överskrider dess bärförmåga på {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} släpper igenom {} A²s vid {} kA, samlingsskensystemet {} tål {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligger i ett område på {} där inget får placeras
 {}: {} modules of PV array {} are not connected to a string	{}: {} moduler i solcellsfält {} är inte anslutna till någon sträng
 {}: {} modules, the head has {} slots	{}: {} moduler, huvudenheten har {} kortplatser

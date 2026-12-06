@@ -283,6 +283,7 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "individual_panel_terminals",
     "explicit_panel_geometry",
     "mounting_planes",
+    "internal_separation",
     "cached_impossible_routes",
     "literal_part_quantities",
     "material_ownership",

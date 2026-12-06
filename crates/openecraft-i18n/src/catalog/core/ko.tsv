@@ -158,6 +158,7 @@ Bus connection to {}: the station does not exist	{}에 대한 버스 연결: 스
 Bus connection {} - {}: cable {} does not exist	버스 연결 {0} - {1}: 케이블 {2}이(가) 없습니다
 Bus coupler	버스 커플러
 Busbar machine	부스바 가공기
+Busbar ratings	모선 정격
 Busbar system	부스바 시스템
 Buzzer	부저
 Buzzer BZ (JIS)	부저 BZ(JIS)
@@ -345,7 +346,7 @@ Counter switch NO	카운터 스위치 a접점
 Country of origin	원산지
 Cover	표지
 Cover and front matter	표지 및 앞부분
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	표지, 단선 개요, 회로도 페이지, 부품 목록, 외함 공조 및 단락 보고서
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	표지, 단선 개요, 회로도 페이지, 부품 목록, 외함 공조, 온도 상승 검증 및 단락 보고서
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	표지, 목차, 기능 및 위치가 있는 회로도 페이지, 장치 목록, 부품 목록, 단자 및 케이블 다이어그램
 Create projects	프로젝트 만들기
 Creation date	작성 날짜
@@ -388,7 +389,6 @@ Date of the approval of the last revision	마지막 개정의 승인 날짜
 Date of the last revision	마지막 개정 날짜
 Default {} ({})	기본값 {} ({})
 Degree	도
-Degree of protection	보호 등급
 Delete projects	프로젝트 삭제
 Delivery date	납품일
 Delta	델타
@@ -1445,7 +1445,6 @@ Rated current (A)	정격 전류(A)
 Rated current of the assembly	어셈블리 정격 전류
 Rated current of the auxiliary contacts	보조 접점 정격 전류
 Rated current {} A, motor protection switch {}	정격 전류 {} A, 모터 보호 스위치 {}
-Rated diversity factor	정격 부등률
 Rated frequency	정격 주파수
 Rated impulse withstand voltage	정격 임펄스 내전압
 Rated insulation voltage	정격 절연 전압

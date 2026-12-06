@@ -35,11 +35,13 @@ Approve	Genehmigen	Approuver	Aprobar
 Approvers	Genehmiger	Approbateurs	Aprobadores
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Wie bei jeder Website erhält der Server, der diese Seite ausliefert, die IP-Adresse Ihres Geräts, um antworten zu können.	Comme pour tout site web, le serveur qui délivre cette page reçoit l'adresse IP de votre appareil afin de pouvoir répondre.	Como en cualquier sitio web, el servidor que entrega esta página recibe la dirección IP de su dispositivo para poder responder.
 Aspect	Aspekt	Aspect	Aspecto
+Assembly ratings (IEC 61439)	Bemessungswerte der Schaltgerätekombination (IEC 61439)	Caractéristiques assignées de l'ensemble (IEC 61439)	Valores asignados del conjunto (IEC 61439)
 At rest	In Ruhe	Au repos	En reposo
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attributnamen oder Texte mit ihren Platzhaltern: TAG={placeholder};… (Attribute ohne einen werden ausgelassen)	Étiquettes d'attribut ou textes avec leurs espaces réservés : TAG={placeholder};… (les attributs sans espace réservé sont omis)	Etiquetas de atributo o textos con sus marcadores de posición: TAG={placeholder};… (los atributos sin uno se omiten)
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
+Barrier	Abdeckung	Barrière	Barrera
 Below	Unterhalb	En dessous	Abajo
 Bill of materials	Stückliste	Nomenclature	Lista de materiales
 Block of the drawing that holds the title block (default: the drawing itself)	Block der Zeichnung, der das Schriftfeld enthält (Vorgabe: die Zeichnung selbst)	Bloc du dessin qui contient le cartouche (par défaut : le dessin lui-même)	Bloque del dibujo que contiene el cajetín (por defecto: el propio dibujo)
@@ -153,6 +155,7 @@ Data portal	Data Portal	Portail de données	Portal de datos
 Data type	Datentyp	Type de données	Tipo de datos
 Date	Datum	Date	Fecha
 Default value	Vorgabewert	Valeur par défaut	Valor por defecto
+Degree of protection	Schutzart	Indice de protection	Grado de protección
 Delete	Löschen	Supprimer	Eliminar
 Deny	Verweigern	Refuser	Denegar
 Depth	Tiefe	Profondeur	Profundidad
@@ -239,6 +242,7 @@ Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
+Form of separation	Form der inneren Unterteilung	Forme de séparation	Forma de separación
 Format	Format	Format	Formato
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
@@ -303,6 +307,7 @@ Insulation resistance (MΩ)	Isolationswiderstand (MΩ)	Résistance d'isolement (
 Insulation test voltage (V)	Messspannung Isolation (V)	Tension d'essai d'isolement (V)	Tensión de ensayo de aislamiento (V)
 Integration	Integration	Intégration	Integración
 Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
+Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
 Inverter	Wechselrichter	Onduleur	Inversor
@@ -375,6 +380,7 @@ Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repèr
 Measured at the origin	Am Speisepunkt gemessen	Mesuré à l'origine	Medido en el origen
 Medium	Medium	Fluide	Medio
 Metal carriers meeting at a node are connected	Metallische Kabelträger, die sich an einem Knoten treffen, sind verbunden	Les supports métalliques qui se rejoignent à un nœud sont reliés	Los soportes metálicos que se unen en un nodo están conectados
+Method	Verfahren	Méthode	Método
 Midpoint	Mittelpunkt	Milieu	Punto medio
 Miniature circuit breaker	Leitungsschutzschalter	Disjoncteur divisionnaire	Interruptor magnetotérmico
 Minimum digits of the counter (leading zeros)	Mindestanzahl Stellen des Zählers (führende Nullen)	Nombre minimal de chiffres du compteur (zéros en tête)	Número mínimo de dígitos del contador (ceros a la izquierda)
@@ -606,6 +612,7 @@ Rack	Baugruppenträger	Châssis	Bastidor
 Rail	Schiene	Rail	Carril
 Range	Bereich	Plage	Rango
 Rated current	Bemessungsstrom	Courant assigné	Corriente nominal
+Rated diversity factor	Bemessungsbelastungsfaktor	Facteur de diversité assigné	Factor de simultaneidad nominal
 Rated power	Bemessungsleistung	Puissance assignée	Potencia nominal
 Rated voltage	Bemessungsspannung	Tension assignée	Tensión nominal
 Read only	Nur lesen	Lecture seule	Solo lectura
@@ -756,6 +763,7 @@ Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
 Tangent	Tangente	Tangente	Tangente
 Technical data	Technische Daten	Caractéristiques techniques	Datos técnicos
+Temperature-rise verification (IEC 61439-1)	Erwärmungsnachweis (IEC 61439-1)	Vérification de l'échauffement (IEC 61439-1)	Verificación del calentamiento (IEC 61439-1)
 Terminal	Klemme	Borne	Borne
 Terminal diagram	Klemmenplan	Plan de bornes	Diagrama de bornes
 Terminal level	Klemmenetage	Étage de borne	Nivel de borne
@@ -831,6 +839,7 @@ Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
+Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión
 Viewer	Betrachter	Lecteur	Lector
 Visual inspection	Besichtigung	Examen visuel	Inspección visual
@@ -865,6 +874,7 @@ access denied	Zugriff verweigert	accès refusé	acceso denegado
 approved	genehmigt	approuvé	aprobado
 bonded	angeschlossen	relié	conectado
 file or folder not found	Datei oder Ordner nicht gefunden	fichier ou dossier introuvable	archivo o carpeta no encontrado
+k / c / d / x	k / c / d / x	k / c / d / x	k / c / d / x
 landscape	quer	paysage	horizontal
 left	nach links	vers la gauche	hacia la izquierda
 missing	fehlt	manquant	falta

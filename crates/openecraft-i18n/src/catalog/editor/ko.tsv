@@ -181,6 +181,7 @@ Always allowed:	항상 허용됨:
 An AI agent asks to change the project: see the AI assistant.	AI 에이전트가 프로젝트 변경을 요청합니다: AI 어시스턴트를 확인하십시오.
 An AI agent connected over MCP wants to change the project: {}	MCP로 연결된 AI 에이전트가 프로젝트를 변경하려고 합니다: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	아카이브(.oecz)는 프로젝트, 매니페스트, 포함된 문서와 이미지를 개별 파일로 담은 ZIP 파일입니다.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	팬과 냉각 장치를 선정하기 위한 추정(선형 열 균형)이며 IEC 61439-1, 10.10의 온도 상승 검증이 아닙니다
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	입력 또는 출력은 해제될 때까지 설정된 상태를 유지합니다. 페이지의 심볼을 클릭해도 마찬가지입니다. 프로그램의 변수는 한 번만 기록됩니다.
 An interruption point can have its own in its property Cross reference text	중단점은 속성 상호 참조 텍스트에서 자체 텍스트를 가질 수 있습니다
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	새 회로도 페이지에 그래픽으로 넣는 기존 도면(선, 호, 텍스트, 블록)
@@ -437,7 +438,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	이동하는 동안 클릭
 Click, or drag it into the page	클릭하거나 페이지로 끌어 놓기
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	건물 평면도의 x {} mm, z {} mm를 클릭했습니다: 새 천창 또는 태양광 어레이가 그곳에 놓입니다.
-Climate (IEC 60890)	온도 관리(IEC 60890)
 Clipboard	클립보드
 Close door	도어 닫기
 Close page tab	페이지 탭 닫기
@@ -512,6 +512,7 @@ Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
 Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다시 배선하는 중…
 Control points: {}	경유점: {}
+Cooling estimate (IEC 60890)	냉각 추정(IEC 60890)
 Coordinate reference system	좌표 참조계
 Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다

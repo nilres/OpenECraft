@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Robinet cu bilă
 Bar	Bar
 Bare conductor	Conductor dezizolat
+Barrier {}	Barieră {}
 Bars needed	Bare necesare
 Basis	Bază
 Battery	Baterie
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Conexiune de magistrală la {}:
 Bus connection {} - {}: cable {} does not exist	Conexiunea de magistrală {} - {}: cablul {} nu există
 Bus coupler	Cuplor de magistrală
 Busbar machine	Mașină de prelucrare a barelor
+Busbar ratings	Valori nominale ale barelor colectoare
 Busbar system	Sistem de bare colectoare
 Busbar systems	Sisteme de bare colectoare
 Buzzer	Buzer
@@ -356,7 +358,7 @@ Counter switch NO	Comutator de numărare ND
 Country of origin	Țara de origine
 Cover	Copertă
 Cover and front matter	Copertă și pagini introductive
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Pagină de copertă, prezentare monofilară, pagini de schemă, listă de materiale, rapoarte privind climatul carcasei și scurtcircuitul
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Pagină de copertă, prezentare monofilară, pagini de schemă, listă de materiale, rapoarte privind climatul carcasei, încălzirea și scurtcircuitul
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Pagină de copertă, cuprins, pagini de schemă cu funcție și loc de montare, listă de dispozitive, listă de materiale, scheme de borne și de cabluri
 Create projects	Creare proiecte
 Creation date	Data creării
@@ -403,7 +405,6 @@ Default {} ({})	Implicit {} ({})
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
-Degree of protection	Grad de protecție
 Delete projects	Ștergere proiecte
 Delivery date	Data livrării
 Delta	Triunghi
@@ -634,6 +635,7 @@ Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)
 Force	Forță
 Fork terminal	Papuc furcă
+Form {}	Forma {}
 Format (placeholders)	Format (substituenți)
 Foundation earth electrode	Priză de pământ de fundație
 Frame size	Mărime constructivă
@@ -1497,7 +1499,6 @@ Rated current (A)	Curent nominal (A)
 Rated current of the assembly	Curentul nominal al ansamblului
 Rated current of the auxiliary contacts	Curentul nominal al contactelor auxiliare
 Rated current {} A, motor protection switch {}	Curent nominal {} A, întrerupător de protecție a motorului {}
-Rated diversity factor	Factor nominal de diversitate
 Rated frequency	Frecvență nominală
 Rated impulse withstand voltage	Tensiune nominală de ținere la impuls
 Rated insulation voltage	Tensiune nominală de izolație
@@ -2252,6 +2253,7 @@ yellow	galben
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
 {} and {} are not selective	{} și {} nu sunt selective
+{} busbar systems have no short-circuit withstand data	{} sisteme de bare nu au date privind rezistența la scurtcircuit
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
@@ -2421,6 +2423,7 @@ yellow	galben
 {}: operations per year needed for the B10d of {}	{}: sunt necesare manevrele pe an pentru B10d al lui {}
 {}: part {} is not in the project parts	{}: articolul {} nu se află în articolele proiectului
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: articolul {} nu se află în articolele proiectului (Gestionare articole › sincronizare)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: curent de vârf de scurtcircuit {} kA la sistemul de bare {} peste curentul său nominal de vârf admisibil {} kA
 {}: pin {} is not a pin of the part {}	{}: pinul {} nu este un pin al piesei {}
 {}: pin {} placed {} times	{}: pinul {} este plasat de {} ori
 {}: pipe run {} crosses an opening ({})	{}: traseul de conducte {} traversează o deschidere ({})
@@ -2433,6 +2436,7 @@ yellow	galben
 {}: room {} stands outside the plot boundary	{}: încăperea {} se află în afara limitei terenului
 {}: routing path {} is full ({} % of its usable cross-section)	{}: calea de pozare {} este plină ({} % din secțiunea utilă)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: curentul de dublu defect {} A la {} nu deconectează în {} s (necesită {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: curent de scurtcircuit {} kA la sistemul de bare {} peste curentul său nominal de scurtă durată admisibil {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: simbolul monofilar '{}' nu corespunde schemei ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slotul {} al rack-ului {} este folosit de {} și {}
 {}: solenoid coil not linked to a valve	{}: bobină nelegată de o supapă
@@ -2460,6 +2464,7 @@ yellow	galben
 {}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: decupajul pentru {} trece peste îmbinarea dintre canaturile ușii și se face manual
 {}: the device {} of PV array {} does not exist	{}: dispozitivul {} al câmpului fotovoltaic {} nu există
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: aparatele de pe sistemul de bare {} absorb {} A cu factorul de simultaneitate {}, peste curentul său nominal {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
@@ -2503,6 +2508,7 @@ yellow	galben
 {}: {} is not one of its choices	{}: {} nu este una dintre opțiunile sale de alegere
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} este la {} … {} mm deasupra podelei, permis {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg pe {} depășesc sarcina sa de {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lasă să treacă {} A²s la {} kA, sistemul de bare {} suportă {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} se află într-o zonă interzisă amplasării pe {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} module ale câmpului fotovoltaic {} nu sunt conectate la un șir
 {}: {} modules, the head has {} slots	{}: {} module, capul are {} sloturi

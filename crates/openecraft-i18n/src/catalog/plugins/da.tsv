@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Tilføjer en kabelgennemføring til højre nabo: runde udskæringer over for hinanden i begge sidevægge; ledninger mellem kapslingerne føres igennem den
 Adds a configurator rule: insert a page macro when the condition holds	Tilføjer en konfiguratorregel: Indsæt en sidemakro, når betingelsen er opfyldt
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Tilføjer et støttepunkt til føringen af en ledning, et kabel eller et rør, hvor den går nærmest det angivne punkt: føringen går gennem sine støttepunkter, holder sin bøjningsradius og holdes fri af alt
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Føjer et monteringsplan til et skab: en plade på afstandsbolte, en skillevæg eller en svingramme, der bærer apparater, skinner og kabelkanaler på begge sider (flader plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Føjer et monteringsplan til et skab: en plade på afstandsbolte, en skillevæg, en afdækning eller en svingramme, der bærer apparater, skinner og kabelkanaler på begge sider (flader plane1a, plane1b, ...); skillevægge og afdækninger deler det i rum
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Tilføjer en knude i føringsnettet (forgrening, gennemføring, hvor en kapsling eller en enhed nås)
 Adds a page	Tilføjer en side
 Adds a planned device to a segment or changes it	Føjer en planlagt enhed til et segment eller ændrer den
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på tagkroge), tilted (skråt) eller east_west (øst-vest, flade tage); jordmonteret: ground (på stolper)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: et nummer én gang pr. afsnit) eller per_designation (&EFS/1 og &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (på afstandsbolte), partition eller swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (på afstandsbolte), partition, barrier eller swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom eller en side af et monteringsplan (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle eller wire

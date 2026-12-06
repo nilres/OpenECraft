@@ -36,6 +36,7 @@ At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
+Barrier	Osłona
 Below	Poniżej
 Bill of materials	Zestawienie materiałów
 Bold	Pogrubienie
@@ -144,6 +145,7 @@ Data portal	Portal danych
 Data type	Typ danych
 Date	Data
 Default value	Wartość domyślna
+Degree of protection	Stopień ochrony
 Delete	Usuń
 Deny	Odmów
 Depth	Głębokość
@@ -282,6 +284,7 @@ Insulation resistance (MΩ)	Rezystancja izolacji (MΩ)
 Insulation test voltage (V)	Napięcie probiercze izolacji (V)
 Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
+Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
@@ -561,6 +564,7 @@ Rack	Kaseta
 Rail	Szyna
 Range	Zakres
 Rated current	Prąd znamionowy
+Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
 Rated voltage	Napięcie znamionowe
 Read only	Tylko do odczytu
@@ -702,6 +706,7 @@ Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
 Technical data	Dane techniczne
+Temperature-rise verification (IEC 61439-1)	Weryfikacja przyrostu temperatury (IEC 61439-1)
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków
 Terminal level	Piętro zacisku

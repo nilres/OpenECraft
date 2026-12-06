@@ -36,6 +36,7 @@ At rest	In rust
 Automatic	Automatisch
 Automation	Automatisering
 Aux	Hulp
+Barrier	Afscherming
 Below	Onder
 Bill of materials	Stuklijst
 Bold	Vet
@@ -143,6 +144,7 @@ Data portal	Dataportaal
 Data type	Gegevenstype
 Date	Datum
 Default value	Standaardwaarde
+Degree of protection	Beschermingsgraad
 Delete	Verwijderen
 Deny	Weigeren
 Depth	Diepte
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Isolatieweerstand (MΩ)
 Insulation test voltage (V)	Meetspanning isolatie (V)
 Integration	Integratie
 Internal (bottom)	Intern (onder)
+Internal separation	Interne scheiding
 Interruption point	Onderbrekingspunt
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Rail
 Range	Bereik
 Rated current	Nominale stroom
+Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated power	Nominaal vermogen
 Rated voltage	Nominale spanning
 Read only	Alleen-lezen
@@ -698,6 +702,7 @@ Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
 Technical data	Technische gegevens
+Temperature-rise verification (IEC 61439-1)	Verificatie van de temperatuurstijging (IEC 61439-1)
 Terminal	Klem
 Terminal diagram	Klemmenplan
 Terminal level	Klemetage

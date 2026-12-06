@@ -183,6 +183,7 @@ Always allowed:	Altid tilladt:
 An AI agent asks to change the project: see the AI assistant.	En AI-agent beder om at ændre projektet: se AI-assistenten.
 An AI agent connected over MCP wants to change the project: {}	En AI-agent forbundet via MCP vil ændre projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Et arkiv (.oecz) er en ZIP-fil med projektet, et manifest og de indlejrede dokumenter og billeder som separate filer.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Et overslag til dimensionering af ventilatorer og køleaggregater (lineær varmebalance), ikke eftervisningen af temperaturstigningen efter IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	En indgang eller udgang bliver, som den er sat, indtil den frigives, også med et klik på dens symbol på siden; en variabel i programmet skrives én gang.
 An interruption point can have its own in its property Cross reference text	Et afbrydelsespunkt kan have sin egen i egenskaben Krydsreferencetekst
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammel tegning som grafik på en ny diagramside (linjer, buer, tekster, blokke)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Klik under flytning
 Click, or drag it into the page	Klik, eller træk den ind på siden
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Klikket ved x {} mm, z {} mm i bygningens plantegning: et nyt ovenlysvindue eller solcellefelt kommer dertil.
-Climate (IEC 60890)	Klimatisering (IEC 60890)
 Clipboard	Udklipsholder
 Close door	Luk dør
 Close page tab	Luk sidefane
@@ -486,6 +486,7 @@ Compare	Sammenlign
 Compare and baselines	Sammenligning og baselines
 Compare with	Sammenlign med
 Compare with a baseline, a revision or another project file and take differences over	Sammenlign med en baseline, en revision eller en anden projektfil, og overtag forskelle
+Compartments: {}	Rum: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fuldstændig mærkning: {}\nAspekter, der mangler her, overtages fra siden (=funktion +placering) eller fra den strukturboks, symbolet ligger i.
 Concrete base	Betonfod
 Condition	Betingelse
@@ -520,6 +521,7 @@ Context	Kontekst
 Control point {} added to {}: routing again…	Støttepunkt {} tilføjet til {}: føres igen…
 Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: føres igen…
 Control points: {}	Støttepunkter: {}
+Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
 Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
@@ -1416,6 +1418,7 @@ Named copy of this form, for report blocks	Navngiven kopi af denne formular til 
 Navigators	Navigatorer
 Neutral exchange file…	Neutral udvekslingsfil…
 New	Ny
+New barrier	Ny afskærmning
 New block	Ny blok
 New building	Ny bygning
 New cable	Nyt kabel
@@ -1546,6 +1549,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ikke ændret: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ikke ændret: {}. Din version gemmes i ruden Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ikke tilsluttet endnu: ingen enhed, intet kabel. Vælg beskyttelsesenheden for dens gruppe.
+Not declared	Ikke angivet
 Not found: {}	Ikke fundet: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne

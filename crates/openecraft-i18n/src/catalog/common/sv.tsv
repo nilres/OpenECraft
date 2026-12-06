@@ -36,6 +36,7 @@ At rest	I vila
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjälp
+Barrier	Skydd
 Below	Nedanför
 Bill of materials	Stycklista
 Bold	Fet
@@ -143,6 +144,7 @@ Data portal	Dataportal
 Data type	Datatyp
 Date	Datum
 Default value	Standardvärde
+Degree of protection	Kapslingsklass
 Delete	Ta bort
 Deny	Neka
 Depth	Djup
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Isolationsresistans (MΩ)
 Insulation test voltage (V)	Provspänning isolation (V)
 Integration	Integration
 Internal (bottom)	Intern (nedan)
+Internal separation	Inre uppdelning
 Interruption point	Avbrottspunkt
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det är inte anslutet till, godkänt av eller sponsrat av ägarna till dessa namn.
 Italic	Kursiv
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Skena
 Range	Område
 Rated current	Märkström
+Rated diversity factor	Märklastfaktor
 Rated power	Märkeffekt
 Rated voltage	Märkspänning
 Read only	Skrivskyddad
@@ -698,6 +702,7 @@ Table of contents	Innehållsförteckning
 Tables	Tabeller
 Tag	Beteckning
 Technical data	Tekniska data
+Temperature-rise verification (IEC 61439-1)	Verifiering av temperaturstegring (IEC 61439-1)
 Terminal	Plint
 Terminal diagram	Plintschema
 Terminal level	Plintvåning

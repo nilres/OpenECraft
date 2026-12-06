@@ -11,7 +11,15 @@ changed as typed operations; it refuses a change that would set pages, device ro
 What remains of the last PR follows [D-R3](../decisions.md#d-r3): the writes of `legacy_writes.txt` that bypass an
 engine step become explicit edits, helpers inside `Ctx::edit` are not bypasses, and the ratchet is frozen. Questions
 2 and 4 below are answered by that; a project with repeated ids is refused at load (with repair) or tested to edit
-through `Ctx::edit`, a test still to be added.
+through `Ctx::edit`, a test still to be added. Since 2026-12-05 the write
+guard counts only real bypasses, writes to the open project outside an engine step that are
+found only by comparing the whole project: `legacy_mut()`, `Session::edit` and `edit_in_next_revision`,
+`plugins_and_project()` of the command line, commands without a context body (`Spec` entries, `Registry::command`,
+external plugins) and the comparisons themselves (`track`, `track_as`, `amend`); `&mut Project` parameters are
+plumbing and no longer counted. 582 real bypasses in 115 files are left (1,266 sites in 252 files before): 380 in the
+editor (`openecraft/src`, mostly `legacy_mut()` and `Session::edit`; the canvas is written through them), 139 in
+the built-in plugins (commands without a context body, about 90 of them only read), 48 in the command line, 9 in the
+session, 3 in the host and external plugins, 2 in the website, 1 in core (`History::track`).
 
 ## Goal and done-when
 

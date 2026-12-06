@@ -76,6 +76,9 @@ pub(super) fn project() -> Project {
     na_control(&mut prj, na);
     metering(&mut prj, generation, &GENERATION);
     inverter_feeders(&mut prj, generation);
+    if let Some(issue) = coupling_switch_issue(&prj) {
+        crate::checks::accept(&mut prj, &issue, true, NOT_SELECTIVE, "OpenECraft", "2026-11-02");
+    }
     for (n, desc, kind) in [
         ("1", "Bill of materials", ReportKind::BillOfMaterials),
         ("2", "Device list", ReportKind::DeviceList),
@@ -125,11 +128,11 @@ const DEVICES: &[(&str, &[&str])] = &[
     ("=DIST+TR-EQ1", &["GEN.HP-AW-12KW"]),
     ("=DIST+UVA-E1", &["GEN.SUBDIST-48M"]),
     ("=NA+HV-Q30", &["HAG.HNT161GR", "HAG.HXT041H", "HAG.HXA011H", "HAG.HXA021H"]),
-    ("=NA+HV-F31", &["HAG.MCN306"]),
+    ("=NA+HV-F31", &["HAG.NCN306"]),
     ("=NA+HV-K31", &["HAG.EU400"]),
-    ("=NA+HV-F32", &["HAG.MCN106"]),
+    ("=NA+HV-F32", &["HAG.NCN106"]),
     ("=NA+HV-T31", &["HAG.HTG911H"]),
-    ("=NA+HV-F33", &["HAG.MCN106"]),
+    ("=NA+HV-F33", &["HAG.NCN106"]),
     ("=NA+HV-K32", &["HAG.EZM100"]),
     ("=NA+HV-P30", &["GEN.LMP-DIN-RD-230"]),
     ("=NA+HV-P31", &["GEN.LMP-DIN-GN-230"]),
@@ -156,8 +159,8 @@ const COUNTED: &[(&str, &str, u32)] = &[
     ("=MS1+HV-F10", "GEN.NH1-GG-125A", 3),
     ("=MS1+HV-F11", "GEN.D01-GG-10A", 3),
     ("=DIST+HV-Q21", "GEN.NH00-GG-50A", 3),
-    ("=DIST+HV-Q22", "GEN.NH00-GG-80A", 3),
-    ("=MS2+HV-F40", "GEN.NH1-GG-125A", 3),
+    ("=DIST+HV-Q22", "GEN.NH000-GG-63A", 3),
+    ("=MS2+HV-F40", "GEN.NH1-SOLID-LINK", 3),
     ("=MS2+HV-F41", "GEN.D01-GG-10A", 3),
     ("=PV+HV-Q41", "GEN.NH00-GG-80A", 3),
     ("=PV+HV-Q42", "GEN.NH00-GG-80A", 3),
@@ -179,6 +182,8 @@ const CABLES: &[(&str, &str, f32, &str)] = &[
 const BUSBAR: &str = "300 mm²";
 /// Cross-section of the conductors between the devices behind the 125 A fuses.
 pub(super) const LINK: &str = "50 mm²";
+/// Cross-section of the conductors behind the 160 A coupling switch.
+const COUPLED: &str = "70 mm²";
 /// Cross-section of the short-circuit proof taps to the small devices.
 pub(super) const TAP: &str = "2.5 mm²";
 /// Connection points of a three-pole switch fed at its lower connection points (the
@@ -262,7 +267,7 @@ fn single_line(prj: &mut Project, section: u64) {
     g.w(220.0, 140.0, 220.0, 148.0);
     g.sym("sl_meter", 220.0, 156.0, 0, "=MS2+ZS2-P2", "", "Generation");
     g.w(220.0, 164.0, 220.0, 172.0);
-    g.sym("sl_fuse_switch", 220.0, 180.0, 0, "=MS2+HV-F40", "", "NH1 3 x 125 A");
+    g.sym("sl_fuse_switch", 220.0, 180.0, 0, "=MS2+HV-F40", "", "NH1 solid links");
     g.w(220.0, 188.0, 220.0, 196.0).w(200.0, 196.0, 320.0, 196.0);
     g.text(330.0, 197.0, "Busbar of the inverters, PV 88 kWp", 2.5);
     for (x, tag) in [(240.0, "=PV+HV-Q41"), (280.0, "=PV+HV-Q42")] {
@@ -400,11 +405,11 @@ const GENERATION: Metering = Metering {
     input: "PVB",
     output: "PV",
     fuse: "-F40",
-    fuse_text: "Isolation before the meter\nNH1 3 x 125 A gG",
+    fuse_text: "Isolation before the meter\nNH1 solid links",
     fuse_pins: TURNED,
     ct: "-T2",
     ratio: "250/5 A",
-    primary: LINK,
+    primary: COUPLED,
     taps: "-F41",
     meter: "+ZS2-P2",
     meter_text: "Generation meter of the DSO",
@@ -542,7 +547,7 @@ fn distribution(prj: &mut Project, section: u64) {
         link(&mut g, 380.0, y, &format!("CS-{name}"));
     }
     feeder(&mut g, 80.0, "-Q21", "Heat pumps\nNH00 3 x 50 A", "-X21", "=DIST-W21", "+TR-EQ1", "Heat pump; further feeders retrofitted on site");
-    feeder(&mut g, 200.0, "-Q22", "General consumers\nNH00 3 x 80 A", "-X22", "=DIST-W22", "+UVA-E1", "Sub-distribution: lift, staircase lighting");
+    feeder(&mut g, 200.0, "-Q22", "General consumers\nNH000 3 x 63 A", "-X22", "=DIST-W22", "+UVA-E1", "Sub-distribution: lift, staircase lighting");
     g.text(260.0, 80.0, "On to the coupling switch of the grid and system protection", 2.5);
 }
 
@@ -599,6 +604,19 @@ fn coupling_switch(prj: &mut Project, section: u64) {
     g.w(288.0, 48.0, 288.0, 236.0);
     link(&mut g, 280.0, 236.0, "NA-L");
     link(&mut g, 288.0, 236.0, "NA-N");
+}
+
+/// Why the coupling switch may be not selective to the fuses before the meter.
+const NOT_SELECTIVE: &str = "Checked: the inverters (2 x 40 kW) cannot overload the coupling switch and nothing \
+behind it draws current from the grid. A short circuit between the coupling switch and the fuses of the inverters \
+opens the fuses before the meter; accepted for the short conductors inside the distribution cabinet.";
+
+/// The selectivity message of the coupling switch, which the example accepts.
+fn coupling_switch_issue(prj: &Project) -> Option<crate::issue::Issue> {
+    let at = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.sym == "cb4" && s.tag.ends_with("-Q30")).map(|s| (i, s.id)))?;
+    let mut issue = crate::issue!(crate::issue::Severity::Warning, Some(at), "{} and {} are not selective", "=MS1+HV-F10", "=NA+HV-Q30");
+    issue.check = "short_circuit".into();
+    Some(issue)
 }
 
 /// The protection circuit: the fire brigade switch at the building entrance and the

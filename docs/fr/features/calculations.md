@@ -19,7 +19,13 @@ le sectionnement avant et après les transformateurs d'un comptage) ne fait que
 sectionner : il ne protège rien, n'a pas de sélectivité propre et le courant le
 traverse ; la charge d'un câble est le courant assigné de l'article qui assure la
 fonction à son extrémité (la commande motorisée d'un disjoncteur, non le
-disjoncteur).
+disjoncteur). Le courant traverse le primaire des transformateurs de courant. Le côté
+réseau d'un appareil est celui tourné vers l'alimentation : les repères impairs
+(1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté par ceux-ci, comme un
+interrupteur-sectionneur à fusibles monté à l'envers. Un
+conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
+jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
+(IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
 
 ## Calculs électriques et vérification
 
@@ -32,7 +38,8 @@ disjoncteur).
   point d'alimentation (avec son R/X) ou d'après un transformateur (puissance assignée,
   uk, pertes en charge, facteur de correction KT) et le réseau amont (S''kQ) ; les
   câbles de l'alimentation jusqu'à chaque appareil de protection, puis jusqu'à
-  l'extrémité de son circuit ; les moteurs asynchrones sur le réseau ajoutent
+  l'extrémité de son circuit (à travers les interrupteurs-sectionneurs à fusibles et le
+  primaire des transformateurs de courant) ; les moteurs asynchrones sur le réseau ajoutent
   ILR / IrM = 5 (ou `Locked rotor current`) lorsqu'ils dépassent 1 % du courant de
   l'alimentation. Les appareils de protection du réseau avec leurs bandes
   temps-courant (IEC 60898-1 B / C / D / K / Z, protection moteur classe 10, fusibles
@@ -57,6 +64,60 @@ disjoncteur).
   Les tables de coordination (limites de sélectivité et d'accompagnement en kA par
   référence d'article) se modifient dans la fenêtre et avec `coordination_table`.
   Rapports *Court-circuit et coupure*, *Sélectivité* (avec sa base) ;
+- *Caractéristiques assignées des jeux de barres* (CEI 61439-1) : chaque jeu de barres
+  de l'implantation d'armoire face aux courants de court-circuit à ses barres (ceux des
+  appareils qu'elles alimentent, sinon ceux de l'appareil en amont ou de
+  l'alimentation) avec son `Rated short-time withstand current: 25 kA 1 s` (`Icw` ;
+  au-delà, l'énergie que laisse passer l'appareil en amont compte) et son `Rated peak
+  withstand current: 52.5 kA` (`Ipk`), et les courants assignés des appareils qu'il
+  alimente avec le facteur de diversité face à son `Rated current` ;
+- *Caractéristiques assignées de l'ensemble (IEC 61439)* (CEI 61439-1, -2) : chaque
+  ensemble de l'implantation d'armoire (une juxtaposition ou une armoire seule) avec
+  les caractéristiques assignées déclarées dans ses propriétés (courant assigné InA,
+  facteur de diversité assigné, Icw avec sa durée, Ipk, Icc avec le plus grand
+  dispositif de protection pour lequel il est valable, indice de protection, forme de
+  séparation) : InA face aux courants assignés de ses dispositifs de protection
+  d'arrivée et au courant qui peut entrer (par eux, sinon par les dispositifs de
+  protection en amont ou depuis l'alimentation), les départs avec le facteur de
+  diversité assigné (sinon celui du tableau 101 selon leur nombre) face à InA ; Icw
+  (au-delà, l'énergie que laisse passer le dispositif de protection aux bornes
+  d'arrivée ou en amont compte), Ipk et Icc face aux courants de court-circuit aux
+  bornes d'arrivée et à ses jeux de barres, Icc seulement avec un dispositif de
+  protection aux bornes d'arrivée ou en amont qui ne dépasse pas celui pour lequel il
+  est valable. Rapport *Caractéristiques assignées de l'ensemble (IEC 61439)*, commande
+  `assembly_ratings` ;
+- *Vérification de l'échauffement* (CEI 61439-1, 10.10.4), par armoire de
+  l'implantation et à part de son estimation du refroidissement : chaque circuit est
+  chargé à 80 % du courant assigné de ses appareils, un appareil dont l'article a un
+  `Rated current` compte donc pour 0,8² = 64 % de sa `Power loss` (les pertes
+  croissent avec I²), les autres appareils pour toute leur puissance dissipée, la
+  dissipation supplémentaire de l'armoire en entier. Un compartiment unique jusqu'à
+  630 A dont l'article d'enveloppe donne sa puissance dissipée admissible
+  (`Permissible power loss: 250 W` ou `Power loss at 20 K: 87.2 W`) est vérifié
+  lorsque la puissance dissipée y reste et que les appareils supportent l'air à
+  l'échauffement donné par le fabricant (10.10.4.2). Sinon, jusqu'à 1600 A, la méthode
+  de l'IEC/TR 60890 (10.10.4.3) : la surface de refroidissement effective Ae à partir
+  des faces de l'armoire et de leurs facteurs de surface (toit 1,4, toit couvert 0,7,
+  côtés libres 0,9, côtés contre un mur ou un voisin 0,5, pas de fond),
+  l'échauffement de l'air à mi-hauteur Δt0.5 = d · k · P^x et en haut
+  Δt1.0 = c · Δt0.5 (x = 0,804 sans et 0,715 avec ouvertures de ventilation, d d'après
+  les cloisons horizontales, k et c d'après les courbes du rapport selon Ae, l'entrée
+  d'air et la forme de l'armoire ; jusqu'à Ae = 1,25 m² Δt0.75 jusqu'au toit ; plus
+  large que 1,5 m ou au-delà de 11,5 m² en sections fictives) et la température de
+  l'air (35 °C ambiants, ou la température ambiante maximale de l'armoire si elle est
+  plus élevée) au bord supérieur de chaque appareil face à la température ambiante
+  maximale de son article (`Max temperature`, `Operating temperature`) ou, sans elle,
+  la température d'air maximale des contrôles d'implantation pour les appareils sans
+  données. Au-delà de 1600 A, avec plus de trois cloisons ou une sortie d'air
+  inférieure à 1,1 fois l'entrée, l'échauffement doit être vérifié par essai.
+  Approximations : le courant assigné d'une armoire est le plus grand courant assigné
+  de ses appareils, les circuits ne sont pas limités ensemble à celui-ci, sous la
+  mi-hauteur la droite est prolongée, les ouvertures de ventilation des armoires
+  jusqu'à 1,25 m² ne comptent pas (tout du côté de la sécurité), et k et c sont des
+  points relevés sur les courbes de l'IEC/TR 60890 (tels que tabulés dans l'Electrical
+  installation handbook d'ABB), interpolés linéairement. Rapport *Vérification de l'échauffement
+  (IEC 61439-1)* ; le contrôle avertit lorsque la puissance dissipée ou l'air à un
+  appareil est trop élevé, la commande `temperature_rise` donne les facteurs ;
 - *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,
   `Current`, `Power factor`, `Efficiency`), la charge de chaque appareil de

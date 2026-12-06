@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Palloventtiili
 Bar	Baari
 Bare conductor	Kuorittu johdin
+Barrier {}	Suojus {}
 Bars needed	Tarvittavat tangot
 Basis	Peruste
 Battery	Akku
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Väyläyhteys kohteeseen {}: as
 Bus connection {} - {}: cable {} does not exist	Väyläyhteys {} - {}: kaapelia {} ei ole olemassa
 Bus coupler	Väyläliitin
 Busbar machine	Kiskontyöstökone
+Busbar ratings	Kiskojen nimellisarvot
 Busbar system	Kokoojakiskojärjestelmä
 Busbar systems	Kiskojärjestelmät
 Buzzer	Summeri
@@ -356,7 +358,7 @@ Counter switch NO	Laskurikytkin, sulkeutuva
 Country of origin	Alkuperämaa
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto- ja oikosulkuraportit
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto-, lämpenemä- ja oikosulkuraportit
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
@@ -403,7 +405,6 @@ Default {} ({})	Oletus {} ({})
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
-Degree of protection	Kotelointiluokka
 Delete projects	Poista projekteja
 Delivery date	Toimituspäivä
 Delta	Kolmio
@@ -634,6 +635,7 @@ Foot switch NO	Jalkakytkin, sulkeutuva
 Foot switch NO (NFPA)	Jalkakytkin, sulkeutuva (NFPA)
 Force	Voima
 Fork terminal	Haarukkakaapelikenkä
+Form {}	Muoto {}
 Format (placeholders)	Muoto (paikkamerkit)
 Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko
@@ -1497,7 +1499,6 @@ Rated current (A)	Mitoitusvirta (A)
 Rated current of the assembly	Kokoonpanon mitoitusvirta
 Rated current of the auxiliary contacts	Apukoskettimien mitoitusvirta
 Rated current {} A, motor protection switch {}	Mitoitusvirta {} A, moottorinsuojakytkin {}
-Rated diversity factor	Mitoitettu käyttökerroin
 Rated frequency	Mitoitustaajuus
 Rated impulse withstand voltage	Mitoitussysäyskestojännite
 Rated insulation voltage	Mitoituseristysjännite
@@ -2254,6 +2255,7 @@ yellow	keltainen
 {} (set on another wire of this connection)	{} (asetettu tämän yhteyden toiseen johtoon)
 {} ({}) is not connected to the equipotential bonding	{} ({}) ei ole liitetty potentiaalintasaukseen
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
+{} busbar systems have no short-circuit withstand data	{} kiskojärjestelmällä ei ole oikosulkukestoisuuden tietoja
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
@@ -2423,6 +2425,7 @@ yellow	keltainen
 {}: operations per year needed for the B10d of {}	{}: tarvitaan kytkentäkerrat vuodessa kohteen {} B10d-arvoa varten
 {}: part {} is not in the project parts	{}: osa {} ei ole projektin osissa
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: osa {} ei ole projektin osissa (Osien hallinta › synkronoi)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: sysäysoikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen sysäyskestovirran {} kA
 {}: pin {} is not a pin of the part {}	{}: nasta {} ei ole osan {} nasta
 {}: pin {} placed {} times	{}: nasta {} sijoitettu {} kertaa
 {}: pipe run {} crosses an opening ({})	{}: putkireitti {} ylittää aukon ({})
@@ -2435,6 +2438,7 @@ yellow	keltainen
 {}: room {} stands outside the plot boundary	{}: tila {} on tontin rajan ulkopuolella
 {}: routing path {} is full ({} % of its usable cross-section)	{}: reitityspolku {} on täynnä ({} % sen käytettävästä poikkipinta-alasta)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: toinen vikavirta {} A kohteessa {} ei katkaise {} s:n kuluessa (tarvitaan {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: oikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen lyhytaikaisen kestovirran {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: yksinapainen symboli '{}' ei vastaa piirikaaviota ('{}')
 {}: slot {} of rack {} is used by {} and {}	{0}: telineen {2} korttipaikkaa {1} käyttävät {3} ja {4}
 {}: solenoid coil not linked to a valve	{}: magneettikelaa ei ole linkitetty venttiiliin
@@ -2462,6 +2466,7 @@ yellow	keltainen
 {}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: kohteen {} aukko ulottuu ovilehtien välisen raon yli ja leikataan käsin
 {}: the device {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} laitetta {1} ei ole
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: kiskojärjestelmän {} laitteet ottavat {} A tasoituskertoimella {}, yli sen nimellisvirran {} A
 {}: the earthing busbar {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} maadoituskiskoa {1} ei ole
 {}: the freestanding PV array {} stands on {}	{}: maa-asennettu aurinkopaneelikenttä {} on kohteen {} päällä
 {}: the freestanding PV arrays {} and {} stand on each other	{}: maa-asennetut aurinkopaneelikentät {} ja {} ovat päällekkäin
@@ -2505,6 +2510,7 @@ yellow	keltainen
 {}: {} is not one of its choices	{}: {} ei ole sen valinnoissa
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} päästää läpi {} A²s virralla {} kA, kiskojärjestelmä {} kestää {} A²s
 {}: {} lies in a restricted placing area of the {}	{0}: {1} on sijoittelulta kielletyllä alueella kohteessa {2}
 {}: {} modules of PV array {} are not connected to a string	{0}: aurinkopaneelikentän {2} {1} moduulia ei ole kytketty merkkijonoon
 {}: {} modules, the head has {} slots	{}: {} moduulia, pääyksikössä on {} korttipaikkaa
