@@ -35,8 +35,6 @@ use openecraft_shell::{commands, dock, gestures, monitors, pane_windows, project
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
     env_logger::init();
-    // Project folders keep their rows in project.oecdb (not in the browser).
-    openecraft_store_sqlite::register();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");

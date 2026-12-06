@@ -1142,6 +1142,7 @@ Inserted {}	Вставлен {}
 Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
 Install OpenECraft {}	Установить OpenECraft {}
+Install OpenECraft {} by hand	Установить OpenECraft {} вручную
 Install update	Установить обновление
 Install updates automatically	Устанавливать обновления автоматически
 Installation conditions of the conductors	Условия прокладки проводников
@@ -1608,6 +1609,7 @@ Open or create a project first	Сначала откройте или созда
 Open project	Открыть проект
 Open project server	Открыть сервер проектов
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Открывать проекты и файлы из Autodesk Vault, помещать проект, экспорты и 3D-модели в хранилище
+Open the disk image	Открыть образ диска
 Open the project	Открыть проект
 Open the selection: its properties, in the floor plan its face	Открыть выбранное: его свойства, на плане помещения его сторону
 Open to {}: wires cross beside the mounting plates	Открыто к {}: провода проходят рядом с монтажными панелями
@@ -1635,6 +1637,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft о�
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft обновлён до версии {}. Вот новые функции версий, вышедших после той, которой вы пользовались последней:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версия OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} загружен, но его не удалось установить
 OpenECraft {} is installed and starts next time	OpenECraft {} установлен и запустится в следующий раз
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} будет установлен после закрытия OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не будет установлен при этом закрытии OpenECraft
@@ -1649,6 +1652,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Открытие {}…
 Opens	Открывание
 Opens its properties (in the 3D view: turns the view to it)	Открывает его свойства (в 3D-виде: поворачивает вид к нему)
+Opens the downloaded disk image: drag OpenECraft into Applications	Открывает загруженный образ диска: перетащите OpenECraft в «Программы»
 Opens the page of the release	Открывает страницу выпуска
 Opens the pages for printing in the browser with its print dialog	Открывает листы для печати в браузере с его диалогом печати
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект
@@ -2480,6 +2484,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Устройства не помещаются на рейку
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
+The disk image could not be opened	Не удалось открыть образ диска
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Дверь изнутри (зеркально): кабельные каналы и разводка за дверью
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений
@@ -2845,6 +2850,7 @@ inherited: {}	наследуется: {}
 kW	kW
 known	известна
 low side at the rear	низкая сторона сзади
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS не позволяет OpenECraft заменить {}: разрешите OpenECraft в Системных настройках › Конфиденциальность и безопасность › Управление приложениями или установите загруженную версию вручную
 male	штырь
 manual	вручную
 max. {} °C	макс. {} °C

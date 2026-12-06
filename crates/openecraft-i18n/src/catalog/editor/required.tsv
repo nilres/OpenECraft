@@ -1426,6 +1426,7 @@ Insertion point	Einfügepunkt	Point d'insertion	Punto de inserción
 Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
 Install OpenECraft {}	OpenECraft {} installieren	Installer OpenECraft {}	Instalar OpenECraft {}
+Install OpenECraft {} by hand	OpenECraft {} von Hand installieren	Installer OpenECraft {} à la main	Instalar OpenECraft {} a mano
 Install update	Update installieren	Installer la mise à jour	Instalar la actualización
 Install updates automatically	Updates automatisch installieren	Installer les mises à jour automatiquement	Instalar las actualizaciones automáticamente
 Installation conditions of the conductors	Verlegebedingungen der Leiter	Conditions de pose des conducteurs	Condiciones de instalación de los conductores
@@ -1986,6 +1987,7 @@ Open project	Projekt öffnen	Ouvrir le projet	Abrir proyecto
 Open project in new window…	Projekt in neuem Fenster öffnen…	Ouvrir un projet dans une nouvelle fenêtre…	Abrir proyecto en una ventana nueva…
 Open project server	Projektserver öffnen	Ouvrir le serveur de projets	Abrir el servidor de proyectos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projekte und Dateien aus Autodesk Vault öffnen, das Projekt, Exporte und 3D-Modelle im Vault ablegen	Ouvrir des projets et fichiers depuis Autodesk Vault, placer le projet, les exports et les modèles 3D dans le Vault	Abrir proyectos y archivos de Autodesk Vault, colocar el proyecto, las exportaciones y los modelos 3D en el Vault
+Open the disk image	Disk-Image öffnen	Ouvrir l'image disque	Abrir la imagen de disco
 Open the project	Projekt öffnen	Ouvrir le projet	Abrir el proyecto
 Open the selection: its properties, in the floor plan its face	Auswahl öffnen: ihre Eigenschaften, im Grundriss ihre Ansicht	Ouvrir la sélection : ses propriétés, dans le plan sa face	Abrir la selección: sus propiedades, en el plano su cara
 Open to {}: wires cross beside the mounting plates	Offen zu {}: Drähte laufen neben den Montageplatten hinüber	Ouverte vers {} : les fils passent à côté des plaques de montage	Abierto hacia {}: los cables pasan junto a las placas de montaje
@@ -2013,6 +2015,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft wur
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft wurde auf Version {} aktualisiert. Das sind die neuen Funktionen der Versionen seit der zuletzt verwendeten:	OpenECraft a été mis à jour vers la version {}. Voici les nouvelles fonctions des versions parues depuis celle que vous avez utilisée en dernier :	OpenECraft se ha actualizado a la versión {}. Estas son las nuevas funciones de las versiones desde la que usó por última vez:
 OpenECraft {}	OpenECraft {}	OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} ist verfügbar	OpenECraft {} est disponible	OpenECraft {} está disponible
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} ist heruntergeladen, konnte aber nicht installiert werden	OpenECraft {} est téléchargé mais n'a pas pu être installé	OpenECraft {} se ha descargado, pero no se pudo instalar
 OpenECraft {} is installed and starts next time	OpenECraft {} ist installiert und startet beim nächsten Mal	OpenECraft {} est installé et démarrera la prochaine fois	OpenECraft {} está instalado y se iniciará la próxima vez
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} wird installiert, wenn Sie OpenECraft schließen	OpenECraft {} sera installé à la fermeture d'OpenECraft	OpenECraft {} se instalará al cerrar OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} wird nicht installiert, wenn Sie OpenECraft diesmal schließen	OpenECraft {} n'est pas installé quand vous fermez OpenECraft cette fois	OpenECraft {} no se instala al cerrar OpenECraft esta vez
@@ -2030,6 +2033,7 @@ Opening {}…	{} wird geöffnet…	Ouverture de {}…	Abriendo {}…
 Opens	Öffnet	Ouverture	Apertura
 Opens a project in a window of its own beside the open ones; the panes follow the window in front	Öffnet ein Projekt in einem eigenen Fenster neben den offenen; die Bereiche folgen dem vorderen Fenster	Ouvre un projet dans sa propre fenêtre à côté de ceux qui sont ouverts ; les volets suivent la fenêtre au premier plan	Abre un proyecto en una ventana propia junto a los abiertos; los paneles siguen a la ventana en primer plano
 Opens its properties (in the 3D view: turns the view to it)	Öffnet seine Eigenschaften (in der 3D-Ansicht: dreht die Ansicht dorthin)	Ouvre ses propriétés (dans la vue 3D : tourne la vue vers lui)	Abre sus propiedades (en la vista 3D: gira la vista hacia él)
+Opens the downloaded disk image: drag OpenECraft into Applications	Öffnet das heruntergeladene Disk-Image: OpenECraft in Programme ziehen	Ouvre l'image disque téléchargée : faites glisser OpenECraft dans Applications	Abre la imagen de disco descargada: arrastre OpenECraft a Aplicaciones
 Opens the page of the release	Öffnet die Seite der Version	Ouvre la page de la version	Abre la página de la versión
 Opens the pages for printing in the browser with its print dialog	Öffnet die Seiten zum Drucken im Browser mit dessen Druckdialog	Ouvre les pages pour l'impression dans le navigateur avec sa boîte de dialogue d'impression	Abre las páginas para imprimir en el navegador con su diálogo de impresión
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öffnet die Projektdatei eines anderen Programms, etwa von Elektroplanung (.epr), als neues Projekt	Ouvre le fichier de projet d'un autre programme, par exemple Elektroplanung (.epr), comme nouveau projet	Abre el archivo de proyecto de otro programa, como Elektroplanung (.epr), como proyecto nuevo
@@ -3025,6 +3029,7 @@ The device this function belongs to. Another tag moves the function to that devi
 The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Les appareils ne tiennent pas sur le rail	Los aparatos no caben en el carril
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
+The disk image could not be opened	Das Disk-Image konnte nicht geöffnet werden	L'image disque n'a pas pu être ouverte	No se pudo abrir la imagen de disco
 The door seen from the front: door devices and cutouts	Die Tür von vorn: Türgeräte und Ausschnitte	La porte vue de face : appareils de porte et découpes	La puerta vista de frente: equipos de la puerta y recortes
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Die Tür von innen (gespiegelt): Kabelkanäle und die Verdrahtung hinter der Tür	La porte vue de l'intérieur (en miroir) : goulottes et câblage derrière la porte	La puerta vista desde dentro (reflejada): canaletas y cableado detrás de la puerta
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Das Element wird nur gezeichnet, wenn dieser Text mit seinen Platzhaltern nicht leer ist, z. B. die Zeilen einer Revisionstabelle	L'élément n'est dessiné que si ce texte avec ses variables n'est pas vide, p. ex. les lignes d'un tableau des révisions	El elemento solo se dibuja si este texto con sus marcadores no está vacío, p. ej. las filas de una tabla de revisiones
@@ -3492,6 +3497,7 @@ kW	kW	kW	kW
 kWp	kWp	kWc	kWp
 known	bekannt	connue	conocida
 low side at the rear	niedrige Seite hinten	côté bas à l'arrière	lado bajo detrás
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS lässt OpenECraft {} nicht ersetzen: OpenECraft unter Systemeinstellungen › Datenschutz & Sicherheit › App-Verwaltung erlauben oder die heruntergeladene Version von Hand installieren	macOS ne permet pas à OpenECraft de remplacer {} : autorisez OpenECraft dans Réglages Système › Confidentialité et sécurité › Gestion des apps, ou installez la version téléchargée à la main	macOS no permite a OpenECraft sustituir {}: permita OpenECraft en Ajustes del Sistema › Privacidad y seguridad › Gestión de apps, o instale la versión descargada a mano
 male	Stift	mâle	macho
 manual	manuell	manuel	manual
 max. {} °C	max. {} °C	max. {} °C	máx. {} °C

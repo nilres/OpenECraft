@@ -48,7 +48,6 @@ openecraft-canvas = { path = "../crates/openecraft-canvas" }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"
-openecraft-store-sqlite = { path = "../crates/openecraft-store-sqlite" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
