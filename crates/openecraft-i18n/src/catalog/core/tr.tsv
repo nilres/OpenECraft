@@ -2546,3 +2546,4 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
+Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var

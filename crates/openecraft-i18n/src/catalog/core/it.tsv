@@ -2547,3 +2547,4 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
+Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}

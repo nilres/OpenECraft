@@ -1067,3 +1067,20 @@ fn a_moved_core_keeps_its_wires_and_the_next_wire_takes_the_new_order() {
     assert_eq!(move_cable_core(&mut prj, "-W9", "BN", None).unwrap_err(), "No cable -W9");
     assert_eq!(prj.cables[0].cores, "GNYE BN GY BK");
 }
+
+/// #577 review: with a designation twice the first core moved, not the one clicked.
+#[test]
+fn a_core_designation_the_cable_has_twice_is_not_moved() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "BK BK GY".into(), ..Default::default() });
+    assert_eq!(move_cable_core(&mut prj, "-W1", "GY", Some("BK")).unwrap_err(), "Core BK occurs more than once on cable -W1");
+    assert_eq!(move_cable_core(&mut prj, "-W1", "BK", None).unwrap_err(), "Core BK occurs more than once on cable -W1");
+    assert_eq!(prj.cables[0].cores, "BK BK GY");
+    let cores = prj.cables[0].core_list();
+    assert_eq!(core_step(&cores, 2, true), None, "GY up would go before a BK");
+    assert_eq!(core_step(&cores, 1, false), None);
+    assert_eq!(core_step(&cores, 0, false), None);
+    let cores: Vec<String> = ["BK", "GY", "BN"].map(String::from).to_vec();
+    assert_eq!(core_step(&cores, 2, true), Some(("BN".into(), Some("GY".into()))));
+}

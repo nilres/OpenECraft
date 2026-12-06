@@ -1378,9 +1378,9 @@ fn add_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-/// The names of the defined layers in their order.
+/// The names of the layers in their order, those only items use after the defined ones.
 fn layers_json(prj: &Project) -> Value {
-    json!({ "layers": prj.layers.iter().map(|l| &l.name).collect::<Vec<_>>() })
+    json!({ "layers": graphics::layer_names(prj) })
 }
 
 fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {

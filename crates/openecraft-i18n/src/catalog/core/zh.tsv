@@ -2454,3 +2454,4 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 … {} more rows – see Reports window / CSV export	… 还有 {} 行 – 请参阅报表窗口 / CSV 导出
+Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次

@@ -2463,3 +2463,4 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 … {} more rows – see Reports window / CSV export	… {}개 행 더 있음 – 보고서 창 / CSV 내보내기 참조
+Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다

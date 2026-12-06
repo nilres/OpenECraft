@@ -2547,3 +2547,4 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 … {} more rows – see Reports window / CSV export	… mais {} linhas – consulte a janela Relatórios / exportação CSV
+Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}

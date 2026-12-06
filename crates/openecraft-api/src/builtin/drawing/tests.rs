@@ -1528,3 +1528,16 @@ fn layer_commands_refuse_the_default_layer_unknown_and_taken_names() {
     }
     assert_eq!(s.project().unwrap().layers.len(), 3);
 }
+
+/// #577 review: the answer listed only defined layers, so a renamed layer that only items
+/// use was missing from it.
+#[test]
+fn the_layer_commands_answer_with_the_layers_only_items_use() {
+    let mut prj = three_layers();
+    prj.layers.retain(|l| l.name != "B");
+    let mut s = crate::builtin::testing::with_project(prj);
+    let out = crate::builtin::testing::run(&mut s, "rename_layer", json!({ "layer": "B", "name": "Notes" })).unwrap();
+    assert_eq!(out["layers"], json!(["A", "C", "Notes"]));
+    let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "Notes", "before": "A" })).unwrap();
+    assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
+}

@@ -631,10 +631,7 @@ impl App {
         // Moving and sorting through the commands, so the steps are typed.
         if let Some((terminal, before)) = moved.and_then(|(i, up)| strips::step(&self.session.prj, &strip, i, up)) {
             // The designations as they are; no `before` for the end.
-            let mut args = serde_json::json!({ "strip": strip, "terminal": terminal });
-            if let Some(b) = before {
-                args["before"] = b.into();
-            }
+            let args = super::plugins_ui::move_args(serde_json::json!({ "strip": strip, "terminal": terminal }), before);
             self.named_step(ctx, "move_terminal", args);
         }
         if sort {

@@ -1047,7 +1047,7 @@ impl App {
                     });
                     // The name is edited in a scratch copy and renamed once on Enter or
                     // when the field is left.
-                    let buffer = ui.make_persistent_id(("layer_name", i));
+                    let buffer = ui.make_persistent_id(("layer_name", &l.name));
                     let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| l.name.clone());
                     let problem = graphics::layer_rename_problem(&names, &l.name, &name);
                     let mut edit = egui::TextEdit::singleline(&mut name).desired_width(90.0);
@@ -1120,21 +1120,19 @@ impl App {
             }
         });
         let ctx = ui.ctx().clone();
-        if let Some((old, new)) = rename {
-            if self.named_step(&ctx, "rename_layer", serde_json::json!({ "layer": old, "name": new })).is_some() && self.editor.active_layer == old {
-                self.editor.active_layer = new;
-            }
-        }
         if let Some(p) = refused {
             self.notify_error(&ctx, tr(p));
         }
-        if let Some(name) = remove {
-            if self.named_step(&ctx, "remove_layer", serde_json::json!({ "layer": name })).is_some() && self.editor.active_layer == name {
-                self.editor.active_layer.clear();
+        for (name, args) in layer_commands(&names, rename, remove, moved) {
+            if self.named_step(&ctx, name, args.clone()).is_none() {
+                break;
             }
-        }
-        if let Some((layer, before)) = moved.and_then(|(i, up)| list_step(&names, i, up)) {
-            self.named_step(&ctx, "move_layer", move_args(serde_json::json!({ "layer": layer }), before));
+            let active = args["layer"] == self.editor.active_layer.as_str();
+            match name {
+                "rename_layer" if active => self.editor.active_layer = args["name"].as_str().unwrap_or_default().into(),
+                "remove_layer" if active => self.editor.active_layer.clear(),
+                _ => {}
+            }
         }
         // Selected items on hidden or locked layers are deselected.
         let page = &self.session.prj.pages[self.session.page];
@@ -1252,10 +1250,10 @@ impl App {
                     let list = c.core_list();
                     for (i, core) in list.iter().enumerate() {
                         ui.horizontal_wrapped(|ui| {
-                            if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                            if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
                                 moved = Some((c.tag.clone(), i, true));
                             }
-                            if ui.add_enabled_ui(i + 1 < list.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                            if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
                                 moved = Some((c.tag.clone(), i, false));
                             }
                             let wires: Vec<_> = used.iter().filter(|u| &u.0 == core).collect();
@@ -1295,9 +1293,9 @@ impl App {
             self.editor.set_tool(Tool::CableDef);
         }
         if let Some(id) = rename { self.open_cable_rename(id); }
-        let step = moved.and_then(|(tag, i, up)| Some((list_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
+        let step = moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
-            self.named_step(&ui.ctx().clone(), "move_cable_core", move_args(serde_json::json!({ "cable": cable, "core": core }), before));
+            self.named_step(&ui.ctx().clone(), "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
         }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
@@ -1482,10 +1480,24 @@ fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, stacks: &[(usize, 
     });
 }
 
-/// The arguments `args` of a move command with the item to put it before; without one: the end.
-fn move_args(mut args: serde_json::Value, before: Option<String>) -> serde_json::Value {
-    if let Some(b) = before {
-        args["before"] = b.into();
+/// The commands the Layers pane runs after a frame (`names` the layers as drawn), in order:
+/// the rename first, then the move and the delete with the names after it, as the click on
+/// a row's button also ends the editing of a name in the same frame.
+fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Option<String>, moved: Option<(usize, bool)>) -> Vec<(&'static str, serde_json::Value)> {
+    let (mut names, mut remove, mut out) = (names.to_vec(), remove, Vec::new());
+    if let Some((old, new)) = rename {
+        names.iter_mut().filter(|n| **n == old).for_each(|n| n.clone_from(&new));
+        remove = remove.map(|r| if r == old { new.clone() } else { r });
+        out.push(("rename_layer", serde_json::json!({ "layer": old, "name": new })));
     }
-    args
+    if let Some((layer, before)) = moved.and_then(|(i, up)| list_step(&names, i, up)) {
+        out.push(("move_layer", super::plugins_ui::move_args(serde_json::json!({ "layer": layer }), before)));
+    }
+    if let Some(name) = remove {
+        out.push(("remove_layer", serde_json::json!({ "layer": name })));
+    }
+    out
 }
+
+#[cfg(test)]
+mod tests;

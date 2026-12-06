@@ -273,3 +273,14 @@ fn only_layers_with_a_name_can_be_renamed_or_removed() {
     assert!(layer_problem(&prj, "").is_some());
     assert!(layer_problem(&prj, "X").is_some());
 }
+
+/// #577 review: rename and remove took a layer only items use, the move refused it.
+#[test]
+fn a_layer_only_items_use_is_defined_and_moved() {
+    let mut prj = Project::default();
+    prj.layers.push(Layer::new("A"));
+    prj.pages[0].texts.push(TextItem { id: 5, layer: "Used".into(), ..Default::default() });
+    move_layer(&mut prj, "Used", Some("A")).unwrap();
+    let names: Vec<_> = prj.layers.iter().map(|l| l.name.as_str()).collect();
+    assert_eq!(names, ["Used", "A"]);
+}
