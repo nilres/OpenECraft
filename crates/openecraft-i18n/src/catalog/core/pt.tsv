@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Válvula de esfera
 Bar	Bar
 Bare conductor	Condutor desencapado
+Barrier {}	Barreira {}
 Bars needed	Barras necessárias
 Basis	Base
 Battery	Bateria
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Conexão de barramento para {}:
 Bus connection {} - {}: cable {} does not exist	Conexão de barramento {} - {}: o cabo {} não existe
 Bus coupler	Acoplador de barramento
 Busbar machine	Máquina de processamento de barramentos
+Busbar ratings	Valores nominais dos barramentos
 Busbar system	Sistema de barramentos
 Busbar systems	Sistemas de barramentos
 Buzzer	Cigarra
@@ -356,7 +358,7 @@ Counter switch NO	Chave contadora NA
 Country of origin	País de origem
 Cover	Capa
 Cover and front matter	Capa e páginas preliminares
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Folha de rosto, visão geral unifilar, páginas de esquema elétrico, lista de materiais, relatórios de clima do gabinete e de curto-circuito
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Folha de rosto, visão geral unifilar, páginas de esquema elétrico, lista de materiais, relatórios de clima do gabinete, de elevação de temperatura e de curto-circuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Folha de rosto, sumário, páginas de esquema elétrico com função e localização, lista de dispositivos, lista de materiais, diagramas de bornes e de cabos
 Create projects	Criar projetos
 Creation date	Data de criação
@@ -403,7 +405,6 @@ Default {} ({})	Padrão {} ({})
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
-Degree of protection	Grau de proteção
 Delete projects	Excluir projetos
 Delivery date	Data de entrega
 Delta	Triângulo
@@ -634,6 +635,7 @@ Foot switch NO	Pedal NA
 Foot switch NO (NFPA)	Pedal NA (NFPA)
 Force	Força
 Fork terminal	Terminal garfo
+Form {}	Forma {}
 Format (placeholders)	Formato (espaços reservados)
 Foundation earth electrode	Eletrodo de fundação
 Frame size	Tamanho construtivo
@@ -1497,7 +1499,6 @@ Rated current (A)	Corrente nominal (A)
 Rated current of the assembly	Corrente nominal do conjunto
 Rated current of the auxiliary contacts	Corrente nominal dos contatos auxiliares
 Rated current {} A, motor protection switch {}	Corrente nominal {} A, disjuntor-motor {}
-Rated diversity factor	Fator de diversidade nominal
 Rated frequency	Frequência nominal
 Rated impulse withstand voltage	Tensão suportável de impulso nominal
 Rated insulation voltage	Tensão nominal de isolamento
@@ -2252,6 +2253,7 @@ yellow	amarelo
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
 {} ({}) is not connected to the equipotential bonding	{} ({}) não está conectado à equipotencialização
 {} and {} are not selective	{} e {} não são seletivos
+{} busbar systems have no short-circuit withstand data	{} sistemas de barramento não têm dados de suportabilidade a curto-circuito
 {} cannot be changed	{} não pode ser alterado
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
@@ -2421,6 +2423,7 @@ yellow	amarelo
 {}: operations per year needed for the B10d of {}	{}: manobras por ano necessárias para o B10d de {}
 {}: part {} is not in the project parts	{}: a peça {} não está nas peças do projeto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a peça {} não está nas peças do projeto (Gerenciamento de peças › sincronizar)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: corrente de crista de curto-circuito {} kA no sistema de barramento {} acima da sua corrente nominal de crista admissível {} kA
 {}: pin {} is not a pin of the part {}	{}: o pino {} não é um pino da peça {}
 {}: pin {} placed {} times	{}: pino {} posicionado {} vezes
 {}: pipe run {} crosses an opening ({})	{}: o percurso de tubulação {} cruza uma abertura ({})
@@ -2433,6 +2436,7 @@ yellow	amarelo
 {}: room {} stands outside the plot boundary	{}: a sala {} está fora do limite do terreno
 {}: routing path {} is full ({} % of its usable cross-section)	{}: o caminho de roteamento {} está cheio ({} % de sua seção transversal útil)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a corrente de segunda falta {} A em {} não desliga em {} s (precisa de {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: corrente de curto-circuito {} kA no sistema de barramento {} acima da sua corrente nominal de curta duração admissível {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: o símbolo unifilar '{}' não corresponde ao esquema elétrico ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: o slot {} do rack {} é usado por {} e {}
 {}: solenoid coil not linked to a valve	{}: bobina solenoide não vinculada a uma válvula
@@ -2460,6 +2464,7 @@ yellow	amarelo
 {}: the class {} has the letter code {} in {}	{}: a classe {} tem o código de letras {} em {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: o recorte para {} ultrapassa a junta entre as folhas da porta e é feito à mão
 {}: the device {} of PV array {} does not exist	{}: o dispositivo {} do sistema fotovoltaico {} não existe
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: os dispositivos no sistema de barramento {} consomem {} A com o fator de diversidade {}, acima da sua corrente nominal {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: o barramento de aterramento {} do arranjo FV {} não existe
 {}: the freestanding PV array {} stands on {}	{}: o arranjo FV no solo {} fica sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: os arranjos FV no solo {} e {} se sobrepõem
@@ -2503,6 +2508,7 @@ yellow	amarelo
 {}: {} is not one of its choices	{}: {} não é uma de suas opções
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} está a {} … {} mm acima do piso, permitido {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg em {} excedem sua carga de {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} deixa passar {} A²s a {} kA, o sistema de barramento {} suporta {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} está em uma área restrita para posicionamento em {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} módulos do sistema fotovoltaico {} não estão ligados a nenhuma string
 {}: {} modules, the head has {} slots	{}: {} módulos, o cabeçote tem {} slots

@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Кульовий кран
 Bar	Бар
 Bare conductor	Зачищена жила
+Barrier {}	Огородження {}
 Bars needed	Потрібно хлистів
 Basis	Основа
 Battery	Батарея
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Шинне з’єднання 
 Bus connection {} - {}: cable {} does not exist	Шинне з’єднання {} - {}: кабель {} не існує
 Bus coupler	Шинний з’єднувач
 Busbar machine	Верстат для обробки шин
+Busbar ratings	Номінальні параметри збірних шин
 Busbar system	Система збірних шин
 Busbar systems	Системи збірних шин
 Buzzer	Зумер
@@ -356,7 +358,7 @@ Counter switch NO	Лічильний вимикач, замикальний
 Country of origin	Країна походження
 Cover	Титульний аркуш
 Cover and front matter	Титульний аркуш і вступна частина
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Титульний аркуш, однолінійний огляд, сторінки схем, специфікація, звіти про клімат корпусу та коротке замикання
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Титульний аркуш, однолінійний огляд, сторінки схем, специфікація, звіти про клімат корпусу, перевищення температури та коротке замикання
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
 Creation date	Дата створення
@@ -403,7 +405,6 @@ Default {} ({})	Типово {} ({})
 Degree	Градус
 Degree Celsius	Градус Цельсія
 Degree Fahrenheit	Градус Фаренгейта
-Degree of protection	Ступінь захисту
 Delete projects	Видаляти проєкти
 Delivery date	Дата поставки
 Delta	Трикутник
@@ -634,6 +635,7 @@ Foot switch NO	Педальний вимикач, замикальний
 Foot switch NO (NFPA)	Педальний вимикач, замикальний (NFPA)
 Force	Сила
 Fork terminal	Вилковий наконечник
+Form {}	Форма {}
 Format (placeholders)	Формат (заповнювачі)
 Foundation earth electrode	Фундаментний заземлювач
 Frame size	Типорозмір
@@ -1497,7 +1499,6 @@ Rated current (A)	Номінальний струм (A)
 Rated current of the assembly	Номінальний струм комплектного пристрою
 Rated current of the auxiliary contacts	Номінальний струм допоміжних контактів
 Rated current {} A, motor protection switch {}	Номінальний струм {} A, автоматичний вимикач захисту двигуна {}
-Rated diversity factor	Номінальний коефіцієнт одночасності
 Rated frequency	Номінальна частота
 Rated impulse withstand voltage	Номінальна імпульсна витримувана напруга
 Rated insulation voltage	Номінальна напруга ізоляції
@@ -2252,6 +2253,7 @@ yellow	жовтий
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
 {} and {} are not selective	{} і {} не селективні
+{} busbar systems have no short-circuit withstand data	{} систем збірних шин не мають даних про стійкість до короткого замикання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
@@ -2421,6 +2423,7 @@ yellow	жовтий
 {}: operations per year needed for the B10d of {}	{}: для B10d {} потрібна кількість циклів комутації на рік
 {}: part {} is not in the project parts	{}: виробу {} немає серед виробів проєкту
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: виробу {} немає у виробах проєкту (Керування виробами › синхронізувати)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: ударний струм короткого замикання {} kA на системі збірних шин {} вище її номінального пікового витримуваного струму {} kA
 {}: pin {} is not a pin of the part {}	{}: контакт {} не є контактом виробу {}
 {}: pin {} placed {} times	{}: штир {} розміщено {} раз(и)
 {}: pipe run {} crosses an opening ({})	{}: траса трубопроводу {} перетинає проріз ({})
@@ -2433,6 +2436,7 @@ yellow	жовтий
 {}: room {} stands outside the plot boundary	{}: приміщення {} розташоване за межею ділянки
 {}: routing path {} is full ({} % of its usable cross-section)	{}: трасу прокладання {} заповнено ({} % її корисного перерізу)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: струм подвійного замикання {} A на {} не відключає протягом {} с (потрібно {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: струм короткого замикання {} kA на системі збірних шин {} вище її номінального короткочасно витримуваного струму {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: однолінійний символ '{}' не відповідає схемі ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: слот {} монтажного каркаса {} зайнятий {} і {}
 {}: solenoid coil not linked to a valve	{}: котушку не пов’язано з клапаном
@@ -2460,6 +2464,7 @@ yellow	жовтий
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
 {}: the device {} of PV array {} does not exist	{}: пристрій {} фотоелектричного поля {} не існує
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: пристрої на системі збірних шин {} споживають {} A з коефіцієнтом одночасності {}, вище її номінального струму {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: шини заземлення {} фотоелектричного поля {} не існує
 {}: the freestanding PV array {} stands on {}	{}: наземне фотоелектричне поле {} стоїть на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземні фотоелектричні поля {} і {} накладаються одне на одне
@@ -2503,6 +2508,7 @@ yellow	жовтий
 {}: {} is not one of its choices	{}: {} не є одним із його варіантів вибору
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} розташовано на {} … {} мм над підлогою, допустимо {} … {} мм
 {}: {} kg on the {} exceed its load of {} kg	{}: {} кг на {} перевищують його допустиме навантаження {} кг
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} пропускає {} A²s при {} kA, система збірних шин {} витримує {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} розташовано в зоні, забороненій для розміщення, на {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} модулів фотоелектричного поля {} не підключено до ланцюжка
 {}: {} modules, the head has {} slots	{}: модулів – {}, головний модуль має {} слотів

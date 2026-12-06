@@ -36,6 +36,7 @@ At rest	A riposo
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
+Barrier	Barriera
 Below	Sotto
 Bill of materials	Distinta base
 Bold	Grassetto
@@ -143,6 +144,7 @@ Data portal	Data Portal
 Data type	Tipo di dati
 Date	Data
 Default value	Valore predefinito
+Degree of protection	Grado di protezione
 Delete	Elimina
 Deny	Nega
 Depth	Profondità
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Resistenza di isolamento (MΩ)
 Insulation test voltage (V)	Tensione di prova dell'isolamento (V)
 Integration	Integrazione
 Internal (bottom)	Interno (sotto)
+Internal separation	Segregazione interna
 Interruption point	Punto di interruzione
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Guida
 Range	Campo
 Rated current	Corrente nominale
+Rated diversity factor	Fattore di contemporaneità nominale
 Rated power	Potenza nominale
 Rated voltage	Tensione nominale
 Read only	Sola lettura
@@ -698,6 +702,7 @@ Table of contents	Sommario
 Tables	Tabelle
 Tag	Sigla
 Technical data	Dati tecnici
+Temperature-rise verification (IEC 61439-1)	Verifica della sovratemperatura (IEC 61439-1)
 Terminal	Morsetto
 Terminal diagram	Schema morsetti
 Terminal level	Livello del morsetto

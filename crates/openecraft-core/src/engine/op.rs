@@ -1,6 +1,6 @@
 //! Operations: typed ones (`object.rs`), and the changes of the whole project (rebase, replace).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
 
@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::model::*;
 
-use super::object::TypedOp;
+use super::object::{PropRef, TypedOp, PROJECT};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -206,6 +206,70 @@ impl Patch {
             p.settle_device_refs();
         }
         Ok(())
+    }
+}
+
+/// What the end of a step binds again: the tags a names op of `ops` gave another id ([`TypedOp::DeviceId`],
+/// [`TypedOp::RenameDevice`], the names field) and the symbols whose text an op of `ops` set (`None`: every
+/// symbol, the pages were set whole). A text set binds against the names as they are then, and the names
+/// ops of the step may come after it (two tags swapped through a third). A symbol whose text the step did
+/// not set keeps its id: the row decides its text ([`Project::settle_device_refs`]).
+pub(super) fn renamed(ops: &[Op]) -> (HashSet<&str>, Option<HashSet<u64>>) {
+    let (mut tags, mut symbols) = (HashSet::new(), Some(HashSet::new()));
+    for op in ops {
+        match op {
+            Op::Typed(TypedOp::DeviceId { tag, after: Some(_), .. } | TypedOp::RenameDevice { after: tag, .. }) => {
+                tags.insert(tag.as_str());
+            }
+            Op::Typed(TypedOp::SetProp { object, prop: PropRef::SymbolTag, .. }) => {
+                if let Some(ids) = &mut symbols {
+                    ids.insert(*object);
+                }
+            }
+            Op::Typed(TypedOp::SetField { before, after }) => match (&**before, &**after) {
+                (FieldValue::names(old), FieldValue::names(new)) => tags.extend(new.into_iter().filter(|(t, id)| old.get(t.as_str()) != Some(*id)).map(|(t, _)| t.as_str())),
+                (_, FieldValue::pages(_)) => symbols = None,
+                _ => {}
+            },
+            _ => {}
+        }
+    }
+    (tags, symbols)
+}
+
+/// Whether `op` changes what pages hold, or their properties, and nothing beside them (no page added, removed or moved).
+pub(super) fn on_page(op: &Op) -> bool {
+    match op {
+        Op::Typed(TypedOp::Create { at, .. } | TypedOp::Delete { at, .. }) => at.parent != PROJECT,
+        Op::Typed(TypedOp::SetProp { .. } | TypedOp::Update { .. }) => true,
+        Op::Typed(TypedOp::Move { from, to, .. }) => from.parent != PROJECT && to.parent != PROJECT,
+        Op::Typed(TypedOp::Reorder { parent, .. }) => *parent != PROJECT,
+        _ => false,
+    }
+}
+
+impl Project {
+    /// Binds the symbols whose text the ops `ops` of a step set and that show a tag they gave another id
+    /// to the device it names now ([`renamed`]): one walk over the symbols, however many devices the step renamed.
+    pub(crate) fn bind_step(&mut self, ops: &[Op]) {
+        let (tags, symbols) = renamed(ops);
+        self.bind_shown(&tags, symbols.as_ref());
+    }
+
+    /// Applies the ops of a step in order; when one fails, takes back the earlier ones (an op that
+    /// fails has changed nothing). Either way the symbols are then bound ([`Project::bind_step`]) and,
+    /// where an op reached beyond the pages, settled: whole fields that came back one by one agree on
+    /// the texts of the devices only now.
+    pub fn apply_step(&mut self, ops: &[Op]) -> Result<(), EngineError> {
+        let failed = ops.iter().enumerate().find_map(|(i, op)| op.apply(self).err().map(|e| (i, e)));
+        let back: Vec<Op> = failed.as_ref().map_or_else(Vec::new, |(i, _)| ops[..*i].iter().rev().map(Op::inverse).collect());
+        back.iter().for_each(|o| _ = o.apply(self));
+        let done = if failed.is_some() { &back[..] } else { ops };
+        self.bind_step(done);
+        if !done.iter().all(on_page) {
+            self.settle_device_refs();
+        }
+        failed.map_or(Ok(()), |(_, e)| Err(e))
     }
 }
 

@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Küresel vana
 Bar	Bar
 Bare conductor	Çıplak iletken
+Barrier {}	Bariyer {}
 Bars needed	Gereken çubuk
 Basis	Dayanak
 Battery	Batarya
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	{} ile bus bağlantısı: istas
 Bus connection {} - {}: cable {} does not exist	Bus bağlantısı {} - {}: {} kablosu mevcut değil
 Bus coupler	Bus kuplörü
 Busbar machine	Bara işleme makinesi
+Busbar ratings	Bara anma değerleri
 Busbar system	Bara sistemi
 Busbar systems	Bara sistemleri
 Buzzer	Buzzer
@@ -356,7 +358,7 @@ Counter switch NO	Sayma şalteri NA
 Country of origin	Menşe ülke
 Cover	Kapak
 Cover and front matter	Kapak ve ön sayfalar
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme ve kısa devre raporları
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme, sıcaklık artışı ve kısa devre raporları
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kapak sayfası, içindekiler, fonksiyon ve konumlu şema sayfaları, cihaz listesi, malzeme listesi, klemens ve kablo şemaları
 Create projects	Proje oluştur
 Creation date	Oluşturma tarihi
@@ -403,7 +405,6 @@ Default {} ({})	Varsayılan {} ({})
 Degree	Derece
 Degree Celsius	Santigrat derece
 Degree Fahrenheit	Fahrenheit derece
-Degree of protection	Koruma derecesi
 Delete projects	Projeleri sil
 Delivery date	Teslim tarihi
 Delta	Üçgen
@@ -634,6 +635,7 @@ Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
 Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
+Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
 Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu
@@ -1497,7 +1499,6 @@ Rated current (A)	Anma akımı (A)
 Rated current of the assembly	Panonun anma akımı
 Rated current of the auxiliary contacts	Yardımcı kontakların anma akımı
 Rated current {} A, motor protection switch {}	Anma akımı {} A, motor koruma şalteri {}
-Rated diversity factor	Anma eş zamanlılık faktörü
 Rated frequency	Anma frekansı
 Rated impulse withstand voltage	Anma darbe dayanım gerilimi
 Rated insulation voltage	Anma yalıtım gerilimi
@@ -2251,6 +2252,7 @@ yellow	sarı
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
 {} and {} are not selective	{} ve {} seçici değil
+{} busbar systems have no short-circuit withstand data	{} bara sisteminin kısa devre dayanım verisi yok
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
@@ -2420,6 +2422,7 @@ yellow	sarı
 {}: operations per year needed for the B10d of {}	{}: {} cihazının B10d değeri için yıllık çalışma sayısı gerekli
 {}: part {} is not in the project parts	{}: {} parçası proje parçalarında yok
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: {} parçası proje parçalarında yok (Parça yönetimi › eşitle)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA tepe kısa devre akımı, {} bara sisteminin {} kA anma tepe dayanım akımının üzerinde
 {}: pin {} is not a pin of the part {}	{}: pin {}, {} parçasının bir pini değil
 {}: pin {} placed {} times	{}: pin {} {} kez yerleştirildi
 {}: pipe run {} crosses an opening ({})	{}: boru güzergâhı {} bir açıklığı kesiyor ({})
@@ -2432,6 +2435,7 @@ yellow	sarı
 {}: room {} stands outside the plot boundary	{}: {} odası arsa sınırının dışında
 {}: routing path {} is full ({} % of its usable cross-section)	{}: {} yönlendirme yolu dolu (kullanılabilir kesitinin %{} kadarı)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2} noktasında {1} A ikinci arıza akımı {3} s içinde açmıyor ({4} A gerekli)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA kısa devre akımı, {} bara sisteminin {} kA anma kısa süreli dayanım akımının üzerinde
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: tek hatlı sembol '{}' şemayla eşleşmiyor ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} (raf {}), {} ve {} tarafından kullanılıyor
 {}: solenoid coil not linked to a valve	{}: solenoid bobini bir valfle ilişkilendirilmemiş
@@ -2459,6 +2463,7 @@ yellow	sarı
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device {} of PV array {} does not exist	{0}: PV dizisi {2} için {1} cihazı mevcut değil
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{0}: {1} bara sistemindeki cihazlar {3} eşzamanlılık katsayısıyla {2} A çekiyor, anma akımı {4} A üzerinde
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
@@ -2502,6 +2507,7 @@ yellow	sarı
 {}: {} is not one of its choices	{}: {} seçeneklerinden biri değil
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} zeminden {} … {} mm yukarıda, izin verilen {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} üzerindeki {1} kg, {3} kg taşıma yükünü aşıyor
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} cihazı {} A²s enerjiyi {} kA'de geçiriyor, {} bara sistemi {} A²s dayanıyor
 {}: {} lies in a restricted placing area of the {}	{0}: {1}, {2} üzerinde yerleştirme yasak alanında
 {}: {} modules of PV array {} are not connected to a string	{0}: PV dizisi {2} içindeki {1} modül bir diziye bağlı değil
 {}: {} modules, the head has {} slots	{}: {} modül, kafa modülünde {} slot var

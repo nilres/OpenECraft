@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Kulový kohout
 Bar	Bar
 Bare conductor	Odizolovaný vodič
+Barrier {}	Kryt {}
 Bars needed	Potřebné tyče
 Basis	Základ
 Battery	Baterie
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Sběrnicové spojení k {}: sta
 Bus connection {} - {}: cable {} does not exist	Sběrnicové spojení {} - {}: kabel {} neexistuje
 Bus coupler	Sběrnicový modul
 Busbar machine	Stroj na zpracování přípojnic
+Busbar ratings	Jmenovité hodnoty přípojnic
 Busbar system	Přípojnicový systém
 Busbar systems	Přípojnicové systémy
 Buzzer	Bzučák
@@ -356,7 +358,7 @@ Counter switch NO	Čítací spínač, spínací
 Country of origin	Země původu
 Cover	Titulní list
 Cover and front matter	Titulní list a úvodní část
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně a zkratu
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně, ověření oteplení a zkratu
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
 Create projects	Vytvářet projekty
 Creation date	Datum vytvoření
@@ -403,7 +405,6 @@ Default {} ({})	Výchozí {} ({})
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
-Degree of protection	Stupeň krytí
 Delete projects	Odstraňovat projekty
 Delivery date	Termín dodání
 Delta	Trojúhelník
@@ -634,6 +635,7 @@ Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)
 Force	Síla
 Fork terminal	Vidlicové oko
+Form {}	Forma {}
 Format (placeholders)	Formát (zástupné symboly)
 Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost
@@ -1497,7 +1499,6 @@ Rated current (A)	Jmenovitý proud (A)
 Rated current of the assembly	Jmenovitý proud rozváděče
 Rated current of the auxiliary contacts	Jmenovitý proud pomocných kontaktů
 Rated current {} A, motor protection switch {}	Jmenovitý proud {} A, motorový spouštěč {}
-Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated frequency	Jmenovitá frekvence
 Rated impulse withstand voltage	Jmenovité impulzní výdržné napětí
 Rated insulation voltage	Jmenovité izolační napětí
@@ -2252,6 +2253,7 @@ yellow	žlutá
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
 {} and {} are not selective	{} a {} nejsou selektivní
+{} busbar systems have no short-circuit withstand data	{} přípojnicových systémů nemá údaje o zkratové odolnosti
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
@@ -2421,6 +2423,7 @@ yellow	žlutá
 {}: operations per year needed for the B10d of {}	{}: pro B10d {} je potřeba počet operací za rok
 {}: part {} is not in the project parts	{}: artikl {} není mezi artikly projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikl {} není mezi artikly projektu (Správa artiklů › synchronizovat)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: nárazový zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým vrcholovým výdržným proudem {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} není pinem dílu {}
 {}: pin {} placed {} times	{}: kolík {} umístěn {}krát
 {}: pipe run {} crosses an opening ({})	{}: potrubní trasa {} kříží otvor ({})
@@ -2433,6 +2436,7 @@ yellow	žlutá
 {}: room {} stands outside the plot boundary	{}: místnost {} stojí mimo hranici pozemku
 {}: routing path {} is full ({} % of its usable cross-section)	{}: trasa vedení {} je plná ({} % jejího využitelného průřezu)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: proud druhé poruchy {} A v {} neodpojí do {} s (potřeba {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým krátkodobým výdržným proudem {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: jednopólový symbol '{}' neodpovídá schématu zapojení ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} nosného rámu {} používají {} a {}
 {}: solenoid coil not linked to a valve	{}: cívka není propojena s ventilem
@@ -2460,6 +2464,7 @@ yellow	žlutá
 {}: the class {} has the letter code {} in {}	{}: třída {} má písmenný kód {} v {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: výřez pro {} přesahuje spáru mezi křídly dveří a vyřezává se ručně
 {}: the device {} of PV array {} does not exist	{}: zařízení {} FV pole {} neexistuje
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: přístroje na přípojnicovém systému {} odebírají {} A při součiniteli soudobosti {}, nad jeho jmenovitým proudem {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: uzemňovací přípojnice {} FV pole {} neexistuje
 {}: the freestanding PV array {} stands on {}	{}: pozemní FV pole {} stojí na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: pozemní FV pole {} a {} se překrývají
@@ -2503,6 +2508,7 @@ yellow	žlutá
 {}: {} is not one of its choices	{}: {} není jednou z jeho možností výběru
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} překračuje nosnost {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} propouští {} A²s při {} kA, přípojnicový systém {} vydrží {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} leží v oblasti zakázané pro umístění na {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} modulů FV pole {} není připojeno k žádnému stringu
 {}: {} modules, the head has {} slots	{}: modulů: {}, hlavní modul má {} slotů

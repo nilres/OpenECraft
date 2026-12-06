@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Kogelkraan
 Bar	Bar
 Bare conductor	Blanke geleider
+Barrier {}	Afscherming {}
 Bars needed	Benodigde staven
 Basis	Grondslag
 Battery	Batterij
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Busverbinding met {}: het stati
 Bus connection {} - {}: cable {} does not exist	Busverbinding {} - {}: kabel {} bestaat niet
 Bus coupler	Buskoppelaar
 Busbar machine	Railbewerkingsmachine
+Busbar ratings	Nominale waarden van de rails
 Busbar system	Stroomrailsysteem
 Busbar systems	Railsystemen
 Buzzer	Zoemer
@@ -356,7 +358,7 @@ Counter switch NO	Telschakelaar maakcontact
 Country of origin	Land van herkomst
 Cover	Voorblad
 Cover and front matter	Voorblad en voorwerk
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Voorblad, eenlijnig overzicht, schemapagina's, stuklijst, rapporten over klimaatbeheersing van de behuizing en kortsluiting
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Voorblad, eenlijnig overzicht, schemapagina's, stuklijst, rapporten over klimaatbeheersing van de behuizing, temperatuurstijging en kortsluiting
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Voorblad, inhoudsopgave, schemapagina's met functie en plaats, apparatenlijst, stuklijst, klem- en kabelschema's
 Create projects	Projecten maken
 Creation date	Aanmaakdatum
@@ -403,7 +405,6 @@ Default {} ({})	Standaard {} ({})
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
-Degree of protection	Beschermingsgraad
 Delete projects	Projecten verwijderen
 Delivery date	Leverdatum
 Delta	Driehoek
@@ -634,6 +635,7 @@ Foot switch NO	Voetschakelaar maakcontact
 Foot switch NO (NFPA)	Voetschakelaar maakcontact (NFPA)
 Force	Kracht
 Fork terminal	Vorkkabelschoen
+Form {}	Vorm {}
 Format (placeholders)	Indeling (tijdelijke aanduidingen)
 Foundation earth electrode	Funderingsaarde
 Frame size	Bouwgrootte
@@ -1498,7 +1500,6 @@ Rated current (A)	Nominale stroom (A)
 Rated current of the assembly	Nominale stroom van de schakelinstallatie
 Rated current of the auxiliary contacts	Nominale stroom van de hulpcontacten
 Rated current {} A, motor protection switch {}	Nominale stroom {} A, motorbeveiligingsschakelaar {}
-Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated frequency	Nominale frequentie
 Rated impulse withstand voltage	Nominale stootspanningsvastheid
 Rated insulation voltage	Nominale isolatiespanning
@@ -2253,6 +2254,7 @@ yellow	geel
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
 {} and {} are not selective	{} en {} zijn niet selectief
+{} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
@@ -2422,6 +2424,7 @@ yellow	geel
 {}: operations per year needed for the B10d of {}	{}: schakelcycli per jaar nodig voor de B10d van {}
 {}: part {} is not in the project parts	{}: artikel {} staat niet in de projectartikelen
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} staat niet in de projectartikelen (Artikelbeheer › synchroniseren)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: piekkortsluitstroom {} kA op het railsysteem {} boven zijn nominale piekstroom {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} is geen pin van artikel {}
 {}: pin {} placed {} times	{}: pen {} is {} keer geplaatst
 {}: pipe run {} crosses an opening ({})	{}: leidingtracé {} kruist een opening ({})
@@ -2434,6 +2437,7 @@ yellow	geel
 {}: room {} stands outside the plot boundary	{}: ruimte {} staat buiten de perceelgrens
 {}: routing path {} is full ({} % of its usable cross-section)	{}: routeringspad {} is vol ({} % van de bruikbare doorsnede)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbele foutstroom {} A bij {} schakelt niet af binnen {} s (vereist {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortsluitstroom {} kA op het railsysteem {} boven zijn nominale kortstondig toelaatbare stroom {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: eenlijnig symbool '{}' komt niet overeen met het schema ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} van rack {} wordt gebruikt door {} en {}
 {}: solenoid coil not linked to a valve	{}: magneetspoel niet aan een ventiel gekoppeld
@@ -2461,6 +2465,7 @@ yellow	geel
 {}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: de uitsparing voor {} reikt over de naad tussen de deurvleugels en wordt met de hand gemaakt
 {}: the device {} of PV array {} does not exist	{}: het apparaat {} van PV-veld {} bestaat niet
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: de apparaten op het railsysteem {} nemen {} A op met de gelijktijdigheidsfactor {}, boven zijn nominale stroom {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: de aardrail {} van PV-veld {} bestaat niet
 {}: the freestanding PV array {} stands on {}	{}: het vrijstaande PV-veld {} staat op {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de vrijstaande PV-velden {} en {} overlappen elkaar
@@ -2504,6 +2509,7 @@ yellow	geel
 {}: {} is not one of its choices	{}: {} is geen van de keuzes
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligt {} … {} mm boven de vloer, toegestaan {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg op {} overschrijdt de draagkracht van {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} laat {} A²s door bij {} kA, het railsysteem {} verdraagt {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligt in een verboden plaatsingszone op {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} modules van PV-veld {} zijn op geen string aangesloten
 {}: {} modules, the head has {} slots	{}: {} modules, de kop heeft {} slots

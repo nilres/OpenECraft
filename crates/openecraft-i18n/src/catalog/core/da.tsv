@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Kugleventil
 Bar	Bar
 Bare conductor	Afisoleret leder
+Barrier {}	Afskærmning {}
 Bars needed	Nødvendige stænger
 Basis	Grundlag
 Battery	Batteri
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Busforbindelse til {}: Statione
 Bus connection {} - {}: cable {} does not exist	Busforbindelse {} - {}: Kablet {} findes ikke
 Bus coupler	Buskobler
 Busbar machine	Skinnebearbejdningsmaskine
+Busbar ratings	Mærkeværdier for samleskinner
 Busbar system	Samleskinnesystem
 Busbar systems	Skinnesystemer
 Buzzer	Summer
@@ -356,7 +358,7 @@ Counter switch NO	Tællerafbryder, slutte
 Country of origin	Oprindelsesland
 Cover	Forside
 Cover and front matter	Forside og indledende sider
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Forside, enstreget oversigt, diagramsider, stykliste, rapporter over kapslingsklima og kortslutning
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Forside, enstreget oversigt, diagramsider, stykliste, rapporter over kapslingsklima, temperaturstigning og kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
@@ -403,7 +405,6 @@ Default {} ({})	Standard {} ({})
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
-Degree of protection	Kapslingsklasse
 Delete projects	Slet projekter
 Delivery date	Leveringsdato
 Delta	Trekant
@@ -634,6 +635,7 @@ Foot switch NO	Fodafbryder, slutte
 Foot switch NO (NFPA)	Fodafbryder, slutte (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form {}	Form {}
 Format (placeholders)	Format (pladsholdere)
 Foundation earth electrode	Fundamentjord
 Frame size	Byggestørrelse
@@ -1497,7 +1499,6 @@ Rated current (A)	Mærkestrøm (A)
 Rated current of the assembly	Tavlens mærkestrøm
 Rated current of the auxiliary contacts	Hjælpekontakternes mærkestrøm
 Rated current {} A, motor protection switch {}	Mærkestrøm {} A, motorværn {}
-Rated diversity factor	Mærkesamtidighedsfaktor
 Rated frequency	Mærkefrekvens
 Rated impulse withstand voltage	Mærkestødholdespænding
 Rated insulation voltage	Mærkeisolationsspænding
@@ -2251,6 +2252,7 @@ yellow	gul
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
 {} and {} are not selective	{} og {} er ikke selektive
+{} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
@@ -2420,6 +2422,7 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: Antal koblinger pr. år kræves til B10d for {}
 {}: part {} is not in the project parts	{}: artikel {} er ikke blandt projektets artikler
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artiklen {} er ikke i projektets artikler (Artikelstyring › synkroniser)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stødkortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkestødstrøm {} kA
 {}: pin {} is not a pin of the part {}	{}: ben {} er ikke et ben i artiklen {}
 {}: pin {} placed {} times	{}: Benet {} er placeret {} gange
 {}: pipe run {} crosses an opening ({})	{}: rørtracéet {} krydser en åbning ({})
@@ -2432,6 +2435,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står uden for grundgrænsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: Føringsvejen {} er fuld ({} % af dens anvendelige tværsnit)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dobbeltfejlstrøm {} A ved {} afbryder ikke inden for {} s (kræver {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkekorttidsstrøm {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: det enstregede symbol '{}' passer ikke til diagrammet ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: Slot {} i rack {} bruges af {} og {}
 {}: solenoid coil not linked to a valve	{}: magnetspole ikke tilknyttet en ventil
@@ -2459,6 +2463,7 @@ yellow	gul
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bogstavkoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: udskæringen til {} går hen over fugen mellem dørfløjene og skæres i hånden
 {}: the device {} of PV array {} does not exist	{}: enheden {} for solcelleanlæg {} findes ikke
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: udstyret på samleskinnesystemet {} trækker {} A med samtidighedsfaktoren {}, over dets mærkestrøm {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordskinnen {} for solcellefelt {} findes ikke
 {}: the freestanding PV array {} stands on {}	{}: det jordmonterede solcellefelt {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de jordmonterede solcellefelter {} og {} overlapper hinanden
@@ -2502,6 +2507,7 @@ yellow	gul
 {}: {} is not one of its choices	{}: {} er ikke en af dens valgmuligheder
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} er {} … {} mm over gulvet, tilladt {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} overskrider dens bæreevne på {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} slipper {} A²s igennem ved {} kA, samleskinnesystemet {} tåler {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligger i et område på {}, hvor intet må placeres
 {}: {} modules of PV array {} are not connected to a string	{}: {} moduler i solcelleanlæg {} er ikke tilsluttet nogen streng
 {}: {} modules, the head has {} slots	{}: {} moduler, hovedet har {} slots

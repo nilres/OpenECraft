@@ -36,6 +36,7 @@ At rest	Durağan durumda
 Automatic	Otomatik
 Automation	Otomasyon
 Aux	Yrd.
+Barrier	Bariyer
 Below	Altta
 Bill of materials	Malzeme listesi
 Bold	Kalın
@@ -143,6 +144,7 @@ Data portal	Veri portalı
 Data type	Veri tipi
 Date	Tarih
 Default value	Varsayılan değer
+Degree of protection	Koruma derecesi
 Delete	Sil
 Deny	Reddet
 Depth	Derinlik
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Yalıtım direnci (MΩ)
 Insulation test voltage (V)	Yalıtım test gerilimi (V)
 Integration	Entegrasyon
 Internal (bottom)	Dahili (alt)
+Internal separation	İç ayırma
 Interruption point	Kesinti noktası
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
@@ -557,6 +560,7 @@ Rack	Modül rafı
 Rail	Ray
 Range	Aralık
 Rated current	Anma akımı
+Rated diversity factor	Anma eş zamanlılık faktörü
 Rated power	Anma gücü
 Rated voltage	Anma gerilimi
 Read only	Salt okunur
@@ -698,6 +702,7 @@ Table of contents	İçindekiler
 Tables	Tablolar
 Tag	Etiket
 Technical data	Teknik veriler
+Temperature-rise verification (IEC 61439-1)	Sıcaklık artışı doğrulaması (IEC 61439-1)
 Terminal	Klemens
 Terminal diagram	Klemens şeması
 Terminal level	Klemens katı

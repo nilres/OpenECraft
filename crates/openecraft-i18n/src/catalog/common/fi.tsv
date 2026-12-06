@@ -36,6 +36,7 @@ At rest	Lepotilassa
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu
+Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
 Bold	Lihavointi
@@ -143,6 +144,7 @@ Data portal	Dataportaali
 Data type	Tietotyyppi
 Date	Päivämäärä
 Default value	Oletusarvo
+Degree of protection	Kotelointiluokka
 Delete	Poista
 Deny	Estä
 Depth	Syvyys
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Eristysresistanssi (MΩ)
 Insulation test voltage (V)	Eristysresistanssin mittausjännite (V)
 Integration	Integraatio
 Internal (bottom)	Sisäinen (alhaalla)
+Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
@@ -557,6 +560,7 @@ Rack	Teline
 Rail	Kisko
 Range	Alue
 Rated current	Mitoitusvirta
+Rated diversity factor	Mitoitettu käyttökerroin
 Rated power	Mitoitusteho
 Rated voltage	Mitoitusjännite
 Read only	Vain luku
@@ -698,6 +702,7 @@ Table of contents	Sisällysluettelo
 Tables	Taulukot
 Tag	Tunnus
 Technical data	Tekniset tiedot
+Temperature-rise verification (IEC 61439-1)	Lämpenemän todentaminen (IEC 61439-1)
 Terminal	Riviliitin
 Terminal diagram	Riviliitinkaavio
 Terminal level	Riviliittimen kerros

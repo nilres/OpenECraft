@@ -360,3 +360,34 @@ fn a_step_on_named_pages_that_adds_a_page_breaks_its_scope() {
         Ok(())
     });
 }
+
+#[test]
+fn a_swap_through_ctx_apply_binds_every_symbol_and_a_rollback_restores_the_bindings() {
+    let mut prj = crate::sample::demo_project();
+    prj.sync_device_ids();
+    let before = prj.clone();
+    let mut swapped = prj.clone();
+    crate::ops::rename_device(&mut swapped, "-K1", "-TMP");
+    crate::ops::rename_device(&mut swapped, "-F1", "-K1");
+    crate::ops::rename_device(&mut swapped, "-TMP", "-F1");
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    let (k1, f1) = (prj.names["-K1"], prj.names["-F1"]);
+    let texts: Vec<(u64, &str)> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter_map(|s| match s.tag.as_str() {
+        "-K1" => Some((s.id, "-F1")),
+        "-F1" => Some((s.id, "-K1")),
+        _ => None,
+    }).collect();
+    let rename = |id: u64, b: &str, a: &str| TypedOp::RenameDevice { id, before: b.into(), after: a.into() };
+    // The texts between the renames: taken back, they come back while -K1 has no device.
+    let mut ctx = Ctx::new(&mut prj);
+    ctx.apply(rename(k1, "-K1", "-TMP")).unwrap();
+    for (id, tag) in texts {
+        ctx.set(id, PropRef::SymbolTag, Value::Text(tag.into())).unwrap();
+    }
+    ctx.apply(rename(f1, "-F1", "-K1")).unwrap();
+    ctx.apply(rename(k1, "-TMP", "-F1")).unwrap();
+    assert_eq!(tags(ctx.project()), tags(&swapped));
+    ctx.rollback();
+    assert!(prj.device_refs_agree());
+    assert_eq!(tags(&prj), tags(&before));
+}

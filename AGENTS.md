@@ -272,15 +272,20 @@ violations. Do not weaken or delete that test to make a change pass.
   must not assume a Save follows, and must not write the folder files by hand
   (`store::layout`).
 - **Undo:** edits are captured by snapshot comparison (`history.rs`); just mutate the
-  `Project`, no explicit undo bookkeeping is needed. Writes to the project of a session
-  go through `Session::edit` or `prj.legacy_mut()`; the conventions test
-  `legacy_writes.txt` lists every `&mut Project` and `legacy_mut` site per file and
-  fails for a new one (and for a count that fell: lower it).
+  `Project`, no explicit undo bookkeeping is needed. New writes to the project of a session
+  go through typed ops (`Session::edit_ops`) or a command with a context body (`CtxSpec`,
+  `Ctx::edit`); the conventions test `legacy_writes.txt` lists the real bypasses per file
+  (`legacy_mut()`, `Session::edit`, `edit_in_next_revision`, `plugins_and_project()`,
+  commands without a context body, comparisons by `track` / `track_as` / `amend`; not
+  `&mut Project` parameters or `Ctx::edit`) and fails for a new one (and for a count that
+  fell: lower it).
 - **Platform code:** keep `#[cfg(target_arch = "wasm32")]` branches confined to
   `crates/openecraft-ui/src/io.rs` and the `main.rs` files.
 - **Command line / MCP:** every operation on the project is a command of a built-in
-  plugin in `crates/openecraft-api/src/builtin/<area>.rs` (an entry of the area's
-  `COMMANDS` table: name, help text, parameters, `fn(&mut Project, &Args)`); the command
+  plugin in `crates/openecraft-api/src/builtin/<area>.rs` (a new one is a `CtxSpec`
+  entry: name, help text, parameters and a body that reads through `ctx.project()` and
+  writes through `ctx.set` / `create` / `delete` / `ctx.edit`; the older `Spec` entries of
+  the `COMMANDS` tables, `fn(&mut Project, &Args)`, are counted bypasses); the command
   line, the MCP server and the editor's Plugins tab take it from there, so add new
   functions there once. Only tools that need the session or the machine (project files,
   undo, exports to files, the parts server, plugins) are `Tool`s in

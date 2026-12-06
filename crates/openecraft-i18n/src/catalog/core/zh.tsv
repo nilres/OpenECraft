@@ -156,6 +156,7 @@ Bus connection to {}: the station does not exist	到 {} 的总线连接：该站
 Bus connection {} - {}: cable {} does not exist	总线连接 {} - {}：电缆 {} 不存在
 Bus coupler	总线耦合器
 Busbar machine	母线加工机
+Busbar ratings	母线额定值
 Busbar system	母线系统
 Buzzer	蜂鸣器
 Buzzer BZ (JIS)	蜂鸣器 BZ (JIS)
@@ -342,7 +343,7 @@ Counter switch NO	计数开关，常开
 Country of origin	原产国
 Cover	封面
 Cover and front matter	封面和前言
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	封面、单线概览、原理图页、物料清单、机柜温控和短路报表
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	封面、单线概览、原理图页、物料清单、机柜温控、温升验证和短路报表
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
 Create projects	创建项目
 Creation date	创建日期
@@ -387,7 +388,6 @@ Date of the approval of the last revision	最新修订的批准日期
 Date of the last revision	最新修订的日期
 Default {} ({})	默认 {} ({})
 Degree	度
-Degree of protection	防护等级
 Delete projects	删除项目
 Delivery date	交货日期
 Delta	三角形
@@ -1437,7 +1437,6 @@ Rated current (A)	额定电流 (A)
 Rated current of the assembly	成套设备额定电流
 Rated current of the auxiliary contacts	辅助触点额定电流
 Rated current {} A, motor protection switch {}	额定电流 {} A，电机保护开关 {}
-Rated diversity factor	额定分散系数
 Rated frequency	额定频率
 Rated impulse withstand voltage	额定冲击耐受电压
 Rated insulation voltage	额定绝缘电压

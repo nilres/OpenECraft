@@ -36,6 +36,7 @@ At rest	Em repouso
 Automatic	Automático
 Automation	Automação
 Aux	Aux.
+Barrier	Barreira
 Below	Abaixo
 Bill of materials	Lista de materiais
 Bold	Negrito
@@ -143,6 +144,7 @@ Data portal	Portal de dados
 Data type	Tipo de dados
 Date	Data
 Default value	Valor padrão
+Degree of protection	Grau de proteção
 Delete	Excluir
 Deny	Negar
 Depth	Profundidade
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Resistência de isolamento (MΩ)
 Insulation test voltage (V)	Tensão de ensaio de isolamento (V)
 Integration	Integração
 Internal (bottom)	Interno (embaixo)
+Internal separation	Separação interna
 Interruption point	Ponto de interrupção
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Trilho
 Range	Faixa
 Rated current	Corrente nominal
+Rated diversity factor	Fator de diversidade nominal
 Rated power	Potência nominal
 Rated voltage	Tensão nominal
 Read only	Somente leitura
@@ -698,6 +702,7 @@ Table of contents	Sumário
 Tables	Tabelas
 Tag	Identificador
 Technical data	Dados técnicos
+Temperature-rise verification (IEC 61439-1)	Verificação da elevação de temperatura (IEC 61439-1)
 Terminal	Borne
 Terminal diagram	Diagrama de bornes
 Terminal level	Nível do borne

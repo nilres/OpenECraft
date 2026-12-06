@@ -36,6 +36,7 @@ At rest	În repaus
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
+Barrier	Barieră
 Below	Dedesubt
 Bill of materials	Listă de materiale
 Bold	Aldin
@@ -143,6 +144,7 @@ Data portal	Portal de date
 Data type	Tip de date
 Date	Dată
 Default value	Valoare implicită
+Degree of protection	Grad de protecție
 Delete	Ștergere
 Deny	Refuzare
 Depth	Adâncime
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Rezistența de izolație (MΩ)
 Insulation test voltage (V)	Tensiune de încercare a izolației (V)
 Integration	Integrare
 Internal (bottom)	Intern (jos)
+Internal separation	Separare internă
 Interruption point	Punct de întrerupere
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
@@ -557,6 +560,7 @@ Rack	Rack
 Rail	Șină
 Range	Domeniu
 Rated current	Curent nominal
+Rated diversity factor	Factor nominal de diversitate
 Rated power	Putere nominală
 Rated voltage	Tensiune nominală
 Read only	Doar citire
@@ -698,6 +702,7 @@ Table of contents	Cuprins
 Tables	Tabele
 Tag	Identificator
 Technical data	Date tehnice
+Temperature-rise verification (IEC 61439-1)	Verificarea încălzirii (IEC 61439-1)
 Terminal	Bornă
 Terminal diagram	Schemă de borne
 Terminal level	Nivelul bornei

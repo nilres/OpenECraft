@@ -116,6 +116,7 @@ B10d	B10d
 Ball valve	Golyóscsap
 Bar	Bar
 Bare conductor	Csupaszított vezető
+Barrier {}	Védőburkolat {}
 Bars needed	Szükséges szálak
 Basis	Alap
 Battery	Akkumulátor
@@ -164,6 +165,7 @@ Bus connection to {}: the station does not exist	Buszkapcsolat ehhez: {}: az ál
 Bus connection {} - {}: cable {} does not exist	{} - {} buszkapcsolat: a(z) {} kábel nem létezik
 Bus coupler	Buszcsatoló
 Busbar machine	Sínmegmunkáló gép
+Busbar ratings	Gyűjtősínek névleges értékei
 Busbar system	Gyűjtősínrendszer
 Busbar systems	Gyűjtősín-rendszerek
 Buzzer	Zümmer
@@ -356,7 +358,7 @@ Counter switch NO	Számlálókapcsoló, záróérintkező
 Country of origin	Származási ország
 Cover	Fedlap
 Cover and front matter	Fedlap és bevezető oldalak
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma- és zárlati kimutatások
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma-, melegedés- és zárlati kimutatások
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
 Creation date	Létrehozás dátuma
@@ -403,7 +405,6 @@ Default {} ({})	Alapértelmezés {} ({})
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
-Degree of protection	Védettségi fokozat
 Delete projects	Projektek törlése
 Delivery date	Szállítási határidő
 Delta	Delta
@@ -634,6 +635,7 @@ Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
 Force	Erő
 Fork terminal	Villás saru
+Form {}	{} forma
 Format (placeholders)	Formátum (helyőrzők)
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
@@ -1497,7 +1499,6 @@ Rated current (A)	Névleges áram (A)
 Rated current of the assembly	A kapcsolóberendezés névleges árama
 Rated current of the auxiliary contacts	A segédérintkezők névleges árama
 Rated current {} A, motor protection switch {}	Névleges áram {} A, motorvédő kapcsoló {}
-Rated diversity factor	Névleges egyidejűségi tényező
 Rated frequency	Névleges frekvencia
 Rated impulse withstand voltage	Névleges lökőfeszültség-állóság
 Rated insulation voltage	Névleges szigetelési feszültség
@@ -2252,6 +2253,7 @@ yellow	sárga
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
 {} and {} are not selective	{} és {} nem szelektív
+{} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
@@ -2421,6 +2423,7 @@ yellow	sárga
 {}: operations per year needed for the B10d of {}	{}: a(z) {} B10d-értékéhez szükséges az évenkénti kapcsolási szám
 {}: part {} is not in the project parts	{}: a(z) {} alkatrész nem szerepel a projekt alkatrészei között
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a(z) {} alkatrész nincs a projekt alkatrészei között (Alkatrészkezelés › szinkronizálás)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA csúcszárlati áram a(z) {} gyűjtősínrendszeren, a névleges csúcszárlatállósági áram ({} kA) felett
 {}: pin {} is not a pin of the part {}	{}: a(z) {} láb nem a(z) {} alkatrész lába
 {}: pin {} placed {} times	{}: a(z) {} érintkezőtű {}-szor van elhelyezve
 {}: pipe run {} crosses an opening ({})	{}: a(z) {} csővezeték-nyomvonal egy nyílást keresztez ({})
@@ -2433,6 +2436,7 @@ yellow	sárga
 {}: room {} stands outside the plot boundary	{}: a(z) {} helyiség a telekhatáron kívül áll
 {}: routing path {} is full ({} % of its usable cross-section)	{}: a(z) {} fektetési út megtelt (hasznos keresztmetszetének {} %-a)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a(z) {} A második hibaáram itt: {} nem kapcsol le {} s-on belül ({} A szükséges)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA zárlati áram a(z) {} gyűjtősínrendszeren, a névleges rövid idejű zárlatállósági áram ({} kA) felett
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: az egyvonalas szimbólum ('{}') nem egyezik a kapcsolási rajzzal ('{}')
 {}: slot {} of rack {} is used by {} and {}	{0}: a(z) {2} modultartó {1}. slotját {3} és {4} is foglalja
 {}: solenoid coil not linked to a valve	{}: a mágnestekercs nincs szelephez kapcsolva
@@ -2460,6 +2464,7 @@ yellow	sárga
 {}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
 {}: the device {} of PV array {} does not exist	{}: a(z) {} eszköz a(z) {} PV-mezőhöz nem létezik
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: a(z) {} gyűjtősínrendszeren lévő készülékek {} A-t vesznek fel {} egyidejűségi tényezővel, a névleges áram ({} A) felett
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
@@ -2503,6 +2508,7 @@ yellow	sárga
 {}: {} is not one of its choices	{}: a(z) {} nem tartozik a választható értékei közé
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} {} … {} mm-rel van a padló felett, megengedett {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg ezen: {} meghaladja a(z) {} kg-os teherbírást
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} {} A²s-t enged át {} kA-nél, a(z) {} gyűjtősínrendszer {} A²s-t bír ki
 {}: {} lies in a restricted placing area of the {}	{}: {} elhelyezésre tiltott területen van ezen: {}
 {}: {} modules of PV array {} are not connected to a string	{0}: a(z) {2} PV-mező {1} modulja nincs stringhez csatlakoztatva
 {}: {} modules, the head has {} slots	{}: {} modul, a fejegységnek {} slotja van

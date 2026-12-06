@@ -346,7 +346,7 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度と短絡のレポート
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度、温度上昇の検証と短絡のレポート
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
@@ -393,7 +393,6 @@ Default {} ({})	既定値 {} ({})
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
-Degree of protection	保護等級
 Delete projects	プロジェクトの削除
 Delivery date	納期
 Delta	デルタ
@@ -1463,7 +1462,6 @@ Rated current (A)	定格電流 (A)
 Rated current of the assembly	アセンブリの定格電流
 Rated current of the auxiliary contacts	補助接点の定格電流
 Rated current {} A, motor protection switch {}	定格電流 {} A、モーター保護スイッチ {}
-Rated diversity factor	定格分散係数
 Rated frequency	定格周波数
 Rated impulse withstand voltage	定格インパルス耐電圧
 Rated insulation voltage	定格絶縁電圧

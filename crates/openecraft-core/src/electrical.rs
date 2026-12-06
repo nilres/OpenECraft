@@ -10,7 +10,7 @@ use crate::netlist::Netlist;
 use crate::parts::{kind_of_symbol, FnKind};
 use crate::potentials::PotentialKind;
 use crate::protection::Protection;
-use crate::sizing::{designation_number, is_protective, passes_current, protected_nets};
+use crate::sizing::{fed_at_even, is_protective, on_line_side, passes_current, primary_partner, protected_nets};
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::electrical::{Conditions, Coordination, Earthing, Electrical, Insulation, Material, Supply, Transformer};
 
@@ -165,27 +165,14 @@ pub fn is_supply_potential(prj: &Project, name: &str) -> bool {
 
 /// Kind of the potential of a net: as defined, otherwise from its name (L1, N, PE …).
 pub fn net_kind(prj: &Project, name: &str) -> PotentialKind {
-    if let Some(d) = prj.potential(name) {
-        return d.kind;
-    }
-    match name {
-        "L" | "L1" | "L2" | "L3" | "L1'" | "L2'" | "L3'" => PotentialKind::L,
-        "N" | "N'" => PotentialKind::N,
-        "PE" | "PEN" => PotentialKind::Pe,
-        _ => PotentialKind::Other,
-    }
+    crate::potentials::net_kind(prj, name)
 }
 
-/// Pin of the other side of a pass-through or protective device (1 ↔ 2, 3 ↔ 4 …).
-fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
-    let d = designation_number(s, pin)?;
-    let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
-    (0..s.pins.len()).find(|&j| designation_number(s, j) == Some(partner))
-}
+pub(crate) use crate::sizing::partner_pin;
 
 /// Nets of the mains: the phase potentials and every net reached from them through
-/// protective devices, main contacts and other pass-through devices, with the phase
-/// potential each comes from.
+/// protective devices, main contacts, the primaries of current transformers and other
+/// pass-through devices, with the phase potential each comes from.
 pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
     let mut out: BTreeMap<usize, String> = BTreeMap::new();
     let mut todo: Vec<(usize, String)> =
@@ -197,7 +184,7 @@ pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
         out.insert(n, phase.clone());
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if !passes_current(prj, s) && !is_protective(&s.sym) {
+            if !passes_current(prj, s) && !is_protective(&s.sym) && primary_partner(s, p.pin).is_none() {
                 continue;
             }
             if let Some(&m) = partner_pin(s, p.pin).and_then(|j| nl.pin_net.get(&(s.id, j))) {
@@ -283,6 +270,7 @@ fn residual_current(prj: &Project, tag: &str) -> f32 {
 /// upstream and the residual current device ([`link`]).
 fn gather(prj: &Project, nl: &Netlist) -> Vec<Feed> {
     let mains = mains(prj, nl);
+    let turned = fed_at_even(prj, nl);
     let mut out: Vec<Feed> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
         for (si, s) in pg.symbols.iter().enumerate() {
@@ -290,12 +278,12 @@ fn gather(prj: &Project, nl: &Netlist) -> Vec<Feed> {
                 continue;
             }
             let line: BTreeSet<usize> =
-                (0..s.pins.len()).filter(|&i| designation_number(s, i).is_some_and(|d| d % 2 == 1)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
+                (0..s.pins.len()).filter(|&i| on_line_side(s, i, &turned) == Some(true)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
             let phases: BTreeSet<String> = line.iter().filter_map(|n| mains.get(n).cloned()).collect();
             if phases.is_empty() {
                 continue;
             }
-            let nets = protected_nets(prj, nl, pi, si);
+            let nets = protected_nets(prj, nl, pi, si, &turned);
             if let Some(c) = out.iter_mut().find(|c| c.device == s.tag) {
                 c.line.extend(line);
                 c.nets.extend(nets);
@@ -308,14 +296,14 @@ fn gather(prj: &Project, nl: &Netlist) -> Vec<Feed> {
     out
 }
 
-/// The nets of the line side (odd designation numbers) and of the load side (even ones)
-/// of the symbols of device `tag` on the schematic pages.
-fn sides(prj: &Project, nl: &Netlist, tag: &str) -> (BTreeSet<usize>, BTreeSet<usize>) {
+/// The nets of the line side and of the load side of the symbols of device `tag` on
+/// the schematic pages ([`on_line_side`]).
+fn sides(prj: &Project, nl: &Netlist, tag: &str, turned: &BTreeSet<u64>) -> (BTreeSet<usize>, BTreeSet<usize>) {
     let (mut line, mut load) = (BTreeSet::new(), BTreeSet::new());
     for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == tag) {
         for i in 0..s.pins.len() {
-            let (Some(d), Some(&n)) = (designation_number(s, i), nl.pin_net.get(&(s.id, i))) else { continue };
-            if d % 2 == 1 { line.insert(n) } else { load.insert(n) };
+            let (Some(line_side), Some(&n)) = (on_line_side(s, i, turned), nl.pin_net.get(&(s.id, i))) else { continue };
+            if line_side { line.insert(n) } else { load.insert(n) };
         }
     }
     (line, load)
@@ -336,8 +324,9 @@ fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed]) {
         .map(|s| s.tag.clone())
         .collect();
     tags.dedup();
+    let turned = fed_at_even(prj, nl);
     let rcds: Vec<(String, BTreeSet<usize>, BTreeSet<usize>)> = tags.into_iter().map(|t| {
-        let (line, load) = sides(prj, nl, &t);
+        let (line, load) = sides(prj, nl, &t, &turned);
         (t, line, load)
     }).collect();
     // Only the feed itself and `rcd` on the nets.
@@ -350,7 +339,7 @@ fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed]) {
     for i in 0..feeds.len() {
         feeds[i].parent = (0..feeds.len()).find(|&j| j != i && !feeds[j].nets.is_disjoint(&feeds[i].line));
         let c = &feeds[i];
-        let out = sides(prj, nl, &c.device).1;
+        let out = sides(prj, nl, &c.device, &turned).1;
         let before = rcds.iter().find(|(_, _, load)| !load.is_disjoint(&c.line));
         let after = || rcds.iter().find(|(tag, line, _)| !line.is_disjoint(&out) && alone(&out, &c.device, tag));
         feeds[i].rcd = before.or_else(after).map(|r| r.0.clone());

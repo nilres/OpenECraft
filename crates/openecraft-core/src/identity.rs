@@ -170,6 +170,19 @@ impl Project {
         );
     }
 
+    /// Binds every symbol of `symbols` (`None`: every symbol) that shows one of `tags` to the device the
+    /// tag names now (unbound when none does): what a step renamed ([`Project::bind_step`]). No walk when there is none.
+    pub(crate) fn bind_shown(&mut self, tags: &std::collections::HashSet<&str>, symbols: Option<&std::collections::HashSet<u64>>) {
+        if tags.is_empty() || symbols.is_some_and(|ids| ids.is_empty()) {
+            return;
+        }
+        self.each_symbol_mut(|names, s| {
+            if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
+                s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
+            }
+        });
+    }
+
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
     /// device or cable decides the text of the holders bound to it, then every holder is bound by
     /// its text.

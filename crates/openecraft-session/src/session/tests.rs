@@ -1943,3 +1943,35 @@ fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
     s.commit(true);
     assert_eq!(mine(&s), 0, "back before the block");
 }
+
+#[test]
+fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    let mut prj = demo_project();
+    prj.sync_device_ids();
+    let mut swapped = prj.clone();
+    openecraft_core::ops::rename_device(&mut swapped, "-K1", "-TMP");
+    openecraft_core::ops::rename_device(&mut swapped, "-F1", "-K1");
+    openecraft_core::ops::rename_device(&mut swapped, "-TMP", "-F1");
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    let (k1, f1) = (prj.names["-K1"], prj.names["-F1"]);
+    let mut ops: Vec<Op> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter_map(|s| {
+        let to = match s.tag.as_str() {
+            "-K1" => "-F1",
+            "-F1" => "-K1",
+            _ => return None,
+        };
+        TypedOp::set(&prj, s.id, PropRef::SymbolTag, Value::Text(to.into())).map(Op::Typed)
+    }).collect();
+    ops.extend([(k1, "-K1", "-TMP"), (f1, "-F1", "-K1"), (k1, "-TMP", "-F1")].map(|(id, b, a)| Op::Typed(TypedOp::RenameDevice { id, before: b.into(), after: a.into() })));
+    let before = tags(&prj);
+    let mut s = Session::new(prj, None);
+    // Open ops: the working copy is bound before the commit (which would bind it again).
+    s.apply_ops(ops).unwrap();
+    assert_eq!(tags(&s.prj.project), tags(&swapped));
+    s.commit_as(true, "swap");
+    assert_eq!(tags(&s.prj.project), tags(&swapped));
+    assert_eq!(tags(s.history.committed()), tags(&swapped));
+    s.undo();
+    assert_eq!(tags(&s.prj.project), before);
+}
