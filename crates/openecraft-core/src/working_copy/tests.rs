@@ -61,7 +61,7 @@ fn a_working_copy_takes_a_number_of_its_own_and_counts_from_zero() {
     let record = String::from_utf8_lossy(&files["data/clients/42.json"]).to_string();
     assert!(record.contains(&c.id_in(KEY)) && !record.contains(&c.id), "{record}");
     assert_ne!(c.id_in(KEY), c.id_in("another project"));
-    assert!(record.contains(&format!("\"name\":\"{NAME}\"")), "{record}");
+    assert!(record.contains(&format!("\"name\": \"{NAME}\"")), "{record}");
 }
 
 #[test]

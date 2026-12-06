@@ -11,11 +11,14 @@ pub struct Harness {
     pub id: u64,
     /// Complete device tag, e.g. `=A1-WH1`.
     pub tag: String,
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub description: String,
     /// Length in metres of wires that are not routed in the panel layout (field
     /// wiring); 0 = unknown.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub length: f32,
     /// Part number of the finished harness (bill of materials).
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub part: String,
     /// Connections of the harness: both ends as connection point designations
     /// (`-S1:13`, the device tag and the pin), in [`crate::harness::key`] order; each end

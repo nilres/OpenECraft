@@ -171,7 +171,7 @@ fn both_forms_are_read_everywhere() {
     // A page of the other form in the files of a split project.
     let mut files = crate::storage::split(&prj).unwrap();
     let name = format!("pages/{}.json", prj.pages[1].id);
-    files.insert(name, crate::storage::line(&prj.pages[1]).unwrap());
+    files.insert(name, crate::storage::canonical(&prj.pages[1]).unwrap());
     assert_eq!(crate::storage::join(&files).unwrap().0, prj);
 }
 
@@ -746,11 +746,11 @@ fn the_first_save_of_a_folder_of_the_older_format_writes_its_page_files_as_rows(
     drop(FolderStore::create(&index, &prj).unwrap());
     // The folder as format 5 wrote it: the pages with their texts, the index of that format.
     for pg in &prj.pages {
-        std::fs::write(dir.join(format!("pages/{}.json", pg.id)), crate::storage::line(pg).unwrap()).unwrap();
+        std::fs::write(dir.join(format!("pages/{}.json", pg.id)), crate::storage::canonical(pg).unwrap()).unwrap();
     }
     let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
     v["project"]["format"] = json!(5);
-    std::fs::write(&index, crate::storage::line(&v).unwrap()).unwrap();
+    std::fs::write(&index, crate::storage::canonical(&v).unwrap()).unwrap();
     let mut store = FolderStore::open(&index).unwrap();
     let loaded = store.load().unwrap();
     assert!(loaded.conversion.converted() && loaded.conversion.from == 5);
@@ -895,11 +895,11 @@ fn a_format_5_folder_gets_its_pages_in_the_new_form_by_the_first_operation_commi
     drop(FolderStore::create(&index, &prj).unwrap());
     // The folder as format 5 wrote it: texts in the page files.
     for pg in &prj.pages {
-        std::fs::write(dir.join(format!("pages/{}.json", pg.id)), crate::storage::line(pg).unwrap()).unwrap();
+        std::fs::write(dir.join(format!("pages/{}.json", pg.id)), crate::storage::canonical(pg).unwrap()).unwrap();
     }
     let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
     v["project"]["format"] = json!(5);
-    std::fs::write(&index, crate::storage::line(&v).unwrap()).unwrap();
+    std::fs::write(&index, crate::storage::canonical(&v).unwrap()).unwrap();
     let mut store = FolderStore::open(&index).unwrap();
     let base = store.load().unwrap().project;
     assert!(store.pages_stale(&base).unwrap());
@@ -1218,7 +1218,7 @@ fn a_format_6_folder_gets_its_blocks_and_segments_in_the_new_form_by_the_first_o
     }
     let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
     v["project"]["format"] = json!(6);
-    std::fs::write(&index, crate::storage::line(&v).unwrap()).unwrap();
+    std::fs::write(&index, crate::storage::canonical(&v).unwrap()).unwrap();
     let mut store = FolderStore::open(&index).unwrap();
     let loaded = store.load().unwrap();
     assert!(loaded.conversion.converted() && loaded.conversion.from == 6);

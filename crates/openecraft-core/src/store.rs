@@ -75,8 +75,8 @@ impl Changeset {
         Changeset::between_as(old, new, false)
     }
 
-    /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older format and the
-    /// pages are written in the form of the new one too where they did not change.
+    /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
+    /// format, or with other rows (`storage::pages_stale`): every file is written.
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
         let (changed, kept) = storage::split_since_as(new, old, upgrade)?;
         // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
@@ -131,9 +131,9 @@ pub trait ProjectStore {
         self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
     }
 
-    /// Whether the page files of the store may name other rows than `base` has (`storage::pages_stale`):
-    /// the base a commit compares with is not what the files hold. Ask once after the project was read
-    /// and pass the answer to [`Changeset::between_as`].
+    /// Whether the files of the store are of an older layout or format, or name other rows than `base`
+    /// has (`storage::pages_stale`): the next commit writes every file. Ask once after the project was
+    /// read and pass the answer to [`Changeset::between_as`].
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {
         let (index, structures) = (self.read_file(storage::INDEX)?, self.read_file("data/structures.json")?);
         Ok(storage::pages_stale(index.as_deref(), structures.as_deref(), base))

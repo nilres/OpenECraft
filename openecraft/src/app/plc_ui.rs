@@ -543,7 +543,7 @@ impl App {
         f(&mut hw, &mut cards);
         let mut ops = Vec::new();
         if cards != prj.plc_cards {
-            ops.push(field_op(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards)));
+            ops.push(Op::Typed(TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards))));
         }
         if hw != prj.plc {
             ops.push(plc_op(&prj.plc, hw));
@@ -579,12 +579,7 @@ impl App {
 
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
 fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    field_op(FieldValue::plc(before.clone()), FieldValue::plc(after))
-}
-
-/// The op that sets a field of the project, now `before`, to `after`.
-fn field_op(before: FieldValue, after: FieldValue) -> Op {
-    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) })
+    Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
 }
 
 #[cfg(test)]

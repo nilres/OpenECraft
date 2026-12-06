@@ -123,6 +123,8 @@ enum Action {
     FallbackImage,
     /// Choose a picture or SVG drawing to make a new symbol of.
     FromImage,
+    /// Edit the format of a block property.
+    EditFormat(String),
 }
 
 impl App {
@@ -241,8 +243,8 @@ impl App {
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
                         ui.separator();
-                        if element_properties(ui, prj, se, u) {
-                            action = Some(Action::FallbackImage);
+                        if let Some(a) = element_properties(ui, prj, se, u) {
+                            action = Some(a);
                         }
                         ui.separator();
                         for msg in symlib::problems(u) {
@@ -296,6 +298,7 @@ impl App {
             }
             Some(Action::FallbackImage) => self.io.open(ctx, Purpose::SymbolPicture),
             Some(Action::FromImage) => self.io.open(ctx, Purpose::SymbolImage),
+            Some(Action::EditFormat(key)) => self.open_format(&key),
             None => {}
         }
     }
@@ -442,7 +445,9 @@ fn pin_contact_directions(ui:&mut egui::Ui,u:&mut UserSymbol,i:usize) {
     if mask==15 {u.pin_directions.remove(&i);} else {u.pin_directions.insert(i,mask);}
 }
 
-fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock) {
+/// The properties of an attribute block; gives the key of a property whose format is to be edited.
+fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock) -> Option<String> {
+    let mut format = None;
     point_edit(ui, tr("Position"), &mut block.pos, 0.1);
     point_edit(ui, tr("Row step"), &mut block.step, 0.1);
     ui.label(tr("Size"));
@@ -473,6 +478,7 @@ fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock)
                 BlockRow::Property(key) => {
                     let title = properties::valid_key(prj, key).map(|d| d.title_of(key)).unwrap_or_else(|| key.clone());
                     if let Some(picked) = super::properties_ui::key_picker(ui, prj, &[ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint, ObjectClass::Part, ObjectClass::Cable, ObjectClass::Page, ObjectClass::Project], false, &title) { *key = picked; }
+                    if super::format_ui::formattable(prj).any(|d| d.key == *key) && ui.small_button(tr("Format…")).on_hover_text(tr("Edits the format of a block property as text or as a list of elements")).clicked() { format = Some(key.clone()); }
                 }
                 BlockRow::Text(text) => { ui.text_edit_multiline(text); }
                 BlockRow::Field(kind) => { ui.push_id(i, |ui| { field_kind_edit(ui, kind); }); }
@@ -484,13 +490,15 @@ fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock)
     if let Some(i) = remove { block.rows.remove(i); }
     if ui.button(tr("Add row")).clicked() { block.rows.push(BlockRow::Property("function.manufacturer".into())); }
     ui.end_row();
+    format
 }
 
-/// The properties of the selected element; gives whether the fallback image of a part
-/// picture is to be chosen.
-fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &mut UserSymbol) -> bool {
+/// The properties of the selected element; gives what the pane is to do: choose the fallback
+/// image of a part picture or edit the format of a block property.
+fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &mut UserSymbol) -> Option<Action> {
     let mut delete = false;
     let mut choose = false;
+    let mut format = None;
     match se.hit {
         Some(Hit::Pin(i)) if i < u.pins.len() => {
             ui.label(RichText::new(tr_fmt!("Connection point {}", i + 1)).strong());
@@ -541,7 +549,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
             egui::Grid::new("primprops").num_columns(2).show(ui, |ui| {
                 size_rows(ui, prim);
                 match prim {
-                Prim::PropertyBlock(block) => block_properties(ui, prj, block),
+                Prim::PropertyBlock(block) => format = block_properties(ui, prj, block),
                 Prim::Image { corners, .. } => {
                     for corner in corners {
                         point_edit(ui, tr("Position"), corner, 0.1);
@@ -633,7 +641,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
     if delete {
         delete_hit(se, u);
     }
-    choose
+    if choose { Some(Action::FallbackImage) } else { format.map(Action::EditFormat) }
 }
 
 /// Which part's picture a part picture shows and the image drawn when the part has

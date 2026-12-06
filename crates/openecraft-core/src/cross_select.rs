@@ -86,6 +86,17 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     pick
 }
 
+/// The symbols of page `other` that belong to the devices of the symbols `sel` of page
+/// `page_i` (the coil selected on one page, its contacts on a second page).
+pub fn same_devices(prj: &Project, page_i: usize, sel: &BTreeSet<u64>, other: usize) -> BTreeSet<u64> {
+    let (Some(page), Some(to)) = (prj.pages.get(page_i), prj.pages.get(other)) else { return BTreeSet::new() };
+    let tags: BTreeSet<&str> = page.symbols.iter().filter(|s| sel.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.as_str()).collect();
+    if tags.is_empty() {
+        return BTreeSet::new();
+    }
+    to.symbols.iter().filter(|s| tags.contains(s.tag.as_str())).map(|s| s.id).collect()
+}
+
 /// Where a selection of the panel layout is on the pages: (page, item id) of the
 /// symbols of its devices and terminals (main functions first, then in page order), of
 /// the wires along its wires and of the cable definitions and cores of its cables.

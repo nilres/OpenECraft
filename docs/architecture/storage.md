@@ -182,7 +182,7 @@ are generated, and their user data sits on definition points of the page ([domai
 | Order | Lists keep their order in an `order.json` beside the records, so adding a record does not rewrite the others |
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
-it is one line in a fixed key order, defaults left out; points stay inline (`[120, 80]`), a list of points has one
+it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
 point per line, and length never changes the layout. Moving a symbol or renaming a device is a one-line diff and the merge
 driver (`merge_project_file`) merges two branches by line and record. Splitting further, a file per symbol or per
 device, would give the same diffs with hundreds of thousands of files in a large project, and git, sync tools and an open

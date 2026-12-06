@@ -2,6 +2,8 @@
 //! version or by a plugin). They are read with the object and written back as
 //! they were, so opening and saving a file never loses them. An object holds them
 //! as `#[serde(flatten)] extra`: empty (one pointer) in almost every object.
+//! The split files write a whole number without `.0` (`storage::canonical`), here too: a
+//! value `2.0` comes back as `2`, which every reader of a number takes.
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Map, Value};

@@ -2,8 +2,9 @@
 //! one item (a part, a symbol, a title block, a plot frame, a report scheme, a
 //! property arrangement) in a
 //! minimal envelope (format version, ID, kind, standard, key, name, the item). The
-//! file is pretty JSON, one value per line with a fixed order of the keys, so that
-//! it is the same bytes under every save and merges as text. The order of the items
+//! file is written by `storage::canonical`, as the split files are: one property per
+//! line, the keys of the item in its own order, so that it is the same bytes under
+//! every save and merges as text. The order of the items
 //! of a kind is `library/<standard>/<kind>.order.json`.
 //!
 //! The project keeps its items in the same fields as before: [`extract`] takes them
@@ -14,7 +15,7 @@
 //! The standard is `general` until the standards of a project are used (3.4).
 //! shortcut: the ID derives from standard, kind and key (not unique across renames), the object IDs and revisions of 3.13 replace it
 
-use crate::storage::{file_stem as stem_of, line, record_path, Files};
+use crate::storage::{canonical, file_stem as stem_of, record_path, Files};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -61,7 +62,8 @@ struct Envelope {
     standard: String,
     key: String,
     name: String,
-    item: Value,
+    /// The item as its record file holds it, keys in their order.
+    item: Box<RawValue>,
 }
 
 fn item_dir(kind: &Kind) -> String {
@@ -83,16 +85,41 @@ pub fn is_file(rel: &str) -> bool {
     }
 }
 
-/// The file of an item.
-fn wrap(kind: &Kind, key: &str, item: Value) -> Result<Vec<u8>, String> {
-    let name = item.get("name").and_then(Value::as_str).unwrap_or(key).to_string();
+/// The file of an item with its name (none: the key).
+fn wrap(kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>) -> Result<Vec<u8>, String> {
+    let name = name.unwrap_or_else(|| key.to_string());
     let id = crate::storage::sha256(format!("{STANDARD}/{}/{key}", kind.name).as_bytes())[..32].to_string();
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: STANDARD.into(), key: key.into(), name, item };
-    serde_json::to_string_pretty(&envelope).map(|text| (text + "\n").into_bytes()).map_err(|e| e.to_string())
+    canonical(&envelope)
 }
 
 fn order_file(stems: &[String]) -> Result<Vec<u8>, String> {
-    serde_json::to_string_pretty(stems).map(|text| (text + "\n").into_bytes()).map_err(|e| e.to_string())
+    canonical(stems)
+}
+
+/// The fields of an item that name it, read without the rest.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Head {
+    name: Option<Value>,
+    number: Option<Value>,
+    key: Option<Value>,
+}
+
+impl Head {
+    fn of(item: &RawValue) -> Head {
+        serde_json::from_str(item.get()).unwrap_or_default()
+    }
+
+    /// The text of the field `key`, if it is one.
+    fn text(&self, key: &str) -> Option<String> {
+        let value = match key {
+            "name" => &self.name,
+            "number" => &self.number,
+            _ => &self.key,
+        };
+        value.as_ref()?.as_str().map(String::from)
+    }
 }
 
 fn stem_of_path(path: &str) -> &str {
@@ -118,10 +145,11 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                         moved.push(path);
                         continue;
                     }
-                    let item: Value = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
-                    let Some(text) = item.get(key).and_then(Value::as_str) else { continue };
+                    let item: Box<RawValue> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
+                    let head = Head::of(&item);
+                    let Some(text) = head.text(key) else { continue };
                     let file = format!("{}{}.json", item_dir(kind), stem_of_path(&path));
-                    let content = wrap(kind, text, item.clone())?;
+                    let content = wrap(kind, &text, head.text("name"), item)?;
                     files.remove(&path);
                     files.insert(file, content);
                     moved.push(path);
@@ -130,19 +158,19 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
             Source::Whole { file, field } => {
                 let Some(content) = files.get(file) else { continue };
                 let mut fields: BTreeMap<String, Box<RawValue>> = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-                let Some(list) = fields.get(field).and_then(|raw| serde_json::from_str::<Vec<Value>>(raw.get()).ok()) else { continue };
-                let names: Vec<Option<String>> = list.iter().map(|item| item.get("name").and_then(Value::as_str).filter(|n| !n.is_empty()).map(String::from)).collect();
+                let Some(list) = fields.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok()) else { continue };
+                let names: Vec<Option<String>> = list.iter().map(|item| Head::of(item).text("name").filter(|n| !n.is_empty())).collect();
                 let stems: Vec<String> = names.iter().flatten().map(|n| stem_of(n)).collect();
                 // Items without a unique name stay in the forms.
                 if list.is_empty() || stems.len() != list.len() || stems.iter().collect::<BTreeSet<_>>().len() != list.len() {
                     continue;
                 }
                 for ((item, name), stem) in list.into_iter().zip(&names).zip(&stems) {
-                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, name.as_deref().unwrap_or_default(), item)?);
+                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, name.as_deref().unwrap_or_default(), name.clone(), item)?);
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
                 fields.remove(field);
-                files.insert(file.into(), line(&fields)?);
+                files.insert(file.into(), canonical(&fields)?);
             }
         }
     }
@@ -195,11 +223,11 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
             Source::List { folder, .. } => {
                 let folder = format!("data/{folder}");
                 for (stem, envelope) in items {
-                    files.insert(record_path(&folder, &stem, true), line(&envelope.item)?);
+                    files.insert(record_path(&folder, &stem, true), canonical(&envelope.item)?);
                 }
                 if let Some(mut stems) = order {
                     stems.retain(|stem| files.contains_key(&record_path(&folder, stem, true)));
-                    files.insert(format!("{folder}/order.json"), line(&stems)?);
+                    files.insert(format!("{folder}/order.json"), canonical(&stems)?);
                 }
             }
             Source::Whole { file, field } => {
@@ -213,9 +241,9 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                     Some(content) => serde_json::from_slice(content).map_err(|e| e.to_string())?,
                     None => BTreeMap::new(),
                 };
-                let list: Vec<&Value> = items.iter().map(|(_, envelope)| &envelope.item).collect();
+                let list: Vec<&RawValue> = items.iter().map(|(_, envelope)| &*envelope.item).collect();
                 fields.insert(field.into(), serde_json::value::to_raw_value(&list).map_err(|e| e.to_string())?);
-                files.insert(file.into(), line(&fields)?);
+                files.insert(file.into(), canonical(&fields)?);
             }
         }
     }
