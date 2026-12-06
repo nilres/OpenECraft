@@ -477,9 +477,11 @@ is checked nightly and on request, not on every pull request. Switching to anoth
   of the command line, commands without a context body (`Spec` entries, `Registry::command`)
   and the comparisons (`track`, `track_as`, `amend`). `&mut Project` parameters and
   `Ctx::edit` are not counted ([D-R3](roadmap/decisions.md#d-r3)). The session's project
-  (`Session.prj`, `Prj`) is read through `Deref` and written through `Session::edit` or
-  `prj.legacy_mut()`; a new site fails the test, and a count that fell must be lowered
-  (ratchet), until the list is empty (plan 2.3).
+  (`Session.prj`, `Prj`) is read through `Deref`; new writes go through typed ops
+  (`Session::edit_ops`) or a command with a context body (`CtxSpec`, `Ctx::edit`), while
+  the older `Session::edit` and `prj.legacy_mut()` sites are the ones counted. A new site
+  fails the test, and a count that fell must be lowered (ratchet), until the list is empty
+  (plan 2.3).
 - **No crate split (2026-10-24).** After the layering, `cargo check -p openecraft-core`
   from a clean build of the crate takes 16 s on the development machine, and the
   longest module files are `model.rs` (1 260 lines) and `reports.rs` (1 005 lines).

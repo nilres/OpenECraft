@@ -704,16 +704,43 @@ fn more_than_one_argument(args: &str) -> bool {
     args.trim().is_empty()
 }
 
-/// The files that own the open project hand it out for writing only through the handouts the
-/// write guard counts: a new one (`fn project_mut(&mut self) -> &mut Project`) would bypass it.
+/// Methods of a source text that take `&mut self` and name `mut Project` in their signature (up
+/// to its brace or semicolon): whatever their visibility and however the signature wraps. Free
+/// functions that take a `&mut Project` are plumbing and not listed.
+fn project_handouts(text: &str) -> Vec<String> {
+    let text = text.lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n");
+    let mut out = Vec::new();
+    let mut rest = text.as_str();
+    while let Some(i) = rest.find("fn ") {
+        let before = rest[..i].chars().next_back();
+        rest = &rest[i + 3..];
+        if before.is_some_and(|c| c.is_alphanumeric() || c == '_') {
+            continue;
+        }
+        let signature = &rest[..rest.find(['{', ';']).unwrap_or(rest.len())];
+        if signature.contains("&mut self") && signature.contains("mut Project") {
+            out.push(signature.split(['<', '(']).next().unwrap_or_default().trim().to_string());
+        }
+    }
+    out
+}
+
+/// The session crate and the command line's session hand the open project out for writing only
+/// through the handouts the write guard counts: a new one (`fn project_mut(&mut self) -> &mut
+/// Project`, also `pub(crate)`, in a child module or over several lines) would bypass it.
 #[test]
 fn the_open_project_is_handed_out_only_through_counted_functions() {
+    let sample = "impl S {\n    pub(crate) fn project_mut(\n        &mut self,\n    ) -> &mut Project {\n    fn helper(p: &mut Project) {}\n    // fn old(&mut self) -> &mut Project {\n    pub fn legacy_mut(&mut self) -> &mut Project {\n";
+    assert_eq!(project_handouts(sample), ["project_mut", "legacy_mut"]);
     let counted = ["legacy_mut", "edit", "edit_in_next_revision", "plugins_and_project"];
-    for path in ["crates/openecraft-session/src/session.rs", "cli/src/session.rs"] {
-        let text = std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
-        for line in text.lines().map(str::trim_start).filter(|l| l.starts_with("pub fn ") && l.contains("mut Project")) {
-            let name = line["pub fn ".len()..].split(['<', '(']).next().unwrap_or_default();
-            assert!(counted.contains(&name), "{path}: `{name}` hands out the open project; write through an operation or count it in `write_sites`");
+    let files: Vec<PathBuf> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && (display(p).starts_with("crates/openecraft-session/src/") || display(p).starts_with("cli/src/session")))
+        .collect();
+    assert!(files.iter().any(|p| display(p) == "cli/src/session.rs"), "the command line's session not found");
+    for path in files {
+        for name in project_handouts(&std::fs::read_to_string(&path).unwrap()) {
+            assert!(counted.contains(&name.as_str()), "{}: `{name}` hands out the open project; write through an operation or count it in `write_sites`", display(&path));
         }
     }
 }
