@@ -180,6 +180,23 @@ fn changes_of_others_survive_a_save() {
 }
 
 #[test]
+fn a_peek_leaves_the_files_a_load_read() {
+    let dir = temp_dir("peek").join("plant");
+    let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
+    assert!(folder.is_current());
+    let mut mine = folder.load().unwrap().project;
+    let files = page_files(&dir);
+    let changed = std::fs::read_to_string(&files[0]).unwrap().replacen("\"name\"", "\"name\": \"x\", \"name_was\"", 1);
+    std::fs::write(&files[0], &changed).unwrap();
+    // A tool that only reads the folder meanwhile: the save still finds the change of the other program.
+    ProjectFolder::open(&folder.manifest_path).unwrap().peek().unwrap();
+    mine.info.name.push_str(" (mine)");
+    assert_eq!(folder.save(&mine).unwrap().foreign, 1);
+    assert_eq!(std::fs::read_to_string(&files[0]).unwrap(), changed);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
 fn a_replaced_document_is_removed_and_not_read() {
     let dir = temp_dir("documents").join("plant");
     let prj = with_document();

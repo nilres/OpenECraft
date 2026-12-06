@@ -136,13 +136,23 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
 }
 
 /// A file of a split project (path as in [`merge_file`]) in the form the writer gives it, with
-/// the same meaning: keys in the writer's order, one property per line, the values at their
-/// default left out. For files edited by hand or by another program (`fmt` of the command line).
-pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Vec<u8>, String> {
+/// the same meaning: one property per line and, for a file of a model type, the keys in the
+/// writer's order and the values at their default left out. For files edited by hand or by
+/// another program (`fmt` of the command line).
+pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Canonical, String> {
     let mut node = serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path}: {e}")))?;
     let through = through_of(path);
     let typed = read_typed(through, vec![(bytes, &mut node)]);
-    Ok(rewritten(through, typed, node))
+    Ok(Canonical { content: rewritten(through, typed, node), untyped: through.is_some() && !typed })
+}
+
+/// A file in the form the writer gives it ([`canonical_file`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Canonical {
+    pub content: Vec<u8>,
+    /// A file of a model type that does not read as it (a value of another kind, a key a type
+    /// without room for others does not know): written as the JSON it holds.
+    pub untyped: bool,
 }
 
 /// A file of a model type is merged with its defaults written out: a side that left one

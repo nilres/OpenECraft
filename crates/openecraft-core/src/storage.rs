@@ -196,6 +196,17 @@ pub(crate) fn older(index: Option<&[u8]>) -> bool {
     head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
 }
 
+/// Whether the files of a project with this index are in the form this version writes them:
+/// false for an older layout or format, an error for a newer one (or an index that cannot be read).
+pub fn is_current(index: &[u8]) -> Result<bool, String> {
+    let (layout, format) = head(Some(index)).ok_or_else(|| tr_fmt!("Not a valid project file: {}", INDEX))?;
+    check_layout(layout)?;
+    if format > crate::model::FORMAT {
+        return Err(tr_fmt!("The file was written by a newer version (format {}): data this version does not know may be lost when saving", format));
+    }
+    Ok(!older(Some(index)))
+}
+
 /// The layout and the format an index names (none: it cannot be read).
 fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]

@@ -359,6 +359,24 @@ impl ProjectFolder {
     /// The project of the folder; the files it was read from are remembered for
     /// [`ProjectFolder::save`]. Of `documents/` only the files the project names are read.
     pub fn load(&self) -> Result<Loaded, String> {
+        let (loaded, seen) = self.read()?;
+        remember(self.key(), seen);
+        Ok(loaded)
+    }
+
+    /// The project of the folder as [`ProjectFolder::load`] reads it, without remembering its
+    /// files: for tools that only read a folder a session of the process may have open.
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.read().map(|(loaded, _)| loaded)
+    }
+
+    /// Whether the folder is of the layout this version writes (an older one is upgraded by
+    /// its next save).
+    pub fn is_current(&self) -> bool {
+        self.manifest.layout >= FOLDER_LAYOUT
+    }
+
+    fn read(&self) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::new());
         read_rows(fs, dir, &mut files, &mut seen)?;
@@ -408,8 +426,7 @@ impl ProjectFolder {
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        remember(self.key(), seen);
-        Ok(Loaded { project, conversion, changed })
+        Ok((Loaded { project, conversion, changed }, seen))
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
