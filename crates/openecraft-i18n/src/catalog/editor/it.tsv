@@ -1143,6 +1143,7 @@ Inserted {}	Inserito {}
 Inside temperature	Temperatura interna
 Inside without cooling	Interna senza raffreddamento
 Install OpenECraft {}	Installa OpenECraft {}
+Install OpenECraft {} by hand	Installa OpenECraft {} a mano
 Install update	Installa aggiornamento
 Install updates automatically	Installa gli aggiornamenti automaticamente
 Installation conditions of the conductors	Condizioni di posa dei conduttori
@@ -1609,6 +1610,7 @@ Open or create a project first	Apri o crea prima un progetto
 Open project	Apri progetto
 Open project server	Apri il server dei progetti
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Apri progetti e file da Autodesk Vault, inserisci il progetto, le esportazioni e i modelli 3D nel vault
+Open the disk image	Apri l'immagine disco
 Open the project	Apri il progetto
 Open the selection: its properties, in the floor plan its face	Aprire la selezione: le sue proprietà, nella pianta la sua faccia
 Open to {}: wires cross beside the mounting plates	Aperto verso {}: i conduttori passano accanto alle piastre di montaggio
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft è 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft è stato aggiornato alla versione {}. Queste sono le nuove funzioni delle versioni successive a quella usata l'ultima volta:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} è disponibile
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} è stato scaricato ma non è stato possibile installarlo
 OpenECraft {} is installed and starts next time	OpenECraft {} è installato e partirà al prossimo avvio
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} verrà installato alla chiusura di OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} non viene installato quando chiudi OpenECraft questa volta
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Apertura di {}…
 Opens	Apertura
 Opens its properties (in the 3D view: turns the view to it)	Apre le sue proprietà (nella vista 3D: ruota la vista verso di esso)
+Opens the downloaded disk image: drag OpenECraft into Applications	Apre l'immagine disco scaricata: trascina OpenECraft in Applicazioni
 Opens the page of the release	Apre la pagina della versione
 Opens the pages for printing in the browser with its print dialog	Apre le pagine per la stampa nel browser con la relativa finestra di stampa
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Apre il file di progetto di un altro programma, come Elektroplanung (.epr), come nuovo progetto
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
 The dictionary is empty: collect the texts from the project.	Il dizionario è vuoto: raccogli i testi dal progetto.
+The disk image could not be opened	Impossibile aprire l'immagine disco
 The door seen from the front: door devices and cutouts	La porta vista dal fronte: dispositivi sulla porta e aperture
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	La porta vista dall'interno (specchiata): canaline e cablatura dietro la porta
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
@@ -2846,6 +2851,7 @@ inherited: {}	ereditato: {}
 kW	kW
 known	nota
 low side at the rear	lato basso dietro
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS non consente a OpenECraft di sostituire {}: consenti OpenECraft in Impostazioni di Sistema › Privacy e sicurezza › Gestione app oppure installa a mano la versione scaricata
 male	maschio
 manual	manuale
 max. {} °C	max. {} °C

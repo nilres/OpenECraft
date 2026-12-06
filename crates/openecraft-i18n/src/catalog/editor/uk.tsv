@@ -1142,6 +1142,7 @@ Inserted {}	Вставлено {}
 Inside temperature	Внутрішня температура
 Inside without cooling	Усередині без охолодження
 Install OpenECraft {}	Встановити OpenECraft {}
+Install OpenECraft {} by hand	Встановити OpenECraft {} вручну
 Install update	Встановити оновлення
 Install updates automatically	Встановлювати оновлення автоматично
 Installation conditions of the conductors	Умови прокладання провідників
@@ -1608,6 +1609,7 @@ Open or create a project first	Спочатку відкрийте або ств
 Open project	Відкрити проєкт
 Open project server	Відкрити сервер проєктів
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Відкривати проєкти й файли з Autodesk Vault, поміщати проєкт, експорти та 3D-моделі у сховище
+Open the disk image	Відкрити образ диска
 Open the project	Відкрити проєкт
 Open the selection: its properties, in the floor plan its face	Відкрити вибране: його властивості, на плані приміщення його бік
 Open to {}: wires cross beside the mounting plates	Відкрито до {}: проводи проходять поруч із монтажними панелями
@@ -1635,6 +1637,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft о�
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft оновлено до версії {}. Ось нові функції версій, що вийшли після тієї, якою ви користувалися востаннє:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версія OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} завантажено, але його не вдалося встановити
 OpenECraft {} is installed and starts next time	OpenECraft {} встановлено, він запуститься наступного разу
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} буде встановлено після закриття OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не буде встановлено під час цього закриття OpenECraft
@@ -1649,6 +1652,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Відкриття {}…
 Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
+Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
 Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
@@ -2480,6 +2484,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
+The disk image could not be opened	Не вдалося відкрити образ диска
 The door seen from the front: door devices and cutouts	Двері спереду: пристрої на дверях і вирізи
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Двері зсередини (дзеркально): кабельні канали та монтаж проводів за дверима
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
@@ -2845,6 +2850,7 @@ inherited: {}	успадковується: {}
 kW	kW
 known	відома
 low side at the rear	низький бік ззаду
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS не дозволяє OpenECraft замінити {}: дозвольте OpenECraft у Системних параметрах › Приватність і безпека › Керування програмами або встановіть завантажену версію вручну
 male	штир
 manual	вручну
 max. {} °C	макс. {} °C
