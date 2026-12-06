@@ -178,6 +178,12 @@ fn active() -> bool {
     SCOPE.with(Cell::get) > 0 && STORE.with(|s| s.borrow().is_some())
 }
 
+/// The project is written as its files ([`store_form`]): the split files and the project
+/// file, not the exchange form of plugins and tools.
+pub(crate) fn storing() -> bool {
+    STORE.with(|s| s.borrow().is_some())
+}
+
 /// What stands in a file for a text with this row.
 fn id_of(aspect: Aspect, text: &str) -> Option<u64> {
     if text.is_empty() || SCOPE.with(Cell::get) == 0 {
