@@ -69,6 +69,7 @@ Field or property whose value is searched ('*' for all)	Pole lub właściwość,
 File content instead of a file	Zawartość pliku zamiast pliku
 File id (see the attachments of parts_get)	Identyfikator pliku (zobacz attachments w parts_get)
 File name in the vault	Nazwa pliku w magazynie Vault
+File of a project folder or split project	Plik folderu projektu lub projektu podzielonego
 File of the common ancestor (%O of git)	Plik wspólnego przodka (%O w git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Plik innego programu, np. projekt Elektroplanung (.epr)
 File of the other side (%B of git)	Plik drugiej strony (%B w git)
@@ -77,8 +78,11 @@ File to embed	Plik do osadzenia
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Plik, w którym zapisywany jest projekt (.oec; .oecproj: folder projektu; .oecp: projekt podzielony w folderze pliku)
 File to upload	Plik do przekazania
 File to write	Plik do zapisania
+Files of a project folder or split project, separated by ';'	Pliki folderu projektu lub projektu podzielonego, rozdzielone znakiem ';'
+Files that do not read as their type ({}): {}	Pliki, których nie da się odczytać jako ich typ ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Wyszukuje projekty w bazie danych projektów lub folderze: terminy rozdzielone znakiem ';', każdy w postaci klucz=wartość, klucz~tekst lub zwykły tekst
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Znajduje elementy Vault artykułów projektu (według numeru elementu lub właściwości Part Number) i wyświetla listę zmian identyfikatora pozycji, rewizji i stanu cyklu życia; z apply są one przejmowane
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Znajduje pliki i wiersze urządzenia: pełne oznaczenie, np. =PLANT+CAB1-K1, lub oznaczenie bez struktury, np. -K1, dla każdego urządzenia o tej nazwie
 Folder id (default root)	Identyfikator folderu (domyślnie root)
 Folder with project files	Folder z plikami projektów
 Folder with project files (instead of a database; default: the current folder)	Folder z plikami projektów (zamiast bazy danych; domyślnie: bieżący folder)
@@ -88,7 +92,9 @@ Further parameters of the export as name=value, separated by commas	Dalsze param
 GSDML or ESI file	Plik GSDML lub ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generuje stronę schematu dla każdego zaplanowanego urządzenia, które ma makro strony i nie występuje jeszcze na schemacie
 Generates the pages of the report blocks again (replacing the pages they generated before)	Ponownie generuje strony bloków raportów (zastępując wcześniej wygenerowane strony)
+Give a device tag	Podaj oznaczenie urządzenia
 Give either template or path	Podaj template lub path
+Give the project (path) or its files (files)	Podaj projekt (path) lub jego pliki (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Nadaje użytkownikowi lub grupie rolę dla producenta (zakresu) serwera artykułów, z deny odbiera jej uprawnienia, z revoke usuwa przydziały (tylko administratorzy)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Height in mm; the image keeps its aspect ratio inside	Wysokość w mm; obraz zachowuje w niej swoje proporcje
@@ -157,6 +163,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Brak 
 Not a valid catalog: {}	To nie jest prawidłowy katalog: {}
 Not a valid part: {}	To nie jest prawidłowy artykuł: {}
 Not connected to a vault: use vault_connect first	Brak połączenia z magazynem Vault: najpierw użyj vault_connect
+Not in the canonical form ({}): {}	Nie w postaci kanonicznej ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nic do zmiany: podaj set, remove, replace lub rename
 Number of hits to skip	Liczba wyników do pominięcia
 Only show the changes, write nothing	Tylko pokaż zmiany, niczego nie zapisuj
@@ -198,6 +205,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Plik projektu, który otrzyma strony
 Project file to write (default: the file itself; archives: next to it as .oec)	Plik projektu do zapisania (domyślnie: sam plik; archiwa: obok jako .oec)
 Project files, separated by ';'	Pliki projektów, rozdzielone znakiem ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Folder projektu, jego plik .oecproj lub indeks projektu podzielonego (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Folder projektu, jego plik .oecproj lub indeks projektu podzielonego (.oecp): wszystkie jego pliki
 Properties to remove, separated by ','	Właściwości do usunięcia, rozdzielone znakiem ','
 Properties to rename (old name: new name)	Właściwości do zmiany nazwy (stara nazwa: nowa nazwa)
 Property {} needs a text or a number	Właściwość {} wymaga tekstu lub liczby
@@ -238,6 +247,7 @@ Segment path (default: all segments)	Ścieżka segmentu (domyślnie: wszystkie s
 Server URL, e.g. http://127.0.0.1:8090	Adres URL serwera, np. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Ustawia serwer artykułów (URL i token dostępu lub użytkownik i hasło) i wyświetla jego stan
 Settings scheme file (JSON)	Plik schematu ustawień (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Pokazuje plik folderu projektu lub projektu podzielonego z nazwą po każdym ID obiektu (oznaczenie urządzenia i kabla, nazwa strony, numer przewodu, oznaczenie struktury)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Pokazuje tabelę (urządzenia, połączenia, zaciski, kable, wtyki, PLC, strony lub artykuły) z jej wierszami; klucz wiersza służy do jego zmiany
 Shows the changes of a part on the parts server, or the part as of one change	Wyświetla zmiany artykułu na serwerze artykułów lub artykuł w stanie z danej zmiany
 Shows the favorites of the signed in user, optionally adding or removing a part	Wyświetla ulubione zalogowanego użytkownika, opcjonalnie dodając lub usuwając artykuł
@@ -301,8 +311,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co jest zapisywane: oec (plik projektu), oecproj (folder projektu we własnym folderze), oecp (projekt podzielony we własnym folderze) lub oecz (archiwum); domyślnie: według rozszerzenia wyjścia
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Oblicza wartości szablonu projektu dla podanych parametrów (prąd znamionowy, zakresy nastawy, artykuły) bez rozpoczynania projektu
 Write the table as CSV to this file	Zapisz tabelę jako CSV w tym pliku
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Niczego nie zapisuje: wypisuje pliki, które nie są w postaci kanonicznej, i kończy się błędem, jeśli takie są
 Writes the check scheme of the project (checks switched off, message levels) to a file	Zapisuje schemat kontroli projektu (wyłączone kontrole, poziomy komunikatów) do pliku
 Writes the embedded file of a document page	Zapisuje osadzony plik strony dokumentu
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Zapisuje pliki folderu projektu lub projektu podzielonego w postaci, w jakiej zapisuje je edytor, bez zmiany ich treści: jedna właściwość w wierszu, a w plikach, które sterownik scalania czyta według ich typu (strony, urządzenia, kable, ...), klucze w kolejności zapisu i pominięte wartości domyślne. Dla plików edytowanych ręcznie lub przez agenta
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapisuje projekt do archiwum (.oecz: projekt, manifest, osadzone pliki, opcjonalnie PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapisuje definicje właściwości, definicje funkcji i schematy projektu jako plik biblioteki
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapisuje ustawienia projektu (numeracja przewodów, potencjały, wartości domyślne i kolory przewodów, oznaczenia, wartości domyślne węży, odsyłacze, schemat kontroli) do pliku
@@ -311,11 +323,18 @@ csv (default) or eplan_xml	csv (domyślnie) lub eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad lub freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad lub exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach wymaga adresu i tokenu edytora (ustawienia asystenta AI): --attach <url> --token <token> lub OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN
+on page {}	na stronie {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nPrzekazuje wiadomości do serwera MCP uruchomionego edytora (adres i token w ustawieniach jego asystenta AI, także OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN): agent pracuje nad projektem otwartym w edytorze.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nWyświetla wersję wiersza poleceń (także --version lub -V)\n
+section {}	sekcja {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo i redo działają tylko w sesji MCP: wiersz poleceń otwiera projekt od nowa dla każdego polecenia
 user or group	user lub group
+wire {} on page {}	przewód {} na stronie {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} jest archiwum i pozostaje bez zmian: zapisz projekt jako plik projektu (save_project --path <file>.oec) lub przekonwertuj archiwum (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} jest archiwum: podaj ścieżkę, aby zapisać projekt jako plik projektu
+{} is no file of a project folder or split project	{} nie jest plikiem folderu projektu ani projektu podzielonego
+{} is no project folder or split project	{} nie jest folderem projektu ani projektem podzielonym
 {} is not a device of the circuit	{} nie jest urządzeniem obwodu
+{} on page {}	{} na stronie {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} został zapisany przez starszą wersję: otwórz go w edytorze lub wierszu poleceń i zapisz raz, a następnie uruchom fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktów, zachowano wartości tej strony: {}

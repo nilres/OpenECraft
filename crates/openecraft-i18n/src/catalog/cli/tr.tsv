@@ -69,6 +69,7 @@ Field or property whose value is searched ('*' for all)	Değeri aranan alan veya
 File content instead of a file	Dosya yerine dosya içeriği
 File id (see the attachments of parts_get)	Dosya kimliği (parts_get attachments öğelerine bakın)
 File name in the vault	Kasadaki dosya adı
+File of a project folder or split project	Bir proje klasörünün veya bölünmüş projenin dosyası
 File of the common ancestor (%O of git)	Ortak atanın dosyası (git %O)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Diğer programın dosyası, örn. bir Elektroplanung projesi (.epr)
 File of the other side (%B of git)	Diğer tarafın dosyası (git %B)
@@ -77,8 +78,11 @@ File to embed	Gömülecek dosya
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Projenin kaydedileceği dosya (.oec; .oecproj: bir proje klasörü; .oecp: dosyanın klasöründe bölünmüş bir proje)
 File to upload	Karşıya yüklenecek dosya
 File to write	Yazılacak dosya
+Files of a project folder or split project, separated by ';'	Bir proje klasörünün veya bölünmüş projenin ';' ile ayrılmış dosyaları
+Files that do not read as their type ({}): {}	Türleri olarak okunamayan dosyalar ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Proje veritabanında veya bir klasörde proje arar: terimler ';' ile ayrılır, her biri anahtar=değer, anahtar~metin veya düz metin
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Proje parçalarının Vault öğelerini bulur (öğe numarasına veya Part Number özelliğine göre) ve öğe kimliği, revizyon ve yaşam döngüsü durumundaki değişiklikleri listeler; apply ile devralınır
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Bir cihazın dosyalarını ve satırlarını bulur: =PLANT+CAB1-K1 gibi tam bir etiket veya o adı taşıyan her cihaz için -K1 gibi yapısız bir etiket
 Folder id (default root)	Klasör kimliği (varsayılan root)
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
@@ -88,7 +92,9 @@ Further parameters of the export as name=value, separated by commas	Dışa aktar
 GSDML or ESI file	GSDML veya ESI dosyası
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Sayfa makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası oluşturur
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rapor bloklarının sayfalarını yeniden oluşturur (daha önce oluşturdukları sayfaları değiştirerek)
+Give a device tag	Bir cihaz etiketi belirtin
 Give either template or path	template veya path parametrelerinden birini verin
+Give the project (path) or its files (files)	Projeyi (path) veya dosyalarını (files) belirtin
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Bir kullanıcıya veya gruba parça sunucusunun bir üreticisi (kapsam) için bir rol verir, deny ile haklarını geri alır, revoke ile yetki atamalarını kaldırır (yalnızca yöneticiler)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Height in mm; the image keeps its aspect ratio inside	mm cinsinden yükseklik; görüntü içinde en boy oranını korur
@@ -157,6 +163,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Şabl
 Not a valid catalog: {}	Geçerli bir katalog değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
 Not connected to a vault: use vault_connect first	Bir kasaya bağlı değil: önce vault_connect kullanın
+Not in the canonical form ({}): {}	Kanonik biçimde değil ({}): {}
 Nothing to change: pass set, remove, replace or rename	Değiştirilecek bir şey yok: set, remove, replace veya rename belirtin
 Number of hits to skip	Atlanacak isabet sayısı
 Only show the changes, write nothing	Yalnızca değişiklikleri göster, hiçbir şey yazma
@@ -198,6 +205,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Sayfaları alacak proje dosyası
 Project file to write (default: the file itself; archives: next to it as .oec)	Yazılacak proje dosyası (varsayılan: dosyanın kendisi; arşivler: yanına .oec olarak)
 Project files, separated by ';'	';' ile ayrılmış proje dosyaları
+Project folder, its .oecproj file or the index of a split project (.oecp)	Proje klasörü, onun .oecproj dosyası veya bölünmüş bir projenin dizini (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Proje klasörü, onun .oecproj dosyası veya bölünmüş bir projenin dizini (.oecp): tüm dosyaları
 Properties to remove, separated by ','	Kaldırılacak özellikler, ',' ile ayrılmış
 Properties to rename (old name: new name)	Yeniden adlandırılacak özellikler (eski ad: yeni ad)
 Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektirir
@@ -238,6 +247,7 @@ Segment path (default: all segments)	Segment yolu (varsayılan: tüm segmentler)
 Server URL, e.g. http://127.0.0.1:8090	Sunucu URL'si, ör. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Parça sunucusunu ayarlar (URL ve erişim belirteci ya da kullanıcı ve parola) ve durumunu gösterir
 Settings scheme file (JSON)	Ayar şeması dosyası (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Bir proje klasörünün veya bölünmüş projenin dosyasını her nesne kimliğinin ardından adıyla gösterir (cihaz ve kablo etiketi, sayfa adı, tel numarası, yapı tanımlayıcısı)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Bir tabloyu (cihazlar, bağlantılar, klemensler, kablolar, fişler, PLC, sayfalar veya parçalar) satırlarıyla gösterir; bir satırın anahtarı onu değiştirmek için kullanılır
 Shows the changes of a part on the parts server, or the part as of one change	Parça sunucusundaki bir parçanın değişikliklerini veya parçayı bir değişiklik anındaki haliyle gösterir
 Shows the favorites of the signed in user, optionally adding or removing a part	Oturum açmış kullanıcının sık kullanılanlarını gösterir, isteğe bağlı olarak bir parça ekler veya kaldırır
@@ -301,8 +311,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecproj (kendi klasöründe proje klasörü), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Bir proje başlatmadan, verilen parametreler için bir proje şablonunun değerlerini (anma akımı, ayar aralıkları, parçalar) hesaplar
 Write the table as CSV to this file	Tabloyu CSV olarak bu dosyaya yaz
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Hiçbir şey yazmaz: kanonik biçimde olmayan dosyaları listeler ve varsa başarısız olur
 Writes the check scheme of the project (checks switched off, message levels) to a file	Projenin kontrol şemasını (kapatılan kontroller, mesaj seviyeleri) bir dosyaya yazar
 Writes the embedded file of a document page	Bir belge sayfasının gömülü dosyasını yazar
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Bir proje klasörünün veya bölünmüş projenin dosyalarını, içeriklerini değiştirmeden düzenleyicinin yazdığı biçimde yazar: satır başına bir özellik ve birleştirme sürücüsünün türlerine göre okuduğu dosyalarda (sayfalar, cihazlar, kablolar, ...) anahtarlar yazıcının sırasında ve varsayılan değerler atlanmış olarak. Elle veya bir ajan tarafından düzenlenen dosyalar için
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Projeyi bir arşive yazar (.oecz: proje, manifesto, gömülü dosyalar, isteğe bağlı olarak bir PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Projenin özellik tanımlarını, fonksiyon tanımlarını ve şemalarını kütüphane dosyası olarak yazar
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Projenin ayarlarını (tel numaralandırma, potansiyeller, tel varsayılanları ve renkleri, etiketleme, hortum varsayılanları, çapraz referanslar, kontrol şeması) bir dosyaya yazar
@@ -311,11 +323,18 @@ csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad veya exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach, düzenleyicinin adresine ve belirtecine ihtiyaç duyar (yapay zeka asistanı ayarları): --attach <url> --token <token> veya OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN
+on page {}	{} sayfasında
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nMesajları çalışan düzenleyicinin MCP sunucusuna iletir (adres ve belirteç onun yapay zeka asistanı ayarlarında, ayrıca OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN): ajan, düzenleyicide açık olan proje üzerinde çalışır.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nKomut satırının sürümünü gösterir (ayrıca --version veya -V)\n
+section {}	bölüm {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo ve redo yalnızca bir MCP oturumunda çalışır: komut satırı projeyi her komut için yeniden açar
 user or group	user veya group
+wire {} on page {}	{} teli, {} sayfasında
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} bir arşiv ve değişmeden kalır: projeyi proje dosyası olarak kaydedin (save_project --path <file>.oec) veya arşivi dönüştürün (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} bir arşiv: projeyi proje dosyası olarak kaydetmek için bir yol belirtin
+{} is no file of a project folder or split project	{} bir proje klasörünün veya bölünmüş projenin dosyası değil
+{} is no project folder or split project	{} bir proje klasörü veya bölünmüş proje değil
 {} is not a device of the circuit	{} devrenin bir cihazı değil
+{} on page {}	{}, {} sayfasında
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} daha eski bir sürüm tarafından yazıldı: düzenleyici veya komut satırıyla açıp bir kez kaydedin, ardından fmt çalıştırın
 {}: {} conflicts, the values of this side were kept: {}	{}: {} çakışma, bu tarafın değerleri korundu: {}

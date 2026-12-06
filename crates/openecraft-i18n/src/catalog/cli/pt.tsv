@@ -69,6 +69,7 @@ Field or property whose value is searched ('*' for all)	Campo ou propriedade cuj
 File content instead of a file	Conteúdo do arquivo em vez de um arquivo
 File id (see the attachments of parts_get)	ID do arquivo (consulte os attachments de parts_get)
 File name in the vault	Nome do arquivo no vault
+File of a project folder or split project	Arquivo de uma pasta de projeto ou de um projeto dividido
 File of the common ancestor (%O of git)	Arquivo do ancestral comum (%O do git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Arquivo do outro programa, p. ex. um projeto do Elektroplanung (.epr)
 File of the other side (%B of git)	Arquivo do outro lado (%B do git)
@@ -77,8 +78,11 @@ File to embed	Arquivo a incorporar
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Arquivo em que o projeto é salvo (.oec; .oecproj: uma pasta de projeto; .oecp: um projeto dividido na pasta do arquivo)
 File to upload	Arquivo a enviar
 File to write	Arquivo a gravar
+Files of a project folder or split project, separated by ';'	Arquivos de uma pasta de projeto ou de um projeto dividido, separados por ';'
+Files that do not read as their type ({}): {}	Arquivos que não são lidos como o seu tipo ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Localiza projetos no banco de dados de projetos ou em uma pasta: termos separados por ';', cada um chave=valor, chave~texto ou texto simples
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Localiza os itens do Vault das peças do projeto (pelo número do item ou pela propriedade Part Number) e lista as alterações de ID do item, revisão e estado do ciclo de vida; com apply elas são adotadas
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Encontra os arquivos e as linhas de um dispositivo: um identificador completo como =PLANT+CAB1-K1, ou um identificador sem estrutura como -K1 para cada dispositivo com esse nome
 Folder id (default root)	ID da pasta (padrão root)
 Folder with project files	Pasta com arquivos de projeto
 Folder with project files (instead of a database; default: the current folder)	Pasta com arquivos de projeto (em vez de um banco de dados; padrão: a pasta atual)
@@ -88,7 +92,9 @@ Further parameters of the export as name=value, separated by commas	Outros parâ
 GSDML or ESI file	Arquivo GSDML ou ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Gera uma página de esquema elétrico por dispositivo planejado que tem uma macro de página e ainda não está no esquema elétrico
 Generates the pages of the report blocks again (replacing the pages they generated before)	Gera novamente as páginas dos blocos de relatório (substituindo as páginas geradas anteriormente)
+Give a device tag	Indique um identificador de dispositivo
 Give either template or path	Informe template ou path
+Give the project (path) or its files (files)	Indique o projeto (path) ou seus arquivos (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Atribui a um usuário ou grupo uma função em um fabricante (escopo) do servidor de peças; com deny retira seus direitos, com revoke remove concessões (somente administradores)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupos a gerar, curingas permitidos (-X*, -W1); vazio: todos
 Height in mm; the image keeps its aspect ratio inside	Altura em mm; a imagem mantém sua proporção dentro dela
@@ -157,6 +163,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nenhu
 Not a valid catalog: {}	Não é um catálogo válido: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not connected to a vault: use vault_connect first	Não conectado a um vault: use vault_connect primeiro
+Not in the canonical form ({}): {}	Fora da forma canônica ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nada a alterar: informe set, remove, replace ou rename
 Number of hits to skip	Número de resultados a ignorar
 Only show the changes, write nothing	Somente mostrar as alterações, não gravar nada
@@ -198,6 +205,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Arquivo de projeto que recebe as páginas
 Project file to write (default: the file itself; archives: next to it as .oec)	Arquivo de projeto a gravar (padrão: o próprio arquivo; arquivos compactados: ao lado dele como .oec)
 Project files, separated by ';'	Arquivos de projeto, separados por ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Pasta de projeto, seu arquivo .oecproj ou o índice de um projeto dividido (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Pasta de projeto, seu arquivo .oecproj ou o índice de um projeto dividido (.oecp): todos os seus arquivos
 Properties to remove, separated by ','	Propriedades a remover, separadas por ','
 Properties to rename (old name: new name)	Propriedades a renomear (nome antigo: nome novo)
 Property {} needs a text or a number	A propriedade {} precisa de um texto ou um número
@@ -238,6 +247,7 @@ Segment path (default: all segments)	Caminho do segmento (padrão: todos os segm
 Server URL, e.g. http://127.0.0.1:8090	URL do servidor, por exemplo, http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Define o servidor de peças (URL e token de acesso, ou usuário e senha) e mostra seu estado
 Settings scheme file (JSON)	Arquivo de esquema de configurações (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Mostra um arquivo de uma pasta de projeto ou de um projeto dividido com o nome de cada ID de objeto depois dele (identificador de dispositivo e de cabo, nome da página, número do fio, identificador de estrutura)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Mostra uma tabela (dispositivos, conexões, bornes, cabos, plugues, CLP, páginas ou peças) com suas linhas; a chave de uma linha serve para alterá-la
 Shows the changes of a part on the parts server, or the part as of one change	Mostra as alterações de uma peça no servidor de peças ou a peça no estado de uma alteração
 Shows the favorites of the signed in user, optionally adding or removing a part	Mostra os favoritos do usuário conectado, opcionalmente adicionando ou removendo uma peça
@@ -301,8 +311,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecproj (pasta de projeto em uma pasta própria), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcula os valores de um modelo de projeto para os parâmetros informados (corrente nominal, faixas de ajuste, peças) sem iniciar um projeto
 Write the table as CSV to this file	Gravar a tabela como CSV neste arquivo
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Não grava nada: lista os arquivos que não estão na forma canônica e falha se houver algum
 Writes the check scheme of the project (checks switched off, message levels) to a file	Grava o esquema de verificação do projeto (verificações desativadas, níveis de mensagem) em um arquivo
 Writes the embedded file of a document page	Grava o arquivo incorporado de uma página de documento
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Grava os arquivos de uma pasta de projeto ou de um projeto dividido na forma em que o editor os grava, sem alterar o que contêm: uma propriedade por linha e, nos arquivos que o driver de mesclagem lê pelo tipo (páginas, dispositivos, cabos, ...), as chaves na ordem do gravador e os valores padrão omitidos. Para arquivos editados à mão ou por um agente
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Grava o projeto em um arquivo compactado (.oecz: projeto, manifesto, arquivos incorporados, opcionalmente um PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Grava as definições de propriedade, definições de função e esquemas do projeto como arquivo de biblioteca
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Grava as configurações do projeto (numeração de fios, potenciais, padrões e cores de fios, marcação, padrões de mangueira, referências cruzadas, esquema de verificação) em um arquivo
@@ -311,11 +323,18 @@ csv (default) or eplan_xml	csv (padrão) ou eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad ou freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad ou exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach precisa do endereço e do token do editor (configurações do assistente de IA): --attach <url> --token <token> ou OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN
+on page {}	na página {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nRepassa as mensagens ao servidor MCP do editor em execução (endereço e token nas configurações do seu assistente de IA, também OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN): o agente trabalha no projeto aberto no editor.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nMostra a versão da linha de comando (também --version ou -V)\n
+section {}	seção {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo e redo só funcionam em uma sessão MCP: a linha de comando abre o projeto de novo a cada comando
 user or group	user ou group
+wire {} on page {}	fio {} na página {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} é um arquivo compactado e permanece inalterado: salve o projeto como arquivo de projeto (save_project --path <file>.oec) ou converta o arquivo (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} é um arquivo compactado: informe um caminho para salvar o projeto como arquivo de projeto
+{} is no file of a project folder or split project	{} não é um arquivo de uma pasta de projeto nem de um projeto dividido
+{} is no project folder or split project	{} não é uma pasta de projeto nem um projeto dividido
 {} is not a device of the circuit	{} não é um dispositivo do circuito
+{} on page {}	{} na página {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} foi gravado por uma versão mais antiga: abra-o com o editor ou a linha de comando e salve-o uma vez, depois execute fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}
