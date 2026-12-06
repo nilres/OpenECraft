@@ -27,8 +27,9 @@ pub struct Session {
     working: Option<(String, bool)>,
     /// Project as last opened / saved; `None` if it was never saved.
     saved: Option<Project>,
-    /// The pages of the project folder were compared with `saved` since it was read: they name
-    /// the rows it has (`ProjectStore::pages_stale`).
+    /// The files of the project folder were compared with `saved` since it was read: they are of
+    /// this layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the
+    /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.

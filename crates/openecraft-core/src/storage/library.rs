@@ -115,9 +115,9 @@ fn derived_id(kind: &Kind, key: &str) -> String {
     crate::storage::sha256(format!("{STANDARD}/{}/{key}", kind.name).as_bytes())[..32].to_string()
 }
 
-/// The file of an item.
-fn wrap(kind: &Kind, key: &str, item: Box<RawValue>, ids: &Ids) -> Result<Vec<u8>, String> {
-    let name = text_of(&item, "name").unwrap_or_else(|| key.to_string());
+/// The file of an item with its name (none: the key).
+fn wrap(kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>, ids: &Ids) -> Result<Vec<u8>, String> {
+    let name = name.unwrap_or_else(|| key.to_string());
     let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: STANDARD.into(), key: key.into(), name, item };
     canonical(&envelope)
@@ -127,9 +127,29 @@ fn order_file(stems: &[String]) -> Result<Vec<u8>, String> {
     canonical(stems)
 }
 
-/// The text of the field `key` of an item, if it is one.
-fn text_of(item: &RawValue, key: &str) -> Option<String> {
-    serde_json::from_str::<BTreeMap<String, Value>>(item.get()).ok()?.remove(key)?.as_str().map(String::from)
+/// The fields of an item that name it, read without the rest.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Head {
+    name: Option<Value>,
+    number: Option<Value>,
+    key: Option<Value>,
+}
+
+impl Head {
+    fn of(item: &RawValue) -> Head {
+        serde_json::from_str(item.get()).unwrap_or_default()
+    }
+
+    /// The text of the field `key`, if it is one.
+    fn text(&self, key: &str) -> Option<String> {
+        let value = match key {
+            "name" => &self.name,
+            "number" => &self.number,
+            _ => &self.key,
+        };
+        value.as_ref()?.as_str().map(String::from)
+    }
 }
 
 fn stem_of_path(path: &str) -> &str {
@@ -200,9 +220,10 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                         continue;
                     }
                     let item: Box<RawValue> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
-                    let Some(text) = text_of(&item, key) else { continue };
+                    let head = Head::of(&item);
+                    let Some(text) = head.text(key) else { continue };
                     let file = format!("{}{}.json", item_dir(kind), stem_of_path(&path));
-                    let content = wrap(kind, &text, item, &ids)?;
+                    let content = wrap(kind, &text, head.text("name"), item, &ids)?;
                     files.remove(&path);
                     files.insert(file, content);
                     moved.push(path);
@@ -210,14 +231,15 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
             }
             Source::Whole { file, field, key } => {
                 let Some(list) = list_of(files, file, field)? else { continue };
-                let keys: Vec<Option<String>> = list.iter().map(|item| text_of(item, key).filter(|n| !n.is_empty())).collect();
+                let heads: Vec<Head> = list.iter().map(|item| Head::of(item)).collect();
+                let keys: Vec<Option<String>> = heads.iter().map(|head| head.text(key).filter(|n| !n.is_empty())).collect();
                 let stems: Vec<String> = keys.iter().flatten().map(|n| stem_of(n)).collect();
                 // Items without a unique key stay in their record.
                 if list.is_empty() || stems.len() != list.len() || stems.iter().collect::<BTreeSet<_>>().len() != list.len() {
                     continue;
                 }
-                for ((item, name), stem) in list.into_iter().zip(&keys).zip(&stems) {
-                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, name.as_deref().unwrap_or_default(), item, &ids)?);
+                for (((item, head), key), stem) in list.into_iter().zip(&heads).zip(&keys).zip(&stems) {
+                    files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, key.as_deref().unwrap_or_default(), head.text("name"), item, &ids)?);
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
                 if field.is_empty() {
@@ -288,7 +310,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         }
         let (Source::List { key: field_key, .. } | Source::Whole { key: field_key, .. }) = kind.source;
         for (_, envelope) in &items {
-            let key = text_of(&envelope.item, field_key).unwrap_or_else(|| envelope.key.clone());
+            let key = Head::of(&envelope.item).text(field_key).unwrap_or_else(|| envelope.key.clone());
             let key = key.as_str();
             // The derived id is that of an item without one: the project keeps none for it.
             if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, key) {

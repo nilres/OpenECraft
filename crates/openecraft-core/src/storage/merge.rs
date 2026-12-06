@@ -15,7 +15,7 @@
 
 use super::canonical::{written, Node};
 use crate::model::structure_refs::{self, Rows};
-use crate::model::{harness::Harness, plugs::PlugData, Cable, DeviceData, Page, PlcCard, StripData};
+use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value;
@@ -25,8 +25,8 @@ use std::collections::{BTreeMap, BTreeSet};
 /// written out (`split`: false) or left out as the split files have them.
 type Through = fn(&[u8], bool) -> Option<Node>;
 
-/// How the files of a kind are read: pages and the records of the model types the driver
-/// knows. Other files are merged as the JSON they hold.
+/// How the files of a kind are read: pages, the records and files of the model types the
+/// driver knows. Other files are merged as the JSON they hold.
 fn through_of(path: &str) -> Option<Through> {
     let parts: Vec<&str> = path.split(['/', '\\']).collect();
     let name = *parts.last()?;
@@ -37,11 +37,20 @@ fn through_of(path: &str) -> Option<Through> {
         return Some(page);
     }
     let data = parts.iter().rposition(|part| *part == "data")?;
+    // A field in one file (`data/<field>.json`).
+    if parts.len() == data + 2 {
+        return match name {
+            "revisions.json" => Some(through::<Vec<Revision>>),
+            "page_templates.json" => Some(through::<Vec<PageTemplate>>),
+            _ => None,
+        };
+    }
     // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`).
     if parts.len() < data + 3 {
         return None;
     }
     Some(match parts[data + 1] {
+        "baselines" => through::<Baseline>,
         "devices" => through::<BTreeMap<String, DeviceData>>,
         "strips" => through::<BTreeMap<String, StripData>>,
         "plugs" => through::<BTreeMap<String, PlugData>>,
@@ -81,16 +90,34 @@ pub struct Merged {
 /// (path as in [`super::Files`]; only its name matters) that both come from `base`
 /// (empty: the file is new on both sides).
 pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result<Merged, String> {
+    let parse = |side: &str, bytes: &[u8]| serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}")));
+    let base_bytes = (!base.iter().all(u8::is_ascii_whitespace)).then_some(base);
+    let mut base_node = base_bytes.map(|bytes| parse("base", bytes)).transpose()?;
+    let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
     // A file of a model type is merged with its defaults written out: a side that left one
     // out (this version) and a side that wrote it (layout 2) hold the same value, and an
-    // emptied list is a list, not a field removed.
-    let typed = through_of(path);
-    let parse = |side: &str, bytes: &[u8]| match typed.and_then(|through| through(bytes, false)) {
-        Some(node) => Ok(node),
-        None => serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}"))),
-    };
-    let base = if base.iter().all(u8::is_ascii_whitespace) { None } else { Some(parse("base", base)?) };
-    let (ours, theirs) = (parse("ours", ours)?, parse("theirs", theirs)?);
+    // emptied list is a list, not a field removed. Only if every side reads as the type and
+    // keeps every key: a side of a newer version may hold more. Otherwise every side is
+    // merged as the JSON it holds, without the values the type knows at their default.
+    let through = through_of(path);
+    let mut typed = false;
+    if let Some(through) = through {
+        let mut sides: Vec<(&[u8], &mut Node)> = base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect();
+        let full: Vec<Option<Node>> = sides.iter().map(|(bytes, _)| through(bytes, false)).collect();
+        typed = sides.iter().zip(&full).all(|((_, raw), full)| full.as_ref().is_some_and(|full| holds(full, raw)));
+        for ((bytes, node), full) in sides.iter_mut().zip(full) {
+            match (full, typed) {
+                (Some(full), true) => **node = full,
+                (Some(full), false) => {
+                    if let Some(split) = through(bytes, true) {
+                        drop_defaults(node, &full, &split);
+                    }
+                }
+                (None, _) => {}
+            }
+        }
+    }
+    let (base, ours, theirs) = (base_node, ours_node, theirs_node);
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
     if m.index {
@@ -98,14 +125,12 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         // under the rules of this one. (Only the index names the layout: the driver
         // of an older version cannot tell for the other files.)
         for side in base.iter().chain([&ours, &theirs]) {
-            if let Node::Map(fields) = side {
-                if let Some((_, Node::Value(Value::Number(layout)))) = fields.iter().find(|(key, _)| key == "layout") {
-                    super::check_layout(layout.as_u64().unwrap_or(0) as u32)?;
-                }
+            if let Some(layout) = layout_of(side) {
+                super::check_layout(layout)?;
             }
         }
     }
-    let merged = match (&ours, &theirs) {
+    let mut merged = match (&ours, &theirs) {
         // The id counter: both sides counted on from the same value.
         (Node::Value(Value::Number(a)), Node::Value(Value::Number(b))) if name == "next_id.json" => Node::Value(a.as_u64().max(b.as_u64()).into()),
         // Two new files of the same name are two objects (two pages with the same
@@ -116,12 +141,77 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         }
         _ => m.merge(base.as_ref(), &ours, &theirs),
     };
+    if m.index {
+        // The files a side of an older layout added are in its form (git merges only what both
+        // changed): the merge takes the older layout, so that the next commit writes every file.
+        if let (Some(a), Some(b), Node::Map(fields)) = (layout_of(&ours), layout_of(&theirs), &mut merged) {
+            if let Some((_, layout)) = fields.iter_mut().find(|(key, _)| key == "layout") {
+                *layout = Node::Value(a.min(b).into());
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     // Written by the model type again: the defaults left out, the keys in the writer's order.
-    let merged = typed.and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
+    let merged = through.filter(|_| typed).and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
     Ok(Merged { content: written(&merged), conflicts: m.conflicts })
+}
+
+/// The layout an index names.
+fn layout_of(index: &Node) -> Option<u32> {
+    let Node::Map(fields) = index else { return None };
+    match fields.iter().find(|(key, _)| key == "layout") {
+        Some((_, Node::Value(Value::Number(layout)))) => Some(layout.as_u64().unwrap_or(0) as u32),
+        _ => None,
+    }
+}
+
+/// Whether `typed` (a file read through its model type) holds every key of `raw` (the file):
+/// the type lost no field it does not know. An empty value is none to lose.
+fn holds(typed: &Node, raw: &Node) -> bool {
+    match (typed, raw) {
+        (Node::Map(t), Node::Map(r)) => r.iter().all(|(key, value)| empty(value) || t.iter().find(|(k, _)| k == key).is_some_and(|(_, t)| holds(t, value))),
+        (Node::List(t), Node::List(r)) => t.len() == r.len() && t.iter().zip(r).all(|(t, r)| holds(t, r)),
+        _ => true,
+    }
+}
+
+fn empty(node: &Node) -> bool {
+    match node {
+        Node::Value(Value::Null | Value::Bool(false)) => true,
+        Node::Value(Value::String(text)) => text.is_empty(),
+        Node::Value(Value::Number(n)) => n.as_f64() == Some(0.0),
+        Node::List(list) => list.is_empty(),
+        Node::Map(map) => map.is_empty(),
+        Node::Value(_) => false,
+    }
+}
+
+fn get<'a>(map: &'a [(String, Node)], key: &str) -> Option<&'a Node> {
+    map.iter().find(|(k, _)| k == key).map(|(_, node)| node)
+}
+
+/// Removes from `raw` the fields the model type leaves out at their default: those `full` (the
+/// file read through the type, defaults written out) has and `split` (the same, defaults left
+/// out) has not.
+fn drop_defaults(raw: &mut Node, full: &Node, split: &Node) {
+    match (raw, full, split) {
+        (Node::Map(r), Node::Map(f), Node::Map(s)) => {
+            r.retain(|(key, _)| get(f, key).is_none() || get(s, key).is_some());
+            for (key, node) in r.iter_mut() {
+                if let (Some(f), Some(s)) = (get(f, key), get(s, key)) {
+                    drop_defaults(node, f, s);
+                }
+            }
+        }
+        (Node::List(r), Node::List(f), Node::List(s)) if r.len() == f.len() && f.len() == s.len() => {
+            for ((r, f), s) in r.iter_mut().zip(f).zip(s) {
+                drop_defaults(r, f, s);
+            }
+        }
+        _ => {}
+    }
 }
 
 struct Merge {
@@ -149,6 +239,11 @@ impl Merge {
             return theirs.clone();
         }
         match (ours, theirs) {
+            // A point is one value, as a list of numbers is: a place neither side chose is no merge.
+            (Node::Map(_), Node::Map(_)) if ours.is_point() && theirs.is_point() => {
+                self.conflict();
+                ours.clone()
+            }
             (Node::Map(o), Node::Map(t)) => {
                 let b = match base {
                     Some(Node::Map(b)) => fields(b),

@@ -182,6 +182,15 @@ impl Kept {
 /// away, gave ids). The first commit against such a base writes every file again
 /// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
+    if older(index) {
+        return true;
+    }
+    let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
+    stored.unwrap_or_default() != base.complete().structures.segments
+}
+
+/// Whether the index is of an older layout or format than this version writes (or cannot be read).
+pub(crate) fn older(index: Option<&[u8]>) -> bool {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
@@ -194,11 +203,7 @@ pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Proje
         format: u32,
     }
     let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return true };
-    if head.layout < LAYOUT || head.project.format < crate::model::FORMAT {
-        return true;
-    }
-    let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
-    stored.unwrap_or_default() != base.complete().structures.segments
+    head.layout < LAYOUT || head.project.format < crate::model::FORMAT
 }
 
 /// The files of the project.
@@ -225,6 +230,33 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
 pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
     crate::model::split_form(|| split_files(prj, last)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+}
+
+/// The files of the project as layout 2 wrote them: one line each, the values at their
+/// default written out, the whole numbers of floats with `.0`.
+#[cfg(test)]
+pub(crate) fn layout_2_files(prj: &Project) -> Files {
+    fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
+        format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
+    }
+    let (spelled, _) = split_files(prj, None).unwrap();
+    let rows = Rows::of_project(&prj.complete());
+    let mut old = Files::new();
+    for (path, content) in &spelled {
+        let content = if path.starts_with(EMBEDDED) {
+            content.clone()
+        } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("{PAGES}/{}.json", pg.id)) {
+            structure_refs::store_form(&rows, || structure_refs::pages_scope(|| line(pg)))
+        } else {
+            let mut node: serde_json::Value = serde_json::from_slice(content).unwrap();
+            if path == INDEX {
+                node["layout"] = 2.into();
+            }
+            line(&node)
+        };
+        old.insert(path.clone(), content);
+    }
+    old
 }
 
 fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {

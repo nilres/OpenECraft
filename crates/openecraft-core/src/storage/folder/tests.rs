@@ -637,3 +637,30 @@ fn a_save_writes_the_changed_files_and_removes_the_gone_ones() {
     assert!(!writes.iter().any(|name| name.starts_with("pages/")), "unchanged pages are not written: {writes:?}");
     assert!(!removes.is_empty() && removes.iter().all(|name| !split(&edited).unwrap().contains_key(name)), "{removes:?}");
 }
+
+#[test]
+fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed() {
+    let dir = temp_dir("folder-layout-2");
+    let index = dir.join("p.oecp");
+    let prj = with_document();
+    write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    let mut tracked = Some(tracked);
+    // Another program changes a page we do not touch (a git pull).
+    let mut theirs = opened.clone();
+    theirs.pages[2].description = "Theirs".into();
+    let other = format!("pages/{}.json", theirs.pages[2].id);
+    change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
+    // Their page stays as they wrote it, every other file is written in the form of this layout.
+    let files = read(&index).unwrap();
+    for (name, content) in split(&ours).unwrap() {
+        assert!(name == other || files[&name] == content, "{name}");
+    }
+    assert!(files[&other] == crate::storage::layout_2_files(&theirs)[&other]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
