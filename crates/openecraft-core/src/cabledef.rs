@@ -130,7 +130,7 @@ pub fn apply(prj: &mut Project, page: usize, id: u64) -> usize {
     if !plan.can_apply() { return plan.kept.len(); }
     for (id, core) in &plan.assignments {
         let Some(w) = prj.pages[page].wires.iter_mut().find(|w| w.id == *id) else { continue };
-        w.cable = def.cable.clone();
+        w.set_cable(def.cable.clone());
         w.core = core.clone();
         (w.core_offset, w.cable_offset) = (None, None);
     }
@@ -156,7 +156,7 @@ pub fn add(prj: &mut Project, page: usize, a: P, b: P, cable: &str) -> u64 {
         named
     };
     let id = prj.new_id();
-    prj.pages[page].cable_defs.push(CableDef { id, a, b, cable: tag, shield: false });
+    prj.pages[page].cable_defs.push(CableDef { id, a, b, cable: tag, shield: false, ..Default::default() });
     apply(prj, page, id);
     id
 }

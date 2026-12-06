@@ -131,7 +131,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    subsetter for PDF fonts), `params` (typed parameters and
    `Text`), `table` (report tables), `parallel` (work spread over the threads), `format_lang`
    (the format language of block properties: lexer, parser, printer, values with units,
-   tree evaluator (the test oracle), compiler to a flat program (`compile`) with constant folding and a cost estimate (`cost`), step budget, `libm` mathematics; knows no model, see "Format
+   tree evaluator (the test oracle), compiler to a flat program (`compile`) with constant folding and a cost estimate (`cost`), step budget, `libm` mathematics, the elements of a format for the visual editor (`elements`: its `let` variables and the parts of its result, edited and given back as text with the unchanged spans copied); knows no model, see "Format
    language on the web target") and `formula`
    (the formulas of project templates, a dialect of `format_lang`: numbers, texts, names,
    operators, functions such as `step`), `issue` (`Issue`, `Severity`; a built-in check's
@@ -432,6 +432,15 @@ and a *limit* that makes the benchmark exit with an error. The editor does not r
 targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
 machines; they are lowered towards the targets as the architecture lands, and a limit never
 goes up without a reason in its commit.
+
+    cargo bench -p openecraft-analysis --bench reads             # 2,000 pages
+    cargo bench -p openecraft-analysis --bench reads -- 1000     # another size
+
+`crates/openecraft-analysis/benches/reads.rs` times every built-in check and report that still
+reads everything (median of three runs) and prints the lines of
+`openecraft/src/conventions/reads_everything.txt` (`kind name milliseconds`, slowest first), the
+order in which their reads are declared; then the reports that declare their reads, asked for the
+first time and again after an edit of what they do not read. It has no limits.
 
 CI (`bench` in `.github/workflows/ci.yml`) runs the 1,000-page project on every push and pull
 request (not in a release). `.github/workflows/bench.yml` also runs the 5,000-page project

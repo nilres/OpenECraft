@@ -1358,6 +1358,10 @@ pub struct SymbolInst {
     /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
     #[serde(skip)]
     pub device: device_ref::DeviceRef,
+    /// The hidden id of the cable of a cable symbol ([`SymbolInst::is_cable_symbol`]), in memory
+    /// only; a cable symbol has no device.
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Symbol specific designation: terminal number, potential name, PLC address,
     /// interruption point name, ...
     pub label: String,
@@ -1467,6 +1471,7 @@ impl SymbolInst {
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
         self.device = Default::default();
+        self.cable_ref = Default::default();
     }
 
     /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
@@ -1594,6 +1599,7 @@ impl Default for SymbolInst {
             mirror: false,
             tag: String::new(),
             device: Default::default(),
+            cable_ref: Default::default(),
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
@@ -1933,6 +1939,9 @@ pub struct Wire {
     /// Tag of the cable this wire is a core of, and the core designation.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`Wire::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     /// Core designation placed by hand: offset from its automatic position.
@@ -1948,6 +1957,13 @@ pub struct Wire {
 }
 
 impl Wire {
+    /// Sets the cable tag. The wire is unbound until [`Project::bind_devices`] (which every
+    /// commit runs) looks the tag up: a tag that is a cable joins that cable.
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+
     /// Cubic handle vectors relative to the corresponding sheet endpoints.
     pub fn bezier_offsets(&self) -> [P; 2] {
         self.bend.unwrap_or([(self.b - self.a) * (1.0 / 3.0), (self.a - self.b) * (1.0 / 3.0)])
@@ -2699,6 +2715,9 @@ pub struct ConnDef {
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`ConnDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -2977,9 +2996,28 @@ pub struct CableDef {
     pub b: P,
     /// Complete tag of the cable.
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`CableDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+}
+
+impl ConnDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+}
+
+impl CableDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]

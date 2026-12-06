@@ -74,7 +74,7 @@ pub(super) fn cables(prj: &mut Project, db: &PartsDb) {
     ] {
         let pi = prj.pages.iter().position(|pg| pg.name == page).unwrap_or_else(|| panic!("page {page}"));
         let w = prj.pages[pi].wires.iter_mut().find(|w| (w.a.x, w.a.y) == a && (w.b.x, w.b.y) == b).unwrap_or_else(|| panic!("wire on {page}"));
-        w.cable = cable.into();
+        w.set_cable(cable);
         w.core = core.into();
     }
 }

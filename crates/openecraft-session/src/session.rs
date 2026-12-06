@@ -619,13 +619,8 @@ impl Session {
     /// frames of a drag). A failing op changes nothing, the earlier ones of the call are
     /// taken back.
     pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
-        for (i, op) in ops.iter().enumerate() {
-            self.prj.writes += 1;
-            if let Err(e) = op.apply(&mut self.prj.project) {
-                ops[..i].iter().rev().for_each(|o| _ = o.inverse().apply(&mut self.prj.project));
-                return Err(e);
-            }
-        }
+        self.prj.writes += ops.len() as u64;
+        self.prj.project.apply_step(&ops)?;
         ops.into_iter().for_each(|op| self.open_op(op));
         Ok(())
     }

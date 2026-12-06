@@ -169,9 +169,9 @@ impl App {
                             ui.add(egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
                         });
                         ui.end_row();
-                        for (label, value, salt) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
+                        for (label, value, id_source) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
                             ui.label(label);
-                            egui::ComboBox::from_id_salt(salt).selected_text(value.title()).show_ui(ui, |ui| {
+                            egui::ComboBox::from_id_salt(id_source).selected_text(value.title()).show_ui(ui, |ui| {
                                 for l in [Labels::Numbers, Labels::ZeroBasedNumbers, Labels::Letters] {
                                     ui.selectable_value(value, l, l.title());
                                 }
