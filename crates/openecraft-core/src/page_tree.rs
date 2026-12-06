@@ -82,7 +82,7 @@ impl Level {
     }
 
     /// Where a page stands at this level, computed once per page ([`cmp_keys`]).
-    fn key(self, s: &Structures, order: &IdentifierOrder, page: &Page) -> Key {
+    fn place_of(self, s: &Structures, order: &IdentifierOrder, page: &Page) -> Key {
         let id = self.of(page);
         match self {
             Level::Aspect(a) => Key::Aspect(!id.is_empty(), order.rank(a, &id)),
@@ -235,7 +235,7 @@ pub fn sort_pages(prj: &mut Project) -> bool {
     let mut order: Vec<usize> = (0..prj.pages.len()).collect();
     let s = &prj.structures;
     let identifiers = s.identifier_order();
-    let keys: Vec<Vec<Key>> = prj.pages.iter().map(|pg| levels.iter().map(|l| l.key(s, &identifiers, pg)).collect()).collect();
+    let keys: Vec<Vec<Key>> = prj.pages.iter().map(|pg| levels.iter().map(|l| l.place_of(s, &identifiers, pg)).collect()).collect();
     order.sort_by(|&a, &b| {
         section(prj, a)
             .cmp(&section(prj, b))
