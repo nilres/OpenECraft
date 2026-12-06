@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Smaller PDF exports:** an image shown on several pages, such as the logo of a
+  title block, is written into the PDF once and shared by the pages, and images and
+  attached files are ASCII85 encoded instead of hex (1.25 instead of 2 characters a
+  byte). A project of eight pages with a logo in its title block shrinks from 8.2 MB
+  to 0.5 MB; the pages look the same.
 - **Polish texts of copper bars and drilling patterns:** the checks of copper bars and
   busbars, the drilling pattern report (holes, slotted holes, threads, holes and
   cutouts) and the bill of materials options of assigned parts are translated into

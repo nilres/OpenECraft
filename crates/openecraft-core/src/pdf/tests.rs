@@ -112,6 +112,54 @@ fn images_become_xobjects() {
     assert!(!pdf.contains("(alpha.png) Tj"));
 }
 
+/// Decodes ASCII85 up to its end marker `~>`.
+fn from_ascii85(text: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut group = Vec::new();
+    for c in text[..text.find("~>").unwrap()].bytes() {
+        if c == b'z' && group.is_empty() {
+            out.extend_from_slice(&[0; 4]);
+            continue;
+        }
+        group.push(c - b'!');
+        if group.len() == 5 {
+            let v = group.iter().fold(0u32, |v, d| v * 85 + *d as u32);
+            out.extend_from_slice(&v.to_be_bytes());
+            group.clear();
+        }
+    }
+    if !group.is_empty() {
+        let n = group.len();
+        group.resize(5, 84);
+        let v = group.iter().fold(0u32, |v, d| v * 85 + *d as u32);
+        out.extend_from_slice(&v.to_be_bytes()[..n - 1]);
+    }
+    out
+}
+
+#[test]
+fn an_image_on_several_pages_is_written_once() {
+    let mut prj = crate::model::Project::default();
+    crate::ops::add_page(&mut prj, crate::model::PageKind::Schematic, 1);
+    let jpeg = [0xFF, 0xD8, 0xFF, 0xC0, 0, 11, 8, 0, 1, 0, 2, 3, 0, 0, 0, 0xFF, 0xD9];
+    for page in 0..2 {
+        crate::graphics::add_image(&mut prj, page, crate::geom::p(20.0, 20.0), "logo.jpg", &jpeg, 40.0, "");
+        crate::graphics::add_image(&mut prj, page, crate::geom::p(80.0, 20.0), "logo.jpg", &jpeg, 40.0, "");
+    }
+    crate::graphics::add_image(&mut prj, 1, crate::geom::p(140.0, 20.0), "alpha.png", &png(6), 40.0, "");
+    let pdf = document(&prj);
+    assert_eq!(pdf.matches("/Type /Page ").count(), 2);
+    // The JPEG once for four uses, the PNG with its soft mask.
+    assert_eq!(pdf.matches("/Subtype /Image").count(), 3);
+    let jpeg_obj = pdf[..pdf.find("/DCTDecode").unwrap()].rsplit(" 0 obj\n").nth(1).unwrap().rsplit('\n').next().unwrap().to_string();
+    assert_eq!(pdf.matches(&format!("/Im0 {jpeg_obj} 0 R /Im1 {jpeg_obj} 0 R")).count(), 2, "both pages use the same object twice");
+    // The data is ASCII85 and decodes to the file.
+    let body = &pdf[pdf.find("/DCTDecode").unwrap()..];
+    let data = &body[body.find("stream\n").unwrap() + 7..];
+    assert_eq!(from_ascii85(data), jpeg);
+    assert!(!pdf.contains("ASCIIHexDecode"));
+}
+
 #[test]
 fn palette_png_transparency_is_preserved_as_a_soft_mask() {
     let mut bytes=Vec::new();
