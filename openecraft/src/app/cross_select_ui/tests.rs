@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use crate::panel_ui::View;
+use openecraft_core::cross_select::LayoutPick;
+use std::collections::BTreeSet;
 use openecraft_core::panel;
 
 /// The editor with the demo project open and analysed.

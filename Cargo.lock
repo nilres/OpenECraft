@@ -3576,8 +3576,10 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-kicad",
+ "openecraft-panes",
  "openecraft-parts",
  "openecraft-pdf",
+ "openecraft-remote",
  "openecraft-scan",
  "openecraft-session",
  "openecraft-shell",
@@ -3921,6 +3923,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-panes"
+version = "0.1.5"
+dependencies = [
+ "eframe",
+ "egui",
+ "egui_tiles",
+ "image",
+ "log",
+ "openecraft-aml",
+ "openecraft-analysis",
+ "openecraft-api",
+ "openecraft-assistant",
+ "openecraft-canvas",
+ "openecraft-client",
+ "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-edz",
+ "openecraft-formats",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
+ "openecraft-parts",
+ "openecraft-pdf",
+ "openecraft-remote",
+ "openecraft-scan",
+ "openecraft-session",
+ "openecraft-shell",
+ "openecraft-step",
+ "openecraft-ui",
+ "openecraft-view",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-parts"
 version = "0.1.5"
 dependencies = [
@@ -4014,6 +4051,21 @@ dependencies = [
 [[package]]
 name = "openecraft-query"
 version = "0.1.5"
+
+[[package]]
+name = "openecraft-remote"
+version = "0.1.5"
+dependencies = [
+ "egui",
+ "log",
+ "openecraft-client",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-session",
+ "openecraft-ui",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "openecraft-scan"

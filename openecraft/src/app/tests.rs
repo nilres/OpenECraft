@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn tablet_mode_of_a_wiring_start_is_not_stored() {

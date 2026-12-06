@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use openecraft_i18n::tr;
+use super::super::App;
+use openecraft_core::rules::{self, RuleSet};
 
 fn app() -> (egui::Context, App) {
     let ctx = egui::Context::default();

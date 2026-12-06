@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::dock::{LeftTab, Pane, ToolPane};
+use openecraft_core::search::{self, Kind, Query};
 
 #[test]
 fn replacing_a_project_discards_page_references_but_keeps_find_criteria() {

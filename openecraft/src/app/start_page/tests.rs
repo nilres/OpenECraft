@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 use crate::ribbon::Page;
 
 fn app() -> (App, egui::Context) {

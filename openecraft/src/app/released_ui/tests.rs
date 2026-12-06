@@ -1,4 +1,7 @@
-use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_core::engine::Origin;
+use openecraft_core::model::Project;
 use openecraft_core::{ops, revision, subproject};
 
 fn released_app() -> (App, String) {

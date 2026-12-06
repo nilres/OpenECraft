@@ -1,7 +1,3 @@
-//! PLC hardware window: stations with racks and modules, bus systems with the port
-//! connections and a topology view, device descriptions, automatic configuration and
-//! the exchange with PLC programming systems (AutomationML, IEC 61131-3).
-
 use openecraft_core::plc_hw::HardwareExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
@@ -14,55 +10,7 @@ use openecraft_core::plc;
 use openecraft_aml::aml;
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
 use serde_json::json;
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-enum Tab {
-    #[default]
-    Stations,
-    Bus,
-    Descriptions,
-}
-
-#[derive(Default)]
-pub struct PlcUi {
-    pub open: bool,
-    tab: Tab,
-    station: String,
-    rename: String,
-    new_a: PortRef,
-    new_b: PortRef,
-    new_cable: String,
-    /// The automatic configuration creates no bus cables.
-    no_cables: bool,
-}
-
-enum Action {
-    Auto,
-    ExportAml,
-    ImportAml,
-    ExportIec,
-    ImportDescriptions,
-    AddStation,
-    RemoveStation(String),
-    Rename(String, String),
-    Scheme(usize, Scheme),
-    AddCard(String),
-    Card(String, PlcCard),
-    AddNetwork,
-    RemoveNetwork(String),
-    Connect,
-    Disconnect(usize),
-    CreateCables,
-}
-
-fn combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: &mut String, options: &[String], width: f32) {
-    egui::ComboBox::from_id_salt(id).width(width).selected_text(value.as_str()).show_ui(ui, |ui| {
-        ui.selectable_value(value, String::new(), "–");
-        for o in options {
-            ui.selectable_value(value, o.clone(), o);
-        }
-    });
-}
+pub(crate) use openecraft_panes::app::plc_ui::*;
 
 impl App {
     pub(super) fn plc_hw_pane(&mut self, ui: &mut egui::Ui) {
@@ -575,11 +523,6 @@ impl App {
             },
         }
     }
-}
-
-/// The op that sets the PLC hardware of the project, now `before`, to `after`.
-fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
 }
 
 #[cfg(test)]

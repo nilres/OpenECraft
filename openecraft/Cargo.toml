@@ -50,6 +50,8 @@ openecraft-aml = { path = "../crates/openecraft-aml" }
 openecraft-integration = { path = "../crates/openecraft-integration" }
 openecraft-pdf = { path = "../crates/openecraft-pdf" }
 openecraft-dwg = { path = "../crates/openecraft-dwg" }
+openecraft-remote = { path = "../crates/openecraft-remote" }
+openecraft-panes = { path = "../crates/openecraft-panes" }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"
