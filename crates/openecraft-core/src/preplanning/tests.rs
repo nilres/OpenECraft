@@ -123,5 +123,10 @@ fn a_segment_of_id_0_is_not_the_parent_of_the_top_level() {
     prj.preplanning.segments.push(Segment { id: 0, name: "Zero".into(), ..Default::default() });
     let plant = add_segment(&mut prj, 0, "Plant");
     let unit = add_segment(&mut prj, plant, "Unit");
+    prj.preplanning.segments.iter_mut().find(|s| s.id == 0).unwrap().location = "Z9".into();
+    segment_mut(&mut prj, plant).unwrap().function = "A1".into();
+    let d = device("-M1", 1.0);
     assert_eq!((path(&prj, 0), path(&prj, unit)), ("Zero".to_string(), "Plant/Unit".to_string()));
+    assert_eq!(structure(&prj, unit), ("A1".to_string(), String::new()), "nothing inherited from the segment of id 0");
+    assert_eq!(full_tag(&prj, unit, &d), full_tag(&prj, plant, &d));
 }

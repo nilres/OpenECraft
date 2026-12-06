@@ -121,6 +121,9 @@ pub fn structure(prj: &Project, id: u64) -> (String, String) {
         if location.is_empty() {
             location = s.location.clone();
         }
+        if s.parent == 0 {
+            break;
+        }
         at = s.parent;
     }
     (function, location)

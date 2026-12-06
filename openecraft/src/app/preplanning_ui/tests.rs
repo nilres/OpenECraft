@@ -67,6 +67,11 @@ fn every_action_is_one_undo_step() {
     run(&mut session, &mut st, Action::AddDevice(plant));
     let tags = |s: &Session, id| pp::segment(&s.prj, id).unwrap().devices.iter().map(|d| d.tag.clone()).collect::<Vec<_>>();
     assert_eq!(tags(&session, plant), ["-M50", "-M1"]);
+    // A tag cleared in its field: the row is still removed.
+    let mut pre = session.prj.preplanning.clone();
+    pre.segments[0].devices[1].tag.clear();
+    open_edit(&mut session, &mut st, pre);
+    session.commit(true);
     run(&mut session, &mut st, Action::RemoveDevice(plant, 1));
     assert_eq!(tags(&session, plant), ["-M50"]);
     run(&mut session, &mut st, Action::SaveTemplate(plant, " Pump ".into()));
@@ -140,6 +145,9 @@ fn refused_actions_change_nothing_and_say_why() {
         (Action::ApplyTemplate(902, "None".into()), tr_fmt!("No segment template named {}", "None")),
         (Action::RemoveSegment(4242), tr("Unknown segment").to_string()),
     ];
+    // The whole pane draws the project, tree included.
+    frame(&mut session, &plugins, &mut st, &macros);
+    assert_eq!((project(&session), session.history.rev), (before.clone(), rev));
     for (action, why) in cases {
         preplanning_action(&mut session, &plugins, &mut st, &macros, action.clone());
         assert_eq!(st.message, why, "{action:?}");

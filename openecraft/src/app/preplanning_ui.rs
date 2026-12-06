@@ -215,7 +215,7 @@ fn add_segment(session: &mut Session, plugins: &Plugins, parent: u64) -> Result<
     args["name"] = name.clone().into();
     command(session, plugins, "add_segment", args)?;
     // The command refuses a name the parent has already: the new segment is the one of that name.
-    Ok(session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map_or(0, |s| s.id))
+    session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map(|s| s.id).ok_or_else(|| tr("Unknown segment").into())
 }
 
 /// Generates the pages of the segment `root` (`None`: of all segments) as one undo step; gives the message.
@@ -228,6 +228,7 @@ fn generate(session: &mut Session, macros: &MacroLibrary, root: Option<u64>) -> 
             Some(id) => vec![id],
             None => prj.preplanning.segments.iter().filter(|s| s.parent == 0).map(|s| s.id).collect(),
         };
+        roots.sort_unstable();
         roots.dedup();
         let (mut pages, mut missing) = (Vec::new(), Vec::new());
         for r in roots {
