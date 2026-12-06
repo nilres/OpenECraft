@@ -360,8 +360,8 @@ type Maps<'a> = (std::collections::HashMap<&'a str, u64>, std::collections::Hash
 
 /// The cables of a project by tag and by id, looked up while holders are bound or refreshed: one
 /// pass over `Project::cables`, made when the first holder asks (a project whose holders name no
-/// cable never pays it), so that no wire searches the list. Of two cables with one tag the first is
-/// the one [`Project::cable`] finds.
+/// cable never pays it), so that no wire searches the list. A tag names the first cable that has it,
+/// the one [`Project::cable`] finds, and no cable when that one's id is 0 or held by two cables.
 pub(crate) struct Cables<'a> {
     cables: &'a [crate::model::Cable],
     maps: std::cell::OnceCell<Maps<'a>>,
@@ -384,9 +384,10 @@ impl<'a> Cables<'a> {
             }
             // An id of two cables binds no holder: they stay with their texts.
             by_id.retain(|id, _| !shared.contains(id));
-            for c in self.cables.iter().filter(|c| by_id.contains_key(&c.id)) {
+            for c in self.cables {
                 by_tag.entry(c.tag.as_str()).or_insert(c.id);
             }
+            by_tag.retain(|_, id| by_id.contains_key(id));
             (by_tag, by_id)
         })
     }

@@ -739,8 +739,13 @@ fn tag_text_writes(text: &str) -> usize {
 }
 
 /// Writes to the text field `field` (`.tag`, `.cable`) of a source text; `&mut x.field` counts
-/// when `count_borrowed` is set.
+/// when `count_borrowed` is set. An element of a tuple that is assigned (`(w.cable, w.core) = …`)
+/// and `+=` count as assignments, the methods of `String` that change it as edits.
 fn field_text_writes(text: &str, field: &str, count_borrowed: bool) -> usize {
+    const EDITS: [&str; 14] = [
+        ".clear(", ".push_str(", ".push(", ".insert(", ".insert_str(", ".truncate(", ".retain(", ".replace_range(", ".drain(", ".extend(", ".pop(",
+        ".remove(", ".make_ascii_uppercase(", ".make_ascii_lowercase(",
+    ];
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
         let mut at = 0;
@@ -753,13 +758,30 @@ fn field_text_writes(text: &str, field: &str, count_borrowed: bool) -> usize {
             }
             let after = after.trim_start_matches(' ');
             let holder = line[..i].trim_end_matches(|c: char| c.is_alphanumeric() || "_.[]".contains(c));
-            let assigned = after.starts_with('=') && !after.starts_with("==");
+            let assigned = (after.starts_with('=') && !after.starts_with("==")) || after.starts_with("+=") || in_assigned_tuple(line, i, at);
             let borrowed = count_borrowed && holder.ends_with("&mut ");
-            let edited = [".clear(", ".push_str(", ".push(", ".insert("].iter().any(|m| after.starts_with(m));
+            let edited = EDITS.iter().any(|m| after.starts_with(m));
             n += usize::from(assigned || borrowed || edited);
         }
     }
     n
+}
+
+/// Whether `line[start..end]` is an element of a tuple on the left of `=`: `(a.x, b) = …`.
+fn in_assigned_tuple(line: &str, start: usize, end: usize) -> bool {
+    let element = |c: char| c.is_alphanumeric() || " _.,[]".contains(c);
+    let before = &line[..start];
+    let Some(open) = before.rfind('(') else { return false };
+    if !before[open + 1..].chars().all(element) {
+        return false;
+    }
+    let rest = &line[end..];
+    let Some(close) = rest.find(')') else { return false };
+    if !rest[..close].chars().all(element) || !(before[open + 1..].contains(',') || rest[..close].contains(',')) {
+        return false;
+    }
+    let after = rest[close + 1..].trim_start();
+    after.starts_with('=') && !after.starts_with("==")
 }
 
 #[test]
@@ -829,6 +851,17 @@ fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 #[test]
 fn the_layout_text_guard_counts_writes_only() {
     assert_eq!(field_text_writes("e.device_tag = x;\nif a.device_tag == b {}\nlet d = &mut e.device_tag;\nf.device_tag.clear();", ".device_tag", false), 2);
+}
+
+#[test]
+fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string() {
+    let writes = |text: &str| field_text_writes(text, ".cable", true);
+    assert_eq!(writes("(w.cable, w.core) = Default::default();"), 1);
+    assert_eq!(writes("(w.core, w.cable) = (a, b);"), 1);
+    assert_eq!(writes("w.cable += \"x\";"), 1);
+    assert_eq!(writes("w.cable.truncate(2);\nw.cable.retain(|c| c != ' ');\nw.cable.replace_range(..1, \"-\");\nw.cable.insert_str(0, \"=\");"), 4);
+    // Reading in a tuple, a call or a comparison writes nothing.
+    assert_eq!(writes("let t = (w.cable, w.core);\nf(w.cable, 1);\nif (a.cable, b) == c {}\nmatch (w.cable, x) {}"), 0);
 }
 
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
