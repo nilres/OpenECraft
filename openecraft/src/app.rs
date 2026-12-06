@@ -67,6 +67,7 @@ mod start_page;
 mod status_bar;
 mod windows;
 mod xref_ui;
+mod ref_drawings_ui;
 mod wires_ui;
 mod compare_ui;
 mod engineering;

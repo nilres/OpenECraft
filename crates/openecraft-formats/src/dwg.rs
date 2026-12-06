@@ -114,6 +114,16 @@ pub fn pages_drawing(prj: &Project, an: &openecraft_core::analysis::Analysis, pa
     Ok(doc)
 }
 
+/// The page `page` in the coordinates of its reference drawing `id` as a drawing of
+/// AutoCAD 2004 ([`openecraft_core::dxf::page_dxf_in_reference`]).
+pub fn reference_drawing(prj: &Project, an: &openecraft_core::analysis::Analysis, page: usize, id: u64, with_reference: bool, blocks: bool) -> Result<CadDocument, String> {
+    let dxf = openecraft_core::dxf::page_dxf_in_reference(prj, an, page, id, with_reference, blocks)?;
+    let mut doc = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).and_then(|r| r.read()).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
+    doc.version = VERSION;
+    (doc.header.insertion_units, doc.header.measurement) = (4, 1);
+    Ok(doc)
+}
+
 /// [`pages_drawing`] as an ASCII DXF drawing of AutoCAD 2004.
 pub fn pages_dxf_2004(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
     ascii_dxf(&pages_drawing(prj, an, pages, blocks)?)
@@ -253,7 +263,7 @@ pub fn sheets_dxf(prj: &Project, an: &openecraft_core::analysis::Analysis, pages
 
 /// A drawing as an ASCII DXF file: characters beyond ASCII as `\U+XXXX`, so the text
 /// means the same in the code page the drawing names.
-fn ascii_dxf(doc: &CadDocument) -> Result<String, String> {
+pub(crate) fn ascii_dxf(doc: &CadDocument) -> Result<String, String> {
     let dxf = written_dxf(doc).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
     let mut out = String::with_capacity(dxf.len());
     for c in dxf.chars() {
@@ -283,6 +293,26 @@ pub fn nc_dwg(prj: &Project, enc: usize, sheet: impl Into<openecraft_core::panel
 /// [`dxf_import::import_page`]).
 pub fn import_page(prj: &mut Project, dwg: &[u8], description: &str, after: usize, opts: DxfOptions) -> Result<DxfImport, String> {
     dxf_import::import_page(prj, &to_dxf(dwg)?, description, after, opts)
+}
+
+/// A DXF or DWG drawing as DXF text, told apart by the content.
+pub fn drawing_dxf(bytes: &[u8]) -> Result<String, String> {
+    if is_dwg(bytes) { to_dxf(bytes) } else { Ok(dxf_text(bytes).into_owned()) }
+}
+
+/// The modification time (seconds since 1970) and the size of a file; 0 where unknown.
+pub fn file_stamp(path: &std::path::Path) -> (u64, u64) {
+    let Ok(meta) = std::fs::metadata(path) else { return (0, 0) };
+    let modified = meta.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |d| d.as_secs());
+    (modified, meta.len())
+}
+
+/// Reads the DXF or DWG file of a reference drawing: its drawing as DXF text, its
+/// modification time and its size ([`file_stamp`]).
+pub fn read_linked(path: &std::path::Path) -> Result<(String, u64, u64), String> {
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+    let (modified, size) = file_stamp(path);
+    Ok((drawing_dxf(&bytes)?, modified, size))
 }
 
 /// Imports a DXF or DWG drawing, told apart by the content.

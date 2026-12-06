@@ -123,7 +123,7 @@ pub static TABS: &[Tab] = &[
             ),
             g("dimensions", tr_const!("Dimension"), &[S(C::DimAligned), S(C::DimHorizontal), S(C::DimVertical)]),
             g("review", tr_const!("Review"), &[L(C::CommentTool), S(C::Markup)]),
-            g("page", tr_const!("Page"), &[S(C::NewDocumentPage), S(C::ImportDrawing)]),
+            g("page", tr_const!("Page"), &[S(C::NewDocumentPage), S(C::ImportDrawing), S(C::InsertRefDrawing), S(C::ReloadRefDrawings)]),
         ],
     },
     Tab {

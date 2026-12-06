@@ -29,8 +29,8 @@ impl Plugin for Buildings {
     }
 }
 
-const BUILDING: &str = tr_const!("Building (location, e.g. +B1)");
-const LEVEL: &str = tr_const!("Level: its name or number (1 = the lowest)");
+pub(crate) const BUILDING: &str = tr_const!("Building (location, e.g. +B1)");
+pub(crate) const LEVEL: &str = tr_const!("Level: its name or number (1 = the lowest)");
 const MIN_ROOM: &str = tr_const!("Smallest room kept, m² (default 1; kept with the floor plan)");
 const SHAFT: &str = tr_const!("Shaft: its name");
 const LINK: &str = tr_const!("Link between buildings: its name");
@@ -619,12 +619,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-fn building_arg(prj: &Project, a: &Args, name: &str) -> Result<usize, String> {
+pub(crate) fn building_arg(prj: &Project, a: &Args, name: &str) -> Result<usize, String> {
     let key = a.req(name);
     bld::building_index(&prj.layout, key).ok_or_else(|| tr_fmt!("No building named {}", key))
 }
 
-fn level_arg(prj: &Project, bi: usize, key: &str) -> Result<u64, String> {
+pub(crate) fn level_arg(prj: &Project, bi: usize, key: &str) -> Result<u64, String> {
     let b = &prj.layout.buildings[bi];
     bld::level_index(b, key).map(|li| b.levels[li].id).ok_or_else(|| tr_fmt!("No level {} in {}", key, b.name))
 }

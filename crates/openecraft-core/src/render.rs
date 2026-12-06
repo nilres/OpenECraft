@@ -52,6 +52,12 @@ pub trait Draw {
     fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
         self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
     }
+    /// The part of the page that can be seen and how many pixels a millimetre of the
+    /// page has there (on screen); none: everything is drawn (exports). Large
+    /// reference drawings leave out what lies outside or is too small to see.
+    fn view(&self) -> Option<(R, f32)> {
+        None
+    }
     /// Marks the area `min`..`max` as a link to another page (PDF export).
     fn link(&mut self, _min: P, _max: P, _page: usize) {}
     /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
@@ -129,6 +135,7 @@ fn link_text(d: &mut dyn Draw, pos: P, text: &str, size: f32, h: Anchor, page: u
 mod cable_labels;
 mod drilling;
 mod model_view;
+pub mod ref_drawing;
 pub mod installation_plan;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
 
@@ -166,6 +173,10 @@ pub struct Opts {
     pub screen: bool,
     /// Draw the macro boxes (on screen only).
     pub macro_boxes: bool,
+    /// Leave out the reference drawings.
+    pub hide_ref_drawings: bool,
+    /// Leave out the plot frame and the title block (the page's own elements alone).
+    pub hide_frame: bool,
 }
 
 /// Draws a complete page including frame and title block.
@@ -177,8 +188,15 @@ pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pa
 /// The editor shares one page layout between drawing, hit testing and dragging.
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
-    draw_frame(d, prj, page_i);
-    crate::forms::draw_stamp(d, prj, page_i);
+    if !opts.hide_ref_drawings {
+        for r in &page.ref_drawings {
+            ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
+        }
+    }
+    if !opts.hide_frame {
+        draw_frame(d, prj, page_i);
+        crate::forms::draw_stamp(d, prj, page_i);
+    }
     let frame = crate::frame::of_page(prj, page_i);
     match page.kind {
         PageKind::Cover => draw_cover(d, prj, &frame),
@@ -195,7 +213,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, &page.model, &frame),
-        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame),
+        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
         PageKind::Document => crate::document::draw(d, &frame, page.document.as_ref()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }

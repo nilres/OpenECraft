@@ -227,6 +227,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   o un escenario del proyecto (`--scenario`) sobre el circuito en reposo y responde con lo
   que encontraron las expectativas y el estado de los aparatos; `simulation_step` continúa
   donde terminó la llamada anterior ([simulación de circuitos](features/simulation.md)).
+- **Dibujos de referencia**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
+  coloca un DXF o DWG de otro oficio bajo una página (`--building`, `--level`: bajo un
+  nivel), vinculado al archivo y guardado como copia incrustada;
+  `reload_reference_drawings` (`--changed`: solo aquellos cuyo archivo cambió) vuelve a
+  leer los archivos vinculados, `set_reference_drawing` mueve, escala y gira uno y cambia
+  sus capas. `export --format dxf --options "reference=ground"` escribe la página en las
+  coordenadas de ese dibujo
+  ([dibujos de referencia](features/data-exchange.md#salida--intercambio-de-datos)).
 
 El servidor MCP es el `openecraft-cli` de los paquetes: en Windows el componente del
 instalador *Línea de comandos y servidor MCP para agentes de IA* (tipo de instalación

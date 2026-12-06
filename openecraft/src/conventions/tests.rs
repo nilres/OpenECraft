@@ -442,7 +442,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
     ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "plotstyle", "render", "symbols", "text"]),
     ("pdf_comments", &["geom", "model", "review"]),
@@ -451,8 +451,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("macro_boxes", &["geom", "macros", "model", "ops", "routing"]),
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macros", "model", "structure"]),
-    ("dxf", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
+    ("dxf", &["analysis", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text"]),
     ("dxf_import", &["dxf", "frame", "geom", "model", "ops", "symbols"]),
+    ("ref_drawing", &["document", "dxf_import", "frame", "geom", "model", "symbols", "zip"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("importers", &["epr", "ext", "params"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
@@ -526,7 +527,7 @@ const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "ttf"]),
     ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "model", "parts", "solidcraft"]),
-    ("exporters", &["crate::dwg", "crate::export3d", "crate::pdf", "dxf", "exporters", "ext", "page_select", "params"]),
+    ("exporters", &["crate::dwg", "crate::export3d", "crate::pdf", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing"]),
     ("simulation", &["analysis", "crate::pdf", "model", "simulation"]),
 ];
 

@@ -12,6 +12,8 @@ use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::Project;
 use openecraft_core::page_templates;
+use openecraft_core::ref_drawing::{self, Owner, RefDrawing, RefLayer};
+use super::buildings::{BUILDING, LEVEL};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -182,6 +184,68 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes a page template of the project"),
         params: &[param("name", Kind::Str, tr_const!("Name of the template"))],
         run: delete_page_template,
+    },
+    CtxSpec {
+        name: "list_reference_drawings",
+        help: tr_const!("Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers"),
+        params: &[
+            optional("page", Kind::Str, tr_const!("Only those of this page")),
+            optional("building", Kind::Str, BUILDING),
+            optional("level", Kind::Str, LEVEL),
+        ],
+        run: |c, a| list_reference_drawings(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_reference_drawing",
+        help: tr_const!("Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed"),
+        params: &[
+            param("reference", Kind::Str, REFERENCE),
+            optional("name", Kind::Str, tr_const!("New name")),
+            optional("path", Kind::Str, tr_const!("Linked file, relative to the project folder or absolute")),
+            optional("x", Kind::Num, tr_const!("Where the drawing's origin lies: x in mm of the page (of the building under a level)")),
+            optional("y", Kind::Num, tr_const!("Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)")),
+            optional("scale", Kind::Num, tr_const!("Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)")),
+            optional("angle", Kind::Num, tr_const!("Turn about the origin in degrees, counter-clockwise")),
+            optional("fade", Kind::Int, tr_const!("How faint it is drawn, per cent towards the paper (0: in its own colours)")),
+            optional("show", Kind::Str, tr_const!("Layers to show, separated by commas (* for all)")),
+            optional("hide", Kind::Str, tr_const!("Layers to hide, separated by commas (* for all)")),
+            optional("print", Kind::Str, tr_const!("Layers to print, separated by commas (* for all)")),
+            optional("no_print", Kind::Str, tr_const!("Layers not to print, separated by commas (* for all)")),
+        ],
+        run: set_reference_drawing,
+    },
+    CtxSpec {
+        name: "insert_reference_drawing",
+        help: tr_const!("Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)"),
+        params: &[
+            param("dxf", Kind::Str, DXF),
+            param("file", Kind::Str, tr_const!("The linked file, relative to the project folder or absolute")),
+            optional("page", Kind::Str, tr_const!("Page to put it under")),
+            optional("building", Kind::Str, BUILDING),
+            optional("level", Kind::Str, LEVEL),
+            optional("name", Kind::Str, tr_const!("Name (default: the name of the file)")),
+            optional("modified", Kind::Int, MODIFIED),
+            optional("size", Kind::Int, SIZE),
+        ],
+        run: insert_reference_drawing,
+    },
+    CtxSpec {
+        name: "update_reference_drawing",
+        help: tr_const!("Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)"),
+        params: &[
+            param("reference", Kind::Str, REFERENCE),
+            param("dxf", Kind::Str, DXF),
+            optional("file", Kind::Str, tr_const!("The file the new revision was read from, to link instead (default: the linked file stays)")),
+            optional("modified", Kind::Int, MODIFIED),
+            optional("size", Kind::Int, SIZE),
+        ],
+        run: update_reference_drawing,
+    },
+    CtxSpec {
+        name: "delete_reference_drawing",
+        help: tr_const!("Removes a reference drawing from its page or level"),
+        params: &[param("reference", Kind::Str, REFERENCE)],
+        run: delete_reference_drawing,
     },
 ];
 
@@ -546,6 +610,189 @@ fn delete_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("No page template named {}", name));
         }
         Ok(json!({ "deleted": name }))
+    })
+}
+
+
+const REFERENCE: &str = tr_const!("Reference drawing: its id, or its name if no other has it");
+const DXF: &str = tr_const!("The drawing as DXF text");
+const MODIFIED: &str = tr_const!("Modification time of the linked file, seconds since 1970");
+const SIZE: &str = tr_const!("Size of the linked file in bytes");
+
+/// The modification time and size of the linked file the options give.
+fn stamp(a: &Args) -> Result<(u64, u64), String> {
+    Ok((int_in(a, "modified", 0, i64::MAX)?.unwrap_or(0) as u64, int_in(a, "size", 0, i64::MAX)?.unwrap_or(0) as u64))
+}
+
+/// What reading a drawing found, with the reference drawing.
+fn read_json(prj: &Project, id: u64, read: &ref_drawing::Read) -> Value {
+    let mut v = ref_drawing::find(prj, id).map_or(Value::Null, |(owner, r)| ref_drawing_json(prj, owner, r));
+    v["not_shown"] = json!(read.skipped);
+    v
+}
+
+fn insert_reference_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let owner = ref_owner(prj, a)?;
+        let (modified, size) = stamp(a)?;
+        let (id, read) = ref_drawing::add(prj, owner, a.req("file"), a.req("dxf"))?;
+        if let Some(r) = ref_drawing::find_mut(prj, id) {
+            (r.modified, r.size) = (modified, size);
+            if let Some(name) = a.str("name").map(str::trim).filter(|n| !n.is_empty()) {
+                r.name = name.into();
+            }
+        }
+        Ok(read_json(prj, id, &read))
+    })
+}
+
+fn update_reference_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = ref_arg(prj, a.req("reference"))?;
+        let (modified, size) = stamp(a)?;
+        let r = ref_drawing::find_mut(prj, id).ok_or_else(|| tr_fmt!("No reference drawing {}", id))?;
+        if let Some(file) = a.str("file").map(str::trim).filter(|f| !f.is_empty()) {
+            r.path = file.replace('\\', "/");
+        }
+        let file = match r.path.rsplit('/').next().filter(|f| !f.is_empty()) {
+            Some(f) => f.to_string(),
+            None => r.name.clone(),
+        };
+        let read = ref_drawing::load(r, &file, a.req("dxf"))?;
+        (r.modified, r.size) = (modified, size);
+        Ok(read_json(prj, id, &read))
+    })
+}
+
+/// Where a reference drawing goes or is looked for: the page `page`, or the level
+/// `level` of the building `building`.
+pub fn ref_owner(prj: &Project, a: &Args) -> Result<Owner, String> {
+    match (a.str("page"), a.str("level")) {
+        (Some(page), None) => Ok(Owner::Page(page_index(prj, page)?)),
+        (None, Some(level)) => {
+            let bi = super::buildings::building_arg(prj, a, "building")?;
+            Ok(Owner::Level(super::buildings::level_arg(prj, bi, level)?))
+        }
+        _ => Err(tr("Give either a page or a building and a level").into()),
+    }
+}
+
+/// The reference drawing `key`: its id, or its name (any case) if no other has it.
+pub fn ref_arg(prj: &Project, key: &str) -> Result<u64, String> {
+    let key = key.trim();
+    let all = ref_drawing::all(prj);
+    if let Some((_, r)) = all.iter().find(|(_, r)| key.parse::<u64>().is_ok_and(|id| id == r.id)) {
+        return Ok(r.id);
+    }
+    let named: Vec<u64> = all.iter().filter(|(_, r)| r.name.eq_ignore_ascii_case(key)).map(|(_, r)| r.id).collect();
+    match named[..] {
+        [id] => Ok(id),
+        [] => Err(tr_fmt!("No reference drawing {}", key)),
+        _ => Err(tr_fmt!("{} names several reference drawings; give its id", key)),
+    }
+}
+
+/// A reference drawing as JSON: where it is, its placement, its layers and what its
+/// drawing holds.
+pub fn ref_drawing_json(prj: &Project, owner: Owner, r: &RefDrawing) -> Value {
+    let decoded = ref_drawing::geometry(r);
+    let mut v = json!({
+        "id": r.id,
+        "name": r.name,
+        "path": r.path,
+        "x": r.at.x,
+        "y": r.at.y,
+        "scale": r.scale,
+        "angle": r.angle,
+        "fade": r.fade,
+        "layers": r.layers.iter().map(|l| json!({ "name": l.name, "visible": l.visible, "print": l.print })).collect::<Vec<_>>(),
+    });
+    match owner {
+        Owner::Page(i) => v["page"] = json!(prj.pages[i].name),
+        Owner::Level(id) => {
+            if let Some((bi, li)) = openecraft_core::panel::buildings::find_level(&prj.layout, id) {
+                let b = &prj.layout.buildings[bi];
+                (v["building"], v["level"]) = (json!(b.name), json!(b.levels[li].name));
+            }
+        }
+    }
+    match decoded.as_ref() {
+        Ok(g) => {
+            v["elements"] = json!(g.items.len());
+            v["bounds"] = json!({ "min": xy(g.bounds.min), "max": xy(g.bounds.max) });
+        }
+        Err(e) => v["error"] = json!(e),
+    }
+    v
+}
+
+fn list_reference_drawings(prj: &Project, a: &Args) -> Result<Value, String> {
+    let only = if a.str("page").is_some() || a.str("level").is_some() { Some(ref_owner(prj, a)?) } else { None };
+    let list: Vec<Value> = ref_drawing::all(prj).into_iter().filter(|(o, _)| only.is_none_or(|w| w == *o)).map(|(o, r)| ref_drawing_json(prj, o, r)).collect();
+    Ok(json!(list))
+}
+
+/// Switches the layers named in the option `key` of `r` (`*`: all) with `f`.
+fn switch_layers(r: &mut RefDrawing, a: &Args, key: &str, f: impl Fn(&mut RefLayer)) -> Result<(), String> {
+    let Some(names) = a.str(key) else { return Ok(()) };
+    for name in names.split(',').map(str::trim).filter(|n| !n.is_empty()) {
+        let mut hit = false;
+        for l in r.layers.iter_mut().filter(|l| name == "*" || l.name.eq_ignore_ascii_case(name)) {
+            f(l);
+            hit = true;
+        }
+        if !hit {
+            return Err(tr_fmt!("The reference drawing {} has no layer {}", r.name, name));
+        }
+    }
+    Ok(())
+}
+
+fn set_reference_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = ref_arg(prj, a.req("reference"))?;
+        let r = ref_drawing::find_mut(prj, id).ok_or_else(|| tr_fmt!("No reference drawing {}", id))?;
+        if let Some(name) = a.str("name") {
+            if name.trim().is_empty() {
+                return Err(tr("The name must not be empty").into());
+            }
+            r.name = name.trim().into();
+        }
+        if let Some(path) = a.str("path") {
+            r.path = path.trim().replace('\\', "/");
+        }
+        if let Some(x) = num_in(a, "x", -1e9, 1e9)? {
+            r.at.x = x;
+        }
+        if let Some(y) = num_in(a, "y", -1e9, 1e9)? {
+            r.at.y = y;
+        }
+        if let Some(scale) = num_in(a, "scale", 1e-3, 1e6)? {
+            r.scale = scale;
+        }
+        if let Some(angle) = num_in(a, "angle", -360.0, 360.0)? {
+            r.angle = angle;
+        }
+        if let Some(fade) = int_in(a, "fade", 0, 100)? {
+            r.fade = fade as u8;
+        }
+        switch_layers(r, a, "show", |l| l.visible = true)?;
+        switch_layers(r, a, "hide", |l| l.visible = false)?;
+        switch_layers(r, a, "print", |l| l.print = true)?;
+        switch_layers(r, a, "no_print", |l| l.print = false)?;
+        let (owner, r) = ref_drawing::find(prj, id).ok_or_else(|| tr_fmt!("No reference drawing {}", id))?;
+        Ok(ref_drawing_json(prj, owner, r))
+    })
+}
+
+fn delete_reference_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = ref_arg(prj, a.req("reference"))?;
+        let (owner, _) = ref_drawing::find(prj, id).ok_or_else(|| tr_fmt!("No reference drawing {}", id))?;
+        if let Some(list) = ref_drawing::of_mut(prj, owner) {
+            list.retain(|r| r.id != id);
+        }
+        Ok(json!({ "deleted": id }))
     })
 }
 

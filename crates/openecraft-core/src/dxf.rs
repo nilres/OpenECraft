@@ -3,10 +3,13 @@
 //! `OEC`. Several pages are placed side by side. The exports write it as a drawing of
 //! AutoCAD 2004 ([`crate::dwg`]). Every placed symbol is a block reference whose fields
 //! (device tag, function text, connection point designations, properties) are
-//! attributes; exploded, its elements stand alone.
+//! attributes; exploded, its elements stand alone. A page can also be written in the
+//! coordinates of one of its reference drawings ([`page_dxf_in_reference`]), so that the
+//! other trade takes it into its drawing as an external reference.
 
 use crate::geom::P;
 use crate::model::{Project, SymbolInst};
+use crate::render::ref_drawing::Affine;
 use crate::render::{draw_page, Draw, Ink, Opts, TextStyle, VAnchor};
 use crate::analysis::Analysis;
 use crate::symbols::{Anchor, SymbolDef};
@@ -121,6 +124,9 @@ pub struct DxfDraw {
     sink: Sink,
     /// Field of the symbol the following texts show.
     field: Option<String>,
+    /// From the page to the drawing of a reference drawing (y up, mm): the page is
+    /// written in its coordinates.
+    place: Option<Affine>,
 }
 
 /// DXF layer of a project layer (the default layer has none of its own).
@@ -191,7 +197,7 @@ pub(crate) fn exported_layers(prj: &Project) -> HashMap<String, String> {
 
 impl DxfDraw {
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
-        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None }
+        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None }
     }
 
     fn target(&mut self) -> &mut String {
@@ -203,11 +209,24 @@ impl DxfDraw {
     }
 
     fn pt(&mut self, code: u16, q: P) {
-        let (x, y) = match (&self.symbol, self.sink) {
-            (Some(s), Sink::Def) => (q.x - s.pos.x, s.pos.y - q.y),
+        let (x, y) = match (&self.symbol, self.sink, &self.place) {
+            (Some(s), Sink::Def, _) => (q.x - s.pos.x, s.pos.y - q.y),
+            (_, _, Some(m)) => {
+                let q = m.apply(q);
+                (q.x, q.y)
+            }
             _ => (q.x + self.dx, self.h - q.y),
         };
         let _ = write!(self.target(), "{}\n{}\n{}\n{}\n{}\n0.0\n", code, num(x), code + 10, num(y), code + 20);
+    }
+
+    /// Scale and turn of what is written now: those of the reference drawing's
+    /// coordinates, none inside a block definition.
+    fn placed(&self) -> (f32, f32) {
+        match (&self.place, self.sink) {
+            (Some(m), Sink::Out | Sink::Attribs) => (m.factor(), m.angle()),
+            _ => (1.0, 0.0),
+        }
     }
 
     fn layer_name(&self, ink: Ink) -> String {
@@ -238,9 +257,11 @@ impl DxfDraw {
         self.pt(10, pos);
         // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
         let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
+        let (k, turn) = self.placed();
+        let angle = st.angle + turn;
         let out = self.target();
         let style = if st.font == crate::model::PropFont::Mono { "MONO" } else { TEXT_STYLE };
-        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * 0.9, shown);
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * 0.9 * k, shown);
         if let Some((tag, flags)) = attribute {
             if kind == "ATTDEF" {
                 let _ = write!(out, "3\n{tag}\n");
@@ -250,8 +271,8 @@ impl DxfDraw {
         if st.width != 1.0 {
             let _ = write!(out, "41\n{:.3}\n", st.width);
         }
-        if st.angle != 0.0 {
-            let _ = write!(out, "50\n{:.3}\n", st.angle);
+        if angle != 0.0 {
+            let _ = write!(out, "50\n{:.3}\n", angle);
         }
         if st.italic {
             out.push_str("51\n15.0\n");
@@ -350,6 +371,10 @@ impl Draw for DxfDraw {
         let layer = self.layer_name(Ink::Line);
         let _ = write!(self.out, "0\nINSERT\n8\n{layer}\n66\n1\n2\n{name}\n");
         self.pt(10, s.pos);
+        if self.place.is_some() {
+            let (k, turn) = self.placed();
+            let _ = write!(self.out, "41\n{}\n42\n{}\n43\n{}\n50\n{}\n", num(k), num(k), num(k), num(turn));
+        }
         self.out.push_str(&s.attribs);
         let _ = write!(self.out, "0\nSEQEND\n8\n{layer}\n");
     }
@@ -386,6 +411,7 @@ impl Draw for DxfDraw {
     fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, _fill: bool) {
         self.entity("CIRCLE", ink, false);
         self.pt(10, c);
+        let r = r * self.placed().0;
         let _ = write!(self.target(), "40\n{r:.3}\n");
     }
 
@@ -455,6 +481,23 @@ pub fn pages_dxf_with(prj: &Project, an: &Analysis, pages: &[usize], blocks: boo
         d.dx += w + 20.0;
     }
     d.finish(&layers, &attrs)
+}
+
+/// The page `page` as one DXF drawing in the coordinates of its reference drawing `id`
+/// (millimetres, y up): its own elements without the plot frame and the title block,
+/// on the layers of the project, the reference drawings with `with_reference`. The
+/// other trade takes it into its drawing as an external reference at the origin.
+pub fn page_dxf_in_reference(prj: &Project, an: &Analysis, page: usize, id: u64, with_reference: bool, blocks: bool) -> Result<String, String> {
+    let r = prj.pages.get(page).and_then(|pg| pg.ref_drawings.iter().find(|r| r.id == id)).ok_or_else(|| openecraft_i18n::tr("No such reference drawing on the page").to_string())?;
+    let back = Affine::of(r).inverse().ok_or_else(|| openecraft_i18n::tr("The reference drawing has no scale").to_string())?;
+    let mut layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
+    let mut attrs = HashMap::new();
+    let user_layers = user_layers(prj, &mut layers, &mut attrs);
+    let mut d = DxfDraw::new(user_layers, 0.0, blocks);
+    d.place = Some(back);
+    let opts = Opts { hide_frame: true, hide_ref_drawings: !with_reference, ..Default::default() };
+    draw_page(&mut d, prj, &an.index, an, page, &opts);
+    Ok(d.finish(&layers, &attrs))
 }
 
 #[cfg(test)]

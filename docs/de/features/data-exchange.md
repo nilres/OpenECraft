@@ -54,6 +54,30 @@ werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) g
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
 
+**Referenzzeichnungen** (*Einfügen › Referenzzeichnung…*; der Abschnitt
+*Referenzzeichnungen* der *Seiteneigenschaften* und, für eine Etage, der Registerkarte
+*Grundriss auf Papier* des Bereichs *Gebäude*): die DXF oder DWG eines anderen Gewerks –
+der Grundriss des Architekten, der Plan der Lüftung – liegt blass unter einer Seite oder
+einer Etage, ohne Teil davon zu werden. Sie ist mit ihrer Datei verknüpft (relativ zum
+Projektordner, wenn die Datei darin oder daneben liegt) und als eingebettete Kopie
+gespeichert, sodass sich das Projekt überall öffnen lässt. Ihr Ursprung liegt an einem
+Punkt der Seite, und ihre Millimeter werden durch den Maßstab der Seite geteilt: die
+erste auf einer Seite ohne Maßstab gibt der Seite einen Normmaßstab, in den sie passt,
+die nächsten übernehmen die Platzierung der ersten, sodass alle dieselben Koordinaten
+haben. Unter einer Etage liegt die Zeichnung in den Millimetern des Gebäudes ab seinem
+Ursprung und wird auf den Installationsplänen der Etage und in ihrem Lageplan
+gezeichnet. Name, Ursprung, Maßstab, Winkel und wie blass sie gezeichnet wird, werden im
+Abschnitt geändert, und jeder ihrer Layer wird angezeigt oder ausgeblendet, gedruckt
+oder nicht. Hat sich die Datei geändert, sagt es der Abschnitt: *Neu laden* liest sie
+erneut (*Einfügen › Referenzzeichnungen neu laden* alle), Platzierung und geschaltete
+Layer bleiben; *Neu laden aus…* liest einen neuen Stand aus einer anderen Datei und
+verknüpft diese. Der DXF- / DWG-Export einer Seite mit der Option `reference` schreibt
+die Seite in den Koordinaten dieser Referenzzeichnung, ohne Rahmen, damit das andere
+Gewerk sie als externe Referenz übernimmt; `with_reference` fügt die Referenzzeichnungen
+selbst auf eigenen Layern hinzu. Die Kommandozeile und der MCP-Server haben
+`add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
+`set_reference_drawing` und `delete_reference_drawing`.
+
 ## Unternehmensintegration
 
 **Unternehmensintegration** (*Werkzeuge › Unternehmensintegration…*): eine

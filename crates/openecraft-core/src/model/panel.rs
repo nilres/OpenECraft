@@ -683,6 +683,10 @@ pub struct Level {
     /// (see `crate::panel::floorplan`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plan: Option<FloorPlan>,
+    /// Reference drawings under the level (DXF / DWG of other trades), placed in the
+    /// building's floor plan.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ref_drawings: Vec<super::RefDrawing>,
 }
 
 /// A floor plan on paper put under a level: the rooms are drawn on it or found in it.
