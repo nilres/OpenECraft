@@ -72,7 +72,6 @@ openecraft/src/app/plc_ui.rs 1
 openecraft/src/app/plugs_ui.rs 2
 openecraft/src/app/potentials_ui.rs 1
 openecraft/src/app/preplanning_ui.rs 8
-openecraft/src/app/process_ui.rs 14
 openecraft/src/app/projects_ui.rs 13
 openecraft/src/app/properties_panel.rs 32
 openecraft/src/app/properties_ui.rs 3

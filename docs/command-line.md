@@ -76,8 +76,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `.oec` file: `convert_project --path plant.oec --format oecp` writes
   `plant/plant.oecp`, `--format oec` or `--format oecz` convert back, and `--project
   plant/plant.oecp` works on it like on a project file – a change rewrites only the
-  files it concerns. Every file is one line of JSON and depends only on the content of
-  the project, so saving an unchanged project changes nothing. A split project needs a
+  files it concerns. Every file is JSON with one property per line (a point stays on
+  one line) and depends only on the content of the project, so saving an unchanged project changes nothing. The first save or commit after
+  opening a project folder or split project of an earlier version writes every file
+  again in this form, and earlier versions cannot open the result: upgrade every copy
+  at once, for example in one commit on the main branch. A split project needs a
   folder of its own; other files in it (a README, `.gitattributes`) are left alone. A
   folder that has no index but already holds JSON files in `pages`, `data` or `files`
   is refused: they are someone else's and would be replaced or removed.
@@ -102,7 +105,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Where both sides changed the same value, the file keeps the value of the current
   branch, the command names the places and git marks the file as conflicted: open the
   project, set what is right and `git add` the file. Without the driver git merges
-  the files as text and writes both versions into them; such a file is named when the
+  the files as text, line by line: changes on lines apart merge without a word, also
+  when together they are wrong (two objects with the same id), and changes on the same
+  or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
 - **Ids of new objects.** Every computer that edits a split project or project folder

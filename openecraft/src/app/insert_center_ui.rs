@@ -370,7 +370,7 @@ impl App {
                     self.ask_macro_properties(m, missing);
                 } else if m.kind == MacroKind::Page {
                     let at = openecraft_core::macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &values);
-                    self.goto(at, 0);
+                    self.goto_page(at, 0);
                 } else {
                     self.set_tool(Tool::Insert);
                     self.editor.insert = Some(m.resolve(&values));

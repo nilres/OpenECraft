@@ -211,3 +211,33 @@ fn a_merged_project_folder_gets_a_note_when_its_data_has_errors() {
     let note = changed_note(&merged, &changed).unwrap();
     assert!(note.starts_with("1 files") && note.contains("verify the project"), "{note}");
 }
+
+#[test]
+fn files_of_an_older_layout_the_project_did_not_change_are_left_as_they_are() {
+    use openecraft_core::storage::{split, INDEX};
+    let prj = demo_project();
+    // The files on one line, as layout 2 wrote them.
+    let old: Files = split(&prj)
+        .unwrap()
+        .into_iter()
+        .map(|(name, content)| {
+            let mut value: serde_json::Value = serde_json::from_slice(&content).unwrap();
+            if name == INDEX {
+                value["layout"] = 2.into();
+            }
+            (name, format!("{value}\n").into_bytes())
+        })
+        .collect();
+    let mut edited = prj.clone();
+    edited.pages[1].description = "Ours".into();
+    let new = split(&edited).unwrap();
+    let (write, after) = folder_write("", "p.oecp", &old, new.clone());
+    let Write::Folder { writes, guards, .. } = write else { unreachable!() };
+    // Only the page we changed: a change another program made to any other file does not refuse the save.
+    let page = format!("pages/{}.json", prj.pages[1].id);
+    assert_eq!(writes, [(page.clone(), new[&page].clone())]);
+    assert_eq!(guards.iter().map(|g| g.path.as_str()).collect::<Vec<_>>(), [folder::JOURNAL, page.as_str()]);
+    for (name, content) in &old {
+        assert!(after[name] == if *name == page { new[&page].clone() } else { content.clone() }, "{name}");
+    }
+}

@@ -878,6 +878,7 @@ pub struct Page {
     pub id: u64,
     /// Page number / name as shown in cross references, e.g. "3".
     pub name: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
     /// Section the page is in (its id); 0 = top level. The name starts with the
     /// section's number.
@@ -888,11 +889,11 @@ pub struct Page {
     /// (`#`) and higher-level product (`-`). Devices placed on the page inherit it.
     #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::assignment")]
     pub assignment: String,
-    #[serde(with = "structure_refs::function")]
+    #[serde(skip_serializing_if = "stored_default", with = "structure_refs::function")]
     pub function: String,
     #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::installation")]
     pub installation: String,
-    #[serde(with = "structure_refs::location")]
+    #[serde(skip_serializing_if = "stored_default", with = "structure_refs::location")]
     pub location: String,
     #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::other")]
     pub other: String,
@@ -926,6 +927,7 @@ pub struct Page {
     /// File of a document page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub document: Option<document::Document>,
+    #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
     /// What an installation plan page shows.
     #[serde(default, skip_serializing_if = "PlanView::is_default")]
@@ -937,9 +939,13 @@ pub struct Page {
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub report: Option<report_blocks::ReportPart>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub symbols: Vec<SymbolInst>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub wires: Vec<Wire>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub dimensions: Vec<Dimension>,
@@ -977,8 +983,10 @@ pub struct Page {
 
 /// An end of a wire that a move left where it was.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MovedLine {
     pub wire: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub at: P,
 }
 
@@ -1348,13 +1356,18 @@ pub struct Section {
 pub struct SymbolInst {
     pub id: u64,
     /// Key into the symbol library.
+    #[serde(skip_serializing_if = "stored_default")]
     pub sym: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     /// Quarter turns clockwise.
+    #[serde(skip_serializing_if = "stored_default")]
     pub rot: u8,
+    #[serde(skip_serializing_if = "stored_default")]
     pub mirror: bool,
     /// Device tag, e.g. `-K1`: the text of the name row of [`SymbolInst::device`] (derived;
     /// set it with [`SymbolInst::set_tag`]).
+    #[serde(skip_serializing_if = "stored_default")]
     pub tag: String,
     /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
     #[serde(skip)]
@@ -1365,9 +1378,12 @@ pub struct SymbolInst {
     pub cable_ref: device_ref::CableRef,
     /// Symbol specific designation: terminal number, potential name, PLC address,
     /// interruption point name, ...
+    #[serde(skip_serializing_if = "stored_default")]
     pub label: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub function_text: String,
     /// Connection point designations, one per symbol pin.
+    #[serde(skip_serializing_if = "stored_default")]
     pub pins: Vec<String>,
     /// Tag block placed by hand: position of its top-left corner relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1899,16 +1915,20 @@ impl Default for PlacedProp {
 #[serde(default)]
 pub struct Wire {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub a: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
     /// Cubic control offsets from the start and end terminals, in page millimetres.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bend: Option<[P; 2]>,
     /// Wire colour set manually (e.g. "BK", "BU", "GNYE"); empty = from the
     /// potential definition or the project default.
+    #[serde(skip_serializing_if = "stored_default")]
     pub color: String,
     /// Cross-section set manually (e.g. "1.5 mm²"); empty = automatic. Hoses and
     /// pipes (fluid nets): nominal size, e.g. "8 mm" or "DN25".
+    #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Conductor construction/type, e.g. H07V-K or MKEM; empty = unspecified.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -2044,14 +2064,20 @@ pub struct Cable {
     /// Complete device tag, e.g. `=A1-W1`.
     pub tag: String,
     /// Cable type, e.g. "H07RN-F 4G1.5".
+    #[serde(skip_serializing_if = "stored_default")]
     pub cable_type: String,
     /// Core designations separated by blanks, e.g. "BN BK GY GNYE" or "1 2 3 GNYE".
+    #[serde(skip_serializing_if = "stored_default")]
     pub cores: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Length in metres.
+    #[serde(skip_serializing_if = "stored_default")]
     pub length: f32,
     /// Part number (bill of materials: length × part).
+    #[serde(skip_serializing_if = "stored_default")]
     pub part: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
     /// Network / bus cable for this bus system (`None`: ordinary cable).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -2140,6 +2166,7 @@ pub struct StripData {
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumpers: BTreeMap<String, u32>,
     /// Spare terminals (not in the schematic) at the end of the strip.
+    #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2209,12 +2236,16 @@ impl JumperKind {
 #[serde(default)]
 pub struct PlcCard {
     /// First byte of the card's inputs / outputs (I<start>.0, Q<start>.0).
+    #[serde(skip_serializing_if = "stored_default")]
     pub start_byte: u32,
     /// First byte of the outputs when it differs from the inputs' (mixed modules).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub output_byte: Option<u32>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub rack: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub slot: String,
+    #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
     /// Station of the hardware configuration the card is plugged into.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -2521,10 +2552,13 @@ pub enum VAnchor {
 #[serde(default)]
 pub struct TextItem {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     /// Placeholders such as `{page}` or `{prop:Name}` are filled in when the text is
     /// drawn (special texts, see `forms::fill`).
+    #[serde(skip_serializing_if = "stored_default")]
     pub text: String,
+    #[serde(skip_serializing_if = "is_text_size")]
     pub size: f32,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
@@ -2616,6 +2650,51 @@ fn is_unit(v: &f32) -> bool {
     *v == 1.0
 }
 
+thread_local! {
+    /// Writing the split files ([`split_form`]): values at their default are left out.
+    static SPLIT_FORM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `work` with the values at their default left out, as the split files write them
+/// (plan 3.25). The project file (`.oec`) and the exchange form of plugins and tools
+/// keep them; baselines in the split files leave them out too.
+pub(crate) fn split_form<R>(work: impl FnOnce() -> R) -> R {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SPLIT_FORM.with(|f| f.set(self.0));
+        }
+    }
+    let _restore = Restore(SPLIT_FORM.with(|f| f.replace(true)));
+    work()
+}
+
+/// `skip_serializing_if` of a value at its default that the split files leave out
+/// ([`split_form`]).
+pub(crate) fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
+    SPLIT_FORM.with(|f| f.get()) && *v == T::default()
+}
+
+/// [`stored_default`] of a scale of 1.
+fn is_stored_unit(v: &f32) -> bool {
+    stored_default(&()) && *v == 1.0
+}
+
+/// [`stored_default`] of the size of a new text ([`TextItem::default`]).
+fn is_text_size(v: &f32) -> bool {
+    stored_default(&()) && *v == TextItem::default().size
+}
+
+/// [`stored_default`] of the offset of a new dimension ([`Dimension::default`]).
+fn is_dimension_offset(v: &f32) -> bool {
+    stored_default(&()) && *v == Dimension::default().offset
+}
+
+/// [`stored_default`] of the kind of a page read without one ([`Page::default`]).
+fn is_schematic(kind: &PageKind) -> bool {
+    stored_default(&()) && *kind == PageKind::Schematic
+}
+
 fn unit() -> f32 {
     1.0
 }
@@ -2641,9 +2720,13 @@ pub enum ShapeKind {
 #[serde(default)]
 pub struct Shape {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub kind: ShapeKind,
+    #[serde(skip_serializing_if = "stored_default")]
     pub a: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub dashed: bool,
     /// Corner points of polylines and polygons.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -2682,17 +2765,23 @@ pub enum DimKind {
 #[serde(default)]
 pub struct Dimension {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub kind: DimKind,
+    #[serde(skip_serializing_if = "stored_default")]
     pub a: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
     /// Distance of the dimension line from the measured points (along the normal
     /// of the measuring direction).
+    #[serde(skip_serializing_if = "is_dimension_offset")]
     pub offset: f32,
     /// Shown instead of the measured value when not empty.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub text: String,
     /// Real length per millimetre on the page (drawing scale).
+    #[serde(skip_serializing_if = "is_stored_unit")]
     pub scale: f32,
+    #[serde(skip_serializing_if = "stored_default")]
     pub decimals: u8,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub unit: String,
@@ -2722,10 +2811,14 @@ impl Default for Dimension {
 #[serde(default)]
 pub struct ImageItem {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub a: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub file: document::Document,
     /// Pixel size of the bitmap (keeps the aspect ratio when resized).
+    #[serde(skip_serializing_if = "stored_default")]
     pub px: [u32; 2],
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
@@ -2739,6 +2832,7 @@ pub struct ImageItem {
 #[serde(default)]
 pub struct ConnDef {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub number: String,
@@ -2863,15 +2957,18 @@ pub enum JunctionKind {
 #[serde(default)]
 pub struct Junction {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     #[serde(skip_serializing_if = "is_zero")]
     pub kind: JunctionKind,
+    #[serde(skip_serializing_if = "stored_default")]
     pub dir: TeeDir,
     /// T-junction: 1: from the first arm straight to the second arm, then to the stem;
     /// 2: from the second arm straight to the first arm, then to the stem;
     /// 3: from the stem to the first arm, then to the second arm;
     /// 4: from the stem to the second arm, then to the first arm.
     /// The first arm is the left or upper one. Corner: 1 left, 2 right.
+    #[serde(skip_serializing_if = "stored_default")]
     pub variant: u8,
     /// Drawn as a connection dot instead of the directional symbol.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3026,9 +3123,12 @@ impl Junction {
 #[serde(default)]
 pub struct CableDef {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub a: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
     /// Complete tag of the cable.
+    #[serde(skip_serializing_if = "stored_default")]
     pub cable: String,
     /// The cable of `cable` by id, in memory only (set the text with [`CableDef::set_cable`]).
     #[serde(skip)]
@@ -3058,7 +3158,9 @@ impl CableDef {
 #[serde(default)]
 pub struct DeviceData {
     /// Assigned parts (e.g. contactor + auxiliary contact block).
+    #[serde(skip_serializing_if = "stored_default")]
     pub parts: Vec<PartRef>,
+    #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
     /// Single part number of files written by older versions.
     #[serde(skip_serializing_if = "String::is_empty")]

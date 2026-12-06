@@ -120,7 +120,7 @@ impl App {
                                 let pg = &self.session.prj.pages[i];
                                 let label = format!("{}  {}", structure::page_full_name(pg), pg.description);
                                 if ui.selectable_label(i == self.session.page, label).clicked() {
-                                    self.goto(i, 0);
+                                    self.goto_page(i, 0);
                                     ui.close();
                                 }
                             }

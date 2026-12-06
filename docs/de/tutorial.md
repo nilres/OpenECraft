@@ -118,7 +118,9 @@ sich daran ausprobieren.
   Doppelklick beendet die Leitung, Esc oder ein Rechtsklick beendet das Werkzeug. Eine
   Leitung, die im Leeren endet, meldet die Prüfung *Offene Verbindungsenden*. Ist
   *Bearbeiten › Autoverbinden* eingeschaltet, werden Symbole, die in einer Flucht mit
-  anderen platziert werden, automatisch verbunden.
+  anderen platziert werden, automatisch verbunden. Ein Symbol, das auf eine gerade
+  Leitung platziert oder verschoben wird, wird in sie eingefügt: Die Leitung wird an
+  seinen Anschlüssen aufgetrennt.
 - Potenziale (`L1`, `+24V`, `0V`, …) sind Potenzialsymbole (*Einfügen › Potenzial* oder
   die Bibliothek *Potenziale*); *Verbindungen › Potenziale* legt ihre Art, Spannung,
   Aderfarbe und ihren Querschnitt fest. Der Navigator *Nicht platziert* listet

@@ -124,6 +124,23 @@ pub fn changed_by_both(names: &[&str]) -> String {
     tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", names.iter().take(5).copied().collect::<Vec<_>>().join(", "), more)
 }
 
+/// The files this version writes of the project of `files` if they differ from them in their
+/// form only (`storage::form_only`: an older layout, no conversion; none otherwise): a save that
+/// would write one of them unchanged changes only its form.
+pub fn reformed(files: &Files) -> Files {
+    let (index, structures) = (files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice));
+    if !super::older(index) {
+        return Files::new();
+    }
+    match join(files) {
+        Ok((prj, _)) if super::form_only(index, structures, &prj) => split(&prj).unwrap_or_default(),
+        _ => Files::new(),
+    }
+}
+
+/// The file of the structure rows.
+const STRUCTURES: &str = "data/structures.json";
+
 /// What a save of the files `new` changes in a folder that holds `old`: the names of
 /// the files to write (new or changed) and of those to remove.
 pub fn changes(old: &Files, new: &Files) -> (Vec<String>, Vec<String>) {
@@ -151,6 +168,12 @@ pub struct Tracked {
     /// The files another program had changed at the last save.
     #[serde(skip)]
     foreign: BTreeSet<String>,
+    /// Files of an older layout that were read without a conversion (`storage::form_only`):
+    /// the hashes of the files this version writes of the project as it was read. A file the
+    /// first save changes only in its form was not changed by the user. Stored with the
+    /// stamps: the first save may come in a later run.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    reformed: BTreeMap<String, String>,
 }
 
 impl Tracked {
@@ -223,7 +246,12 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
         read_file(fs, index)?;
     }
     let (prj, conv) = join(&files)?;
-    Ok((prj, conv, Tracked { index: index.to_path_buf(), files: stamps, last: None, foreign: BTreeSet::new() }))
+    let reformed = if super::form_only(files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice), &prj) {
+        split(&prj)?.iter().map(|(name, content)| (name.clone(), hash(name, content))).collect()
+    } else {
+        BTreeMap::new()
+    };
+    Ok((prj, conv, Tracked { index: index.to_path_buf(), files: stamps, reformed, ..Default::default() }))
 }
 
 /// Writes the project into the folder of the index file. Returns the number of
@@ -256,7 +284,7 @@ pub(crate) fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String
 pub fn track(index: &Path) -> Result<Tracked, String> {
     let fs = &fsys::Native;
     recover(fs, index)?;
-    Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None)?, last: None, foreign: BTreeSet::new() })
+    Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None)?, ..Default::default() })
 }
 
 /// Writes the changes of the project into the folder of the index file: the files
@@ -272,7 +300,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         let changed = write_in(fs, index, &files)?;
         let (listed, _) = list(fs, index)?;
         let stamps = listed.into_iter().filter_map(|file| Some((file.name.clone(), Stamp { len: file.len, modified: file.modified, hash: hash(&file.name, files.get(&file.name)?) }))).collect();
-        *tracked = Some(Tracked { index: index.to_path_buf(), files: stamps, last: Some(prj.clone()), foreign: BTreeSet::new() });
+        *tracked = Some(Tracked { index: index.to_path_buf(), files: stamps, last: Some(prj.clone()), ..Default::default() });
         return Ok(Saved { changed, foreign: 0 });
     };
     let dir = folder(index);
@@ -293,6 +321,8 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
             None if kept.covers(name) => was.cloned(),
             None => None,
         };
+        // Written again in the form of this version only: another program's change is kept.
+        let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
         match (wanted.as_ref() != was, is != was) {
             (true, false) => ours.push((name, new.get(name), wanted.clone())),
             (false, true) => {
@@ -300,6 +330,9 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
             }
             // Both made the same change.
             (true, true) if wanted.as_ref() == is => {}
+            (true, true) if reformed => {
+                foreign.insert(name.clone());
+            }
             (true, true) => both.push(&name[..]),
             (false, false) => {}
         }
@@ -337,7 +370,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     write_attributes(fs, dir)?;
     let changed = writes.len() + removes.len();
     let saved = Saved { changed, foreign: foreign.len() };
-    *tracked = Some(Tracked { index: index.to_path_buf(), files, last: Some(prj.clone()), foreign });
+    *tracked = Some(Tracked { index: index.to_path_buf(), files, last: Some(prj.clone()), foreign, ..Default::default() });
     Ok(saved)
 }
 
