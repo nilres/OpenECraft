@@ -54,21 +54,19 @@ pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
         }
     }
     let order = prj.strips.get(strip).map(|d| d.order.as_slice()).unwrap_or(&[]);
-    let rank = |t: &Terminal| manual_rank(order, &t.label);
-    v.sort_by(|a, b| rank(a).cmp(&rank(b)).then_with(|| natural_cmp(&a.label, &b.label)).then(a.level.cmp(&b.level)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+    sort_manually(&mut v, order, |t| &t.label, |a, b| natural_cmp(&a.label, &b.label).then(a.level.cmp(&b.level)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
     v
 }
 
 /// The designations of a strip in the units that move together, in strip order: in a
 /// strip with levels on its symbols the blocks on the rail (all their levels, set on the
-/// symbols or by the strip), else each designation alone.
-fn order_blocks(prj: &Project, strip: &str) -> Vec<Vec<String>> {
-    let list = terminals(prj, strip);
+/// symbols or by the strip), else each designation alone. `list`: its [`terminals`].
+fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String>> {
     let mut blocks: Vec<Vec<String>> = Vec::new();
     if !list.iter().any(|t| prj.pages[t.page].symbols[t.sym].own_level().is_some()) {
         for t in list {
             if !blocks.iter().any(|b| b[0] == t.label) {
-                blocks.push(vec![t.label]);
+                blocks.push(vec![t.label.clone()]);
             }
         }
         return blocks;
@@ -89,17 +87,21 @@ fn order_blocks(prj: &Project, strip: &str) -> Vec<Vec<String>> {
 }
 
 /// Moves terminal `terminal` (a designation, or the key of a terminal on a level set on
-/// its symbol: `3@2`) before terminal `before`, or to the end of the strip, and stores
-/// the order. In a strip with levels on its symbols the terminal moves with its whole
-/// block; before a terminal of its own block it stays. Nothing is renumbered.
+/// its symbol: `3@2`) before terminal `before`, or to the end of the strip (`None`), and
+/// stores the order. A terminal is found by its key or designation as written, else by
+/// the one without blanks around it. In a strip with levels on its symbols the terminal
+/// moves with its whole block; before a terminal of its own block it stays. Nothing is
+/// renumbered.
 pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Option<&str>) -> Result<(), String> {
     let list = terminals(prj, strip);
     let designation = |key: &str| {
-        list.iter().find(|t| t.key == key).or_else(|| list.iter().find(|t| t.label == key)).map(|t| t.label.clone()).ok_or_else(|| tr_fmt!("No terminal {} on strip {}", key, strip))
+        let exact = list.iter().find(|t| t.key == key).or_else(|| list.iter().find(|t| t.label == key));
+        let trimmed = || list.iter().find(|t| t.key.trim() == key.trim()).or_else(|| list.iter().find(|t| t.label.trim() == key.trim()));
+        exact.or_else(trimmed).map(|t| t.label.clone()).ok_or_else(|| tr_fmt!("No terminal {} on strip {}", key, strip))
     };
     let label = designation(terminal)?;
     let before = before.map(designation).transpose()?;
-    let mut blocks = order_blocks(prj, strip);
+    let mut blocks = order_blocks(prj, strip, &list);
     let Some(i) = blocks.iter().position(|b| b.contains(&label)) else { return Ok(()) };
     if before.as_ref().is_some_and(|b| blocks[i].contains(b)) {
         return Ok(());
@@ -117,8 +119,9 @@ pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Optio
 /// and the terminal to put it before (`None`: the end), one block up or down; `None` when
 /// it cannot move that way.
 pub fn step(prj: &Project, strip: &str, index: usize, up: bool) -> Option<(String, Option<String>)> {
-    let label = terminals(prj, strip).get(index)?.label.clone();
-    let blocks = order_blocks(prj, strip);
+    let list = terminals(prj, strip);
+    let label = list.get(index)?.label.clone();
+    let blocks = order_blocks(prj, strip, &list);
     let i = blocks.iter().position(|b| b.contains(&label))?;
     let first = |k: usize| blocks.get(k).map(|b| b[0].clone());
     if up {
@@ -126,17 +129,6 @@ pub fn step(prj: &Project, strip: &str, index: usize, up: bool) -> Option<(Strin
     } else {
         blocks.get(i + 1)?;
         Some((label, first(i + 2)))
-    }
-}
-
-/// Moves terminal `index` (in strip order) one place up or down and stores the order.
-/// In a strip with levels on its symbols the terminal moves with its whole block (all
-/// its levels, set on the symbols or by the strip) past the block before or after it; in
-/// a strip without them it swaps places with the terminal before or after it, as it
-/// always did.
-pub fn move_terminal(prj: &mut Project, strip: &str, index: usize, up: bool) {
-    if let Some((label, before)) = step(prj, strip, index, up) {
-        _ = move_before(prj, strip, &label, before.as_deref());
     }
 }
 

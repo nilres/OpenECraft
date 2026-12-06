@@ -753,7 +753,7 @@ Parts phased out or discontinued	Peças em descontinuação ou descontinuadas
 Pass ids or pages	Informe IDs ou páginas
 Path function text: function text of the functions in its column that have none	Texto de função do caminho: texto de função das funções em sua coluna que não têm um
 Pin designation	Designação do pino
-Pin designation to put it before; empty: at the end	Designação do pino antes do qual colocá-lo; vazio: no final
+Pin designation to put it before; without it: at the end	Designação do pino antes do qual colocá-lo; sem ele: no final
 Placed by hand: X offset of its first contact from the insertion point in mm	Posicionado manualmente: deslocamento X do primeiro contato a partir do ponto de inserção em mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posicionado manualmente: deslocamento Y do primeiro contato a partir do ponto de inserção em mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valores de espaços reservados KEY=valor; KEY2=valor (pode usar {OPTION})
@@ -1033,7 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Código do idioma de destino
 Target languages separated by commas or blanks, e.g. de, fr	Idiomas de destino separados por vírgulas ou espaços, por exemplo, de, fr
 Temperature rise at the roof against the middle (1 … 2)	Elevação de temperatura no teto em relação ao meio (1 … 2)
-Terminal designation to put it before; empty: at the end	Designação do borne antes do qual colocá-lo; vazio: no final
+Terminal designation to put it before; without it: at the end	Designação do borne antes do qual colocá-lo; sem ele: no final
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designação do borne, ou a chave de um borne num nível definido no símbolo (3@2)
 Terminal designations in strip order, separated by commas	Designações dos bornes na ordem da régua, separadas por vírgulas
 Terminal order, levels, jumpers, spare terminals and accessories	Ordem dos bornes, níveis, pontes, bornes de reserva e acessórios

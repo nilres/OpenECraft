@@ -630,7 +630,12 @@ impl App {
         }
         // Moving and sorting through the commands, so the steps are typed.
         if let Some((terminal, before)) = moved.and_then(|(i, up)| strips::step(&self.session.prj, &strip, i, up)) {
-            self.strip_command(ctx, "move_terminal", serde_json::json!({ "strip": strip, "terminal": terminal, "before": before.unwrap_or_default() }));
+            // The designations as they are; no `before` for the end.
+            let mut args = serde_json::json!({ "strip": strip, "terminal": terminal });
+            if let Some(b) = before {
+                args["before"] = b.into();
+            }
+            self.strip_command(ctx, "move_terminal", args);
         }
         if sort {
             self.strip_command(ctx, "set_strip", serde_json::json!({ "strip": strip, "order": "" }));
@@ -670,15 +675,10 @@ impl App {
         }
     }
 
-    /// Runs the terminal strip command `name` as one undo step and shows its error; an edit
-    /// still open is committed first.
+    /// Runs the terminal strip command `name` as one undo step and shows its error, also
+    /// that it is missing when its plugin is switched off.
     fn strip_command(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
-        if self.session.has_open_ops() {
-            self.session.commit(true);
-        }
-        let command = self.plugins.command(name)?;
-        let args = args.as_object().cloned().unwrap_or_default();
-        let ran = self.session.run_command(&self.plugins, command, openecraft_core::engine::Origin::Editor, &args);
+        let ran = super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args);
         ran.map_err(|e| self.notify_error(ctx, e)).ok()
     }
 

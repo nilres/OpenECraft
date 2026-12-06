@@ -61,13 +61,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
             param("pin", Kind::Str, tr_const!("Pin designation")),
-            optional("before", Kind::Str, tr_const!("Pin designation to put it before; empty: at the end")),
+            optional("before", Kind::Str, tr_const!("Pin designation to put it before; without it: at the end")),
         ],
         run: |c, a| {
             c.edit(|prj| {
                 require_plug(prj, a.req("plug"))?;
-                let before = a.str("before").map(str::trim).filter(|b| !b.is_empty());
-                plugs::move_pin(prj, a.req("plug"), a.req("pin").trim(), before)?;
+                // As written: an empty designation is one; without `before` the end.
+                plugs::move_pin(prj, a.req("plug"), a.req("pin"), a.str("before"))?;
                 get_plug(prj, a)
             })
         },

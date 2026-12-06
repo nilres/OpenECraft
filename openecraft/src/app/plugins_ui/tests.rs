@@ -53,3 +53,17 @@ fn plugin_commands_wait_for_a_project() {
     app.start_plugin_command(command);
     assert!(app.plugins_ui.command.is_some());
 }
+
+#[test]
+fn a_command_run_by_name_is_one_step_and_a_missing_one_says_so() {
+    let mut s = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    let mut plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_terminal", json!({ "strip": "-X1", "terminal": "3", "before": "1" })).unwrap();
+    assert!(s.history.rev > rev);
+    assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
+    plugins.set_enabled("terminals", false);
+    let err = run_named(&mut s, &plugins, "move_terminal", json!({ "strip": "-X1", "terminal": "1" })).unwrap_err();
+    assert_eq!(err, tr_fmt!("Unknown command: {}", "move_terminal"));
+    assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
+}

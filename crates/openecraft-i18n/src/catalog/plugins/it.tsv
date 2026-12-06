@@ -753,7 +753,7 @@ Parts phased out or discontinued	Articoli in dismissione o fuori produzione
 Pass ids or pages	Indica ID o pagine
 Path function text: function text of the functions in its column that have none	Testo di funzione del percorso: testo di funzione delle funzioni nella sua colonna che non ne hanno uno
 Pin designation	Designazione del pin
-Pin designation to put it before; empty: at the end	Designazione del pin prima del quale inserirlo; vuoto: alla fine
+Pin designation to put it before; without it: at the end	Designazione del pin prima del quale inserirlo; senza: alla fine
 Placed by hand: X offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento X del primo contatto dal punto di inserimento in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento Y del primo contatto dal punto di inserimento in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnaposto KEY=valore; KEY2=valore (può usare {OPTION})
@@ -1033,7 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Codice della lingua di destinazione
 Target languages separated by commas or blanks, e.g. de, fr	Lingue di destinazione separate da virgole o spazi, ad es. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Aumento di temperatura sul tetto rispetto al centro (1 … 2)
-Terminal designation to put it before; empty: at the end	Designazione del morsetto prima del quale inserirlo; vuoto: alla fine
+Terminal designation to put it before; without it: at the end	Designazione del morsetto prima del quale inserirlo; senza: alla fine
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designazione del morsetto, o la chiave di un morsetto su un livello impostato sul simbolo (3@2)
 Terminal designations in strip order, separated by commas	Designazioni dei morsetti nell'ordine della morsettiera, separate da virgole
 Terminal order, levels, jumpers, spare terminals and accessories	Ordine dei morsetti, livelli, ponticelli, morsetti di riserva e accessori

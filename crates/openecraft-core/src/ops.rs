@@ -1089,7 +1089,7 @@ fn labels_before(prj: &Project, tag: &str, pasted: &BTreeSet<u64>) -> Vec<String
 fn merged_order(stored: &[String], before: Vec<String>, added: Vec<String>) -> Vec<String> {
     let mut order = stored.to_vec();
     order.extend(before.into_iter().filter(|l| !stored.contains(l)));
-    order.sort_by(|a, b| manual_rank(stored, a).cmp(&manual_rank(stored, b)).then_with(|| natural_cmp(a, b)));
+    sort_manually(&mut order, stored, |l| l, |a, b| natural_cmp(a, b));
     order.retain(|l| !added.contains(l));
     order.extend(added);
     order

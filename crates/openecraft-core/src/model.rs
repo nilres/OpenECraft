@@ -2186,14 +2186,30 @@ pub struct StripData {
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
-/// one at place i ranks 2i+1; one not listed ranks right after the listed designation
-/// that comes last by designation among those before it (0 without one), so a new
-/// terminal or pin takes its place among its neighbours by designation.
+/// one at place i ranks 2i+1; one not listed ranks right after the listed designation of
+/// its kind (the same text before the first digit: `PE`, `A3`; numbers are one kind) that
+/// comes last by designation among those before it, so a new terminal or pin takes its
+/// place among its neighbours by designation; before all listed ones when its kind is
+/// listed but none comes before it, after the whole order when its kind is not listed.
 pub fn manual_rank(order: &[String], label: &str) -> usize {
     if let Some(i) = order.iter().position(|o| o == label) {
         return 2 * i + 1;
     }
-    order.iter().enumerate().filter(|(_, o)| natural_cmp(o, label).is_lt()).max_by(|a, b| natural_cmp(a.1, b.1)).map_or(0, |(j, _)| 2 * j + 2)
+    let kind = |l: &str| l.find(|c: char| c.is_ascii_digit()).map_or(l, |i| &l[..i]).to_string();
+    let own = kind(label);
+    let same: Vec<(usize, &String)> = order.iter().enumerate().filter(|(_, o)| kind(o) == own).collect();
+    if same.is_empty() {
+        return 2 * order.len();
+    }
+    same.into_iter().filter(|(_, o)| natural_cmp(o, label).is_lt()).max_by(|a, b| natural_cmp(a.1, b.1)).map_or(0, |(j, _)| 2 * j + 2)
+}
+
+/// Sorts `items` in the manual order `order`: by the [`manual_rank`] of their designation,
+/// worked out once per item, then by `then`.
+pub fn sort_manually<T>(items: &mut Vec<T>, order: &[String], label: impl Fn(&T) -> &str, then: impl Fn(&T, &T) -> std::cmp::Ordering) {
+    let mut ranked: Vec<(usize, T)> = items.drain(..).map(|t| (manual_rank(order, label(&t)), t)).collect();
+    ranked.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| then(&a.1, &b.1)));
+    items.extend(ranked.into_iter().map(|(_, t)| t));
 }
 
 /// How the terminals of a jumper are bridged.

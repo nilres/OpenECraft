@@ -158,3 +158,14 @@ fn a_pin_moves_before_another_or_to_the_end_and_a_new_one_takes_its_place_by_des
     sym(&mut prj, "plug_pair", 340.0, 100.0, "-X10", "0");
     assert_eq!(designations(&prj, "-X10"), ["0", "3", "4", "2", "1"]);
 }
+
+/// #561 review: a lettered pin not in the order goes after it, not after the highest number.
+#[test]
+fn a_new_pin_of_a_kind_not_listed_goes_last() {
+    let mut prj = Project::default();
+    for (i, label) in ["1", "2", "3", "PE"].into_iter().enumerate() {
+        sym(&mut prj, "plug_pair", 100.0 + 40.0 * i as f32, 100.0, "-X10", label);
+    }
+    prj.plugs.entry("-X10".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
+    assert_eq!(designations(&prj, "-X10"), ["3", "1", "2", "PE"]);
+}

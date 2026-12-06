@@ -43,8 +43,7 @@ pub fn pins(prj: &Project, plug: &str) -> Vec<Pin> {
         }
     }
     let order = prj.plugs.get(plug).map(|d| d.order.as_slice()).unwrap_or(&[]);
-    let rank = |p: &Pin| manual_rank(order, &p.label);
-    v.sort_by(|a, b| rank(a).cmp(&rank(b)).then_with(|| natural_cmp(&a.label, &b.label)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+    sort_manually(&mut v, order, |p| &p.label, |a, b| natural_cmp(&a.label, &b.label).then((a.page, a.sym).cmp(&(b.page, b.sym))));
     v
 }
 
@@ -59,26 +58,43 @@ pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
     v
 }
 
-/// Moves pin `pin` before pin `before`, or to the end of the plug, and stores the order;
-/// nothing is renumbered.
+/// The designation of pin `pin` among `labels`: the one written so, else the one that is
+/// so without the blanks around it.
+fn find_pin<'a>(labels: &'a [String], pin: &str, plug: &str) -> Result<&'a String, String> {
+    labels.iter().find(|l| *l == pin).or_else(|| labels.iter().find(|l| l.trim() == pin.trim())).ok_or_else(|| tr_fmt!("No pin {} on plug {}", pin, plug))
+}
+
+/// Moves pin `pin` before pin `before`, or to the end of the plug (`None`), and stores
+/// the order; nothing is renumbered. A pin is found by its designation as written, else
+/// by the one without blanks around it.
 pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) -> Result<(), String> {
     let mut labels = designations(prj, plug);
-    for l in std::iter::once(pin).chain(before) {
-        if !labels.iter().any(|x| x == l) {
-            return Err(tr_fmt!("No pin {} on plug {}", l, plug));
-        }
-    }
-    if before == Some(pin) {
+    let pin = find_pin(&labels, pin, plug)?.clone();
+    let before = before.map(|b| find_pin(&labels, b, plug).cloned()).transpose()?;
+    if before.as_ref() == Some(&pin) {
         return Ok(());
     }
-    let i = labels.iter().position(|x| x == pin).unwrap_or_default();
+    let i = labels.iter().position(|x| *x == pin).unwrap_or_default();
     let moved = labels.remove(i);
-    let at = before.and_then(|b| labels.iter().position(|x| x == b)).unwrap_or(labels.len());
+    let at = before.and_then(|b| labels.iter().position(|x| *x == b)).unwrap_or(labels.len());
     if at != i {
         labels.insert(at, moved);
         prj.plugs.entry(plug.to_string()).or_default().order = labels;
     }
     Ok(())
+}
+
+/// Where the up and down buttons move the pin at `index` (in plug order): its designation
+/// and the pin to put it before (`None`: the end); `None` when it cannot move that way.
+pub fn step(prj: &Project, plug: &str, index: usize, up: bool) -> Option<(String, Option<String>)> {
+    let labels = designations(prj, plug);
+    let pin = labels.get(index)?.clone();
+    if up {
+        Some((pin, Some(labels.get(index.checked_sub(1)?)?.clone())))
+    } else {
+        labels.get(index + 1)?;
+        Some((pin, labels.get(index + 2).cloned()))
+    }
 }
 
 /// Forgets the stored order: pins sorted by designation.

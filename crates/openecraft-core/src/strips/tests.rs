@@ -15,6 +15,13 @@ fn terminal_layout_uses_each_functions_explicitly_selected_part() {
 }
 use crate::sample::demo_project;
 
+/// Terminal `index` of -X1 one place up or down, as the buttons of the strip window move it.
+fn move_by_buttons(prj: &mut Project, index: usize, up: bool) {
+    if let Some((terminal, before)) = step(prj, "-X1", index, up) {
+        move_before(prj, "-X1", &terminal, before.as_deref()).unwrap();
+    }
+}
+
 fn labels(prj: &Project) -> Vec<String> {
     terminals(prj, "-X1").into_iter().map(|t| t.label).collect()
 }
@@ -24,9 +31,9 @@ fn order_moves_and_renumbering() {
     let mut prj = demo_project();
     assert_eq!(strip_tags(&prj), vec!["-X1".to_string()]);
     assert_eq!(labels(&prj), ["1", "2", "3", "PE"]);
-    move_terminal(&mut prj, "-X1", 2, true);
+    move_by_buttons(&mut prj, 2, true);
     assert_eq!(labels(&prj), ["1", "3", "2", "PE"]);
-    move_terminal(&mut prj, "-X1", 0, true); // already first
+    move_by_buttons(&mut prj, 0, true); // already first
     assert_eq!(labels(&prj), ["1", "3", "2", "PE"]);
     // Renumbering follows the strip order, PE keeps its designation; jumpers move along.
     prj.strips.entry("-X1".into()).or_default().jumpers.insert("3".into(), 1);
@@ -426,10 +433,10 @@ fn a_block_moves_up_and_down_as_a_whole() {
     let mut prj = stacked();
     let keys = |prj: &Project| terminals(prj, "-X1").into_iter().map(|t| t.key).collect::<Vec<_>>();
     // Terminal 2, after the three levels of 1, one place up: before the whole block.
-    move_terminal(&mut prj, "-X1", 3, true);
+    move_by_buttons(&mut prj, 3, true);
     assert_eq!(keys(&prj), ["2", "1", "1@2", "1@3", "3", "PE"]);
     // Any level of block 1 moves it down past 3.
-    move_terminal(&mut prj, "-X1", 2, false);
+    move_by_buttons(&mut prj, 2, false);
     assert_eq!(keys(&prj), ["2", "3", "1", "1@2", "1@3", "PE"]);
 }
 
@@ -625,7 +632,7 @@ fn a_strip_without_levels_on_its_symbols_moves_terminals_as_before() {
     let mut prj = demo_project();
     prj.strips.entry("-X1".into()).or_default().levels.insert("2".into(), 2);
     let three = terminals(&prj, "-X1").iter().position(|t| t.label == "3").unwrap();
-    move_terminal(&mut prj, "-X1", three, true);
+    move_by_buttons(&mut prj, three, true);
     assert_eq!(blocks(&prj), [vec!["1"], vec!["3", "2"], vec!["PE"]]);
 }
 
@@ -789,7 +796,7 @@ fn a_level_of_the_strip_after_a_block_drawn_only_on_upper_levels() {
     assert_eq!(blocks(&prj), [vec!["1"], vec!["2@2", "3"], vec!["PE"]]);
     assert!(!level_problems(&prj, "-X1").iter().any(|p| p.contains("two terminals")), "{:?}", level_problems(&prj, "-X1"));
     let i = terminals(&prj, "-X1").iter().position(|t| t.label == "3").unwrap();
-    move_terminal(&mut prj, "-X1", i, true);
+    move_by_buttons(&mut prj, i, true);
     assert_eq!(blocks(&prj), [vec!["2@2", "3"], vec!["1"], vec!["PE"]]);
 }
 
@@ -916,7 +923,7 @@ fn moving_a_block_with_a_level_of_the_strip_on_it() {
     prj.strips.entry("-X1".into()).or_default().levels.insert("3".into(), 2);
     assert_eq!(blocks(&prj), [vec!["1", "1@2"], vec!["2", "3"], vec!["PE"]]);
     let i = terminals(&prj, "-X1").iter().position(|t| t.label == "3").unwrap();
-    move_terminal(&mut prj, "-X1", i, true);
+    move_by_buttons(&mut prj, i, true);
     assert_eq!(blocks(&prj), [vec!["2", "3"], vec!["1", "1@2"], vec!["PE"]]);
 }
 
@@ -1073,4 +1080,14 @@ fn a_new_terminal_takes_its_place_by_designation() {
     place(&mut prj, "4");
     place(&mut prj, "0");
     assert_eq!(labels(&prj), ["0", "3", "4", "1", "2", "PE"]);
+}
+
+/// #561 review: a PE drawn after the numbers were reordered went after the highest
+/// number, into the middle of the strip; a designation of a kind the order does not list
+/// goes after it.
+#[test]
+fn a_new_terminal_of_a_kind_not_listed_goes_last() {
+    let mut prj = demo_project();
+    prj.strips.entry("-X1".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
+    assert_eq!(labels(&prj), ["3", "1", "2", "PE"]);
 }

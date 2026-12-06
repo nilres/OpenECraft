@@ -81,7 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             STRIP,
             param("terminal", Kind::Str, tr_const!("Terminal designation, or the key of a terminal on a level set on its symbol (3@2)")),
-            optional("before", Kind::Str, tr_const!("Terminal designation to put it before; empty: at the end")),
+            optional("before", Kind::Str, tr_const!("Terminal designation to put it before; without it: at the end")),
         ],
         run: move_terminal,
     },
@@ -261,8 +261,8 @@ fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = a.req("strip").trim().to_string();
         existing(prj, &strip)?;
-        let before = a.str("before").map(str::trim).filter(|b| !b.is_empty());
-        panel::refitting(prj, &strip, |prj| strips::move_before(prj, &strip, a.req("terminal").trim(), before))?;
+        // As written: an empty designation is one; without `before` the end.
+        panel::refitting(prj, &strip, |prj| strips::move_before(prj, &strip, a.req("terminal"), a.str("before")))?;
         get_strip(prj, a)
     })
 }

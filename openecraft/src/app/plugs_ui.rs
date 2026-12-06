@@ -6,7 +6,6 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::engine::Origin;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::pinout::{self, Pinout, Side};
 use openecraft_core::plugs;
@@ -186,10 +185,10 @@ pub(super) fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut Plug
                     }
                     ui.horizontal(|ui| {
                         if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                            moved = Some((r.label.clone(), rows[i - 1].label.clone()));
+                            moved = Some((i, true));
                         }
                         if ui.add_enabled_ui(i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                            moved = Some((r.label.clone(), if i + 2 < placed { rows[i + 2].label.clone() } else { String::new() }));
+                            moved = Some((i, false));
                         }
                     });
                     if ui.label(label).hovered() {
@@ -211,15 +210,20 @@ pub(super) fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut Plug
         });
     });
     st.hover = hover;
-    // Through the commands, so the steps are typed; an edit still open is committed first.
-    let command = if sort { Some(("sort_plug_pins", serde_json::json!({ "plug": plug }))) } else { moved.map(|(pin, before)| ("move_plug_pin", serde_json::json!({ "plug": plug, "pin": pin, "before": before }))) };
-    let mut error = None;
-    if let Some((command, args)) = command.and_then(|(name, args)| Some((plugins.command(name)?, args))) {
-        if session.has_open_ops() {
-            session.commit(true);
-        }
-        error = session.run_command(plugins, command, Origin::Editor, &args.as_object().cloned().unwrap_or_default()).err();
-    }
+    // Through the commands, so the steps are typed; the designations as they are, no
+    // `before` for the end.
+    let command = if sort {
+        Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
+    } else {
+        moved.and_then(|(i, up)| plugs::step(&session.prj, &plug, i, up)).map(|(pin, before)| {
+            let mut args = serde_json::json!({ "plug": plug, "pin": pin });
+            if let Some(b) = before {
+                args["before"] = b.into();
+            }
+            ("move_plug_pin", args)
+        })
+    };
+    let error = command.and_then(|(name, args)| super::plugins_ui::run_named(session, plugins, name, args).err());
     PlugsOut { diagram, jump, error }
 }
 

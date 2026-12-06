@@ -75,8 +75,9 @@ fn pins_are_moved_and_sorted_by_commands() {
     let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
     let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" })).unwrap();
     assert_eq!(order(&plug), ["3", "1", "2"]);
-    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1", "before": "" })).unwrap();
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1" })).unwrap();
     assert_eq!(order(&plug), ["3", "2", "1"]);
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1", "before": "" })).unwrap_err().contains("No pin"));
     assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "9" })).unwrap_err().contains("No pin 9 on plug -X20"));
     assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X99", "pin": "1" })).unwrap_err().contains("No plug"));
     let plug = run(&mut s, "sort_plug_pins", json!({ "plug": "-X20" })).unwrap();
@@ -94,4 +95,33 @@ fn moving_and_sorting_pins_are_typed_steps_that_undo() {
     }
     let moved = step(&p, s.project().unwrap(), "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" }), true, &[]);
     step(&p, &moved, "sort_plug_pins", json!({ "plug": "-X20" }), true, &[]);
+}
+
+/// Adds a pin with designation `label` to -X20 of the session.
+fn add_pin(s: &mut Session, label: &str) {
+    let prj = s.project_mut().unwrap();
+    let p = plugs::pins(prj, "-X20")[0].clone();
+    let mut sym = prj.pages[p.page].symbols[p.sym].clone();
+    sym.id = prj.new_id();
+    sym.label = label.into();
+    sym.pos.x += 300.0;
+    prj.pages[p.page].symbols.push(sym);
+}
+
+/// #561 review: the plug pane named an empty designation as `before`, which the command
+/// took for the end, and lost designations with blanks around them.
+#[test]
+fn pins_without_designation_or_with_blanks_are_moved_as_written() {
+    let mut s = three_pins();
+    add_pin(&mut s, "");
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let (pin, before) = plugs::step(s.project().unwrap(), "-X20", 1, true).unwrap();
+    assert_eq!((pin.as_str(), before.as_deref()), ("1", Some("")));
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": pin, "before": before })).unwrap();
+    assert_eq!(order(&plug), ["1", "", "2", "3"]);
+    add_pin(&mut s, " 7");
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "7", "before": "1" })).unwrap();
+    assert_eq!(order(&plug)[0], " 7");
+    assert_eq!(plugs::step(s.project().unwrap(), "-X20", 4, false), None);
+    assert_eq!(plugs::step(s.project().unwrap(), "-X20", 3, false), Some(("2".into(), None)));
 }

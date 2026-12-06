@@ -346,11 +346,10 @@ fn a_terminal_is_moved_before_another_by_a_command() {
     let order = |strip: &Value| strip["terminals"].as_array().unwrap().iter().map(|t| t["terminal"].as_str().unwrap().to_string()).collect::<Vec<_>>();
     let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "3", "before": "1" })).unwrap();
     assert_eq!(order(&strip), ["3", "1", "2", "PE"]);
-    // An empty before: to the end; a key is taken as well.
-    let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "1", "before": "" })).unwrap();
-    assert_eq!(order(&strip), ["3", "2", "PE", "1"]);
+    // Without before: to the end; an empty before names a terminal without designation.
     let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "1" })).unwrap();
     assert_eq!(order(&strip), ["3", "2", "PE", "1"]);
+    assert!(run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "2", "before": "" })).is_err());
     assert!(run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "9", "before": "1" })).unwrap_err().contains("No terminal 9"));
     assert!(run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "1", "before": "9" })).unwrap_err().contains("No terminal 9"));
     assert!(run(&mut s, "move_terminal", json!({ "strip": "-X9", "terminal": "1" })).is_err());
@@ -366,4 +365,35 @@ fn a_terminal_on_a_level_of_its_symbol_is_moved_by_its_key() {
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "3", "id": id, "level": 2 })).unwrap();
     let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "3@2", "before": "1" })).unwrap();
     assert_eq!(strip["terminals"][0]["key"], "3@2");
+}
+
+/// Adds a terminal with designation `label` to -X1 of the session.
+fn add_terminal(s: &mut Session, label: &str) {
+    let prj = s.project_mut().unwrap();
+    let t = strips::terminals(prj, "-X1")[0].clone();
+    let mut sym = prj.pages[t.page].symbols[t.sym].clone();
+    sym.id = prj.new_id();
+    sym.label = label.into();
+    sym.pos.x += 300.0;
+    prj.pages[t.page].symbols.push(sym);
+}
+
+/// #561 review: the buttons named an empty designation as `before`, which the command
+/// took for the end, and lost designations with blanks around them.
+#[test]
+fn terminals_without_designation_or_with_blanks_are_moved_as_written() {
+    let mut s = demo_session();
+    add_terminal(&mut s, "");
+    let order = |strip: &Value| strip["terminals"].as_array().unwrap().iter().map(|t| t["terminal"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    // 1 one place up, before the terminal without designation, as the strip window moves it.
+    let (terminal, before) = strips::step(s.project().unwrap(), "-X1", 1, true).unwrap();
+    assert_eq!((terminal.as_str(), before.as_deref()), ("1", Some("")));
+    let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": terminal, "before": before })).unwrap();
+    assert_eq!(order(&strip), ["1", "", "2", "3", "PE"]);
+    // A designation with blanks: as written, else without the blanks.
+    add_terminal(&mut s, " 5");
+    let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": " 5", "before": "1" })).unwrap();
+    assert_eq!(order(&strip)[0], " 5");
+    let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "5" })).unwrap();
+    assert_eq!(order(&strip).last().map(String::as_str), Some(" 5"));
 }

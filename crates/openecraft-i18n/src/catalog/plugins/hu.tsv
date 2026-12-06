@@ -753,7 +753,7 @@ Parts phased out or discontinued	Kifutó vagy megszűnt alkatrészek
 Pass ids or pages	Adjon meg azonosítókat vagy oldalakat
 Path function text: function text of the functions in its column that have none	Áramút-funkciószöveg: az oszlopában lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege
 Pin designation	Láb megnevezése
-Pin designation to put it before; empty: at the end	Annak a lábnak a megnevezése, amely elé kerül; üres: a végére
+Pin designation to put it before; without it: at the end	Annak a lábnak a megnevezése, amely elé kerül; nélküle: a végére
 Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
 Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
@@ -1033,7 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Célnyelv kódja
 Target languages separated by commas or blanks, e.g. de, fr	Célnyelvek vesszővel vagy szóközzel elválasztva, pl. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Hőmérséklet-emelkedés a tetőnél a középhez képest (1 … 2)
-Terminal designation to put it before; empty: at the end	Annak a sorkapocsnak a megnevezése, amely elé kerül; üres: a végére
+Terminal designation to put it before; without it: at the end	Annak a sorkapocsnak a megnevezése, amely elé kerül; nélküle: a végére
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Sorkapocs megnevezése, vagy a szimbólumon megadott szinten lévő sorkapocs kulcsa (3@2)
 Terminal designations in strip order, separated by commas	Sorkapocs-megnevezések lécsorrendben, vesszővel elválasztva
 Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorrend, szintek, áthidalások, tartalék sorkapcsok és tartozékok
