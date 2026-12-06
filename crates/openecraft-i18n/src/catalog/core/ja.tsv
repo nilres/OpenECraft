@@ -1835,7 +1835,6 @@ The coordinates of the reference point {} are not valid	基準点 {} の座標�
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
-The element would run into the text around it; put it in parentheses	要素が周囲のテキストとつながります。括弧で囲んでください
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です

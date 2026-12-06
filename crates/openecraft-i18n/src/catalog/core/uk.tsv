@@ -1876,7 +1876,6 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
-The element would run into the text around it; put it in parentheses	Елемент злився б з навколишнім текстом; візьміть його в дужки
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній

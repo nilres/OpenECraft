@@ -3,8 +3,8 @@
 //! arguments of `join`), each the text of one expression. An edit changes the elements;
 //! [`Elements::text`] gives the format back: the text around and between the elements is
 //! copied byte for byte (comments included), an inserted element is put in and a removed
-//! one cut out with its separator, and only a list whose elements changed order is printed
-//! anew.
+//! one cut out with its separator, and only a list whose elements changed order, or a
+//! result none of whose source parts is left, is printed anew.
 
 use super::lex::{FormatError, Span};
 use super::parse::{parse, Arg, Bin, Expr, Kind};
@@ -218,6 +218,9 @@ impl Elements {
         place(i, self.lets.len())?;
         let text = expression(text)?;
         let name = variable_name(name)?;
+        if name != self.lets[i].name {
+            self.unused(&name)?;
+        }
         self.edit(|me| {
             let l = &mut me.lets[i];
             l.renamed |= l.name != name;
@@ -245,6 +248,7 @@ impl Elements {
         place(at, self.lets.len() + 1)?;
         let text = expression(text)?;
         let name = variable_name(name)?;
+        self.unused(&name)?;
         self.edit(|me| me.lets.insert(at, element(name, text, None, 0, me.next_id)))
     }
 
@@ -288,6 +292,14 @@ impl Elements {
         })
     }
 
+    /// A new name of a variable must not shadow another one.
+    fn unused(&self, name: &str) -> Result<(), FormatError> {
+        if self.lets.iter().any(|l| l.name == name) {
+            return Err(FormatError::new(Span::default(), tr_fmt!("{} is used already", name)));
+        }
+        Ok(())
+    }
+
     /// `join` takes its first argument as the separator, whatever it is, so no other part
     /// may take its place.
     fn keep_separator(&self, touches_first: bool) -> Result<(), FormatError> {
@@ -297,8 +309,8 @@ impl Elements {
         Ok(())
     }
 
-    /// Applies a change and keeps it only when the text it gives reads as the elements say
-    /// (a value can run into the text after it: a name before `(` is a call) and every name
+    /// Applies a change and keeps it only when the text it gives parses (a last value can run
+    /// into the result: a name before `(` is a call, which leaves no result) and every name
     /// means what it meant (see [`Elements::scope`]).
     fn edit(&mut self, change: impl FnOnce(&mut Elements)) -> Result<(), FormatError> {
         let before = self.clone();
@@ -307,10 +319,10 @@ impl Elements {
         self.classify();
         let result = match parse(&self.text()) {
             Err(e) => Err(e),
-            Ok(tree) if tree != self.tree() => {
-                Err(FormatError::new(Span::default(), tr_fmt!("The element would run into the text around it; put it in parentheses")))
+            Ok(tree) => {
+                debug_assert!(tree == self.tree(), "the text of the elements reads as they say: {}", self.text());
+                self.scope(&before)
             }
-            Ok(_) => self.scope(&before),
         };
         if result.is_err() {
             *self = before;
@@ -318,9 +330,9 @@ impl Elements {
         result
     }
 
-    /// An element the edit did not change reads a variable where it did and a property where
-    /// it did; a changed one reads no name that only a later variable defines (that would
-    /// be a property).
+    /// An element the edit did not change reads each name from the variable it did, or from
+    /// the model where it did; a changed one reads no name that only a later variable
+    /// defines (that would be a property).
     fn scope(&self, before: &Elements) -> Result<(), FormatError> {
         let old = before.reads();
         let find = |me: &Elements, id: usize| me.lets.iter().chain(&me.items).find(|e| e.id == id).map(|e| e.text.clone());
@@ -337,15 +349,15 @@ impl Elements {
         Ok(())
     }
 
-    /// Each single name an element reads: the element, the name, whether a variable before
-    /// it defines the name and whether only a later one does.
-    fn reads(&self) -> Vec<(usize, String, bool, bool)> {
-        let defined = |names: &[Element], n: &str| names.iter().any(|v| v.name == n);
+    /// Each single name an element reads: the element, the name, the variable that defines
+    /// it there (the last one before, as in the evaluator) and whether only a later one does.
+    fn reads(&self) -> Vec<(usize, String, Option<usize>, bool)> {
+        let defined = |names: &[Element], n: &str| names.iter().rev().find(|v| v.name == n).map(|v| v.id);
         let mut out = Vec::new();
         for (i, l) in self.lets.iter().enumerate() {
             for n in single_names(&l.text) {
                 let (variable, later) = (defined(&self.lets[..i], &n), defined(&self.lets[i + 1..], &n));
-                out.push((l.id, n, variable, !variable && later));
+                out.push((l.id, n, variable, variable.is_none() && later.is_some()));
             }
         }
         for e in &self.items {
@@ -498,10 +510,12 @@ fn variable_name(name: &str) -> Result<String, FormatError> {
     if ok { Ok(name.to_string()) } else { Err(FormatError::new(Span::default(), tr_fmt!("{} is not a name", name))) }
 }
 
-/// The names an expression reads that a `let` could define: single names without an index.
+/// The names an expression reads that a `let` could define: single names without an index,
+/// also those read at the elements of a set (a variable comes before a field there too).
 fn single_names(text: &str) -> Vec<String> {
     let Ok(tree) = parse(text) else { return Vec::new() };
-    super::paths(&tree).into_iter().filter(|s| s.len() == 1 && s[0].index.is_none()).map(|s| s[0].name.clone()).collect()
+    let scoped = super::scoped_paths(&tree).into_iter().map(|(_, s)| s);
+    super::paths(&tree).into_iter().chain(scoped).filter(|s| s.len() == 1 && s[0].index.is_none()).map(|s| s[0].name.clone()).collect()
 }
 
 /// A chain node in parentheses or braces: its place starts before its left operand's.

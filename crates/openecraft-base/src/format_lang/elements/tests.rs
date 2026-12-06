@@ -128,9 +128,12 @@ fn set_refuses_a_syntax_error_a_let_and_a_bad_name() {
 }
 
 #[test]
-fn an_edit_that_would_run_into_the_text_after_it_is_refused() {
+fn a_value_that_would_run_into_the_result_leaves_no_result() {
+    // `let a = f\n(2)` reads `f(2)`: the parser's own error, and nothing changes.
     let mut e = Elements::of("let a = 1\n(2)").unwrap();
-    assert!(e.set_let(0, "a", "f").is_err());
+    let err = e.set_let(0, "a", "f").unwrap_err();
+    assert_eq!(err, parse("let a = f\n(2)").unwrap_err());
+    assert_eq!(e.text(), "let a = 1\n(2)");
 }
 
 #[test]
@@ -266,4 +269,30 @@ fn a_comment_at_the_end_of_an_element_ends_its_line() {
     let mut e = Elements::of("a & b").unwrap();
     e.set(0, "x -- note").unwrap();
     assert_eq!(tree(&e.text()), tree("x & b"));
+}
+
+#[test]
+fn names_read_in_filters_and_at_the_elements_of_a_set_count_as_reads() {
+    let mut e = Elements::of("let k = \"PE\"\ncount(connection_points[kind = k])").unwrap();
+    assert!(e.remove(List::Lets, 0).is_err());
+    assert!(e.set_let(0, "k2", "\"PE\"").is_err());
+    let mut e = Elements::of("count(connection_points[kind = \"PE\"])").unwrap();
+    assert!(e.insert_let(0, "kind", "\"X\"").is_err());
+    let mut e = Elements::of("let k = 2\njoin(\", \", map(device_functions, name & k))").unwrap();
+    assert!(e.remove(List::Lets, 0).is_err());
+    assert!(e.insert_let(0, "name", "1").is_err());
+}
+
+#[test]
+fn a_name_another_variable_has_is_refused() {
+    let mut e = Elements::of("let a = 1\nlet b = a * 2\nb").unwrap();
+    assert!(e.insert_let(1, "a", "5").is_err());
+    assert!(e.set_let(1, "a", "5").is_err());
+    let mut e = Elements::of("let a = 1\na & \"x\"").unwrap();
+    assert!(e.insert_let(1, "a", "5").is_err());
+    // A text that already shadows a variable keeps what each use reads.
+    let mut e = Elements::of("let a = 1\nlet b = a\nlet a = 5\na & b").unwrap();
+    assert!(e.move_to(List::Lets, 2, 0).is_err());
+    assert!(e.remove(List::Lets, 2).is_err());
+    assert!(e.move_to(List::Lets, 0, 1).is_err());
 }
