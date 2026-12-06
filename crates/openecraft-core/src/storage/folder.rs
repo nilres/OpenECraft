@@ -295,6 +295,7 @@ pub fn track(index: &Path) -> Result<Tracked, String> {
 pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
     let fs: &dyn FileSystem = &fsys::Native;
     recover(fs, index)?;
+    super::refuse_newer_index(fs.read(index).ok().as_deref())?;
     let Some(base) = tracked.as_ref().filter(|t| t.index == index) else {
         let files = split(prj)?;
         let changed = write_in(fs, index, &files)?;

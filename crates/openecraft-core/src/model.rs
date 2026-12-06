@@ -256,6 +256,12 @@ pub struct Project {
     /// ([`crate::names`]); never filled in memory.
     #[serde(rename = "names", skip_serializing_if = "names::Stored::skip")]
     pub stored_names: names::Stored,
+    /// The hidden IDs of the library items (UUIDv7, roadmap 3.4) by kind and key
+    /// ([`Project::sync_library_ids`]): the ID follows a rename. An item without one has
+    /// the ID derived from its key ([`Project::library_id`]). A project folder writes
+    /// them into the library files (`storage::library`), not into `project.json`.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub library_ids: BTreeMap<String, BTreeMap<String, String>>,
     /// Values of custom and unit properties by object and property id
     /// ([`crate::properties::rows`]), also rows this version cannot read.
     #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
@@ -285,7 +291,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub(crate) fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -342,6 +348,7 @@ impl Project {
             clients: clients.clone(),
             names: names.clone(),
             stored_names: Default::default(),
+            library_ids: library_ids.clone(),
             property_rows: property_rows.clone(),
             next_id: *next_id,
             client: *client,
@@ -409,6 +416,7 @@ impl Default for Project {
             clients: Default::default(),
             names: name_table::NameTable::new(),
             stored_names: Default::default(),
+            library_ids: BTreeMap::new(),
             property_rows: Default::default(),
             simulation: Default::default(),
             next_id: 1,

@@ -738,3 +738,25 @@ fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
     assert!(!serde_json::to_string(&read).unwrap().contains("\"reformed\""));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
+    let dir = temp_dir("folder-newer");
+    let index = dir.join("p.oecp");
+    let base = demo_project();
+    let mut tracked = None;
+    save_tracked(&index, &base, &mut tracked).unwrap();
+    // A pull brings the project upgraded by a newer version.
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    change(&index, &serde_json::to_vec(&file).unwrap());
+    let before = texts(&dir);
+    let mut ours = base.clone();
+    ours.pages[0].description = "Ours".into();
+    let err = save_tracked(&index, &ours, &mut tracked).unwrap_err();
+    assert!(err.contains("newer version"), "{err}");
+    assert_eq!(texts(&dir), before);
+    // Also without what was read: a new place over the folder.
+    assert!(save_tracked(&index, &ours, &mut None).unwrap_err().contains("newer version"));
+    assert_eq!(texts(&dir), before);
+}

@@ -558,6 +558,7 @@ The passwords do not match	Parolalar eşleşmiyor
 The project has no devices	Projede cihaz yok
 The project has no pages	Projede sayfa yok
 The project has no parts	Projede parça yok
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Proje sunucusu ({}) {} dosya biçimine kadar olan dosya biçimlerini kabul eder; proje {} biçiminde. Sunucuyu güncelleyin.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Rolün geçerli olduğu projeler (joker karakter olarak * ve ?), virgülle ayrılmış; boş: tümü
 The registration is closed	Kayıt kapalı
 The registration is open	Kayıt açık

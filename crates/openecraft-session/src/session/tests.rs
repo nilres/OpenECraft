@@ -2177,3 +2177,26 @@ fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
     s.undo();
     assert_eq!(tags(&s.prj.project), before);
 }
+
+#[test]
+fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
+    use openecraft_core::engine::Origin;
+    let (dir, manifest) = project_folder("library-ids");
+    let mut s = open_folder(&manifest);
+    assert!(s.prj.library_ids.is_empty(), "an item read without an id keeps none until an edit adds, removes or renames one");
+    s.edit(Origin::Editor, "edit_part", |p| p.parts[0].description.push_str(" (edited)"));
+    assert!(s.prj.library_ids.is_empty(), "an edit of an item's content gives no ids");
+    s.edit(Origin::Editor, "add_layer", |p| p.layers.push(serde_json::from_str(r#"{"name": "Hidden"}"#).unwrap()));
+    assert!(openecraft_core::uuid::is_v7(&s.prj.library_ids["layer"]["Hidden"]));
+    assert!(!s.prj.library_ids.contains_key("part"), "the items read keep the ids their files name");
+    let old = s.prj.parts[0].number.clone();
+    let number = format!("{old}-NEW");
+    let renamed = number.clone();
+    s.edit(Origin::Editor, "rename_part", move |p| p.parts[0].number = renamed);
+    let id = openecraft_core::model::Project::derived_library_id("part", &old);
+    assert_eq!(s.prj.library_ids["part"][&number], id);
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(stored.library_ids["part"][&number], id);
+    assert!(stored.library_ids["layer"].contains_key("Hidden"));
+    let _ = std::fs::remove_dir_all(dir);
+}

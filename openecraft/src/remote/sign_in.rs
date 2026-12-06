@@ -57,7 +57,7 @@ pub struct SignIn {
 impl SignIn {
     pub(super) fn attach(&mut self, ctx: &egui::Context) {
         if self.store.is_none() {
-            let store = Store::new("OpenECraft");
+            let store = crate::stored::app_store();
             store.load(ctx, PROFILES_KEY);
             self.store = Some(store);
             self.load_profiles();

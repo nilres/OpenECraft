@@ -337,6 +337,7 @@ fn with_items() -> Project {
         prj.forms.title_blocks.push(crate::model::forms::Form { name: name.into(), ..Default::default() });
     }
     prj.forms.frames.push(serde_json::from_str(r#"{"name": "F1"}"#).unwrap());
+    prj.sync_device_ids();
     prj
 }
 
@@ -1113,6 +1114,129 @@ fn the_first_commit_to_a_folder_of_layout_2_writes_every_file_canonically() {
     assert!(!store.pages_stale(&edited).unwrap());
     assert!(store.load().unwrap().project == edited);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_renamed_item_keeps_its_id_through_the_folder() {
+    let dir = temp_dir("library-ids").join("plant");
+    let mut prj = with_items();
+    prj.sync_library_ids(&Project::default());
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let id = prj.library_ids["title_block"]["TB1"].clone();
+    let before = disk(&dir);
+    assert_eq!(folder.save(&prj).unwrap().changed, 0);
+    assert_eq!(disk(&dir), before);
+    let loaded = folder.load().unwrap().project;
+    assert!(loaded == prj);
+    let mut edited = loaded.clone();
+    edited.forms.title_blocks.iter_mut().find(|f| f.name == "TB1").unwrap().name = "TB9".into();
+    edited.follow_library_ids(&loaded);
+    folder.commit(&crate::store::Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let loaded = folder.load().unwrap().project;
+    assert!(loaded == edited);
+    assert_eq!(loaded.library_ids["title_block"]["TB9"], id);
+    let file = |name: &str| dir.join(format!("library/general/title_block/{}.json", storage::file_stem(name)));
+    assert!(std::fs::read_to_string(file("TB9")).unwrap().contains(&id) && !file("TB1").exists());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A folder of an older version: its item files name ids derived from their keys.
+#[test]
+fn the_first_rename_in_a_folder_of_derived_ids_keeps_the_id_and_the_files_of_the_other_items() {
+    let dir = temp_dir("library-derived").join("plant");
+    let prj = with_items();
+    assert!(prj.library_ids.is_empty());
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let derived = Project::derived_library_id("title_block", "TB1");
+    let file = |name: &str| format!("library/general/title_block/{}.json", storage::file_stem(name));
+    let before = disk(&dir);
+    assert!(std::str::from_utf8(&before[&file("TB1")]).unwrap().contains(&derived));
+    let loaded = folder.load().unwrap().project;
+    assert!(loaded == prj && loaded.library_ids.is_empty());
+    let mut edited = loaded.clone();
+    edited.forms.title_blocks.iter_mut().find(|f| f.name == "TB1").unwrap().name = "TB9".into();
+    edited.follow_library_ids(&loaded);
+    assert_eq!(edited.library_ids["title_block"]["TB9"], derived);
+    folder.commit(&crate::store::Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    let now = disk(&dir);
+    assert!(std::str::from_utf8(&now[&file("TB9")]).unwrap().contains(&derived) && !now.contains_key(&file("TB1")));
+    // The files of the other items are as they were.
+    for rel in library_files(&dir).iter().filter(|rel| **rel != file("TB9") && !rel.ends_with(".order.json")) {
+        assert_eq!(now.get(rel), before.get(rel), "{rel}");
+    }
+    let reloaded = folder.load().unwrap().project;
+    assert!(reloaded == edited);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// Old files are converted on load: a folder of layout 5 has its page templates, layers, function and property
+/// definitions and replacement tables in `project.json` and `data/`.
+#[test]
+fn a_folder_of_layout_5_loads_and_its_first_commit_writes_the_files_of_layout_6() {
+    use crate::store::{Changeset, ProjectStore};
+    let dir = temp_dir("layout-5").join("plant");
+    let mut prj = with_items();
+    prj.property_db.schemes.clear();
+    prj.property_db.functions.push(crate::model::functions::FunctionDef { key: "user.fn".into(), name: "Fn".into(), ..Default::default() });
+    prj.property_db.properties.push(crate::model::properties::PropDef { key: "user.p".into(), name: "P".into(), ..Default::default() });
+    prj.property_db.replacements.push(crate::model::properties::ReplacementTable { name: "colours".into(), ..Default::default() });
+    prj.page_templates.push(serde_json::from_str(r#"{"name": "PT"}"#).unwrap());
+    prj.layers.push(serde_json::from_str(r#"{"name": "LY1"}"#).unwrap());
+    let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
+    // As read: the definitions have their ids.
+    let prj = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    let new_kinds = ["page_template", "layer", "function_definition", "property", "table"];
+    let split = storage::split(&prj).unwrap();
+    for kind in new_kinds {
+        let _ = std::fs::remove_dir_all(dir.join(format!("library/general/{kind}")));
+        let _ = std::fs::remove_file(dir.join(format!("library/general/{kind}.order.json")));
+    }
+    for name in [storage::INDEX, "data/property_db.json", "data/page_templates.json"] {
+        std::fs::write(dir.join(disk_name(name)), &split[name]).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 5}"#).unwrap();
+    assert!(!dir.join("library/general/layer").exists() && dir.join("data/page_templates.json").exists());
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "a folder of layout 5");
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    store.commit(&Changeset::between_as(Some(&base), &edited, stale).unwrap()).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert!(!dir.join("data/page_templates.json").exists());
+    for kind in new_kinds {
+        assert!(library_files(&dir).iter().any(|rel| rel.starts_with(&format!("library/general/{kind}/"))), "{kind}");
+    }
+    let index = std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap();
+    assert!(!index.contains("\"LY1\""), "{index}");
+    let db = std::fs::read_to_string(dir.join("data/property_db.json")).unwrap();
+    assert!(!db.contains("user.p") && !db.contains("colours"), "{db}");
+    assert!(store.load().unwrap().project == edited);
+    assert!(!ProjectFolderStore::open(&manifest).unwrap().pages_stale(&edited).unwrap());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_folder_whose_index_became_a_newer_format_is_not_written() {
+    let dir = temp_dir("index-of-a-newer-format").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    folder.load().unwrap();
+    // A pull brings the project upgraded by a newer version.
+    let index = dir.join(INDEX_FILE);
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let page = dir.join("pages").join(format!("{}.json", prj.pages[0].id));
+    let before = std::fs::read(&page).unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].description = "Ours".into();
+    assert!(folder.save(&edited).unwrap_err().contains("newer version"));
+    let changes = crate::store::Changeset::between(Some(&prj), &edited).unwrap();
+    assert!(folder.commit(&changes).unwrap_err().contains("newer version"));
+    assert_eq!(std::fs::read(&page).unwrap(), before);
 }
 
 /// The manifest of the project folder in `dir`.

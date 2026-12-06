@@ -557,6 +557,7 @@ The passwords do not match	パスワードが一致しません
 The project has no devices	プロジェクトにデバイスがありません
 The project has no pages	プロジェクトにページがありません
 The project has no parts	プロジェクトに部品がありません
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	プロジェクトサーバー（{}）が受け付けるのはファイル形式 {} までです。このプロジェクトは形式 {} です。サーバーを更新してください。
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	ロールを適用するプロジェクト (* と ? はワイルドカード)、カンマ区切り。空: すべて
 The registration is closed	登録は受け付けていません
 The registration is open	登録は受け付け中です

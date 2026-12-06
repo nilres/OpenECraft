@@ -112,6 +112,7 @@ fn main() -> eframe::Result {
 #[cfg(target_arch = "wasm32")]
 fn main() {
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+    openecraft_core::uuid::set_source(openecraft_ui::io::unix_millis, openecraft_ui::io::random);
     if let Some(lang) = web_sys::window().and_then(|w| w.navigator().language()).and_then(|code| openecraft_i18n::Lang::from_code(&code)) {
         openecraft_i18n::set_lang(lang);
     }

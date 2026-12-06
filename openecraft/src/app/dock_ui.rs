@@ -723,12 +723,11 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        let newer = self.session.read_only_reason();
-        self.editor.read_only = locked_by.is_some() || self.remote.viewer() || newer.is_some();
+        self.editor.read_only = locked_by.is_some() || self.remote.viewer();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
-            None => newer.unwrap_or_default(),
+            None => String::new(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;

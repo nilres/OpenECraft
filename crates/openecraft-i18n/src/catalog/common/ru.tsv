@@ -846,7 +846,6 @@ yes	да
 {} parts	Изделий: {}
 {} symbols	Символов: {}
 {} users	Пользователей: {}
-{} was written by a newer version (format {}): open it with that version	{} записан более новой версией (формат {}): откройте его в этой версии
 {} wires	Проводов: {}
 {}, together with the wire to {}	{}, вместе с проводом к {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не устанавливается на пол, выберите напольное изделие

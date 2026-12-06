@@ -367,8 +367,6 @@ pub struct App {
     /// The files of the split project that was just read, until it becomes the open
     /// project (`replace_project`).
     opened: Option<openecraft_core::store::split_folder::Tracked>,
-    /// The format of the newer version that wrote the file just opened: the project it becomes is read only.
-    opened_newer: Option<u32>,
     editor: Editor,
     io: FileIo,
     /// Arrangement of the panes of the current workspace.
@@ -661,12 +659,20 @@ impl App {
         let mut stored = false;
         let mut recovery = None;
         let mut tracked = None;
+        let mut foreign_copy = false;
+        let mut refused = None;
         if let Some(storage) = cc.storage {
             stored = storage.get_string("file_name").is_some();
             language = stored::get(storage, openecraft_ui::language::STORAGE_KEY);
             // Packed; stores written before have the plain project.
-            prj = storage.get_string("project_packed").and_then(|s| openecraft_core::archive::unpack(&s).ok()).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
-            file_name = stored::get(storage, "file_name").flatten();
+            let packed = storage.get_string("project_packed").filter(|s| !s.is_empty());
+            let unpacked = packed.as_deref().map(openecraft_core::archive::unpack);
+            refused = unpacked.as_ref().and_then(|r| r.as_ref().err().cloned());
+            prj = unpacked.and_then(Result::ok).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
+            // A copy that cannot be read (a newer format) leaves the demo: saving it must not replace
+            // the file, and the copy stays for the version that wrote it.
+            foreign_copy = packed.is_some() && prj.is_none();
+            file_name = stored::get(storage, "file_name").flatten().filter(|_| !foreign_copy);
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
             let default_parts = openecraft_client::Endpoint::default().url;
@@ -722,7 +728,9 @@ impl App {
         openecraft_i18n::init(language.as_deref());
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
         let parts_db = parts_db.unwrap_or_default();
-        let autosave = crate::autosave::Autosave::start(openecraft_ui::io::Store::new("OpenECraft"), &cc.egui_ctx, &parts_db);
+        let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db);
+        autosave.foreign_copy = foreign_copy;
+        autosave.refused = refused.filter(|_| foreign_copy);
         let mut parts_ui = PartsUi::default();
         if let Some(url) = server_url {
             parts_ui.server.set_url_of(PortalKind::OpenECraft, url);
@@ -756,7 +764,6 @@ impl App {
             parked: Vec::new(),
             current: crate::projects::MAIN,
             opened: None,
-            opened_newer: None,
             editor: {
                 let mut editor = Editor::default();
                 editor.shortcuts = shortcuts;
@@ -930,8 +937,13 @@ impl App {
                 app.reopen_folder(&cc.egui_ctx, path, true);
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
-            if let Ok((prj, _, read)) = openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
-                app.session.replace(prj, Some(path), Some(read));
+            match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
+                Ok((prj, _, read)) => app.session.replace(prj, Some(path), Some(read)),
+                // A newer format, say: the copy of the last session is not attached to it.
+                Err(e) => {
+                    app.session.file_name = None;
+                    app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+                }
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
@@ -954,7 +966,15 @@ impl App {
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
+        app.tell_refused_copy(&cc.egui_ctx);
         app
+    }
+
+    /// Tells that the recovery copy of the last session could not be read (`Autosave::refused`).
+    fn tell_refused_copy(&mut self, ctx: &egui::Context) {
+        if let Some(error) = self.autosave.refused.take() {
+            self.notify_failure(ctx, tr("The recovery copy of the last session could not be opened; it is kept until the open project changes."), error);
+        }
     }
 
     /// The server project of the address the editor was started with
@@ -991,6 +1011,7 @@ impl App {
             (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
             (None, None) => self.apply_startup(discarded),
         }
+        self.autosave.started(&self.session);
         self.remote.restore_sign_in();
         self
     }
@@ -1214,9 +1235,6 @@ impl App {
         self.web_target = None;
         self.web_saving = None;
         self.session.replace(prj, file_name, tracked);
-        if let Some(format) = self.opened_newer.take() {
-            self.session.mark_newer(format);
-        }
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));
@@ -1699,6 +1717,7 @@ impl eframe::App for App {
         });
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
+        self.tell_refused_copy(&ctx);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
         self.assistant_frame(&ctx);
@@ -1832,19 +1851,27 @@ impl eframe::App for App {
         self.main_window.keep(storage);
         // Large values go to the app's store, with eframe storage as a fallback.
         // During closing the worker prepares them and this callback only copies them.
+        // A stored copy this version could not read stays, with its file (`Autosave::keeps_stored`).
+        let keep = self.autosave.keeps_stored(&self.session);
         if let Some(shutdown) = &self.shutdown {
             let Some(prepared) = &shutdown.prepared else { return };
             prepared.apply(storage);
-        } else if self.autosave.save(&self.session, &self.parts_db) || self.session.newer_format().is_some() {
-            storage.set_string("project_packed", String::new());
+        } else if self.autosave.save(&self.session, &self.parts_db) {
+            if !keep {
+                storage.set_string("project_packed", String::new());
+            }
             storage.set_string("parts_db", String::new());
         } else {
-            storage.set_string("project_packed", openecraft_core::archive::pack(&self.session.prj));
+            if !keep {
+                storage.set_string("project_packed", openecraft_core::archive::pack(&self.session.prj));
+            }
             storage.set_string("parts_db", self.parts_db.to_json());
         }
-        storage.set_string("project", String::new());
-        stored::set(storage, "file_name", &self.session.file_name.clone().filter(|_| self.session.newer_format().is_none()));
-        stored::set(storage, TRACKED_KEY, &self.session.tracked);
+        if !keep {
+            storage.set_string("project", String::new());
+            stored::set(storage, "file_name", &self.session.file_name);
+            stored::set(storage, TRACKED_KEY, &self.session.tracked);
+        }
         stored::set(storage, "parts_server_url", &self.parts_ui.server.url_of(PortalKind::OpenECraft));
         stored::set(storage, "eplan_portal_url", &self.parts_ui.server.url_of(PortalKind::Eplan));
         stored::set(storage, "parts_server_kind", &self.parts_ui.server.kind);

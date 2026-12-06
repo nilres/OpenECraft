@@ -97,7 +97,7 @@ fn old_files_are_converted() {
         "next_id": 3 }"#;
     let (prj, conv) = convert(old).unwrap();
     assert_eq!(conv.from, 0);
-    assert!(conv.converted() && !conv.newer());
+    assert!(conv.converted());
     assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
     assert_eq!(prj.format, FORMAT);
@@ -107,9 +107,8 @@ fn old_files_are_converted() {
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
     assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
     let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
-    let (_, conv) = convert(&newer).unwrap();
-    assert!(conv.newer());
-    assert!(conv.message().is_some());
+    let err = convert(&newer).unwrap_err();
+    assert!(err.contains("format 99"), "{err}");
     assert!(convert("{ nope").is_err());
 }
 
@@ -184,7 +183,7 @@ fn every_old_fixture_upgrades_on_open() {
         for bytes in [text.as_bytes().to_vec(), archive_of_version_1(text)] {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
             assert_eq!(conv.from, from);
-            assert!(conv.converted() && !conv.newer() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
+            assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
             assert_eq!(prj.format, FORMAT);
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
@@ -287,16 +286,12 @@ fn unknown_fields_survive_the_conversion_of_an_old_file() {
 }
 
 #[test]
-fn a_file_of_a_newer_format_keeps_what_this_version_does_not_know() {
-    let (_, original) = with_unknown_fields();
-    let mut newer = original.clone();
-    newer["format"] = serde_json::json!(FORMAT + 1);
-    let (read, conv) = convert(&newer.to_string()).unwrap();
-    assert!(conv.newer());
-    let mut saved = json_of(&read);
-    // The unknown fields are kept in memory; the format number is not part of this check.
-    saved["format"] = original["format"].clone();
-    assert_eq!(saved, original);
+fn a_file_with_unknown_fields_keeps_them_when_opened_and_saved() {
+    let (_, mut original) = with_unknown_fields();
+    original["format"] = serde_json::json!(FORMAT);
+    let (read, conv) = convert(&original.to_string()).unwrap();
+    assert_eq!(conv, Conversion { from: FORMAT, steps: vec![] });
+    assert_eq!(json_of(&read), original);
 }
 
 #[test]
@@ -332,7 +327,7 @@ fn the_identifiers_of_a_format_4_file_get_rows_with_ids_and_keep_their_texts() {
 }
 
 #[test]
-fn a_file_of_a_newer_format_this_version_cannot_read_says_so() {
+fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
     // A face a later version might know, on an item of a cabinet.
     let mut prj = Project::default();
     prj.layout.enclosures.push(crate::panel::Enclosure { id: 1, ..Default::default() });
@@ -340,10 +335,35 @@ fn a_file_of_a_newer_format_this_version_cannot_read_says_so() {
     let text = prj.to_json().replace("\"Door\"", "{ \"Hatch\": [7, 0] }");
     let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", FORMAT + 1), 1);
     let err = convert(&newer).unwrap_err();
-    assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)) && err.contains("Hatch"), "{err}");
+    assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)) && !err.contains("Hatch"), "{err}");
+    // So is a recovery copy.
+    let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(newer.as_bytes(), 6)));
+    let err = unpack(&packed).unwrap_err();
+    assert!(err.contains("newer version") && !err.contains("Hatch"), "{err}");
     // In a file of a known format it is a broken file.
     let err = convert(&text).unwrap_err();
     assert!(!err.contains("newer version") && err.contains("Hatch"), "{err}");
+}
+
+#[test]
+fn every_reader_refuses_a_newer_format() {
+    let prj = demo_project();
+    let newer = |text: &str| text.replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)), "{err}");
+    let text = newer(&prj.to_json());
+    refused(convert(&text).unwrap_err());
+    refused(read_project(text.as_bytes()).unwrap_err());
+    refused(read_project(&archive_of_version_1(&text)).unwrap_err());
+    // The files of a split project: the index names the format.
+    let mut files = storage::split(&prj).unwrap();
+    let mut index: Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    index["project"]["format"] = (FORMAT + 1).into();
+    files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+    refused(storage::join(&files).map(|_| ()).unwrap_err());
+    // A recovery copy.
+    let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(text.as_bytes(), 6)));
+    refused(unpack(&packed).unwrap_err());
+    assert_eq!(unpack(&pack(&prj)).unwrap().format, FORMAT);
 }
 
 #[test]
