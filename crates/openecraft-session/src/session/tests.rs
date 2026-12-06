@@ -775,6 +775,47 @@ mod typed {
         assert_eq!(s.history.undo_steps(), steps);
     }
 
+    fn plc_op(s: &Session, f: impl FnOnce(&mut openecraft_core::plc_hw::Hardware)) -> Op {
+        use openecraft_core::engine::FieldValue;
+        use std::sync::Arc;
+        let mut hw = s.prj.plc.clone();
+        f(&mut hw);
+        Op::Typed(TypedOp::SetField { before: Arc::new(FieldValue::plc(s.prj.plc.clone())), after: Arc::new(FieldValue::plc(hw)) })
+    }
+
+    fn set_comment(s: &Session, comment: &str) -> Op {
+        plc_op(s, |hw| hw.stations[0].comment = comment.into())
+    }
+
+    #[test]
+    fn typing_into_a_field_is_one_op() {
+        let (mut s, _) = session();
+        let op = plc_op(&s, |hw| hw.stations.push(openecraft_core::plc_hw::Station { name: "PLC1".into(), ..Default::default() }));
+        s.edit_ops(Origin::Editor, "set_station", vec![op]).unwrap();
+        let (before, steps) = (s.prj.plc.clone(), s.history.undo_steps());
+        for n in 1..=5 {
+            let op = set_comment(&s, &"x".repeat(n));
+            s.apply_ops(vec![op]).unwrap();
+        }
+        assert!(s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        let entry = s.history.log().entries().last().unwrap();
+        assert_eq!(entry.txn.ops.len(), 1, "the keystrokes are one op");
+        assert_eq!(s.prj.plc.stations[0].comment, "xxxxx");
+        s.undo();
+        assert!(s.prj.plc == before);
+        s.redo();
+        assert_eq!(s.prj.plc.stations[0].comment, "xxxxx");
+        // Typed back to where it began: no op, no step.
+        for c in ["y", "xxxxx"] {
+            let op = set_comment(&s, c);
+            s.apply_ops(vec![op]).unwrap();
+        }
+        assert!(!s.has_open_ops());
+        assert!(!s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+    }
+
     #[test]
     fn a_failing_op_changes_nothing() {
         let (mut s, id) = session();

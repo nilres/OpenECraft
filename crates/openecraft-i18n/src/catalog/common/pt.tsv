@@ -263,6 +263,7 @@ Identifier	Identificador
 Identifying letter	Letra de identificação
 Image	Imagem
 Import	Importação
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Incomplete	Incompleto
 Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
@@ -718,6 +719,7 @@ Tested by	Verificado por
 Text	Texto
 Text to find	Texto a localizar
 Texts	Textos
+The PLC plugin is switched off	O plug-in CLP está desativado
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The identifier must not be empty	O identificador não pode ficar vazio
 The long side of the modules along the rows	O lado longo dos módulos ao longo das fileiras

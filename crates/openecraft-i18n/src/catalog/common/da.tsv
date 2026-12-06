@@ -263,6 +263,7 @@ Identifier	Id
 Identifying letter	Kendebogstav
 Image	Billede
 Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Incomplete	Ufuldstændig
 Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
@@ -718,6 +719,7 @@ Tested by	Afprøvet af
 Text	Tekst
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
+The PLC plugin is switched off	PLC-pluginet er slået fra
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne

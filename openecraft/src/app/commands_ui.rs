@@ -67,6 +67,8 @@ impl App {
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
+            Cmd::HidePane => self.hide_target().is_some(),
+            Cmd::DockPane => self.dock_target().is_some(),
             Cmd::LayoutDoorInside | Cmd::LayoutDoor | Cmd::LayoutFront => self.panel_ui.view == crate::panel_ui::View::Front && !self.panel_ui.in_room,
             Cmd::LayoutWalls => self.panel_ui.view != crate::panel_ui::View::ThreeD,
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
@@ -406,7 +408,11 @@ impl App {
                     routing::mirror(self.session.prj.legacy_mut(), page, &items);
                 }
             }
-            Cmd::Find => self.find_ui.open = true,
+            Cmd::Find => {
+                self.find_ui.open = true;
+                // Also a Find pane hidden to an edge or in a tab behind another.
+                self.show_pane(Pane::Tool(ToolPane::Find));
+            }
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll => {
@@ -510,6 +516,16 @@ impl App {
             Cmd::PreviousPage => self.goto_page(page - 1, 0),
             Cmd::NextPage => self.goto_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
+            Cmd::HidePane => {
+                if let Some(p) = self.hide_target() {
+                    self.hide_pane(p);
+                }
+            }
+            Cmd::DockPane => {
+                if let Some(p) = self.dock_target() {
+                    self.dock_hidden(p);
+                }
+            }
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
                 if let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) {
@@ -892,6 +908,7 @@ impl App {
                                 } else {
                                     self.floating.retain(|p| *p != pane);
                                     self.shell.windows.remove(pane);
+                                    self.shell.hidden.remove(pane);
                                     crate::dock::close(&mut self.dock, pane);
                                 }
                             }
@@ -1004,7 +1021,12 @@ impl App {
             && ctx.memory(|m| m.top_modal_layer().is_none())
             && ctx.input(|i| i.key_pressed(Key::Escape) && i.modifiers.is_none());
         let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
-        if self.dialogs.begin(esc, &order) {
+        // The hidden pane shown over the dock is on top of the dialogs while it is shown.
+        let peek = esc && self.peek_escape(&order);
+        if peek {
+            ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        }
+        if self.dialogs.begin(esc && !peek, &order) {
             ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         }
         if self.recording.is_some() {
