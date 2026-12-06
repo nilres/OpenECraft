@@ -4,7 +4,8 @@
 
 use openecraft_ui::icons::{self, Icon};
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use openecraft_core::engine::{self, FieldValue, Op, Origin, PropRef, TypedOp, Value};
+use openecraft_core::model::Project;
 use openecraft_core::revision::{self, Status};
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
@@ -35,12 +36,27 @@ pub fn status_color(s: Status) -> Color32 {
 }
 
 /// What a button of the open revision asks for.
-enum Action {
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum Action {
     Submit,
     Withdraw,
     Discard,
     Decide(bool),
     Release,
+}
+
+/// What the user did in the pane, done after drawing as one undo step each.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum Step {
+    Workflow(revision::Workflow),
+    /// Locks or unlocks the page (index).
+    LockPage(usize, bool),
+    /// Locks or unlocks all pages.
+    LockAll(bool),
+    /// Creates the revision of the form.
+    Create,
+    /// A button of the open revision (index).
+    Revision(usize, Action),
 }
 
 /// What the pane asks of the app after drawing.
@@ -258,50 +274,116 @@ pub(super) fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: 
                 }
             });
         });
+        let mut steps = Vec::new();
         if wf != session.prj.workflow {
-            session.edit(Origin::Editor, "edit_workflow", |prj| prj.workflow = wf);
+            steps.push(Step::Workflow(wf));
         }
         if page_locked != session.prj.pages[session.page].locked {
-            let page = session.page;
-            session.edit(Origin::Editor, "lock_page", |prj| prj.pages[page].locked = page_locked);
+            steps.push(Step::LockPage(session.page, page_locked));
         }
         if create {
-            let name = st.name.trim().to_string();
-            session.edit(Origin::Editor, "create_revision", |prj| revision::create(prj, &name, &st.date, &st.author, &st.description, st.lock));
-            let msg = if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) };
-            out.notice = Some(Ok(msg));
-            st.name.clear();
-            st.description.clear();
+            steps.push(Step::Create);
         }
         if let (Some(action), Some(i)) = (action, open_rev) {
-            let name = session.prj.revisions[i].name.clone();
-            let result = match action {
-                Action::Submit => session.edit(Origin::Editor, "submit_revision", |prj| revision::submit(prj, i)).map(|_| tr_fmt!("Revision {} submitted for review", name)),
-                Action::Withdraw => {
-                    session.edit(Origin::Editor, "withdraw_revision", |prj| revision::withdraw(prj, i));
-                    Ok(tr_fmt!("Revision {} withdrawn", name))
-                }
-                Action::Discard => {
-                    session.edit(Origin::Editor, "discard_revision", |prj| revision::discard(prj, i));
-                    st.name.clear();
-                    Ok(tr_fmt!("Draft of revision {} discarded", name))
-                }
-                Action::Decide(approved) => {
-                    let note = std::mem::take(&mut st.note);
-                    let date = openecraft_ui::io::today();
-                    session
-                        .edit(Origin::Editor, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, note.trim()))
-                        .map(|_| if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) })
-                }
-                Action::Release => session.edit(Origin::Editor, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
-            };
-            out.notice = Some(result);
+            steps.push(Step::Revision(i, action));
         }
         if let Some(l) = lock {
-            session.edit(Origin::Editor, "lock_pages", |prj| prj.pages.iter_mut().for_each(|pg| pg.locked = l));
+            steps.push(Step::LockAll(l));
+        }
+        for s in steps {
+            if let Some(notice) = revisions_step(session, st, user, s) {
+                out.notice = Some(notice);
+            }
         }
     }
     out
+}
+
+/// Does what the user asked for in the pane, as one undo step; gives the message of a revision step or the
+/// reason it failed (nothing changed then).
+pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, step: Step) -> Option<Result<String, String>> {
+    match step {
+        Step::Workflow(wf) => {
+            if wf != session.prj.workflow {
+                let before = FieldValue::workflow(session.prj.workflow.clone());
+                apply(session, "edit_workflow", vec![TypedOp::set_field(before, FieldValue::workflow(wf))]);
+            }
+            None
+        }
+        Step::LockPage(page, locked) => {
+            let ops = session.prj.pages.get(page).and_then(|pg| TypedOp::set(&session.prj, pg.id, PropRef::PageLocked, Value::Flag(locked)));
+            apply(session, "lock_page", ops.into_iter().collect());
+            None
+        }
+        Step::LockAll(locked) => {
+            let ops = session.prj.pages.iter().filter(|pg| pg.locked != locked).filter_map(|pg| TypedOp::set(&session.prj, pg.id, PropRef::PageLocked, Value::Flag(locked))).collect();
+            apply(session, "lock_pages", ops);
+            None
+        }
+        Step::Create => {
+            let name = st.name.trim().to_string();
+            let (date, author, description, lock) = (st.date.clone(), st.author.clone(), st.description.clone(), st.lock);
+            let result = edit(session, "create_revision", |prj| {
+                revision::create(prj, &name, &date, &author, &description, lock);
+                Ok(())
+            });
+            Some(result.map(|_| {
+                st.name.clear();
+                st.description.clear();
+                if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) }
+            }))
+        }
+        Step::Revision(i, action) => {
+            let name = session.prj.revisions.get(i)?.name.clone();
+            Some(match action {
+                Action::Submit => edit(session, "submit_revision", |prj| revision::submit(prj, i)).map(|_| tr_fmt!("Revision {} submitted for review", name)),
+                Action::Withdraw => edit(session, "withdraw_revision", |prj| {
+                    revision::withdraw(prj, i);
+                    Ok(())
+                })
+                .map(|_| tr_fmt!("Revision {} withdrawn", name)),
+                Action::Discard => edit(session, "discard_revision", |prj| {
+                    revision::discard(prj, i);
+                    Ok(())
+                })
+                .map(|_| {
+                    st.name.clear();
+                    tr_fmt!("Draft of revision {} discarded", name)
+                }),
+                Action::Decide(approved) => {
+                    let note = std::mem::take(&mut st.note);
+                    let date = openecraft_ui::io::today();
+                    edit(session, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, note.trim()))
+                        .map(|_| if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) })
+                }
+                Action::Release => edit(session, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
+            })
+        }
+    }
+}
+
+/// Applies `ops` as one undo step named `command`; an edit still open is committed first.
+fn apply(session: &mut Session, command: &str, ops: Vec<TypedOp>) {
+    if ops.is_empty() {
+        return;
+    }
+    if session.has_open_ops() {
+        session.commit(true);
+    }
+    // Made from the project's own fields: the ops fit.
+    _ = session.edit_ops(Origin::Editor, command, ops.into_iter().map(Op::Typed).collect());
+}
+
+/// Changes the project by `f` as one undo step named `command`, made of the typed ops of what it did; when `f`
+/// fails nothing changes.
+fn edit(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    let mut next = Project::clone(&session.prj);
+    f(&mut next)?;
+    let ops = engine::diff(&session.prj, &next);
+    // A revision step changes the lists beside the pages and page properties only, never gives ids that repeat.
+    debug_assert!(!ops.iter().any(TypedOp::is_whole_objects), "{command} set the pages, devices or parts whole");
+    apply(session, command, ops);
+    Ok(())
 }
 
 #[cfg(test)]

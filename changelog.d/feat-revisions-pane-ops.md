@@ -1,0 +1,1 @@
+- **Revisions pane as operations:** creating, submitting, withdrawing, discarding, approving, rejecting and releasing a revision, the approval workflow and locking pages are each one undo step of typed operations; a refused step (e.g. a decision by someone who is not an approver) changes nothing.

@@ -16,3 +16,99 @@ fn the_pane_fills_the_new_revision_form_without_writing() {
     assert_eq!(st.name, revision::next_name(&session.prj));
     assert_eq!(session.history.rev, rev);
 }
+
+fn project(session: &Session) -> Project {
+    Project::clone(&session.prj)
+}
+
+/// Runs `step`, checks that it wrote one undo step that takes the project back exactly, and redoes it.
+fn one_step(session: &mut Session, st: &mut RevisionsUi, user: &str, step: Step) -> Option<Result<String, String>> {
+    let before = project(session);
+    let rev = session.history.rev;
+    let notice = revisions_step(session, st, user, step);
+    let after = project(session);
+    assert_ne!(after, before, "the step changed the project");
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    session.undo();
+    assert_eq!(project(session), before);
+    session.redo();
+    assert_eq!(project(session), after);
+    notice
+}
+
+#[test]
+fn a_revision_without_workflow_is_released_in_one_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi { name: "Z".into(), date: "2026-01-02".into(), author: "me".into(), description: "first".into(), lock: true, ..Default::default() };
+    let baselines = session.prj.baselines.len();
+    let notice = one_step(&mut session, &mut st, "tester", Step::Create);
+    assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} created", "Z"))));
+    let r = session.prj.revisions.last().unwrap();
+    assert_eq!((r.name.as_str(), r.state), ("Z", revision::State::Released));
+    assert_eq!(session.prj.info.revision, "Z");
+    assert_eq!(session.prj.baselines.len(), baselines + 1);
+    assert!(session.prj.pages.iter().all(|p| p.locked));
+    assert!(st.name.is_empty() && st.description.is_empty());
+}
+
+#[test]
+fn the_approval_workflow_takes_one_step_per_action() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi::default();
+    let wf = revision::Workflow { approvers: vec!["Ann".into()], ..Default::default() };
+    one_step(&mut session, &mut st, "Ann", Step::Workflow(wf.clone()));
+    assert_eq!(session.prj.workflow, wf);
+    st.name = "Z".into();
+    assert_eq!(one_step(&mut session, &mut st, "Ann", Step::Create), Some(Ok(tr_fmt!("Draft of revision {} created", "Z"))));
+    let i = revision::open_revision(&session.prj).unwrap();
+    assert_eq!(revision::status(&session.prj, i), Status::Draft);
+    one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Submit)).unwrap().unwrap();
+    assert_eq!(revision::status(&session.prj, i), Status::InReview);
+    one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Withdraw)).unwrap().unwrap();
+    assert_eq!(revision::status(&session.prj, i), Status::Draft);
+    one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Submit)).unwrap().unwrap();
+    st.note = " fine ".into();
+    let notice = one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Decide(true)));
+    assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} approved by {}", "Z", "Ann"))));
+    assert_eq!(revision::decisions(&session.prj, i)[0].note, "fine");
+    assert_eq!(revision::status(&session.prj, i), Status::Approved);
+    st.lock = true;
+    one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Release)).unwrap().unwrap();
+    assert_eq!(revision::status(&session.prj, i), Status::Released);
+    assert!(session.prj.pages.iter().all(|p| p.locked));
+}
+
+#[test]
+fn a_refused_step_changes_nothing() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi { name: "Z".into(), ..Default::default() };
+    revisions_step(&mut session, &mut st, "Ann", Step::Workflow(revision::Workflow { approvers: vec!["Ann".into()], ..Default::default() }));
+    revisions_step(&mut session, &mut st, "Ann", Step::Create);
+    let i = revision::open_revision(&session.prj).unwrap();
+    revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Submit));
+    let (before, rev) = (project(&session), session.history.rev);
+    let notice = revisions_step(&mut session, &mut st, "Bob", Step::Revision(i, Action::Decide(true)));
+    assert_eq!(notice, Some(Err(tr_fmt!("{} is not an approver of this project", "Bob"))));
+    assert!(matches!(revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Release)), Some(Err(_))));
+    assert_eq!((project(&session), session.history.rev), (before, rev));
+    // Discarding the draft is one step that removes it.
+    one_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Discard)).unwrap().unwrap();
+    assert!(session.prj.revisions.get(i).is_none());
+}
+
+#[test]
+fn locking_pages_is_one_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi::default();
+    assert!(session.prj.pages.len() > 1 && session.prj.pages.iter().all(|p| !p.locked));
+    one_step(&mut session, &mut st, "tester", Step::LockPage(1, true));
+    assert!(session.prj.pages[1].locked && !session.prj.pages[0].locked);
+    one_step(&mut session, &mut st, "tester", Step::LockAll(true));
+    assert!(session.prj.pages.iter().all(|p| p.locked));
+    one_step(&mut session, &mut st, "tester", Step::LockAll(false));
+    assert!(session.prj.pages.iter().all(|p| !p.locked));
+    // Nothing to change: no step.
+    let rev = session.history.rev;
+    revisions_step(&mut session, &mut st, "tester", Step::LockAll(false));
+    assert_eq!(session.history.rev, rev);
+}
