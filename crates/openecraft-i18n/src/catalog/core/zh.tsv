@@ -1817,6 +1817,7 @@ The file was written by a newer version of OpenECraft (format {}) that this vers
 The first column must be Key	第一列必须是 Key
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
+The format ended with an error	格式以错误结束
 The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架

@@ -1823,6 +1823,7 @@ The file was written by a newer version of OpenECraft (format {}) that this vers
 The first column must be Key	첫 번째 열은 Key여야 합니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
+The format ended with an error	형식이 오류로 종료되었습니다
 The formula ends too early	수식이 너무 일찍 끝납니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
 The item is no frame in an opening of a side wall	이 항목은 측벽 개구부에 있는 프레임이 아닙니다

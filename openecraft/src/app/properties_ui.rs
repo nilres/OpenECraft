@@ -816,6 +816,7 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
     // A block property that may be overridden shows the failure of its format as the hint.
     let failure = if d.format.is_empty() || !own.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
     let mut commit = None;
+    let mut freeze = false;
     ui.horizontal(|ui| {
         ui.set_min_width(VALUE_WIDTH);
         // The letter-code class is text (plugins add classes) chosen from the project's classes.
@@ -909,7 +910,13 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
                 commit = Some(String::new());
             }
         }
+        if !d.format.is_empty() && origin == Origin::Model && failure.is_none() && d.editable() && icons::button(ui, Icon::Freeze, tr("Freeze the value of the format as a value of its own")).clicked() {
+            freeze = true;
+        }
     });
+    if freeze {
+        st.error = properties::freeze(prj, obj, k).err();
+    }
     if let Some(v) = commit {
         st.error = openecraft_core::tables::set_property(prj, obj, k, &v).err();
     }

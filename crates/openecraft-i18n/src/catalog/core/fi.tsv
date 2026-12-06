@@ -1888,6 +1888,7 @@ The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projekt
 The folder holds several split projects: choose the folder of one of them.	Kansiossa on useita jaettuja projekteja: valitse niistä yhden kansio.
 The folder {} already holds the project {}: a split project needs a folder of its own	Kansiossa {} on jo projekti {}: jaettu projekti tarvitsee oman kansion
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Kansiossa {} on tiedostoja, jotka eivät kuulu mihinkään projektiin ({}): jaettu projekti tarvitsee oman kansion
+The format ended with an error	Muotoilu päättyi virheeseen
 The formula ends too early	Kaava päättyy liian aikaisin
 The function definition needs a key and a name	Toimintomäärittely tarvitsee avaimen ja nimen
 The index of the project names no file layout: it was not written by OpenECraft	Projektin hakemisto ei ilmoita tiedostorakennetta: sitä ei ole kirjoittanut OpenECraft
