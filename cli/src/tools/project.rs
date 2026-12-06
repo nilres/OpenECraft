@@ -65,6 +65,13 @@ pub static TOOLS: &[Tool] = &[
         run: save_project,
     },
     Tool {
+        name: "new_project_id",
+        help: tr_const!("Gives the open project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own; the project stays as it is"),
+        params: &[optional("keep", Kind::Bool, tr_const!("Keeps the ID instead: opening the folder copied by hand no longer says it is a copy"))],
+        needs_project: true,
+        run: new_project_id,
+    },
+    Tool {
         name: "project_info",
         help: tr_const!("Shows the project properties, file, number of pages and devices and the check result"),
         params: &[],
@@ -175,7 +182,23 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         out["conversion"] = json!(note);
     }
     add_changed(s, &mut out)?;
+    add_copy(s, &mut out);
     Ok(out)
+}
+
+/// A project folder that looks like a copy made by hand of another one (`copy_of`, the
+/// manifest of the other), added to an answer with what to do about it; an answer that
+/// is no object gets it on stderr.
+pub(crate) fn add_copy(s: &Session, out: &mut Value) {
+    let Some(of) = &s.copy_of else { return };
+    let note = tr_fmt!("This project folder looks like a copy of {}: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID", of);
+    match out {
+        Value::Object(map) => {
+            map.insert("copy_of".into(), json!(of));
+            map.insert("copy_note".into(), json!(note));
+        }
+        _ => eprintln!("{}", json!({ "copy_of": of, "copy_note": note })),
+    }
 }
 
 /// Files of a project folder changed since this app last wrote it (a merge, a pull), as
@@ -235,6 +258,15 @@ fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     // Files another program changed meanwhile were kept and read in.
     add_changed(s, &mut out)?;
     Ok(out)
+}
+
+fn new_project_id(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if a.flag("keep") {
+        s.keep_project_id()?;
+        return Ok(json!({ "kept": true }));
+    }
+    let id = s.new_project_id()?;
+    Ok(json!({ "project_id": id }))
 }
 
 fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
