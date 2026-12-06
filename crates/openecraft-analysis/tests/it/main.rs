@@ -15,6 +15,7 @@ mod emc;
 mod field;
 mod fluid;
 mod forms;
+mod graphics_files;
 mod harness;
 mod incremental;
 mod index;
