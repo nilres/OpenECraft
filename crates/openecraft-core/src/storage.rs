@@ -215,9 +215,7 @@ pub(crate) fn older(index: Option<&[u8]>) -> bool {
 pub fn is_current(index: &[u8]) -> Result<bool, String> {
     let (layout, format) = head(Some(index)).ok_or_else(|| tr_fmt!("Not a valid project file: {}", INDEX))?;
     check_layout(layout)?;
-    if format > crate::model::FORMAT {
-        return Err(tr_fmt!("The file was written by a newer version (format {}): data this version does not know may be lost when saving", format));
-    }
+    archive::refuse_newer(format)?;
     Ok(!older(Some(index)))
 }
 
