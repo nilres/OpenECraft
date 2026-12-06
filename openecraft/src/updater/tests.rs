@@ -306,3 +306,15 @@ fn the_app_management_refusal_is_explained() {
     let other = move_error(path, std::io::Error::new(std::io::ErrorKind::NotFound, "gone"));
     assert!(!other.contains("App Management") && other.contains("gone"), "{other}");
 }
+
+#[test]
+fn the_setup_runs_silently_and_keeps_its_log() {
+    let setup = Path::new("C:/Temp/openecraft-update").join(SETUP);
+    let args = |restart| setup_command(&setup, restart).get_args().map(|a| a.to_string_lossy().into_owned()).collect::<Vec<_>>();
+    let log = format!("/LOG={}", setup.with_file_name("setup.log").display());
+    let mut expected: Vec<String> = SETUP_ARGS.iter().map(|a| a.to_string()).collect();
+    expected.push(log);
+    assert_eq!(args(false), expected);
+    expected.push("/RESTART=1".into());
+    assert_eq!(args(true), expected);
+}

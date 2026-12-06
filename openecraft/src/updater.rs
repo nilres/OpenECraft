@@ -23,7 +23,8 @@ use std::sync::{Arc, Mutex};
 pub const DISABLE_VAR: &str = "OPENECRAFT_NO_UPDATE_CHECK";
 
 /// The setup runs without questions but with its progress; Inno Setup closes what still
-/// uses the files and keeps the folder, components and tasks of the installation.
+/// uses the files and keeps the folder, components and tasks of the installation
+/// (programs that do not close are moved aside: `installer/windows/openecraft.iss`).
 const SETUP_ARGS: [&str; 5] = ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/CLOSEAPPLICATIONS"];
 
 /// What the editor does about new releases (Settings › Updates).
@@ -331,15 +332,7 @@ impl Updater {
             return;
         }
         let started = match (&self.install, &shared.setup) {
-            (Install::WindowsSetup(_), Some(setup)) => {
-                let mut cmd = Command::new(setup);
-                cmd.args(SETUP_ARGS);
-                if self.restart {
-                    // `[Run]` of `installer/windows/openecraft.iss`.
-                    cmd.arg("/RESTART=1");
-                }
-                cmd.spawn()
-            }
+            (Install::WindowsSetup(_), Some(setup)) => setup_command(setup, self.restart).spawn(),
             (Install::AppImage(path), _) if self.restart => Command::new(path).spawn(),
             (Install::MacBundle(bundle), _) if self.restart => Command::new("open").arg("-n").arg(bundle).spawn(),
             _ => return,
@@ -348,6 +341,21 @@ impl Updater {
             log::warn!("update: {e}");
         }
     }
+}
+
+/// The silent run of the downloaded setup; its log `setup.log` stays beside it (removed
+/// with the download once the update is installed).
+fn setup_command(setup: &Path, restart: bool) -> Command {
+    let mut cmd = Command::new(setup);
+    cmd.args(SETUP_ARGS);
+    let mut log = std::ffi::OsString::from("/LOG=");
+    log.push(setup.with_file_name("setup.log"));
+    cmd.arg(log);
+    if restart {
+        // `[Run]` of `installer/windows/openecraft.iss`.
+        cmd.arg("/RESTART=1");
+    }
+    cmd
 }
 
 /// Where downloads wait to be installed.
