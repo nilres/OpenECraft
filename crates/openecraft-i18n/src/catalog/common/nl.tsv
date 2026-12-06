@@ -832,6 +832,7 @@ yes	ja
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
+{} is not defined	{} is niet gedefinieerd
 {} mm	{} mm
 {} must not be negative	{} mag niet negatief zijn
 {} parts	{} artikelen

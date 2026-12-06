@@ -392,6 +392,7 @@ Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_roo
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the text	텍스트의 ID
+Identifier or code of the same level to put it before; empty: at the end	그 앞에 둘 같은 레벨의 식별자 또는 코드, 비어 있음: 끝에
 Identifier, e.g. A1 or CAB1	식별자(예: A1 또는 CAB1)
 Ids of interruption points	중단점 ID
 Ids of page items	페이지 항목의 ID
@@ -555,6 +556,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	장착면
 Mounting plate size as width and height; empty object restores the centred plate	장착 플레이트 크기(너비와 높이). 빈 객체는 가운데 장착 플레이트로 되돌립니다
 Mounting size must contain a positive width and height	장착 크기에는 양수인 너비와 높이가 있어야 합니다
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	전선, 케이블 또는 튜브 경로의 경유점을 이동: 경로가 그 점을 지날 수 없으면 배선에서 오류를 보고합니다
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	구조 식별자를 같은 레벨의 식별자 사이에서, 또는 페이지 측면의 코드를 코드 사이에서 이동합니다. 번호는 다시 매기지 않습니다
 Moves an air-termination rod, changes its height, renames or removes it	피뢰침을 이동하고 높이를 변경하며 이름을 바꾸거나 삭제합니다
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	외함 또는 방을 외함과 방 트리의 순서에서 다른 항목의 앞이나 뒤로 이동합니다(결합된 외함은 열 배치 안에서 다시 결합되거나 열 배치와 함께, 방은 방들 사이에서 다른 방의 층으로)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	전선의 한쪽 끝을 이동합니다. 끝은 연결된 대상에서 떨어지고 만나는 대상에 연결됩니다. 전선은 직각을 유지합니다
@@ -1274,7 +1276,6 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}은(는) check가 표시하는 메시지 코드가 아닙니다(예: wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{}은(는) check가 표시하는 메시지 지문이 아닙니다(code:hash:item)
-{} is not defined	{}이(가) 정의되어 있지 않습니다
 {} is not in that section	{}은(는) 그 구역에 없습니다
 {} is the source language	{}은(는) 원본 언어입니다
 {} must be at least {}	{}은(는) {} 이상이어야 합니다

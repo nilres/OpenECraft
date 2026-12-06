@@ -238,9 +238,9 @@ fn a_structure_section_taken_from_another_project_gets_no_id_another_object_has(
     let mut to = project();
     let mut from = Project::default();
     // The id of a page of `to`, one of a symbol, and one at the counter of `to` are rows of the other project.
-    from.structures.segments.push(StructureSegment { id: to.pages[0].id, aspect: F, identifier: "X1".into(), description: "x".into(), defined: true });
-    from.structures.segments.push(StructureSegment { id: 5_000_000, aspect: F, identifier: "X2".into(), description: String::new(), defined: true });
-    from.structures.segments.push(StructureSegment { id: to.next_id, aspect: F, identifier: "X3".into(), description: String::new(), defined: true });
+    from.structures.segments.push(StructureSegment { id: to.pages[0].id, aspect: F, identifier: "X1".into(), description: "x".into(), defined: true, sort_key: String::new() });
+    from.structures.segments.push(StructureSegment { id: 5_000_000, aspect: F, identifier: "X2".into(), description: String::new(), defined: true, sort_key: String::new() });
+    from.structures.segments.push(StructureSegment { id: to.next_id, aspect: F, identifier: "X3".into(), description: String::new(), defined: true, sort_key: String::new() });
     compare::take(&mut to, &from, &Item::Section(Section::Structures));
     assert!(["X1", "X2", "X3"].iter().all(|x| to.structures.entry(F, x).is_some()));
     // Later ids are new ones, whatever the other project had.
@@ -343,7 +343,7 @@ fn random_identifiers_are_written_and_read_back_equal() {
             let identifier = random_identifier(&mut rng, aspect);
             // Ids for some rows only: the others are written with the whole text.
             let id = if rng.next(3) == 0 { 0 } else { 1000 + (round * 10 + i) as u64 };
-            s.segments.push(StructureSegment { id, aspect, identifier, description: ["", "d"][rng.next(2)].into(), defined: rng.next(2) == 0 });
+            s.segments.push(StructureSegment { id, aspect, identifier, description: ["", "d"][rng.next(2)].into(), defined: rng.next(2) == 0, sort_key: String::new() });
         }
         // The levels above get rows now and then: then the rows refer to each other.
         let extra: Vec<StructureSegment> = s
@@ -352,7 +352,7 @@ fn random_identifiers_are_written_and_read_back_equal() {
             .filter(|x| x.id != 0)
             .filter_map(|x| split_level(x.aspect, &x.identifier).map(|(up, _, _)| (x.aspect, up.to_string())))
             .enumerate()
-            .map(|(i, (aspect, identifier))| StructureSegment { id: 5000 + (round * 10 + i) as u64, aspect, identifier, description: String::new(), defined: false })
+            .map(|(i, (aspect, identifier))| StructureSegment { id: 5000 + (round * 10 + i) as u64, aspect, identifier, description: String::new(), defined: false, sort_key: String::new() })
             .collect();
         s.segments.extend(extra);
         s.sort();
@@ -372,13 +372,13 @@ fn odd_identifiers_are_written_without_loss() {
     for (aspect, id) in [(F, "A1..B"), (F, "A1."), (F, ".A"), (F, ""), (F, "."), (F, "a-b"), (P, "U1--A"), (P, "-U1"), (P, "U1-.-A")] {
         for with_levels in [false, true] {
             let mut s = Structures::default();
-            s.segments.push(StructureSegment { id: 7, aspect, identifier: id.into(), description: String::new(), defined: true });
+            s.segments.push(StructureSegment { id: 7, aspect, identifier: id.into(), description: String::new(), defined: true, sort_key: String::new() });
             if with_levels {
                 // Every level above it with an id: the identifier is rebuilt from the rows.
                 let mut up = id;
                 let mut n = 100;
                 while let Some((above, _, _)) = split_level(aspect, up) {
-                    s.segments.push(StructureSegment { id: n, aspect, identifier: above.into(), description: String::new(), defined: false });
+                    s.segments.push(StructureSegment { id: n, aspect, identifier: above.into(), description: String::new(), defined: false, sort_key: String::new() });
                     up = above;
                     n += 1;
                 }
@@ -645,4 +645,43 @@ fn a_page_with_a_new_location_needs_no_project_lock() {
     }
     assert!(other.structures.same_content(&base.structures));
     assert!(!defined.structures.same_content(&base.structures));
+}
+
+#[test]
+fn a_page_edit_that_drops_a_keyed_row_stays_a_change_of_the_page() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A".into();
+    let p = page(&mut prj, "B", "");
+    page(&mut prj, "C", "");
+    prj.normalize();
+    prj.structures.move_segment(F, "C", Some("A")).unwrap();
+    assert!(!row(&prj, F, "B").sort_key.is_empty(), "the undefined rows of the level have keys");
+    let mut after = prj.clone();
+    after.pages[p].function = "C".into();
+    after.sync_device_ids();
+    assert!(after.structures.segment(F, "B").is_none(), "the sync dropped the keyed row");
+    assert_eq!(changes(&prj, &after), BTreeSet::from([Target::Page(after.pages[p].id)]));
+    // A move of an undefined identifier is a change of the project.
+    let mut moved = prj.clone();
+    moved.structures.move_segment(F, "A", None).unwrap();
+    assert!(changes(&prj, &moved).contains(&Target::Project));
+}
+
+#[test]
+fn joining_two_rows_of_one_identifier_keeps_the_key_of_either() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A".into();
+    page(&mut prj, "B", "");
+    prj.normalize();
+    prj.structures.move_segment(F, "B", Some("A")).unwrap();
+    let key = row(&prj, F, "B").sort_key;
+    assert!(!key.is_empty());
+    // A second row of B without a key comes first, as two joined files may give it.
+    let mut twin = row(&prj, F, "B");
+    twin.id = 0;
+    twin.sort_key.clear();
+    prj.structures.segments.insert(0, twin);
+    prj.sync_structure_ids();
+    assert_eq!(prj.structures.segments.iter().filter(|s| s.identifier == "B").count(), 1);
+    assert_eq!(row(&prj, F, "B").sort_key, key);
 }

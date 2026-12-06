@@ -2304,6 +2304,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt
 {} is not connected to the mains: place it without a protective device	{} tilsluttes ikke nettet: placer den uden beskyttelsesenhed
+{} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
 {} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}

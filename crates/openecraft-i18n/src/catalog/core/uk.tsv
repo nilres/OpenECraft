@@ -2305,6 +2305,7 @@ yellow	жовтий
 {} is not a variable for whole numbers	{} не є цілочисельною змінною
 {} is not an approver of this project	{} не є погоджувачем цього проєкту
 {} is not connected to the mains: place it without a protective device	{} не підключається до мережі: розмістіть його без захисного пристрою
+{} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
 {} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}

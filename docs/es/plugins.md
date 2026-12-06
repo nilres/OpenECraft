@@ -252,7 +252,7 @@ petición.
 Un comando que responde con un error deja el proyecto sin cambios, también en el editor y
 en el servidor MCP.
 
-Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. `API_VERSION` no cambia.
+Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
 
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que

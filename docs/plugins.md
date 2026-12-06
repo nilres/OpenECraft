@@ -258,7 +258,7 @@ models; no request follows.
 A command that answers with an error leaves the project unchanged, also in the editor
 and the MCP server.
 
-The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. `API_VERSION` stays the same.
+The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
 
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what

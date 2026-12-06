@@ -825,6 +825,7 @@ yes	예
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
+{} is not defined	{}이(가) 정의되어 있지 않습니다
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
 {} parts	부품 {}개

@@ -99,7 +99,11 @@ Kennzeichens `==PRD=A1++HALL1+CAB1#S1-U1-K1`; die *Strukturkennzeichenverwaltung
 legt fest, welche davon die Seiten verwenden. Ein Kennzeichen kann Ebenen haben, durch
 einen Punkt getrennt (`=A1.P2`): Die Strukturkennzeichenverwaltung zeigt die
 Kennzeichen als Baum, und der Betriebsmittelnavigator gruppiert die Betriebsmittel nach
-den Ebenen. Das Umbenennen einer Ebene benennt auch die Ebenen darunter um. Projekte,
+den Ebenen. Das Umbenennen einer Ebene benennt auch die Ebenen darunter um. *Nach oben*
+und *Nach unten* ändern den Platz eines Kennzeichens unter denen seiner Ebene (Befehl
+`move_structure`, der auch die Codes eines Seitenaspekts ordnet): Die Reihenfolge wird mit
+dem Projekt gespeichert, der Betriebsmittelnavigator folgt ihr sofort, die Seiten (und mit ihnen der Seitenbaum) bei *Seiten nach Kennzeichnung sortieren*;
+nichts wird umnummeriert, und ein später in eine umgeordnete Ebene aufgenommenes Kennzeichen kommt an ihr Ende. Projekte,
 die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschrieben. Vorlagen beginnen die Struktur einer Maschine, einer
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.

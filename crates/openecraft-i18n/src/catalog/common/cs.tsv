@@ -833,6 +833,7 @@ yes	ano
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
+{} is not defined	{} není definováno
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
 {} parts	Artikly: {}
