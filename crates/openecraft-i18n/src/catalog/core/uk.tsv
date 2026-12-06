@@ -1883,6 +1883,7 @@ The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} містить файли, що не належать до жодного проєкту ({}): розділеному проєкту потрібна власна папка
+The format ended with an error	Формат завершився з помилкою
 The formula ends too early	Формула закінчується занадто рано
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft

@@ -1883,6 +1883,7 @@ The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
 The folder {} already holds the project {}: a split project needs a folder of its own	A(z) {} mappa már tartalmazza a(z) {} projektet: a felosztott projektnek saját mappa kell
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	A(z) {} mappa olyan fájlokat tartalmaz, amelyek egyik projekthez sem tartoznak ({}): a felosztott projektnek saját mappa kell
+The format ended with an error	A formátum hibával ért véget
 The formula ends too early	A képlet túl korán véget ér
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta

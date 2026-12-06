@@ -185,10 +185,13 @@ fn near_percent(a: &[Value]) -> Result<Value, String> {
     Ok(Value::Bool(close(x, y) || (x - y).abs() <= y.abs() * percent / 100.0))
 }
 
-/// `error(text)`: ends the evaluation with an error value that carries the text (the user's own, so not translated);
-/// `on_error` catches it.
+/// `error(text)`: ends the evaluation with an error value that carries the text (the user's own, so not translated;
+/// an empty one gets a message of its own); `on_error` catches it.
 fn raise(a: &[Value]) -> Result<Value, String> {
-    Err(a[0].text())
+    match a[0].text() {
+        t if t.trim().is_empty() => Err(tr_fmt!("The format ended with an error")),
+        t => Err(t),
+    }
 }
 
 /// `lookup(table, key)` or `lookup(table, key, otherwise)`: the value paired with the first

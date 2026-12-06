@@ -2137,6 +2137,10 @@ error("Unknown " & upper("x"))
 join(", ", "a", error("bad"), "c")
 => error: bad
 
+## error with an empty text still says that the format failed
+error("")
+=> error: The format ended with an error
+
 ## error takes one value
 error()
 => error: Wrong number of values
