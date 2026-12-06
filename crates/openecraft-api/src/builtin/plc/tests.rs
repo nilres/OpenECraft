@@ -87,6 +87,13 @@ fn stations_and_bus_systems_named_with_spaces_are_changed_not_duplicated() {
     assert_eq!(hw["stations"][0]["name"], "PLC_1");
     let hw = run(&mut s, "set_bus_system", json!({ "name": "PN 1 ", "remove": true })).unwrap();
     assert_eq!(hw["bus_systems"], json!([]));
+    assert!(run(&mut s, "set_station", json!({ "name": " " })).is_err(), "no new station without a name");
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station::default());
+    let mut s = with_project(prj);
+    let hw = run(&mut s, "set_station", json!({ "name": "", "scheme": "iec" })).unwrap();
+    assert_eq!(hw["stations"].as_array().unwrap().len(), 1);
+    assert_eq!((hw["stations"][0]["name"].as_str(), hw["stations"][0]["scheme"].as_str()), (Some(""), Some("iec")));
 }
 
 #[test]
