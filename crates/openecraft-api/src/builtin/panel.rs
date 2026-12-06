@@ -125,8 +125,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("left_open", Kind::Bool, tr_const!("Left side bayed (no side panel)")),
             optional("right_open", Kind::Bool, tr_const!("Right side bayed (no side panel)")),
             optional("gland_plate", Kind::Bool, tr_const!("Bottom with removable gland plate")),
+            optional("separation", Kind::Str, SEPARATION),
         ],
         run: set_enclosure,
+    },
+    Spec {
+        name: "list_compartments",
+        help: tr_const!("Lists the compartments the partitions and barriers divide a cabinet into, with the busbar systems, the devices of the functional units and the terminals in each, and what its form of internal separation (IEC 61439-2) finds"),
+        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
+        run: list_compartments,
     },
     Spec {
         name: "bay_enclosure",
@@ -218,7 +225,7 @@ pub static COMMANDS: &[Spec] = &[
     },
     Spec {
         name: "add_mounting_plane",
-        help: tr_const!("Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)"),
+        help: tr_const!("Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             optional("kind", Kind::Str, PLANE_KIND),
@@ -370,7 +377,8 @@ const IDS: &str = tr_const!("Item ids");
 const FACE: &str = tr_const!("plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)");
 
 const PLANE: &str = tr_const!("Mounting plane: its name or its number in the cabinet (1 is the first)");
-const PLANE_KIND: &str = tr_const!("plate (on stand-offs), partition or swing_frame");
+const PLANE_KIND: &str = tr_const!("plate (on stand-offs), partition, barrier or swing_frame");
+const SEPARATION: &str = tr_const!("Form of internal separation (IEC 61439-2): 1, 2a, 2b, 3a, 3b, 4a or 4b; empty: not declared");
 const PLANE_BASE: &str = tr_const!("Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)");
 const PLANE_X: &str = tr_const!("Left edge in the coordinates of the face it is parallel to, mm");
 const PLANE_Y: &str = tr_const!("Top edge in the coordinates of the face it is parallel to, mm");
@@ -589,6 +597,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         "gland_plate": e.build.gland_plate,
         "components": components,
         "planes": e.planes.iter().map(|pl| plane_json(e, pl)).collect::<Vec<_>>(),
+        "separation": e.separation.map(|f| f.code()),
         "faces": faces,
         "assemblies": e.groups.iter().map(|g| json!({ "id": g.id, "name": g.name, "items": panel::group_members(e, g.id) })).collect::<Vec<_>>(),
         "problems": panel::problem_items(prj, e).into_iter().collect::<Vec<_>>(),
@@ -661,6 +670,7 @@ fn set_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let size=mounting_size(a)?;
     let hinge=door_hinge(a)?;
     let leaves=door_leaves(a)?;
+    let separation = separation_arg(a)?;
     let old_part=prj.layout.enclosures[ei].part.clone();let old_tag=prj.layout.enclosures[ei].device_tag.clone();
     if a.num("plinth").is_some_and(|v| !(v >= 0.0 && v.is_finite())) {
         return Err(tr("The plinth height must not be negative").to_string());
@@ -696,9 +706,68 @@ fn set_enclosure(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(tag)=a.str("device_tag") {e.device_tag=tag.into();}
     if let Some(tag)=a.str("owner_device") {e.owner_device=tag.into();}
     if let Some(excluded)=bool_arg(a,"bom_excluded") {e.bom_excluded=excluded;}
+    if let Some(form) = separation {
+        panel::separation::set_form(e, form)?;
+    }
     let new_part=e.part.clone();let new_tag=e.device_tag.clone();
     openecraft_core::parts::replace_device_part(prj,if new_tag==old_tag {&old_tag} else {&new_tag},&old_part,&new_part);
     Ok(enclosure_json(prj, &prj.layout.enclosures[ei]))
+}
+
+/// The parameter `separation`: none when it is not given, `Some(None)` when it is
+/// empty.
+fn separation_arg(a: &Args) -> Result<Option<Option<panel::separation::Separation>>, String> {
+    let Some(text) = a.str("separation") else { return Ok(None) };
+    if text.trim().is_empty() {
+        return Ok(Some(None));
+    }
+    panel::separation::Separation::parse(text).map(|f| Some(Some(f))).ok_or_else(|| tr_fmt!("Unknown form of internal separation: {}", text))
+}
+
+/// The compartments of the cabinets (of one), what is in each and the problems of
+/// their forms of separation.
+fn list_compartments(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use panel::separation::{self, Role};
+    let list: Vec<usize> = match a.str("enclosure") {
+        Some(name) => vec![enclosure_index(prj, name)?],
+        None => (0..prj.layout.enclosures.len()).filter(|&i| !prj.layout.enclosures[i].is_room() && !prj.layout.enclosures[i].is_assembly()).collect(),
+    };
+    let nl = openecraft_core::netlist::Netlist::build(prj, true);
+    let units = separation::units(prj, &nl);
+    let out = list
+        .into_iter()
+        .map(|ei| {
+            let e = &prj.layout.enclosures[ei];
+            let cmp = separation::compartments(e);
+            let roles = separation::roles(prj, e, &units, &cmp);
+            let rooms: Vec<Value> = (0..cmp.count)
+                .map(|c| {
+                    let items: Vec<Value> = roles
+                        .iter()
+                        .filter(|r| r.2 == c)
+                        .map(|&(id, role, _)| {
+                            let (kind, unit) = match role {
+                                Role::Busbar => ("busbar", None),
+                                Role::Unit(u) => ("unit", Some(units.units[u].name.clone())),
+                                Role::Terminal => ("terminal", None),
+                            };
+                            json!({ "id": id, "name": panel::item_name(e, id), "role": kind, "unit": unit })
+                        })
+                        .collect();
+                    json!({ "number": c + 1, "bounds": cmp.bounds(c), "items": items })
+                })
+                .collect();
+            let found: Vec<String> = separation::enclosure_problems(prj, &units, ei).iter().map(|i| i.message()).collect();
+            json!({
+                "enclosure": e.name,
+                "separation": e.separation.map(|f| f.code()),
+                "description": e.separation.map(|f| f.description()),
+                "compartments": rooms,
+                "problems": found,
+            })
+        })
+        .collect();
+    Ok(Value::Array(out))
 }
 
 fn mounting_origin(a:&Args)->Result<Option<[f32;3]>,String> {

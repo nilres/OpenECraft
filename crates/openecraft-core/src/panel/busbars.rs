@@ -30,6 +30,30 @@ pub struct BusbarUse {
     pub conductors: BTreeSet<usize>,
 }
 
+/// Functions that switch or protect a main circuit: the power devices of a busbar
+/// system and of the functional units behind it.
+pub(crate) fn switches_power(kind: FnKind) -> bool {
+    matches!(
+        kind,
+        FnKind::Fuse
+            | FnKind::Fuse3
+            | FnKind::Breaker1
+            | FnKind::Breaker2
+            | FnKind::Breaker3
+            | FnKind::Breaker4
+            | FnKind::Disconnector3
+            | FnKind::MotorProtection
+            | FnKind::ResidualCurrent
+            | FnKind::MainContacts3
+            | FnKind::MainContacts4
+    )
+}
+
+/// The devices of an enclosure mounted on one of its busbar systems (item ids).
+pub(crate) fn on_bars(prj: &Project, e: &super::Enclosure) -> BTreeSet<u64> {
+    e.items.iter().filter(|b| b.kind == ItemKind::Busbar).flat_map(|b| mounted_on(prj, &e.items, b)).map(|it| it.id).collect()
+}
+
 /// Devices mounted on the busbar item `bar`: on its face, overlapping it, with a part
 /// mounted on busbars.
 fn mounted_on<'a>(prj: &Project, items: &'a [PanelItem], bar: &PanelItem) -> Vec<&'a PanelItem> {
@@ -44,7 +68,7 @@ fn mounted_on<'a>(prj: &Project, items: &'a [PanelItem], bar: &PanelItem) -> Vec
 /// Nets that are one conductor: the primary of a current transformer passes it
 /// through (a transformer clipped in behind a strip, a set in the busbar). Each net to
 /// the first net of its conductor.
-fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> {
+pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> {
     let mut parent: BTreeMap<usize, usize> = BTreeMap::new();
     fn root(parent: &BTreeMap<usize, usize>, mut n: usize) -> usize {
         while let Some(&p) = parent.get(&n).filter(|&&p| p != n) {
@@ -79,23 +103,7 @@ fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &B
             terminals.extend((0..def.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).map(|&n| canon(n))));
             continue;
         }
-        let power = matches!(
-            kind(s),
-            Some(
-                FnKind::Fuse
-                    | FnKind::Fuse3
-                    | FnKind::Breaker1
-                    | FnKind::Breaker2
-                    | FnKind::Breaker3
-                    | FnKind::Breaker4
-                    | FnKind::Disconnector3
-                    | FnKind::MotorProtection
-                    | FnKind::ResidualCurrent
-                    | FnKind::MainContacts3
-                    | FnKind::MainContacts4
-            )
-        );
-        if !power {
+        if !kind(s).is_some_and(switches_power) {
             continue;
         }
         for i in 0..def.pins.len() {

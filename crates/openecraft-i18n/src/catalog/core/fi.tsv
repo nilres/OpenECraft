@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Palloventtiili
 Bar	Baari
 Bare conductor	Kuorittu johdin
+Barrier {}	Suojus {}
 Bars needed	Tarvittavat tangot
 Basis	Peruste
 Battery	Akku
@@ -632,6 +633,7 @@ Foot switch NO	Jalkakytkin, sulkeutuva
 Foot switch NO (NFPA)	Jalkakytkin, sulkeutuva (NFPA)
 Force	Voima
 Fork terminal	Haarukkakaapelikenkä
+Form {}	Muoto {}
 Format (placeholders)	Muoto (paikkamerkit)
 Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko

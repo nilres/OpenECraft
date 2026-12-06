@@ -1227,6 +1227,8 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
 - Una **pared de separación** está fijada a las paredes que la rodean y divide el
   armario: una chapa paralela a un lateral entre dos compartimentos, o una bandeja
   paralela al fondo.
+- Una **barrera** de material aislante separa como una pared de separación, delante de
+  embarrados o entre bornes; la vista 3D la dibuja en color ámbar.
 - Un **bastidor pivotante** es paralelo al frente y tiene las bisagras en su borde
   izquierdo o derecho. La comprobación notifica un bastidor que no puede girar hacia
   fuera porque su borde libre, o un dispositivo de su parte trasera, chocaría con el
@@ -1234,7 +1236,7 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
   gira los bastidores hacia fuera del armario abierto en la vista 3D, con lo montado en
   ellos y sus hilos hasta la bisagra.
 - Las herramientas *Espacio de montaje › Dibujar › Placa sobre separadores*, *Pared de
-  separación* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
+  separación*, *Barrera* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
   clic en la placa de montaje, una pared, el techo o el fondo del armario coloca el
   plano delante de esa cara (su contorno sigue al puntero); en una vista frontal, un
   clic lo coloca paralelo a la cara mostrada. Un clic en la chapa de un plano en la
@@ -1274,6 +1276,46 @@ Los planos son paralelos a una cara del armario; las salas y los conjuntos de mo
 abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el formato
 de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
+
+## Separación interna (IEC 61439-2)
+
+Las paredes de separación y las barreras de un armario dividen su interior en
+**compartimentos**: los espacios entre sus chapas y las paredes. Una chapa que no llega a
+una pared ni a otra chapa, o un recorte en ella, deja un hueco que une los espacios de
+ambos lados. Las vistas frontales dibujan las paredes de separación y las barreras vistas
+de canto como franjas llenas. Un embarrado, un aparato o un borne está en el
+compartimento del centro de su volumen; un aparato sobre un embarrado puede atravesar una
+pared de separación o una barrera, su propia carcasa cierra la abertura.
+
+La sección *Planos de montaje* en las propiedades de un armario fija su **forma de
+separación interna** (IEC 61439-2, 8.101) y muestra el número de sus compartimentos; en
+la línea de comandos `set_enclosure` la toma como `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, vacío: no declarada) y `list_compartments` lista los compartimentos con
+su contenido. Cada armario de una fila es una sección con su propia forma.
+
+| Forma | Separados |
+| --- | --- |
+| 1 | nada |
+| 2a | embarrados de las unidades funcionales |
+| 2b | embarrados de las unidades funcionales y de los bornes |
+| 3a | embarrados de las unidades funcionales, las unidades entre sí, los bornes de las unidades |
+| 3b | como 3a, y los bornes de los embarrados |
+| 4a | como 3b, los bornes de cada unidad en su compartimento y separados de los de las demás unidades |
+| 4b | como 3b, los bornes de cada unidad en un compartimento propio |
+
+Una **unidad funcional** se obtiene del esquema: los interruptores automáticos, fusibles,
+interruptores seccionadores, interruptores diferenciales y contactos principales unidos
+por los conductores de su circuito principal (no por las barras), siempre que uno de
+ellos esté sobre un embarrado o conectado a sus conductores. Un borne pertenece a la
+unidad cuyos conductores lleva; los bornes son los aparatos cuyas funciones son todas
+bornes. La comprobación *Separación interna* informa de cada embarrado, aparato o borne
+en un compartimento que la forma no admite, en el elemento de la página de montaje del
+armario.
+
+El ejemplo `industrial_main_distribution` declara la forma 2b para su armario `+HV2`:
+barreras encierran el embarrado de distribución, las regletas NH atraviesan la
+delantera, los contadores y bornes de arriba y los interruptores diferenciales de abajo
+quedan fuera.
 
 ## Racks de 19 pulgadas
 

@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Kulový kohout
 Bar	Bar
 Bare conductor	Odizolovaný vodič
+Barrier {}	Kryt {}
 Bars needed	Potřebné tyče
 Basis	Základ
 Battery	Baterie
@@ -632,6 +633,7 @@ Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)
 Force	Síla
 Fork terminal	Vidlicové oko
+Form {}	Forma {}
 Format (placeholders)	Formát (zástupné symboly)
 Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost

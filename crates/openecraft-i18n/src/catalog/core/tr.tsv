@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Küresel vana
 Bar	Bar
 Bare conductor	Çıplak iletken
+Barrier {}	Bariyer {}
 Bars needed	Gereken çubuk
 Basis	Dayanak
 Battery	Batarya
@@ -632,6 +633,7 @@ Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
 Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
+Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
 Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu

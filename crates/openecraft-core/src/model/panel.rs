@@ -874,6 +874,11 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Cabinets: form of internal separation of the section (IEC 61439-2, 8.101) that
+    /// its partitions and barriers have to give (see `crate::panel::separation`); none:
+    /// not declared, not checked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub separation: Option<Separation>,
 }
 
 /// What an [`Enclosure`] is.
@@ -1324,6 +1329,54 @@ pub enum PlaneKind {
     Partition,
     /// A frame parallel to the front that swings out of the cabinet on its hinges.
     SwingFrame,
+    /// A cover of insulating material (IEC 61439-1, 3.2.4) that separates like a
+    /// partition and carries nothing of its own: a shroud over busbars, a cover between
+    /// terminals.
+    Barrier,
+}
+
+/// Forms of internal separation of an assembly (IEC 61439-2, 8.101).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Separation {
+    /// No internal separation.
+    Form1,
+    /// Busbars separated from the functional units, terminals not from the busbars.
+    Form2a,
+    /// Busbars separated from the functional units and the terminals.
+    Form2b,
+    /// And the functional units from each other, terminals not from the busbars.
+    Form3a,
+    /// And the terminals from the busbars.
+    Form3b,
+    /// And the terminals from each other, in the compartment of their unit.
+    Form4a,
+    /// And the terminals from each other, outside the compartment of their unit.
+    Form4b,
+}
+
+impl Separation {
+    pub const ALL: [Separation; 7] =
+        [Separation::Form1, Separation::Form2a, Separation::Form2b, Separation::Form3a, Separation::Form3b, Separation::Form4a, Separation::Form4b];
+
+    /// The code of the form: "1", "2a", … "4b".
+    pub fn code(&self) -> &'static str {
+        match self {
+            Separation::Form1 => "1",
+            Separation::Form2a => "2a",
+            Separation::Form2b => "2b",
+            Separation::Form3a => "3a",
+            Separation::Form3b => "3b",
+            Separation::Form4a => "4a",
+            Separation::Form4b => "4b",
+        }
+    }
+
+    /// The form of a code ("2b", "Form 2b", "form2b").
+    pub fn parse(text: &str) -> Option<Separation> {
+        let t = text.trim().to_ascii_lowercase().replace(' ', "");
+        let code = t.strip_prefix("form").unwrap_or(&t);
+        Separation::ALL.into_iter().find(|s| s.code() == code)
+    }
 }
 
 impl PlaneKind {
