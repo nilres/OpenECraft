@@ -754,3 +754,20 @@ fn a_symbol_that_stopped_being_a_cable_symbol_is_unbound_from_the_cable() {
     assert!(symbols(&prj).all(|s| s.is_cable_symbol() || s.cable_ref.id().is_none()));
     assert!(all_agree(&prj));
 }
+
+#[test]
+fn a_tag_whose_first_cable_has_no_usable_id_binds_no_holder() {
+    for first in [0, 1] {
+        let mut prj = cabled_project();
+        let w1 = cable_id(&prj, "-WT1");
+        // A cable with the tag -WT1 before the others, with no id or with the id of -WT2.
+        let id = if first == 0 { 0 } else { cable_id(&prj, "-WT2") };
+        prj.cables.insert(0, crate::model::Cable { id, tag: "-WT1".into(), ..Default::default() });
+        prj.settle_device_refs();
+        assert_eq!(prj.cable("-WT1").map(|c| c.id), Some(id));
+        let holders = cable_holders(&prj);
+        assert!(holders.iter().filter(|h| h.1 == "-WT1").all(|h| h.2.is_none()), "{first}: no holder binds to the later cable {w1}: {holders:?}");
+        assert!(holders.iter().any(|h| h.1 == "-WT1"));
+        assert!(prj.refs_agree().1, "{first}");
+    }
+}
