@@ -541,6 +541,7 @@ Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
+Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
 Cover sheet, overview, graphics, report, mounting layout or a page template	Titulní list, přehled, grafika, výkaz, montážní rozvržení nebo šablona stránky
 Covers	Zakrývá
@@ -2152,6 +2153,7 @@ Save file…	Uložit soubor…
 Save locally	Uložit místně
 Save locally to {}	Uložit místně do {}
 Save locally; {} on the project server stays unchanged	Uložit místně; {} na serveru projektů zůstane beze změny
+Save or cancel the changes to edit another property.	Uložte nebo zrušte změny, abyste mohli upravit jinou vlastnost.
 Save page as macro…	Uložit stránku jako makro…
 Save page as template	Uložit stránku jako šablonu
 Save page as template…	Uložit stránku jako šablonu…
@@ -2516,6 +2518,7 @@ The horizontal wire	Vodorovný vodič
 The input reads its connection again, the output follows the program	Vstup opět čte své připojení, výstup se řídí programem
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
 The items selected on the page go along with the request	Prvky vybrané na stránce se odešlou s požadavkem
+The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
@@ -3185,6 +3188,3 @@ x y	x y
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
-Save or cancel the changes to edit another property.	Uložte nebo zrušte změny, abyste mohli upravit jinou vlastnost.
-The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.

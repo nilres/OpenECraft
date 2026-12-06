@@ -532,6 +532,7 @@ Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
+Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	표지, 개요, 그래픽, 보고서, 장착 레이아웃 또는 페이지 템플릿
 Covers	범위
@@ -2114,6 +2115,7 @@ Save file…	파일 저장…
 Save locally	로컬에 저장
 Save locally to {}	로컬의 {}에 저장
 Save locally; {} on the project server stays unchanged	로컬에 저장. 프로젝트 서버의 {}은(는) 변경되지 않습니다
+Save or cancel the changes to edit another property.	다른 속성을 편집하려면 변경 내용을 저장하거나 취소하십시오.
 Save page as macro…	페이지를 매크로로 저장…
 Save page as template	페이지를 템플릿으로 저장
 Save page as template…	페이지를 템플릿으로 저장…
@@ -2470,6 +2472,7 @@ The horizontal wire	가로 전선
 The input reads its connection again, the output follows the program	입력은 다시 연결에서 값을 읽고 출력은 프로그램을 따릅니다
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
 The items selected on the page go along with the request	페이지에서 선택한 항목을 요청과 함께 보냅니다
+The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
@@ -3127,6 +3130,3 @@ x y	x y
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
-Save or cancel the changes to edit another property.	다른 속성을 편집하려면 변경 내용을 저장하거나 취소하십시오.
-The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.

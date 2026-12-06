@@ -541,6 +541,7 @@ Core designations separated by blanks	Designações das veias separadas por espa
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
+Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a aba Texto para descartá-lo.
 Counter-clockwise, e.g. 90 for texts running upwards	Sentido anti-horário, p. ex. 90 para textos que sobem
 Cover sheet, overview, graphics, report, mounting layout or a page template	Capa, visão geral, gráfico, relatório, layout de montagem ou um modelo de página
 Covers	Cobre
@@ -2152,6 +2153,7 @@ Save file…	Salvar arquivo…
 Save locally	Salvar localmente
 Save locally to {}	Salvar localmente em {}
 Save locally; {} on the project server stays unchanged	Salvar localmente; {} no servidor de projetos não muda
+Save or cancel the changes to edit another property.	Salve ou cancele as alterações para editar outra propriedade.
 Save page as macro…	Salvar página como macro…
 Save page as template	Salvar página como modelo
 Save page as template…	Salvar página como modelo…
@@ -2516,6 +2518,7 @@ The horizontal wire	O fio horizontal
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The items selected on the page go along with the request	Os itens selecionados na página acompanham a solicitação
+The key {} cannot be written in a format.	A chave {} não pode ser escrita em um formato.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
@@ -3185,6 +3188,3 @@ x y	x y
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a aba Texto para descartá-lo.
-Save or cancel the changes to edit another property.	Salve ou cancele as alterações para editar outra propriedade.
-The key {} cannot be written in a format.	A chave {} não pode ser escrita em um formato.

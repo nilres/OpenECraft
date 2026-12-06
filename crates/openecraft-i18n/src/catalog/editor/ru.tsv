@@ -540,6 +540,7 @@ Core designations separated by blanks	Обозначения жил через �
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
+Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульный лист, обзор, графика, отчёт, монтажная компоновка или шаблон листа
 Covers	Покрывает
@@ -2151,6 +2152,7 @@ Save file…	Сохранить файл…
 Save locally	Сохранить локально
 Save locally to {}	Сохранить локально в {}
 Save locally; {} on the project server stays unchanged	Сохранить локально; {} на сервере проектов не изменится
+Save or cancel the changes to edit another property.	Сохраните или отмените изменения, чтобы изменить другое свойство.
 Save page as macro…	Сохранить лист как макрос…
 Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
@@ -2515,6 +2517,7 @@ The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
+The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
@@ -3184,6 +3187,3 @@ x y	x y
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
-Save or cancel the changes to edit another property.	Сохраните или отмените изменения, чтобы изменить другое свойство.
-The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.

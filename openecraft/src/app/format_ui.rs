@@ -4,6 +4,7 @@
 use super::App;
 use egui::RichText;
 use openecraft_core::block_format::{self, Checked};
+use openecraft_core::engine;
 use openecraft_core::format_lang::{functions, print, ElementKind, Elements, Form, Kind, List};
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, FormatDef, ObjectClass, PropDef};
@@ -174,7 +175,13 @@ impl App {
         if d.format.text != draft.text {
             d.format = FormatDef { text: draft.text.clone(), ..Default::default() };
         }
-        self.session.edit(openecraft_core::engine::Origin::Editor, "define_property", |prj| properties::define(prj, d))?;
+        if self.session.has_open_ops() {
+            self.session.commit(true);
+        }
+        let mut next = Project::clone(&self.session.prj);
+        properties::define(&mut next, d)?;
+        let ops = engine::diff(&self.session.prj, &next).into_iter().map(engine::Op::Typed).collect();
+        self.session.edit_ops(engine::Origin::Editor, "define_property", ops).map_err(|e| e.to_string())?;
         // A draft of the same definition in the property database must not save the old text back.
         if self.properties_ui.draft_def().is_some_and(|d| d.key == *key) {
             let _ = self.properties_ui.set_draft_format(self.properties_ui.draft_gen(), &draft.opened, &draft.text);
