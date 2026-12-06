@@ -104,3 +104,17 @@ fn batch_rewrites_files_only_when_something_changes() {
     assert!(archive::is_archive(&out));
     assert_eq!(archive::manifest(&out).unwrap().comment, "c");
 }
+
+#[test]
+fn the_backup_of_a_project_folder_is_no_project() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-backup-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("plant")).unwrap();
+    std::fs::create_dir_all(dir.join("loose")).unwrap();
+    std::fs::write(dir.join("plant/Plant.oecproj"), "{}").unwrap();
+    let in_folder = dir.join("plant").join(crate::store::integrity::BACKUP);
+    let loose = dir.join("loose").join(crate::store::integrity::BACKUP);
+    assert!(!is_project_file(&in_folder.to_string_lossy()));
+    assert!(is_project_file(&loose.to_string_lossy()), "an archive of that name elsewhere is one");
+    let _ = std::fs::remove_dir_all(&dir);
+}

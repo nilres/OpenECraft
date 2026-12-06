@@ -116,8 +116,8 @@ impl Resolve for Names {
     }
 }
 
-struct Case {
-    title: String,
+pub(super) struct Case {
+    pub(super) title: String,
     inputs: Vec<(String, String)>,
     /// `elem: set field = value ; field = value`: an element of a set.
     elems: Vec<(String, String)>,
@@ -125,11 +125,11 @@ struct Case {
     tables: Vec<(String, String)>,
     budget: Option<u64>,
     kind: Option<String>,
-    format: String,
+    pub(super) format: String,
     expected: String,
 }
 
-fn cases() -> Vec<Case> {
+pub(super) fn cases() -> Vec<Case> {
     let mut out: Vec<Case> = Vec::new();
     let mut open: Option<Case> = None;
     for line in SUITE.lines() {

@@ -368,7 +368,14 @@ einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 Aufstellorts), Luft/Luft-Wärmetauscher (W/K, wenn die Schutzart erhalten bleiben muss)
 oder Leistung des Kühlgeräts, Heizleistung, die das Innere auch über dem Taupunkt der
 Umgebungsluft hält (relative Luftfeuchte); Auswertung *Gehäuseklimatisierung*, die
-Prüfung warnt, wenn Kühlung nötig ist.
+Prüfung warnt, wenn Kühlung nötig ist. Das Feld *Kühlungsabschätzung (IEC 60890)*
+legt Lüfter und Kühlgeräte mit einer linearen Wärmebilanz aus; es ist nicht der
+Nachweis der Erwärmung nach IEC 61439-1, 10.10.
+Diesen führt das Feld *Erwärmungsnachweis (IEC 61439-1)* daneben, mit den waagerechten
+Zwischenböden und den Lufteintritts- und -austrittsöffnungen des Gehäuses (IEC/TR 60890)
+und dem Ergebnis: die Verlustleistung bei 80 % der Bemessungsströme gegen die zulässige
+Verlustleistung des Gehäuseartikels oder die Lufterwärmung auf halber Höhe und oben mit
+den zu warmen Betriebsmitteln.
 
 Die Wärmekarte der Montageplatte schichtet die mittlere Temperatur und fügt über jedem
 Betriebsmittel mit Verlustleistungsdaten eine Wärmefahne hinzu; waagerechte Kanäle
@@ -384,6 +391,23 @@ einander zugewandten Seitenwänden oder zueinander offene Seiten); die 3D-Ansich
 die ganze Anreihung, Drähte laufen von einem Gehäuse in das nächste. Die Ansicht *Raum*
 zeigt alle Gehäuse nebeneinander an ihren Plätzen, jede Anreihung an ihrer Position und
 mit ihrer Drehung, von Hand gesetzt oder aus dem Anlagenlayout übernommen.
+
+## Bemessungswerte der Schaltgerätekombination
+
+Die Bemessungswerte einer Schaltgerätekombination (IEC 61439) sind Eigenschaften ihres
+Schranks, des linken Schranks einer Anreihung für die ganze Anreihung (Bereich
+*Bemessungswerte der Schaltgerätekombination (IEC 61439)*): Bemessungsstrom InA,
+Bemessungsbelastungsfaktor, Bemessungskurzzeitstromfestigkeit Icw mit ihrer Zeit,
+Bemessungsstoßstromfestigkeit Ipk, bedingter Bemessungskurzschlussstrom Icc mit der
+größten Schutzeinrichtung, für die er gilt, Schutzart (IP-Code); die Form der inneren Unterteilung ist die ihrer Felder. Die Prüfung *Bemessungswerte der Schaltgerätekombination
+(IEC 61439)* prüft sie gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und
+die Kurzschlussströme an den Einspeiseklemmen (*Elektrische Dimensionierung,
+Berechnungen und Nachweise*); die gleichnamige Auswertung listet sie je
+Schaltgerätekombination wie ein Typenschild, mit Bemessungsspannung und Frequenz der
+Einspeisung, den Einspeisegeräten, den Abgängen mit dem Belastungsfaktor und den
+Kurzschlussströmen an den Einspeiseklemmen. Die Projektvorlage *Verteiler (IEC 61439)*
+beginnt mit einer solchen Schaltgerätekombination: dem Schrank +DB1 mit seinen
+Bemessungswerten, der Einspeisung, einer Eingangssicherung und drei Abgängen.
 
 ## Räume
 
@@ -1211,14 +1235,16 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
 - Eine **Trennwand** ist an den Wänden ringsum befestigt und unterteilt den Schrank: ein
   Blech parallel zu einer Seite zwischen zwei Abteilen oder ein Boden parallel zum
   Schrankboden.
+- Eine **Abdeckung** aus Isolierstoff unterteilt wie eine Trennwand, etwa vor
+  Sammelschienen oder zwischen Klemmen; die 3D-Ansicht zeichnet sie bernsteinfarben.
 - Ein **Schwenkrahmen** liegt parallel zur Front und ist an seiner linken oder rechten
   Kante angeschlagen. Die Prüfung meldet einen Rahmen, der nicht ausschwenken kann, weil
   seine freie Kante oder ein Betriebsmittel auf seiner Rückseite an die Seite des
   Schranks stoßen würde. *Layoutbereich › Anzeigen › Schwenkrahmen ausgeschwenkt*
   schwenkt die Rahmen in der 3D-Ansicht aus dem offenen Schrank, mit allem, was auf
   ihnen montiert ist, und ihren Drähten bis zum Scharnier.
-- Die Werkzeuge *Layoutbereich › Zeichnen › Platte auf Abstandsbolzen*, *Trennwand* und
-  *Schwenkrahmen* setzen eine Ebene mit der Maus: In der 3D-Ansicht setzt ein Klick auf
+- Die Werkzeuge *Layoutbereich › Zeichnen › Platte auf Abstandsbolzen*, *Trennwand*,
+  *Abdeckung* und *Schwenkrahmen* setzen eine Ebene mit der Maus: In der 3D-Ansicht setzt ein Klick auf
   die Montageplatte, eine Wand, das Dach oder den Boden des Schranks die Ebene vor
   diese Fläche (ihr Umriss folgt dem Mauszeiger), in einer Frontansicht setzt ein Klick
   sie parallel zur gezeigten Fläche. Ein Klick auf das Blech einer Ebene in der
@@ -1259,6 +1285,47 @@ haben keine. Ein Projekt mit Montageebenen wird im neuesten Dateiformat geschrie
 das Versionen vor ihnen nicht lesen können. Das Beispiel *Schaltschrank mit einer Platte auf Abstandsbolzen* zeigt
 ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
 Ebenen.
+
+## Innere Unterteilung (IEC 61439-2)
+
+Die Trennwände und Abdeckungen eines Schaltschranks unterteilen sein Inneres in
+**Abteile**: die Räume zwischen ihren Blechen und den Wänden. Ein Blech, das keine Wand
+und kein anderes Blech erreicht, oder ein Ausbruch darin lässt eine Lücke, die die Räume
+auf beiden Seiten verbindet. Die Frontansichten zeichnen die Trennwände und Abdeckungen,
+auf deren Kante man blickt, als volle Streifen. Ein Sammelschienensystem, ein
+Betriebsmittel oder eine Klemme liegt im Abteil der Mitte seines Quaders; ein
+Betriebsmittel auf einem Sammelschienensystem darf durch eine Trennwand oder Abdeckung
+reichen, sein eigenes Gehäuse schließt die Öffnung.
+
+Der Abschnitt *Montageebenen* in den Eigenschaften eines Schaltschranks setzt seine
+**Form der inneren Unterteilung** (IEC 61439-2, 8.101) und zeigt die Zahl seiner Abteile;
+auf der Kommandozeile nimmt `set_enclosure` sie als `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, leer: nicht angegeben), und `list_compartments` listet die Abteile mit
+ihrem Inhalt. Jeder Schrank einer Anreihung ist ein Feld mit eigener Form.
+
+| Form | Getrennt |
+| --- | --- |
+| 1 | nichts |
+| 2a | Sammelschienen von den Funktionseinheiten |
+| 2b | Sammelschienen von den Funktionseinheiten und den Anschlüssen |
+| 3a | Sammelschienen von den Funktionseinheiten, die Einheiten voneinander, die Anschlüsse von den Einheiten |
+| 3b | wie 3a, dazu die Anschlüsse von den Sammelschienen |
+| 4a | wie 3b, die Anschlüsse jeder Einheit in ihrem Abteil und getrennt von denen der anderen Einheiten |
+| 4b | wie 3b, die Anschlüsse jeder Einheit in einem eigenen Abteil |
+
+Eine **Funktionseinheit** ergibt sich aus dem Schaltplan: die Leistungsschalter,
+Sicherungen, Lasttrennschalter, Fehlerstrom-Schutzschalter und Hauptkontakte, die die
+Leiter ihres Hauptstromkreises (nicht die Schienen) verbinden, sofern einer von ihnen auf
+einem Sammelschienensystem sitzt oder an seinen Leitern liegt. Eine Klemme gehört zur
+Einheit, deren Leiter sie führt; Klemmen sind die Betriebsmittel, deren Funktionen alle
+Klemmen sind. Die Prüfung *Innere Unterteilung* meldet jedes Sammelschienensystem, jedes
+Betriebsmittel und jede Klemme in einem Abteil, das die Form nicht zulässt, am Element auf
+der Aufbauplan-Seite des Schranks.
+
+Das Beispiel `industrial_main_distribution` gibt für seinen Schrank `+HV2` die Form 2b
+an: Abdeckungen umschließen die Verteilschiene, die NH-Leisten reichen durch die
+vordere, die Zähler und Klemmen darüber und die Fehlerstrom-Schutzschalter darunter
+liegen außerhalb.
 
 ## 19-Zoll-Racks
 

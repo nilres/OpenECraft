@@ -43,7 +43,8 @@ messages de la session.
 | Configurateur | *Données de projet › Configurateur* : options, règles avec macros de page, *Générer les pages* |
 | Modifications en masse | *Données de projet › Modifier dans un tableau* (ou le bouton de tableau d'un navigateur) : appareils, liaisons, bornes, câbles, broches de connecteur, points API, pages, articles et les résultats de la vérification ; filtrer, modifier, remplir, rechercher et remplacer, CSV |
 | Contrôle du projet | panneau *Messages* (`F4`) : tableau triable des messages ; un clic montre l'objet, un clic droit accepte, change le niveau ou désactive la vérification |
-| Climatisation de l'armoire | implantation d'armoire : sélectionner l'armoire › *Climatisation (CEI 60890)* |
+| Climatisation de l'armoire | implantation d'armoire : sélectionner l'armoire › *Estimation du refroidissement (CEI 60890)* |
+| Vérification de l'échauffement | implantation d'armoire : sélectionner l'armoire › *Vérification de l'échauffement (IEC 61439-1)* ; le rapport du même nom pour toutes les armoires |
 | Borniers / API | *Appareils › Borniers* / *Appareils › Vue d'ensemble API* |
 | Connecteurs | placer des broches depuis le groupe de symboles *Connecteurs* ; *Appareils › Connecteurs* pour l'ordre des broches et les deux côtés |
 | Révisions | *Données de projet › Révisions* : créer (et valider) des révisions, circuit d'approbation, verrouiller / déverrouiller des pages, voir les modifications |

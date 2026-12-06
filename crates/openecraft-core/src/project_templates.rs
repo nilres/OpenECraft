@@ -25,13 +25,14 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 pub use crate::model::project_template::{TemplateDefinition, TemplateFormula, TemplateParameter};
 
+mod board;
 mod starters;
 
 /// Built-in templates: (name, description).
 pub const BUILTIN: [(&str, &str); 6] = [
     (tr_const!("Empty (IEC 60204-1)"), tr_const!("One schematic page, the potentials of IEC 60204-1")),
     (tr_const!("Machine"), tr_const!("Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams")),
-    (tr_const!("Distribution board (IEC 61439)"), tr_const!("Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports")),
+    (tr_const!("Distribution board (IEC 61439)"), tr_const!("A small board in its enclosure: cover sheet, single-line overview, supply with incoming fuse, three outgoing circuits, mounting layout, the ratings of the assembly, bill of materials, enclosure climate, temperature-rise verification, short circuit and assembly ratings reports")),
     (tr_const!("Motor starter direct on line"), tr_const!("A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials")),
     (tr_const!("Motor starter star-delta"), tr_const!("A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages")),
     (tr_const!("Motor starter reversing"), tr_const!("A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages")),
@@ -134,10 +135,12 @@ pub fn builtin(name: &str) -> Option<Project> {
             prj.pages.clear();
             add(&mut prj, "1", tr("Cover sheet"), PageKind::Cover, "", "");
             add(&mut prj, "2", tr("Single-line diagram"), PageKind::Overview, "", "");
-            add(&mut prj, "3", tr("Incoming supply"), PageKind::Schematic, "", "");
-            add(&mut prj, "4", tr("Outgoing circuits"), PageKind::Schematic, "", "");
-            for (n, k) in [("5", ReportKind::BillOfMaterials), ("6", ReportKind::Climate), ("7", ReportKind::ShortCircuit)] {
-                add(&mut prj, n, k.title(), PageKind::Report(k.into()), "", "");
+            add(&mut prj, "3", tr("Incoming supply"), PageKind::Schematic, "", "DB1");
+            add(&mut prj, "4", tr("Outgoing circuits"), PageKind::Schematic, "", "DB1");
+            board::build(&mut prj, 2, 3);
+            for k in [ReportKind::BillOfMaterials, ReportKind::Climate, ReportKind::TemperatureRise, ReportKind::ShortCircuit, ReportKind::AssemblyRatings] {
+                let n = (prj.pages.len() + 1).to_string();
+                add(&mut prj, &n, k.title(), PageKind::Report(k.into()), "", "");
             }
         }
         3 => prj = starters::direct_on_line(),

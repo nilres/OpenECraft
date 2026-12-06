@@ -608,6 +608,80 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   database with large models could not afford; the server was stopped by the system
   and the page answered with an error. The dashboard now counts the parts one at a
   time.
+- **Internal separation of assemblies** (#416): partitions and the new **barriers**
+  (covers of insulating material; *Layout space › Draw › Barrier*, `add_mounting_plane
+  kind=barrier`) divide a cabinet into compartments, drawn edge on as solid strips in
+  the front views and a barrier in amber in the 3D view. Each cabinet takes a form of
+  internal separation to IEC 61439-2, 8.101 (1, 2a, 2b, 3a, 3b, 4a, 4b; the section
+  *Mounting planes* of its properties, `set_enclosure separation=2b`), and the check
+  *Internal separation* reports busbar systems, devices of functional units and
+  terminals in a compartment the form does not allow; the functional units come from
+  the main circuits of the schematic at the busbar systems. `list_compartments` lists
+  the compartments with what is in them. A device on a busbar system may reach through
+  a partition or a barrier. The industrial main distribution example declares form 2b
+  for its distribution cabinet.
+- **Busbar ratings** (#416): the check *Busbar ratings* compares each busbar system of
+  the panel layout with the short-circuit currents at its bars: the rated short-time
+  withstand current (`Rated short-time withstand current: 25 kA 1 s`, `Icw`; above it
+  the energy the protective device upstream lets through counts) and the rated peak
+  withstand current (`Rated peak withstand current: 52.5 kA`, `Ipk`), and the rated
+  currents of the devices it feeds with the diversity factor with its rated current.
+  The busbar systems of the catalog have the data. The climate panel of an enclosure
+  is called *Cooling estimate (IEC 60890)*: it sizes the cooling and is not the
+  temperature-rise verification of IEC 61439-1. A load calculation without loads no
+  longer shows `-0.00`.
+- **Assembly ratings** (#416): an enclosure, or the left enclosure of a line-up for the
+  whole line-up, holds the ratings of its assembly (IEC 61439): rated current InA,
+  rated diversity factor, Icw with its time, Ipk, Icc with the largest protective device
+  it holds for, degree of protection and form of separation, in the panel *Assembly
+  ratings (IEC 61439)* of its properties and with the command `assembly_ratings`. The
+  check of the same name compares InA with the incoming protective devices, the current
+  that can flow in (through them, the devices upstream or from the supply) and the
+  outgoing circuits with the rated diversity factor (IEC 61439-2, table 101), and Icw
+  (or the energy the protective device before the incoming terminals lets through),
+  Ipk and Icc with the short-circuit currents at the incoming terminals and on the
+  busbars; Icc needs a protective device at or upstream of them, not larger than the
+  one it holds for. The new report *Assembly ratings (IEC 61439)* lists them for each
+  assembly like a rating plate, with what it is built into. The project template
+  *Distribution board (IEC 61439)* now starts with a small board: the enclosure +DB1
+  with its ratings and mounting layout, the supply, an incoming fuse and three outgoing
+  circuits, and the assembly ratings report.
+- **Temperature-rise verification** (#416): the report and the check *Temperature-rise
+  verification (IEC 61439-1)* verify every enclosure by calculation (10.10.4), with
+  every circuit at 80 % of the rated current of its devices: a single compartment up to
+  630 A within the permissible power loss of its enclosure part (`Permissible power
+  loss: 250 W`, `Power loss at 20 K: 87.2 W`), otherwise up to 1600 A by the method of
+  IEC/TR 60890, the air temperature rise at mid-height and at the top from the effective
+  cooling surface, the ventilation openings and the horizontal partitions, compared at
+  every device with the highest ambient temperature of its part (or the limit of the
+  layout checks for devices without data). The enclosure
+  panel *Temperature-rise verification (IEC 61439-1)* takes the partitions and openings
+  and shows the result, the command `temperature_rise` the factors; the template
+  *Distribution board (IEC 61439)* lists the report.
+- **Short circuits through fuse switches and current transformers** (#416): the
+  short-circuit, selectivity and load calculations follow the mains through fuse switch
+  disconnectors, fuse disconnectors and the primaries of current transformers, so the
+  devices behind a metering get their currents through the supply cable and their
+  device upstream (the short-circuit report of the industrial main distribution lists
+  every strip and breaker). A conductor ending at a smaller protective device, a tap
+  from a busbar, is protected against overload by it (IEC 60364-4-43, 433.2.2). New
+  catalog parts: Hager NCN miniature circuit breakers of 10 kA (the examples use them
+  where 6 kA are too little) and NH1 solid links (the isolation before the generation
+  meter of the metering example, whose conductors behind the 160 A coupling switch are
+  now 70 mm²). The wires to the incoming fuse switch of the pump cabinet in the
+  building example are 16 mm², the switch turned over beneath a higher duct.
+- **Devices fed at their even connection points** (#416): the short-circuit,
+  selectivity, overload and busbar calculations and the distribution board reports
+  find the line side of a device from the supply instead of its designations, so a
+  fuse switch or a switch turned over (fed at 2, 4, 6) protects and feeds what lies
+  behind its odd connection points. The distribution busbar, the coupling switch and
+  the busbar of the inverters of the metering example get their currents through the
+  supply cable; its feeder of the general consumers has 63 A fuses, selective to the
+  125 A fuses before the meter, and the message that its coupling switch is not
+  selective to them is accepted with the reason. Accepted selectivity messages stay
+  accepted when the language changes, and the commands that check a project on their
+  own (harnesses, wiring, project figures) apply its check settings like the editor;
+  the summary of a project on the command line counts only the open messages.
 - **T-junctions turn to their wires when placed** (#395): a T-junction placed on a
   straight wire kept the direction of the tool (stem down), so a connection point
   above a horizontal wire got no wire, and on a vertical wire the T did not fit the

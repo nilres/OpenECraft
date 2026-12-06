@@ -8,7 +8,12 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 fn num(v: f32, digits: usize) -> String {
     if v.is_finite() {
-        format!("{v:.digits$}")
+        let s = format!("{v:.digits$}");
+        // No "-0.00" for a value that rounds to zero.
+        match s.strip_prefix('-') {
+            Some(rest) if rest.chars().all(|c| c == '0' || c == '.') => rest.into(),
+            _ => s,
+        }
     } else {
         "–".into()
     }
@@ -204,11 +209,12 @@ fn board_name(prj: &Project, tag: &str) -> String {
         .unwrap_or_else(|| format!("+{}", dt.location))
 }
 
-/// The cables leaving the load side (even designations) of the symbols of device `tag`,
+/// The cables leaving the load side (even designations, odd ones of a device fed at
+/// its even ones: `turned`) of the symbols of device `tag`,
 /// with type or cross-section, in schematic order; those of its circuit that leave the
 /// board (start at no device of the circuit's rooms, e.g. at its terminals) when it
 /// has any, the cross-section of its wires otherwise.
-pub(super) fn outgoing_cables(prj: &Project, conns: &[Connection], tag: &str, circuit: Option<&openecraft_core::installation::Circuit>) -> Vec<String> {
+pub(super) fn outgoing_cables(prj: &Project, conns: &[Connection], turned: &std::collections::BTreeSet<u64>, tag: &str, circuit: Option<&openecraft_core::installation::Circuit>) -> Vec<String> {
     let of_circuit: Vec<String> = circuit
         .map(|c| c.legs.iter().filter(|l| !l.cable.is_empty() && c.device(&l.from).is_none()).map(|l| format!("{} {}", l.cable, l.cable_type).trim().to_string()).collect())
         .unwrap_or_default();
@@ -224,7 +230,7 @@ pub(super) fn outgoing_cables(prj: &Project, conns: &[Connection], tag: &str, ci
     for c in conns {
         for (at, other) in [(c.a, c.b), (c.b, c.a)] {
             let s = &prj.pages[at.page].symbols[at.sym];
-            if s.tag != tag || prj.pages[other.page].symbols[other.sym].tag == tag || !openecraft_core::sizing::designation_number(s, at.pin).is_some_and(|d| d % 2 == 0) {
+            if s.tag != tag || prj.pages[other.page].symbols[other.sym].tag == tag || openecraft_core::sizing::on_line_side(s, at.pin, turned) != Some(false) {
                 continue;
             }
             let text = match prj.cables.iter().find(|x| !c.cable.is_empty() && x.tag == c.cable) {
@@ -349,14 +355,15 @@ struct Item {
 }
 
 /// The nets of the line side (odd designations; every pin without designations) and of
-/// the load side (even designations) of the schematic symbols of `tag`.
-fn sides_of(prj: &Project, nl: &Netlist, tag: &str) -> (std::collections::BTreeSet<usize>, std::collections::BTreeSet<usize>) {
+/// the load side (even designations) of the schematic symbols of `tag`; the other way
+/// round for a device fed at its even designations (`turned`).
+fn sides_of(prj: &Project, nl: &Netlist, turned: &std::collections::BTreeSet<u64>, tag: &str) -> (std::collections::BTreeSet<usize>, std::collections::BTreeSet<usize>) {
     let (mut line, mut load) = (std::collections::BTreeSet::new(), std::collections::BTreeSet::new());
     for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == tag) {
         for pin in 0..s.pins.len() {
             let Some(&n) = nl.pin_net.get(&(s.id, pin)) else { continue };
-            match openecraft_core::sizing::designation_number(s, pin) {
-                Some(d) if d % 2 == 0 => load.insert(n),
+            match openecraft_core::sizing::on_line_side(s, pin, turned) {
+                Some(false) => load.insert(n),
                 _ => line.insert(n),
             };
         }
@@ -510,6 +517,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
     t.tree_column = Some(1);
     let (nl, conns) = (&an.netlist, &an.connections);
     let feeds = openecraft_core::electrical::feeds(prj, nl);
+    let turned = openecraft_core::sizing::fed_at_even(prj, nl);
     let spare: Vec<String> = openecraft_core::installation::breakers(prj, nl).into_iter().filter(|b| b.spare).map(|b| b.tag).collect();
     let circuits = openecraft_core::installation::circuits(prj, nl, conns, None);
     let mains = openecraft_core::electrical::mains(prj, nl);
@@ -537,7 +545,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             } else {
                 continue;
             };
-            let (mut line, mut load) = sides_of(prj, nl, &s.tag);
+            let (mut line, mut load) = sides_of(prj, nl, &turned, &s.tag);
             if let Some(f) = feed {
                 line = f.line.clone();
                 load = f.nets.clone();
@@ -595,7 +603,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
         let mut rooms: Vec<&str> = circuit.map(|c| c.devices.iter().filter_map(|d| d.placed).map(|(ri, _)| prj.layout.enclosures[ri].name.as_str()).collect()).unwrap_or_default();
         rooms.sort();
         rooms.dedup();
-        let cables = if item.role == Role::Rcd { Vec::new() } else { outgoing_cables(prj, conns, tag, circuit) };
+        let cables = if item.role == Role::Rcd { Vec::new() } else { outgoing_cables(prj, conns, &turned, tag, circuit) };
         t.push_at(
             vec![
                 item.board.clone(),

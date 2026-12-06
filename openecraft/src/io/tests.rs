@@ -115,8 +115,8 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
     let folder = ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
     let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
     let name = manifest.display().to_string();
-    let (back, conv, archive, tracked) = open_project(&name, &std::fs::read(&manifest).unwrap()).unwrap();
-    assert!(back == prj && !archive && !conv.converted() && tracked.is_none());
+    let o = open_project(&name, &std::fs::read(&manifest).unwrap()).unwrap();
+    assert!(o.project == prj && !o.archive && !o.conversion.converted() && o.tracked.is_none() && o.changed.is_empty());
     // Saving writes the folder, never the project over the manifest.
     let mut ours = prj.clone();
     ours.info.name = "Ours".into();
@@ -196,4 +196,18 @@ fn embedded_files_stay_when_a_folder_is_saved_back_from_the_browser() {
     // A page another program added may use it.
     assert!(removes.is_empty() && !guards.iter().any(|g| g.path.starts_with("files/")));
     assert!(after.contains_key("files/x.pdf"), "known as before, so that the next save leaves it too");
+}
+
+#[test]
+fn a_merged_project_folder_gets_a_note_when_its_data_has_errors() {
+    let prj = demo_project();
+    let changed = vec!["pages/1.json".to_string()];
+    assert_eq!(changed_note(&prj, &changed), None, "the demo has no data errors");
+    let mut merged = prj.clone();
+    let mut copy = merged.pages[0].clone();
+    copy.name.push_str(" (theirs)");
+    merged.pages.push(copy);
+    assert_eq!(changed_note(&merged, &[]), None, "nothing changed outside");
+    let note = changed_note(&merged, &changed).unwrap();
+    assert!(note.starts_with("1 files") && note.contains("verify the project"), "{note}");
 }

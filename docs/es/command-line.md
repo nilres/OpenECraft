@@ -55,6 +55,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   extensión crea una carpeta de proyecto. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/` y `data/`. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
+- **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
+  hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
+  los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
+  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Si hay
+  archivos cambiados desde que esta aplicación escribió la carpeta por última vez (una
+  fusión, un pull), la respuesta de `open_project`, de `save_project` que los ha leído y de
+  un comando ejecutado con `--project` los enumera (`changed_files`) y contiene la
+  comprobación de datos de `check_project_data` (`data_check`: ID, referencias, opciones,
+  subproyectos, sin las demás comprobaciones; no se escribe nada); se enumeran en cada
+  apertura hasta que la carpeta se vuelve a escribir. `--repair` renumera los ID usados dos
+  veces. Antes del primer cambio de un día la carpeta recibe una copia de seguridad de sus
+  archivos de proyecto, `backup.oecz`, sustituida en el primer cambio de un día posterior;
+  la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
+  versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
+  recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de

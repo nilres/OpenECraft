@@ -483,6 +483,9 @@ Breaking capacity: 10 kA".into();
     let p = c.add("GEN.NH3-SOLID-LINK", "NH solid link size NH3, 630 A, isolating link with insulated grip lugs", sd, "Solid link", "F", 19.0, (0.0, 0.0, 0.0, 0.4), &[]);
     p.mounting.clear();
     p.tech_data = "Fuse size: NH3\nRated current: 630 A".into();
+    let p = c.add("GEN.NH1-SOLID-LINK", "NH solid link size NH1, 250 A, isolating link with insulated grip lugs", sd, "Solid link", "F", 9.5, (0.0, 0.0, 0.0, 0.2), &[]);
+    p.mounting.clear();
+    p.tech_data = "Fuse size: NH1\nRated current: 250 A".into();
     let p = c.add("GEN.D01-GG-10A", "NEOZED fuse link D01, gG, 10 A, 400 V AC", sd, "Fuse link", "F", 1.6, (0.0, 0.0, 0.0, 0.01), &[]);
     p.current = "10 A".into();
     p.mounting.clear();
@@ -952,14 +955,14 @@ Breaking capacity: 100 kA".into();
     let p = c.add("GEN.BB-3X12X5", "Busbar system 3-pole, Cu 12 x 5 mm, 60 mm centre distance", "Mounting", "Busbar system", "", 38.0, (1000.0, 150.0, 40.0, 1.6), &[]);
     p.quantity_unit = "m".into();
     p.mounting.clear();
-    p.tech_data = "Bars: 3\nBar: Cu 12 x 5 mm\nCentre distance: 60 mm\nRated current: 200 A".into();
+    p.tech_data = "Bars: 3\nBar: Cu 12 x 5 mm\nCentre distance: 60 mm\nRated current: 200 A\nRated short-time withstand current: 15 kA 1 s\nRated peak withstand current: 30 kA".into();
     for (number, desc, price, dims, data) in [
-        ("GEN.BB-3X20X5", "Busbar system 3-pole, Cu 20 x 5 mm, 60 mm centre distance", 52.0, (1000.0, 150.0, 40.0, 2.7), "Bars: 3\nBar: Cu 20 x 5 mm\nCentre distance: 60 mm\nRated current: 320 A"),
-        ("GEN.BB-3X30X10", "Busbar system 3-pole, Cu 30 x 10 mm, 60 mm centre distance", 118.0, (1000.0, 150.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 60 mm\nRated current: 800 A"),
-        ("GEN.BB-4X12X5", "Busbar system 4-pole, Cu 12 x 5 mm, 40 mm centre distance", 49.0, (1000.0, 135.0, 40.0, 2.1), "Bars: 4\nBar: Cu 12 x 5 mm\nCentre distance: 40 mm\nRated current: 200 A"),
-        ("GEN.BB-1X30X10", "Busbar 1-pole, Cu 30 x 10 mm, for N, PE or PEN", 40.0, (1000.0, 40.0, 50.0, 2.7), "Bars: 1\nBar: Cu 30 x 10 mm\nRated current: 800 A"),
-        ("GEN.BB-3X30X10-60", "Busbar system 3-pole, Cu 30 x 10 mm, 60 mm centre distance, holders 150 mm wide", 124.0, (1000.0, 150.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 60 mm\nRated current: 800 A"),
-        ("GEN.BB-3X30X10-185", "Busbar system 3-pole, Cu 30 x 10 mm, 185 mm centre distance, for NH fuse switch disconnector strips", 168.0, (1000.0, 400.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 185 mm\nRated current: 800 A"),
+        ("GEN.BB-3X20X5", "Busbar system 3-pole, Cu 20 x 5 mm, 60 mm centre distance", 52.0, (1000.0, 150.0, 40.0, 2.7), "Bars: 3\nBar: Cu 20 x 5 mm\nCentre distance: 60 mm\nRated current: 320 A\nRated short-time withstand current: 20 kA 1 s\nRated peak withstand current: 40 kA"),
+        ("GEN.BB-3X30X10", "Busbar system 3-pole, Cu 30 x 10 mm, 60 mm centre distance", 118.0, (1000.0, 150.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 60 mm\nRated current: 800 A\nRated short-time withstand current: 25 kA 1 s\nRated peak withstand current: 52.5 kA"),
+        ("GEN.BB-4X12X5", "Busbar system 4-pole, Cu 12 x 5 mm, 40 mm centre distance", 49.0, (1000.0, 135.0, 40.0, 2.1), "Bars: 4\nBar: Cu 12 x 5 mm\nCentre distance: 40 mm\nRated current: 200 A\nRated short-time withstand current: 15 kA 1 s\nRated peak withstand current: 30 kA"),
+        ("GEN.BB-1X30X10", "Busbar 1-pole, Cu 30 x 10 mm, for N, PE or PEN", 40.0, (1000.0, 40.0, 50.0, 2.7), "Bars: 1\nBar: Cu 30 x 10 mm\nRated current: 800 A\nRated short-time withstand current: 25 kA 1 s\nRated peak withstand current: 52.5 kA"),
+        ("GEN.BB-3X30X10-60", "Busbar system 3-pole, Cu 30 x 10 mm, 60 mm centre distance, holders 150 mm wide", 124.0, (1000.0, 150.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 60 mm\nRated current: 800 A\nRated short-time withstand current: 25 kA 1 s\nRated peak withstand current: 52.5 kA"),
+        ("GEN.BB-3X30X10-185", "Busbar system 3-pole, Cu 30 x 10 mm, 185 mm centre distance, for NH fuse switch disconnector strips", 168.0, (1000.0, 400.0, 50.0, 8.1), "Bars: 3\nBar: Cu 30 x 10 mm\nCentre distance: 185 mm\nRated current: 800 A\nRated short-time withstand current: 25 kA 1 s\nRated peak withstand current: 52.5 kA"),
     ] {
         let p = c.add(number, desc, "Mounting", "Busbar system", "", price, dims, &[]);
         p.quantity_unit = "m".into();

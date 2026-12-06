@@ -43,7 +43,14 @@ sich daran ausprobieren.
   Versenden. Grenzen: Ein Speichern schreibt mehrere Dateien nacheinander und ist über
   sie hinweg noch nicht journalisiert, sodass ein Absturz mitten im Speichern eine
   Mischung aus alten und neuen Dateien hinterlassen kann; halten Sie eine Kopie bereit
-  oder nutzen Sie git. Die Web-Version behält ihre einzelne Datei.
+  oder nutzen Sie git. Vor der ersten Änderung eines Tages behält der Ordner eine
+  Sicherung seiner Projektdateien, `backup.oecz` (öffnet sich wie jedes Archiv; eine von
+  einer anderen Version angelegte bleibt sieben Tage). Ein Ordner, in dem ein git-Merge
+  eine Datei mit beiden Fassungen hinterlassen hat, oder eine Datei ohne gültiges JSON wird
+  nicht geöffnet: Die Meldung nennt die Datei und das Datum der Sicherung. Haben sich seit
+  dem letzten Schreiben der App Dateien geändert (ein Merge, ein Pull) und haben die
+  Projektdaten Fehler, warnt das Öffnen; *Projekte › Prüfung › Projekt prüfen* zeigt und
+  repariert sie. Die Web-Version behält ihre einzelne Datei.
 - *Datei › Projekt schließen* (Strg+Umschalt+F4) schließt das Projekt, fragt bei
   ungespeicherten Änderungen nach dem Speichern und schließt seine Schaltplanseiten,
   Aufbaupläne und Werkzeuge: nur *Datei › Start* bleibt, bis ein Projekt geöffnet oder

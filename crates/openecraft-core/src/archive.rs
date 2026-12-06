@@ -55,6 +55,10 @@ pub struct Manifest {
     pub comment: String,
     pub pages: usize,
     pub files: Vec<String>,
+    /// The daily backup of a project folder taken at an upgrade is kept until this date
+    /// (`YYYY-MM-DD`, `store::integrity`); empty for every other archive.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub keep_until: String,
 }
 
 /// What opening a file converted.
@@ -255,6 +259,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         comment: opts.comment.clone(),
         pages: prj.pages.len(),
         files,
+        keep_until: String::new(),
     };
     zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&manifest).unwrap_or_default().as_bytes());
     zip.finish()
@@ -312,9 +317,9 @@ pub(crate) fn folder_files(entries: &[(String, Vec<u8>)]) -> Result<Option<(Stri
 
 /// Manifest of an archive (without reading the project).
 pub fn manifest(bytes: &[u8]) -> Result<Manifest, String> {
-    let entries = read_zip(bytes)?;
-    let m = entries.iter().find(|(n, _)| n == MANIFEST_FILE).ok_or_else(|| tr("The archive has no manifest").to_string())?;
-    serde_json::from_slice(&m.1).map_err(|e| e.to_string())
+    // Only the manifest is unpacked: an archive larger than the reader accepts still names its date.
+    let m = crate::zip::read_entry(bytes, MANIFEST_FILE)?.ok_or_else(|| tr("The archive has no manifest").to_string())?;
+    serde_json::from_slice(&m).map_err(|e| e.to_string())
 }
 
 /// Prefix of a packed project (see [`pack`]).

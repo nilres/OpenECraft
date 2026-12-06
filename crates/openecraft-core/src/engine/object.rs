@@ -552,8 +552,10 @@ impl TypedOp {
                 // The texts of the pages are not touched by a names op (the ops of a step are checked one
                 // after the other against the texts they captured): a symbol set by text binds to its row,
                 // one bound to a row that changed keeps its id, and [`Project::settle_device_refs`] at the
-                // end of the step makes the row decide the text. The layout comes after the names in a step,
-                // so on undo it is back before them: its ids are kept, not looked up by text against names not yet restored.
+                // end of the step makes the row decide the text. A text the step set binds against the names it
+                // ends with ([`Project::bind_step`]): a later names op may give its tag another id. The layout comes
+                // after the names in a step, so on undo it is back before them: its ids are kept, not looked up by
+                // text against names not yet restored.
                 match after.name() {
                     "pages" => p.bind_devices(),
                     "names" | "cables" | "layout" => p.bind_unbound_devices(),
