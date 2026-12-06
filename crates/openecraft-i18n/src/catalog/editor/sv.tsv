@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Lägg till saknade artiklar från exemp
 Add pane	Lägg till panel
 Add part…	Lägg till artikel…
 Add profile for this connector	Lägg till profil för den här anslutningen
+Add property	Lägg till egenskap
 Add rule	Lägg till regel
 Add sort key	Lägg till sorteringsnyckel
 Add the facing cutout in {}	Lägg till motstående urtag i {}
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Redigera mall
 Editable copy of this plot frame	Redigerbar kopia av den här ritningsramen
 Editable copy of this title block	Redigerbar kopia av den här namnrutan
+Edits the format of a block property as text or as a list of elements	Redigerar formatet för en blockegenskap som text eller som en lista med element
 Effective surface	Effektiv yta
 Electrical calculations	Elektriska beräkningar
 Electrical devices	Elektriska apparater
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriska apparater som manövrerar eller övervakar en fluidapparat (magnetspolar, gränslägesbrytare och tryckvakter); båda scheman visar korsreferenser till varandra.
 Electro-fluid	Elektro-fluid
+Elements	Element
 Ellipse	Ellips
 Embed as document page	Bädda in som dokumentsida
 Embeds a file (PDF, Word, Excel, image …) as a page	Bäddar in en fil (PDF, Word, Excel, bild …) som en sida
@@ -877,6 +880,7 @@ Export the messages as CSV	Exportera meddelandena som CSV
 Exported {}	{} exporterad
 Exporting {}	Exporterar {}
 Export…	Exportera…
+Expression	Uttryck
 Extend guides to canvas edges	Dra ut hjälplinjerna till arbetsytans kanter
 Extras	Extra
 FOR APPROVAL	FÖR GODKÄNNANDE
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	För artiklar 
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	För import i EPLAN-artikelhanteringen (P_ARTICLE_*-attribut, texter på en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Format för korsreferenser, målsidans struktur, avbrottspunkter, kontaktavbildningar
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spikbräderitning av kabelstammen i skala med grenlängder och stifttabellerna för kontaktdonen
 Forms	Formulär
 Formula	Formel
@@ -1586,6 +1591,7 @@ One leaf	Ett blad
 One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
+Only a join has separators	Bara en join har avgränsare
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only messages of the current page	Endast meddelanden för den aktuella sidan
@@ -2221,6 +2227,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Semikolon
 Send	Skicka
 Separator	Avskiljare
+Separator text	Avgränsartext
 Server URL	Server-URL
 Server address and sign-in	Serveradress och inloggning
 Server project properties	Egenskaper för serverprojektet
@@ -2490,6 +2497,8 @@ The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
+The format changed while this dialog was open. Reopen it to edit the format.	Formatet ändrades medan dialogrutan var öppen. Öppna den igen för att redigera formatet.
+The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
 The horizontal wire	Den vågräta ledningen
 The input reads its connection again, the output follows the program	Ingången läser sin anslutning igen, utgången följer programmet
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
@@ -2558,6 +2567,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The symbol is placed in the project	Symbolen är placerad i projektet
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Plintartiklarna anger inga ändstopp eller gavelplattor (tekniska data End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Texten har ett fel: rätta det på fliken Text för att redigera dess element.
 The timing diagram follows this value now	Tidsdiagrammet följer nu det här värdet
 The update failed	Uppdateringen misslyckades
 The vertical wire	Den lodräta ledningen
@@ -2661,6 +2671,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilterminaler, luftberedningsaggregat och fördelarblock: deras fluidapparater i platsordning, åtskilda med blanksteg.
 Variable	Variabel
 Variable of the program	Variabel i programmet
+Variables	Variabler
 Variant	Variant
 Variant {} of macro {} replaced	Variant {} av makro {} ersatt
 Variant {} of macro {} saved	Variant {} av makro {} sparad

@@ -117,6 +117,7 @@ Add missing parts of the example catalog	A példakatalógus hiányzó alkatrész
 Add pane	Panel hozzáadása
 Add part…	Alkatrész hozzáadása…
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
+Add property	Tulajdonság hozzáadása
 Add rule	Szabály hozzáadása
 Add sort key	Rendezési kulcs hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Sablon szerkesztése
 Editable copy of this plot frame	A rajzkeret szerkeszthető másolata
 Editable copy of this title block	A szövegmező szerkeszthető másolata
+Edits the format of a block property as text or as a list of elements	Egy blokktulajdonság formátumát szerkeszti szövegként vagy elemek listájaként
 Effective surface	Hatásos felület
 Electrical calculations	Villamos számítások
 Electrical devices	Villamos készülékek
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Fluidkészüléket működtető vagy felügyelő villamos készülékek (mágnestekercsek, helyzet- és nyomáskapcsolók); mindkét kapcsolási rajz kereszthivatkozásokat mutat a másikra.
 Electro-fluid	Elektro-fluid
+Elements	Elemek
 Ellipse	Ellipszis
 Embed as document page	Beágyazás dokumentumlapként
 Embeds a file (PDF, Word, Excel, image …) as a page	Fájlt (PDF, Word, Excel, kép …) ágyaz be oldalként
@@ -877,6 +880,7 @@ Export the messages as CSV	Az üzenetek exportálása CSV-be
 Exported {}	{} exportálva
 Exporting {}	{} exportálása
 Export…	Exportálás…
+Expression	Kifejezés
 Extend guides to canvas edges	Segédvonalak kiterjesztése a vászon széléig
 Extras	Extrák
 FOR APPROVAL	JÓVÁHAGYÁSRA
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	Stock length n
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Hőmérsékleti adatok nélküli alkatrészekhez (Max temperature, Operating temperature); 0: nincs ellenőrzés
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Az EPLAN alkatrészkezelésbe való importáláshoz (P_ARTICLE_* attribútumok, en_US nyelvű szövegek)
 Format of cross references, structure of the target page, interruption points, contact images	Kereszthivatkozások formátuma, a céloldal struktúrája, megszakítási pontok, érintkezőtükrök
+Format…	Formátum…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	A kábelköteg méretarányos szögestábla-rajza az elágazási hosszakkal és a csatlakozók érintkezőtű-táblázataival
 Forms	Űrlapok
 Formula	Képlet
@@ -1586,6 +1591,7 @@ One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
+Only a join has separators	Csak a join tartalmaz elválasztót
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
 Only messages of the current page	Csak az aktuális oldal üzenetei
@@ -2221,6 +2227,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Pontosvessző
 Send	Küldés
 Separator	Leválasztó
+Separator text	Elválasztó szöveg
 Server URL	Szerver URL-címe
 Server address and sign-in	Kiszolgáló címe és bejelentkezés
 Server project properties	A szerverprojekt tulajdonságai
@@ -2490,6 +2497,8 @@ The endpoint cannot start: {}	A végpont nem tud elindulni: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A szekrény felülete, amellyel a lemez párhuzamos: helyét és távolságát ezen a felületen és ettől mérik
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
+The format changed while this dialog was open. Reopen it to edit the format.	A formátum megváltozott, amíg ez az ablak nyitva volt. Nyissa meg újra a formátum szerkesztéséhez.
+The format is empty: add its first part.	A formátum üres: adja hozzá az első részét.
 The horizontal wire	A vízszintes vezeték
 The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
@@ -2558,6 +2567,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	A sorkapocs-alkatrészek nem adnak meg végbakot vagy zárófedelet (End bracket, End plate műszaki adat).
+The text has an error: correct it on the Text tab to edit its elements.	A szöveg hibás: javítsa a Szöveg lapon az elemei szerkesztéséhez.
 The timing diagram follows this value now	Az idődiagram mostantól ezt az értéket követi
 The update failed	A frissítés nem sikerült
 The vertical wire	A függőleges vezeték
@@ -2661,6 +2671,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Szelepszigetek, levegő-előkészítő egységek és elosztóblokkok: fluidkészülékeik helysorrendben, szóközzel elválasztva.
 Variable	Változó
 Variable of the program	A program változója
+Variables	Változók
 Variant	Változat
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve

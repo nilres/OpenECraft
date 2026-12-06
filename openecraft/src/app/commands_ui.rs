@@ -47,6 +47,7 @@ impl App {
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
@@ -470,6 +471,7 @@ impl App {
                 self.notify(ctx, tr_fmt!("{} wires changed", n));
             }
             Cmd::Properties => self.open_properties(ctx),
+            Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }

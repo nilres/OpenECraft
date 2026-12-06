@@ -116,6 +116,7 @@ Add missing parts of the example catalog	サンプルカタログの不足して
 Add pane	ペインを追加
 Add part…	部品を追加…
 Add profile for this connector	このコネクターのプロファイルを追加
+Add property	プロパティを追加
 Add rule	ルールを追加
 Add sort key	並べ替えキーを追加
 Add the facing cutout in {}	{} に向かい合う切り欠きを追加
@@ -805,11 +806,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	テンプレートを編集
 Editable copy of this plot frame	この図枠の編集可能なコピー
 Editable copy of this title block	この表題欄の編集可能なコピー
+Edits the format of a block property as text or as a list of elements	ブロックプロパティの書式をテキストまたは要素の一覧として編集します
 Effective surface	有効表面積
 Electrical calculations	電気計算
 Electrical devices	電気デバイス
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	流体デバイスを操作または監視する電気デバイス (ソレノイドコイル、位置スイッチ、圧力スイッチ)。両方の回路図に相互参照が表示されます。
 Electro-fluid	電気-流体
+Elements	要素
 Ellipse	楕円
 Embed as document page	ドキュメントページとして埋め込む
 Embeds a file (PDF, Word, Excel, image …) as a page	ファイル (PDF、Word、Excel、画像 …) をページとして埋め込みます
@@ -865,6 +868,7 @@ Export symbol table (CSV)…	シンボルテーブルをエクスポート (CSV)
 Export the messages as CSV	メッセージを CSV としてエクスポート
 Exported {}	{} をエクスポートしました
 Export…	エクスポート…
+Expression	式
 Extend guides to canvas edges	ガイドをキャンバスの端まで延長
 Extras	その他
 FOR APPROVAL	承認前
@@ -925,6 +929,7 @@ For parts without Stock length; longer profiles have to be joined	Stock length �
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 部品管理へのインポート用 (P_ARTICLE_* 属性、テキストは en_US)
 Format of cross references, structure of the target page, interruption points, contact images	相互参照の書式、参照先ページの構造、中断ポイント、接点イメージ
+Format…	書式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	分岐長とコネクターのピン表を含む、縮尺どおりのハーネス布線板図
 Forms	フォーム
 Formula	数式
@@ -1560,6 +1565,7 @@ One leaf	片開き
 One level down	1 レベル下へ
 One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
+Only a join has separators	区切りがあるのは join だけです
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
 Only messages of the current page	現在のページのメッセージのみ
@@ -2186,6 +2192,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	セミコロン
 Send	送信
 Separator	分離器
+Separator text	区切りテキスト
 Server URL	サーバー URL
 Server address and sign-in	サーバーのアドレスとサインイン
 Server project properties	サーバープロジェクトのプロパティ
@@ -2450,6 +2457,8 @@ The endpoint cannot start: {}	エンドポイントを開始できません: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
+The format changed while this dialog was open. Reopen it to edit the format.	このダイアログを開いている間に書式が変更されました。書式を編集するには開き直してください。
+The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
 The horizontal wire	水平の配線
 The input reads its connection again, the output follows the program	入力は再び接続から値を読み取り、出力はプログラムに従います
 The items are selected and moved together	アイテムはまとめて選択、移動されます
@@ -2518,6 +2527,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
+The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。
 The timing diagram follows this value now	タイムチャートでこの値の追跡を開始しました
 The update failed	更新に失敗しました
 The vertical wire	垂直の配線
@@ -2619,6 +2629,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	バルブターミナル、エアサービスユニット、マニホールド: 流体デバイスを位置順にスペース区切りで指定します。
 Variable	変数
 Variable of the program	プログラムの変数
+Variables	変数一覧
 Variant	バリアント
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました

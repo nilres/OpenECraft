@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Ontbrekende artikelen van de voorbeeldc
 Add pane	Paneel toevoegen
 Add part…	Artikel toevoegen…
 Add profile for this connector	Profiel voor deze connector toevoegen
+Add property	Eigenschap toevoegen
 Add rule	Regel toevoegen
 Add sort key	Sorteersleutel toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Sjabloon bewerken
 Editable copy of this plot frame	Bewerkbare kopie van dit plotkader
 Editable copy of this title block	Bewerkbare kopie van dit titelblok
+Edits the format of a block property as text or as a list of elements	Bewerkt de indeling van een blokeigenschap als tekst of als lijst van elementen
 Effective surface	Effectief oppervlak
 Electrical calculations	Elektrische berekeningen
 Electrical devices	Elektrische apparaten
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektrische apparaten die een vloeistoftechnisch apparaat bedienen of bewaken (magneetspoelen, positie- en drukschakelaars); beide schema's tonen kruisverwijzingen naar elkaar.
 Electro-fluid	Elektro-fluïdum
+Elements	Elementen
 Ellipse	Ellips
 Embed as document page	Insluiten als documentpagina
 Embeds a file (PDF, Word, Excel, image …) as a page	Sluit een bestand (PDF, Word, Excel, afbeelding …) in als pagina
@@ -877,6 +880,7 @@ Export the messages as CSV	De meldingen exporteren als CSV
 Exported {}	{} geëxporteerd
 Exporting {}	{} exporteren
 Export…	Exporteren…
+Expression	Expressie
 Extend guides to canvas edges	Verleng de hulplijnen tot de randen van het tekengebied
 Extras	Extra
 FOR APPROVAL	TER GOEDKEURING
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	Voor artikelen
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Voor de import in het EPLAN-artikelbeheer (P_ARTICLE_*-attributen, teksten in en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Indeling van kruisverwijzingen, structuur van de doelpagina, onderbrekingspunten, contactspiegels
+Format…	Indeling…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spijkerbordtekening van de kabelboom op schaal met aftaklengten en de pintabellen van de connectors
 Forms	Formulieren
 Formula	Formule
@@ -1586,6 +1591,7 @@ One leaf	Eén vleugel
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
+Only a join has separators	Alleen een join heeft scheidingstekens
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only messages of the current page	Alleen meldingen van de huidige pagina
@@ -2221,6 +2227,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Puntkomma
 Send	Verzenden
 Separator	Afscheider
+Separator text	Scheidingstekst
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
 Server project properties	Eigenschappen van het serverproject
@@ -2490,6 +2497,8 @@ The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
+The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
+The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
 The horizontal wire	De horizontale draad
 The input reads its connection again, the output follows the program	De ingang leest weer zijn aansluiting, de uitgang volgt het programma
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
@@ -2558,6 +2567,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	De klemartikelen noemen geen eindsteunen of afdekplaten (technische gegevens End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	De tekst bevat een fout: corrigeer die op het tabblad Tekst om de elementen te bewerken.
 The timing diagram follows this value now	Het tijddiagram volgt nu deze waarde
 The update failed	De update is mislukt
 The vertical wire	De verticale draad
@@ -2661,6 +2671,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele
 Variable of the program	Variabele van het programma
+Variables	Variabelen
 Variant	Variant
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen

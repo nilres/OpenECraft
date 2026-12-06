@@ -116,6 +116,7 @@ Add missing parts of the example catalog	예제 카탈로그의 누락된 부품
 Add pane	창 추가
 Add part…	부품 추가…
 Add profile for this connector	이 커넥터에 대한 프로필 추가
+Add property	속성 추가
 Add rule	규칙 추가
 Add sort key	정렬 키 추가
 Add the facing cutout in {}	{}에 마주 보는 컷아웃 추가
@@ -803,11 +804,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	템플릿 편집
 Editable copy of this plot frame	이 플롯 프레임의 편집 가능한 복사본
 Editable copy of this title block	이 표제란의 편집 가능한 복사본
+Edits the format of a block property as text or as a list of elements	블록 속성의 형식을 텍스트 또는 요소 목록으로 편집합니다
 Effective surface	유효 표면적
 Electrical calculations	전기 계산
 Electrical devices	전기 장치
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	유체 장치를 작동하거나 감시하는 전기 장치(솔레노이드 코일, 위치 및 압력 스위치). 두 회로도 모두 서로에 대한 상호 참조를 표시합니다.
 Electro-fluid	전기-유체
+Elements	요소
 Ellipse	타원
 Embed as document page	문서 페이지로 포함
 Embeds a file (PDF, Word, Excel, image …) as a page	파일(PDF, Word, Excel, 이미지 …)을 페이지로 포함
@@ -863,6 +866,7 @@ Export symbol table (CSV)…	심볼 테이블 내보내기(CSV)…
 Export the messages as CSV	메시지를 CSV로 내보내기
 Exported {}	{} 내보냄
 Export…	내보내기…
+Expression	식
 Extend guides to canvas edges	안내선을 가장자리까지 연장
 Extras	추가 기능
 FOR APPROVAL	승인 대기
@@ -923,6 +927,7 @@ For parts without Stock length; longer profiles have to be joined	Stock length�
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
 Format of cross references, structure of the target page, interruption points, contact images	상호 참조 형식, 대상 페이지의 구조, 중단점, 접점 이미지
+Format…	형식…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	분기 길이와 커넥터의 핀 표가 포함된 하네스의 실척 폼보드 도면
 Forms	양식
 Formula	수식
@@ -1558,6 +1563,7 @@ One leaf	한 날개
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
+Only a join has separators	구분자는 join에만 있습니다
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only messages of the current page	현재 페이지의 메시지만
@@ -2183,6 +2189,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	세미콜론
 Send	보내기
 Separator	분리기
+Separator text	구분 텍스트
 Server URL	서버 URL
 Server address and sign-in	서버 주소 및 로그인
 Server project properties	서버 프로젝트 속성
@@ -2447,6 +2454,8 @@ The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
+The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
+The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.
 The horizontal wire	가로 전선
 The input reads its connection again, the output follows the program	입력은 다시 연결에서 값을 읽고 출력은 프로그램을 따릅니다
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
@@ -2515,6 +2524,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	단자 부품에 엔드 브래킷이나 엔드 플레이트가 지정되어 있지 않습니다(기술 데이터 End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	텍스트에 오류가 있습니다. 요소를 편집하려면 텍스트 탭에서 고치십시오.
 The timing diagram follows this value now	이제 타임 차트에서 이 값을 추적합니다
 The update failed	업데이트에 실패했습니다
 The vertical wire	세로 전선
@@ -2615,6 +2625,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	밸브 터미널, 서비스 유닛 및 매니폴드: 해당 유체 장치를 자리 순서대로 공백으로 구분.
 Variable	변수
 Variable of the program	프로그램의 변수
+Variables	변수 목록
 Variant	변형
 Variant {} of macro {} replaced	매크로 {1}의 변형 {0} 교체됨
 Variant {} of macro {} saved	매크로 {1}의 변형 {0} 저장됨

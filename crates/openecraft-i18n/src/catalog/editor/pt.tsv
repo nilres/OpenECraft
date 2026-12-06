@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Adicionar peças ausentes do catálogo 
 Add pane	Adicionar painel
 Add part…	Adicionar peça…
 Add profile for this connector	Adicionar perfil para este conector
+Add property	Adicionar propriedade
 Add rule	Adicionar regra
 Add sort key	Adicionar critério de classificação
 Add the facing cutout in {}	Adicionar o recorte oposto em {}
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Editar modelo
 Editable copy of this plot frame	Cópia editável desta moldura de plotagem
 Editable copy of this title block	Cópia editável deste selo
+Edits the format of a block property as text or as a list of elements	Edita o formato de uma propriedade de bloco como texto ou como lista de elementos
 Effective surface	Superfície efetiva
 Electrical calculations	Cálculos elétricos
 Electrical devices	Dispositivos elétricos
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispositivos elétricos que acionam ou monitoram um dispositivo de fluido (bobinas solenoides, chaves de posição e pressostatos); os dois esquemas mostram referências cruzadas entre si.
 Electro-fluid	Eletrofluídica
+Elements	Elementos
 Ellipse	Elipse
 Embed as document page	Incorporar como página de documento
 Embeds a file (PDF, Word, Excel, image …) as a page	Incorpora um arquivo (PDF, Word, Excel, imagem …) como página
@@ -877,6 +880,7 @@ Export the messages as CSV	Exportar as mensagens como CSV
 Exported {}	{} exportado
 Exporting {}	Exportando {}
 Export…	Exportar…
+Expression	Expressão
 Extend guides to canvas edges	Estender guias até às bordas da área de desenho
 Extras	Extras
 FOR APPROVAL	PARA APROVAÇÃO
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	Para peças se
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Para a importação no gerenciamento de peças do EPLAN (atributos P_ARTICLE_*, textos em en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Formato das referências cruzadas, estrutura da página de destino, pontos de interrupção, espelhos de contatos
+Format…	Formato…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desenho do gabarito de montagem do chicote em escala com comprimentos das derivações e as tabelas de pinos dos conectores
 Forms	Formulários
 Formula	Fórmula
@@ -1586,6 +1591,7 @@ One leaf	Uma folha
 One level down	Um nível abaixo
 One level up	Um nível acima
 One row per label	Uma linha por etiqueta
+Only a join has separators	Só um join tem separadores
 Only devices on the current page	Somente dispositivos na página atual
 Only frames no page uses can be deleted	Somente molduras que nenhuma página usa podem ser excluídas
 Only messages of the current page	Somente mensagens da página atual
@@ -2221,6 +2227,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Ponto e vírgula
 Send	Enviar
 Separator	Separador
+Separator text	Texto separador
 Server URL	URL do servidor
 Server address and sign-in	Endereço do servidor e login
 Server project properties	Propriedades do projeto do servidor
@@ -2490,6 +2497,8 @@ The endpoint cannot start: {}	O endpoint não pode iniciar: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	O arquivo não está em nenhum dos formatos dos quais as peças são lidas: CSV, JSON, BMEcat, XML do EPLAN, EDZ ou o pacote ZIP de um configurador de gabinetes.
+The format changed while this dialog was open. Reopen it to edit the format.	O formato mudou enquanto esta caixa de diálogo estava aberta. Abra-a novamente para editá-lo.
+The format is empty: add its first part.	O formato está vazio: adicione a primeira parte.
 The horizontal wire	O fio horizontal
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
 The items are selected and moved together	Os itens são selecionados e movidos juntos
@@ -2558,6 +2567,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	As peças de borne não indicam suportes finais nem tampas finais (dados técnicos End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	O texto tem um erro: corrija-o na guia Texto para editar os elementos.
 The timing diagram follows this value now	O diagrama de tempo agora acompanha este valor
 The update failed	A atualização falhou
 The vertical wire	O fio vertical
@@ -2661,6 +2671,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Terminais de válvulas, unidades de conservação e blocos distribuidores: seus dispositivos de fluido na ordem das posições, separados por espaços.
 Variable	Variável
 Variable of the program	Variável do programa
+Variables	Variáveis
 Variant	Variante
 Variant {} of macro {} replaced	Variante {} da macro {} substituída
 Variant {} of macro {} saved	Variante {} da macro {} salva

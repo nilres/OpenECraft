@@ -221,6 +221,7 @@ pub enum Cmd {
     ProjectManagement,
     Structure,
     PropertyDatabase,
+    EditFormat,
     SymbolEditor,
     Forms,
     ReportBlocks,
@@ -805,6 +806,7 @@ pub static ALL: &[Def] = &[
     d(C::PropertyDatabase, "property_database", tr_const!("Property database"), I::Database)
         .tool(ToolPane::PropertyDatabase)
         .tip(tr_const!("Property definitions, function definitions, placement schemes and the values of all objects")),
+    d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),

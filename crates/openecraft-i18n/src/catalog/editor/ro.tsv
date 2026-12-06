@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Adăugare articole lipsă din catalogul
 Add pane	Adăugare panou
 Add part…	Adăugare articol…
 Add profile for this connector	Adăugare profil pentru acest conector
+Add property	Adăugare proprietate
 Add rule	Adăugare regulă
 Add sort key	Adăugare cheie de sortare
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Editare șablon
 Editable copy of this plot frame	Copie editabilă a acestui chenar
 Editable copy of this title block	Copie editabilă a acestui cartuș
+Edits the format of a block property as text or as a list of elements	Editează formatul unei proprietăți de bloc ca text sau ca listă de elemente
 Effective surface	Suprafață efectivă
 Electrical calculations	Calcule electrice
 Electrical devices	Dispozitive electrice
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispozitive electrice care acționează sau monitorizează un dispozitiv de fluid (bobine de electrovalvă, limitatoare de cursă și presostate); ambele scheme afișează referințe încrucișate între ele.
 Electro-fluid	Electro-fluid
+Elements	Elemente
 Ellipse	Elipsă
 Embed as document page	Încorporare ca pagină de document
 Embeds a file (PDF, Word, Excel, image …) as a page	Încorporează un fișier (PDF, Word, Excel, imagine …) ca pagină
@@ -877,6 +880,7 @@ Export the messages as CSV	Export mesaje ca CSV
 Exported {}	S-a exportat {}
 Exporting {}	Se exportă {}
 Export…	Export…
+Expression	Expresie
 Extend guides to canvas edges	Extinde ghidajele până la marginile zonei de desen
 Extras	Extra
 FOR APPROVAL	PENTRU APROBARE
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	Pentru articol
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Formatul referințelor încrucișate, structura paginii țintă, puncte de întrerupere, imagini ale contactelor
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desen de planșetă al cablajului la scară, cu lungimile ramificațiilor și tabelele de pini ale conectorilor
 Forms	Formulare
 Formula	Formulă
@@ -1586,6 +1591,7 @@ One leaf	Un canat
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
+Only a join has separators	Doar un join are separatori
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only messages of the current page	Numai mesajele paginii curente
@@ -2221,6 +2227,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Punct și virgulă
 Send	Trimite
 Separator	Separator
+Separator text	Text separator
 Server URL	URL server
 Server address and sign-in	Adresa serverului și autentificare
 Server project properties	Proprietățile proiectului de pe server
@@ -2490,6 +2497,8 @@ The endpoint cannot start: {}	Punctul final nu poate porni: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
+The format changed while this dialog was open. Reopen it to edit the format.	Formatul s-a schimbat cât timp această fereastră era deschisă. Redeschideți-o pentru a edita formatul.
+The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
 The horizontal wire	Firul orizontal
 The input reads its connection again, the output follows the program	Intrarea își citește din nou conexiunea, ieșirea urmează programul
 The items are selected and moved together	Elementele se selectează și se mută împreună
@@ -2558,6 +2567,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The symbol is placed in the project	Simbolul este plasat în proiect
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Articolele de bornă nu indică opritoare de capăt sau plăci de capăt (date tehnice End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Textul are o eroare: corectați-o în fila Text pentru a-i edita elementele.
 The timing diagram follows this value now	Diagrama de timp urmărește acum această valoare
 The update failed	Actualizarea a eșuat
 The vertical wire	Firul vertical
@@ -2661,6 +2671,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Insule de ventile, unități de preparare a aerului și blocuri distribuitoare: dispozitivele lor de fluid în ordinea locurilor, separate prin spații.
 Variable	Variabilă
 Variable of the program	Variabilă a programului
+Variables	Variabile
 Variant	Variantă
 Variant {} of macro {} replaced	Varianta {} a macro-ului {} a fost înlocuită
 Variant {} of macro {} saved	Varianta {} a macro-ului {} a fost salvată

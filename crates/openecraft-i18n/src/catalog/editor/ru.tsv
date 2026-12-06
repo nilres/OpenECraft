@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Добавить недостающие
 Add pane	Добавить панель
 Add part…	Добавить изделие…
 Add profile for this connector	Добавить профиль для этого коннектора
+Add property	Добавить свойство
 Add rule	Добавить правило
 Add sort key	Добавить ключ сортировки
 Add the facing cutout in {}	Добавить ответный вырез в {}
@@ -815,11 +816,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Изменить шаблон
 Editable copy of this plot frame	Редактируемая копия этой рамки листа
 Editable copy of this title block	Редактируемая копия этой основной надписи
+Edits the format of a block property as text or as a list of elements	Изменяет формат блочного свойства как текст или как список элементов
 Effective surface	Эффективная поверхность
 Electrical calculations	Электрические расчёты
 Electrical devices	Электрические устройства
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Электрические устройства, которые приводят в действие или контролируют устройство гидропневматики (катушки электромагнитов, путевые выключатели и реле давления); обе схемы показывают перекрёстные ссылки друг на друга.
 Electro-fluid	Электрика – гидропневматика
+Elements	Элементы
 Ellipse	Эллипс
 Embed as document page	Внедрить как лист документа
 Embeds a file (PDF, Word, Excel, image …) as a page	Встраивает файл (PDF, Word, Excel, изображение …) как лист
@@ -876,6 +879,7 @@ Export the messages as CSV	Экспортировать сообщения в CS
 Exported {}	Экспортировано: {}
 Exporting {}	Экспорт {}
 Export…	Экспортировать…
+Expression	Выражение
 Extend guides to canvas edges	Продлить направляющие до краёв холста
 Extras	Дополнительно
 FOR APPROVAL	НА УТВЕРЖДЕНИЕ
@@ -937,6 +941,7 @@ For parts without Stock length; longer profiles have to be joined	Для изд�
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Формат перекрёстных ссылок, структура целевого листа, точки разрыва, зеркала контактов
+Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Чертёж плаза жгута в масштабе с длинами ответвлений и таблицами контактов разъёмов
 Forms	Формы
 Formula	Формула
@@ -1585,6 +1590,7 @@ One leaf	Одна створка
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+Only a join has separators	Разделители есть только у join
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only messages of the current page	Только сообщения текущего листа
@@ -2220,6 +2226,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Точка с запятой
 Send	Отправить
 Separator	Сепаратор
+Separator text	Текст-разделитель
 Server URL	URL сервера
 Server address and sign-in	Адрес сервера и вход
 Server project properties	Свойства проекта сервера
@@ -2489,6 +2496,8 @@ The endpoint cannot start: {}	Конечная точка не может зап
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
+The format changed while this dialog was open. Reopen it to edit the format.	Формат изменился, пока это окно было открыто. Откройте его снова, чтобы изменить формат.
+The format is empty: add its first part.	Формат пуст: добавьте его первую часть.
 The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
@@ -2557,6 +2566,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
 The symbol is placed in the project	Символ используется в проекте
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	В изделиях клемм не указаны концевые держатели или концевые крышки (технические данные End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	В тексте ошибка: исправьте её на вкладке «Текст», чтобы изменить его элементы.
 The timing diagram follows this value now	Временная диаграмма теперь отслеживает это значение
 The update failed	Не удалось выполнить обновление
 The vertical wire	Вертикальный провод
@@ -2660,6 +2670,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Пневмоострова, блоки подготовки воздуха и распределительные плиты: их устройства гидропневматики в порядке мест через пробел.
 Variable	Переменная
 Variable of the program	Переменная программы
+Variables	Переменные
 Variant	Вариант
 Variant {} of macro {} replaced	Вариант {} макроса {} заменён
 Variant {} of macro {} saved	Вариант {} макроса {} сохранён

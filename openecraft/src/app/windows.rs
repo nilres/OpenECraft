@@ -526,6 +526,7 @@ impl App {
         self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.format_window(ctx);
         self.released_window(ctx);
         self.parts_import_window(ctx);
         self.bug_report_window(ctx);

@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu prz
 Add pane	Dodaj panel
 Add part…	Dodaj artykuł…
 Add profile for this connector	Dodaj profil dla tego konektora
+Add property	Dodaj właściwość
 Add rule	Dodaj regułę
 Add sort key	Dodaj klucz sortowania
 Add the facing cutout in {}	Dodaj przeciwległe wycięcie w {}
@@ -816,11 +817,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Edytuj szablon
 Editable copy of this plot frame	Edytowalna kopia tej ramki rysunku
 Editable copy of this title block	Edytowalna kopia tej tabliczki rysunkowej
+Edits the format of a block property as text or as a list of elements	Edytuje format właściwości bloku jako tekst lub jako listę elementów
 Effective surface	Powierzchnia efektywna
 Electrical calculations	Obliczenia elektryczne
 Electrical devices	Urządzenia elektryczne
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Urządzenia elektryczne, które uruchamiają lub monitorują urządzenie płynowe (cewki elektromagnetyczne, łączniki pozycyjne i presostaty); oba schematy pokazują wzajemne odsyłacze.
 Electro-fluid	Elektryczno-płynowe
+Elements	Elementy
 Ellipse	Elipsa
 Embed as document page	Osadź jako stronę dokumentu
 Embeds a file (PDF, Word, Excel, image …) as a page	Osadza plik (PDF, Word, Excel, obraz …) jako stronę
@@ -877,6 +880,7 @@ Export the messages as CSV	Eksportuj komunikaty jako CSV
 Exported {}	Wyeksportowano {}
 Exporting {}	Eksportowanie {}
 Export…	Eksportuj…
+Expression	Wyrażenie
 Extend guides to canvas edges	Rozciągnij linie pomocnicze do krawędzi obszaru roboczego
 Extras	Dodatki
 FOR APPROVAL	DO ZATWIERDZENIA
@@ -938,6 +942,7 @@ For parts without Stock length; longer profiles have to be joined	Dla artykułó
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Dla artykułów bez danych temperaturowych (Max temperature, Operating temperature); 0: nie sprawdzane
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Do importu do zarządzania artykułami EPLAN (atrybuty P_ARTICLE_*, teksty w en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Format odsyłaczy, struktura strony docelowej, punkty przerwania, obrazy styków
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Rysunek deski montażowej wiązki w skali z długościami odgałęzień i tabelami pinów złączy
 Forms	Formularze
 Formula	Formuła
@@ -1587,6 +1592,7 @@ One leaf	Jedno skrzydło
 One level down	Poziom niżej
 One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
+Only a join has separators	Tylko join ma separatory
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
 Only messages of the current page	Tylko komunikaty bieżącej strony
@@ -2222,6 +2228,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Średnik
 Send	Wyślij
 Separator	Separator
+Separator text	Tekst separatora
 Server URL	Adres URL serwera
 Server address and sign-in	Adres serwera i logowanie
 Server project properties	Właściwości projektu z serwera
@@ -2491,6 +2498,8 @@ The endpoint cannot start: {}	Nie można uruchomić punktu końcowego: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Powierzchnia szafy, do której blacha jest równoległa: jej położenie i odległość mierzy się na tej powierzchni i od niej
 The file could not be imported as parts.	Pliku nie udało się zaimportować jako artykułów.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
+The format changed while this dialog was open. Reopen it to edit the format.	Format zmienił się, gdy to okno było otwarte. Otwórz je ponownie, aby edytować format.
+The format is empty: add its first part.	Format jest pusty: dodaj jego pierwszą część.
 The horizontal wire	Przewód poziomy
 The input reads its connection again, the output follows the program	Wejście ponownie odczytuje swoje przyłącze, wyjście podąża za programem
 The items are selected and moved together	Elementy są zaznaczane i przesuwane razem
@@ -2559,6 +2568,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stany urządzeń i wartości w punktach pomiarowych w czasie symulacji
 The symbol is placed in the project	Symbol jest używany w projekcie
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Artykuły zacisków nie wskazują uchwytów końcowych ani pokryw końcowych (dane techniczne End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Tekst zawiera błąd: popraw go na karcie Tekst, aby edytować jego elementy.
 The timing diagram follows this value now	Wykres czasowy śledzi teraz tę wartość
 The update failed	Aktualizacja nie powiodła się
 The vertical wire	Przewód pionowy
@@ -2663,6 +2673,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Wyspy zaworowe, zespoły przygotowania powietrza i bloki rozdzielcze: ich urządzenia płynowe w kolejności miejsc, oddzielone spacjami.
 Variable	Zmienna
 Variable of the program	Zmienna programu
+Variables	Zmienne
 Variant	Wariant
 Variant {} of macro {} replaced	Zastąpiono wariant {} makra {}
 Variant {} of macro {} saved	Zapisano wariant {} makra {}

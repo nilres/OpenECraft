@@ -254,7 +254,7 @@ pub static TABS: &[Tab] = &[
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts)]),
-            g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase)]),
+            g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase), S(C::EditFormat)]),
             g("templates", tr_const!("Templates"), &[L(C::SaveAsProjectTemplate), S(C::ProjectTemplate), S(C::SavePageAsTemplate)]),
         ],
     },

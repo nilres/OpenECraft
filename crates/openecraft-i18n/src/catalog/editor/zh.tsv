@@ -116,6 +116,7 @@ Add missing parts of the example catalog	添加示例目录中缺少的部件
 Add pane	添加窗格
 Add part…	添加部件…
 Add profile for this connector	为此接口添加配置文件
+Add property	添加属性
 Add rule	添加规则
 Add sort key	添加排序键
 Add the facing cutout in {}	在 {} 中添加相对的开孔
@@ -806,11 +807,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
 Editable copy of this title block	此标题栏的可编辑副本
+Edits the format of a block property as text or as a list of elements	以文本或元素列表编辑块属性的格式
 Effective surface	有效表面积
 Electrical calculations	电气计算
 Electrical devices	电气设备
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	驱动或监视流体设备的电气设备（电磁线圈、位置开关和压力开关）；两种原理图都显示相互之间的交叉引用。
 Electro-fluid	电气-流体
+Elements	元素
 Ellipse	椭圆
 Embed as document page	嵌入为文档页
 Embeds a file (PDF, Word, Excel, image …) as a page	将文件（PDF、Word、Excel、图像 …）作为页嵌入
@@ -866,6 +869,7 @@ Export symbol table (CSV)…	导出符号表 (CSV)…
 Export the messages as CSV	将消息导出为 CSV
 Exported {}	已导出 {}
 Export…	导出…
+Expression	表达式
 Extend guides to canvas edges	将辅助线延伸到画布边缘
 Extras	附加功能
 FOR APPROVAL	待批准
@@ -926,6 +930,7 @@ For parts without Stock length; longer profiles have to be joined	适用于无 S
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
 Format of cross references, structure of the target page, interruption points, contact images	交叉引用的格式、目标页的结构、中断点、触点映像
+Format…	格式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	按比例绘制的线束钉板图，含分支长度和连接器的插针表
 Forms	表单
 Formula	公式
@@ -1561,6 +1566,7 @@ One leaf	单扇
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
+Only a join has separators	只有 join 有分隔符
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only messages of the current page	仅限当前页的消息
@@ -2186,6 +2192,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	分号
 Send	发送
 Separator	分离器
+Separator text	分隔文本
 Server URL	服务器 URL
 Server address and sign-in	服务器地址和登录
 Server project properties	服务器项目属性
@@ -2450,6 +2457,8 @@ The endpoint cannot start: {}	端点无法启动：{}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板所平行的机柜面：其位置和距离在该面上并从该面量起
 The file could not be imported as parts.	无法将该文件作为部件导入。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	该文件不属于读取部件所支持的任何格式：CSV、JSON、BMEcat、EPLAN XML、EDZ 或机柜配置器的 ZIP 包。
+The format changed while this dialog was open. Reopen it to edit the format.	此对话框打开期间格式已更改。请重新打开以编辑格式。
+The format is empty: add its first part.	格式为空：请添加第一部分。
 The horizontal wire	水平导线
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
 The items are selected and moved together	这些元素将一起被选择和移动
@@ -2518,6 +2527,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
+The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The timing diagram follows this value now	时序图现在跟踪此值
 The update failed	更新失败
 The vertical wire	垂直导线
@@ -2619,6 +2629,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	阀岛、气源处理单元和汇流板：其流体设备按位置顺序排列，以空格分隔。
 Variable	变量
 Variable of the program	程序的变量
+Variables	变量列表
 Variant	变体
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}
