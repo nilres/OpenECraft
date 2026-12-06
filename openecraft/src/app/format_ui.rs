@@ -236,7 +236,7 @@ fn elements_tab(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
                         result = Some(set);
                     }
                     if el.kind == ElementKind::Path {
-                        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[draft.class], false, &tr("Property")) {
+                        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[draft.class], false, tr("Property")) {
                             result = Some(els.set(i, &key));
                         }
                     }
@@ -275,7 +275,7 @@ fn add_row(ui: &mut egui::Ui, prj: &Project, class: ObjectClass, els: Option<&El
     let mut added = None;
     let empty = "\"\"";
     ui.horizontal(|ui| {
-        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[class], false, &tr("Add property")) {
+        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[class], false, tr("Add property")) {
             added = Some((List::Items, String::new(), key));
         }
         ui.menu_button(tr("Add"), |ui| {

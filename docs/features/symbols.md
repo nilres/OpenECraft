@@ -82,4 +82,5 @@ project has a format. **Format…** (in the row of the attribute block, in the *
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of
 its parts and variables: each row has its field, a property picker for a property, and
 buttons to move or delete it, and **Add** offers texts, functions, conditions and
-variables. Errors and the estimated steps show as it changes; one save is one undo step.
+variables. Errors and the estimated steps show as it changes; one save is one undo
+step.
