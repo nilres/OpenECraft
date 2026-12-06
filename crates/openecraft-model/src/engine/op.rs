@@ -178,6 +178,7 @@ project_fields!(
     integration: integration::Integration,
     clients: crate::objectid::Clients,
     names: crate::model::name_table::NameTable,
+    library_ids: BTreeMap<String, BTreeMap<String, String>>,
     property_rows: crate::model::prop_rows::PropRows,
     simulation: crate::model::simulation::Simulation,
     extra: crate::model::extra::Extra,

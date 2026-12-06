@@ -1886,9 +1886,6 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The file is damaged or not a project of Elektroplanung	Tiedosto on vioittunut tai se ei ole Elektroplanung-projekti
 The file is empty	Tiedosto on tyhjä
-The file was written by a newer version (format {}): data this version does not know is lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, menetetään tallennettaessa
-The file was written by a newer version (format {}): data this version does not know may be lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, voivat kadota tallennettaessa
-The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Tiedosto on kirjoitettu uudemmalla OpenECraft-versiolla (muoto {}), jota tämä versio ei osaa lukea. Päivitä OpenECraft avataksesi sen. ({})
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
 The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio
 The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
@@ -1922,6 +1919,7 @@ The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no panel layout	Projektissa ei ole kaappiasennusta
+The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekti on tiedostomuodossa {}, jonka on kirjoittanut OpenECraftin uudempi versio; tämä versio ({}) avaa tiedostomuodot {} asti. Päivitä OpenECraft avataksesi sen.
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}

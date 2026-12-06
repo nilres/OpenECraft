@@ -962,6 +962,7 @@ fn with_data(out: &mut Project, src: &Project) {
         clients,
         names,
         stored_names: _,
+        library_ids,
         property_rows,
         extra,
         next_id: _,
@@ -1014,6 +1015,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.integration = integration.clone();
     out.clients = clients.clone();
     out.names = names.clone();
+    out.library_ids = library_ids.clone();
     out.property_rows = property_rows.clone();
     out.extra = extra.clone();
     out.check_settings = check_settings.clone();
@@ -1082,6 +1084,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         clients,
         names: _,
         stored_names: _,
+        library_ids: _,
         property_rows: _,
         extra,
         next_id: _,

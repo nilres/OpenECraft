@@ -17,8 +17,11 @@ use serde_json::Value;
 
 pub const ARCHIVE_EXT: &str = "oecz";
 /// Version of the archives of a project folder (`ProjectFolder::archive`): its files as
-/// they are on disk. The newest version this one reads.
-pub const ARCHIVE_VERSION: u32 = 3;
+/// they are on disk. The newest version this one reads. 3 was the first; 4 has the
+/// library files of the twelve kinds (roadmap 3.4), which the versions before miss.
+pub const ARCHIVE_VERSION: u32 = 4;
+/// The first version of the archives of a project folder.
+pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
 const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.
@@ -74,16 +77,9 @@ impl Conversion {
         self.from < FORMAT
     }
 
-    /// Written by a newer version: fields at the levels this one keeps survive saving, other data this one does not know may be lost.
-    pub fn newer(&self) -> bool {
-        self.from > FORMAT
-    }
-
     /// Note for the user, if there is something to say.
     pub fn message(&self) -> Option<String> {
-        if self.newer() {
-            Some(tr_fmt!("The file was written by a newer version (format {}): data this version does not know may be lost when saving", self.from))
-        } else if self.converted() {
+        if self.converted() {
             Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")))
         } else {
             None
@@ -112,10 +108,30 @@ pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::p
     Ok(Some(backup))
 }
 
-/// Reads a project file of any format version.
+/// D-R5: a project of a newer format is never opened.
+pub fn refuse_newer(format: u32) -> Result<(), String> {
+    if format <= FORMAT {
+        return Ok(());
+    }
+    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), FORMAT))
+}
+
+/// D-R5 for a project file that is written over: one another program rewrote in a
+/// newer format is kept. Only the top-level `format` is read (an archive has none).
+pub fn refuse_newer_file(bytes: &[u8]) -> Result<(), String> {
+    #[derive(Deserialize)]
+    struct Head {
+        #[serde(default)]
+        format: u32,
+    }
+    refuse_newer(serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format))
+}
+
+/// Reads a project file of this or an older format version.
 pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
     let v: Value = serde_json::from_str(text).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
     let from = v.get("format").and_then(Value::as_u64).unwrap_or(0) as u32;
+    refuse_newer(from)?;
     let mut steps = Vec::new();
     if from < 1 {
         let parts = v["devices"].as_object().map(|d| d.values().filter(|d| d["part"].as_str().is_some_and(|p| !p.is_empty())).count()).unwrap_or(0);
@@ -146,9 +162,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    // A file of a newer format this version cannot read at all says so, before the
-    // place in the file it stumbled over.
-    let mut prj = Project::from_json(text).map_err(|e| if from > FORMAT { tr_fmt!("The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})", from, e) } else { e })?;
+    let mut prj = Project::from_json(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
@@ -342,6 +356,8 @@ pub fn unpack(text: &str) -> Result<Project, String> {
     let data = text.strip_prefix(PACKED).ok_or_else(|| tr("Not a packed project").to_string())?;
     let bytes = crate::document::base64_decode(data).ok_or_else(|| tr("Not a packed project").to_string())?;
     let json = miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes, crate::zip::MAX_UNPACKED).map_err(|_| tr("Not a packed project").to_string())?;
+    // Before the project is read: a newer format it cannot read is refused, not a broken copy.
+    refuse_newer_file(&json)?;
     Project::from_json(&String::from_utf8_lossy(&json))
 }
 

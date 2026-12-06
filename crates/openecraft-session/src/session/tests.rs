@@ -2177,3 +2177,68 @@ fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
     s.undo();
     assert_eq!(tags(&s.prj.project), before);
 }
+
+/// The new device tag `tag` of the edit still open: its device gets an id at the commit.
+fn open_tag(s: &mut Session, tag: &str) {
+    use openecraft_core::engine::{PropRef, Value};
+    let id = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty()).unwrap().id;
+    let op = TypedOp::set(&s.prj, id, PropRef::SymbolTag, Value::Text(tag.into())).unwrap();
+    s.apply_ops(vec![Op::Typed(op)]).unwrap();
+}
+
+#[test]
+fn a_typed_edit_commits_the_open_edit_first_and_builds_its_ops_after_it() {
+    use openecraft_core::engine::{FieldValue, Origin};
+    let mut s = Session::new(demo_project(), None);
+    let start = s.prj.next_id;
+    open_tag(&mut s, "-QNEW99");
+    let rev = s.history.rev;
+    let mut seen = 0;
+    s.edit_typed(Origin::Editor, "x", |prj| {
+        seen = prj.next_id;
+        Ok(vec![TypedOp::set_field(FieldValue::next_id(prj.next_id), FieldValue::next_id(prj.next_id + 5))])
+    })
+    .unwrap();
+    assert!(seen > start, "the commit's fixups gave the new device an id before the ops were built");
+    assert_eq!(s.prj.next_id, seen + 5);
+    assert_eq!(s.history.rev, rev + 2, "the open edit and the typed edit are a step each");
+    s.undo();
+    assert_eq!(s.prj.next_id, seen);
+    assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW99"));
+    // A refusal after an open edit: the edit is committed, the typed step changes nothing.
+    s.redo();
+    open_tag(&mut s, "-QNEW98");
+    let rev = s.history.rev;
+    assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Err("no".into())), Err("no".to_string()));
+    assert!(!s.has_open_ops());
+    assert_eq!(s.history.rev, rev + 1, "the open edit became a step of its own");
+    assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW98"));
+    // A refusal and no ops: no step.
+    let (before, rev) = (Project::clone(&s.prj), s.history.rev);
+    assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Err("no".into())), Err("no".to_string()));
+    assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Ok(Vec::new())), Ok(()));
+    assert_eq!((Project::clone(&s.prj), s.history.rev), (before, rev));
+}
+
+#[test]
+fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
+    use openecraft_core::engine::Origin;
+    let (dir, manifest) = project_folder("library-ids");
+    let mut s = open_folder(&manifest);
+    assert!(s.prj.library_ids.is_empty(), "an item read without an id keeps none until an edit adds, removes or renames one");
+    s.edit(Origin::Editor, "edit_part", |p| p.parts[0].description.push_str(" (edited)"));
+    assert!(s.prj.library_ids.is_empty(), "an edit of an item's content gives no ids");
+    s.edit(Origin::Editor, "add_layer", |p| p.layers.push(serde_json::from_str(r#"{"name": "Hidden"}"#).unwrap()));
+    assert!(openecraft_core::uuid::is_v7(&s.prj.library_ids["layer"]["Hidden"]));
+    assert!(!s.prj.library_ids.contains_key("part"), "the items read keep the ids their files name");
+    let old = s.prj.parts[0].number.clone();
+    let number = format!("{old}-NEW");
+    let renamed = number.clone();
+    s.edit(Origin::Editor, "rename_part", move |p| p.parts[0].number = renamed);
+    let id = openecraft_core::model::Project::derived_library_id("part", &old);
+    assert_eq!(s.prj.library_ids["part"][&number], id);
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(stored.library_ids["part"][&number], id);
+    assert!(stored.library_ids["layer"].contains_key("Hidden"));
+    let _ = std::fs::remove_dir_all(dir);
+}

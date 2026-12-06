@@ -5,4 +5,5 @@ use openecraft_session::session;
 
 pub mod remote;
 pub mod startup;
+pub mod stored;
 pub mod server_save;

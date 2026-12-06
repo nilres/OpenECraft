@@ -5,7 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::tr;
 use openecraft_core::electrical::Electrical;
-use openecraft_core::engine::{FieldValue, Op as EngineOp, TypedOp};
+use openecraft_core::engine::{FieldValue, TypedOp};
 use openecraft_core::table::Table;
 use openecraft_core::rules::{Condition, Level, LimitOverrides, Op, RuleSet, Scope};
 use egui::{Color32, RichText};
@@ -146,8 +146,8 @@ pub enum Action {
 }
 
 /// The op that sets the electrical data of the project, now `before`, to `after`.
-pub fn electrical_op(before: Electrical, after: Electrical) -> EngineOp {
-    EngineOp::Typed(TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after)))
+pub fn electrical_op(before: Electrical, after: Electrical) -> TypedOp {
+    TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after))
 }
 
 /// Customer rule sets `sets` in `el`: they replace those of the same name.

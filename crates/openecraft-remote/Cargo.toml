@@ -15,3 +15,8 @@ openecraft-ui = { path = "../openecraft-ui" }
 openecraft-core = { path = "../openecraft-core" }
 openecraft-client = { path = "../openecraft-client" }
 openecraft-session = { path = "../openecraft-session" }
+
+[features]
+# For the tests of the crates above: the app store of `stored::app_store` in a temporary
+# folder, `Remote::deliver_for_test`.
+test-support = []

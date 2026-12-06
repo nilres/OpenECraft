@@ -558,6 +558,7 @@ The passwords do not match	Hesla se neshodují
 The project has no devices	Projekt nemá žádné přístroje
 The project has no pages	Projekt nemá žádné stránky
 The project has no parts	Projekt nemá žádné artikly
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektový server ({}) přijímá formáty souborů do {}; projekt je ve formátu {}. Aktualizujte server.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekty, pro které role platí (* a ? jako zástupné znaky), oddělené čárkami; prázdné: všechny
 The registration is closed	Registrace je uzavřená
 The registration is open	Registrace je otevřená

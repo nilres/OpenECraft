@@ -4,6 +4,9 @@
 
 use serde::{de::DeserializeOwned, Serialize};
 
+pub use openecraft_remote::stored::app_store;
+
+
 pub fn get<T: DeserializeOwned>(storage: &dyn eframe::Storage, key: &str) -> Option<T> {
     storage.get_string(key).and_then(|text| openecraft_ui::io::stored(&text))
 }

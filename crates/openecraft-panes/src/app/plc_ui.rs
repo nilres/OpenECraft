@@ -2,7 +2,7 @@
 //! connections and a topology view, device descriptions, automatic configuration and
 //! the exchange with PLC programming systems (AutomationML, IEC 61131-3).
 
-use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::engine::{FieldValue, TypedOp};
 use openecraft_core::model::PlcCard;
 use openecraft_core::plc_hw::{Hardware, PortRef, Scheme};
 
@@ -56,6 +56,6 @@ pub fn combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, valu
 }
 
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
-pub fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
+pub fn plc_op(before: &Hardware, after: Hardware) -> TypedOp {
+    TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after))
 }

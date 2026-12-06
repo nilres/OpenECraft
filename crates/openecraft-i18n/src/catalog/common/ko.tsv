@@ -838,7 +838,6 @@ yes	예
 {} parts	부품 {}개
 {} symbols	심볼 {}개
 {} users	사용자 {}개
-{} was written by a newer version (format {}): open it with that version	{}은(는) 더 새로운 버전에서 작성되었습니다(형식 {}): 해당 버전으로 여십시오
 {} wires	전선 {}개
 {}, together with the wire to {}	{}, {}(으)로 가는 전선과 함께
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {}은(는) 바닥 설치형이 아닙니다. 바닥 설치형 부품을 선택하십시오

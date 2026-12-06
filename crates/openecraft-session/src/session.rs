@@ -722,6 +722,21 @@ impl Session {
         self.history.can_undo() || self.has_open_ops()
     }
 
+    /// Commits an edit still open, then applies the ops `build` makes from the committed project as one undo step named
+    /// `command`, recorded as coming from `origin`. The ops are built after the commit, whose fixups (ids of new devices,
+    /// structure boxes, cable glands) may change the fields they start from. The open edit is committed in any case; when
+    /// `build` fails or an op does not fit, the typed step changes nothing and the error is given. No ops make no step.
+    pub fn edit_typed(&mut self, origin: openecraft_core::engine::Origin, command: &str, build: impl FnOnce(&Project) -> Result<Vec<TypedOp>, String>) -> Result<(), String> {
+        if self.has_open_ops() {
+            self.commit(true);
+        }
+        let ops = build(&self.prj)?;
+        if ops.is_empty() {
+            return Ok(());
+        }
+        self.edit_ops(origin, command, ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+    }
+
     /// Whether ops wait for the end of the gesture.
     pub fn has_open_ops(&self) -> bool {
         !self.open.is_empty()
@@ -823,6 +838,10 @@ impl Session {
             self.prj.legacy_writes += u64::from(named.is_none());
             let (prj, pages) = (&mut self.prj.project, named.as_deref());
             prj.sync_device_ids();
+            // Library items added, removed or renamed get and keep their ids; ops that name pages only touch none.
+            if pages.is_none() {
+                prj.follow_library_ids(committed);
+            }
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             self.structure_kept.extend(kept);
             // New cables leaving an enclosure get their cable glands.

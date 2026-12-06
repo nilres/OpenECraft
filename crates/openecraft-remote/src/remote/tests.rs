@@ -12,20 +12,12 @@ fn offline() -> Failed {
 /// Takes `replies` as answers of requests sent before.
 fn answer(r: &mut Remote, ctx: &egui::Context, replies: Vec<Reply>) -> Vec<Reply> {
     r.pending += replies.len();
-    for reply in replies { deliver(r, reply); }
+    for reply in replies { r.deliver_for_test(reply); }
     r.poll(ctx)
 }
 use openecraft_core::model::{Page, PageKind};
 
-fn deliver(remote: &Remote, reply: Reply) {
-    remote.inbox.lock().unwrap().push(Answer {
-        generation: remote.sign_in.generation,
-        counted: true,
-        endpoint: remote.endpoint(),
-        project: remote.shared.as_ref().map(|shared| shared.name.clone()),
-        reply,
-    });
-}
+
 
 fn opened() -> Remote {
     let mut r = Remote { user: "anna".into(), ..Default::default() };
@@ -43,7 +35,7 @@ fn answers_of_old_sessions_are_dropped() {
         Reply::Status("old".into(), Ok(Status::default())),
         Reply::Status("s1".into(), Ok(Status::default())),
         Reply::List(Ok(vec![ProjectSummary { name: "p".into(), ..Default::default() }])),
-    ] { deliver(&r, reply); }
+    ] { r.deliver_for_test(reply); }
     let replies = r.poll(&ctx);
     assert_eq!(replies.len(), 2);
     assert!(matches!(replies[0], Reply::Status(ref s, _) if s == "s1"));
@@ -55,7 +47,7 @@ fn errors_are_shown() {
     let mut r = opened();
     let ctx = egui::Context::default();
     r.pending = 1;
-    deliver(&r, Reply::Locked("s1".into(), vec![Target::Project], Err(failed(Failure::Refused, "project data is locked by ben"))));
+    r.deliver_for_test(Reply::Locked("s1".into(), vec![Target::Project], Err(failed(Failure::Refused, "project data is locked by ben"))));
     r.poll(&ctx);
     assert!(r.status.contains("locked by ben"), "{}", r.status);
 }
@@ -94,7 +86,7 @@ fn rights_decide_what_may_be_changed() {
     let opened = Opened { rights: vec![ProjectRight::View, ProjectRight::ManageAccess], ..Default::default() };
     let access = ProjectAccess { grants: vec![Grant::default()], roles: vec!["viewer".into()] };
     r.pending = 2;
-    for reply in [Reply::Opened("p".into(), Ok(Box::new(opened))), Reply::Access("s1".into(), Ok(access.clone()))] { deliver(&r, reply); }
+    for reply in [Reply::Opened("p".into(), Ok(Box::new(opened))), Reply::Access("s1".into(), Ok(access.clone()))] { r.deliver_for_test(reply); }
     r.poll(&ctx);
     assert_eq!(r.rights, [ProjectRight::View, ProjectRight::ManageAccess]);
     assert_eq!(r.access, Some(access));
@@ -106,12 +98,12 @@ fn a_failed_status_marks_the_connection_lost() {
     r.url = "http://srv:8091".into();
     let ctx = egui::Context::default();
     r.pending = 1;
-    deliver(&r, Reply::Status("s1".into(), Err(offline())));
+    r.deliver_for_test(Reply::Status("s1".into(), Err(offline())));
     r.poll(&ctx);
     assert_eq!(r.link, Link::Offline);
     assert!(r.status.contains("refuses the connection"));
     r.pending = 1;
-    deliver(&r, Reply::Status("s1".into(), Ok(Status::default())));
+    r.deliver_for_test(Reply::Status("s1".into(), Ok(Status::default())));
     r.poll(&ctx);
     assert!(r.online());
     assert!(!r.status.contains("refuses the connection"), "the error of the connection is no longer shown: {}", r.status);
@@ -292,7 +284,7 @@ fn save(server: &mut Server, r: &mut Remote, session: &mut crate::session::Sessi
 /// the queued save it sends next.
 fn apply_reply(r: &mut Remote, session: &mut crate::session::Session, reply: Reply) -> (Taken, Option<Sent>) {
     r.pending += 1;
-    deliver(r, reply);
+    r.deliver_for_test(reply);
     let mut taken = Taken::default();
     for reply in r.poll(&egui::Context::default()) {
         match reply {
@@ -402,7 +394,7 @@ fn a_strict_save_or_transport_error_changes_nothing() {
     assert_eq!(server.revision, before.0);
     let ctx = egui::Context::default();
     ben.pending = 1;
-    deliver(&ben, Reply::Saved(sent("s2"), Err(offline())));
+    ben.deliver_for_test(Reply::Saved(sent("s2"), Err(offline())));
     assert_eq!(ben.poll(&ctx).len(), 1);
     assert!(ben.status.contains("refuses the connection"));
     assert_eq!(ben.link, Link::Offline, "a failed save alone shows the lost connection");
@@ -482,10 +474,10 @@ fn a_partial_save_is_told_apart() {
     let mut r = opened();
     let ctx = egui::Context::default();
     r.pending = 2;
-    deliver(&r, Reply::Saved(sent("s1"), Ok(Box::new(Snapshot { revision: 7, ignored: vec![Target::Page(1)], ..Default::default() }))));
+    r.deliver_for_test(Reply::Saved(sent("s1"), Ok(Box::new(Snapshot { revision: 7, ignored: vec![Target::Page(1)], ..Default::default() }))));
     r.poll(&ctx);
     assert!(r.status.starts_with("Partly saved") && r.status.contains('7'), "{}", r.status);
-    deliver(&r, Reply::Saved(sent("s1"), Ok(Box::new(Snapshot { revision: 8, ..Default::default() }))));
+    r.deliver_for_test(Reply::Saved(sent("s1"), Ok(Box::new(Snapshot { revision: 8, ..Default::default() }))));
     r.poll(&ctx);
     assert!(r.status.starts_with("Saved") && r.status.contains('8'), "{}", r.status);
 }
@@ -1229,4 +1221,26 @@ fn the_server_token_opens_projects_with_the_name_the_server_gave() {
     assert_eq!(r.user_name(), "admin", "a caller with the server's token is named by the request");
     r.user = " Ada ".into();
     assert_eq!(r.user_name(), "Ada");
+}
+
+#[test]
+fn a_project_of_a_newer_format_is_a_refusal_the_connection_does_not_follow() {
+    let ctx = egui::Context::default();
+    let mut r = opened();
+    r.link = Link::Ended;
+    let rights = r.rights.clone();
+    let newer = |session: &str| {
+        let mut opened = Opened { session: Session { user: "anna".into(), session: session.into() }, rights: vec![ProjectRight::EditProject], ..Default::default() };
+        opened.snapshot.project.format = openecraft_core::model::FORMAT + 1;
+        Box::new(opened)
+    };
+    // The open project, opened again by a server of a newer version: not reopened with every heartbeat.
+    let replies = answer(&mut r, &ctx, vec![Reply::Reopened("s1".into(), Ok(newer("s2")))]);
+    assert!(matches!(&replies[..], [Reply::Reopened(_, Err(e))] if e.why == Failure::Refused && e.error.contains("newer version")));
+    assert_eq!(r.link, Link::Refused);
+    assert!(r.status.contains("newer version"), "{}", r.status);
+    // Another project: the rights and the connection stay those of the open project.
+    let replies = answer(&mut r, &ctx, vec![Reply::Opened("Other".into(), Ok(newer("s3")))]);
+    assert!(matches!(&replies[..], [Reply::Opened(_, Err(e))] if e.contains("newer version")));
+    assert_eq!((r.rights.clone(), r.link), (rights, Link::Refused));
 }

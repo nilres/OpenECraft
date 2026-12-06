@@ -557,6 +557,7 @@ The passwords do not match	两次输入的密码不一致
 The project has no devices	该项目没有设备
 The project has no pages	该项目没有页
 The project has no parts	项目没有部件
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	项目服务器（{}）最多接受文件格式 {}；该项目的格式为 {}。请更新服务器。
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	角色适用的项目（* 和 ? 为通配符），以逗号分隔；为空：全部
 The registration is closed	注册已关闭
 The registration is open	注册已开放

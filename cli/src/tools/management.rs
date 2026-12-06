@@ -249,9 +249,6 @@ fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
 fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
     let (prj, conv, is_archive) = crate::session::read_project(path)?;
-    if conv.newer() {
-        return Err(tr_fmt!("The file was written by a newer version (format {}) and is not converted", conv.from));
-    }
     let format = a.str("format");
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
@@ -297,7 +294,7 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         }
         _ => write(&output, prj.to_json().as_bytes())?,
     }
-    Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "newer": conv.newer(), "output": output.display().to_string() }))
+    Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
@@ -324,10 +321,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let (sub, conv, _) = crate::session::read_project(Path::new(a.req("path")))?;
-    if conv.newer() {
-        return Err(tr_fmt!("{} was written by a newer version (format {}): open it with that version", a.req("path"), conv.from));
-    }
+    let (sub, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
     let r = subproject::insert(s.legacy_mut()?, &sub, &today())?;
     s.commit();
     Ok(json!({ "name": r.name, "pages_removed": r.pages_removed, "pages_inserted": r.pages_inserted, "devices": r.devices, "parts": r.parts, "renumbered": r.renumbered }))

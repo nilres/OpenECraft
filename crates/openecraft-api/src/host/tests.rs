@@ -615,3 +615,26 @@ fn a_run_without_queries_runs_the_function_of_a_declared_check() {
     assert_eq!(message(run_checks(&reg.checks, &prj, &an)), ["function"]);
     assert_eq!(message(run_checks_in(&mut CheckQueries::default(), &reg.checks, &prj, &an)), ["query"]);
 }
+
+#[test]
+fn a_command_that_renames_or_removes_a_library_item_takes_its_id_along_and_undo_restores_it() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let mut go = |prj: &mut Project, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), &mut h, prj, EngineOrigin::Mcp, false, &args(a)).map(|(v, _)| v);
+    go(&mut prj, "define_property", json!({ "key": "user.a", "name": "A", "class": "device" })).unwrap();
+    let id = prj.library_ids["property"]["user.a"].clone();
+    assert!(openecraft_core::uuid::is_v7(&id));
+    go(&mut prj, "rename_property", json!({ "property": "user.a", "key": "user.b" })).unwrap();
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+    assert!(!prj.library_ids["property"].contains_key("user.a"));
+    go(&mut prj, "remove_property_definition", json!({ "key": "user.b" })).unwrap();
+    assert!(prj.library_ids.get("property").is_none_or(|ids| ids.is_empty()));
+    drop(go);
+    h.undo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+    h.undo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.a"), Some(&id));
+    h.redo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+}

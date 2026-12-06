@@ -206,7 +206,6 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (prj, conv) = archive::read_project(&bytes)?;
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
-    s.mark_newer(&conv);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });
     if let Some(path) = a.str("path") {
         s.save(Some(path))?;
