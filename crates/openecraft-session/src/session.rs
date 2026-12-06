@@ -119,8 +119,9 @@ pub struct Session {
     /// holds it, which every committed change is written against ([`Session::commit`]).
     /// None: the project has no folder (Save writes it).
     stored: Option<Project>,
-    /// The pages of the folder were compared with `stored` since it was attached: they name the
-    /// rows it has (`ProjectStore::pages_stale`); until then the first write checks.
+    /// The files of the folder were compared with `stored` since it was attached: they are of this
+    /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
+    /// write writes every file); until then the first write checks.
     stored_checked: bool,
     /// The history state whose write failed (not tried again until the state changes)
     /// and the error to show once.
