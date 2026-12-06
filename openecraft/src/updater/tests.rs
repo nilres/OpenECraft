@@ -47,8 +47,9 @@ fn installations_are_told_apart() {
     std::fs::write(&image, b"").unwrap();
     assert_eq!(Install::of("linux", &exe, Some(image.clone())), Install::AppImage(image));
     assert_eq!(Install::of("linux", &exe, None), Install::Other, "a package of the distribution");
-    let bundle = Path::new("/Applications/OpenECraft.app");
-    assert_eq!(Install::of("macos", &bundle.join("Contents/MacOS/openecraft"), None), Install::MacBundle(bundle.to_path_buf()));
+    let bundle = dir.join("OpenECraft.app");
+    assert_eq!(Install::of("macos", &bundle.join("Contents/MacOS/openecraft"), None), Install::MacBundle(bundle.clone()));
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 3, "no probe left in the folder");
     assert_eq!(Install::of("macos", Path::new("/usr/local/bin/openecraft"), None), Install::Other);
     assert_eq!(Install::Other.package(), None);
     let _ = std::fs::remove_dir_all(&dir);
@@ -241,4 +242,79 @@ fn a_held_or_skipped_setup_does_not_run_at_the_end() {
     appimage.shared.lock().unwrap().state = State::Ready { version: "9.0.0".into(), page: "p".into() };
     assert!(!appimage.postponable());
     assert_eq!(appimage.skippable(), None);
+}
+
+#[test]
+fn app_bundles_the_editor_cannot_replace_are_only_told() {
+    let dir = temp("readonly");
+    // Gatekeeper's read-only copy of an app started from its download (#506).
+    let translocated = dir.join("AppTranslocation/1F2E/d/OpenECraft.app");
+    std::fs::create_dir_all(&translocated).unwrap();
+    assert_eq!(Install::of("macos", &translocated.join("Contents/MacOS/openecraft"), None), Install::Other);
+    // A folder that cannot be written (here: one that does not exist).
+    let missing = dir.join("missing/OpenECraft.app");
+    assert_eq!(Install::of("macos", &missing.join("Contents/MacOS/openecraft"), None), Install::Other);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_disk_image_that_could_not_be_installed_is_kept_for_the_user() {
+    let dir = temp("dmg");
+    let staging = dir.join("staging");
+    let file = Package::MacDiskImage.file_name(&Version::parse("9.0.0").unwrap(), std::env::consts::ARCH);
+    let release = format!(
+        r#"{{"tag_name":"v9.0.0","html_url":"p","assets":[{{"name":"SHA256SUMS","browser_download_url":"s"}},{{"name":"{file}","browser_download_url":"f"}}]}}"#
+    );
+    let sums = format!("{}  {file}\n", update::sha256(b"not a disk image"));
+    let downloads = std::cell::Cell::new(0);
+    let fetch = |req: &ehttp::Request| match req.url.as_str() {
+        "s" => answer(200, sums.as_bytes()),
+        "f" => {
+            downloads.set(downloads.get() + 1);
+            answer(200, b"not a disk image")
+        }
+        _ => answer(200, release.as_bytes()),
+    };
+    // `hdiutil` cannot mount it (or does not exist): the bundle stays as it is.
+    let install = Install::MacBundle(dir.join("OpenECraft.app"));
+    let (state, setup) = run(&install, &current(), &Wish::default(), &fetch, &staging, &|_| {});
+    let State::Downloaded { version, page, file: kept, error } = &state else { panic!("{state:?}") };
+    assert_eq!((version.as_str(), page.as_str()), ("9.0.0", "p"));
+    assert_eq!(kept, &staging.join(&file));
+    assert_eq!(std::fs::read(kept).unwrap(), b"not a disk image");
+    assert!(!error.is_empty());
+    assert_eq!(setup, None);
+    // Install update tries again with the kept image, without downloading it again.
+    let (again, _) = run(&install, &current(), &Wish::default(), &fetch, &staging, &|_| {});
+    assert!(matches!(again, State::Downloaded { .. }), "{again:?}");
+    assert_eq!(downloads.get(), 1);
+    // It can be skipped like an offered release.
+    let mut updater = Updater { install, shared: Arc::default(), seen: State::Idle, manual: false, restart: false, hold: false };
+    updater.shared.lock().unwrap().state = state;
+    assert_eq!(updater.skippable().as_deref(), Some("9.0.0"));
+    updater.skip("9.0.0");
+    assert_eq!(updater.state(), State::Skipped { version: "9.0.0".into(), page: "p".into() });
+    assert_eq!(updater.open_download(), Ok(()), "nothing to open any more");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_app_management_refusal_is_explained() {
+    let path = Path::new("/Applications/OpenECraft.app");
+    let refused = move_error(path, std::io::Error::from_raw_os_error(1));
+    assert!(refused.contains("App Management") && refused.contains("/Applications/OpenECraft.app"), "{refused}");
+    let other = move_error(path, std::io::Error::new(std::io::ErrorKind::NotFound, "gone"));
+    assert!(!other.contains("App Management") && other.contains("gone"), "{other}");
+}
+
+#[test]
+fn the_setup_runs_silently_and_keeps_its_log() {
+    let setup = Path::new("C:/Temp/openecraft-update").join(SETUP);
+    let args = |restart| setup_command(&setup, restart).get_args().map(|a| a.to_string_lossy().into_owned()).collect::<Vec<_>>();
+    let log = format!("/LOG={}", setup.with_file_name("setup.log").display());
+    let mut expected: Vec<String> = SETUP_ARGS.iter().map(|a| a.to_string()).collect();
+    expected.push(log);
+    assert_eq!(args(false), expected);
+    expected.push("/RESTART=1".into());
+    assert_eq!(args(true), expected);
 }

@@ -27,6 +27,14 @@ fn racks_with_parts_on_their_units() {
 }
 
 #[test]
+fn the_rack_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "add_rack", json!({ "name": "+RACK1" }), true, &[]);
+    step(&p, &prj, "mount_in_rack", json!({ "rack": "+RACK1", "device": "GEN.RK-PATCH-24P" }), true, &[]);
+}
+
+#[test]
 fn parts_are_mounted_from_the_rear_of_a_rack() {
     let mut s = demo_session();
     run(&mut s, "add_rack", json!({ "name": "+RACK1" })).unwrap();

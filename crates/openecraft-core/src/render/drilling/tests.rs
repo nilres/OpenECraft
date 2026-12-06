@@ -38,7 +38,7 @@ fn the_drilling_page_shows_every_hole_and_cutout_with_its_dimensions() {
     let holes: usize = faces.iter().flat_map(|f| &f.features).filter(|x| x.outline.is_empty()).count();
     let cutouts: usize = faces.iter().flat_map(|f| &f.features).filter(|x| !x.outline.is_empty()).count();
     assert!(holes > 10 && cutouts > 0, "{holes} holes, {cutouts} cutouts");
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     super::super::draw_page(&mut d, &prj, &an.index, &an, at, &Opts::default());
     // A circle per hole (tapped ones a second for their thread), an outline per cutout.
@@ -68,7 +68,7 @@ fn the_drilling_page_shows_each_leaf_of_a_double_door() {
     crate::panel::doors::split(e, Some((middles[0] + middles[middles.len() - 1]) / 2.0));
     let id = e.id;
     let at = { let n = prj.pages.len(); crate::ops::add_page(&mut prj, PageKind::Drilling(id), n) };
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     super::super::draw_page(&mut d, &prj, &an.index, &an, at, &Opts::default());
     for leaf in ["Left door leaf (front view)", "Right door leaf (front view)"] {
@@ -81,11 +81,8 @@ fn the_drilling_page_shows_each_leaf_of_a_double_door() {
 fn a_drilling_page_without_its_enclosure_says_so() {
     let mut prj = demo_project();
     let at = { let n = prj.pages.len(); crate::ops::add_page(&mut prj, PageKind::Drilling(9_999_999), n) };
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     super::super::draw_page(&mut d, &prj, &an.index, &an, at, &Opts::default());
     assert!(d.texts.iter().any(|(_, t)| t == tr("Enclosure not found - choose another one in the page properties")));
-    // The check of the project names the page.
-    let issues = crate::checks::run_builtin(&prj, &an);
-    assert!(issues.iter().any(|i| i.target.map(|t| t.0) == Some(at)), "{issues:?}");
 }

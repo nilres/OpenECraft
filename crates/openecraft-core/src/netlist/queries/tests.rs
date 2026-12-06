@@ -1,0 +1,209 @@
+use super::*;
+use crate::geom::p;
+
+/// What the queries give for `prj`.
+fn queried(q: &mut NetQueries, prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
+    q.sync(prj);
+    let (nl, open) = q.netlists(prj);
+    let conns = q.connections(prj, &nl, &open);
+    (nl, open, conns)
+}
+
+/// What the build without queries gives.
+fn legacy(prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let conns = connections(prj, &nl, &open);
+    (nl, open, conns)
+}
+
+fn assert_same(prj: &Project, q: &mut NetQueries, what: &str) {
+    let (a, b) = (queried(q, prj), legacy(prj));
+    assert!(a.0 == b.0, "{what}: bridged netlist");
+    assert!(a.1 == b.1, "{what}: open netlist");
+    assert!(a.2 == b.2, "{what}: connections");
+}
+
+fn schematic(prj: &Project) -> usize {
+    prj.pages.iter().position(|p| p.kind == PageKind::Schematic && p.symbols.iter().any(|s| prj.symbol(&s.sym).is_some_and(|d| !d.pins.is_empty()))).unwrap()
+}
+
+/// An interruption point with a name of its own: nothing connects to it.
+fn lonely(prj: &mut Project, page: usize) -> usize {
+    let def = crate::symbols::builtin("intr").unwrap();
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(crate::model::SymbolInst {
+        id,
+        sym: "intr".into(),
+        pos: p(500.0, 300.0),
+        label: "LONELY".into(),
+        pins: def.pins.iter().map(|x| x.label.to_string()).collect(),
+        ..Default::default()
+    });
+    prj.pages[page].symbols.len() - 1
+}
+
+#[test]
+fn the_queries_give_what_the_legacy_build_gives() {
+    let mut q = NetQueries::default();
+    assert_same(&crate::sample::demo_project(), &mut q, "demo");
+    for e in crate::sample::EXAMPLES {
+        let prj = (e.build)();
+        assert_same(&prj, &mut NetQueries::default(), e.key);
+        // Nothing changed: nothing runs again.
+        let mut q = NetQueries::default();
+        queried(&mut q, &prj);
+        let ran: Vec<usize> = ["page_scan", "netlist", "page_connections", "connections"].iter().map(|n| q.recomputed(n)).collect();
+        queried(&mut q, &prj);
+        assert_eq!(ran, ["page_scan", "netlist", "page_connections", "connections"].map(|n| q.recomputed(n)), "{}", e.key);
+        assert_eq!(q.scanned(), 0);
+    }
+}
+
+#[test]
+fn moving_a_symbol_that_connects_to_nothing_scans_the_page_but_not_the_connections() {
+    let mut prj = crate::sample::demo_project();
+    let page = schematic(&prj);
+    let at = lonely(&mut prj, page);
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let (scans, nets, conns) = (q.recomputed("page_scan"), q.recomputed("netlist"), q.recomputed("connections"));
+
+    prj.pages[page].symbols[at].pos = p(520.0, 320.0);
+    assert_same(&prj, &mut q, "moved");
+    assert_eq!(q.recomputed("page_scan") - scans, 2, "the page is scanned again, for both netlists");
+    assert_eq!(q.scanned(), 2);
+    assert_eq!(q.recomputed("netlist") - nets, 2, "the netlists are joined again and found equal");
+    assert_eq!(q.recomputed("connections"), conns, "the connections are not computed again");
+}
+
+#[test]
+fn moving_a_symbol_that_connects_computes_the_connections_again() {
+    let mut prj = crate::sample::demo_project();
+    let page = schematic(&prj);
+    let (nl, ..) = legacy(&prj);
+    let wired = prj.pages[page].symbols.iter().position(|s| prj.symbol(&s.sym).is_some_and(|d| (0..d.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|&n| nl.nets[n].pins.len() > 1)))).unwrap();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let conns = q.recomputed("connections");
+    prj.pages[page].symbols[wired].pos = prj.pages[page].symbols[wired].pos + p(0.0, 7.0);
+    assert_same(&prj, &mut q, "moved");
+    assert_eq!(q.recomputed("connections"), conns + 1);
+}
+
+#[test]
+fn symbols_sharing_an_id_on_two_pages_are_told_apart() {
+    let mut prj = crate::sample::demo_project();
+    let page = schematic(&prj);
+    let (nl, ..) = legacy(&prj);
+    let wired = prj.pages[page].symbols.iter().position(|s| prj.symbol(&s.sym).is_some_and(|d| (0..d.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|&n| nl.nets[n].pins.len() > 1)))).unwrap();
+    let later = (page + 1..prj.pages.len()).find(|&i| prj.pages[i].kind == PageKind::Schematic).expect("a later schematic page");
+    let at = lonely(&mut prj, later);
+    prj.pages[later].symbols[at].id = prj.pages[page].symbols[wired].id;
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let conns = q.recomputed("connections");
+    prj.pages[page].symbols[wired].pos = prj.pages[page].symbols[wired].pos + p(0.0, 7.0);
+    assert_same(&prj, &mut q, "moved");
+    assert_eq!(q.recomputed("connections"), conns + 1);
+}
+
+#[test]
+fn a_copy_of_the_queries_keeps_the_scans() {
+    let prj = crate::sample::demo_project();
+    let mut q = NetQueries::default();
+    queried(&mut q, &prj);
+    let mut copy = q.clone();
+    let scans = copy.recomputed("page_scan");
+    assert_same(&prj, &mut copy, "copy");
+    assert_eq!(copy.recomputed("page_scan"), scans);
+}
+
+#[test]
+fn every_symbol_moved_alone_gives_what_the_legacy_build_gives() {
+    let mut prj = crate::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "demo");
+    for page in 0..prj.pages.len().min(6) {
+        for s in 0..prj.pages[page].symbols.len() {
+            let before = prj.pages[page].symbols[s].pos;
+            prj.pages[page].symbols[s].pos = before + p(10.0, 0.0);
+            assert_same(&prj, &mut q, "moved");
+            prj.pages[page].symbols[s].pos = before;
+        }
+    }
+    assert_same(&prj, &mut q, "restored");
+}
+
+#[test]
+fn a_change_of_the_rest_of_the_project_leaves_the_scans_alone() {
+    let mut prj = crate::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    prj.wire_defaults.color.push_str("BU");
+    assert_same(&prj, &mut q, "after");
+    assert_eq!(q.scanned(), 0);
+    assert!(q.recomputed("connections") >= 2);
+}
+
+#[test]
+fn removed_and_reordered_pages_and_repeated_ids_follow() {
+    let mut prj = crate::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let gone = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let copy = prj.pages[gone].clone();
+    prj.pages.swap(0, gone);
+    assert_same(&prj, &mut q, "reordered");
+    // A page of the same id twice (an old file) is two pages.
+    prj.pages.push(copy);
+    assert_same(&prj, &mut q, "repeated id");
+    prj.pages.remove(gone);
+    assert_same(&prj, &mut q, "removed");
+}
+
+#[test]
+fn a_changed_symbol_library_scans_every_page_again() {
+    let mut prj = crate::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:extra".into(), ..Default::default() });
+    assert_same(&prj, &mut q, "library");
+    assert_eq!(q.scanned(), 2 * prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).count());
+}
+
+#[test]
+fn a_project_without_its_pages_is_the_project_with_none() {
+    let prj = crate::sample::demo_project();
+    let mut bare = prj.clone();
+    bare.pages.clear();
+    assert!(prj.without_pages() == bare);
+}
+
+/// `cargo test -p openecraft-core --release bench_edit -- --ignored --nocapture`
+#[test]
+#[ignore = "timing, run by hand"]
+fn bench_edit_against_the_legacy_build() {
+    use std::time::Instant;
+    let mut prj = crate::sample::bench_project(200, 1);
+    let page = schematic(&prj);
+    let at = lonely(&mut prj, page);
+    let mut q = NetQueries::default();
+    let t = Instant::now();
+    queried(&mut q, &prj);
+    println!("queries, cold: {:?}", t.elapsed());
+    let t = Instant::now();
+    legacy(&prj);
+    println!("legacy, cold: {:?}", t.elapsed());
+    prj.pages[page].symbols[at].pos = p(520.0, 320.0);
+    let t = Instant::now();
+    queried(&mut q, &prj);
+    println!("queries, unconnected move: {:?}", t.elapsed());
+    let wired = prj.pages[page].symbols.iter().position(|s| s.id != prj.pages[page].symbols[at].id).unwrap();
+    prj.pages[page].symbols[wired].pos = prj.pages[page].symbols[wired].pos + p(0.0, 7.0);
+    let t = Instant::now();
+    queried(&mut q, &prj);
+    println!("queries, other move: {:?}", t.elapsed());
+    let t = Instant::now();
+    legacy(&prj);
+    println!("legacy, any edit (no warm scans): {:?}", t.elapsed());
+}

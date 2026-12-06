@@ -47,7 +47,45 @@ pub(super) fn project() -> Project {
     );
     motor_cable(&mut prj, &db);
     number_wires(&mut prj);
+    drive_power(&mut prj);
     prj
+}
+
+/// A property of its own with a unit: the drive power of the motor in kW, kept in SI (1500 W),
+/// shown in the property editor, the devices table and CSV exports in the unit asked for.
+fn drive_power(prj: &mut Project) {
+    use crate::properties::{self, DataType, Group, Object, ObjectClass, PropDef};
+    let def = PropDef {
+        key: "user.drive_power".into(),
+        name: "Drive power".into(),
+        class: ObjectClass::Device,
+        group: Group::Drive,
+        ty: DataType::Quantity,
+        unit_group: "power".into(),
+        unit: "kW".into(),
+        description: "Rated power of the drive".into(),
+        ..Default::default()
+    };
+    properties::define(prj, def).expect("the drive power is a valid property");
+    properties::set(prj, &Object::Device("-M1".into()), "user.drive_power", "1.5 kW").expect("the motor takes its power");
+    drive_label(prj);
+}
+
+/// A block property: the label of the drive is computed by a format from the drive power
+/// (`user.drive_power` is bound by its id, so renaming it keeps the label).
+fn drive_label(prj: &mut Project) {
+    use crate::properties::{self, FormatDef, Group, ObjectClass, PropDef};
+    let def = PropDef {
+        key: "user.drive_label".into(),
+        name: "Drive label".into(),
+        class: ObjectClass::Device,
+        group: Group::Drive,
+        description: "Computed from the drive power".into(),
+        override_levels: vec!["library".into()],
+        format: FormatDef { text: "-- the label shown for a drive\nif is_empty(drive_power) { \"no drive\" } else { \"Drive \" & drive_power }".into(), ..Default::default() },
+        ..Default::default()
+    };
+    properties::define(prj, def).expect("the drive label is a valid block property");
 }
 
 fn power(prj: &mut Project) {

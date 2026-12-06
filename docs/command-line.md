@@ -45,6 +45,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- A **project folder** `Name.oecproj` keeps the project as readable files: the file
+  `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
+  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme and macro in `library/general/<kind>/`). Give a `.oecproj` file as
+  `--project` or `path`: every command that changes the project writes the changed files
+  at once, so there is nothing to save. `convert_project --format oecproj` writes one,
+  `--format oecz` packs it with its `library` files, `--format oec` exports it. A
+  `new_project` with a path without extension makes a project folder. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/` and `data/`. Limits: the files
+  of one change are written one after the other and not journaled across files yet (a
+  crash in between can leave a mix, unlike a split project).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind
@@ -111,6 +120,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   languages are separated by commas or blanks. Values outside their range are refused
   with the allowed range, not clamped, and a command that fails leaves the project
   unchanged. Numbers in answers are rounded to the precision they are stored with.
+- A command that changes the project takes the parameter `start_revision` (`--start_revision true`):
+  when the change would edit released pages, the next revision is started in the same step (it
+  keeps what the released pages look like, as a draft; only the pages the refusal names are
+  unlocked) and the command runs again, one undo step. Without it the command is refused with
+  the names of the pages and the parameter. Pages a subproject holds are never unlocked.
 - Parameters renamed since earlier versions are still taken under their old names:
   `rename_device` `old` / `new` (now `tag` / `new_tag`), `rename` of `set_potential`,
   `set_fluid_group` and `set_pct_loop` (now `new_name`), `replace_text` `text` / `with`

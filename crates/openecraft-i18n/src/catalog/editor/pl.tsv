@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, n
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A project definition based on this one, with its own defaults and scheme	Definicja projektu oparta na tej, z własnymi wartościami domyślnymi i schematem
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Zamiast tego otwiera się plik projektu otwarty z menedżera plików. Niezapisane zmiany z ostatniej sesji nigdy nie są odrzucane bez pytania.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Folder projektu to folder plików: przeglądarka nie może go otworzyć. Najpierw przekonwertuj go na plik projektu (.oec).
 A reference point at the origin of the plant	Punkt odniesienia w początku układu instalacji
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Blok raportu generuje strony raportu, np. jeden schemat zacisków na listwę, i aktualizuje je.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scenariusz przełącza urządzenia, pozwala upływać czasowi i określa, czego się oczekuje; kontrola projektu odtwarza każdy scenariusz.
@@ -592,11 +593,11 @@ Dashed	Kreskowana
 Dead	Bez napięcia
 Decimals	Miejsca dziesiętne
 Default	Domyślne
-Default (part data or definition)	Domyślne (dane artykułu lub definicja)
 Default ({})	Domyślnie ({})
 Default for new projects	Domyślnie dla nowych projektów
 Default label	Domyślna etykieta
 Default medium	Medium domyślne
+Default of the definition	Domyślne z definicji
 Default rules	Reguły domyślne
 Default values	Wartości domyślne
 Define	Zdefiniuj
@@ -944,7 +945,6 @@ Formula	Formuła
 Formulas	Formuły
 Form…	Formularz…
 Forward	Obroty w prawo
-Frame	Ramka
 Frame of all pages that do not choose one	Ramka wszystkich stron, które nie wybierają własnej
 Free air	Swobodnie w powietrzu
 Free air factor	Współczynnik swobodnego prowadzenia
@@ -963,6 +963,7 @@ From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienie
 From the 3D routing	Z trasowania 3D
 From the function definition	Z definicji funkcji
 From the left end	Od lewego końca
+From the part data	Z danych artykułu
 From the top left corner of the drawing area	Od lewego górnego rogu obszaru rysunku
 From – to	Od – do
 Full screen	Pełny ekran
@@ -1144,6 +1145,7 @@ Inserted {}	Wstawiono {}
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
 Install OpenECraft {}	Zainstaluj OpenECraft {}
+Install OpenECraft {} by hand	Zainstaluj OpenECraft {} ręcznie
 Install update	Zainstaluj aktualizację
 Install updates automatically	Instaluj aktualizacje automatycznie
 Installation conditions of the conductors	Warunki ułożenia przewodów
@@ -1210,7 +1212,6 @@ Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez s
 Last {} s	Ostatnie {} s
 Later in the order of the pages	Później w kolejności stron
 Latitude, longitude	Szerokość, długość geograficzna
-Layer	Warstwa
 Layer {}	Warstwa {}
 Layer: {}	Warstwa: {}
 Layers of graphics, texts, dimensions and images	Warstwy grafiki, tekstów, wymiarów i obrazów
@@ -1611,6 +1612,7 @@ Open or create a project first	Najpierw otwórz lub utwórz projekt
 Open project	Otwórz projekt
 Open project server	Otwórz serwer projektów
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otwieraj projekty i pliki z Autodesk Vault, umieszczaj projekt, eksporty i modele 3D w magazynie Vault
+Open the disk image	Otwórz obraz dysku
 Open the project	Otwórz projekt
 Open the selection: its properties, in the floor plan its face	Otwarcie zaznaczenia: jego właściwości, w rzucie jego widok
 Open to {}: wires cross beside the mounting plates	Otwarte do {}: przewody przechodzą obok płyt montażowych
@@ -1638,6 +1640,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft zak
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft zaktualizowano do wersji {}. Oto nowe funkcje wersji wydanych od ostatnio używanej:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Dostępny jest OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} został pobrany, ale nie udało się go zainstalować
 OpenECraft {} is installed and starts next time	OpenECraft {} jest zainstalowany i uruchomi się następnym razem
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} zostanie zainstalowany po zamknięciu programu OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nie zostanie zainstalowany przy tym zamknięciu OpenECraft
@@ -1652,6 +1655,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Otwieranie {}…
 Opens	Otwieranie
 Opens its properties (in the 3D view: turns the view to it)	Otwiera jego właściwości (w widoku 3D: obraca widok w jego stronę)
+Opens the downloaded disk image: drag OpenECraft into Applications	Otwiera pobrany obraz dysku: przeciągnij OpenECraft do folderu Aplikacje
 Opens the page of the release	Otwiera stronę wydania
 Opens the pages for printing in the browser with its print dialog	Otwiera strony do druku w przeglądarce z jej oknem dialogowym drukowania
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt
@@ -2483,6 +2487,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu
 The dictionary is empty: collect the texts from the project.	Słownik jest pusty: zbierz teksty z projektu.
+The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
@@ -2784,6 +2789,7 @@ Wrap width (mm)	Szerokość zawijania (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapisz plik dla innego systemu; późniejsze importy wykrywają konflikty względem tego eksportu
 Writes the program into the project; a running simulation starts at rest with it	Zapisuje program w projekcie; działająca symulacja zaczyna z nim od stanu spoczynku
 Writing…	Pisanie…
+Written by a newer version (format {}): open read-only	Zapisany przez nowszą wersję (format {}): otwarty tylko do odczytu
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Możesz tylko wyświetlać ten projekt.
@@ -2848,6 +2854,7 @@ inherited: {}	dziedziczone: {}
 kW	kW
 known	znana
 low side at the rear	niska strona z tyłu
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS nie pozwala OpenECraft zastąpić {}: zezwól OpenECraft w Ustawieniach systemowych › Prywatność i ochrona › Zarządzanie aplikacjami albo zainstaluj pobraną wersję ręcznie
 male	męski
 manual	ręcznie
 max. {} °C	maks. {} °C

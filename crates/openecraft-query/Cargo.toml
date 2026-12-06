@@ -1,0 +1,8 @@
+[package]
+name = "openecraft-query"
+version.workspace = true
+edition = "2021"
+description = "Incremental query engine of OpenECraft: recorded reads, memo with early cut-off, durability levels, cancellation"
+license = "MIT OR Apache-2.0"
+
+[dependencies]

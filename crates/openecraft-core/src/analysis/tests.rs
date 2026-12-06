@@ -22,9 +22,9 @@ fn schematic_pages(prj: &Project) -> usize {
 }
 
 /// Builds the analysis and tells whether the 3D routing was searched for it.
-fn build_searching(prj: &Project, cache: &mut Cache) -> (Analysis, bool) {
+fn build_searching(prj: &Project, cache: &mut QueryDb) -> (Analysis, bool) {
     let searched = std::sync::atomic::AtomicBool::new(false);
-    let an = Analysis::build_progress(prj, cache, &|p| {
+    let an = cache.analyse_progress(prj, &|p| {
         if p.step == Step::Routing && p.total > 0 {
             searched.store(true, std::sync::atomic::Ordering::Relaxed);
         }
@@ -36,7 +36,7 @@ fn build_searching(prj: &Project, cache: &mut Cache) -> (Analysis, bool) {
 fn a_routing_searched_elsewhere_is_taken_instead_of_a_search() {
     let example = |key: &str| (crate::sample::EXAMPLES.iter().find(|e| e.key == key).unwrap().build)();
     let prj = example("conveyor");
-    let mut elsewhere = Cache::default();
+    let mut elsewhere = QueryDb::default();
     assert!(elsewhere.routing_searched().is_none());
     let (first, searched) = build_searching(&prj, &mut elsewhere);
     assert!(searched && !first.routing.items.is_empty());
@@ -44,7 +44,7 @@ fn a_routing_searched_elsewhere_is_taken_instead_of_a_search() {
 
     // Another build of the project as it was read from its file takes it.
     let read: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
-    let mut cache = Cache::default();
+    let mut cache = QueryDb::default();
     cache.adopt_routing(&text).unwrap();
     let (taken, searched) = build_searching(&read, &mut cache);
     assert!(!searched);
@@ -54,39 +54,39 @@ fn a_routing_searched_elsewhere_is_taken_instead_of_a_search() {
     assert!(!build_searching(&read, &mut cache).1);
 
     // One of another wiring or language is not taken, nor is text that is none.
-    let mut other = Cache::default();
+    let mut other = QueryDb::default();
     other.adopt_routing(&text).unwrap();
     assert!(openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || build_searching(&prj, &mut other).1));
-    let mut other = Cache::default();
+    let mut other = QueryDb::default();
     other.adopt_routing(&text).unwrap();
     assert!(build_searching(&example("cabinet_lineup"), &mut other).1);
-    assert!(Cache::default().adopt_routing("{}").is_err());
+    assert!(QueryDb::default().adopt_routing("{}").is_err());
 
     // One without translated text is taken in every language, and stays right there.
-    let any = Cache::routing_for_any_language(&text).unwrap();
+    let any = QueryDb::routing_for_any_language(&text).unwrap();
     assert_ne!(any, text);
-    assert!(Cache::routing_for_any_language("{}").is_err());
+    assert!(QueryDb::routing_for_any_language("{}").is_err());
     openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || {
-        let mut cache = Cache::default();
+        let mut cache = QueryDb::default();
         cache.adopt_routing(&any).unwrap();
         let (taken, searched) = build_searching(&prj, &mut cache);
         assert!(!searched);
         assert_eq!(taken.routing, Analysis::build(&prj).routing);
-        assert_eq!(Cache::routing_for_any_language(&cache.routing_searched().unwrap()).unwrap(), any);
+        assert_eq!(QueryDb::routing_for_any_language(&cache.routing_searched().unwrap()).unwrap(), any);
     });
 }
 
 #[test]
 fn a_second_build_scans_only_the_changed_page() {
     let mut prj = crate::sample::demo_project();
-    let mut cache = Cache::default();
-    let first = Analysis::build_with(&prj, &mut cache);
+    let mut cache = QueryDb::default();
+    let first = cache.analyse(&prj);
     assert_eq!(cache.scanned(), 2 * schematic_pages(&prj));
     assert_eq!(nets(&prj, &first.netlist), nets(&prj, &Analysis::build(&prj).netlist));
 
     let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap();
     let wire = prj.pages[page].wires.remove(0);
-    let again = Analysis::build_with(&prj, &mut cache);
+    let again = cache.analyse(&prj);
     assert_eq!(cache.scanned(), 2);
     let fresh = Analysis::build(&prj);
     assert_eq!(nets(&prj, &again.netlist), nets(&prj, &fresh.netlist));
@@ -95,15 +95,15 @@ fn a_second_build_scans_only_the_changed_page() {
     assert!(!again.netlist.wire_net.contains_key(&wire.id));
     assert_eq!(again.connections.len(), fresh.connections.len());
 
-    Analysis::build_with(&prj, &mut cache);
+    cache.analyse(&prj);
     assert_eq!(cache.scanned(), 0);
 }
 
 #[test]
 fn a_moved_symbol_or_a_new_page_is_scanned_again() {
     let mut prj = crate::sample::demo_project();
-    let mut cache = Cache::default();
-    Analysis::build_with(&prj, &mut cache);
+    let mut cache = QueryDb::default();
+    cache.analyse(&prj);
     let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap();
     prj.pages[page].symbols[0].pos = prj.pages[page].symbols[0].pos + p(4.0, 0.0);
     let mut copy = prj.pages[page].clone();
@@ -115,7 +115,7 @@ fn a_moved_symbol_or_a_new_page_is_scanned_again() {
         w.id = prj.new_id();
     }
     prj.pages.push(copy);
-    let an = Analysis::build_with(&prj, &mut cache);
+    let an = cache.analyse(&prj);
     assert_eq!(cache.scanned(), 4);
     assert_eq!(nets(&prj, &an.netlist), nets(&prj, &Analysis::build(&prj).netlist));
 }
@@ -123,10 +123,10 @@ fn a_moved_symbol_or_a_new_page_is_scanned_again() {
 #[test]
 fn changed_user_symbols_scan_every_page_again() {
     let mut prj = crate::sample::demo_project();
-    let mut cache = Cache::default();
-    Analysis::build_with(&prj, &mut cache);
+    let mut cache = QueryDb::default();
+    cache.analyse(&prj);
     prj.symbols.push(crate::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
-    Analysis::build_with(&prj, &mut cache);
+    cache.analyse(&prj);
     assert_eq!(cache.scanned(), 2 * schematic_pages(&prj));
 }
 
@@ -144,13 +144,13 @@ fn par_map_keeps_the_order_and_the_language() {
 fn a_build_tells_its_steps_and_the_routes() {
     let prj = crate::sample::example("pump_room").unwrap();
     let seen = Mutex::new(Vec::new());
-    let an = Analysis::build_progress(&prj, &mut Cache::default(), &|p| seen.lock().unwrap().push(p));
+    let an = QueryDb::default().analyse_progress(&prj, &|p| seen.lock().unwrap().push(p));
     let seen = seen.into_inner().unwrap();
     let mut steps: Vec<Step> = seen.iter().map(|p| p.step).collect();
     steps.dedup();
     assert_eq!(steps, Step::ALL[..5]);
     let routes: Vec<&Progress> = seen.iter().filter(|p| p.step == Step::Routing && p.total > 0).collect();
-    assert!(!routes.is_empty());
+    assert!(routes.len() >= 2, "a progress entry for every route, not only for every component: {}", routes.len());
     assert!(routes.windows(2).all(|w| w[0].done < w[1].done && w[1].done < w[1].total));
     assert!(!an.routing.items.is_empty());
 }

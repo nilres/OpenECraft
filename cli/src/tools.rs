@@ -12,6 +12,7 @@ mod devices;
 mod integration;
 mod languages;
 mod management;
+pub(crate) use management::today;
 mod output;
 mod pages;
 mod panel;
@@ -169,44 +170,25 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     let entry = entry.into();
     let values = &openecraft_api::builtin::current_names(entry.name(), values);
     params::check(entry.params(), values)?;
-    let before = if entry.needs_project() { Some(session.project()?.clone()) } else { None };
-    let mut result = match &entry {
+    let before = match &entry {
+        Entry::Tool(t) if t.needs_project => Some(session.project()?.clone()),
+        _ => None,
+    };
+    let result = match &entry {
         Entry::Tool(t) => (t.run)(session, &Args(values)),
         Entry::Output(t) => {
             let (plugins, prj) = session.plugins_and_project();
             (t.run)(plugins, prj, &Args(values), &mut output::Disk)
         }
+        // A transaction of the history: undone together with the fixups after it.
         Entry::Plugin(c) => session.run_command(c, values),
     };
-    match (&mut result, before) {
-        // A command that fails leaves the project as it was, also halfway through.
-        (Err(_), Some(prj)) => session.restore(prj),
-        // Devices moved into or out of structure boxes take their structure.
-        (Ok(value), Some(before)) if matches!(entry, Entry::Plugin(_)) => {
-            let kept = openecraft_core::structure_boxes::follow(session.project_mut()?, &before);
-            if let (false, Some(map)) = (kept.is_empty(), value.as_object_mut()) {
-                map.insert("structure_kept".into(), Value::from(kept));
-            }
-            // New cables leaving an enclosure get their cable glands.
-            let glands = openecraft_core::routing3d::glands::follow(session.project_mut()?, &before);
-            if let Some(map) = value.as_object_mut() {
-                if !glands.added.is_empty() {
-                    map.insert("glands_added".into(), Value::from(glands.added));
-                }
-                if !glands.unplaced.is_empty() {
-                    map.insert("glands_missing".into(), openecraft_api::builtin::panel::unplaced_json(&glands.unplaced));
-                }
-            }
-            // Report blocks that follow the project get pages for the rows added or removed.
-            let reports: Vec<openecraft_api::Report> = session.plugins.reports().cloned().collect();
-            let prj = session.project_mut()?;
-            if prj.report_blocks.iter().any(|b| b.auto) && *prj != before {
-                let mut an = openecraft_core::reports::Analysis::build(prj);
-                an.set_reports(reports);
-                openecraft_core::report_blocks::follow(prj, &an);
-            }
-        }
-        _ => {}
+    // A tool that fails leaves the project as it was, also halfway through.
+    if let (Err(_), Some(prj)) = (&result, before) {
+        session.restore(prj);
+    }
+    if let (Ok(_), Entry::Plugin(_)) = (&result, &entry) {
+        session.follow_report_blocks()?;
     }
     session.commit();
     result

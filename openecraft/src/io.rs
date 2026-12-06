@@ -4,7 +4,9 @@
 pub use openecraft_ui::io::short_name;
 use openecraft_core::archive::{self, Conversion};
 use openecraft_core::model::Project;
-use openecraft_core::storage::folder::{self, Tracked};
+use openecraft_core::store::layout::{self, ProjectFolderStore};
+use openecraft_core::store::ProjectStore as _;
+use openecraft_core::store::split_folder::{self as folder, Tracked};
 use openecraft_i18n::tr;
 use std::path::Path;
 use openecraft_ui::io::{FileKind, Guard, Handle, Write};
@@ -77,6 +79,8 @@ pub enum Purpose {
     CheckScheme,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
+    /// Plot style table (.ctb, .stb) of AutoCAD.
+    PlotStyles,
     /// Customer rule sets (JSON) to add to the project.
     RuleSets,
     /// Property library (JSON) to merge into the project.
@@ -98,15 +102,16 @@ impl FileKind for Purpose {
 
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            Purpose::Project | Purpose::ProjectInWindow => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, "json"]),
-            Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, "json"]),
-            Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, "json"]),
+            Purpose::Project | Purpose::ProjectInWindow => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
+            Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
+            Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
+            Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
             Purpose::Model(kind) => kind.filter(),
             Purpose::Macros => (tr("Window macros (JSON, EMA, EDZ)"), &["json", "ema", "edz"]),
@@ -156,6 +161,13 @@ pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bo
 /// Like [`read_project`], for the project to edit: with the files of a split
 /// project as they were read, for saving it.
 pub fn open_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool, Option<Tracked>), String> {
+    if layout::is_manifest(Path::new(name)) {
+        if !openecraft_ui::io::has_file_system() {
+            return Err(tr("A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.").into());
+        }
+        let loaded = ProjectFolderStore::open(Path::new(name))?.load()?;
+        return Ok((loaded.project, loaded.conversion, false, None));
+    }
     if !is_split(name) {
         let (prj, conv) = archive::read_project(bytes)?;
         return Ok((prj, conv, archive::is_archive(bytes), None));
@@ -267,7 +279,12 @@ pub fn folder_files(index: &str, paths: &[String]) -> Vec<usize> {
 /// see [`folder::save_tracked`]). Returns the number of files of the folder another
 /// program changed meanwhile: they were kept and are not in `prj`.
 pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Option<Tracked>) -> Result<usize, String> {
-    if is_split(path) {
+    if layout::is_manifest(Path::new(path)) {
+        let file = Path::new(path);
+        // A manifest that is not there yet makes a project folder.
+        let saved = ProjectFolderStore::save_to(file, prj)?;
+        Ok(saved.foreign)
+    } else if is_split(path) {
         folder::save_tracked(Path::new(path), prj, tracked).map(|saved| saved.foreign)
     } else {
         io.save_to(path, &prj.to_json()).map(|_| 0)

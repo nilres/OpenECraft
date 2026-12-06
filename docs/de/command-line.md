@@ -46,6 +46,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
+  `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
+  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Geben Sie eine
+  `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
+  schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
+  `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
+  `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
+  Endung erzeugt einen Projektordner. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/` und `data/`. Grenzen: Die Dateien einer Änderung werden nacheinander
+  geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
+  eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
@@ -125,6 +135,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   außerhalb ihres Bereichs werden mit dem zulässigen Bereich abgelehnt, nicht begrenzt,
   und ein Befehl, der fehlschlägt, lässt das Projekt unverändert. Zahlen in Antworten
   werden auf die Genauigkeit gerundet, mit der sie gespeichert sind.
+- Ein Befehl, der das Projekt ändert, nimmt den Parameter `start_revision` (`--start_revision true`):
+  Würde die Änderung freigegebene Seiten ändern, wird im selben Schritt die nächste Revision
+  gestartet (als Entwurf, sie behält den Stand der freigegebenen Seiten; nur die Seiten, die die
+  Ablehnung nennt, werden entsperrt) und der Befehl läuft erneut, ein Rückgängig-Schritt. Ohne ihn
+  wird der Befehl mit den Namen der Seiten und dem Parameter abgelehnt. Seiten, die ein Teilprojekt
+  hält, werden nie entsperrt.
 - Seit früheren Versionen umbenannte Parameter werden weiterhin unter ihren alten Namen
   angenommen: `rename_device` `old` / `new` (jetzt `tag` / `new_tag`), `rename` von
   `set_potential`, `set_fluid_group` und `set_pct_loop` (jetzt `new_name`),

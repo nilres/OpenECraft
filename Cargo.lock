@@ -617,12 +617,27 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "bit-set"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
+dependencies = [
+ "bit-vec 0.8.0",
+]
+
+[[package]]
+name = "bit-set"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09ec2f926cc3060f09db9ebc5b52823d85268d24bb917e472c0c4bea35780a7d"
 dependencies = [
- "bit-vec",
+ "bit-vec 0.9.1",
 ]
+
+[[package]]
+name = "bit-vec"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
 
 [[package]]
 name = "bit-vec"
@@ -1695,6 +1710,17 @@ name = "fallible-streaming-iterator"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+
+[[package]]
+name = "fancy-regex"
+version = "0.20.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
+dependencies = [
+ "bit-set 0.8.0",
+ "regex-automata",
+ "regex-syntax",
+]
 
 [[package]]
 name = "fastrand"
@@ -3061,7 +3087,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a616d2fb8c89516ac2723a581f69d6c18576046bed761bd6b305e5618e6ae130"
 dependencies = [
  "arrayvec",
- "bit-set",
+ "bit-set 0.10.0",
  "bitflags 2.13.2",
  "cfg-if",
  "cfg_aliases",
@@ -3537,12 +3563,14 @@ dependencies = [
  "env_logger",
  "image",
  "log",
+ "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
  "openecraft-canvas",
  "openecraft-client",
  "openecraft-core",
  "openecraft-edz",
+ "openecraft-formats",
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-scan",
@@ -3559,10 +3587,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-analysis"
+version = "0.1.5"
+dependencies = [
+ "openecraft-api",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-jobs",
+ "openecraft-parts",
+ "openecraft-session",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-api"
 version = "0.1.5"
 dependencies = [
+ "openecraft-analysis",
  "openecraft-core",
+ "openecraft-formats",
  "openecraft-i18n",
  "serde",
  "serde_json",
@@ -3601,15 +3644,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-base"
+version = "0.1.5"
+dependencies = [
+ "epaint_default_fonts",
+ "fancy-regex",
+ "libm",
+ "miniz_oxide 0.8.9",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "png 0.18.1",
+ "regex-automata",
+ "regex-syntax",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-canvas"
 version = "0.1.5"
 dependencies = [
  "eframe",
  "egui",
  "log",
+ "openecraft-analysis",
  "openecraft-core",
  "openecraft-edz",
  "openecraft-i18n",
+ "openecraft-jobs",
  "openecraft-parts",
  "openecraft-shell",
  "openecraft-ui",
@@ -3621,14 +3683,17 @@ dependencies = [
 name = "openecraft-cli"
 version = "0.1.5"
 dependencies = [
+ "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
  "openecraft-client",
  "openecraft-core",
  "openecraft-edz",
+ "openecraft-formats",
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-scan",
+ "openecraft-session",
  "serde",
  "serde_json",
  "sevenz-rust2",
@@ -3654,14 +3719,11 @@ dependencies = [
 name = "openecraft-core"
 version = "0.1.5"
 dependencies = [
- "acadrust",
- "epaint_default_fonts",
  "miniz_oxide 0.8.9",
- "openecraft-fonts",
+ "openecraft-base",
  "openecraft-i18n",
- "openecraft-jt",
  "openecraft-parts",
- "openecraft-xt",
+ "openecraft-query",
  "png 0.18.1",
  "rstar",
  "serde",
@@ -3688,7 +3750,28 @@ name = "openecraft-fonts"
 version = "0.1.5"
 
 [[package]]
+name = "openecraft-formats"
+version = "0.1.5"
+dependencies = [
+ "acadrust",
+ "epaint_default_fonts",
+ "miniz_oxide 0.8.9",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-fonts",
+ "openecraft-i18n",
+ "openecraft-jt",
+ "openecraft-xt",
+ "png 0.18.1",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-i18n"
+version = "0.1.5"
+
+[[package]]
+name = "openecraft-jobs"
 version = "0.1.5"
 
 [[package]]
@@ -3762,6 +3845,7 @@ dependencies = [
  "env_logger",
  "http-body-util",
  "log",
+ "openecraft-analysis",
  "openecraft-auth",
  "openecraft-core",
  "openecraft-i18n",
@@ -3775,6 +3859,10 @@ dependencies = [
  "tower",
  "tower-http",
 ]
+
+[[package]]
+name = "openecraft-query"
+version = "0.1.5"
 
 [[package]]
 name = "openecraft-scan"
@@ -3794,6 +3882,7 @@ dependencies = [
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-jobs",
  "serde_json",
 ]
 
@@ -3814,6 +3903,7 @@ name = "openecraft-site"
 version = "0.1.5"
 dependencies = [
  "epaint_default_fonts",
+ "openecraft-analysis",
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
@@ -3835,6 +3925,7 @@ dependencies = [
  "monstertruck-modeling",
  "monstertruck-topology",
  "openecraft-core",
+ "openecraft-formats",
  "openecraft-parts",
  "openecraft-xt",
  "parasolid-core",
@@ -3896,10 +3987,12 @@ dependencies = [
  "egui",
  "env_logger",
  "log",
+ "openecraft-analysis",
  "openecraft-api",
  "openecraft-canvas",
  "openecraft-core",
  "openecraft-edz",
+ "openecraft-formats",
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-session",
@@ -6109,8 +6202,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "14c018fce9b6270aa203c2fdd56f3cce996713534bd757e4ea58c8560b121f14"
 dependencies = [
  "arrayvec",
- "bit-set",
- "bit-vec",
+ "bit-set 0.10.0",
+ "bit-vec 0.9.1",
  "bitflags 2.13.2",
  "bytemuck",
  "cfg_aliases",

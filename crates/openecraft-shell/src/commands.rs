@@ -31,6 +31,7 @@ pub enum Cmd {
     ImportDrawing,
     ImportKicadBoard,
     ImportSettings,
+    ImportPlotStyles,
     ExportSettings,
     ImportParts,
     ImportMacros,
@@ -309,6 +310,9 @@ pub enum Cmd {
     LayoutReports,
     LayoutMountingPage,
     LayoutDrillingPage,
+    LayoutModelViewPage,
+    ModelViewSection,
+    ModelViewExplode,
     // Wiring and mounting assistants
     WiringMode,
     MountingMode,
@@ -418,6 +422,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::DimAligned
             | Cmd::DimHorizontal
             | Cmd::DimVertical
+            | Cmd::ModelViewSection
+            | Cmd::ModelViewExplode
     )
 }
 
@@ -538,6 +544,7 @@ pub static ALL: &[Def] = &[
     d(C::ImportKicadBoard, "import_kicad_board", tr_const!("Import KiCad board as device…"), I::Download)
         .tip(tr_const!("A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist")),
     d(C::ImportSettings, "import_settings", tr_const!("Import settings…"), I::Download),
+    d(C::ImportPlotStyles, "import_plot_styles", tr_const!("Import plot styles…"), I::Download),
     d(C::ExportSettings, "export_settings", tr_const!("Export settings…"), I::Upload)
         .tip(tr_const!("Wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references and the check scheme as one file")),
     d(C::ImportParts, "import_parts", tr_const!("Import parts…"), I::Parts),
@@ -991,6 +998,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
     d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
     d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::FileNew),
+    d(C::LayoutModelViewPage, "layout_model_view_page", tr_const!("New model view page"), I::FileNew),
+    d(C::ModelViewSection, "model_view_section", tr_const!("Section view on or off"), I::Cut).toggle(),
+    d(C::ModelViewExplode, "model_view_explode", tr_const!("Exploded view on or off"), I::Distribute).toggle(),
     // ---------------------------------------------------------------- wiring
     d(C::WiringMode, "wiring_mode", tr_const!("Wiring"), I::Wiring).toggle(),
     d(C::MountingMode, "mounting_mode", tr_const!("Mounting"), I::Mounting).toggle(),

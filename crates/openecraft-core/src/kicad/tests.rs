@@ -115,7 +115,7 @@ const LIBRARY: &str = r##"(kicad_symbol_lib (version 20231120) (generator "kicad
 
 fn setup() -> (Project, Analysis) {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     (prj, an)
 }
 
@@ -211,7 +211,7 @@ fn a_board_becomes_a_device_with_a_point_per_connector_pin() {
     assert_eq!(prj.devices[&r.tag].parts[0].number, r.part);
     // The project still checks without errors, and a second board gets a tag and a
     // part of its own.
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(!an.issues.iter().any(|i| i.severity == crate::issue::Severity::Error), "{:?}", an.issues.iter().filter(|i| i.severity == crate::issue::Severity::Error).map(|i| i.message()).collect::<Vec<_>>());
     let second = board::import(&mut prj, &nl, &board::Options { after: r.page, ..Default::default() }).unwrap();
     assert!(second.tag != r.tag && second.part != r.part);
@@ -451,7 +451,7 @@ fn terminals_on_a_level_of_their_symbol_are_pins_of_their_own() {
     upper.id = prj.new_id();
     upper.level = Some(2);
     prj.pages[t.page].symbols.push(upper);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let nl = net::read(&net::export(&prj, &an)).unwrap();
     let pins: Vec<&str> = nl.nets.iter().flat_map(|n| &n.nodes).filter(|n| n.reference == "-X1").map(|n| n.pin.as_str()).collect();
     assert!(pins.contains(&"1") && pins.contains(&"1@2"), "{pins:?}");

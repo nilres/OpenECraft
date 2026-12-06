@@ -120,7 +120,7 @@ pub fn interruption_text(prj: &Project, idx: &Index, page_i: usize, symbol: &Sym
 /// first one reached along the wires of its page ([`crate::netlist::landings`], worked
 /// out once per page and index).
 pub fn landing(prj: &Project, idx: &Index, loc: &Loc) -> Option<PinRef> {
-    let mut cache = idx.landings.lock().unwrap_or_else(|e| e.into_inner());
+    let mut cache = idx.landings.0.lock().unwrap_or_else(|e| e.into_inner());
     let page = cache.entry(loc.page).or_insert_with(|| crate::netlist::landings(prj, loc.page).into_iter().map(|(id, p)| (id, (p.sym, p.pin))).collect());
     page.get(&loc.sym_id).map(|&(sym, pin)| PinRef { page: loc.page, sym, pin })
 }

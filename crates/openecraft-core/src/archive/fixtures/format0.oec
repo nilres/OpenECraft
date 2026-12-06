@@ -1,0 +1,9 @@
+{
+  "info": { "name": "Pump station (format 0)" },
+  "devices": { "-K1": { "part": "CT-9A-24DC" } },
+  "pages": [
+    { "id": 1, "name": "1", "kind": "Schematic",
+      "symbols": [ { "id": 2, "sym": "coil", "tag": "-K1", "props": [ { "kind": "Description" } ] } ] }
+  ],
+  "next_id": 3
+}

@@ -71,3 +71,19 @@ fn a_view_box_shows_the_points_it_is_told_to() {
     assert!(run(&mut s, "show_device_pins", json!({ "page": "1", "id": v["id"], "designations": "X" })).is_err());
     assert!(run(&mut s, "update_device_box", json!({ "page": "1", "id": v["id"], "role": "other" })).is_err());
 }
+
+#[test]
+fn the_device_box_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let prj = new_session().project().unwrap().clone();
+    let prj = step(&p, &prj, "add_device_box", json!({ "page": "1", "x": 100, "y": 100, "width": 48, "height": 24, "tag": "-A1" }), true, &[]);
+    let id = prj.pages[0].symbols.last().unwrap().id;
+    let prj = step(&p, &prj, "add_device_connections", json!({ "page": "1", "x": 108, "y": 100, "designations": "L,N,PE" }), true, &[]);
+    let pe = prj.pages[0].symbols.last().unwrap().id;
+    let prj = step(&p, &prj, "update_device_box", json!({ "page": "1", "id": id, "width": 64, "tag": "-G1" }), true, &[]);
+    let prj = step(&p, &prj, "update_device_connection", json!({ "page": "1", "id": pe, "designation": "+24V", "label_dx": 2, "label_dy": -6, "label_align": "left" }), true, &[]);
+    let prj = step(&p, &prj, "add_device_box", json!({ "page": "1", "x": 200, "y": 100, "width": 48, "height": 24, "tag": "-G1", "role": "view" }), true, &[]);
+    let view = prj.pages[0].symbols.last().unwrap().id;
+    step(&p, &prj, "show_device_pins", json!({ "page": "1", "id": view, "designations": "N" }), true, &[]);
+}

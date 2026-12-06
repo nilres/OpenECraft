@@ -129,7 +129,7 @@ impl FormItem {
 
 /// Page types of the conditions of elements and of the title blocks by page type:
 /// (key, title).
-pub const PAGE_TYPES: [(&str, &str); 9] = [
+pub const PAGE_TYPES: [(&str, &str); 10] = [
     ("schematic", tr_const!("Schematic")),
     ("cover", tr_const!("Cover")),
     ("report", tr_const!("Report")),
@@ -139,6 +139,7 @@ pub const PAGE_TYPES: [(&str, &str); 9] = [
     ("graphic", tr_const!("Graphics")),
     ("document", tr_const!("Document")),
     ("installation_plan", tr_const!("Installation plan")),
+    ("model_view", tr_const!("Model view")),
 ];
 
 /// Key of the page type of a page kind (`PAGE_TYPES`).
@@ -153,6 +154,7 @@ pub fn page_type(kind: PageKind) -> &'static str {
         PageKind::Graphic => "graphic",
         PageKind::Document => "document",
         PageKind::InstallationPlan(_) => "installation_plan",
+        PageKind::Model(_) => "model_view",
     }
 }
 
@@ -443,6 +445,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             PageKind::Graphic => tr("Graphics"),
             PageKind::Document => tr("Document"),
             PageKind::InstallationPlan(_) => tr("Installation plan"),
+            PageKind::Model(_) => tr("Model view"),
         }
         .into(),
         "sheet" => (page_i + 1).to_string(),
@@ -548,10 +551,14 @@ pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
 /// `{prop:key}`: a project or page property of the database (shown with its unit),
 /// otherwise a free project property by name.
 fn prop_placeholder(prj: &Project, page: &crate::model::Page, key: &str) -> String {
-    use crate::properties::{self, ObjectClass, Object};
-    match properties::valid_key(prj, key).map(|d| d.class) {
-        Some(ObjectClass::Project) => properties::display(prj, &Object::Project, key),
-        Some(ObjectClass::Page) => properties::display(prj, &Object::Page(page.id), key),
+    use crate::properties::{self, Object, ObjectClass};
+    use crate::schema::{applies, Schema};
+    // A free project property of that name wins over a short name of the registry.
+    let by_short = |class| if prj.info.properties.contains_key(key) { None } else { Schema::of(prj).by_short_name(class, key).ok().flatten() };
+    let def = properties::valid_key(prj, key).or_else(|| by_short(ObjectClass::Project)).or_else(|| by_short(ObjectClass::Page));
+    match def {
+        Some(d) if applies(d, ObjectClass::Project) => properties::display(prj, &Object::Project, &d.key),
+        Some(d) if applies(d, ObjectClass::Page) => properties::display(prj, &Object::Page(page.id), &d.key),
         _ => prj.info.properties.get(key).cloned().unwrap_or_default(),
     }
 }

@@ -36,8 +36,8 @@ fn partial_schemes_change_only_their_parts() {
 fn layers_go_to_another_project_with_their_settings() {
     let a = Project {
         layers: vec![
-            Layer { name: "Background".into(), visible: true, locked: true, print: false, color: Some([128, 128, 128]) },
-            Layer { name: "Texts".into(), visible: false, locked: false, print: true, color: None },
+            Layer { name: "Background".into(), visible: true, locked: true, print: false, color: Some([128, 128, 128]), ..Default::default() },
+            Layer { name: "Texts".into(), visible: false, locked: false, print: true, color: None, ..Default::default() },
         ],
         ..Default::default()
     };
@@ -45,8 +45,8 @@ fn layers_go_to_another_project_with_their_settings() {
     assert!(!json.contains("wire_numbering"));
     let mut b = Project {
         layers: vec![
-            Layer { name: "Texts".into(), visible: true, locked: true, print: false, color: None },
-            Layer { name: "Own".into(), visible: true, locked: false, print: true, color: None },
+            Layer { name: "Texts".into(), visible: true, locked: true, print: false, color: None, ..Default::default() },
+            Layer { name: "Own".into(), visible: true, locked: false, print: true, color: None, ..Default::default() },
         ],
         ..Default::default()
     };

@@ -8,10 +8,16 @@ is in [architecture-analysis.md](architecture-analysis.md). The architecture the
 ## Crates and their direction
 
 ```
+openecraft-query (generic engine, no dependencies) ─► openecraft-core (`changes`: input keys of a change)
+openecraft-jobs (cancellable jobs, progress, partial results; no dependencies) ─► openecraft-canvas (`jobs`), openecraft-session (analysis and checks beside the window)
 openecraft-i18n ──┐
 openecraft-fonts ─┤
 openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / openecraft-edz / openecraft-scan
-                  └─► openecraft-core ─► openecraft-api ─► editor, cli
+                  ├─► openecraft-base (foundations of the model; i18n, parts)
+                  └─► openecraft-core (re-exports openecraft-base) ─► openecraft-formats (PDF, DWG, 3D exports; + fonts, jt, xt)
+                           │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
+                           │                                  └─► openecraft-api ─► editor, cli
+                           └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
 openecraft-core ─► openecraft-view (read-only project views) ─► editor, project-server
@@ -75,25 +81,60 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   the jobs in the background, the command line (`cli/src/vault.rs`) blocking; item
   links reach the project through the PLM connector of `openecraft_core::integration`.
 
+## Analysis outside `openecraft-core`
+
+`openecraft-analysis` depends on core (and the i18n and parts crates core takes too). It
+holds the built-in check registry (`checks::builtin`, the implementations only it uses and
+`run_builtin`), the built-in report registry (`reports::builtin` with the report tables),
+the analysis built with them (`builtin_analysis`, `checked_analysis`) and the exports that
+need an analysis (`page_svg`, `pages_dxf`, `archive`, `verify`). Core code takes the
+analysis and the reports from its callers and never names the built-in registries (a
+convention test enforces it); the tests of core that need them live in the unit tests
+of the moved modules or in `crates/openecraft-analysis/tests/it`, which may use core's
+`testkit` through its feature of the same name. Core keeps what the registries share
+with the rest of the project: the check settings (`checks`: levels, switched off checks,
+accepted messages, scheme files), the registry types (`ext`), `Analysis` with its
+query databases (`CheckQueries` in `QueryDb`, `ReportDb` in `Analysis`: the analysis owns
+the caches of the reports and checks a host registers, so they cannot leave core) and the
+production wire list, which a core exporter writes.
+
+## Formats outside `openecraft-core`
+
+`openecraft-formats` holds the output and exchange formats with heavy dependencies:
+`pdf` (with the fonts it embeds and the PNG decoder), `dwg` (`acadrust`), `export3d` (glTF,
+STEP, IGES, IFC, JT, Parasolid XT; the 3D scene they write stays in core as
+`openecraft_core::export3d`) and `exporters` (their registry entries; `exporters::builtin()`
+is the list of core with these inserted at their places in File › Export, and the plugin
+`project_exports` of `openecraft-api` registers it). It reads core (project, analysis,
+drawing code) and core never refers back, so a crate that draws nothing (the servers, the
+view and the session) builds without `acadrust`, the font crates, `openecraft-jt` and
+`openecraft-xt`; `core_does_not_depend_on_the_heavy_formats` pins that. Where core needs
+a PDF it takes the writer from its caller (`ArchiveOptions::pdf`, `Batch::apply_to_file`).
+`FORMATS_RULES` pins what each module takes from core, `BASE_RULES` the rules among the
+modules of `openecraft-base` (both in `openecraft/src/conventions/tests.rs`).
+
 ## Layers inside `openecraft-core`
 
 The crate is one compilation unit, so the compiler does not stop a module from
 reaching upwards. `openecraft/src/conventions/tests.rs` (`core_modules_respect_the_layer_rules`)
 does: `CORE_RULES` lists every module with the modules it may refer to (`crate::…`
-paths outside comments). The table pins the current graph: a new edge fails the test,
+paths outside comments; the foundations of `openecraft-base` are not listed, they cannot refer to core). The table pins the current graph: a new edge fails the test,
 removing an edge means shortening a list. Entries that point upwards are the known
 exceptions, to be removed over time.
 
 Layers, bottom up (a module may use its own layer and the layers below):
 
-1. Foundations without dependencies: `geom`, `xml`, `zip`, `sexpr` (S-expressions of KiCad's files), `xlsx` (Excel workbooks), `qr`
+1. Foundations without dependencies (the crate `openecraft-base`, which `openecraft-core` re-exports module by module, so the paths stay `openecraft_core::geom`; the compiler keeps it free of core): `geom`, `xml`, `zip`, `sexpr` (S-expressions of KiCad's files), `xlsx` (Excel workbooks), `qr`
    (QR codes), `units` (physical units: conversion, parsing, formatting), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
    windows and rooms found in a floor plan on paper; uses `raster`),
    `ttf` (TrueType reader and
    subsetter for PDF fonts), `params` (typed parameters and
-   `Text`), `table` (report tables), `parallel` (work spread over the threads), `formula`
-   (the formulas of project templates: numbers, texts, names, operators, functions such
-   as `step`), `issue` (`Issue`, `Severity`; a built-in check's
+   `Text`), `table` (report tables), `parallel` (work spread over the threads), `format_lang`
+   (the format language of block properties: lexer, parser, printer, values with units,
+   tree evaluator (the test oracle), compiler to a flat program (`compile`) with constant folding and a cost estimate (`cost`), step budget, `libm` mathematics; knows no model, see "Format
+   language on the web target") and `formula`
+   (the formulas of project templates, a dialect of `format_lang`: numbers, texts, names,
+   operators, functions such as `step`), `issue` (`Issue`, `Severity`; a built-in check's
    message is an English template with its arguments, `issue!(severity, target, "…",
    args)`, translated by `Issue::message()` where it is shown, so that the analysis
    survives a language change and MCP clients get a stable `key`; plugin and generated
@@ -111,12 +152,14 @@ Layers, bottom up (a module may use its own layer and the layers below):
    their data types from here and keep the logic.
 4. Evaluation of the model that everything else builds on: `index`, `references` (live function and discipline links), `netlist` (with
    `netlist::junctions`, the target tracing of directed T-junctions),
-   `structure` (with the page aspects of a page designation such as the document
+   `structure` (with `structure::segments`, the hidden id of every level of every structure identifier: `Structures::segments` holds one row per identifier with the full text, the file one row per level with its own text and the id of the level above, so a rename of `A1` changes one row; `Project::sync_structure_ids` keeps the rows in step with what pages, boxes, report blocks, pre-planning, tags and further designations use and runs inside `sync_device_ids`; in the store form (file format 7: `Project::to_json`, `storage::split_since`, so archives, project folders and what the project server saves) a page, a structure box, a report block and a pre-planning segment name their identifiers by the id of the row, `"function": {"id": 17}` (format 6 did it for pages and boxes, format 7 added blocks and segments; older files keep their texts), so a rename changes one row and none of the structure fields of a page file (the device tags of the level are texts until a later step), while in memory they stay texts, the only copy, and the exchange form (clips, macros, templates, revision snapshots, baselines, what external plugins get) keeps texts too: `model::structure_refs` switches the form with thread-locals like `model::document`, a baseline or snapshot inside a store-form write keeps the texts of its time, both forms are read everywhere and the ids are resolved at the end of `Project::read_json`, an id without a row becomes the text `?<id>` that `verify` reports (pages, parked pages, report blocks and pre-planning segments); the base a commit compares with is checked against the files once after opening (`ProjectStore::pages_stale`: an older format, rows that loading joined) and the first commit then writes every page that holds identifiers; the merge driver restores rows a page names, as undefined rows; `take_over` renames the identifiers of the kept pages, report blocks and pre-planning segments by the rows of the other program; the structure part of a rename is one typed op, `TypedOp::RenameSegment { id, before, after }` (an exact inverse: Stale when the row does not hold `before`, Missing without the row, Invalid when a row or a text outside the renamed subtree is or lies under `after`; a merge is no such op; rows of parents a rename adds or drops are not part of it but come from the `sync_structure_ids` after the command, and undo and redo restore them exactly), implemented once in `model::structure_levels` (the one list of holders of level texts, `Project::rename_level`) because `engine` may only see `model`, and named in change sets by `ChangeSet::of_ops_in`; and with `structure::tag_fields`, the one list of the fields that hold a device or cable tag, a `tag:pin`, a route key or a structure identifier, which the renames of devices and structure levels go through; with the page aspects of a page designation such as the document
    kind), `sections` (page sections: tree, numbers in the page names), `page_tree`
    (the pages grouped by the levels of their designation, sorting by designation), `frame`, `wirenum`, `history`, `translation`, `options`,
-   `potentials`, `functions`, `properties`, `props`, `numbering` (device and page
+   `objectid` (hidden object ids: client number and counter, the client table) and `identity` (all ids of a project, the ids of its devices and of the levels of its structure identifiers), `names` (file format 8: the names of devices, cables and harnesses as rows `{ id, structure, name, verbatim }`, the store form of `Project::names` and the tags of cables and harnesses: `structure` holds the ids of the rows of the structure identifiers the tag names, `name` the own part such as `-K1`, stored once, and `verbatim` the whole tag when it cannot be rebuilt from the two, an aspect twice, the aspects in another order, a level without a row or blanks around it, which the check `irregular_tags` lists; in memory `Project::names` is a `model::name_table::NameTable` (roadmap 2.2b PR 2, decision 9): the rows `ObjectName` of the devices by hidden id, with the index by tag made from them, so the calls of the former map by tag (`get`, `entry`, `iter` in the order of the tags) work as before, and a rename moves the name of an id; the row holds the whole tag as written, the split into structure and own name is still made when a project is written (`Project::names()`, which makes the store rows, kept in `Project::stored_names` while a file is read, `Project::resolve_names` reads them back and joins equal names with two ids to the lower one, decision 10; `collab::merge` takes theirs), so undo, redo and merges of devices work on the table and the exchange form keeps the map `device_ids` by tag; deriving the tag text from the structure rows waits for the references to refer to ids (PR 3 and 4); the references of the project still hold text until the following steps of plan 2.2b), `model::by_device` (`ByDevice<T>`, roadmap 2.2b PR 2: `Project::devices`, `strips`, `plugs` and `plc_cards` keep their rows under the hidden id of their device and answer the calls of a map by tag, `get`, `entry`, `insert`, `remove`, `keys`, `iter`, in the order of the tags, so no report or export changes its order; a rename moves the tag and keeps the id and the row (`ByDevice::rename`), the written forms are the maps by tag as before, so no file format changes; a row put in by its tag alone has a pending id until `sync_device_ids` gives it the id `names` has, the engine ops do the same for the row they touch (`Project::adopt_device_id`), ids take no part in `==` and `Project::device_tables_agree` is the check that rows sit under the ids of their names, which `verify` reports and repairs, and a whole-table `SetField` re-adopts after it put the table),
+   `potentials`, `functions`, `properties`, `schema` (the registry of property definitions: by id, full and short name; `model::prop_value` / `model::prop_rows`: the values and the property rows of a project), `block_format` (block properties, with the replacement tables of `block_format::tables`: the project's and the property library's, `Library::project_replacements` / `Library::replacements`: the format of a definition, `model::properties::FormatDef`, bound to property ids when the definition is saved, evaluated through `format_lang` over `schema::path` with one shared step budget, a cycle check and a nesting limit; a rename rewrites only the spans of the renamed name), `props`, `numbering` (device and page
    renumbering), `text` (free texts: lines,
-   wrapping, rotation, path function texts).
+   wrapping, rotation, path function texts), `engine` (owns a project, changes it by
+   transactions of typed operations with a log and per-client undo: the `Rebase` marker and `Op::Typed` (`engine/object.rs`: `TypedOp` Create, Delete, SetProp, Update, Move, Reorder over hidden object ids, Device, DeviceId, RenameDevice and PartRow over the device and part tables (a device whose id sits at another tag is one `RenameDevice { id, before, after }`: the id and the row move, undo restores both; the id of a created or deleted device is a `DeviceId`) and SetField over a project field, `PropRef`, `page_ops`); `engine::diff` (`engine/ctx.rs`) finds the typed ops between two states of a project: the objects of the pages by id (created, deleted, reordered, set by property where one exists, else updated whole; a page field without a property updates the page), the device rows by tag, the device ids, the parts by index, and every other changed field as one `SetField`; only where ids repeat are the pages, device rows or parts set whole (`TypedOp::is_whole_objects`). `engine::Ctx` is what a built-in command works on: `ctx.project()` reads, `ctx.set` / `create` / `delete` make typed ops, `ctx.edit(|p| ..)` runs a core function that takes a `&mut Project` and records what it did as the ops of `diff`. A command registered with `Registry::command_ctx` / a `CtxSpec` table (`builtin::add_ctx_commands`) is run by `Plugins::run_txn` through a `Ctx`, and its ops are the step; one listed in `builtin::TYPED` (one line per area) must never set the objects whole: `Engine::apply` and `apply_over` panic in debug and test builds when its step does. Steps found by comparison (`History::track`, the `Spec` commands, the fixups that follow a command in `apply_over`) are the ops of `diff` too, so no step holds anything but typed ops (2.3 PR 16 removed `Op::Legacy`); what is left of plan 2.3 are the writes counted in `legacy_writes.txt` (`legacy_mut()` and `&mut Project` outside a step), which 1.2 turns into explicit edits before `track` goes; `ops::emit` turns the edits of `ops` into typed ops, so `ops` uses `engine` and `engine` uses `geom`; `history` is a thin wrapper over it: `docs/roadmap/plans/2-3-operations.md`), `changes` (the input keys of the query engine that a transaction changed, from the engine's patches).
 5. Feature logic and page editing: `ops`, `letter_codes` (the letters of device tags after IEC 81346-2: object classes of devices from their own class, symbol or part, schemes with classes of their own, the letters of new devices, conversion), `routing` (schematic wires: routes, wires that follow a move), `arrange` (align, distribute, multiple copy), `device_boxes` (freely drawn device boxes and their device connection points; `ops` uses it for new points), `grips` (the grips of a selected shape, image, dimension, structure or device box: what dragging one changes; turning shapes, images and texts; `grips::symbol`: the same for the elements of a symbol in the symbol editor), `panel`, `electrical`, `installation` (outlets, switches and lights in the rooms and the final circuits feeding them: cable lengths, voltage drops, spare protective devices), `fluid`, `plc`,
    `plc_hw`, `field`, `routing3d`, `strips`, `plugs`, `pinout` (connector faces, flat cables), `harness`, `marking`, `forms`,
    `inspection` (the inspection and test report: its data, visual inspection and
@@ -154,9 +197,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    built-in importers of project files of other programs as `Importer` entries), `ext`
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic).
-7. Output and exchange formats: `render`, `svg`, `pdf`, `dxf`, `dxf_import`, `dwg`,
-   `export3d`, `solidcraft` (designs of the CAD SolidCraft: read, the meshes of `export3d`
-   written), `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
+7. Output and exchange formats: `render`, `svg`, `dxf`, `dxf_import`,
+   `export3d` (the 3D scene of the panel layout; its files are in `openecraft-formats`),
+   `solidcraft` (designs of the CAD SolidCraft: read, the meshes of `export3d` written),
+   `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
    `harness_export` (harness interface: JSON, wire processing list, 3D bundle), `wire_machines`
    (the processing list as Komax, Schleuniger and Rittal Wire Terminal files), `kicad`
    (netlists, boards as devices and symbol libraries of KiCad), `symbol_image` (user
@@ -166,7 +210,18 @@ Layers, bottom up (a module may use its own layer and the layers below):
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
    floor plan and their building in the layout; `docs/epr-format.md`).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
-   files: the split format for version control), `share` (share links: the project in
+   files: the split format for version control; `storage/library` writes the items of a
+   project's library, one pretty JSON file each), `store` (`ProjectStore`: a project
+   as a store of changesets, with a memory and a split folder backend and the conformance
+   suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
+   manifest with name, format, layout, project ID and standards, `project.json`,
+   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
+   for parts, symbols, title blocks, plot frames, report schemes and macros, `FOLDER_LAYOUT` 2 once library files
+   exist; it saves every committed change, only the files that changed, and packs the
+   folder as an `.oecz` archive of version 3, versions 1 and 2 still read; the files of
+   one save are not journaled across files, unlike the split project's `.oecp-save`;
+   there is no database store: the files are the project, ADR 0015),
+   `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
    conditions, the templates folder; the bundled motor starters are drawn with the
@@ -186,9 +241,13 @@ refer to each other (the registry kinds take an `&Analysis`).
   history, the analysis (rebuilt after committed changes and language changes, with the
   reports and checks of the registry), the device index, the saved revision and the
   file name. It has no UI code and is unit tested; `App` adds the windows. The
-  analysis is incremental: `analysis::Cache` keeps the netlist scan of every page
-  (`netlist::Scans`, keyed by page id and a fingerprint of its wires and symbols), so
-  a change scans only the changed pages again; the checks run on several threads where
+  analysis is incremental: it owns a `analysis::QueryDb`, the query databases of the
+  index, the netlists, the panel wiring, the routing, the reports and the checks
+  (`openecraft-query`; there is no other path: a one-off `Analysis::build` runs the
+  same queries on a fresh `QueryDb`), so a change recomputes only the queries that
+  read it, and a page is scanned again only when its own page scan query is out of
+  date; the property test `crates/openecraft-analysis/tests/it/incremental.rs` compares
+  the kept results after random edits with a fresh recompute; the checks run on several threads where
   the platform has them (`analysis::par_map`, sequential in the browser).
 - `crates/openecraft-session/src/simulator.rs` holds the running simulation of the open
   project (`Simulator`): built from the analysis with the device models of the plugins,
@@ -208,11 +267,35 @@ refer to each other (the registry kinds take an `&Analysis`).
 - `crates/openecraft-canvas/src/simulation.rs` is what the page editor shows of a running
   simulation (the live page, the reading under the pointer); the simulation itself is
   `openecraft_session::simulator`, so the editor and the website run the same one.
-- `crates/openecraft-canvas/src/jobs.rs` runs work that would hold up the window on another thread
-  (exports with an analysis of their own from `Session::snapshot`, reading model and
+- `openecraft-jobs` (roadmap 2.5, no dependencies, no UI code) is the jobs API: a job is a closure that gets a
+  `Ctx` (`cancelled()` / `check()`, `progress(fraction, label)`, `partial(item)`); the caller keeps the `Handle`
+  (`cancel()`, `progress()`, `take_partials()`, `take()` giving an `Outcome`: done, cancelled, or failed by a
+  panic). Cancelling is cooperative: the job stops at its next check. A `Runner` is the injected spawn and
+  notify (repaint); `Runner::inline()` runs the work at once, the path without threads, with the same results.
+  `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one. Analysis on
+  workers (1.3) and the checks as a background job (1.6) are built on it; jobs on a server are 5.7.
+- Analysis beside the window (roadmap 1.3): a `Session` with a runner (`Session::set_runner`, given by the editor
+  where there are threads) builds the structure of the analysis (netlists, index, wiring, panels) as a job under
+  one `Slots` key on a copy of the project and of the queries (with the change set since their last build). The
+  job reports each step and stops at the next one once a newer revision cancelled it (`Step` progress, an unwind
+  the job catches). It also makes the tables of the reports the views asked for (`Session::report`; a report not
+  made yet is a job of its own and gives `None`, or the table before, until it is ready). Its result is adopted
+  when it is of the revision and language of the frame; the checks, which read everything, then run as a second
+  job (`run_checks_until` asks for a cancel before each check). The analysis shown is the last finished one
+  (`Session::checking` is true meanwhile), and only while the places it names (pages, symbols and pins by index)
+  still hold the same objects: `shape::of` hashes the ids and counts the analysis addresses by position, a
+  move, a text or a property edit keeps it, adding, deleting or reordering pages, devices, wires, junctions or
+  enclosures changes it and the session shows an empty analysis until the new one is adopted, so that no reader
+  looks up a place that is gone. A command that writes to the project from the analysis or exports from it
+  calls `Session::analysis_now`, which builds it at once. Without a runner (command line, MCP, the website,
+  tests) everything runs in `refresh`.
+- `crates/openecraft-canvas/src/jobs.rs` puts the thread of the editor and the repaint under it and runs work
+  that would hold up the window on another thread
+  (exports with an analysis of their own from `Session::snapshot`, with progress and a Cancel button in the
+  status bar; the layout of the 3D view; reading model and
   parts files); `App` applies the results when they are there. After an edit that
   changes routes the session searches the 3D routing on another thread as well
-  (`Analysis::build_kept`, `routes_pending`). Without threads (the browser) the work
+  (`QueryDb::analyse_kept`, `routes_pending`). Without threads (the browser) the work
   is done at once.
 - `openecraft/src/updater.rs` updates the installed editor from the GitHub releases on a
   thread of its own (`openecraft_client::update`: the latest release, versions, the file
@@ -263,8 +346,8 @@ refer to each other (the registry kinds take an `&Analysis`).
 2. Logic: a module in the feature layer with its tests in `<module>/tests.rs`.
 3. Checks, reports, exports, commands: registry entries (`openecraft_api::Registry`,
    see `docs/plugins.md`), so that the editor, the command line and the MCP server
-   offer them at once. A built-in check goes into `openecraft_core::checks::builtin`,
-   a built-in report into `reports::builtin` (one `ReportKind` with a name and title
+   offer them at once. A built-in check goes into `openecraft_analysis::checks::builtin`,
+   a built-in report into `openecraft_analysis::reports::builtin` (one `ReportKind` with a name and title
    key), a built-in export into `exporters::builtin`; the built-in plugins of
    `openecraft-api` publish these lists. A command on the project is an entry of the
    `COMMANDS` table of its area in `crates/openecraft-api/src/builtin/<area>.rs`
@@ -282,6 +365,89 @@ refer to each other (the registry kinds take an `&Analysis`).
    entries in the four required languages and, where possible, the further ones (see
    AGENTS.md).
 
+## Format language on the web target
+
+`openecraft_base::format_lang` (roadmap 2.7, ADR 0007) is the expression language of block
+properties: lexer, parser, printer, values with units, a tree evaluator with a step budget (the oracle of the tests), a compiler to a flat instruction list (`compile.rs`: constants folded, `let` values computed once; every format runs compiled, programs of block properties are cached by the hash of their bound text in `block_format`), a cost estimate (`cost.rs`: the steps of the longest way through a program, set reads weighted by the largest size of the set in the project; the instruction of a filtered path or a set function counts each element it visits and weights its filter and element arguments by the elements they run over), sets (`sets.rs`: paths with a filter `[kind = "PE"]` and the functions `filter`, `map`, `sort`, `distinct`, `first`, `last`, `nth`, `any`, `all`, `none`, built as one `Node` that the tree evaluator and the compiled program run alike; the aggregates `count`, `sum`, `avg`, `min`, `max`, `median`, `mode`, `stddev`, `distinct_count` are rows of the function table; the model answers `Resolve::members` and `Resolve::value_at`; the set hops `device_functions`, `connection_points`, `target`, `page` and `project` are `schema::path::hop`, and `block_format` binds, checks and renames the names read at the elements of a set),
+mathematics on `libm`. The functions that take evaluated values are tables by area in
+`format_lang/functions/{text,math,dates,units}.rs` (the core ones in `eval.rs`): name, number of
+values, a cost in steps (a fixed share and a share by the size of the texts it looks at, charged the
+same by the tree and by a program and counted in the estimate of `cost.rs`) and pure code, so a call of
+constant numbers, dates or quantities is folded by the compiler; the template dialect only has the
+functions of the core. The functions that evaluate what they need (`if`, `coalesce`, `default`, `join`,
+`sep`, `on_error`) are the evaluators' own (`on_error` has an instruction that catches a failed value but
+not the step budget). Dates are whole days of the proleptic Gregorian calendar and no function reads a
+clock. The regular expressions (`regex.rs`, on `fancy-regex` without its default features and with
+only the Unicode tables `\w`, case folding and the general categories need) and `replace` (`replace.rs`)
+are rows of the table for their arity and cost, but `Eval::apply` runs them, since they need what a pure
+function cannot have: the steps left (the backtrack limit of a pattern with a backreference or look-around is
+the steps left times 64, rounded down to a power of two, and exceeding it is the error of a format over its
+budget) and the model (`Resolve::replacement`: the replacement tables of the project and of the property library,
+`block_format/tables.rs`). A literal pattern is compiled when the format is parsed (a bad one is an error of the
+format); computed ones go through a cache of 64. A new function is a row of a table, a case in `suite.txt` (a test fails for a function without
+one) and, for its messages, entries in the catalog. It knows no model (names and paths come from a `Resolve`), and
+`formula` (the formulas of project templates) is its template dialect (`Dialect::Template`:
+no comments, no escapes in texts, no keywords, units, paths or blocks, no constants `pi` and
+`e`, an `if` that evaluates all its values, no trailing comma, so that stored formulas read as
+they always did). A tree is at most `MAX_DEPTH` levels deep (`TEMPLATE_MAX_DEPTH`, 80, in a
+template) and a value at most `MAX_SIZE` long; copying, comparing and making values is paid for
+in steps by their weight, so that no text of a format can use up the stack, the memory or the time.
+Its data-driven suite
+`crates/openecraft-base/src/format_lang/suite.txt` runs with `cargo test -p openecraft-base
+format_lang` and, unchanged, on `wasm32-wasip1`, so that results are the same bits natively and
+on the web:
+
+```bash
+rustup target add wasm32-wasip1
+CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/crates/openecraft-base/tests-wasi-runner.mjs" \
+  cargo test -p openecraft-base --target wasm32-wasip1 format_lang
+```
+
+Cargo runs the program from the package folder, so the path to the runner is absolute; in Git
+Bash on Windows write `$(pwd -W)` instead of `$PWD` (Node cannot read `/c/Users/...`). The
+runner (`crates/openecraft-base/tests-wasi-runner.mjs`) starts the test program with
+`node:wasi`; with `wasmtime` installed use `CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime` instead.
+`cargo test -p openecraft-base --target wasm32-wasip1 --no-run` only builds it.
+
+## Benchmarks
+
+The speed budgets of the target architecture (open a project < 1 s, own edit and refreshed
+analysis < 100 ms, a page drawn < 16 ms) are measured on two generated projects of 1,000 and
+5,000 pages: `openecraft_core::sample::bench_project(pages, seed)`
+(`crates/openecraft-core/src/sample/bench.rs`). A page is a cover sheet, a schematic page
+(fuse, two or three push button / contactor / lamp branches, a PLC input and output,
+every fourth with a terminal and a cable with its core) or, every 50th page, a report; all
+tags are unique and the seed only varies the number of branches, so a project is the same
+on every machine.
+
+    cargo bench -p openecraft-analysis --bench speed             # 1,000 pages
+    cargo bench -p openecraft-analysis --bench speed -- all      # 1,000 and 5,000 pages
+    cargo bench -p openecraft-analysis --bench speed -- 5000     # one size
+
+`crates/openecraft-analysis/benches/speed.rs` (no benchmark crate: the median of a few runs of a
+closure) measures opening (read the JSON, build the analysis), an edit of a symbol with the
+analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end) and
+all built-in checks. Each result has a *target*, the budget above, which is only reported,
+and a *limit* that makes the benchmark exit with an error. The editor does not reach the
+targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
+machines; they are lowered towards the targets as the architecture lands, and a limit never
+goes up without a reason in its commit.
+
+CI (`bench` in `.github/workflows/ci.yml`) runs the 1,000-page project on every push and pull
+request (not in a release). `.github/workflows/bench.yml` also runs the 5,000-page project
+nightly, by hand (workflow dispatch) and when a pull request gets the label `bench-5000`; it
+takes minutes and many GB of memory (more than 12 GB at the time of writing, never measured to
+completion on a runner: the first dispatch run sets its limits, and a runner with less memory
+needs a larger one).
+
+Deliberate deviation from "CI fails a pull request over a budget": the limits are 2 to 40
+times the targets, because the editor is not at the targets yet (open and edit cost about as
+much as a full analysis; the incremental queries of the architecture change that). A pull
+request that makes a measured step noticeably slower still fails once it crosses a limit, and
+each limit is lowered towards its target as the architecture lands. The 5,000-page project
+is checked nightly and on request, not on every pull request. Switching to another page
+(target 50 ms) is measured as drawing a page not drawn before, without a view cache.
+
 ## Decisions
 
 - **Formatting (2026-10-24).** The sources are not in rustfmt's shape: `cargo fmt
@@ -296,13 +462,20 @@ refer to each other (the registry kinds take an `&Analysis`).
   being replaced by typed operations ([ADR 0002](adr/0002-operations-write-path.md), roadmap
   item 2.3); new code writes through operations or `Ctx::edit`. Heavy payloads (part models, embedded documents) are shared
   with `Arc` so that comparison and cloning stay cheap.
+  The write guard (`conventions/tests.rs`, `conventions/legacy_writes.txt`) counts per file
+  the `&mut Project` parameters and `legacy_mut()` calls: the session's project
+  (`Session.prj`, `Prj`) is read through `Deref` and written through `Session::edit` or
+  `prj.legacy_mut()`; a new site fails the test, and a count that fell must be lowered
+  (ratchet), until the list is empty (plan 2.3).
 - **No crate split (2026-10-24).** After the layering, `cargo check -p openecraft-core`
   from a clean build of the crate takes 16 s on the development machine, and the
   longest module files are `model.rs` (1 260 lines) and `reports.rs` (1 005 lines).
   That does not justify splitting the crate; the layer table gives the boundaries a
   split would follow if build time ever demands it (`model` + foundations, `analysis`
   with checks and reports, the output formats with `acadrust` and `jt` behind
-  features).
+  features). Roadmap 2.45 did split it: foundations (`openecraft-base`) and the formats
+  with `acadrust`, the PDF fonts, `jt` and `xt` (`openecraft-formats`); clean
+  `cargo check -p openecraft-core` fell from 21.7 s to the time in the pull request.
 - **Report names.** Since file format 2 pages, report blocks and forms name reports
   by their snake_case name (`ReportId`), so reports of plugins can be report pages.
   `ReportKind` stays the enum of the built-in kinds; files of format 1 are converted

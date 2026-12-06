@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Voltage factors of IEC 60909-0 for low voltage (tolerance ±10 %).
 const C_MAX: f32 = 1.1;
-const C_MIN: f32 = 0.95;
+pub const C_MIN: f32 = 0.95;
 /// Reactance of a conductor, Ω/m.
 const X_CABLE: f32 = 0.08e-3;
 /// Locked-rotor to rated current and peak factor of low-voltage motors
@@ -597,6 +597,14 @@ fn amps(a: f32) -> String {
     } else {
         "–".into()
     }
+}
+
+/// The busbar systems of the panel layout for the short-circuit calculation.
+pub fn busbar_systems(prj: &Project, nl: &Netlist) -> Vec<Bars> {
+    crate::panel::busbars::uses(prj, nl)
+        .into_iter()
+        .map(|u| Bars { place: prj.layout.enclosures[u.enclosure].name.clone(), part: u.part, nets: u.conductors, devices: u.devices, incoming: u.incoming })
+        .collect()
 }
 
 /// A busbar system for [`busbar_problems`].

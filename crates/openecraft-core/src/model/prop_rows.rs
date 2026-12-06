@@ -1,0 +1,267 @@
+//! Property rows: the values of custom and unit properties as rows keyed by (object id,
+//! property id, index) instead of text in the `values` map of each object
+//! (`docs/roadmap/plans/2-6-schema-registry.md`, PR 5).
+//!
+//! The rows are read before the registry of definitions is known, so every row is
+//! self-describing. A row this version cannot decode (a value shape of a newer file,
+//! a record with fields it does not know) is kept as the JSON it was and written back
+//! unchanged; so are rows of property ids the registry lacks. Nothing in a file is
+//! lost by opening and saving it.
+
+use super::prop_value::{self, PropValue};
+use super::properties::PropId;
+use crate::units::UnitGroup;
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+
+/// The hidden id of an object (`crate::objectid`); the project itself is 0.
+pub type ObjectId = u64;
+
+/// Object, property and index (0 = a property without indices).
+pub type RowKey = (ObjectId, PropId, u16);
+
+#[derive(Clone, Debug, PartialEq)]
+enum Cell {
+    Value(PropValue),
+    /// The record as read.
+    Raw(Value),
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PropRows {
+    rows: BTreeMap<RowKey, Cell>,
+    /// Records without object or property: kept as they are.
+    stray: Vec<Value>,
+}
+
+fn object_range(object: ObjectId) -> std::ops::RangeInclusive<RowKey> {
+    (object, PropId(0), 0)..=(object, PropId(u32::MAX), u16::MAX)
+}
+
+impl PropRows {
+    pub fn is_empty(&self) -> bool {
+        self.rows.is_empty() && self.stray.is_empty()
+    }
+
+    pub fn len(&self) -> usize {
+        self.rows.len() + self.stray.len()
+    }
+
+    /// The typed value of a row.
+    pub fn get(&self, object: ObjectId, prop: PropId, index: u16) -> Option<&PropValue> {
+        match self.rows.get(&(object, prop, index)) {
+            Some(Cell::Value(v)) => Some(v),
+            _ => None,
+        }
+    }
+
+    /// Sets a row; `None` removes it.
+    pub fn set(&mut self, object: ObjectId, prop: PropId, index: u16, value: Option<PropValue>) {
+        match value {
+            Some(v) if v != PropValue::None => {
+                self.rows.insert((object, prop, index), Cell::Value(v));
+            }
+            _ => {
+                self.rows.remove(&(object, prop, index));
+            }
+        }
+    }
+
+    /// The rows of an object with a value this version understands.
+    pub fn of_object(&self, object: ObjectId) -> impl Iterator<Item = (PropId, u16, &PropValue)> {
+        self.rows.range(object_range(object)).filter_map(|(k, c)| match c {
+            Cell::Value(v) => Some((k.1, k.2, v)),
+            Cell::Raw(_) => None,
+        })
+    }
+
+    pub fn has_object(&self, object: ObjectId) -> bool {
+        self.rows.range(object_range(object)).next().is_some()
+    }
+
+    /// Whether any row has this property (also one this version cannot read).
+    pub fn has_prop(&self, prop: PropId) -> bool {
+        self.rows.keys().any(|k| k.1 == prop)
+    }
+
+    /// The number of rows of a property.
+    pub fn count_prop(&self, prop: PropId) -> usize {
+        self.rows.keys().filter(|k| k.1 == prop).count()
+    }
+
+    /// The properties that have rows.
+    pub fn props(&self) -> std::collections::BTreeSet<PropId> {
+        self.rows.keys().map(|k| k.1).collect()
+    }
+
+    /// The first property id after those of rows within the id range that starts at `base`.
+    pub fn next_prop_above(&self, base: u32) -> u32 {
+        self.rows.keys().map(|k| k.1 .0).filter(|id| id >> 16 == base >> 16).max().map_or(0, |m| m + 1)
+    }
+
+    /// Rows that no definition explains (`known` says whether the registry has the
+    /// property), that this version cannot decode, or that have no key at all.
+    pub fn unknown(&self, known: impl Fn(PropId) -> bool) -> usize {
+        self.stray.len() + self.rows.iter().filter(|(k, c)| matches!(c, Cell::Raw(_)) || !known(k.1)).count()
+    }
+
+    /// Removes the rows of objects `live` does not hold, except those of properties
+    /// `known` does not know and those that cannot be decoded (they stay, hidden).
+    /// Returns the number removed.
+    pub fn retain_objects(&mut self, live: impl Fn(ObjectId) -> bool, known: impl Fn(PropId) -> bool) -> usize {
+        let before = self.rows.len();
+        self.rows.retain(|k, c| live(k.0) || matches!(c, Cell::Raw(_)) || !known(k.1));
+        before - self.rows.len()
+    }
+
+    /// Whether `retain_objects` would remove a row.
+    pub fn has_dead(&self, live: impl Fn(ObjectId) -> bool, known: impl Fn(PropId) -> bool) -> bool {
+        self.rows.iter().any(|(k, c)| !live(k.0) && !matches!(c, Cell::Raw(_)) && known(k.1))
+    }
+
+    /// The rows of the objects `pick` selects.
+    pub fn extract(&self, pick: impl Fn(ObjectId) -> bool) -> PropRows {
+        PropRows { rows: self.rows.iter().filter(|(k, _)| pick(k.0)).map(|(k, c)| (*k, c.clone())).collect(), stray: Vec::new() }
+    }
+
+    /// The rows grouped by `owner` of their object, in one pass (objects without an
+    /// owner are left out).
+    pub fn group_by(&self, owner: impl Fn(ObjectId) -> Option<u64>) -> BTreeMap<u64, PropRows> {
+        let mut out: BTreeMap<u64, PropRows> = BTreeMap::new();
+        for (k, c) in &self.rows {
+            if let Some(o) = owner(k.0) {
+                out.entry(o).or_default().rows.insert(*k, c.clone());
+            }
+        }
+        out
+    }
+
+    /// Removes the rows of the objects `pick` selects.
+    pub fn remove_where(&mut self, pick: impl Fn(ObjectId) -> bool) {
+        self.rows.retain(|k, _| !pick(k.0));
+    }
+
+    /// Adds the rows of `other`; its rows win.
+    pub fn absorb(&mut self, other: PropRows) {
+        self.rows.extend(other.rows);
+    }
+
+    fn records(&self) -> Vec<Value> {
+        let mut out: Vec<Value> = self
+            .rows
+            .iter()
+            .map(|(&(object, prop, index), cell)| match cell {
+                Cell::Raw(record) => record.clone(),
+                Cell::Value(v) => {
+                    let mut record = Map::new();
+                    record.insert("object".into(), object.into());
+                    record.insert("prop".into(), prop.0.into());
+                    if index > 0 {
+                        record.insert("index".into(), index.into());
+                    }
+                    record.insert("value".into(), encode(v));
+                    Value::Object(record)
+                }
+            })
+            .collect();
+        out.extend(self.stray.iter().cloned());
+        out
+    }
+
+    fn from_records(records: Vec<Value>) -> PropRows {
+        let mut rows = PropRows::default();
+        for record in records {
+            match key_of(&record) {
+                Some(key) => {
+                    let cell = decode_record(&record).map_or_else(|| Cell::Raw(record), Cell::Value);
+                    rows.rows.insert(key, cell);
+                }
+                None => rows.stray.push(record),
+            }
+        }
+        rows
+    }
+}
+
+/// Object, property and index of a record.
+pub fn key_of(record: &Value) -> Option<RowKey> {
+    let object = record.get("object")?.as_u64()?;
+    let prop = u32::try_from(record.get("prop")?.as_u64()?).ok()?;
+    let index = match record.get("index") {
+        None => 0,
+        Some(i) => u16::try_from(i.as_u64()?).ok()?,
+    };
+    Some((object, PropId(prop), index))
+}
+
+/// The value of a record with exactly the fields this version writes; anything else
+/// (a field or a value shape of a newer version) is not decoded.
+fn decode_record(record: &Value) -> Option<PropValue> {
+    let fields = record.as_object()?;
+    if fields.keys().any(|k| !matches!(k.as_str(), "object" | "prop" | "index" | "value")) {
+        return None;
+    }
+    decode(fields.get("value")?)
+}
+
+fn number_value(x: f64) -> Value {
+    serde_json::Number::from_f64(x).map_or_else(|| Value::String(x.to_string()), Value::Number)
+}
+
+fn encode(v: &PropValue) -> Value {
+    match v {
+        PropValue::None => Value::Null,
+        PropValue::Text(s) => json!({ "text": s }),
+        PropValue::Int(n) => json!({ "int": n }),
+        PropValue::Real(x) => json!({ "real": number_value(*x) }),
+        PropValue::Bool(b) => json!({ "bool": b }),
+        PropValue::Date(s) => json!({ "date": s }),
+        PropValue::DateTime(s) => json!({ "datetime": s }),
+        PropValue::Quantity { si, group } => json!({ "quantity": number_value(*si), "group": group.key() }),
+    }
+}
+
+fn decode(v: &Value) -> Option<PropValue> {
+    let fields = v.as_object()?;
+    let number = |v: &Value| v.as_f64().or_else(|| v.as_str().and_then(|s| s.parse().ok()));
+    let text = |v: &Value| v.as_str().map(String::from);
+    if fields.len() == 2 {
+        let group = UnitGroup::from_key(fields.get("group")?.as_str()?)?;
+        return Some(PropValue::Quantity { si: number(fields.get("quantity")?)?, group });
+    }
+    let (tag, value) = fields.iter().next().filter(|_| fields.len() == 1)?;
+    match tag.as_str() {
+        "text" => Some(PropValue::Text(text(value)?)),
+        "int" => Some(PropValue::Int(value.as_i64()?)),
+        "real" => Some(PropValue::Real(number(value)?)),
+        "bool" => Some(PropValue::Bool(value.as_bool()?)),
+        "date" => Some(PropValue::Date(text(value)?)),
+        "datetime" => Some(PropValue::DateTime(text(value)?)),
+        _ => None,
+    }
+}
+
+impl Serialize for PropRows {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.records().serialize(s)
+    }
+}
+
+impl<'de> Deserialize<'de> for PropRows {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<PropRows, D::Error> {
+        Ok(PropRows::from_records(Vec::<Value>::deserialize(d)?))
+    }
+}
+
+/// The stored text of a row: what the text API reads and writes (a quantity as the
+/// number of its SI value).
+pub fn text_of(v: &PropValue) -> String {
+    match v {
+        PropValue::Quantity { si, .. } => prop_value::number_text(*si),
+        v => v.to_text(),
+    }
+}
+
+#[cfg(test)]
+mod tests;

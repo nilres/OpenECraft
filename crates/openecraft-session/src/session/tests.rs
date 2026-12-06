@@ -1,6 +1,103 @@
 use super::*;
+use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::Page;
 use openecraft_core::sample::demo_project;
+use openecraft_core::store::{layout, ProjectFolder};
+
+fn project_folder(tag: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    (dir, manifest)
+}
+
+fn open_folder(manifest: &std::path::Path) -> Session {
+    let mut s = Session::new(Project::default(), None);
+    let loaded = ProjectFolder::open(manifest).unwrap().load().unwrap();
+    s.replace(loaded.project, Some(manifest.display().to_string()), None);
+    s
+}
+
+fn stored_name(manifest: &std::path::Path) -> String {
+    ProjectFolder::open(manifest).unwrap().load().unwrap().project.info.name
+}
+
+#[test]
+fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
+    let (_dir, manifest) = project_folder("per-op");
+    let mut s = open_folder(&manifest);
+    assert!(s.saves_per_operation() && !s.dirty());
+    let before = s.prj.info.name.clone();
+    s.prj.legacy_mut().info.name = "Changed".into();
+    s.commit(false);
+    assert_eq!(stored_name(&manifest), before, "nothing is written while an edit is in progress");
+    s.commit(true);
+    assert!(!s.dirty(), "written at once: nothing to save");
+    assert_eq!(stored_name(&manifest), "Changed");
+    s.undo();
+    s.commit(true);
+    assert!(!s.dirty());
+    assert_eq!(stored_name(&manifest), before);
+    s.redo();
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), "Changed");
+}
+
+#[test]
+fn a_page_change_leaves_the_files_of_other_pages_alone() {
+    let (dir, manifest) = project_folder("one-file");
+    let mut s = open_folder(&manifest);
+    let other = s.prj.pages.iter().position(|p| p.id != s.prj.pages[s.page].id).unwrap();
+    let untouched = dir.join("plant").join("pages").join(format!("{}.json", s.prj.pages[other].id));
+    let kept = std::fs::read(&untouched).unwrap();
+    s.prj.legacy_mut().pages[s.page].name.push_str(" (edited)");
+    s.commit(true);
+    assert_eq!(std::fs::read(&untouched).unwrap(), kept);
+    assert!(!s.dirty());
+    assert_eq!(s.take_store_foreign(), 0);
+}
+
+#[test]
+fn a_failed_write_keeps_the_project_unsaved_and_the_next_one_writes_everything() {
+    let (_dir, manifest) = project_folder("failed");
+    let mut s = open_folder(&manifest);
+    let kept = std::fs::read(&manifest).unwrap();
+    // The manifest cannot be opened: the write fails.
+    std::fs::remove_file(&manifest).unwrap();
+    s.prj.legacy_mut().info.name = "First".into();
+    s.commit(true);
+    assert!(s.dirty() && s.take_save_error().is_some());
+    s.commit(true);
+    assert!(s.take_save_error().is_none(), "the same state is not tried every frame");
+    std::fs::write(&manifest, kept).unwrap();
+    s.prj.legacy_mut().info.name = "Second".into();
+    s.commit(true);
+    assert!(!s.dirty());
+    assert_eq!(stored_name(&manifest), "Second", "the edit of the failed write is not lost");
+}
+
+#[test]
+fn files_of_another_program_are_kept_and_counted_by_a_commit() {
+    let (dir, manifest) = project_folder("foreign-commit");
+    let mut s = open_folder(&manifest);
+    let id = s.prj.pages[s.page].id;
+    let file = dir.join("plant").join("pages").join(format!("{id}.json"));
+    std::fs::write(&file, "{\"foreign\":true}").unwrap();
+    s.prj.legacy_mut().pages[s.page].name.push_str(" (edited)");
+    s.commit(true);
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), "{\"foreign\":true}");
+    assert_eq!(s.take_store_foreign(), 1);
+}
+
+#[test]
+fn projects_without_a_folder_are_saved_only_by_save() {
+    let mut s = Session::new(demo_project(), Some("demo.oec".into()));
+    assert!(!s.saves_per_operation());
+    s.prj.legacy_mut().info.name = "Changed".into();
+    s.commit(true);
+    assert!(s.dirty());
+}
 
 #[test]
 fn a_new_session_starts_clean_on_the_first_schematic_page() {
@@ -13,7 +110,7 @@ fn a_new_session_starts_clean_on_the_first_schematic_page() {
 #[test]
 fn edits_make_the_session_dirty_until_saved_or_undone() {
     let mut s = Session::new(demo_project(), None);
-    s.prj.info.name = "Changed".into();
+    s.prj.legacy_mut().info.name = "Changed".into();
     s.commit(false);
     assert!(!s.dirty(), "no commit while an edit is in progress");
     s.commit(true);
@@ -35,10 +132,10 @@ fn edits_make_the_session_dirty_until_saved_or_undone() {
 #[test]
 fn a_save_that_finishes_later_keeps_the_changes_since_it_began() {
     let mut s = Session::new(demo_project(), None);
-    s.prj.info.name = "Saving".into();
+    s.prj.legacy_mut().info.name = "Saving".into();
     s.commit(true);
     let began = s.history.state();
-    s.prj.info.name = "Edited meanwhile".into();
+    s.prj.legacy_mut().info.name = "Edited meanwhile".into();
     s.commit(true);
     s.mark_saved_at(began);
     assert!(s.dirty(), "the edit made while saving is not saved");
@@ -50,7 +147,7 @@ fn a_save_that_finishes_later_keeps_the_changes_since_it_began() {
 fn a_commit_is_reported_so_the_shell_repaints() {
     let mut s = Session::new(demo_project(), None);
     assert!(!s.commit(true), "nothing changed");
-    s.prj.info.name = "Changed".into();
+    s.prj.legacy_mut().info.name = "Changed".into();
     assert!(!s.commit(false));
     assert!(s.commit(true));
     assert!(!s.commit(true));
@@ -62,7 +159,7 @@ fn a_project_restored_with_unsaved_changes_stays_dirty_until_saved() {
     assert!(s.untouched());
     s.mark_unsaved();
     assert!(s.dirty() && s.untouched());
-    s.prj.info.name = "Changed".into();
+    s.prj.legacy_mut().info.name = "Changed".into();
     s.commit(true);
     s.undo();
     assert!(s.dirty(), "no state of the history is the file's");
@@ -72,13 +169,29 @@ fn a_project_restored_with_unsaved_changes_stays_dirty_until_saved() {
 }
 
 #[test]
+fn a_restored_dirty_project_with_a_folder_writes_on_its_next_commit() {
+    let (_dir, manifest) = project_folder("restored");
+    let base = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let mut recovered = base.clone();
+    recovered.info.name = "Recovered".into();
+    let mut s = Session::new(recovered, Some(manifest.display().to_string()));
+    s.mark_unsaved();
+    assert!(!s.saves_per_operation());
+    s.attach_store_to(base);
+    assert!(s.saves_per_operation() && s.dirty(), "attached, still unsaved");
+    s.commit(true);
+    assert!(!s.dirty());
+    assert_eq!(stored_name(&manifest), "Recovered");
+}
+
+#[test]
 fn pages_with_contents_ask_and_released_or_locked_ones_cannot_be_deleted() {
     let mut s = Session::new(demo_project(), None);
     let full = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
     assert!(s.page_items(full) > 0);
     assert!(s.may_delete_page(full, false));
     assert!(!s.may_delete_page(full, true), "locked by another user");
-    s.prj.pages[full].locked = true;
+    s.prj.legacy_mut().pages[full].locked = true;
     assert!(!s.may_delete_page(full, false), "released");
     let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
     let s = Session::new(empty, None);
@@ -134,7 +247,7 @@ fn a_cancelled_or_failed_save_keeps_the_question() {
 fn replacing_the_project_starts_a_new_history() {
     let mut s = Session::new(demo_project(), Some("a.oec".into()));
     s.page = 3;
-    s.prj.info.name = "Changed, then discarded".into();
+    s.prj.legacy_mut().info.name = "Changed, then discarded".into();
     s.commit(true);
     let rev = s.history.rev;
     s.replace(Project::default(), None, None);
@@ -158,7 +271,7 @@ fn refresh_follows_the_history_and_the_plugins() {
     assert!(s.analysis.reports().len() > 40, "the analysis knows the registered reports");
     let issues = s.analysis.issues.len();
     let page = s.page;
-    s.prj.pages[page].symbols.clear();
+    s.prj.legacy_mut().pages[page].symbols.clear();
     s.refresh(&plugins, false);
     assert_eq!((s.analysis.issues.len(), s.index.devices.len()), (issues, devices), "nothing is rebuilt before the change is committed");
     s.refresh(&plugins, true);
@@ -179,9 +292,9 @@ fn released_generated_and_locked_pages_cannot_be_edited() {
     let page = s.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
     assert!(s.may_edit_page(page, false));
     assert!(!s.may_edit_page(page, true), "locked by another user or a viewer");
-    s.prj.pages[page].locked = true;
+    s.prj.legacy_mut().pages[page].locked = true;
     assert!(!s.may_edit_page(page, false), "released");
-    s.prj.pages.push(Page::new(999, "99", "", PageKind::Mounting(1)));
+    s.prj.legacy_mut().pages.push(Page::new(999, "99", "", PageKind::Mounting(1)));
     assert!(!s.may_edit_page(s.prj.pages.len() - 1, false), "generated");
     assert!(!s.may_edit_page(s.prj.pages.len(), false), "no such page");
 }
@@ -217,7 +330,7 @@ fn an_opened_project_is_analysed_in_the_background() {
     assert!(devices > 0 && devices == Index::build(&s.prj).devices.len());
     assert!(!s.dirty());
     // Edits are analysed at once again.
-    s.prj.info.name = "Changed".into();
+    s.prj.legacy_mut().info.name = "Changed".into();
     s.commit(true);
     s.refresh(&plugins, false);
     assert!(s.opening().is_none());
@@ -257,8 +370,8 @@ fn without_threads_the_opened_project_is_analysed_once_its_loading_screen_was_sh
 fn a_routing_searched_elsewhere_is_awaited_and_taken() {
     let plugins = Plugins::new(Vec::<String>::new());
     let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "conveyor").unwrap().build)();
-    let mut elsewhere = Cache::default();
-    let found = Analysis::build_with(&prj, &mut elsewhere);
+    let mut elsewhere = QueryDb::default();
+    let found = elsewhere.analyse(&prj);
     assert!(!found.routing.items.is_empty());
     let searched = elsewhere.routing_searched().unwrap();
 
@@ -297,8 +410,8 @@ fn without_threads_the_routing_of_an_opened_panel_layout_is_searched_elsewhere()
     let plugins = Plugins::new(Vec::<String>::new());
     let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "conveyor").unwrap().build)();
     assert!(!prj.layout.enclosures.is_empty());
-    let mut elsewhere = Cache::default();
-    let found = Analysis::build_with(&prj, &mut elsewhere);
+    let mut elsewhere = QueryDb::default();
+    let found = elsewhere.analyse(&prj);
     let searched = elsewhere.routing_searched().unwrap();
 
     // The desktop builds it on another thread.
@@ -356,7 +469,7 @@ fn edits_of_the_layout_are_routed_in_the_background() {
     assert!(!before.items.is_empty() && !s.routing());
     // A text changes no route: the routing is taken at once.
     let page = s.prj.pages.iter().position(|p| !p.texts.is_empty()).unwrap();
-    s.prj.pages[page].texts[0].text.push_str(" (new)");
+    s.prj.legacy_mut().pages[page].texts[0].text.push_str(" (new)");
     s.commit(true);
     s.refresh(&plugins, false);
     assert!(!s.analysis.routes_pending && !s.routing());
@@ -364,7 +477,7 @@ fn edits_of_the_layout_are_routed_in_the_background() {
     // A device moved in the layout: the analysis follows at once, the routes when
     // they are found.
     let ei = s.prj.layout.enclosures.iter().position(|e| e.items.iter().any(|i| i.tag == "-K1")).unwrap();
-    s.prj.layout.enclosures[ei].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += 25.0;
+    s.prj.legacy_mut().layout.enclosures[ei].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += 25.0;
     s.commit(true);
     s.refresh(&plugins, false);
     assert!(s.analysis.routes_pending && s.routing());
@@ -393,10 +506,10 @@ fn without_threads_edits_and_languages_are_routed_elsewhere() {
     assert!(s.opening().is_none());
     let before = s.analysis.routing.clone();
     assert!(!before.items.is_empty() && !s.routing_wanted());
-    let worker = |s: &Session| search_routing(&serde_json::to_string(&s.prj).unwrap(), openecraft_i18n::lang().code(), "").unwrap();
+    let worker = |s: &Session| search_routing(&serde_json::to_string(&*s.prj).unwrap(), openecraft_i18n::lang().code(), "").unwrap();
     let move_k1 = |s: &mut Session| {
         let ei = s.prj.layout.enclosures.iter().position(|e| e.items.iter().any(|i| i.tag == "-K1")).unwrap();
-        s.prj.layout.enclosures[ei].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += 25.0;
+        s.prj.legacy_mut().layout.enclosures[ei].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += 25.0;
         s.commit(true);
     };
 
@@ -483,7 +596,7 @@ fn a_device_moved_into_a_structure_box_takes_its_structure_in_the_same_undo_step
     let mut s = Session::new(prj, None);
     let start = s.prj.clone();
     // Dragging: nothing follows before the gesture ends.
-    s.prj.pages[0].symbols[0].pos = p(150.0, 120.0);
+    s.prj.legacy_mut().pages[0].symbols[0].pos = p(150.0, 120.0);
     s.commit(false);
     assert_eq!(s.prj.pages[0].symbols[0].tag, "+CAB1-K1");
     assert!(s.commit(true));
@@ -491,9 +604,9 @@ fn a_device_moved_into_a_structure_box_takes_its_structure_in_the_same_undo_step
     s.undo();
     assert_eq!(s.prj, start);
     // A tag in use is kept and reported once.
-    s.prj.pages[0].symbols[0].tag = "+CAB1-K2".into();
+    s.prj.legacy_mut().pages[0].symbols[0].tag = "+CAB1-K2".into();
     s.commit(true);
-    s.prj.pages[0].symbols[0].pos = p(150.0, 120.0);
+    s.prj.legacy_mut().pages[0].symbols[0].pos = p(150.0, 120.0);
     s.commit(true);
     assert_eq!(s.prj.pages[0].symbols[0].tag, "+CAB1-K2");
     assert_eq!(std::mem::take(&mut s.structure_kept).len(), 1);
@@ -502,8 +615,32 @@ fn a_device_moved_into_a_structure_box_takes_its_structure_in_the_same_undo_step
 }
 
 #[test]
+fn a_structure_box_change_leaves_no_phantom_undo_step_behind() {
+    use openecraft_core::geom::p;
+    use openecraft_core::structure::Dt;
+    let mut prj = Project::default();
+    let b = openecraft_core::structure_boxes::new_box(&mut prj, p(100.0, 100.0), p(200.0, 200.0), Dt::parse_structure("+FIELD"), "");
+    prj.pages[0].structure_boxes.push(b);
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: p(150.0, 150.0), tag: "+FIELD-K2".into(), ..Default::default() });
+    let mut s = Session::new(prj, None);
+    let rows = |s: &Session| s.prj.structures.segments.iter().map(|r| r.identifier.clone()).collect::<Vec<_>>();
+    assert!(rows(&s).contains(&"FIELD".to_string()));
+    s.prj.legacy_mut().pages[0].structure_boxes[0].structure = Dt::parse_structure("+YARD");
+    assert!(s.commit(true));
+    assert_eq!(s.prj.pages[0].symbols[0].tag, "+YARD-K2");
+    assert!(!rows(&s).contains(&"FIELD".to_string()));
+    // The next frames change nothing: one undo step, and redo stays possible after an undo.
+    assert!(!s.commit(true));
+    s.undo();
+    assert!(!s.commit(true));
+    assert!(s.history.can_redo());
+    assert_eq!(s.prj.pages[0].symbols[0].tag, "+FIELD-K2");
+}
+
+#[test]
 fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
-    use openecraft_core::storage::folder;
+    use openecraft_core::store::split_folder as folder;
     let dir = std::env::temp_dir().join(format!("openecraft-session-foreign-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let index = dir.join("p.oecp");
@@ -514,7 +651,7 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     s.replace(prj, Some(path.clone()), Some(read));
     assert!(s.tracked.as_ref().is_some_and(|t| t.is_for(&index)));
     // An edit of ours, committed as an undo step.
-    s.prj.pages[0].description = "Ours".into();
+    s.prj.legacy_mut().pages[0].description = "Ours".into();
     assert!(s.history.track(&s.prj, true));
     // Another program changes another page; our save keeps it.
     let mut theirs = demo_project();
@@ -530,7 +667,7 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     assert_eq!((s.prj.pages[0].description.as_str(), s.prj.pages[1].description.as_str()), ("Ours", "Theirs"));
     // Undo takes back our edit and leaves theirs; the project then differs from its files.
     assert!(s.history.can_undo());
-    s.history.undo(&mut s.prj);
+    s.history.undo(s.prj.legacy_mut());
     assert_eq!((s.prj.pages[0].description == "Ours", s.prj.pages[1].description.as_str()), (false, "Theirs"));
     assert!(s.dirty());
 
@@ -548,6 +685,1179 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A device placed by any edit has its id after the commit, so later edits that
+/// create objects do not change it and it is the same in every save.
+#[test]
+fn a_committed_device_keeps_its_id_in_later_saves() {
+    let mut s = Session::new(demo_project(), None);
+    let pi = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let mut sym = s.prj.pages[pi].symbols[0].clone();
+    sym.id = s.prj.legacy_mut().new_id();
+    sym.tag = "-K555".into();
+    s.prj.legacy_mut().pages[pi].symbols.push(sym);
+    s.commit(true);
+    let id = s.prj.device_id("-K555").expect("id after the commit");
+    let _ = s.prj.legacy_mut().new_id();
+    s.commit(true);
+    assert_eq!(s.prj.device_id("-K555"), Some(id));
+    // The file names it by id: the row of its name.
+    let saved: serde_json::Value = serde_json::from_str(&s.prj.to_json()).unwrap();
+    assert!(saved["names"].as_array().unwrap().iter().any(|r| r["id"] == id && r["name"] == "-K555"));
+}
+
+#[test]
+fn edit_commits_one_named_undo_step_from_its_origin() {
+    use openecraft_core::engine::Origin;
+    let mut s = Session::new(Project::default(), None);
+    s.edit(Origin::Mcp, "rename_project", |p| p.info.name = "Renamed".into());
+    assert_eq!(s.prj.info.name, "Renamed");
+    assert_eq!(s.history.undo_steps(), 1);
+    let entry = s.history.log().entries().last().unwrap();
+    assert_eq!((entry.txn.origin, entry.txn.command.as_str()), (Origin::Mcp, "rename_project"));
+    assert_eq!(s.history.origin, Origin::default(), "the origin of later steps is as before");
+    s.undo();
+    assert_eq!(s.prj.info.name, Project::default().info.name);
+}
+
+mod typed {
+    use super::*;
+    use openecraft_core::engine::{Op, Origin, PropRef, TypedOp, Value};
+    use openecraft_core::geom::p;
+
+    fn session() -> (Session, u64) {
+        let s = Session::new(demo_project(), None);
+        let id = s.prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+        (s, id)
+    }
+
+    fn pos(s: &Session, id: u64) -> openecraft_core::geom::P {
+        s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| x.id == id).unwrap().pos
+    }
+
+    fn set_pos(s: &Session, id: u64, x: f32) -> Op {
+        Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, 7.0))).unwrap())
+    }
+
+    #[test]
+    fn a_drag_is_one_undo_step_however_many_frames_it_took() {
+        let (mut s, id) = session();
+        let start = pos(&s, id);
+        let steps = s.history.undo_steps();
+        for x in 1..=60 {
+            let op = set_pos(&s, id, x as f32);
+            s.apply_ops(vec![op]).unwrap();
+            // The user is still dragging: nothing is committed.
+            assert!(!s.commit(false));
+        }
+        assert_eq!(s.history.undo_steps(), steps);
+        assert!(s.has_open_ops() && s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        // The 60 frames are one op.
+        let entry = s.history.log().entries().last().unwrap();
+        assert_eq!(entry.txn.ops.len(), 1);
+        assert_eq!(pos(&s, id), p(60.0, 7.0));
+        s.undo();
+        assert_eq!(pos(&s, id), start);
+        s.redo();
+        assert_eq!(pos(&s, id), p(60.0, 7.0));
+    }
+
+    #[test]
+    fn a_drag_that_ends_where_it_began_is_no_step() {
+        let (mut s, id) = session();
+        let start = pos(&s, id);
+        let steps = s.history.undo_steps();
+        for x in [start.x + 5.0, start.x] {
+            let op = Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, start.y))).unwrap());
+            s.apply_ops(vec![op]).unwrap();
+        }
+        assert!(!s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps);
+    }
+
+    #[test]
+    fn a_failing_op_changes_nothing() {
+        let (mut s, id) = session();
+        let before = s.prj.clone();
+        let good = set_pos(&s, id, 11.0);
+        let rot = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| x.id == id).unwrap().rot;
+        let stale = Op::Typed(TypedOp::SetProp { object: id, page: 0, prop: PropRef::SymbolRot, before: Value::Quarters((rot + 1) % 4), after: Value::Quarters(1) });
+        assert!(s.apply_ops(vec![good, stale]).is_err());
+        assert!(!s.has_open_ops());
+        assert!(s.prj == before);
+    }
+
+    #[test]
+    fn delete_paste_and_undo_keep_the_ids() {
+        use openecraft_core::ops;
+        let (mut s, _) = session();
+        let page = s.prj.pages.iter().position(|pg| pg.symbols.len() > 1).unwrap();
+        let sel: std::collections::BTreeSet<u64> = s.prj.pages[page].symbols.iter().map(|x| x.id).take(2).collect();
+        let before = s.prj.clone();
+        let ops = ops::delete_ops(&s.prj, page, &sel).unwrap();
+        s.edit_ops(Origin::Editor, "delete", ops).unwrap();
+        assert!(s.prj.pages[page].symbols.iter().all(|x| !sel.contains(&x.id)));
+        s.undo();
+        assert!(s.prj == before);
+        s.redo();
+        s.undo();
+        let ids: Vec<u64> = s.prj.pages[page].symbols.iter().map(|x| x.id).collect();
+        assert_eq!(ids, before.pages[page].symbols.iter().map(|x| x.id).collect::<Vec<_>>());
+
+        let clip = ops::copy(&s.prj.pages[page], &sel);
+        let (pasted, ops) = ops::paste_ops(&s.prj, page, &clip, p(500.0, 500.0)).unwrap();
+        s.edit_ops(Origin::Editor, "paste", ops).unwrap();
+        let has = |s: &Session| pasted.iter().all(|id| s.prj.pages[page].symbols.iter().any(|x| x.id == *id));
+        assert!(has(&s));
+        s.undo();
+        assert!(!pasted.iter().any(|id| s.prj.pages[page].symbols.iter().any(|x| x.id == *id)));
+        s.redo();
+        assert!(has(&s));
+    }
+
+    #[test]
+    fn a_pending_edit_does_not_lose_a_delete() {
+        use openecraft_core::ops;
+        let (mut s, _) = session();
+        let page = s.prj.pages.iter().position(|pg| pg.symbols.len() > 1).unwrap();
+        let a = s.prj.pages[page].symbols[0].id;
+        // An edit not committed yet (typing), then a delete of the same symbol.
+        s.prj.legacy_mut().pages[page].symbols[0].label = "typing".into();
+        let sel = std::collections::BTreeSet::from([a]);
+        let ops = ops::delete_ops(&s.prj, page, &sel).unwrap();
+        s.edit_ops(Origin::Editor, "delete", ops).unwrap();
+        assert!(s.prj.pages[page].symbols.iter().all(|x| x.id != a));
+        s.undo();
+        assert!(s.prj.pages[page].symbols.iter().any(|x| x.id == a));
+    }
+
+    #[test]
+    fn what_the_working_copy_gains_beyond_the_ops_joins_the_step() {
+        // A new device gets its hidden id at the commit; undo takes it back with the symbol.
+        let (mut s, _) = session();
+        let page = 0;
+        let def = s.prj.symbol("cb1").unwrap();
+        let (id, ops) = openecraft_core::ops::place_symbol_ops(&s.prj, page, &Default::default(), &def, p(40.0, 40.0), 0, false).unwrap();
+        s.edit_ops(Origin::Editor, "place", ops).unwrap();
+        let tag = s.prj.pages[page].symbols.iter().find(|x| x.id == id).unwrap().tag.clone();
+        assert!(s.prj.device_id(&tag).is_some());
+        let with = s.prj.clone();
+        s.undo();
+        assert!(s.prj.device_id(&tag).is_none());
+        s.redo();
+        assert!(s.prj == with);
+    }
+}
+
+#[test]
+fn a_project_of_a_newer_format_is_read_only_and_never_written() {
+    let (_dir, manifest) = project_folder("newer");
+    let mut s = open_folder(&manifest);
+    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
+    let before = stored_name(&manifest);
+    s.mark_newer(openecraft_core::model::FORMAT + 1);
+    assert_eq!(s.newer_format(), Some(openecraft_core::model::FORMAT + 1));
+    assert!(!s.saves_per_operation());
+    let err = s.refuse_write().unwrap_err();
+    assert!(err.contains(&(openecraft_core::model::FORMAT + 1).to_string()), "{err}");
+    assert!(s.read_only_reason().is_some());
+    s.prj.legacy_mut().info.name = "Changed".into();
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), before, "a commit does not write the folder of a newer project");
+    // Another project lifts the mark.
+    s.replace(demo_project(), None, None);
+    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
+}
+
+mod queries {
+    use super::*;
+    use openecraft_core::engine::{Op, Origin, PropRef, TypedOp, Value};
+    use openecraft_core::geom::p;
+    use openecraft_core::model::ReportKind;
+    use openecraft_i18n::Lang;
+
+    fn simple() -> (Session, Plugins) {
+        let plugins = Plugins::new(Vec::<String>::new());
+        let mut s = Session::new((openecraft_core::sample::EXAMPLES[0].build)(), None);
+        s.refresh(&plugins, false);
+        opened(&mut s, &plugins);
+        assert!(s.prj.layout.enclosures.is_empty(), "no routing to wait for");
+        (s, plugins)
+    }
+
+    fn clear_page(s: &mut Session) {
+        let page = s.page;
+        s.prj.legacy_mut().pages[page].symbols.clear();
+        s.commit(true);
+    }
+
+    fn counts(s: &Session) -> (usize, usize, usize, usize) {
+        let q = s.queries();
+        (q.recomputed("page_index"), q.recomputed("project_index"), q.recomputed("page_scan"), q.reports_recomputed())
+    }
+
+    fn same_as_fresh(s: &Session) {
+        let fresh = Analysis::build(&s.prj);
+        let an = &s.analysis;
+        assert_eq!(an.index, fresh.index);
+        assert!(an.netlist == fresh.netlist && an.open == fresh.open);
+        assert_eq!(an.connections, fresh.connections);
+        assert_eq!(an.wiring, fresh.wiring);
+        assert_eq!(an.changes, fresh.changes);
+    }
+
+    fn move_first_symbol(s: &mut Session, x: f32) {
+        let id = s.prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+        let op = Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, 7.0))).unwrap());
+        s.edit_ops(Origin::Editor, "move", vec![op]).unwrap();
+    }
+
+    #[test]
+    fn edits_on_pages_of_old_files_without_ids_are_taken() {
+        let (mut s, plugins) = simple();
+        for pg in &mut s.prj.legacy_mut().pages {
+            pg.id = 0;
+        }
+        s.commit(true);
+        s.refresh(&plugins, false);
+        for x in [1.0, 2.0] {
+            move_first_symbol(&mut s, x);
+            s.refresh(&plugins, false);
+            same_as_fresh(&s);
+        }
+    }
+
+    #[test]
+    fn the_revision_changes_follow_an_edit_after_an_undone_release() {
+        let (mut s, plugins) = simple();
+        openecraft_core::revision::create(s.prj.legacy_mut(), "A", "2024-01-01", "me", "", false);
+        s.commit(true);
+        s.refresh(&plugins, false);
+        s.undo();
+        s.refresh(&plugins, false);
+        move_first_symbol(&mut s, 3.0);
+        s.refresh(&plugins, false);
+        openecraft_core::revision::create(s.prj.legacy_mut(), "B", "2024-01-02", "me", "", false);
+        s.commit(true);
+        s.refresh(&plugins, false);
+        same_as_fresh(&s);
+        s.prj.legacy_mut().revisions.pop();
+        move_first_symbol(&mut s, 4.0);
+        s.refresh(&plugins, false);
+        same_as_fresh(&s);
+    }
+
+    #[test]
+    fn an_idle_frame_computes_nothing() {
+        let (mut s, plugins) = simple();
+        let (id, before) = (s.analysis.id, counts(&s));
+        for _ in 0..3 {
+            s.refresh(&plugins, false);
+        }
+        assert_eq!((s.analysis.id, counts(&s)), (id, before));
+    }
+
+    #[test]
+    fn an_edit_computes_only_what_it_touches() {
+        let (mut s, plugins) = simple();
+        let (id, (pages, merged, scans, _)) = (s.analysis.id, counts(&s));
+        assert!(s.prj.pages.iter().filter(|p| !p.symbols.is_empty()).count() > 0);
+        clear_page(&mut s);
+        s.refresh(&plugins, false);
+        let (now_pages, now_merged, now_scans, _) = counts(&s);
+        assert_ne!(s.analysis.id, id);
+        assert_eq!((now_pages - pages, now_merged - merged), (1, 1));
+        assert!(now_scans - scans <= 2, "one page is scanned for each of the two netlists");
+        same_as_fresh(&s);
+    }
+
+    #[test]
+    fn edits_that_cancel_out_before_the_frame_compute_nothing() {
+        let (mut s, plugins) = simple();
+        let before = counts(&s);
+        clear_page(&mut s);
+        s.undo();
+        s.refresh(&plugins, false);
+        assert_eq!(counts(&s), before);
+        assert_eq!(s.analysis_rev, s.history.rev);
+    }
+
+    #[test]
+    fn a_language_switch_computes_the_reports_again_and_nothing_else() {
+        let (mut s, plugins) = simple();
+        s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
+        let (pages, merged, scans, tables) = counts(&s);
+        assert!(tables > 0);
+        let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
+        openecraft_i18n::with_lang(other, || {
+            s.refresh(&plugins, false);
+            s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
+            assert_eq!(counts(&s), (pages, merged, scans, tables + 1));
+        });
+    }
+
+    #[test]
+    fn the_results_equal_a_fresh_build_after_a_sequence_of_edits() {
+        let (mut s, plugins) = simple();
+        for step in 0..4 {
+            match step {
+                0 | 2 => clear_page(&mut s),
+                1 => s.undo(),
+                _ => {
+                    let page = s.prj.pages.len() - 1;
+                    s.prj.legacy_mut().pages.remove(page);
+                    s.commit(true);
+                }
+            }
+            s.refresh(&plugins, false);
+            same_as_fresh(&s);
+        }
+    }
+
+    #[test]
+    fn an_edit_compares_only_the_pages_it_names() {
+        let (mut s, plugins) = simple();
+        let pages = s.prj.pages.len();
+        assert!(pages > 1);
+        clear_page(&mut s);
+        s.refresh(&plugins, false);
+        // The netlist queries, the index and the panel queries compare the one page.
+        assert_eq!(s.queries().compared(), 3);
+        same_as_fresh(&s);
+        let mut fresh = QueryDb::default();
+        fresh.analyse(&s.prj);
+        assert_eq!(fresh.compared(), 3 * pages, "without a change set every page is compared");
+    }
+
+    #[test]
+    fn a_language_switch_compares_no_page() {
+        let (mut s, plugins) = simple();
+        let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
+        openecraft_i18n::with_lang(other, || s.refresh(&plugins, false));
+        assert_eq!(s.queries().compared(), 0);
+    }
+
+    #[test]
+    fn an_added_page_and_a_changed_project_field_are_taken() {
+        let (mut s, plugins) = simple();
+        let mut page = s.prj.pages[s.page].clone();
+        page.id = page.id.wrapping_add(1_000_003);
+        s.prj.legacy_mut().pages.push(page);
+        s.commit(true);
+        s.refresh(&plugins, false);
+        same_as_fresh(&s);
+        s.prj.legacy_mut().info.name.push('x');
+        s.commit(true);
+        s.refresh(&plugins, false);
+        same_as_fresh(&s);
+        s.prj.legacy_mut().pages.swap(0, 1);
+        s.commit(true);
+        s.refresh(&plugins, false);
+        same_as_fresh(&s);
+    }
+
+    #[test]
+    fn a_replaced_project_is_built_without_a_change_set() {
+        let (mut s, plugins) = simple();
+        let other = (openecraft_core::sample::EXAMPLES[1].build)();
+        s.replace(other, None, None);
+        s.refresh(&plugins, false);
+        opened(&mut s, &plugins);
+        same_as_fresh(&s);
+    }
+
+    #[test]
+    fn a_snapshot_keeps_the_results_of_the_session() {
+        let (s, plugins) = simple();
+        let mut snapshot = s.snapshot(&plugins);
+        let before = s.queries().recomputed("page_index");
+        snapshot.analyse();
+        assert_eq!(snapshot.queries().recomputed("page_index"), before, "nothing is computed again");
+    }
+}
+
+/// Roadmap 1.2: a frame without a write compares nothing, and the index reads again only
+/// the pages an edit changed.
+#[test]
+fn an_idle_frame_compares_nothing_and_the_index_reads_only_changed_pages() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::sample::bench_project(20, 1), None);
+    s.refresh(&plugins, false);
+    let (rev, writes, builds) = (s.history.rev, s.prj.writes(), s.index_db.builds());
+    assert!(builds > 0);
+    // Idle frames: no commit, no index build.
+    assert!(!s.commit(true));
+    s.refresh(&plugins, true);
+    s.refresh(&plugins, false);
+    assert_eq!((s.history.rev, s.prj.writes(), s.index_db.builds()), (rev, writes, builds), "an idle frame builds no index");
+    // A committed edit of one page: one page compared.
+    let (pi, si) = s.prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().position(|x| !x.tag.is_empty() && s.index.devices.keys().any(|k| k.ends_with(&x.tag))).map(|si| (pi, si))).unwrap();
+    s.prj.legacy_mut().pages[pi].symbols[si].tag = "-K99".into();
+    assert!(s.commit(true));
+    s.refresh(&plugins, false);
+    assert_eq!(s.index_db.compared(), 1);
+    assert_eq!(s.index, Index::build(&s.prj));
+    assert!(s.index.devices.keys().any(|k| k.contains("K99")), "{:?}", s.index.devices.keys().take(5).collect::<Vec<_>>());
+    // Undo is applied by the history: no write to compare, the index follows the revision.
+    s.undo();
+    assert!(!s.commit(true));
+    s.refresh(&plugins, false);
+    assert!(!s.index.devices.keys().any(|k| k.contains("K99")));
+    assert_eq!(s.index, Index::build(&s.prj));
+    // A drag (writes not committed yet): the index follows every write.
+    s.prj.legacy_mut().pages[pi].symbols[si].tag = "-K98".into();
+    assert!(!s.commit(false));
+    s.refresh(&plugins, true);
+    assert!(s.index.devices.keys().any(|k| k.contains("K98")));
+}
+
+#[test]
+fn the_first_commit_after_opening_a_folder_of_an_older_format_writes_its_pages_as_rows() {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-older-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut named = demo_project();
+    for (i, pg) in named.pages.iter_mut().enumerate().take(3) {
+        (pg.function, pg.location) = (format!("A1.P{i}"), "CAB1".to_string());
+    }
+    named.normalize();
+    ProjectFolder::create(&dir.join("plant"), &named).unwrap();
+    let dir = dir.join("plant");
+    let manifest = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let demo = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let held: Vec<_> = demo.pages.iter().filter(|p| openecraft_core::model::structure_refs::held_on(p) > 0).collect();
+    assert!(held.len() > 1, "the demo names structure identifiers");
+    // The folder as format 5 wrote it: the pages hold their identifiers as texts.
+    for pg in &demo.pages {
+        std::fs::write(dir.join(format!("pages/{}.json", pg.id)), serde_json::to_string(pg).unwrap()).unwrap();
+    }
+    let index = dir.join("project.json");
+    let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    v["project"]["format"] = serde_json::json!(5);
+    std::fs::write(&index, serde_json::to_string(&v).unwrap()).unwrap();
+    let mut s = open_folder(&manifest);
+    s.prj.legacy_mut().info.name = "Changed".into();
+    s.commit(true);
+    assert!(!s.dirty());
+    for pg in held {
+        let text = std::fs::read_to_string(dir.join(format!("pages/{}.json", pg.id))).unwrap();
+        assert!(!text.contains(&format!("\"{}\"", pg.function)) || pg.function.is_empty(), "page {}: {text}", pg.id);
+    }
+    // The pages read back as they were.
+    let back = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(back.pages.iter().map(|p| p.function.clone()).collect::<Vec<_>>(), demo.pages.iter().map(|p| p.function.clone()).collect::<Vec<_>>());
+}
+
+#[test]
+fn an_edit_in_the_next_revision_is_one_undo_step_and_a_failing_one_changes_nothing() {
+    use openecraft_core::{ops, revision};
+    let mut prj = demo_project();
+    revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+    let tag = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).find(|t| !t.is_empty()).unwrap();
+    let refusal = ops::rename_released(&prj, &tag);
+    assert!(refusal.can_start_revision());
+    let mut s = Session::new(prj.clone(), None);
+    let steps = s.history.undo_steps();
+    let failed = s.edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |_| Err::<(), _>("no".into()));
+    assert_eq!(failed, Err("no".to_string()));
+    assert_eq!((s.prj.clone(), s.history.undo_steps()), (prj.clone(), steps));
+    let (name, ()) = s
+        .edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |p| {
+            ops::rename_device(p, &tag, "-Z99");
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(name, "B");
+    assert_eq!(s.history.undo_steps(), steps + 1);
+    assert_eq!(s.prj.revisions[1].date, "2026-11-01");
+    assert!(s.prj.all_tags().iter().any(|t| t == "-Z99") && s.prj.pages.iter().any(|p| !p.locked) && s.prj.pages.iter().any(|p| p.locked));
+    let after = s.prj.clone();
+    s.undo();
+    assert_eq!(s.prj, prj);
+    s.redo();
+    assert_eq!(s.prj, after);
+}
+
+mod tracked_changes {
+    use super::*;
+    use openecraft_core::changes::Input;
+    use openecraft_core::engine::{stats, Op, Origin, PropRef, TypedOp, Value};
+    use openecraft_core::geom::p;
+    use openecraft_core::model::Project;
+
+    /// A session on a large project, its analysis built, and the symbol of a page in the middle.
+    fn large() -> (Session, Plugins, u64, u64) {
+        let plugins = Plugins::new(Vec::<String>::new());
+        let mut s = Session::new(openecraft_core::sample::bench_project(120, 1), None);
+        s.refresh(&plugins, false);
+        let pg = (s.prj.pages.len() / 2..).map(|i| &s.prj.pages[i]).find(|pg| !pg.symbols.is_empty()).unwrap();
+        let (page, sym) = (pg.id, pg.symbols[0].id);
+        (s, plugins, page, sym)
+    }
+
+    fn set_pos(s: &Session, id: u64, x: f32) -> Op {
+        Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, 7.0))).unwrap())
+    }
+
+    #[test]
+    fn a_typed_edit_compares_and_copies_the_page_it_changed_only() {
+        let (mut s, plugins, page, sym) = large();
+        let before: Project = (*s.prj).clone();
+        let rev = s.history.rev;
+        let op = set_pos(&s, sym, 33.0);
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", vec![op]).unwrap();
+        let counts = stats::counts();
+        assert_eq!(counts.projects_cloned, 0, "{counts:?}");
+        assert!(counts.pages_compared <= 2 && counts.pages_cloned <= 2, "{counts:?}");
+        // The change set names the page and nothing else among the pages.
+        let changes = s.history.changes_since(rev);
+        assert!(changes.contains(Input::Page(page)) && !changes.contains(Input::Pages) && !changes.contains(Input::All), "{changes:?}");
+        s.refresh(&plugins, false);
+        assert_eq!(s.index, Index::build(&s.prj));
+        // Undo and redo are exact.
+        let after: Project = (*s.prj).clone();
+        s.undo();
+        assert!(s.prj == before);
+        s.redo();
+        assert!(s.prj == after);
+    }
+
+    #[test]
+    fn a_drag_is_one_step_and_compares_one_page_at_its_end() {
+        let (mut s, _, _, sym) = large();
+        let before: Project = (*s.prj).clone();
+        let steps = s.history.undo_steps();
+        stats::reset();
+        for x in 1..=20 {
+            let op = set_pos(&s, sym, x as f32);
+            s.apply_ops(vec![op]).unwrap();
+            assert!(!s.commit(false));
+        }
+        assert_eq!(stats::counts().pages_compared, 0, "no comparison while dragging");
+        assert!(s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        assert_eq!(s.history.log().entries().last().unwrap().txn.ops.len(), 1);
+        let counts = stats::counts();
+        assert_eq!(counts.projects_cloned, 0, "{counts:?}");
+        assert!(counts.pages_compared <= 2, "{counts:?}");
+        s.undo();
+        assert!(s.prj == before);
+    }
+
+    #[test]
+    fn a_command_of_one_page_compares_and_copies_that_page_only() {
+        let (mut s, plugins, page, sym) = large();
+        let name = s.prj.pages.iter().find(|pg| pg.id == page).unwrap().name.clone();
+        let before: Project = (*s.prj).clone();
+        let command = plugins.command("move_items").expect("built in").clone();
+        let args = serde_json::json!({ "page": name, "ids": [sym], "dx": 5.0, "dy": 0.0 });
+        let rev = s.history.rev;
+        stats::reset();
+        s.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+        let counts = stats::counts();
+        assert_eq!(counts.projects_cloned, 0, "{counts:?}");
+        assert!(counts.pages_compared <= 3, "{counts:?}");
+        assert!(s.history.rev > rev && s.prj.pages.iter().find(|pg| pg.id == page).unwrap().symbols[0].pos != before.pages.iter().find(|pg| pg.id == page).unwrap().symbols[0].pos);
+        let changes = s.history.changes_since(rev);
+        assert!(changes.contains(Input::Page(page)) && !changes.contains(Input::All), "{changes:?}");
+        let after: Project = (*s.prj).clone();
+        s.undo();
+        assert!(s.prj == before);
+        s.redo();
+        assert!(s.prj == after);
+        // A failing command changes nothing and copies no project either.
+        let bad = serde_json::json!({ "page": name, "ids": [sym], "dx": 1.0e6, "dy": 0.0 });
+        stats::reset();
+        assert!(s.run_command(&plugins, &command, Origin::Editor, bad.as_object().unwrap()).is_err());
+        assert!(s.prj == after);
+        assert_eq!(stats::counts().projects_cloned, 0);
+    }
+
+    #[test]
+    fn an_idle_frame_copies_and_compares_nothing() {
+        let (mut s, plugins, _, _) = large();
+        stats::reset();
+        for _ in 0..5 {
+            assert!(!s.commit(true));
+            s.refresh(&plugins, true);
+        }
+        let counts = stats::counts();
+        assert_eq!((counts.pages_compared, counts.projects_cloned, counts.pages_cloned, counts.fields_cloned), (0, 0, 0, 0));
+    }
+}
+
+#[test]
+fn an_editor_rename_of_a_device_is_one_id_keyed_op_and_undo_and_redo_keep_the_id() {
+    use openecraft_core::engine::{Op, Origin, TypedOp};
+    let mut prj = demo_project();
+    prj.normalize();
+    let tag = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty() && prj.names.contains_key(&x.tag)).unwrap().tag.clone();
+    let id = prj.names[&tag];
+    let mut s = Session::new(prj.clone(), None);
+    s.edit(Origin::Editor, "rename_device", |p| openecraft_core::ops::rename_device(p, &tag, "-Z9"));
+    let renames: Vec<_> = s.history.log().entries().last().unwrap().txn.ops.iter().filter(|o| matches!(o, Op::Typed(TypedOp::RenameDevice { .. }))).collect();
+    assert_eq!(renames, [&Op::Typed(TypedOp::RenameDevice { id, before: tag.clone(), after: "-Z9".into() })]);
+    assert_eq!(s.prj.names.get("-Z9"), Some(&id));
+    let after = s.prj.clone();
+    s.undo();
+    assert!(s.prj == prj && s.prj.names.get(&tag) == Some(&id));
+    s.redo();
+    assert!(s.prj == after && s.prj.names.get("-Z9") == Some(&id));
+}
+
+type Queue = Arc<Mutex<Vec<openecraft_jobs::Work>>>;
+type Calls = Arc<Mutex<Vec<(std::thread::ThreadId, String)>>>;
+
+/// A runner that keeps the work until the test runs it.
+fn queued() -> (Runner, Queue) {
+    let queue = Queue::default();
+    let q = queue.clone();
+    (Runner::new(move |work| q.lock().unwrap().push(work), || {}), queue)
+}
+
+/// Runs the queued work, each on a thread of its own, in the order it was started.
+fn drain(queue: &Queue) {
+    let work: Vec<_> = std::mem::take(&mut *queue.lock().unwrap());
+    for w in work {
+        std::thread::spawn(w).join().unwrap();
+    }
+}
+
+/// A check that tells on which thread it ran and for which project name.
+struct Counting(Calls);
+
+impl openecraft_api::Plugin for Counting {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "counting".into(), name: openecraft_api::Text::Borrowed("Counting"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.check("counting_check", "Counting", move |prj, _| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            Ok(vec![Issue::plain(openecraft_core::issue::Severity::Info, prj.info.name.clone(), None)])
+        });
+        Ok(())
+    }
+}
+
+fn counting_plugins() -> (Plugins, Calls) {
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Counting(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    (plugins, calls)
+}
+
+fn rename(s: &mut Session, name: &str) {
+    s.edit(openecraft_core::engine::Origin::default(), "rename_project", |p| p.info.name = name.into());
+}
+
+fn named(s: &Session) -> Vec<String> {
+    s.analysis.issues.iter().filter(|i| i.check == "counting_check").map(|i| i.message()).collect()
+}
+
+/// Runs the queued work and the frames after it until nothing is left to build or check.
+fn settle(s: &mut Session, plugins: &Plugins, queue: &Queue) {
+    for _ in 0..20 {
+        drain(queue);
+        s.refresh(plugins, false);
+        if !s.checking() && queue.lock().unwrap().is_empty() {
+            return;
+        }
+    }
+    panic!("the build and the checks do not end");
+}
+
+#[test]
+fn the_structure_and_the_checks_of_an_edit_run_beside_the_window() {
+    let (plugins, calls) = counting_plugins();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    let (issues, here, id, scanned) = (s.analysis.issues.len(), std::thread::current().id(), s.analysis.id, s.queries().scanned());
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    assert!(s.checking() && queue.lock().unwrap().len() == 1, "the structure waits for a thread");
+    assert!(calls.lock().unwrap().is_empty(), "no check ran in the frame of the edit");
+    assert_eq!(s.analysis.id, id, "the analysis shown is the one before: nothing was built in the frame");
+    assert_eq!(s.queries().scanned(), scanned, "no page was scanned in the frame");
+    assert!(!s.analysis_current());
+    assert_eq!(s.analysis.issues.len(), issues, "the issues before stay until the new ones are there");
+    drain(&queue);
+    assert!(s.checking(), "the result is taken by the next frame");
+    s.refresh(&plugins, false);
+    assert_ne!(s.analysis.id, id, "the structure of the newest revision is adopted");
+    assert!(s.analysis_current());
+    assert!(s.checking() && queue.lock().unwrap().len() == 1, "its checks wait for a thread");
+    assert!(calls.lock().unwrap().is_empty());
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(!s.checking());
+    let calls = calls.lock().unwrap();
+    assert_eq!(calls.len(), 1);
+    assert!(calls.iter().all(|(t, name)| *t != here && name == "Edited"));
+    assert_eq!(named(&s), vec!["Edited".to_string()]);
+}
+
+#[test]
+fn an_edit_during_the_build_cancels_it_and_the_next_result_is_the_newest() {
+    let (plugins, calls) = counting_plugins();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    assert!(s.checking());
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    assert_eq!(queue.lock().unwrap().len(), 2, "one build for each revision");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(s.analysis_current(), "the build of the first revision was not adopted, the second one was");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(calls.lock().unwrap().iter().map(|(_, n)| n.clone()).collect::<Vec<_>>(), vec!["Second".to_string()], "the first run stopped before its checks");
+    assert_eq!(named(&s), vec!["Second".to_string()]);
+}
+
+#[test]
+fn an_edit_while_the_structure_is_built_stops_the_build_at_its_next_step() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let queue = Queue::default();
+    let (entered_tx, entered_rx) = std::sync::mpsc::channel();
+    let (release_tx, release_rx) = std::sync::mpsc::channel::<()>();
+    let (entered_tx, release_rx) = (Mutex::new(entered_tx), Mutex::new(release_rx));
+    let (notified, first) = (Arc::new(std::sync::atomic::AtomicUsize::new(0)), Arc::new(std::sync::atomic::AtomicBool::new(true)));
+    let (q, n) = (queue.clone(), notified.clone());
+    // The job reports at each step: the first report of the first job waits for the test.
+    let runner = Runner::new(move |work| q.lock().unwrap().push(work), move || {
+        n.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        if first.swap(false, std::sync::atomic::Ordering::SeqCst) {
+            entered_tx.lock().unwrap().send(()).unwrap();
+            release_rx.lock().unwrap().recv().unwrap();
+        }
+    });
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    let first_job = std::mem::take(&mut *queue.lock().unwrap()).pop().expect("the build of the first revision");
+    let running = std::thread::spawn(first_job);
+    entered_rx.recv().unwrap();
+    // The first build is at its first step: an edit and a frame cancel it.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    release_tx.send(()).unwrap();
+    running.join().unwrap();
+    assert_eq!(notified.load(std::sync::atomic::Ordering::SeqCst), 2, "the build reported its first step and its end, not the steps after");
+    assert!(s.checking() && !s.analysis_current());
+    settle(&mut s, &plugins, &queue);
+    assert!(s.analysis_current());
+    let fresh = QueryDb::default().analyse(&s.prj);
+    assert_eq!(format!("{:?}", s.analysis.netlist.nets), format!("{:?}", fresh.netlist.nets));
+    assert_eq!(format!("{:?}", s.analysis.connections), format!("{:?}", fresh.connections));
+}
+
+/// A check that, for the project named "First", tells it started and waits until it is released.
+struct Gate {
+    entered: Mutex<std::sync::mpsc::Sender<()>>,
+    release: Arc<Mutex<std::sync::mpsc::Receiver<()>>>,
+    calls: Calls,
+}
+
+impl openecraft_api::Plugin for Gate {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "gate".into(), name: openecraft_api::Text::Borrowed("Gate"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let (entered, release, calls) = (self.entered.lock().unwrap().clone(), self.release.clone(), self.calls.clone());
+        reg.check("counting_check", "Gate", move |prj, _| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            if prj.info.name == "First" {
+                entered.send(()).unwrap();
+                release.lock().unwrap().recv().unwrap();
+            }
+            Ok(vec![Issue::plain(openecraft_core::issue::Severity::Info, prj.info.name.clone(), None)])
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn an_edit_while_the_checks_run_cancels_the_running_job() {
+    let (entered_tx, entered_rx) = std::sync::mpsc::channel();
+    let (release_tx, release_rx) = std::sync::mpsc::channel();
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    let gate = Gate { entered: Mutex::new(entered_tx), release: Arc::new(Mutex::new(release_rx)), calls: calls.clone() };
+    plugins.add(&gate, openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    s.refresh(&plugins, false);
+    let first = std::mem::take(&mut *queue.lock().unwrap()).pop().expect("the checks of the first revision");
+    let running = std::thread::spawn(first);
+    entered_rx.recv().unwrap();
+    // The first job is inside its check now: an edit and a frame cancel it.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    release_tx.send(()).unwrap();
+    running.join().unwrap();
+    s.refresh(&plugins, false);
+    assert!(s.checking(), "the build of the newest revision is still to run");
+    assert!(named(&s).iter().all(|n| n != "First"), "the cancelled run is not adopted");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(named(&s), vec!["Second".to_string()]);
+    assert_eq!(calls.lock().unwrap().iter().filter(|(_, n)| n == "First").count(), 1);
+}
+
+#[test]
+fn a_run_of_the_checks_stops_at_its_next_check_once_cancelled() {
+    let (plugins, _) = counting_plugins();
+    let prj = demo_project();
+    let mut cache = QueryDb::default();
+    let an = cache.analyse(&prj);
+    let checks: Vec<Check> = plugins.checks().cloned().collect();
+    assert!(checks.len() > 3);
+    let asked = std::sync::atomic::AtomicUsize::new(0);
+    let cancelled = || asked.fetch_add(1, std::sync::atomic::Ordering::SeqCst) >= 2;
+    assert!(openecraft_api::run_checks_until(cache.checks_mut(), &checks, &prj, &an, &cancelled).is_none());
+    assert!(asked.load(std::sync::atomic::Ordering::SeqCst) < checks.len(), "no check started after the cancel");
+    assert!(openecraft_api::run_checks_until(&mut CheckQueries::default(), &checks, &prj, &an, &|| false).is_some());
+}
+
+/// What an analysis holds of the project, as text, to compare two builds.
+fn digest(an: &Analysis) -> String {
+    format!("{:?}\n{:?}\n{:?}\n{:?}\n{:?}", an.netlist.nets, an.open.nets, an.connections, an.wiring, an.routing)
+}
+
+fn same_analysis_on_a_worker_inline_and_synchronously(e: &openecraft_core::sample::Example) {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let open = |runner: Option<Runner>| {
+        let mut s = Session::new((e.build)(), None);
+        s.refresh(&plugins, false);
+        opened(&mut s, &plugins);
+        s.threaded = false;
+        s.set_runner(runner);
+        s
+    };
+    // A move of the first symbol and a rename, committed as one edit.
+    let edit = |s: &mut Session| {
+        s.edit(openecraft_core::engine::Origin::default(), "edit", |p| {
+            p.info.name = "Edited".into();
+            if let Some(sym) = p.pages.iter_mut().find_map(|pg| pg.symbols.first_mut()) {
+                sym.pos.x += 5.0;
+            }
+        });
+    };
+    let mut sync = open(None);
+    edit(&mut sync);
+    sync.refresh(&plugins, false);
+    let found = |s: &Session| s.analysis.issues.iter().map(|i| (i.check.clone(), i.message(), i.severity, i.target)).collect::<Vec<_>>();
+    let (runner, queue) = queued();
+    let mut beside = open(Some(runner));
+    edit(&mut beside);
+    beside.refresh(&plugins, false);
+    assert!(beside.checking(), "{}: waits for its thread", e.key);
+    settle(&mut beside, &plugins, &queue);
+    assert!(beside.analysis_current(), "{}", e.key);
+    assert_eq!(digest(&beside.analysis), digest(&sync.analysis), "{}: on a worker", e.key);
+    assert_eq!(found(&beside), found(&sync), "{}: the issues on a worker", e.key);
+    let mut inline = open(Some(Runner::inline()));
+    edit(&mut inline);
+    inline.refresh(&plugins, false);
+    assert!(!inline.checking() && inline.analysis_current(), "{}: without threads", e.key);
+    assert_eq!(digest(&inline.analysis), digest(&sync.analysis), "{}: without threads", e.key);
+    assert_eq!(found(&inline), found(&sync), "{}: the issues without threads", e.key);
+}
+
+#[test]
+fn the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the_same_on_the_first_example() {
+    same_analysis_on_a_worker_inline_and_synchronously(&openecraft_core::sample::EXAMPLES[0]);
+}
+
+#[test]
+fn the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the_same_on_every_example() {
+    for e in openecraft_core::sample::EXAMPLES.iter() {
+        same_analysis_on_a_worker_inline_and_synchronously(e);
+    }
+}
+
+/// A Draw that only counts what it is given.
+#[derive(Default)]
+struct Count(usize);
+
+impl openecraft_core::render::Draw for Count {
+    fn line(&mut self, _: openecraft_core::geom::P, _: openecraft_core::geom::P, _: f32, _: openecraft_core::render::Ink, _: bool) {
+        self.0 += 1;
+    }
+    fn poly(&mut self, _: &[openecraft_core::geom::P], _: bool, _: f32, _: openecraft_core::render::Ink, _: bool) {
+        self.0 += 1;
+    }
+    fn circle(&mut self, _: openecraft_core::geom::P, _: f32, _: f32, _: openecraft_core::render::Ink, _: bool) {
+        self.0 += 1;
+    }
+    fn text(&mut self, _: openecraft_core::geom::P, _: &str, _: f32, _: openecraft_core::symbols::Anchor, _: openecraft_core::render::VAnchor, _: openecraft_core::render::Ink) {
+        self.0 += 1;
+    }
+}
+
+/// Draws every page and asks for every report with the analysis the session shows.
+fn read_everything(s: &Session, plugins: &Plugins) {
+    let opts = openecraft_core::render::Opts::default();
+    for page in 0..s.prj.pages.len() {
+        openecraft_core::render::draw_page(&mut Count::default(), &s.prj, &s.index, &s.analysis, page, &opts);
+    }
+    for r in plugins.reports() {
+        let _ = s.analysis.report(&s.prj, openecraft_core::model::ReportId::new(&r.name));
+    }
+    for i in &s.analysis.issues {
+        let _ = i.target.and_then(|(p, id)| s.prj.pages.get(p).and_then(|pg| pg.symbols.iter().find(|y| y.id == id)));
+    }
+}
+
+#[test]
+fn readers_never_see_an_analysis_that_names_places_the_project_no_longer_has() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let page = s.prj.pages.iter().position(|p| p.symbols.len() > 1).expect("a page with symbols");
+    // A move keeps the places: the analysis before is read as it is.
+    s.edit(openecraft_core::engine::Origin::default(), "move", |p| p.pages[page].symbols[0].pos.x += 3.0);
+    s.refresh(&plugins, false);
+    assert!(!s.analysis_current() && s.analysis.id != 0, "the analysis before stays");
+    read_everything(&s, &plugins);
+    // A deleted device, page or wire changes them: the views get an empty analysis until the build lands.
+    type Deletion = (&'static str, Box<dyn Fn(&mut Project)>);
+    let deletions: Vec<Deletion> = vec![
+        ("a device", Box::new(move |p| drop(p.pages[page].symbols.remove(0)))),
+        ("a page", Box::new(move |p| drop(p.pages.remove(page)))),
+        ("a wire", Box::new(|p| {
+            if let Some(pg) = p.pages.iter_mut().find(|pg| !pg.wires.is_empty()) {
+                pg.wires.remove(0);
+            }
+        })),
+    ];
+    for (what, delete) in deletions {
+        settle(&mut s, &plugins, &queue);
+        let before = s.analysis.id;
+        s.edit(openecraft_core::engine::Origin::default(), "delete", |p| delete(p));
+        s.refresh(&plugins, false);
+        assert!(s.checking() && !s.analysis_current(), "{what}: the build is not done");
+        assert_eq!(s.analysis.id, 0, "{what}: the analysis of before names places that are gone");
+        assert_ne!(before, 0);
+        read_everything(&s, &plugins);
+        settle(&mut s, &plugins, &queue);
+        assert!(s.analysis_current() && s.analysis.id != 0, "{what}: the new analysis is shown");
+        assert_eq!(digest(&s.analysis), digest(&QueryDb::default().analyse(&s.prj)), "{what}");
+        read_everything(&s, &plugins);
+    }
+}
+
+#[test]
+fn analysis_now_builds_what_a_command_that_writes_needs() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let page = s.prj.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
+    s.edit(openecraft_core::engine::Origin::default(), "delete", |p| drop(p.pages[page].symbols.remove(0)));
+    s.refresh(&plugins, false);
+    assert_eq!(s.analysis.id, 0);
+    s.analysis_now(&plugins);
+    assert!(s.analysis_current() && s.analysis.id != 0, "built at once, here");
+    assert_eq!(digest(&s.analysis), digest(&QueryDb::default().analyse(&s.prj)));
+    settle(&mut s, &plugins, &queue);
+    assert!(!s.checking());
+}
+
+#[test]
+fn the_plugins_changing_while_a_build_runs_builds_again() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    s.invalidate();
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(!s.analysis_current() || s.checking(), "the result of before the change is not trusted");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.analysis_current());
+}
+
+#[test]
+fn a_new_project_drops_the_checks_of_the_old_one() {
+    let (plugins, calls) = counting_plugins();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "Old");
+    s.refresh(&plugins, false);
+    assert!(s.checking());
+    calls.lock().unwrap().clear();
+    s.replace(demo_project(), None, None);
+    assert!(!s.checking());
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(calls.lock().unwrap().iter().all(|(_, name)| name != "Old"), "the checks of the old project never ran");
+}
+
+/// A report that tells on which thread it ran and gives the name of the project.
+struct Tally(Calls);
+
+impl openecraft_api::Plugin for Tally {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "tally".into(), name: openecraft_api::Text::Borrowed("Tally"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.report("tally_report", "Tally", move |prj, _| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            let mut table = openecraft_core::table::Table::new(["Name"]);
+            table.push(vec![prj.info.name.clone()], None);
+            Ok(table)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_report_is_made_beside_the_window_and_follows_the_edits() {
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Tally(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let (id, here) = (openecraft_core::model::ReportId::new("tally_report"), std::thread::current().id());
+    assert!(s.report(id).is_none(), "the table is not made in the frame that asks for it");
+    assert!(calls.lock().unwrap().is_empty() && queue.lock().unwrap().len() == 1);
+    assert!(s.report(id).is_none() && queue.lock().unwrap().len() == 1, "asking again starts no second job");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    let table = s.report(id).expect("the table is ready");
+    assert!(table.to_csv_bom().contains(&s.prj.info.name));
+    assert!(queue.lock().unwrap().is_empty(), "nothing more to make");
+    // An edit: the table before is shown until the analysis of the edit is there, which brings the new one.
+    let name = s.prj.info.name.clone();
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    assert!(s.report(id).expect("the earlier table").to_csv_bom().contains(&name));
+    assert_eq!(queue.lock().unwrap().len(), 1, "only the build of the analysis is waiting");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.report(id).expect("the new table").to_csv_bom().contains("Edited"));
+    assert!(queue.lock().unwrap().is_empty());
+    assert!(calls.lock().unwrap().iter().all(|(t, _)| *t != here), "no report ran on the thread of the window");
+}
+
+#[test]
+fn without_a_runner_a_report_is_made_at_once() {
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Tally(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let table = s.report(openecraft_core::model::ReportId::new("tally_report")).expect("made at once");
+    assert!(table.to_csv_bom().contains(&s.prj.info.name));
+}
+
+#[test]
+fn a_report_the_registry_does_not_have_is_not_started_again_every_frame() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let id = openecraft_core::model::ReportId::new("removed_plugin_report");
+    assert!(s.report(id).is_none() && s.report_pending(id) && queue.lock().unwrap().len() == 1);
+    drain(&queue);
+    s.refresh(&plugins, false);
+    for _ in 0..3 {
+        assert!(s.report(id).is_none());
+        assert!(!s.report_pending(id), "no spinner for a report that is not there");
+        assert!(queue.lock().unwrap().is_empty(), "no job is started again");
+    }
+}
+
+#[test]
+fn a_build_started_for_stale_plugins_is_not_the_analysis_a_command_may_use() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    s.invalidate();
+    s.refresh(&plugins, false);
+    assert!(!queue.lock().unwrap().is_empty(), "the build runs beside the window");
+    assert!(!s.analysis_current(), "the analysis of the old plugins is not current while the build runs");
+    let id = s.analysis.id;
+    s.analysis_now(&plugins);
+    assert!(s.analysis_current() && s.analysis.id != id, "built here at once");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.analysis_current());
+}
+
+#[test]
+fn the_routes_before_a_change_of_shape_stay_the_interim_routing_of_the_build() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = true;
+    let routes = s.analysis.routing.clone();
+    assert!(!routes.items.is_empty());
+    let page = s.prj.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
+    s.edit(openecraft_core::engine::Origin::default(), "delete", |p| drop(p.pages[page].symbols.remove(0)));
+    s.refresh(&plugins, false);
+    assert_eq!(s.analysis.id, 0, "the analysis shown is the empty one");
+    assert_eq!(s.earlier_routing(true), routes, "the build and the next one start from the routes of before");
+    drop(queue);
+}
+
 #[test]
 fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
     use openecraft_core::model::ReportKind;
@@ -556,8 +1866,8 @@ fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
     s.refresh(&plugins, false);
     opened(&mut s, &plugins);
     let at = s.prj.pages.len();
-    openecraft_core::ops::add_page(&mut s.prj, PageKind::Report(ReportKind::DeviceList.into()), at);
-    openecraft_core::report_blocks::continue_page(&mut s.prj, &s.analysis, at, true).unwrap();
+    openecraft_core::ops::add_page(s.prj.legacy_mut(), PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(s.prj.legacy_mut(), &s.analysis, at, true).unwrap();
     s.commit(true);
     s.refresh(&plugins, false);
     let mine = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
@@ -565,7 +1875,7 @@ fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
     assert!(pages > 1, "a page per group");
     // A page of the block removed by hand: the block puts it back in the same undo step.
     let last = s.prj.pages.iter().rposition(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).unwrap();
-    s.prj.pages.remove(last);
+    s.prj.legacy_mut().pages.remove(last);
     s.commit(true);
     let steps = s.history.undo_steps();
     s.refresh(&plugins, false);

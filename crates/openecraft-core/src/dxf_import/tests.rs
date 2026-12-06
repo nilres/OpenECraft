@@ -19,7 +19,7 @@ fn dxf(header: &str, blocks: &str, entities: &str) -> String {
 
 fn import(text: &str, fit: bool) -> (Project, DxfImport) {
     let mut prj = Project::default();
-    let r = import_page(&mut prj, text, "Old drawing", 0, DxfOptions { fit }).unwrap();
+    let r = import_page(&mut prj, text, "Old drawing", 0, DxfOptions { fit, symbols: None }).unwrap();
     (prj, r)
 }
 
@@ -110,7 +110,7 @@ fn source_coordinates_survive_units_fitting_and_page_translation() {
 fn exported_pages_come_back() {
     let demo = demo_project();
     let page = demo.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
-    let text = crate::dxf::pages_dxf(&demo, &[page]);
+    let text = crate::dxf::pages_dxf_with(&demo, &crate::analysis::Analysis::build(&demo), &[page], true);
     let (prj, r) = import(&text, true);
     assert!(r.lines > 50 && r.texts > 5, "{r:?}");
     assert!(prj.pages[r.page].texts.iter().any(|t| t.text.contains("-K1")));
@@ -155,6 +155,80 @@ fn blocks_in_a_mirrored_block_turn_the_other_way() {
     // Turned up to (0, 10); mirroring in x leaves it there.
     let Geo::Line(a, b, _) = &geo[0].1 else { panic!("{geo:?}") };
     assert!(a.x.abs() < 0.01 && a.y.abs() < 0.01 && b.x.abs() < 0.01 && (b.y - 10.0).abs() < 0.01, "{a:?} {b:?}");
+}
+
+const BLOCKS: &str = "0 BLOCK\n2 MOTOR\n10 5\n20 5\n0 CIRCLE\n10 5\n20 5\n40 5\n0 LINE\n10 5\n20 10\n11 5\n21 20\n0 ATTDEF\n10 0\n20 0\n40 2.5\n1 M1\n2 TAG\n0 ENDBLK";
+const INSERTS: &str = "0 INSERT\n2 MOTOR\n66 1\n10 100\n20 100\n0 ATTRIB\n10 110\n20 100\n40 2.5\n1 -M1\n2 TAG\n0 ATTRIB\n10 110\n20 105\n40 2.5\n1 Pump drive\n2 DESC\n0 ATTRIB\n10 110\n20 95\n40 2.5\n1 5.5 kW\n2 RATING\n0 ATTRIB\n10 110\n20 90\n40 2.5\n1 red\n2 COLOR\n0 SEQEND
+     0 INSERT\n2 MOTOR\n66 1\n10 200\n20 100\n50 90\n0 ATTRIB\n10 210\n20 100\n40 2.5\n1 -M2\n2 name\n0 SEQEND";
+
+fn import_symbols(map: Option<AttMap>) -> (Project, DxfImport) {
+    let mut prj = Project::default();
+    let r = import_page(&mut prj, &dxf("", BLOCKS, INSERTS), "Old drawing", 0, DxfOptions { fit: false, symbols: map }).unwrap();
+    (prj, r)
+}
+
+#[test]
+fn blocks_become_symbols_and_attributes_tags() {
+    let (prj, r) = import_symbols(Some(AttMap::default()));
+    assert_eq!(r.symbols, 2);
+    // One definition for both references: the block's circle and line.
+    let def = prj.symbols.iter().find(|s| s.name == "MOTOR").unwrap();
+    assert_eq!(prj.symbols.len(), 1);
+    assert_eq!(def.prims.len(), 2);
+    assert!(def.prims.iter().any(|q| matches!(q, crate::symbols::Prim::Circle { .. })));
+    assert!(def.prims.iter().any(|q| matches!(q, crate::symbols::Prim::Line { .. })));
+    let page = &prj.pages[r.page];
+    let (m1, m2) = (&page.symbols[0], &page.symbols[1]);
+    assert_eq!((m1.sym.as_str(), m1.tag.as_str(), m1.function_text.as_str()), (def.key.as_str(), "-M1", "Pump drive"));
+    assert_eq!(prj.devices["-M1"].values["device.technical"], "5.5 kW");
+    // Names of attributes are not case sensitive; 90 degrees counter-clockwise are 3 quarter turns clockwise.
+    assert_eq!((m2.tag.as_str(), m2.rot), ("-M2", 3));
+    // 100 mm to the right on the drawing are 100 mm on the page.
+    assert!((m2.pos.x - m1.pos.x - 100.0).abs() < 0.01 && (m2.pos.y - m1.pos.y).abs() < 0.01);
+    // The attribute without a mapping stays a text, the block's geometry is no page graphics.
+    assert_eq!(page.texts.iter().map(|t| t.text.as_str()).collect::<Vec<_>>(), vec!["red"]);
+    assert_eq!(r.lines, 0);
+}
+
+#[test]
+fn attribute_mapping_can_be_chosen() {
+    assert!(AttMap::parse("COLOR=colour").is_err());
+    let (prj, r) = import_symbols(Some(AttMap::parse("COLOR=function_text,DESC=device.description,TAG=tag,RATING=part").unwrap()));
+    let s = &prj.pages[r.page].symbols[0];
+    assert_eq!((s.tag.as_str(), s.function_text.as_str()), ("-M1", "red"));
+    assert_eq!(prj.devices["-M1"].values["device.description"], "Pump drive");
+    assert_eq!(prj.devices["-M1"].parts[0].number, "5.5 kW");
+    assert!(AttMap::parse("TAG").is_err());
+}
+
+#[test]
+fn without_the_option_blocks_stay_graphics() {
+    let (prj, r) = import_symbols(None);
+    assert_eq!((r.symbols, prj.symbols.len()), (0, 0));
+    assert_eq!((r.lines, r.shapes), (2, 4));
+}
+
+#[test]
+fn scaled_references_stay_graphics() {
+    let text = dxf("", BLOCKS, "0 INSERT\n2 MOTOR\n10 0\n20 0\n41 2\n42 2");
+    let mut prj = Project::default();
+    let r = import_page(&mut prj, &text, "x", 0, DxfOptions { fit: false, symbols: Some(AttMap::default()) }).unwrap();
+    assert_eq!((r.symbols, prj.symbols.len()), (0, 0));
+    assert!(r.lines > 0);
+}
+
+#[test]
+fn import_keeps_existing_device_data_and_parts_once() {
+    let ins = |x: i32| format!("0 INSERT\n2 MOTOR\n66 1\n10 {x}\n20 0\n0 ATTRIB\n1 -M1\n2 TAG\n0 ATTRIB\n1 5.5 kW\n2 RATING\n0 ATTRIB\n1 ABC-1\n2 PART\n0 SEQEND");
+    let text = dxf("", BLOCKS, &format!("{}\n{}", ins(0), ins(50)));
+    let mut prj = Project::default();
+    prj.devices.entry("-M1".into()).or_default().values.insert("device.technical".into(), "7.5 kW".into());
+    let opts = || DxfOptions { fit: false, symbols: Some(AttMap::default()) };
+    import_page(&mut prj, &text, "x", 0, opts()).unwrap();
+    import_page(&mut prj, &text, "x", 0, opts()).unwrap();
+    let dev = &prj.devices["-M1"];
+    assert_eq!(dev.values["device.technical"], "7.5 kW");
+    assert_eq!(dev.parts.iter().filter(|r| r.number == "ABC-1").count(), 1);
 }
 
 /// Where a point of the drawing lies on the page.
@@ -220,7 +294,7 @@ fn curves_stay_curves_on_the_layers_of_the_drawing() {
     assert_eq!(page.texts[0].layer, "NOPLOT");
     // A second import uses the layers the project has.
     let mut prj2 = prj.clone();
-    import_page(&mut prj2, &text, "Again", 1, DxfOptions { fit: false }).unwrap();
+    import_page(&mut prj2, &text, "Again", 1, DxfOptions { fit: false, symbols: None }).unwrap();
     assert_eq!(prj2.layers.len(), 3);
 }
 
@@ -285,7 +359,7 @@ fn elements_on_layer_0_of_a_block_take_the_layer_of_its_reference() {
 #[test]
 fn layers_are_matched_in_any_case() {
     let mut prj = Project::default();
-    prj.layers.push(crate::model::graphics::Layer { name: "Wires".into(), visible: true, locked: false, print: true, color: None });
+    prj.layers.push(crate::model::graphics::Layer { name: "Wires".into(), visible: true, locked: false, print: true, color: None, ..Default::default() });
     let r = import_page(&mut prj, &dxf("", "", "0 LINE\n8 WIRES\n10 0\n20 0\n11 100\n21 0\n0 LINE\n8 wires\n10 0\n20 10\n11 100\n21 10"), "x", 0, DxfOptions::default()).unwrap();
     assert_eq!((prj.layers.len(), r.layers.clone()), (1, vec!["Wires".to_string()]));
     assert!(prj.pages[r.page].shapes.iter().all(|s| s.layer == "Wires"));
@@ -304,11 +378,11 @@ fn white_layers_keep_the_default_colour() {
 fn layers_of_an_own_export_come_back() {
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
-    prj.layers.push(crate::model::graphics::Layer { name: "My wires".into(), visible: true, locked: false, print: true, color: None });
+    prj.layers.push(crate::model::graphics::Layer { name: "My wires".into(), visible: true, locked: false, print: true, color: None, ..Default::default() });
     let id = prj.new_id();
     prj.pages[page].shapes.push(Shape { id, kind: ShapeKind::Line, a: p(30.0, 30.0), b: p(80.0, 30.0), layer: "My wires".into(), ..Default::default() });
     let before = prj.layers.clone();
-    let text = crate::dxf::pages_dxf(&prj, &[page]);
+    let text = crate::dxf::pages_dxf_with(&prj, &crate::analysis::Analysis::build(&prj), &[page], true);
     for _ in 0..2 {
         let r = import_page(&mut prj, &text, "Again", page, DxfOptions::default()).unwrap();
         // The layers by kind of the export are the default layer, a project layer
@@ -325,7 +399,7 @@ fn layers_of_an_own_export_come_back() {
 #[test]
 fn symbols_as_blocks_come_back_like_exploded_ones() {
     let demo = demo_project();
-    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let an = crate::analysis::Analysis::build(&demo);
     let page = demo.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
     let (blocks, a) = import(&crate::dxf::pages_dxf_with(&demo, &an, &[page], true), true);
     let (exploded, b) = import(&crate::dxf::pages_dxf_with(&demo, &an, &[page], false), true);

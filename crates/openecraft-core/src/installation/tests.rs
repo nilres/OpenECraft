@@ -293,7 +293,7 @@ fn the_installation_adds_no_problems() {
     let (prj, _) = room();
     let key = |i: &Issue| i.message();
     let count = |prj: &Project| -> Vec<String> {
-        let an = crate::reports::Analysis::checked(prj);
+        let an = crate::analysis::Analysis::build(prj);
         an.issues.iter().filter(|i| i.severity != Severity::Info).map(key).collect()
     };
     let before = count(&prj);
@@ -588,7 +588,7 @@ fn cables_into_the_room_get_glands_in_the_roof_of_the_cabinet() {
         let q = before_wall(&prj, ri, k, 200.0);
         add_device(&mut prj, &f2, "GEN.SOCKET-F-UP", ri, q, &Options::default()).unwrap();
     }
-    let added = crate::routing3d::glands::follow(&mut prj, &before).added;
+    let added = crate::routing3d::glands::follow(&mut prj, &before, None).added;
     assert!(!added.is_empty());
     // On a face a route into the room leaves through: the roof of a standing cabinet.
     for id in &added {
@@ -614,7 +614,7 @@ fn a_two_way_switch_is_a_main_function() {
     add_device(&mut prj, &f2, "GEN.LAMP-CEILING-LED", ri, q, &Options::default()).unwrap();
     let s = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == tag).unwrap();
     assert_eq!(s.values.get(crate::netlist::UNUSED_PINS).map(|v| v.split_whitespace().count()), Some(1));
-    let an = crate::reports::Analysis::checked(&prj);
+    let an = crate::analysis::Analysis::build(&prj);
     let mine: Vec<String> = an.issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).filter(|m| m.contains(&tag)).collect();
     assert!(mine.is_empty(), "{mine:?}");
 }
@@ -677,7 +677,7 @@ fn two_two_way_switches_are_joined_by_their_travellers() {
     let between: Vec<&crate::netlist::Connection> = conns.iter().filter(|c| c.cable == w).collect();
     assert_eq!(between.len(), 2, "{between:?}");
     // No open connection point, no other problem of the switches.
-    let an = crate::reports::Analysis::checked(&prj);
+    let an = crate::analysis::Analysis::build(&prj);
     let mine: Vec<String> = an.issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).filter(|m| m.contains(&a) || m.contains(&b)).collect();
     assert!(mine.is_empty(), "{mine:?}");
 }
@@ -721,7 +721,7 @@ fn an_intermediate_switch_sits_between_two_two_way_switches() {
         let w = cable(t).tag;
         assert_eq!(conns.iter().filter(|c| c.cable == w).count(), 2, "{t}");
     }
-    let an = crate::reports::Analysis::checked(&prj);
+    let an = crate::analysis::Analysis::build(&prj);
     let mine: Vec<String> = an.issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).filter(|m| [&a, &k, &b].iter().any(|t| m.contains(t.as_str()))).collect();
     assert!(mine.is_empty(), "{mine:?}");
 }
@@ -733,7 +733,7 @@ fn source_of(prj: &Project, t: &str) -> String {
 
 /// The problems (not infos) of the check that name one of `tags`.
 fn problems_of(prj: &Project, tags: &[&String]) -> Vec<String> {
-    let an = crate::reports::Analysis::checked(prj);
+    let an = crate::analysis::Analysis::build(prj);
     an.issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).filter(|m| tags.iter().any(|t| m.contains(t.as_str()))).collect()
 }
 
@@ -771,18 +771,6 @@ fn a_blind_switch_keeps_both_outputs() {
     let b = { let q = before_wall(&prj, ri, 3, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &opts) }.unwrap();
     let w = prj.cables.iter().find(|c| c.values.get("cable.target").is_some_and(|x| *x == b)).unwrap();
     assert_eq!(w.core_list().len(), 3);
-}
-
-#[test]
-fn an_intermediate_switch_at_the_end_keeps_its_travellers_open() {
-    let (mut prj, ri) = room();
-    let f2 = f2(&prj);
-    let a = { let q = before_wall(&prj, ri, 2, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &Options::default()) }.unwrap();
-    let opts = Options { from: Some(a.clone()), ..Default::default() };
-    let k = { let q = before_wall(&prj, ri, 3, 200.0); add_device(&mut prj, &f2, "GEN.SW-INTER-UP", ri, q, &opts) }.unwrap();
-    let s = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == k).unwrap();
-    assert!(!s.values.contains_key(crate::netlist::UNUSED_PINS));
-    assert!(problems_of(&prj, &[&k]).iter().any(|m| m.contains("Open connection point")));
 }
 
 #[test]

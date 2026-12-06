@@ -4,8 +4,8 @@
 //! cabinets that plans or generates a whole project from a few answers.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::grid;
 use openecraft_core::model::Project;
 use openecraft_core::project_wizard::{self as wizard, Wizard};
@@ -20,7 +20,8 @@ impl Plugin for GridOperator {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -31,20 +32,6 @@ const WIZARD: crate::params::Param = param(
 );
 
 pub static COMMANDS: &[Spec] = &[
-    Spec {
-        name: "grid_settings",
-        help: tr_const!("Shows or changes the country, the grid operator and the site of the project and the module spaces of the distribution to keep free"),
-        params: &[
-            optional("country", Kind::Str, tr_const!("Country of the site, e.g. DE (empty: no grid connection)")),
-            optional("operator", Kind::Str, tr_const!("Profile id of the grid operator, e.g. de-netze-bw (empty: national rules only)")),
-            optional("operator_name", Kind::Str, tr_const!("Name of a grid operator without a profile: the project gets a profile of its own for it, with the national rules")),
-            optional("street", Kind::Str, tr_const!("Street and number of the site")),
-            optional("postcode", Kind::Str, tr_const!("Postcode of the site")),
-            optional("town", Kind::Str, tr_const!("Town of the site")),
-            optional("reserve", Kind::Num, tr_const!("Module spaces of the distribution to keep free, %")),
-        ],
-        run: grid_settings,
-    },
     Spec {
         name: "grid_operators",
         help: tr_const!("Lists the countries with national rules and the grid operators of a country; with a postcode or a town those that serve it"),
@@ -60,12 +47,6 @@ pub static COMMANDS: &[Spec] = &[
         help: tr_const!("Shows the rules in effect for the project: the national ones with those of the grid operator, their documents and notes"),
         params: &[],
         run: grid_requirements,
-    },
-    Spec {
-        name: "import_grid_profiles",
-        help: tr_const!("Takes grid operator profiles (JSON: one profile or a list) into the project, in the place of those of the same id"),
-        params: &[param("json", Kind::Str, tr_const!("The profiles as JSON text"))],
-        run: import_grid_profiles,
     },
     Spec {
         name: "export_grid_profiles",
@@ -93,6 +74,30 @@ pub static COMMANDS: &[Spec] = &[
     },
 ];
 
+/// The commands that change the project, through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "grid_settings",
+        help: tr_const!("Shows or changes the country, the grid operator and the site of the project and the module spaces of the distribution to keep free"),
+        params: &[
+            optional("country", Kind::Str, tr_const!("Country of the site, e.g. DE (empty: no grid connection)")),
+            optional("operator", Kind::Str, tr_const!("Profile id of the grid operator, e.g. de-netze-bw (empty: national rules only)")),
+            optional("operator_name", Kind::Str, tr_const!("Name of a grid operator without a profile: the project gets a profile of its own for it, with the national rules")),
+            optional("street", Kind::Str, tr_const!("Street and number of the site")),
+            optional("postcode", Kind::Str, tr_const!("Postcode of the site")),
+            optional("town", Kind::Str, tr_const!("Town of the site")),
+            optional("reserve", Kind::Num, tr_const!("Module spaces of the distribution to keep free, %")),
+        ],
+        run: grid_settings,
+    },
+    CtxSpec {
+        name: "import_grid_profiles",
+        help: tr_const!("Takes grid operator profiles (JSON: one profile or a list) into the project, in the place of those of the same id"),
+        params: &[param("json", Kind::Str, tr_const!("The profiles as JSON text"))],
+        run: import_grid_profiles,
+    },
+];
+
 fn profile_json(p: &grid::Profile) -> Value {
     json!({
         "id": p.id,
@@ -117,48 +122,50 @@ fn settings(prj: &Project) -> Value {
     })
 }
 
-fn grid_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    if let Some(c) = a.str("country") {
-        prj.grid.country = c.trim().to_uppercase();
-    }
-    if let Some(o) = a.str("operator") {
-        let o = o.trim();
-        let lib = grid::library(prj);
-        if !o.is_empty() && !lib.iter().any(|p| p.id == o && !grid::is_national(p)) {
-            return Err(tr_fmt!("No grid operator profile {}", o));
+fn grid_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        if let Some(c) = a.str("country") {
+            prj.grid.country = c.trim().to_uppercase();
         }
-        if let Some(p) = lib.iter().find(|p| p.id == o) {
-            prj.grid.country = p.country.clone();
-        }
-        prj.grid.operator = o.to_string();
-    }
-    if let Some(name) = a.str("operator_name").map(str::trim).filter(|n| !n.is_empty()) {
-        if prj.grid.country.is_empty() {
-            return Err(tr_fmt!("The project has no country: set it with {}", "grid_settings"));
-        }
-        let lib = grid::library(prj);
-        prj.grid.operator = match grid::operator_named(&lib, &prj.grid.country, name) {
-            Some(p) => p.id.clone(),
-            None => {
-                let p = grid::own_profile(&lib, &prj.grid.country, name);
-                let id = p.id.clone();
-                grid::add_profiles(prj, vec![p]);
-                id
+        if let Some(o) = a.str("operator") {
+            let o = o.trim();
+            let lib = grid::library(prj);
+            if !o.is_empty() && !lib.iter().any(|p| p.id == o && !grid::is_national(p)) {
+                return Err(tr_fmt!("No grid operator profile {}", o));
             }
-        };
-    }
-    for (name, field) in [("street", &mut prj.grid.site.street), ("postcode", &mut prj.grid.site.postcode), ("town", &mut prj.grid.site.town)] {
-        if let Some(v) = a.str(name) {
-            *field = v.trim().to_string();
+            if let Some(p) = lib.iter().find(|p| p.id == o) {
+                prj.grid.country = p.country.clone();
+            }
+            prj.grid.operator = o.to_string();
         }
-    }
-    if let Some(r) = a.num("reserve") {
-        if !(0.0..=100.0).contains(&r) {
-            return Err(tr_fmt!("{} must lie between {} and {}", "reserve", 0, 100));
+        if let Some(name) = a.str("operator_name").map(str::trim).filter(|n| !n.is_empty()) {
+            if prj.grid.country.is_empty() {
+                return Err(tr_fmt!("The project has no country: set it with {}", "grid_settings"));
+            }
+            let lib = grid::library(prj);
+            prj.grid.operator = match grid::operator_named(&lib, &prj.grid.country, name) {
+                Some(p) => p.id.clone(),
+                None => {
+                    let p = grid::own_profile(&lib, &prj.grid.country, name);
+                    let id = p.id.clone();
+                    grid::add_profiles(prj, vec![p]);
+                    id
+                }
+            };
         }
-        prj.grid.reserve = r;
-    }
-    Ok(settings(prj))
+        for (name, field) in [("street", &mut prj.grid.site.street), ("postcode", &mut prj.grid.site.postcode), ("town", &mut prj.grid.site.town)] {
+            if let Some(v) = a.str(name) {
+                *field = v.trim().to_string();
+            }
+        }
+        if let Some(r) = a.num("reserve") {
+            if !(0.0..=100.0).contains(&r) {
+                return Err(tr_fmt!("{} must lie between {} and {}", "reserve", 0, 100));
+            }
+            prj.grid.reserve = r;
+        }
+        Ok(settings(prj))
+    })
 }
 
 fn grid_operators(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -190,11 +197,13 @@ fn grid_requirements(prj: &mut Project, _: &Args) -> Result<Value, String> {
     }))
 }
 
-fn import_grid_profiles(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let list = grid::import(a.req("json"))?;
-    let ids: Vec<String> = list.iter().map(|p| p.id.clone()).collect();
-    grid::add_profiles(prj, list);
-    Ok(json!({"imported": ids}))
+fn import_grid_profiles(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let list = grid::import(a.req("json"))?;
+        let ids: Vec<String> = list.iter().map(|p| p.id.clone()).collect();
+        grid::add_profiles(prj, list);
+        Ok(json!({"imported": ids}))
+    })
 }
 
 fn export_grid_profiles(prj: &mut Project, a: &Args) -> Result<Value, String> {

@@ -56,7 +56,7 @@ fn the_scale_fits_the_board_on_the_sheet() {
 #[test]
 fn the_demo_harness_draws_as_svg() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let nb = layout(&prj, &an, "-WH1").unwrap();
     assert!(nb.branches.len() >= 2);
     assert_eq!(nb.description, "Door harness +CAB1");
@@ -90,7 +90,7 @@ fn short_branches_are_drawn_longer_and_long_and_short_alternate() {
 #[test]
 fn tables_do_not_overlap() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let nb = layout(&prj, &an, "-WH1").unwrap();
     let n = scale(&nb);
     let pl = placement(&nb, n);

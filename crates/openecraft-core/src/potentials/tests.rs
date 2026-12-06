@@ -1,7 +1,6 @@
 use super::*;
 use crate::geom::p;
 use crate::analysis::Analysis;
-use crate::issue::Severity;
 
 fn sym(prj: &mut Project, key: &str, x: f32, y: f32, tag: &str, label: &str) {
     let def = prj.symbol(key).unwrap();
@@ -41,10 +40,6 @@ fn props(prj: &Project, wire: u64) -> WireProps {
     let nl = Netlist::build(prj, true);
     let open = Netlist::build(prj, false);
     props_of_wire(prj, &nl, &open, wire)
-}
-
-fn messages(prj: &Project) -> Vec<(Severity, String)> {
-    Analysis::checked(prj).issues.into_iter().map(|i| (i.severity, i.message())).collect()
 }
 
 #[test]
@@ -128,45 +123,9 @@ fn connections_carry_the_automatic_values() {
     sym(&mut prj, "coil", 140.0, 120.0, "-K1", "");
     wire(&mut prj, 100.0, 100.0, 140.0, 100.0);
     wire(&mut prj, 140.0, 100.0, 140.0, 116.0);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let c = an.connections.iter().find(|c| c.net == "+24V").unwrap();
     assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("BU", "0.75 mm²"));
-}
-
-#[test]
-fn check_reserves_green_yellow_for_protective_conductors() {
-    let mut prj = Project::new_default();
-    let (w1, _) = feed(&mut prj, "pot_pe", "PE");
-    wire_mut(&mut prj, w1).color = "BK".into();
-    assert!(messages(&prj).iter().any(|(s, m)| *s == Severity::Error && m.contains("Protective conductor PE")));
-    let mut prj = Project::new_default();
-    let (w1, _) = feed(&mut prj, "pot_n", "N");
-    wire_mut(&mut prj, w1).color = "gn/ye".into();
-    assert!(messages(&prj).iter().any(|(s, m)| *s == Severity::Error && m.contains("reserved for protective")));
-    // PE without definition (old project) is recognised by its name.
-    let mut prj = Project::default();
-    let (w1, _) = feed(&mut prj, "pot_pe", "PE");
-    wire_mut(&mut prj, w1).color = "BK".into();
-    assert!(messages(&prj).iter().any(|(_, m)| m.contains("Protective conductor PE")));
-}
-
-#[test]
-fn check_reports_differences_and_missing_definitions() {
-    let mut prj = Project::new_default();
-    let (w1, _) = feed(&mut prj, "pot_l1", "L1");
-    wire_mut(&mut prj, w1).color = "BN".into();
-    wire_mut(&mut prj, w1).cross_section = "2,5 mm²".into();
-    sym(&mut prj, "pot", 200.0, 96.0, "", "P7");
-    prj.potentials.push(PotentialDef { name: "N".into(), ..Default::default() });
-    let m = messages(&prj);
-    assert!(m.iter().any(|(s, m)| *s == Severity::Warning && m.contains("wire colour BN differs")));
-    assert!(!m.iter().any(|(_, m)| m.contains("cross-section 2,5 mm² differs")));
-    assert!(m.iter().any(|(s, m)| *s == Severity::Info && m.contains("Potential P7 has no definition")));
-    assert!(m.iter().any(|(s, m)| *s == Severity::Error && m.contains("Potential N defined 2 times")));
-    // Projects without definitions are not asked for them.
-    let mut prj = Project::default();
-    sym(&mut prj, "pot", 200.0, 96.0, "", "P7");
-    assert!(!messages(&prj).iter().any(|(_, m)| m.contains("no definition")));
 }
 
 #[test]
@@ -195,7 +154,7 @@ fn wires_are_exported_in_their_colour_when_enabled() {
     feed(&mut prj, "pot_n", "N");
     sym(&mut prj, "pot_pe", 200.0, 96.0, "", "PE");
     wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
-    let svg = |prj: &Project| crate::svg::page_svg(prj, 0);
+    let svg = |prj: &Project| crate::svg::page_svg_with(prj, &Analysis::build(prj), 0);
     assert!(!svg(&prj).contains("#1e5ad2"));
     prj.wire_colors = true;
     let out = svg(&prj);

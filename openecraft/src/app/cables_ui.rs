@@ -4,8 +4,11 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use crate::session::Session;
+use openecraft_core::engine::Origin;
 use openecraft_core::model::*;
-use openecraft_core::{ops, parts, structure, wirenum};
+use openecraft_core::{ops, parts::{self, PartsDb}, structure, wirenum};
+
 use egui::RichText;
 
 /// Example format of the wire numbering (a format, not a text to translate).
@@ -27,42 +30,55 @@ fn cable_tag_input(ui:&mut egui::Ui,cable:&Cable)->Option<String> {
     None
 }
 
-impl App {
-    pub(super) fn cables_pane(&mut self, ui: &mut egui::Ui) {
+/// What the pane asks of the app after drawing.
+#[derive(Default)]
+pub(super) struct CablesOut {
+    /// Reason a cable could not be renamed.
+    pub errors: Vec<String>,
+    /// Show the cable overview report.
+    pub overview: bool,
+}
+
+/// Draws the pane; `parts_db` offers the cable parts.
+pub(super) fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui) -> CablesOut {
+    let mut out = CablesOut::default();
+    {
         let mut renamed: Vec<(u64, String)> = Vec::new();
         let mut remove = None;
         let mut picked: Vec<String> = Vec::new();
         let mut recored: Vec<(String, Vec<String>)> = Vec::new();
         let mut article_changes=Vec::new();
-        let mut overview = false;
         let mut used: std::collections::HashMap<String, std::collections::BTreeSet<String>> = Default::default();
-        for w in self.session.prj.pages.iter().flat_map(|pg| pg.wires.iter()).filter(|w| !w.cable.is_empty()) {
+        for w in session.prj.pages.iter().flat_map(|pg| pg.wires.iter()).filter(|w| !w.cable.is_empty()) {
             used.entry(w.cable.clone()).or_default().insert(w.core.clone());
         }
         let mut bus_links: std::collections::HashMap<String, usize> = Default::default();
-        for l in self.session.prj.plc.connections.iter().filter(|l| !l.cable.is_empty()) {
+        for l in session.prj.plc.connections.iter().filter(|l| !l.cable.is_empty()) {
             *bus_links.entry(l.cable.clone()).or_default() += 1;
         }
-        let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
+        let structure = structure::page_structure(&session.prj.pages[session.page]);
+        let mut add = false;
+        let mut cables = session.prj.cables.clone();
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("New cable")).on_hover_text(tr("In the structure of the current page")).clicked() {
-                    ops::add_cable(&mut self.session.prj, &structure);
+                    add = true;
                 }
                 if icons::text_button(ui, Icon::Report, tr("Cable overview")).clicked() {
-                    overview = true;
+                    out.overview = true;
                 }
                 ui.weak(tr("Assign wires: select them in the schematic › Assign to cable."));
             });
             ui.separator();
-            let cable_parts = parts::group_choices(&self.session.prj.parts, Some(&self.parts_db), "Cables");
+            let prj = &session.prj;
+            let cable_parts = parts::group_choices(&prj.parts, Some(parts_db), "Cables");
             egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
                 egui::Grid::new("cables").striped(true).num_columns(10).spacing([8.0, 4.0]).show(ui, |ui| {
                     for h in [tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
-                    for (i, c) in self.session.prj.cables.iter_mut().enumerate() {
+                    for (i, c) in cables.iter_mut().enumerate() {
                         let old = c.tag.clone();
                         let old_part=c.part.clone();
                         if let Some(tag)=cable_tag_input(ui,c) {renamed.push((c.id,tag));}
@@ -106,32 +122,39 @@ impl App {
                         if c.part!=old_part {article_changes.push((old,old_part,c.part.clone()));}
                     }
                 });
-                if self.session.prj.cables.is_empty() {
+                if cables.is_empty() {
                     ui.weak(tr("No cables defined."));
                 }
             });
         });
-        for (tag, cores) in recored {
-            ops::remap_cable_cores(&mut self.session.prj, &tag, &cores);
+        if cables != session.prj.cables {
+            session.edit(Origin::Editor, "edit_cables", |prj| prj.cables = cables);
         }
-        for (tag,old,new) in article_changes {
-            ops::retarget_cable_part_references(&mut self.session.prj,&tag,&old,&new);
+        if add {
+            session.edit(Origin::Editor, "add_cable", |prj| ops::add_cable(prj, &structure));
+        }
+        for (tag, cores) in recored {
+            session.edit(Origin::Editor, "remap_cable_cores", |prj| ops::remap_cable_cores(prj, &tag, &cores));
+        }
+        for (tag, old, new) in article_changes {
+            session.edit(Origin::Editor, "retarget_cable_part", |prj| ops::retarget_cable_part_references(prj, &tag, &old, &new));
         }
         for (id, new) in renamed {
-            if let Err(error)=ops::rename_project_cable(&mut self.session.prj,id,&new) {self.notify_error(ui.ctx(),error);}
+            if let Err(error) = session.edit(Origin::Editor, "rename_cable", |prj| ops::rename_project_cable(prj, id, &new)) {
+                out.errors.push(error);
+            }
         }
         if let Some(i) = remove {
-            ops::remove_cable(&mut self.session.prj, i);
+            session.edit(Origin::Editor, "remove_cable", |prj| ops::remove_cable(prj, i));
         }
         for n in picked {
-            parts::ensure_in_project(&mut self.session.prj, &self.parts_db, &n);
-        }
-        if overview {
-            self.report_kind = ReportKind::CableOverview.into();
-            self.show_reports = true;
+            session.edit(Origin::Editor, "add_part", |prj| parts::ensure_in_project(prj, parts_db, &n));
         }
     }
+    out
+}
 
+impl App {
     pub(super) fn wire_numbering_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let (mut number, mut remove) = (false, false);
@@ -140,7 +163,7 @@ impl App {
         let numbered = nets.iter().filter(|n| !wirenum::number_of(&self.session.prj, n).is_empty()).count();
         let total = nets.len();
         ui.scope(|ui| {
-            let s = &mut self.session.prj.wire_numbering;
+            let s = &mut self.session.prj.legacy_mut().wire_numbering;
             for per in NumberPer::ALL {
                 ui.radio_value(&mut s.per, per, per.title());
             }
@@ -197,7 +220,8 @@ impl App {
             });
         });
         if number {
-            let n = wirenum::renumber(&mut self.session.prj, &self.session.analysis.open, &self.session.analysis.netlist, self.numbering_overwrite);
+            self.session.analysis_now(&self.plugins);
+            let n = wirenum::renumber(self.session.prj.legacy_mut(), &self.session.analysis.open, &self.session.analysis.netlist, self.numbering_overwrite);
             let text = match self.session.prj.wire_numbering.per {
                 NumberPer::Connection => tr_fmt!("{} connections numbered", n),
                 NumberPer::Wire => tr_fmt!("{} wires numbered", n),
@@ -205,8 +229,11 @@ impl App {
             self.notify(ctx, text);
         }
         if remove {
-            let n = wirenum::clear(&mut self.session.prj, self.numbering_overwrite);
+            let n = wirenum::clear(self.session.prj.legacy_mut(), self.numbering_overwrite);
             self.notify(ctx, tr_fmt!("Numbers removed from {} wires", n));
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

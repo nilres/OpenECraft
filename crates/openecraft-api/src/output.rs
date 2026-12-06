@@ -99,9 +99,9 @@ pub static TOOLS: &[Tool] = &[
         name: "add_page",
         help: tr_const!("Adds a page"),
         params: &[
-            optional("kind", Kind::Str, tr_const!("schematic, overview, graphic, cover, mounting or drilling (with enclosure), installation_plan (with building and level) or a report: table_of_contents, device_list, bill_of_materials, terminal_diagram, terminal_lineup, terminal_strip_overview, terminal_connections, plug_diagram, pin_connections, connection_list, device_connections, plc_assignment, potential_list, panel_wiring, cable_overview, cable_diagram, cable_connections, cable_sizing, revision_overview, harness_data, duct_fill, panel_legend, climate, marking, hose_list, pct_loops, fluid_netlist, hose_configuration, tubing_list, fluid_device_groups, electro_fluid")),
+            optional("kind", Kind::Str, tr_const!("schematic, overview, graphic, cover, mounting, drilling or model_view (with enclosure), installation_plan (with building and level) or a report: table_of_contents, device_list, bill_of_materials, terminal_diagram, terminal_lineup, terminal_strip_overview, terminal_connections, plug_diagram, pin_connections, connection_list, device_connections, plc_assignment, potential_list, panel_wiring, cable_overview, cable_diagram, cable_connections, cable_sizing, revision_overview, harness_data, duct_fill, panel_legend, climate, marking, hose_list, pct_loops, fluid_netlist, hose_configuration, tubing_list, fluid_device_groups, electro_fluid")),
             optional("template", Kind::Str, tr_const!("Page template (list_page_templates) instead of kind")),
-            optional("enclosure", Kind::Str, tr_const!("Enclosure of a mounting layout or drilling pattern page")),
+            optional("enclosure", Kind::Str, tr_const!("Enclosure of a mounting layout, drilling pattern or model view page")),
             optional("building", Kind::Str, tr_const!("Building of an installation plan page")),
             optional("level", Kind::Str, tr_const!("Level of an installation plan page: its name or number (1 = the lowest)")),
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); default: the project's")),
@@ -205,7 +205,7 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
         let scheme = prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))?;
         let t = openecraft_core::report_blocks::scheme_table(&table, Some(&scheme.form));
         let cols = openecraft_core::forms::report_columns(Some(&scheme.form), &t.headers);
-        table = openecraft_core::reports::Table {
+        table = openecraft_core::table::Table {
             headers: cols.iter().map(|&c| t.headers[c].clone()).collect(),
             widths: cols.iter().map(|&c| t.widths[c]).collect(),
             rows: t.rows.iter().map(|r| cols.iter().map(|&c| r.get(c).cloned().unwrap_or_default()).collect()).collect(),
@@ -301,8 +301,8 @@ pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&
 
 fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let report = match a.str("kind").map(|k| k.trim().to_ascii_lowercase()) {
-        Some(k) if !matches!(k.as_str(), "schematic" | "overview" | "graphic" | "graphics" | "cover" | "mounting" | "drilling" | "installation_plan") => {
-            Some(report_id(plugins, &k).map_err(|_| tr_fmt!("Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)", k))?)
+        Some(k) if !matches!(k.as_str(), "schematic" | "overview" | "graphic" | "graphics" | "cover" | "mounting" | "drilling" | "installation_plan" | "model_view") => {
+            Some(report_id(plugins, &k).map_err(|_| tr_fmt!("Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan, model_view or a report of list_reports)", k))?)
         }
         _ => None,
     };
@@ -317,10 +317,10 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             "overview" => PageKind::Overview,
             "graphic" | "graphics" => PageKind::Graphic,
             "cover" => PageKind::Cover,
-            "mounting" | "drilling" => {
-                let name = a.str("enclosure").ok_or_else(|| tr("A mounting layout or drilling pattern page needs its enclosure").to_string())?;
+            "mounting" | "drilling" | "model_view" => {
+                let name = a.str("enclosure").ok_or_else(|| tr("A mounting layout, drilling pattern or model view page needs its enclosure").to_string())?;
                 let id = prj.layout.enclosures.get(enclosure_index(prj, name)?).map(|e| e.id).unwrap_or_default();
-                if k == "mounting" { PageKind::Mounting(id) } else { PageKind::Drilling(id) }
+                match k.as_str() { "mounting" => PageKind::Mounting(id), "drilling" => PageKind::Drilling(id), _ => PageKind::Model(id) }
             }
             "installation_plan" => PageKind::InstallationPlan(plan_level(prj, a)?),
             _ => PageKind::Report(report.unwrap_or(ReportKind::DeviceList.into())),

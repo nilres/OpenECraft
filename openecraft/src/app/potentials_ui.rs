@@ -4,8 +4,8 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::tr;
-use super::App;
-use openecraft_core::model::ReportKind;
+use crate::session::Session;
+use openecraft_core::engine::Origin;
 use openecraft_core::potentials::{self, PotentialDef, PotentialKind, Preset, Source, WireProps};
 use egui::{Color32, RichText};
 use std::collections::HashMap;
@@ -78,81 +78,96 @@ pub(super) fn wire_fields(ui: &mut egui::Ui, color: &mut String, cross_section: 
     ui.end_row();
 }
 
-impl App {
-    pub(super) fn potentials_pane(&mut self, ui: &mut egui::Ui) {
-        let mut wires: HashMap<&str, usize> = HashMap::new();
-        for net in self.session.analysis.netlist.nets.iter().filter(|n| n.named) {
-            *wires.entry(net.name.as_str()).or_default() += net.wires.len();
-        }
-        let mut remove = None;
-        let mut preset = None;
-        let mut overview = false;
-        let prj = &mut self.session.prj;
-        ui.scope(|ui| {
-            ui.horizontal_wrapped(|ui| {
-                if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
-                    prj.potentials.push(PotentialDef { name: format!("P{}", prj.potentials.len() + 1), ..Default::default() });
-                }
-                ui.menu_button(tr("Load preset"), |ui| {
-                    for p in Preset::ALL {
-                        if ui.button(p.title()).clicked() {
-                            preset = Some(p);
-                            ui.close();
-                        }
+/// The fields the pane edits.
+struct Draft {
+    potentials: Vec<PotentialDef>,
+    wire_colors: bool,
+    wire_defaults: potentials::WireDefaults,
+}
+
+/// Draws the pane; true when the potential overview report is asked for. The fields edit a copy that
+/// becomes one edit of the session when it changed.
+pub(super) fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
+    let mut wires: HashMap<&str, usize> = HashMap::new();
+    for net in session.analysis.netlist.nets.iter().filter(|n| n.named) {
+        *wires.entry(net.name.as_str()).or_default() += net.wires.len();
+    }
+    let mut remove = None;
+    let mut preset = None;
+    let mut overview = false;
+    let mut prj = Draft { potentials: session.prj.potentials.clone(), wire_colors: session.prj.wire_colors, wire_defaults: session.prj.wire_defaults.clone() };
+    ui.scope(|ui| {
+        ui.horizontal_wrapped(|ui| {
+            if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
+                prj.potentials.push(PotentialDef { name: format!("P{}", prj.potentials.len() + 1), ..Default::default() });
+            }
+            ui.menu_button(tr("Load preset"), |ui| {
+                for p in Preset::ALL {
+                    if ui.button(p.title()).clicked() {
+                        preset = Some(p);
+                        ui.close();
                     }
-                });
-                if icons::text_button(ui, Icon::Report, tr("Potential overview")).clicked() {
-                    overview = true;
                 }
-                ui.separator();
-                ui.checkbox(&mut prj.wire_colors, tr("Wire colours"))
-                    .on_hover_text(tr("Draw wires in their colour (also in PDF and SVG); saved with the project"));
             });
-            ui.weak(tr("Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable."));
+            if icons::text_button(ui, Icon::Report, tr("Potential overview")).clicked() {
+                overview = true;
+            }
             ui.separator();
-            egui::ScrollArea::both().auto_shrink([false, true]).max_height(ui.available_height() - 70.0).show(ui, |ui| {
-                egui::Grid::new("potentials").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
-                    for h in [tr("Potential"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Description"), tr("Wires"), ""] {
-                        ui.label(RichText::new(h).strong());
+            ui.checkbox(&mut prj.wire_colors, tr("Wire colours"))
+                .on_hover_text(tr("Draw wires in their colour (also in PDF and SVG); saved with the project"));
+        });
+        ui.weak(tr("Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable."));
+        ui.separator();
+        egui::ScrollArea::both().auto_shrink([false, true]).max_height(ui.available_height() - 70.0).show(ui, |ui| {
+            egui::Grid::new("potentials").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Potential"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Description"), tr("Wires"), ""] {
+                    ui.label(RichText::new(h).strong());
+                }
+                ui.end_row();
+                for (i, d) in prj.potentials.iter_mut().enumerate() {
+                    ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(70.0));
+                    egui::ComboBox::from_id_salt(("potkind", i)).selected_text(d.kind.title()).show_ui(ui, |ui| {
+                        for k in PotentialKind::ALL {
+                            ui.selectable_value(&mut d.kind, k, k.title());
+                        }
+                    });
+                    ui.add(egui::TextEdit::singleline(&mut d.voltage).hint_text(tr("e.g. 400 V AC")).desired_width(110.0));
+                    ui.horizontal(|ui| color_field(ui, &mut d.color, "", "", 60.0));
+                    ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+                    ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(180.0));
+                    ui.label(wires.get(d.name.as_str()).copied().unwrap_or(0).to_string());
+                    if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
+                        remove = Some(i);
                     }
                     ui.end_row();
-                    for (i, d) in prj.potentials.iter_mut().enumerate() {
-                        ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(70.0));
-                        egui::ComboBox::from_id_salt(("potkind", i)).selected_text(d.kind.title()).show_ui(ui, |ui| {
-                            for k in PotentialKind::ALL {
-                                ui.selectable_value(&mut d.kind, k, k.title());
-                            }
-                        });
-                        ui.add(egui::TextEdit::singleline(&mut d.voltage).hint_text(tr("e.g. 400 V AC")).desired_width(110.0));
-                        ui.horizontal(|ui| color_field(ui, &mut d.color, "", "", 60.0));
-                        ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
-                        ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(180.0));
-                        ui.label(wires.get(d.name.as_str()).copied().unwrap_or(0).to_string());
-                        if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                            remove = Some(i);
-                        }
-                        ui.end_row();
-                    }
-                });
-            });
-            ui.separator();
-            ui.label(RichText::new(tr("Connections without a defined potential")).strong());
-            ui.horizontal(|ui| {
-                ui.label(tr("Colour"));
-                color_field(ui, &mut prj.wire_defaults.color, "", "", 60.0);
-                ui.label(tr("Cross-section"));
-                ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+                }
             });
         });
-        if let Some(i) = remove {
-            self.session.prj.potentials.remove(i);
-        }
-        if let Some(p) = preset {
-            self.session.prj.apply_preset(p);
-        }
-        if overview {
-            self.report_kind = ReportKind::PotentialList.into();
-            self.show_reports = true;
-        }
+        ui.separator();
+        ui.label(RichText::new(tr("Connections without a defined potential")).strong());
+        ui.horizontal(|ui| {
+            ui.label(tr("Colour"));
+            color_field(ui, &mut prj.wire_defaults.color, "", "", 60.0);
+            ui.label(tr("Cross-section"));
+            ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+        });
+    });
+    let changed = prj.potentials != session.prj.potentials || prj.wire_colors != session.prj.wire_colors || prj.wire_defaults != session.prj.wire_defaults;
+    if changed || remove.is_some() || preset.is_some() {
+        session.edit(Origin::Editor, "edit_potentials", |p| {
+            p.potentials = prj.potentials;
+            p.wire_colors = prj.wire_colors;
+            p.wire_defaults = prj.wire_defaults;
+            if let Some(i) = remove {
+                p.potentials.remove(i);
+            }
+            if let Some(pr) = preset {
+                p.apply_preset(pr);
+            }
+        });
     }
+    overview
 }
+
+#[cfg(test)]
+mod tests;

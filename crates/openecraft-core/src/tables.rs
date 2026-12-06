@@ -192,6 +192,9 @@ impl TableKind {
     }
 }
 
+mod registry;
+pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_columns, rows_in, PropColumn, ViewUnits};
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
     /// Identifies the row: device tag, first wire id of a connection, terminal symbol id.
@@ -464,8 +467,9 @@ fn symbol_at(prj: &Project, id: u64) -> Option<(usize, usize)> {
     prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().position(|s| s.id == id).map(|si| (pi, si)))
 }
 
-fn locked_error() -> String {
-    tr("The row lies on a released page").to_string()
+/// The refusal of a row on released pages: their list stays for the next revision (`crate::model::released`).
+fn locked_error(prj: &Project, pages: impl IntoIterator<Item = u64>) -> String {
+    crate::model::released::Refusal::of(prj, pages).refuse()
 }
 
 /// Changes one cell. Returns whether something changed.
@@ -480,8 +484,10 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
         TableKind::Devices => {
             let idx = Index::build(prj);
             let Some(dev) = idx.devices.get(key) else { return Err(tr_fmt!("No device {}", key)) };
-            if dev.mains.iter().chain(&dev.auxs).chain(&dev.others).chain(&dev.overviews).any(|l| prj.pages[l.page].locked) {
-                return Err(locked_error());
+            let pages = dev.mains.iter().chain(&dev.auxs).chain(&dev.others).chain(&dev.overviews).map(|l| prj.pages[l.page].id);
+            let released = crate::model::released::Refusal::of(prj, pages);
+            if !released.is_empty() {
+                return Err(released.refuse());
             }
             match column {
                 0 => {
@@ -528,7 +534,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             let Some(net) = crate::wirenum::unit_of_wire(prj, open, id) else { return Err(tr_fmt!("No connection {}", key)) };
             let net = &net;
             if net.wires.iter().any(|w| prj.pages[w.0].locked) {
-                return Err(locked_error());
+                return Err(locked_error(prj, net.wires.iter().map(|w| prj.pages[w.0].id)));
             }
             if column == 3 {
                 if crate::wirenum::number_of(prj, net) == value {
@@ -574,16 +580,20 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 crate::strips::check_strip_change(prj, pi, si, value)?;
             }
             let s = &mut prj.pages[pi].symbols[si];
-            let field = match column {
-                0 => &mut s.tag,
-                1 => &mut s.label,
-                _ => &mut s.function_text,
-            };
             let text = if column == 2 { value.replace("\\n", "\n") } else { value.to_string() };
-            if *field == text {
+            let current = match column {
+                0 => &s.tag,
+                1 => &s.label,
+                _ => &s.function_text,
+            };
+            if *current == text {
                 return Ok(false);
             }
-            *field = text;
+            match column {
+                0 => s.set_tag(text),
+                1 => s.label = text,
+                _ => s.function_text = text,
+            }
         }
         TableKind::Cables => {
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No cable {}", key))?;
@@ -617,7 +627,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No connection point {}", key))?;
             let Some((pi, si)) = symbol_at(prj, id) else { return Err(tr_fmt!("No connection point {}", key)) };
             if prj.pages[pi].locked {
-                return Err(locked_error());
+                return Err(locked_error(prj, [prj.pages[pi].id]));
             }
             let s = &mut prj.pages[pi].symbols[si];
             return Ok(if kind==TableKind::Plc && column==8 {set_text(s.values.entry("plc.symbolic".into()).or_default(),value)} else if column == 1 { set_text(&mut s.label, value) } else { set_text(&mut s.function_text, &value.replace("\\n", "\n")) });
@@ -626,7 +636,8 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No page {}", key))?;
             let Some(pg) = prj.pages.iter_mut().find(|p| p.id == id) else { return Err(tr_fmt!("No page {}", key)) };
             if pg.locked {
-                return Err(locked_error());
+                let id = pg.id;
+                return Err(locked_error(prj, [id]));
             }
             return Ok(if column == 0 { set_text(&mut pg.name, value) } else { set_text(&mut pg.description, value) });
         }
@@ -711,27 +722,38 @@ pub fn set_property(prj: &mut Project, obj: &crate::properties::Object, key: &st
     crate::properties::set(prj, obj, key, value)
 }
 
-/// The locked check of terminals needs the page; done here so `set` stays one match.
-fn terminal_locked(prj: &Project, key: &str) -> bool {
-    let Ok(id) = key.parse::<u64>() else { return false };
-    prj.pages.iter().any(|pg| pg.locked && pg.symbols.iter().any(|s| s.id == id))
+/// The locked pages a terminal is on (the check needs the page; done here so `set` stays one match).
+fn terminal_locked(prj: &Project, key: &str) -> Option<String> {
+    let id = key.parse::<u64>().ok()?;
+    let released = crate::model::released::Refusal::of(prj, prj.pages.iter().filter(|pg| pg.symbols.iter().any(|s| s.id == id)).map(|pg| pg.id));
+    (!released.is_empty()).then(|| released.refuse())
 }
 
 /// Changes one cell (refusing rows on released pages). Returns whether something
 /// changed. `open` must be the connections of the project before the change.
-pub fn set_cell(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: usize, value: &str) -> Result<bool, String> {
-    if kind == TableKind::Terminals && terminal_locked(prj, key) {
-        return Err(locked_error());
+pub fn set_cell(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: usize, value: &str, units: &ViewUnits) -> Result<bool, String> {
+    if let Some(index) = column.checked_sub(kind.columns().len()) {
+        return registry::set_property_cell(prj, kind, key, index, value, units);
+    }
+    if kind == TableKind::Terminals {
+        if let Some(problem) = terminal_locked(prj, key) {
+            return Err(problem);
+        }
     }
     set(prj, open, kind, key, column, value)
 }
 
-/// The table as CSV: `Key` and the English column names, `;` separated.
-pub fn to_csv(kind: TableKind, rows: &[Row]) -> String {
+/// The table as CSV: `Key` and the English column names, `;` separated; a property
+/// column is headed by its key (names are free and may repeat).
+pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
     let mut out = String::from("Key");
     for c in kind.columns() {
         out.push(';');
         out.push_str(&crate::parts::csv_escape(c.name));
+    }
+    for c in property_columns(prj, kind, &ViewUnits::new()) {
+        out.push(';');
+        out.push_str(&crate::parts::csv_escape(&c.key));
     }
     out.push('\n');
     for r in rows {
@@ -754,8 +776,9 @@ pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKin
     if !header.first().is_some_and(|h| h.trim().eq_ignore_ascii_case("Key")) {
         return Err(tr("The first column must be Key").to_string());
     }
-    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| kind.column(h)).collect();
-    let current = rows(prj, nl, open, kind);
+    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, h)).collect();
+    let current = rows_in(prj, nl, open, kind, &ViewUnits::new());
+    let built_in = kind.columns().len();
     let (mut changed, mut problems) = (0, Vec::new());
     // Device renames last, so that the other cells still find the device by its key.
     let mut renames = Vec::new();
@@ -768,14 +791,14 @@ pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKin
         for (i, c) in columns.iter().enumerate() {
             let (Some(c), Some(value)) = (c, r.get(i + 1)) else { continue };
             let value = value.trim();
-            if !kind.columns()[*c].editable || row.cells[*c] == value.replace("\\n", "\n") {
+            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| *cell == value.replace("\\n", "\n")) {
                 continue;
             }
             if kind == TableKind::Devices && *c == 0 {
                 renames.push((key.to_string(), value.to_string()));
                 continue;
             }
-            match set_cell(prj, open, kind, key, *c, value) {
+            match set_cell(prj, open, kind, key, *c, value, &ViewUnits::new()) {
                 Ok(true) => changed += 1,
                 Ok(false) => {}
                 Err(e) => problems.push(format!("{key}: {e}")),
@@ -783,7 +806,7 @@ pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKin
         }
     }
     for (key, value) in renames {
-        match set_cell(prj, open, kind, &key, 0, &value) {
+        match set_cell(prj, open, kind, &key, 0, &value, &ViewUnits::new()) {
             Ok(true) => changed += 1,
             Ok(false) => {}
             Err(e) => problems.push(format!("{key}: {e}")),
@@ -799,20 +822,27 @@ pub fn matches(row: &Row, filter: &str) -> bool {
 }
 
 /// Replaces `find` by `replace` in column `column` of the given rows. Returns the
-/// number of changed cells and the problems.
+/// number of changed cells, the problems and the released pages of the rows it refused
+/// (all of them, so that one revision can take every row).
 /// An empty `find` sets the whole cell (fill).
-pub fn replace(prj: &mut Project, open: &Netlist, kind: TableKind, rows: &[Row], column: usize, find: &str, replace: &str) -> (usize, Vec<String>) {
-    let (mut changed, mut problems) = (0, Vec::new());
+#[allow(clippy::too_many_arguments)]
+pub fn replace(prj: &mut Project, open: &Netlist, kind: TableKind, rows: &[Row], column: usize, find: &str, replace: &str, units: &ViewUnits) -> (usize, Vec<String>, crate::model::released::Refusal) {
+    let (mut changed, mut problems, mut refused) = (0, Vec::new(), crate::model::released::Refusal::default());
     for r in rows {
         let Some(cell) = r.cells.get(column) else { continue };
         let new = if find.is_empty() { replace.to_string() } else if cell.contains(find) { cell.replace(find, replace) } else { continue };
-        match set_cell(prj, open, kind, &r.key, column, &new) {
+        match set_cell(prj, open, kind, &r.key, column, &new, units) {
             Ok(true) => changed += 1,
             Ok(false) => {}
-            Err(e) => problems.push(format!("{}: {e}", r.cells.first().cloned().unwrap_or_default())),
+            Err(e) => {
+                if let Some(refusal) = crate::model::released::take(&e) {
+                    refused.merge(refusal);
+                }
+                problems.push(format!("{}: {e}", r.cells.first().cloned().unwrap_or_default()));
+            }
         }
     }
-    (changed, problems)
+    (changed, problems, refused)
 }
 
 #[cfg(test)]

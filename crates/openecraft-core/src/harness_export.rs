@@ -316,23 +316,9 @@ pub fn solids(prj: &Project, an: &Analysis, h: &Harness) -> Vec<Solid> {
     out
 }
 
-fn scenes(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<EnclosureScene>, String> {
+/// The harnesses (all, or the one `tag`) as scenes for the 3D exports of `openecraft-formats`.
+pub fn scenes(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<EnclosureScene>, String> {
     Ok(selected(prj, tag)?.into_iter().map(|h| EnclosureScene { name: h.tag.clone(), offset: [0.0; 3], solids: solids(prj, an, h) }).collect())
-}
-
-/// The harnesses in 3D as glTF.
-pub fn gltf(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    Ok(crate::export3d::gltf_of(&prj.info.name, &scenes(prj, an, tag)?))
-}
-
-/// The harnesses in 3D as JT.
-pub fn jt(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, String> {
-    Ok(crate::export3d::jt_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
-}
-
-/// The harnesses in 3D as a SolidCraft design.
-pub fn solidcraft(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, String> {
-    Ok(crate::export3d::solidcraft_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
 }
 
 #[cfg(test)]

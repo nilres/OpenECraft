@@ -142,6 +142,7 @@ Dark	Темна
 Data portal	Портал даних
 Data type	Тип даних
 Date	Дата
+Default value	Значення за замовчуванням
 Delete	Видалити
 Deny	Заборонити
 Depth	Глибина
@@ -221,6 +222,7 @@ Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
 Format	Формат
+Frame	Рамка
 Frequency	Частота
 Frequency converter	Перетворювач частоти
 From	Від
@@ -293,6 +295,7 @@ Languages	Мови
 Last change	Остання зміна
 Last changed	Остання зміна
 Last changed by	Останню зміну вніс
+Layer	Шар
 Layers	Шари
 Leave out stored baselines and wiring marks	Не включати базові версії та позначки монтажу проводів
 Left	Ліворуч
@@ -310,6 +313,7 @@ Limit (%)	Межа (%)
 Limits	Граничні значення
 Line	Лінія
 Linear motor	Лінійний двигун
+Lines	Лінії
 Link	Зв’язок
 Linked	Пов’язано
 Load	Навантаження
@@ -403,6 +407,7 @@ No such section	Такого розділу немає
 No symbol with id {}	Немає символу з ідентифікатором {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
+No user defined property {}	Немає користувацької властивості {}
 Nominal size	Номінальний розмір
 None	Немає
 Not OK	Не OK
@@ -459,7 +464,6 @@ Page properties	Властивості сторінки
 Page templates	Шаблони сторінок
 Page type	Тип сторінки
 Page {}	Сторінка {}
-Page {} is locked	Сторінку {} заблоковано
 Page {} of {}	Сторінка {} з {}
 Page {}: {}	Сторінка {}: {}
 Pages	Сторінки
@@ -468,6 +472,7 @@ Panel layout	Компонування шафи
 Parameter {} has the wrong type	Параметр {} має неправильний тип
 Part	Виріб
 Part data	Дані виробу
+Part data is maintained in the parts management	Дані виробів ведуться в керуванні виробами
 Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part picture	Зображення виробу
@@ -554,6 +559,7 @@ Range	Діапазон
 Rated current	Номінальний струм
 Rated power	Номінальна потужність
 Rated voltage	Номінальна напруга
+Read only	Лише читання
 Rear wall	Задня стінка
 Reason for the test	Причина випробування
 Rectangle	Прямокутник
@@ -625,6 +631,7 @@ Section	Розділ
 Segment	Ділянка
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
+Selection list	Список вибору
 Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, перемикачі, кнопки
 Server	Сервер
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Наземне ф�
 The identifier must not be empty	Позначення не може бути порожнім
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
-The page is released	Сторінку затверджено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The sign-in was cancelled	Вхід скасовано
@@ -717,6 +723,7 @@ The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Цей проєкт записано новішою версією (формат {}), і його не можна зберегти: відкрийте його в цій версії
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
 Title block	Основний напис
@@ -819,9 +826,11 @@ yes	так
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} mm	{} мм
+{} must not be negative	{} не може бути від'ємним
 {} parts	Виробів: {}
 {} symbols	Символів: {}
 {} users	Користувачів: {}
+{} was written by a newer version (format {}): open it with that version	{} записано новішою версією (формат {}): відкрийте його в цій версії
 {} wires	Проводів: {}
 {}, together with the wire to {}	{}, разом із проводом до {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не встановлюється на підлогу, виберіть виріб, що стоїть на підлозі

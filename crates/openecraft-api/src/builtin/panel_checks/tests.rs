@@ -100,3 +100,17 @@ fn thermal_simulation() {
     assert_eq!(r["model"], "open_assembly");
     assert_eq!((r["mean_c"].as_f64(), r["top_c"].as_f64(), r["bottom_c"].as_f64()), (Some(ambient), Some(ambient), Some(ambient)));
 }
+
+#[test]
+fn the_panel_check_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let prj = step(&p, &prj, "panel_rules", json!({ "device_gap": 30, "stratification": 2 }), true, &[]);
+    let prj = step(&p, &prj, "set_collision_rule", json!({ "a": "power", "b": "control", "distance": 50 }), true, &[]);
+    step(&p, &prj, "set_collision_rule", json!({ "a": "control", "b": "power", "remove": true }), true, &[]);
+    let id = prj.layout.find_device("-K1").unwrap().1.id;
+    step(&p, &prj, "set_item_class", json!({ "enclosure": "+CAB1", "id": id, "class": "Noisy" }), true, &[]);
+    step(&p, &prj, "set_enclosure_elevation", json!({ "enclosure": "+CAB1", "elevation": 1900 }), true, &[]);
+    step(&p, &prj, "set_enclosure_site", json!({ "enclosure": "+CAB1", "x": 2000, "z": 500, "angle": 180 }), true, &[]);
+}

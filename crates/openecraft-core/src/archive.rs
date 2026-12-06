@@ -10,26 +10,33 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, BASE_FORMAT, FORMAT};
+use crate::model::{Project, FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub const ARCHIVE_EXT: &str = "oecz";
-/// Version of the archives written: the files of a split project.
-pub const ARCHIVE_VERSION: u32 = 2;
+/// Version of the archives of a project folder (`ProjectFolder::archive`): its files as
+/// they are on disk. The newest version this one reads.
+pub const ARCHIVE_VERSION: u32 = 3;
+/// Version of the archives of a project without a folder: the files of a split project.
+const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.
 const PROJECT_FILE: &str = "project.oec";
 const PDF_FILE: &str = "project.pdf";
 const MANIFEST_FILE: &str = "manifest.json";
 
-#[derive(Clone, Debug, Default, PartialEq)]
+/// Writes the PDF of a project, drawn with the host's analysis (its reports).
+pub type PdfWriter = fn(&Project, &Analysis) -> String;
+
+#[derive(Clone, Debug, Default)]
 pub struct ArchiveOptions {
     pub comment: String,
     /// Archive date (`YYYY-MM-DD`).
     pub date: String,
-    /// Adds a PDF of all pages.
-    pub pdf: bool,
+    /// Adds a PDF of all pages, written by this function (`openecraft_formats::pdf::document_with`;
+    /// core draws no PDF itself).
+    pub pdf: Option<PdfWriter>,
     /// Leaves out stored baselines and wiring marks.
     pub compact: bool,
 }
@@ -60,10 +67,10 @@ pub struct Conversion {
 
 impl Conversion {
     pub fn converted(&self) -> bool {
-        self.from < BASE_FORMAT
+        self.from < FORMAT
     }
 
-    /// Written by a newer version: data this one does not know is lost on saving.
+    /// Written by a newer version: fields at the levels this one keeps survive saving, other data this one does not know may be lost.
     pub fn newer(&self) -> bool {
         self.from > FORMAT
     }
@@ -71,13 +78,29 @@ impl Conversion {
     /// Note for the user, if there is something to say.
     pub fn message(&self) -> Option<String> {
         if self.newer() {
-            Some(tr_fmt!("The file was written by a newer version (format {}): data this version does not know is lost when saving", self.from))
+            Some(tr_fmt!("The file was written by a newer version (format {}): data this version does not know may be lost when saving", self.from))
         } else if self.converted() {
-            Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, BASE_FORMAT, self.steps.join("; ")))
+            Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")))
         } else {
             None
         }
     }
+}
+
+/// Keeps the original of a file that opening converted, as `<file>.format<N>.bak`
+/// beside it (an earlier backup stays: it is the older original). Returns the
+/// backup, or none when nothing was converted or the original is no file.
+pub fn backup_original(path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
+    if !conv.converted() || !path.is_file() {
+        return Ok(None);
+    }
+    let mut name = path.as_os_str().to_owned();
+    name.push(format!(".format{}.bak", conv.from));
+    let backup = std::path::PathBuf::from(name);
+    if !backup.exists() {
+        std::fs::write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
+    }
+    Ok(Some(backup))
 }
 
 /// Reads a project file of any format version.
@@ -116,7 +139,51 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
     }
     // A file of a newer format this version cannot read at all says so, before the
     // place in the file it stumbled over.
-    let prj = Project::from_json(text).map_err(|e| if from > FORMAT { tr_fmt!("The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})", from, e) } else { e })?;
+    let mut prj = Project::from_json(text).map_err(|e| if from > FORMAT { tr_fmt!("The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})", from, e) } else { e })?;
+    if from < 3 {
+        // Format 3 gives every device a hidden id; the other
+        // objects of older files have ids already.
+        steps.push(tr_fmt!("hidden ids added to {} devices", prj.names.len()));
+        let props = v["property_db"]["properties"].as_array().map_or(0, |a| a.iter().filter(|p| p.get("id").is_none()).count());
+        if props > 0 {
+            steps.push(tr_fmt!("hidden ids added to {} user properties", props));
+        }
+    }
+    if from < 4 {
+        // Format 4 keeps the values of custom and unit properties as property rows.
+        let moved = prj.move_values_to_rows();
+        if moved > 0 {
+            steps.push(tr_fmt!("{} custom property values moved to property rows", moved));
+        }
+    }
+    if from < 5 {
+        // Format 5 gives every level of a structure identifier a hidden id and writes one row per level.
+        let levels = prj.structures.segments.len();
+        if levels > 0 {
+            steps.push(tr_fmt!("hidden ids added to {} structure identifiers", levels));
+        }
+    }
+    if from < 6 {
+        // Format 6 writes the structure identifiers of pages and structure boxes as the ids of their rows.
+        let held = crate::model::structure_refs::held(&prj);
+        if held > 0 {
+            steps.push(tr_fmt!("{} structure identifiers of pages and structure boxes saved as row ids", held));
+        }
+    }
+    if from < 7 {
+        // Format 7 writes those of report blocks and pre-planning segments as row ids too.
+        let held = crate::model::structure_refs::held_by_blocks(&prj);
+        if held > 0 {
+            steps.push(tr_fmt!("{} structure identifiers of report blocks and pre-planning saved as row ids", held));
+        }
+    }
+    if from < 8 {
+        // Format 8 writes the names of devices, cables and harnesses as rows (own part and structure rows).
+        let names = prj.names().len();
+        if names > 0 {
+            steps.push(tr_fmt!("{} device, cable and harness names saved as rows", names));
+        }
+    }
     Ok((prj, Conversion { from, steps }))
 }
 
@@ -134,15 +201,21 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
     }
 }
 
-/// Writes the project into an archive; its PDF has the built-in reports.
-pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
-    archive_with(prj, opts, crate::reports::builtin())
+/// The reports the PDF of an archive is drawn with (built-in and of plugins).
+pub type Reports = Vec<crate::ext::Report>;
+
+/// The PDF of an archive, drawn by the host's writer with the reports of its registry.
+pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> String {
+    let mut an = Analysis::build(prj);
+    an.set_reports(reports);
+    pdf(prj, &an)
 }
 
 /// Writes the project into an archive; its PDF has the reports of a registry
 /// (built-in and of plugins), as the host shows the report pages.
 pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Vec<u8> {
     let mut prj = prj.clone();
+    prj.sync_device_ids();
     prj.format = prj.file_format();
     if opts.compact {
         prj.baselines.clear();
@@ -158,7 +231,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
                 zip.add(name, content);
                 files.push(name.clone());
             }
-            ARCHIVE_VERSION
+            SPLIT_VERSION
         }
         // Never an archive without the project: as one project file (version 1).
         Err(_) => {
@@ -167,10 +240,8 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
             1
         }
     };
-    if opts.pdf {
-        let mut an = Analysis::build(&prj);
-        an.set_reports(reports);
-        zip.add(PDF_FILE, crate::pdf::document_with(&prj, &an).as_bytes());
+    if let Some(pdf) = opts.pdf {
+        zip.add(PDF_FILE, pdf_with(pdf, &prj, reports).as_bytes());
         files.push(PDF_FILE.to_string());
     }
     let manifest = Manifest {
@@ -197,12 +268,46 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
     if manifest.version > ARCHIVE_VERSION {
         return Err(tr_fmt!("The archive was written by a newer version (archive version {})", manifest.version));
     }
+    let folder = folder_files(&entries)?;
     let (prj, conv) = match get(PROJECT_FILE) {
         Some(text) => convert(&String::from_utf8_lossy(text))?,
+        None if folder.is_some() => storage::join(&folder.map(|f| f.1).unwrap_or_default())?,
         None if get(storage::INDEX).is_some() => storage::join(&entries.into_iter().collect())?,
         None => return Err(tr("The archive contains no project").to_string()),
     };
     Ok((prj, manifest, conv))
+}
+
+/// What an archive of a project folder holds of the project: `None` without a manifest
+/// at its root, else the manifest's name and the files as the split format names them.
+/// Refuses a name that leaves the folder when unpacked.
+pub(crate) fn folder_files(entries: &[(String, Vec<u8>)]) -> Result<Option<(String, storage::Files)>, String> {
+    for (name, _) in entries {
+        if name.is_empty() || name.starts_with(['/', '\\']) || name.contains(['\\', ':']) || name.split('/').any(|c| c == "..") {
+            return Err(tr_fmt!("The archive holds the file name {}, which leaves the folder", name));
+        }
+    }
+    let Some((manifest, _)) = entries.iter().find(|(n, _)| !n.contains('/') && n.to_ascii_lowercase().ends_with(".oecproj")) else { return Ok(None) };
+    let mut files = storage::Files::new();
+    let mut items = storage::Files::new();
+    for (name, content) in entries {
+        if crate::storage::library::is_file(name) {
+            items.insert(name.clone(), content.clone());
+            continue;
+        }
+        let split = if name == "project.json" {
+            storage::INDEX.to_string()
+        } else if let Some(file) = name.strip_prefix("documents/") {
+            format!("{}{file}", storage::EMBEDDED)
+        } else if name.starts_with("pages/") || name.starts_with("data/") {
+            name.clone()
+        } else {
+            continue;
+        };
+        files.insert(split, content.clone());
+    }
+    crate::storage::library::restore(&mut files, &items)?;
+    Ok(Some((manifest.clone(), files)))
 }
 
 /// Manifest of an archive (without reading the project).

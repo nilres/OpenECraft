@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectStore;
 use crate::testing::*;
 use openecraft_core::model::Project;
 
@@ -57,7 +58,7 @@ fn projects_are_archived_converted_and_verified() {
     let mut s = demo_session();
     let v = run(&mut s, "check_project_data", json!({})).unwrap();
     assert_eq!(v["passed"], true);
-    s.project_mut().unwrap().devices.insert("-Q99".into(), Default::default());
+    s.legacy_mut().unwrap().devices.insert("-Q99".into(), Default::default());
     let v = run(&mut s, "check_project_data", json!({ "repair": true })).unwrap();
     assert_eq!(v["repaired"].as_array().unwrap().len(), 1);
 
@@ -73,15 +74,16 @@ fn projects_are_archived_converted_and_verified() {
     let old = dir.join("old.oec");
     std::fs::write(&old, r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#).unwrap();
     let c = run(&mut s, "convert_project", json!({ "path": old.display().to_string() })).unwrap();
-    // Without page aspects the file keeps the format older versions read.
-    assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(0), Some(u64::from(openecraft_core::model::BASE_FORMAT))));
-    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::BASE_FORMAT)));
+    assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(0), Some(u64::from(openecraft_core::model::FORMAT))));
+    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::FORMAT)));
+    // The original is kept beside it.
+    assert!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap().contains("\"name\": \"Old\""));
     let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
     assert!(c["output"].as_str().unwrap().ends_with("demo.oec"));
 }
 
 #[test]
-fn projects_are_converted_between_file_split_folder_and_archive() {
+fn projects_are_converted_between_file_folder_split_and_archive() {
     let dir = temp_dir("mgmt-split");
     let mut s = session();
     let demo = openecraft_core::sample::demo_project();
@@ -107,7 +109,13 @@ fn projects_are_converted_between_file_split_folder_and_archive() {
     assert_eq!(run(&mut s, "archive_info", json!({ "path": archive })).unwrap()["name"], demo.info.name.as_str());
     let other = dir.join("other").join("p.oecp").display().to_string();
     run(&mut s, "convert_project", json!({ "path": archive, "output": other })).unwrap();
-    assert!(openecraft_core::storage::folder::open(Path::new(&other)).unwrap().0 == demo);
+    assert!(openecraft_core::store::FolderStore::open(Path::new(&other)).unwrap().load().unwrap().project == demo);
+    // A project folder: a folder of its own next to the file, opened through its manifest.
+    let manifest = dir.join("folder").join("demo.oecproj");
+    let c = run(&mut s, "convert_project", json!({ "path": file.display().to_string(), "output": manifest.display().to_string() })).unwrap();
+    assert_eq!(c["output"], manifest.display().to_string());
+    run(&mut s, "open_project", json!({ "path": manifest.display().to_string() })).unwrap();
+    assert!(s.project().unwrap() == &demo);
     assert!(run(&mut s, "convert_project", json!({ "path": file.display().to_string(), "format": "zip" })).unwrap_err().contains("zip"));
 
     // Split projects are found and changed like project files.
@@ -117,7 +125,7 @@ fn projects_are_converted_between_file_split_folder_and_archive() {
     assert_eq!((found[0]["path"].as_str(), found[0]["pages"].as_u64()), (index.to_str(), Some(demo.pages.len() as u64)));
     let out = run(&mut s, "batch_project_properties", json!({ "files": index.display().to_string(), "set": { "creator": "NS" } })).unwrap();
     assert_eq!(out[0]["written"], true);
-    assert_eq!(openecraft_core::storage::folder::open(&index).unwrap().0.info.creator, "NS");
+    assert_eq!(openecraft_core::store::FolderStore::open(&index).unwrap().load().unwrap().project.info.creator, "NS");
     let out = run(&mut s, "batch_project_properties", json!({ "files": index.display().to_string(), "set": { "creator": "NS" } })).unwrap();
     assert_eq!(out[0]["written"], false);
 
@@ -215,4 +223,41 @@ fn parked_pages_of_a_model_option_are_found_by_their_full_name() {
     run(&mut s, "set_model_option", json!({ "name": "PLC", "active": false })).unwrap();
     let out = run(&mut s, "unassign_model_option", json!({ "pages": "=A2/4" })).unwrap();
     assert_eq!(out["unassigned"], 1);
+}
+
+#[test]
+fn accept_properties_setting_is_set_and_read() {
+    let mut s = demo_session();
+    let out = run(&mut s, "set_accept_properties_from_macros", json!({})).unwrap();
+    assert_eq!(out["accept_properties_from_macros"], "ask");
+    let out = run(&mut s, "set_accept_properties_from_macros", json!({ "value": "never" })).unwrap();
+    assert_eq!(out["accept_properties_from_macros"], "never");
+    assert!(run(&mut s, "set_accept_properties_from_macros", json!({ "value": "maybe" })).is_err());
+    assert_eq!(s.project().unwrap().accept_properties_from_macros, openecraft_core::properties::AcceptProperties::Never);
+}
+
+#[test]
+fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
+    let dir = temp_dir("mgmt-fixtures");
+    let mut s = session();
+    let fixtures = [
+        include_str!("../../../../crates/openecraft-core/src/archive/fixtures/format0.oec"),
+        include_str!("../../../../crates/openecraft-core/src/archive/fixtures/format1.oec"),
+        include_str!("../../../../crates/openecraft-core/src/archive/fixtures/format2.oec"),
+        include_str!("../../../../crates/openecraft-core/src/archive/fixtures/format3.oec"),
+    ];
+    for (from, text) in fixtures.iter().enumerate() {
+        let mut old: Value = serde_json::from_str(text).unwrap();
+        old["x_future"] = json!({ "kept": [1, 2] });
+        let file = dir.join(format!("old{from}.oec"));
+        std::fs::write(&file, old.to_string()).unwrap();
+        let c = run(&mut s, "convert_project", json!({ "path": file.display().to_string() })).unwrap();
+        assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(from as u64), Some(u64::from(openecraft_core::model::FORMAT))));
+        assert!(!c["steps"].as_array().unwrap().is_empty(), "format {from}");
+        assert_eq!(c["newer"], false);
+        let written: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+        assert_eq!(written["format"], openecraft_core::model::FORMAT);
+        assert_eq!(written["x_future"], old["x_future"], "format {from}");
+        assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
+    }
 }

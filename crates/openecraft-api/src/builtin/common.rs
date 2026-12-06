@@ -42,6 +42,7 @@ pub fn kind_name(kind: PageKind) -> String {
         PageKind::Graphic => "graphic".into(),
         PageKind::Document => "document".into(),
         PageKind::InstallationPlan(_) => "installation_plan".into(),
+        PageKind::Model(_) => "model_view".into(),
     }
 }
 
@@ -61,24 +62,15 @@ pub fn section_id(prj: &Project, number: &str) -> Result<u64, String> {
 
 /// The subproject page `i` is taken out in (it is locked here meanwhile).
 pub fn out_in_subproject(prj: &Project, i: usize) -> Option<&str> {
-    let id = prj.pages[i].id;
-    prj.subprojects.children.iter().find(|c| c.out && c.pages.contains(&id)).map(|c| c.name.as_str())
+    prj.subproject_holding(prj.pages[i].id)
 }
 
-/// Why page `i` is locked: taken out in a subproject or released.
-pub fn locked_reason(prj: &Project, i: usize) -> String {
-    let name = &prj.pages[i].name;
-    match out_in_subproject(prj, i) {
-        Some(sub) => tr_fmt!("Page {} is out in subproject {}: insert or discard the subproject first", name, sub),
-        None => tr_fmt!("Page {} is locked", name),
-    }
-}
-
-/// Page whose properties may be changed (not released).
+/// Page whose properties may be changed (not released). A released page is refused with the list of
+/// pages the next revision would unlock (`openecraft_core::model::released`).
 pub fn unlocked(prj: &Project, name: &str) -> Result<usize, String> {
     let i = page_index(prj, name)?;
     if prj.pages[i].locked {
-        return Err(locked_reason(prj, i));
+        return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[i].id]).refuse());
     }
     Ok(i)
 }
@@ -204,6 +196,16 @@ pub fn page_json(pg: &Page) -> Value {
         v["level"] = level.into();
         let parts: Vec<&str> = openecraft_core::structure::Aspect::ALL.into_iter().filter(|a| pg.plan.tag_parts.get(*a)).map(|a| a.key()).collect();
         v["plan"] = json!({ "tags": pg.plan.tags, "circuit_colors": pg.plan.circuit_colors, "connections": pg.plan.connections, "room_names": pg.plan.room_names, "room_descriptions": pg.plan.room_descriptions, "legend": pg.plan.legend, "legend_at": pg.plan.legend_at.key(), "tag_size": pg.plan.tag_size, "room_size": pg.plan.room_size, "legend_size": pg.plan.legend_size, "symbol_scale": pg.plan.symbol_scale, "cabinet_scale": pg.plan.cabinet_scale, "tag_parts": parts, "rooms": pg.plan.rooms });
+    }
+    if let PageKind::Model(_) = pg.kind {
+        let m = &pg.model;
+        v["model"] = json!({
+            "dir": m.dir.key(),
+            "section": m.section.map(|p| json!({ "axis": p.axis.key(), "at": p.at, "flip": p.flip })),
+            "explode": m.explode,
+            "explode_axis": m.explode_axis.key(),
+            "dimensions": m.dimensions.iter().map(|d| json!({ "a": d.a, "b": d.b })).collect::<Vec<_>>(),
+        });
     }
     v
 }

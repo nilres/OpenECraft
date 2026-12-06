@@ -76,7 +76,9 @@ pub(super) fn project() -> Project {
     na_control(&mut prj, na);
     metering(&mut prj, generation, &GENERATION);
     inverter_feeders(&mut prj, generation);
-    accept_coupling_switch(&mut prj);
+    if let Some(issue) = coupling_switch_issue(&prj) {
+        crate::checks::accept(&mut prj, &issue, true, NOT_SELECTIVE, "OpenECraft", "2026-11-02");
+    }
     for (n, desc, kind) in [
         ("1", "Bill of materials", ReportKind::BillOfMaterials),
         ("2", "Device list", ReportKind::DeviceList),
@@ -609,13 +611,12 @@ const NOT_SELECTIVE: &str = "Checked: the inverters (2 x 40 kW) cannot overload 
 behind it draws current from the grid. A short circuit between the coupling switch and the fuses of the inverters \
 opens the fuses before the meter; accepted for the short conductors inside the distribution cabinet.";
 
-/// The selectivity message of the coupling switch, accepted with its reason.
-fn accept_coupling_switch(prj: &mut Project) {
-    let at = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.sym == "cb4" && s.tag.ends_with("-Q30")).map(|s| (i, s.id)));
-    let Some(at) = at else { return };
+/// The selectivity message of the coupling switch, which the example accepts.
+fn coupling_switch_issue(prj: &Project) -> Option<crate::issue::Issue> {
+    let at = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.sym == "cb4" && s.tag.ends_with("-Q30")).map(|s| (i, s.id)))?;
     let mut issue = crate::issue!(crate::issue::Severity::Warning, Some(at), "{} and {} are not selective", "=MS1+HV-F10", "=NA+HV-Q30");
     issue.check = "short_circuit".into();
-    crate::checks::accept(prj, &issue, true, NOT_SELECTIVE, "OpenECraft", "2026-11-02");
+    Some(issue)
 }
 
 /// The protection circuit: the fire brigade switch at the building entrance and the

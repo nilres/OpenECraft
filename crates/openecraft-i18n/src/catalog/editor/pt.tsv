@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Uma imagem guardada no formul�
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Um arquivo de projeto aberto pelo gerenciador de arquivos abre em seu lugar. Alterações não salvas da última sessão nunca são descartadas sem perguntar.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Uma pasta de projeto é uma pasta de arquivos: o navegador não consegue abri-la. Converta-a primeiro em um arquivo de projeto (.oec).
 A reference point at the origin of the plant	Um ponto de referência na origem da instalação
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Um bloco de relatório gera as páginas de um relatório, por exemplo, um diagrama de bornes por régua, e as atualiza.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Um cenário aciona dispositivos, deixa o tempo passar e diz o que é esperado; a verificação do projeto executa cada cenário.
@@ -592,11 +593,11 @@ Dashed	Tracejado
 Dead	Desenergizado
 Decimals	Casas decimais
 Default	Padrão
-Default (part data or definition)	Padrão (dados da peça ou definição)
 Default ({})	Padrão ({})
 Default for new projects	Padrão para novos projetos
 Default label	Rótulo padrão
 Default medium	Meio padrão
+Default of the definition	Padrão da definição
 Default rules	Regras padrão
 Default values	Valores padrão
 Define	Definir
@@ -944,7 +945,6 @@ Formula	Fórmula
 Formulas	Fórmulas
 Form…	Formulário…
 Forward	Sentido direto
-Frame	Moldura
 Frame of all pages that do not choose one	Moldura de todas as páginas que não escolhem uma
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
@@ -963,6 +963,7 @@ From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra 
 From the 3D routing	Do roteamento 3D
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
+From the part data	Dos dados da peça
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
 From – to	De – até
 Full screen	Ecrã inteiro
@@ -1143,6 +1144,7 @@ Inserted {}	Inserido {}
 Inside temperature	Temperatura interna
 Inside without cooling	Interna sem refrigeração
 Install OpenECraft {}	Instalar o OpenECraft {}
+Install OpenECraft {} by hand	Instalar o OpenECraft {} manualmente
 Install update	Instalar atualização
 Install updates automatically	Instalar atualizações automaticamente
 Installation conditions of the conductors	Condições de instalação dos condutores
@@ -1209,7 +1211,6 @@ Last save confirmed by the project server: {}	Último salvamento confirmado pelo
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
-Layer	Camada
 Layer {}	Camada {}
 Layer: {}	Camada: {}
 Layers of graphics, texts, dimensions and images	Camadas de gráficos, textos, cotas e imagens
@@ -1610,6 +1611,7 @@ Open or create a project first	Abra ou crie um projeto primeiro
 Open project	Abrir projeto
 Open project server	Abrir o servidor de projetos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Abrir projetos e arquivos do Autodesk Vault, colocar o projeto, exportações e modelos 3D no vault
+Open the disk image	Abrir a imagem de disco
 Open the project	Abrir o projeto
 Open the selection: its properties, in the floor plan its face	Abrir a seleção: suas propriedades, na planta baixa sua face
 Open to {}: wires cross beside the mounting plates	Aberto para {}: os fios passam ao lado das placas de montagem
@@ -1637,6 +1639,7 @@ OpenECraft was updated to version {}. These are its new features:	O OpenECraft f
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	O OpenECraft foi atualizado para a versão {}. Estes são os novos recursos das versões desde a que você usou por último:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	O OpenECraft {} está disponível
+OpenECraft {} is downloaded but could not be installed	O OpenECraft {} foi baixado, mas não pôde ser instalado
 OpenECraft {} is installed and starts next time	O OpenECraft {} está instalado e será iniciado na próxima vez
 OpenECraft {} is installed when you close OpenECraft	O OpenECraft {} será instalado quando você fechar o OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	O OpenECraft {} não é instalado quando você fechar o OpenECraft desta vez
@@ -1651,6 +1654,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Abrindo {}…
 Opens	Abertura
 Opens its properties (in the 3D view: turns the view to it)	Abre suas propriedades (na vista 3D: gira a vista para ele)
+Opens the downloaded disk image: drag OpenECraft into Applications	Abre a imagem de disco baixada: arraste o OpenECraft para Aplicativos
 Opens the page of the release	Abre a página da versão
 Opens the pages for printing in the browser with its print dialog	Abre as páginas para impressão no navegador com a caixa de diálogo de impressão dele
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Abre o arquivo de projeto de outro programa, como o Elektroplanung (.epr), como um novo projeto
@@ -2482,6 +2486,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Os dispositivos da simulação com seu estado, tensão e corrente, e os cenários do projeto
 The dictionary is empty: collect the texts from the project.	O dicionário está vazio: colete os textos do projeto.
+The disk image could not be opened	Não foi possível abrir a imagem de disco
 The door seen from the front: door devices and cutouts	A porta vista de frente: dispositivos da porta e recortes
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	A porta vista por dentro (espelhada): canaletas e a fiação atrás da porta
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
@@ -2782,6 +2787,7 @@ Wrap width (mm)	Largura de quebra (mm)
 Write the file for the other system; later imports detect conflicts against this export	Gravar o arquivo para o outro sistema; importações posteriores detectam conflitos em relação a esta exportação
 Writes the program into the project; a running simulation starts at rest with it	Grava o programa no projeto; uma simulação em andamento recomeça em repouso com ele
 Writing…	Escrevendo…
+Written by a newer version (format {}): open read-only	Escrito por uma versão mais recente (formato {}): aberto somente leitura
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD
 You may only view this project.	Você só pode visualizar este projeto.
@@ -2846,6 +2852,7 @@ inherited: {}	herdado: {}
 kW	kW
 known	conhecida
 low side at the rear	lado baixo atrás
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	O macOS não permite que o OpenECraft substitua {}: permita o OpenECraft em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps ou instale a versão baixada manualmente
 male	macho
 manual	manual
 max. {} °C	máx. {} °C

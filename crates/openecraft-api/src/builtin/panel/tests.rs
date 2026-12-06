@@ -300,6 +300,56 @@ fn cable_glands_are_added_automatically_or_on_request() {
 }
 
 #[test]
+fn the_panel_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(demo().project().unwrap().clone());
+    let part = c.prj.layout.find_device("-X1").unwrap().1.part.clone();
+    let cabinet = openecraft_core::parts::bundled::load("striebel_john").unwrap().parts.into_iter().find(|p| p.number == "SJ.2CPX052032R9999").unwrap();
+    c.prj.parts.push(cabinet);
+    let item_of = |c: &Chain, enclosure: &str, part: &str| c.prj.layout.enclosures.iter().find(|e| e.name == enclosure).unwrap().items.iter().rev().find(|i| i.part == part).unwrap().id;
+    // A cabinet with its distribution panel, a cover and an attached cabinet.
+    c.step("add_enclosure", json!({ "name": "+Z1", "part": "SJ.2CPX052032R9999" }));
+    c.step("place_accessory", json!({ "enclosure": "+Z1", "part": "SJ.2CPX054002R9999", "face": "plate", "x": 250, "y": 0 }));
+    let plate = item_of(&c, "+Z1", "SJ.2CPX054002R9999");
+    c.step("set_panel_item", json!({ "enclosure": "+Z1", "id": plate, "cover": false }));
+    c.step("place_accessory", json!({ "enclosure": "+Z1", "part": "SJ.2CPX052461R9999", "face": "left", "x": 100, "y": 100 }));
+    let frame = item_of(&c, "+Z1", "SJ.2CPX052461R9999");
+    c.step("attach_enclosure", json!({ "enclosure": "+Z1", "id": frame }));
+    c.step("set_covers", json!({ "cover": true }));
+    // Bayed enclosures with a passage, moved in the tree.
+    c.step("add_enclosure", json!({ "name": "+CAB2" }));
+    c.step("bay_enclosure", json!({ "enclosure": "+CAB2", "right_of": "+CAB1" }));
+    c.step("add_cable_passage", json!({ "enclosure": "+CAB1", "y": 200, "diameter": 50 }));
+    c.step("set_enclosure", json!({ "enclosure": "+CAB2", "door_hinge": "right" }));
+    c.step("bay_enclosure", json!({ "enclosure": "+CAB2" }));
+    c.step("move_enclosure", json!({ "enclosure": "+CAB2", "to": "+CAB1" }));
+    // Items.
+    c.step("place_mounting_plate", json!({ "enclosure": "+CAB2", "width": 20, "height": 40 }));
+    let id = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB2").unwrap().items.last().unwrap().id;
+    c.step("set_panel_item", json!({ "enclosure": "+CAB2", "id": id, "rotation": -90 }));
+    c.step("arrange_panel_items", json!({ "enclosure": "+CAB2", "ids": [id], "action": "rotate" }));
+    c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
+    c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
+    let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
+    let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
+    c.step("copy_panel_items", json!({ "enclosure": "+CAB1", "ids": [rail, device], "x": 10, "y": 20, "face": "door" }));
+    // Macros and groups.
+    c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 }));
+    let ids: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().rev().take(5).map(|i| i.id).collect();
+    c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" }));
+    c.step("group_panel_items", json!({ "enclosure": "+CAB1", "ids": ids }));
+    // Cable glands.
+    c.step("set_auto_glands", json!({ "on": false }));
+    c.prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|i| !i.part.starts_with("GEN.GLAND")));
+    c.step("add_cable_glands", json!({}));
+    // Mounting planes.
+    c.step("add_mounting_plane", json!({ "enclosure": "+CAB2", "name": "Chain plane", "width": 200, "height": 200, "distance": 50 }));
+    c.step("set_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane", "distance": 80 }));
+    c.step("remove_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane" }));
+    c.covers(CTX_COMMANDS);
+}
+
+#[test]
 fn mounting_planes_are_added_changed_listed_and_removed() {
     let mut s = with_project(Project::default());
     run(&mut s, "add_enclosure", json!({ "name": "+C1", "width": 600, "height": 800, "depth": 300 })).unwrap();

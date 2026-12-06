@@ -45,6 +45,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   el nombre de una incluida ocupa su lugar. `new_project --edit` abre una plantilla en
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
+- Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
+  archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
+  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe y macro en `library/general/<kind>/`). Indique un
+  archivo `.oecproj` como `--project` o `path`: cada comando que cambia el proyecto escribe
+  de inmediato los archivos modificados, así que no hay nada que guardar.
+  `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
+  archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
+  extensión crea una carpeta de proyecto. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/` y `data/`. Límites: los archivos de un cambio se escriben
+  uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
+  mezcla, a diferencia de un proyecto dividido).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de
@@ -119,6 +129,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   valores fuera de su rango se rechazan indicando el rango permitido, no se recortan, y un
   comando que falla deja el proyecto sin cambios. Los números de las respuestas se
   redondean a la precisión con la que se almacenan.
+- Un comando que cambia el proyecto admite el parámetro `start_revision` (`--start_revision true`):
+  cuando el cambio modificaría páginas liberadas, la revisión siguiente se inicia en el mismo paso
+  (como borrador, conserva el aspecto de las páginas liberadas; solo se desbloquean las páginas que
+  nombra el rechazo) y el comando se ejecuta de nuevo, en un paso de deshacer. Sin él, el comando se
+  rechaza con los nombres de las páginas y el parámetro. Las páginas que retiene un subproyecto no se
+  desbloquean nunca.
 - Los parámetros renombrados desde versiones anteriores se siguen aceptando con sus nombres
   antiguos: `rename_device` `old` / `new` (ahora `tag` / `new_tag`), `rename` de
   `set_potential`, `set_fluid_group` y `set_pct_loop` (ahora `new_name`), `replace_text`

@@ -139,6 +139,7 @@ Dark	深色
 Data portal	数据门户
 Data type	数据类型
 Date	日期
+Default value	默认值
 Delete	删除
 Deny	拒绝
 Depth	深度
@@ -217,6 +218,7 @@ Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Format	格式
+Frame	外框
 Frequency	频率
 Frequency converter	变频器
 From	从
@@ -289,6 +291,7 @@ Languages	语言
 Last change	上次更改
 Last changed	最后修改
 Last changed by	最后修改者
+Layer	图层
 Layers	图层
 Leave out stored baselines and wiring marks	省略已存储的基线和接线标记
 Left	左
@@ -306,6 +309,7 @@ Limit (%)	限值 (%)
 Limits	限值
 Line	线
 Linear motor	直线电机
+Lines	直线
 Link	链接
 Linked	已关联
 Load	负载
@@ -399,6 +403,7 @@ No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block of the project named {}	项目中没有名为 {} 的标题栏
+No user defined property {}	用户定义属性 {} 不存在
 Nominal size	公称尺寸
 None	无
 Not OK	不合格
@@ -455,7 +460,6 @@ Page properties	页属性
 Page templates	页模板
 Page type	页类型
 Page {}	页 {}
-Page {} is locked	页 {} 已锁定
 Page {} of {}	第 {} 页，共 {} 页
 Page {}: {}	页 {}：{}
 Pages	页
@@ -464,6 +468,7 @@ Panel layout	安装板布局
 Parameter {} has the wrong type	参数 {} 的类型错误
 Part	部件
 Part data	部件数据
+Part data is maintained in the parts management	部件数据在部件管理中维护
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part picture	部件图片
@@ -550,6 +555,7 @@ Range	范围
 Rated current	额定电流
 Rated power	额定功率
 Rated voltage	额定电压
+Read only	只读
 Rear wall	后板
 Reason for the test	测试原因
 Rectangle	矩形
@@ -620,6 +626,7 @@ Section	分节
 Segment	布线段
 Select	选择
 Select a part in the tree or create a new one.	在树中选择一个部件或新建一个部件。
+Selection list	选择列表
 Sensor	传感器
 Sensors, switches, pushbuttons	传感器、开关、按钮
 Server	服务器
@@ -704,7 +711,6 @@ The freestanding PV array {} stands outside the plot boundary	地面光伏阵列
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
-The page is released	该页已发布
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The sign-in was cancelled	登录已取消
@@ -712,6 +718,7 @@ The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	此项目由较新版本写入（格式 {}），无法保存：请用该版本打开
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
 Title block	标题栏
@@ -813,9 +820,11 @@ yes	是
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
 {} mm	{} mm
+{} must not be negative	{} 不能为负数
 {} parts	{} 个部件
 {} symbols	{} 个符号
 {} users	{} 个用户
+{} was written by a newer version (format {}): open it with that version	{} 由较新版本写入（格式 {}）：请用该版本打开
 {} wires	{} 条导线
 {}, together with the wire to {}	{}，与通往 {} 的导线共用
 {}: {} does not stand on the floor, choose a floor-standing part	{}：{} 不是落地式，请选择落地式部件

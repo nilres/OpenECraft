@@ -72,3 +72,29 @@ fn hardware_is_configured_and_changed() {
     let hw = run(&mut s, "remove_station", json!({ "name": "ET1" })).unwrap();
     assert_eq!(hw["unassigned_cards"], json!(["-A2"]));
 }
+
+#[test]
+fn the_plc_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symbols::{Func, PlcChannelDef};
+    use openecraft_core::symlib::UserSymbol;
+    let (p, mut prj) = setup();
+    prj.symbols.push(UserSymbol {
+        key: "user:module".into(), func: Func::Plc,
+        plc_channels: (0..8).map(|i| PlcChannelDef { key: format!("c{i}"), index: i, input: Some(true), data_type: "Bool".into(), ..Default::default() }).collect(),
+        ..Default::default()
+    });
+    prj.pages[0].symbols.push(SymbolInst { id: 123_456, sym: "user:module".into(), tag: "-A9".into(), ..Default::default() });
+    let prj = step(&p, &prj, "set_plc_channel", json!({ "symbol": 123_456, "channel": 3, "address": "I12.3", "symbolic": "Ready" }), true, &[]);
+    let prj = step(&p, &prj, "configure_plc_hardware", json!({ "cables": true }), true, &[]);
+    let prj = step(&p, &prj, "set_station", json!({ "name": "PLC1", "scheme": "iec", "new_name": "Main" }), true, &[]);
+    let prj = step(&p, &prj, "set_station", json!({ "name": "ET1", "kind": "io_device", "device": "GEN.IM-PN", "network": "BUS_1", "controller": "Main", "address": "192.168.0.5" }), true, &[]);
+    let prj = step(&p, &prj, "set_plc_card", json!({ "card": "-A2", "station": "ET1", "slot": 1, "start_byte": 4 }), true, &[]);
+    let prj = step(&p, &prj, "connect_ports", json!({ "a": "Main:X1 P2", "b": "ET1:X1 P1", "cable": "-W5" }), true, &[]);
+    let prj = step(&p, &prj, "disconnect_port", json!({ "port": "ET1:X1 P1" }), true, &[]);
+    let prj = step(&p, &prj, "connect_ports", json!({ "a": "Main:X1 P2", "b": "ET1:X1 P1" }), true, &[]);
+    let prj = step(&p, &prj, "create_bus_cables", json!({}), true, &[]);
+    let prj = step(&p, &prj, "set_bus_system", json!({ "name": "BUS_1", "remove": true }), true, &[]);
+    step(&p, &prj, "remove_station", json!({ "name": "ET1" }), true, &[]);
+}

@@ -25,3 +25,12 @@ fn languages_and_dictionary() {
     let found = run(&mut s, "list_dictionary", json!({ "query": "förderband" })).unwrap();
     assert_eq!(found[0]["translations"]["de"], "Einspeisung Förderbandmotor");
 }
+
+#[test]
+fn the_language_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_project_languages", json!({ "source": "en", "targets": "de pl" }), true, &[]);
+    let prj = step(&p, &prj, "collect_texts", json!({}), true, &[]);
+    step(&p, &prj, "set_translation", json!({ "text": "Power supply conveyor motor", "language": "fr", "translation": "Alimentation" }), true, &[]);
+}

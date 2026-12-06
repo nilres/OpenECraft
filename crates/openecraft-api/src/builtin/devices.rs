@@ -2,8 +2,8 @@
 
 use crate::builtin::common::{check_placeholders, int_in, page_index};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::index::Index;
 use openecraft_core::letter_codes;
 use openecraft_core::model::Project;
@@ -21,54 +21,17 @@ impl Plugin for Devices {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
-        name:"add_device_part",
-        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
-        params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
-            optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
-        run:add_device_part,
-    },
-    Spec {
-        name:"set_device_part_quantity",
-        help:tr_const!("Changes the quantity and counting mode of an assigned part"),
-        params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("index",Kind::Int,tr_const!("Assigned part index (1-based)")),
-            optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
-        run:set_device_part_quantity,
-    },
-    Spec {
         name: "list_devices",
         help: tr_const!("Lists the devices with cross references and assigned parts"),
         params: &[],
         run: list_devices,
-    },
-    Spec {
-        name: "rename_device",
-        help: tr_const!("Renames a device with all its functions"),
-        params: &[
-            param("tag", Kind::Str, tr_const!("Current device tag")),
-            param("new_tag", Kind::Str, tr_const!("New device tag")),
-        ],
-        run: rename_device,
-    },
-    Spec {
-        name: "delete_device",
-        help: tr_const!("Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data"),
-        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
-        run: delete_device,
-    },
-    Spec {
-        name: "rename_symbol_device",
-        help: tr_const!("Renames the device or cable referenced by a placed function"),
-        params: &[
-            param("id", Kind::Int, tr_const!("Symbol id")),
-            param("new_tag", Kind::Str, tr_const!("New device tag")),
-        ],
-        run: rename_symbol_device,
     },
     Spec {
         name: "list_accessories",
@@ -80,6 +43,53 @@ pub static COMMANDS: &[Spec] = &[
         run: list_accessories,
     },
     Spec {
+        name: "list_unplaced",
+        help: tr_const!("Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol"),
+        params: &[],
+        run: list_unplaced,
+    },
+];
+
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name:"add_device_part",
+        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
+        params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
+            optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
+        run:add_device_part,
+    },
+    CtxSpec {
+        name:"set_device_part_quantity",
+        help:tr_const!("Changes the quantity and counting mode of an assigned part"),
+        params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("index",Kind::Int,tr_const!("Assigned part index (1-based)")),
+            optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
+        run:set_device_part_quantity,
+    },
+    CtxSpec {
+        name: "rename_device",
+        help: tr_const!("Renames a device with all its functions"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Current device tag")),
+            param("new_tag", Kind::Str, tr_const!("New device tag")),
+        ],
+        run: rename_device,
+    },
+    CtxSpec {
+        name: "delete_device",
+        help: tr_const!("Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: delete_device,
+    },
+    CtxSpec {
+        name: "rename_symbol_device",
+        help: tr_const!("Renames the device or cable referenced by a placed function"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Symbol id")),
+            param("new_tag", Kind::Str, tr_const!("New device tag")),
+        ],
+        run: rename_symbol_device,
+    },
+    CtxSpec {
         name: "add_accessory",
         help: tr_const!("Adds an accessory to a device; it must fit one of the device's parts"),
         params: &[
@@ -89,13 +99,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_accessory,
     },
-    Spec {
-        name: "list_unplaced",
-        help: tr_const!("Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol"),
-        params: &[],
-        run: list_unplaced,
-    },
-    Spec {
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -118,7 +122,8 @@ fn accessory_db() -> PartsDb {
     PartsDb { parts: parts::bundled::default_parts() }
 }
 
-fn add_device_part(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let tag=a.req("tag").trim();let number=a.req("part").trim();
     if tag.is_empty() {return Err(tr("Device tag must not be empty").into());}
     let part=prj.parts.iter().chain(parts::catalog()).find(|p|p.number==number).cloned().ok_or_else(||tr_fmt!("Unknown part: {}",number))?;
@@ -130,9 +135,11 @@ fn add_device_part(prj:&mut Project,a:&Args)->Result<Value,String> {
         data.parts[index].count=data.parts[index].count.checked_add(count).ok_or_else(||tr("Part quantity exceeds the supported range").to_string())?;index
     } else {data.parts.push(parts::PartRef {number:number.into(),count,total});data.parts.len()-1};
     Ok(json!({"tag":tag,"index":index+1,"part":data.parts[index]}))
+    })
 }
 
-fn set_device_part_quantity(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn set_device_part_quantity(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let tag=a.req("tag");let index=int_in(a,"index",1,u32::MAX.into())?.unwrap_or(1) as usize-1;
     let count=int_in(a,"count",0,u32::MAX.into())?.map(|v|v as u32);
     let total=a.value("total").and_then(Value::as_bool);
@@ -142,6 +149,7 @@ fn set_device_part_quantity(prj:&mut Project,a:&Args)->Result<Value,String> {
     if let Some(count)=count {part.count=count;}
     if let Some(total)=total {part.total=total;}
     Ok(json!({"tag":tag,"index":index+1,"part":part}))
+    })
 }
 
 fn brief(p: &parts::Part) -> Value {
@@ -165,12 +173,14 @@ fn list_accessories(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "part": number, "accessory": part.accessory, "mount": part.accessory_mount.key(), "accessories": accessories, "fits": fits }))
 }
 
-fn add_accessory(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let (tag, number) = (a.req("tag").trim(), a.req("part").trim());
     let count = int_in(a, "count", 1, 999)?.unwrap_or(1) as u32;
     let main = parts::add_accessory(prj, &accessory_db(), tag, number, count)?;
     let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
     Ok(json!({ "tag": tag, "accessory": number, "fits": main, "parts": assigned }))
+    })
 }
 
 fn list_unplaced(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -186,7 +196,8 @@ pub(crate) fn page_list(prj: &Project, list: Option<&str>) -> Result<Vec<usize>,
     list.unwrap_or_default().split(',').map(str::trim).filter(|s| !s.is_empty()).map(|name| page_index(prj, name)).collect()
 }
 
-fn renumber_devices(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let defaults = DeviceNumbering::default();
     if let Some(f) = a.str("format") {
         check_placeholders(f, &["letter", "n", "page", "column", "row"])?;
@@ -214,6 +225,7 @@ fn renumber_devices(prj: &mut Project, a: &Args) -> Result<Value, String> {
         v["letter_codes"] = pairs(&retagged).into();
     }
     Ok(v)
+    })
 }
 
 fn list_devices(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -253,31 +265,37 @@ fn list_devices(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.collect()))
 }
 
-fn rename_device(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let (old, new) = (a.req("tag").trim(), a.req("new_tag").trim());
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
         return Err(tr_fmt!("No device {}", old));
     }
-    if let Some(problem) = ops::rename_problem(prj, old, new) {
+    if let Some(problem) = ops::rename_problem_typed(prj, old, new) {
         return Err(problem);
     }
     ops::rename_device(prj, old, new);
     Ok(json!({ "old": old, "new": new }))
+    })
 }
 
-fn delete_device(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn delete_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let tag = a.req("tag").trim();
     if tag.is_empty() || (!prj.all_tags().iter().any(|t| t == tag) && !prj.unplaced_tags().any(|t| t == tag) && !prj.devices.contains_key(tag)) {
         return Err(tr_fmt!("No device {}", tag));
     }
     let done = openecraft_core::cross_select::delete_device(prj, tag);
     Ok(json!({ "tag": tag, "symbols": done.symbols, "items": done.items, "kept": done.kept }))
+    })
 }
 
-fn rename_symbol_device(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn rename_symbol_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
     let id=a.int("id").unwrap_or_default() as u64;let new=a.req("new_tag").trim();
     let changed=ops::rename_symbol_device(prj,id,new)?;
     Ok(json!({"id":id,"new_tag":new,"changed":changed}))
+    })
 }
 
 #[cfg(test)]

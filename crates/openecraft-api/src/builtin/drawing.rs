@@ -5,7 +5,8 @@
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
+
 use openecraft_core::fluid::Medium;
 use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::model::*;
@@ -22,6 +23,17 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
+/// Runs the function `$f` of the command, which changes the page named by the argument `page` and nothing else, as an edit
+/// of that page alone (`Ctx::on_pages`: the step costs in proportion to the page, not to the project).
+macro_rules! on_its_page {
+    ($c:ident, $a:ident, $f:ident) => {{
+        if let Ok(i) = page_index($c.project(), $a.req("page")) {
+            let id = $c.project().pages[i].id;
+            $c.on_pages(&[id]);
+        }
+        $c.edit(|p| $f(p, $a))
+    }};
+}
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
 /// The symbols to read from an EPLAN project export (shared with the file tool of the
 /// command line).
@@ -36,18 +48,19 @@ impl Plugin for Drawing {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands that change the project through a [`Ctx`]: typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"merge_symbol_definitions",
         help:tr_const!("Installs symbol definitions while preserving local revisions and returns a key per input"),
         params:&[param("definitions",Kind::Object,tr_const!("Symbol definitions in an items array"))],
-        run:merge_symbol_definitions,
+        run: |c, a| c.edit(|p| merge_symbol_definitions(p, a)),
     },
-    Spec {
+    CtxSpec {
         name:"set_pin_connection_directions",
         help:tr_const!("Sets allowed side contacts of a user symbol connection point"),
         params:&[
@@ -55,18 +68,36 @@ pub static COMMANDS: &[Spec] = &[
             param("pin",Kind::Int,tr_const!("Zero-based connection point index")),
             param("directions",Kind::Str,tr_const!("Comma-separated up, right, down, left, all, or none")),
         ],
-        run:set_pin_connection_directions,
+        run: |c, a| c.edit(|p| set_pin_connection_directions(p, a)),
     },
-    Spec {
+    CtxSpec {
+        name: "import_ema",
+        help: tr_const!("Imports 2D EPLAN window macro variants into the project symbol library"),
+        params: &[param("xml", Kind::Str, tr_const!("EPLAN window macro XML"))],
+        run: |c, a| c.edit(|p| import_ema(p, a)),
+    },
+    CtxSpec {
         name: "set_symbol_junction_paths",
         help: tr_const!("Sets physical target paths of a user junction symbol"),
         params: &[
             param("symbol",Kind::Str,tr_const!("Symbol key")),
             param("paths",Kind::Object,tr_const!("Junction paths with links (zero-based pin pairs) and optional directed flag")),
         ],
-        run: set_symbol_junction_paths,
+        run: |c, a| c.edit(|p| set_symbol_junction_paths(p, a)),
     },
-    Spec {
+    CtxSpec {
+        name: "wire_settings",
+        help: tr_const!("Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given"),
+        params: &[
+            optional("jump", Kind::Str, tr_const!("Wires crossing without connection: none, arc, bridge or gap")),
+            optional("jump_wire", Kind::Str, tr_const!("The wire that jumps: vertical or horizontal")),
+            optional("tee", Kind::Str, tr_const!("T-connections: dot, large_dot or none")),
+            optional("reroute", Kind::Bool, tr_const!("Route the connections of moved items anew: shortest way with the fewest bends and crossings")),
+            optional("warn_moved", Kind::Bool, tr_const!("Moving a device leaves its lines and lists a warning per line instead of reconnecting them with corners")),
+        ],
+        run: |c, a| c.edit(|p| wire_settings(p, a)),
+    },
+    CtxSpec {
         name: "insert_macro",
         help: tr_const!("Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it"),
         params: &[
@@ -78,9 +109,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
             optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
         ],
-        run: insert_macro,
+        run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "make_macro",
         help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
         params: &[
@@ -90,9 +121,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
             optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
         ],
-        run: make_macro,
+        run: |c, a| make_macro(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "create_symbol_from_image",
         help: tr_const!("Adds a user symbol showing a picture (PNG, JPEG) or an SVG drawing, sized in mm, with named connection points over it; its insertion point is the top left corner"),
         params: &[
@@ -104,30 +135,24 @@ pub static COMMANDS: &[Spec] = &[
             optional("pins", Kind::Str, tr_const!("Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards")),
             optional("library", Kind::Str, tr_const!("Library the symbol is listed under (default: User)")),
         ],
-        run: create_symbol_from_image,
+        run: |c, a| c.edit(|p| create_symbol_from_image(p, a)),
     },
-    Spec {
-        name: "import_ema",
-        help: tr_const!("Imports 2D EPLAN window macro variants into the project symbol library"),
-        params: &[param("xml", Kind::Str, tr_const!("EPLAN window macro XML"))],
-        run: import_ema,
-    },
-    Spec {
+    CtxSpec {
         name: "import_eplan_symbol_definitions",
         help: tr_const!("Reads the symbol definitions of an EPLAN project export (PXF) into the project symbol library, so that window macros get their connection points; a definition of the same key is replaced"),
         params: &[param("xml", Kind::Str, tr_const!("EPLAN project export XML (PXF)")), EPLAN_SYMBOLS, EPLAN_REFRESH],
-        run: import_eplan_symbol_definitions,
+        run: |c, a| c.edit(|p| import_eplan_symbol_definitions(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_symbols",
         help: tr_const!("Lists the symbols that can be placed, with their connection points relative to the insertion point"),
         params: &[
             optional("query", Kind::Str, tr_const!("Text in the key or name")),
             optional("category", Kind::Str, tr_const!("Category, e.g. coils, contacts, terminals, plc")),
         ],
-        run: list_symbols,
+        run: |c, a| list_symbols(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "place_symbol",
         help: tr_const!("Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device"),
         params: &[
@@ -142,9 +167,9 @@ pub static COMMANDS: &[Spec] = &[
             FUNCTION_TEXT,
             PINS,
         ],
-        run: place_symbol,
+        run: |c, a| c.edit(|p| place_symbol(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "place_part",
         help: tr_const!("Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)"),
         params: &[
@@ -157,9 +182,9 @@ pub static COMMANDS: &[Spec] = &[
             MIRROR,
             TAG,
         ],
-        run: place_part,
+        run: |c, a| c.edit(|p| place_part(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "update_symbol",
         help: tr_const!("Changes a placed symbol; when it moves, connected wire ends follow"),
         params: &[
@@ -175,9 +200,9 @@ pub static COMMANDS: &[Spec] = &[
             PINS,
             optional("scale", Kind::Num, tr_const!("Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow")),
         ],
-        run: update_symbol,
+        run: |c, a| c.edit(|p| update_symbol(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "place_pin_label",
         help: tr_const!("Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again"),
         params: &[
@@ -188,9 +213,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("dx", Kind::Num, tr_const!("Shift to the right in mm")),
             optional("dy", Kind::Num, tr_const!("Shift downwards in mm")),
         ],
-        run: place_pin_label,
+        run: |c, a| c.edit(|p| place_pin_label(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "place_contact_image",
         help: tr_const!("Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place"),
         params: &[
@@ -200,15 +225,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("x", Kind::Num, tr_const!("Placed by hand: X offset of its first contact from the insertion point in mm")),
             optional("y", Kind::Num, tr_const!("Placed by hand: Y offset of its first contact from the insertion point in mm")),
         ],
-        run: place_contact_image,
+        run: |c, a| c.edit(|p| place_contact_image(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_wire",
         help: tr_const!("Draws a wire through two or more points"),
         params: &[PAGE, param("points", Kind::Points, tr_const!("Points in mm: [[x, y], …]")),JUNCTION_POLICY],
-        run: add_wire,
+        run: |c, a| c.edit(|p| add_wire(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "connect",
         help: tr_const!("Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)"),
         params: &[
@@ -218,9 +243,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("via", Kind::Points, tr_const!("Points in between: [[x, y], …]")),
             JUNCTION_POLICY,
         ],
-        run: connect,
+        run: |c, a| c.edit(|p| connect(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "update_wire",
         help: tr_const!("Changes the properties of a wire"),
         params: &[
@@ -241,9 +266,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("medium", Kind::Str, tr_const!("Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)")),
             optional("length", Kind::Num, tr_const!("Hoses / pipes: length in m")),
         ],
-        run: update_wire,
+        run: |c, a| c.edit(|p| update_wire(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_text",
         help: tr_const!("Adds a text to a page"),
         params: &[
@@ -265,9 +290,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
         ],
-        run: add_text,
+        run: |c, a| c.edit(|p| add_text(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "update_text",
         help: tr_const!("Changes a text (only the given properties)"),
         params: &[
@@ -290,9 +315,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
         ],
-        run: update_text,
+        run: |c, a| c.edit(|p| update_text(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "move_items",
         help: tr_const!("Moves symbols, wires and texts; connected wire ends follow"),
         params: &[
@@ -302,9 +327,9 @@ pub static COMMANDS: &[Spec] = &[
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
             optional("keep_connections", Kind::Bool, tr_const!("Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them")),
         ],
-        run: move_items,
+        run: |c, a| on_its_page!(c, a, move_items),
     },
-    Spec {
+    CtxSpec {
         name: "move_wire_end",
         help: tr_const!("Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square"),
         params: &[
@@ -314,20 +339,9 @@ pub static COMMANDS: &[Spec] = &[
             param("x", Kind::Num, tr_const!("X position in mm")),
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
         ],
-        run: move_wire_end,
+        run: |c, a| on_its_page!(c, a, move_wire_end),
     },
-    Spec {
-        name: "wire_settings",
-        help: tr_const!("Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given"),
-        params: &[
-            optional("jump", Kind::Str, tr_const!("Wires crossing without connection: none, arc, bridge or gap")),
-            optional("jump_wire", Kind::Str, tr_const!("The wire that jumps: vertical or horizontal")),
-            optional("tee", Kind::Str, tr_const!("T-connections: dot, large_dot or none")),
-            optional("reroute", Kind::Bool, tr_const!("Route the connections of moved items anew: shortest way with the fewest bends and crossings")),
-        ],
-        run: wire_settings,
-    },
-    Spec {
+    CtxSpec {
         name: "align_items",
         help: tr_const!("Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow"),
         params: &[
@@ -335,15 +349,15 @@ pub static COMMANDS: &[Spec] = &[
             param("ids", Kind::Ids, tr_const!("Item ids")),
             param("align", Kind::Str, tr_const!("left, center, right, top, middle or bottom")),
         ],
-        run: align_items,
+        run: |c, a| on_its_page!(c, a, align_items),
     },
-    Spec {
+    CtxSpec {
         name: "distribute_items",
         help: tr_const!("Distributes symbols, texts and graphics evenly between the first and the last one"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids")), optional("vertical", Kind::Bool, tr_const!("Distribute vertically (default horizontally)"))],
-        run: distribute_items,
+        run: |c, a| on_its_page!(c, a, distribute_items),
     },
-    Spec {
+    CtxSpec {
         name: "place_interruption_texts",
         help: tr_const!("Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point"),
         params: &[
@@ -358,9 +372,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("xref_angle", Kind::Num, tr_const!("Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor")),
             optional("along", Kind::Bool, tr_const!("true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again")),
         ],
-        run: place_interruption_texts,
+        run: |c, a| c.edit(|p| place_interruption_texts(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "copy_items",
         help: tr_const!("Copies items several times at a fixed distance; devices get new tags, terminals new numbers"),
         params: &[
@@ -370,15 +384,15 @@ pub static COMMANDS: &[Spec] = &[
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
         ],
-        run: copy_items,
+        run: |c, a| c.edit(|p| copy_items(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "delete_items",
         help: tr_const!("Deletes symbols, wires, texts and shapes"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
-        run: delete_items,
+        run: |c, a| c.edit(|p| delete_items(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "route",
         help: tr_const!("Connects two connection points with wires routed around symbols and other wires"),
         params: &[
@@ -387,39 +401,39 @@ pub static COMMANDS: &[Spec] = &[
             param("to", Kind::Str, tr_const!("Connection point TAG:PIN, e.g. -K1:A1")),
             JUNCTION_POLICY,
         ],
-        run: route,
+        run: |c, a| c.edit(|p| route(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "autoconnect",
         help: tr_const!("Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners"),
         params: &[PAGE, optional("ids", Kind::Ids, tr_const!("Ids of symbols and connection symbols (default: all symbols of the page)"))],
-        run: autoconnect,
+        run: |c, a| c.edit(|p| autoconnect(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "preview_core_labels",
         help: tr_const!("Previews page-local cable core label alignment without changing the project"),
         params: &[PAGE, param("id", Kind::Int, tr_const!("Cable definition id")), optional("before", Kind::Bool, tr_const!("Above or left of the definition line (default: true)")), optional("gap", Kind::Num, tr_const!("Clearance in mm, from 0.5 to 10 (default: 0.8)"))],
-        run: preview_core_labels,
+        run: |c, a| preview_core_labels(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "align_core_labels",
         help: tr_const!("Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions"),
         params: &[PAGE, param("id", Kind::Int, tr_const!("Cable definition id")), optional("before", Kind::Bool, tr_const!("Above or left of the definition line (default: true)")), optional("gap", Kind::Num, tr_const!("Clearance in mm, from 0.5 to 10 (default: 0.8)"))],
-        run: align_core_labels,
+        run: |c, a| c.edit(|p| align_core_labels(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "preview_cable_definition",
         help: tr_const!("Previews crossed wires and free cable cores without changing assignments"),
         params: &[PAGE, param("points", Kind::Points, tr_const!("Start and end point of the line")), optional("cable", Kind::Str, tr_const!("Cable tag, e.g. -W1"))],
-        run: preview_cable_definition,
+        run: |c, a| preview_cable_definition(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "apply_cable_definition",
         help: tr_const!("Assigns crossed wires only when enough cores are free and no existing assignment conflicts"),
         params: &[PAGE, param("id", Kind::Int, tr_const!("Object id"))],
-        run: apply_cable_definition,
+        run: |c, a| c.edit(|p| apply_cable_definition(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_cable_definition",
         help: tr_const!("Draws a cable definition line; the wires it crosses become cores of the cable (a new cable when none is given or the tag is not one of a cable yet)"),
         params: &[
@@ -427,9 +441,9 @@ pub static COMMANDS: &[Spec] = &[
             param("points", Kind::Points, tr_const!("Start and end point of the line")),
             optional("cable", Kind::Str, tr_const!("Cable tag, e.g. -W1")),
         ],
-        run: add_cable_definition,
+        run: |c, a| c.edit(|p| add_cable_definition(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_connection_definition",
         help: tr_const!("Places a connection definition point on a wire; the connection takes its number, colour and cross-section"),
         params: &[
@@ -440,9 +454,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
         ],
-        run: add_connection_definition,
+        run: |c, a| c.edit(|p| add_connection_definition(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_t_junction",
         help: tr_const!("Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order"),
         params: &[
@@ -454,9 +468,9 @@ pub static COMMANDS: &[Spec] = &[
             DOT,
             AUTOCONNECT,
         ],
-        run: add_t_junction,
+        run: |c, a| c.edit(|p| add_t_junction(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_corner",
         help: tr_const!("Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it"),
         params: &[
@@ -466,9 +480,9 @@ pub static COMMANDS: &[Spec] = &[
             ARMS,
             AUTOCONNECT,
         ],
-        run: add_corner,
+        run: |c, a| c.edit(|p| add_corner(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_crossing",
         help: tr_const!("Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second"),
         params: &[
@@ -480,9 +494,9 @@ pub static COMMANDS: &[Spec] = &[
             DOT,
             AUTOCONNECT,
         ],
-        run: add_crossing,
+        run: |c, a| c.edit(|p| add_crossing(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "add_bridge",
         help: tr_const!("Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower"),
         params: &[
@@ -493,9 +507,9 @@ pub static COMMANDS: &[Spec] = &[
             DOT,
             AUTOCONNECT,
         ],
-        run: add_bridge,
+        run: |c, a| c.edit(|p| add_bridge(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "update_connection_symbol",
         help: tr_const!("Changes a T-junction (direction, variant, representation), a corner (arms), a crossing (line, variant, representation) or a bridge (direction, representation)"),
         params: &[
@@ -507,13 +521,13 @@ pub static COMMANDS: &[Spec] = &[
             ARMS,
             LINE,
         ],
-        run: update_connection_symbol,
+        run: |c, a| c.edit(|p| update_connection_symbol(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_connection_symbols",
         help: tr_const!("Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection"),
         params: &[optional("page", Kind::Str, tr_const!("Page name (default: all pages)"))],
-        run: list_connection_symbols,
+        run: |c, a| list_connection_symbols(c.project(), a),
     },
 ];
 
@@ -755,7 +769,7 @@ fn selection(pg: &Page, a: &Args) -> Result<BTreeSet<u64>, String> {
     }
 }
 
-fn list_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let query = a.str("query").unwrap_or_default().to_lowercase();
     let category = a.str("category").map(|c| c.trim().to_ascii_lowercase());
     let function_texts: std::collections::HashMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
@@ -825,7 +839,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         if def.func == Func::Connection && sym.tag != tag {
             sym.pins = vec![openecraft_core::device_boxes::next_designation(prj, tag)];
         }
-        sym.tag = tag.into();
+        sym.set_tag(tag);
     }
     let terminal = def.func == Func::Terminal;
     apply_symbol_params(&mut sym, a, terminal)?;
@@ -904,6 +918,7 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(values)=>serde_json::from_value(values.clone()).map_err(|error|error.to_string())?,
         None=>std::collections::BTreeMap::new(),
     };
+    openecraft_core::macros::import_properties(prj, &m, false);
     let definitions = m.clip.symbol_defs.len();
     if m.kind == MacroKind::Page {
         let after = page_index(prj, a.req("page"))?;
@@ -917,7 +932,7 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
 }
 
-fn make_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
     let name = a.req("name").trim();
@@ -977,7 +992,7 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, rot, a.flag("mirror"));
     if let Some(tag) = tag {
-        sym.tag = tag.into();
+        sym.set_tag(tag);
     }
     if pins.len() == sym.pins.len() {
         sym.pins = pins;
@@ -1024,7 +1039,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
     let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
     if let Some(tag) = a.str("tag") {
-        sym.tag = tag.into();
+        sym.set_tag(tag);
     }
     apply_symbol_params(sym, a, terminal)?;
     if terminal {
@@ -1298,7 +1313,8 @@ fn add_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let id = prj.new_id();
-    let mut t = TextItem { id, pos, text: a.req("text").into(), size: 3.5, ..Default::default() };
+    let layer = openecraft_core::graphics::new_item_layer(prj, "", openecraft_core::graphics::GraphicKind::Text);
+    let mut t = TextItem { id, pos, text: a.req("text").into(), size: 3.5, layer, ..Default::default() };
     text_style_args(&mut t, a)?;
     let out = text_json(&t);
     prj.pages[i].texts.push(t);
@@ -1367,7 +1383,10 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.value("reroute").and_then(Value::as_bool) {
         s.reroute = v;
     }
-    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute }))
+    if let Some(v) = a.value("warn_moved").and_then(Value::as_bool) {
+        s.warn_moved = v;
+    }
+    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": s.warn_moved }))
 }
 
 fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1504,7 +1523,7 @@ fn core_label_json(labels: &[render::CoreLabel]) -> Value {
     json!({"labels": labels.iter().map(|l| json!({"wire":l.wire,"text":l.text,"x":l.pos.x,"y":l.pos.y,"conflict":l.conflict})).collect::<Vec<_>>(), "conflicts": labels.iter().filter(|l| l.conflict).count(), "can_apply": !labels.is_empty() && labels.iter().all(|l| !l.conflict)})
 }
 
-fn preview_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn preview_core_labels(prj: &Project, a: &Args) -> Result<Value, String> {
     let (pi,id,before,gap) = core_label_input(prj,a)?;
     Ok(core_label_json(&render::preview_core_labels(prj,pi,id,before,gap)))
 }
@@ -1543,7 +1562,7 @@ fn assignment_json(plan: &cabledef::AssignmentPlan) -> Value {
     json!({ "crossed": plan.crossed.len(), "assigned": plan.kept.len(), "unassigned": plan.unassigned(), "free_cores": plan.free_cores.len(), "additional_cores": plan.missing.len(), "conflicts": plan.conflicts.len(), "can_apply": plan.can_apply(), "order": plan })
 }
 
-fn preview_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn preview_cable_definition(prj: &Project, a: &Args) -> Result<Value, String> {
     let (i, from, to) = cable_definition_input(prj, a)?;
     Ok(assignment_json(&cabledef::plan(prj, i, from, to, a.str("cable").unwrap_or_default())))
 }
@@ -1771,7 +1790,7 @@ fn update_connection_symbol(prj: &mut Project, a: &Args) -> Result<Value, String
     Ok(tee_json(prj, i, &j))
 }
 
-fn list_connection_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_connection_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let list: Vec<Value> = prj
         .pages

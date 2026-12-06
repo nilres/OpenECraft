@@ -4,7 +4,8 @@
 //! parts, potentials, strips, plugs, PLC cards); everything else is compared per
 //! section.
 
-use crate::model::{natural_cmp, Page, Project};
+use crate::model::structure::StructureSegment;
+use crate::model::{natural_cmp, ByDevice, Page, Project};
 use crate::revision::{ChangeKind, Snapshot};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
@@ -36,6 +37,9 @@ pub fn add_baseline(prj: &mut Project, name: &str, date: &str, author: &str, des
 pub fn with_revision_pages(prj: &Project, pages: &Snapshot) -> Project {
     let mut copy = stored_copy(prj);
     copy.pages = pages.0.as_ref().clone();
+    // The snapshot holds its property values as text; the rows of the pages now are not its.
+    let ids: BTreeSet<u64> = copy.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
+    copy.property_rows.remove_where(|o| ids.contains(&o));
     copy
 }
 
@@ -106,7 +110,7 @@ impl Section {
 
     fn same(self, a: &Project, b: &Project) -> bool {
         match self {
-            Section::Info => a.info == b.info,
+            Section::Info => crate::properties::info_with_rows(a) == crate::properties::info_with_rows(b),
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
             Section::Wires => (&a.wire_defaults, a.wire_colors, &a.wire_settings) == (&b.wire_defaults, b.wire_colors, &b.wire_settings),
             Section::Layout => layout_settings(a) == layout_settings(b),
@@ -119,16 +123,20 @@ impl Section {
             Section::Fluid => a.fluid == b.fluid,
             Section::Process => a.pct_loops == b.pct_loops,
             Section::Languages => a.languages == b.languages,
-            Section::Structures => a.structures == b.structures,
+            Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
-            Section::Layers => a.layers == b.layers,
+            Section::Layers => a.layers == b.layers && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
         }
     }
 
     fn take(self, to: &mut Project, from: &Project) {
         match self {
-            Section::Info => to.info = from.info.clone(),
+            Section::Info => {
+                to.info = crate::properties::info_with_rows(from).into_owned();
+                to.property_rows.remove_where(|o| o == 0);
+                to.move_values_to_rows();
+            }
             Section::WireNumbering => to.wire_numbering = from.wire_numbering.clone(),
             Section::Wires => {
                 to.wire_defaults = from.wire_defaults.clone();
@@ -149,9 +157,28 @@ impl Section {
             Section::Fluid => to.fluid = from.fluid.clone(),
             Section::Process => to.pct_loops = from.pct_loops.clone(),
             Section::Languages => to.languages = from.languages.clone(),
-            Section::Structures => to.structures = from.structures.clone(),
+            Section::Structures => {
+                // The ids belong to `to`: an identifier it has keeps its id, a new one gets its own (`from` may be another project),
+                // and a row only `to` has stays, undefined, until nothing needs it.
+                let old = std::mem::take(&mut to.structures.segments);
+                to.structures = from.structures.clone();
+                for s in &mut to.structures.segments {
+                    s.id = old.iter().find(|o| o.aspect == s.aspect && o.identifier == s.identifier).map_or(0, |o| o.id);
+                }
+                for o in old {
+                    if !to.structures.segments.iter().any(|s| s.aspect == o.aspect && s.identifier == o.identifier) {
+                        to.structures.segments.push(StructureSegment { defined: false, description: String::new(), ..o });
+                    }
+                }
+                to.structures.sort();
+                to.fix_next_id();
+                to.sync_structure_ids();
+            }
             Section::PageTemplates => to.page_templates = from.page_templates.clone(),
-            Section::Layers => to.layers = from.layers.clone(),
+            Section::Layers => {
+                to.layers = from.layers.clone();
+                to.default_layers = from.default_layers.clone();
+            }
             Section::Workflow => to.workflow = from.workflow.clone(),
         }
     }
@@ -228,7 +255,7 @@ fn keyed<T: PartialEq>(
     }
 }
 
-fn mapped<T: PartialEq>(current: &BTreeMap<String, T>, other: &BTreeMap<String, T>, item: impl Fn(String) -> Item, out: &mut Vec<Difference>) {
+fn mapped<T: PartialEq>(current: &ByDevice<T>, other: &ByDevice<T>, item: impl Fn(String) -> Item, out: &mut Vec<Difference>) {
     let keys: BTreeSet<&String> = current.keys().chain(other.keys()).collect();
     for k in keys {
         let kind = match (current.get(k), other.get(k)) {
@@ -253,7 +280,7 @@ fn page_name(pg: &Page) -> String {
 /// Differences of `current` to `other`.
 pub fn diff(current: &Project, other: &Project) -> Vec<Difference> {
     let mut out = Vec::new();
-    for pc in crate::revision::compare(&other.pages, &current.pages) {
+    for pc in crate::revision::compare(&crate::properties::pages_with_rows(other), &crate::properties::pages_with_rows(current)) {
         let page = current.pages.iter().chain(other.pages.iter()).find(|p| p.id == pc.page_id);
         let whole = pc.changes.iter().find(|c| c.what == "Page" && c.kind != ChangeKind::Modified);
         let kind = whole.map(|c| c.kind).unwrap_or(ChangeKind::Modified);
@@ -269,12 +296,12 @@ pub fn diff(current: &Project, other: &Project) -> Vec<Difference> {
     if order(current) != order(other) && !out.iter().any(|d| matches!(d.item, Item::Page(_))) {
         out.push(Difference { item: Item::PageOrder, kind: ChangeKind::Modified, name: tr("Page order").into(), details: Vec::new() });
     }
-    mapped(&current.devices, &other.devices, Item::Device, &mut out);
+    mapped(&crate::properties::devices_with_rows(current), &crate::properties::devices_with_rows(other), Item::Device, &mut out);
     keyed(&current.parts, &other.parts, |p| p.number.clone(), Item::Part, &mut out);
     keyed(&current.potentials, &other.potentials, |p| p.name.clone(), Item::Potential, &mut out);
     let cable = |prj: &Project, id: u64| prj.cables.iter().find(|c| c.id == id).map(|c| c.tag.clone()).unwrap_or_default();
     let mut ids = Vec::new();
-    keyed(&current.cables, &other.cables, |c| c.id.to_string(), |k| Item::Cable(k.parse().unwrap_or(0)), &mut ids);
+    keyed(&crate::properties::cables_with_rows(current), &crate::properties::cables_with_rows(other), |c| c.id.to_string(), |k| Item::Cable(k.parse().unwrap_or(0)), &mut ids);
     keyed(&current.harnesses, &other.harnesses, |h| h.id.to_string(), |k| Item::Harness(k.parse().unwrap_or(0)), &mut ids);
     keyed(&current.layout.enclosures, &other.layout.enclosures, |e| e.id.to_string(), |k| Item::Enclosure(k.parse().unwrap_or(0)), &mut ids);
     for mut d in ids {
@@ -366,7 +393,7 @@ fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {
     }
 }
 
-fn take_mapped<T: Clone>(to: &mut BTreeMap<String, T>, from: &BTreeMap<String, T>, key: &str) {
+fn take_mapped<T: Clone>(to: &mut ByDevice<T>, from: &ByDevice<T>, key: &str) {
     match from.get(key) {
         Some(v) => {
             to.insert(key.to_string(), v.clone());
@@ -387,7 +414,13 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     to.pages.remove(i);
                 }
                 (at, Some(fi)) => {
-                    let mut page = from.pages[fi].clone();
+                    // The values come as text and are moved into rows again below.
+                    let mut page = crate::properties::pages_with_rows(from)[fi].clone();
+                    if let Some(i) = at {
+                        let old = &to.pages[i];
+                        let gone: BTreeSet<u64> = std::iter::once(old.id).chain(crate::options::item_ids(old)).collect();
+                        to.property_rows.remove_where(|o| gone.contains(&o));
+                    }
                     let keep: BTreeSet<u64> = match at {
                         Some(i) => {
                             let old = &to.pages[i];
@@ -419,6 +452,7 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                             to.pages.insert(i, page);
                         }
                     }
+                    to.move_values_to_rows();
                 }
                 (None, None) => {}
             }
@@ -436,10 +470,20 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
             }
             to.pages.sort_by(|a, b| keys[&a.id].total_cmp(&keys[&b.id]));
         }
-        Item::Device(k) => take_mapped(&mut to.devices, &from.devices, k),
+        Item::Device(k) => {
+            if let Some(id) = to.device_id(k) {
+                to.property_rows.remove_where(|o| o == id);
+            }
+            take_mapped(&mut to.devices, &crate::properties::devices_with_rows(from), k);
+            to.move_values_to_rows();
+        }
         Item::Part(k) => take_keyed(&mut to.parts, &from.parts, |p| p.number == *k),
         Item::Potential(k) => take_keyed(&mut to.potentials, &from.potentials, |p| p.name == *k),
-        Item::Cable(id) => take_keyed(&mut to.cables, &from.cables, |c| c.id == *id),
+        Item::Cable(id) => {
+            to.property_rows.remove_where(|o| o == *id);
+            take_keyed(&mut to.cables, &crate::properties::cables_with_rows(from), |c| c.id == *id);
+            to.move_values_to_rows();
+        }
         Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
         Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),
         Item::Strip(k) => take_mapped(&mut to.strips, &from.strips, k),

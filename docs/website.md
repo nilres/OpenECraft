@@ -38,7 +38,7 @@ deleted in the schematic shows in the check, in the reports and in the next expo
   searches the 3D routing of a project that is opened or shown in another language,
   which takes seconds for a big one and would stop the page (a page has one thread):
   the studio hands it the project (`project`), waits (`Session::await_routing`) and
-  takes the routing it found (`routed`, `Cache::adopt_routing`). The page keeps the
+  takes the routing it found (`routed`, `QueryDb::adopt_routing`). The page keeps the
   routings by language and project, for the visit and in a cache of the browser
   named after the build of the module (Cache Storage, `openecraft-routing-…`): an
   example opened again is there at once, a changed project is searched. In a browser without
@@ -340,6 +340,7 @@ hook of `Trunk.toml` runs `cargo run --release -p openecraft-site --example site
 | `examples/` | An overview and a page for every example project: what it shows, its first sheets as SVG, the list of its pages, its PDF and a link that opens it in the live demo | `openecraft_core::sample::EXAMPLES`, the SVG and PDF exports |
 | `docs/` | The documentation: the tutorial, the installation guide, the feature documents, the command line, the plugins and the servers (`DOCUMENTS` of `docs.rs`), in English, German, French and Spanish | The Markdown files of `docs/` and their translations in `docs/de/`, `docs/fr/` and `docs/es/` |
 | `news/` | A page for every released version, an overview and the feed `news/feed.xml` (Atom) | `CHANGELOG.md` |
+| `reference/properties/`, `reference/property-<key>/` | The property catalog: an overview of every built-in property by object class and category (in every language) and a page for every property (`reference/property-device-rated-voltage/`, in the required languages) with its key, permanent id, object classes, data type, unit, selection list and read-only flag; linked from the reference tables | `openecraft_core::properties::builtin` |
 | `faq/`, `how-to/…`, `circuits/…`, `tools/…`, `reference/…`, `compare/<product>-alternative/`, `education/exercises/` | Questions and answers, guides for single tasks, common control circuits explained with the sheets of the examples (self-holding, direct on line, star-delta, frequency converter, electro-pneumatics), the tools, the reference tables (letter codes of IEC 81346-2, wire colours, IP ratings, trip curves, utilisation categories, cable designations, ferrule colours, AWG), the comparison with one product and exercises for schools | The content files of `website/content/` |
 | `symbols/preview/<key>.png`, `symbols/<category>/preview.png`, `examples/<example>/preview.png` | The pictures of links to these pages ([above](#the-picture-of-a-link)) | The drawings of the symbols, the first schematic page of an example |
 | `404.html`, `404.de.html`, … | The page for an address that has none, in every language ([above](#language-models-missing-pages)) | `missing.rs` |

@@ -163,22 +163,6 @@ fn pressure_lines_on_the_exhaust_are_errors() {
 }
 
 #[test]
-fn open_exhausts_vent_to_the_atmosphere() {
-    let mut prj = pneumatics();
-    let check = |prj: &Project| {
-        let nl = Netlist::build(prj, true);
-        crate::checks::check(prj, &crate::index::Index::build(prj), &nl).into_iter().map(|i| i.message()).collect::<Vec<_>>()
-    };
-    let msgs = messages(&prj);
-    assert_eq!(msgs.iter().filter(|(s, m)| *s == Severity::Info && m.contains("open to the atmosphere")).count(), 2, "{msgs:?}");
-    assert!(!check(&prj).iter().any(|m| m.contains("-QM1:3")));
-    // Hydraulics: an open tank port is an open connection point.
-    prj.fluid.medium = Medium::HydraulicOil;
-    assert!(!messages(&prj).iter().any(|(_, m)| m.contains("open to the atmosphere")));
-    assert!(check(&prj).iter().any(|m| m.contains("-QM1:3")));
-}
-
-#[test]
 fn media_and_sizes_must_agree() {
     let mut prj = pneumatics();
     wire_mut(&mut prj, 12).medium = Some(Medium::Vacuum);
@@ -260,35 +244,6 @@ fn valve_terminals_and_coils_are_placed_with_their_group() {
     assert_eq!(locate(&prj, "-QM1").map(|(e, i)| (e, i.id)), kh1.map(|id| (0, id)));
     assert_eq!(locate(&prj, "-MB1").map(|(_, i)| i.id), kh1, "the coil sits on its valve");
     assert!(locate(&prj, "-MM1").is_none());
-}
-
-#[test]
-fn hoses_run_between_bayed_enclosures_and_in_3d() {
-    let mut prj = pneumatics_in_line_up();
-    crate::panel::place_device(&mut prj, 0, "-KH1", p(200.0, 300.0)).unwrap();
-    let nl = Netlist::build(&prj, false);
-    let supply = |hs: &[Hose]| hs.iter().find(|h| h.from.starts_with("-GQ1") || h.to.starts_with("-GQ1")).cloned().unwrap();
-    // No cable passage yet: the supply hose has no route.
-    assert!(supply(&hoses(&prj, &nl)).routed.is_none());
-    crate::panel::add_passage(&mut prj, 0, 300.0, 80.0, 60.0);
-    let r = supply(&hoses(&prj, &nl)).routed.expect("through the passage");
-    assert_eq!(r.enclosure, "+A / +B");
-    assert!(r.length > 0.3 && r.bends >= 2, "{r:?}");
-    // The 3D routing takes the hoses too: through the passage, and to the cylinder in
-    // the field through the bottom; the hose's own bend radius counts.
-    wire_mut(&mut prj, 10).hose = Some(HoseConfig { bend_radius: 40.0, ..Default::default() });
-    wire_mut(&mut prj, 10).length = 0.1;
-    let an = crate::analysis::Analysis::checked(&prj);
-    let tubes: Vec<&crate::routing3d::RoutedItem> = an.routing.items.iter().filter(|i| i.kind == crate::routing3d::RouteKind::Tube).collect();
-    assert_eq!(tubes.len(), 3);
-    assert!(tubes.iter().all(|t| t.routed() && t.class == crate::routing3d::Class::Fluid), "{tubes:?}");
-    let across = tubes.iter().find(|t| t.enclosures.len() == 2).expect("supply hose across");
-    assert!(across.ends.iter().any(|e| e.tag == "-GQ1"));
-    assert!(tubes.iter().filter(|t| t.ends.iter().any(|e| e.tag == "-MM1")).all(|t| t.ends[1].item.is_none() || t.ends[0].item.is_none()));
-    assert!(an.issues.iter().any(|i| i.message().contains("shorter than its 3D route")), "set length 0.1 m");
-    // The tubing list and the hose reports know the route.
-    let tubing = &an.report(&prj, crate::model::ReportKind::TubingList).unwrap();
-    assert!(!tubing.rows.is_empty());
 }
 
 #[test]

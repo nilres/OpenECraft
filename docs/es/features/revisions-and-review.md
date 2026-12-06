@@ -12,6 +12,17 @@ las páginas con un triángulo de revisión y se recogen en el *Resumen de revis
 elementos modificados indican las propiedades modificadas con el valor antiguo y el nuevo
 (`Device tag: -K1 › -K2; Position`).
 
+Un cambio que modificaría páginas liberadas (renombrar un dispositivo o un cable, un
+identificador de la estructura, una celda de una tabla, un símbolo en una página, los códigos
+de letras) no se rechaza sin más: el editor indica qué páginas están liberadas y ofrece iniciar
+la revisión siguiente. Sí conserva el aspecto de las páginas liberadas (una página bloqueada
+sin revisión recibe antes su instantánea), inicia la revisión siguiente como borrador,
+desbloquea solo las páginas indicadas y hace el cambio, todo en un único paso de deshacer;
+libere la revisión de nuevo al terminar. Las páginas que retiene un subproyecto están bloqueadas
+por otra razón y nunca se desbloquean así. En la línea de comandos y en MCP, cada comando que
+cambia el proyecto admite el parámetro `start_revision` para ese sí; sin él, el rechazo nombra
+las páginas y el parámetro.
+
 ## Flujo de liberación
 
 Con aprobadores definidos (*Datos de proyecto › Revisiones… › Flujo de

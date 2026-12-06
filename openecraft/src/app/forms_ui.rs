@@ -134,7 +134,7 @@ impl App {
         let names = forms::names(&self.session.prj);
         let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
         let fu = &mut self.forms_ui;
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         if !names.contains(&fu.form) {
             fu.form = if prj.forms.default_title_block.is_empty() { forms::STANDARD.into() } else { prj.forms.default_title_block.clone() };
             fu.item = None;
@@ -342,7 +342,7 @@ impl App {
             fu.scheme.clear();
             return action;
         }
-        let Some(table) = self.session.analysis.report(&self.session.prj, kind) else { return action };
+        let Some(table) = self.session.report(kind) else { return action };
         let headers: Vec<&str> = table.header_keys();
         let titles: Vec<&str> = table.header_texts();
         let stored = if fu.scheme.is_empty() {
@@ -354,13 +354,13 @@ impl App {
         let mut form = stored.clone();
         if new_scheme {
             let name = (1..).map(|i| tr_fmt!("Scheme {}", i)).find(|n| !schemes.contains(n)).unwrap_or_default();
-            self.session.prj.forms.schemes.push(forms::ReportScheme { name: name.clone(), kind, form: form.clone() });
+            self.session.prj.legacy_mut().forms.schemes.push(forms::ReportScheme { name: name.clone(), kind, form: form.clone() });
             fu.scheme = name;
             return action;
         }
         if delete_scheme {
             let name = std::mem::take(&mut fu.scheme);
-            self.session.prj.forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
+            self.session.prj.legacy_mut().forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
             return action;
         }
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
@@ -369,7 +369,7 @@ impl App {
                     ui.label(tr("Scheme name"));
                     let mut name = fu.scheme.clone();
                     let resp = ui.add(egui::TextEdit::singleline(&mut name).desired_width(320.0));
-                    if resp.lost_focus() && name != fu.scheme && forms::rename_scheme(&mut self.session.prj, kind, &fu.scheme, &name) {
+                    if resp.lost_focus() && name != fu.scheme && forms::rename_scheme(self.session.prj.legacy_mut(), kind, &fu.scheme, &name) {
                         fu.scheme = name.trim().to_string();
                     }
                     ui.end_row();
@@ -436,13 +436,13 @@ impl App {
         });
         if form != stored {
             if !fu.scheme.is_empty() {
-                if let Some(s) = self.session.prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == fu.scheme) {
+                if let Some(s) = self.session.prj.legacy_mut().forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == fu.scheme) {
                     s.form = form;
                 }
             } else if form == ReportForm::default() {
-                self.session.prj.forms.reports.remove(&kind);
+                self.session.prj.legacy_mut().forms.reports.remove(&kind);
             } else {
-                self.session.prj.forms.reports.insert(kind, form);
+                self.session.prj.legacy_mut().forms.reports.insert(kind, form);
             }
         }
         action

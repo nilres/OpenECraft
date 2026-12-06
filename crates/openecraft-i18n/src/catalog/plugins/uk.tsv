@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Дата (РРРР-ММ-ДД)
 Date of the acceptance	Дата прийняття
 Default property values	Значення властивостей за замовчуванням
 Default symbol key	Ключ символу за замовчуванням
-Default value	Значення за замовчуванням
 Define the identifiers in use (default: true)	Визначити використані позначення (за замовчуванням: true)
 Defines a reusable project function definition or changes it	Задає визначення функції проєкту для повторного використання або змінює його
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Визначає структурне позначення або код аспекту сторінки (вид документа) чи змінює його опис
@@ -313,7 +312,7 @@ Figure	Показник
 File to write (xlsx)	Файл для запису (xlsx)
 Files cannot be written here: leave out the path to get the content	Тут не можна записувати файли: не вказуйте шлях, щоб отримати вміст
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Знаходить і замінює текст у стовпці всіх (відфільтрованих) рядків; без тексту пошуку стовпець заповнюється заміною
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи та значення визначених властивостей
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Знаходить найменший стандартний розмір системи корпусів, що вміщує компонування, і застосовує його
 Fingerprint of the message as shown by check	Відбиток повідомлення, як його показує check
 First address of the subnet, e.g. 192.168.0.0	Перша адреса підмережі, напр. 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Лише показує пакет, �
 Only shows what would change	Лише показує, що буде змінено
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)
 Only this part number	Лише цей номер виробу
@@ -718,7 +717,6 @@ Page name (default: next number)	Назва сторінки (за замовч�
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Сторінка цілі: full (за замовчуванням) або local (номер у розділі, якщо обидві сторінки в одному розділі)
 Page template (list_page_templates) instead of kind	Шаблон сторінки (list_page_templates) замість kind
 Page {} is generated and cannot be edited	Сторінка {} генерується, її не можна редагувати
-Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)
 Panel layout checks	Перевірки компонування шафи
 Panel manufacturing	Виготовлення шаф
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	Текст повідо
 The name must not be empty	Назва не може бути порожньою
 The number of copies must be between 1 and 100	Кількість копій має бути від 1 до 100
 The number of cores must be from 1 to 60	Кількість жил має бути від 1 до 60
+The page is released	Сторінку затверджено
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
 The plugin program did not answer within {} s and was stopped	Програма плагіна не відповіла за {} с і була зупинена
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc або xlpe
 sequential, page_column, potential or format	sequential, page_column, potential або format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium або plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date або link (за замовчуванням text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link або quantity (за замовчуванням text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt або it
 too long	задовга
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (за замовчуванням), ladder, trunking, conduit, drag_chain, buried або free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is the source language	{} – мова оригіналу
 {} must be at least {}	{} має бути щонайменше {}
 {} must be between {} and {}	{} має бути від {} до {}
-{} must not be negative	{} не може бути від'ємним
 {} of job {} changed since the hand-off	{} завдання {} змінено після передачі
 {} segments need {} bends	Для {} ділянок потрібно {} згинів
 {} would stand outside the room {}	{} опинився б за межами приміщення {}

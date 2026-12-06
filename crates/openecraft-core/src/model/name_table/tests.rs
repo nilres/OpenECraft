@@ -1,0 +1,57 @@
+use super::*;
+
+fn table(pairs: &[(&str, u64)]) -> NameTable {
+    pairs.iter().map(|(t, i)| (t.to_string(), *i)).collect()
+}
+
+#[test]
+fn rows_and_tag_index_agree() {
+    let mut t = table(&[("-K2", 20), ("-K1", 10)]);
+    assert_eq!(t.keys().cloned().collect::<Vec<_>>(), ["-K1", "-K2"]);
+    assert_eq!(t.tag_of(10), Some("-K1"));
+    assert_eq!(t.row(20).map(|r| r.id), Some(20));
+    t.insert("-K3".into(), 40);
+    assert_eq!(t.tag_of(40), Some("-K3"));
+    assert_eq!(t.len(), 3);
+    t.insert("-K2".into(), 30);
+    assert_eq!(t.tag_of(20), None);
+    assert_eq!(t.get("-K2"), Some(&30));
+    assert_eq!(t.rows().len(), t.len());
+}
+
+#[test]
+fn rename_keeps_the_id() {
+    let mut t = table(&[("-K1", 10)]);
+    assert_eq!(t.rename("-K1", "-K9"), Some(10));
+    assert_eq!(t.get("-K9"), Some(&10));
+    assert_eq!(t.tag_of(10), Some("-K9"));
+    assert_eq!(t.rename("-K1", "-K5"), None);
+}
+
+#[test]
+fn retain_remove_and_entry_keep_rows() {
+    let mut t = table(&[("-A", 1), ("-B", 2), ("-C", 3)]);
+    t.retain(|tag, _| tag != "-B");
+    assert_eq!(t.remove("-C"), Some(3));
+    assert_eq!(*t.entry("-A".into()).or_insert(9), 1);
+    assert_eq!(*t.entry("-D".into()).or_insert(4), 4);
+    assert_eq!(t.rows().iter().map(|r| r.id).collect::<Vec<_>>(), [1, 4]);
+}
+
+#[test]
+fn serde_is_the_map_by_tag() {
+    let t = table(&[("-K1", 10), ("-K2", 20)]);
+    let json = serde_json::to_string(&t).unwrap();
+    assert_eq!(json, r#"{"-K1":10,"-K2":20}"#);
+    assert_eq!(serde_json::from_str::<NameTable>(&json).unwrap(), t);
+}
+
+#[test]
+fn a_swap_of_two_ids_goes_through_the_state_with_one_id_twice() {
+    let mut t = table(&[("-K1", 11), ("-K2", 12)]);
+    t.insert("-K1".into(), 12);
+    assert_eq!((t.get("-K1"), t.get("-K2")), (Some(&12), Some(&12)));
+    t.insert("-K2".into(), 11);
+    assert_eq!((t.tag_of(11), t.tag_of(12)), (Some("-K2"), Some("-K1")));
+    assert_eq!(t.rows().len(), 2);
+}

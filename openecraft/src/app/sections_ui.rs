@@ -105,7 +105,7 @@ impl App {
 
     /// Carries out a section action; the current page stays the same page.
     pub(super) fn section_action(&mut self, ctx: &egui::Context, a: SectionAction) {
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         let id_of = |prj: &Project, i: Option<usize>| i.and_then(|i| prj.pages.get(i)).map(|p| p.id);
         let (current, props) = (id_of(prj, Some(self.session.page)), id_of(prj, self.page_props));
         // The page or section that moves and its name before, for the message after it.
@@ -160,7 +160,7 @@ impl App {
     /// Adds a section beside the one of the current page with a first page in it, and
     /// opens its properties.
     pub(super) fn new_section(&mut self) {
-        let prj = &mut self.session.prj;
+        let prj = self.session.prj.legacy_mut();
         let parent = sections::get(prj, sections::of_page(prj, self.session.page)).map_or(0, |s| s.parent);
         let id = sections::add(prj, parent, "");
         let at = ops::add_page_in(prj, PageKind::Schematic, id);
@@ -183,7 +183,7 @@ impl App {
         let mut open = !esc;
         let mut action = None;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
-            let prj = &mut self.session.prj;
+            let prj = self.session.prj.legacy_mut();
             let key = ui.make_persistent_id(("section_number", id));
             let mut number: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| s.number.clone());
             egui::Grid::new("secprops").num_columns(2).show(ui, |ui| {

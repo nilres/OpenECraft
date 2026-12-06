@@ -4,9 +4,11 @@
 //! pipes) that are kept apart from the electrical ones.
 
 pub mod junctions;
-mod paths;
+pub mod paths;
 pub use paths::LocalRoutes;
 mod contacts;
+mod queries;
+pub use queries::NetQueries;
 mod landing;
 pub use landing::landings;
 
@@ -15,7 +17,7 @@ use crate::device_boxes;
 use crate::model::{Page, PageKind, Project, SymbolInst};
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{HashMap, HashSet};
-use std::hash::{Hash, Hasher};
+use std::hash::Hash;
 use std::sync::Arc;
 
 /// The function property naming the connection points of a symbol left free on purpose
@@ -30,7 +32,7 @@ pub struct PinRef {
     pub pin: usize,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Net {
     pub name: String,
     /// True if the name comes from a potential or interruption point.
@@ -47,7 +49,7 @@ pub struct Net {
     pub mixed: bool,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Netlist {
     pub nets: Vec<Net>,
     pub wire_net: HashMap<u64, usize>,
@@ -86,9 +88,9 @@ impl Uf {
 
 /// What one schematic page contributes to a netlist: its connection points joined by
 /// wires and by the bridges inside symbols. It depends only on the page and the symbol
-/// definitions, so [`Scans`] keeps it while both stay the same.
+/// definitions, so the `page_scan` query keeps it while both stay the same.
 /// A connection point on a pin view.
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 struct ShownPin {
     /// (device, designation)
     key: (String, String),
@@ -147,7 +149,7 @@ fn shown_name(shown: &HashSet<(String, String)>, s: &SymbolInst, pin: usize) -> 
     s.pins.get(pin).filter(|d| shown.contains(&(s.tag.clone(), (*d).clone()))).map(|d| format!("pin:{}\0{}", s.tag, d))
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 struct PageScan {
     /// Groups of connected points on the page (local nodes `0..nodes`).
     nodes: usize,
@@ -279,51 +281,6 @@ impl PageScan {
     }
 }
 
-/// The page scans of a netlist, kept between builds: a page is scanned again only when
-/// it or the symbol definitions changed (incremental analysis of large projects).
-#[derive(Clone, Default)]
-pub struct Scans {
-    symbols: crate::model::symlib::SymbolList,
-    /// Page id -> (fingerprint of the page, scan)
-    pages: HashMap<u64, (u64, Arc<PageScan>)>,
-    /// Pages scanned by the last build (not taken from earlier builds).
-    pub scanned: usize,
-}
-
-impl Scans {
-    fn get(&mut self, prj: &Project, page: &Page, bridge_terminals: bool) -> Arc<PageScan> {
-        let fp = page_fingerprint(prj, page);
-        if let Some((have, scan)) = self.pages.get(&page.id) {
-            if *have == fp {
-                return scan.clone();
-            }
-        }
-        self.scanned += 1;
-        let scan = Arc::new(PageScan::new(prj, page, bridge_terminals));
-        self.pages.insert(page.id, (fp, scan.clone()));
-        scan
-    }
-}
-
-/// Fingerprint of what a page scan reads from the page.
-fn page_fingerprint(prj: &Project, page: &Page) -> u64 {
-    let mut h = std::collections::hash_map::DefaultHasher::new();
-    let explicit = contacts::enabled(prj, page);
-    page.values.get("page.explicit_wire_junctions").hash(&mut h);
-    page.wires.len().hash(&mut h);
-    for w in &page.wires {
-        (w.id, w.a.key(), w.b.key(), w.bend.map(|pair| pair.map(|p| (p.x.to_bits(), p.y.to_bits()))), w.explicit_junctions).hash(&mut h);
-    }
-    page.symbols.len().hash(&mut h);
-    for s in &page.symbols {
-        (s.id, &s.sym, s.pos.key(), s.rot, s.mirror, &s.tag, &s.label, s.values.get("function.connection_scope"), &s.pins, s.size.map(|q| q.key()), s.box_role).hash(&mut h);
-    }
-    for j in page.junctions.iter().filter(|j| explicit || j.connects()) {
-        j.pos.key().hash(&mut h);
-    }
-    h.finish()
-}
-
 /// End points of all wires on a page plus the number of wires ending at each point.
 fn wire_ends(page: &Page) -> HashMap<(i64, i64), (P, usize)> {
     let mut ends: HashMap<(i64, i64), (P, usize)> = HashMap::new();
@@ -434,23 +391,17 @@ impl Netlist {
     /// are kept as separate nets (used for terminal diagrams and wire numbers); with
     /// `true` the jumpers of terminal strips connect their terminals as well.
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
-        Netlist::build_with(prj, bridge_terminals, &mut Scans::default())
+        let pages: Vec<(usize, Arc<PageScan>)> =
+            prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
+        let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
+        let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
+        Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails)
     }
 
-    /// Like [`Netlist::build`], scanning only the pages that changed since the last
-    /// build with the same `scans` (and the same `bridge_terminals`).
-    pub fn build_with(prj: &Project, bridge_terminals: bool, scans: &mut Scans) -> Netlist {
-        if !scans.symbols.same_snapshot(&prj.symbols) {
-            *scans = Scans { symbols: prj.symbols.clone(), ..Scans::default() };
-        }
-        scans.scanned = 0;
-        let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).map(|(pi, p)| (pi, scans.get(prj, p, bridge_terminals))).collect();
-        if scans.pages.len() > pages.len() {
-            let ids: std::collections::HashSet<u64> = prj.pages.iter().map(|p| p.id).collect();
-            scans.pages.retain(|id, _| ids.contains(id));
-        }
-
+    /// Joins the scans of the schematic pages (page index, scan) into the netlist.
+    /// `page_at` gives the page of an index, `jumpers` the terminals of each strip that
+    /// are bridged (empty when the sides are kept apart).
+    fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>]) -> Netlist {
         let mut uf = Uf { parent: Vec::new() };
         let mut named: HashMap<String, usize> = HashMap::new();
         // (page index, scan, first node of the page)
@@ -459,7 +410,7 @@ impl Netlist {
         let mut terminals: HashMap<(String, String), usize> = HashMap::new();
         // (plug, pin designation) -> nodes of its pins (male and female are mated)
         let mut plug_pins: HashMap<(String, String), Vec<usize>> = HashMap::new();
-        for (pi, scan) in &pages {
+        for (pi, scan) in pages {
             let first = uf.parent.len();
             for _ in 0..scan.nodes {
                 uf.add();
@@ -490,14 +441,14 @@ impl Netlist {
                     uf.union(w[0], w[1]);
                 }
             }
-            for (strip, labels) in crate::strips::jumper_groups(prj) {
+            for (strip, labels) in jumpers {
                 let nodes: Vec<usize> = labels.iter().filter_map(|l| terminals.get(&(strip.clone(), l.clone())).copied()).collect();
                 for w in nodes.windows(2) {
                     uf.union(w[0], w[1]);
                 }
             }
             // PE terminals on the mounting rail of a board.
-            for group in crate::strips::rail_groups(prj) {
+            for group in rails {
                 let nodes: Vec<usize> = group.iter().filter_map(|k| terminals.get(k).copied()).collect();
                 for w in nodes.windows(2) {
                     uf.union(w[0], w[1]);
@@ -528,7 +479,7 @@ impl Netlist {
                     electric[ni] = true;
                 }
                 nl.pin_net.insert((sym_id, pin), ni);
-                let s = &prj.pages[*pi].symbols[si];
+                let s = &page_at(*pi).symbols[si];
                 // Connection points left free on purpose (`function.unused_pins`, the
                 // spare traveller of a two-way switch) are not open.
                 let unused = s.pins.get(pin).is_some_and(|d| s.values.get(UNUSED_PINS).is_some_and(|v| v.split_whitespace().any(|u| u == d)));
@@ -609,7 +560,7 @@ impl Netlist {
 }
 
 /// A point-to-point connection between two device connection points.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Connection {
     /// Potential (from the netlist with bridged terminals).
     pub net: String,

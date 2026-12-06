@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Изображение, хра
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
 A project definition based on this one, with its own defaults and scheme	Определение проекта на основе этого, с собственными значениями по умолчанию и схемой
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Вместо этого открывается файл проекта, открытый из файлового менеджера. Несохранённые изменения последнего сеанса никогда не отбрасываются без вопроса.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проекта — это папка с файлами: браузер не может её открыть. Сначала преобразуйте её в файл проекта (.oec).
 A reference point at the origin of the plant	Опорная точка в начале координат установки
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Блок отчёта создаёт листы отчёта, например одну схему клемм на колодку, и обновляет их.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Сценарий приводит устройства в действие, выжидает время и задаёт, что ожидается; проверка проекта воспроизводит каждый сценарий.
@@ -591,11 +592,11 @@ Dashed	Штриховая
 Dead	Без напряжения
 Decimals	Знаков после запятой
 Default	По умолчанию
-Default (part data or definition)	По умолчанию (данные изделия или определение)
 Default ({})	По умолчанию ({})
 Default for new projects	По умолчанию для новых проектов
 Default label	Подпись по умолчанию
 Default medium	Среда по умолчанию
+Default of the definition	По умолчанию из определения
 Default rules	Правила по умолчанию
 Default values	Значения по умолчанию
 Define	Определить
@@ -943,7 +944,6 @@ Formula	Формула
 Formulas	Формулы
 Form…	Форма…
 Forward	Прямое вращение
-Frame	Рамка
 Frame of all pages that do not choose one	Рамка всех листов, для которых она не выбрана
 Free air	Открытая прокладка
 Free air factor	Коэффициент открытой прокладки
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	От ряда к ряду; 0: без
 From the 3D routing	Из 3D-трассировки
 From the function definition	Из определения функции
 From the left end	От левого конца
+From the part data	Из данных изделия
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
 From – to	От – до
 Full screen	Полноэкранный режим
@@ -1142,6 +1143,7 @@ Inserted {}	Вставлен {}
 Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
 Install OpenECraft {}	Установить OpenECraft {}
+Install OpenECraft {} by hand	Установить OpenECraft {} вручную
 Install update	Установить обновление
 Install updates automatically	Устанавливать обновления автоматически
 Installation conditions of the conductors	Условия прокладки проводников
@@ -1208,7 +1210,6 @@ Last save confirmed by the project server: {}	Последнее сохране�
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
-Layer	Слой
 Layer {}	Слой {}
 Layer: {}	Слой: {}
 Layers of graphics, texts, dimensions and images	Слои графики, текстов, размеров и изображений
@@ -1609,6 +1610,7 @@ Open or create a project first	Сначала откройте или созда
 Open project	Открыть проект
 Open project server	Открыть сервер проектов
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Открывать проекты и файлы из Autodesk Vault, помещать проект, экспорты и 3D-модели в хранилище
+Open the disk image	Открыть образ диска
 Open the project	Открыть проект
 Open the selection: its properties, in the floor plan its face	Открыть выбранное: его свойства, на плане помещения его сторону
 Open to {}: wires cross beside the mounting plates	Открыто к {}: провода проходят рядом с монтажными панелями
@@ -1636,6 +1638,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft о�
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft обновлён до версии {}. Вот новые функции версий, вышедших после той, которой вы пользовались последней:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версия OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} загружен, но его не удалось установить
 OpenECraft {} is installed and starts next time	OpenECraft {} установлен и запустится в следующий раз
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} будет установлен после закрытия OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не будет установлен при этом закрытии OpenECraft
@@ -1650,6 +1653,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Открытие {}…
 Opens	Открывание
 Opens its properties (in the 3D view: turns the view to it)	Открывает его свойства (в 3D-виде: поворачивает вид к нему)
+Opens the downloaded disk image: drag OpenECraft into Applications	Открывает загруженный образ диска: перетащите OpenECraft в «Программы»
 Opens the page of the release	Открывает страницу выпуска
 Opens the pages for printing in the browser with its print dialog	Открывает листы для печати в браузере с его диалогом печати
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект
@@ -2481,6 +2485,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Устройства не помещаются на рейку
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
+The disk image could not be opened	Не удалось открыть образ диска
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Дверь изнутри (зеркально): кабельные каналы и разводка за дверью
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений
@@ -2781,6 +2786,7 @@ Wrap width (mm)	Ширина переноса (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записать файл для другой системы; последующие импорты выявляют конфликты относительно этого экспорта
 Writes the program into the project; a running simulation starts at rest with it	Записывает программу в проект; запущенная симуляция начинается с ней заново из состояния покоя
 Writing…	Пишет…
+Written by a newer version (format {}): open read-only	Записан более новой версией (формат {}): открыт только для чтения
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ГГГГ-ММ-ДД
 You may only view this project.	Вы можете только просматривать этот проект.
@@ -2845,6 +2851,7 @@ inherited: {}	наследуется: {}
 kW	kW
 known	известна
 low side at the rear	низкая сторона сзади
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS не позволяет OpenECraft заменить {}: разрешите OpenECraft в Системных настройках › Конфиденциальность и безопасность › Управление приложениями или установите загруженную версию вручную
 male	штырь
 manual	вручную
 max. {} °C	макс. {} °C

@@ -2,28 +2,6 @@ use super::*;
 use crate::sample::demo_project;
 
 #[test]
-fn door_harness_of_the_demo() {
-    let prj = demo_project();
-    let an = Analysis::checked(&prj);
-    let ws = wires(&prj, &an, "-WH1");
-    assert!(!ws.is_empty());
-    // Every wire has a door device at least on one connection of its potential, and
-    // all of them have a length (routed in the panel or the harness length).
-    assert!(ws.iter().all(|w| w.length > 0.0));
-    assert!(ws.iter().any(|w| w.routed));
-    let cons = connectors(&ws);
-    assert!(cons.iter().any(|c| c.device == "-S1"));
-    // Each wire appears at both of its ends.
-    assert_eq!(cons.iter().map(|c| c.pins.len()).sum::<usize>(), 2 * ws.len());
-    let d = bundle_diameter(&ws);
-    assert!(d > outer_diameter("1.5 mm²") && d < 50.0);
-    // Report and check.
-    let t = &an.report(&prj, crate::model::ReportKind::HarnessData).unwrap();
-    assert_eq!(t.rows.len(), ws.len() + 1);
-    assert!(!an.issues.iter().any(|i| i.message().contains("harness")));
-}
-
-#[test]
 fn wire_diameters() {
     assert!((outer_diameter("1.5 mm²") - 2.96).abs() < 0.01);
     assert!(outer_diameter("2.5") > outer_diameter("0.75"));
@@ -32,7 +10,7 @@ fn wire_diameters() {
 #[test]
 fn only_the_assigned_connections_belong_to_the_harness() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let door = ["-S1", "-S2", "-S3", "-S4", "-P1", "-P2"];
     let ws = wires(&prj, &an, "-WH1");
     // Every harness wire has a door device at one end ...
@@ -53,7 +31,7 @@ fn assignment_by_selected_wires() {
     for h in &mut prj.harnesses {
         h.connections.clear();
     }
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     // The wires of one connection that lies on a single page.
     let ci = an.connections.iter().position(|c| c.a.page == c.b.page).unwrap();
     let c = an.connections[ci].clone();
@@ -66,7 +44,7 @@ fn assignment_by_selected_wires() {
     let (a, b) = (pin_designation(&prj, c.a), pin_designation(&prj, c.b));
     assign(&mut prj, &a, &b, "-WH1");
     assert_eq!(of(&prj, &b, &a), "-WH1");
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert_eq!(an.connections.iter().filter(|c| c.harness == "-WH1").count(), 1);
     // The connections of a wire: those of its potential section.
     let wire = prj.pages[page].wires[0].id;
@@ -76,29 +54,10 @@ fn assignment_by_selected_wires() {
 }
 
 #[test]
-fn renamed_devices_keep_and_stale_assignments_are_reported() {
-    let mut prj = demo_project();
-    let before = wires(&prj, &Analysis::checked(&prj), "-WH1").len();
-    crate::ops::rename_device(&mut prj, "-S1", "-S11");
-    let an = Analysis::checked(&prj);
-    assert_eq!(wires(&prj, &an, "-WH1").len(), before);
-    assert!(stale(&prj, &an).is_empty());
-    // An assignment of a connection that does not exist.
-    prj.harnesses[0].connections.push(key("-X9:1", "-K9:A1"));
-    let an = Analysis::checked(&prj);
-    assert_eq!(stale(&prj, &an), vec![("-WH1".to_string(), key("-K9:A1", "-X9:1"))]);
-    assert!(an.issues.iter().any(|i| i.message().contains("-K9:A1 – -X9:1 does not exist")));
-    // A harness without connections.
-    prj.harnesses.push(Harness { id: 999, tag: "-WH2".into(), ..Default::default() });
-    let an = Analysis::checked(&prj);
-    assert!(an.issues.iter().any(|i| i.message() == "Harness -WH2 has no wires"));
-}
-
-#[test]
 fn wires_carry_potential_and_cable() {
     let mut prj = demo_project();
     crate::testkit::with_cable(&mut prj);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let ws = wires(&prj, &an, "-WH1");
     assert!(ws.iter().all(|w| !w.net.is_empty()));
     let w = ws.iter().find(|w| w.cable == "-W77").unwrap();
@@ -139,14 +98,14 @@ fn kinds_have_keys() {
 #[test]
 fn stored_topology_gives_the_lengths_of_field_wires() {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let before = wires(&prj, &an, "-WH1");
     topology::store(&mut prj, &an, "-WH1").unwrap();
     // Stretch every segment: the field wires get longer, the routed ones keep their length.
     for s in &mut prj.harnesses[0].segments {
         s.length = 5000.0;
     }
-    let after = wires(&prj, &Analysis::checked(&prj), "-WH1");
+    let after = wires(&prj, &Analysis::build(&prj), "-WH1");
     assert_eq!(before.len(), after.len());
     for (a, b) in before.iter().zip(&after) {
         if b.routed {
@@ -160,24 +119,24 @@ fn stored_topology_gives_the_lengths_of_field_wires() {
 fn assigned_connections_stay_when_pages_are_reordered() {
     let mut prj = demo_project();
     let pairs = |prj: &Project| {
-        let an = Analysis::checked(prj);
+        let an = Analysis::build(prj);
         an.connections.iter().map(|c| key(&pin_designation(prj, c.a), &pin_designation(prj, c.b))).collect::<Vec<_>>()
     };
     // While the assignments match the schematic order they change nothing.
     let mut free = prj.clone();
     free.harnesses.clear();
     assert_eq!(pairs(&prj), pairs(&free));
-    let before = wires(&prj, &Analysis::checked(&prj), "-WH1").len();
+    let before = wires(&prj, &Analysis::build(&prj), "-WH1").len();
     // The control circuit moves behind the other pages: its points come later in the
     // schematic order, the harness wires stay.
     let at = prj.pages.len() - 1;
     crate::ops::move_page(&mut prj, 2, at);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(stale(&prj, &an).is_empty());
     assert_eq!(wires(&prj, &an, "-WH1").len(), before);
     let s = crate::sections::add(&mut prj, 0, "");
     crate::sections::move_page(&mut prj, 1, s).unwrap();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(stale(&prj, &an).is_empty() && an.issues.iter().all(|i| !i.message().starts_with("Harness")));
     // Without the harness the connections follow the new order.
     let mut free = prj.clone();

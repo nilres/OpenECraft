@@ -69,7 +69,7 @@ impl Autosave {
             }
         }
         if waiting && !self.awaiting_project && self.awaiting_parts.is_none() {
-            openecraft_core::parts::link_unassigned_plc_parts(&mut session.prj, parts, None);
+            openecraft_core::parts::link_unassigned_plc_parts(session.prj.legacy_mut(), parts, None);
         }
         replaced
     }
@@ -80,15 +80,17 @@ impl Autosave {
     /// Once it works, they are packed and written on another thread (after the write
     /// before has finished), so that the editor does not wait for it.
     pub fn save(&mut self, session: &Session, parts: &PartsDb) -> bool {
-        let project = (!self.awaiting_project).then(|| session.prj.clone());
-        if project.is_some() {
+        // A project of a newer format leaves no recovery copy: this version would stamp it with its own format.
+        let project = (!self.awaiting_project).then(|| session.newer_format().is_none().then(|| session.prj.clone()));
+        if matches!(project, Some(Some(_))) {
             self.handed = Some(session.history.state());
         }
         let parts = self.awaiting_parts.is_none().then(|| parts.clone());
         let store = self.store.clone();
         let write = move || {
             if let Some(prj) = project {
-                store.store(PROJECT, openecraft_core::archive::pack(&prj).into_bytes());
+                let prj = prj.map(|prj| openecraft_core::archive::pack(&prj).into_bytes()).unwrap_or_default();
+                store.store(PROJECT, prj);
             }
             if let Some(parts) = parts {
                 store.store(PARTS, parts.to_json().into_bytes());
