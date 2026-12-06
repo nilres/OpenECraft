@@ -1094,8 +1094,11 @@ fn every_example_agrees_on_its_harnesses_after_building_and_reading_and_its_exch
         let mut unbound = Project::from_json(&prj.to_json()).unwrap();
         for h in &mut unbound.harnesses {
             h.ends.iter_mut().for_each(|e| e.device_ref = Default::default());
+            h.connections.iter_mut().flatten().for_each(|c| *c = c.to_string().into());
+            h.nodes.iter_mut().flat_map(|n| &mut n.connectors).for_each(|c| *c = c.to_string().into());
         }
         unbound.field.accessories.iter_mut().for_each(|a| a.at_device = Default::default());
+        assert!(harness_holders(&unbound).iter().all(|h| h.2.is_none()), "{key}: unbound");
         assert_eq!(prj.to_json(), unbound.to_json(), "{key}");
         assert_eq!(prj, unbound, "{key}: ids take no part in ==");
         let back = Project::from_json(&prj.to_json()).unwrap();
@@ -1104,9 +1107,11 @@ fn every_example_agrees_on_its_harnesses_after_building_and_reading_and_its_exch
         for (kind, tag, id) in harness_holders(&back) {
             assert_eq!(id, back.names.get(tag.as_str()).copied(), "{key} {kind} {tag}");
         }
-        bound += harness_holders(&prj).iter().filter(|h| h.2.is_some()).count();
+        if key != "harnessed" {
+            bound += harness_holders(&prj).iter().filter(|h| h.2.is_some()).count();
+        }
     }
-    assert!(bound > 0, "an example has a harness");
+    assert!(bound > 0, "an example or the demo has a bound harness holder");
 }
 
 #[test]
