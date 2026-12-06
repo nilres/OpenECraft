@@ -279,6 +279,39 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     true
 }
 
+/// The places that choose a title block by name: pages, page templates, plot frames, page
+/// types and the project default.
+fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
+    let pages = prj.pages.iter_mut().map(|pg| &mut pg.title_block);
+    let templates = prj.page_templates.iter_mut().map(|t| &mut t.title_block);
+    let frames = prj.forms.frames.iter_mut().map(|f| &mut f.title_block);
+    let types = prj.forms.page_type_title_blocks.values_mut();
+    pages.chain(templates).chain(frames).chain(types).chain(std::iter::once(&mut prj.forms.default_title_block))
+}
+
+/// Renames the project's title block `old` (the first of that name) together with the places
+/// that choose it. Fails for empty names and names of title blocks there are, built-in ones too.
+pub fn rename_title_block(prj: &mut Project, old: &str, new: &str) -> bool {
+    let new = new.trim();
+    if new.is_empty() || names(prj).iter().any(|n| n == new) {
+        return false;
+    }
+    let Some(f) = prj.forms.title_blocks.iter_mut().find(|f| f.name == old) else { return false };
+    f.name = new.to_string();
+    title_block_refs(prj).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    true
+}
+
+/// Deletes the project's title block `name` (the first of that name); the places that chose it
+/// take the default. Fails when the project has none of that name.
+pub fn delete_title_block(prj: &mut Project, name: &str) -> bool {
+    let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else { return false };
+    prj.forms.title_blocks.remove(i);
+    title_block_refs(prj).filter(|r| *r == name).for_each(String::clear);
+    prj.forms.page_type_title_blocks.retain(|_, n| !n.is_empty());
+    true
+}
+
 /// Names of the schemes of a report.
 pub fn scheme_names(prj: &Project, kind: impl Into<ReportId>) -> Vec<String> {
     let kind = kind.into();

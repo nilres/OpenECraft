@@ -435,6 +435,36 @@ fn title_blocks_by_page_type_and_plot_frame() {
 }
 
 #[test]
+fn renaming_and_deleting_a_title_block_follow_every_place_that_chooses_it() {
+    let mut prj = demo_project();
+    prj.forms.title_blocks.push(Form { name: " Mine ".into(), items: Vec::new() });
+    let mut frame = crate::frame::of_page(&prj, 1);
+    frame.name = "Frame".into();
+    frame.title_block = " Mine ".into();
+    crate::frame::set(&mut prj, frame);
+    prj.page_templates.push(crate::page_templates::PageTemplate { name: "T".into(), title_block: " Mine ".into(), ..Default::default() });
+    prj.forms.page_type_title_blocks.insert("schematic".into(), " Mine ".into());
+    prj.forms.default_title_block = " Mine ".into();
+    prj.pages[1].title_block = " Mine ".into();
+    let before = prj.clone();
+    assert!(!rename_title_block(&mut prj, " Mine ", "  "), "an empty name");
+    assert!(!rename_title_block(&mut prj, " Mine ", COMPACT), "a built-in name");
+    assert!(!rename_title_block(&mut prj, "Other", "New"), "no such title block");
+    assert_eq!(prj, before);
+    // A name stored untrimmed by an older version is found as it is; the new one is trimmed.
+    assert!(rename_title_block(&mut prj, " Mine ", " Ours "));
+    assert_eq!(prj.forms.title_blocks.last().unwrap().name, "Ours");
+    let chosen = |prj: &Project| [&prj.pages[1].title_block, &prj.page_templates.last().unwrap().title_block, &prj.forms.frames.last().unwrap().title_block, &prj.forms.default_title_block].map(String::clone);
+    assert_eq!(chosen(&prj), ["Ours"; 4].map(String::from));
+    assert_eq!(prj.forms.page_type_title_blocks["schematic"], "Ours");
+    assert!(!delete_title_block(&mut prj, " Mine "));
+    assert!(delete_title_block(&mut prj, "Ours"));
+    assert!(prj.forms.title_blocks.iter().all(|f| f.name != "Ours"));
+    assert_eq!(chosen(&prj), [""; 4].map(String::from));
+    assert!(!prj.forms.page_type_title_blocks.contains_key("schematic"), "the page type takes the default");
+}
+
+#[test]
 fn approvals_and_the_state_of_the_workflow_are_placeholders() {
     use crate::revision::{self, Revision, State};
     let mut prj = demo_project();
