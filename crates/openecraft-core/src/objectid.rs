@@ -35,7 +35,8 @@ pub fn counter_of(id: u64) -> u64 {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Client {
     pub number: u16,
-    #[serde(default, skip_serializing_if = "String::is_empty")]
+    /// Always written: versions before 3.28 need it to read the table.
+    #[serde(default)]
     pub name: String,
     /// The computer of a working copy that took the number ([`crate::working_copy`]).
     #[serde(default, skip_serializing_if = "String::is_empty")]

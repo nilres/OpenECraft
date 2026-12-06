@@ -177,7 +177,7 @@ fn a_save_keeps_what_another_program_changed() {
     theirs.devices.remove(&gone);
     let files = split(&theirs).unwrap();
     let page = |p: &Project, i: usize| format!("pages/{}.json", p.pages[i].id);
-    for name in [page(&theirs, 2), format!("pages/{id}.json")] {
+    for name in [page(&theirs, 2), format!("pages/{id}.json"), "data/next_id.json".to_string()] {
         change(&dir.join(&name), &files[&name]);
     }
     change(&index, &files[INDEX]);
@@ -199,14 +199,14 @@ fn a_save_keeps_what_another_program_changed() {
     let mut ours = base.clone();
     ours.pages[1].description = "Ours".into();
     let saved = save_tracked(&index, &ours, &mut tracked).unwrap();
-    assert_eq!(saved, Saved { changed: 1, foreign: 4 });
+    assert_eq!(saved, Saved { changed: 1, foreign: 5 });
     let (merged, _) = open(&index).unwrap();
     assert_eq!((merged.pages[1].description.as_str(), merged.pages[2].description.as_str()), ("Ours", "Theirs"));
     assert_eq!(merged.pages.len(), base.pages.len() + 1);
     assert!(!merged.devices.contains_key(&gone));
     // Saving again still leaves their files alone, until the project is read again.
     ours.pages[0].description = "More".into();
-    assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap(), Saved { changed: 1, foreign: 4 });
+    assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap(), Saved { changed: 1, foreign: 5 });
     assert_eq!(open(&index).unwrap().0.pages.len(), base.pages.len() + 1);
     let mut tracked = Some(track(&index).unwrap());
     let (merged, _) = open(&index).unwrap();
@@ -304,8 +304,8 @@ fn a_tracked_save_serializes_only_what_changed() {
     assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 2);
     let id = prj.new_id();
     prj.pages.push(Page::new(id, "9", "New", PageKind::Schematic));
-    // The page and the order of the pages in the index.
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 2);
+    // The page, the order of the pages in the index and the id counter.
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 3);
     // A removed page goes; its embedded file stays until the project is saved as a
     // whole (other pages that were not looked at may use it).
     let doc = prj.pages.iter().position(|p| p.document.is_some()).unwrap();
@@ -332,8 +332,8 @@ fn an_embedded_file_added_after_a_tracked_save_is_written() {
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
     doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 added later"));
     prj.pages.push(doc);
-    // The page, the embedded file and the index.
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 3);
+    // The page, the embedded file, the index and the id counter.
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 4);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
     let (back, _) = open(&index).unwrap();
     assert!(back == prj);

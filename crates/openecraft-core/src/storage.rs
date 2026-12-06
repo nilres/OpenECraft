@@ -48,11 +48,12 @@ pub const INDEX_EXT: &str = "oecp";
 /// Path of the index in [`Files`]; a project folder names it after the project.
 pub const INDEX: &str = "project.oecp";
 /// Version of the file layout.
-/// 2: the client table in `data/clients/`, no id counter in the files (roadmap 3.28).
+/// 2: the client table in `data/clients/`, no id counter in the files of a working copy
+/// (roadmap 3.28).
 pub const LAYOUT: u32 = 2;
 
 const PAGES: &str = "pages";
-/// The id counter of the project (`Project::next_id`): not in the files.
+/// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
@@ -95,6 +96,8 @@ const RULES: &[(&str, Rule)] = &[
     ("languages", Rule::Whole),
     ("layout", Rule::Whole),
     ("mounting_marks", Rule::Whole),
+    // Changes with every new object: kept out of the index.
+    ("next_id", Rule::Whole),
     ("page_templates", Rule::Whole),
     ("parts", Rule::List("number")),
     ("pct_loops", Rule::Whole),
@@ -125,7 +128,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
         }};
     }
     same!(
-        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
+        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
         preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
@@ -247,9 +250,12 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
         })
     })?;
     project.insert("format".into(), raw(&prj.file_format()));
-    // The id counter changes with every new object: a working copy keeps it outside the
-    // files (`crate::working_copy`).
-    project.remove(NEXT_ID);
+    // A working copy keeps the counter of its client outside the files
+    // (`crate::working_copy`); that of client 0 (a project from before client numbers, an
+    // archive, a subproject) stays in them.
+    if prj.client != 0 {
+        project.remove(NEXT_ID);
+    }
     for (field, rule) in RULES {
         let Some(raw) = project.remove(*field) else { continue };
         let folder = format!("data/{field}");
@@ -498,11 +504,6 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
             project.insert((*field).into(), value);
         }
     }
-    // Layout 1 kept the id counter in a file: client 0 goes on from it.
-    let legacy = format!("data/{NEXT_ID}.json");
-    if files.contains_key(&legacy) {
-        project.insert(NEXT_ID.into(), parse::<Raw>(files, &legacy)?);
-    }
     // Embedded files are read wherever the project holds one; a file used several
     // times is decoded once and shared.
     let embedded: Rc<RefCell<BTreeMap<String, Shared<String>>>> = Rc::default();
@@ -619,6 +620,11 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     // The working copy goes on as the client it is, after the ids of its client it now holds.
     (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor);
     out.fix_next_id();
+    // Its number stays registered when the files taken over lost the client file: the
+    // next save writes it again.
+    if let Some(own) = prj.clients.get(prj.client).filter(|_| prj.client != 0 && out.clients.get(prj.client).is_none()) {
+        out.clients.add(own.clone());
+    }
     out
 }
 

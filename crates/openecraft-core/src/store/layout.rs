@@ -176,13 +176,14 @@ impl ProjectFolder {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes)?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
+        // A layout the folder format never had: the database folder of a develop build.
         if data.layout == DB_LAYOUT && folder_of(manifest).join("project.oecdb").exists() {
             let dir = folder_of(manifest);
             let mut bak = dir.as_os_str().to_os_string();
             bak.push(".split.bak");
             return Err(tr_fmt!("{} holds its project in project.oecdb, which this version no longer reads. The JSON files from before the conversion are in {}.", dir.display(), PathBuf::from(bak).display()));
         }
-        if data.layout > FOLDER_LAYOUT {
+        if data.layout > FOLDER_LAYOUT || data.layout == DB_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
         Ok(ProjectFolder { manifest_path: manifest.to_path_buf(), manifest: data })
@@ -661,10 +662,11 @@ fn read_rows(dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), Strin
 }
 
 /// Version of the folder format: `storage::LAYOUT`, which the split and archive formats
-/// share, and one more once `library/` holds files (an older version would ignore them
-/// and overwrite their items with stale ones). Layout 1 had no library files, 2 had
-/// them before the client files of `storage::LAYOUT` 2 (roadmap 3.28).
-const FOLDER_LAYOUT: u32 = storage::LAYOUT + 1;
+/// share, and a higher one once `library/` holds files (an older version would ignore
+/// them and overwrite their items with stale ones). Layout 1 had no library files, 2 had
+/// them before the client files of `storage::LAYOUT` 2 (roadmap 3.28); 3 is
+/// [`DB_LAYOUT`], so a folder with library files is 4.
+const FOLDER_LAYOUT: u32 = 4;
 
 fn layout_of<'a>(names: impl IntoIterator<Item = &'a String>) -> u32 {
     if names.into_iter().any(|n| library::is_file(n)) { FOLDER_LAYOUT } else { storage::LAYOUT }

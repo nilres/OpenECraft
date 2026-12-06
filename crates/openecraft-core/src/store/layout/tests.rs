@@ -93,6 +93,15 @@ fn a_database_folder_of_a_develop_build_is_refused_with_its_backup() {
     std::fs::write(dir.join("project.oecdb"), b"x").unwrap();
     let error = ProjectFolder::open(&manifest).err().unwrap();
     assert!(error.contains("project.oecdb") && error.contains(&format!("{}.split.bak", dir.display())), "{error}");
+    // The layout of a folder with library files is another one: a stray database file does not matter.
+    assert_ne!(FOLDER_LAYOUT, DB_LAYOUT);
+    std::fs::write(&manifest, format!("{{\"layout\": {FOLDER_LAYOUT}}}")).unwrap();
+    assert!(ProjectFolder::open(&manifest).is_ok());
+    // Without its database the develop layout is still none this version writes.
+    std::fs::write(&manifest, format!("{{\"layout\": {DB_LAYOUT}}}")).unwrap();
+    std::fs::remove_file(dir.join("project.oecdb")).unwrap();
+    let error = ProjectFolder::open(&manifest).err().unwrap();
+    assert!(error.contains(&format!("file layout {DB_LAYOUT}")), "{error}");
     let _ = std::fs::remove_dir_all(&base);
 }
 
