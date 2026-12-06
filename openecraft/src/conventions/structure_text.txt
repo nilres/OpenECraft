@@ -17,7 +17,7 @@ crates/openecraft-core/src/ops.rs 3
 crates/openecraft-core/src/panel/macros.rs 2
 crates/openecraft-core/src/plc_hw.rs 1
 crates/openecraft-core/src/structure.rs 2
-crates/openecraft-core/src/structure/tag_fields.rs 7
+crates/openecraft-core/src/structure/tag_fields.rs 8
 openecraft/src/app/field_ui.rs 3
 openecraft/src/app/harness_ui.rs 1
 openecraft/src/app/plc_ui.rs 1

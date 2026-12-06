@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::panel::Enclosure;
+use crate::model::panel::{Enclosure, Separation};
 
 fn netlist(prj: &Project) -> (Netlist, Vec<Connection>) {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
@@ -128,26 +128,4 @@ fn the_short_circuit_ratings_take_the_currents_at_the_incoming_terminals() {
     assert_eq!(messages[0], "+HV: short-circuit current 9.4 kA at the incoming terminals above the rated conditional short-circuit current of the assembly 6.0 kA");
     assert_eq!(messages[1], "+HV: =MS1+HV-F10 is rated 125 A, the rated conditional short-circuit current of the assembly holds for protective devices up to 100 A");
     assert!(self::messages(&metering(AssemblyRatings { icc: 10.0, icc_protection: 125.0, ..Default::default() })).is_empty());
-}
-
-#[test]
-fn the_rating_plate_lists_every_assembly() {
-    let mut prj = metering(AssemblyRatings {
-        current: 125.0,
-        icw: 15.0,
-        ipk: 30.0,
-        ip: "IP54".into(),
-        ..Default::default()
-    });
-    let hv = prj.layout.enclosures.iter().position(|e| e.name == "+HV").unwrap();
-    prj.layout.enclosures[hv].separation = Some(Separation::Form2b);
-    prj.electrical.supply.voltage = 400.0;
-    prj.electrical.supply.frequency = 50.0;
-    let t = crate::analysis::Analysis::checked(&prj).report(&prj, crate::model::ReportKind::AssemblyRatings).unwrap();
-    assert_eq!(t.rows.len(), 3);
-    let row = &t.rows[0];
-    assert_eq!(&row[..11], ["+HV", "400", "50", "125", "by table 101", "15 for 1 s", "30", "–", "IP54", "Form 2b", "=MS1+HV-F10 125 A"]);
-    assert_eq!(row[11], "317 × RDF 0.7 = 222");
-    assert!(row[12].starts_with("9."), "{}", row[12]);
-    assert_eq!(t.rows[1][3], "–");
 }

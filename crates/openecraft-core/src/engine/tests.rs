@@ -173,7 +173,7 @@ fn an_undo_of_a_swap_that_fails_late_changes_nothing_and_leaves_every_symbol_on_
     let now = (e.project().clone(), tags(e.project()));
     assert!(matches!(e.undo(A, 3), Err(EngineError::Stale(_))));
     assert!(*e.project() == now.0);
-    assert!(e.project().device_refs_agree());
+    assert!(e.project().refs_agree().0);
     assert_eq!(tags(e.project()), now.1);
 }
 
