@@ -23,7 +23,6 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	添加到右侧相邻机柜的电缆过孔：两侧板上相对的圆形开孔；机柜之间的导线从中穿过
 Adds a configurator rule: insert a page macro when the condition holds	添加配置器规则：在条件成立时插入页宏
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	在导线、电缆或管子的布线最接近给定点处添加一个控制点：布线经过其控制点，保持其弯曲半径并避开一切
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	为机柜添加安装平面：支座上的板、隔板或旋转框架，两侧都可安装设备、导轨和线槽（面 plane1a、plane1b、...）
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	添加布线网络的节点（分支点、穿墙点、到达机柜或设备的点）
 Adds a page	添加页
 Adds a planned device to a segment or changes it	向规划段添加或更改已规划设备
@@ -1235,7 +1234,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers 或 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel（在屋面挂钩上）、tilted（倾斜）或 east_west（东西向，平屋顶）；地面安装：ground（在立柱上）
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section（默认：每个分节编号一次）或 per_designation (&EFS/1 和 &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate（支座上）、partition 或 swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate（支座上）、partition、barrier 或 swing_frame
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof 或 bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom 或安装平面的一侧（plane1a、plane1b）
 plug_in, saddle or wire	plug_in, saddle 或 wire

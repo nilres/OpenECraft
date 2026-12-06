@@ -11,7 +11,7 @@ crates/openecraft-core/src/epr/convert/rooms.rs 1
 crates/openecraft-core/src/identity.rs 1
 crates/openecraft-core/src/installation.rs 1
 crates/openecraft-core/src/kicad/board.rs 1
-crates/openecraft-core/src/macros.rs 2
+crates/openecraft-core/src/macros.rs 1
 crates/openecraft-core/src/model.rs 1
 crates/openecraft-core/src/ops.rs 3
 crates/openecraft-core/src/panel/macros.rs 2

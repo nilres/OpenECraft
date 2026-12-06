@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Lisää kaapelin läpivientiaukon oikeaan naapuriin: pyöreät aukot vastakkain molemmissa sivuseinissä; kotelojen väliset johdot kulkevat sen läpi
 Adds a configurator rule: insert a page macro when the condition holds	Lisää konfiguraattorin säännön: lisää sivumakro, kun ehto täyttyy
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lisää ohjauspisteen johdon, kaapelin tai putken reittiin kohtaan, jossa se kulkee lähimpänä annettua pistettä: reitti kulkee ohjauspisteidensä kautta, säilyttää taivutussäteensä ja pysyy vapaana kaikesta
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Lisää kaappiin asennustason: levyn välitapeilla, väliseinän tai kääntökehyksen, joka kantaa molemmilla puolillaan laitteita, kiskoja ja johtokouruja (pinnat plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Lisää kaappiin asennustason: levyn välitapeilla, väliseinän, suojakannen tai kääntökehyksen, joka kantaa molemmilla puolillaan laitteita, kiskoja ja johtokouruja (pinnat plane1a, plane1b, ...); väliseinät ja suojakannet jakavat sen osastoihin
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lisää reittiverkon solmun (haaroitus, läpivienti, kohta jossa saavutetaan kotelo tai laite)
 Adds a page	Lisää sivun
 Adds a planned device to a segment or changes it	Lisää suunnitellun laitteen segmenttiin tai muuttaa sitä
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers tai letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (kattokoukuilla), tilted (kallistettuna) tai east_west (itä-länsi, tasakatot); maa-asennus: ground (paaluilla)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (oletus: numero kerran osiota kohden) tai per_designation (&EFS/1 ja &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (välitapeilla), partition tai swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (välitapeilla), partition, barrier tai swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof tai bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom tai asennustason puoli (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle tai wire

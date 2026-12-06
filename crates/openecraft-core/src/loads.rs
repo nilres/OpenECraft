@@ -92,6 +92,16 @@ pub fn rated_diversity(circuits: usize) -> f32 {
     }
 }
 
+/// The diversity factor of `circuits` circuits: the one of the project, otherwise the
+/// rated one ([`rated_diversity`]).
+pub fn diversity(el: &crate::electrical::Electrical, circuits: usize) -> f32 {
+    if el.diversity > 0.0 {
+        el.diversity.min(1.0)
+    } else {
+        rated_diversity(circuits)
+    }
+}
+
 /// A number of the tech data (percent values as fraction).
 fn tech_fraction(p: &Part, names: &[&str]) -> Option<f32> {
     let v = names.iter().find_map(|n| p.tech_value(n))?;
@@ -302,7 +312,7 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
             });
         }
     }
-    let diversity = |n: usize| if el.diversity > 0.0 { el.diversity.min(1.0) } else { rated_diversity(n) };
+    let diversity = |n: usize| diversity(el, n);
     for (i, c) in cs.iter().enumerate() {
         // Loads behind the device and behind the devices downstream of it.
         let below: BTreeSet<&str> = (0..cs.len())
@@ -336,7 +346,8 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
             current: sum * if loads.len() > 1 { diversity(loads.len()) } else { 1.0 },
         });
     }
-    calc.installed = (calc.loads.iter().map(|l| l.power).sum(), calc.loads.iter().map(|l| l.apparent).sum());
+    // The sum of no loads is -0.0, shown as "-0.00": fold from +0.0.
+    calc.installed = (calc.loads.iter().map(|l| l.power).fold(0.0, |a, b| a + b), calc.loads.iter().map(|l| l.apparent).fold(0.0, |a, b| a + b));
     calc.diversity = diversity(calc.loads.len());
     calc.demand = calc.installed.1 * calc.diversity;
     calc.demand_current = calc.demand * 1000.0 / (3f32.sqrt() * el.supply.voltage.max(1.0));

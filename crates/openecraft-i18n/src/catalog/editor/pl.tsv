@@ -183,6 +183,7 @@ Always allowed:	Zawsze dozwolone:
 An AI agent asks to change the project: see the AI assistant.	Agent AI prosi o zmianę projektu: zobacz asystenta AI.
 An AI agent connected over MCP wants to change the project: {}	Agent AI połączony przez MCP chce zmienić projekt: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Archiwum (.oecz) to plik ZIP z projektem, manifestem oraz osadzonymi dokumentami i obrazami jako osobnymi plikami.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Szacunek do doboru wentylatorów i klimatyzatorów (liniowy bilans cieplny), nie weryfikacja przyrostu temperatury wg IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Wejście lub wyjście pozostaje takie, jak je ustawiono, dopóki nie zostanie zwolnione, także kliknięciem jego symbolu na stronie; zmienna programu jest zapisywana jednorazowo.
 An interruption point can have its own in its property Cross reference text	Punkt przerwania może mieć własny we właściwości Tekst odsyłacza
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Stary rysunek jako grafika na nowej stronie schematu (linie, łuki, teksty, bloki)
@@ -444,7 +445,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Kliknięcie podczas przesuwania
 Click, or drag it into the page	Kliknij lub przeciągnij na stronę
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Kliknięto w x {} mm, z {} mm w rzucie budynku: tam trafi nowe okno dachowe lub nowe pole PV.
-Climate (IEC 60890)	Klimatyzacja (IEC 60890)
 Clipboard	Schowek
 Close door	Zamknij drzwi
 Close page tab	Zamknij kartę strony
@@ -486,6 +486,7 @@ Compare	Porównaj
 Compare and baselines	Porównanie i wersje bazowe
 Compare with	Porównaj z
 Compare with a baseline, a revision or another project file and take differences over	Porównaj z wersją bazową, rewizją lub innym plikiem projektu i przejmij różnice
+Compartments: {}	Przedziały: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Pełne oznaczenie: {}\nBrakujące tu aspekty są przejmowane ze strony (=funkcja +miejsce montażu) lub z ramki struktury, w której leży symbol.
 Concrete base	Podstawa betonowa
 Condition	Warunek
@@ -520,6 +521,7 @@ Context	Kontekst
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
 Control point {} of {} moved: routing again…	Przesunięto punkt pośredni {} elementu {}: ponowne prowadzenie…
 Control points: {}	Punkty pośrednie: {}
+Cooling estimate (IEC 60890)	Szacowanie chłodzenia (IEC 60890)
 Coordinate reference system	Układ odniesienia współrzędnych
 Copies	Kopie
 Copies function texts between both representations where one is empty	Kopiuje teksty funkcji między obiema reprezentacjami tam, gdzie jedna jest pusta
@@ -1144,6 +1146,7 @@ Inserted {}	Wstawiono {}
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
 Install OpenECraft {}	Zainstaluj OpenECraft {}
+Install OpenECraft {} by hand	Zainstaluj OpenECraft {} ręcznie
 Install update	Zainstaluj aktualizację
 Install updates automatically	Instaluj aktualizacje automatycznie
 Installation conditions of the conductors	Warunki ułożenia przewodów
@@ -1416,6 +1419,7 @@ Named copy of this form, for report blocks	Nazwana kopia tego formularza, dla bl
 Navigators	Nawigatory
 Neutral exchange file…	Neutralny plik wymiany…
 New	Nowy
+New barrier	Nowa osłona
 New block	Nowy blok
 New building	Nowy budynek
 New cable	Nowy kabel
@@ -1546,6 +1550,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nie zmieniono: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nie zmieniono: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Jeszcze nie podłączone: brak urządzenia, brak kabla. Wybierz urządzenie zabezpieczające jego obwodu.
+Not declared	Nie podano
 Not found: {}	Nie znaleziono: {}
 Not in the project parts – synchronize in parts management	Brak wśród artykułów projektu – zsynchronizuj w zarządzaniu artykułami
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
@@ -1610,6 +1615,7 @@ Open or create a project first	Najpierw otwórz lub utwórz projekt
 Open project	Otwórz projekt
 Open project server	Otwórz serwer projektów
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otwieraj projekty i pliki z Autodesk Vault, umieszczaj projekt, eksporty i modele 3D w magazynie Vault
+Open the disk image	Otwórz obraz dysku
 Open the project	Otwórz projekt
 Open the selection: its properties, in the floor plan its face	Otwarcie zaznaczenia: jego właściwości, w rzucie jego widok
 Open to {}: wires cross beside the mounting plates	Otwarte do {}: przewody przechodzą obok płyt montażowych
@@ -1637,6 +1643,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft zak
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft zaktualizowano do wersji {}. Oto nowe funkcje wersji wydanych od ostatnio używanej:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Dostępny jest OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} został pobrany, ale nie udało się go zainstalować
 OpenECraft {} is installed and starts next time	OpenECraft {} jest zainstalowany i uruchomi się następnym razem
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} zostanie zainstalowany po zamknięciu programu OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nie zostanie zainstalowany przy tym zamknięciu OpenECraft
@@ -1651,6 +1658,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Otwieranie {}…
 Opens	Otwieranie
 Opens its properties (in the 3D view: turns the view to it)	Otwiera jego właściwości (w widoku 3D: obraca widok w jego stronę)
+Opens the downloaded disk image: drag OpenECraft into Applications	Otwiera pobrany obraz dysku: przeciągnij OpenECraft do folderu Aplikacje
 Opens the page of the release	Otwiera stronę wydania
 Opens the pages for printing in the browser with its print dialog	Otwiera strony do druku w przeglądarce z jej oknem dialogowym drukowania
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt
@@ -2482,6 +2490,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu
 The dictionary is empty: collect the texts from the project.	Słownik jest pusty: zbierz teksty z projektu.
+The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
@@ -2848,6 +2857,7 @@ inherited: {}	dziedziczone: {}
 kW	kW
 known	znana
 low side at the rear	niska strona z tyłu
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS nie pozwala OpenECraft zastąpić {}: zezwól OpenECraft w Ustawieniach systemowych › Prywatność i ochrona › Zarządzanie aplikacjami albo zainstaluj pobraną wersję ręcznie
 male	męski
 manual	ręcznie
 max. {} °C	maks. {} °C

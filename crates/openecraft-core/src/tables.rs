@@ -549,16 +549,22 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             let mut changed = false;
             for (pi, wid) in &net.wires {
                 let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
-                let field = match column {
-                    4 => &mut w.color,
-                    5 => &mut w.cross_section,
-                    6 => &mut w.cable,
-                    9 => &mut w.wire_type,
-                    _ => &mut w.core,
-                };
-                if field != value {
-                    *field = value.to_string();
-                    changed = true;
+                if column == 6 {
+                    if w.cable != value {
+                        w.set_cable(value);
+                        changed = true;
+                    }
+                } else {
+                    let field = match column {
+                        4 => &mut w.color,
+                        5 => &mut w.cross_section,
+                        9 => &mut w.wire_type,
+                        _ => &mut w.core,
+                    };
+                    if field != value {
+                        *field = value.to_string();
+                        changed = true;
+                    }
                 }
                 if column == 6 && value.is_empty() {
                     w.core.clear();

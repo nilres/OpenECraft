@@ -413,3 +413,22 @@ fn an_enclosure_says_when_the_model_of_its_part_is_not_used() {
     let e = run(&mut s, "set_enclosure", json!({ "enclosure": "+BOX", "height": 600 })).unwrap();
     assert!(e["model_not_used"].is_null());
 }
+
+#[test]
+fn the_form_of_separation_is_set_and_the_compartments_are_listed() {
+    let mut s = with_project(Project::default());
+    run(&mut s, "add_enclosure", json!({ "name": "+C1", "width": 600, "height": 800, "depth": 300 })).unwrap();
+    let one = run(&mut s, "list_compartments", json!({ "enclosure": "+C1" })).unwrap();
+    assert_eq!((one[0]["compartments"].as_array().unwrap().len(), &one[0]["separation"]), (1, &Value::Null));
+    // A barrier across the whole inside, parallel to the roof: two compartments.
+    let shelf = run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "kind": "barrier", "parallel_to": "roof", "x": -50, "y": -50, "width": 700, "height": 400, "distance": 200 })).unwrap();
+    assert_eq!(shelf["kind"], "barrier");
+    let set = run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "Form 2b" })).unwrap();
+    assert_eq!(set["separation"], "2b");
+    let two = run(&mut s, "list_compartments", json!({})).unwrap();
+    assert_eq!((two[0]["compartments"].as_array().unwrap().len(), two[0]["separation"].as_str()), (2, Some("2b")));
+    assert!(two[0]["problems"].as_array().unwrap().is_empty());
+    assert!(run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "5" })).is_err());
+    let cleared = run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "" })).unwrap();
+    assert_eq!(cleared["separation"], Value::Null);
+}

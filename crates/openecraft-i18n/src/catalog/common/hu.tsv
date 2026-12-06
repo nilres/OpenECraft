@@ -36,6 +36,7 @@ At rest	Nyugalomban
 Automatic	Automatikus
 Automation	Automatizálás
 Aux	Segéd
+Barrier	Védőburkolat
 Below	Alul
 Bill of materials	Anyagjegyzék
 Bold	Félkövér
@@ -143,6 +144,7 @@ Data portal	Adatportál
 Data type	Adattípus
 Date	Dátum
 Default value	Alapértelmezett érték
+Degree of protection	Védettségi fokozat
 Delete	Törlés
 Deny	Megtagadás
 Depth	Mélység
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Szigetelési ellenállás (MΩ)
 Insulation test voltage (V)	Szigetelésvizsgálati feszültség (V)
 Integration	Integráció
 Internal (bottom)	Belső (alul)
+Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
@@ -557,6 +560,7 @@ Rack	Modultartó
 Rail	Sín
 Range	Tartomány
 Rated current	Névleges áram
+Rated diversity factor	Névleges egyidejűségi tényező
 Rated power	Névleges teljesítmény
 Rated voltage	Névleges feszültség
 Read only	Csak olvasható
@@ -698,6 +702,7 @@ Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
 Technical data	Műszaki adatok
+Temperature-rise verification (IEC 61439-1)	Melegedés igazolása (IEC 61439-1)
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv
 Terminal level	Sorkapocs szintje

@@ -24,7 +24,7 @@ pub fn adopt(prj: &Project, open: &Netlist, page: usize, pos: P) -> ConnDef {
     if let Some(w) = wire_at(pg, pos) {
         cd.color = w.color.clone();
         cd.cross_section = w.cross_section.clone();
-        cd.cable = w.cable.clone();
+        cd.set_cable(w.cable.clone());
         cd.core = w.core.clone();
         cd.number = w.number.clone();
         if let Some(unit) = crate::wirenum::unit_of_wire(prj, open, w.id) {
@@ -72,7 +72,7 @@ pub fn apply(prj: &mut Project, open: &Netlist, page: usize, id: u64) -> usize {
     }
     let at = wire_at(&prj.pages[page], cd.pos).map(|w| w.id);
     if let Some(w) = prj.pages[page].wires.iter_mut().find(|w| Some(w.id) == at) {
-        w.cable = cd.cable.clone();
+        w.set_cable(cd.cable.clone());
         w.core = if cd.cable.is_empty() { String::new() } else { cd.core.clone() };
     }
     count_changed(&before, prj)

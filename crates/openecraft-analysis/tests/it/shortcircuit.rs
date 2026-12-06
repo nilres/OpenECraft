@@ -239,3 +239,15 @@ fn fuses_beyond_their_curve_disconnect_faster_than_its_shortest_time() {
     let f = &faults_of(&k)[0];
     assert!(!f.beyond_curve && f.time > openecraft_core::protection::FUSE_MIN_TIME, "{}", f.time);
 }
+
+#[test]
+fn the_short_circuit_report_lists_every_fault() {
+    // The strips and breakers behind the fuse switch disconnectors and the transformers
+    // of the metering are listed too.
+    let prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let all = faults(&prj, &an.netlist, &an.connections);
+    let rows = an.report(&prj, ReportKind::ShortCircuit).unwrap().rows.len();
+    assert_eq!(rows, all.len());
+    assert!(rows > 10, "{rows}");
+}

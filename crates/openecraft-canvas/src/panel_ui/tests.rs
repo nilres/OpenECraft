@@ -3240,6 +3240,10 @@ fn mounting_planes_are_added_shown_and_removed_in_the_layout() {
     ui.front_face(Face::Roof, false);
     let shelf = ui.add_plane(&mut prj, panel::PlaneKind::Partition).unwrap();
     assert_eq!(panel::plane(&prj.layout.enclosures[0], shelf).unwrap().base, Face::Roof);
+    // A barrier the same way, across the whole cabinet: it divides it.
+    let cover = ui.add_plane(&mut prj, panel::PlaneKind::Barrier).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], cover).unwrap().kind, panel::PlaneKind::Barrier);
+    assert!(panel::separation::compartments(&prj.layout.enclosures[0]).count > 1);
     ui.front_face(Face::Left, false);
     let frame = ui.add_plane(&mut prj, panel::PlaneKind::SwingFrame).unwrap();
     assert_eq!(panel::plane(&prj.layout.enclosures[0], frame).unwrap().base, Face::Plate);
@@ -3250,7 +3254,7 @@ fn mounting_planes_are_added_shown_and_removed_in_the_layout() {
     ui.remove_plane(&mut prj, frame);
     assert_eq!(ui.face, Face::Plate);
     assert!(ui.selection.is_empty() && prj.layout.enclosures[0].items.is_empty());
-    assert_eq!(prj.layout.enclosures[0].planes.len(), 3);
+    assert_eq!(prj.layout.enclosures[0].planes.len(), 4);
     // A room has no planes: nothing is added.
     let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
     ui.enclosure = room;

@@ -36,6 +36,7 @@ At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
+Barrier	Osłona
 Below	Poniżej
 Bill of materials	Zestawienie materiałów
 Bold	Pogrubienie
@@ -123,6 +124,7 @@ Cores	Żyły
 Corner	Narożnik
 Cost of running closer than the segregation distance	Koszt prowadzenia bliżej niż odległość separacji
 Count	Liczba
+Count once for the whole device or terminal strip	Licz raz dla całego aparatu lub listwy zaciskowej
 Cover sheet	Strona tytułowa
 Created by	Utworzone przez
 Cross reference text	Tekst odsyłacza
@@ -143,6 +145,7 @@ Data portal	Portal danych
 Data type	Typ danych
 Date	Data
 Default value	Wartość domyślna
+Degree of protection	Stopień ochrony
 Delete	Usuń
 Deny	Odmów
 Depth	Głębokość
@@ -179,6 +182,8 @@ Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
 Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
 Drawings	Rysunki
+Drilling pattern	Wzór wierceń
+Drilling pattern {}	Wzór wierceń {}
 EMC clearance	Odstęp EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal i inne nazwy są znakami towarowymi ich właścicieli. OpenECraft jest niezależnym projektem.
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
@@ -196,6 +201,7 @@ Enterprise integration	Integracja przedsiębiorstwa
 Equipotential bonding	Połączenia wyrównawcze
 Error	Błąd
 Errors	Błędy
+Exclude from bill of materials	Wyklucz z zestawienia materiałów
 Export as CSV…	Eksportuj jako CSV…
 Export as JSON…	Eksportuj jako JSON…
 Export failed: {}	Eksport nie powiódł się: {}
@@ -278,6 +284,7 @@ Insulation resistance (MΩ)	Rezystancja izolacji (MΩ)
 Insulation test voltage (V)	Napięcie probiercze izolacji (V)
 Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
+Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
@@ -557,6 +564,7 @@ Rack	Kaseta
 Rail	Szyna
 Range	Zakres
 Rated current	Prąd znamionowy
+Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
 Rated voltage	Napięcie znamionowe
 Read only	Tylko do odczytu
@@ -698,6 +706,7 @@ Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
 Technical data	Dane techniczne
+Temperature-rise verification (IEC 61439-1)	Weryfikacja przyrostu temperatury (IEC 61439-1)
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków
 Terminal level	Piętro zacisku

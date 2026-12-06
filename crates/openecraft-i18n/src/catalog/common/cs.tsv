@@ -36,6 +36,7 @@ At rest	V klidu
 Automatic	Automaticky
 Automation	Automatizace
 Aux	Pomocné
+Barrier	Kryt
 Below	Pod
 Bill of materials	Kusovník
 Bold	Tučné
@@ -143,6 +144,7 @@ Data portal	Datový portál
 Data type	Datový typ
 Date	Datum
 Default value	Výchozí hodnota
+Degree of protection	Stupeň krytí
 Delete	Odstranit
 Deny	Odepřít
 Depth	Hloubka
@@ -278,6 +280,7 @@ Insulation resistance (MΩ)	Izolační odpor (MΩ)
 Insulation test voltage (V)	Zkušební napětí izolace (V)
 Integration	Integrace
 Internal (bottom)	Interní (dole)
+Internal separation	Vnitřní oddělení
 Interruption point	Bod přerušení
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
@@ -557,6 +560,7 @@ Rack	Nosný rám
 Rail	Lišta
 Range	Rozsah
 Rated current	Jmenovitý proud
+Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated power	Jmenovitý výkon
 Rated voltage	Jmenovité napětí
 Read only	Jen pro čtení
@@ -698,6 +702,7 @@ Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
 Technical data	Technické údaje
+Temperature-rise verification (IEC 61439-1)	Ověření oteplení (IEC 61439-1)
 Terminal	Svorka
 Terminal diagram	Schéma svorkovnice
 Terminal level	Patro svorky

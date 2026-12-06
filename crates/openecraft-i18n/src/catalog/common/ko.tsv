@@ -140,6 +140,7 @@ Data portal	데이터 포털
 Data type	데이터 유형
 Date	날짜
 Default value	기본값
+Degree of protection	보호 등급
 Delete	삭제
 Deny	거부
 Depth	깊이
@@ -553,6 +554,7 @@ Rack	랙
 Rail	레일
 Range	범위
 Rated current	정격 전류
+Rated diversity factor	정격 부등률
 Rated power	정격 전력
 Rated voltage	정격 전압
 Read only	읽기 전용
@@ -693,6 +695,7 @@ Table of contents	목차
 Tables	테이블
 Tag	태그
 Technical data	기술 데이터
+Temperature-rise verification (IEC 61439-1)	온도 상승 검증 (IEC 61439-1)
 Terminal	단자
 Terminal diagram	단자 다이어그램
 Terminal level	단자의 단

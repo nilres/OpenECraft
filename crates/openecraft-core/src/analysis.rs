@@ -103,7 +103,8 @@ pub struct Progress {
 /// netlists and connections (a page is scanned again only when it or the symbol
 /// library changed) and the 3D routing while nothing it depends on changed are
 /// reused (see [`QueryDb::analyse`]). A clone is a snapshot of the query databases (it
-/// keeps their results and goes on on its own), except the report tables, which start again.
+/// keeps their results and goes on on its own), except the report tables, which the clone shares
+/// (a table computed by an analysis of either is kept for both).
 #[derive(Clone, Default)]
 pub struct QueryDb {
     queries: NetQueries,
@@ -295,6 +296,12 @@ impl Analysis {
     /// How many report tables the queries computed so far, for tests.
     pub fn reports_computed(&self) -> usize {
         self.report_db.recomputed()
+    }
+
+    /// The reports that read an area of the project or the analysis they did not declare, each once, for
+    /// tests: every entry is a bug of the report, the list must be empty.
+    pub fn reports_undeclared(&self) -> Vec<(String, crate::report_queries::Area)> {
+        self.report_db.undeclared()
     }
 
     /// Forgets the findings of the layout checks. The report tables follow the language
