@@ -3,13 +3,18 @@
 //! templates, page generation from page macros and the CSV / Excel exchange.
 
 use openecraft_ui::icons::{self, Icon};
+use super::typed_text::typed_text;
 use super::App;
 use crate::session::Session;
 use egui::{Color32, RichText};
+use openecraft_api::Plugins;
+use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
 use openecraft_core::index::Index;
 use openecraft_core::macros::{MacroKind, MacroLibrary};
-use openecraft_core::preplanning::{self as pp, PlannedDevice, State};
+use openecraft_core::model::Project;
+use openecraft_core::preplanning::{self as pp, Preplanning, State};
 use openecraft_i18n::{tr, tr_fmt};
+use serde_json::{json, Value};
 
 #[derive(Default)]
 pub struct PreplanningUi {
@@ -36,28 +41,42 @@ pub(super) struct PreplanningOut {
     pub export: Option<(String, (&'static str, &'static str), Vec<u8>)>,
 }
 
+/// What the user did in the pane, done after drawing as one undo step each.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum Action {
+    /// Adds a segment below the segment (id; 0: at the top level).
+    AddSegment(u64),
+    /// Removes the segment with everything below it.
+    RemoveSegment(u64),
+    /// Adds a planned device to the segment.
+    AddDevice(u64),
+    /// Removes the planned device (segment, row).
+    RemoveDevice(u64, usize),
+    /// Adds the devices of the template (name) to the segment.
+    ApplyTemplate(u64, String),
+    /// Saves the devices of the segment as the template (name).
+    SaveTemplate(u64, String),
+    /// Generates the pages of the segment and below (`None`: of all segments).
+    Generate(Option<u64>),
+}
+
 /// Draws the pane; `macros` are the page macros generated pages come from.
-pub(super) fn preplanning_pane(session: &mut Session, st: &mut PreplanningUi, macros: &MacroLibrary, ui: &mut egui::Ui) -> PreplanningOut {
+pub(super) fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut PreplanningUi, macros: &MacroLibrary, ui: &mut egui::Ui) -> PreplanningOut {
     let mut out = PreplanningOut::default();
-    let (mut export, mut generate) = (None, false);
+    let mut export = None;
+    let mut actions = Vec::new();
+    let mut pre = session.prj.preplanning.clone();
     ui.scope(|ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Segment")).on_hover_text(tr("At the top level")).clicked() {
-                let n = session.prj.preplanning.segments.iter().filter(|s| s.parent == 0).count() + 1;
-                st.selected = Some(pp::add_segment(session.prj.legacy_mut(), 0, &tr_fmt!("Segment {}", n)));
+                actions.push(Action::AddSegment(0));
             }
             let sel = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some());
             if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Plus, tr("Sub-segment"))).inner.clicked() {
-                if let Some(p) = sel {
-                    let n = session.prj.preplanning.segments.iter().filter(|s| s.parent == p).count() + 1;
-                    st.selected = Some(pp::add_segment(session.prj.legacy_mut(), p, &tr_fmt!("Segment {}", n)));
-                }
+                actions.extend(sel.map(Action::AddSegment));
             }
             if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Remove segment"))).inner.on_hover_text(tr("With everything below it")).clicked() {
-                if let Some(id) = sel {
-                    pp::remove_segment(session.prj.legacy_mut(), id);
-                    st.selected = None;
-                }
+                actions.extend(sel.map(Action::RemoveSegment));
             }
             ui.separator();
             out.import = ui.button(tr("Import CSV / Excel…")).clicked();
@@ -67,7 +86,9 @@ pub(super) fn preplanning_pane(session: &mut Session, st: &mut PreplanningUi, ma
             if ui.button(tr("Export Excel…")).clicked() {
                 export = Some(true);
             }
-            generate = ui.button(tr("Generate pages")).on_hover_text(tr("A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)")).clicked();
+            if ui.button(tr("Generate pages")).on_hover_text(tr("A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)")).clicked() {
+                actions.push(Action::Generate(sel));
+            }
         });
         if !st.message.is_empty() {
             ui.weak(&st.message);
@@ -79,7 +100,7 @@ pub(super) fn preplanning_pane(session: &mut Session, st: &mut PreplanningUi, ma
                 preplanning_tree(session, st, ui);
             });
             ui.separator();
-            ui.vertical(|ui| preplanning_segment(session, st, macros, ui));
+            ui.vertical(|ui| preplanning_segment(session, st, macros, &mut pre, &mut actions, ui));
         });
     });
     match export {
@@ -90,24 +111,137 @@ pub(super) fn preplanning_pane(session: &mut Session, st: &mut PreplanningUi, ma
         Some(false) => out.export = Some(("preplanning.csv".into(), ("CSV", "csv"), pp::csv(&session.prj).into_bytes())),
         None => {}
     }
-    if generate {
-        let roots: Vec<u64> = match st.selected.filter(|id| pp::segment(&session.prj, *id).is_some()) {
-            Some(id) => vec![id],
-            None => session.prj.preplanning.segments.iter().filter(|s| s.parent == 0).map(|s| s.id).collect(),
-        };
-        let (mut pages, mut missing) = (Vec::new(), Vec::new());
-        for r in roots {
-            let (p, m) = pp::generate(session.prj.legacy_mut(), r, macros);
-            pages.extend(p);
-            missing.extend(m);
-        }
-        st.message = if missing.is_empty() {
-            tr_fmt!("{} pages generated", pages.len())
-        } else {
-            tr_fmt!("{} pages generated; page macros not found: {}", pages.len(), missing.join(", "))
-        };
+    open_edit(session, st, pre);
+    for a in actions {
+        preplanning_action(session, plugins, st, macros, a);
     }
     out
+}
+
+/// The pre-planning `after` instead of the project's, as an edit that stays open while the user
+/// types or drags: one undo step at the commit after the gesture.
+fn open_edit(session: &mut Session, st: &mut PreplanningUi, after: Preplanning) {
+    if after != session.prj.preplanning {
+        let op = TypedOp::set_field(FieldValue::preplanning(session.prj.preplanning.clone()), FieldValue::preplanning(after));
+        if let Err(e) = session.apply_ops(vec![Op::Typed(op)]) {
+            st.message = e.to_string();
+        }
+    }
+}
+
+/// Refuses a segment whose id another segment has too (an old file): what names it by id would reach the first.
+fn exact(prj: &Project, id: u64) -> Result<(), String> {
+    let n = prj.preplanning.segments.iter().filter(|s| s.id == id).count();
+    if n == 0 {
+        return Err(tr("Unknown segment").into());
+    }
+    if id == 0 || n > 1 {
+        // By its name: the path of a segment whose id is repeated (or 0, the top level) follows the wrong parents.
+        return Err(tr_fmt!("Segment {} shares its id with another segment and cannot be changed here", pp::segment(prj, id).map_or("", |s| s.name.as_str())));
+    }
+    Ok(())
+}
+
+/// The path the commands of the plugin name the segment by; refused when another segment has the same one.
+fn path_of(prj: &Project, id: u64) -> Result<String, String> {
+    exact(prj, id)?;
+    let path = pp::path(prj, id);
+    if prj.preplanning.segments.iter().filter(|s| pp::path(prj, s.id) == path).count() > 1 {
+        return Err(tr_fmt!("There are several segments {}: rename one of them", path));
+    }
+    Ok(path)
+}
+
+/// Runs the command `name` of the pre-planning plugin as one undo step.
+fn command(session: &mut Session, plugins: &Plugins, name: &str, args: Value) -> Result<Value, String> {
+    let command = plugins.command(name).ok_or_else(|| tr("The pre-planning plugin is switched off").to_string())?;
+    session.run_command(plugins, command, Origin::Editor, &args.as_object().cloned().unwrap_or_default())
+}
+
+/// Changes a copy of the project by `f` and applies the difference as one undo step named `command`
+/// (for what no command of the plugin does: it needs the page macros or a file).
+fn edit<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let mut answer = None;
+    session.edit_typed(Origin::Editor, command, |prj| {
+        let mut next = Project::clone(prj);
+        answer = Some(f(&mut next)?);
+        Ok(engine::diff(prj, &next))
+    })?;
+    Ok(answer.expect("a step that succeeded has run its build"))
+}
+
+/// Does what the user asked for in the pane and shows its message or why it was refused.
+pub(super) fn preplanning_action(session: &mut Session, plugins: &Plugins, st: &mut PreplanningUi, macros: &MacroLibrary, action: Action) {
+    let done = match action {
+        Action::AddSegment(parent) => add_segment(session, plugins, parent).map(|id| {
+            st.selected = Some(id);
+            String::new()
+        }),
+        Action::RemoveSegment(id) => path_of(&session.prj, id).and_then(|path| command(session, plugins, "remove_segment", json!({ "segment": path }))).map(|_| {
+            st.selected = None;
+            String::new()
+        }),
+        Action::AddDevice(id) => path_of(&session.prj, id).and_then(|path| {
+            let devices = pp::segment(&session.prj, id).map(|s| s.devices.clone()).unwrap_or_default();
+            let tag = (1..).map(|n| format!("-M{n}")).find(|t| !devices.iter().any(|d| &d.tag == t)).unwrap_or_default();
+            command(session, plugins, "plan_device", json!({ "segment": path, "tag": tag })).map(|_| String::new())
+        }),
+        Action::RemoveDevice(id, row) => path_of(&session.prj, id).and_then(|path| {
+            let devices = pp::segment(&session.prj, id).map(|s| s.devices.clone()).unwrap_or_default();
+            let tag = devices.get(row).map(|d| d.tag.clone()).ok_or_else(|| tr_fmt!("No planned device {}", row + 1))?;
+            if devices.iter().filter(|d| d.tag == tag).count() > 1 {
+                return Err(tr_fmt!("There are several planned devices {} in the segment: change the tag of one of them", tag));
+            }
+            command(session, plugins, "remove_planned_device", json!({ "segment": path, "tag": tag })).map(|_| String::new())
+        }),
+        Action::ApplyTemplate(id, name) => path_of(&session.prj, id)
+            .and_then(|path| command(session, plugins, "apply_segment_template", json!({ "segment": path, "template": name })))
+            .map(|v| tr_fmt!("{} devices added", v["added"].as_u64().unwrap_or(0))),
+        Action::SaveTemplate(id, name) => path_of(&session.prj, id).and_then(|path| command(session, plugins, "save_segment_template", json!({ "segment": path, "name": name }))).map(|_| String::new()),
+        Action::Generate(root) => generate(session, macros, root),
+    };
+    st.message = done.unwrap_or_else(|e| e);
+}
+
+/// Adds a segment below `parent` (0: at the top level) with the first free name; gives its id.
+fn add_segment(session: &mut Session, plugins: &Plugins, parent: u64) -> Result<u64, String> {
+    let prj = &session.prj;
+    let mut args = json!({});
+    if parent != 0 {
+        args["parent"] = path_of(prj, parent)?.into();
+    }
+    let taken = |n: &str| prj.preplanning.segments.iter().any(|s| s.parent == parent && s.name == n);
+    let name = (1..).map(|n| tr_fmt!("Segment {}", n)).find(|n| !taken(n)).unwrap_or_default();
+    args["name"] = name.clone().into();
+    command(session, plugins, "add_segment", args)?;
+    // The command refuses a name the parent has already: the new segment is the one of that name.
+    Ok(session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map_or(0, |s| s.id))
+}
+
+/// Generates the pages of the segment `root` (`None`: of all segments) as one undo step; gives the message.
+fn generate(session: &mut Session, macros: &MacroLibrary, root: Option<u64>) -> Result<String, String> {
+    if let Some(id) = root {
+        exact(&session.prj, id)?;
+    }
+    let (pages, missing) = edit(session, "generate_preplanning_pages", |prj| {
+        let mut roots: Vec<u64> = match root {
+            Some(id) => vec![id],
+            None => prj.preplanning.segments.iter().filter(|s| s.parent == 0).map(|s| s.id).collect(),
+        };
+        roots.dedup();
+        let (mut pages, mut missing) = (Vec::new(), Vec::new());
+        for r in roots {
+            let (p, m) = pp::generate(prj, r, macros);
+            pages.extend(p);
+            missing.extend(m.into_iter().filter(|m| !missing.contains(m)).collect::<Vec<_>>());
+        }
+        Ok((pages, missing))
+    })?;
+    Ok(if missing.is_empty() {
+        tr_fmt!("{} pages generated", pages.len())
+    } else {
+        tr_fmt!("{} pages generated; page macros not found: {}", pages.len(), missing.join(", "))
+    })
 }
 
 fn preplanning_tree(session: &Session, st: &mut PreplanningUi, ui: &mut egui::Ui) {
@@ -130,14 +264,25 @@ fn preplanning_tree(session: &Session, st: &mut PreplanningUi, ui: &mut egui::Ui
     });
 }
 
-fn preplanning_segment(session: &mut Session, st: &mut PreplanningUi, macros: &MacroLibrary, ui: &mut egui::Ui) {
+/// A text as the project holds it: trimmed.
+fn trimmed(t: &str) -> String {
+    t.trim().to_string()
+}
+
+/// A function or location as the project holds it: trimmed, without its sign.
+fn unsigned(t: &str) -> String {
+    t.trim().trim_start_matches(['=', '+']).to_string()
+}
+
+/// Draws the selected segment into `pre`, the pre-planning as edited; buttons add to `actions`.
+fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &MacroLibrary, pre: &mut Preplanning, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
     let Some(id) = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some()) else {
         ui.weak(tr("Select a segment."));
         return;
     };
-    let idx = Index::build(&session.prj);
-    let page_macros: Vec<String> = macros.macros.iter().filter(|m| m.kind == MacroKind::Page).map(|m| m.name.clone()).collect();
     let prj = &session.prj;
+    let idx = Index::build(prj);
+    let page_macros: Vec<String> = macros.macros.iter().filter(|m| m.kind == MacroKind::Page).map(|m| m.name.clone()).collect();
     let tags: Vec<(String, State)> = pp::segment(prj, id)
         .map(|s| {
             s.devices
@@ -150,90 +295,96 @@ fn preplanning_segment(session: &mut Session, st: &mut PreplanningUi, macros: &M
                 .collect()
         })
         .unwrap_or_default();
-    let path = pp::path(&session.prj, id);
-    let (inh_f, inh_l) = pp::structure(&session.prj, id);
-    let Some(s) = pp::segment_mut(session.prj.legacy_mut(), id) else { return };
-    ui.label(RichText::new(path).strong());
-    egui::Grid::new("pp_seg").num_columns(2).show(ui, |ui| {
-        ui.label(tr("Name"));
-        let mut name = s.name.clone();
-        if ui.text_edit_singleline(&mut name).changed() && !name.contains(pp::PATH_SEP) && !name.trim().is_empty() {
-            s.name = name;
-        }
-        ui.end_row();
-        ui.label(tr("Description"));
-        ui.text_edit_singleline(&mut s.description);
-        ui.end_row();
-        ui.label(tr("Function (=)"));
-        ui.add(egui::TextEdit::singleline(&mut s.function).hint_text(inh_f));
-        ui.end_row();
-        ui.label(tr("Location (+)"));
-        ui.add(egui::TextEdit::singleline(&mut s.location).hint_text(inh_l));
-        ui.end_row();
-    });
-    ui.separator();
-    let mut remove = None;
-    egui::ScrollArea::both().id_salt("pp_devices").max_height(260.0).show(ui, |ui| {
-        egui::Grid::new("pp_dev").striped(true).num_columns(9).spacing([6.0, 3.0]).show(ui, |ui| {
-            for h in [tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
-                ui.label(RichText::new(h).strong());
+    let (inh_f, inh_l) = pp::structure(prj, id);
+    let templates: Vec<String> = prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
+    ui.label(RichText::new(pp::path(prj, id)).strong());
+    let editable = exact(prj, id);
+    if let Err(e) = &editable {
+        ui.colored_label(crate::style::warning(), e);
+    }
+    let Some(s) = pre.segments.iter_mut().find(|s| s.id == id) else { return };
+    ui.add_enabled_ui(editable.is_ok(), |ui| {
+        egui::Grid::new("pp_seg").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Name"));
+            if let (_, Some(t)) = typed_text(ui, ("pp_name", id), &s.name, trimmed, "", 200.0) {
+                let t = trimmed(&t);
+                if !t.is_empty() && !t.contains(pp::PATH_SEP) {
+                    s.name = t;
+                }
             }
             ui.end_row();
-            for (i, d) in s.devices.iter_mut().enumerate() {
-                ui.add(egui::TextEdit::singleline(&mut d.tag).desired_width(60.0).font(egui::TextStyle::Monospace));
-                ui.add(egui::TextEdit::singleline(&mut d.kind).desired_width(70.0));
-                ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(120.0));
-                ui.add(egui::DragValue::new(&mut d.power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
-                ui.add(egui::TextEdit::singleline(&mut d.voltage).desired_width(55.0));
-                ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(90.0));
-                egui::ComboBox::from_id_salt(("pp_macro", i)).width(110.0).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {
-                    ui.selectable_value(&mut d.macro_name, String::new(), "–");
-                    for m in &page_macros {
-                        ui.selectable_value(&mut d.macro_name, m.clone(), m);
-                    }
-                });
-                match tags.get(i) {
-                    Some((t, st)) => ui.label(RichText::new(st.title()).color(state_color(*st))).on_hover_text(t),
-                    None => ui.label(""),
-                };
-                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                    remove = Some(i);
+            ui.label(tr("Description"));
+            if let (_, Some(t)) = typed_text(ui, ("pp_description", id), &s.description, trimmed, "", 200.0) {
+                s.description = trimmed(&t);
+            }
+            ui.end_row();
+            ui.label(tr("Function (=)"));
+            if let (_, Some(t)) = typed_text(ui, ("pp_function", id), &s.function, unsigned, &inh_f, 200.0) {
+                s.function = unsigned(&t);
+            }
+            ui.end_row();
+            ui.label(tr("Location (+)"));
+            if let (_, Some(t)) = typed_text(ui, ("pp_location", id), &s.location, unsigned, &inh_l, 200.0) {
+                s.location = unsigned(&t);
+            }
+            ui.end_row();
+        });
+        ui.separator();
+        egui::ScrollArea::both().id_salt("pp_devices").max_height(260.0).show(ui, |ui| {
+            egui::Grid::new("pp_dev").striped(true).num_columns(9).spacing([6.0, 3.0]).show(ui, |ui| {
+                for h in [tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
+                    ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-            }
+                for (i, d) in s.devices.iter_mut().enumerate() {
+                    for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
+                        if let (_, Some(t)) = typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width) {
+                            *field = trimmed(&t);
+                        }
+                    }
+                    ui.add(egui::DragValue::new(&mut d.power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
+                    for (key, field, width) in [("voltage", &mut d.voltage, 55.0), ("part", &mut d.part, 90.0)] {
+                        if let (_, Some(t)) = typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width) {
+                            *field = trimmed(&t);
+                        }
+                    }
+                    egui::ComboBox::from_id_salt(("pp_macro", id, i)).width(110.0).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {
+                        ui.selectable_value(&mut d.macro_name, String::new(), "–");
+                        for m in &page_macros {
+                            ui.selectable_value(&mut d.macro_name, m.clone(), m);
+                        }
+                    });
+                    match tags.get(i) {
+                        Some((t, st)) => ui.label(RichText::new(st.title()).color(state_color(*st))).on_hover_text(t),
+                        None => ui.label(""),
+                    };
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        actions.push(Action::RemoveDevice(id, i));
+                    }
+                    ui.end_row();
+                }
+            });
         });
-    });
-    if let Some(i) = remove {
-        s.devices.remove(i);
-    }
-    if icons::text_button(ui, Icon::Plus, tr("Device")).clicked() {
-        let n = s.devices.len() + 1;
-        s.devices.push(PlannedDevice { tag: format!("-M{n}"), ..Default::default() });
-    }
-    ui.separator();
-    let templates: Vec<String> = session.prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
-    let (mut apply, mut save) = (false, false);
-    ui.horizontal(|ui| {
-        ui.label(tr("Template"));
-        egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
-            for t in &templates {
-                ui.selectable_value(&mut st.template, t.clone(), t);
-            }
-        });
-        apply = ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked();
-        ui.add(egui::TextEdit::singleline(&mut st.template).desired_width(120.0).hint_text(tr("name")));
-        save = ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked();
-    });
-    let name = st.template.clone();
-    if apply {
-        match pp::apply_template(session.prj.legacy_mut(), id, &name) {
-            Ok(n) => st.message = tr_fmt!("{} devices added", n),
-            Err(e) => st.message = e,
+        if icons::text_button(ui, Icon::Plus, tr("Device")).clicked() {
+            actions.push(Action::AddDevice(id));
         }
-    }
-    if save {
-        let _ = pp::save_template(session.prj.legacy_mut(), id, &name);
-    }
+        ui.separator();
+        ui.horizontal(|ui| {
+            ui.label(tr("Template"));
+            egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
+                for t in &templates {
+                    ui.selectable_value(&mut st.template, t.clone(), t);
+                }
+            });
+            if ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
+                actions.push(Action::ApplyTemplate(id, st.template.clone()));
+            }
+            ui.add(egui::TextEdit::singleline(&mut st.template).desired_width(120.0).hint_text(tr("name")));
+            if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
+                actions.push(Action::SaveTemplate(id, st.template.clone()));
+            }
+        });
+    });
 }
 
 impl App {
@@ -246,11 +397,16 @@ impl App {
         } else {
             openecraft_core::xlsx::rows_of_csv(String::from_utf8_lossy(bytes).trim_start_matches('\u{feff}'))
         };
-        match pp::import_rows(self.session.prj.legacy_mut(), &rows) {
+        match import(&mut self.session, &rows) {
             Ok((s, a, u)) => self.notify(ctx, tr_fmt!("{} segments created, {} devices added, {} updated", s, a, u)),
             Err(e) => self.notify_error(ctx, e),
         }
     }
+}
+
+/// Imports the rows of a CSV / Excel file as one undo step; gives the segments created, devices added and updated.
+fn import(session: &mut Session, rows: &[Vec<String>]) -> Result<(usize, usize, usize), String> {
+    edit(session, "import_preplanning", |prj| pp::import_rows(prj, rows))
 }
 
 #[cfg(test)]

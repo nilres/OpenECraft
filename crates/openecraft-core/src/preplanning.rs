@@ -99,6 +99,10 @@ pub fn path(prj: &Project, id: u64) -> String {
     for _ in 0..32 {
         let Some(s) = segment(prj, at) else { break };
         names.push(s.name.clone());
+        // Parent 0 is the top level, also in a file with a segment of id 0.
+        if s.parent == 0 {
+            break;
+        }
         at = s.parent;
     }
     names.reverse();

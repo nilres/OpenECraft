@@ -2231,6 +2231,7 @@ Section, exploded view and dimensions below belong to view 1.	Przekrój, widok r
 See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Odcinek {} ma ten sam identyfikator co inny odcinek i nie można go tu zmienić
 Segments	Odcinki
 Segregation	Separacja
 Segregation factor	Współczynnik separacji
@@ -2579,6 +2580,7 @@ The plugin of process engineering is switched off	Wtyczka inżynierii procesowej
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The point's coordinates in the coordinate reference system	Współrzędne punktu w układzie odniesienia współrzędnych
 The post; its accessories are the table beams, rails and clamps	Słup; jego akcesoria to belki stołu, szyny i zaciski
+The pre-planning plugin is switched off	Wtyczka planowania wstępnego jest wyłączona
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program wykonywany przez PLC w symulacji (tekst strukturalny) oraz jego wejścia, wyjścia i zmienne do obserwowania i ręcznego ustawiania
 The project changed since the search.	Projekt zmienił się od czasu wyszukiwania.
 The project check	Kontrola projektu
@@ -2623,6 +2625,8 @@ The wires get the free cores of the cable in order (left to right)	Przewody otrz
 The wires of the connection take these values again	Przewody połączenia ponownie przejmują te wartości
 Their places, sizes and busbars are set in the Buildings pane.	Ich miejsca, wymiary i szyny ustawia się w panelu Budynki.
 Theme	Motyw
+There are several planned devices {} in the segment: change the tag of one of them	W odcinku jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
+There are several segments {}: rename one of them	Istnieje kilka odcinków {}: zmień nazwę jednego z nich
 These settings are edited in their panes:	Te ustawienia edytuje się w ich panelach:
 Thickness	Grubość
 Thinner air needs more air flow	Rozrzedzone powietrze wymaga większego przepływu powietrza

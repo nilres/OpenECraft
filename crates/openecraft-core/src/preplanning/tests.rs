@@ -116,3 +116,12 @@ fn segments_of_a_missing_parent_are_listed_once() {
     let names: Vec<String> = tree(&prj).into_iter().map(|(_, s)| s.name.clone()).collect();
     assert_eq!(names, ["A", "B"]);
 }
+
+#[test]
+fn a_segment_of_id_0_is_not_the_parent_of_the_top_level() {
+    let mut prj = demo_project();
+    prj.preplanning.segments.push(Segment { id: 0, name: "Zero".into(), ..Default::default() });
+    let plant = add_segment(&mut prj, 0, "Plant");
+    let unit = add_segment(&mut prj, plant, "Unit");
+    assert_eq!((path(&prj, 0), path(&prj, unit)), ("Zero".to_string(), "Plant/Unit".to_string()));
+}
