@@ -4,7 +4,7 @@ Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes 
 
 ## Éditeur de borniers
 
-Ordre des bornes (monter / descendre, trier), renumérotation 1 … n,
+Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,
 **ponts** (les bornes pontées partagent leur potentiel), bornes de réserve (dans le plan
 de bornes et la nomenclature) ;
 chaque borne a son article : les bornes PE prennent l'article du bornier dont les données
@@ -66,7 +66,7 @@ ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jum
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
 doivent rester sur un seul étage. Commandes :
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Plan de bornes : câblage, barres, couleurs.** À côté de tous les appareils de son
 potentiel, le plan de bornes nomme les appareils câblés directement à chaque côté avec
@@ -110,7 +110,7 @@ et douille (paire accouplée, deux points de connexion), broche mâle et douille
 femelles de même désignation sont accouplées : le potentiel passe, les deux côtés sont
 des liaisons distinctes (numéros de fils, câbles). Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
-connecteurs* listent les broches dans l'ordre du connecteur avec le côté douilles, le
+connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le
 nombre de broches (les broches inutilisées sont listées comme réserve). La vérification
 signale les broches placées deux fois et plus de broches que les articles du connecteur

@@ -4,7 +4,7 @@ Klemmenleisten mit Etagenklemmen und Zubehör, Stecker, SPS-Karten mit dem Austa
 
 ## Klemmenleisteneditor
 
-Klemmenreihenfolge (nach oben / nach unten, sortieren), Neunummerierung 1 … n,
+Klemmenreihenfolge (nach oben / nach unten, sortieren; `move_terminal` setzt eine Klemme vor eine andere, und eine neue Klemme kommt nach ihrer Bezeichnung zwischen ihre Nachbarn), Neunummerierung 1 … n,
 **Brücken** (gebrückte Klemmen teilen ihr Potenzial), Reserveklemmen (im Klemmenplan
 und in der Stückliste);
 jede Klemme hat ihren Artikel: PE-Klemmen nehmen den Artikel der Leiste mit den
@@ -66,7 +66,7 @@ Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brücke
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
 Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Klemmenplan: Verdrahtung, Sammelschienen, Farben.** Neben allen Betriebsmitteln seines
 Potentials nennt der Klemmenplan die direkt an jede Seite verdrahteten Betriebsmittel mit
@@ -112,7 +112,7 @@ Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
 Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
-Bericht *Steckerplan* listen die Pins in Steckerreihenfolge mit der Buchsenseite, der
+Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins
 werden als Reserve aufgeführt). Die Prüfung meldet doppelt platzierte Pins und mehr Pins,

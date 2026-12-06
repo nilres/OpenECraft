@@ -86,3 +86,27 @@ fn a_makers_enclosure_is_exported_with_its_model() {
     let names: Vec<(&str, bool, usize)> = solids.iter().map(|s| (s.name.as_str(), s.transparent, s.triangles.len())).collect();
     assert_eq!(names, [("+A1 enclosure RIT.1360000", false, 22), ("+A1 door", true, 14)]);
 }
+
+#[test]
+fn a_line_up_brings_the_enclosures_bayed_beside_it() {
+    let mut prj = crate::sample::demo_project();
+    let mut second = prj.layout.enclosures[0].clone();
+    (second.id, second.name) = (prj.new_id(), "+B2".into());
+    second.bayed_to = 0;
+    prj.layout.enclosures.push(second);
+    let n = prj.layout.enclosures.len();
+    assert!(crate::panel::bay_right_of(&mut prj, n - 1, 0));
+    let e = prj.layout.enclosures[0].clone();
+    let alone = lineup_solids(&prj, &e, false);
+    let lineup = lineup_solids(&prj, &e, true);
+    assert_eq!(lineup.len(), alone.len() + enclosure_solids(&prj, &prj.layout.enclosures[n - 1]).len());
+    // The enclosure keeps its place; the one bayed to its right stands beyond its width.
+    assert_eq!(lineup[..alone.len()], alone[..]);
+    let x = |s: &[Solid]| s.iter().flat_map(|s| s.triangles.iter().flatten()).map(|q| q[0]).fold(f32::MIN, f32::max);
+    assert!(x(&lineup) >= e.width + 0.9 * prj.layout.enclosures[n - 1].width, "{} {}", x(&lineup), e.width);
+    // An enclosure alone has no line-up to add.
+    let mut single = crate::sample::demo_project();
+    single.layout.enclosures.truncate(1);
+    let e = single.layout.enclosures[0].clone();
+    assert_eq!(lineup_solids(&single, &e, true), lineup_solids(&single, &e, false));
+}

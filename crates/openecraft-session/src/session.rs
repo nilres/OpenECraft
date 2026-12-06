@@ -717,6 +717,11 @@ impl Session {
         Ok(())
     }
 
+    /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
+    pub fn can_undo(&self) -> bool {
+        self.history.can_undo() || self.has_open_ops()
+    }
+
     /// Whether ops wait for the end of the gesture.
     pub fn has_open_ops(&self) -> bool {
         !self.open.is_empty()
@@ -1424,7 +1429,14 @@ impl Session {
         self.stale = true;
     }
 
+    /// Takes back the last step and drops the edit still open. With no step to take back the open
+    /// edit alone is dropped: the project goes back to the committed one.
     pub fn undo(&mut self) {
+        if !self.open.is_empty() && !self.history.can_undo() {
+            self.open.clear();
+            self.history.drop_uncommitted(&mut self.prj.project);
+            return;
+        }
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
         self.history.undo(&mut self.prj.project);

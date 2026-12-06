@@ -4,7 +4,7 @@ Terminal strips with multi-level terminals and accessories, plugs, PLC cards wit
 
 ## Terminal strip editor
 
-Terminal order (move up / down, sort), renumbering 1 … n,
+Terminal order (move up / down, sort; `move_terminal` puts a terminal before another, and a new terminal takes its place among its neighbours by designation), renumbering 1 … n,
 **jumpers** (bridged terminals share their potential), spare terminals (in the terminal
 diagram and the BOM);
 every terminal has its part: PE terminals take the strip's part with the tech data
@@ -62,7 +62,7 @@ like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
 level, no part); plug-in and saddle jumpers must stay on one level. Commands:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Terminal diagram: wiring, busbars, colours.** Beside every device of its potential the
 terminal diagram names the devices wired directly to each side with cable and core
@@ -102,7 +102,7 @@ connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
 cables). Pins are numbered per plug when placed; the plug window and the *plug
-diagram* report list the pins in plug order with the socket side, the pin side and
+diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug
 parts have; the KBL export names the housing part of plug connectors with all

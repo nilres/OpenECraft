@@ -102,6 +102,7 @@ mod preplanning_ui;
 mod workspaces_ui;
 mod window_frame_ui;
 mod process_ui;
+mod typed_text;
 mod simulation_ui;
 mod singleline_ui;
 mod remote_ui;
@@ -301,8 +302,9 @@ enum Deferred {
     Focus(String, bool),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
-    /// A page shown in the page pane worked in, frozen or not.
-    GotoPage(usize, u64),
+    /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned
+    /// to (`App::show_page`).
+    GotoPage(usize, u64, bool),
     /// A page (id) opened as a second page.
     SecondPage(crate::page_views::Place, u64),
     /// A page shown with items on it selected (the first one shown).
@@ -592,6 +594,12 @@ pub struct App {
     /// Part to add to the device placed next (Insert center › Devices).
     /// The pane F6 moved to (drawn with a frame until the next click).
     focus_pane: Option<Pane>,
+    /// The window that had the focus this frame (`App::window_in_use`).
+    focused_window: Option<u32>,
+    /// The window whose ribbon and keys are being drawn and read (`App::window_in_use`).
+    drawing_window: Option<u32>,
+    /// The main window comes to the front (a pane of it reached with Ctrl+F6).
+    raise_main: bool,
     /// The dark theme is shown.
     dark: bool,
     /// The selection changed: navigators scroll to it (this frame).
@@ -897,6 +905,9 @@ impl App {
             props_at: egui::Pos2::ZERO,
             props_tab: Default::default(),
             focus_pane: None,
+            focused_window: None,
+            drawing_window: None,
+            raise_main: false,
             scroll_nav: false,
             last_selection: (0, Vec::new()),
             tablet_applied: None,
@@ -1277,14 +1288,27 @@ impl App {
     }
 
     /// Shows page `page` in the page pane worked in, also while it is frozen: the page
-    /// tabs, Previous and Next page, the page navigator, a page just made.
+    /// navigator, a page just made, a reference shown there (`jump`); in the window
+    /// marked as main working window.
     fn goto_page(&mut self, page: usize, id: u64) {
+        self.show_page(page, id, true);
+    }
+
+    /// Turns to page `page` in the page pane worked in: the page tabs, Previous and Next
+    /// page. The page pane stays in its window.
+    fn turn_page(&mut self, page: usize, id: u64) {
+        self.show_page(page, id, false);
+    }
+
+    /// Shows a page in the page pane worked in; `opened` (not turned to): in the window
+    /// marked as main working window.
+    fn show_page(&mut self, page: usize, id: u64, opened: bool) {
         if page >= self.session.prj.pages.len() {
             return;
         }
         // While the panes are drawn the tree is not in `dock`: the page would seem closed.
         if self.in_dock {
-            self.deferred.push(Deferred::GotoPage(page, id));
+            self.deferred.push(Deferred::GotoPage(page, id, opened));
             return;
         }
         self.session.page = page;
@@ -1293,6 +1317,11 @@ impl App {
         let pane = self.page_pane_id();
         if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);
+        }
+        // An opened page goes to the window marked as main working window; the page panes
+        // are the main project's, a page of another project stays in its window.
+        if opened && self.current == crate::projects::MAIN && self.shell.windows.page_to_main(&mut self.dock, pane) {
+            self.floating.retain(|p| *p != pane);
         }
         self.show_pane(self.page_pane_id());
         self.editor.show_item(&self.session.prj, page, id);
@@ -1660,6 +1689,7 @@ impl eframe::App for App {
             self.closing_window(ui);
             return;
         }
+        self.follow_focused_window(&ctx);
         self.follow_front_window(&ctx);
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);
@@ -1712,7 +1742,9 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
         egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
+        self.drawing_window = None;
         egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
         match self.backstage_page() {
             Some(page) => {
@@ -1732,7 +1764,7 @@ impl eframe::App for App {
                 Deferred::Cmd(cmd) => self.run(&ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
                 Deferred::Goto(page, id) => self.goto(page, id),
-                Deferred::GotoPage(page, id) => self.goto_page(page, id),
+                Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
                 Deferred::SecondPage(place, page) => {
                     self.open_second_page(place, page);
                 }
