@@ -43,7 +43,8 @@ comprobación y los mensajes de la sesión.
 | Configurador | *Datos de proyecto › Configurador*: opciones, reglas con macros de página, *Generar páginas* |
 | Cambios en bloque | *Datos de proyecto › Editar en tabla* (o el botón de tabla de un navegador): dispositivos, conexiones, bornes, cables, pines de conector, puntos de PLC, páginas, artículos y los resultados de la inspección; filtrar, editar, rellenar, buscar y reemplazar, CSV |
 | Comprobación del proyecto | panel *Mensajes* (`F4`): tabla ordenable de los mensajes; un clic muestra el objeto, un clic derecho acepta, cambia el nivel o desactiva la comprobación |
-| Climatización del armario | diseño del armario: seleccionar el armario › *Climatización (IEC 60890)* |
+| Climatización del armario | diseño del armario: seleccionar el armario › *Estimación de la refrigeración (IEC 60890)* |
+| Verificación del calentamiento | diseño del armario: seleccionar el armario › *Verificación del calentamiento (IEC 61439-1)*; el informe del mismo nombre para todos los armarios |
 | Regletas de bornes / PLC | *Dispositivos › Regletas de bornes* / *Dispositivos › Resumen PLC* |
 | Conectores | colocar pines del grupo de símbolos *Conectores*; *Dispositivos › Conectores* para el orden de los pines y ambos lados |
 | Revisiones | *Datos de proyecto › Revisiones*: crear (y liberar) revisiones, flujo de aprobación, bloquear / desbloquear páginas, ver los cambios |

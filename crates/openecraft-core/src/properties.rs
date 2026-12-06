@@ -1282,6 +1282,11 @@ pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
 
 /// Sets a property ("" removes the value).
 pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<(), String> {
+    set_as(prj, obj, key, value, PropDef::check)
+}
+
+/// [`set`] with the check that turns the given text into the text stored.
+fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&PropDef, &str) -> Result<String, String>) -> Result<(), String> {
     let d = valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?.clone();
     if !obj.classes(prj).iter().any(|c| crate::schema::applies(&d, *c)) {
         return Err(tr_fmt!("{} is not a property of {}", d.title(), obj.title(prj)));
@@ -1298,7 +1303,7 @@ pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<()
         }
         return Err(tr_fmt!("{} cannot be changed for a single object", d.title()));
     }
-    let v = d.check(value)?;
+    let v = check(&d, value)?;
     if let Object::Function(id)=obj {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {
             crate::model::plc_hw::bindings::set(prj,*id,index,field,&v)?;
@@ -1324,6 +1329,33 @@ pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<()
         }
     }
     Ok(())
+}
+
+/// Freezes a block property of an object: its format's value becomes the object's own value
+/// (an override at the most specific level; the format stays on the definition and applies
+/// again when the value is removed). Refused for a property without a format, for a format that
+/// fails, where a value of the object or the project already wins over the format (it is not
+/// overwritten) and where [`set`] refuses a value of the object. The text is written as the
+/// property stores it (a quantity in SI), not read again like a text entered in the display
+/// unit. Returns the text written.
+pub fn freeze(prj: &mut Project, obj: &Object, key: &str) -> Result<String, String> {
+    let d = valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?.clone();
+    if d.format.is_empty() {
+        return Err(tr_fmt!("{} has no format to freeze", d.title()));
+    }
+    if !obj.classes(prj).iter().any(|c| crate::schema::applies(&d, *c)) {
+        return Err(tr_fmt!("{} is not a property of {}", d.title(), obj.title(prj)));
+    }
+    if block_override(prj, obj, &d, key).is_some() {
+        return Err(tr_fmt!("{} already has a value that wins over its format", d.title()));
+    }
+    let computed = crate::block_format::compute(prj, obj, &d, key);
+    let text = crate::block_format::text_of(&d, &computed.value)?;
+    if text.is_empty() {
+        return Err(tr_fmt!("{} has no value to freeze", d.title()));
+    }
+    set_as(prj, obj, key, &text, |_, v| Ok(v.to_string()))?;
+    Ok(text)
 }
 
 /// Sets the value of a property for the whole project ("" removes it): every object of the

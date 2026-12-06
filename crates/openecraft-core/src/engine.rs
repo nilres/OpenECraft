@@ -94,17 +94,16 @@ impl Engine {
         self.check_typed(&txn);
         // Ops on what pages hold change the devices of those pages only: their tags before the ops (a tag an op took away
         // may lose its id in `working`) and after them are the rows compared. Other ops compare the device tables whole.
-        let tags = pages.filter(|_| txn.ops.iter().all(on_page)).map(|pages| ctx::page_tags(&self.prj, pages));
+        let tags = pages.filter(|_| txn.ops.iter().all(op::on_page)).map(|pages| ctx::page_tags(&self.prj, pages));
         self.run(&txn)?;
         let beyond = match pages {
             Some(pages) => ctx::diff_pages_with(&self.prj, working, pages, tags),
             None => diff(&self.prj, working),
         };
-        for op in beyond {
-            // `diff` checked its ops against the engine's own project, so they fit.
-            op.apply(&mut self.prj).expect("the ops of diff fit the project they were found on");
-            txn.ops.push(Op::Typed(op));
-        }
+        let beyond: Vec<Op> = beyond.into_iter().map(Op::Typed).collect();
+        // `diff` checked its ops against the engine's own project, so they fit.
+        self.prj.apply_step(&beyond).expect("the ops of diff fit the project they were found on");
+        txn.ops.extend(beyond);
         Ok((!txn.ops.is_empty()).then(|| self.record(txn)))
     }
 
@@ -188,13 +187,13 @@ impl Engine {
         for t in self.undo.get(&client).into_iter().flatten().rev() {
             let mut p = backwards.last().cloned().unwrap_or_default();
             // Steps were applied to exactly these states, so the checks hold.
-            t.inverse().ops.iter().for_each(|o| _ = o.apply(&mut p));
+            _ = p.apply_step(&t.inverse().ops);
             backwards.push(p);
         }
         let mut forwards = vec![self.prj.clone()];
         for t in self.redo.get(&client).into_iter().flatten().rev() {
             let mut p = forwards.last().cloned().unwrap_or_default();
-            t.ops.iter().for_each(|o| _ = o.apply(&mut p));
+            _ = p.apply_step(&t.ops);
             forwards.push(p);
         }
         let (backwards, forwards): (Vec<_>, Vec<_>) = (backwards.iter().map(&f).collect(), forwards.iter().map(&f).collect());
@@ -227,31 +226,9 @@ impl Engine {
         self.log.push(Kind::Do, Txn::new(client, origin, command, time_ms, vec![Op::ReplaceProject]));
     }
 
-    /// Applies the ops in order; when one fails, takes back the earlier ones (an op that
-    /// fails has changed nothing).
+    /// Applies the ops of `txn` as one step ([`Project::apply_step`]): all or none.
     fn run(&mut self, txn: &Txn) -> Result<(), EngineError> {
-        for (i, op) in txn.ops.iter().enumerate() {
-            if let Err(e) = op.apply(&mut self.prj) {
-                txn.ops[..i].iter().rev().for_each(|o| _ = o.inverse().apply(&mut self.prj));
-                return Err(e);
-            }
-        }
-        // Whole fields that came back one by one agree on the texts of the devices only now.
-        if !txn.ops.iter().all(on_page) {
-            self.prj.settle_device_refs();
-        }
-        Ok(())
-    }
-}
-
-/// Whether `op` changes what pages hold, or their properties, and nothing beside them (no page added, removed or moved).
-fn on_page(op: &Op) -> bool {
-    match op {
-        Op::Typed(TypedOp::Create { at, .. } | TypedOp::Delete { at, .. }) => at.parent != PROJECT,
-        Op::Typed(TypedOp::SetProp { .. } | TypedOp::Update { .. }) => true,
-        Op::Typed(TypedOp::Move { from, to, .. }) => from.parent != PROJECT && to.parent != PROJECT,
-        Op::Typed(TypedOp::Reorder { parent, .. }) => *parent != PROJECT,
-        _ => false,
+        self.prj.apply_step(&txn.ops)
     }
 }
 

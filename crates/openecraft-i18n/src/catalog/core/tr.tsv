@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
+A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
@@ -38,7 +39,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
 A value expected at the end of the program	Programın sonunda bir değer bekleniyor
 A value expected instead of {}	{} yerine bir değer bekleniyor
+A variable needs a name	Bir değişkenin bir adı olmalıdır
 A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı veya kablo tanımı kablosunun adından farklı bir etiket gösteriyor
 A0 landscape	A0 yatay
 A1 landscape	A1 yatay
 A2 landscape	A2 yatay
@@ -113,6 +116,7 @@ B10d	B10d
 Ball valve	Küresel vana
 Bar	Bar
 Bare conductor	Çıplak iletken
+Barrier {}	Bariyer {}
 Bars needed	Gereken çubuk
 Basis	Dayanak
 Battery	Batarya
@@ -161,6 +165,7 @@ Bus connection to {}: the station does not exist	{} ile bus bağlantısı: istas
 Bus connection {} - {}: cable {} does not exist	Bus bağlantısı {} - {}: {} kablosu mevcut değil
 Bus coupler	Bus kuplörü
 Busbar machine	Bara işleme makinesi
+Busbar ratings	Bara anma değerleri
 Busbar system	Bara sistemi
 Busbar systems	Bara sistemleri
 Buzzer	Buzzer
@@ -353,7 +358,7 @@ Counter switch NO	Sayma şalteri NA
 Country of origin	Menşe ülke
 Cover	Kapak
 Cover and front matter	Kapak ve ön sayfalar
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme ve kısa devre raporları
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme, sıcaklık artışı ve kısa devre raporları
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kapak sayfası, içindekiler, fonksiyon ve konumlu şema sayfaları, cihaz listesi, malzeme listesi, klemens ve kablo şemaları
 Create projects	Proje oluştur
 Creation date	Oluşturma tarihi
@@ -400,7 +405,6 @@ Default {} ({})	Varsayılan {} ({})
 Degree	Derece
 Degree Celsius	Santigrat derece
 Degree Fahrenheit	Fahrenheit derece
-Degree of protection	Koruma derecesi
 Delete projects	Projeleri sil
 Delivery date	Teslim tarihi
 Delta	Üçgen
@@ -631,6 +635,7 @@ Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
 Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
+Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
 Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu
@@ -1494,7 +1499,6 @@ Rated current (A)	Anma akımı (A)
 Rated current of the assembly	Panonun anma akımı
 Rated current of the auxiliary contacts	Yardımcı kontakların anma akımı
 Rated current {} A, motor protection switch {}	Anma akımı {} A, motor koruma şalteri {}
-Rated diversity factor	Anma eş zamanlılık faktörü
 Rated frequency	Anma frekansı
 Rated impulse withstand voltage	Anma darbe dayanım gerilimi
 Rated insulation voltage	Anma yalıtım gerilimi
@@ -1862,6 +1866,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Düzen imalatçısı 
 The board has no outline on the layer Edge.Cuts	Kartın Edge.Cuts katmanında dış hattı yok
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Odasındaki yan yana panolar: L biçimli kat planı, iç duvar, kapı ve pencere, yerindeki pano dizisi, bir duvarda prizli bir ray, duvara monte acil durum aydınlatması ve tavan altında bir kablo tavası.
 The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
+The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The comment does not end	Açıklama sonlanmıyor
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
@@ -1882,6 +1887,7 @@ The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
+The format ended with an error	Biçim bir hatayla sona erdi
 The formula ends too early	Formül çok erken bitiyor
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
@@ -1905,23 +1911,28 @@ The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
+The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
+The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
 The project has no panel layout	Projede pano yerleşimi yok
 The project was written by a newer version (file layout {})	Proje daha yeni bir sürümle yazılmış (dosya düzeni {})
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	İki yan yana zemin panosuna kurulmuş pompa istasyonu: bara sistemi, raylar ve kablo kanalları, kapı cihazları ve kollar, filtreli fan, aydınlatma, PE barası, kablo rakorları, bir kablo geçişi, iklimlendirme hesabı, kanal doluluğu ve 3D yönlendirme.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	2. seviyenin röle devresi, iki montaj seviyeli bir panoya yerleştirilmiş: montaj plakasında sigorta ve klemens dizisi, önündeki mesafe parçalı plakada kendi montaj rayı ve kablo kanalıyla röle, kapıda butonlar ve lambalar; iki seviye arasındaki teller plakanın çevresinden 3B olarak döşenir ve uzunluklarını verir, plakanın kendi delme şeması vardır ve mesafe parçaları montaj plakasına delinir.
+The result of a format needs at least one part	Bir biçimin sonucu en az bir parça gerektirir
 The revision is already released	Revizyon zaten yayımlandı
 The revision is not approved	Revizyon onaylanmadı
 The revision is not in review	Revizyon incelemede değil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
 The row lies on a released page	Satır yayımlanmış bir sayfada
 The scheme needs a name	Şema için bir ad gerekli
+The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
 The subproject needs a name	Alt proje için bir ad gerekli
 The symbol has no connection points.	Sembolün bağlantı noktası yok.
 The symbol has no name.	Sembolün adı yok.
 The workbook has no sheet	Çalışma kitabında sayfa yok
+There is no element at place {}	{} konumunda öğe yok
 Thermal overload relay	Termik aşırı yük rölesi
 Thermal overload relay 1-pole	Termik aşırı yük rölesi 1 kutuplu
 Thermal overload relay 2-pole	Termik aşırı yük rölesi 2 kutuplu
@@ -2121,6 +2132,7 @@ Wire no.	Tel no.
 Wire number {} is used for {} different potentials	Tel numarası {}, {} farklı potansiyel için kullanılıyor
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları ve kablo tanımları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler
 Wiring machine	Kablo işleme makinesi
 Wiring machine job list (CSV)	Kablo işleme makinesi iş listesi (CSV)
@@ -2242,6 +2254,7 @@ yellow	sarı
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
 {} and {} are not selective	{} ve {} seçici değil
+{} busbar systems have no short-circuit withstand data	{} bara sisteminin kısa devre dayanım verisi yok
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
@@ -2267,17 +2280,20 @@ yellow	sarı
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} çözülmemiş bir git birleştirme çakışması içeriyor: dosya metin olarak birleştirildi. Dosyanın bir sürümünü alın (git checkout --ours veya --theirs), ardından yeniden birleştirmeden önce bölünmüş projeler için birleştirme sürücüsünü kurun (merge_project_file)
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bir birleştirme çakışmasının iki tarafını da içeriyor: çakışmayı git'te çözün, ardından projeyi yeniden açın
 {} is a built-in function definition	{} yerleşik bir fonksiyon tanımıdır
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is above the last step	{} son kademenin üzerinde
+{} is damaged: {}	{} hasarlı: {}
 {} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
+{} is not a name	{} bir ad değil
 {} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
 {} is not a time	{} bir süre değil
@@ -2290,6 +2306,7 @@ yellow	sarı
 {} is planned twice ({} and {})	{} iki kez planlanmış ({} ve {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is used already	{} zaten kullanılıyor
+{} is used before it is defined	{} tanımlanmadan önce kullanılıyor
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
 {} lies outside page {}	{} sayfa {} dışında
@@ -2409,6 +2426,7 @@ yellow	sarı
 {}: operations per year needed for the B10d of {}	{}: {} cihazının B10d değeri için yıllık çalışma sayısı gerekli
 {}: part {} is not in the project parts	{}: {} parçası proje parçalarında yok
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: {} parçası proje parçalarında yok (Parça yönetimi › eşitle)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA tepe kısa devre akımı, {} bara sisteminin {} kA anma tepe dayanım akımının üzerinde
 {}: pin {} is not a pin of the part {}	{}: pin {}, {} parçasının bir pini değil
 {}: pin {} placed {} times	{}: pin {} {} kez yerleştirildi
 {}: pipe run {} crosses an opening ({})	{}: boru güzergâhı {} bir açıklığı kesiyor ({})
@@ -2421,6 +2439,7 @@ yellow	sarı
 {}: room {} stands outside the plot boundary	{}: {} odası arsa sınırının dışında
 {}: routing path {} is full ({} % of its usable cross-section)	{}: {} yönlendirme yolu dolu (kullanılabilir kesitinin %{} kadarı)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2} noktasında {1} A ikinci arıza akımı {3} s içinde açmıyor ({4} A gerekli)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA kısa devre akımı, {} bara sisteminin {} kA anma kısa süreli dayanım akımının üzerinde
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: tek hatlı sembol '{}' şemayla eşleşmiyor ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} (raf {}), {} ve {} tarafından kullanılıyor
 {}: solenoid coil not linked to a valve	{}: solenoid bobini bir valfle ilişkilendirilmemiş
@@ -2448,6 +2467,7 @@ yellow	sarı
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device {} of PV array {} does not exist	{0}: PV dizisi {2} için {1} cihazı mevcut değil
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{0}: {1} bara sistemindeki cihazlar {3} eşzamanlılık katsayısıyla {2} A çekiyor, anma akımı {4} A üzerinde
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
@@ -2491,6 +2511,7 @@ yellow	sarı
 {}: {} is not one of its choices	{}: {} seçeneklerinden biri değil
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} zeminden {} … {} mm yukarıda, izin verilen {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} üzerindeki {1} kg, {3} kg taşıma yükünü aşıyor
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} cihazı {} A²s enerjiyi {} kA'de geçiriyor, {} bara sistemi {} A²s dayanıyor
 {}: {} lies in a restricted placing area of the {}	{0}: {1}, {2} üzerinde yerleştirme yasak alanında
 {}: {} modules of PV array {} are not connected to a string	{0}: PV dizisi {2} içindeki {1} modül bir diziye bağlı değil
 {}: {} modules, the head has {} slots	{}: {} modül, kafa modülünde {} slot var

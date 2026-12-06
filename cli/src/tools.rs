@@ -20,7 +20,7 @@ mod parts;
 mod plc;
 mod plugins;
 mod reports;
-mod project;
+pub(crate) mod project;
 mod properties;
 mod sheets;
 mod simulation;

@@ -56,6 +56,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Endung erzeugt einen Projektordner. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/` und `data/`. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
+- **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
+  Dateien in `journal/folded.json` fest (nicht in git). `open_project` prüft die Dateien, die
+  davon abweichen: Eine Datei, die git als Text mit beiden Fassungen zusammengeführt hat, oder
+  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Haben sich Dateien
+  geändert, seit diese App den Ordner zuletzt geschrieben hat (ein Merge, ein Pull), nennt
+  die Antwort von `open_project`, von `save_project`, das sie eingelesen hat, und eines mit
+  `--project` ausgeführten Befehls sie (`changed_files`) und enthält die Datenprüfung von
+  `check_project_data` (`data_check`: IDs, Verweise, Optionen, Teilprojekte, ohne die
+  übrigen Prüfungen; es wird nichts geschrieben); sie werden bei jedem Öffnen genannt, bis
+  der Ordner wieder geschrieben wird. `--repair` nummeriert doppelt verwendete IDs neu. Vor
+  der ersten Änderung eines Tages erhält der Ordner eine Sicherung seiner Projektdateien,
+  `backup.oecz`, die bei der ersten Änderung eines späteren Tages ersetzt wird; die
+  Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
+  Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
+  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der

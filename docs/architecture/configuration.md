@@ -172,9 +172,19 @@ generated pages of [domain-model.md](domain-model.md#page-kinds) use; those two 
 
 ## Relation to macros and options
 
-- **Macros** stay what they are: reusable drawn content with placeholders and value sets. A class output of kind
-  `schematic` places a macro and sets its values; it does not copy macro content into the class. A macro is edited in
-  the macro editor, not in the configuration editor.
+- **Macros are classes** (proposed in [ADR 0017](../adr/0017-macros-as-component-classes.md)). One kind covers the
+  range: a macro with one symbol and no parameters is a plain symbol macro; a few parameters and a table of allowed
+  combinations make a socket outlet macro (single to quadruple, USB, IP44); rules, children and generated
+  pages make a motor starter, a loop or a bay. There are no window, symbol or page macros: what a macro holds (part of a
+  page, one device, whole pages, a layout space) decides how it inserts. Users see the word *macro* only. Variants are values of a choice
+  parameter, so their number has no limit; value sets become the combinations table; placeholders become parameter
+  bindings. A placed macro is a configuration instance, so its values change after placing and its part, drawings and
+  connection points follow in one batch. Children and connection points are keyed by slot path and designation, so a
+  change keeps tags, wires and hand edits; removing a point that has a wire is refused.
+- **Symbols draw by parameters** (same ADR). A symbol stays a drawing, not a class: it declares the parameter names it
+  reads (its inputs), and any line, text or connection point may carry a condition over them (`usb`,
+  `poles >= 3`). The macro that places it supplies the inputs; a check reports a missing one. One symbol serves every
+  macro that supplies its inputs, and a change of standard swaps symbols under unchanged macros.
 - **Project options** stay a project-wide set of switches for the variants of one project. A configuration may read an
   option (`project.option`) and a class may offer a parameter that sets one.
 - **D-AG05 is open.** It decides where the content of a switched-off *option* stays. Configuration does not depend on
@@ -249,6 +259,7 @@ a plugin adds an output kind (for a PLC vendor, say) the way it adds a report.
 | --- | --- |
 | Eclipse workbench, perspectives, an own file format for models, EOX exchange | A pane and library items; the model is exchanged as JSON library items and merged by the library's rules |
 | BeanShell and Java plug-ins, text generator language, Form-UI XML | The one expression language, plugin functions, a form drawn from the class |
+| Macros as a separate, static kind with variants A to Z beside the classes | Macros are the classes; any number of variants, values changeable after placing ([ADR 0017](../adr/0017-macros-as-component-classes.md)) |
 | Graph1D diagram input | Not planned; the form and a tree cover the input. A diagram input may come later as a plugin |
 | A separate licence by module (BASIC, TEXT, Job Server) | One engine; which features a deployment enables is a settings question, not an architecture one |
 
@@ -258,6 +269,7 @@ a plugin adds an output kind (for a PLC vendor, say) the way it adds a report.
 2. Conflict on a regenerated, hand-edited object: decided 2026-12-03, the user decides (above).
 3. How much of the EPLAN formula reference the format language needs added; check against
    [properties.md](properties.md#formula-additions).
-4. [D-AG05](../roadmap/decisions.md#d-ag05) is open; this file does not depend on its answer.
+4. [D-AG05](../roadmap/decisions.md#d-ag05) is open for project options; this file does not depend on its answer. Its
+   macro half is proposed in [ADR 0017](../adr/0017-macros-as-component-classes.md).
 5. Merging of two copies of one class edited by two teams ([E-28-013](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/28-engineering-configuration.md)
    gives no merge rules): treat as a normal library item merge until a case shows otherwise.

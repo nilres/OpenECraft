@@ -14,6 +14,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 pub mod conformance;
+pub mod integrity;
 pub mod layout;
 
 pub use crate::storage::folder::Saved;
@@ -37,6 +38,10 @@ pub type Revision = u64;
 pub struct Loaded {
     pub project: Project,
     pub conversion: Conversion,
+    /// Files changed since this app last wrote the store (a git merge or pull, another
+    /// program), by path; empty when nothing is known (`integrity`). Run the project data
+    /// check (`check_project_data`) when there are any.
+    pub changed: Vec<String>,
 }
 
 /// What a store holds besides the project.
@@ -120,7 +125,7 @@ pub trait ProjectStore {
 
     /// Makes the store hold `prj`: one commit of what differs from the stored project.
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
-        let Loaded { project: old, conversion } = self.load()?;
+        let Loaded { project: old, conversion, .. } = self.load()?;
         let stale = conversion.converted() || self.pages_stale(&old)?;
         self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
     }
@@ -182,7 +187,7 @@ impl Core {
     }
 
     fn load(&self) -> Result<Loaded, String> {
-        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion })
+        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion, changed: Vec::new() })
     }
 
     fn read_page(&self, id: u64) -> Result<Option<Page>, String> {

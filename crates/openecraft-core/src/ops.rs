@@ -1288,8 +1288,8 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         w.b = w.b + d;
         w.number.clear();
         w.number_fixed = false;
-        if let Some(tag)=cable_tags.get(&w.cable) {w.cable=tag.clone();}
-        else {w.cable.clear();w.core.clear();}
+        if let Some(tag)=cable_tags.get(&w.cable) {w.set_cable(tag.clone());}
+        else {w.set_cable("");w.core.clear();}
         new_ids.insert(w.id);
         prj.pages[page_i].wires.push(w);
     }
@@ -1329,8 +1329,8 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.id = prj.new_id();
         x.pos = x.pos + d;
         x.number.clear();
-        if let Some(tag)=cable_tags.get(&x.cable) {x.cable=tag.clone();}
-        else {x.cable.clear();x.core.clear();}
+        if let Some(tag)=cable_tags.get(&x.cable) {x.set_cable(tag.clone());}
+        else {x.set_cable("");x.core.clear();}
         new_ids.insert(x.id);
         prj.pages[page_i].conn_defs.push(x);
     }
@@ -1339,7 +1339,7 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.id = prj.new_id();
         x.a = x.a + d;
         x.b = x.b + d;
-        x.cable=cable_tags.get(&x.cable).cloned().unwrap_or_default();
+        x.set_cable(cable_tags.get(&x.cable).cloned().unwrap_or_default());
         new_ids.insert(x.id);
         prj.pages[page_i].cable_defs.push(x);
     }
@@ -1488,7 +1488,6 @@ pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
     if let Some(id)=sole_cable_id(prj,old) {
         prj.cables.iter_mut().find(|cable|cable.id==id).unwrap().tag=new.into();
         rename_cable(prj,old,new);
-        prj.bind_devices();
         return;
     }
     // Every field that names a device (`structure::tag_fields`); a request record that
@@ -1551,6 +1550,9 @@ pub fn rename_cable(prj: &mut Project, old: &str, new: &str) {
     prj.field.rename_cable(old, new);
     use crate::structure::tag_fields::{visit, Kind};
     visit(prj, &mut |kind, key| if kind == Kind::Route && key == old { *key = new.to_string() });
+    // Every holder that showed the old tag shows the new one now, unbound: one walk binds them (and
+    // one set by text in the same step) to the cable of their text, the renamed row.
+    prj.bind_devices();
 }
 
 /// Commits a complete cable tag edit; invalid drafts leave the project unchanged.
@@ -1564,8 +1566,11 @@ pub fn rename_project_cable(prj:&mut Project,id:u64,new:&str)->Result<bool,Strin
         Ok(())=>{}
     }
     prj.cables[index].tag=new.into();
-    // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`.
-    if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
+    // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`, unless
+    // an ordinary device holds the tag too: the id is that device's then.
+    if !ordinary_device_identity(prj,&old) {
+        if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
+    }
     rename_cable(prj,&old,new);
     Ok(true)
 }
@@ -1667,17 +1672,17 @@ fn edit_cable_symbol(symbol:&mut SymbolInst,old:&str,new:&str) {
 }
 
 fn edit_cable_wire(wire:&mut Wire,old:&str,new:&str) {
-    if wire.cable==old {wire.cable=new.into();if new.is_empty() {wire.core.clear();}}
+    if wire.cable==old {wire.set_cable(new);if new.is_empty() {wire.core.clear();}}
 }
 
 fn edit_cable_conn(point:&mut ConnDef,old:&str,new:&str) {
-    if point.cable==old {point.cable=new.into();if new.is_empty() {point.core.clear();}}
+    if point.cable==old {point.set_cable(new);if new.is_empty() {point.core.clear();}}
 }
 
 fn edit_cable_page(page:&mut Page,old:&str,new:&str) {
     for wire in &mut page.wires {edit_cable_wire(wire,old,new);}
     for point in &mut page.conn_defs {edit_cable_conn(point,old,new);}
-    for line in &mut page.cable_defs {if line.cable==old {line.cable=new.into();}}
+    for line in &mut page.cable_defs {if line.cable==old {line.set_cable(new);}}
     for symbol in &mut page.symbols {edit_cable_symbol(symbol,old,new);}
 }
 
@@ -1691,7 +1696,7 @@ fn edit_cable_references(prj:&mut Project,old:&str,new:&str) {
             Item::Symbol(symbol)=>edit_cable_symbol(symbol,old,new),
             Item::Wire(wire)=>edit_cable_wire(wire,old,new),
             Item::ConnDef(point)=>edit_cable_conn(point,old,new),
-            Item::CableDef(line) if line.cable==old=>line.cable=new.into(),
+            Item::CableDef(line) if line.cable==old=>line.set_cable(new),
             _=>{}
         }
     }
@@ -1794,7 +1799,7 @@ pub fn assign_cores(prj: &mut Project, page: usize, wires: &BTreeSet<u64>, cable
                 core
             }
         };
-        w.cable = cable.to_string();
+        w.set_cable(cable);
         w.core = core;
         n += 1;
     }

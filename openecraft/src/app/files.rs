@@ -465,7 +465,7 @@ impl App {
     /// the web editor. Unsaved work of the last session is asked about first.
     pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
         match code.map(openecraft_core::share::project) {
-            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }
@@ -780,7 +780,8 @@ impl App {
             return;
         }
         match io::open_project(&loaded.name, &loaded.bytes) {
-            Ok((prj, conv, is_archive, tracked)) => {
+            Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
+                let merged = io::changed_note(&prj, &changed);
                 self.opened = tracked;
                 self.opened_newer = conv.newer().then_some(conv.from);
                 let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
@@ -797,6 +798,9 @@ impl App {
                     }
                 }
                 self.notify_ok(ctx, note);
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
         }

@@ -31,6 +31,10 @@ pub struct Session {
     /// The format of the newer version that wrote the file the project was read from:
     /// the project is never written (this version would stamp it with its own format).
     newer: Option<u32>,
+    /// Files of the project folder changed since this app last wrote it, as [`Session::open`]
+    /// or a save that met changes of another program found them (a git merge or pull): the
+    /// project data is to be checked.
+    pub changed: Vec<String>,
     pub server: Server,
     pub vault: Vault,
     /// Built-in plugins; the command line adds the external ones (see `main`).
@@ -66,6 +70,7 @@ impl Session {
             history: None,
             queries: QueryDb::default(),
             newer: None,
+            changed: Vec::new(),
             server,
             vault,
             plugins,
@@ -153,17 +158,24 @@ impl Session {
 
     /// Opens a project file or archive (converted to the current file format).
     pub fn open(&mut self, path: &str) -> Result<Conversion, String> {
+        self.changed.clear();
         if folder::is_index(Path::new(path)) {
             let (prj, conv, tracked) = folder::open_tracked(Path::new(path))?;
             self.replace_tracked(prj, Some(PathBuf::from(path)), Some(tracked));
             self.newer = conv.newer().then_some(conv.from);
             return Ok(conv);
         }
-        let (prj, conv, is_archive) = read_project(Path::new(path))?;
         if layout::is_manifest(Path::new(path)) {
+            let Loaded { project, conversion: conv, changed } = ProjectFolderStore::open(Path::new(path))?.load()?;
             // The original folder stays as it was (`<folder>.format<N>.bak`).
             layout::backup_original(Path::new(path), &conv)?;
-        } else if conv.converted() && !is_archive {
+            self.replace(project, Some(PathBuf::from(path)));
+            self.newer = conv.newer().then_some(conv.from);
+            self.changed = changed;
+            return Ok(conv);
+        }
+        let (prj, conv, is_archive) = read_project(Path::new(path))?;
+        if conv.converted() && !is_archive {
             // The original stays as it was (`<file>.format<N>.bak`).
             archive::backup_original(Path::new(path), &std::fs::read(path).unwrap_or_default(), &conv)?;
         }
@@ -214,10 +226,12 @@ impl Session {
             };
             if saved.foreign > 0 {
                 // Another program changed files of the folder meanwhile: they were
-                // kept, the project is read again with them.
-                let Loaded { project, .. } = ProjectFolderStore::open(&path)?.load()?;
+                // kept, the project is read again with them and they are listed.
+                let Loaded { project, changed, .. } = ProjectFolderStore::open(&path)?.load()?;
                 self.replace_tracked(project, Some(path.clone()), None);
+                self.changed = changed;
             } else {
+                self.changed.clear();
                 self.legacy_mut()?.scatter_ids();
                 self.saved = self.project.clone();
                 self.path = Some(path.clone());
@@ -363,11 +377,11 @@ impl Session {
 /// Reads a project file, the index of a split project or an archive (`true`).
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
     if folder::is_index(path) {
-        let Loaded { project: prj, conversion: conv } = FolderStore::open(path)?.load()?;
+        let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     if layout::is_manifest(path) {
-        let Loaded { project: prj, conversion: conv } = ProjectFolderStore::open(path)?.load()?;
+        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

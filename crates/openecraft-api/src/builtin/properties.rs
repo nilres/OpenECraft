@@ -162,6 +162,12 @@ pub static COMMANDS: &[Spec] = &[
         run: reset_property,
     },
     Spec {
+        name: "freeze_property",
+        help: tr_const!("Turns the value a property's format computes into the object's own value (one undo step); reset_property lets the format apply again"),
+        params: &[OBJECT, param("keys", Kind::Str, tr_const!("Property keys separated by commas"))],
+        run: freeze_property,
+    },
+    Spec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
         params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
@@ -532,6 +538,16 @@ fn reset_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         reset.insert(k.to_string(), Value::String(properties::get(prj, &obj, k)));
     }
     Ok(json!({ "object": obj.title(prj), "values": reset }))
+}
+
+fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let obj = Object::parse(prj, a.req("object"))?;
+    let mut frozen = Map::new();
+    for k in a.req("keys").split(',').map(str::trim).filter(|k| !k.is_empty()) {
+        let text = properties::freeze(prj, &obj, k)?;
+        frozen.insert(k.to_string(), Value::String(text));
+    }
+    Ok(json!({ "object": obj.title(prj), "values": frozen }))
 }
 
 fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {

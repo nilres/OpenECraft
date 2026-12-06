@@ -197,7 +197,7 @@ fn motor_cable(prj: &mut Project, db: &PartsDb) {
     let cores = [(60.0, "1"), (68.0, "2"), (76.0, "3"), (140.0, "4"), (148.0, "5"), (156.0, "6"), (84.0, "GNYE")];
     for w in prj.pages[page].wires.iter_mut().filter(|w| w.a.y == 168.0) {
         if let Some((_, core)) = cores.iter().find(|c| c.0 == w.a.x) {
-            w.cable = "-W1".into();
+            w.set_cable("-W1");
             w.core = core.to_string();
         }
     }

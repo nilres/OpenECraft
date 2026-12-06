@@ -12,7 +12,7 @@ use crate::parts::{kind_of_symbol, FnKind, Part};
 use crate::potentials::props_of;
 use crate::issue::{Issue, Severity};
 use crate::symbols::{ContactKind, Func};
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashSet, VecDeque};
 
 /// Current-carrying capacity (A) per cross-section (mm²), IEC 60204-1 table 6, B2.
 const AMPACITY: [(f32, f32); 14] = [
@@ -232,12 +232,68 @@ pub fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
     s.pins.get(pin)?.trim().parse().ok()
 }
 
+/// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
+/// passes through it.
+pub(crate) fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
+    (pin < 2 && s.pins.len() >= 2 && kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+}
+
+/// Pin of the other side of a pass-through or protective device (1 ↔ 2, 3 ↔ 4 …),
+/// the other end of the primary of a current transformer.
+pub(crate) fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
+    if let Some(j) = primary_partner(s, pin) {
+        return Some(j);
+    }
+    let d = designation_number(s, pin)?;
+    let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
+    (0..s.pins.len()).find(|&j| designation_number(s, j) == Some(partner))
+}
+
+/// Ids of the symbols of the mains fed at their even connection points (drawn with
+/// the supply at 2, 4, 6, as a switch through which the power flows upwards): walking
+/// breadth first from the phase potentials through protective and pass-through
+/// devices and the primaries of current transformers, each device is reached first
+/// at the side that faces the supply.
+pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
+    let phase = |name: &str| crate::potentials::net_kind(prj, name) == crate::model::potentials::PotentialKind::L;
+    let mut queue: VecDeque<usize> = nl.nets.iter().enumerate().filter(|(_, n)| n.named && phase(&n.name)).map(|(i, _)| i).collect();
+    let mut seen: BTreeSet<usize> = queue.iter().copied().collect();
+    let (mut entered, mut out) = (BTreeSet::new(), BTreeSet::new());
+    while let Some(n) = queue.pop_front() {
+        for p in &nl.nets[n].pins {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            if !passes_current(prj, s) && !is_protective(&s.sym) && primary_partner(s, p.pin).is_none() {
+                continue;
+            }
+            let Some(j) = partner_pin(s, p.pin) else { continue };
+            if let Some(d) = designation_number(s, p.pin) {
+                if entered.insert(s.id) && d % 2 == 0 {
+                    out.insert(s.id);
+                }
+            }
+            if let Some(&m) = nl.pin_net.get(&(s.id, j)) {
+                if seen.insert(m) {
+                    queue.push_back(m);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The connection point `pin` is on the line side of its device (`None`: it has no
+/// designation number): the odd designations, the even ones of a device fed at them
+/// (`turned`, [`fed_at_even`]).
+pub fn on_line_side(s: &SymbolInst, pin: usize, turned: &BTreeSet<u64>) -> Option<bool> {
+    designation_number(s, pin).map(|d| (d % 2 == 1) != turned.contains(&s.id))
+}
+
 /// Nets (of the netlist with bridged terminals) behind a protective device symbol:
-/// from its load side (even designations) through main contacts and overload relays.
-pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize) -> BTreeSet<usize> {
+/// from its load side ([`on_line_side`]) through main contacts and overload relays.
+pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turned: &BTreeSet<u64>) -> BTreeSet<usize> {
     let s = &prj.pages[page].symbols[sym];
     let mut todo: Vec<usize> =
-        (0..s.pins.len()).filter(|&i| designation_number(s, i).is_some_and(|d| d % 2 == 0)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
+        (0..s.pins.len()).filter(|&i| on_line_side(s, i, turned) == Some(false)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
     let mut seen = BTreeSet::new();
     while let Some(n) = todo.pop() {
         if !seen.insert(n) {
@@ -245,15 +301,18 @@ pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize) -> B
         }
         for p in &nl.nets[n].pins {
             let other = &prj.pages[p.page].symbols[p.sym];
-            if other.id == s.id || !passes_current(prj, other) {
+            if other.id == s.id {
                 continue;
             }
-            let Some(d) = designation_number(other, p.pin) else { continue };
-            let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
-            if let Some(j) = (0..other.pins.len()).find(|&j| designation_number(other, j) == Some(partner)) {
-                if let Some(&m) = nl.pin_net.get(&(other.id, j)) {
-                    todo.push(m);
-                }
+            if let Some(&m) = primary_partner(other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
+                todo.push(m);
+                continue;
+            }
+            if !passes_current(prj, other) {
+                continue;
+            }
+            if let Some(&m) = partner_pin(other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
+                todo.push(m);
             }
         }
     }
@@ -280,10 +339,35 @@ fn cross_section_of(prj: &Project, nl: &Netlist, net: &crate::netlist::Net) -> S
     crate::wirenum::wires_of(prj, net).iter().find_map(|w| prj.cable(&w.cable)).map(|c| c.cross_section.clone()).unwrap_or_default()
 }
 
+/// The rated current of the protective devices other than `tag` whose line side is on
+/// the connection `net` (`None`: there is none): the conductor to them is protected
+/// against overload at its end (IEC 60364-4-43, 433.2.2), as a tap from a busbar to a
+/// circuit breaker is. Not when it feeds the line side of a contact or switch too, or
+/// of a protective device without a rated current (a fuse switch with solid links,
+/// which may be fed from either side, is neither).
+fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned: &BTreeSet<u64>) -> Option<f32> {
+    let mut rated: Option<f32> = None;
+    for p in &net.pins {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        if s.tag == tag || on_line_side(s, p.pin, turned) != Some(true) {
+            continue;
+        }
+        if is_protective(&s.sym) && !isolates_only(prj, &s.tag) && !s.tag.is_empty() {
+            let r = rated_current(prj, &s.tag, Some(&s.sym))?;
+            rated = Some(rated.map_or(r, |x| x.max(r)));
+        } else if passes_current(prj, s) && !is_protective(&s.sym) {
+            return None;
+        }
+    }
+    rated
+}
+
 /// Connections behind protective devices whose cross-section is too small for the
-/// rated current of the device.
+/// rated current of the device; not those protected at their end by a smaller device
+/// ([`protected_at_end`]).
 pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
     let mut out = Vec::new();
+    let turned = fed_at_even(prj, nl);
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
         for (si, s) in pg.symbols.iter().enumerate() {
             if !is_protective(&s.sym) || s.tag.is_empty() {
@@ -291,7 +375,7 @@ pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
             }
             let Some(rated) = rated_current(prj, &s.tag, Some(&s.sym)) else { continue };
             let mut checked: HashSet<usize> = HashSet::new();
-            for n in protected_nets(prj, nl, pi, si) {
+            for n in protected_nets(prj, nl, pi, si, &turned) {
                 for (wp, wid) in &nl.nets[n].wires {
                     let Some(&on) = open.wire_net.get(wid) else { continue };
                     if !checked.insert(on) {
@@ -299,7 +383,8 @@ pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
                     }
                     let cs = cross_section_of(prj, nl, &open.nets[on]);
                     let Some(iz) = crate::production::cross_section_mm2(&cs).and_then(|a| capacity(prj, a)) else { continue };
-                    if iz + 0.01 < rated {
+                    let at_end = protected_at_end(prj, &open.nets[on], &s.tag, &turned).is_some_and(|r| r <= iz + 0.01);
+                    if iz + 0.01 < rated && !at_end {
                         out.push(Overload { device: s.tag.clone(), rated, cross_section: cs, ampacity: iz, target: (*wp, *wid) });
                     }
                 }
