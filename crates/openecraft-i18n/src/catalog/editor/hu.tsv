@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Egymást követő 
 Contact image	Érintkezőtükör
 Contact image of coils and overload relays	Tekercsek és hőkioldók érintkezőtükre
 Contact image placed by hand	Kézzel elhelyezett érintkezőtükör
+Contacts with connection points	Érintkezők csatlakozási pontokkal
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Az inaktív opció tartalma rejtve van: nem kerül megrajzolásra, kiértékelésre, kimutatásba vagy exportálásra.
 Context	Kontextus
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	{} létrehozva {} másolataként, és m
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Új projektet hoz létre a szerveren ennek a projektnek a mentett állapotából; előbb megadja a nevét és a tulajdonságait
 Creating {} as a copy of {}…	{} létrehozása {} másolataként…
 Cross references…	Kereszthivatkozások…
+Cross with cross references	Kereszt kereszthivatkozásokkal
 Cross-select mode	Kereszt-kijelölés mód
 Cross-select mode off	Kereszt-kijelölés mód ki
 Cross-select mode on: the schematic and the panel layout select the same	Kereszt-kijelölés mód be: a kapcsolási rajz és a szekrényelrendezés ugyanazt jelöli ki

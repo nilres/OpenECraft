@@ -387,6 +387,7 @@ Hose number prefix, e.g. H	Prefiks numerów węży, np. H
 Hoses / pipes: length in m	Węże / rury: długość w m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Węże / rury: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; puste = domyślne projektu)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Węże, sieci i grupy płynowe, powiązania elektro-płynowe i pętle PCT
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Jak rysowane są obrazy styków: mirror (styki z ich punktami połączeń, domyślnie) lub cross (odsyłacze pod stykiem zwiernym i rozwiernym)
 Hyperlink (URL)	Hiperłącze (URL)
 IP address or bus address	Adres IP lub adres magistrali
 IT system with distributed neutral	Układ IT z rozprowadzonym przewodem neutralnym

@@ -383,6 +383,7 @@ Hose number prefix, e.g. H	호스 번호 접두사(예: H)
 Hoses / pipes: length in m	호스 / 배관: 길이(m)
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	호스 / 배관: 매체(compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product, 비우면 프로젝트 기본값)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	호스, 유체 네트 및 그룹, 전기-유체 링크 및 PCT 루프
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	접점 이미지를 그리는 방식: mirror(접점과 연결 지점, 기본값) 또는 cross(a접점과 b접점 아래의 상호 참조)
 Hyperlink (URL)	하이퍼링크(URL)
 IP address or bus address	IP 주소 또는 버스 주소
 IT system with distributed neutral	중성선이 배선된 IT 계통

@@ -509,6 +509,7 @@ Consecutive addresses from the start byte, in schematic order	从起始字节开
 Contact image	触点映像
 Contact image of coils and overload relays	线圈和热过载继电器的触点映像
 Contact image placed by hand	手动放置的触点映像
+Contacts with connection points	带连接点的触点
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	未激活选项的内容将被隐藏：不会被绘制、评估、生成报表或导出。
 Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
@@ -552,6 +553,7 @@ Created {} as a copy of {} and opened it	已将 {} 创建为 {} 的副本并打�
 Creates a new project on the server from the saved state of this one; you set its name and properties first	根据此项目已保存的状态在服务器上创建新项目；您先设置其名称和属性
 Creating {} as a copy of {}…	正在将 {} 创建为 {} 的副本…
 Cross references…	交叉引用…
+Cross with cross references	交叉引用十字
 Cross-select mode	交叉选择模式
 Cross-select mode off	交叉选择模式已关闭
 Cross-select mode on: the schematic and the panel layout select the same	交叉选择模式已开启：原理图和安装板布局选中相同的内容

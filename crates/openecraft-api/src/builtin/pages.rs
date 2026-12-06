@@ -70,6 +70,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("contact_image", Kind::Bool, tr_const!("Draw the contact image of coils and overload relays (default true)")),
             optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
             optional("contact_image_place", Kind::Str, tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)")),
+            optional("contact_image_form", Kind::Str, tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)")),
         ],
         run: set_cross_references,
     },
@@ -546,6 +547,9 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("contact_image_place") {
             x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| tr_fmt!("Unknown setting: {}", v))?;
         }
+        if let Some(v) = a.str("contact_image_form") {
+            x.contact_image_form = ContactImageForm::from_code(v.trim()).ok_or_else(|| tr_fmt!("Unknown setting: {}", v))?;
+        }
         if let Some(v) = a.str("structure") {
             x.structure = match v.trim().to_ascii_lowercase().as_str() {
                 "different" => XrefStructure::Different,
@@ -588,7 +592,7 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             InterruptionMode::Pairs => "pairs",
             InterruptionMode::Chain => "chain",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code() }))
+        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code() }))
     })
 }
 

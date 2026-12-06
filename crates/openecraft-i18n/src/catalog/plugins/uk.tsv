@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Префікс номерів шлангів, нап�
 Hoses / pipes: length in m	Шланги / трубопроводи: довжина в м
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Шланги / трубопроводи: середовище (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; порожньо = стандарт проєкту)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Шланги, гідропневматичні мережі та групи, електрогідропневматичні зв’язки та контури PCT
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Як відображаються контакти: mirror (контакти з їхніми точками підключення, за замовчуванням) або cross (перехресні посилання під замикальним і розмикальним контактом)
 Hyperlink (URL)	Гіперпосилання (URL)
 IP address or bus address	IP-адреса або адреса на шині
 IT system with distributed neutral	IT-система з розподіленим нейтральним провідником

@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Adrese consecutive
 Contact image	Imaginea contactelor
 Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
 Contact image placed by hand	Imaginea contactelor plasată manual
+Contacts with connection points	Contacte cu puncte de conexiune
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
 Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și des
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Creează pe server un proiect nou din starea salvată a acestuia; mai întâi îi stabiliți numele și proprietățile
 Creating {} as a copy of {}…	Se creează {} ca o copie a {}…
 Cross references…	Referințe încrucișate…
+Cross with cross references	Cruce cu referințe încrucișate
 Cross-select mode	Mod de selecție încrucișată
 Cross-select mode off	Mod de selecție încrucișată dezactivat
 Cross-select mode on: the schematic and the panel layout select the same	Mod de selecție încrucișată activat: schema și amplasarea în tablou selectează același lucru

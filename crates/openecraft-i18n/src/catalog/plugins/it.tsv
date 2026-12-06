@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Prefisso dei numeri tubo flessibile, ad es. H
 Hoses / pipes: length in m	Tubi flessibili / tubazioni: lunghezza in m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Tubi flessibili / tubazioni: fluido (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; vuoto = predefinito del progetto)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Tubi flessibili, reti e gruppi fluidici, collegamenti elettro-fluidici e circuiti PCT
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Come vengono disegnate le immagini dei contatti: mirror (i contatti con i loro punti di connessione, predefinito) o cross (i riferimenti incrociati sotto un contatto NA e un contatto NC)
 Hyperlink (URL)	Collegamento ipertestuale (URL)
 IP address or bus address	Indirizzo IP o indirizzo bus
 IT system with distributed neutral	Sistema IT con neutro distribuito

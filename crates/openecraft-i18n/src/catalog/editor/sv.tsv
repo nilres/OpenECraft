@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Löpande adresser 
 Contact image	Kontaktavbildning
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
+Contacts with connection points	Kontakter med anslutningspunkter
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	{} skapades som kopia av {} och öppnad
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Skapar ett nytt projekt på servern från det sparade läget för det här projektet; du anger först dess namn och egenskaper
 Creating {} as a copy of {}…	Skapar {} som kopia av {}…
 Cross references…	Korsreferenser…
+Cross with cross references	Kors med korsreferenser
 Cross-select mode	Korsmarkeringsläge
 Cross-select mode off	Korsmarkeringsläge av
 Cross-select mode on: the schematic and the panel layout select the same	Korsmarkeringsläge på: schemat och skåplayouten markerar samma sak

@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí a
 Contact image	Zrcadlo kontaktů
 Contact image of coils and overload relays	Zrcadlo kontaktů cívek a tepelných relé
 Contact image placed by hand	Zrcadlo kontaktů umístěno ručně
+Contacts with connection points	Kontakty s přípojnými body
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Obsah neaktivní volby je skrytý: nekreslí se, nevyhodnocuje, nevykazuje ani neexportuje.
 Context	Kontext
 Control point {} added to {}: routing again…	Průchozí bod {} přidán k {}: nové vedení…
@@ -559,6 +560,7 @@ Created {} as a copy of {} and opened it	{} vytvořen jako kopie {} a otevřen
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Vytvoří na serveru nový projekt z uloženého stavu tohoto projektu; nejprve nastavíte jeho název a vlastnosti
 Creating {} as a copy of {}…	Vytváření {} jako kopie {}…
 Cross references…	Křížové odkazy…
+Cross with cross references	Kříž s křížovými odkazy
 Cross-select mode	Režim křížového výběru
 Cross-select mode off	Režim křížového výběru vypnut
 Cross-select mode on: the schematic and the panel layout select the same	Režim křížového výběru zapnut: schéma a rozvržení rozváděče vybírají totéž
