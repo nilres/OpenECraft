@@ -384,6 +384,24 @@ la alineación, los hilos pasan de una envolvente a la siguiente. La vista *Sala
 todas las envolventes una junto a otra en sus posiciones, cada alineación en la posición
 y con el giro fijados a mano o tomados de la distribución de la planta.
 
+## Valores asignados del conjunto
+
+Los valores asignados de un conjunto (IEC 61439) son propiedades de su armario, del
+armario izquierdo de una alineación para toda la alineación (panel *Valores asignados
+del conjunto (IEC 61439)*): corriente asignada InA, factor de simultaneidad nominal,
+corriente asignada de corta duración admisible Icw con su duración, corriente de cresta
+asignada admisible Ipk, corriente de cortocircuito condicional asignada Icc con el
+mayor dispositivo de protección para el que vale, grado de protección (código IP) y
+forma de separación (1 a 4b). La comprobación *Valores asignados del conjunto
+(IEC 61439)* los verifica frente a la alimentación, los circuitos de entrada y de
+salida y las corrientes de cortocircuito en los bornes de entrada (*Dimensionado
+eléctrico, cálculos y verificación*); el informe del mismo nombre los lista para cada
+conjunto como una placa de características, con la tensión asignada y la frecuencia de
+la alimentación, los aparatos de entrada, las salidas con el factor de diversidad y las
+corrientes de cortocircuito en los bornes de entrada. La plantilla de proyecto *Cuadro
+de distribución (IEC 61439)* empieza con un conjunto así: el armario +DB1 con sus
+valores asignados, la alimentación, un fusible de entrada y tres salidas.
+
 ## Salas
 
 *Espacio de montaje › Nueva sala* (plugin `rooms`): una sala del edificio con su plano,

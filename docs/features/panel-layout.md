@@ -335,6 +335,23 @@ from one enclosure into the next. The *room* view shows all enclosures side by s
 their places, each line-up at its position and turn set by hand or taken from the plant
 layout.
 
+## Assembly ratings
+
+The ratings of an assembly (IEC 61439) are properties of its enclosure, of the left
+enclosure of a line-up for the whole line-up (panel *Assembly ratings (IEC 61439)*):
+rated current InA, rated diversity factor, rated short-time withstand current Icw with
+its time, rated peak withstand current Ipk, rated conditional short-circuit current Icc
+with the largest protective device it holds for, degree of protection (IP code) and
+form of separation (1 to 4b). The check *Assembly ratings (IEC 61439)* verifies them
+against the supply, the incoming and outgoing circuits and the short-circuit currents
+at the incoming terminals (*Electrical sizing, calculations and verification*); the
+report of the same name lists them for each assembly like a rating plate, with the
+rated voltage and frequency of the supply, the incoming devices, the outgoing circuits
+with the diversity factor and the short-circuit currents at the incoming terminals.
+The project template *Distribution board (IEC 61439)* starts with such an assembly:
+the enclosure +DB1 with its ratings, the supply, an incoming fuse and three outgoing
+circuits.
+
 ## Rooms
 
 *Layout space › New room* (plugin `rooms`): a room of the building with its floor plan,

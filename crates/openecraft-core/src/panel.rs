@@ -398,6 +398,7 @@ impl Default for Enclosure {
             inner_walls: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            ratings: Default::default(),
         }
     }
 }

@@ -72,6 +72,20 @@ alimente también un contacto o un interruptor.
   encima cuenta la energía que deja pasar el dispositivo aguas arriba) y su `Rated peak
   withstand current: 52.5 kA` (`Ipk`), y las corrientes asignadas de los equipos que
   alimenta con el factor de diversidad frente a su `Rated current`;
+- *Valores asignados del conjunto (IEC 61439)* (IEC 61439-1, -2): cada conjunto del
+  diseño del armario (una alineación o un armario solo) con los valores asignados
+  declarados en sus propiedades (corriente asignada InA, factor de simultaneidad
+  nominal, Icw con su duración, Ipk, Icc con el mayor dispositivo de protección para
+  el que vale, grado de protección, forma de separación): InA frente a las corrientes
+  asignadas de sus dispositivos de protección de entrada y frente a la corriente que
+  puede entrar (por ellos, si no por los dispositivos de protección aguas arriba o
+  desde la alimentación), las salidas con el factor de simultaneidad nominal (si no el
+  de la tabla 101 según su número) frente a InA; Icw (por encima cuenta la energía que
+  deja pasar el dispositivo de protección en los bornes de entrada o aguas arriba), Ipk
+  e Icc frente a las corrientes de cortocircuito en los bornes de entrada y en sus
+  embarrados, Icc solo con un dispositivo de protección en los bornes de entrada o
+  aguas arriba que no sea mayor que aquel para el que vale. Informe *Valores asignados
+  del conjunto (IEC 61439)*, comando `assembly_ratings`;
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
   `Current`, `Power factor`, `Efficiency`), la carga de cada dispositivo de protección, la

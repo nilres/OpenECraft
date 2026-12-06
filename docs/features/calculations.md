@@ -63,6 +63,19 @@ busbar to a circuit breaker – is protected against overload by that device
   current: 25 kA 1 s` (`Icw`; above it the energy the device upstream lets through
   counts) and `Rated peak withstand current: 52.5 kA` (`Ipk`), and the rated currents
   of the devices it feeds with the diversity factor against its `Rated current`;
+- *Assembly ratings* (IEC 61439-1, -2): each assembly of the panel layout (a line-up
+  or a single enclosure) with the ratings declared in its properties (rated current
+  InA, rated diversity factor, Icw with its time, Ipk, Icc with the largest protective
+  device it holds for, degree of protection, form of separation): InA against the
+  rated currents of its incoming protective devices and against the current that can
+  flow in (through them, otherwise through the protective devices upstream or from the
+  supply), the outgoing circuits with the rated diversity factor (otherwise that of
+  table 101 by their number) against InA; Icw (above it the energy the protective
+  device at or upstream of the incoming terminals lets through counts), Ipk and Icc
+  against the short-circuit currents at the incoming terminals and on its busbars, Icc
+  only with a protective device at or upstream of the incoming terminals that is not
+  larger than the one it holds for. Report *Assembly ratings (IEC 61439)*, command
+  `assembly_ratings`;
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
   `Efficiency`), the load of each protective device, demand with the rated diversity

@@ -386,7 +386,6 @@ Date of the approval of the last revision	마지막 개정의 승인 날짜
 Date of the last revision	마지막 개정 날짜
 Default {} ({})	기본값 {} ({})
 Degree	도
-Degree of protection	보호 등급
 Delete projects	프로젝트 삭제
 Delivery date	납품일
 Delta	델타
@@ -1443,7 +1442,6 @@ Rated current (A)	정격 전류(A)
 Rated current of the assembly	어셈블리 정격 전류
 Rated current of the auxiliary contacts	보조 접점 정격 전류
 Rated current {} A, motor protection switch {}	정격 전류 {} A, 모터 보호 스위치 {}
-Rated diversity factor	정격 부등률
 Rated frequency	정격 주파수
 Rated impulse withstand voltage	정격 임펄스 내전압
 Rated insulation voltage	정격 절연 전압

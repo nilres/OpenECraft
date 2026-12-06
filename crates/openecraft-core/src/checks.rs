@@ -42,6 +42,7 @@ pub fn builtin() -> Vec<Check> {
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| crate::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
         entry("short_circuit", tr_const!("Short circuit and disconnection"), |prj, an| crate::shortcircuit::problems(prj, &an.netlist, &an.connections)),
         entry("busbar_ratings", tr_const!("Busbar ratings"), |prj, an| crate::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &busbar_systems(prj, &an.netlist))),
+        entry("assembly_ratings", tr_const!("Assembly ratings (IEC 61439)"), |prj, an| crate::assembly::problems(prj, &an.netlist, &an.connections)),
         entry("loads", tr_const!("Loads and power supplies"), |prj, an| crate::loads::problems(prj, &an.netlist)),
         entry("emc", tr_const!("EMC"), |prj, an| crate::emc::problems(prj, &an.netlist, &an.connections)),
         entry("safety", tr_const!("Safety functions"), |prj, _| crate::safety::problems(prj)),

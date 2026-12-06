@@ -24,3 +24,26 @@ fn climate_and_sizing_of_the_demo() {
     assert_eq!(z["voltage_drop_limit_percent"], 5.0);
     assert!(!z["cables"].as_array().unwrap().is_empty());
 }
+
+#[test]
+fn assembly_ratings_are_set_and_verified() {
+    let t = openecraft_core::project_templates::builtin("Distribution board (IEC 61439)").unwrap();
+    let mut s = with_project(t);
+    let r = run(&mut s, "assembly_ratings", json!({})).unwrap();
+    let a = &r["assemblies"][0];
+    assert_eq!((a["assembly"].as_str(), a["rated_current_a"].as_f64(), a["separation"].as_str()), (Some("+DB1"), Some(32.0), Some("1")));
+    assert_eq!(a["incoming"][0]["device"], "+DB1-F1");
+    assert_eq!(a["outgoing"].as_array().unwrap().len(), 3);
+    assert_eq!(r["issues"], json!([]));
+    // A rated current below the incoming fuse and a form of separation.
+    let r = run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "current": 25.0, "separation": "2b", "ip": "IP54" })).unwrap();
+    let a = &r["assemblies"][0];
+    assert_eq!((a["rated_current_a"].as_f64(), a["separation"].as_str(), a["ip"].as_str()), (Some(25.0), Some("2b"), Some("IP54")));
+    let issues = r["issues"].as_array().unwrap();
+    assert!(issues.iter().any(|i| i["severity"] == "warning" && i["message"].as_str().unwrap().contains("+DB1-F1 let 32 A flow in")), "{issues:?}");
+    let r = run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "separation": "" })).unwrap();
+    assert!(r["assemblies"][0]["separation"].is_null());
+    assert!(run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "separation": "5" })).unwrap_err().contains("Unknown form of separation"));
+    assert!(run(&mut s, "assembly_ratings", json!({ "enclosure": "+DB1", "diversity": 1.5 })).is_err());
+    assert!(run(&mut s, "assembly_ratings", json!({ "enclosure": "+XX" })).unwrap_err().contains("No enclosure"));
+}

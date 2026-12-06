@@ -401,7 +401,6 @@ Default {} ({})	Varsayılan {} ({})
 Degree	Derece
 Degree Celsius	Santigrat derece
 Degree Fahrenheit	Fahrenheit derece
-Degree of protection	Koruma derecesi
 Delete projects	Projeleri sil
 Delivery date	Teslim tarihi
 Delta	Üçgen
@@ -1495,7 +1494,6 @@ Rated current (A)	Anma akımı (A)
 Rated current of the assembly	Panonun anma akımı
 Rated current of the auxiliary contacts	Yardımcı kontakların anma akımı
 Rated current {} A, motor protection switch {}	Anma akımı {} A, motor koruma şalteri {}
-Rated diversity factor	Anma eş zamanlılık faktörü
 Rated frequency	Anma frekansı
 Rated impulse withstand voltage	Anma darbe dayanım gerilimi
 Rated insulation voltage	Anma yalıtım gerilimi

@@ -274,6 +274,63 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     .on_hover_text(tr("An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10"));
 }
 
+/// The ratings of the assembly (IEC 61439) the enclosure belongs to: those of the left
+/// enclosure of its line-up.
+fn ratings_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
+    use openecraft_core::assembly;
+    use openecraft_core::model::panel::Separation;
+    let left = assembly::rated_enclosure(prj, ei);
+    let lineup = panel::lineup_of(&prj.layout, ei).len() > 1;
+    let r = &mut prj.layout.enclosures[left].ratings;
+    let kilo = |ui: &mut egui::Ui, v: &mut f32, tip: String| {
+        ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=300.0).clamp_existing_to_range(false).suffix(" kA")).on_hover_text(tip);
+    };
+    let header = egui::CollapsingHeader::new(tr("Assembly ratings (IEC 61439)")).id_salt("ratings").show(ui, |ui| {
+        if lineup {
+            ui.weak(tr("For the whole line-up"));
+        }
+        egui::Grid::new("pratings").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
+            ui.label(tr("Rated current InA"));
+            ui.add(egui::DragValue::new(&mut r.current).speed(1.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" A")).on_hover_text(tr("0 = not declared"));
+            ui.end_row();
+            ui.label(tr("Rated diversity factor"));
+            ui.add(egui::DragValue::new(&mut r.diversity).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false).max_decimals(2))
+                .on_hover_text(tr("0 = by the number of outgoing circuits (IEC 61439-2, table 101)"));
+            ui.end_row();
+            ui.label(tr("Rated short-time withstand current Icw"));
+            ui.horizontal(|ui| {
+                kilo(ui, &mut r.icw, tr("0 = not declared").to_string());
+                ui.label(tr("for"));
+                ui.add(egui::DragValue::new(&mut r.icw_time).speed(0.05).range(0.0..=3.0).clamp_existing_to_range(false).max_decimals(2).suffix(" s")).on_hover_text(tr("0 = 1 s"));
+            });
+            ui.end_row();
+            ui.label(tr("Rated peak withstand current Ipk"));
+            kilo(ui, &mut r.ipk, tr("0 = not declared").to_string());
+            ui.end_row();
+            ui.label(tr("Rated conditional short-circuit current Icc"));
+            kilo(ui, &mut r.icc, tr("With a short-circuit protective device at or upstream of the incoming terminals; 0 = not declared").to_string());
+            ui.end_row();
+            ui.label(tr("Protective device up to"));
+            ui.add(egui::DragValue::new(&mut r.icc_protection).speed(1.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" A"))
+                .on_hover_text(tr("Largest rated current of the short-circuit protective device the Icc holds for; 0 = any"));
+            ui.end_row();
+            ui.label(tr("Degree of protection"));
+            ui.add(egui::TextEdit::singleline(&mut r.ip).desired_width(80.0)).on_hover_text(tr("IEC 60529, e.g. IP54"));
+            ui.end_row();
+            ui.label(tr("Form of separation"));
+            let title = |s: Option<Separation>| s.map_or_else(|| tr("Not declared").to_string(), assembly::separation_title);
+            egui::ComboBox::from_id_salt("separation").selected_text(title(r.separation)).show_ui(ui, |ui| {
+                ui.selectable_value(&mut r.separation, None, title(None));
+                for s in Separation::ALL {
+                    ui.selectable_value(&mut r.separation, Some(s), title(Some(s)));
+                }
+            });
+            ui.end_row();
+        });
+    });
+    header.header_response.on_hover_text(tr("Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)"));
+}
+
 /// Collision class chooser: any class, the built-in classes and the project's own.
 fn class_combo(ui: &mut egui::Ui, salt: &str, value: &mut String, custom: &[String]) {
     egui::ComboBox::from_id_salt(salt).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
@@ -2362,6 +2419,7 @@ impl PanelUi {
             }
         });
         climate_section(ui, prj, ei);
+        ratings_section(ui, prj, ei);
         let findings = self.findings(prj, an, ei);
         checks_section(ui, prj, ei, &findings);
         let e = &prj.layout.enclosures[ei];

@@ -142,6 +142,7 @@ Dark	Mörkt
 Data portal	Dataportal
 Data type	Datatyp
 Date	Datum
+Degree of protection	Kapslingsklass
 Delete	Ta bort
 Deny	Neka
 Depth	Djup
@@ -552,6 +553,7 @@ Rack	Rack
 Rail	Skena
 Range	Område
 Rated current	Märkström
+Rated diversity factor	Märklastfaktor
 Rated power	Märkeffekt
 Rated voltage	Märkspänning
 Rear wall	Bakvägg

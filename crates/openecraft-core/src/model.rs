@@ -470,10 +470,12 @@ pub enum ReportKind {
     BoardOverview,
     /// The copper bars developed flat; its graphical form draws each bar.
     CopperBars,
+    /// The ratings of each assembly (IEC 61439) with what it is built into.
+    AssemblyRatings,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 53] = [
+    pub const ALL: [ReportKind; 54] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -527,6 +529,7 @@ impl ReportKind {
         ReportKind::PvStrings,
         ReportKind::InstallationCircuits,
         ReportKind::BoardOverview,
+        ReportKind::AssemblyRatings,
     ];
 
     /// English catalog key of the title.
@@ -585,6 +588,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
             ReportKind::CopperBars => tr_const!("Copper bars"),
+            ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
         }
     }
 
@@ -649,6 +653,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => "ducts_rails_totals",
             ReportKind::BoardOverview => "board_overview",
             ReportKind::CopperBars => "copper_bars",
+            ReportKind::AssemblyRatings => "assembly_ratings",
         }
     }
 

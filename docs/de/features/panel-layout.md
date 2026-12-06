@@ -387,6 +387,24 @@ die ganze Anreihung, Drähte laufen von einem Gehäuse in das nächste. Die Ansi
 zeigt alle Gehäuse nebeneinander an ihren Plätzen, jede Anreihung an ihrer Position und
 mit ihrer Drehung, von Hand gesetzt oder aus dem Anlagenlayout übernommen.
 
+## Bemessungswerte der Schaltgerätekombination
+
+Die Bemessungswerte einer Schaltgerätekombination (IEC 61439) sind Eigenschaften ihres
+Schranks, des linken Schranks einer Anreihung für die ganze Anreihung (Bereich
+*Bemessungswerte der Schaltgerätekombination (IEC 61439)*): Bemessungsstrom InA,
+Bemessungsbelastungsfaktor, Bemessungskurzzeitstromfestigkeit Icw mit ihrer Zeit,
+Bemessungsstoßstromfestigkeit Ipk, bedingter Bemessungskurzschlussstrom Icc mit der
+größten Schutzeinrichtung, für die er gilt, Schutzart (IP-Code) und Form der inneren
+Unterteilung (1 bis 4b). Die Prüfung *Bemessungswerte der Schaltgerätekombination
+(IEC 61439)* prüft sie gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und
+die Kurzschlussströme an den Einspeiseklemmen (*Elektrische Dimensionierung,
+Berechnungen und Nachweise*); die gleichnamige Auswertung listet sie je
+Schaltgerätekombination wie ein Typenschild, mit Bemessungsspannung und Frequenz der
+Einspeisung, den Einspeisegeräten, den Abgängen mit dem Belastungsfaktor und den
+Kurzschlussströmen an den Einspeiseklemmen. Die Projektvorlage *Verteiler (IEC 61439)*
+beginnt mit einer solchen Schaltgerätekombination: dem Schrank +DB1 mit seinen
+Bemessungswerten, der Einspeisung, einer Eingangssicherung und drei Abgängen.
+
 ## Räume
 
 *Layoutbereich › Neuer Raum* (Plugin `rooms`): ein Raum des Gebäudes mit seinem

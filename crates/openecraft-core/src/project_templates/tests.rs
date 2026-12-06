@@ -164,3 +164,29 @@ fn templates_are_kept_in_a_folder() {
     assert!(remove_from_folder(&dir, "Motor starter direct on line").unwrap_err().contains("No template"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_distribution_board_is_an_assembly_with_its_ratings() {
+    let t = builtin("Distribution board (IEC 61439)").unwrap();
+    let prj = instantiate(&t, "", "", &given(&[])).unwrap();
+    // Its enclosure with the ratings, the supply, the incoming fuse and three feeders.
+    let e = &prj.layout.enclosures[0];
+    assert_eq!((e.name.as_str(), e.ratings.current, e.ratings.icc), ("+DB1", 32.0, 10.0));
+    assert_eq!(e.items.iter().filter(|i| i.kind == crate::panel::ItemKind::Device).count(), 5);
+    let an = crate::analysis::Analysis::checked(&prj);
+    let problems: Vec<String> = an.issues.iter().filter(|i| i.severity <= crate::issue::Severity::Warning).map(|i| i.message()).collect();
+    assert!(problems.is_empty(), "{problems:#?}");
+    let short = an.report(&prj, ReportKind::ShortCircuit).unwrap();
+    assert_eq!(short.rows.len(), 4);
+    let plate = an.report(&prj, ReportKind::AssemblyRatings).unwrap();
+    assert_eq!(plate.rows.len(), 1);
+    assert_eq!(&plate.rows[0][..4], ["+DB1", "400", "50", "32"]);
+    assert_eq!(plate.rows[0][10], "+DB1-F1 32 A");
+    assert_eq!(plate.rows[0][11], "32 × RDF 0.9 = 29");
+    assert!(prj.pages.iter().any(|p| p.kind == PageKind::Report(ReportKind::AssemblyRatings.into())));
+    // Above its rated conditional short-circuit current the check speaks up.
+    let mut prj = prj;
+    prj.electrical.supply.ik_max = 12.0;
+    let an = crate::analysis::Analysis::checked(&prj);
+    assert!(an.issues.iter().any(|i| i.check == "assembly_ratings" && i.severity == crate::issue::Severity::Error), "{:?}", an.issues);
+}

@@ -401,7 +401,6 @@ Default {} ({})	Výchozí {} ({})
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
-Degree of protection	Stupeň krytí
 Delete projects	Odstraňovat projekty
 Delivery date	Termín dodání
 Delta	Trojúhelník
@@ -1495,7 +1494,6 @@ Rated current (A)	Jmenovitý proud (A)
 Rated current of the assembly	Jmenovitý proud rozváděče
 Rated current of the auxiliary contacts	Jmenovitý proud pomocných kontaktů
 Rated current {} A, motor protection switch {}	Jmenovitý proud {} A, motorový spouštěč {}
-Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated frequency	Jmenovitá frekvence
 Rated impulse withstand voltage	Jmenovité impulzní výdržné napětí
 Rated insulation voltage	Jmenovité izolační napětí

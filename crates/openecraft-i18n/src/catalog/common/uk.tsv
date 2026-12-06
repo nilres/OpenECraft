@@ -142,6 +142,7 @@ Dark	Темна
 Data portal	Портал даних
 Data type	Тип даних
 Date	Дата
+Degree of protection	Ступінь захисту
 Delete	Видалити
 Deny	Заборонити
 Depth	Глибина
@@ -552,6 +553,7 @@ Rack	Монтажний каркас
 Rail	Рейка
 Range	Діапазон
 Rated current	Номінальний струм
+Rated diversity factor	Номінальний коефіцієнт одночасності
 Rated power	Номінальна потужність
 Rated voltage	Номінальна напруга
 Rear wall	Задня стінка

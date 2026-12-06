@@ -139,6 +139,7 @@ Dark	深色
 Data portal	数据门户
 Data type	数据类型
 Date	日期
+Degree of protection	防护等级
 Delete	删除
 Deny	拒绝
 Depth	深度
@@ -548,6 +549,7 @@ Rack	机架
 Rail	导轨
 Range	范围
 Rated current	额定电流
+Rated diversity factor	额定分散系数
 Rated power	额定功率
 Rated voltage	额定电压
 Rear wall	后板

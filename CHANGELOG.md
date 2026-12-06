@@ -340,6 +340,22 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   is called *Cooling estimate (IEC 60890)*: it sizes the cooling and is not the
   temperature-rise verification of IEC 61439-1. A load calculation without loads no
   longer shows `-0.00`.
+- **Assembly ratings** (#416): an enclosure, or the left enclosure of a line-up for the
+  whole line-up, holds the ratings of its assembly (IEC 61439): rated current InA,
+  rated diversity factor, Icw with its time, Ipk, Icc with the largest protective device
+  it holds for, degree of protection and form of separation, in the panel *Assembly
+  ratings (IEC 61439)* of its properties and with the command `assembly_ratings`. The
+  check of the same name compares InA with the incoming protective devices, the current
+  that can flow in (through them, the devices upstream or from the supply) and the
+  outgoing circuits with the rated diversity factor (IEC 61439-2, table 101), and Icw
+  (or the energy the protective device before the incoming terminals lets through),
+  Ipk and Icc with the short-circuit currents at the incoming terminals and on the
+  busbars; Icc needs a protective device at or upstream of them, not larger than the
+  one it holds for. The new report *Assembly ratings (IEC 61439)* lists them for each
+  assembly like a rating plate, with what it is built into. The project template
+  *Distribution board (IEC 61439)* now starts with a small board: the enclosure +DB1
+  with its ratings and mounting layout, the supply, an incoming fuse and three outgoing
+  circuits, and the assembly ratings report.
 - **Short circuits through fuse switches and current transformers** (#416): the
   short-circuit, selectivity and load calculations follow the mains through fuse switch
   disconnectors, fuse disconnectors and the primaries of current transformers, so the

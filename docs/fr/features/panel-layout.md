@@ -387,6 +387,25 @@ montre toutes les armoires côte à côte à leurs emplacements, chaque ensemble
 position et avec sa rotation, fixées à la main ou reprises de l'implantation de
 l'installation.
 
+## Caractéristiques assignées de l'ensemble
+
+Les caractéristiques assignées d'un ensemble (CEI 61439) sont des propriétés de son
+armoire, de l'armoire de gauche d'une juxtaposition pour toute la juxtaposition
+(panneau *Caractéristiques assignées de l'ensemble (IEC 61439)*) : courant assigné InA,
+facteur de diversité assigné, courant assigné de courte durée admissible Icw avec sa
+durée, courant de crête assigné admissible Ipk, courant de court-circuit conditionnel
+assigné Icc avec le plus grand dispositif de protection pour lequel il est valable,
+indice de protection (code IP) et forme de séparation (1 à 4b). La vérification
+*Caractéristiques assignées de l'ensemble (IEC 61439)* les contrôle face à
+l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit
+aux bornes d'arrivée (*Dimensionnement électrique, calculs et vérification*) ; le
+rapport du même nom les liste pour chaque ensemble comme une plaque signalétique, avec
+la tension assignée et la fréquence de l'alimentation, les appareils d'arrivée, les
+départs avec le facteur de diversité et les courants de court-circuit aux bornes
+d'arrivée. Le modèle de projet *Tableau de distribution (IEC 61439)* commence avec un
+tel ensemble : l'armoire +DB1 avec ses caractéristiques assignées, l'alimentation, un
+fusible d'arrivée et trois départs.
+
 ## Salles
 
 *Espace de montage › Nouvelle salle* (plugin `rooms`) : une salle du bâtiment avec son

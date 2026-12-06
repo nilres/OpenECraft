@@ -401,7 +401,6 @@ Default {} ({})	Standaard {} ({})
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
-Degree of protection	Beschermingsgraad
 Delete projects	Projecten verwijderen
 Delivery date	Leverdatum
 Delta	Driehoek
@@ -1496,7 +1495,6 @@ Rated current (A)	Nominale stroom (A)
 Rated current of the assembly	Nominale stroom van de schakelinstallatie
 Rated current of the auxiliary contacts	Nominale stroom van de hulpcontacten
 Rated current {} A, motor protection switch {}	Nominale stroom {} A, motorbeveiligingsschakelaar {}
-Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated frequency	Nominale frequentie
 Rated impulse withstand voltage	Nominale stootspanningsvastheid
 Rated insulation voltage	Nominale isolatiespanning

@@ -71,6 +71,21 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
   au-delà, l'énergie que laisse passer l'appareil en amont compte) et son `Rated peak
   withstand current: 52.5 kA` (`Ipk`), et les courants assignés des appareils qu'il
   alimente avec le facteur de diversité face à son `Rated current` ;
+- *Caractéristiques assignées de l'ensemble (IEC 61439)* (CEI 61439-1, -2) : chaque
+  ensemble de l'implantation d'armoire (une juxtaposition ou une armoire seule) avec
+  les caractéristiques assignées déclarées dans ses propriétés (courant assigné InA,
+  facteur de diversité assigné, Icw avec sa durée, Ipk, Icc avec le plus grand
+  dispositif de protection pour lequel il est valable, indice de protection, forme de
+  séparation) : InA face aux courants assignés de ses dispositifs de protection
+  d'arrivée et au courant qui peut entrer (par eux, sinon par les dispositifs de
+  protection en amont ou depuis l'alimentation), les départs avec le facteur de
+  diversité assigné (sinon celui du tableau 101 selon leur nombre) face à InA ; Icw
+  (au-delà, l'énergie que laisse passer le dispositif de protection aux bornes
+  d'arrivée ou en amont compte), Ipk et Icc face aux courants de court-circuit aux
+  bornes d'arrivée et à ses jeux de barres, Icc seulement avec un dispositif de
+  protection aux bornes d'arrivée ou en amont qui ne dépasse pas celui pour lequel il
+  est valable. Rapport *Caractéristiques assignées de l'ensemble (IEC 61439)*, commande
+  `assembly_ratings` ;
 - *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,
   `Current`, `Power factor`, `Efficiency`), la charge de chaque appareil de

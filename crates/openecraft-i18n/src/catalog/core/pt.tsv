@@ -401,7 +401,6 @@ Default {} ({})	Padrão {} ({})
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
-Degree of protection	Grau de proteção
 Delete projects	Excluir projetos
 Delivery date	Data de entrega
 Delta	Triângulo
@@ -1495,7 +1494,6 @@ Rated current (A)	Corrente nominal (A)
 Rated current of the assembly	Corrente nominal do conjunto
 Rated current of the auxiliary contacts	Corrente nominal dos contatos auxiliares
 Rated current {} A, motor protection switch {}	Corrente nominal {} A, disjuntor-motor {}
-Rated diversity factor	Fator de diversidade nominal
 Rated frequency	Frequência nominal
 Rated impulse withstand voltage	Tensão suportável de impulso nominal
 Rated insulation voltage	Tensão nominal de isolamento
