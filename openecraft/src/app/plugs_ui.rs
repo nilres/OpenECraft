@@ -5,6 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::engine::Origin;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::pinout::{self, Pinout, Side};
@@ -89,9 +90,11 @@ pub(super) struct PlugsOut {
     pub diagram: bool,
     /// Select the item (page, id).
     pub jump: Option<(usize, u64)>,
+    /// What a command of the pane refused.
+    pub error: Option<String>,
 }
 
-pub(super) fn plugs_pane(session: &mut Session, st: &mut PlugsUi, ui: &mut egui::Ui) -> PlugsOut {
+pub(super) fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui: &mut egui::Ui) -> PlugsOut {
     let tags = plugs::plug_tags(&session.prj);
     if !tags.contains(&st.plug) {
         st.plug = tags.first().cloned().unwrap_or_default();
@@ -183,10 +186,10 @@ pub(super) fn plugs_pane(session: &mut Session, st: &mut PlugsUi, ui: &mut egui:
                     }
                     ui.horizontal(|ui| {
                         if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                            moved = Some((i, true));
+                            moved = Some((r.label.clone(), rows[i - 1].label.clone()));
                         }
                         if ui.add_enabled_ui(i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                            moved = Some((i, false));
+                            moved = Some((r.label.clone(), if i + 2 < placed { rows[i + 2].label.clone() } else { String::new() }));
                         }
                     });
                     if ui.label(label).hovered() {
@@ -208,13 +211,16 @@ pub(super) fn plugs_pane(session: &mut Session, st: &mut PlugsUi, ui: &mut egui:
         });
     });
     st.hover = hover;
-    if sort {
-        session.edit(Origin::Editor, "sort_plug_pins", |prj| plugs::sort(prj, &plug));
+    // Through the commands, so the steps are typed; an edit still open is committed first.
+    let command = if sort { Some(("sort_plug_pins", serde_json::json!({ "plug": plug }))) } else { moved.map(|(pin, before)| ("move_plug_pin", serde_json::json!({ "plug": plug, "pin": pin, "before": before }))) };
+    let mut error = None;
+    if let Some((command, args)) = command.and_then(|(name, args)| Some((plugins.command(name)?, args))) {
+        if session.has_open_ops() {
+            session.commit(true);
+        }
+        error = session.run_command(plugins, command, Origin::Editor, &args.as_object().cloned().unwrap_or_default()).err();
     }
-    if let Some((i, up)) = moved {
-        session.edit(Origin::Editor, "move_plug_pin", |prj| plugs::move_pin(prj, &plug, i, up));
-    }
-    PlugsOut { diagram, jump }
+    PlugsOut { diagram, jump, error }
 }
 
 #[cfg(test)]

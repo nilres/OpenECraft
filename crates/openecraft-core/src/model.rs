@@ -2158,7 +2158,8 @@ impl NumberPer {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct StripData {
-    /// Terminal designations in strip order; terminals not listed follow sorted.
+    /// Terminal designations in strip order; a terminal not listed takes its place by
+    /// designation ([`manual_rank`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
     /// Terminal designation -> jumper (bridge) number; terminals with the same
@@ -2182,6 +2183,17 @@ pub struct StripData {
     /// each other and with the PE terminals of the other such strips of the same board.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub pe_rail: bool,
+}
+
+/// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
+/// one at place i ranks 2i+1; one not listed ranks right after the listed designation
+/// that comes last by designation among those before it (0 without one), so a new
+/// terminal or pin takes its place among its neighbours by designation.
+pub fn manual_rank(order: &[String], label: &str) -> usize {
+    if let Some(i) = order.iter().position(|o| o == label) {
+        return 2 * i + 1;
+    }
+    order.iter().enumerate().filter(|(_, o)| natural_cmp(o, label).is_lt()).max_by(|a, b| natural_cmp(a.1, b.1)).map_or(0, |(j, _)| 2 * j + 2)
 }
 
 /// How the terminals of a jumper are bridged.

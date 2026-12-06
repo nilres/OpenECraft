@@ -1116,6 +1116,7 @@ No known column in the header row	V záhlaví není žádný známý sloupec
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}
+No pin {} on plug {}	Žádný pin {} na konektoru {}
 No plugs	Žádné konektory
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}

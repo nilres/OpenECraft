@@ -1074,6 +1074,7 @@ No known column in the header row	머리글 행에 알려진 열이 없습니다
 No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No page with id {}	ID가 {}인 페이지가 없습니다
+No pin {} on plug {}	플러그 {1}에 핀 {0}이(가) 없습니다
 No plugs	플러그 없음
 No routed wire, cable or tube {}	배선된 전선, 케이블 또는 튜브 {} 없음
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다

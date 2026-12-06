@@ -497,13 +497,16 @@ impl App {
             }
             T::TerminalStrips => self.strips_pane(ui),
             T::Plugs => {
-                let out = super::plugs_ui::plugs_pane(&mut self.session, &mut self.plugs_ui, ui);
+                let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
                 if out.diagram {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
+                }
+                if let Some(e) = out.error {
+                    self.notify_error(ui.ctx(), e);
                 }
             }
             T::PlcOverview => self.plc_overview_pane(ui),

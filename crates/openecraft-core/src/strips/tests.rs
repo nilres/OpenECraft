@@ -1011,3 +1011,66 @@ fn jumpers_are_renumbered_in_strip_order() {
     assert_eq!(d.jumper_kinds.get(&2), Some(&JumperKind::Wire));
     assert_eq!(renumber_jumpers(&mut prj, "-X1"), 0, "already in order");
 }
+
+#[test]
+fn a_terminal_moves_before_another_or_to_the_end() {
+    let mut prj = demo_project();
+    move_before(&mut prj, "-X1", "3", Some("1")).unwrap();
+    assert_eq!(labels(&prj), ["3", "1", "2", "PE"]);
+    move_before(&mut prj, "-X1", "1", None).unwrap();
+    assert_eq!(labels(&prj), ["3", "2", "PE", "1"]);
+    // Before itself, or already last: nothing changes.
+    let before = prj.strips["-X1"].clone();
+    move_before(&mut prj, "-X1", "2", Some("2")).unwrap();
+    move_before(&mut prj, "-X1", "1", None).unwrap();
+    assert_eq!(prj.strips["-X1"], before);
+    assert!(move_before(&mut prj, "-X1", "9", Some("1")).unwrap_err().contains("No terminal 9"));
+    assert!(move_before(&mut prj, "-X1", "1", Some("9")).unwrap_err().contains("No terminal 9"));
+    assert_eq!(prj.strips["-X1"], before);
+}
+
+#[test]
+fn a_terminal_moves_with_its_block_and_stays_before_its_own_block() {
+    let mut prj = stacked();
+    let keys = |prj: &Project| terminals(prj, "-X1").into_iter().map(|t| t.key).collect::<Vec<_>>();
+    // By its key, a level of block 1 moves the whole block before PE.
+    move_before(&mut prj, "-X1", "1@2", Some("PE")).unwrap();
+    assert_eq!(keys(&prj), ["2", "3", "1", "1@2", "1@3", "PE"]);
+    // Before a level of its own block: it stays.
+    let before = prj.strips["-X1"].clone();
+    move_before(&mut prj, "-X1", "1", Some("1@3")).unwrap();
+    assert_eq!(prj.strips["-X1"], before);
+    // The buttons: up before the first of the block before, down before the block after next.
+    let i = keys(&prj).iter().position(|k| k == "1@3").unwrap();
+    assert_eq!(step(&prj, "-X1", i, true), Some(("1".into(), Some("3".into()))));
+    assert_eq!(step(&prj, "-X1", i, false), Some(("1".into(), None)));
+    assert_eq!(step(&prj, "-X1", 0, true), None);
+    assert_eq!(step(&prj, "-X1", 5, false), None);
+}
+
+#[test]
+fn a_new_terminal_takes_its_place_by_designation() {
+    let place = |prj: &mut Project, label: &str| {
+        let t = terminals(prj, "-X1")[0].clone();
+        let mut sym = prj.pages[t.page].symbols[t.sym].clone();
+        sym.id = prj.new_id();
+        sym.label = label.into();
+        sym.pos.x += 300.0;
+        prj.pages[t.page].symbols.push(sym);
+    };
+    let order = |list: &[&str]| list.iter().map(|l| l.to_string()).collect::<Vec<_>>();
+    // Stored 1, 2, 3, 7, 8 and a new 5: between 3 and 7.
+    let mut prj = demo_project();
+    for l in ["7", "8"] {
+        place(&mut prj, l);
+    }
+    prj.strips.entry("-X1".into()).or_default().order = order(&["1", "2", "3", "7", "8", "PE"]);
+    place(&mut prj, "5");
+    assert_eq!(labels(&prj), ["1", "2", "3", "5", "7", "8", "PE"]);
+    // Stored 3, 1, 2: a new 4 after 3 (the last before it by designation), a new 0 first.
+    let mut prj = demo_project();
+    prj.strips.entry("-X1".into()).or_default().order = order(&["3", "1", "2", "PE"]);
+    place(&mut prj, "4");
+    place(&mut prj, "0");
+    assert_eq!(labels(&prj), ["0", "3", "4", "1", "2", "PE"]);
+}

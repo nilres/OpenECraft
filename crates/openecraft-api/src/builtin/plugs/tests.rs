@@ -59,3 +59,39 @@ fn connecting_a_flat_cable_is_a_typed_step_that_undoes() {
     let (p, _) = setup();
     step(&p, s.project().unwrap(), "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20" }), true, &[]);
 }
+
+/// Plug -X20 with pins 1, 2 and 3.
+fn three_pins() -> Session {
+    let mut s = new_session();
+    for (i, x) in [100, 120, 140].into_iter().enumerate() {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": x, "y": 100, "tag": "-X20", "label": (i + 1).to_string() })).unwrap();
+    }
+    s
+}
+
+#[test]
+fn pins_are_moved_and_sorted_by_commands() {
+    let mut s = three_pins();
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" })).unwrap();
+    assert_eq!(order(&plug), ["3", "1", "2"]);
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1", "before": "" })).unwrap();
+    assert_eq!(order(&plug), ["3", "2", "1"]);
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "9" })).unwrap_err().contains("No pin 9 on plug -X20"));
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X99", "pin": "1" })).unwrap_err().contains("No plug"));
+    let plug = run(&mut s, "sort_plug_pins", json!({ "plug": "-X20" })).unwrap();
+    assert_eq!(order(&plug), ["1", "2", "3"]);
+    assert!(run(&mut s, "sort_plug_pins", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
+}
+
+#[test]
+fn moving_and_sorting_pins_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let s = three_pins();
+    let (p, _) = setup();
+    for name in ["move_plug_pin", "sort_plug_pins"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+    let moved = step(&p, s.project().unwrap(), "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" }), true, &[]);
+    step(&p, &moved, "sort_plug_pins", json!({ "plug": "-X20" }), true, &[]);
+}

@@ -4,7 +4,7 @@ Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjet
 
 ## Editor de regletas de bornes
 
-Orden de los bornes (subir / bajar, ordenar), renumeración 1 … n,
+Orden de los bornes (subir / bajar, ordenar; `move_terminal` coloca un borne delante de otro, y un borne nuevo ocupa su lugar entre sus vecinos según su designación), renumeración 1 … n,
 **puentes** (los bornes puenteados comparten su potencial), bornes de reserva (en el
 diagrama de bornes y en la lista de materiales);
 cada borne tiene su artículo: los bornes PE toman el artículo de la regleta con el dato
@@ -64,7 +64,7 @@ de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
 enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Plano de bornes: cableado, barras, colores.** Junto a todos los dispositivos de su
 potencial, el plano de bornes nombra los dispositivos cableados directamente a cada
@@ -109,7 +109,7 @@ identificador = conector (`-X10`), designación = pin. Los pines macho y hembra 
 misma designación están acoplados: el potencial pasa a través, los dos lados son
 conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
-pines en el orden del conector con el lado hembra, el lado macho y el potencial; los
+pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan
 como reserva). La comprobación notifica los pines colocados dos veces y más pines de los
 que tienen los artículos del conector; la exportación KBL nombra el artículo de carcasa

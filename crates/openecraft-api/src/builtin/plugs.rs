@@ -55,6 +55,35 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: connect_flat_cable,
     },
+    CtxSpec {
+        name: "move_plug_pin",
+        help: tr_const!("Moves a pin of a plug before another pin; nothing is renumbered"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            param("pin", Kind::Str, tr_const!("Pin designation")),
+            optional("before", Kind::Str, tr_const!("Pin designation to put it before; empty: at the end")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                require_plug(prj, a.req("plug"))?;
+                let before = a.str("before").map(str::trim).filter(|b| !b.is_empty());
+                plugs::move_pin(prj, a.req("plug"), a.req("pin").trim(), before)?;
+                get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "sort_plug_pins",
+        help: tr_const!("Forgets the manual order of the pins of a plug: they follow their designations"),
+        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                require_plug(prj, a.req("plug"))?;
+                plugs::sort(prj, a.req("plug"));
+                get_plug(prj, a)
+            })
+        },
+    },
 ];
 
 fn list_plugs(prj: &Project, _: &Args) -> Result<Value, String> {

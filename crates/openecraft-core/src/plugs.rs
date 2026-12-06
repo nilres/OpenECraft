@@ -31,8 +31,8 @@ pub fn plug_tags(prj: &Project) -> Vec<String> {
     v
 }
 
-/// Pin symbols of a plug in plug order: the stored order first, the rest sorted by
-/// designation (then schematic order).
+/// Pin symbols of a plug in plug order: the stored order, a pin not listed in it placed
+/// by designation among the listed ones ([`manual_rank`]), then schematic order.
 pub fn pins(prj: &Project, plug: &str) -> Vec<Pin> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
@@ -43,7 +43,7 @@ pub fn pins(prj: &Project, plug: &str) -> Vec<Pin> {
         }
     }
     let order = prj.plugs.get(plug).map(|d| d.order.as_slice()).unwrap_or(&[]);
-    let rank = |p: &Pin| order.iter().position(|o| *o == p.label).unwrap_or(usize::MAX);
+    let rank = |p: &Pin| manual_rank(order, &p.label);
     v.sort_by(|a, b| rank(a).cmp(&rank(b)).then_with(|| natural_cmp(&a.label, &b.label)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
     v
 }
@@ -59,14 +59,26 @@ pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
     v
 }
 
-/// Moves a pin designation one place up or down and stores the resulting order.
-pub fn move_pin(prj: &mut Project, plug: &str, index: usize, up: bool) {
+/// Moves pin `pin` before pin `before`, or to the end of the plug, and stores the order;
+/// nothing is renumbered.
+pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) -> Result<(), String> {
     let mut labels = designations(prj, plug);
-    let other = if up { index.checked_sub(1) } else { Some(index + 1).filter(|i| *i < labels.len()) };
-    if let (Some(o), true) = (other, index < labels.len()) {
-        labels.swap(index, o);
+    for l in std::iter::once(pin).chain(before) {
+        if !labels.iter().any(|x| x == l) {
+            return Err(tr_fmt!("No pin {} on plug {}", l, plug));
+        }
+    }
+    if before == Some(pin) {
+        return Ok(());
+    }
+    let i = labels.iter().position(|x| x == pin).unwrap_or_default();
+    let moved = labels.remove(i);
+    let at = before.and_then(|b| labels.iter().position(|x| x == b)).unwrap_or(labels.len());
+    if at != i {
+        labels.insert(at, moved);
         prj.plugs.entry(plug.to_string()).or_default().order = labels;
     }
+    Ok(())
 }
 
 /// Forgets the stored order: pins sorted by designation.
