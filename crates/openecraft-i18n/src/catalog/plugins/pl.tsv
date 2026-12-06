@@ -1296,3 +1296,5 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Przesuwa identyfikator struktury wśród identyfikatorów jego poziomu lub kod aspektu strony wśród kodów; nic nie jest przenumerowywane
+Identifier or code of the same level to put it before; empty: at the end	Identyfikator lub kod tego samego poziomu, przed którym go umieścić; puste: na końcu

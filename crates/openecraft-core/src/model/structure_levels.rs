@@ -8,8 +8,8 @@
 //! same rename the other way round. Kept in the layer of the model, so that the engine can use it.
 
 use super::options::Item;
-use super::structure::{Aspect, Structures};
-use super::{natural_cmp, Page, Project};
+use super::structure::{cmp_place, Aspect, Structures};
+use super::{Page, Project};
 use std::collections::BTreeSet;
 
 /// What a visited text holds.
@@ -118,7 +118,8 @@ impl Structures {
 
     /// Whether the rows are in the order [`Structures::sort`] gives them, each identifier once.
     fn rows_sorted(&self) -> bool {
-        self.segments.windows(2).all(|w| w[0].aspect.cmp(&w[1].aspect).then_with(|| natural_cmp(&w[0].identifier, &w[1].identifier)).is_lt())
+        let places = self.places(self.segments.iter().map(|s| (s.aspect, s.identifier.as_str())));
+        places.windows(2).all(|w| cmp_place(&w[0], &w[1]).is_lt())
     }
 }
 

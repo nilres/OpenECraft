@@ -502,3 +502,113 @@ fn tags_leave_out_the_enclosure() {
     assert_eq!(marked_tag("+CAB2-K1", "+CAB1"), "+CAB2-K1");
     assert_eq!(marked_tag("-K1", ""), "-K1");
 }
+
+/// A project with the function identifiers A1 (with A1.P2 and A1.P10 below it), B, C and D.
+fn ordered() -> Project {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A1.P2".into();
+    for id in ["A1", "A1.P10", "B", "C", "D"] {
+        prj.structures.define(Aspect::Function, id, "");
+    }
+    prj.normalize();
+    prj
+}
+
+fn order(prj: &Project) -> Vec<&str> {
+    prj.structures.segments.iter().filter(|s| s.aspect == Aspect::Function).map(|s| s.identifier.as_str()).collect()
+}
+
+fn key<'a>(prj: &'a Project, id: &str) -> &'a str {
+    prj.structures.segment(Aspect::Function, id).unwrap().sort_key.as_str()
+}
+
+#[test]
+fn an_old_file_keeps_the_order_of_the_text_and_writes_no_keys() {
+    let prj = ordered();
+    let text = prj.to_json();
+    assert!(!text.contains("sort_key"), "{text}");
+    let back = Project::from_json(&text).unwrap();
+    assert_eq!(order(&back), ["A1", "A1.P2", "A1.P10", "B", "C", "D"]);
+    assert_eq!(back.to_json(), text, "written byte for byte as it was read");
+    let structures = |files: &crate::storage::Files| files.iter().find(|(path, _)| path.ends_with("structures.json")).map(|(_, c)| c.clone()).unwrap();
+    let files = crate::storage::split(&prj).unwrap();
+    let (joined, _) = crate::storage::join(&files).unwrap();
+    assert_eq!(structures(&crate::storage::split(&joined).unwrap()), structures(&files));
+    assert!(!String::from_utf8_lossy(&structures(&files)).contains("sort_key"));
+}
+
+#[test]
+fn the_first_move_keys_the_level_in_its_current_order() {
+    let mut prj = ordered();
+    assert!(prj.structures.segments.iter().all(|s| s.sort_key.is_empty()));
+    prj.structures.move_segment(Aspect::Function, "D", Some("B")).unwrap();
+    assert_eq!(order(&prj), ["A1", "A1.P2", "A1.P10", "D", "B", "C"]);
+    let keys: Vec<&str> = ["A1", "D", "B", "C"].into_iter().map(|id| key(&prj, id)).collect();
+    assert!(keys.iter().all(|k| !k.is_empty()) && keys.windows(2).all(|w| w[0] < w[1]), "{keys:?}");
+    assert!(key(&prj, "A1.P2").is_empty() && key(&prj, "A1.P10").is_empty(), "the level below keeps no keys");
+}
+
+#[test]
+fn inserting_between_two_identifiers_changes_no_other_row() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "D", Some("B")).unwrap();
+    let before = prj.structures.segments.clone();
+    prj.structures.move_segment(Aspect::Function, "A1", Some("C")).unwrap();
+    assert_eq!(order(&prj), ["D", "B", "A1", "A1.P2", "A1.P10", "C"]);
+    let changed: Vec<&str> = prj.structures.segments.iter().filter(|s| !before.contains(s)).map(|s| s.identifier.as_str()).collect();
+    assert_eq!(changed, ["A1"]);
+    // At the end of the level and back to the start.
+    prj.structures.move_segment(Aspect::Function, "D", None).unwrap();
+    prj.structures.move_segment(Aspect::Function, "C", Some("B")).unwrap();
+    assert_eq!(order(&prj), ["C", "B", "A1", "A1.P2", "A1.P10", "D"]);
+}
+
+#[test]
+fn children_stay_under_their_parent_after_a_move() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "A1", None).unwrap();
+    assert_eq!(order(&prj), ["B", "C", "D", "A1", "A1.P2", "A1.P10"]);
+    prj.structures.move_segment(Aspect::Function, "A1.P10", Some("A1.P2")).unwrap();
+    assert_eq!(order(&prj), ["B", "C", "D", "A1", "A1.P10", "A1.P2"]);
+    let tree: Vec<(usize, String)> = tree_rows(&overview(&prj)).into_iter().filter(|r| r.1 == Aspect::Function).map(|(d, _, id, _)| (d, id)).collect();
+    assert_eq!(tree, [(0, "B".into()), (0, "C".into()), (0, "D".into()), (0, "A1".into()), (1, "A1.P10".into()), (1, "A1.P2".into())], "the management shows the order");
+}
+
+#[test]
+fn a_rename_keeps_the_manual_place() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "D", Some("B")).unwrap();
+    rename(&mut prj, Aspect::Function, "D", "Z").unwrap();
+    assert_eq!(order(&prj), ["A1", "A1.P2", "A1.P10", "Z", "B", "C"]);
+    // The typed rename of a level, which needs the rows in order, takes keyed rows too.
+    let id = prj.structures.segment(Aspect::Function, "Z").unwrap().id;
+    prj.rename_level(id, "Z", "AA").unwrap();
+    assert_eq!(order(&prj), ["A1", "A1.P2", "A1.P10", "AA", "B", "C"]);
+}
+
+#[test]
+fn move_before_an_identifier_of_another_level_is_refused() {
+    let mut prj = ordered();
+    let before = prj.clone();
+    assert!(prj.structures.move_segment(Aspect::Function, "A1.P2", Some("B")).unwrap_err().contains("same level"));
+    assert!(prj.structures.move_segment(Aspect::Function, "B", Some("A1.P2")).is_err());
+    assert!(prj.structures.move_segment(Aspect::Function, "X", None).is_err(), "not defined");
+    assert!(prj.structures.move_segment(Aspect::Function, "B", Some("X")).is_err(), "not defined");
+    assert!(prj.structures.move_segment(Aspect::Location, "B", None).is_err(), "another aspect");
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn a_moved_identifier_keeps_its_place_after_save_and_reload() {
+    let mut prj = ordered();
+    prj.structures.move_segment(Aspect::Function, "D", Some("A1")).unwrap();
+    prj.structures.move_segment(Aspect::Function, "A1.P10", Some("A1.P2")).unwrap();
+    let want = ["D", "A1", "A1.P10", "A1.P2", "B", "C"];
+    assert_eq!(order(&prj), want);
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(order(&back), want);
+    assert_eq!(back.structures, prj.structures);
+    let (joined, _) = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap();
+    assert_eq!(order(&joined), want);
+    assert_eq!(joined.structures, prj.structures);
+}

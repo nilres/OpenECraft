@@ -1285,3 +1285,5 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	구조 식별자를 같은 수준의 식별자 사이에서, 또는 페이지 측면의 코드를 코드 사이에서 이동합니다. 번호는 다시 매기지 않습니다
+Identifier or code of the same level to put it before; empty: at the end	그 앞에 둘 같은 수준의 식별자 또는 코드, 비어 있음: 끝에

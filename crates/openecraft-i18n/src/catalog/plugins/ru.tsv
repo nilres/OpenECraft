@@ -1293,3 +1293,5 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Перемещает идентификатор структуры среди идентификаторов его уровня или код аспекта листа среди кодов; ничего не перенумеровывается
+Identifier or code of the same level to put it before; empty: at the end	Идентификатор или код того же уровня, перед которым его поставить; пусто: в конец

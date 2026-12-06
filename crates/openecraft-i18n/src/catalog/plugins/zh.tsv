@@ -1285,3 +1285,5 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
+Identifier or code of the same level to put it before; empty: at the end	要放在其前面的同一层级的标识符或代码；空：放在末尾

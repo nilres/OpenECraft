@@ -170,7 +170,7 @@ impl Project {
         missing.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(a.1, b.1)));
         for (aspect, identifier) in missing {
             let id = self.new_id();
-            kept.push(StructureSegment { id, aspect, identifier: identifier.clone(), description: String::new(), defined: false });
+            kept.push(StructureSegment { id, aspect, identifier: identifier.clone(), description: String::new(), defined: false, sort_key: String::new() });
         }
         self.structures.segments = kept;
         self.structures.sort();
@@ -179,10 +179,12 @@ impl Project {
 
 impl Structures {
     /// Whether the two hold the same structure management: everything but the hidden
-    /// ids and the undefined rows, which follow from what the pages and devices use.
+    /// ids and the undefined rows without a key, which follow from what the pages and
+    /// devices use.
     pub fn same_content(&self, other: &Structures) -> bool {
-        fn defined(s: &Structures) -> Vec<(Aspect, &str, &str)> {
-            let mut v: Vec<(Aspect, &str, &str)> = s.entries().map(|e| (e.aspect, e.identifier.as_str(), e.description.as_str())).collect();
+        fn defined(s: &Structures) -> Vec<(Aspect, &str, bool, &str, &str)> {
+            let kept = s.segments.iter().filter(|e| e.defined || !e.sort_key.is_empty());
+            let mut v: Vec<(Aspect, &str, bool, &str, &str)> = kept.map(|e| (e.aspect, e.identifier.as_str(), e.defined, e.description.as_str(), e.sort_key.as_str())).collect();
             v.sort();
             v
         }

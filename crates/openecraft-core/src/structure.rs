@@ -23,7 +23,9 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{P as Pt, R};
+use crate::model::structure::{in_places, split_level};
 use crate::model::{natural_cmp, Page, PageKind, Project};
+use crate::sort_key;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub mod segments;
@@ -352,15 +354,13 @@ pub fn description(prj: &Project, aspect: Aspect, id: &str) -> String {
     levels(aspect, id).iter().rev().filter_map(|l| prj.structures.entry(aspect, l)).map(|e| e.description.clone()).find(|d| !d.is_empty()).unwrap_or_default()
 }
 
-/// The rows of the structure management as a tree: every identifier after the levels
-/// above it, missing levels as rows of their own (`None`), with the depth of each.
+/// The rows of the structure management ([`overview`], in its order) as a tree: every
+/// identifier after the levels above it, missing levels as rows of their own (`None`),
+/// with the depth of each.
 pub fn tree_rows(rows: &[Usage]) -> Vec<(usize, Aspect, String, Option<usize>)> {
     let mut out: Vec<(usize, Aspect, String, Option<usize>)> = Vec::new();
     let mut seen: BTreeSet<(Aspect, String)> = BTreeSet::new();
-    let mut order: Vec<usize> = (0..rows.len()).collect();
-    order.sort_by(|&a, &b| rows[a].aspect.cmp(&rows[b].aspect).then_with(|| tree_cmp(&rows[a].id, &rows[b].id)));
-    for i in order {
-        let r = &rows[i];
+    for (i, r) in rows.iter().enumerate() {
         let all = levels(r.aspect, &r.id);
         for (depth, l) in all.iter().enumerate() {
             if seen.insert((r.aspect, l.clone())) {
@@ -370,18 +370,6 @@ pub fn tree_rows(rows: &[Usage]) -> Vec<(usize, Aspect, String, Option<usize>)> 
         }
     }
     out
-}
-
-/// Order of identifiers in a tree: level by level, naturally (`A1`, `A1.2`, `A1.10`, `A2`).
-fn tree_cmp(a: &str, b: &str) -> std::cmp::Ordering {
-    let (pa, pb): (Vec<&str>, Vec<&str>) = (a.split(['.', '-']).collect(), b.split(['.', '-']).collect());
-    for (x, y) in pa.iter().zip(&pb) {
-        match natural_cmp(x, y) {
-            std::cmp::Ordering::Equal => {}
-            o => return o,
-        }
-    }
-    pa.len().cmp(&pb.len())
 }
 
 /// An aspect of the page designation that devices do not inherit.
@@ -706,7 +694,7 @@ impl Structures {
                 e.description = description.to_string();
                 e.defined = true;
             }
-            None => self.segments.push(StructureSegment { id: 0, aspect, identifier, description: description.to_string(), defined: true }),
+            None => self.segments.push(StructureSegment { id: 0, aspect, identifier, description: description.to_string(), defined: true, sort_key: String::new() }),
         }
         self.sort();
     }
@@ -725,8 +713,44 @@ impl Structures {
         true
     }
 
+    /// Puts the rows in the order of the structure management: by aspect, then level by
+    /// level, those with a key first by key, then by text, each level before those below it.
     pub(crate) fn sort(&mut self) {
-        self.segments.sort_by(|a, b| a.aspect.cmp(&b.aspect).then_with(|| natural_cmp(&a.identifier, &b.identifier)));
+        let places = self.places(self.segments.iter().map(|s| (s.aspect, s.identifier.as_str())));
+        self.segments = in_places(places, std::mem::take(&mut self.segments));
+    }
+
+    /// Moves the row of `id` before `before`, another identifier of its level (None: to
+    /// the end of the level). The first move in a level gives each of its rows a key in
+    /// their order; after that a move changes the key of the moved row only.
+    pub fn move_segment(&mut self, aspect: Aspect, id: &str, before: Option<&str>) -> Result<(), String> {
+        let parent = |s: &str| split_level(aspect, s).map(|(up, _, _)| up.to_string());
+        for s in std::iter::once(id).chain(before) {
+            if self.segment(aspect, s).is_none() {
+                return Err(tr_fmt!("{} is not defined", aspect.format(s)));
+            }
+        }
+        if let Some(b) = before.filter(|b| parent(b) != parent(id)) {
+            return Err(tr_fmt!("{} is not on the same level as {}", aspect.format(b), aspect.format(id)));
+        }
+        if before == Some(id) {
+            return Ok(());
+        }
+        let up = parent(id);
+        let level: Vec<usize> = (0..self.segments.len()).filter(|&i| self.segments[i].aspect == aspect && parent(&self.segments[i].identifier) == up).collect();
+        let keyed = level.windows(2).all(|w| self.segments[w[0]].sort_key < self.segments[w[1]].sort_key) && level.iter().all(|&i| !self.segments[i].sort_key.is_empty());
+        if !keyed {
+            for (&i, key) in level.iter().zip(sort_key::spread(level.len())) {
+                self.segments[i].sort_key = key;
+            }
+        }
+        let Some(&me) = level.iter().find(|&&i| self.segments[i].identifier == id) else { return Ok(()) };
+        let others: Vec<usize> = level.into_iter().filter(|&i| i != me).collect();
+        let at = before.and_then(|b| others.iter().position(|&i| self.segments[i].identifier == b)).unwrap_or(others.len());
+        let key_at = |p: Option<usize>| p.and_then(|p| others.get(p)).map_or(String::new(), |&i| self.segments[i].sort_key.clone());
+        self.segments[me].sort_key = sort_key::between(&key_at(at.checked_sub(1)), &key_at(Some(at)));
+        self.sort();
+        Ok(())
     }
 
     /// Keys of the aspects and page aspects the pages use, in designation order.
@@ -1036,7 +1060,7 @@ pub fn template(name: &str) -> Option<&'static Template> {
 pub fn apply_template(s: &mut Structures, t: &Template) -> usize {
     let mut other = Structures {
         aspects: t.aspects.to_vec(),
-        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { id: 0, aspect: *aspect, identifier: id.to_string(), description: tr(d).to_string(), defined: true }).collect(),
+        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { id: 0, aspect: *aspect, identifier: id.to_string(), description: tr(d).to_string(), defined: true, sort_key: String::new() }).collect(),
         ..Default::default()
     };
     for (key, id, d) in t.codes {
@@ -1130,7 +1154,7 @@ pub struct Usage {
     pub devices: usize,
 }
 
-/// Defined and used identifiers, sorted by aspect and identifier.
+/// Defined and used identifiers in the order of the structure management.
 pub fn overview(prj: &Project) -> Vec<Usage> {
     let mut rows: Vec<Usage> = prj
         .structures
@@ -1168,8 +1192,8 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
             rows[i].devices += 1;
         }
     }
-    rows.sort_by(|a, b| a.aspect.cmp(&b.aspect).then_with(|| natural_cmp(&a.id, &b.id)));
-    rows
+    let places = prj.structures.places(rows.iter().map(|r| (r.aspect, r.id.as_str())));
+    in_places(places, rows)
 }
 
 /// Defines every identifier and code in use that is not defined yet. Returns their

@@ -1285,3 +1285,5 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	構造識別子を同じレベルの識別子の間で、またはページアスペクトのコードをコードの間で移動します。番号は振り直しません
+Identifier or code of the same level to put it before; empty: at the end	その前に置く同じレベルの識別子またはコード。空: 末尾

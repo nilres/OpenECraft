@@ -192,3 +192,29 @@ fn property_rows_are_merged_by_object_and_property() {
     assert_eq!(conflicts.len(), 1, "{conflicts:?}");
     assert_eq!(properties::get(&merged, &Object::Device(other), "user.a"), "ours too", "ours is kept");
 }
+
+#[test]
+fn two_sides_moving_different_identifiers_do_not_conflict() {
+    use crate::structure::Aspect::{Function as F, Location as L};
+    let mut base = demo_project();
+    for (aspect, id) in [(F, "M1"), (F, "M2"), (F, "M3"), (L, "L1"), (L, "L2")] {
+        base.structures.define(aspect, id, "");
+    }
+    base.normalize();
+    let at = |prj: &Project, aspect: crate::structure::Aspect, id: &str| prj.structures.segments.iter().position(|s| s.aspect == aspect && s.identifier == id).unwrap();
+    // The first move in each of two levels.
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.move_segment(F, "M3", Some("M1")).unwrap();
+    theirs.structures.move_segment(L, "L2", Some("L1")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(at(&merged, F, "M3") < at(&merged, F, "M1") && at(&merged, L, "L2") < at(&merged, L, "L1"));
+    // Two moves in a level that has its keys.
+    let base = merged;
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.move_segment(F, "M2", Some("M3")).unwrap();
+    theirs.structures.move_segment(F, "M1", None).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(at(&merged, F, "M2") < at(&merged, F, "M3") && at(&merged, F, "M3") < at(&merged, F, "M1"));
+}
