@@ -59,7 +59,7 @@ impl App {
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
             Cmd::CheckForUpdates => crate::updater::supported() && !self.updater.busy(),
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
-            Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. }),
+            Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
