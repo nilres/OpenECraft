@@ -34,15 +34,11 @@ fn main() -> ExitCode {
 }
 
 /// Puts the record of this computer's working copies in place, the file the editor
-/// shares ([`openecraft_core::working_copy`]); without a settings folder the projects
-/// stay client 0.
+/// shares ([`openecraft_core::working_copy`]); without one that can be written, a record
+/// of this run alone.
 fn install_computer() {
-    use openecraft_core::working_copy::{self, Computer, FILE};
-    let Some(path) = openecraft_client::places::data_dir("OpenECraft").map(|d| d.join(FILE)) else { return };
-    match Computer::load(&path) {
-        Ok(computer) => working_copy::install(computer, Box::new(move |c| {
-            let _ = c.save(&path);
-        })),
-        Err(e) => eprintln!("{e}"),
+    use openecraft_core::working_copy::{self, FILE};
+    if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
+        eprintln!("{e}");
     }
 }

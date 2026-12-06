@@ -221,8 +221,8 @@ impl Session {
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
-        // The record of the counter before the files that hold the new ids.
-        self.keep_counter();
+        // The record of the counter before the files that hold the new ids: without it they are not written.
+        self.keep_counter()?;
         if layout::is_manifest(&path) {
             // A new manifest makes a folder of its own: `create` refuses one with other files in it.
             let (path, saved) = if path.is_file() {
@@ -284,8 +284,12 @@ impl Session {
         }
         // The files as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let checked = self.rows_checked;
+        // The record of the counter before the files that hold the new ids: without it the
+        // project stays unsaved and `write_back` reports the error.
         if let Some((key, _)) = &self.working {
-            working_copy::keep_here(prj, key);
+            if working_copy::keep_here(prj, key).is_err() {
+                return;
+            }
         }
         // The client number registered on reading is not in the folder yet.
         let mut base = saved.clone();
@@ -324,9 +328,10 @@ impl Session {
     }
 
     /// Keeps the counter of a working copy in the computer's record.
-    fn keep_counter(&self) {
-        if let (Some((key, _)), Some(prj)) = (&self.working, &self.project) {
-            working_copy::keep_here(prj, key);
+    fn keep_counter(&self) -> Result<(), String> {
+        match (&self.working, &self.project) {
+            (Some((key, _)), Some(prj)) => working_copy::keep_here(prj, key),
+            _ => Ok(()),
         }
     }
 

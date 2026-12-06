@@ -817,22 +817,25 @@ pub fn random() -> u64 {
     }
 }
 
-/// Writes a setting of [`read_setting`]; a failure is logged.
-pub fn write_setting(name: &str, value: &[u8]) {
+/// Writes a setting of [`read_setting`]; a failure is logged and returned.
+pub fn write_setting(name: &str, value: &[u8]) -> Result<(), String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let dir = data_dir("OpenECraft");
-        let (path, tmp) = (dir.join(name), dir.join(format!("{name}.tmp")));
-        if let Err(e) = std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&tmp, value)).and_then(|()| std::fs::rename(&tmp, &path)) {
+        let (path, tmp) = (dir.join(name), dir.join(format!("{name}.{}.tmp", std::process::id())));
+        std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&tmp, value)).and_then(|()| std::fs::rename(&tmp, &path)).map_err(|e| {
             log::error!("Could not write {}: {e}", path.display());
-        }
+            openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e))
+        })
     }
     #[cfg(target_arch = "wasm32")]
     {
         let stored = web_sys::window().and_then(|w| w.local_storage().ok().flatten()).map(|s| s.set_item(&format!("OpenECraft/{name}"), &String::from_utf8_lossy(value)));
-        if !matches!(stored, Some(Ok(()))) {
-            log::error!("Could not write {name} to the local storage");
+        if matches!(stored, Some(Ok(()))) {
+            return Ok(());
         }
+        log::error!("Could not write {name} to the local storage");
+        Err(openecraft_i18n::tr_fmt!("Cannot write {}: {}", name, "local storage"))
     }
 }
 
