@@ -438,25 +438,36 @@ fn files_taken_over_without_the_client_file_keep_the_number_of_the_working_copy(
 }
 
 /// A project with one default object of each kind written to the split files: a page
-/// with a symbol, a wire, a text and a shape, a device, a strip, a plug, a PLC card,
-/// a cable and a harness.
+/// with one of every list of a page, a device, a strip, a plug, a PLC card, a cable, a
+/// harness and a baseline of all of it.
 fn default_objects() -> Project {
+    use crate::model::*;
     let mut prj = Project::default();
     let mut pg = Page { id: prj.new_id(), ..Default::default() };
-    pg.symbols.push(crate::model::SymbolInst { id: prj.new_id(), ..Default::default() });
-    pg.wires.push(crate::model::Wire { id: prj.new_id(), ..Default::default() });
-    pg.texts.push(crate::model::TextItem { id: prj.new_id(), ..Default::default() });
-    pg.shapes.push(crate::model::Shape { id: prj.new_id(), ..Default::default() });
+    pg.symbols.push(SymbolInst { id: prj.new_id(), ..Default::default() });
+    pg.wires.push(Wire { id: prj.new_id(), ..Default::default() });
+    pg.texts.push(TextItem { id: prj.new_id(), ..Default::default() });
+    pg.shapes.push(Shape { id: prj.new_id(), ..Default::default() });
+    pg.dimensions.push(Dimension { id: prj.new_id(), ..Default::default() });
+    pg.images.push(ImageItem { id: prj.new_id(), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: prj.new_id(), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: prj.new_id(), ..Default::default() });
+    pg.junctions.push(Junction { id: prj.new_id(), ..Default::default() });
+    pg.macro_boxes.push(macro_box::MacroBox { id: prj.new_id(), ..Default::default() });
+    pg.structure_boxes.push(structure::StructureBox { id: prj.new_id(), ..Default::default() });
+    pg.moved_lines.push(MovedLine { wire: pg.wires[0].id, ..Default::default() });
     prj.pages.push(pg);
     prj.devices.insert("-K1".into(), Default::default());
     prj.strips.insert("-X1".into(), Default::default());
     prj.plugs.insert("-XS1".into(), Default::default());
     prj.plc_cards.insert("-A1".into(), Default::default());
     let id = prj.new_id();
-    prj.cables.push(crate::model::Cable { id, tag: "-W1".into(), ..Default::default() });
+    prj.cables.push(Cable { id, tag: "-W1".into(), ..Default::default() });
     let id = prj.new_id();
-    prj.harnesses.push(crate::model::harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
+    prj.harnesses.push(harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
     prj.sync_device_ids();
+    let stored = prj.clone();
+    prj.baselines.push(compare::Baseline { name: "Default".into(), project: compare::Stored(stored.into()), ..Default::default() });
     prj
 }
 
@@ -465,18 +476,37 @@ fn default_objects_write_only_their_keys() {
     let prj = default_objects();
     let files = split(&prj).unwrap();
     let page = prj.pages.last().unwrap();
-    let (s, w, t, sh) = (page.symbols[0].id, page.wires[0].id, page.texts[0].id, page.shapes[0].id);
-    let objects = |list: &str, id: u64| format!("  \"{list}\": [\n    {{\n      \"id\": {id}\n    }}\n  ]");
-    let expected = format!("{{\n  \"id\": {},\n  \"name\": \"1\",\n{},\n{},\n{},\n{}\n}}\n", page.id, objects("symbols", s), objects("wires", w), objects("texts", t), objects("shapes", sh));
-    assert_eq!(text(&files, &format!("pages/{}.json", page.id)), expected);
+    let file: serde_json::Value = serde_json::from_slice(&files[&format!("pages/{}.json", page.id)]).unwrap();
+    let lists = ["symbols", "wires", "texts", "shapes", "dimensions", "images", "conn_defs", "cable_defs", "junctions", "macro_boxes", "structure_boxes", "moved_lines"];
+    let keys: Vec<&String> = file.as_object().unwrap().keys().collect();
+    let mut expected: Vec<&str> = ["id", "name"].into_iter().chain(lists).collect();
+    expected.sort();
+    assert_eq!(keys, expected);
+    for list in lists {
+        let objects = file[list].as_array().unwrap();
+        let key = if list == "moved_lines" { "wire" } else { "id" };
+        assert_eq!(objects.len(), 1, "{list}");
+        assert_eq!(objects[0].as_object().unwrap().keys().collect::<Vec<_>>(), [key], "{list}: {}", objects[0]);
+    }
+    let symbol = page.symbols[0].id;
+    assert!(text(&files, &format!("pages/{}.json", page.id)).contains(&format!("  \"symbols\": [\n    {{\n      \"id\": {symbol}\n    }}\n  ],\n")));
     for (folder, tag) in [("devices", "-K1"), ("strips", "-X1"), ("plugs", "-XS1"), ("plc_cards", "-A1")] {
         assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(tag), true)), format!("{{\n  \"{tag}\": {{}}\n}}\n"));
     }
     for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
         assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &id.to_string(), true)), format!("{{\n  \"id\": {id},\n  \"tag\": \"{tag}\"\n}}\n"));
     }
+    // A baseline leaves them out too.
+    let baseline = text(&files, &record_path("data/baselines", &file_stem("Default"), true));
+    for default in ["\"mirror\"", "\"rot\"", "\"color\"", "\"cross_section\"", "\"variant\""] {
+        assert!(!baseline.contains(default), "{default}: {baseline}");
+    }
     // Every value left out is read back as it was.
     assert!(join(&files).unwrap().0 == prj);
+    // The project file and the exchange form keep them.
+    let page = &serde_json::from_str::<serde_json::Value>(&prj.to_json()).unwrap()["pages"][1];
+    assert!(page["symbols"][0].get("rot").is_some() && page.get("description").is_some(), "{page}");
+    assert!(serde_json::to_value(&prj.pages[1]).unwrap()["wires"][0].get("color").is_some());
 }
 
 #[test]
@@ -515,8 +545,10 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
     // Layout 2 wrote every file on one line, the whole numbers of floats with `.0`.
     let prj = project_with_files();
     let files = split(&prj).unwrap();
+    // The records serialized without leaving out their defaults.
+    let (spelled, _) = split_files(&prj, None).unwrap();
     let mut old = Files::new();
-    for (path, content) in &files {
+    for (path, content) in &spelled {
         let content = if path.starts_with(EMBEDDED) {
             content.clone()
         } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("pages/{}.json", pg.id)) {
@@ -530,8 +562,10 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
         };
         old.insert(path.clone(), content);
     }
+    // The values at their default spelled out, as layout 2 wrote them.
     let page = text(&old, &format!("pages/{}.json", prj.pages[1].id));
     assert!(!page.trim_end().contains('\n') && page.contains(".0,"), "{page}");
+    assert!(page.contains("\"rot\":0") && page.contains("\"mirror\":false") && page.contains("\"label\":\"\""), "{page}");
     let (read, conv) = join(&old).unwrap();
     assert!(read == prj && !conv.converted());
     // Written again: the files of this layout.

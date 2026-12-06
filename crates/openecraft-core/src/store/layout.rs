@@ -489,9 +489,11 @@ impl ProjectFolder {
 
     /// Applies the changes of one operation: only the files of the changeset are written
     /// (the index last) and removed, with the rules of [`ProjectFolder::save`]: what
-    /// another program changed is kept and counted. The manifest stays as it is until a
-    /// full save. Needs the project read through [`ProjectFolder::load`] in this process
-    /// (otherwise the files are taken as they are now).
+    /// another program changed is kept and counted. The manifest is raised to
+    /// [`FOLDER_LAYOUT`] before the first write; the first commit after reading files of an
+    /// older layout holds every file (`storage::pages_stale`). Needs the project read
+    /// through [`ProjectFolder::load`] in this process (otherwise the files are taken as
+    /// they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -703,11 +705,12 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
     Ok(())
 }
 
-/// Version of the folder format. 1 and 2 were the split layouts 1 and 2
-/// (`storage::LAYOUT`) without library files, 3 is [`DB_LAYOUT`], 4 the library files
-/// with the split layout 2 (roadmap 3.28), 5 the files of `storage::canonical` (split
-/// layout 3, plan 3.25), with or without library files. A save or commit of an older
-/// folder raises it: the versions before do not take the files of this one.
+/// Version of the folder format. 1 was the split layout 1 without library files; 2 the
+/// split layout 1 with library files, or the split layout 2 (`storage::LAYOUT`) without
+/// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
+/// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
+/// library files. A save or commit of an older folder raises it: the versions before do
+/// not take the files of this one.
 const FOLDER_LAYOUT: u32 = 5;
 
 /// Library files first, the index last, the rest between: the record files lose their

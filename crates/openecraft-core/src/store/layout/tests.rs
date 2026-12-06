@@ -373,11 +373,11 @@ fn library_items_are_files_with_stable_bytes() {
     assert!(!dir.join("data/parts").exists());
     let forms = std::fs::read_to_string(dir.join("data/forms.json")).unwrap();
     assert!(!forms.contains("title_blocks") && !forms.contains("TB1"));
-    // The envelope: fixed order of the keys, one value per line.
+    // The envelope: the order of the canonical writer, one value per line.
     let part = files.iter().find(|f| f.starts_with("library/general/part/")).unwrap();
     let text = std::fs::read_to_string(dir.join(part)).unwrap();
     let keys: Vec<&str> = text.lines().filter(|l| l.starts_with("  \"")).map(|l| l.trim().split('"').nth(1).unwrap()).collect();
-    assert_eq!(keys, ["format", "id", "kind", "standard", "key", "name", "item"]);
+    assert_eq!(keys, ["id", "name", "format", "kind", "standard", "key", "item"]);
     assert!(text.lines().count() > 10 && text.ends_with("}\n"));
     // Reload equal (also the order of the title blocks); a repeated save changes nothing.
     let before = disk(&dir);
@@ -999,14 +999,10 @@ fn a_failed_backup_is_tried_again_the_same_day() {
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
-#[test]
-fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
-    let dir = temp_dir("one-line").join("plant");
-    let prj = demo_project();
-    let folder = ProjectFolder::create(&dir, &prj).unwrap();
-    let manifest = folder.manifest_path.clone();
-    let canonical = disk(&dir);
-    // As layout 2 left it: every JSON file of the project on one line, the manifest of 2.
+/// Makes the canonical files of a folder look as layout 2 wrote them: every JSON file of
+/// the project on one line, the manifest of 2. Returns the canonical files.
+fn to_layout_2(dir: &Path, manifest: &Path) -> BTreeMap<String, Vec<u8>> {
+    let canonical = disk(dir);
     for (rel, content) in canonical.iter().filter(|(rel, _)| rel.ends_with(".json") && (rel.starts_with("pages/") || rel.starts_with("data/") || *rel == INDEX_FILE)) {
         let mut value: serde_json::Value = serde_json::from_slice(content).unwrap();
         if rel == INDEX_FILE {
@@ -1014,7 +1010,16 @@ fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
         }
         std::fs::write(dir.join(rel), serde_json::to_string(&value).unwrap() + "\n").unwrap();
     }
-    std::fs::write(&manifest, r#"{"layout": 2}"#).unwrap();
+    std::fs::write(manifest, r#"{"layout": 2}"#).unwrap();
+    canonical
+}
+
+#[test]
+fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
+    let dir = temp_dir("one-line").join("plant");
+    let prj = demo_project();
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    let canonical = to_layout_2(&dir, &manifest);
     let old = ProjectFolder::open(&manifest).unwrap();
     assert_eq!(old.manifest.layout, 2);
     assert!(old.load().unwrap().project == prj);
@@ -1025,5 +1030,33 @@ fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
     for (rel, content) in canonical.iter().filter(|(rel, _)| rel.starts_with("pages/") || rel.starts_with("data/")) {
         assert!(again.get(rel) == Some(content), "{rel}");
     }
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn the_first_commit_to_a_folder_of_layout_2_writes_every_file_canonically() {
+    use crate::store::{Changeset, ProjectStore};
+    let dir = temp_dir("one-line-commit").join("plant");
+    let prj = demo_project();
+    let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
+    to_layout_2(&dir, &manifest);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "files of an older layout");
+    // One change, as the editor and the command line commit it.
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    store.commit(&Changeset::between_as(Some(&base), &edited, stale).unwrap()).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files = disk(&dir);
+    let json: Vec<_> = files.iter().filter(|(rel, _)| rel.ends_with(".json") && (rel.starts_with("pages/") || rel.starts_with("data/") || *rel == INDEX_FILE)).collect();
+    assert!(json.len() > 10);
+    for (rel, content) in json {
+        let node: storage::canonical::Node = serde_json::from_slice(content).unwrap();
+        assert!(storage::canonical::written(&node) == *content, "{rel}");
+    }
+    assert!(!store.pages_stale(&edited).unwrap());
+    assert!(store.load().unwrap().project == edited);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

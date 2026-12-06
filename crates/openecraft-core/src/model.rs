@@ -972,8 +972,10 @@ pub struct Page {
 
 /// An end of a wire that a move left where it was.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MovedLine {
     pub wire: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub at: P,
 }
 
@@ -2588,31 +2590,49 @@ fn is_unit(v: &f32) -> bool {
     *v == 1.0
 }
 
-/// `skip_serializing_if` of a value at its default that the project files leave out
-/// (plan 3.25), written in the store form only: the exchange form of plugins and tools
-/// keeps it, as before.
+thread_local! {
+    /// Writing the split files ([`split_form`]): values at their default are left out.
+    static SPLIT_FORM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `work` with the values at their default left out, as the split files write them
+/// (plan 3.25). The project file (`.oec`) and the exchange form of plugins and tools
+/// keep them; baselines in the split files leave them out too.
+pub(crate) fn split_form<R>(work: impl FnOnce() -> R) -> R {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SPLIT_FORM.with(|f| f.set(self.0));
+        }
+    }
+    let _restore = Restore(SPLIT_FORM.with(|f| f.replace(true)));
+    work()
+}
+
+/// `skip_serializing_if` of a value at its default that the split files leave out
+/// ([`split_form`]).
 pub(crate) fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
-    structure_refs::storing() && *v == T::default()
+    SPLIT_FORM.with(|f| f.get()) && *v == T::default()
 }
 
 /// [`stored_default`] of a scale of 1.
 fn is_stored_unit(v: &f32) -> bool {
-    structure_refs::storing() && *v == 1.0
+    stored_default(&()) && *v == 1.0
 }
 
 /// [`stored_default`] of the size of a new text ([`TextItem::default`]).
 fn is_text_size(v: &f32) -> bool {
-    structure_refs::storing() && *v == TextItem::default().size
+    stored_default(&()) && *v == TextItem::default().size
 }
 
 /// [`stored_default`] of the offset of a new dimension ([`Dimension::default`]).
 fn is_dimension_offset(v: &f32) -> bool {
-    structure_refs::storing() && *v == Dimension::default().offset
+    stored_default(&()) && *v == Dimension::default().offset
 }
 
 /// [`stored_default`] of the kind of a page read without one ([`Page::default`]).
 fn is_schematic(kind: &PageKind) -> bool {
-    structure_refs::storing() && *kind == PageKind::Schematic
+    stored_default(&()) && *kind == PageKind::Schematic
 }
 
 fn unit() -> f32 {
@@ -2735,6 +2755,7 @@ pub struct ImageItem {
     pub a: P,
     #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub file: document::Document,
     /// Pixel size of the bitmap (keeps the aspect ratio when resized).
     #[serde(skip_serializing_if = "stored_default")]
@@ -2873,15 +2894,18 @@ pub enum JunctionKind {
 #[serde(default)]
 pub struct Junction {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     #[serde(skip_serializing_if = "is_zero")]
     pub kind: JunctionKind,
+    #[serde(skip_serializing_if = "stored_default")]
     pub dir: TeeDir,
     /// T-junction: 1: from the first arm straight to the second arm, then to the stem;
     /// 2: from the second arm straight to the first arm, then to the stem;
     /// 3: from the stem to the first arm, then to the second arm;
     /// 4: from the stem to the second arm, then to the first arm.
     /// The first arm is the left or upper one. Corner: 1 left, 2 right.
+    #[serde(skip_serializing_if = "stored_default")]
     pub variant: u8,
     /// Drawn as a connection dot instead of the directional symbol.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
