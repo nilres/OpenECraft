@@ -7,7 +7,7 @@ use crate::session::Session;
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
 use openecraft_core::storage::merge;
-use openecraft_core::store::{layout, split_folder as folder, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{is_split_index, layout, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -61,7 +61,7 @@ impl OnDisk {
     fn at(path: &Path) -> Option<OnDisk> {
         if path.is_dir() {
             let entries: Vec<PathBuf> = std::fs::read_dir(path).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
-            let found = entries.iter().find(|p| layout::is_manifest(p)).or_else(|| entries.iter().find(|p| folder::is_index(p)))?;
+            let found = entries.iter().find(|p| layout::is_manifest(p)).or_else(|| entries.iter().find(|p| is_split_index(p)))?;
             return OnDisk::at(found);
         }
         let dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
@@ -69,7 +69,7 @@ impl OnDisk {
             return Some(OnDisk { dir, opener: path.to_path_buf(), index: "project.json".into() });
         }
         let index = path.file_name()?.to_string_lossy().into_owned();
-        folder::is_index(path).then(|| OnDisk { dir, opener: path.to_path_buf(), index })
+        is_split_index(path).then(|| OnDisk { dir, opener: path.to_path_buf(), index })
     }
 
     /// The project a file lies in.
@@ -110,7 +110,7 @@ impl OnDisk {
         if layout::is_manifest(&self.opener) {
             Ok(ProjectFolderStore::open(&self.opener)?.load()?.project)
         } else {
-            Ok(folder::open(&self.opener)?.0)
+            Ok(FolderStore::open(&self.opener)?.load()?.project)
         }
     }
 }

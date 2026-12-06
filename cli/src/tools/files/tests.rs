@@ -4,13 +4,18 @@ use crate::testing::{run, session, temp_dir};
 /// The demo project with its first schematic pages in `=PLANT+CAB1`, written as a project
 /// folder; returns the folder.
 fn demo_folder(name: &str) -> PathBuf {
+    demo_as(name, "demo.oecproj")
+}
+
+/// The same project written as `file` (a project folder or a split project) in a folder.
+fn demo_as(name: &str, file: &str) -> PathBuf {
     let dir = temp_dir(name);
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
     for page in ["2", "3"] {
         run(&mut s, "set_page", json!({ "page": page, "function": "PLANT", "location": "CAB1" })).unwrap();
     }
-    run(&mut s, "save_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    run(&mut s, "save_project", json!({ "path": dir.join(file).to_str().unwrap() })).unwrap();
     dir
 }
 
@@ -100,4 +105,9 @@ fn find_device_finds_a_full_tag_and_a_plain_tag() {
     assert_eq!(plain, full);
     let err = run(&mut s, "find_device", json!({ "path": path, "tag": "-K99" })).unwrap_err();
     assert!(err.contains("-K99"), "{err}");
+
+    // A split project: the same records.
+    let split = demo_as("files-find-split", "demo.oecp");
+    let found = run(&mut s, "find_device", json!({ "path": split.to_str().unwrap(), "tag": "-K1" })).unwrap();
+    assert_eq!(found["devices"][0]["places"].as_array().unwrap().len(), places.len(), "{found}");
 }
