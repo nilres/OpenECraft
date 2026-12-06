@@ -31,3 +31,13 @@ fn an_enclosure_set_to_an_existing_device_passes_the_data_check() {
     let layout = "An enclosure or panel item shows a tag other than the name of its device";
     assert!(v["findings"].as_array().unwrap().iter().all(|f| f["message"] != layout), "{v}");
 }
+
+#[test]
+fn a_harness_connector_and_a_cable_accessory_set_to_existing_devices_pass_the_data_check() {
+    let mut s = demo();
+    run(&mut s, "field_add_accessory", json!({ "cable": "-W1", "kind": "gland", "at": "-M1" })).unwrap();
+    run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": "N9", "connectors": "-S1" })).unwrap();
+    let v = run(&mut s, "check_project_data", json!({})).unwrap();
+    let harness = "A harness or a cable accessory shows a tag other than the name of its device";
+    assert!(v["findings"].as_array().unwrap().iter().all(|f| f["message"] != harness), "{v}");
+}
