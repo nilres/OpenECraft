@@ -1,7 +1,9 @@
 //! The reference of an object to a device or a cable by hidden id (roadmap 2.2b PR 3, plan 2.2
 //! decision 6): [`DeviceRef`] and [`CableRef`] are kept in memory beside the tag text, which is
 //! derived from the row of the id (`Project::names`, `Project::cables`) and set only through the
-//! setters of the holder ([`crate::model::SymbolInst::set_tag`], the `set_cable` of the others).
+//! setters of the holder ([`crate::model::SymbolInst::set_tag`], [`crate::model::panel::PanelItem::set_tag`] and
+//! `set_owner_device`, [`crate::model::panel::Enclosure::set_device_tag`] and `set_owner_device`, the `set_cable`
+//! of the cable holders).
 //!
 //! A reference is *bound* when it holds the id of the device or cable whose tag the holder shows,
 //! *unbound* (0) when the text was set and the id not looked up yet. [`crate::Project::bind_devices`]

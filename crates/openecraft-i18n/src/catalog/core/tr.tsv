@@ -79,6 +79,7 @@ Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
 Ampere-hour meter	Amper-saat sayacı
 An address expected instead of {}	{} yerine bir adres bekleniyor
+An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
@@ -540,6 +541,7 @@ Enclosure body	Pano gövdesi
 Enclosure climate	Pano iklimlendirmesi
 Enclosure light	Pano aydınlatması
 Enclosure not found - choose another one in the page properties	Pano bulunamadı - sayfa özelliklerinde başka bir pano seçin
+Enclosures and panel items bound to the device of their tag	Panolar ve pano öğeleri etiketlerinin cihazına bağlandı
 Encoder	Enkoder
 End bracket	Klemens stoperi
 End customer	Son müşteri

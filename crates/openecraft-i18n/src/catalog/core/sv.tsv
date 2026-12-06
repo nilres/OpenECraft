@@ -79,6 +79,7 @@ Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
 An address expected instead of {}	En adress förväntas i stället för {}
+An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 Analog input module	Analog ingångsmodul
 Analog output module	Analog utgångsmodul
@@ -540,6 +541,7 @@ Enclosure body	Skåpstomme
 Enclosure climate	Kapslingsklimat
 Enclosure light	Skåpbelysning
 Enclosure not found - choose another one in the page properties	Kapslingen hittades inte - välj en annan i sidegenskaperna
+Enclosures and panel items bound to the device of their tag	Kapslingar och layoutobjekt bundna till apparaten för sin beteckning
 Encoder	Pulsgivare
 End bracket	Ändstopp
 End customer	Slutkund

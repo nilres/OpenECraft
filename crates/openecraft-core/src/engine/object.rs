@@ -552,11 +552,13 @@ impl TypedOp {
                 // The texts of the pages are not touched by a names op (the ops of a step are checked one
                 // after the other against the texts they captured): a symbol set by text binds to its row,
                 // one bound to a row that changed keeps its id, and [`Project::settle_device_refs`] at the
-                // end of the step makes the row decide the text. Only the holders of the field put are bound:
-                // those of another field whose texts are behind a names op of the step keep their ids.
+                // end of the step makes the row decide the text. Only the holders of the pages put are bound by
+                // text: those of another field whose texts are behind a names op of the step keep their ids. The
+                // layout, the harnesses and the field come after the names in a step, so on undo they are back
+                // before them: their ids are kept, not looked up by text against names not yet restored.
                 match after.name() {
-                    field @ ("pages" | "layout" | "harnesses" | "field") => p.bind_devices_of(field),
-                    "names" | "cables" => p.bind_unbound_devices(),
+                    "pages" => p.bind_devices_of("pages"),
+                    "names" | "cables" | "layout" | "harnesses" | "field" => p.bind_unbound_devices(),
                     _ => {}
                 }
                 if matches!(after.name(), "devices" | "strips" | "plugs" | "plc_cards" | "names") {

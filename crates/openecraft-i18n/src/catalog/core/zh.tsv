@@ -73,6 +73,7 @@ Ammeter, reactive current	电流表，无功电流
 Ampere	安
 Ampere-hour meter	安时计
 An address expected instead of {}	此处应为地址，而不是 {}
+An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An option cannot hide all pages	选项不能隐藏所有页
 Analog input module	模拟量输入模块
 Analog output module	模拟量输出模块
@@ -524,6 +525,7 @@ Enclosure body	柜体
 Enclosure climate	机柜温控
 Enclosure light	机柜照明灯
 Enclosure not found - choose another one in the page properties	未找到机柜 - 请在页属性中选择其他机柜
+Enclosures and panel items bound to the device of their tag	机柜和布局元件已关联到其标识符对应的设备
 Encoder	编码器
 End bracket	终端固定件
 End customer	最终客户

@@ -79,6 +79,7 @@ Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An address expected instead of {}	Odotetaan osoitetta eikä {}
+An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
@@ -540,6 +541,7 @@ Enclosure body	Kotelon runko
 Enclosure climate	Kotelon ilmastointi
 Enclosure light	Kotelon valaisin
 Enclosure not found - choose another one in the page properties	Koteloa ei löydy - valitse toinen sivun ominaisuuksissa
+Enclosures and panel items bound to the device of their tag	Kotelot ja asennusosat sidottu tunnuksensa laitteeseen
 Encoder	Enkooderi
 End bracket	Päätypidike
 End customer	Loppuasiakas

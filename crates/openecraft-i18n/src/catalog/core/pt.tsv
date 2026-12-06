@@ -79,6 +79,7 @@ Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
 An address expected instead of {}	Um endereço é esperado em vez de {}
+An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
 Analog input module	Módulo de entrada analógica
 Analog output module	Módulo de saída analógica
@@ -540,6 +541,7 @@ Enclosure body	Corpo do gabinete
 Enclosure climate	Climatização do gabinete
 Enclosure light	Luminária do gabinete
 Enclosure not found - choose another one in the page properties	Gabinete não encontrado - escolha outro nas propriedades da página
+Enclosures and panel items bound to the device of their tag	Gabinetes e itens do painel vinculados ao dispositivo do seu identificador
 Encoder	Encoder
 End bracket	Suporte final
 End customer	Cliente final
