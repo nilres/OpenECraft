@@ -365,6 +365,9 @@ fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let raw = a.req("name");
         let name = if prj.plc.network(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.network(&name).is_none() {
+            return Err(tr_fmt!("Missing parameter: {}", "name"));
+        }
         if a.flag("remove") {
             if prj.plc.network(&name).is_none() {
                 return Err(tr_fmt!("No bus system {}", name));
