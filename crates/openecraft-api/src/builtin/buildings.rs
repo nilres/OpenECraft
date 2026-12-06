@@ -89,7 +89,8 @@ const PV_PARALLEL: &str = tr_const!("Strings of this kind in parallel (default 1
 const PV_INVERTER: &str = tr_const!("Device tag of the inverter or charge controller");
 const PV_MPPT: &str = tr_const!("Its MPP tracker (input), from 1");
 
-/// The commands that change the project through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_buildings",

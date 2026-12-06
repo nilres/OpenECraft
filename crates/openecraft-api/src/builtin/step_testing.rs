@@ -69,15 +69,14 @@ impl Chain {
         self.done.push(name.into());
     }
 
+    /// Every command of `specs` is in `TYPED`, and each that changes the project made a typed step
+    /// (the commands that only read, [`crate::builtin::effect`] `Read`, make none).
     pub fn covers(&self, specs: &[crate::builtin::CtxSpec]) {
-        self.covers_but(specs, &[]);
-    }
-
-    /// Like [`Chain::covers`], without the commands in `reads`: they only read the project and make no step.
-    pub fn covers_but(&self, specs: &[crate::builtin::CtxSpec], reads: &[&str]) {
-        for s in specs.iter().filter(|s| !reads.contains(&s.name)) {
-            assert!(self.done.iter().any(|d| d == s.name), "{}: no typed step", s.name);
+        for s in specs {
             assert!(crate::builtin::TYPED.contains(&s.name), "{}: not in TYPED", s.name);
+            if crate::builtin::effect(s.name) == crate::Effect::Change {
+                assert!(self.done.iter().any(|d| d == s.name), "{}: no typed step", s.name);
+            }
         }
     }
 }

@@ -28,7 +28,8 @@ const ID: Param = param("id", Kind::Int, tr_const!("Item id"));
 const ROLE: Param = optional("role", Kind::Str, tr_const!("What the box is: device (default), extension (more connection points of a device placed elsewhere) or view (shows connection points a device placed elsewhere already has)"));
 const DIRECTION: Param = optional("direction", Kind::Str, tr_const!("Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)"));
 
-/// The commands that change the project, through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_device_boxes",

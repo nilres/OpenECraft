@@ -33,7 +33,8 @@ const ROOM: &str = tr_const!("Room (location, e.g. +ROOM1)");
 const X: &str = tr_const!("x in the plant in mm");
 const Z: &str = tr_const!("z in the plant (towards the front) in mm");
 
-/// The commands that change the project, through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "plan_symbols",

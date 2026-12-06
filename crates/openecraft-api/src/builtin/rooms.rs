@@ -25,7 +25,8 @@ impl Plugin for Rooms {
     }
 }
 
-/// The commands that change the project through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_rooms",

@@ -95,7 +95,7 @@ const READ: &[&str] = &[
     "detect_floor_plan", "plot", "locate", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
     "integration_status", "preplanning", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
-    "fitting_places", "make_macro", "simulate",
+    "fitting_places", "make_macro", "simulate", "plan_symbols", "trace_wire_routes",
 ];
 
 /// What the built-in command or tool `name` does: `list_…`, `get_…` and the commands of
@@ -286,6 +286,8 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 /// or parts whole (debug and test builds panic; `Plugins::add` refuses a listed command without
 /// a context body). An area moves its commands from its `Spec` table to a `CtxSpec` table,
 /// changes the project through the `Ctx` and adds their names here (docs/architecture.md).
+/// Commands that only read ([`effect`] `Read`) are listed too: they run through a context and
+/// make no step.
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",

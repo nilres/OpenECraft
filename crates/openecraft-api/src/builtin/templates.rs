@@ -24,7 +24,8 @@ impl Plugin for Templates {
 
 const NAME: crate::params::Param = param("name", Kind::Str, tr_const!("Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _"));
 
-/// The commands that change the project through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "get_template",

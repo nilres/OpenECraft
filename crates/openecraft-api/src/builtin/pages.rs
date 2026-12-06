@@ -25,7 +25,8 @@ impl Plugin for Pages {
     }
 }
 
-/// The commands that work through a [`Ctx`]: what they change in the pages and in the section table is typed ops.
+/// The commands that work through a [`Ctx`]: the list commands read through `ctx.project()`, what the
+/// others change in the pages and in the section table is typed ops.
 /// All are listed in `builtin::TYPED`.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
