@@ -558,6 +558,7 @@ The passwords do not match	A jelszavak nem egyeznek
 The project has no devices	A projektben nincsenek készülékek
 The project has no pages	A projektben nincsenek oldalak
 The project has no parts	A projektnek nincsenek alkatrészei
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	A projektkiszolgáló ({}) legfeljebb a(z) {} fájlformátumot fogadja el; a projekt {} formátumú. Frissítse a kiszolgálót.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	A projektek, amelyekre a szerepkör vonatkozik (* és ? helyettesítő karakterként), vesszővel elválasztva; üres: mind
 The registration is closed	A regisztráció le van zárva
 The registration is open	A regisztráció nyitva van

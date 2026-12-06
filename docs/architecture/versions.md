@@ -24,14 +24,31 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
   baseline. Files from before the baseline are converted once, by the converter, on the way in.
 - **Upgrade before opening:** a project in an older format asks the user to upgrade it to the current format. Yes
   makes a backup and upgrades it; no leaves it closed. A project in a newer format than the app is not opened at
-  all, locally or on a server: the app names the version that wrote it and where to get it. Unknown fields of a
-  newer file therefore never need to be kept.
+  all, locally or on a server: the message names the file format of the project, the version of this app and the
+  newest format it opens, and tells the user to update OpenECraft (the table below gives the release that first
+  opens a format). The editor, the command line and MCP tools, the project server
+  and the merge driver refuse it; a recovery copy of a newer format is not restored at start-up. Unknown fields of
+  a newer file therefore never need to be kept.
 - **Git:** the upgrade is a commit of its own ("Upgrade project to format N"), so the diffs of real work stay small.
   Everyone on the team then needs an app that reads format N; the merge driver refuses a file in a format newer
-  than its own and tells the user to update the app, and the merge analysis ([3.31](../roadmap/phase-3-project-file.md#3-31))
+  than its own and tells the user to update the app (it checks `project.format` of the index, `*.oecp` of a split
+  project and `project.json` of a project folder; git runs the driver only on files both sides changed, so an
+  upgrade on one side alone merges without it and is refused when the project is opened), and the merge analysis ([3.31](../roadmap/phase-3-project-file.md#3-31))
   warns before a pull that brings a newer format.
 - **Same version on a server:** a server, and the host of a shared session, accept only clients of their own
   version, and upgrade every project to their format before anyone opens it. Updating a team means updating server
   and clients together.
 - **Support window:** each release is supported for a fixed period. Local installations get a warning when theirs
   ends, not a lock. Usage counts are anonymous and opt-in.
+
+## File formats and releases
+
+Files name no writer version, so this table tells which release a format needs.
+
+| File format | First release that opens it |
+| --- | --- |
+| 0, 1 | 0.1.0 (written by development builds before it) |
+| 2 | 0.1.0, which writes it up to 0.1.5 for projects without the data of format 3 |
+| 3 | 0.1.5 writes its (upstream) format 3 for projects with designations, further aspects, letter codes or mounting planes; the format 3 with hidden object ids is opened from 0.1.6 |
+| 4 to 7 | 0.1.6 (written by its development builds only) |
+| 8 | 0.1.6, which writes it |

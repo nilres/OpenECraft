@@ -1019,6 +1019,7 @@ Go back to before this request: the project and the chat	Вернуться к �
 Go on working locally; Save saves to a local file	Продолжить работу локально; «Сохранить» сохраняет в локальный файл
 Go to page	Перейти к листу
 Goes back by itself while nothing moves it forward	Возвращается само, пока ничто не двигает его вперёд
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Переходит к следующей из всех открытых панелей: вкладки за другими, плавающие панели, панели в собственных окнах и панели, скрытые у края
 Graphic line	Графическая линия
 Graphic rectangle	Графический прямоугольник
 Graphical form	Графическая форма
@@ -1328,6 +1329,7 @@ Macros ({})	Макросы ({})
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
+Main working window	Главное рабочее окно
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
 Maker	Производитель
 Makes the current page content of the option	Делает текущий лист содержимым опции
@@ -1344,6 +1346,7 @@ Markers	Маркеры
 Marking…	Маркировка…
 Marks of items that no longer exist	Отметки элементов, которых больше нет
 Marks of wires that no longer exist	Отметки проводов, которых больше нет
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Отмечает используемое окно как главное рабочее окно, куда попадают открываемые страницы; если отмечено окно панелей, Лист в новом окне тоже помещает лист туда
 Markup	Пометки
 Markup on this page	Пометки на этом листе
 Markup text	Текст пометки
@@ -1497,9 +1500,11 @@ New, empty placement scheme	Новая пустая схема размещен�
 Newer version: {}	Более новая версия: {}
 Next free contact numbers on this device	Следующие свободные номера контактов на этом устройстве
 Next item	Следующий элемент
+Next open pane	Следующая открытая панель
 Next page tab	Следующая вкладка листа
 Next pane	Следующая панель
 Next row	Следующая строка
+Next tab	Следующая вкладка
 Next wire	Следующий провод
 No PLC cards in the project.	В проекте нет плат ПЛК.
 No PLC inputs / outputs placed.	Входы / выходы ПЛК не размещены.
@@ -1731,10 +1736,12 @@ PV array {} lies outside the protection of the air-termination system	Фотоэ
 PV array {} of building {}: {} modules	Фотоэлектрическое поле {} здания {}: {} модулей
 PV array {} of building {}: {} modules, {} kWp	Фотоэлектрическое поле {} здания {}: {} модулей, {} кВт пик
 PV arrays	Фотоэлектрические поля
+Page back to main window	Лист обратно в главное окно
 Page beside the 3D view	Страница рядом с 3D-видом
 Page conditions	Условия листов
 Page graphics	Графика листа
 Page heading	Заголовок листа
+Page in new window	Лист в новом окне
 Page list, devices, parts, panel layout and settings	Список листов, устройства, изделия, компоновка шкафа и настройки
 Page macro	Макрос листа
 Page macro {} inserted as page {}	Макрос листа {} вставлен как лист {}
@@ -1885,8 +1892,10 @@ Press a key…	Нажмите клавишу…
 Pressure: {} bar	Давление: {} bar
 Preview	Предпросмотр
 Previous item	Предыдущий элемент
+Previous open pane	Предыдущая открытая панель
 Previous page tab	Предыдущая вкладка листа
 Previous pane	Предыдущая панель
+Previous tab	Предыдущая вкладка
 Previous wire	Предыдущий провод
 Print	Печать
 Print all pages…	Печать всех листов…
@@ -1937,6 +1946,7 @@ Put the pane back into the main window	Вернуть панель в главн
 Put the pane back into the workspace	Вернуть панель в рабочее пространство
 Puts a pane hidden to an edge back into the workspace	Возвращает скрытую к краю панель в рабочее пространство
 Puts every device of the simulation back to rest and its time to zero	Возвращает все устройства симуляции в состояние покоя и обнуляет её время
+Puts the page back into the main window	Возвращает лист в главное окно
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Quick guide	Краткое руководство
 Quit	Выход
@@ -2335,8 +2345,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Показывает его в другом виде: в компоновке шкафа или на схеме
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Показывает 3D-вид компоновки шкафа в отдельном окне, которое можно перенести на другой монитор и развернуть
 Shows the differences of your version to the open project; selected ones can be taken over	Показывает отличия вашей версии от открытого проекта; выбранные можно перенять
+Shows the next tab of the tabs the pane in use is one of	Показывает следующую вкладку из вкладок, к которым относится используемая панель
 Shows the page and the 3D view side by side in this workspace	Показывает страницу и 3D-вид рядом в этой рабочей области
 Shows the page as a second page in a window of its own, to move to another monitor	Показывает лист как второй лист в отдельном окне, которое можно перенести на другой монитор
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показывает лист в отдельном окне с лентой, которое можно перенести на другой монитор; изменения остаются согласованными с главным окном
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показывает свойства, сохранённые на сервере проектов; вы изменяете их здесь, если имеете право и никто не заблокировал данные проекта
 Shows the window in use full screen; F11 again ends it	Показывает используемое окно во весь экран; повторное F11 выключает режим
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Боковые стенки, задняя стенка, крыша и дно снаружи: вентиляторы, кабельные вводы, вырезы
@@ -2594,6 +2606,7 @@ The properties of the selection in a window beside the page	Свойства в�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тем временем свойства были изменены на сервере проектов. Перезагрузка покажет их; введённое вами будет заменено.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка или монтажное основание; его принадлежности — крюки, зажимы и балласт
 The recalculation keeps frozen routes as long as they are still possible	При пересчёте зафиксированные трассы сохраняются, пока это возможно
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не удалось открыть копию восстановления последнего сеанса; она сохраняется, пока открытый проект не изменится.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Отчёт «Итоги по каналам и рейкам (хлысты)» также перечисляет шины систем сборных шин
 The report as tables and report pages	Протокол в виде таблиц и страниц отчётов
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Лента с вкладкой Файл заменяет меню; Ctrl+Shift+P находит любую команду.

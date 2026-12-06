@@ -558,6 +558,7 @@ The passwords do not match	Hasła nie są zgodne
 The project has no devices	Projekt nie ma urządzeń
 The project has no pages	Projekt nie ma stron
 The project has no parts	Projekt nie ma artykułów
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Serwer projektów ({}) przyjmuje formaty plików do {}; projekt jest w formacie {}. Zaktualizuj serwer.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekty, których dotyczy rola (* i ? jako symbole wieloznaczne), rozdzielone przecinkami; puste: wszystkie
 The registration is closed	Rejestracja jest zamknięta
 The registration is open	Rejestracja jest otwarta

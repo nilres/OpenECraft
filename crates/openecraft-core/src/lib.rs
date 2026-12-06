@@ -5,7 +5,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 pub use openecraft_base::{
-    format_lang, formula, fsys, geom, issue, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, wallscan, xlsx, xml, zip,
+    format_lang, formula, fsys, geom, issue, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, uuid, wallscan, xlsx, xml, zip,
 };
 
 pub mod archive;

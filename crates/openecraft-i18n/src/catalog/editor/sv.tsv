@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Gå tillbaka till läge
 Go on working locally; Save saves to a local file	Fortsätt arbeta lokalt; Spara sparar till en lokal fil
 Go to page	Gå till sidan
 Goes back by itself while nothing moves it forward	Går tillbaka av sig själv så länge ingenting flyttar den framåt
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går till nästa av alla öppna paneler: flikar bakom andra, flytande paneler, paneler i egna fönster och paneler dolda vid en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
 Graphical form	Grafiskt formulär
@@ -1329,6 +1330,7 @@ Macros ({})	Makron ({})
 Macro…	Makro…
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
+Main working window	Huvudarbetsfönster
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
 Makes the current page content of the option	Gör den aktuella sidan till innehåll i alternativet
@@ -1345,6 +1347,7 @@ Markers	Märkningar
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
 Marks of wires that no longer exist	Markeringar för ledningar som inte längre finns
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerar fönstret som används som huvudarbetsfönster, dit sidorna du öppnar går; när ett fönster med paneler är markerat lägger även Sida i nytt fönster sidan där
 Markup	Markering
 Markup on this page	Markeringar på den här sidan
 Markup text	Markeringstext
@@ -1498,9 +1501,11 @@ New, empty placement scheme	Nytt, tomt placeringsschema
 Newer version: {}	Nyare version: {}
 Next free contact numbers on this device	Nästa lediga kontaktnummer på den här apparaten
 Next item	Nästa objekt
+Next open pane	Nästa öppna panel
 Next page tab	Nästa sidflik
 Next pane	Nästa panel
 Next row	Nästa rad
+Next tab	Nästa flik
 Next wire	Nästa ledning
 No PLC cards in the project.	Inga PLC-kort i projektet.
 No PLC inputs / outputs placed.	Inga PLC-ingångar / -utgångar placerade.
@@ -1732,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	Solcellsf�
 PV array {} of building {}: {} modules	Solcellsfält {} i byggnad {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellsfält {} i byggnad {}: {} moduler, {} kWp
 PV arrays	Solcellsfält
+Page back to main window	Sidan tillbaka till huvudfönstret
 Page beside the 3D view	Sidan bredvid 3D-vyn
 Page conditions	Sidvillkor
 Page graphics	Sidgrafik
 Page heading	Sidrubrik
+Page in new window	Sida i nytt fönster
 Page list, devices, parts, panel layout and settings	Sidlista, apparater, artiklar, skåplayout och inställningar
 Page macro	Sidmakro
 Page macro {} inserted as page {}	Sidmakro {} infogat som sida {}
@@ -1886,8 +1893,10 @@ Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
 Previous item	Föregående objekt
+Previous open pane	Föregående öppna panel
 Previous page tab	Föregående sidflik
 Previous pane	Föregående panel
+Previous tab	Föregående flik
 Previous wire	Föregående ledning
 Print	Skriv ut
 Print all pages…	Skriv ut alla sidor…
@@ -1938,6 +1947,7 @@ Put the pane back into the main window	Lägg tillbaka panelen i huvudfönstret
 Put the pane back into the workspace	Lägg tillbaka panelen i arbetsytan
 Puts a pane hidden to an edge back into the workspace	Lägger tillbaka en panel dold mot en kant i arbetsytan
 Puts every device of the simulation back to rest and its time to zero	Återställer varje apparat i simuleringen till vila och dess tid till noll
+Puts the page back into the main window	Lägger tillbaka sidan i huvudfönstret
 Puts the project into the folder it was opened from	Lägger projektet i mappen som det öppnades från
 Quick guide	Snabbguide
 Quit	Avsluta
@@ -2336,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Visar den i den andra vyn: skåplayouten eller schemat
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Visar 3D-vyn av skåpslayouten i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Shows the differences of your version to the open project; selected ones can be taken over	Visar skillnaderna mellan din version och det öppna projektet; valda kan tas över
+Shows the next tab of the tabs the pane in use is one of	Visar nästa flik bland flikarna som panelen som används hör till
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
 Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Visar sidan i ett eget fönster med menyfliksområdet, som kan flyttas till en annan skärm; ändringar hålls i takt med huvudfönstret
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidoväggar, bakvägg, tak och botten sedda utifrån: fläktar, kabelförskruvningar, urtag
@@ -2595,6 +2607,7 @@ The properties of the selection in a window beside the page	Markeringens egenska
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Återställningskopian från den senaste sessionen kunde inte öppnas; den behålls tills det öppna projektet ändras.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summor för kabelkanaler och skenor (stänger) tar även med skenorna i samlingsskenesystemen
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.

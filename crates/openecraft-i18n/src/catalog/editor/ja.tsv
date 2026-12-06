@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	このリクエスト�
 Go on working locally; Save saves to a local file	ローカルで作業を続ける。「保存」はローカルファイルに保存します
 Go to page	ページへ移動
 Goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻る
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	開いているすべてのペインの次へ移動します: ほかのタブの後ろにあるタブ、フローティングペイン、独自のウィンドウにあるペイン、端に隠したペイン
 Graphic line	図形線
 Graphic rectangle	図形四角形
 Graphical form	グラフィカルフォーム
@@ -1305,6 +1306,7 @@ Macros ({})	マクロ ({})
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
 Main part of the device	機器の主部品
+Main working window	メイン作業ウィンドウ
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
 Makes the current page content of the option	現在のページをオプションの内容にします
@@ -1321,6 +1323,7 @@ Markers	マーカー
 Marking…	マーキング…
 Marks of items that no longer exist	存在しなくなったアイテムのマーク
 Marks of wires that no longer exist	存在しなくなった電線のマーク
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	使用中のウィンドウを、開いたページが表示されるメイン作業ウィンドウとしてマークします。ペインのウィンドウをマークした場合は、新しいウィンドウでページもページをそこに表示します
 Markup	マークアップ
 Markup on this page	このページのマークアップ
 Markup text	マークアップテキスト
@@ -1471,9 +1474,11 @@ New, empty placement scheme	新しい空の配置スキーム
 Newer version: {}	新しいバージョン：{}
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next item	次のアイテム
+Next open pane	次の開いているペイン
 Next page tab	次のページタブ
 Next pane	次のペイン
 Next row	次の行
+Next tab	次のタブ
 Next wire	次の電線
 No PLC cards in the project.	プロジェクトに PLC カードがありません。
 No PLC inputs / outputs placed.	PLC 入力 / 出力が配置されていません。
@@ -1703,10 +1708,12 @@ PV array {} lies outside the protection of the air-termination system	PVアレ�
 PV array {} of building {}: {} modules	建物 {1} の PVアレイ {0}：{2} 枚のモジュール
 PV array {} of building {}: {} modules, {} kWp	建物 {1} の PVアレイ {0}：{2} 枚のモジュール、{3} kWp
 PV arrays	PVアレイ
+Page back to main window	ページをメインウィンドウに戻す
 Page beside the 3D view	ページを 3D ビューの横に
 Page conditions	ページ条件
 Page graphics	ページのグラフィック
 Page heading	ページ見出し
+Page in new window	新しいウィンドウでページ
 Page list, devices, parts, panel layout and settings	ページリスト、デバイス、部品、盤レイアウト、設定
 Page macro	ページマクロ
 Page macro {} inserted as page {}	ページマクロ {} をページ {} として挿入しました
@@ -1855,8 +1862,10 @@ Press a key…	キーを押してください…
 Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
 Previous item	前のアイテム
+Previous open pane	前の開いているペイン
 Previous page tab	前のページタブ
 Previous pane	前のペイン
+Previous tab	前のタブ
 Previous wire	前の電線
 Print	印刷
 Print all pages…	すべてのページを印刷…
@@ -1905,6 +1914,7 @@ Put the pane back into the main window	ペインをメインウィンドウに�
 Put the pane back into the workspace	ペインをワークスペースに戻す
 Puts a pane hidden to an edge back into the workspace	端に隠したペインをワークスペースに戻します
 Puts every device of the simulation back to rest and its time to zero	シミュレーションのすべてのデバイスを初期状態に戻し、時間をゼロに戻します
+Puts the page back into the main window	ページをメインウィンドウに戻します
 Puts the project into the folder it was opened from	プロジェクトを開いたフォルダーにプロジェクトを格納します
 Quick guide	クイックガイド
 Quit	終了
@@ -2297,8 +2307,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	もう一方のビューで表示：盤レイアウトまたは回路図
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	盤レイアウトの 3D ビューを独立したウィンドウで表示し、別のモニターに移して最大化できます
 Shows the differences of your version to the open project; selected ones can be taken over	あなたの版と開いているプロジェクトの差分を表示します。選択したものを取り込めます
+Shows the next tab of the tabs the pane in use is one of	使用中のペインが属するタブの次のタブを表示します
 Shows the page and the 3D view side by side in this workspace	このワークスペースでページと 3D ビューを並べて表示します
 Shows the page as a second page in a window of its own, to move to another monitor	ページを2番目のページとして独立したウィンドウで表示し、別のモニターに移せます
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	ページをリボン付きの独立したウィンドウで表示し、別のモニターに移せます。編集はメインウィンドウと同期します
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	プロジェクトサーバーに保存されているプロパティを表示します。権限があり、誰もプロジェクトデータをロックしていなければ、ここで変更できます
 Shows the window in use full screen; F11 again ends it	使用中のウィンドウを全画面表示します。もう一度 F11 で終了します
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	外側から見た側板、背板、天板、底板: ファン、ケーブルグランド、切り欠き
@@ -2552,6 +2564,7 @@ The properties of the selection in a window beside the page	ページの横の�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	その間にプロジェクトサーバーでプロパティが変更されました。再読み込みすると表示されます。入力した内容は置き換えられます。
 The rail or mounting base; its accessories are the hooks, clamps and ballast	レールまたは架台。付属品はフック、クランプ、バラスト
 The recalculation keeps frozen routes as long as they are still possible	再計算では、可能な限り固定されたルートが維持されます
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	前回のセッションの復元コピーを開けませんでした。開いているプロジェクトが変更されるまで保持されます。
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	レポート ダクトとレールの合計 (定尺本数) にブスバーシステムのバーも記載します
 The report as tables and report pages	表とレポートページとしてのレポート
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。

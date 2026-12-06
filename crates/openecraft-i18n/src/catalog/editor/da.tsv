@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Gå tilbage til før de
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
 Goes back by itself while nothing moves it forward	Går selv tilbage, så længe intet bevæger den fremad
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går til det næste af alle åbne paneler: faner bag andre, flydende paneler, paneler i egne vinduer og paneler skjult ved en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
 Graphical form	Grafisk formular
@@ -1329,6 +1330,7 @@ Macros ({})	Makroer ({})
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
+Main working window	Hovedarbejdsvindue
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
@@ -1345,6 +1347,7 @@ Markers	Mærkater
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerer det anvendte vindue som hovedarbejdsvindue, hvor de sider, du åbner, kommer hen; når et vindue med paneler er markeret, lægger Side i nyt vindue også siden der
 Markup	Markering
 Markup on this page	Markeringer på denne side
 Markup text	Markeringstekst
@@ -1498,9 +1501,11 @@ New, empty placement scheme	Nyt, tomt placeringsskema
 Newer version: {}	Nyere version: {}
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
 Next item	Næste element
+Next open pane	Næste åbne panel
 Next page tab	Næste sidefane
 Next pane	Næste panel
 Next row	Næste række
+Next tab	Næste fane
 Next wire	Næste ledning
 No PLC cards in the project.	Ingen PLC-kort i projektet.
 No PLC inputs / outputs placed.	Ingen PLC-indgange / -udgange placeret.
@@ -1732,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	Solcellefe
 PV array {} of building {}: {} modules	Solcellefelt {} i bygning {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellefelt {} i bygning {}: {} moduler, {} kWp
 PV arrays	Solcelleanlæg
+Page back to main window	Siden tilbage til hovedvinduet
 Page beside the 3D view	Siden ved siden af 3D-visningen
 Page conditions	Sidebetingelser
 Page graphics	Sidegrafik
 Page heading	Sideoverskrift
+Page in new window	Side i nyt vindue
 Page list, devices, parts, panel layout and settings	Sideliste, enheder, artikler, tavlelayout og indstillinger
 Page macro	Sidemakro
 Page macro {} inserted as page {}	Sidemakroen {} er indsat som side {}
@@ -1886,8 +1893,10 @@ Press a key…	Tryk på en tast…
 Pressure: {} bar	Tryk: {} bar
 Preview	Forhåndsvisning
 Previous item	Forrige element
+Previous open pane	Forrige åbne panel
 Previous page tab	Forrige sidefane
 Previous pane	Forrige panel
+Previous tab	Forrige fane
 Previous wire	Forrige ledning
 Print	Udskriv
 Print all pages…	Udskriv alle sider…
@@ -1938,6 +1947,7 @@ Put the pane back into the main window	Sæt panelet tilbage i hovedvinduet
 Put the pane back into the workspace	Sæt panelet tilbage i arbejdsområdet
 Puts a pane hidden to an edge back into the workspace	Sætter et panel skjult ved en kant tilbage i arbejdsområdet
 Puts every device of the simulation back to rest and its time to zero	Sætter alle simuleringens enheder tilbage i hvile og dens tid til nul
+Puts the page back into the main window	Sætter siden tilbage i hovedvinduet
 Puts the project into the folder it was opened from	Lægger projektet i den mappe, det blev åbnet fra
 Quick guide	Hurtigvejledning
 Quit	Afslut
@@ -2336,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Viser den i den anden visning: tavlelayoutet eller diagrammet
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Viser 3D-visningen af tavlelayoutet i sit eget vindue, der kan flyttes til en anden skærm og maksimeres
 Shows the differences of your version to the open project; selected ones can be taken over	Viser forskellene mellem din version og det åbne projekt; de valgte kan overtages
+Shows the next tab of the tabs the pane in use is one of	Viser den næste fane af de faner, som det anvendte panel hører til
 Shows the page and the 3D view side by side in this workspace	Viser siden og 3D-visningen side om side i dette arbejdsområde
 Shows the page as a second page in a window of its own, to move to another monitor	Viser siden som anden side i sit eget vindue, der kan flyttes til en anden skærm
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Viser siden i sit eget vindue med båndet, der kan flyttes til en anden skærm; ændringer holdes i takt med hovedvinduet
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Viser de egenskaber, der er gemt på projektserveren; du ændrer dem her, hvis du må, og ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Viser vinduet i brug i fuld skærm; F11 igen afslutter det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidevægge, bagvæg, tag og bund set udefra: ventilatorer, kabelforskruninger, udskæringer
@@ -2595,6 +2607,7 @@ The properties of the selection in a window beside the page	Markeringens egenska
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaberne er i mellemtiden ændret på projektserveren. Genindlæs viser dem; dine indtastninger erstattes.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skinnen eller monteringsfoden; dens tilbehør er kroge, klemmer og ballast
 The recalculation keeps frozen routes as long as they are still possible	Genberegningen bevarer fastlåste føringer, så længe de stadig er mulige
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Gendannelseskopien fra den sidste session kunne ikke åbnes; den bevares, indtil det åbne projekt ændres.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summer for kabelkanaler og skinner (stænger) medtager også skinnerne i samleskinnesystemerne
 The report as tables and report pages	Rapporten som tabeller og rapportsider
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Båndet med fanen Filer erstatter menuerne; Ctrl+Shift+P finder enhver kommando.

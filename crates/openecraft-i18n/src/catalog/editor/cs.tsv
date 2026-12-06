@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Vrátit se do stavu př
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
 Go to page	Přejít na stránku
 Goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Přejde na další ze všech otevřených panelů: karty za jinými, plovoucí panely, panely ve vlastních oknech a panely skryté u okraje
 Graphic line	Grafická čára
 Graphic rectangle	Grafický obdélník
 Graphical form	Grafický formulář
@@ -1329,6 +1330,7 @@ Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
+Main working window	Hlavní pracovní okno
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
 Makes the current page content of the option	Udělá z aktuální stránky obsah volby
@@ -1345,6 +1347,7 @@ Markers	Popisy
 Marking…	Značení…
 Marks of items that no longer exist	Značky prvků, které již neexistují
 Marks of wires that no longer exist	Značky vodičů, které již neexistují
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Označí používané okno jako hlavní pracovní okno, kam jdou stránky, které otevřete; je-li označeno okno panelů, vloží do něj stránku i Stránka v novém okně
 Markup	Značky
 Markup on this page	Značky na této stránce
 Markup text	Text značky
@@ -1498,9 +1501,11 @@ New, empty placement scheme	Nové prázdné schéma umístění
 Newer version: {}	Novější verze: {}
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next item	Další prvek
+Next open pane	Další otevřený panel
 Next page tab	Další karta stránky
 Next pane	Další panel
 Next row	Další řádek
+Next tab	Další karta
 Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
@@ -1732,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	FV pole {}
 PV array {} of building {}: {} modules	FV pole {} budovy {}: {} modulů
 PV array {} of building {}: {} modules, {} kWp	FV pole {} budovy {}: {} modulů, {} kWp
 PV arrays	FV pole
+Page back to main window	Stránka zpět do hlavního okna
 Page beside the 3D view	Stránka vedle 3D pohledu
 Page conditions	Podmínky stránek
 Page graphics	Grafika stránky
 Page heading	Nadpis stránky
+Page in new window	Stránka v novém okně
 Page list, devices, parts, panel layout and settings	Seznam stránek, přístroje, artikly, rozvržení rozváděče a nastavení
 Page macro	Makro stránky
 Page macro {} inserted as page {}	Makro stránky {} vloženo jako stránka {}
@@ -1886,8 +1893,10 @@ Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
 Preview	Náhled
 Previous item	Předchozí prvek
+Previous open pane	Předchozí otevřený panel
 Previous page tab	Předchozí karta stránky
 Previous pane	Předchozí panel
+Previous tab	Předchozí karta
 Previous wire	Předchozí vodič
 Print	Tisknout
 Print all pages…	Tisknout všechny stránky…
@@ -1938,6 +1947,7 @@ Put the pane back into the main window	Vrátit panel zpět do hlavního okna
 Put the pane back into the workspace	Vrátit panel do pracovního prostoru
 Puts a pane hidden to an edge back into the workspace	Vrátí panel skrytý k okraji do pracovního prostoru
 Puts every device of the simulation back to rest and its time to zero	Vrátí každý přístroj simulace do klidu a její čas na nulu
+Puts the page back into the main window	Vrátí stránku zpět do hlavního okna
 Puts the project into the folder it was opened from	Uloží projekt do složky, ze které byl otevřen
 Quick guide	Stručný průvodce
 Quit	Ukončit
@@ -2336,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Zobrazí jej v druhém pohledu: v rozvržení rozváděče nebo ve schématu
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Zobrazí 3D pohled rozvaděče ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Shows the differences of your version to the open project; selected ones can be taken over	Zobrazí rozdíly vaší verze oproti otevřenému projektu; vybrané lze převzít
+Shows the next tab of the tabs the pane in use is one of	Zobrazí další kartu z karet, k nimž patří používaný panel
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
 Shows the page as a second page in a window of its own, to move to another monitor	Zobrazí stránku jako druhou stránku ve vlastním okně, které lze přesunout na jiný monitor
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zobrazí stránku ve vlastním okně s pásem karet, které lze přesunout na jiný monitor; úpravy zůstávají v souladu s hlavním oknem
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the window in use full screen; F11 again ends it	Zobrazí používané okno na celou obrazovku; opětovné F11 to ukončí
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Boční stěny, zadní stěna, střecha a dno při pohledu zvenku: ventilátory, kabelové vývodky, výřezy
@@ -2595,6 +2607,7 @@ The properties of the selection in a window beside the page	Vlastnosti výběru 
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Vlastnosti byly mezitím na projektovém serveru změněny. Načíst znovu je zobrazí; vaše zadání budou nahrazena.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Lišta nebo montážní podstavec; jeho příslušenstvím jsou háky, svorky a zátěž
 The recalculation keeps frozen routes as long as they are still possible	Přepočet zachová zmrazené trasy, dokud jsou možné
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Obnovovací kopii poslední relace nelze otevřít; zůstane zachována, dokud se otevřený projekt nezmění.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Výkaz Součty kanálů a lišt (tyče) uvádí i lišty přípojnicových systémů
 The report as tables and report pages	Zpráva jako tabulky a stránky výkazů
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Pás karet s kartou Soubor nahrazuje nabídky; Ctrl+Shift+P najde libovolný příkaz.

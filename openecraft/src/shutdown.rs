@@ -25,9 +25,9 @@ impl Shutdown {
     pub fn start(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context) -> Self {
         let step = Arc::new(AtomicUsize::new(0));
         let progress = step.clone();
+        // A stored copy this version could not read stays (`Autosave::keeps_stored`).
+        let project = (!autosave.keeps_stored(session)).then(|| session.prj.clone());
         let (previous, store, ready) = autosave.closing();
-        // A project of a newer format leaves no recovery copy: this version would stamp it with its own format.
-        let project = session.newer_format().is_none().then(|| session.prj.clone());
         let (parts, macros) = (parts.clone(), macros.clone());
         let job = Job::start(String::new(), ctx, move || {
             if let Some(previous) = previous {
@@ -35,12 +35,14 @@ impl Shutdown {
             }
             progress.store(1, Ordering::Relaxed);
             let mut prepared = Prepared::default();
-            let packed = project.map(|project| openecraft_core::archive::pack(&project)).unwrap_or_default();
-            if ready {
-                store.store("project", packed.as_bytes().to_vec());
+            if let Some(project) = project {
+                let packed = openecraft_core::archive::pack(&project);
+                if ready {
+                    store.store("project", packed.as_bytes().to_vec());
+                }
+                let project_ok = ready && store.works();
+                prepared.set_string("project_packed", if project_ok { String::new() } else { packed });
             }
-            let project_ok = ready && store.works();
-            prepared.set_string("project_packed", if project_ok { String::new() } else { packed });
             progress.store(2, Ordering::Relaxed);
             if ready {
                 store.store("parts_db", parts.to_json().into_bytes());

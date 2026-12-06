@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Wróć do stanu sprzed 
 Go on working locally; Save saves to a local file	Pracuj dalej lokalnie; Zapisz zapisuje do pliku lokalnego
 Go to page	Przejdź do strony
 Goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Przechodzi do następnego ze wszystkich otwartych paneli: karty za innymi, panele pływające, panele we własnych oknach i panele ukryte przy krawędzi
 Graphic line	Linia graficzna
 Graphic rectangle	Prostokąt graficzny
 Graphical form	Formularz graficzny
@@ -1330,6 +1331,7 @@ Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Główna szyna uziemiająca
 Main part of the device	Główny artykuł urządzenia
+Main working window	Główne okno robocze
 Make the selected elements of this project equal to the compared ones	Ujednolić zaznaczone elementy tego projektu z porównywanymi
 Maker	Producent
 Makes the current page content of the option	Dodaje bieżącą stronę do zawartości opcji
@@ -1346,6 +1348,7 @@ Markers	Oznaczniki
 Marking…	Oznaczanie…
 Marks of items that no longer exist	Znaczniki elementów, które już nie istnieją
 Marks of wires that no longer exist	Znaczniki przewodów, które już nie istnieją
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Oznacza używane okno jako główne okno robocze, do którego trafiają otwierane strony; gdy oznaczone jest okno paneli, także Strona w nowym oknie umieszcza w nim stronę
 Markup	Oznaczenia
 Markup on this page	Adnotacje na tej stronie
 Markup text	Tekst adnotacji
@@ -1499,9 +1502,11 @@ New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
 Newer version: {}	Nowsza wersja: {}
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next item	Następny element
+Next open pane	Następny otwarty panel
 Next page tab	Następna karta strony
 Next pane	Następny panel
 Next row	Następny wiersz
+Next tab	Następna karta
 Next wire	Następny przewód
 No PLC cards in the project.	Brak kart PLC w projekcie.
 No PLC inputs / outputs placed.	Nie umieszczono wejść / wyjść PLC.
@@ -1733,10 +1738,12 @@ PV array {} lies outside the protection of the air-termination system	Pole PV {}
 PV array {} of building {}: {} modules	Pole PV {} budynku {}: {} modułów
 PV array {} of building {}: {} modules, {} kWp	Pole PV {} budynku {}: {} modułów, {} kWp
 PV arrays	Instalacje PV
+Page back to main window	Strona z powrotem w oknie głównym
 Page beside the 3D view	Strona obok widoku 3D
 Page conditions	Warunki stron
 Page graphics	Grafika strony
 Page heading	Nagłówek strony
+Page in new window	Strona w nowym oknie
 Page list, devices, parts, panel layout and settings	Lista stron, urządzenia, artykuły, zabudowa szafy i ustawienia
 Page macro	Makro strony
 Page macro {} inserted as page {}	Makro strony {} wstawiono jako stronę {}
@@ -1887,8 +1894,10 @@ Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
 Previous item	Poprzedni element
+Previous open pane	Poprzedni otwarty panel
 Previous page tab	Poprzednia karta strony
 Previous pane	Poprzedni panel
+Previous tab	Poprzednia karta
 Previous wire	Poprzedni przewód
 Print	Drukuj
 Print all pages…	Drukuj wszystkie strony…
@@ -1939,6 +1948,7 @@ Put the pane back into the main window	Umieść panel z powrotem w oknie główn
 Put the pane back into the workspace	Przywróć panel do obszaru roboczego
 Puts a pane hidden to an edge back into the workspace	Przywraca do obszaru roboczego panel ukryty przy krawędzi
 Puts every device of the simulation back to rest and its time to zero	Przywraca każde urządzenie symulacji do stanu spoczynku, a jej czas do zera
+Puts the page back into the main window	Umieszcza stronę z powrotem w oknie głównym
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Quick guide	Krótki przewodnik
 Quit	Zakończ
@@ -2337,8 +2347,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Pokazuje je w drugim widoku: w zabudowie szafy lub na schemacie
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Pokazuje widok 3D zabudowy szafy we własnym oknie, które można przenieść na inny monitor i zmaksymalizować
 Shows the differences of your version to the open project; selected ones can be taken over	Pokazuje różnice Twojej wersji względem otwartego projektu; wybrane można przejąć
+Shows the next tab of the tabs the pane in use is one of	Pokazuje następną kartę spośród kart, do których należy używany panel
 Shows the page and the 3D view side by side in this workspace	Pokazuje stronę i widok 3D obok siebie w tym obszarze roboczym
 Shows the page as a second page in a window of its own, to move to another monitor	Pokazuje stronę jako drugą stronę we własnym oknie, które można przenieść na inny monitor
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Pokazuje stronę we własnym oknie ze wstążką, do przeniesienia na inny monitor; zmiany pozostają zgodne z oknem głównym
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Pokazuje właściwości zapisane na serwerze projektów; zmieniasz je tutaj, jeśli masz do tego prawo i nikt nie zablokował danych projektu
 Shows the window in use full screen; F11 again ends it	Pokazuje używane okno na pełnym ekranie; ponowne F11 to kończy
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Ściany boczne, ściana tylna, dach i dno widziane z zewnątrz: wentylatory, dławiki kablowe, wycięcia
@@ -2596,6 +2608,7 @@ The properties of the selection in a window beside the page	Właściwości zazna
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	W międzyczasie właściwości zostały zmienione na serwerze projektów. Wczytaj ponownie pokazuje je; Twoje wpisy zostaną zastąpione.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Szyna lub podstawa montażowa; jej akcesoria to haki, zaciski i balast
 The recalculation keeps frozen routes as long as they are still possible	Ponowne obliczanie zachowuje zamrożone trasy, dopóki są one możliwe
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Nie można otworzyć kopii odzyskiwania z ostatniej sesji; jest zachowana, dopóki otwarty projekt się nie zmieni.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raport Sumy kanałów i szyn (sztangi) wymienia też szyny systemów szyn zbiorczych
 The report as tables and report pages	Protokół jako tabele i strony raportów
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Wstążka z kartą Plik zastępuje menu; Ctrl+Shift+P znajduje dowolne polecenie.

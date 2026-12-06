@@ -920,7 +920,6 @@ yes	ja	oui	sí
 {} parts	{} Artikel	{} articles	{} artículos
 {} symbols	{} Symbole	{} symboles	{} símbolos
 {} users	{} Benutzer	{} utilisateurs	{} usuarios
-{} was written by a newer version (format {}): open it with that version	{} wurde von einer neueren Version geschrieben (Format {}): Öffnen Sie sie mit dieser Version	{} a été écrit par une version plus récente (format {}) : ouvrez-le avec cette version	{} fue escrito por una versión más reciente (formato {}): ábralo con esa versión
 {} wires	{} Leitungen	{} fils	{} hilos
 {}, together with the wire to {}	{}, zusammen mit der Leitung nach {}	{}, avec le fil vers {}	{}, junto con el cable hacia {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo

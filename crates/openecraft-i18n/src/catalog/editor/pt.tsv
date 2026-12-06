@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Voltar ao estado anteri
 Go on working locally; Save saves to a local file	Continuar trabalhando localmente; Salvar salva em um arquivo local
 Go to page	Ir para a página
 Goes back by itself while nothing moves it forward	Retorna sozinho enquanto nada o move para a frente
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Vai para o próximo de todos os painéis abertos: guias atrás de outras, painéis flutuantes, painéis em janelas próprias e painéis ocultos em uma borda
 Graphic line	Linha gráfica
 Graphic rectangle	Retângulo gráfico
 Graphical form	Formulário gráfico
@@ -1329,6 +1330,7 @@ Macros ({})	Macros ({})
 Macro…	Macro…
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
+Main working window	Janela de trabalho principal
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
 Makes the current page content of the option	Torna a página atual conteúdo da opção
@@ -1345,6 +1347,7 @@ Markers	Marcadores
 Marking…	Marcação…
 Marks of items that no longer exist	Marcas de itens que não existem mais
 Marks of wires that no longer exist	Marcas de fios que não existem mais
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Marca a janela em uso como janela de trabalho principal, para onde vão as páginas que você abre; quando uma janela de painéis está marcada, Página em nova janela também coloca a página nela
 Markup	Marcação
 Markup on this page	Marcações nesta página
 Markup text	Texto de marcação
@@ -1498,9 +1501,11 @@ New, empty placement scheme	Novo esquema de posicionamento vazio
 Newer version: {}	Versão mais recente: {}
 Next free contact numbers on this device	Próximos números de contato livres neste dispositivo
 Next item	Próximo item
+Next open pane	Próximo painel aberto
 Next page tab	Próxima guia de página
 Next pane	Próximo painel
 Next row	Próxima linha
+Next tab	Próxima guia
 Next wire	Próximo fio
 No PLC cards in the project.	Nenhum cartão de CLP no projeto.
 No PLC inputs / outputs placed.	Nenhuma entrada / saída de CLP posicionada.
@@ -1732,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	O arranjo 
 PV array {} of building {}: {} modules	Arranjo FV {} do edifício {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	Arranjo FV {} do edifício {}: {} módulos, {} kWp
 PV arrays	Sistemas fotovoltaicos
+Page back to main window	Página de volta à janela principal
 Page beside the 3D view	Página ao lado da vista 3D
 Page conditions	Condições de página
 Page graphics	Gráficos da página
 Page heading	Título da página
+Page in new window	Página em nova janela
 Page list, devices, parts, panel layout and settings	Lista de páginas, dispositivos, peças, layout do painel e configurações
 Page macro	Macro de página
 Page macro {} inserted as page {}	Macro de página {} inserida como página {}
@@ -1886,8 +1893,10 @@ Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
 Preview	Pré-visualização
 Previous item	Item anterior
+Previous open pane	Painel aberto anterior
 Previous page tab	Guia de página anterior
 Previous pane	Painel anterior
+Previous tab	Guia anterior
 Previous wire	Fio anterior
 Print	Imprimir
 Print all pages…	Imprimir todas as páginas…
@@ -1938,6 +1947,7 @@ Put the pane back into the main window	Colocar o painel de volta na janela princ
 Put the pane back into the workspace	Devolver o painel ao espaço de trabalho
 Puts a pane hidden to an edge back into the workspace	Devolve ao espaço de trabalho um painel oculto em uma borda
 Puts every device of the simulation back to rest and its time to zero	Coloca todos os dispositivos da simulação de volta em repouso e zera o tempo dela
+Puts the page back into the main window	Coloca a página de volta na janela principal
 Puts the project into the folder it was opened from	Coloca o projeto na pasta da qual ele foi aberto
 Quick guide	Guia rápido
 Quit	Sair
@@ -2336,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Mostra-o na outra vista: o layout do painel ou o esquema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Mostra a vista 3D do layout do painel numa janela própria, para mover para outro monitor e maximizar
 Shows the differences of your version to the open project; selected ones can be taken over	Mostra as diferenças da sua versão em relação ao projeto aberto; as selecionadas podem ser adotadas
+Shows the next tab of the tabs the pane in use is one of	Mostra a próxima guia das guias das quais o painel em uso faz parte
 Shows the page and the 3D view side by side in this workspace	Mostra a página e a vista 3D lado a lado neste espaço de trabalho
 Shows the page as a second page in a window of its own, to move to another monitor	Mostra a página como segunda página em uma janela própria, para mover para outro monitor
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Mostra a página numa janela própria com a faixa de opções, para mover para outro monitor; as edições ficam em sincronia com a janela principal
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra as propriedades salvas no servidor de projetos; você as altera aqui se tiver permissão e se ninguém tiver bloqueado os dados do projeto
 Shows the window in use full screen; F11 again ends it	Mostra a janela em uso em ecrã inteiro; F11 novamente termina
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Paredes laterais, parede traseira, teto e fundo vistos de fora: ventiladores, prensa-cabos, recortes
@@ -2595,6 +2607,7 @@ The properties of the selection in a window beside the page	As propriedades da s
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	As propriedades foram alteradas no servidor de projetos nesse meio-tempo. Recarregar as mostra; o que você digitou é substituído.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	O trilho ou a base de montagem; seus acessórios são os ganchos, grampos e lastro
 The recalculation keeps frozen routes as long as they are still possible	O recálculo mantém as rotas congeladas enquanto ainda forem possíveis
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Não foi possível abrir a cópia de recuperação da última sessão; ela é mantida até que o projeto aberto mude.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	O relatório Totais de canaletas e trilhos (barras) lista também as barras dos sistemas de barramentos
 The report as tables and report pages	O relatório como tabelas e páginas de relatório
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A faixa de opções com a guia Arquivo substitui os menus; Ctrl+Shift+P encontra qualquer comando.

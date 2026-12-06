@@ -1294,6 +1294,7 @@ Go back to before this request: the project and the chat	Zum Stand vor dieser An
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
 Go to page	Zur Seite	Aller à la page	Ir a la página
 Goes back by itself while nothing moves it forward	Fährt von selbst zurück, solange nichts sie vorwärts bewegt	Revient de lui-même tant que rien ne le fait avancer	Vuelve por sí solo mientras nada lo mueve hacia delante
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Wechselt zum nächsten aller offenen Fenster: Registerkarten hinter anderen, schwebende Fenster, Fenster in eigenen Programmfenstern und an einen Rand ausgeblendete Fenster	Passe au panneau suivant parmi tous les panneaux ouverts : onglets derrière d'autres, panneaux flottants, panneaux dans leur propre fenêtre et panneaux masqués sur un bord	Pasa al siguiente de todos los paneles abiertos: pestañas detrás de otras, paneles flotantes, paneles en ventanas propias y paneles ocultos en un borde
 Graphic	Grafik	Graphique	Gráfico
 Graphic line	Grafische Linie	Ligne graphique	Línea gráfica
 Graphic rectangle	Grafisches Rechteck	Rectangle graphique	Rectángulo gráfico
@@ -1653,6 +1654,7 @@ Macros ({})	Makros ({})	Macros ({})	Macros ({})
 Macro…	Makro…	Macro…	Macro…
 Main earthing busbar	Haupterdungsschiene	Borne principale de terre	Barra principal de tierra
 Main part of the device	Hauptartikel des Betriebsmittels	Article principal du matériel	Artículo principal del equipo
+Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make rooms	Räume anlegen	Créer les pièces	Crear salas
 Make the selected elements of this project equal to the compared ones	Die ausgewählten Elemente dieses Projekts den verglichenen angleichen	Rendre les éléments sélectionnés de ce projet identiques à ceux comparés	Igualar los elementos seleccionados de este proyecto a los comparados
 Maker	Hersteller	Fabricant	Fabricante
@@ -1672,6 +1674,7 @@ Markers	Beschriftungen	Repères	Marcadores
 Marking…	Beschriftung…	Marquage…	Marcado…
 Marks of items that no longer exist	Markierungen von Teilen, die es nicht mehr gibt	Marques d'éléments qui n'existent plus	Marcas de elementos que ya no existen
 Marks of wires that no longer exist	Markierungen von Drähten, die es nicht mehr gibt	Marques de fils qui n'existent plus	Marcas de cables que ya no existen
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markiert das verwendete Programmfenster als Hauptarbeitsfenster, in das die Seiten kommen, die Sie öffnen; ist ein Programmfenster mit Fenstern markiert, legt auch Seite in neuem Programmfenster die Seite dorthin	Marque la fenêtre utilisée comme fenêtre de travail principale, où vont les pages que vous ouvrez ; quand une fenêtre de panneaux est marquée, Page dans une nouvelle fenêtre y met aussi la page	Marca la ventana en uso como ventana de trabajo principal, a la que van las páginas que abra; cuando está marcada una ventana de paneles, Página en una ventana nueva también pone la página allí
 Markup	Markierung	Annotation	Marcado
 Markup on this page	Markierungen auf dieser Seite	Annotations sur cette page	Marcas en esta página
 Markup text	Markierungstext	Texte d'annotation	Texto de la marca
@@ -1855,10 +1858,12 @@ New, empty placement scheme	Neues, leeres Platzierungsschema	Nouveau schéma de 
 Newer version: {}	Neuere Version: {}	Version plus récente : {}	Versión más reciente: {}
 Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem Betriebsmittel	Prochains numéros de contact libres sur cet appareil	Próximos números de contacto libres en este dispositivo
 Next item	Nächstes Teil	Élément suivant	Elemento siguiente
+Next open pane	Nächstes offenes Fenster	Panneau ouvert suivant	Siguiente panel abierto
 Next page tab	Nächste Seitenregisterkarte	Onglet de page suivant	Pestaña de página siguiente
 Next pane	Nächstes Fenster	Panneau suivant	Panel siguiente
 Next routing of the connection symbol to place	Nächste Verlegung des zu platzierenden Verbindungssymbols	Cheminement suivant du symbole de liaison à placer	Siguiente tendido del símbolo de conexión que se va a colocar
 Next row	Nächste Zeile	Ligne suivante	Fila siguiente
+Next tab	Nächste Registerkarte	Onglet suivant	Pestaña siguiente
 Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
@@ -2321,8 +2326,10 @@ Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
 Previous item	Vorheriges Teil	Élément précédent	Elemento anterior
+Previous open pane	Vorheriges offenes Fenster	Panneau ouvert précédent	Panel abierto anterior
 Previous page tab	Vorherige Seitenregisterkarte	Onglet de page précédent	Pestaña de página anterior
 Previous pane	Vorheriges Fenster	Panneau précédent	Panel anterior
+Previous tab	Vorherige Registerkarte	Onglet précédent	Pestaña anterior
 Previous wire	Vorheriger Draht	Fil précédent	Cable anterior
 Print	Drucken	Imprimer	Imprimir
 Print all pages…	Alle Seiten drucken…	Imprimer toutes les pages…	Imprimir todas las páginas…
@@ -2857,6 +2864,7 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Zeigt es in der anderen Ansicht: im Schaltschrankaufbau oder im Schaltplan	Le montre dans l'autre vue : l'implantation d'armoire ou le schéma	Lo muestra en la otra vista: el diseño del armario o el esquema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Zeigt die 3D-Ansicht des Schaltschrankaufbaus in einem eigenen Programmfenster, das auf einen anderen Monitor verschoben und maximiert werden kann	Affiche la vue 3D de l'implantation d'armoire dans sa propre fenêtre, à déplacer sur un autre écran et à agrandir	Muestra la vista 3D del montaje del armario en una ventana propia, para moverla a otro monitor y maximizarla
 Shows the differences of your version to the open project; selected ones can be taken over	Zeigt die Unterschiede Ihrer Fassung zum geöffneten Projekt; ausgewählte können übernommen werden	Affiche les différences entre votre version et le projet ouvert ; celles sélectionnées peuvent être reprises	Muestra las diferencias de su versión con el proyecto abierto; las seleccionadas se pueden adoptar
+Shows the next tab of the tabs the pane in use is one of	Zeigt die nächste Registerkarte der Registerkarten, zu denen das verwendete Fenster gehört	Affiche l'onglet suivant parmi les onglets dont fait partie le panneau utilisé	Muestra la pestaña siguiente de las pestañas a las que pertenece el panel en uso
 Shows the page and the 3D view side by side in this workspace	Zeigt die Seite und die 3D-Ansicht in diesem Arbeitsbereich nebeneinander	Affiche la page et la vue 3D côte à côte dans cet espace de travail	Muestra la página y la vista 3D una al lado de la otra en este espacio de trabajo
 Shows the page as a second page in a window of its own, to move to another monitor	Zeigt die Seite als zweite Seite in einem eigenen Programmfenster, das auf einen anderen Monitor verschoben werden kann	Affiche la page comme deuxième page dans sa propre fenêtre, à déplacer sur un autre écran	Muestra la página como segunda página en una ventana propia, para moverla a otro monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zeigt die Seite in einem eigenen Programmfenster mit dem Menüband, das auf einen anderen Monitor verschoben werden kann; Änderungen bleiben mit dem Hauptfenster im Gleichschritt	Affiche la page dans sa propre fenêtre avec le ruban, à déplacer sur un autre écran ; les modifications restent synchronisées avec la fenêtre principale	Muestra la página en su propia ventana con la cinta, para moverla a otro monitor; los cambios siguen sincronizados con la ventana principal
@@ -3195,6 +3203,7 @@ The properties of the selection in a window beside the page	Die Eigenschaften de
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Die Eigenschaften wurden inzwischen auf dem Projektserver geändert. Neu laden zeigt sie; Ihre Eingaben werden ersetzt.	Les propriétés ont été modifiées entre-temps sur le serveur de projets. Recharger les affiche ; vos saisies sont remplacées.	Las propiedades se han cambiado entretanto en el servidor de proyectos. Recargar las muestra; sus entradas se reemplazan.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Die Schiene oder Unterkonstruktion; ihr Zubehör sind Haken, Klemmen und Ballast	Le rail ou le support ; ses accessoires sont les crochets, les brides et le lest	El perfil o soporte; sus accesorios son los ganchos, las grapas y el lastre
 The recalculation keeps frozen routes as long as they are still possible	Die Neuberechnung behält eingefrorene Verlegungen bei, solange sie möglich sind	Le recalcul conserve les tracés figés tant qu'ils restent possibles	El recálculo mantiene los recorridos congelados mientras sigan siendo posibles
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Die Wiederherstellungskopie der letzten Sitzung konnte nicht geöffnet werden; sie bleibt erhalten, bis sich das geöffnete Projekt ändert.	La copie de récupération de la dernière session n'a pas pu être ouverte ; elle est conservée jusqu'à ce que le projet ouvert change.	No se pudo abrir la copia de recuperación de la última sesión; se conserva hasta que cambie el proyecto abierto.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Der Bericht Summen Kabelkanäle und Tragschienen (Stangen) führt auch die Schienen der Sammelschienensysteme auf	Le rapport Totaux des goulottes et rails (barres) liste aussi les barres des systèmes de barres	El informe Totales de canaletas y carriles (barras) lista también las pletinas de los sistemas de pletinas
 The report as tables and report pages	Der Bericht als Tabellen und Auswertungsseiten	Le rapport sous forme de tableaux et de pages de rapport	El informe como tablas y páginas de informe
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Das Menüband mit der Registerkarte Datei ersetzt die Menüs; Strg+Umschalt+P findet jeden Befehl.	Le ruban avec l'onglet Fichier remplace les menus ; Ctrl+Maj+P trouve n'importe quelle commande.	La cinta de opciones con la pestaña Archivo sustituye a los menús; Ctrl+Mayús+P encuentra cualquier comando.

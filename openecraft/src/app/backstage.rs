@@ -200,7 +200,7 @@ impl App {
                 ui.label(v);
                 ui.end_row();
             }
-            // Values of a newer file or of a removed property: kept and written back, read only.
+            // Values of a removed property or a plugin: kept and written back, read only.
             if unknown > 0 {
                 ui.label(RichText::new(tr("Unreadable property values")).strong());
                 ui.label(unknown.to_string()).on_hover_text(tr("Kept in the file and written back, but this version cannot show them"));

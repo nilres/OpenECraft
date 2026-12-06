@@ -1020,6 +1020,7 @@ Go back to before this request: the project and the chat	Visszatérés a kérés
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
 Goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Az összes nyitott panel közül a következőre lép: mások mögötti lapok, lebegő panelek, saját ablakban lévő panelek és szélre elrejtett panelek
 Graphic line	Grafikus vonal
 Graphic rectangle	Grafikus téglalap
 Graphical form	Grafikus űrlap
@@ -1329,6 +1330,7 @@ Macros ({})	Makrók ({})
 Macro…	Makró…
 Main earthing busbar	Fő földelősín
 Main part of the device	Az eszköz fő alkatrésze
+Main working window	Fő munkaablak
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
 Makes the current page content of the option	Az aktuális oldalt az opció tartalmává teszi
@@ -1345,6 +1347,7 @@ Markers	Feliratok
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
 Marks of wires that no longer exist	Már nem létező vezetékek jelölései
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	A használt ablakot fő munkaablakként jelöli meg, ahová a megnyitott oldalak kerülnek; ha panelek ablaka van megjelölve, az Oldal új ablakban is oda teszi az oldalt
 Markup	Jelölés
 Markup on this page	Korrektúra ezen az oldalon
 Markup text	Korrektúraszöveg
@@ -1498,9 +1501,11 @@ New, empty placement scheme	Új, üres elhelyezési séma
 Newer version: {}	Újabb verzió: {}
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next item	Következő elem
+Next open pane	Következő nyitott panel
 Next page tab	Következő oldallap
 Next pane	Következő panel
 Next row	Következő sor
+Next tab	Következő lap
 Next wire	Következő vezeték
 No PLC cards in the project.	Nincsenek PLC-kártyák a projektben.
 No PLC inputs / outputs placed.	Nincsenek elhelyezett PLC-bemenetek / -kimenetek.
@@ -1732,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
 Page graphics	Oldalgrafika
 Page heading	Oldalcím
+Page in new window	Oldal új ablakban
 Page list, devices, parts, panel layout and settings	Oldallista, készülékek, alkatrészek, szekrényelrendezés és beállítások
 Page macro	Oldalmakró
 Page macro {} inserted as page {}	A(z) {} oldalmakró beszúrva {}. oldalként
@@ -1886,8 +1893,10 @@ Press a key…	Nyomjon le egy billentyűt…
 Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
 Previous item	Előző elem
+Previous open pane	Előző nyitott panel
 Previous page tab	Előző oldallap
 Previous pane	Előző panel
+Previous tab	Előző lap
 Previous wire	Előző vezeték
 Print	Nyomtatás
 Print all pages…	Összes oldal nyomtatása…
@@ -1938,6 +1947,7 @@ Put the pane back into the main window	A panel visszahelyezése a főablakba
 Put the pane back into the workspace	A panel visszahelyezése a munkaterületre
 Puts a pane hidden to an edge back into the workspace	Egy szélre rejtett panelt visszahelyez a munkaterületre
 Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
+Puts the page back into the main window	Visszateszi az oldalt a főablakba
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Quick guide	Gyors útmutató
 Quit	Kilépés
@@ -2336,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Megmutatja a másik nézetben: a szekrényelrendezésben vagy a kapcsolási rajzon
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	A szekrényelrendezés 3D nézetét saját ablakban mutatja, amely másik monitorra helyezhető és teljes méretűre nagyítható
 Shows the differences of your version to the open project; selected ones can be taken over	Megmutatja a változata eltéréseit a megnyitott projekttől; a kijelöltek átvehetők
+Shows the next tab of the tabs the pane in use is one of	Megjeleníti a következő lapot azok közül a lapok közül, amelyekhez a használt panel tartozik
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
 Shows the page as a second page in a window of its own, to move to another monitor	Az oldalt második oldalként mutatja saját ablakban, amely másik monitorra helyezhető
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Az oldalt saját ablakban mutatja a menüszalaggal, másik monitorra helyezhető; a szerkesztések összhangban maradnak a főablakkal
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the window in use full screen; F11 again ends it	A használt ablakot teljes képernyőn mutatja; újabb F11 kilép belőle
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Oldalfalak, hátfal, tető és fenék kívülről nézve: ventilátorok, kábeltömszelencék, kivágások
@@ -2595,6 +2607,7 @@ The properties of the selection in a window beside the page	A kijelölés tulajd
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	A tulajdonságokat időközben módosították a projektszerveren. Az újratöltés megmutatja őket; a beírt adatok lecserélődnek.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	A sín vagy szerelőtalp; tartozékai a kampók, szorítók és ballaszt
 The recalculation keeps frozen routes as long as they are still possible	Az újraszámítás megtartja a rögzített nyomvonalakat, amíg lehetséges
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Az előző munkamenet helyreállítási másolata nem nyitható meg; megmarad, amíg a megnyitott projekt meg nem változik.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	A(z) Csatornák és sínek összesítője (szálak) jelentés a gyűjtősínrendszerek sínjeit is felsorolja
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A Fájl lappal rendelkező menüszalag felváltja a menüket; a Ctrl+Shift+P bármely parancsot megtalál.

@@ -148,6 +148,20 @@ struct Index {
     project: Fields,
 }
 
+/// Calls `f` with the fields of the project that the index `content` holds and returns
+/// the index with them as `f` left them (`storage::library`: the ids and the layers of
+/// the library items).
+pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String, Raw>) -> Result<T, String>) -> Result<(Vec<u8>, T), String> {
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    let out = f(&mut index.project)?;
+    Ok((canonical(&index)?, out))
+}
+
+/// The fields of the project that the index `content` holds, read without writing it again.
+pub(crate) fn index_fields(content: &[u8]) -> Result<BTreeMap<String, Raw>, String> {
+    serde_json::from_slice::<Index>(content).map(|index| index.project).map_err(|e| e.to_string())
+}
+
 /// The files [`split_since`] left out: they are as the project before has them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Kept {
@@ -194,6 +208,12 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 /// Whether the index is of an older layout or format than this version writes (or cannot be read).
 pub(crate) fn older(index: Option<&[u8]>) -> bool {
     head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
+}
+
+/// D-R5: an index on disk of a newer format (another program rewrote it) gets nothing
+/// of this version written over or beside it.
+pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
+    head(index).map_or(Ok(()), |(_, format)| archive::refuse_newer(format))
 }
 
 /// The layout and the format an index names (none: it cannot be read).
@@ -270,6 +290,10 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
+    if let Some(last) = last.filter(|last| last.library_ids != prj.library_ids) {
+        let other = library::fields_with_other_ids(&last.library_ids, &prj.library_ids);
+        kept.fields.retain(|field| !other.contains(field));
+    }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
     let rows = Rows::of_project(prj);

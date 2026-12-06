@@ -837,7 +837,6 @@ yes	はい
 {} parts	{} 個の部品
 {} symbols	{} 個のシンボル
 {} users	ユーザー {} 人
-{} was written by a newer version (format {}): open it with that version	{} は新しいバージョンで書き込まれました（形式 {}）：そのバージョンで開いてください
 {} wires	{} 本の電線
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} は床置きではありません。床置き部品を選択してください

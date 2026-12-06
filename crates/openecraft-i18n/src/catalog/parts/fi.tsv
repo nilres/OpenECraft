@@ -561,6 +561,7 @@ The passwords do not match	Salasanat eivät täsmää
 The project has no devices	Projektissa ei ole laitteita
 The project has no pages	Projektissa ei ole sivuja
 The project has no parts	Projektissa ei ole osia
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektipalvelin ({}) hyväksyy tiedostomuodot {} asti; projekti on muodossa {}. Päivitä palvelin.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projektit, joita rooli koskee (* ja ? jokerimerkkeinä), pilkuilla erotettuina; tyhjä: kaikki
 The registration is closed	Rekisteröityminen on suljettu
 The registration is open	Rekisteröityminen on avoinna

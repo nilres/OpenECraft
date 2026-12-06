@@ -1006,6 +1006,7 @@ Go back to before this request: the project and the chat	回到此请求之前�
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
 Go to page	转到页
 Goes back by itself while nothing moves it forward	没有设备使其前进时自行返回
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	转到所有打开窗格中的下一个：其他选项卡后面的选项卡、浮动窗格、单独窗口中的窗格以及隐藏到边缘的窗格
 Graphic line	图形线
 Graphic rectangle	图形矩形
 Graphical form	图形表格
@@ -1306,6 +1307,7 @@ Macros ({})	宏 ({})
 Macro…	宏…
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
+Main working window	主工作窗口
 Make the selected elements of this project equal to the compared ones	使此项目中的所选元素与比较对象一致
 Maker	制造商
 Makes the current page content of the option	将当前页设为该选项的内容
@@ -1322,6 +1324,7 @@ Markers	标记
 Marking…	标记…
 Marks of items that no longer exist	已不存在的元件的标记
 Marks of wires that no longer exist	已不存在的导线的标记
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	将正在使用的窗口标记为主工作窗口，您打开的页面都会进入该窗口；标记的是窗格窗口时，在新窗口中显示页面也会把页面放到该窗口
 Markup	标记
 Markup on this page	此页上的标记
 Markup text	标记文本
@@ -1472,9 +1475,11 @@ New, empty placement scheme	新的空放置方案
 Newer version: {}	较新版本：{}
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next item	下一个元件
+Next open pane	下一个打开的窗格
 Next page tab	下一个页选项卡
 Next pane	下一个窗格
 Next row	下一行
+Next tab	下一个选项卡
 Next wire	下一条导线
 No PLC cards in the project.	项目中没有 PLC 卡件。
 No PLC inputs / outputs placed.	未放置 PLC 输入 / 输出。
@@ -1704,10 +1709,12 @@ PV array {} lies outside the protection of the air-termination system	光伏阵�
 PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} 块组件
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
+Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件
 Page graphics	页图形
 Page heading	页标题
+Page in new window	在新窗口中显示页面
 Page list, devices, parts, panel layout and settings	页列表、设备、部件、安装板布局和设置
 Page macro	页宏
 Page macro {} inserted as page {}	已将页宏 {} 插入为页 {}
@@ -1856,8 +1863,10 @@ Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
 Preview	预览
 Previous item	上一个元件
+Previous open pane	上一个打开的窗格
 Previous page tab	上一个页选项卡
 Previous pane	上一个窗格
+Previous tab	上一个选项卡
 Previous wire	上一条导线
 Print	打印
 Print all pages…	打印所有页…
@@ -1906,6 +1915,7 @@ Put the pane back into the main window	将窗格放回主窗口
 Put the pane back into the workspace	将窗格放回工作区
 Puts a pane hidden to an edge back into the workspace	将隐藏到边缘的窗格放回工作区
 Puts every device of the simulation back to rest and its time to zero	将仿真的所有设备恢复到初始状态，并将仿真时间重置为零
+Puts the page back into the main window	将页面放回主窗口
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Quick guide	快速指南
 Quit	退出
@@ -2297,8 +2307,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	在另一个视图中显示：安装板布局或原理图
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	在单独的窗口中显示机柜布置的 3D 视图，可移到另一台显示器并最大化
 Shows the differences of your version to the open project; selected ones can be taken over	显示你的版本与打开的项目之间的差异；可以接受所选的差异
+Shows the next tab of the tabs the pane in use is one of	显示正在使用的窗格所在选项卡组中的下一个选项卡
 Shows the page and the 3D view side by side in this workspace	在此工作区中并排显示页面和 3D 视图
 Shows the page as a second page in a window of its own, to move to another monitor	将该页作为第二页显示在单独的窗口中，可移到另一台显示器
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	在单独的窗口中显示页面及功能区，可移到另一台显示器；编辑与主窗口保持同步
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	显示项目服务器上保存的属性；如果您有权限且没有人锁定项目数据，可在此处更改
 Shows the window in use full screen; F11 again ends it	以全屏显示正在使用的窗口；再按 F11 退出
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	从外部看到的侧板、后板、顶板和底板：风扇、电缆密封接头、开孔
@@ -2552,6 +2564,7 @@ The properties of the selection in a window beside the page	在页面旁的窗�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	属性已在项目服务器上被更改。重新加载会显示它们；您输入的内容将被替换。
 The rail or mounting base; its accessories are the hooks, clamps and ballast	导轨或安装底座；其附件为挂钩、压块和压载
 The recalculation keeps frozen routes as long as they are still possible	只要仍然可行，重新计算会保留冻结的布线
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	无法打开上次会话的恢复副本；在打开的项目更改之前会保留它。
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	报表 线槽和导轨汇总 (定尺根数) 也列出母线系统的母线
 The report as tables and report pages	以表格和报表页显示报告
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。

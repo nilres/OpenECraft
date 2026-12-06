@@ -201,6 +201,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/bundled/{id}"), post(install_bundled))
         .route(&api("/access"), get(access).put(save_access))
         .layer(DefaultBodyLimit::max(openecraft_parts::api::MAX_BODY))
+        .layer(axum::middleware::from_fn_with_state(openecraft_parts::api::MAX_BODY, openecraft_auth::announced_size))
         .layer(axum::middleware::from_fn_with_state(state.clone(), signed_in_changes))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         .layer(axum::Extension(state.trusted_proxies.clone()))

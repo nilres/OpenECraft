@@ -298,6 +298,7 @@ impl Plugins {
             if sync_ids {
                 prj.sync_device_ids();
             }
+            prj.follow_library_ids(history.committed());
             (kept, glands)
         });
         if let Some(map) = value.as_object_mut() {
@@ -365,6 +366,10 @@ impl Plugins {
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
+                        }
+                        // Ops that name pages only add, remove or rename no library item.
+                        if named.is_none() {
+                            p.follow_library_ids(before);
                         }
                         done = Some((kept, glands));
                         Ok(())

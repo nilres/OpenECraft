@@ -125,7 +125,6 @@ impl App {
                     let mut notes = vec![super::Message { text: super::files::opened_note(&path, &bytes, &conv, is_archive), detail: String::new(), level: crate::style::Level::Ok }];
                     notes.extend(io::changed_note(&prj, &changed).map(|text| super::Message { text, detail: String::new(), level: crate::style::Level::Warning }));
                     self.opened = tracked;
-                    self.opened_newer = conv.newer().then_some(conv.from);
                     let r = super::Replace::Project(Box::new(prj), (!is_archive).then(|| path.clone()), notes);
                     if let Some(r) = self.discard.request(self.session.dirty(), r) {
                         self.perform(ctx, r);
@@ -464,12 +463,7 @@ impl App {
     }
 
     pub(super) fn insert_subproject(&mut self, ctx: &egui::Context, loaded: &io::Loaded) {
-        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, conv, _)| {
-            if conv.newer() {
-                return Err(tr_fmt!("{} was written by a newer version (format {}): open it with that version", io::short_name(&loaded.name), conv.from));
-            }
-            subproject::insert(self.session.prj.legacy_mut(), &sub, &fs::today())
-        });
+        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, _, _)| subproject::insert(self.session.prj.legacy_mut(), &sub, &fs::today()));
         match result {
             Ok(r) => {
                 self.editor.selection.clear();

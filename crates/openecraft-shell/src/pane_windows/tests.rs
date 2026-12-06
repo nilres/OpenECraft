@@ -291,3 +291,74 @@ fn the_places_of_project_windows_come_back_onto_the_windows_taken_out() {
     assert!(one.maximized);
     assert_eq!(projects.iter().find(|p| p.project() == Some(2)).unwrap().geometry, None);
 }
+
+#[test]
+fn an_opened_page_goes_to_the_window_marked_as_main() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    assert!(!w.page_to_main(&mut main, Pane::Page), "no mark: the page stays where it is");
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    assert!(w.toggle_main(view));
+    assert_eq!(w.main_window(), Some(view));
+
+    // The page opened lands in the marked window, beside the view.
+    assert!(w.page_to_main(&mut main, Pane::Page));
+    assert_eq!(w.find(Pane::Page), Some(view));
+    assert!(!w.page_to_main(&mut main, Pane::Page), "already there");
+    assert_once(&main, &w);
+
+    // The main window marked: the page comes back to it.
+    assert!(w.toggle_main(MAIN_WINDOW));
+    assert_eq!(w.main_window(), None);
+    assert!(w.page_to_main(&mut main, Pane::Page));
+    assert!(dock::find(&main, Pane::Page).is_some());
+    assert!(!w.toggle_main(MAIN_WINDOW), "the mark comes off again");
+    assert_eq!(w.main, None);
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_mark_of_a_closed_window_goes_with_it() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    w.toggle_main(view);
+    w.close(&mut main, view);
+    assert_eq!(w.main, None);
+    // The id is given again: the new window is not marked.
+    assert_eq!(w.open(&mut main, Pane::LayoutView), Some(view));
+    assert!(!w.is_main(view));
+
+    w.toggle_main(view);
+    w.discard(&mut main, view);
+    assert_eq!(w.main, None);
+
+    let props = w.open(&mut main, Pane::LayoutProperties).unwrap();
+    w.toggle_main(props);
+    w.back(&mut main, Pane::LayoutProperties);
+    assert_eq!(w.main, None, "its last pane went back");
+
+    // A window of a project is not marked.
+    let project = w.open(&mut main, Pane::Project(2)).unwrap();
+    assert!(!w.toggle_main(project));
+    assert_eq!(w.main, None);
+}
+
+#[test]
+fn the_mark_is_saved_and_older_windows_read_without_it() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    w.toggle_main(view);
+    let read = PaneWindows::from_json(&w.to_json(), &main);
+    assert_eq!(read.main, Some(view));
+
+    // Saved before the mark existed.
+    let old = r#"{"list":[],"start_for_page":false}"#;
+    assert_eq!(PaneWindows::from_json(old, &main).main, None);
+    // A mark of a window that is not there any more is dropped.
+    let stale = r#"{"list":[],"main":7}"#;
+    assert_eq!(PaneWindows::from_json(stale, &main).main, None);
+    let mark = r#"{"list":[],"main":1}"#;
+    assert_eq!(PaneWindows::from_json(mark, &main).main, Some(MAIN_WINDOW));
+}
