@@ -1134,11 +1134,7 @@ impl App {
             }
         }
         if let Some((layer, before)) = moved.and_then(|(i, up)| list_step(&names, i, up)) {
-            let mut args = serde_json::json!({ "layer": layer });
-            if let Some(b) = before {
-                args["before"] = b.into();
-            }
-            self.named_step(&ctx, "move_layer", args);
+            self.named_step(&ctx, "move_layer", move_args(serde_json::json!({ "layer": layer }), before));
         }
         // Selected items on hidden or locked layers are deselected.
         let page = &self.session.prj.pages[self.session.page];
@@ -1301,11 +1297,7 @@ impl App {
         if let Some(id) = rename { self.open_cable_rename(id); }
         let step = moved.and_then(|(tag, i, up)| Some((list_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
-            let mut args = serde_json::json!({ "cable": cable, "core": core });
-            if let Some(b) = before {
-                args["before"] = b.into();
-            }
-            self.named_step(&ui.ctx().clone(), "move_cable_core", args);
+            self.named_step(&ui.ctx().clone(), "move_cable_core", move_args(serde_json::json!({ "cable": cable, "core": core }), before));
         }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
@@ -1488,4 +1480,12 @@ fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, stacks: &[(usize, 
             ui.end_row();
         }
     });
+}
+
+/// The arguments `args` of a move command with the item to put it before; without one: the end.
+fn move_args(mut args: serde_json::Value, before: Option<String>) -> serde_json::Value {
+    if let Some(b) = before {
+        args["before"] = b.into();
+    }
+    args
 }
