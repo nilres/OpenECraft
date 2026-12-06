@@ -7,8 +7,8 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::io::Purpose;
 use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
-use openecraft_core::model::PlcCard;
-use openecraft_core::plc_hw::{self, BusKind, Hardware, PortRef, Scheme, Station, StationKind};
+use openecraft_core::model::{ByDevice, PlcCard};
+use openecraft_core::plc_hw::{self, BusKind, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
 use openecraft_core::{aml, plc};
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
 use serde_json::json;
@@ -442,12 +442,13 @@ impl App {
         }
     }
 
-    /// Runs the PLC command `name` as one undo step; an edit still open is committed first.
+    /// Runs the PLC command `name` as one undo step (for what changes more than the PLC hardware);
+    /// an edit still open is committed first.
     fn plc_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
         if self.session.has_open_ops() {
             self.session.commit(true);
         }
-        let command = self.plugins.command(name).ok_or_else(|| tr_fmt!("Unknown command: {}", name))?;
+        let command = self.plugins.command(name).ok_or_else(|| tr("The PLC plugin is switched off").to_string())?;
         let args = args.as_object().cloned().unwrap_or_default();
         self.session.run_command(&self.plugins, command, Origin::Editor, &args)
     }
@@ -480,16 +481,14 @@ impl App {
             Action::ImportDescriptions => self.io.open(ctx, Purpose::DeviceDescription),
             Action::AddStation => {
                 let name = (1..).map(|i| format!("PLC{i}")).find(|n| self.session.prj.plc.station(n).is_none()).unwrap();
-                if self.plc_run(ctx, "set_station", json!({ "name": name, "device": "GEN.CPU-PN" })).is_some() {
-                    self.plc_ui.station = name.clone();
-                    self.plc_ui.rename = name;
-                }
+                self.plc_step("set_station", |hw, _| hw.stations.push(Station { name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() }));
+                self.plc_ui.station = name.clone();
+                self.plc_ui.rename = name;
             }
-            Action::RemoveStation(name) => _ = self.plc_run(ctx, "remove_station", json!({ "name": name })),
+            Action::RemoveStation(name) => self.plc_step("remove_station", |hw, cards| hw.remove_station(cards, &name)),
             Action::Rename(old, new) => {
-                if self.plc_run(ctx, "set_station", json!({ "name": old, "new_name": new })).is_some() {
-                    self.plc_ui.station = new;
-                }
+                self.plc_step("set_station", |hw, cards| hw.rename_station(cards, &old, &new));
+                self.plc_ui.station = new;
             }
             Action::Scheme(i, scheme) => {
                 let Some(name) = self.session.prj.plc.stations.get(i).map(|s| s.name.clone()) else { return };
@@ -508,12 +507,14 @@ impl App {
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();
-                _ = self.plc_run(ctx, "set_bus_system", json!({ "name": name, "kind": BusKind::Profinet.key(), "subnet": "192.168.0.0" }));
+                self.plc_step("set_bus_system", |hw, _| hw.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() }));
             }
-            Action::RemoveNetwork(name) => _ = self.plc_run(ctx, "set_bus_system", json!({ "name": name, "remove": true })),
+            Action::RemoveNetwork(name) => self.plc_step("set_bus_system", |hw, _| hw.remove_network(&name)),
             Action::Connect => {
-                let (a, b, cable) = (self.plc_ui.new_a.to_string(), self.plc_ui.new_b.to_string(), self.plc_ui.new_cable.clone());
-                if let Err(e) = self.plc_command("connect_ports", json!({ "a": a, "b": b, "cable": cable })) {
+                let (a, b, cable) = (self.plc_ui.new_a.clone(), self.plc_ui.new_b.clone(), self.plc_ui.new_cable.clone());
+                let mut connected = Ok(());
+                self.plc_step("connect_ports", |hw, _| connected = hw.connect(a, b, &cable));
+                if let Err(e) = connected {
                     self.notify(ctx, e);
                 }
             }
@@ -524,21 +525,33 @@ impl App {
             }
             Action::Disconnect(i) => {
                 if i < self.session.prj.plc.connections.len() {
-                    let mut hw = self.session.prj.plc.clone();
-                    hw.connections.remove(i);
-                    self.plc_step("disconnect_port", hw);
+                    self.plc_step("disconnect_port", |hw, _| _ = hw.connections.remove(i));
                 }
             }
         }
     }
 
-    /// The hardware `hw` instead of the project's as one undo step named `command`.
-    fn plc_step(&mut self, command: &str, hw: Hardware) {
+    /// Changes the PLC hardware and the card settings by `f` as one undo step named `command`, with
+    /// no command of the plugin: the pane keeps working with the plugin switched off. An edit still
+    /// open is committed first.
+    fn plc_step(&mut self, command: &str, f: impl FnOnce(&mut Hardware, &mut ByDevice<PlcCard>)) {
         if self.session.has_open_ops() {
             self.session.commit(true);
         }
-        // Made from the project's own hardware: the op fits.
-        _ = self.session.edit_ops(Origin::Editor, command, vec![plc_op(&self.session.prj.plc, hw)]);
+        let prj = &self.session.prj;
+        let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
+        f(&mut hw, &mut cards);
+        let mut ops = Vec::new();
+        if cards != prj.plc_cards {
+            ops.push(field_op(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards)));
+        }
+        if hw != prj.plc {
+            ops.push(plc_op(&prj.plc, hw));
+        }
+        if !ops.is_empty() {
+            // Made from the project's own fields: the ops fit.
+            _ = self.session.edit_ops(Origin::Editor, command, ops);
+        }
     }
 
     /// Loaded AutomationML or device description file.
@@ -555,11 +568,7 @@ impl App {
             _ => match openecraft_core::devdesc::import(text, crate::io::short_name(name)) {
                 Ok(list) => {
                     let n = list.len();
-                    let mut hw = self.session.prj.plc.clone();
-                    hw.add_descriptions(list);
-                    if hw != self.session.prj.plc {
-                        self.plc_step("import_plc_descriptions", hw);
-                    }
+                    self.plc_step("import_plc_descriptions", |hw, _| _ = hw.add_descriptions(list));
                     self.notify(ctx, tr_fmt!("{} device descriptions imported", n));
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
@@ -570,7 +579,12 @@ impl App {
 
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
 fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(FieldValue::plc(before.clone())), after: std::sync::Arc::new(FieldValue::plc(after)) })
+    field_op(FieldValue::plc(before.clone()), FieldValue::plc(after))
+}
+
+/// The op that sets a field of the project, now `before`, to `after`.
+fn field_op(before: FieldValue, after: FieldValue) -> Op {
+    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) })
 }
 
 #[cfg(test)]

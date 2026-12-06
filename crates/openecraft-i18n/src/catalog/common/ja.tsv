@@ -708,6 +708,7 @@ Tested by	試験者
 Text	テキスト
 Text to find	検索するテキスト
 Texts	テキスト
+The PLC plugin is switched off	PLCのプラグインがオフになっています
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる

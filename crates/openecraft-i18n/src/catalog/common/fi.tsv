@@ -713,6 +713,7 @@ Tested by	Testaaja
 Text	Teksti
 Text to find	Etsittävä teksti
 Texts	Tekstit
+The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti

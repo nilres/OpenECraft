@@ -713,6 +713,7 @@ Tested by	Provad av
 Text	Text
 Text to find	Text att söka efter
 Texts	Texter
+The PLC plugin is switched off	PLC-pluginet är avstängt
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The identifier must not be empty	Beteckningen får inte vara tom
 The long side of the modules along the rows	Modulernas långsida längs raderna

@@ -713,6 +713,7 @@ Tested by	Проверил
 Text	Текст
 Text to find	Искомый текст
 Texts	Тексты
+The PLC plugin is switched off	Плагин ПЛК отключён
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The identifier must not be empty	Идентификатор не может быть пустым
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов

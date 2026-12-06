@@ -257,8 +257,10 @@ fn configure_plc_hardware(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
-        if name.is_empty() {
+        // A station's own name as stored (an import keeps spaces) before the trimmed one of a new station.
+        let raw = a.req("name");
+        let name = if prj.plc.station(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.station(&name).is_none() {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
         let kind = a.str("kind").map(|k| StationKind::parse(k).ok_or_else(|| tr_fmt!("Unknown station kind: {}", k))).transpose()?;
@@ -361,7 +363,8 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
+        let raw = a.req("name");
+        let name = if prj.plc.network(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
         if a.flag("remove") {
             if prj.plc.network(&name).is_none() {
                 return Err(tr_fmt!("No bus system {}", name));

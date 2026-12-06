@@ -713,6 +713,7 @@ Tested by	Zkoušel
 Text	Text
 Text to find	Hledaný text
 Texts	Texty
+The PLC plugin is switched off	Plugin PLC je vypnutý
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad

@@ -713,6 +713,7 @@ Tested by	Afprøvet af
 Text	Tekst
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
+The PLC plugin is switched off	PLC-pluginet er slået fra
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne

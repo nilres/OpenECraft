@@ -1,1 +1,1 @@
-- New command `import_automationml` (command line, MCP and Plugins tab): imports AutomationML PLC hardware into the project as one undoable step, as the PLC pane does.
+- **AutomationML import as a command:** `import_automationml` imports PLC hardware from AutomationML text as one undoable step in the Plugins tab, the command line and MCP; the `import_aml` tool now runs it.

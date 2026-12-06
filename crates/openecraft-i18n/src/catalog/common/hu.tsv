@@ -713,6 +713,7 @@ Tested by	Vizsgálta
 Text	Szöveg
 Text to find	Keresendő szöveg
 Texts	Szövegek
+The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
