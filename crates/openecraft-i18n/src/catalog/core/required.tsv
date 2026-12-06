@@ -2105,12 +2105,12 @@ The KiCad symbol library has no symbols	Die KiCad-Symbolbibliothek enthält kein
 The PDF file has no pages	Die PDF-Datei hat keine Seiten	Le fichier PDF n'a pas de pages	El archivo PDF no tiene páginas
 The PDF file has nothing to show	Die PDF-Datei enthält nichts Darstellbares	Le fichier PDF n'a rien à afficher	El archivo PDF no tiene nada que mostrar
 The PDF has no pages that can be read	Das PDF hat keine lesbaren Seiten	Le PDF n'a aucune page lisible	El PDF no tiene páginas legibles
+The PDM document link of page {} names no page	Die PDM-Dokumentverknüpfung der Seite {} nennt keine Seite	Le lien de document PDM de la page {} ne désigne aucune page	El vínculo de documento PDM de la página {} no designa ninguna página
+The PDM document link of page {} names several pages: {}	Die PDM-Dokumentverknüpfung der Seite {} nennt mehrere Seiten: {}	Le lien de document PDM de la page {} désigne plusieurs pages : {}	El vínculo de documento PDM de la página {} designa varias páginas: {}
 The PLC has no input or output {}	Die SPS hat keinen Ein- oder Ausgang {}	L'automate n'a pas d'entrée ou de sortie {}	El PLC no tiene ninguna entrada o salida {}
 The SolidCraft design has no bodies	Das SolidCraft-Design enthält keine Körper	La conception SolidCraft ne contient aucun corps	El diseño de SolidCraft no tiene cuerpos
 The SolidCraft design is damaged	Das SolidCraft-Design ist beschädigt	La conception SolidCraft est endommagée	El diseño de SolidCraft está dañado
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Das SolidCraft-Design wurde ohne sein Modell gespeichert: in SolidCraft mit dem Modell-Cache speichern	La conception SolidCraft a été enregistrée sans son modèle : enregistrez-la dans SolidCraft avec le cache du modèle	El diseño de SolidCraft se guardó sin su modelo: guárdelo en SolidCraft con la caché del modelo
-The PDM document link of page {} names no page	Die PDM-Dokumentverknüpfung der Seite {} nennt keine Seite	Le lien de document PDM de la page {} ne désigne aucune page	El vínculo de documento PDM de la página {} no designa ninguna página
-The PDM document link of page {} names several pages: {}	Die PDM-Dokumentverknüpfung der Seite {} nennt mehrere Seiten: {}	Le lien de document PDM de la page {} désigne plusieurs pages : {}	El vínculo de documento PDM de la página {} designa varias páginas: {}
 The answer is OK, Not OK or Not applicable, not {}	Die Antwort ist OK, Nicht OK oder Entfällt, nicht {}	La réponse est OK, Non conforme ou Sans objet, pas {}	La respuesta es OK, No conforme o No aplicable, no {}
 The archive contains no project	Das Archiv enthält kein Projekt	L'archive ne contient aucun projet	El archivo comprimido no contiene ningún proyecto
 The archive has no manifest	Das Archiv hat kein Manifest	L'archive n'a pas de manifeste	El archivo comprimido no tiene manifiesto

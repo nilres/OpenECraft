@@ -122,6 +122,7 @@ Baud rate	Szybkość transmisji
 Baying kit	Łącznik szeregowania
 Beacon, rotating	Lampa obrotowa
 Belongs to	Należy do
+Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
@@ -160,6 +161,7 @@ Bus address	Adres magistrali
 Bus connection to {}: the station does not exist	Połączenie magistrali z {}: stacja nie istnieje
 Bus connection {} - {}: cable {} does not exist	Połączenie magistrali {} - {}: kabel {} nie istnieje
 Bus coupler	Sprzęgło magistrali
+Busbar bridge	Mostek szynowy
 Busbar machine	Maszyna do obróbki szyn
 Busbar system	System szyn zbiorczych
 Busbar systems	Systemy szyn zbiorczych
@@ -335,9 +337,12 @@ Copper bar	Szyna miedziana
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Szyna miedziana {}: gięcie {} ma promień {} mm, co najmniej {} mm
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Szyna miedziana {}: otwór Ø{} na {} mm znajduje się poza szyną
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Szyna miedziana {}: otwór Ø{} na {} mm jest zbyt blisko gięcia {}
+Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar	Szyna miedziana {}: otwór Ø{} na {} mm, {} mm od środka, jest zbyt blisko krawędzi szyny o szerokości {} mm
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Szyna miedziana {}: otwór Ø{} jest za duży dla szyny o szerokości {} mm
+Copper bar {}: no punch for the slot {} x {} mm on {}, cut it by hand	Szyna miedziana {}: brak stempla do otworu podłużnego {} x {} mm na {}, wykonać ręcznie
 Copper bar {}: no punch Ø{} on {}, drill by hand	Szyna miedziana {}: brak stempla Ø{} na {}, wiercić ręcznie
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Szyna miedziana {}: odcinek {} ma {} mm prostej długości, do gięcia potrzeba co najmniej {} mm
+Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart	Szyna miedziana {}: otwory na {} mm i {} mm są oddalone o mniej niż {} mm
 Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {}: {} mm to więcej niż długość handlowa {} mm
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
@@ -382,6 +387,7 @@ Customer phone	Telefon klienta
 Customs tariff number	Kod taryfy celnej
 Cut length (m)	Długość cięcia (m)
 Cut length (mm)	Długość cięcia (mm)
+Cut length {} mm	Długość cięcia {} mm
 Cylinder	Siłownik
 Cylinder, double-acting	Siłownik dwustronnego działania
 Cylinder, single-acting	Siłownik jednostronnego działania
@@ -718,6 +724,7 @@ Halogen free	Bezhalogenowy
 Hand	Ręcznie
 Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
+Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle	Wiązka {}: promień gięcia {} mm w węźle {} jest mniejszy od najmniejszego promienia gięcia wiązki {} mm
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
@@ -738,6 +745,8 @@ Hinged right, opens outwards	Zawiasy z prawej, otwiera się na zewnątrz
 Hip roof	Dach czterospadowy
 Hold-up time	Czas podtrzymania
 Holding power	Moc trzymania
+Holes	Otwory
+Holes and cutouts {}	Otwory i wycięcia {}
 Horizontal, above the floor	Poziomo, nad podłogą
 Horizontal, below the ceiling	Poziomo, pod sufitem
 Horn (NFPA)	Syrena (NFPA)
@@ -1103,6 +1112,7 @@ No connection {}	Brak połączenia {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
+No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
 No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urządzenia.
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No option {}	Brak opcji {}
@@ -1706,6 +1716,7 @@ Size (mm)	Rozmiar (mm)
 Skipped	Pominięto
 Sliding to the left	Przesuwne w lewo
 Sliding to the right	Przesuwne w prawo
+Slotted holes	Otwory podłużne
 Smoke alarm	Czujka dymu
 Smoke detector	Czujka dymu
 Socket outlet	Gniazdo wtyczkowe
@@ -1854,12 +1865,12 @@ The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego,
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
+The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
+The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The PLC has no input or output {}	PLC nie ma wejścia ani wyjścia {}
 The SolidCraft design has no bodies	Projekt SolidCraft nie zawiera brył
 The SolidCraft design is damaged	Projekt SolidCraft jest uszkodzony
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Projekt SolidCraft zapisano bez modelu: zapisz go w SolidCraft z pamięcią podręczną modelu
-The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
-The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu
@@ -1946,6 +1957,7 @@ Thermometer / pyrometer	Termometr / pirometr
 This format needs a page	Ten format wymaga strony
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
+Thread	Gwint
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
 Through-beam receiver, 3-wire	Odbiornik bariery jednodrożnej, 3-przewodowy
@@ -2357,6 +2369,7 @@ yellow	żółty
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has two terminals on level {}	{}: blok {} ma dwa zaciski na piętrze {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: zdolność wyłączania {} kA poniżej prądu zwarciowego {} kA
+{}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: szyna zbiorcza {} przechodzi nad zaciskami {}, które do niej nie należą: szyna zbiorcza styka się z każdym zaciskiem, na którym leży (dwie szyny zbiorcze albo zaciski w innym miejscu)
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kanał kablowy na {} mm wypełniony w {} % (wartość graniczna {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kanał kablowy na {} mm za mały: jego {} przewodów nie da się ułożyć obok siebie
 {}: category 1 needs a high MTTFd	{}: kategoria 1 wymaga wysokiego MTTFd
@@ -2364,6 +2377,11 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
+{}: copper bar {} collides with {}	{}: szyna miedziana {} koliduje z {}
+{}: copper bar {} reaches out of the enclosure or into the door clearance	{}: szyna miedziana {} wystaje poza obudowę lub w przestrzeń drzwi
+{}: copper bar {} runs through mounting plane {}	{}: szyna miedziana {} przechodzi przez płaszczyznę montażową {}
+{}: copper bar {} runs through the mounting plate	{}: szyna miedziana {} przechodzi przez płytę montażową
 {}: core {} is not a core of the cable ({})	{}: żyła {} nie jest żyłą kabla ({})
 {}: core {} of flat cable {} lands on pin {}	{}: żyła {} kabla płaskiego {} trafia na pin {}
 {}: core {} used for {} connections	{}: żyła {} użyta dla połączeń: {}
@@ -2467,6 +2485,8 @@ yellow	żółty
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}
+{}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: {} płaskowniki szyny miedzianej {} są oddalone o {} mm, wymagane co najmniej {} mm
+{}: the {} bars of copper bar {} collide with each other	{}: {} płaskowniki szyny miedzianej {} kolidują ze sobą
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %
