@@ -34,12 +34,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un archivo comprimido
   indicado como `--project` no se modifica: guarde el proyecto como archivo de proyecto
   (`save_project --path <file>.oec`) o convierta el archivo comprimido (`convert_project`).
-- **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior solo
-  se abre con `open_project --upgrade` o `vault_open --upgrade`; el original se guarda
-  como `<file>.format<N>.bak` (`<folder>.format<N>.bak` en una carpeta de proyecto).
-  `--project` lo rechaza: convierta el archivo con `convert_project`, que guarda el
-  original de la misma forma. `batch_project_properties` omite ese archivo con un error y
-  lo deja como está.
+- **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior se
+  abre y se lee como cualquier otro, convertido en memoria; no se escribe nada. Solo se
+  sobrescribe con consentimiento: ábralo con `open_project --upgrade`, y el primer
+  guardado conserva el original como `<file>.format<N>.bak` (`<folder>.format<N>.bak`, la
+  carpeta entera, en una carpeta de proyecto o un proyecto dividido) y luego escribe el
+  formato actual. `--project` lo lee pero no lo escribe: convierta el archivo con
+  `convert_project`, que conserva el original de la misma forma. `vault_open --upgrade`
+  solo hace falta para guardar un proyecto así sobre un archivo local con `path`; la
+  versión del almacén no cambia. `batch_project_properties` no reescribe un archivo así
+  (una prueba en seco lista sus cambios).
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el

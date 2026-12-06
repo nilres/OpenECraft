@@ -262,15 +262,46 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
 }
 
 #[test]
-fn a_batch_skips_a_project_of_an_older_format() {
+fn a_batch_writes_no_project_of_an_older_format() {
     let dir = temp_dir("mgmt-batch-older");
     let mut s = session();
     let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
     let file = dir.join("old.oec");
     std::fs::write(&file, old).unwrap();
-    let out = run(&mut s, "batch_project_properties", json!({ "folder": dir.display().to_string(), "set": { "creator": "NS" } })).unwrap();
+    let folder = dir.display().to_string();
+    // A dry run writes nothing: it lists the changes.
+    let dry = run(&mut s, "batch_project_properties", json!({ "folder": folder, "set": { "creator": "NS" }, "dry_run": true })).unwrap();
+    assert!(dry[0].get("error").is_none() && dry[0]["changes"].as_array().unwrap().len() == 1, "{dry}");
+    let out = run(&mut s, "batch_project_properties", json!({ "folder": folder, "set": { "creator": "NS" } })).unwrap();
     assert_eq!(out.as_array().unwrap().len(), 1);
     assert!(out[0]["error"].as_str().unwrap().contains("older file format 0"), "{out}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
     assert!(!dir.join("old.oec.format0.bak").exists());
+}
+
+#[test]
+fn converting_a_split_project_keeps_its_whole_folder() {
+    let dir = temp_dir("mgmt-convert-split");
+    let mut s = session();
+    let index = dir.join("plant").join("plant.oecp");
+    run(&mut s, "new_project", json!({ "demo": true, "path": index.display().to_string() })).unwrap();
+    let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    v["project"]["format"] = (openecraft_core::model::FORMAT - 1).into();
+    std::fs::write(&index, serde_json::to_string_pretty(&v).unwrap()).unwrap();
+    let files = |root: &Path| {
+        let mut all = Vec::new();
+        let mut todo = vec![root.to_path_buf()];
+        while let Some(d) = todo.pop() {
+            for e in std::fs::read_dir(&d).unwrap().flatten() {
+                if e.path().is_dir() { todo.push(e.path()) } else { all.push((e.path().strip_prefix(root).unwrap().to_path_buf(), std::fs::read(e.path()).unwrap())) }
+            }
+        }
+        all.sort();
+        all
+    };
+    let before = files(&dir.join("plant"));
+    run(&mut s, "convert_project", json!({ "path": index.display().to_string() })).unwrap();
+    let backup = dir.join(format!("plant.format{}.bak", openecraft_core::model::FORMAT - 1));
+    assert_eq!(files(&backup), before);
+    assert!(before.iter().any(|(p, _)| p.starts_with("pages")));
 }

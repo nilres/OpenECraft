@@ -34,12 +34,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
-- **Anciens formats de fichier :** un projet d'un ancien format de fichier ne s'ouvre
-  qu'avec `open_project --upgrade` ou `vault_open --upgrade` ; l'original est conservé
-  sous `<file>.format<N>.bak` (`<folder>.format<N>.bak` pour un dossier de projet).
-  `--project` le refuse : convertissez le fichier avec `convert_project`, qui conserve
-  l'original de la même façon. `batch_project_properties` ignore un tel fichier avec une
-  erreur et le laisse tel quel.
+- **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
+  lit comme les autres, converti en mémoire ; rien n'est écrit. Il n'est écrasé qu'avec
+  accord : ouvrez-le avec `open_project --upgrade`, et le premier enregistrement conserve
+  l'original sous `<file>.format<N>.bak` (`<folder>.format<N>.bak`, le dossier entier,
+  pour un dossier de projet ou un projet fractionné) puis écrit le format actuel.
+  `--project` le lit mais refuse de l'écrire : convertissez le fichier avec
+  `convert_project`, qui conserve l'original de la même façon. `vault_open --upgrade`
+  n'est nécessaire que pour enregistrer un tel projet sur un fichier local avec `path` ;
+  la version dans le coffre reste inchangée. `batch_project_properties` ne réécrit pas un
+  tel fichier (une simulation liste ses modifications).
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur

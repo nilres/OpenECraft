@@ -254,10 +254,8 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
     }
     // The converted file may replace the original: keep that as a backup.
-    if layout::is_manifest(path) {
-        layout::backup_original(path, &conv)?;
-    } else if !is_archive {
-        archive::backup_original(path, &std::fs::read(path).unwrap_or_default(), &conv)?;
+    if !is_archive {
+        crate::session::backup_original(path, &conv)?;
     }
     let output = match (a.str("output"), format) {
         (Some(o), _) => PathBuf::from(o),

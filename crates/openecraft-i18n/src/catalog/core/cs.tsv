@@ -1918,7 +1918,6 @@ The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z 
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
-The project is in the older file format {}: upgrade it first (open it, or convert_project)	Projekt je ve starším formátu souboru {}: nejprve jej převeďte (otevřete jej nebo convert_project)
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
@@ -2546,3 +2545,4 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
+The project is in the older file format {}: open it and save it to upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej otevřete a uložte, abyste jej převedli

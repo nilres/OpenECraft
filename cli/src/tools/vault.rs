@@ -59,7 +59,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("version", Kind::Str, tr_const!("Id of the file version (version_id of vault_browse)")),
             optional("path", Kind::Str, tr_const!("Also save the project in this local file")),
-            super::project::UPGRADE,
+            optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format; the version in the vault stays as it is")),
         ],
         needs_project: false,
         run: open,
@@ -205,7 +205,17 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let file = s.vault.file_version(id)?;
     let bytes = s.vault.download(id)?;
     let (prj, conv) = archive::read_project(&bytes)?;
-    crate::session::refuse_older(&file.name, &conv, a.flag("upgrade"))?;
+    // Saving it over a local file is a write of the upgraded project: only with consent, after a backup of an older file there.
+    if let Some(path) = a.str("path").filter(|_| conv.converted()).map(std::path::Path::new).filter(|p| p.exists()) {
+        if !a.flag("upgrade") {
+            return Err(tr_fmt!("{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)", file.name, conv.from, path.display(), openecraft_core::model::FORMAT));
+        }
+        // A project file of an older format there is kept as `<file>.format<N>.bak`.
+        let plain = !openecraft_core::store::layout::is_manifest(path) && !openecraft_core::storage::folder::is_index(path);
+        if let Some(local) = std::fs::read(path).ok().filter(|b| plain && !archive::is_archive(b)) {
+            archive::backup_original(path, &local, &archive::Conversion { from: archive::file_format(&local), steps: Vec::new() })?;
+        }
+    }
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });

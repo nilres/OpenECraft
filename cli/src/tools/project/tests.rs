@@ -267,64 +267,96 @@ fn make_older(file: &std::path::Path) {
     std::fs::write(file, serde_json::to_string_pretty(&v).unwrap()).unwrap();
 }
 
+/// The files of a folder by their path in it.
+fn relative_bytes(dir: &std::path::Path) -> Vec<(std::path::PathBuf, Vec<u8>)> {
+    folder_bytes(dir).into_iter().map(|(p, b)| (p.strip_prefix(dir).unwrap().to_path_buf(), b)).collect()
+}
+
 #[test]
-fn a_project_file_of_an_older_format_is_opened_only_with_upgrade() {
+fn a_project_file_of_an_older_format_is_read_freely_and_written_only_with_upgrade() {
     let dir = temp_dir("project-older");
     let file = dir.join("old.oec");
     std::fs::write(&file, OLD).unwrap();
     let path = file.to_str().unwrap();
-    let mut s = new_session();
-    let e = run(&mut s, "open_project", json!({ "path": path, "discard": true })).unwrap_err();
-    assert!(e.contains("old.oec") && e.contains("upgrade") && e.contains("convert_project"), "{e}");
-    // The open project, the file and its folder stay as they were.
-    assert_eq!(s.project().unwrap().info.name, "Test");
-    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
-    assert!(!dir.join("old.oec.format0.bak").exists());
-    let out = run(&mut s, "open_project", json!({ "path": path, "discard": true, "upgrade": true })).unwrap();
+    let backup = dir.join("old.oec.format0.bak");
+    let mut s = session();
+    // Opening and reading write nothing.
+    let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert_eq!((out["name"].as_str(), out["format"].as_u64()), (Some("Old"), Some(0)));
     assert!(out["conversion"].is_string());
-    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), OLD);
+    run(&mut s, "project_info", json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    assert!(!backup.exists());
+    // Saving over it needs consent.
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    let e = run(&mut s, "save_project", json!({})).unwrap_err();
+    assert!(e.contains("old.oec") && e.contains("upgrade") && !e.contains("convert_project"), "{e}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    assert!(!backup.exists());
+    // Saved elsewhere, the original stays as it is.
+    let other = dir.join("new.oec");
+    run(&mut s, "save_project", json!({ "path": other.to_str().unwrap() })).unwrap();
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    // With consent the original is kept first, then the file is written in this format.
+    run(&mut s, "open_project", json!({ "path": path, "upgrade": true })).unwrap();
+    assert!(!backup.exists(), "opening writes nothing");
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), OLD);
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), FORMAT);
 }
 
 #[test]
-fn a_project_folder_of_an_older_format_is_opened_only_with_upgrade() {
+fn a_project_folder_of_an_older_format_is_read_freely_and_written_only_with_upgrade() {
     let dir = temp_dir("project-older-folder");
     let manifest = dir.join("plant").join("plant.oecproj");
     let path = manifest.to_str().unwrap();
     let mut s = session();
     run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
-    make_older(&dir.join("plant").join("project.json"));
     drop(s);
-    let mut s = new_session();
-    let before = folder_bytes(&dir.join("plant"));
-    let e = run(&mut s, "open_project", json!({ "path": path, "discard": true })).unwrap_err();
-    assert!(e.contains("upgrade"), "{e}");
-    assert_eq!(s.project().unwrap().info.name, "Test");
-    assert_eq!(folder_bytes(&dir.join("plant")), before);
+    make_older(&dir.join("plant").join("project.json"));
+    let before = relative_bytes(&dir.join("plant"));
     let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
-    assert!(!backup.exists());
-    let out = run(&mut s, "open_project", json!({ "path": path, "discard": true, "upgrade": true })).unwrap();
+    let mut s = session();
+    let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert_eq!(out["format"].as_u64(), Some(u64::from(FORMAT - 1)));
-    assert!(backup.join("project.json").is_file());
+    // A change is not written into the folder without consent.
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    assert_eq!(relative_bytes(&dir.join("plant")), before);
+    let e = run(&mut s, "save_project", json!({})).unwrap_err();
+    assert!(e.contains("upgrade"), "{e}");
+    assert_eq!(relative_bytes(&dir.join("plant")), before);
+    assert!(!backup.exists());
+    // With consent the first change keeps the whole folder, then writes it.
+    run(&mut s, "open_project", json!({ "path": path, "upgrade": true, "discard": true })).unwrap();
+    assert!(!backup.exists());
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    assert_eq!(relative_bytes(&backup), before, "the backup is the old folder byte for byte");
+    assert_ne!(relative_bytes(&dir.join("plant")), before);
 }
 
 #[test]
-fn a_split_project_of_an_older_format_is_opened_only_with_upgrade_and_its_index_kept() {
+fn a_split_project_of_an_older_format_keeps_its_whole_folder_when_upgraded() {
     let dir = temp_dir("project-older-split");
-    let index = dir.join("plant.oecp");
+    let index = dir.join("plant").join("plant.oecp");
     let path = index.to_str().unwrap();
     let mut s = session();
-    run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
-    make_older(&index);
-    let old = std::fs::read(&index).unwrap();
+    run(&mut s, "new_project", json!({ "name": "Plant", "demo": true, "path": path })).unwrap();
     drop(s);
-    let mut s = new_session();
-    let e = run(&mut s, "open_project", json!({ "path": path, "discard": true })).unwrap_err();
-    assert!(e.contains("upgrade"), "{e}");
-    assert_eq!(s.project().unwrap().info.name, "Test");
-    let backup = dir.join(format!("plant.oecp.format{}.bak", FORMAT - 1));
+    make_older(&index);
+    let before = relative_bytes(&dir.join("plant"));
+    let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    assert!(run(&mut s, "save_project", json!({})).unwrap_err().contains("upgrade"));
+    assert_eq!(relative_bytes(&dir.join("plant")), before);
     assert!(!backup.exists());
-    let out = run(&mut s, "open_project", json!({ "path": path, "discard": true, "upgrade": true })).unwrap();
-    assert_eq!(out["name"], "Plant");
-    assert_eq!(std::fs::read(&backup).unwrap(), old);
+    run(&mut s, "open_project", json!({ "path": path, "upgrade": true, "discard": true })).unwrap();
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    run(&mut s, "save_project", json!({})).unwrap();
+    // Restoring from the backup gives the old files byte for byte: index, pages, data and files.
+    assert_eq!(relative_bytes(&backup), before);
+    assert!(before.iter().any(|(p, _)| p.starts_with("pages")));
+    assert_ne!(relative_bytes(&dir.join("plant")), before);
 }

@@ -292,16 +292,19 @@ fn analysis_after_edits_equals_a_fresh_one() {
 }
 
 #[test]
-fn the_project_option_refuses_an_older_format() {
+fn the_project_option_reads_an_older_format_but_does_not_write_it() {
     let dir = temp_dir("session-older");
     let file = dir.join("old.oec");
     let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
     std::fs::write(&file, old).unwrap();
     let mut s = session();
-    let e = s.open(file.to_str().unwrap()).unwrap_err();
-    assert!(e.contains("convert_project"), "{e}");
-    assert!(s.project().is_err());
+    assert_eq!(s.open(file.to_str().unwrap()).unwrap().from, 0);
+    assert_eq!(s.project().unwrap().info.name, "Old");
+    // A command that only reads writes nothing back.
+    s.write_back().unwrap();
+    s.legacy_mut().unwrap().info.company = "ACME".into();
+    let e = s.write_back().unwrap_err();
+    assert!(e.contains("convert_project") && !e.contains("with upgrade"), "{e}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
     assert!(!dir.join("old.oec.format0.bak").exists());
-    assert_eq!(s.open_as(file.to_str().unwrap(), true).unwrap().from, 0);
 }

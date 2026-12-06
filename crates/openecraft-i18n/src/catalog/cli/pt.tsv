@@ -167,7 +167,6 @@ Only this device	Somente este dispositivo
 Only this further variant (default: the whole macro)	Somente esta outra variante (padrão: a macro inteira)
 Open (true) or close (false) the registration	Abrir (true) ou fechar (false) o cadastro
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Abrir o próprio modelo para alterá-lo: espaços reservados, parâmetros e condições de página são mantidos (save_project_template o salva)
-Opens a project file or archive (one of an older file format only with upgrade)	Abre um arquivo de projeto ou arquivo compactado (um de formato de arquivo antigo somente com upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Abre um arquivo de projeto ou arquivo compactado do vault; vault_upload sem destino faz check-in de uma nova versão dele
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Abre o arquivo de projeto de outro programa, p. ex. do Elektroplanung (.epr), como um novo projeto; ele não tem arquivo até que save_project receba um caminho
 Order: Number, Manufacturer, Description, Price or Modified	Ordem: Number, Manufacturer, Description, Price ou Modified
@@ -318,6 +317,10 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user ou group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} é um arquivo compactado e permanece inalterado: salve o projeto como arquivo de projeto (save_project --path <file>.oec) ou converta o arquivo (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} é um arquivo compactado: informe um caminho para salvar o projeto como arquivo de projeto
-{} is in the older file format {}: open it with upgrade, or convert the file with convert_project, to upgrade it to format {} (the original is kept)	{} está no formato de arquivo antigo {}: abra-o com upgrade ou converta o arquivo com convert_project para convertê-lo para o formato {} (o original é mantido)
 {} is not a device of the circuit	{} não é um dispositivo do circuito
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}
+{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} está no formato de arquivo antigo {}: abra-o com upgrade para salvá-lo no formato {} (o original é mantido ao lado)
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} está no formato de arquivo antigo {} e não é gravado: converta-o primeiro para o formato {} com convert_project (o original é mantido ao lado)
+{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} está no formato de arquivo antigo {}: abra-o com upgrade para salvá-lo em {} no formato {} (a versão no cofre permanece como está)
+Upgrade a project of an older file format; the version in the vault stays as it is	Converter um projeto de um formato de arquivo antigo; a versão no cofre permanece como está
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Abre um arquivo de projeto ou arquivo compactado (um de formato de arquivo antigo só é salvo com upgrade)

@@ -126,15 +126,27 @@ fn item_links_are_taken_over_from_vault_items() {
 }
 
 #[test]
-fn a_project_of_an_older_format_opens_from_the_vault_only_with_upgrade() {
+fn a_project_of_an_older_format_from_the_vault_is_saved_over_a_file_only_with_upgrade() {
     let vault = FakeVault::default();
     vault.add("7", "Old.oec", br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#);
     let version = vault.files.borrow()[0].versions[0].0.clone();
     let mut s = connected(&vault);
-    let e = run(&mut s, "vault_open", json!({ "version": version })).unwrap_err();
-    assert!(e.contains("Old.oec") && e.contains("upgrade"), "{e}");
-    assert!(s.project().is_err(), "nothing is opened");
-    let opened = run(&mut s, "vault_open", json!({ "version": version, "upgrade": true })).unwrap();
+    // Opened in memory it needs no consent.
+    let opened = run(&mut s, "vault_open", json!({ "version": version })).unwrap();
     assert_eq!(opened["project"], "Old");
     assert!(opened["conversion"].is_string());
+    // Saved over a local file of an older format it does.
+    let dir = temp_dir("vault-older");
+    let local = dir.join("old.oec");
+    let mine = r#"{ "info": { "name": "Mine" }, "pages": [], "next_id": 1 }"#;
+    std::fs::write(&local, mine).unwrap();
+    let args = json!({ "version": version, "path": local.to_str().unwrap() });
+    let e = run(&mut s, "vault_open", args.clone()).unwrap_err();
+    assert!(e.contains("Old.oec") && e.contains("upgrade") && !e.contains("convert_project"), "{e}");
+    assert_eq!(std::fs::read_to_string(&local).unwrap(), mine);
+    let mut args = args;
+    args["upgrade"] = json!(true);
+    run(&mut s, "vault_open", args).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), mine);
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&local).unwrap()), openecraft_core::model::FORMAT);
 }

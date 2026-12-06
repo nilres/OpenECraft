@@ -1,7 +1,7 @@
 //! Project tools: files, project properties, undo / redo.
 
 use super::{optional, param, Args, Kind, Param, Tool};
-use crate::session::Session;
+use crate::session::{Session, Upgrade};
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
 use openecraft_core::issue::Severity;
@@ -10,7 +10,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const DISCARD: Param = optional("discard", Kind::Bool, tr_const!("Discard unsaved changes of the open project"));
-pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
+const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -40,7 +40,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "open_project",
-        help: tr_const!("Opens a project file or archive (one of an older file format only with upgrade)"),
+        help: tr_const!("Opens a project file or archive (one of an older file format is saved only with upgrade)"),
         params: &[param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")), DISCARD, UPGRADE],
         needs_project: false,
         run: open_project,
@@ -176,7 +176,7 @@ fn list_examples(_: &mut Session, _: &Args) -> Result<Value, String> {
 
 fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
-    let conv = s.open_as(a.req("path"), a.flag("upgrade"))?;
+    let conv = s.open_as(a.req("path"), if a.flag("upgrade") { Upgrade::Agreed } else { Upgrade::Ask })?;
     let mut out = summary(s)?;
     out["format"] = json!(conv.from);
     if let Some(note) = conv.message() {

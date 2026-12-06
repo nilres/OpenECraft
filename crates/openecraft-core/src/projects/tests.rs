@@ -120,9 +120,13 @@ fn the_backup_of_a_project_folder_is_no_project() {
 }
 
 #[test]
-fn batch_refuses_a_file_of_an_older_format() {
+fn batch_refuses_to_rewrite_a_file_of_an_older_format() {
+    let old = br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
     let mut b = Batch::default();
+    // Nothing to change: nothing is written, so nothing is refused.
+    b.set.insert("name".into(), "Old".into());
+    assert!(b.apply_to_file(old, "", None).unwrap().1.is_none());
     b.set.insert("company".into(), "Other".into());
-    let e = b.apply_to_file(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#, "", None).unwrap_err();
-    assert!(e.contains("older file format 0"), "{e}");
+    let e = b.apply_to_file(old, "", None).unwrap_err();
+    assert!(e.contains("older file format 0") && !e.contains("convert_project"), "{e}");
 }

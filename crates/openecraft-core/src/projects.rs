@@ -285,15 +285,20 @@ impl Batch {
         let file = std::path::Path::new(path);
         if is_split_index(file) {
             let Loaded { project: mut prj, conversion, .. } = FolderStore::open(file)?.load()?;
-            refuse_older(&conversion)?;
             let changes = self.apply(&mut prj)?;
             if changes.is_empty() || !write {
                 return Ok((changes, None));
             }
+            refuse_older(&conversion)?;
             FolderStore::create(file, &prj)?;
             return Ok((changes, Some(Entry::of(path, &prj, None))));
         }
         let bytes = std::fs::read(file).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+        if !write {
+            // A dry run writes nothing: a file of an older format is no obstacle.
+            let (mut prj, _) = archive::read_project(&bytes)?;
+            return Ok((self.apply(&mut prj)?, None));
+        }
         match self.apply_to_file(&bytes, date, pdf)? {
             (changes, Some(new)) if write => {
                 std::fs::write(file, &new).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
@@ -308,11 +313,11 @@ impl Batch {
     /// `pdf` writes if they had one.
     pub fn apply_to_file(&self, bytes: &[u8], date: &str, pdf: Option<(archive::PdfWriter, archive::Reports)>) -> Result<(Vec<Change>, Option<Vec<u8>>), String> {
         let (mut prj, conversion) = archive::read_project(bytes)?;
-        refuse_older(&conversion)?;
         let changes = self.apply(&mut prj)?;
         if changes.is_empty() {
             return Ok((changes, None));
         }
+        refuse_older(&conversion)?;
         let out = if archive::is_archive(bytes) {
             let m = archive::manifest(bytes).unwrap_or_default();
             let pdf = pdf.filter(|_| m.files.iter().any(|f| f == "project.pdf"));
@@ -325,10 +330,10 @@ impl Batch {
     }
 }
 
-/// D-R5: a batch never upgrades a project of an older file format behind the user's back.
+/// D-R5: a batch never rewrites a project of an older file format in the current one behind the user's back.
 fn refuse_older(conv: &archive::Conversion) -> Result<(), String> {
     if conv.converted() {
-        return Err(tr_fmt!("The project is in the older file format {}: upgrade it first (open it, or convert_project)", conv.from));
+        return Err(tr_fmt!("The project is in the older file format {}: open it and save it to upgrade it first", conv.from));
     }
     Ok(())
 }
