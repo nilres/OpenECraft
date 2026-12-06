@@ -233,6 +233,29 @@ fn a_part_imported_again_refreshes_the_projects_copy() {
 }
 
 #[test]
+fn a_note_without_representations_keeps_those_of_the_projects_copy() {
+    let mut prj = Project::default();
+    let symbol = serde_json::json!({"symbol": {"key": "user:ema:rit:1:0"}});
+    let mut old = Part { number: "RIT.1360000".into(), ..Default::default() };
+    old.eplan_variants.push(symbol.clone().into());
+    prj.parts.push(old);
+    // Imported again from a parts XML without its 3D macro.
+    let note = serde_json::json!({"source": "rit_3D.ema", "error": "Missing EMA rit_3D.ema"});
+    let mut new = Part { number: "RIT.1360000".into(), ..Default::default() };
+    new.eplan_variants.push(note.clone().into());
+    assert!(refresh_in_project(&mut prj, &new));
+    assert!(refresh_in_project(&mut prj, &new), "a second import adds the note once");
+    let variants: Vec<_> = prj.parts[0].eplan_variants.iter().map(|v| v.as_ref().clone()).collect();
+    assert_eq!(variants, [symbol.clone(), note.clone()]);
+    // New representations replace the old ones with their notes.
+    let fresh = serde_json::json!({"symbol": {"key": "user:ema:rit:2:0"}});
+    new.eplan_variants = vec![fresh.clone().into()];
+    assert!(refresh_in_project(&mut prj, &new));
+    let variants: Vec<_> = prj.parts[0].eplan_variants.iter().map(|v| v.as_ref().clone()).collect();
+    assert_eq!(variants, [fresh]);
+}
+
+#[test]
 fn similar_parts_for_an_unknown_number() {
     let mut prj = Project::default();
     prj.parts.push(Part { number: "OWN.CBL-4G1.5".into(), group: "Cables".into(), description: "Own cable".into(), ..Default::default() });

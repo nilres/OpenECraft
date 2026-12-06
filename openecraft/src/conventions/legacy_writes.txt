@@ -8,7 +8,7 @@ cli/src/tools/languages.rs 1
 cli/src/tools/management.rs 2
 cli/src/tools/pages.rs 2
 cli/src/tools/panel.rs 1
-cli/src/tools/parts.rs 3
+cli/src/tools/parts.rs 6
 cli/src/tools/plc.rs 1
 cli/src/tools/project.rs 3
 cli/src/tools/properties.rs 1
@@ -23,7 +23,7 @@ crates/openecraft-api/src/builtin/check_settings.rs 1
 crates/openecraft-api/src/builtin/config.rs 2
 crates/openecraft-api/src/builtin/device_boxes.rs 1
 crates/openecraft-api/src/builtin/devices.rs 3
-crates/openecraft-api/src/builtin/drawing.rs 37
+crates/openecraft-api/src/builtin/drawing.rs 39
 crates/openecraft-api/src/builtin/electrical.rs 5
 crates/openecraft-api/src/builtin/engineering.rs 1
 crates/openecraft-api/src/builtin/grid.rs 6
@@ -32,7 +32,7 @@ crates/openecraft-api/src/builtin/installation.rs 3
 crates/openecraft-api/src/builtin/integration.rs 3
 crates/openecraft-api/src/builtin/languages.rs 2
 crates/openecraft-api/src/builtin/management.rs 3
-crates/openecraft-api/src/builtin/manufacturing.rs 2
+crates/openecraft-api/src/builtin/manufacturing.rs 5
 crates/openecraft-api/src/builtin/pages.rs 4
 crates/openecraft-api/src/builtin/panel.rs 8
 crates/openecraft-api/src/builtin/plc.rs 3
@@ -44,7 +44,7 @@ crates/openecraft-api/src/builtin/racks.rs 1
 crates/openecraft-api/src/builtin/reports.rs 4
 crates/openecraft-api/src/builtin/rooms.rs 2
 crates/openecraft-api/src/builtin/routing.rs 5
-crates/openecraft-api/src/builtin/sheets.rs 3
+crates/openecraft-api/src/builtin/sheets.rs 5
 crates/openecraft-api/src/builtin/simulation.rs 10
 crates/openecraft-api/src/builtin/singleline.rs 1
 crates/openecraft-api/src/builtin/structure.rs 6
@@ -56,7 +56,7 @@ crates/openecraft-api/src/builtin/wiring.rs 5
 crates/openecraft-api/src/host.rs 3
 crates/openecraft-api/src/output.rs 12
 crates/openecraft-assistant/src/host.rs 3
-crates/openecraft-canvas/src/editor.rs 13
+crates/openecraft-canvas/src/editor.rs 14
 crates/openecraft-canvas/src/panel_ui.rs 36
 crates/openecraft-canvas/src/panel_ui/accessory_drop.rs 3
 crates/openecraft-canvas/src/panel_ui/cross.rs 2
@@ -103,7 +103,7 @@ crates/openecraft-core/src/installation.rs 23
 crates/openecraft-core/src/integration.rs 4
 crates/openecraft-core/src/kicad/board.rs 1
 crates/openecraft-core/src/letter_codes.rs 2
-crates/openecraft-core/src/macro_boxes.rs 6
+crates/openecraft-core/src/macro_boxes.rs 7
 crates/openecraft-core/src/macros.rs 3
 crates/openecraft-core/src/manufacturing/configurator.rs 2
 crates/openecraft-core/src/manufacturing/feedback.rs 2
@@ -155,7 +155,7 @@ crates/openecraft-core/src/render/cable_labels.rs 1
 crates/openecraft-core/src/report_blocks.rs 8
 crates/openecraft-core/src/review.rs 4
 crates/openecraft-core/src/revision.rs 10
-crates/openecraft-core/src/routing.rs 12
+crates/openecraft-core/src/routing.rs 13
 crates/openecraft-core/src/routing3d.rs 2
 crates/openecraft-core/src/routing3d/controls.rs 3
 crates/openecraft-core/src/routing3d/glands.rs 4

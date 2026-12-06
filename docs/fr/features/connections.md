@@ -177,8 +177,11 @@ Tant qu'un outil de symbole de liaison est actif, le panneau Propriétés (réaf
 l'outil quand il était fermé) contient les cheminements du prochain symbole parmi
 lesquels choisir, Tab les parcourt et R (Pivoter) tourne le symbole. Un symbole qui vient
 d'être placé n'est pas sélectionné, ces choix n'agissent donc que sur les symboles encore
-à placer ; un symbole placé se modifie en le sélectionnant. Là où trois fils se
-rencontrent déjà, une pièce en T prend sa direction de ceux-ci et du cheminement choisi.
+à placer ; un symbole placé se modifie en le sélectionnant. Une pièce en T ou un coin se
+tourne vers les fils déjà présents en son point (sur un fil qui le traverse, en travers
+de ce fil) et, avec la *Connexion auto* activée, vers le plus de points de connexion qui
+lui font face ; l'aperçu montre les fils qu'il recevra. Le cheminement choisi reste, et
+là où plusieurs directions conviennent autant, c'est la direction de R qui compte.
 
 Un **coin** (*Insertion › Liaisons › Coin*) est le deuxième symbole de liaison : deux
 fils qui se rencontrent à angle droit, avec quatre orientations (Tab ou R choisit la

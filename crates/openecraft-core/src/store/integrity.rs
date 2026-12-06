@@ -12,7 +12,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
 
-/// The hashes of the files as this app last wrote or read them, in the folder.
+/// The hashes of the files as this app last wrote them, in the folder: a file that differs
+/// is listed on every open until this app writes the folder again.
 pub const HASHES: &str = "journal/folded.json";
 /// The daily backup in the folder.
 pub const BACKUP: &str = "backup.oecz";
@@ -55,22 +56,34 @@ fn conflict_marker(line: &str) -> bool {
     ["<<<<<<<", "|||||||", ">>>>>>>"].iter().any(|m| line.strip_prefix(m).is_some_and(|rest| rest.is_empty() || rest.starts_with(' '))) || line == "======="
 }
 
+/// Checks one file of the folder for the conflict markers of a merge; the error names
+/// the file (`rel`, its path in the folder).
+pub fn check_markers(rel: &str, content: &[u8]) -> Result<(), String> {
+    if String::from_utf8_lossy(content).lines().any(conflict_marker) {
+        return Err(tr_fmt!("{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again", rel));
+    }
+    Ok(())
+}
+
 /// Checks one JSON file of the folder: no conflict markers of a merge, and JSON that
 /// parses. The error names the file (`rel`, its path in the folder).
 pub fn check_file(rel: &str, content: &[u8]) -> Result<(), String> {
-    let text = String::from_utf8_lossy(content);
-    if text.lines().any(conflict_marker) {
-        return Err(tr_fmt!("{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again", rel));
-    }
+    check_markers(rel, content)?;
     serde_json::from_slice::<serde::de::IgnoredAny>(content).map_err(|e| tr_fmt!("{} is damaged: {}", rel, e))?;
     Ok(())
 }
 
 /// Whether a backup is to be written now (`Some(true)`: taken at an upgrade, kept for
-/// [`KEEP_DAYS`]): none yet, one written by another version of the app, or one from
-/// before `today`; a backup held after an upgrade is kept until its date. `today` and the dates are `YYYY-MM-DD`.
-pub fn backup_due(existing: Option<&archive::Manifest>, today: &str, generator: &str) -> Option<bool> {
-    let Some(old) = existing else { return Some(false) };
+/// [`KEEP_DAYS`]): none yet, one written by another version of the app (an upgrade or a
+/// step back), or one from before `today`; a backup held after an upgrade is kept until
+/// its date. `unrecorded`: the folder has no [`HASHES`], so a version without these
+/// backups wrote it last and the first backup is one of an upgrade too. A backup dated
+/// after `today` (a clock set wrong) is replaced. `today` and the dates are `YYYY-MM-DD`.
+pub fn backup_due(existing: Option<&archive::Manifest>, today: &str, generator: &str, unrecorded: bool) -> Option<bool> {
+    let Some(old) = existing else { return Some(unrecorded) };
+    if old.archived.as_str() > today {
+        return Some(false);
+    }
     // A held backup stays its week whoever writes the folder meanwhile (a step back to
     // the older version, a colleague with another one).
     if !old.keep_until.is_empty() && today < old.keep_until.as_str() {

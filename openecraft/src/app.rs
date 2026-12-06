@@ -301,8 +301,9 @@ enum Deferred {
 enum Replace {
     /// A command that replaces the project (New, Open, demo, example, template file).
     Cmd(Cmd),
-    /// A project at hand (built-in template, project database).
-    Project(Box<Project>, Option<String>),
+    /// A project at hand (built-in template, project database), with the messages about
+    /// it, shown once it is open.
+    Project(Box<Project>, Option<String>, Vec<Message>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project of the project server.
@@ -344,7 +345,6 @@ pub struct App {
     parked: Vec<project_windows_ui::Parked>,
     /// The number of the project whose state is in `session` and `editor`.
     current: u32,
-    /// The project that is being opened comes into a window of its own.
     /// The files of the split project that was just read, until it becomes the open
     /// project (`replace_project`).
     opened: Option<openecraft_core::store::split_folder::Tracked>,
@@ -887,17 +887,7 @@ impl App {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
             if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
-                match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                    Ok(loaded) => {
-                        let merged = io::changed_note(&loaded.project, &loaded.changed);
-                        app.session.attach_store_to(loaded.project);
-                        if let Some(merged) = merged {
-                            app.notify_warning(&cc.egui_ctx, merged);
-                        }
-                    }
-                    // A damaged or half-merged file: named, and nothing is written into the folder.
-                    Err(e) => app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e),
-                }
+                app.reopen_folder(&cc.egui_ctx, path, true);
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
             if let Ok((prj, _, read)) = openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
@@ -905,16 +895,7 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
-            match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                Ok(loaded) => {
-                    let merged = io::changed_note(&loaded.project, &loaded.changed);
-                    app.session.replace(loaded.project, Some(path), None);
-                    if let Some(merged) = merged {
-                        app.notify_warning(&cc.egui_ctx, merged);
-                    }
-                }
-                Err(e) => app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e),
-            }
+            app.reopen_folder(&cc.egui_ctx, path, false);
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
         app.assistant.load_secrets(&cc.egui_ctx);
@@ -1046,6 +1027,32 @@ impl App {
         self.plugins.report(id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title())
     }
 
+    /// The project folder of the last run read again at the start; `unsaved`: the project
+    /// restored has changes the folder lacks, which the next commit writes. A folder that
+    /// fails to open (a damaged or half-merged file) is named and the project is detached
+    /// from it: it holds the folder as it was before, so a Save would write the stale copy
+    /// over what the merge brought; Save asks for a new place.
+    fn reopen_folder(&mut self, ctx: &egui::Context, path: String, unsaved: bool) {
+        match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+            Ok(loaded) => {
+                let merged = io::changed_note(&loaded.project, &loaded.changed);
+                if unsaved {
+                    self.session.attach_store_to(loaded.project);
+                } else {
+                    self.session.replace(loaded.project, Some(path), None);
+                }
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
+            }
+            Err(e) => {
+                self.session.file_name = None;
+                self.session.attach_store();
+                self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+            }
+        }
+    }
+
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), ..Default::default() });
     }
@@ -1081,6 +1088,12 @@ impl App {
     /// Every action that replaces the project (or closes the window) comes here: with
     /// unsaved changes the discard dialog asks first.
     fn request_replace(&mut self, ctx: &egui::Context, r: Replace) {
+        // A server or vault project replaces the main project: it comes to the front, so
+        // the question about unsaved changes and a save before it are about that project.
+        if matches!(r, Replace::Shared(_) | Replace::Copy | Replace::Vault(_)) {
+            self.projects.focus(&self.shell.windows, None);
+            self.activate(crate::projects::MAIN);
+        }
         let dirty = self.session.dirty() || (matches!(r, Replace::Close { .. }) && self.parked.iter().any(|p| p.session.dirty()));
         if let Some(r) = self.discard.request(dirty, r) {
             self.perform(ctx, r);
@@ -1091,7 +1104,12 @@ impl App {
     fn perform(&mut self, ctx: &egui::Context, r: Replace) {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
-            Replace::Project(prj, file) => self.replace_project(*prj, file),
+            Replace::Project(prj, file, notes) => {
+                self.replace_project(*prj, file);
+                for note in notes {
+                    self.post(ctx, note);
+                }
+            }
             Replace::Path(path) => {
                 self.io.open_path(&path, Purpose::Project);
                 self.backstage = None;
@@ -1136,9 +1154,9 @@ impl App {
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
-        self.recovery = None;
-        // The server and the vault belong to the main project.
+        // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {
+            self.recovery = None;
             self.remote.close();
             // Another project must not be checked in as a version of the vault's file.
             self.vault.origin = None;
@@ -1163,6 +1181,7 @@ impl App {
         parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
         self.editor.selection.clear();
         self.editor.cancel();
+        self.editor.project_replaced();
         self.editor.fit_pending = true;
         self.page_tabs.clear();
         self.backstage = None;
@@ -1587,8 +1606,10 @@ impl eframe::App for App {
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);
         self.poll_jobs(&ctx);
-        self.poll_remote(&ctx);
-        self.poll_vault(&ctx);
+        self.with_main(|app| {
+            app.poll_remote(&ctx);
+            app.poll_vault(&ctx);
+        });
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
@@ -1684,8 +1705,10 @@ impl eframe::App for App {
         if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.remote.busy() || self.vault.busy()) {
             self.perform(&ctx, r);
         }
-        self.check_locks(&ctx);
-        self.autosave_remote(&ctx, can_commit);
+        self.with_main(|app| {
+            app.check_locks(&ctx);
+            app.autosave_remote(&ctx, can_commit);
+        });
 
         let mut title = if self.closed {
             "OpenECraft".to_string()

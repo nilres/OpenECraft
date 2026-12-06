@@ -122,6 +122,7 @@ pub mod structure;
 pub mod structure_boxes;
 pub mod subproject;
 pub mod svg;
+pub mod symbol_image;
 pub mod symbols;
 pub mod symlib;
 pub mod text;

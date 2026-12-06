@@ -166,7 +166,9 @@ fn opening_a_merged_project_folder_checks_the_project_data() {
     let id = |text: &str| text.split(',').next().unwrap().to_string();
     let (first, second) = (std::fs::read_to_string(&pages[0]).unwrap(), std::fs::read_to_string(&pages[1]).unwrap());
     std::fs::write(&pages[1], second.replacen(&id(&second), &id(&first), 1)).unwrap();
+    let before = folder_bytes(&dir.join("plant"));
     let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    assert_eq!(folder_bytes(&dir.join("plant")), before, "the check on open writes nothing into the folder");
     assert_eq!(out["changed_files"].as_array().map(Vec::len), Some(1), "{out}");
     assert_eq!(out["data_check"]["passed"], false, "{out}");
     assert!(out["data_check"]["findings"].as_array().unwrap().iter().any(|f| f["repairable"] == true), "{out}");
@@ -188,4 +190,33 @@ fn walk_files(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
         }
     }
     found
+}
+
+fn folder_bytes(dir: &std::path::Path) -> Vec<(std::path::PathBuf, Vec<u8>)> {
+    let mut all: Vec<_> = walk_files(dir).into_iter().map(|p| (p.clone(), std::fs::read(&p).unwrap())).collect();
+    all.sort();
+    all
+}
+
+#[test]
+fn a_save_that_meets_changes_of_another_program_lists_them() {
+    let dir = temp_dir("project-save-foreign");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    run(&mut s, "new_project", json!({ "demo": true, "path": path })).unwrap();
+    run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    // A pull changes a page while the session has the folder open.
+    let mut pages: Vec<_> = walk_files(&dir.join("plant").join("pages"));
+    pages.sort();
+    let text = std::fs::read_to_string(&pages[0]).unwrap();
+    let theirs = text.replacen("\"name\":\"", "\"name\":\"theirs ", 1);
+    assert_ne!(theirs, text);
+    std::fs::write(&pages[0], &theirs).unwrap();
+    run(&mut s, "set_project_info", json!({ "description": "mine" })).unwrap();
+    let out = run(&mut s, "save_project", json!({})).unwrap();
+    let rel = pages[0].strip_prefix(dir.join("plant")).unwrap().to_string_lossy().replace('\\', "/");
+    assert_eq!(out["changed_files"], json!([rel]), "{out}");
+    assert_eq!(out["data_check"]["passed"], true, "{out}");
+    assert_eq!(std::fs::read_to_string(&pages[0]).unwrap(), theirs);
 }

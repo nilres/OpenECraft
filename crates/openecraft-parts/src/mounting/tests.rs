@@ -66,6 +66,10 @@ fn tech_data_lines_move_into_typed_fields() {
     assert_eq!(p.mounting_data.holes, vec![[6.0, 8.0], [42.0, 8.0]]);
     assert_eq!(p.data_value("Power loss").as_deref(), Some("3"));
     assert_eq!(p.data_value("Door cutout").as_deref(), Some("oval"), "falls back to the technical data");
+    // A front cutout line of the technical data becomes typed data.
+    let mut f = Part { number: "F".into(), tech_data: "Front cutout: 45 x 60\nCoil voltage: 24 V DC".into(), ..Default::default() };
+    assert_eq!(f.migrate_tech_data(), 1);
+    assert_eq!((f.mounting_data.front_cutouts.len(), f.tech_data.as_str()), (1, "Coil voltage: 24 V DC"));
     assert_eq!(p.migrate_tech_data(), 0);
 }
 

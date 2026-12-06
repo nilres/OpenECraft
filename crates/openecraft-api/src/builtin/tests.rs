@@ -67,6 +67,33 @@ fn title_blocks_are_listed_created_chosen_and_deleted() {
 }
 
 #[test]
+fn title_blocks_are_read_from_dxf_drawings() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let content = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nSTRIP\n10\n0\n20\n0\n\
+        0\nLINE\n10\n0\n20\n16\n11\n400\n21\n16\n\
+        0\nATTDEF\n10\n50\n20\n4\n40\n3\n1\n-\n2\nJOBNO\n\
+        0\nATTDEF\n10\n150\n20\n4\n40\n3\n1\n-\n2\nOTHER\n\
+        0\nENDBLK\n0\nENDSEC\n0\nEOF\n";
+    let args = serde_json::json!({ "name": "Company", "content": content, "block": "STRIP", "map": "JOBNO={project}", "area": "0,0,400,16" });
+    let v = run("title_block_from_dxf", args.clone()).unwrap();
+    assert_eq!((v["width"].as_f64(), v["height"].as_f64(), v["unmapped"].clone()), (Some(400.0), Some(16.0), serde_json::json!(["OTHER"])));
+    // 16 mm high: at the bottom of the 32 mm title block area, its top line 16 mm down.
+    assert_eq!(v["items"][0]["a"]["y"].as_f64(), Some(16.0));
+    assert_eq!(v["items"][1]["text"], "{project}");
+    // Through set_title_block: again it replaces the project's own, a built-in name is refused.
+    run("title_block_from_dxf", args.clone()).unwrap();
+    let mut standard = args.clone();
+    standard["name"] = serde_json::json!("Standard");
+    assert!(run("title_block_from_dxf", standard).unwrap_err().contains("built-in"));
+    let mut missing = args;
+    missing["block"] = serde_json::json!("NONE");
+    assert!(run("title_block_from_dxf", missing).unwrap_err().contains("NONE"));
+    assert_eq!(prj.forms.title_blocks.iter().filter(|t| t.name == "Company").count(), 1);
+}
+
+#[test]
 fn the_cover_logo_is_placed_by_command() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
@@ -580,4 +607,31 @@ fn commands_with_required_parameters_run_as_undoable_transactions() {
         let changed = check_transaction(&p, command, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert!(changed, "{name} changed nothing");
     }
+}
+
+#[test]
+fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let f = run("set_frame", serde_json::json!({ "name": "Company", "margin": 10.0, "margin_y": 8.5, "right_strip": true, "bottom_strip": true })).unwrap();
+    assert_eq!((f["margin"].as_f64(), f["margin_y"].as_f64()), (Some(10.0), Some(8.5)));
+    assert_eq!((f["right_strip"].as_bool(), f["bottom_strip"].as_bool()), (Some(true), Some(true)));
+    let f = run("set_frame", serde_json::json!({ "name": "Plain" })).unwrap();
+    assert_eq!((f["margin_y"].is_null(), f["right_strip"].as_bool()), (true, Some(false)));
+    assert!(run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 80.0 })).is_err());
+    // Null or the value of margin makes the frame use one margin on all sides again.
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 8.0 })).unwrap();
+    assert_eq!(f["margin_y"].as_f64(), Some(8.0));
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": null, "margin": 12.0 })).unwrap();
+    assert_eq!((f["margin"].as_f64(), f["margin_y"].is_null()), (Some(12.0), true));
+    run("set_frame", serde_json::json!({ "name": "Plain", "margin_y": 8.0 })).unwrap();
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin": 9.0, "margin_y": 9.0 })).unwrap();
+    assert!(f["margin_y"].is_null());
+    // A frame read and sent back unchanged keeps following its margin.
+    let listed = run("set_frame", serde_json::json!({ "name": "Plain" })).unwrap();
+    let f = run("set_frame", serde_json::json!({ "name": "Plain", "margin": 11.0, "margin_y": listed["margin_y"] })).unwrap();
+    assert!(f["margin_y"].is_null());
+    let frame = prj.forms.frames.iter().find(|f| f.name == "Company").unwrap();
+    assert_eq!((frame.border().min.y, frame.area().max.x), (8.5, 405.0));
 }

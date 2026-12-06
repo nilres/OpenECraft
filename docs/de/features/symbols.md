@@ -56,6 +56,16 @@ JIS C 0617 übernehmen
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+**Aus Bild…** macht aus einem Bild (PNG, JPEG) oder einer SVG-Zeichnung ein Symbol, das
+nach der Datei benannt ist: ein Bild wird zu einem Bild von 40 mm Breite in seinem
+Seitenverhältnis, eine SVG-Zeichnung zu ihren Linien, Formen und Texten; die linke obere
+Ecke ist der Einfügepunkt, die Anschlusspunkte werden danach darauf gesetzt. Der Befehl
+`create_symbol_from_image` tut dasselbe mit einer eigenen Größe und benannten
+Anschlusspunkten (`pins` als `VIN:0,8;GND:40,8`, in mm von der linken oberen Ecke, y nach
+unten, im 4-mm-Raster, jeder mit eigenem Namen und eigenem Punkt); er antwortet mit dem,
+was dem Symbol noch fehlt. Gefüllte Formen einer Zeichnung bleiben nur gefüllt, wenn sie
+schwarz oder fast schwarz sind; hellere werden zu Umrissen. Eine Bilddatei darf bis zu
+4 MiB groß sein.
 Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
 Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
 Enden und Eckpunkte von Linien und Polylinien, vier Punkte eines Kreises für seinen

@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 定格容量の標準値
 0: no wrapping	0: 折り返しなし
 1 cable duct	配線ダクト 1
+1 connection drawn automatically	1 件の接続を自動的に描画しました
 1 device	デバイス 1
 1 door	ドア 1
 1 project on the server	サーバー上のプロジェクト: 1 件
@@ -112,6 +113,7 @@ Add filter	フィルターを追加
 Add folder…	フォルダーを追加…
 Add group	グループを追加
 Add missing parts of the example catalog	サンプルカタログの不足している部品を追加
+Add pane	ペインを追加
 Add part…	部品を追加…
 Add profile for this connector	このコネクターのプロファイルを追加
 Add rule	ルールを追加
@@ -237,6 +239,7 @@ At the top level	最上位
 Attach an enclosure here	ここに筐体を連結
 Author	作成者
 Auto-connect	自動接続
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	自動接続はその分岐に向き合う空き接続点を見つけられませんでした：不足している接続線をここまで描くか、空き接続点と一直線上に置いてください
 Auto-connect selection	選択範囲を自動接続
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	自動 (電位定義から)
@@ -320,6 +323,7 @@ Cancel / select tool / clear selection	キャンセル / ツールの選択 / �
 Card	カード
 Cards without station: {}	ステーションのないカード: {}
 Cell temperatures of the strings	ストリングのセル温度
+Centre	中央
 Change project properties of the selected projects	選択したプロジェクトのプロジェクトプロパティを変更
 Change request	変更依頼
 Change requests	変更依頼
@@ -463,6 +467,8 @@ Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	レポートページの列、フィルター、並べ替え順、行
 Columns: {}	列: {}
 Comma	カンマ
+Command line	コマンドライン
+Command…	コマンド…
 Comment #{} – {} {}	コメント #{} – {} {}
 Comment on the current page	現在のページにコメント
 Comments ({} open)	コメント (未解決 {})
@@ -570,11 +576,11 @@ DC leads	直流ケーブル
 DRAFT	ドラフト
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	現在の言語の「ドラフト」「承認前」「承認済み」。リリース後は表示しません
 DWG import failed: {}	DWG のインポートに失敗しました: {}
-DWG imported as page {}: {} lines, {} texts	DWG をページ {} としてインポートしました: 線 {} 本、テキスト {} 件
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG をページ {} としてインポートしました: 線 {} 本、テキスト {} 件 (インポートされなかったもの: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 件
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 件 (インポートされなかったもの: {})
 DXF import failed: {}	DXF のインポートに失敗しました: {}
-DXF imported as page {}: {} lines, {} texts	DXF をページ {} としてインポートしました: 線 {} 本、テキスト {} 個
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF をページ {} としてインポートしました: 線 {} 本、テキスト {} 個 (インポートされなかったもの: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個 (インポートされなかったもの: {})
 Dashed	破線
 Dead	無電圧
 Decimals	小数点以下の桁数
@@ -746,7 +752,7 @@ Draw inner walls	内壁を描く
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	配置図に敷地境界を描きます：頂点をクリックし、最初の頂点をクリックするか Enter で閉じます。すべての建物は内側に収める必要があります
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	配置図に敷地境界を描きます。すべての建物はその内側に収める必要があります
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	ページを自分で描画します: 全ページ共通のグラフィックと、行ごとに繰り返される行図形。テキストでは列をプレースホルダーとして使用できます
-Draw the three wires of the T-junction to it: one in its direction and two across	T分岐の3本の接続線をここまで描いてください：1本はその方向に、2本は横方向に
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T分岐の3本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	コーナーの2本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
 Draw walls	壁を描く
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	4方向すべてから接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
@@ -756,7 +762,7 @@ Drawing area {} x {} mm, column width {} mm	描画領域 {} x {} mm、列幅 {} 
 Drawing as new page	図面を新しいページとして
 Drawn as a connection dot; the routing stays	接続点として描かれます。経路は保たれます
 Drawn form	描画フォーム
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	テーブルの代わりに、端子とジャンパーを含む端子台、または心線を含むケーブルを図として描画します。フォームの列は使用されません
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	テーブルの代わりに、端子とジャンパーを含む端子台、心線を含むケーブル、または工場向けの銅バーを図として描画します。フォームの列は使用されません
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	シンボルを拡大または縮小します。テキストのサイズは変わらず、接続された電線が追従します
 Drilling list (CSV)	穴あけリスト (CSV)
 Drilling list of this face (CSV)	この面の穴あけリスト (CSV)
@@ -1508,7 +1514,7 @@ Node	ノード
 None – draw it with the redline / greenline tools of the toolbar.	なし – ツールバーのレッドライン / グリーンラインツールで描画してください。
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 Not a page template file: {}	ページテンプレートファイルではありません: {}
-Not a point: type x y, @dx dy or @length<angle	点ではありません。x y、@dx dy、または @length<angle を入力してください
+Not a point: type x y, @dx dy or @length<angle	点ではありません。x y、@dx dy または @長さ<角度 を入力してください
 Not a symbol library: {}	シンボルライブラリではありません: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	ロックが拒否されたため変更されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Not changed: {}	変更されていません: {}
@@ -2569,7 +2575,8 @@ Twin ferrules where two wires share a connection point	2本の電線が接続ポ
 Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	ここで2本の接続線が直角に交わる必要があります。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます。
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	点を入力して Enter キーを押します: x y (mm)、最後の点からの相対位置 @dx dy、または @length<angle (度)。現在のツールでのクリックと同じように動作します
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	ステータスバーにエディターまたはプラグインのコマンドを名前または短いエイリアス (l 線、rec 四角形、sa 保存) で入力して Enter キーを押します
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	点を入力して Enter キーを押します: x y (mm)、最後の点からの相対位置 @dx dy、または @長さ<角度 (度)。現在のツールでのクリックと同じように動作します
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V、I {} A、{} kWp
 UI scale	UI の拡大率
 Understood	了解
@@ -2947,6 +2954,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} は回路図にあります：ケーブル {}、接続元 {}
 {} is neither in the parts database nor on the parts server	{} は部品データベースにも部品サーバーにもありません
 {} is not an enclosure: only enclosures can be dropped here	{} はエンクロージャーではありません。ここにはエンクロージャーのみドロップできます
+{} is not available now	{} は現在使用できません
 {} is not in the disk image	ディスクイメージに {} がありません
 {} is not in the parts database yet: import it, then drag it here	{} はまだ部品データベースにありません。インポートしてからここにドラッグしてください
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください

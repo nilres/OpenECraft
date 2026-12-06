@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Trageți pentru a roti, derulați pentru a mări.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Desenați schema și dați potențialelor culoarea conductorului și secțiunea în Conexiuni › Potențiale.
 Drawing (DXF or DWG)	Desen (DXF sau DWG)
 Drawing electrical schematics with a collection of symbols	Desenarea schemelor electrice cu o colecție de simboluri
+Drawing elements	Elemente de desen
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Desene: fișierele DXF și DWG sunt importate ca grafică pe o pagină de schemă, iar fiecare pagină poate fi exportată ca DXF sau DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Desenate de exportul SVG al OpenECraft, așa cum este livrat proiectul.
 EDZ and parts file viewer	Vizualizator de fișiere EDZ și de articole

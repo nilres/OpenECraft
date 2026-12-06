@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Alle apparaten van pagina {}
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
 Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
+Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
@@ -84,6 +85,7 @@ Analysis	Analyse
 Another section here has this number	Een andere sectie hier heeft dit nummer al
 Antenna outlet	Antennecontactdoos
 Anticlockwise	Linksom
+Apparent power	Schijnbaar vermogen
 Apparent power (kVA)	Schijnbaar vermogen (kVA)
 Applied directives	Toegepaste richtlijnen
 Approval date	Goedkeuringsdatum
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Hulpfunctie: hoofdcontact
 Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
 B10d	B10d
 Ball valve	Kogelkraan
+Bar	Bar
 Bare conductor	Blanke geleider
 Bars needed	Benodigde staven
 Basis	Grondslag
@@ -211,6 +214,7 @@ Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
+Centimetre	Centimeter
 Centre horizontally	Horizontaal centreren
 Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
@@ -326,6 +330,7 @@ Conveyors	Transporteurs
 Coolant	Koelmiddel
 Cooler	Koeler
 Cooling method	Koelmethode
+Copper bar	Koperrail
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Koperrail {}: buiging {} heeft een radius van {} mm, minimaal {} mm
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Koperrail {}: boring Ø{} bij {} mm ligt buiten de rail
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Koperrail {}: boring Ø{} bij {} mm ligt te dicht bij buiging {}
@@ -355,6 +360,8 @@ Creation date	Aanmaakdatum
 Cross-section of the motor circuit	Doorsnede van de motorstroomkring
 Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A, minder dan de {} A van {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	De kruising op pagina {} past niet bij zijn draden: hij heeft een draad in alle vier richtingen en geen aansluitpunt daar nodig
+Cubic metre per hour	Kubieke meter per uur
+Cubic metre per second	Kubieke meter per seconde
 Current capacity (A)	Stroombelastbaarheid (A)
 Current consumption	Stroomopname
 Current of the mains and delta contactor	Stroom van de net- en driehoekmagneetschakelaar
@@ -390,6 +397,9 @@ Data sheet	Gegevensblad
 Date of the approval of the last revision	Datum van de goedkeuring van de laatste revisie
 Date of the last revision	Datum van de laatste revisie
 Default {} ({})	Standaard {} ({})
+Degree	Graad
+Degree Celsius	Graad Celsius
+Degree Fahrenheit	Graad Fahrenheit
 Degree of protection	Beschermingsgraad
 Delete projects	Projecten verwijderen
 Delivery date	Leverdatum
@@ -538,6 +548,7 @@ End of a suite, wall mounted	Begin/einde van een rij, wandmontage
 End plate	Afdekplaat
 End sleeve	Adereindhuls
 End treatment	Eindbehandeling
+Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
@@ -691,6 +702,8 @@ Generic digital module 8 inputs / 8 outputs	Generieke digitale module 8 ingangen
 Generic digital output module 16 channels	Generieke digitale uitgangsmodule 16 kanalen
 Generic digital output module 8 channels	Generieke digitale uitgangsmodule 8 kanalen
 Generic function	Generieke functie
+Geometry	Geometrie
+Gram	Gram
 Graphics A4 portrait	Grafiek A4 staand
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- en installatiebeveiligingsrelais (spanning en frequentie)
@@ -713,6 +726,7 @@ Heating (W)	Verwarming (W)
 Heating element	Verwarmingselement
 Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
+Hertz	Hertz
 Higher-level product (-)	Bovenliggend product (-)
 Higher-level product of the page	Bovenliggend product van de pagina
 Highest (°C)	Maximaal (°C)
@@ -730,6 +744,7 @@ Horn / buzzer	Hoorn / zoemer
 Horn / buzzer HA (GB)	Claxon / zoemer HA (GB)
 Horn / buzzer HA (GOST)	Claxon / zoemer HA (GOST)
 Horn, buzzer, bell	Hoorn, zoemer, bel
+Horsepower	Paardenkracht (mechanisch)
 Hose	Slang
 Hose configuration	Slangconfiguratie
 Hose defaults	Standaardwaarden voor slangen
@@ -741,6 +756,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: verschillende nomin
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: lengte {} m korter dan de 3D-route van {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: drukleiding {} verbonden met retour / ontluchting {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: geschikt voor {} bar, werkdruk {} bar
+Hour	Uur
 Hour meter	Bedrijfsurenteller
 House connection box	Huisaansluitkast
 Housing colour	Kleur behuizing
@@ -771,6 +787,7 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
+Inch	Inch
 Incoming supply	Voeding
 Indicator lamp	Signaallamp
 Indicator lamp HL (GB)	Signaallamp HL (GB)
@@ -814,6 +831,7 @@ Intermediate relay coil KA (GB)	Spoel hulprelais KA (GB)
 Intermediate switch, manually operated	Kruisschakelaar, handbediend
 Internal	Intern
 Internal target	Intern doel
+International foot	Internationale voet
 Interruption point '{}' has no counterpart	Onderbrekingspunt '{}' heeft geen tegenhanger
 Invalid bend {}	Ongeldige buiging {}
 Invalid configuration: {}	Ongeldige configuratie: {}
@@ -829,9 +847,11 @@ Item	Element
 Item ID	Item-ID
 Items	Elementen
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
 Keep free	Vrijhouden
+Kelvin	Kelvin
 Key switch NC	Sleutelschakelaar verbreekcontact
 Key switch NC, latching	Sleutelschakelaar verbreekcontact, vergrendelend
 Key switch NO	Sleutelschakelaar maakcontact
@@ -840,6 +860,17 @@ Keywords	Trefwoorden
 KiCad netlist (.net)	KiCad-netlijst (.net)
 KiCad netlist of the devices and potentials (.net)	KiCad-netlijst van de apparaten en potentialen (.net)
 KiCad symbol library (.kicad_sym)	KiCad-symboolbibliotheek (.kicad_sym)
+Kiloampere	Kiloampère
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometer
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltampère
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowattuur
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Markeringsschema (standaard: het in het project geselecteerde schema)
 Lamp voltage	Lampspanning
@@ -875,6 +906,8 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Literal braces	Accolades (letterlijk)
+Litre per minute	Liter per minuut
+Litre per second	Liter per seconde
 Load calculation	Belastingberekening
 Loads and power supplies	Verbruikers en voedingen
 Loads behind it: {}	Belastingen erachter: {}
@@ -922,6 +955,7 @@ Mains frequency	Netfrequentie
 Mains voltage	Netspanning
 Maintenance	Onderhoud
 Maintenance interval	Onderhoudsinterval
+Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
 Manual	Handleiding
@@ -934,6 +968,7 @@ Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
+Mass	Massa
 Mating faces	Steekzijden
 Max. pressure (bar)	Max. druk (bar)
 Maximum ambient temperature	Maximale omgevingstemperatuur
@@ -955,14 +990,27 @@ Mechanical endurance (operating cycles)	Mechanische levensduur (schakelcycli)
 Medium temperature range	Temperatuurbereik medium
 Medium voltage	Middenspanning
 Medium voltage switchgear	Middenspanningsinstallatie
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltampère
+Megawatt	Megawatt
+Megawatt-hour	Megawattuur
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
 Meters, current transformers and drives in the main circuit	Meetinstrumenten, stroomtransformatoren en aandrijvingen in de hoofdstroomkring
+Metre	Meter
+Metric horsepower	Paardenkracht (metrisch)
+Milliampere	Milliampère
+Millibar	Millibar
+Millimetre	Millimeter
+Millisecond	Milliseconde
+Millivolt	Millivolt
 Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
 Minimum conductor cross-section	Minimale aderdoorsnede
 Minimum operating temperature	Minimale bedrijfstemperatuur
+Minute	Minuut
 Mirror contacts	Spiegelcontacten
 Mirrored	Gespiegeld
 Mission time	Gebruiksduur
@@ -1114,6 +1162,7 @@ Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
+Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
 One number per connection (shared by its wires)	Eén nummer per verbinding (gedeeld door haar draden)
@@ -1253,6 +1302,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikelen hebben gegevens over vermogensverlies nodig voor de verificatie van de temperatuurstijging (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
 Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
 Passing NO contact, on release	Impulsmaakcontact, bij terugvallen
@@ -1329,6 +1379,8 @@ Potential {} defined {} times	Potentiaal {} is {} keer gedefinieerd
 Potentials / Connectors	Potentialen / connectoren
 Potentials, interruption points	Potentialen, onderbrekingspunten
 Potentiometer	Potentiometer
+Pound	Pond
+Pound per square inch	Pond per vierkante inch
 Power (kWp)	Vermogen (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Hoofd- en stuurstroomkring over meerdere pagina's: hoofdschakelaar, motorbeveiliging, drie magneetschakelaars met vergrendelingen, opkomvertraagd tijdrelais, onderbrekingspunten, potentialen met draadkleuren, motorkabel en kabeloverzichten.
 Power circuit {}	Hoofdstroomkring {}
@@ -1375,6 +1427,7 @@ Production line 1	Productielijn 1
 Production of {}{} failed: {}	Productie van {}{} mislukt: {}
 Production wire list (CSV)	Productiedraadlijst (CSV)
 Project description	Projectbeschrijving
+Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
 Project property of the property database (by key)	Projecteigenschap van de eigenschappendatabase (via de sleutel)
 Project revision	Projectrevisie
@@ -1429,6 +1482,7 @@ Pyramid roof	Tentdak
 QR code	QR-code
 Qty	Aantal
 RCD {} mA	RCD {} mA
+Radian	Radiaal
 Radiation	Straling
 Rails, ducts and busbars	Rails, goten en stroomrails
 Ramp-down time	Uitlooptijd
@@ -1486,6 +1540,7 @@ Residual current device 2-pole	Aardlekschakelaar 2-polig
 Residual current device 3-pole	Aardlekschakelaar 3-polig
 Residual current device 4-pole	Aardlekschakelaar 4-polig
 Residual current type	Type aardlekbeveiliging
+Resistance	Weerstand
 Response time	Reactietijd
 Return / exhaust line	Retour- / ontluchtingsleiding
 Revision overview (changes)	Revisieoverzicht (wijzigingen)
@@ -1549,6 +1604,7 @@ Scenario	Scenario
 Scenario step	Stap van het scenario
 Schematic (multi-line)	Schema (meerlijnig)
 Schematic A4 portrait	Schema A4 staand
+Second	Seconde
 Second end only	Alleen tweede uiteinde
 Secondary voltage	Secundaire spanning
 Segregation: {} run together with power conductors over {} mm	Scheiding: {} lopen over {} mm samen met vermogensgeleiders
@@ -1671,6 +1727,9 @@ Spare part	Reserveonderdeel
 Spare terminal	Reserveklem
 Speed	Toerental
 Spiral	Wenteltrap
+Square centimetre	Vierkante centimeter
+Square metre	Vierkante meter
+Square millimetre	Vierkante millimeter
 Stainless steel	Roestvrij staal
 Stainless steel V4A	Roestvast staal V4A
 Star	Ster
@@ -1730,6 +1789,7 @@ Supply network	Netvorm
 Supply voltage	Voedingsspanning
 Supply {} V / 50 Hz, TN-S	Voeding {} V / 50 Hz, TN-S
 Surface (m²)	Oppervlak (m²)
+Surface area	Oppervlakte
 Surface-mounted	Opbouw
 Surge protection type	Type overspanningsbeveiliging
 Surge protection where required	Overspanningsbeveiliging waar vereist
@@ -1748,6 +1808,7 @@ Switches / Sensors	Schakelaars / sensoren
 Switches, pushbuttons	Schakelaars, drukknoppen
 Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolen als losse lijnen en teksten in plaats van blokken met hun apparaataanduidingen en aansluitpunten als attributen
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
 Tabloid landscape	Tabloid liggend
@@ -1806,6 +1867,7 @@ The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders 
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The comment does not end	Het commentaar wordt niet afgesloten
 The configuration is not a JSON object	De configuratie is geen JSON-object
+The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
 The coordinates of the reference point {} are not valid	De coördinaten van het referentiepunt {} zijn ongeldig
@@ -1846,6 +1908,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
+The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
 The project has no panel layout	Het project heeft geen kastlay-out
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
@@ -1880,6 +1943,7 @@ Thermometer / pyrometer	Thermometer / pyrometer
 This format needs a page	Deze indeling heeft een pagina nodig
 This is subproject {} of {}	Dit is deelproject {} van {}
 This project is not a subproject	Dit project is geen deelproject
+Through hole	Doorgaand gat
 Through hole with nut	Doorgaand gat met moer
 Through-beam receiver, 3-wire	Eenrichtingslichtsluis ontvanger, 3-draads
 Through-beam receiver, 4-wire	Eenrichtingslichtsluis ontvanger, 4-draads
@@ -1907,6 +1971,7 @@ Timer relay coil, off-delay	Spoel tijdrelais, afvalvertraagd
 Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
+Tonne	Ton
 Total length (m)	Totale lengte (m)
 Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
@@ -1952,6 +2017,7 @@ Twin ferrule with (from)	Dubbele adereindhuls met (van)
 Twin ferrule with (to)	Dubbele adereindhuls met (naar)
 Twin ferrule {} mm² {}	Dubbele adereindhuls {} mm² {}
 Twin ferrules	Dubbele adereindhulzen
+Two connection points are named {}.	Twee aansluitpunten heten {}.
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
 Two-way switch (installation)	Wisselschakelaar (installatie)
 Type designation (%)	Typeaanduiding (%)
@@ -2006,6 +2072,8 @@ Vibration	Trilling
 Vibration resistance	Trillingsbestendigheid
 View projects	Projecten bekijken
 Violations	Overtredingen
+Volt	Volt
+Volt-ampere	Voltampère
 Voltage drop (V)	Spanningsval (V)
 Voltage protection level	Beschermingsniveau
 Voltage range	Spanningsbereik
@@ -2018,6 +2086,8 @@ Wall {} is shorter than {} mm	Wand {} is korter dan {} mm
 Walls {} and {} cross	Wanden {} en {} kruisen elkaar
 Warranty until	Garantie tot
 Water	Water
+Watt	Watt
+Watt-hour	Wattuur
 Watt-hour meter	kWh-meter
 Watt-hour meter with maximum demand indicator	kWh-meter met maximumaanwijzer
 Watt-hour meter with maximum demand recorder	kWh-meter met maximumregistratie
@@ -2378,6 +2448,7 @@ yellow	geel
 {}: terminal {} is on level {}, but no terminal block is before it	{}: klem {} ligt op etage {}, maar er staat geen klemblok voor
 {}: terminal {} uses {} levels, its part {} has {}	{}: klem {} gebruikt {} etages, het artikel {} ervan heeft er {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmen {} liggen {} mm boven de vloer, minimaal {} mm vereist
+{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: het 3D-model van {} is {} mm, de behuizing {} mm: het wordt niet gebruikt, de 3D-weergave toont eenvoudige wanden
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
 {}: the busbar {} of earth electrode {} does not exist	{}: de rail {} van aardelektrode {} bestaat niet
 {}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}

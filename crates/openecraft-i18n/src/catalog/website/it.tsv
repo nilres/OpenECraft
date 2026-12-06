@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Trascinare per ruotare, scorrere per lo zoom.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Disegnate lo schema e assegnate ai potenziali il colore del conduttore e la sezione in Collegamenti › Potenziali.
 Drawing (DXF or DWG)	Disegno (DXF o DWG)
 Drawing electrical schematics with a collection of symbols	Disegno di schemi elettrici con una raccolta di simboli
+Drawing elements	Elementi di disegno
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Disegni: i file DXF e DWG vengono importati come grafica su una pagina di schema, e ogni pagina può essere esportata come DXF o DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Disegnate dall'esportazione SVG di OpenECraft, con il progetto così come viene fornito.
 EDZ and parts file viewer	Visualizzatore di file EDZ e di articoli

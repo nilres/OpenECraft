@@ -70,6 +70,7 @@ All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
+Ampere	암페어
 Ampere-hour meter	암페어시 계량기
 An address expected instead of {}	{} 대신 주소가 필요합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
@@ -79,6 +80,7 @@ Analysis	분석
 Another section here has this number	여기에 있는 다른 구역이 이미 이 번호를 사용합니다
 Antenna outlet	안테나 콘센트
 Anticlockwise	시계 반대 방향
+Apparent power	피상 전력
 Apparent power (kVA)	피상 전력(kVA)
 Applied directives	적용된 지침
 Approval date	승인 날짜
@@ -104,6 +106,7 @@ Auxiliary function: main contact	보조 기능: 주접점
 Auxiliary relay coil R (JIS)	보조 릴레이 코일 R(JIS)
 B10d	B10d
 Ball valve	볼 밸브
+Bar	바
 Bare conductor	피복 벗긴 도체
 Bars needed	필요 수량
 Basis	근거
@@ -316,6 +319,7 @@ Conveyors	컨베이어
 Coolant	냉각수
 Cooler	냉각기
 Cooling method	냉각 방식
+Copper bar	동바
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	동바 {}: 굽힘 {}의 반경은 {} mm이며, 최소 {} mm가 필요합니다
 Copper bar {}: hole Ø{} at {} mm is outside the bar	동바 {0}: {2} mm 위치의 구멍 Ø{1}이(가) 바 바깥에 있습니다
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	동바 {0}: {2} mm 위치의 구멍 Ø{1}이(가) 굽힘 {3}에 너무 가깝습니다
@@ -380,6 +384,7 @@ Data sheet	데이터시트
 Date of the approval of the last revision	마지막 개정의 승인 날짜
 Date of the last revision	마지막 개정 날짜
 Default {} ({})	기본값 {} ({})
+Degree	도
 Degree of protection	보호 등급
 Delete projects	프로젝트 삭제
 Delivery date	납품일
@@ -528,6 +533,7 @@ End of a suite, wall mounted	열의 끝, 벽면 장착
 End plate	엔드 플레이트
 End sleeve	엔드 슬리브
 End treatment	끝단 처리
+Energy	에너지
 Energy limitation class	에너지 제한 등급
 Engineered	설계 완료
 Engineering unit	공학 단위
@@ -678,6 +684,8 @@ Generic digital module 8 inputs / 8 outputs	일반 디지털 모듈 입력 8점 
 Generic digital output module 16 channels	일반 디지털 출력 모듈 16채널
 Generic digital output module 8 channels	일반 디지털 출력 모듈 8채널
 Generic function	일반 기능
+Geometry	형상
+Gram	그램
 Graphics A4 portrait	그래픽 A4 세로
 Greenline	그린라인
 Ground floor	1층
@@ -715,6 +723,7 @@ Horn / buzzer	경음기 / 부저
 Horn / buzzer HA (GB)	경음기 / 부저 HA(GB)
 Horn / buzzer HA (GOST)	경음기 / 부저 HA(GOST)
 Horn, buzzer, bell	경음기, 부저, 벨
+Horsepower	기계 마력
 Hose	호스
 Hose configuration	호스 구성
 Hose defaults	호스 기본값
@@ -726,6 +735,7 @@ Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호�
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hour	시간
 Hour meter	운전 시간계
 House connection box	인입함
 Housing colour	하우징 색상
@@ -756,6 +766,7 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
+Inch	인치
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -798,6 +809,7 @@ Intermediate relay coil KA (GB)	보조 릴레이 코일 KA(GB)
 Intermediate switch, manually operated	중간 스위치, 수동 작동
 Internal	내부
 Internal target	내부 대상
+International foot	피트
 Interruption point '{}' has no counterpart	중단점 '{}'에 대응 항목이 없습니다
 Invalid bend {}	잘못된 굽힘 {}
 Invalid configuration: {}	잘못된 구성: {}
@@ -813,6 +825,7 @@ Item	항목
 Item ID	품목 ID
 Items	항목
 JIS (JIS C 0617)	JIS(JIS C 0617)
+Joule	줄
 Jumpers	점퍼
 Junction box	정션 박스
 Keep free	비워 두기
@@ -856,6 +869,8 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Literal braces	중괄호(리터럴)
+Litre per minute	분당 리터
+Litre per second	초당 리터
 Load calculation	부하 계산
 Loads and power supplies	부하 및 전원 공급 장치
 Loads behind it: {}	하위 부하: {}
@@ -915,6 +930,7 @@ Manufacturer's table	제조업체 표
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
 Marking (CSV)	마킹(CSV)
 Marking (Excel)	마킹(Excel)
+Mass	질량
 Mating faces	결합면
 Max. pressure (bar)	최대 압력(bar)
 Maximum ambient temperature	최대 주위 온도
@@ -936,15 +952,27 @@ Mechanical endurance (operating cycles)	기계적 수명(개폐 횟수)
 Medium temperature range	매체 온도 범위
 Medium voltage	중전압
 Medium voltage switchgear	중전압 개폐 장치
+Megaohm	메가옴
+Megavolt-ampere	메가볼트암페어
+Megawatt	메가와트
+Megawatt-hour	메가와트시
 Message levels	메시지 수준
 Metal cable carrier	금속 케이블 지지대
 Meter	계량기
 Meters, current transformers and drives in the main circuit	주회로의 계측기, 변류기 및 드라이브
+Metre	미터
+Metric horsepower	미터법 마력
+Milliampere	밀리암페어
+Millibar	밀리바
+Millimetre	밀리미터
+Millisecond	밀리초
+Millivolt	밀리볼트
 Minimum ambient temperature	최소 주위 온도
 Minimum bending radius	최소 굽힘 반경
 Minimum clearance	최소 이격 거리
 Minimum conductor cross-section	최소 도체 단면적
 Minimum operating temperature	최소 작동 온도
+Minute	분
 Mirror contacts	미러 접점
 Mirrored	대칭됨
 Mission time	사용 기간
@@ -1087,6 +1115,7 @@ Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
+Ohm	옴
 Ohmmeter	저항계
 Oil resistant	내유성
 One number per connection (shared by its wires)	연결당 번호 하나(전선 공통)
@@ -1299,6 +1328,7 @@ Potential {} defined {} times	전위 {}이(가) {}번 정의됨
 Potentials / Connectors	전위 / 커넥터
 Potentials, interruption points	전위, 중단점
 Potentiometer	전위차계
+Pound	파운드
 Power (kWp)	출력 (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	여러 페이지의 주회로와 제어 회로: 메인 스위치, 모터 보호, 인터록이 있는 접촉기 3개, 온 딜레이 타이머, 중단점, 전선 색상이 있는 전위, 모터 케이블 및 케이블 보고서.
 Power circuit {}	전력 회로 {}
@@ -1344,6 +1374,7 @@ Production line 1	생산 라인 1
 Production of {}{} failed: {}	{}{}의 생산에 실패했습니다: {}
 Production wire list (CSV)	생산용 전선 목록(CSV)
 Project description	프로젝트 설명
+Project description on one line	한 줄 프로젝트 설명
 Project number	프로젝트 번호
 Project property of the property database (by key)	속성 데이터베이스의 프로젝트 속성(키 기준)
 Project revision	프로젝트 개정
@@ -1398,6 +1429,7 @@ Pyramid roof	피라미드 지붕
 QR code	QR 코드
 Qty	수량
 RCD {} mA	RCD {} mA
+Radian	라디안
 Radiation	방사선
 Rails, ducts and busbars	레일, 덕트 및 부스바
 Ramp-down time	감속 시간
@@ -1455,6 +1487,7 @@ Residual current device 2-pole	누전 차단기 2극
 Residual current device 3-pole	누전 차단기 3극
 Residual current device 4-pole	누전 차단기 4극
 Residual current type	누전 유형
+Resistance	저항
 Response time	응답 시간
 Return / exhaust line	리턴 / 배기 라인
 Revision overview (changes)	개정 개요(변경 내용)
@@ -1517,6 +1550,7 @@ Scenario	시나리오
 Scenario step	시나리오 단계
 Schematic (multi-line)	회로도(복선)
 Schematic A4 portrait	회로도 A4 세로
+Second	초
 Second end only	두 번째 끝만
 Secondary voltage	2차 전압
 Segregation: {} run together with power conductors over {} mm	분리: {0}이(가) {1} mm 구간에서 전력 도체와 함께 지나감
@@ -1698,6 +1732,7 @@ Supply network	배전 계통
 Supply voltage	공급 전압
 Supply {} V / 50 Hz, TN-S	전원 {} V / 50 Hz, TN-S
 Surface (m²)	표면적(m²)
+Surface area	표면적
 Surface-mounted	노출 배선
 Surge protection type	서지 보호 유형
 Surge protection where required	필요한 곳의 서지 보호
@@ -1716,6 +1751,7 @@ Switches / Sensors	스위치 / 센서
 Switches, pushbuttons	스위치, 푸시버튼
 Switching frequency	개폐 빈도
 Switching output	스위칭 출력
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	기호를 장치 태그와 연결점을 속성으로 가진 블록 대신 개별 선과 텍스트로 내보내기
 Syntax error in the formula at {}	수식의 {}에 구문 오류가 있습니다
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	페이지 {}의 T분기점이 연결선과 맞지 않습니다: 그 방향으로 하나, 가로로 둘의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Tabloid landscape	Tabloid 가로
@@ -1768,6 +1804,7 @@ The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 �
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
 The comment does not end	주석이 끝나지 않았습니다
 The configuration is not a JSON object	구성이 JSON 개체가 아닙니다
+The connection point at {} has no name.	{}의 연결 지점에 이름이 없습니다.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
@@ -1802,6 +1839,7 @@ The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니�
 The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않습니다
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
+The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
@@ -1835,6 +1873,7 @@ Thermometer / pyrometer	온도계 / 고온계
 This format needs a page	이 형식에는 페이지가 필요합니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
+Through hole	관통 구멍
 Through hole with nut	너트 체결 관통 구멍
 Through-beam receiver, 3-wire	투과형 수광기, 3선식
 Through-beam receiver, 4-wire	투과형 수광기, 4선식
@@ -1862,6 +1901,7 @@ Timer relay coil, off-delay	타이머 릴레이 코일, 오프 딜레이
 Timer relay coil, on-delay	타이머 릴레이 코일, 온 딜레이
 Title blocks and report forms	표제란 및 보고서 양식
 To order	주문 필요
+Tonne	톤
 Total length (m)	총 길이(m)
 Total length (mm)	총 길이(mm)
 Total price	총 가격
@@ -1907,6 +1947,7 @@ Twin ferrule with (from)	이중 페룰 상대(시작)
 Twin ferrule with (to)	이중 페룰 상대(끝)
 Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
+Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
 Type designation (%)	유형 지정(%)
@@ -1961,6 +2002,8 @@ Vibration	진동
 Vibration resistance	내진동성
 View projects	프로젝트 보기
 Violations	위반
+Volt	볼트
+Volt-ampere	볼트암페어
 Voltage drop (V)	전압 강하(V)
 Voltage protection level	전압 보호 레벨
 Voltage range	전압 범위
@@ -1973,6 +2016,8 @@ Wall {} is shorter than {} mm	벽 {}이(가) {} mm보다 짧습니다
 Walls {} and {} cross	벽 {}과(와) {}이(가) 교차합니다
 Warranty until	보증 기한
 Water	물
+Watt	와트
+Watt-hour	와트시
 Watt-hour meter	유효 전력량계
 Watt-hour meter with maximum demand indicator	최대 수요 표시기 내장 유효 전력량계
 Watt-hour meter with maximum demand recorder	최대 수요 기록기 내장 유효 전력량계

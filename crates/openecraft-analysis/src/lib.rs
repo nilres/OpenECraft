@@ -37,7 +37,7 @@ pub fn page_svg(prj: &Project, page_i: usize) -> String {
 
 /// Pages as one DXF drawing, drawn with the built-in analysis.
 pub fn pages_dxf(prj: &Project, pages: &[usize]) -> String {
-    openecraft_core::dxf::pages_dxf_with(prj, &builtin_analysis(prj), pages)
+    openecraft_core::dxf::pages_dxf_with(prj, &builtin_analysis(prj), pages, true)
 }
 
 /// The archive of a project with the PDF drawn with the built-in reports.

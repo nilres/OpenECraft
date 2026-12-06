@@ -38,6 +38,15 @@ fn holes_near_the_edge_and_each_other() {
 }
 
 #[test]
+fn a_drilling_pattern_the_part_does_not_have() {
+    let mut prj = project(vec![PanelItem { part: SCREWED.into(), pattern: "REAR".into(), ..item(1, ItemKind::Device, 100.0, 100.0, 40.0, 40.0) }]);
+    let f = findings(&prj);
+    assert!(f.len() == 1 && f[0].items == [1] && f[0].message.contains("REAR"), "{f:#?}");
+    prj.parts[0].mounting_data.patterns.push(crate::parts::DrillingPattern { name: "REAR".into(), holes: vec![[20.0, 20.0]], ..Default::default() });
+    assert!(findings(&prj).is_empty());
+}
+
+#[test]
 fn cutouts_and_holes() {
     let mut cut = item(1, ItemKind::Cutout, 100.0, 100.0, 50.0, 50.0);
     cut.round = true;
@@ -104,6 +113,25 @@ fn cutouts_beyond_the_front_or_in_the_door_edge() {
     prj.layout.enclosures[0].items[0].x = 0.0;
     let m = messages(&prj);
     assert!(m.iter().any(|m| m.contains("from the edge, at least 20.0 mm required")), "{m:?}");
+}
+
+#[test]
+fn front_cutouts_in_an_empty_door_are_checked() {
+    use crate::parts::{Cutout, PlacedCutout};
+    // Two breakers side by side on the plate, nothing in the door: their front cutouts
+    // in the door are 2 mm apart.
+    let mut part = Part { number: "MCCB".into(), width: 100.0, height: 160.0, ..Default::default() };
+    part.mounting_data.front_cutouts = vec![PlacedCutout::centered(Cutout::Rect { w: 98.0, h: 77.0 })];
+    let breaker = |id, x| PanelItem { part: "MCCB".into(), ..item(id, ItemKind::Device, x, 200.0, 100.0, 160.0) };
+    let mut prj = project(vec![breaker(1, 100.0), breaker(2, 200.0)]);
+    prj.parts.push(part);
+    assert!(!prj.layout.enclosures[0].items.iter().any(|i| i.face == Face::Door));
+    let f = findings(&prj);
+    assert!(f.iter().any(|f| f.items == vec![1, 2] && f.message.contains("cutouts of") && f.message.contains("too close")), "{f:#?}");
+    // Moved apart: no warning.
+    prj.layout.enclosures[0].items[1].x = 220.0;
+    let f = findings(&prj);
+    assert!(!f.iter().any(|f| f.message.contains("cutouts of")), "{f:#?}");
 }
 
 #[test]

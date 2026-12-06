@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_i18n::{with_lang, Lang};
 
 fn near(a: f64, b: f64) -> bool {
     (a - b).abs() <= 1e-9 * b.abs().max(1.0)
@@ -86,19 +87,82 @@ fn grouped_thousands() {
     assert!(near(parse("1,234,567.5 m", g).unwrap(), 1234567.5));
 }
 
+
 #[test]
 fn malformed_numbers_are_rejected() {
     let g = UnitGroup::Length;
-    for text in ["1.2.3", "1,2,3", "1.2.3,4", "1,2.3,4", "1.234,5,6", "1234.567.890", "1.,2.3"] {
+    for text in ["1.2.3", "1,2,3", "1.2.3,4", "1,2.3,4", "1.234,5,6", "1234.567.890", "1.,2.3", "1.2,5", "12.34,5", "1,5.3"] {
         assert!(matches!(parse(text, g), Err(UnitError::NoNumber(_))), "{text}");
+    }
+}
+
+#[test]
+fn one_separator_before_three_digits_follows_the_language() {
+    let g = UnitGroup::Power;
+    // a decimal point: "1,500" groups thousands like "1,500,000"
+    assert!(near(parse_with("1,500 W", g, false).unwrap(), 1500.0));
+    assert!(near(parse_with("1,500,000 W", g, false).unwrap(), 1500000.0));
+    assert!(near(parse_with("1.500 W", g, false).unwrap(), 1.5));
+    // a decimal comma: "1.500" groups thousands like "1.500.000"
+    assert!(near(parse_with("1.500 W", g, true).unwrap(), 1500.0));
+    assert!(near(parse_with("1.500.000 W", g, true).unwrap(), 1500000.0));
+    assert!(near(parse_with("1,500 W", g, true).unwrap(), 1.5));
+    // not ambiguous in either language
+    for comma in [false, true] {
+        assert!(near(parse_with("0,500 W", g, comma).unwrap(), 0.5));
+        assert!(near(parse_with("0.500 W", g, comma).unwrap(), 0.5));
+        assert!(near(parse_with("1234,567 W", g, comma).unwrap(), 1234.567));
+        assert!(near(parse_with("1,5 W", g, comma).unwrap(), 1.5));
+        assert!(near(parse_with("1.25 W", g, comma).unwrap(), 1.25));
+        assert!(near(parse_with("-1.234,5 W", g, comma).unwrap(), -1234.5));
+    }
+    assert!(near(with_lang(Lang::En, || parse("1,500 W", g)).unwrap(), 1500.0));
+    assert!(near(with_lang(Lang::De, || parse("1,500 W", g)).unwrap(), 1.5));
+}
+
+#[test]
+fn thousands_grouped_with_spaces() {
+    let g = UnitGroup::Length;
+    for comma in [false, true] {
+        assert!(near(parse_with("1 234,5 m", g, comma).unwrap(), 1234.5));
+        assert!(near(parse_with("1 234.5 m", g, comma).unwrap(), 1234.5));
+        assert!(near(parse_with("1\u{202F}234\u{202F}567 m", g, comma).unwrap(), 1234567.0));
+        assert!(near(parse_with("-12\u{00A0}345,25 m", g, comma).unwrap(), -12345.25));
+        assert!(near(parse_with("1 500", g, comma).unwrap(), 1500.0));
+        assert!(near(parse_with("1 500 mm", g, comma).unwrap(), 1.5));
+        for text in ["1 23 m", "1 2345 m", "1234 567 m", "1 234,5 6 m", "1 234.567,5 m", "1  234 m"] {
+            assert!(matches!(parse_with(text, g, comma), Err(UnitError::NoNumber(_))), "{text}");
+        }
     }
 }
 
 #[test]
 fn format_shows_the_unit() {
     let g = UnitGroup::Power;
-    assert_eq!(format(1500.0, unit(g, "kW"), 2), "1.50 kW");
-    assert_eq!(format(1500.0, unit(g, "W"), 0), "1500 W");
+    with_lang(Lang::En, || {
+        assert_eq!(format(1500.0, unit(g, "kW"), 2), "1.50 kW");
+        assert_eq!(format(1500.0, unit(g, "W"), 0), "1500 W");
+        assert_eq!(format(293.15, unit(UnitGroup::Temperature, "degC"), 1), "20.0 °C");
+        assert_eq!(format(1.5, unit(UnitGroup::Area, "m2"), 1), "1.5 m²");
+        assert_eq!(format(4700.0, unit(UnitGroup::Resistance, "kohm"), 1), "4.7 kΩ");
+        assert_eq!(format(10.0 / 3600.0, unit(UnitGroup::Flow, "m3/h"), 1), "10.0 m³/h");
+        assert_eq!(format(std::f64::consts::FRAC_PI_2, unit(UnitGroup::Angle, "deg"), 0), "90°");
+    });
+    with_lang(Lang::De, || assert_eq!(format(1500.0, unit(g, "kW"), 3), "1,500 kW"));
+}
+
+#[test]
+fn what_format_shows_is_read_back() {
+    for lang in [Lang::En, Lang::De, Lang::Fr] {
+        with_lang(lang, || {
+            for u in UNITS {
+                assert_eq!(u.group.unit(u.display), Some(u), "{}", u.display);
+                let si = u.to_si(1.5);
+                let back = parse(&format(si, u, 3), u.group).unwrap();
+                assert!(near(back, si), "{} in {:?}", u.symbol, lang);
+            }
+        });
+    }
 }
 
 #[test]
@@ -106,4 +170,14 @@ fn aliases_and_names() {
     assert_eq!(UnitGroup::Resistance.unit("kΩ").unwrap().symbol, "kohm");
     assert_eq!(UnitGroup::Length.unit("\"").unwrap().symbol, "in");
     assert_eq!(UnitGroup::Power.base().name(), "Watt");
+    assert_eq!(UnitGroup::Length.unit("ft").unwrap().name(), "International foot");
+}
+
+#[test]
+fn common_spellings_of_area_and_flow() {
+    assert!(near(parse("2 cm²", UnitGroup::Area).unwrap(), 0.0002));
+    assert!(near(parse("10 m³/h", UnitGroup::Flow).unwrap(), 10.0 / 3600.0));
+    assert!(near(parse("1 m³/s", UnitGroup::Flow).unwrap(), 1.0));
+    assert!(near(parse("5 L/min", UnitGroup::Flow).unwrap(), 5.0 / 60000.0));
+    assert!(near(parse("2 L/s", UnitGroup::Flow).unwrap(), 0.002));
 }

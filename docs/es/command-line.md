@@ -24,6 +24,8 @@ openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --pa
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path drive.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part BEC.EK1100
+openecraft-cli --project drawing.oec import_eplan_symbols --path Macros
+openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --part ACME.RELAY
 ```
 
 - En la línea de comandos cada cambio se escribe de inmediato en `--project`. En una sesión
@@ -50,18 +52,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
-  extensión crea una carpeta de proyecto. Límites: los archivos de un cambio se escriben
+  extensión crea una carpeta de proyecto. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/` y `data/`. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
   hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
   los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
   versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Si hay
-  archivos cambiados desde la última escritura (una fusión, un pull), la respuesta los
-  enumera (`changed_files`) y contiene el resultado de `check_project_data` (`data_check`);
-  `--repair` renumera los ID usados dos veces. Antes del primer cambio de un día la carpeta
-  recibe una copia de seguridad de sí misma, `backup.oecz`, sustituida al día siguiente; la copia
-  hecha cuando una versión más reciente cambia el proyecto por primera vez se guarda siete días. Se abre como cualquier archivo comprimido (`open_project`).
+  archivos cambiados desde que esta aplicación escribió la carpeta por última vez (una
+  fusión, un pull), la respuesta de `open_project`, de `save_project` que los ha leído y de
+  un comando ejecutado con `--project` los enumera (`changed_files`) y contiene la
+  comprobación de datos de `check_project_data` (`data_check`: ID, referencias, opciones,
+  subproyectos, sin las demás comprobaciones; no se escribe nada); se enumeran en cada
+  apertura hasta que la carpeta se vuelve a escribir. `--repair` renumera los ID usados dos
+  veces. Antes del primer cambio de un día la carpeta recibe una copia de seguridad de sus
+  archivos de proyecto, `backup.oecz`, sustituida en el primer cambio de un día posterior;
+  la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
+  versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
+  recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de
@@ -149,7 +157,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` o la herramienta `parts_connect` (también con
   `user` / `password`); por defecto el servidor de artículos público
   `https://parts-server.openecraft.org`
-  ([servidor de artículos público](parts-server.md#servidor-de-artículos-público)). `parts_connect` con `kind: Eplan` lee en su lugar el EPLAN
+  ([servidor de artículos público](parts-server.md#servidor-de-artículos-público)), solo para
+  leer: los cambios (`parts_import`, `parts_save`, `parts_attach`, …) solo van a un
+  servidor indicado con `--server`, `OPENECRAFT_SERVER` o `parts_connect` / `parts_sign_in_access` con su `url`,
+  para que el archivo de artículos de una empresa nunca acabe por error en el servidor
+  público. Los datos de inicio de sesión (`--token`, `parts_connect` con `user` o
+  `token`) también van solo allí. `parts_connect` con `kind: Eplan` lee en su lugar el EPLAN
   Data Portal (el token es el token de acceso personal; solo búsqueda, `parts_get`,
   `parts_file` y `parts_check_updates`). Las herramientas del portal de datos buscan con
   facetas (`parts_search`), gestionan catálogos, archivos, favoritos y usuarios
