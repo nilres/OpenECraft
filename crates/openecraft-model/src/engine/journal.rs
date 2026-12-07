@@ -1,0 +1,140 @@
+//! The lines of the operation journal (roadmap 3.26, `docs/roadmap/plans/3-26-operation-journal.md`):
+//! one transaction per line, JSON, with the sequence number of the writer, the client and the
+//! editing session. Ops that hold whole top-level fields ([`Op::Rebase`],
+//! [`TypedOp::is_whole_objects`]) are written as the names of the fields they changed only.
+//! The writer that appends them is `openecraft_core::store::journal`.
+
+use serde::{Deserialize, Serialize};
+
+use super::object::TypedOp;
+use super::op::Op;
+use super::txn::{Origin, Txn};
+
+/// The version of the line format (`v`); lines of an older version are upgraded when read.
+pub const VERSION: u32 = 1;
+
+/// One transaction of the journal.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Line {
+    pub v: u32,
+    /// The writer's own sequence number, never restarted (not the undo log's number).
+    pub seq: u64,
+    /// The client number of the working copy (`Project::client`).
+    pub client: String,
+    /// The editing session that wrote the line.
+    pub session: String,
+    /// UTC, `2026-12-03T14:05:09.120Z`.
+    pub time: String,
+    pub front_end: Origin,
+    pub command: String,
+    pub ops: Vec<LineOp>,
+}
+
+/// An op of a line: a typed op with its values, or the names of the whole fields an op set.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LineOp {
+    Typed(TypedOp),
+    ReplaceProject,
+    /// The top-level fields an op set whole, without their values (a fold writes their files).
+    Fields(Vec<String>),
+}
+
+impl LineOp {
+    pub fn of(op: &Op) -> LineOp {
+        match op {
+            Op::Typed(t @ TypedOp::SetField { after, .. }) if t.is_whole_objects() => LineOp::Fields(vec![after.name().to_string()]),
+            Op::Typed(t) => LineOp::Typed(t.clone()),
+            Op::Rebase(patch) => LineOp::Fields(patch.changes.iter().map(|c| c.field().to_string()).collect()),
+            Op::ReplaceProject => LineOp::ReplaceProject,
+        }
+    }
+}
+
+impl Line {
+    /// The line of `txn` with the sequence number `seq`, written by `client` in `session`.
+    pub fn of(seq: u64, client: u16, session: &str, txn: &Txn) -> Line {
+        Line {
+            v: VERSION,
+            seq,
+            client: client.to_string(),
+            session: session.to_string(),
+            time: utc_time(txn.time_ms),
+            front_end: txn.origin,
+            command: txn.command.clone(),
+            ops: txn.ops.iter().map(LineOp::of).collect(),
+        }
+    }
+
+    /// The line as JSON with its newline.
+    pub fn to_json(&self) -> String {
+        serde_json::to_string(self).expect("a line is plain data") + "\n"
+    }
+
+    /// The day of the line, `YYYY-MM-DD` (UTC).
+    pub fn date(&self) -> &str {
+        self.time.get(..10).unwrap_or(&self.time)
+    }
+}
+
+/// `2026-12-03T14:05:09.120Z` of milliseconds since 1970 (UTC).
+pub fn utc_time(ms: u64) -> String {
+    let secs = ms / 1000;
+    let day = secs % 86_400;
+    format!("{}T{:02}:{:02}:{:02}.{:03}Z", openecraft_parts::date_from_unix(secs), day / 3600, day % 3600 / 60, day % 60, ms % 1000)
+}
+
+/// A line of a segment that cannot be read: its number (from 1) and why.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LineError {
+    pub line: usize,
+    pub message: String,
+}
+
+/// The lines of a segment that can be read, and the first one that cannot. A last line
+/// without its newline, or that does not parse, is from a crash and is left out without an
+/// error; a bad line anywhere else is the error. Empty lines are skipped.
+pub fn lines(bytes: &[u8]) -> (Vec<Line>, Option<LineError>) {
+    let (mut out, mut error) = (Vec::new(), None);
+    let ends_complete = bytes.ends_with(b"\n");
+    let parts: Vec<&[u8]> = bytes.split(|b| *b == b'\n').collect();
+    // `split` gives an empty piece after the last newline.
+    let count = if ends_complete { parts.len() - 1 } else { parts.len() };
+    for (i, part) in parts.iter().take(count).enumerate() {
+        let part = part.strip_suffix(b"\r").unwrap_or(part);
+        if part.iter().all(u8::is_ascii_whitespace) {
+            continue;
+        }
+        let last = i + 1 == count;
+        if last && !ends_complete {
+            break;
+        }
+        match parse(part) {
+            Ok(line) => out.push(line),
+            Err(_) if last => break,
+            Err(message) => {
+                error.get_or_insert(LineError { line: i + 1, message });
+            }
+        }
+    }
+    (out, error)
+}
+
+/// The lines of a segment ([`lines`]), or the first bad line before its end.
+pub fn read_segment(bytes: &[u8]) -> Result<Vec<Line>, LineError> {
+    match lines(bytes) {
+        (_, Some(e)) => Err(e),
+        (lines, None) => Ok(lines),
+    }
+}
+
+fn parse(text: &[u8]) -> Result<Line, String> {
+    let line: Line = serde_json::from_slice(text).map_err(|e| e.to_string())?;
+    if line.v > VERSION {
+        return Err(format!("line format {} is newer than {VERSION}", line.v));
+    }
+    Ok(line)
+}
+
+#[cfg(test)]
+mod tests;

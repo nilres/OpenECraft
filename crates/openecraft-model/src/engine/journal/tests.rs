@@ -1,0 +1,81 @@
+use super::*;
+use crate::engine::{ClientId, FieldValue, Patch};
+use crate::model::{Page, Project};
+
+fn txn(ops: Vec<Op>) -> Txn {
+    Txn::new(ClientId(1), Origin::Cli, "move_symbol", 1_796_306_709_120, ops)
+}
+
+fn device_id() -> Op {
+    Op::Typed(TypedOp::DeviceId { tag: "-K1".into(), before: None, after: Some(12 << 40 | 88) })
+}
+
+#[test]
+fn a_line_round_trips_through_json() {
+    let line = Line::of(4711, 12, "a1b2", &txn(vec![device_id(), Op::ReplaceProject]));
+    let json = line.to_json();
+    assert!(json.ends_with('\n') && !json[..json.len() - 1].contains('\n'), "one line: {json}");
+    assert!(json.starts_with(r#"{"v":1,"seq":4711,"client":"12","session":"a1b2","time":"2026-12-03T14:05:09.120Z","front_end":"cli","command":"move_symbol","ops":[{"typed":"#), "{json}");
+    assert_eq!(read_segment(json.as_bytes()).unwrap(), vec![line.clone()]);
+    assert_eq!(line.date(), "2026-12-03");
+}
+
+#[test]
+fn times_are_utc_with_milliseconds() {
+    assert_eq!(utc_time(0), "1970-01-01T00:00:00.000Z");
+    assert_eq!(utc_time(86_399_999), "1970-01-01T23:59:59.999Z");
+}
+
+#[test]
+fn whole_objects_are_written_as_their_field_names() {
+    let pages = TypedOp::set_field(FieldValue::pages(Vec::new()), FieldValue::pages(vec![Page::default(); 3]));
+    assert!(pages.is_whole_objects());
+    let setting = TypedOp::set_field(FieldValue::wire_colors(false), FieldValue::wire_colors(true));
+    let line = Line::of(1, 0, "s", &txn(vec![Op::Typed(pages), Op::Typed(setting.clone())]));
+    assert_eq!(line.ops, vec![LineOp::Fields(vec!["pages".into()]), LineOp::Typed(setting)], "a setting keeps its values");
+    assert!(line.to_json().contains(r#"{"fields":["pages"]}"#));
+}
+
+#[test]
+fn a_rebase_is_written_as_its_field_names() {
+    let before = Project::default();
+    let mut after = before.clone();
+    after.pages.push(Page::default());
+    after.wire_colors = !after.wire_colors;
+    let patch = Patch::between(&before, &after).unwrap();
+    let line = Line::of(2, 0, "s", &txn(vec![Op::Rebase(Box::new(patch))]));
+    assert_eq!(line.ops, vec![LineOp::Fields(vec!["pages".into(), "wire_colors".into()])]);
+    assert!(!line.to_json().contains("before"), "no values: {}", line.to_json());
+}
+
+#[test]
+fn a_torn_last_line_is_ignored() {
+    let (a, b) = (Line::of(1, 0, "s", &txn(vec![device_id()])), Line::of(2, 0, "s", &txn(vec![])));
+    let whole = a.to_json() + &b.to_json();
+    let torn = &whole[..whole.len() - 5];
+    assert_eq!(read_segment(torn.as_bytes()).unwrap(), vec![a.clone()], "cut in the middle");
+    let no_newline = &whole[..whole.len() - 1];
+    assert_eq!(read_segment(no_newline.as_bytes()).unwrap(), vec![a.clone()], "a line without its newline was not finished");
+    let garbage = a.to_json() + "{\"v\":1,\"se\n";
+    assert_eq!(read_segment(garbage.as_bytes()).unwrap(), vec![a.clone()], "a last line that does not parse");
+    assert_eq!(read_segment(b"").unwrap(), Vec::new());
+    assert_eq!(read_segment((whole.clone() + "\n").as_bytes()).unwrap(), vec![a, b], "empty lines are skipped");
+}
+
+#[test]
+fn a_torn_line_in_the_middle_is_an_error() {
+    let (a, b) = (Line::of(1, 0, "s", &txn(vec![device_id()])), Line::of(2, 0, "s", &txn(vec![])));
+    let text = a.to_json() + "{\"v\":1,\"se\n" + &b.to_json();
+    let error = read_segment(text.as_bytes()).unwrap_err();
+    assert_eq!(error.line, 2);
+    let (good, bad) = lines(text.as_bytes());
+    assert_eq!((good, bad.map(|e| e.line)), (vec![a, b], Some(2)), "the lines around it can still be read");
+}
+
+#[test]
+fn a_line_of_a_newer_format_is_an_error() {
+    let mut line = Line::of(1, 0, "s", &txn(vec![]));
+    line.v = VERSION + 1;
+    let text = line.to_json() + &Line::of(2, 0, "s", &txn(vec![])).to_json();
+    assert!(read_segment(text.as_bytes()).unwrap_err().message.contains("newer"));
+}
