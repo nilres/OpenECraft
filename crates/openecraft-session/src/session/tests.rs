@@ -2201,6 +2201,23 @@ fn a_typed_edit_commits_the_open_edit_first_and_builds_its_ops_after_it() {
 }
 
 #[test]
+fn a_command_commits_the_open_edit_first_as_a_step_of_its_own() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    open_tag(&mut s, "-QNEW99");
+    let rev = s.history.rev;
+    let command = plugins.command("add_segment").expect("built in").clone();
+    let args = serde_json::json!({ "name": "Plant" });
+    s.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.rev, rev + 2, "the open edit and the command are a step each");
+    assert!(!s.has_open_ops());
+    s.undo();
+    assert!(s.prj.preplanning.segments.is_empty());
+    assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW99"));
+}
+
+#[test]
 fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     use openecraft_core::engine::Origin;
     let (dir, manifest) = project_folder("library-ids");

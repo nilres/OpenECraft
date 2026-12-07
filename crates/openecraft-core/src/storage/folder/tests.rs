@@ -76,9 +76,9 @@ fn saving_writes_only_what_changed_and_removes_what_is_gone() {
     assert_eq!(save(&index, &prj).unwrap(), 1);
     assert!(!tmp.exists());
 
-    // The document page removed: its file and the embedded file go, the index changes.
+    // The document page removed: its files and the embedded file go, the index changes.
     let page = prj.pages.pop().unwrap();
-    assert_eq!(save(&index, &prj).unwrap(), 3);
+    assert_eq!(save(&index, &prj).unwrap(), 4);
     assert!(!dir.join("pages").join(format!("{}.json", page.id)).exists());
     assert!(!dir.join("files").read_dir().unwrap().flatten().any(|e| e.file_name().to_string_lossy().ends_with(".pdf")));
     // No device left: the folder goes too, unless it holds files of others.
@@ -251,7 +251,7 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
     let (was, wanted) = (split(&old).unwrap(), split(&new).unwrap());
     let changed: Vec<&String> = wanted.iter().filter(|(name, content)| was.get(*name) != Some(*content)).map(|(name, _)| name).collect();
     let gone: Vec<String> = was.keys().filter(|name| !wanted.contains_key(*name)).cloned().collect();
-    assert!(changed.len() >= 2 && gone.len() == 2, "{changed:?} {gone:?}");
+    assert!(changed.len() >= 2 && gone.len() == 3, "{changed:?} {gone:?}");
     let stage = || {
         for name in &changed {
             std::fs::write(tmp_path(&file_path(&dir, &index, name)), &wanted[*name]).unwrap();
@@ -310,7 +310,7 @@ fn a_tracked_save_serializes_only_what_changed() {
     // whole (other pages that were not looked at may use it).
     let doc = prj.pages.iter().position(|p| p.document.is_some()).unwrap();
     prj.pages.remove(doc);
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 2);
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 3);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
     assert!(reads_as(&index, &prj));
     let (opened, _, read) = open_tracked(&index).unwrap();
@@ -332,8 +332,8 @@ fn an_embedded_file_added_after_a_tracked_save_is_written() {
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
     doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 added later"));
     prj.pages.push(doc);
-    // The page, the embedded file, the index and the id counter.
-    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 4);
+    // The page and its graphics file, the embedded file, the index and the id counter.
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 5);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
     let (back, _) = open(&index).unwrap();
     assert!(back == prj);
@@ -646,23 +646,32 @@ fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed
     write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
     let (opened, _, tracked) = open_tracked(&index).unwrap();
     let mut tracked = Some(tracked);
-    // Another program changes a page we do not touch (a git pull).
-    let mut theirs = opened.clone();
-    theirs.pages[2].description = "Theirs".into();
-    let other = format!("pages/{}.json", theirs.pages[2].id);
+    // Another program changes a record we do not touch (a git pull).
+    let (theirs, other) = their_device(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
     let mut ours = opened.clone();
     ours.pages[1].description = "Ours".into();
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
-    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
-    // Their page stays as they wrote it, every other file is written in the form of this layout.
+    assert_eq!(now.pages[1].description, "Ours");
+    assert!(now.devices == theirs.devices);
+    // Their file stays as they wrote it, every other file is written in the form of this layout.
     let files = read(&index).unwrap();
     for (name, content) in split(&ours).unwrap() {
         assert!(name == other || files[&name] == content, "{name}");
     }
     assert!(files[&other] == crate::storage::layout_2_files(&theirs)[&other]);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// `prj` with the description of a device changed, and the file of the device.
+fn their_device(prj: &Project) -> (Project, String) {
+    let mut theirs = prj.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    let (before, after) = (crate::storage::layout_2_files(prj), crate::storage::layout_2_files(&theirs));
+    let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
+    assert!(other.starts_with("data/"), "{other}");
+    (theirs, other)
 }
 
 /// Files of layout 2 whose index names the format before this one: opening them is a conversion.
@@ -679,7 +688,12 @@ fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
     let prj = with_document();
     let old = crate::storage::layout_2_files(&prj);
     let (read, _) = join(&old).unwrap();
-    assert!(!reformed(&old).is_empty() && reformed(&old) == split(&read).unwrap());
+    // Not the pages, the index, the grouped records and the parts: a page file before layout 4
+    // holds the graphics of the page too, a group file is read as one record before layout 5, a
+    // part is looked for by another name before layout 6.
+    let mut records = split(&read).unwrap();
+    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none() && !name.starts_with("data/parts/"));
+    assert!(!reformed(&old).is_empty() && reformed(&old) == records);
     // Files of this layout are in their form.
     assert!(reformed(&split(&prj).unwrap()).is_empty());
     // An older format is converted: its files name each other by what the conversion changed
@@ -721,18 +735,17 @@ fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
     // The editor is closed before the first save ...
     let (opened, _, read) = open_tracked(&index).unwrap();
     let stored = serde_json::to_string(&read).unwrap();
-    // ... a pull changes a page meanwhile ...
-    let mut theirs = opened.clone();
-    theirs.pages[2].description = "Theirs".into();
-    let other = format!("pages/{}.json", theirs.pages[2].id);
+    // ... a pull changes a record meanwhile ...
+    let (theirs, other) = their_device(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
-    // ... and the next run saves: the page we only wrote in another form is theirs.
+    // ... and the next run saves: the file we only wrote in another form is theirs.
     let mut tracked: Option<Tracked> = Some(serde_json::from_str(&stored).unwrap());
     let mut ours = opened.clone();
     ours.pages[1].description = "Ours".into();
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
-    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
+    assert_eq!(now.pages[1].description, "Ours");
+    assert!(now.devices == theirs.devices);
     // Files of this layout have no other form to store.
     let (_, _, read) = open_tracked(&index).unwrap();
     assert!(!serde_json::to_string(&read).unwrap().contains("\"reformed\""));
@@ -759,4 +772,251 @@ fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
     // Also without what was read: a new place over the folder.
     assert!(save_tracked(&index, &ours, &mut None).unwrap_err().contains("newer version"));
     assert_eq!(texts(&dir), before);
+}
+
+#[test]
+fn a_page_file_of_layout_3_another_program_changed_is_not_hidden_by_a_graphics_file() {
+    use crate::model::Shape;
+    let dir = temp_dir("folder-layout-3-page");
+    let index = dir.join("p.oecp");
+    let mut prj = with_document();
+    let id = prj.new_id();
+    prj.pages[1].shapes.push(Shape { id, ..Default::default() });
+    write(&index, &crate::storage::layout_3_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    assert!(opened == prj);
+    let mut tracked = Some(tracked);
+    // Another program changes the drawing of a page we do not touch, in the page file of layout 3.
+    let mut theirs = opened.clone();
+    theirs.pages[1].shapes[0].dashed = true;
+    let other = format!("pages/{}.json", theirs.pages[1].id);
+    let their_page = crate::storage::layout_3_files(&theirs)[&other].clone();
+    change(&dir.join(&other), &their_page);
+    let mut ours = opened.clone();
+    ours.pages[2].description = "Ours".into();
+    // The page file is written whole, not only in another form: changed by both.
+    let err = save_tracked(&index, &ours, &mut tracked).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    let files = read(&index).unwrap();
+    assert!(files[&other] == their_page && !files.contains_key(&crate::storage::graphics::path(theirs.pages[1].id)), "nothing was written");
+    assert!(open(&index).unwrap().0.pages[1].shapes[0].dashed);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The demo with the cables -W1 and -W2 of client 0, both in the group file `0.0-15`.
+fn with_two_cables() -> Project {
+    let mut prj = demo_project();
+    prj.cables.clear();
+    for counter in 1..=2 {
+        prj.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_group_file_another_program_changed_is_merged_cable_by_cable() {
+    let dir = temp_dir("folder-group-merge");
+    let index = dir.join("p.oecp");
+    let prj = with_two_cables();
+    let mut tracked = None;
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    // Another program changes cable 2 ...
+    let mut theirs = prj.clone();
+    theirs.cables[1].description = "Theirs".into();
+    let group = "data/cables/0.0-15.json";
+    change(&dir.join(group), &split(&theirs).unwrap()[group]);
+    // ... and we change cable 1 of the same file: both edits are in it, the project reads theirs again.
+    let mut ours = prj.clone();
+    ours.cables[0].description = "Ours".into();
+    let saved = save_tracked(&index, &ours, &mut tracked).unwrap();
+    assert_eq!(saved.foreign, 1);
+    assert!(tracked.as_ref().unwrap().foreign().contains(group));
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.cables[0].description.as_str(), now.cables[1].description.as_str()), ("Ours", "Theirs"));
+    // The next save keeps their edit too.
+    ours.cables[0].length = 3.0;
+    save_tracked(&index, &ours, &mut tracked).unwrap();
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.cables[0].length, now.cables[1].description.as_str()), (3.0, "Theirs"));
+    // One cable changed by both is a file changed by both.
+    let mut both = now.clone();
+    both.cables[1].description = "Ours too".into();
+    let mut again = now.clone();
+    again.cables[1].description = "Theirs again".into();
+    let (opened, _, read) = open_tracked(&index).unwrap();
+    assert!(opened == now);
+    let mut tracked = Some(read);
+    save_tracked(&index, &opened, &mut tracked).unwrap();
+    change(&dir.join(group), &split(&again).unwrap()[group]);
+    assert!(save_tracked(&index, &both, &mut tracked).unwrap_err().contains(group));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_save_without_stamps_keeps_a_large_cable_in_the_file_of_its_own() {
+    let dir = temp_dir("folder-unknown-alone");
+    let index = dir.join("p.oecp");
+    let mut prj = with_two_cables();
+    prj.cables[1].description = "x".repeat(70 * 1024);
+    save(&index, &prj).unwrap();
+    let alone = crate::storage::alone_path("data/cables", prj.cables[1].id);
+    assert!(dir.join(&alone).exists());
+    // A session restored without its stamps knows the file of its own from the folder: the
+    // project as it is saved is the same as its files.
+    let mut tracked = Some(Tracked::unknown(&index));
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap(), Saved::default());
+    // The cable shrunk to 56 KB stays in that file, not a second copy in the group file.
+    prj.cables[1].description = "x".repeat(56 * 1024);
+    let saved = save_tracked(&index, &prj, &mut tracked).unwrap();
+    assert_eq!(saved, Saved { changed: 1, foreign: 0 });
+    assert!(dir.join(&alone).exists());
+    let (now, _) = open(&index).unwrap();
+    assert!(now == prj, "the cable once");
+    // Without the stamps, a changed cable is a file that differs: refused, named by its own file.
+    prj.cables[1].description = "y".repeat(56 * 1024);
+    let mut unknown = Some(Tracked::unknown(&index));
+    let err = save_tracked(&index, &prj, &mut unknown).unwrap_err();
+    assert!(err.contains(&alone), "{err}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A file system that ignores case, as Windows and macOS do: a path names the entry whose name
+/// is the same but for case, and an entry keeps the case it was made with.
+#[derive(Debug, Default)]
+struct Folding(fsys::MemoryFs);
+
+impl Folding {
+    fn fold(&self, path: &Path) -> PathBuf {
+        let mut out = PathBuf::new();
+        for part in path.components() {
+            let name = part.as_os_str().to_string_lossy();
+            let found = self.0.list(&out).ok().and_then(|entries| entries.into_iter().find(|entry| entry.name.eq_ignore_ascii_case(&name)));
+            match found {
+                Some(entry) => out.push(entry.name),
+                None => out.push(part),
+            }
+        }
+        out
+    }
+}
+
+impl FileSystem for Folding {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.0.read(&self.fold(path))
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.0.write(&self.fold(path), bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.0.create_new(&self.fold(path), bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.0.rename(&self.fold(from), &self.fold(to))
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.0.remove_file(&self.fold(path))
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.0.remove_dir(&self.fold(path))
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.0.create_dir_all(&self.fold(path))
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.0.list(&self.fold(dir))
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<fsys::Stat> {
+        self.0.stat(&self.fold(path))
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.0.flush(&self.fold(path))
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.0.canonicalize(&self.fold(path))
+    }
+}
+
+#[test]
+fn parts_of_a_prefix_of_one_hex_letter_open_after_an_upgrade_where_case_is_ignored() {
+    // Layout 5 spread the part files over folders `0` to `9` and `a` to `f`: a part `A.<n>`
+    // in the folder `a`, which a file system that ignores case takes for `A`.
+    let fs = Folding::default();
+    let index = Path::new("/p/plant.oecp");
+    let mut prj = demo_project();
+    let number = (0..).map(|n| format!("A.{n}")).find(|number| crate::storage::old_part_path(number).starts_with("data/parts/a/")).unwrap();
+    prj.parts.push(openecraft_parts::Part { number: number.clone(), description: "In a".into(), ..Default::default() });
+    let old = crate::storage::layout_5_files(&prj);
+    fs.create_dir_all(Path::new("/p")).unwrap();
+    write_in(&fs, index, &old).unwrap();
+    assert!(fs.is_dir(Path::new("/p/data/parts/a")));
+    assert!(open_in(&fs, index).unwrap().0 == prj);
+    // The save of this layout, then the project opens again.
+    write_in(&fs, index, &split(&prj).unwrap()).unwrap();
+    let files = read_in(&fs, index).unwrap();
+    assert!(files.contains_key(&format!("data/parts/{}.json", crate::storage::part_file::stem(&number))), "{:?}", files.keys().filter(|name| name.starts_with("data/parts/")).collect::<Vec<_>>());
+    assert!(open_in(&fs, index).unwrap().0 == prj);
+}
+
+#[test]
+fn an_old_part_file_another_program_changed_goes_or_is_changed_by_both() {
+    let number = "SIE.3RT2015-1BB41";
+    let prj = crate::storage::with_odd_parts(demo_project());
+    let path = crate::storage::old_part_path(number);
+    let described = |prj: &Project, description: &str| {
+        let mut prj = prj.clone();
+        prj.parts.iter_mut().find(|part| part.number == number).unwrap().description = description.into();
+        prj
+    };
+    for (case, ours_too) in [("same", true), ("other", false)] {
+        let dir = temp_dir(&format!("folder-old-part-{case}"));
+        let index = dir.join("p.oecp");
+        write(&index, &crate::storage::layout_5_files(&prj)).unwrap();
+        let (opened, _, tracked) = open_tracked(&index).unwrap();
+        let mut tracked = Some(tracked);
+        // Another program changes a part in its file of layout 5 (a git pull).
+        let theirs = described(&opened, "Theirs");
+        change(&dir.join(&path), &crate::storage::layout_5_files(&theirs)[&path]);
+        let mut ours = if ours_too { theirs.clone() } else { described(&opened, "Ours") };
+        ours.pages[1].description = "Ours".into();
+        let saved = save_tracked(&index, &ours, &mut tracked);
+        if ours_too {
+            // The same part: the old file goes, the part is read once.
+            saved.unwrap();
+            assert!(!dir.join(&path).exists());
+            assert!(open(&index).unwrap().0 == ours);
+        } else {
+            // Other values: a file changed by both, nothing is written.
+            assert_eq!(saved.unwrap_err(), changed_by_both(&[path.as_str()]));
+            assert!(open(&index).unwrap().0 == theirs);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn an_empty_graphics_file_kept_by_a_save_without_stamps_is_not_another_programs() {
+    use crate::model::Shape;
+    use crate::storage::graphics;
+    let dir = temp_dir("folder-empty-graphics");
+    let index = dir.join("p.oecp");
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let mut drawn = Page::new(id, "9", "Drawn", PageKind::Schematic);
+    drawn.shapes.push(Shape { id: prj.new_id(), ..Default::default() });
+    prj.pages.push(drawn);
+    let mut tracked = None;
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    // The line erased: the graphics file stays, empty.
+    prj.pages.last_mut().unwrap().shapes.clear();
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    assert_eq!(read(&index).unwrap().get(&graphics::path(id)), Some(&graphics::empty_file()));
+    // Saved without stamps (a new place, a session restored without them), then again: the
+    // empty file is the project's, not one another program changed.
+    for mut tracked in [None, Some(Tracked::unknown(&index))] {
+        assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().foreign, 0);
+        prj.pages[0].description.push('x');
+        assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().foreign, 0);
+    }
+    assert!(open(&index).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&dir);
 }

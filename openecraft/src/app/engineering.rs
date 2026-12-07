@@ -554,7 +554,7 @@ impl App {
             strips::set_jumper(self.session.prj.legacy_mut(), &strip, &key, j);
         }
         if renumber_jumpers {
-            if let Some(out) = self.strip_command(ctx, "renumber_jumpers", serde_json::json!({ "strip": strip })) {
+            if let Some(out) = self.named_step(ctx, "renumber_jumpers", serde_json::json!({ "strip": strip })) {
                 let n = out["renumbered"].as_u64().unwrap_or_default();
                 let msg = if n == 1 { tr_fmt!("{}: 1 jumper renumbered", strip) } else { tr_fmt!("{}: {} jumpers renumbered", strip, n) };
                 self.notify(ctx, msg);
@@ -563,14 +563,11 @@ impl App {
         // Moving and sorting through the commands, so the steps are typed.
         if let Some((terminal, before)) = moved.and_then(|(i, up)| strips::step(&self.session.prj, &strip, i, up)) {
             // The designations as they are; no `before` for the end.
-            let mut args = serde_json::json!({ "strip": strip, "terminal": terminal });
-            if let Some(b) = before {
-                args["before"] = b.into();
-            }
-            self.strip_command(ctx, "move_terminal", args);
+            let args = super::plugins_ui::move_args(serde_json::json!({ "strip": strip, "terminal": terminal }), before);
+            self.named_step(ctx, "move_terminal", args);
         }
         if sort {
-            self.strip_command(ctx, "set_strip", serde_json::json!({ "strip": strip, "order": "" }));
+            self.named_step(ctx, "set_strip", serde_json::json!({ "strip": strip, "order": "" }));
         }
         // A new designation as the window always gave it; a typed key with a level (`3@2`)
         // through the checked step.
@@ -607,9 +604,9 @@ impl App {
         }
     }
 
-    /// Runs the terminal strip command `name` as one undo step and shows its error, also
+    /// Runs the command `name` as one undo step and shows its error, also
     /// that it is missing when its plugin is switched off.
-    fn strip_command(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
+    pub(super) fn named_step(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
         let ran = super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args);
         ran.map_err(|e| self.notify_error(ctx, e)).ok()
     }

@@ -23,7 +23,9 @@ zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeich
 Kabeldefinitionen (Kennzeichen, Typ, Adern, Querschnitt, Länge, Artikel aus der
 Produktgruppe *Kabel*). Leitungen werden Adern zugewiesen (mehrere Leitungen auf einmal
 erhalten die freien Adern der Reihe nach, die Leitungen einer Verbindung teilen sich eine
-Ader); Adern und das Kabelkennzeichen werden im Schaltplan gezeigt, mit einem Strich quer
+Ader; *Nach oben* und *Nach unten* des Kabel-Navigators oder `move_cable_core` ändern die
+Reihenfolge der Adern und damit, welche freie Ader die nächste Leitung erhält, während die
+Leitungen ihre behalten); Adern und das Kabelkennzeichen werden im Schaltplan gezeigt, mit einem Strich quer
 über die Leitung, wo eine Kabeldefinitionslinie des Kabels sie kreuzt (sonst bei 30 % der
 Leitung). Die Aderbezeichnung und das Kabelkennzeichen einer ausgewählten Leitung lassen
 sich an ihren Platz ziehen und behalten ihren Versatz von dort; *Zurücksetzen*

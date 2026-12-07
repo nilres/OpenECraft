@@ -34,6 +34,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
+- **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
+  lit comme les autres, converti en mémoire ; rien n'est écrit. Il n'est écrasé qu'avec
+  accord : `open_project --upgrade`, ou `save_project --upgrade`, qui garde les
+  modifications faites depuis l'ouverture. D'ici là, la réponse de `open_project` le dit
+  (`not_written`), et une modification non écrite d'un dossier de projet le dit aussi
+  (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
+  (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
+  projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
+  refuse de l'écrire : convertissez-le avec `convert_project`, qui conserve l'original de
+  la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
+  `upgrade` quand le projet local à `path` est d'un ancien format, et le conserve de la
+  même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
+  le convertir (`upgrade` ; une simulation liste ses modifications).
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur
@@ -47,12 +60,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
   le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`
-  et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page et calque dans `library/general/<kind>/`). Indiquez un
+  et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page et calque dans `library/general/<kind>/` ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `library/general/part/SIE/3RT2015-1BB41.json`). Indiquez un
   fichier `.oecproj` comme `--project` ou `path` : chaque commande qui modifie le projet
   écrit aussitôt les fichiers modifiés, il n'y a donc rien à enregistrer.
   `convert_project --format oecproj` en écrit un, `--format oecz` l'emballe avec ses
   fichiers `library`, `--format oec` l'exporte. Un `new_project` avec un chemin sans
-  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/` et `data/`. Limites : les fichiers d'une modification sont
+  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/`, `data/` et aux fichiers d'articles dans `library/` ; le premier enregistrement d'un dossier d'une version antérieure ajoute à son `.gitattributes` les lignes des fichiers d'articles (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`) et garde ses autres lignes. Limites : les fichiers d'une modification sont
   écrits l'un après l'autre et pas encore journalisés d'un fichier à l'autre (un plantage
   entre deux peut laisser un mélange, contrairement à un projet fractionné).
 - **Intégrité et sauvegardes d'un dossier de projet :** chaque écriture note les hachages
@@ -73,9 +86,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archive (`open_project`).
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
-  (un fichier par page), `data` (un fichier par appareil, article, câble … et par domaine
-  des données communes au projet ; les fichiers d'un même type sont répartis sur 16
-  dossiers, afin qu'aucun ne devienne trop grand) et `files` (les documents et images
+  (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes
+  et images et le document d'une page de document, dès que la page en a), `data` (un fichier par appareil, article … et par domaine
+  des données communes au projet ; les fichiers d'un même type, sauf les articles, sont répartis sur 16
+  dossiers, afin qu'aucun ne devienne trop grand ; les câbles et les faisceaux dans des fichiers par plages de 16 ID,
+  `data/cables/0.16-31.json`, qui contiennent peu de câbles tant que chaque type prend ses ID d'un seul compteur, et celui de plus de 64 Ko dans un fichier à lui ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `data/parts/SIE/3RT2015-1BB41.json` : le fichier contient la référence exacte, le nom est en ASCII : tout caractère autre que les lettres, les chiffres et quelques signes est écrit, octet par octet, `%` suivi de deux chiffres hexadécimaux, et une référence avec des minuscules reçoit un court hachage dans son nom, de sorte que deux références qui ne diffèrent que par la casse ont deux fichiers) et `files` (les documents et images
   intégrés comme fichiers ordinaires). Il contient le même projet que le fichier
   `.oec` : `convert_project --path plant.oec --format oecp` écrit
   `plant/plant.oecp`, `--format oec` ou `--format oecz` reconvertissent, et `--project
@@ -104,7 +119,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   fichiers intégrés ; un `.gitignore` écrit avec lui laisse de côté le journal et les
   fichiers temporaires d'un enregistrement en cours. Et le pilote de fusion fusionne
   les fichiers JSON enregistrement par enregistrement, de sorte que des modifications de
-  symboles différents d'une page, ou de champs différents d'un même symbole, n'entrent pas
+  symboles différents d'une page, de champs différents d'un même symbole ou de câbles différents d'un même fichier n'entrent pas
   en conflit ; configurez-le une fois par clone :
 
   ```bash
@@ -115,12 +130,39 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Lorsque les deux côtés ont modifié la même valeur, le fichier garde la valeur de la
   branche courante, la commande nomme les endroits et git marque le fichier comme étant en
   conflit : ouvrez le projet, réglez ce qui est juste et faites `git add` sur le fichier.
+  Les premières lignes dessinées sur une même page dans deux branches sont un tel conflit :
+  chacune ajoute le `<id>.graphics.json` de la page.
   Sans le pilote, git fusionne les fichiers comme du texte, ligne par ligne : des
   modifications sur des lignes distinctes fusionnent sans avertissement, même quand
   ensemble elles sont fausses (deux objets avec le même identifiant), et des
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
+- **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
+  commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
+  fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
+  `--files` (séparés par `;`), sous la forme que leur donne l'éditeur sans changer leur
+  contenu : une propriété par ligne et, dans les fichiers que le pilote de fusion lit selon
+  leur type (pages, appareils, câbles, ...), les clés dans l'ordre de l'écriture et les
+  valeurs par défaut omises ; les autres fichiers gardent l'ordre de leurs clés. Le
+  relancer ne change rien ; `--check` n'écrit rien, liste les fichiers qui ne sont pas sous
+  cette forme et échoue s'il y en a. Un fichier d'un type qui ne se lit pas comme ce type
+  (par exemple une valeur d'une autre sorte) est listé (`not_typed`) et
+  laissé tel quel, et `--check` échoue sur lui. `fmt` ne prend que les fichiers d'un
+  projet de cette version : ouvrez d'abord un projet d'une version plus ancienne avec
+  l'éditeur ou la ligne de commande et enregistrez-le une fois. `show_file` affiche un
+  fichier d'un projet avec le nom après chaque ID d'objet (repère d'appareil et de câble,
+  nom de page, numéro de fil, identifiant de structure), `find_device` le fichier, la
+  ligne et l'enregistrement d'un appareil par son repère complet (`=PLANT+CAB1-K1`) ou de
+  tous les appareils d'un nom (`-K1`). Une vérification des fichiers par `check`
+  (schémas, ID, références) et un hook de pré-commit viendront plus tard.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
   sorte que deux personnes qui ajoutent des objets sur leurs branches ne leur donnent pas

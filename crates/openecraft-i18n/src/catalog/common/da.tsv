@@ -403,6 +403,7 @@ No page {}	Ingen side {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen del {} i projektet
 No parts found	Ingen artikler fundet
+No planned device {}	Ingen planlagt enhed {}
 No plug {}	Intet stik {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
@@ -737,6 +738,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Pluginet Ark er slået fra
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
+The scheme needs a name	Skemaet skal have et navn
 The reference drawing {} has no linked file	Referencetegningen {} har ingen tilknyttet fil
 The sign-in was cancelled	Login blev annulleret
 The template has no parameter {}	Skabelonen har ingen parameter {}
@@ -825,6 +827,7 @@ normal	normal
 not bonded	ikke tilsluttet
 not connected	ikke tilsluttet
 open	åben
+page {}	side {}
 pcs	stk.
 portrait	stående
 rejected	afvist

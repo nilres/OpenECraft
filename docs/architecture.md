@@ -16,7 +16,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                   ├─► openecraft-base (foundations of the model; i18n, parts)
                   │     └─► openecraft-model (the data of a project) ─► openecraft-design (netlist, edits, electrical, PLC, fluid, harness, panel, routing)
                   └─► openecraft-core (re-exports base, model and design) ─► openecraft-formats (3D exports; + jt, xt), openecraft-pdf, openecraft-dwg
-                           │                                  └─► openecraft-dxf, -epr, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
+                           │                                  └─► openecraft-dxf, -epr, -epj, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
                            │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
@@ -191,7 +191,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    wrapping, rotation, path function texts), `engine` (owns a project, changes it by
    transactions of typed operations with a log and per-client undo: the `Rebase` marker and `Op::Typed` (`engine/object.rs`: `TypedOp` Create, Delete, SetProp, Update, Move, Reorder over hidden object ids, Device, DeviceId, RenameDevice and PartRow over the device and part tables (a device whose id sits at another tag is one `RenameDevice { id, before, after }`: the id and the row move, undo restores both; the id of a created or deleted device is a `DeviceId`) and SetField over a project field, `PropRef`, `page_ops`); `engine::diff` (`engine/ctx.rs`) finds the typed ops between two states of a project: the objects of the pages by id (created, deleted, reordered, set by property where one exists, else updated whole; a page field without a property updates the page), the device rows by tag, the device ids, the parts by index, and every other changed field as one `SetField`; only where ids repeat are the pages, device rows or parts set whole (`TypedOp::is_whole_objects`). `engine::Ctx` is what a built-in command works on: `ctx.project()` reads, `ctx.set` / `create` / `delete` make typed ops, `ctx.edit(|p| ..)` runs a core function that takes a `&mut Project` and records what it did as the ops of `diff`. A command registered with `Registry::command_ctx` / a `CtxSpec` table (`builtin::add_ctx_commands`) is run by `Plugins::run_txn` through a `Ctx`, and its ops are the step; one listed in `builtin::TYPED` (one line per area) must never set the objects whole: `Engine::apply` and `apply_over` panic in debug and test builds when its step does. Steps found by comparison (`History::track`, the `Spec` commands, the fixups that follow a command in `apply_over`) are the ops of `diff` too, so no step holds anything but typed ops (2.3 PR 16 removed `Op::Legacy`); what is left of plan 2.3 are the real bypasses counted in `legacy_writes.txt` (`legacy_mut()`, `Session::edit`, commands without a context body and the comparisons that find their change; `&mut Project` parameters inside a step are not counted), which 1.2 turns into explicit edits before `track` goes; `ops::emit` turns the edits of `ops` into typed ops, so `ops` uses `engine` and `engine` uses `geom`; `history` is a thin wrapper over it: `docs/roadmap/plans/2-3-operations.md`), `changes` (the input keys of the query engine that a transaction changed, from the engine's patches).
 5. Feature logic and page editing: `ops`, `letter_codes` (the letters of device tags after IEC 81346-2: object classes of devices from their own class, symbol or part, schemes with classes of their own, the letters of new devices, conversion), `routing` (schematic wires: routes, wires that follow a move), `arrange` (align, distribute, multiple copy), `device_boxes` (freely drawn device boxes and their device connection points; `ops` uses it for new points), `grips` (the grips of a selected shape, image, dimension, structure or device box: what dragging one changes; turning shapes, images and texts; `grips::symbol`: the same for the elements of a symbol in the symbol editor), `panel`, `electrical`, `installation` (outlets, switches and lights in the rooms and the final circuits feeding them: cable lengths, voltage drops, spare protective devices), `fluid`, `plc`,
-   `plc_hw`, `field`, `routing3d`, `strips`, `plugs` (the manual order of terminals and plug pins is the list `order` of designations in `StripData` / `PlugData`: `strips::move_before` and `plugs::move_pin` put one before another and write the whole list, a designation not listed takes its place by designation among the listed ones of its kind (the text before the first digit), after them all when its kind is not listed, `model::manual_rank`, so a new terminal or pin writes no order; known limit: two branches that each move a terminal of one strip, or a pin of one plug, conflict in the merge driver at `order`, ours kept), `pinout` (connector faces, flat cables), `harness`, `marking`, `forms`,
+   `plc_hw`, `field`, `routing3d`, `strips`, `plugs` (the manual order of terminals and plug pins is the list `order` of designations in `StripData` / `PlugData`: `strips::move_before` and `plugs::move_pin` put one before another and write the whole list, a designation not listed takes its place by designation among the listed ones of its kind (the text before the first digit), after them all when its kind is not listed, `model::manual_rank`, so a new terminal or pin writes no order; known limit: two branches that each move a terminal of one strip, or a pin of one plug, conflict in the merge driver at `order`, ours kept; layers and cable cores keep their order by position, the list `Project::layers` (for display only: it does not change what draws on top) and the string `Cable::cores` (the next wire takes the first free core in that order), moved by `graphics::move_layer` and `ops::move_cable_core` with `model::move_in_list`; known limit: layers have no ids, so two branches that each change the layer list conflict on the whole list, and two that each move a core of one cable conflict at `cores`, ours kept), `pinout` (connector faces, flat cables), `harness`, `marking`, `forms`,
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
@@ -241,20 +241,28 @@ Layers, bottom up (a module may use its own layer and the layers below):
    layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
    of Elektroplanung read as a project: the container, its records, the drawing of a
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
-   floor plan and their building in the layout; `docs/epr-format.md`).
+   floor plan and their building in the layout; `docs/epr-format.md`), `epj` (the pages of an EPLAN
+   project export read as a project: schematic pages with their devices, drawn with the symbols
+   the export defines).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
-   (split layout 3, plan 3.25; the first commit after reading files of an older layout writes
-   every file); `storage/library` writes the items of a project's library, one file each in
+   (split layout 6, plan 3.25; the first commit after reading files of an older layout writes
+   every file); cables and harnesses are `Rule::Group`: 16 records per file by the counter
+   of their ID, a record above 64 KB in a file of its own until it shrinks below 48 KB
+   (`storage::split_in`, `ProjectStore::changes`); a part is `Rule::Part`, one file per part
+   named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
+   file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
-   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
+   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
+   the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates and layers, each with its hidden UUIDv7
-   (`Project::library_ids`), `FOLDER_LAYOUT` 6, the files of `storage::canonical`, with or without library
+   (`Project::library_ids`), `FOLDER_LAYOUT` 9, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 4, versions 1 to 3 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;

@@ -218,6 +218,37 @@ draws beside its rooms (legends, notes) is not imported. A door or a wall drawn 
 millimetre beside the wall it belongs to is put onto it. The dialog of the import says
 how many sheets are floor plans and how many rooms, doors and devices each holds.
 
+## Projects of an EPLAN export
+
+A project export of EPLAN (`.epj`, the PXF format, root type `Project`) is opened as a
+project of its own through the same commands as above (*File › Import › Import project
+of another program…*, also *File › Open* in the editor, and `import_project` on the command line). The file is not loaded as a tree: the pages and
+the symbol definitions they need are read from its text, so exports of hundreds of
+megabytes are possible. This first step brings the pages of the drawing; one way only.
+
+| In the export | In the project |
+| --- | --- |
+| Schematic page (multi-line) | schematic page in the order of the export, with its number (`3`, sub-page `3.a`) and description; a number another page has already gets `_2`, `_3` … |
+| Form and drawing scale of a page | the sheet of the page: the size of its form times its scale, as a built-in or a custom plot frame; a page without a form gets the smallest standard sheet from A3 up that holds its content |
+| Function placement | a symbol of its own, drawn with the symbol the export defines, tagged by the designation of its device (`-K11`), with the `=` and `+` texts of the structure box its place lies in, if any (`=A+B-K11`); the same tag on two pages is one device, its first function the main function and the others auxiliary functions; a function without a numbered designation has no tag |
+| Lines, polygons, circles and texts drawn on the page | lines, polygons, circles and texts of the page |
+| Overview, cable overview, panel layout and model view pages | left out: the export holds no drawing for the overview pages, they are generated from the project; the panel layout follows in a later step |
+
+The wires of a page are the automatic connections between connection points that meet;
+the wires of the export are not read. The import says what it left out: the pages of
+each kind and those it could not read (one broken page does not stop the import), the
+placements whose symbol it cannot draw, connection markers, placeholders and transfers,
+and the records it did not understand. Parts, terminals, cables and potentials are not
+imported yet.
+
+The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
+texts, and the export holds no link from them to the texts, so the structure of the pages
+is not imported: pages keep their numbers and devices their plain tags. Only a device in a
+structure box of the page takes the box's `=` and `+` texts. A tag under two different
+structure numbers cannot be told apart: the first keeps it, the later ones are left without
+a tag, and the import counts them. Wires are not drawn across an autoconnect break point of
+the export.
+
 ## Autodesk Vault
 
 OpenECraft connects to Autodesk Vault Professional 2025.2 or newer through the Vault

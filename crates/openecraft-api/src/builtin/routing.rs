@@ -215,6 +215,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION],
         run: set_cable,
     },
+    CtxSpec {
+        name: "move_cable_core",
+        help: tr_const!("Moves a core of a cable before another core; wires keep their cores"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            param("core", Kind::Str, tr_const!("Core designation")),
+            optional("before", Kind::Str, tr_const!("Core designation to put it before; without it: at the end")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                let tag = a.req("cable");
+                openecraft_core::ops::move_cable_core(prj, tag, a.req("core"), a.str("before"))?;
+                Ok(prj.cable(tag).map(|c| cable_json(prj, c)).unwrap_or_default())
+            })
+        },
+    },
 ];
 
 const CABLE_TYPE: Param = optional("cable_type", Kind::Str, tr_const!("Cable type, e.g. H07RN-F"));

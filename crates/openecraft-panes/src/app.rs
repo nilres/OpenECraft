@@ -338,12 +338,14 @@ pub struct ImportForm {
 }
 
 /// Changes the project by `f` on a copy of the committed one as one undo step named `command`, made of the typed ops of
-/// what it did (`engine::diff`; where old files repeat page ids, the pages are set whole); an edit still open is committed
-/// first. When `f` fails or the ops do not fit nothing changes and the error is given.
+/// what it did (`engine::diff`; where old files repeat page ids, the pages are set whole), the library items it added,
+/// removed or renamed keeping their ids; an edit still open is committed first. When `f` fails or the ops do not fit
+/// nothing changes and the error is given.
 pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
     session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
         let mut next = prj.clone();
         f(&mut next)?;
+        next.follow_library_ids(prj);
         Ok(openecraft_core::engine::diff(prj, &next))
     })
 }

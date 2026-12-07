@@ -1,0 +1,81 @@
+use super::*;
+
+#[test]
+fn page_names_are_numbers_with_sub_pages_and_unique() {
+    let page = |id: &str, sub: &str| xml::parse(&format!("<O4 A1101=\"{id}\" A1102=\"{sub}\"/>")).unwrap();
+    let mut used = BTreeSet::new();
+    assert_eq!(page_name(&page("1 1:7", ""), &mut used), ("7".into(), false));
+    assert_eq!(page_name(&page("1 1:7", "a"), &mut used), ("7.a".into(), false));
+    // The same number again, in whatever structure: the number with a count.
+    assert_eq!(page_name(&page("1 1:7", ""), &mut used), ("7_2".into(), true));
+    assert_eq!(page_name(&page("2 5:7", ""), &mut used), ("7_3".into(), true));
+    assert_eq!(page_name(&page("", ""), &mut used), ("1".into(), false));
+}
+
+#[test]
+fn the_header_ends_before_the_first_library() {
+    let text = "<?xml version=\"1.0\"?>\n<EplanPxfRoot Type=\"Project\">\n <ESymLib Name=\"A\" ID=\"0\"/>\n <O76 A1426=\"5\"/>\n <O46 A1=\"46/1\"/>\n <ESymLib Name=\"late\" ID=\"9\"/>\n</EplanPxfRoot>";
+    let header = header(text).unwrap();
+    assert_eq!(header.all("ESymLib").count(), 1);
+    assert_eq!(header.all("O76").count(), 1);
+}
+
+#[test]
+fn the_header_stop_is_a_whole_record_name() {
+    // `<O45` and `<O4` + digits are other records: only `<O4 ` stops the header.
+    let text = "<EplanPxfRoot Type=\"Project\"><ESymLib Name=\"A\" ID=\"0\"/><O76 A1426=\"5\"/><O461 A1=\"x\"/><ESymLib Name=\"B\" ID=\"1\"/><O4 A1=\"4/1\"/><ESymLib Name=\"C\" ID=\"2\"/></EplanPxfRoot>";
+    assert_eq!(header(text).unwrap().all("ESymLib").count(), 2);
+}
+
+#[test]
+fn a_form_has_its_size_in_millimetres() {
+    let text = "<O21 A902=\"F1\"><P11 P12033=\"420\" P12034=\"297\"/></O21><O21 A902=\"empty\"/><O21 A902=\"G\"><P11 P12033=\"594\" P12034=\"420\"/></O21><O21 A902=\"none\"><P11/></O21>";
+    let forms = forms(text);
+    assert_eq!(forms.get("F1"), Some(&(420.0, 297.0)));
+    assert_eq!(forms.get("G"), Some(&(594.0, 420.0)));
+    assert_eq!(forms.len(), 2);
+}
+
+#[test]
+fn the_sheet_is_the_form_times_the_scale() {
+    let forms = BTreeMap::from([("F".to_string(), (420.0, 297.0))]);
+    let page = |p11: &str| xml::parse(&format!("<O4><P11 {p11}/></O4>")).unwrap();
+    assert_eq!(sheet(&page("P11016=\"F\""), &forms), Some((420.0, 297.0)));
+    assert_eq!(sheet(&page("P11016=\"F\" P11048=\"1.2\""), &forms), Some((504.0, 356.4)));
+    assert_eq!(sheet(&page("P11016=\"other\""), &forms), None);
+    assert_eq!(sheet(&page(""), &forms), None);
+}
+
+#[test]
+fn a_function_is_tagged_by_its_designation() {
+    let function = |inner: &str| xml::parse(&format!("<O17>{inner}</O17>")).unwrap();
+    assert_eq!(ema::designation_of(&function("<P150 P20013=\"K\" P20014=\"11\"/>")), "-K11");
+    // Not numbered, unknown letters, no designation: no tag.
+    assert_eq!(ema::designation_of(&function("<P150 P20013=\"K\"/>")), "");
+    assert_eq!(ema::designation_of(&function("<P150 P20013=\"?K\" P20014=\"1\"/>")), "");
+    assert_eq!(ema::designation_of(&function("")), "");
+    // The second designation of the function is used when the first one has none.
+    assert_eq!(ema::designation_of(&function("<P150 P20013=\"K\"/><P144 P20013=\"Q\" P20014=\"2\"/>")), "-Q2");
+}
+
+#[test]
+fn the_structure_of_a_page_is_the_numbers_before_its_page_number() {
+    let page = |id: &str| xml::parse(&format!("<O4 A1101=\"{id}\"/>")).unwrap();
+    assert_eq!(structure_key(&page("2 5:6")), "2 5");
+    assert_eq!(structure_key(&page("2  5:10")), "2 5");
+    assert_eq!(structure_key(&page("A:6")), "A");
+    assert_eq!(structure_key(&page("7")), "");
+    assert_eq!(structure_key(&page("TESTING")), "");
+}
+
+#[test]
+fn a_segment_touches_a_point_on_it_only() {
+    let q = |x, y| crate::geom::p(x, y);
+    assert!(touches(q(0., 0.), q(0., 10.), q(0., 5.)));
+    // At an end it stops no wire: the break point sits on a connection point.
+    assert!(!touches(q(0., 0.), q(0., 10.), q(0.3, 10.)));
+    assert!(!touches(q(0., 0.), q(0., 10.), q(0., 0.)));
+    assert!(touches(q(0., 0.), q(0., 10.), q(0.3, 5.)));
+    assert!(!touches(q(0., 0.), q(0., 10.), q(2., 5.)));
+    assert!(!touches(q(0., 0.), q(0., 10.), q(0., 11.)));
+}

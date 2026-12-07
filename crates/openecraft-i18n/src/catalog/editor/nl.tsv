@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Pagina's en sjablonen die het kader g
 Pages of revision {}	Pagina's van revisie {}
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
-Pages using it get the project default	Pagina's die het gebruiken, krijgen de projectstandaard
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
 Pan the 3D view	De 3D-weergave verschuiven
@@ -2265,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengew
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
@@ -2609,6 +2609,7 @@ The page shown goes along with the request	De getoonde pagina gaat mee met de aa
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
 The pages are already in the order of their designation	De pagina's staan al in de volgorde van hun aanduiding
 The pages it generated stay	De gegenereerde pagina's blijven behouden
+The pages, page templates, plot frames and page types that chose it get the default	Pagina's, paginasjablonen, plotkaders en paginatypen die het kozen krijgen de standaard
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
@@ -2618,6 +2619,7 @@ The plugin of the simulation is switched off	De plugin van de simulatie is uitge
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
 The point's coordinates in the coordinate reference system	De coördinaten van het punt in het coördinatenreferentiesysteem
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
+The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
 The project check	De projectcontrole
@@ -2664,6 +2666,8 @@ The wires get the free cores of the cable in order (left to right)	De draden kri
 The wires of the connection take these values again	De draden van de verbinding nemen deze waarden opnieuw over
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
+There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
+There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
@@ -2970,7 +2974,6 @@ not translated into {}	niet vertaald in {}
 only here: taking over removes it	alleen hier: overnemen verwijdert het
 only there: taking over adds it	alleen daar: overnemen voegt het toe
 own class	eigen klasse
-page {}	pagina {}
 part number	artikelnummer
 part {} not found	artikel {} niet gevonden
 per designation (&EFS/1 and &EMA/1)	per aanduiding (&EFS/1 en &EMA/1)

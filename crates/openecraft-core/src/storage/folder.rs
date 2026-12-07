@@ -16,7 +16,7 @@
 //! - Files are found with the times and sizes the folder listing gives, and read
 //!   and written on all threads.
 
-use super::{join, sha256, split, split_since, Files, EMBEDDED, INDEX, INDEX_EXT};
+use super::{graphics, join, sha256, split, split_in, split_since_in, Files, EMBEDDED, INDEX, INDEX_EXT};
 use crate::archive::Conversion;
 use crate::fsys::{self, FileSystem};
 use crate::model::Project;
@@ -133,7 +133,11 @@ pub fn reformed(files: &Files) -> Files {
         return Files::new();
     }
     match join(files) {
-        Ok((prj, _)) if super::form_only(index, structures, &prj) => split(&prj).unwrap_or_default(),
+        Ok((prj, _)) if super::form_only(index, structures, &prj) => {
+            let mut reformed = split_in(&prj, &|name| files.contains_key(name)).unwrap_or_default();
+            reformed.retain(|name, _| super::only_reformed(index, name));
+            reformed
+        }
         _ => Files::new(),
     }
 }
@@ -246,8 +250,9 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
         read_file(fs, index)?;
     }
     let (prj, conv) = join(&files)?;
-    let reformed = if super::form_only(files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice), &prj) {
-        split(&prj)?.iter().map(|(name, content)| (name.clone(), hash(name, content))).collect()
+    let index_file = files.get(INDEX).map(Vec::as_slice);
+    let reformed = if super::form_only(index_file, files.get(STRUCTURES).map(Vec::as_slice), &prj) {
+        split_in(&prj, &|name| files.contains_key(name))?.iter().filter(|(name, _)| super::only_reformed(index_file, name)).map(|(name, content)| (name.clone(), hash(name, content))).collect()
     } else {
         BTreeMap::new()
     };
@@ -297,7 +302,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     recover(fs, index)?;
     super::refuse_newer_index(fs.read(index).ok().as_deref())?;
     let Some(base) = tracked.as_ref().filter(|t| t.index == index) else {
-        let files = split(prj)?;
+        let files = split_in(prj, &|name| fs.is_file(&folder(index).join(name)))?;
         let changed = write_in(fs, index, &files)?;
         let (listed, _) = list(fs, index)?;
         let stamps = listed.into_iter().filter_map(|file| Some((file.name.clone(), Stamp { len: file.len, modified: file.modified, hash: hash(&file.name, files.get(&file.name)?) }))).collect();
@@ -305,27 +310,57 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         return Ok(Saved { changed, foreign: 0 });
     };
     let dir = folder(index);
-    // Only what differs from the project saved before is serialized.
-    let (new, kept) = split_since(prj, base.last.as_ref())?;
     let disk = on_disk(fs, index, Some(base))?;
+    // Only what differs from the project saved before is serialized. A large record keeps the
+    // file of its own the folder has (`storage::split_in`), also one the stamps do not know.
+    let present = |name: &str| base.files.contains_key(name) || disk.contains_key(name);
+    let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &present)?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
+    // The graphics file of a page that stays stays too ([`graphics::stay`]).
+    let (empty, empty_hash) = (graphics::empty_file(), sha256(&graphics::empty_file()));
+    let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
+    // A group file whose last record went stays, empty ([`super::emptied_groups`]).
+    let emptied = super::emptied_groups(disk.keys(), &new);
+    // A record file of an older layout that holds what its group file (or the part file of its
+    // number) now holds goes, also one another program wrote; one that holds other values is a
+    // file changed by both.
+    let ungrouped = |name: &str| -> Option<super::Ungrouped> {
+        let content = fs.read(&file_path(dir, index, name)).ok()?;
+        super::ungrouped(name, &content, &new)
+    };
+    // The files of the grouped kinds as the project saved before has them: a group file changed
+    // by both is merged record by record.
+    let before: Option<Files> = match &base.last {
+        Some(last) if new.keys().any(|name| super::group_kind(name).is_some()) => Some(split_in(last, &present)?),
+        _ => None,
+    };
+    let mut merged: Vec<(String, Vec<u8>)> = Vec::new();
     // What to write (content) or remove (none), files of others, files of both.
     let (mut ours, mut foreign, mut both) = (Vec::new(), BTreeSet::new(), Vec::new());
     let mut files = BTreeMap::new();
     for name in names {
-        let was = base.files.get(name).map(|s| &s.hash);
         let is = disk.get(name).map(|s| &s.hash);
+        // An empty graphics file of a page that stays is the project's, also one without a stamp
+        // (kept by a save without stamps, or a session restored without them).
+        let was = base.files.get(name).map(|s| &s.hash).or_else(|| is.filter(|is| **is == empty_hash && stays(name)));
         // What was left out is as it was. An embedded file that is new is in the
         // split, although those of the pages left out are not.
-        let wanted = match new.get(name) {
+        let content = new.get(name).or_else(|| emptied.get(name)).or_else(|| (!kept.covers(name) && was.is_some() && is.is_some() && stays(name)).then_some(&empty));
+        let wanted = match content {
             Some(content) => Some(hash(name, content)),
             None if kept.covers(name) => was.cloned(),
             None => None,
         };
         // Written again in the form of this version only: another program's change is kept.
         let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
+        let kind_written = super::older_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
+        let old_record = if content.is_none() && is.is_some() && is != was && kind_written { ungrouped(name) } else { None };
         match (wanted.as_ref() != was, is != was) {
-            (true, false) => ours.push((name, new.get(name), wanted.clone())),
+            // Another program's record file of an older layout: it goes if its group file holds
+            // the same record, and is changed by both if that holds other values.
+            (_, true) if old_record == Some(super::Ungrouped::Same) => ours.push((name, None, None)),
+            (_, true) if old_record == Some(super::Ungrouped::Other) => both.push(&name[..]),
+            (true, false) => ours.push((name, content, wanted.clone())),
             (false, true) => {
                 foreign.insert(name.clone());
             }
@@ -333,6 +368,19 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
             (true, true) if wanted.as_ref() == is => {}
             (true, true) if reformed => {
                 foreign.insert(name.clone());
+            }
+            // A group file both changed: merged record by record from the file as we saved it;
+            // the project takes theirs over when it is read again.
+            (true, true) if content.is_some() && super::group_kind(name).is_some() => {
+                let base_file = before.as_ref().and_then(|before| before.get(name)).map(Vec::as_slice).unwrap_or_default();
+                let theirs = fs.read(&file_path(dir, index, name)).unwrap_or_default();
+                match super::merge::merge_file(name, base_file, content.unwrap_or(&empty), &theirs) {
+                    Ok(m) if m.conflicts.is_empty() && before.is_some() => {
+                        merged.push((name.clone(), m.content));
+                        foreign.insert(name.clone());
+                    }
+                    _ => both.push(&name[..]),
+                }
             }
             (true, true) => both.push(&name[..]),
             (false, false) => {}
@@ -348,6 +396,12 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     }
     check_folder(fs, dir, index)?;
     let (mut writes, mut removes) = (Vec::new(), Vec::new());
+    // A merged group file keeps the stamp of before: the next save merges it again until the
+    // project took it over.
+    let merged_hashes: BTreeSet<&String> = merged.iter().map(|(name, _)| name).collect();
+    for (name, content) in &merged {
+        writes.push((name.clone(), content.as_slice(), String::new()));
+    }
     for (name, content, hash) in ours {
         match content {
             Some(content) => writes.push((name.clone(), content.as_slice(), hash.unwrap_or_default())),
@@ -360,7 +414,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     for name in &removes {
         files.remove(name);
     }
-    for (name, content, hash) in &writes {
+    for (name, content, hash) in writes.iter().filter(|(name, _, _)| !merged_hashes.contains(name)) {
         let path = file_path(dir, index, name);
         let modified = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?.modified;
         files.insert(name.clone(), Stamp { len: content.len() as u64, modified, hash: hash.clone() });
@@ -405,10 +459,12 @@ pub(crate) fn write_in(fs: &dyn FileSystem, index: &Path, files: &Files) -> Resu
         Some(_) if embedded(name) => false,
         Some(file) => fs.read(&file.path).map_or(true, |old| old != **content),
     };
-    let candidates: Vec<(&String, &Vec<u8>)> = files.iter().collect();
+    // The graphics file of a page that stays stays too ([`graphics::stay`]).
+    let stay = graphics::stay(listed.iter().map(|file| &file.name), files);
+    let candidates: Vec<(&String, &Vec<u8>)> = files.iter().chain(&stay).collect();
     let changed = par_map(&candidates, differs);
     let writes: Vec<(&str, &[u8])> = candidates.iter().zip(changed).filter(|(_, changed)| *changed).map(|((name, content), _)| (name.as_str(), content.as_slice())).collect();
-    let removes: Vec<String> = listed.iter().filter(|file| !files.contains_key(&file.name)).map(|file| file.name.clone()).collect();
+    let removes: Vec<String> = listed.iter().filter(|file| !files.contains_key(&file.name) && !stay.contains_key(&file.name)).map(|file| file.name.clone()).collect();
     commit(fs, dir, index, &writes, &removes)?;
     if !removes.is_empty() {
         tidy(fs, dir);

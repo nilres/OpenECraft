@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Az ezt a keretet használó oldalak �
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
-Pages using it get the project default	Az ezt használó oldalak a projekt alapértelmezését kapják
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
 Pan the 3D view	A 3D nézet mozgatása
@@ -2265,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
+Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
@@ -2609,6 +2609,7 @@ The page shown goes along with the request	A megjelenített oldal a kéréssel e
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
 The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
+The pages, page templates, plot frames and page types that chose it get the default	Az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
@@ -2618,6 +2619,7 @@ The plugin of the simulation is switched off	A szimuláció bővítménye ki van
 The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
+The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
@@ -2664,6 +2666,8 @@ The wires get the free cores of the cable in order (left to right)	A vezetékek 
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
 Theme	Téma
+There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
+There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
@@ -2970,7 +2974,6 @@ not translated into {}	nincs lefordítva erre: {}
 only here: taking over removes it	csak itt: az átvétel eltávolítja
 only there: taking over adds it	csak ott: az átvétel hozzáadja
 own class	saját osztály
-page {}	{}. oldal
 part number	cikkszám
 part {} not found	a(z) {} alkatrész nem található
 per designation (&EFS/1 and &EMA/1)	jelölésenként (&EFS/1 és &EMA/1)

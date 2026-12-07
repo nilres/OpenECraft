@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Çerçeveyi kullanan sayfalar ve şab
 Pages of revision {}	Revizyon {} sayfaları
 Pages of the selected block	Seçili bloğun sayfaları
 Pages sorted by designation	Tanıma göre sıralanmış sayfalar
-Pages using it get the project default	Bunu kullanan sayfalar proje varsayılanını alır
 Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
 Pairs in schematic order (1-2, 3-4 …)	Şema sırasına göre çiftler (1-2, 3-4 …)
 Pan the 3D view	3B görünümü kaydır
@@ -2265,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Aşağıdaki kesit
 See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	{} segmenti başka bir segmentle aynı kimliğe sahip ve burada değiştirilemez
 Segments	Segmentler
 Segregation	Ayırma
 Segregation factor	Ayırma faktörü
@@ -2609,6 +2609,7 @@ The page shown goes along with the request	Gösterilen sayfa istekle birlikte g�
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sayfa tipi, çizim çerçevesi, antet, yapı, açıklama ve tüm içerik kaydedilir.
 The pages are already in the order of their designation	Sayfalar zaten tanımlarının sırasında
 The pages it generated stay	Oluşturduğu sayfalar kalır
+The pages, page templates, plot frames and page types that chose it get the default	Onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
@@ -2618,6 +2619,7 @@ The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı
 The point's coordinates in the coordinate reference system	Noktanın koordinat referans sistemindeki koordinatları
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
+The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project changed since the search.	Proje aramadan bu yana değişti.
 The project check	Proje kontrolü
@@ -2664,6 +2666,8 @@ The wires get the free cores of the cable in order (left to right)	Teller kablon
 The wires of the connection take these values again	Bağlantının telleri bu değerleri yeniden alır
 Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçüleri ve baraları Binalar bölmesinde ayarlanır.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
+There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:
 Thickness	Kalınlık
 Thinner air needs more air flow	Daha seyrek hava daha fazla hava debisi gerektirir
@@ -2970,7 +2974,6 @@ not translated into {}	{} diline çevrilmedi
 only here: taking over removes it	yalnızca burada: aktarmak onu kaldırır
 only there: taking over adds it	yalnızca orada: aktarmak onu ekler
 own class	kendi sınıfı
-page {}	sayfa {}
 part number	parça numarası
 part {} not found	{} parçası bulunamadı
 per designation (&EFS/1 and &EMA/1)	tanım başına (&EFS/1 ve &EMA/1)

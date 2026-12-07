@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Sidor och mallar som använder ramen 
 Pages of revision {}	Sidor i revision {}
 Pages of the selected block	Sidor i det markerade blocket
 Pages sorted by designation	Sidor sorterade efter beteckning
-Pages using it get the project default	Sidor som använder den får projektstandarden
 Pages, panel layout and plans	Sidor, skåplayout och planer
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
 Pan the 3D view	Panorera 3D-vyn
@@ -2265,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Snitt, sprängvy o
 See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentet {} har samma id som ett annat segment och kan inte ändras här
 Segments	Avsnitt
 Segregation	Separation
 Segregation factor	Separationsfaktor
@@ -2609,6 +2609,7 @@ The page shown goes along with the request	Den visade sidan följer med förfrå
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.
 The pages are already in the order of their designation	Sidorna är redan i ordning efter sin beteckning
 The pages it generated stay	De sidor det genererade finns kvar
+The pages, page templates, plot frames and page types that chose it get the default	Sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
@@ -2618,6 +2619,7 @@ The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The plugin of wiring is switched off	Inkopplingens plugin är avstängt
 The point's coordinates in the coordinate reference system	Punktens koordinater i referenssystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
+The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
 The project changed since the search.	Projektet har ändrats sedan sökningen.
 The project check	Projektkontrollen
@@ -2664,6 +2666,8 @@ The wires get the free cores of the cable in order (left to right)	Ledningarna f
 The wires of the connection take these values again	Förbindelsens ledningar får de här värdena igen
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
+There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
 Thickness	Tjocklek
 Thinner air needs more air flow	Tunnare luft kräver större luftflöde
@@ -2970,7 +2974,6 @@ not translated into {}	inte översatt till {}
 only here: taking over removes it	bara här: överföring tar bort det
 only there: taking over adds it	bara där: överföring lägger till det
 own class	egen klass
-page {}	sida {}
 part number	artikelnummer
 part {} not found	artikel {} hittades inte
 per designation (&EFS/1 and &EMA/1)	per beteckning (&EFS/1 och &EMA/1)

@@ -491,3 +491,381 @@ fn a_merge_with_a_side_of_an_older_layout_has_the_older_layout() {
     let theirs = index(crate::storage::LAYOUT, "B");
     assert_eq!(layout(&merged("p.oecp", &base, &upgraded, &theirs).0), Some(crate::storage::LAYOUT as u64));
 }
+
+#[test]
+fn a_file_edited_by_hand_is_written_canonical_with_the_same_meaning() {
+    let prj = demo_project();
+    let mut typed = 0;
+    for (path, content) in split(&prj).unwrap().into_iter().filter(|(path, _)| path.ends_with(".json") || path == INDEX) {
+        let canonical = canonical_file(&path, &content).unwrap();
+        assert!(canonical.content == content && !canonical.untyped, "{path}");
+        // On one line, keys sorted, values at their default written: the same file again.
+        let mut value: serde_json::Value = serde_json::from_slice(&content).unwrap();
+        if let Some(fields) = value.as_object_mut().filter(|_| path.starts_with("pages/") && !path.ends_with(crate::storage::graphics::EXT)) {
+            fields.insert("locked".into(), false.into());
+            fields.entry("texts").or_insert(serde_json::json!([]));
+        }
+        let edited = serde_json::to_vec(&value).unwrap();
+        let once = canonical_file(&path, &edited).unwrap().content;
+        // The key order is known for the files of a model type; others keep the order they have.
+        if through_of(&path).is_some() {
+            assert!(once == content, "{path}: {}", String::from_utf8_lossy(&once));
+            typed += 1;
+        } else {
+            assert_eq!(serde_json::from_slice::<serde_json::Value>(&once).unwrap(), serde_json::from_slice::<serde_json::Value>(&content).unwrap(), "{path}");
+        }
+        assert!(canonical_file(&path, &once).unwrap().content == once, "{path}");
+    }
+    assert!(typed > 10, "{typed}");
+    assert!(canonical_file("pages/1.json", b"{\"id\": 1,").is_err());
+}
+
+#[test]
+fn a_typed_file_that_does_not_read_as_its_type_is_marked_untyped() {
+    let prj = demo_project();
+    let files = split(&prj).unwrap();
+    let (path, content) = files.iter().find(|(path, _)| path.starts_with("pages/")).unwrap();
+    let mut value: serde_json::Value = serde_json::from_slice(content).unwrap();
+    value["locked"] = "no".into();
+    assert!(canonical_file(path, &serde_json::to_vec(&value).unwrap()).unwrap().untyped);
+    // A file of no model type is never untyped.
+    assert!(!canonical_file("data/order.json", b"[1, 2]").unwrap().untyped);
+}
+
+#[test]
+fn graphics_and_engineering_of_one_page_changed_on_two_branches_merge_cleanly() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let p = base.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    for _ in 0..2 {
+        let id = base.new_id();
+        base.pages[p].shapes.push(Shape { id, ..Default::default() });
+    }
+    // Ours: the drawing of the page; theirs: a symbol of the same page.
+    let mut ours = base.clone();
+    ours.pages[p].shapes[0].dashed = true;
+    let line = ours.new_id();
+    ours.pages[p].shapes.push(Shape { id: line, ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.pages[p].symbols[0].pos.x += 8.0;
+    let mut both = ours.clone();
+    both.pages[p].symbols[0].pos.x += 8.0;
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged == both);
+    // The graphics file through its type: each side changed another line of it.
+    let mut theirs = base.clone();
+    theirs.pages[p].shapes[1].dashed = true;
+    let mut both = ours.clone();
+    both.pages[p].shapes[1].dashed = true;
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged == both);
+}
+
+#[test]
+fn two_branches_that_both_draw_on_a_page_without_graphics_merge() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let id = base.new_id();
+    base.pages.push(Page::new(id, "9", "Empty", crate::model::PageKind::Schematic));
+    let path = crate::storage::graphics::path(id);
+    assert!(!split(&base).unwrap().contains_key(&path));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.pages.last_mut().unwrap().shapes.push(Shape { id: 1 << 40, ..Default::default() });
+    theirs.pages.last_mut().unwrap().shapes.push(Shape { id: 1 << 41, ..Default::default() });
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.pages.last().unwrap().shapes.len(), 2);
+}
+
+/// Each page file of layout 3 holds the whole page; the index names layout 3.
+fn layout_3(prj: &Project) -> crate::storage::Files {
+    crate::storage::layout_3_files(prj)
+}
+
+#[test]
+fn a_page_file_of_layout_3_merged_with_the_files_of_layout_4_keeps_the_shapes_of_both() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let p = base.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    let first = base.new_id();
+    base.pages[p].shapes.push(Shape { id: first, ..Default::default() });
+    // Ours, with the version before: a shape more. Theirs, saved by this version: the page's description.
+    let mut ours = base.clone();
+    let added = ours.new_id();
+    ours.pages[p].shapes.push(Shape { id: added, dashed: true, ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.pages[p].description = "Theirs".into();
+    let (out, conflicts) = merge_files(&layout_3(&base), &layout_3(&ours), &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&out).unwrap().0;
+    let ids: Vec<u64> = merged.pages[p].shapes.iter().map(|s| s.id).collect();
+    assert_eq!(ids, [first, added]);
+    assert_eq!(merged.pages[p].description, "Theirs");
+}
+
+#[test]
+fn a_page_file_and_a_graphics_file_with_different_documents_are_a_conflict() {
+    use crate::document::Document;
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let mut doc = Page::new(id, "8", "Data sheet", crate::model::PageKind::Document);
+    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    prj.pages.push(doc);
+    let (old, new) = (layout_3(&prj), split(&prj).unwrap());
+    let (page, drawn) = (format!("pages/{id}.json"), crate::storage::graphics::path(id));
+    // The page file of layout 3 beside the graphics file: the same document is the page's.
+    let mut files = new.clone();
+    files.insert(page.clone(), old[&page].clone());
+    assert!(join(&files).unwrap().0 == prj);
+    // Another document in the page file: neither is taken.
+    let mut other = prj.clone();
+    other.pages.last_mut().unwrap().document = Some(Document::new("other.pdf", b"%PDF-1.4 other"));
+    let theirs = layout_3(&other);
+    files.insert(page.clone(), theirs[&page].clone());
+    files.extend(theirs.into_iter().filter(|(name, _)| name.starts_with(crate::storage::EMBEDDED)));
+    let err = join(&files).unwrap_err();
+    assert!(err.contains(&page) && err.contains(&drawn), "{err}");
+}
+
+#[test]
+fn an_emptied_list_of_a_graphics_file_merges_with_a_shape_the_other_side_added() {
+    use crate::model::{ImageItem, Shape};
+    let mut base = demo_project();
+    for _ in 0..2 {
+        let id = base.new_id();
+        base.pages[0].shapes.push(Shape { id, ..Default::default() });
+    }
+    let image = base.new_id();
+    base.pages[0].images.push(ImageItem { id: image, ..Default::default() });
+    let mut ours = base.clone();
+    ours.pages[0].shapes.clear();
+    let mut theirs = base.clone();
+    let added = theirs.new_id();
+    theirs.pages[0].shapes.push(Shape { id: added, ..Default::default() });
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.pages[0].shapes.iter().map(|s| s.id).collect::<Vec<_>>(), [added]);
+    assert_eq!(merged.pages[0].images.len(), 1);
+}
+
+#[test]
+fn erasing_the_last_line_of_a_page_and_drawing_on_it_merge() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let line = base.new_id();
+    base.pages[0].shapes.push(Shape { id: line, ..Default::default() });
+    // Through the store, as a save writes it: the graphics file stays, empty.
+    let mut ours = base.clone();
+    ours.pages[0].shapes.clear();
+    let path = crate::storage::graphics::path(base.pages[0].id);
+    let mut ours_files = split(&base).unwrap();
+    let set = crate::store::Changeset::between(Some(&base), &ours).unwrap();
+    assert!(!set.removed.contains(&path));
+    ours_files.extend(set.pages.clone());
+    let mut theirs = base.clone();
+    let added = theirs.new_id();
+    theirs.pages[0].shapes.push(Shape { id: added, ..Default::default() });
+    let (out, conflicts) = merge_files(&split(&base).unwrap(), &ours_files, &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(join(&out).unwrap().0.pages[0].shapes.iter().map(|s| s.id).collect::<Vec<_>>(), [added]);
+    // A file one side removed and the other changed is a conflict, as in git.
+    let mut removed = split(&base).unwrap();
+    removed.remove(&path);
+    let (_, conflicts) = merge_files(&split(&base).unwrap(), &removed, &split(&theirs).unwrap());
+    assert_eq!(conflicts, [format!("{path}: modify/delete")]);
+}
+
+#[test]
+fn two_new_pages_with_the_same_id_conflict_in_both_their_files() {
+    use crate::model::{Dimension, Shape};
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    let id = ours.new_id();
+    assert_eq!(theirs.new_id(), id);
+    let mut wiring = Page::new(id, "91", "Wiring", crate::model::PageKind::Schematic);
+    wiring.shapes.push(Shape { id: 1 << 40, ..Default::default() });
+    let mut cover = Page::new(id, "91", "Cover", crate::model::PageKind::Schematic);
+    cover.shapes.push(Shape { id: 1 << 41, ..Default::default() });
+    cover.dimensions.push(Dimension { id: 1 << 42, ..Default::default() });
+    ours.pages.push(wiring.clone());
+    theirs.pages.push(cover);
+    let (page, drawn) = (format!("pages/{id}.json"), crate::storage::graphics::path(id));
+    let (_, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, [format!("{drawn}: /"), format!("{page}: /")]);
+    // The driver too: a graphics file new on both sides is two objects.
+    let (o, t) = (split(&ours).unwrap(), split(&theirs).unwrap());
+    assert_eq!(merge_file(&drawn, b"", &o[&drawn], &t[&drawn]).unwrap().conflicts, ["/"]);
+    // Only one of them drawn: the page file conflicts.
+    let mut plain = base.clone();
+    plain.pages.push(Page { shapes: Vec::new(), ..wiring });
+    let (_, conflicts) = merge_projects(&base, &plain, &theirs);
+    assert_eq!(conflicts, [format!("{page}: /")]);
+}
+
+/// The demo with the cables -W1 to -W3 of client 0, all in the group file `0.0-15`.
+fn with_three_cables() -> Project {
+    let mut prj = demo_project();
+    prj.cables.clear();
+    for counter in 1..=3 {
+        prj.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn two_branches_that_change_different_records_of_one_group_file_merge_cleanly() {
+    let base = with_three_cables();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.cables[0].description = "Ours".into();
+    theirs.cables[2].length = 12.0;
+    let group = "data/cables/0.0-15.json";
+    let (b, o, t) = (split(&base).unwrap(), split(&ours).unwrap(), split(&theirs).unwrap());
+    assert!(b[group] != o[group] && b[group] != t[group]);
+    let m = merge_file(group, &b[group], &o[group], &t[group]).unwrap();
+    assert!(m.conflicts.is_empty(), "{:?}", m.conflicts);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((merged.cables[0].description.as_str(), merged.cables[2].length), ("Ours", 12.0));
+    // As the writer writes the group file.
+    let mut both = ours.clone();
+    both.cables[2].length = 12.0;
+    assert!(m.content == split(&both).unwrap()[group]);
+    // The same record changed on both sides is a conflict that keeps ours.
+    theirs.cables[0].description = "Theirs".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, ["data/cables/0.0-15.json: 0.1.description"]);
+    assert_eq!(merged.cables[0].description, "Ours");
+}
+
+#[test]
+fn records_added_to_one_group_file_on_two_branches_merge() {
+    let base = with_three_cables();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    // Each side adds a cable to the range of the base and one to a range new on both sides.
+    for (side, counters) in [(&mut ours, [4, 20]), (&mut theirs, [5, 21])] {
+        for counter in counters {
+            side.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+        }
+    }
+    let (project, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let tags: Vec<&str> = project.cables.iter().map(|c| c.tag.as_str()).collect();
+    // Theirs behind the record they follow in their order, as for every list.
+    assert_eq!(tags, ["-W1", "-W2", "-W3", "-W5", "-W21", "-W4", "-W20"]);
+    // Two new cables with the same id are two objects: a conflict.
+    let new = r#"{"0.20":{"id":20,"tag":"-W20"}}"#;
+    let other = r#"{"0.20":{"id":20,"tag":"-W99"}}"#;
+    assert_eq!(merged("data/cables/0.16-31.json", "", new, other).1, ["0.20"]);
+    assert!(merged("data/cables/0.16-31.json", "", new, new).1.is_empty());
+}
+
+#[test]
+fn a_cable_removed_on_a_branch_of_layout_4_is_a_conflict_with_an_upgraded_branch() {
+    // The upgraded branch holds cable 20 in its group file; the branch of layout 4 removed its file.
+    let (out, conflicts) = merged("data/cables/order.json", r#"["17","20"]"#, r#"["0.17","0.20"]"#, r#"["17"]"#);
+    assert_eq!(conflicts, ["[0.20]"]);
+    assert_eq!(out, canon(r#"["0.17"]"#));
+    // A cable added on that branch is no conflict; neither is an order of one layout.
+    assert!(merged("data/cables/order.json", r#"["17"]"#, r#"["0.17"]"#, r#"["17","21"]"#).1.is_empty());
+    assert!(merged("data/cables/order.json", r#"["17","20"]"#, r#"["17","20","22"]"#, r#"["17"]"#).1.is_empty());
+}
+
+#[test]
+fn removing_the_last_cable_of_a_range_and_adding_one_to_it_merge() {
+    use crate::store::{MemoryStore, ProjectStore};
+    let base = with_three_cables();
+    // The files each side's store holds after its commit.
+    let files = |side: &Project| {
+        let mut store = MemoryStore::new(&base).unwrap();
+        let set = store.changes(Some(&base), side, false).unwrap();
+        store.commit(&set).unwrap();
+        (1..=40).map(|n| format!("data/cables/0.{}-{}.json", n / 16 * 16, n / 16 * 16 + 15)).chain(split(side).unwrap().into_keys()).filter_map(|name| Some((name.clone(), store.read_file(&name).unwrap()?))).collect::<crate::storage::Files>()
+    };
+    // Ours removes the cables of the range; theirs adds one to it.
+    let mut ours = base.clone();
+    ours.cables.clear();
+    ours.cables.push(crate::model::Cable { id: crate::objectid::make(0, 40), tag: "-W40".into(), ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.cables.push(crate::model::Cable { id: crate::objectid::make(0, 9), tag: "-W9".into(), ..Default::default() });
+    let (ours_files, theirs_files) = (files(&ours), files(&theirs));
+    assert_eq!(ours_files.get("data/cables/0.0-15.json").map(Vec::as_slice), Some(&b"{}\n"[..]));
+    let (out, conflicts) = merge_files(&split(&base).unwrap(), &ours_files, &theirs_files);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let tags: Vec<String> = join(&out).unwrap().0.cables.iter().map(|c| c.tag.clone()).collect();
+    assert_eq!(tags, ["-W40", "-W9"]);
+}
+
+/// The files of a project as a project folder holds them: the parts in their library files.
+fn folder_files(prj: &Project) -> crate::storage::Files {
+    let mut files = split(prj).unwrap();
+    crate::storage::library::extract(&mut files).unwrap();
+    files
+}
+
+/// `files` of a project folder read back.
+fn join_folder(files: &crate::storage::Files) -> Project {
+    let library: crate::storage::Files = files.iter().filter(|(p, _)| crate::storage::library::is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let mut rest: crate::storage::Files = files.iter().filter(|(p, _)| !library.contains_key(*p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    crate::storage::library::restore(&mut rest, &library).unwrap();
+    join(&rest).unwrap().0
+}
+
+#[test]
+fn two_branches_that_change_different_parts_merge_cleanly() {
+    let base = crate::storage::with_odd_parts(demo_project());
+    let n = base.parts.len();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.parts[n - 7].description = "Ours".into();
+    theirs.parts[n - 6].price = 12.5;
+    // Each adds a part, too.
+    ours.parts.push(openecraft_parts::Part { number: "OURS.1".into(), ..Default::default() });
+    theirs.parts.push(openecraft_parts::Part { number: "theirs.1".into(), ..Default::default() });
+    let mut both = ours.clone();
+    both.parts[n - 6].price = 12.5;
+    // Theirs behind the part it follows in their order, as for every list.
+    both.parts.insert(n, theirs.parts[n].clone());
+    // The split files and the files of a project folder: each part a file of its own, the order merged by name.
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged.parts == both.parts);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(join_folder(&out).parts == both.parts);
+    // One part changed on both sides is merged field by field as a part, in both forms.
+    let mut field = base.clone();
+    field.parts[n - 7].price = 3.0;
+    let stem = crate::storage::part_file::stem(&base.parts[n - 7].number);
+    for (path, sides) in [(format!("data/parts/{stem}.json"), [split(&base), split(&ours), split(&field)]), (format!("library/general/part/{stem}.json"), [Ok(folder_files(&base)), Ok(folder_files(&ours)), Ok(folder_files(&field))])] {
+        let [b, o, t] = sides.map(Result::unwrap);
+        let m = merge_file(&path, &b[&path], &o[&path], &t[&path]).unwrap();
+        assert!(m.conflicts.is_empty(), "{path}: {:?}", m.conflicts);
+        let mut expected = ours.clone();
+        expected.parts[n - 7].price = 3.0;
+        let written = if path.starts_with("data/") { split(&expected).unwrap() } else { folder_files(&expected) };
+        assert!(m.content == written[&path], "{path}");
+    }
+    // A value both changed differently is a conflict that keeps ours.
+    theirs.parts[n - 7].description = "Theirs".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, [format!("data/parts/{stem}.json: description")]);
+    assert_eq!(merged.parts[n - 7].description, "Ours");
+}
+
+#[test]
+fn a_part_removed_on_a_branch_of_layout_5_is_a_conflict_with_a_branch_of_part_files() {
+    // The branch of part files holds the part `SIE.Y` in `SIE/Y.json`; the branch of layout 5 removed its file.
+    let base = r#"["SIE.X~11111111","SIE.Y~22222222"]"#;
+    for path in ["data/parts/order.json", "library/general/part.order.json"] {
+        let (out, conflicts) = merged(path, base, r#"["SIE/X","SIE/Y"]"#, r#"["SIE.X~11111111"]"#);
+        assert_eq!(conflicts, ["[SIE.Y~22222222]"], "{path}");
+        assert_eq!(out, canon(r#"["SIE/X","SIE/Y"]"#));
+        assert_eq!(merged(path, base, r#"["SIE.X~11111111"]"#, r#"["SIE/X","SIE/Y"]"#).1, ["[SIE.Y~22222222]"], "{path}");
+    }
+    // A part added on that branch is no conflict; neither is an order of one layout, nor a removal the other side made too.
+    assert!(merged("data/parts/order.json", r#"["SIE.X~11111111"]"#, r#"["SIE/X"]"#, r#"["SIE.X~11111111","SIE.Z~33333333"]"#).1.is_empty());
+    assert!(merged("data/parts/order.json", r#"["SIE/X","SIE/Y"]"#, r#"["SIE/X","SIE/Y","SIE/Z"]"#, r#"["SIE/X"]"#).1.is_empty());
+    assert!(merged("data/parts/order.json", base, r#"["SIE.Y~22222222","SIE/X"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
+    assert!(merged("data/symbols/order.json", base, r#"["SIE/X","SIE/Y"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
+}

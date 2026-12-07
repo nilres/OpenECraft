@@ -407,6 +407,7 @@ No page {}	Brak strony {}
 No part {}	Brak artykułu {}
 No part {} in the project	Brak części {} w projekcie
 No parts found	Nie znaleziono artykułów
+No planned device {}	Brak zaplanowanego urządzenia {}
 No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No protective measure of its own	Brak własnego środka ochrony
@@ -741,6 +742,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The scheme needs a name	Schemat wymaga nazwy
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
@@ -830,6 +832,7 @@ normal	normalny
 not bonded	nieprzyłączone
 not connected	niepodłączony
 open	otwarty
+page {}	strona {}
 pcs	szt.
 portrait	pionowo
 rejected	odrzucona

@@ -403,6 +403,7 @@ No page {}	Nincs ilyen oldal: {}
 No part {}	Nincs {} alkatrész
 No part {} in the project	Nincs {} alkatrész a projektben
 No parts found	Nem található alkatrész
+No planned device {}	Nincs ilyen tervezett készülék: {}
 No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No protective measure of its own	Nincs saját védelmi intézkedés
@@ -737,6 +738,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The scheme needs a name	A sémához név szükséges
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
@@ -826,6 +828,7 @@ normal	normál
 not bonded	nincs bekötve
 not connected	nincs csatlakoztatva
 open	nyitott
+page {}	{}. oldal
 pcs	db
 portrait	álló
 rejected	elutasítva
