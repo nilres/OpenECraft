@@ -52,6 +52,9 @@ fn through_of(path: &str) -> Option<Through> {
         return match name {
             "revisions.json" => Some(through::<Vec<Revision>>),
             "page_templates.json" => Some(through::<Vec<PageTemplate>>),
+            // An empty dictionary one side wrote (layout 9) and the other left out (its entries moved to
+            // the library file) is the same value, not a removal.
+            "languages.json" => Some(through::<crate::model::translation::Languages>),
             _ => None,
         };
     }
