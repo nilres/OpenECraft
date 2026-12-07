@@ -1,8 +1,10 @@
 //! UUIDs of version 7 (RFC 9562): 48 bits of Unix time in milliseconds, then random
 //! bits, written as 36 lowercase characters (`0190c5d2-…`). The hidden IDs of library
 //! items. No dependency: the time is the system's and the random bits come from the
-//! hash seeds of std and a counter. A program in the browser, where std has no clock
-//! (it panics there) and fixed hash seeds, must install both with [`set_source`].
+//! hash seeds of std and a counter. The clock and the random numbers are also offered on
+//! their own ([`now_ms`], [`random`]): the operation journal takes its session names and
+//! times from them. A program in the browser, where std has no clock (it panics there) and
+//! fixed hash seeds, must install both with [`set_source`].
 
 use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -18,8 +20,9 @@ struct Source {
 static SOURCE: OnceLock<Source> = OnceLock::new();
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
-/// Makes [`v7`] take its time and random bits from these functions (the browser's
-/// clock and random numbers); the first call wins.
+/// Makes [`v7`], [`now_ms`] and [`random`] (library item IDs, the operation journal) take
+/// their time and random bits from these functions (the browser's clock and random
+/// numbers); the first call wins.
 pub fn set_source(now_ms: fn() -> u64, random: fn() -> u64) {
     let _ = SOURCE.set(Source { now_ms, random });
 }

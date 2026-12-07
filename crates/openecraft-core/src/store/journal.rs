@@ -13,9 +13,12 @@
 //!
 //! Lines that cannot be written (a full disk, a lost share) stay in memory, in order, and
 //! are tried again; until they are written and flushed to the disk the journal reports an
-//! error ([`Journal::is_read_only`]). An append that failed may have written some of its
-//! lines whole before it failed: the lines go on in the next part, where those are written
-//! again, so a number can occur twice in one session, and [`segments`] keeps its first line.
+//! error ([`Journal::is_read_only`]). Appended lines stay in memory too until their segment
+//! is flushed. An append or a flush that failed may have written some of the lines whole
+//! (or none, with the folder gone): the lines go on in the next part, where those are
+//! written again, so a number can occur twice in one session, and [`segments`] keeps its
+//! first line. A file held for a moment by another program (a virus scanner, a sync client)
+//! is tried again a few times before the error is reported, in the same part.
 //! [`Journal::inline`] writes on the caller's thread, for platforms without threads. The
 //! clock and the random number of a session come from `uuid::now_ms` and `uuid::random`,
 //! which a platform without them in std (the browser) installs once with `uuid::set_source`.
@@ -28,7 +31,7 @@
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
-use crate::fsys::{FileSystem, Fs};
+use crate::fsys::{self, FileSystem, Fs};
 use crate::uuid;
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -79,9 +82,18 @@ impl FolderSink {
         FolderSink { fs, project: project_dir.to_path_buf(), dir: project_dir.join(DIR), made: false, dir_fresh: false, known: HashSet::new(), fresh: BTreeSet::new() }
     }
 
+    /// Makes the folder of the journal in the project folder, never the project folder: one
+    /// moved or removed meanwhile is not made again at its old place.
     fn make_dir(&mut self) -> io::Result<()> {
         if !self.made {
-            self.fs.create_dir_all(&self.dir)?;
+            if !self.fs.stat(&self.project)?.is_dir {
+                return Err(io::Error::new(io::ErrorKind::NotADirectory, self.project.display().to_string()));
+            }
+            self.fs.create_dir_all(&self.dir).map_err(|e| match e.kind() {
+                // `journal` is a file: not a segment that exists.
+                io::ErrorKind::AlreadyExists => io::Error::new(io::ErrorKind::NotADirectory, format!("{DIR}: {e}")),
+                _ => e,
+            })?;
             // Made again: what this sink made may be gone with it.
             (self.made, self.dir_fresh) = (true, true);
             self.known.clear();
@@ -117,13 +129,15 @@ impl Sink for FolderSink {
     }
 
     /// Flushes the segment and, for a segment this sink made, the folder that names it (and
-    /// the project folder when the journal folder was made).
+    /// the project folder when the journal folder was made); a folder as far as the file
+    /// system can ([`fsys::flush_unsupported`]).
     fn sync(&mut self, segment: &str) -> io::Result<()> {
         self.fs.flush(&self.dir.join(segment))?;
+        let folder = |done: io::Result<()>| done.or_else(|e| if fsys::flush_unsupported(&e) { Ok(()) } else { Err(e) });
         if self.fresh.contains(segment) {
-            self.fs.flush(&self.dir)?;
+            folder(self.fs.flush(&self.dir))?;
             if self.dir_fresh {
-                self.fs.flush(&self.project)?;
+                folder(self.fs.flush(&self.project))?;
                 self.dir_fresh = false;
             }
             self.fresh.remove(segment);
@@ -132,7 +146,7 @@ impl Sink for FolderSink {
     }
 }
 
-/// The times of the writer thread.
+/// The times of the writer thread; a longer time than [`Timing::LONGEST`] counts as that.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Timing {
     /// Lines that arrive within this time after a first one are appended with it.
@@ -143,6 +157,15 @@ pub struct Timing {
     pub retry: Duration,
 }
 
+impl Timing {
+    /// The longest time of a [`Timing`], a year: "never" without an overflow of the clock.
+    pub const LONGEST: Duration = Duration::from_secs(365 * 86_400);
+
+    fn bounded(self) -> Timing {
+        Timing { batch: self.batch.min(Timing::LONGEST), sync: self.sync.min(Timing::LONGEST), retry: self.retry.min(Timing::LONGEST) }
+    }
+}
+
 impl Default for Timing {
     fn default() -> Timing {
         Timing { batch: Duration::from_millis(2), sync: Duration::from_secs(1), retry: Duration::from_secs(1) }
@@ -150,7 +173,7 @@ impl Default for Timing {
 }
 
 /// Why lines could not be written: the segment and the error of the system, or none
-/// when the writer thread stopped.
+/// when the writer thread stopped. Also why [`Journal::record`] refused a line.
 #[derive(Clone, Debug)]
 pub struct WriteError {
     pub segment: String,
@@ -174,7 +197,9 @@ impl WriteError {
 /// What the writer has done so far.
 #[derive(Clone, Debug, Default)]
 pub struct Status {
-    /// The last error while lines wait to be written or flushed again; none once all are.
+    /// The last error while lines wait to be written or flushed to the disk; none once all
+    /// are written and flushed. The stop of the writer thread (an error without a system
+    /// error) stays for the rest of the journal's life.
     pub error: Option<WriteError>,
     /// Lines handed to the writer and not yet appended.
     pub unwritten: usize,
@@ -281,7 +306,7 @@ pub fn write_seq(fs: &dyn FileSystem, project_dir: &Path, seq: u64) -> io::Resul
 /// but a torn last one, lines that cannot be read in full included; the ops are not read)
 /// and of [`SEQ_FILE`]; 0 without either. An error when a segment, the folder or the number
 /// file cannot be read or the number file does not parse: the number is not known then, and
-/// a writer must not start (it would give numbers twice).
+/// a writer must not start (it would give numbers twice); also when it is `u64::MAX`.
 pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
     let path = project_dir.join(DIR).join(SEQ_FILE);
     let folded = match fs.read(&path) {
@@ -293,6 +318,10 @@ pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
     for (name, bytes) in segment_files(fs, project_dir)? {
         let bytes = bytes.map_err(|e| io::Error::new(e.kind(), format!("{name}: {e}")))?;
         max = max.max(lines::max_seq(&bytes));
+    }
+    if max == u64::MAX {
+        // No number to go on with: a writer would give numbers twice.
+        return Err(io::Error::new(io::ErrorKind::InvalidData, format!("{DIR}: sequence number {max}")));
     }
     Ok(max)
 }
@@ -333,68 +362,96 @@ struct Writer {
     queue: VecDeque<Queued>,
     /// Segments this writer appended to: a failed append to one of them may have left a part of a line.
     started: HashSet<String>,
-    /// Segments appended to since their last flush.
-    unsynced: BTreeSet<String>,
+    /// Segments appended to since their last flush, with the lines appended to them.
+    unsynced: BTreeMap<String, Vec<Queued>>,
     /// The highest sequence number appended.
     appended: u64,
     /// The errors of the last append and the last flush that failed, until one succeeds.
     write_error: Option<WriteError>,
     sync_error: Option<WriteError>,
+    /// Appends that failed in a row on a file held by another program ([`held`]).
+    held: u32,
     status: Arc<Mutex<Status>>,
 }
 
+/// The appends to a held file before its error is reported, and the time between them.
+const HELD_TRIES: u32 = 3;
+const HELD_RETRY: Duration = Duration::from_millis(50);
+/// The segments one write skips at most because they exist (a safety net).
+const MAX_SKIPS: u32 = 100;
+
+/// An error of a file another program holds for a moment (a virus scanner, a sync client):
+/// the file was not opened, so nothing was written. Windows: a sharing or lock violation.
+fn held(e: &io::Error) -> bool {
+    matches!(e.kind(), io::ErrorKind::PermissionDenied | io::ErrorKind::ResourceBusy) || (cfg!(windows) && matches!(e.raw_os_error(), Some(32 | 33)))
+}
+
 impl Writer {
-    fn push(&mut self, line: &Line) {
-        if line.date() > self.day.as_str() {
-            self.day = line.date().to_string();
+    fn push(&mut self, seq: u64, date: &str, json: String) {
+        if date > self.day.as_str() {
+            self.day = date.to_string();
         }
-        self.queue.push_back(Queued { seq: line.seq, date: self.day.clone(), part: self.part, json: line.to_json() });
+        self.queue.push_back(Queued { seq, date: self.day.clone(), part: self.part, json });
     }
 
     fn new_segment(&mut self) {
         self.part += 1;
     }
 
-    fn segment(&self, q: &Queued) -> String {
-        segment_name(self.client, &q.date, &self.session, q.part)
+    /// Moves the waiting lines to parts not yet written, the first after the part now
+    /// written, and the lines to come with them, so that the boundaries between parts
+    /// (replacements) stay.
+    fn shift(&mut self) {
+        let by = self.part + 1 - self.queue.front().map_or(self.part, |q| q.part);
+        self.queue.iter_mut().for_each(|q| q.part += by);
+        self.part += by;
     }
 
-    /// Moves the waiting lines and the lines to come to the next part each, so that the
-    /// boundaries between parts (replacements) stay.
-    fn shift(&mut self) {
-        self.queue.iter_mut().for_each(|q| q.part += 1);
-        self.part += 1;
+    /// The error of a held file is not reported yet: it is tried again soon.
+    fn quiet(&self) -> bool {
+        (1..=HELD_TRIES).contains(&self.held)
     }
 
     /// Appends the waiting lines in order, the lines of one segment at once. Stops at the
     /// first failure; the lines stay. A failed append to a segment this writer appended to
     /// may have left a part of a line there (a torn last line): the lines go on in the next
-    /// part. A segment that exists though this writer did not start it is skipped the same
-    /// way. Returns whether all were written.
+    /// part, unless the file was held ([`held`]: nothing written). A segment that exists
+    /// though this writer did not start it is skipped the same way. Returns whether all
+    /// were written.
     fn write(&mut self) -> bool {
+        let mut skips = 0;
         while let Some(first) = self.queue.front() {
-            let segment = self.segment(first);
-            let run = self.queue.iter().take_while(|q| self.segment(q) == segment).count();
+            let (date, part) = (first.date.clone(), first.part);
+            let segment = segment_name(self.client, &date, &self.session, part);
+            let run = self.queue.iter().take_while(|q| q.part == part && q.date == date).count();
             let bytes: String = self.queue.iter().take(run).map(|q| q.json.as_str()).collect();
             match self.sink.append(&segment, bytes.as_bytes()) {
                 Ok(()) => {
-                    let last = self.queue.drain(..run).next_back().map_or(0, |q| q.seq);
-                    self.appended = self.appended.max(last);
-                    self.unsynced.insert(segment.clone());
+                    let lines: Vec<Queued> = self.queue.drain(..run).collect();
+                    self.appended = self.appended.max(lines.last().map_or(0, |q| q.seq));
+                    self.unsynced.entry(segment.clone()).or_default().extend(lines);
                     self.started.insert(segment);
+                    self.held = 0;
                     let written = self.appended;
                     self.report(|s| {
                         s.unwritten = s.unwritten.saturating_sub(run);
                         s.written = written;
                     });
                 }
-                Err(e) if e.kind() == io::ErrorKind::AlreadyExists && !self.started.contains(&segment) => self.shift(),
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists && !self.started.contains(&segment) && skips < MAX_SKIPS => {
+                    skips += 1;
+                    self.shift();
+                }
                 Err(e) => {
-                    if self.started.contains(&segment) {
+                    let held = held(&e);
+                    if self.started.contains(&segment) && !held {
                         self.shift();
                     }
+                    self.held = if held { self.held + 1 } else { 0 };
                     self.write_error = Some(WriteError::of(segment, e));
-                    self.publish();
+                    if !self.quiet() {
+                        self.publish();
+                    }
                     return false;
                 }
             }
@@ -404,11 +461,19 @@ impl Writer {
         true
     }
 
-    /// Flushes the segments appended to since their last flush.
+    /// Flushes the segments appended to since their last flush. When one fails, their
+    /// lines may not be on the disk (the folder removed, an `EIO` whose pages the system
+    /// dropped): they wait to be written again, in the next parts.
     fn sync(&mut self) -> bool {
-        let segments: Vec<String> = self.unsynced.iter().cloned().collect();
+        let segments: Vec<String> = self.unsynced.keys().cloned().collect();
         for segment in segments {
             if let Err(e) = self.sink.sync(&segment) {
+                let mut lines: Vec<Queued> = std::mem::take(&mut self.unsynced).into_values().flatten().collect();
+                lines.sort_by_key(|q| q.seq);
+                let n = lines.len();
+                lines.into_iter().rev().for_each(|q| self.queue.push_front(q));
+                self.shift();
+                self.report(|s| s.unwritten += n);
                 self.sync_error = Some(WriteError::of(segment, e));
                 self.publish();
                 return false;
@@ -420,6 +485,15 @@ impl Writer {
         self.report(|s| s.synced = synced);
         self.publish();
         true
+    }
+
+    /// Writes and flushes, once more after a flush that failed (the lines in the next part),
+    /// and reports the error at once: on the caller's thread, and for a flush asked for.
+    fn settle(&mut self) {
+        if self.write() && !self.sync() && self.write() {
+            self.sync();
+        }
+        self.publish();
     }
 
     /// Puts the error of the writer into the status: an append that failed, else a flush.
@@ -436,7 +510,7 @@ impl Writer {
 }
 
 enum Msg {
-    Line(Box<Line>),
+    Line { seq: u64, date: String, json: String },
     NewSegment,
     /// Write and flush now, then answer.
     Flush(Sender<()>),
@@ -476,6 +550,7 @@ impl Journal {
     pub fn start(sink: impl Sink, client: u16, session: &str, after: u64, timing: Timing) -> Journal {
         let (writer, status) = Journal::writer(Box::new(sink), client, session, after);
         let (tx, rx) = mpsc::channel();
+        let timing = timing.bounded();
         let handle = std::thread::Builder::new().name("journal".into()).spawn(move || run(writer, &rx, timing)).expect("the journal thread starts");
         Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, mode: Mode::Thread { tx, handle: Some(handle) } }
     }
@@ -503,41 +578,47 @@ impl Journal {
             day: String::new(),
             queue: VecDeque::new(),
             started: HashSet::new(),
-            unsynced: BTreeSet::new(),
+            unsynced: BTreeMap::new(),
             appended: after,
             write_error: None,
             sync_error: None,
+            held: 0,
             status: Arc::clone(&status),
         };
         (writer, status)
     }
 
-    /// Hands `txn` to the writer as the next line and returns its sequence number. Never
-    /// waits for the disk. A transaction without a time is written at the time of the clock.
-    /// The line keeps the command of `txn`: an undo or redo is told apart by the caller,
-    /// which records it with the command `undo` or `redo` (the session that feeds the
-    /// journal, a later pull request).
-    pub fn record(&mut self, txn: &Txn) -> u64 {
-        self.seq += 1;
+    /// Hands `txn` to the writer as the next line and returns its sequence number. With a
+    /// thread ([`Journal::open`], [`Journal::start`]) it never waits for the disk; an inline
+    /// journal writes and flushes the line before it returns. A transaction without a time
+    /// is written at the time of the clock. The line keeps the command of `txn`: an undo or
+    /// redo is told apart by the caller, which records it with the command `undo` or `redo`
+    /// (the session that feeds the journal, a later pull request). Refused, without a
+    /// number taken, when the line would not read back (a number that is not finite:
+    /// [`Line::encode`]) or no number is left.
+    pub fn record(&mut self, txn: &Txn) -> Result<u64, WriteError> {
+        let refused = |why: String| WriteError { segment: DIR.into(), error: Some(Arc::new(io::Error::new(io::ErrorKind::InvalidData, why))) };
+        let seq = self.seq.checked_add(1).ok_or_else(|| refused(format!("no sequence number after {}", self.seq)))?;
         let time = if txn.time_ms == 0 { (self.clock)() } else { txn.time_ms };
-        let line = Line::at(self.seq, self.client, &self.session, txn, time);
+        let line = Line::at(seq, self.client, &self.session, txn, time);
+        let json = line.encode().map_err(refused)?;
+        self.seq = seq;
         if let Ok(mut s) = self.status.lock() {
             s.unwritten += 1;
         }
+        let date = line.date().to_string();
         match &mut self.mode {
             Mode::Thread { tx, .. } => {
-                if tx.send(Msg::Line(Box::new(line))).is_err() {
+                if tx.send(Msg::Line { seq, date, json }).is_err() {
                     self.stopped();
                 }
             }
             Mode::Inline(w) => {
-                w.push(&line);
-                if w.write() {
-                    w.sync();
-                }
+                w.push(seq, &date, json);
+                w.settle();
             }
         }
-        self.seq
+        Ok(seq)
     }
 
     /// Starts a new segment for the lines that follow (a replacement of the project); the numbers go on.
@@ -553,7 +634,8 @@ impl Journal {
     }
 
     /// Writes the waiting lines and flushes them to the disk, waiting for it (close, fold;
-    /// never per edit). The error if lines are still unwritten.
+    /// never per edit). The error if lines are not all written and flushed, or the writer
+    /// stopped.
     pub fn flush(&mut self) -> Result<(), WriteError> {
         match &mut self.mode {
             Mode::Thread { tx, .. } => {
@@ -562,24 +644,16 @@ impl Journal {
                     self.stopped();
                 }
             }
-            Mode::Inline(w) => {
-                if w.write() {
-                    w.sync();
-                }
-            }
+            Mode::Inline(w) => w.settle(),
         }
         self.error().map_or(Ok(()), Err)
     }
 
-    /// Asks the writer to try the waiting lines again now, without waiting for it.
+    /// Asks the writer to write the waiting lines and flush again now, without waiting for it.
     pub fn retry(&mut self) {
         match &mut self.mode {
             Mode::Thread { tx, .. } => _ = tx.send(Msg::Retry),
-            Mode::Inline(w) => {
-                if w.write() {
-                    w.sync();
-                }
-            }
+            Mode::Inline(w) => w.settle(),
         }
     }
 
@@ -594,12 +668,13 @@ impl Journal {
         self.status.lock().map(|s| s.clone()).unwrap_or_default()
     }
 
-    /// Why lines wait to be written; none when all are.
+    /// Why lines wait to be written or flushed; none when all are written and flushed. The
+    /// stop of the writer thread stays for good.
     pub fn error(&self) -> Option<WriteError> {
         self.status().error
     }
 
-    /// Lines could not be written: the editor takes no edits until they are.
+    /// Lines could not be written or flushed: the editor takes no edits until they are.
     pub fn is_read_only(&self) -> bool {
         self.error().is_some()
     }
@@ -628,11 +703,7 @@ impl Drop for Journal {
                     _ = handle.join();
                 }
             }
-            Mode::Inline(w) => {
-                if w.write() {
-                    w.sync();
-                }
-            }
+            Mode::Inline(w) => w.settle(),
         }
     }
 }
@@ -646,17 +717,18 @@ fn run(mut w: Writer, rx: &Receiver<Msg>, timing: Timing) {
             Some(at) => rx.recv_timeout(at.saturating_duration_since(Instant::now())),
             None => rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
-        let (mut acks, mut stop, mut lines, mut until) = (Vec::new(), false, false, None);
+        let (mut acks, mut stop, mut retry, mut lines, mut until) = (Vec::new(), false, false, false, None);
         let mut next = Some(first);
         while let Some(msg) = next.take() {
             match msg {
-                Ok(Msg::Line(line)) => {
-                    w.push(&line);
+                Ok(Msg::Line { seq, date, json }) => {
+                    w.push(seq, &date, json);
                     lines = true;
                 }
                 Ok(Msg::NewSegment) => w.new_segment(),
                 Ok(Msg::Flush(ack)) => acks.push(ack),
-                Ok(Msg::Retry) | Err(RecvTimeoutError::Timeout) => {}
+                Ok(Msg::Retry) => retry = true,
+                Err(RecvTimeoutError::Timeout) => {}
                 Ok(Msg::Stop) | Err(RecvTimeoutError::Disconnected) => stop = true,
             }
             // Lines that arrive within a few milliseconds of a first one go with it.
@@ -669,14 +741,25 @@ fn run(mut w: Writer, rx: &Receiver<Msg>, timing: Timing) {
             }
         }
         let now = Instant::now();
-        let before = w.appended;
-        retry_at = (!w.queue.is_empty() && !w.write()).then(|| now + timing.retry);
-        if w.appended > before && sync_at.is_none() {
-            sync_at = Some(now + timing.sync);
+        retry |= retry_at.is_some_and(|at| at <= now);
+        if stop || !acks.is_empty() {
+            sync_at = None;
+            w.settle();
+        } else {
+            let before = w.appended;
+            if !w.queue.is_empty() {
+                w.write();
+            }
+            if w.appended > before && sync_at.is_none() {
+                sync_at = Some(now + timing.sync);
+            }
+            if sync_at.is_some_and(|at| at <= now) || (retry && w.sync_error.is_some()) {
+                sync_at = None;
+                w.sync();
+            }
         }
-        if !acks.is_empty() || stop || sync_at.is_some_and(|at| at <= now) {
-            sync_at = (!w.sync()).then(|| now + timing.retry);
-        }
+        let waiting = !w.queue.is_empty() || w.sync_error.is_some();
+        retry_at = waiting.then(|| now + if w.quiet() { HELD_RETRY.min(timing.retry) } else { timing.retry });
         acks.into_iter().for_each(|ack| _ = ack.send(()));
         if stop {
             return;

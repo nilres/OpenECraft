@@ -30,7 +30,7 @@ fn the_fields_are_where_rfc_9562_puts_them() {
 }
 
 #[test]
-fn the_clock_and_random_numbers_of_the_platform_are_shared() {
+fn without_a_source_the_system_clock_and_distinct_random_numbers_are_used() {
     let before = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64;
     assert!(now_ms() >= before.saturating_sub(1000));
     assert_ne!(random(), random(), "never the same twice in a run");

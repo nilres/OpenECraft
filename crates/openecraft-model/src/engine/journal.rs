@@ -54,12 +54,8 @@ impl LineOp {
 }
 
 impl Line {
-    /// The line of `txn` with the sequence number `seq`, written by `client` in `session`, at the time of `txn`.
-    pub fn of(seq: u64, client: u16, session: &str, txn: &Txn) -> Line {
-        Line::at(seq, client, session, txn, txn.time_ms)
-    }
-
-    /// [`Line::of`] at the time `time_ms` (milliseconds since 1970, UTC).
+    /// The line of `txn` with the sequence number `seq`, written by `client` in `session` at
+    /// the time `time_ms` (milliseconds since 1970, UTC).
     pub fn at(seq: u64, client: u16, session: &str, txn: &Txn, time_ms: u64) -> Line {
         Line {
             v: VERSION,
@@ -76,6 +72,18 @@ impl Line {
     /// The line as JSON with its newline.
     pub fn to_json(&self) -> String {
         serde_json::to_string(self).expect("a line is plain data") + "\n"
+    }
+
+    /// [`Line::to_json`], or an error when the text would not read back to the same text:
+    /// JSON has no numbers that are not finite (written as `null`), so a line holding one in
+    /// a number field is refused.
+    pub fn encode(&self) -> Result<String, String> {
+        let json = self.to_json();
+        match serde_json::from_str::<Line>(&json) {
+            Ok(back) if back.to_json() == json => Ok(json),
+            Ok(_) => Err(format!("line {} does not read back as written", self.seq)),
+            Err(e) => Err(format!("line {} does not read back: {e}", self.seq)),
+        }
     }
 
     /// The day of the line, `YYYY-MM-DD` (UTC).
@@ -173,15 +181,6 @@ fn complete(bytes: &[u8]) -> impl Iterator<Item = (usize, &[u8], bool)> {
         .collect();
     let count = parts.len();
     parts.into_iter().enumerate().map(move |(i, (n, p))| (n, p, i + 1 == count))
-}
-
-/// The lines of a segment ([`lines`]), or the first line that cannot be read.
-pub fn read_segment(bytes: &[u8]) -> Result<Vec<Line>, LineError> {
-    let read = lines(bytes);
-    match read.error {
-        Some(e) => Err(e),
-        None => Ok(read.lines),
-    }
 }
 
 #[cfg(test)]

@@ -304,14 +304,45 @@ impl FileSystem for Native {
         Ok(Box::new(file))
     }
 
+    /// A folder as far as the system can: Windows opens none as a file (its renames are
+    /// flushed with the files), and some file systems refuse it ([`flush_unsupported`]).
     fn flush(&self, path: &Path) -> io::Result<()> {
         if std::fs::metadata(path)?.is_dir() {
-            // Windows opens no folder as a file; its renames are flushed with the files.
-            return std::fs::File::open(path).map_or(Ok(()), |dir| dir.sync_all());
+            return match std::fs::File::open(path).map(|dir| dir.sync_all()) {
+                Ok(Err(e)) if !flush_unsupported(&e) => Err(e),
+                _ => Ok(()),
+            };
         }
         // Windows flushes only a file opened for writing.
-        std::fs::OpenOptions::new().write(true).open(path)?.sync_all()
+        let file = std::fs::OpenOptions::new().write(true).open(path)?;
+        match file.sync_all() {
+            Err(e) if flush_unsupported(&e) => plain_fsync(&file).map_err(|_| e),
+            done => done,
+        }
     }
+}
+
+/// A flush the file system does not offer (`EINVAL`, `ENOTSUP`, `ENOTTY`): network shares,
+/// FAT mounts, folders on some systems.
+pub fn flush_unsupported(e: &io::Error) -> bool {
+    matches!(e.kind(), ErrorKind::Unsupported | ErrorKind::InvalidInput) || (cfg!(unix) && e.raw_os_error() == Some(25))
+}
+
+/// Apple's `sync_all` is `F_FULLFSYNC`, which shares and external disks may refuse; the
+/// plain `fsync` is what they offer (as SQLite does).
+#[cfg(target_vendor = "apple")]
+fn plain_fsync(file: &std::fs::File) -> io::Result<()> {
+    use std::os::fd::AsRawFd;
+    // SAFETY: the descriptor belongs to `file`, open for the call.
+    match unsafe { libc::fsync(file.as_raw_fd()) } {
+        0 => Ok(()),
+        _ => Err(io::Error::last_os_error()),
+    }
+}
+
+#[cfg(not(target_vendor = "apple"))]
+fn plain_fsync(_: &std::fs::File) -> io::Result<()> {
+    Err(ErrorKind::Unsupported.into())
 }
 
 #[derive(Clone, Debug)]

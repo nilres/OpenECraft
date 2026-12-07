@@ -531,13 +531,16 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   Windows), is retried with backoff. Nothing confirmed is dropped.
   Built (3.26 PR 1): the writer `store::journal` appends each transaction as a line (`engine::journal`) to
   `journal/<client>-<date>-<session>.jsonl` on a thread of its own, flushes to the disk at least once a second,
-  keeps lines it cannot write in memory and reports read-only until they are written and flushed to the disk; a
-  failed append goes on in the next part of the segment, so a part of a line it left stays a torn last line (lines
-  it wrote whole are written again there, and reading keeps the first line of each number of a session). A writer
-  never continues a segment it did not start. The order of the lines is that of their numbers; the sequence goes on
+  keeps lines it cannot write in memory, and appended lines until they are flushed, and reports read-only until
+  they are written and flushed to the disk; a failed append or flush goes on in the next part of the segment, so a
+  part of a line it left stays a torn last line (lines it wrote whole are written again there, and reading keeps
+  the first line of each number of a session). A file held for a moment by another program is tried again in the
+  same part before read-only is reported; a folder the file system cannot flush (a network share) is not an error;
+  the project folder itself is never made again. A line that would not read back (a number that is not finite) is
+  refused when recorded. A writer never continues a segment it did not start. The order of the lines is that of their numbers; the sequence goes on
   after the highest number of every line that is not torn (lines that cannot be parsed, a newer format or an
-  unknown op, count too) and the folded number in `journal/seq.json`. That file is the journal's own, unlike the
-  plan, which puts the number into `journal/folded.json`: builds before the journal rewrite the integrity record
+  unknown op, count too) and the folded number in `journal/seq.json`. That file is the journal's own (the plan
+  is amended: it first put the number into `journal/folded.json`): builds before the journal rewrite the integrity record
   on every save and would drop it. A journal with a segment or a number file that cannot be read from the disk (a
   file held by another program) or a number file that does not parse is not opened. Limit: one writer per folder;
   two programs on one folder (the editor and the command line) count from the same number, and reading keeps the

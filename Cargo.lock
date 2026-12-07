@@ -3694,6 +3694,7 @@ version = "0.1.5"
 dependencies = [
  "epaint_default_fonts",
  "fancy-regex",
+ "libc",
  "libm",
  "miniz_oxide 0.8.9",
  "openecraft-i18n",

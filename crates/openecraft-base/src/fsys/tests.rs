@@ -314,3 +314,11 @@ fn native_lists_links_as_links_and_stats_through_them() {
     assert_eq!(written_path(&Native, &link), target);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_flush_the_file_system_does_not_offer_is_told_apart() {
+    assert!(flush_unsupported(&io::Error::from(ErrorKind::Unsupported)));
+    assert!(flush_unsupported(&io::Error::from(ErrorKind::InvalidInput)), "EINVAL of a folder");
+    assert!(!flush_unsupported(&io::Error::from(ErrorKind::StorageFull)));
+    assert!(!flush_unsupported(&io::Error::from(ErrorKind::TimedOut)));
+}
