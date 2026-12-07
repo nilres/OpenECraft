@@ -1099,6 +1099,80 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
     assert_eq!(field_text_writes("e.device = x;\nif a.device == b {}\nlet d = &mut e.device;\nf.device.clear();\ng.device_ref = r;", ".device", true), 3);
 }
 
+/// The ratchet of the drawn fields of a page (`graphics_fields.txt`, plan 3.27 / 3.3, PR 7):
+/// the document, shapes, dimensions, images and reference drawings are read and written through
+/// `Page::graphics`, `graphics_mut`, `graphics_ready`, `graphics_if_loaded`, `has_graphics` and
+/// `with_graphics`, so that they can stay on disk until a page is shown. Every `.document`,
+/// `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call is counted
+/// per file, of any holder (other types share the names until the fields are private); the
+/// readers move crate by crate and the last part makes the fields private.
+const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
+
+/// Direct uses of the drawn fields of a page in a source text, not counting comments.
+fn graphics_field_uses(text: &str) -> usize {
+    const FIELDS: [&str; 5] = [".document", ".shapes", ".dimensions", ".images", ".ref_drawings"];
+    let mut n = 0;
+    for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
+        for field in FIELDS {
+            n += line
+                .match_indices(field)
+                .filter(|(i, _)| {
+                    let after = &line[i + field.len()..];
+                    !after.starts_with(|c: char| c.is_alphanumeric() || c == '_') && !after.trim_start().starts_with('(')
+                })
+                .count();
+        }
+    }
+    n
+}
+
+/// What differs between the uses of the drawn fields found and `graphics_fields.txt`.
+fn graphics_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+    let mut problems = Vec::new();
+    for (path, &n) in found {
+        match listed.get(path) {
+            None => problems.push(format!("{path}: {n} direct use(s) of the drawn fields of a page, not on the list: use `graphics()`, `graphics_mut()` or `graphics_ready()` instead")),
+            Some(&l) if n > l => problems.push(format!("{path}: {n} direct uses, {l} listed: do not add direct uses of the drawn fields")),
+            Some(&l) if n < l => problems.push(format!("{path}: only {n} direct uses, {l} listed: lower the count in graphics_fields.txt to {n}")),
+            _ => {}
+        }
+    }
+    for (path, &l) in listed {
+        if !found.contains_key(path) {
+            problems.push(format!("{path}: no direct uses left, {l} listed: remove the line from graphics_fields.txt"));
+        }
+    }
+    problems
+}
+
+#[test]
+fn drawn_fields_of_pages_are_reached_through_the_accessors_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), graphics_field_uses(&std::fs::read_to_string(&p).unwrap())))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = graphics_field_problems(&found, &listed_writes(GRAPHICS_FIELD_USES));
+    assert!(problems.is_empty(), "drawn fields guard (openecraft/src/conventions/graphics_fields.txt):\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_drawn_fields_guard_fails_a_new_direct_use_and_a_stale_count() {
+    let text = "for s in &pg.shapes {}\npg.images.push(i);\nlet d = page.document.as_ref();\n// pg.shapes.clear();\nlet g = pg.graphics().shapes();\nx.documents.len();\nlet n = r.shapes_len;\npg.graphics_mut().images_mut().push(i);\nlet r = &mut pg.ref_drawings;\nm.dimensions.clear();";
+    assert_eq!(graphics_field_uses(text), 5, "fields count, accessors and other names do not");
+    let listed = listed_writes("a.rs 1");
+    let more = BTreeMap::from([("a.rs".to_string(), graphics_field_uses("pg.shapes.len();\npg.images.len();"))]);
+    assert!(graphics_field_problems(&more, &listed)[0].contains("2 direct uses, 1 listed"));
+    let new = BTreeMap::from([("b.rs".to_string(), graphics_field_uses("let n = page.dimensions.len();"))]);
+    assert!(graphics_field_problems(&new, &BTreeMap::new())[0].contains("not on the list"));
+    let fewer = BTreeMap::from([("a.rs".to_string(), 1)]);
+    assert!(graphics_field_problems(&fewer, &listed_writes("a.rs 2"))[0].contains("lower the count"));
+    assert_eq!(graphics_field_uses("pg.graphics().shapes().len();"), 0);
+    assert!(graphics_field_problems(&BTreeMap::new(), &listed)[0].contains("no direct uses left"));
+    assert!(graphics_field_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed).is_empty());
+}
+
 #[test]
 fn the_harness_text_guard_reads_the_files_that_reach_ends_or_accessories() {
     assert!(reaches_harness_holders("for e in &mut h.ends {"));

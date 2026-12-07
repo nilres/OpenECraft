@@ -49,12 +49,13 @@ fn none<T>(list: &[T]) -> bool {
 
 impl<'a> Graphics<'a> {
     pub(crate) fn of(pg: &'a Page) -> Graphics<'a> {
+        let g = pg.graphics();
         Graphics {
-            document: pg.document.as_ref().map(Cow::Borrowed),
-            shapes: Cow::Borrowed(&pg.shapes),
-            dimensions: Cow::Borrowed(&pg.dimensions),
-            images: Cow::Borrowed(&pg.images),
-            ref_drawings: Cow::Borrowed(&pg.ref_drawings),
+            document: g.document().map(Cow::Borrowed),
+            shapes: Cow::Borrowed(g.shapes()),
+            dimensions: Cow::Borrowed(g.dimensions()),
+            images: Cow::Borrowed(g.images()),
+            ref_drawings: Cow::Borrowed(g.ref_drawings()),
         }
     }
 

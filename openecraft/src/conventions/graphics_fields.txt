@@ -1,0 +1,49 @@
+# Direct uses of the drawn fields of a page (`.document`, `.shapes`, `.dimensions`, `.images`, `.ref_drawings`, not a method
+# call) outside tests, per file, of any holder: other types share the names (the clipboard, model views, levels, PDF images)
+# until the fields are private. Read and write them through `Page::graphics`, `graphics_mut`, `graphics_ready`,
+# `graphics_if_loaded`, `has_graphics` and `with_graphics` (plan 3.27 / 3.3, PR 7; the reader list in
+# docs/architecture/storage.md). Checked by openecraft/src/conventions/tests.rs; frozen for new entries, the counts may only
+# fall. One line per file, sorted.
+cli/src/tools/pages.rs 1
+cli/src/tools/sheets.rs 1
+crates/openecraft-api/src/builtin/common.rs 2
+crates/openecraft-api/src/builtin/pages.rs 3
+crates/openecraft-api/src/builtin/sheets.rs 2
+crates/openecraft-canvas/src/editor.rs 19
+crates/openecraft-canvas/src/panel_ui/site_plan.rs 4
+crates/openecraft-core/src/arrange.rs 3
+crates/openecraft-core/src/compare.rs 5
+crates/openecraft-core/src/dxf.rs 1
+crates/openecraft-core/src/forms.rs 2
+crates/openecraft-core/src/grips.rs 14
+crates/openecraft-core/src/ref_drawing.rs 6
+crates/openecraft-core/src/render.rs 5
+crates/openecraft-core/src/render/installation_plan.rs 1
+crates/openecraft-core/src/render/model_view.rs 2
+crates/openecraft-core/src/revision.rs 8
+crates/openecraft-core/src/spatial.rs 3
+crates/openecraft-core/src/storage/graphics.rs 10
+crates/openecraft-core/src/store/conformance.rs 1
+crates/openecraft-design/src/macros.rs 2
+crates/openecraft-design/src/ops.rs 24
+crates/openecraft-design/src/routing.rs 1
+crates/openecraft-dxf/src/dxf_import.rs 1
+crates/openecraft-model/src/document.rs 1
+crates/openecraft-model/src/engine/object.rs 4
+crates/openecraft-model/src/graphics.rs 13
+crates/openecraft-model/src/model.rs 3
+crates/openecraft-model/src/model/ops.rs 9
+crates/openecraft-model/src/model/page_graphics.rs 10
+crates/openecraft-model/src/options.rs 7
+crates/openecraft-model/src/properties.rs 2
+crates/openecraft-model/src/properties/builtin.rs 3
+crates/openecraft-panes/src/app/engineering.rs 1
+crates/openecraft-panes/src/app/windows.rs 3
+crates/openecraft-parts/src/dashboard.rs 1
+crates/openecraft-pdf/src/pdf.rs 6
+crates/openecraft-session/src/session.rs 4
+openecraft/src/app/drawing_ui.rs 4
+openecraft/src/app/files.rs 4
+openecraft/src/app/pages_ui.rs 3
+openecraft/src/app/windows.rs 1
+website/src/tools.rs 1

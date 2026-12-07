@@ -97,3 +97,28 @@ fn a_page_comes_back_whole_from_both_files() {
     let pg = combined(&other, &drawn_page());
     assert_eq!((pg.description.as_str(), pg.shapes.len(), pg.texts.len()), ("Other", 1, 1));
 }
+
+/// The drawn fields read through `Page::graphics` and written back through `graphics_mut`
+/// give the same project file and split files, byte for byte, for the demo and every example
+/// (plan 3.27, PR 7: the accessors keep the file forms).
+#[test]
+fn every_example_writes_the_same_files_through_the_accessors() {
+    let projects = std::iter::once(demo_project()).chain(crate::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        let mut copy = prj.clone();
+        for (pg, from) in copy.pages.iter_mut().zip(&prj.pages) {
+            *pg = combined(pg, &Page::default());
+            assert!(!pg.has_graphics());
+            let g = from.graphics();
+            *pg.graphics_mut().document_mut() = g.document().cloned();
+            *pg.graphics_mut().shapes_mut() = g.shapes().to_vec();
+            *pg.graphics_mut().dimensions_mut() = g.dimensions().to_vec();
+            *pg.graphics_mut().images_mut() = g.images().to_vec();
+            *pg.graphics_mut().ref_drawings_mut() = g.ref_drawings().to_vec();
+            assert_eq!(from.has_graphics(), !Graphics::of(from).is_empty());
+            assert_eq!(from.with_graphics(|g| g.is_empty()), Graphics::of(from).is_empty());
+        }
+        assert!(copy.to_json() == prj.to_json(), "{}", prj.info.name);
+        assert!(split(&copy).unwrap() == split(&prj).unwrap(), "{}", prj.info.name);
+    }
+}
