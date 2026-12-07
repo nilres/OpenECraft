@@ -215,7 +215,7 @@ fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S
 /// and removed on its own.
 fn part_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
     let mut old = demo.clone();
-    for number in ["SIE.3RT2015-1BB41", "SIE.3rt2015-1bb41", "PXC.A/B:C|D", "CON", "NUL.AUX.1", "X.end.", "NODOT"] {
+    for number in ["SIE.3RT2015-1BB41", "SIE.3rt2015-1bb41", "PXC.A/B:C|D", "CON", "NUL.AUX.1", "X.end.", "NODOT", "SIE..A1", "A.123", "MUE.A\u{308}B-1", "X.\u{212a}", "SIE.3RT2015\u{ad}1BB41", "SIE.\u{a0}A\u{a0}", "X.\u{90e8}\u{4ef6}\u{756a}\u{53f7}"] {
         old.parts.push(openecraft_parts::Part { number: number.into(), ..Default::default() });
     }
     let mut store = reopen(make(&old));

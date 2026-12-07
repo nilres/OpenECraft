@@ -255,19 +255,29 @@ refuse the result by its index layout, archives included, so the archive version
 **Part files (built).** Since split layout 6 and folder layout 9 every part has a file named by its number
 (`storage::Rule::Part`, `storage::part_file`): `data/parts/SIE/3RT2015-1BB41.json`, in the folder of the prefix (the
 text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
-exactly as its second line; the name is only a safe form of it and readers never take the number from it. Characters
-no file system takes (`/ \ : * ? " < > |`), control characters, `%` and a trailing dot or space are written `%` and
-two hex digits, a reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT1` to `LPT9`, also with an
-extension) gets a `%` before it, and a number with a lower-case letter or a name over 100 characters gets `~` and 8
-hex digits of the BLAKE3 hash of the exact number, so two numbers that differ only in case never share a file on
-Windows or macOS. In a project folder the part is in its library file (3.4) of the same path below
+exactly as its second line; the name is only a safe form of it and readers never take the number from it. The name
+is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()[]{},;'!@$&^`` is written `%` and two
+hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
+and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
+written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
+`COM0` to `COM9`, `LPT0` to `LPT9`, also with an extension) gets a `%` before it. A prefix of one letter `A` to `F` is
+written `%41` to `%46`, as the folders `a` to `f` of the part files before layout 6 are the same folders where case
+is ignored. The prefix folder is cut to 16 characters and the file name to 60; a number with a lower-case letter,
+or a name that was cut, gets `~` and 8 hex digits of the BLAKE3 hash of the exact number (within the 60), so two
+numbers that differ only in case never share a file on Windows or macOS and a part path stays about as long as the
+record names before it (`library/general/part/` and at most 82 characters). In a project folder the part is in its library file (3.4) of the same path below
 `library/general/part/`, which holds the part file as its `item`; the order of the parts stays in
 `data/parts/order.json` and `library/general/part.order.json`. The merge driver merges a part file and its library
-file field by field as a part and the order by name; a folder's `.gitattributes` written from now on gives the
-library files of the parts the driver (one written before merges them as text: different parts are different files,
-so they merge either way). Older part files (`data/parts/<x>/<name>~<hash>.json`, the library file without the
-folder) are read, and the first save or commit that writes the parts removes them; older builds refuse the result by
-its index layout, archives included, so the archive version stays. Not built yet: `check` reporting a file whose
+file field by field as a part and the order by name; the first save or commit of a folder before layout 9 adds the
+two lines that give the library files of the parts the driver (`library/*/part/**/*.json merge=openecraft`,
+`library/*/part.order.json merge=openecraft`) to its `.gitattributes`, keeping the user's lines. Older part files
+(`data/parts/<x>/<name>~<hash>.json`, the library file without the folder) are read, and the first save or commit
+that writes the parts removes them; older builds refuse the result by its index layout, archives included, so the
+archive version stays. A part in an old file and in its file of this layout (a merge of a branch of each layout,
+which git sees as two files) is read once, from the file of this layout, and the next save of the parts removes the
+old one. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
+a project folder writes no part file in that commit (the parts stay in their old files until they are read again,
+counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. Not built yet: `check` reporting a file whose
 name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on

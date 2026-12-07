@@ -939,6 +939,14 @@ fn a_part_file_is_named_by_its_number_and_holds_it_exactly() {
     assert!(files.contains_key("data/parts/SIE/3RT2015-1BB41.json"));
     assert!(files.contains_key("data/parts/PXC/A%2FB%3AC.json") && files.contains_key("data/parts/_/%CON.json"));
     assert!(files.contains_key("data/parts/%NUL/%AUX.1.json") && files.contains_key("data/parts/_/NODOT.json"));
+    assert!(files.contains_key("data/parts/SIE/%2EA1.json") && files.contains_key("data/parts/%41/123.json"));
+    // Every name is ASCII, without a dot or space first or last.
+    for path in files.keys().filter(|path| path.starts_with("data/parts/")) {
+        assert!(path.is_ascii(), "{path}");
+        for name in path.split('/') {
+            assert!(!name.starts_with(['.', ' ']) && !name.ends_with(['.', ' ']), "{path}");
+        }
+    }
     // Two numbers that differ only in case: two files, also where case is ignored.
     let parts: Vec<String> = records(&files, "data/parts").map(|path| path.to_lowercase()).collect();
     assert_eq!(parts.iter().collect::<BTreeSet<_>>().len(), prj.parts.len());
@@ -965,6 +973,42 @@ fn the_number_of_a_part_is_read_from_its_file_not_its_name() {
     assert!(!files.keys().any(|path| path.starts_with("data/parts/") && path.ends_with(graphics::EXT)));
     files.remove("data/parts/order.json");
     assert_eq!(join(&files).unwrap().0.parts.len(), graphics.parts.len());
+}
+
+#[test]
+fn a_part_in_its_file_of_layout_5_and_of_layout_6_is_read_once_from_the_newer() {
+    // A merge of a branch of layout 5 and one of layout 6 that both added the part: two
+    // paths, so git merged no file; the order names both.
+    let number = "SIE.Y";
+    let mut prj = demo_project();
+    prj.parts.push(openecraft_parts::Part { number: number.into(), description: "Ours".into(), ..Default::default() });
+    let mut theirs = prj.clone();
+    theirs.parts.last_mut().unwrap().description = "Theirs".into();
+    let old = old_part_path(number);
+    let mut files = split(&prj).unwrap();
+    files.insert(old.clone(), layout_5_files(&theirs)[&old].clone());
+    let mut order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
+    order.push(file_stem(number));
+    files.insert("data/parts/order.json".into(), canonical(&order).unwrap());
+    let (read, _) = join(&files).unwrap();
+    assert_eq!(read.parts.iter().filter(|part| part.number == number).count(), 1);
+    assert!(read == prj);
+    // Also a file of layout 5 the order does not name.
+    files.insert("data/parts/order.json".into(), canonical(&order[..order.len() - 1]).unwrap());
+    assert!(join(&files).unwrap().0 == prj);
+    // The next save writes one file per part and removes the old one.
+    let written = split(&read).unwrap();
+    assert!(written.contains_key("data/parts/SIE/Y.json") && !written.contains_key("data/parts.json"));
+    let mut edited = read.clone();
+    edited.parts[0].description.push_str(" (edited)");
+    let set = crate::store::Changeset::between_in(Some(&read), &edited, false, &|path| files.contains_key(path)).unwrap();
+    assert!(set.removed.contains(&old), "{:?}", set.removed);
+    // A file of layout 5 alone is read.
+    files.remove("data/parts/SIE/Y.json");
+    order.retain(|stem| stem != "SIE/Y");
+    files.insert("data/parts/order.json".into(), canonical(&order).unwrap());
+    let alone = join(&files).unwrap().0;
+    assert_eq!(alone.parts.last().unwrap().description, "Theirs");
 }
 
 #[test]

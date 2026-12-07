@@ -30,7 +30,7 @@
 //! that writes the parts removes those files.
 
 use crate::model::Project;
-use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, list_path, Files, INDEX};
+use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -86,21 +86,10 @@ const KINDS: [Kind; 12] = [
 /// The IDs of the items by kind and key.
 type Ids = BTreeMap<String, BTreeMap<String, String>>;
 
+/// A library file: the item as its record file holds it (keys in their order), or read as the
+/// model type `T` (the merge driver of a part file, `Envelope<Part>`).
 #[derive(Serialize, Deserialize)]
-struct Envelope {
-    format: u32,
-    id: String,
-    kind: String,
-    standard: String,
-    key: String,
-    name: String,
-    /// The item as its record file holds it, keys in their order.
-    item: Box<RawValue>,
-}
-
-/// A library file with its item read as the model type `T` (the merge driver of a part).
-#[derive(Serialize, Deserialize)]
-pub(crate) struct Typed<T> {
+pub(crate) struct Envelope<T = Box<RawValue>> {
     format: u32,
     id: String,
     kind: String,
@@ -129,6 +118,32 @@ pub fn is_file(rel: &str) -> bool {
         [file] => file.strip_suffix(".order.json").is_some_and(|kind| KINDS.iter().any(|k| k.name == kind)),
         _ => false,
     }
+}
+
+/// Whether `rel` is a library file of the parts: of a part, or their order.
+pub(crate) fn part_file(rel: &str) -> bool {
+    rel.starts_with(&item_dir(&KINDS[0])) || rel == order_path(&KINDS[0])
+}
+
+/// Whether `rel` may be the library file of a part as a folder before layout 9 named it
+/// (`library/general/part/<name>~<hash>.json`); [`old_part`] tells by the number it holds.
+pub(crate) fn old_part_file(rel: &str) -> bool {
+    rel.strip_prefix(item_dir(&KINDS[0]).as_str()).and_then(|file| file.strip_suffix(".json")).is_some_and(|stem| !stem.contains('/') && stem.contains('~'))
+}
+
+/// [`Ungrouped`] of the library file of a part a folder before layout 9 named `rel` (holding
+/// `content`) against the library file of its number in `files` (none: `rel` is no such file).
+pub(crate) fn old_part(rel: &str, content: &[u8], files: &Files) -> Option<Ungrouped> {
+    let dir = item_dir(&KINDS[0]);
+    let stem = rel.strip_prefix(dir.as_str()).and_then(|file| file.strip_suffix(".json")).filter(|stem| !stem.contains('/'))?;
+    let envelope: Envelope = serde_json::from_slice(content).ok()?;
+    let number = Head::of(&envelope.item).text("number").filter(|number| stem_of(number) == stem)?;
+    let ours = files.get(&format!("{dir}{}.json", part_file::stem(&number))).and_then(|file| serde_json::from_slice::<Envelope>(file).ok());
+    Some(match ours {
+        None => Ungrouped::Absent,
+        Some(ours) if canonical(&ours.item).ok() == canonical(&envelope.item).ok() => Ungrouped::Same,
+        Some(_) => Ungrouped::Other,
+    })
 }
 
 /// The stem of the library file of the record file `path` of a list kind (`data/<folder>/…`):

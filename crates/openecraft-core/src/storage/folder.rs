@@ -321,8 +321,9 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
     // A group file whose last record went stays, empty ([`super::emptied_groups`]).
     let emptied = super::emptied_groups(disk.keys(), &new);
-    // A record file of an older layout that holds what its group file now holds goes, also one
-    // another program wrote; one that holds other values is a file changed by both.
+    // A record file of an older layout that holds what its group file (or the part file of its
+    // number) now holds goes, also one another program wrote; one that holds other values is a
+    // file changed by both.
     let ungrouped = |name: &str| -> Option<super::Ungrouped> {
         let content = fs.read(&file_path(dir, index, name)).ok()?;
         super::ungrouped(name, &content, &new)
@@ -350,7 +351,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         };
         // Written again in the form of this version only: another program's change is kept.
         let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
-        let kind_written = super::group_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
+        let kind_written = super::older_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
         let old_record = if content.is_none() && is.is_some() && is != was && kind_written { ungrouped(name) } else { None };
         match (wanted.as_ref() != was, is != was) {
             // Another program's record file of an older layout: it goes if its group file holds

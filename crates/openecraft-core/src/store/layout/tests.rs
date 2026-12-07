@@ -1024,12 +1024,12 @@ fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record(
     assert!(NON_PROJECT_DIRS.contains(&journal) && OWN_FILES.contains(&format!("/{journal}/").as_str()));
 }
 
-/// Writes the files of `prj` into its folder as layout 2 wrote them: the files of the project
-/// on one line with every default written out, the library files as pretty JSON with the
-/// keys of the item sorted, the manifest of 2. Returns the files of this layout.
 /// The folder of the library files of the parts.
 const PART_FILES: &str = "library/general/part/";
 
+/// Writes the files of `prj` into its folder as layout 2 wrote them: the files of the project
+/// on one line with every default written out, the library files as pretty JSON with the
+/// keys of the item sorted, the manifest of 2. Returns the files of this layout.
 fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, Vec<u8>> {
     #[derive(Serialize, Deserialize)]
     struct Envelope {
@@ -1696,5 +1696,120 @@ fn old_part_files_of_layout_8_are_converted_on_load_and_written_by_number() {
     store.commit(&set).unwrap();
     assert!(!dir.join(format!("{PART_FILES}{}.json", storage::part_file::stem(&gone.number))).exists());
     assert!(store.load().unwrap().project == fewer);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// `prj` with the description of the part `number` changed.
+fn with_part_description(prj: &Project, number: &str, description: &str) -> Project {
+    let mut prj = prj.clone();
+    prj.parts.iter_mut().find(|part| part.number == number).unwrap().description = description.into();
+    prj
+}
+
+/// The library file of the part `number` of `prj` as a folder of layout 8 named it, with its content.
+fn layout_8_part_file(prj: &Project, number: &str) -> (String, Vec<u8>) {
+    let name = format!("{PART_FILES}{}.json", storage::file_stem(number));
+    let content = library::layout_8_files(prj).remove(&name).unwrap();
+    (name, content)
+}
+
+#[test]
+fn an_old_part_file_another_program_changed_holds_the_parts_back() {
+    use crate::store::ProjectStore;
+    let prj = storage::with_odd_parts(demo_project());
+    let number = "SIE.3RT2015-1BB41";
+    // An older version changes a part in its file of layout 8 meanwhile (a git pull).
+    let dir = temp_dir("layout-8-part-theirs").join("plant");
+    let (manifest, _) = layout_8_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let stale = store.pages_stale(&base).unwrap();
+    let (name, content) = layout_8_part_file(&with_part_description(&base, number, "Theirs"), number);
+    std::fs::write(dir.join(&name), &content).unwrap();
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let changes = store.changes(Some(&base), &edited, stale).unwrap();
+    let saved = store.commit_counted(&changes).unwrap();
+    assert!(saved.foreign >= 1, "{saved:?}");
+    // The parts stay in the files of layout 8: each read once, theirs with their change.
+    assert!(part_files(&disk(&dir)).is_empty());
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let now = store.load().unwrap().project;
+    assert_eq!(now.parts.len(), prj.parts.len());
+    assert_eq!(now.parts.iter().find(|part| part.number == number).unwrap().description, "Theirs");
+    assert_eq!(now.pages[1].description, "Changed");
+    // Read again, the change is ours: the next commit of the parts writes them by their numbers.
+    let mut later = now.clone();
+    later.parts[0].description = "Later".into();
+    let changes = store.changes(Some(&now), &later, store.pages_stale(&now).unwrap()).unwrap();
+    store.commit(&changes).unwrap();
+    assert_eq!(part_files(&disk(&dir)).len(), prj.parts.len());
+    assert!(!dir.join(&name).exists());
+    assert!(store.load().unwrap().project == later);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+
+    // So does a save.
+    let dir = temp_dir("layout-8-part-theirs-save").join("plant");
+    let (manifest, _) = layout_8_folder(&dir, &prj);
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    let base = folder.load().unwrap().project;
+    std::fs::write(dir.join(&name), &content).unwrap();
+    assert!(folder.save(&edited).unwrap().foreign >= 1);
+    assert!(part_files(&disk(&dir)).is_empty());
+    let now = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(now.parts.len(), base.parts.len());
+    assert_eq!(now.parts.iter().find(|part| part.number == number).unwrap().description, "Theirs");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+
+    // Both made the same change: the old file goes as if it were known.
+    let dir = temp_dir("layout-8-part-both").join("plant");
+    let (manifest, _) = layout_8_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let stale = store.pages_stale(&base).unwrap();
+    let both = with_part_description(&base, number, "Both");
+    let (name, content) = layout_8_part_file(&both, number);
+    std::fs::write(dir.join(&name), &content).unwrap();
+    let changes = store.changes(Some(&base), &both, stale).unwrap();
+    assert_eq!(store.commit_counted(&changes).unwrap().foreign, 0);
+    assert!(!dir.join(&name).exists());
+    assert_eq!(part_files(&disk(&dir)).len(), prj.parts.len());
+    assert!(ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project == both);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_older_gitattributes_gets_the_lines_of_the_part_files() {
+    use crate::store::ProjectStore;
+    let prj = demo_project();
+    let part_lines = format!("{}\n{}\n", PART_ATTRIBUTES[0], PART_ATTRIBUTES[1]);
+    assert!(ATTRIBUTES.contains(&part_lines));
+    // The `.gitattributes` of an earlier version, with a line of the user.
+    let older = format!("{}*.pdf binary", ATTRIBUTES.replace(&part_lines, ""));
+    let upgraded = format!("{older}\n{part_lines}");
+    // A save adds the lines, the others stay.
+    let dir = temp_dir("old-attributes").join("plant");
+    let (manifest, _) = layout_8_folder(&dir, &prj);
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    folder.save(&folder.load().unwrap().project).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), upgraded);
+    // Once: the `.gitattributes` of a folder of this layout stays as the user has it.
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    folder.save(&folder.load().unwrap().project).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), older);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit.
+    let dir = temp_dir("old-attributes-commit").join("plant");
+    let (manifest, _) = layout_8_folder(&dir, &prj);
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let changes = store.changes(Some(&base), &edited, store.pages_stale(&base).unwrap()).unwrap();
+    store.commit(&changes).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), upgraded);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

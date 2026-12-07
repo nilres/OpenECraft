@@ -17,7 +17,7 @@
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
-use super::library::Typed;
+use super::library::Envelope;
 use super::Group;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
@@ -41,7 +41,7 @@ fn through_of(path: &str) -> Option<Through> {
     }
     // A part in a project folder: the library file of the part (`library/<standard>/part/…`).
     if parts.iter().rposition(|part| *part == super::library::DIR).is_some_and(|at| parts.get(at + 2) == Some(&"part") && parts.len() > at + 3) {
-        return Some(through::<Typed<Part>>);
+        return Some(through::<Envelope<Part>>);
     }
     if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
         return Some(if name.ends_with(graphics::EXT) { through::<Graphics<'static>> } else { page });
