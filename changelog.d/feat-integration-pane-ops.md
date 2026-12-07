@@ -1,0 +1,1 @@
+- **Integration pane:** *Add profile for this connector* runs the command `set_integration_profile` of the integration plugin; with that plugin switched off the button is disabled and says why. Exporting a file, taking over the changes of an import and adding or removing a profile are named steps in the undo history, and an import that fails changes nothing.
