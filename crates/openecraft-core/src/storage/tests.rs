@@ -825,8 +825,96 @@ fn old_files_of_layout_4_are_converted_on_load() {
     assert!(files == split(&prj).unwrap());
     assert!(files.contains_key(&group_path("data/cables", cable)) && files.contains_key(&group_path("data/harnesses", harness)));
     // The first commit of a store of layout 4 removes the files of the records.
-    let set = crate::store::Changeset::between_as(Some(&read), &read, true).unwrap();
+    let set = crate::store::Changeset::between_in(Some(&read), &read, true, &|path| old.contains_key(path)).unwrap();
     assert!(set.removed.contains(&record_path("data/cables", &cable.to_string(), true)), "{:?}", set.removed);
     assert!(set.removed.contains(&record_path("data/harnesses", &harness.to_string(), true)));
     assert!(set.records.contains_key(&group_path("data/cables", cable)));
+}
+
+#[test]
+fn ids_whose_text_would_name_another_id_keep_the_list_in_one_file() {
+    // Bit 63 is not in `client.counter`: 17 and 2^63 + 17 would share the key "0.17".
+    let mut prj = with_cables(&[17]);
+    prj.cables.insert(0, Cable { id: (1 << 63) + 17, tag: "-W99".into(), ..Default::default() });
+    let files = split(&prj).unwrap();
+    assert!(files.contains_key("data/cables.json") && !files.keys().any(|path| path.starts_with("data/cables/")), "{:?}", files.keys());
+    // Read back in the order it was saved.
+    assert!(join(&files).unwrap().0 == prj);
+}
+
+#[test]
+fn a_group_file_is_what_the_canonical_writer_writes_of_its_records() {
+    // Each record is written once and indented into its group file.
+    let mut prj = default_objects();
+    prj.cables[0].description = "Pump\nline two".into();
+    prj.cables.push(Cable { id: crate::objectid::make(0, prj.cables[0].id + 1), tag: "-W2".into(), length: 1.5, ..Default::default() });
+    let files = split(&prj).unwrap();
+    let path = group_path("data/cables", prj.cables[0].id);
+    let records: Group<Raw> = serde_json::from_slice(&files[&path]).unwrap();
+    assert_eq!(records.0.len(), 2);
+    assert_eq!(String::from_utf8(files[&path].clone()).unwrap(), String::from_utf8(canonical(&records).unwrap()).unwrap());
+    assert_eq!(group_file(&[]), canonical(&Group::<Raw>(Vec::new())).unwrap());
+}
+
+/// A memory store of `prj` with the files `extra` written beside its own (as a git merge leaves them).
+fn store_with(prj: &Project, extra: Files) -> crate::store::MemoryStore {
+    use crate::store::{Changeset, MemoryStore, ProjectStore};
+    let mut store = MemoryStore::new(prj).unwrap();
+    store.commit(&Changeset { records: extra, ..Default::default() }).unwrap();
+    store
+}
+
+#[test]
+fn a_second_copy_a_merge_left_goes_when_the_duplicate_is_removed() {
+    use crate::store::ProjectStore;
+    // One branch added cable 0.17 small, the other above 64 KB: two files hold it.
+    let prj = with_cables(&[17]);
+    let id = prj.cables[0].id;
+    let mut large = prj.clone();
+    large.cables[0].description = "x".repeat(70 * 1024);
+    let alone = alone_path("data/cables", id);
+    let mut store = store_with(&prj, Files::from([(alone.clone(), split(&large).unwrap()[&alone].clone())]));
+    let read = store.load().unwrap().project;
+    assert_eq!(read.cables.len(), 2, "the id read twice");
+    // The user removes one of the two.
+    let mut fixed = read.clone();
+    fixed.cables.pop();
+    let set = store.changes(Some(&read), &fixed, false).unwrap();
+    store.commit(&set).unwrap();
+    assert!(store.read_file(&alone).unwrap().is_none());
+    assert!(store.load().unwrap().project == fixed);
+}
+
+#[test]
+fn a_record_file_of_layout_4_a_merge_brought_in_goes_with_the_next_commit() {
+    use crate::store::ProjectStore;
+    // A branch of an older version added cable 0.40 as a file of its own.
+    let prj = with_cables(&[17]);
+    let theirs = with_cables(&[17, 40]);
+    let old_file = record_path("data/cables", "40", true);
+    let mut store = store_with(&prj, Files::from([(old_file.clone(), layout_4_files(&theirs)[&old_file].clone())]));
+    let read = store.load().unwrap().project;
+    assert_eq!(read.cables.len(), 2);
+    // An edit of the cable writes it into its group file and the old file goes: no commit is an upgrade here.
+    let mut edited = read.clone();
+    edited.cables[1].description = "Edited".into();
+    let set = store.changes(Some(&read), &edited, false).unwrap();
+    assert!(set.removed.contains(&old_file), "{:?}", set.removed);
+    store.commit(&set).unwrap();
+    assert!(store.read_file(&old_file).unwrap().is_none());
+    assert!(store.load().unwrap().project == edited);
+}
+
+#[test]
+fn removing_the_last_cable_of_a_range_keeps_its_group_file_empty() {
+    use crate::store::ProjectStore;
+    let prj = with_cables(&[3, 17]);
+    let mut store = crate::store::MemoryStore::new(&prj).unwrap();
+    let mut fewer = prj.clone();
+    fewer.cables.retain(|c| c.tag != "-W17");
+    let set = store.changes(Some(&prj), &fewer, false).unwrap();
+    assert_eq!(set.records.get("data/cables/0.16-31.json").map(Vec::as_slice), Some(&b"{}\n"[..]));
+    assert!(!set.removed.contains("data/cables/0.16-31.json"));
+    store.commit(&set).unwrap();
+    assert!(store.load().unwrap().project == fewer);
 }

@@ -131,7 +131,20 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // A group file new on both sides holds the records each side added to its range.
     let group = group_file(path);
     let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
-    let (base, ours, theirs) = (base_node, ours_node, theirs_node);
+    let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
+    // The order of a grouped kind of a side before layout 5 names the records by the number of
+    // their id: in the form of this layout (`client.counter`) for the merge.
+    let older_orders = if group_order(path) {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let older: Vec<bool> = sides.iter().map(|side| numbered_order(side)).collect();
+        let mixed = older.iter().any(|o| *o) && sides.iter().any(|side| keyed_order(side));
+        if mixed {
+            sides.iter_mut().for_each(|side| to_keys(side));
+        }
+        mixed.then(|| (older[older.len() - 2], older[older.len() - 1]))
+    } else {
+        None
+    };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
@@ -173,6 +186,19 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // A record a side before layout 5 removed is still in the group file of the side of this
+    // layout: a conflict, so that the removal is not lost without a word.
+    if let (Some((ours_older, theirs_older)), Some(Node::List(base_keys))) = (older_orders, &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        for key in base_keys {
+            let lost = |older: &Node, is_older: bool, newer: &Node, is_newer: bool| is_older && !is_newer && !has(older, key) && has(newer, key);
+            if lost(&ours, ours_older, &theirs, theirs_older) || lost(&theirs, theirs_older, &ours, ours_older) {
+                if let Node::Value(Value::String(key)) = key {
+                    m.conflicts.push(format!("[{key}]"));
+                }
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
@@ -188,6 +214,37 @@ fn group_file(path: &str) -> bool {
     let Some(at) = path.rfind("data/") else { return false };
     let rest = &path[at..];
     super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is the order of a grouped kind (`data/cables/order.json`).
+fn group_order(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// An order that names records by the number of their id (a grouped kind before layout 5).
+fn numbered_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if !key.contains('.') && key.parse::<u64>().is_ok())))
+}
+
+/// An order that names records by `client.counter`.
+fn keyed_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('.'))))
+}
+
+/// The order with every number of an id written as `client.counter`.
+fn to_keys(node: &mut Node) {
+    if let Node::List(list) = node {
+        for key in list.iter_mut() {
+            if let Node::Value(Value::String(text)) = key {
+                if let Ok(id) = text.parse::<u64>() {
+                    *text = super::id_key(id);
+                }
+            }
+        }
+    }
 }
 
 /// The layout an index names.

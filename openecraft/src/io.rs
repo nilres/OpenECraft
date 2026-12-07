@@ -273,7 +273,10 @@ impl WebTarget {
             WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
             WebTarget::Folder { dir, index, files, .. } => {
                 // A large record keeps the file of its own it has (`storage::split_in`).
-                let new = openecraft_core::storage::split_in(prj, &|name| files.contains_key(name))?;
+                let mut new = openecraft_core::storage::split_in(prj, &|name| files.contains_key(name))?;
+                // A group file whose last record went stays, empty.
+                let emptied = openecraft_core::storage::emptied_groups(files.keys(), &new);
+                new.extend(emptied);
                 let (write, after) = folder_write(dir, index, files, new);
                 Ok((write, Some(after)))
             }

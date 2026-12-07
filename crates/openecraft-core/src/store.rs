@@ -65,6 +65,9 @@ pub struct Changeset {
     pub removed: BTreeSet<String>,
     /// `files/<sha256>.<ext>`: embedded files.
     pub files: Files,
+    /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
+    /// of `old`): a folder merges a copy another program changed with them record by record.
+    pub bases: Files,
 }
 
 impl Changeset {
@@ -76,7 +79,8 @@ impl Changeset {
     }
 
     /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
-    /// format, or with other rows (`storage::pages_stale`): every file is written.
+    /// format, or with other rows (`storage::pages_stale`): every file is written. For a store
+    /// without files of its own yet; a store that has files commits [`ProjectStore::changes`].
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
         Changeset::between_in(old, new, upgrade, &storage::nothing_present)
     }
@@ -86,14 +90,17 @@ impl Changeset {
     pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
         let (mut changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
         // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
-        let mut gone: BTreeSet<String> = match old {
-            Some(old) => storage::split_in(old, present)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
-            None => BTreeSet::new(),
-        };
-        // Files of an older layout this one does not write: the record files of the grouped kinds.
-        if upgrade {
-            gone.extend(old.iter().flat_map(|old| storage::ungrouped_files(old)).filter(|name| !changed.contains_key(name)));
-        }
+        let before = old.map(|old| storage::split_in(old, present)).transpose()?.unwrap_or_default();
+        let mut gone: BTreeSet<String> = before.keys().filter(|name| !changed.contains_key(*name) && !kept.covers(name)).cloned().collect();
+        // Files of the grouped kinds the store has that the split of `old` does not name: a copy of a
+        // record a merge left in another file, a record file of an older layout.
+        let projects: Vec<&Project> = old.into_iter().chain([new]).collect();
+        gone.extend(storage::grouped_leftovers(&projects, &changed, &kept).into_iter().filter(|name| present(name)));
+        // A group file whose last record went stays, empty (`storage::emptied_groups`).
+        let emptied = storage::emptied_groups(gone.iter(), &changed);
+        gone.retain(|name| !emptied.contains_key(name));
+        changed.extend(emptied);
+        let bases: Files = before.into_iter().filter(|(name, _)| storage::group_kind(name).is_some() && changed.contains_key(name)).collect();
         // A page removed takes its graphics file along, also an empty one the split of `old` does not name.
         let ids: BTreeSet<u64> = new.pages.iter().map(|pg| pg.id).collect();
         gone.extend(old.iter().flat_map(|old| &old.pages).filter(|pg| !ids.contains(&pg.id)).map(|pg| storage::graphics::path(pg.id)));
@@ -102,7 +109,7 @@ impl Changeset {
         let (stay, removed): (Vec<String>, Vec<String>) = gone.into_iter().partition(|name| storage::graphics::page_file(name).is_some_and(|page| page_stays(&page)));
         changed.extend(stay.into_iter().map(|name| (name, storage::graphics::empty_file())));
         let removed: BTreeSet<String> = removed.into_iter().collect();
-        let mut set = Changeset { removed, ..Default::default() };
+        let mut set = Changeset { removed, bases, ..Default::default() };
         for (path, content) in changed {
             set.file_set(&path).insert(path, content);
         }
@@ -158,7 +165,7 @@ pub trait ProjectStore {
 
     /// Whether the files of the store are of an older layout or format, or name other rows than `base`
     /// has (`storage::pages_stale`): the next commit writes every file. Ask once after the project was
-    /// read and pass the answer to [`Changeset::between_as`].
+    /// read and pass the answer to [`ProjectStore::changes`].
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {
         let (index, structures) = (self.read_file(storage::INDEX)?, self.read_file("data/structures.json")?);
         Ok(storage::pages_stale(index.as_deref(), structures.as_deref(), base))

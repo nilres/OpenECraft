@@ -310,14 +310,30 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         return Ok(Saved { changed, foreign: 0 });
     };
     let dir = folder(index);
-    // Only what differs from the project saved before is serialized.
-    // A large record keeps the file of its own it has (`storage::split_in`).
-    let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &|name| base.files.contains_key(name))?;
     let disk = on_disk(fs, index, Some(base))?;
+    // Only what differs from the project saved before is serialized. A large record keeps the
+    // file of its own the folder has (`storage::split_in`), also one the stamps do not know.
+    let present = |name: &str| base.files.contains_key(name) || disk.contains_key(name);
+    let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &present)?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
     // The graphics file of a page that stays stays too ([`graphics::stay`]).
     let empty = graphics::empty_file();
     let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
+    // A group file whose last record went stays, empty ([`super::emptied_groups`]).
+    let emptied = super::emptied_groups(disk.keys(), &new);
+    // A record file of an older layout that holds what its group file now holds goes, also one
+    // another program wrote; one that holds other values is a file changed by both.
+    let ungrouped = |name: &str| -> Option<super::Ungrouped> {
+        let content = fs.read(&file_path(dir, index, name)).ok()?;
+        super::ungrouped(name, &content, &new)
+    };
+    // The files of the grouped kinds as the project saved before has them: a group file changed
+    // by both is merged record by record.
+    let before: Option<Files> = match &base.last {
+        Some(last) if new.keys().any(|name| super::group_kind(name).is_some()) => Some(split_in(last, &present)?),
+        _ => None,
+    };
+    let mut merged: Vec<(String, Vec<u8>)> = Vec::new();
     // What to write (content) or remove (none), files of others, files of both.
     let (mut ours, mut foreign, mut both) = (Vec::new(), BTreeSet::new(), Vec::new());
     let mut files = BTreeMap::new();
@@ -326,7 +342,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         let is = disk.get(name).map(|s| &s.hash);
         // What was left out is as it was. An embedded file that is new is in the
         // split, although those of the pages left out are not.
-        let content = new.get(name).or_else(|| (!kept.covers(name) && was.is_some() && is.is_some() && stays(name)).then_some(&empty));
+        let content = new.get(name).or_else(|| emptied.get(name)).or_else(|| (!kept.covers(name) && was.is_some() && is.is_some() && stays(name)).then_some(&empty));
         let wanted = match content {
             Some(content) => Some(hash(name, content)),
             None if kept.covers(name) => was.cloned(),
@@ -334,7 +350,13 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         };
         // Written again in the form of this version only: another program's change is kept.
         let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
+        let kind_written = super::group_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
+        let old_record = if content.is_none() && is.is_some() && is != was && kind_written { ungrouped(name) } else { None };
         match (wanted.as_ref() != was, is != was) {
+            // Another program's record file of an older layout: it goes if its group file holds
+            // the same record, and is changed by both if that holds other values.
+            (_, true) if old_record == Some(super::Ungrouped::Same) => ours.push((name, None, None)),
+            (_, true) if old_record == Some(super::Ungrouped::Other) => both.push(&name[..]),
             (true, false) => ours.push((name, content, wanted.clone())),
             (false, true) => {
                 foreign.insert(name.clone());
@@ -343,6 +365,19 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
             (true, true) if wanted.as_ref() == is => {}
             (true, true) if reformed => {
                 foreign.insert(name.clone());
+            }
+            // A group file both changed: merged record by record from the file as we saved it;
+            // the project takes theirs over when it is read again.
+            (true, true) if content.is_some() && super::group_kind(name).is_some() => {
+                let base_file = before.as_ref().and_then(|before| before.get(name)).map(Vec::as_slice).unwrap_or_default();
+                let theirs = fs.read(&file_path(dir, index, name)).unwrap_or_default();
+                match super::merge::merge_file(name, base_file, content.unwrap_or(&empty), &theirs) {
+                    Ok(m) if m.conflicts.is_empty() && before.is_some() => {
+                        merged.push((name.clone(), m.content));
+                        foreign.insert(name.clone());
+                    }
+                    _ => both.push(&name[..]),
+                }
             }
             (true, true) => both.push(&name[..]),
             (false, false) => {}
@@ -358,6 +393,12 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     }
     check_folder(fs, dir, index)?;
     let (mut writes, mut removes) = (Vec::new(), Vec::new());
+    // A merged group file keeps the stamp of before: the next save merges it again until the
+    // project took it over.
+    let merged_hashes: BTreeSet<&String> = merged.iter().map(|(name, _)| name).collect();
+    for (name, content) in &merged {
+        writes.push((name.clone(), content.as_slice(), String::new()));
+    }
     for (name, content, hash) in ours {
         match content {
             Some(content) => writes.push((name.clone(), content.as_slice(), hash.unwrap_or_default())),
@@ -370,7 +411,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     for name in &removes {
         files.remove(name);
     }
-    for (name, content, hash) in &writes {
+    for (name, content, hash) in writes.iter().filter(|(name, _, _)| !merged_hashes.contains(name)) {
         let path = file_path(dir, index, name);
         let modified = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?.modified;
         files.insert(name.clone(), Stamp { len: content.len() as u64, modified, hash: hash.clone() });

@@ -76,8 +76,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes
   et images et le document d'une page de document, dès que la page en a), `data` (un fichier par appareil, article … et par domaine
   des données communes au projet ; les fichiers d'un même type sont répartis sur 16
-  dossiers, afin qu'aucun ne devienne trop grand ; les câbles et les faisceaux par 16 dans un fichier selon leur ID,
-  `data/cables/0.16-31.json`, et celui de plus de 64 Ko dans un fichier à lui) et `files` (les documents et images
+  dossiers, afin qu'aucun ne devienne trop grand ; les câbles et les faisceaux dans des fichiers par plages de 16 ID,
+  `data/cables/0.16-31.json`, qui contiennent peu de câbles tant que chaque type prend ses ID d'un seul compteur, et celui de plus de 64 Ko dans un fichier à lui) et `files` (les documents et images
   intégrés comme fichiers ordinaires). Il contient le même projet que le fichier
   `.oec` : `convert_project --path plant.oec --format oecp` écrit
   `plant/plant.oecp`, `--format oec` ou `--format oecz` reconvertissent, et `--project

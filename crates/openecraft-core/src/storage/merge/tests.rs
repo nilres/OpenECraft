@@ -719,3 +719,39 @@ fn records_added_to_one_group_file_on_two_branches_merge() {
     assert_eq!(merged("data/cables/0.16-31.json", "", new, other).1, ["0.20"]);
     assert!(merged("data/cables/0.16-31.json", "", new, new).1.is_empty());
 }
+
+#[test]
+fn a_cable_removed_on_a_branch_of_layout_4_is_a_conflict_with_an_upgraded_branch() {
+    // The upgraded branch holds cable 20 in its group file; the branch of layout 4 removed its file.
+    let (out, conflicts) = merged("data/cables/order.json", r#"["17","20"]"#, r#"["0.17","0.20"]"#, r#"["17"]"#);
+    assert_eq!(conflicts, ["[0.20]"]);
+    assert_eq!(out, canon(r#"["0.17"]"#));
+    // A cable added on that branch is no conflict; neither is an order of one layout.
+    assert!(merged("data/cables/order.json", r#"["17"]"#, r#"["0.17"]"#, r#"["17","21"]"#).1.is_empty());
+    assert!(merged("data/cables/order.json", r#"["17","20"]"#, r#"["17","20","22"]"#, r#"["17"]"#).1.is_empty());
+}
+
+#[test]
+fn removing_the_last_cable_of_a_range_and_adding_one_to_it_merge() {
+    use crate::store::{MemoryStore, ProjectStore};
+    let base = with_three_cables();
+    // The files each side's store holds after its commit.
+    let files = |side: &Project| {
+        let mut store = MemoryStore::new(&base).unwrap();
+        let set = store.changes(Some(&base), side, false).unwrap();
+        store.commit(&set).unwrap();
+        (1..=40).map(|n| format!("data/cables/0.{}-{}.json", n / 16 * 16, n / 16 * 16 + 15)).chain(split(side).unwrap().into_keys()).filter_map(|name| Some((name.clone(), store.read_file(&name).unwrap()?))).collect::<crate::storage::Files>()
+    };
+    // Ours removes the cables of the range; theirs adds one to it.
+    let mut ours = base.clone();
+    ours.cables.clear();
+    ours.cables.push(crate::model::Cable { id: crate::objectid::make(0, 40), tag: "-W40".into(), ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.cables.push(crate::model::Cable { id: crate::objectid::make(0, 9), tag: "-W9".into(), ..Default::default() });
+    let (ours_files, theirs_files) = (files(&ours), files(&theirs));
+    assert_eq!(ours_files.get("data/cables/0.0-15.json").map(Vec::as_slice), Some(&b"{}\n"[..]));
+    let (out, conflicts) = merge_files(&split(&base).unwrap(), &ours_files, &theirs_files);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let tags: Vec<String> = join(&out).unwrap().0.cables.iter().map(|c| c.tag.clone()).collect();
+    assert_eq!(tags, ["-W40", "-W9"]);
+}

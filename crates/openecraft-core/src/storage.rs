@@ -1027,13 +1027,6 @@ pub fn alone_path(folder: &str, id: u64) -> String {
     format!("{folder}/{}.json", id_key(id))
 }
 
-/// The record files a layout before 5 had of the grouped kinds of `prj`
-/// (`data/cables/<x>/<id>.json`): the first commit of this layout removes them.
-pub fn ungrouped_files(prj: &Project) -> Vec<String> {
-    let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));
-    ids.map(|(kind, id)| record_path(&format!("data/{kind}"), &id.to_string(), true)).collect()
-}
-
 /// The `id` of a record (none: it has none).
 fn record_id(record: &RawValue) -> Option<u64> {
     #[derive(Deserialize)]
@@ -1085,25 +1078,134 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Group<T> {
 /// file of its own, and keeps it down to [`BACK_BELOW`] where `present` has it.
 fn split_group(raw: &RawValue, folder: &str, present: Present) -> Option<(Files, Vec<String>)> {
     let list: Vec<&RawValue> = serde_json::from_str(raw.get()).ok()?;
-    let mut groups: BTreeMap<String, Vec<(String, &RawValue)>> = BTreeMap::new();
+    let mut groups: BTreeMap<String, Vec<(u64, Vec<u8>)>> = BTreeMap::new();
     let mut order = Vec::new();
     let mut seen = BTreeSet::new();
     for record in list {
-        let id = record_id(record)?;
+        // An id the text `client.counter` does not hold (bit 63 set) would share its key.
+        let id = record_id(record).filter(|id| keyed(*id))?;
         if !seen.insert(id) {
             return None;
         }
-        let size = canonical(&record).ok()?.len();
+        // Each record is written once: its bytes give its size and go into its file.
+        let bytes = canonical(&record).ok()?;
         let alone = alone_path(folder, id);
-        let path = if size > ALONE_ABOVE || (size >= BACK_BELOW && present(&alone)) { alone } else { group_path(folder, id) };
-        groups.entry(path).or_default().push((id_key(id), record));
+        let path = if bytes.len() > ALONE_ABOVE || (bytes.len() >= BACK_BELOW && present(&alone)) { alone } else { group_path(folder, id) };
+        groups.entry(path).or_default().push((id, bytes));
         order.push(id_key(id));
     }
     let mut files = Files::new();
-    for (path, records) in groups {
-        files.insert(path, canonical(&Group(records)).ok()?);
+    for (path, mut records) in groups {
+        records.sort_by_key(|(id, _)| *id);
+        files.insert(path, group_file(&records));
     }
     Some((files, order))
+}
+
+/// Whether the text of [`id_key`] names `id` alone.
+fn keyed(id: u64) -> bool {
+    objectid::make(objectid::client_of(id), objectid::counter_of(id)) == id
+}
+
+/// The group file of records written by [`canonical`] (sorted by id): what [`canonical`]
+/// writes of the [`Group`], each record indented one level.
+fn group_file(records: &[(u64, Vec<u8>)]) -> Vec<u8> {
+    if records.is_empty() {
+        return EMPTY_GROUP.as_bytes().to_vec();
+    }
+    let mut out = b"{\n".to_vec();
+    for (at, (id, bytes)) in records.iter().enumerate() {
+        out.extend_from_slice(format!("  \"{}\": ", id_key(*id)).as_bytes());
+        let text = bytes.strip_suffix(b"\n").unwrap_or(bytes);
+        for (n, line) in text.split(|b| *b == b'\n').enumerate() {
+            if n > 0 {
+                out.extend_from_slice(b"\n  ");
+            }
+            out.extend_from_slice(line);
+        }
+        out.extend_from_slice(if at + 1 < records.len() { b",\n" } else { b"\n" });
+    }
+    out.extend_from_slice(b"}\n");
+    out
+}
+
+/// A group file whose last record went: kept while the store has it, so that a branch that adds
+/// a record to its range and one that removes its last record both change the file (git hands a
+/// file one side removed and the other changed to no merge driver).
+const EMPTY_GROUP: &str = "{}\n";
+
+/// Whether `name` is a group file of a range (`data/cables/0.16-31.json`), not the file of one
+/// record or the order.
+fn range_file(name: &str) -> bool {
+    group_kind(name).is_some() && name.matches('/').count() == 2 && name.rsplit('/').next().is_some_and(|file| file.contains('-'))
+}
+
+/// Whether `name` is a record file of a grouped kind as a layout before 5 wrote it
+/// (`data/cables/<x>/<id>.json`).
+pub fn ungrouped_file(name: &str) -> bool {
+    group_kind(name).is_some() && name.matches('/').count() == 3 && name.ends_with(".json")
+}
+
+/// The group files the store has (`held`) that `files` no longer writes while it writes their
+/// kind (its order): each is kept as an empty group ([`EMPTY_GROUP`]).
+pub fn emptied_groups<'a>(held: impl IntoIterator<Item = &'a String>, files: &Files) -> Files {
+    held.into_iter()
+        .filter(|name| range_file(name) && !files.contains_key(*name) && group_kind(name).is_some_and(|kind| files.contains_key(&format!("data/{kind}/{ORDER}.json"))))
+        .map(|name| (name.clone(), EMPTY_GROUP.as_bytes().to_vec()))
+        .collect()
+}
+
+/// The files of the grouped kinds a store may hold for the records of `projects` that `files`
+/// does not write while it writes their kind (it is not `kept`): the group file and the file of
+/// its own of each id, and the record file of a layout before 5. A commit removes those the store
+/// has: a copy a merge left in another file, a file of an older layout a merge brought in.
+pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    for prj in projects {
+        let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));
+        for (kind, id) in ids {
+            let folder = format!("data/{kind}");
+            if kept.covers(&format!("{folder}/{ORDER}.json")) {
+                continue;
+            }
+            let mut paths = vec![record_path(&folder, &id.to_string(), true)];
+            if keyed(id) {
+                paths.extend([group_path(&folder, id), alone_path(&folder, id)]);
+            }
+            out.extend(paths.into_iter().filter(|path| !files.contains_key(path)));
+        }
+    }
+    out
+}
+
+/// What a record file of a layout before 5 (`name`, holding `content`) is to the files of this
+/// layout `files` (none: `name` is no such file).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Ungrouped {
+    /// `files` hold the same record in a group file: the old file can go.
+    Same,
+    /// `files` hold the record with other values: removing the old file loses them.
+    Other,
+    /// `files` do not hold the record.
+    Absent,
+}
+
+/// [`Ungrouped`] of the record file `name` with `content`.
+pub fn ungrouped(name: &str, content: &[u8], files: &Files) -> Option<Ungrouped> {
+    if !ungrouped_file(name) {
+        return None;
+    }
+    let kind = group_kind(name)?;
+    let record: Raw = serde_json::from_slice(content).ok()?;
+    let id = record_id(&record).filter(|id| keyed(*id))?;
+    let folder = format!("data/{kind}");
+    let key = id_key(id);
+    let held = [group_path(&folder, id), alone_path(&folder, id)].into_iter().filter_map(|path| files.get(&path)).filter_map(|file| serde_json::from_slice::<Group<Raw>>(file).ok()).find_map(|group| group.0.into_iter().find(|(k, _)| *k == key));
+    Some(match held {
+        None => Ungrouped::Absent,
+        Some((_, ours)) if canonical(&ours).ok() == canonical(&record).ok() => Ungrouped::Same,
+        Some(_) => Ungrouped::Other,
+    })
 }
 
 /// The records of [`split_group`]: those of the order, then the others by id. Reads the
