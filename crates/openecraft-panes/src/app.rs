@@ -53,6 +53,7 @@ pub mod start_page;
 pub mod status_bar;
 pub mod windows;
 pub mod xref_ui;
+pub mod ref_drawings_ui;
 pub mod wires_ui;
 pub mod compare_ui;
 pub mod engineering;

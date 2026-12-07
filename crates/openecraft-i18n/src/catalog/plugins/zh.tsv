@@ -108,6 +108,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	更改表格的单元格：设备标识符、功能文本、描述、部件；线号、颜色、截面积、电缆、芯线；端子排、端子
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	更改房间的门或窗：开启方式（左侧或右侧铰链、向内或向外开、或推拉）、沿墙的位置、尺寸和窗台
 Changes a placed symbol; when it moves, connected wire ends follow	更改已放置的符号；移动符号时，所连接的导线端会跟随移动
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	更改参考图纸：名称、关联文件、放置（原点、比例、角度）、绘制的淡化程度，以及显示和打印哪些图层
 Changes a text (only the given properties)	更改文本（仅更改给定的属性）
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	更改建筑物的接地极：位置、长度、与墙的距离、深度、网格、部件或母线；重命名或删除
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	将使用即将停产或已停产部件的设备切换为后续部件（后续部件必须是项目部件）
@@ -356,6 +357,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	为某页的单线符号生成多线原理图（动力符号、导线、接触器线圈），放在该页之后的新页上
 Generates the program of the busbar machine: cuts, punched holes and bends	生成母线加工机的程序：切割、冲孔和折弯
 Give a device tag or a part number	请给出设备标识或部件号
+Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
@@ -436,6 +438,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
 Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Layers not to print, separated by commas (* for all)	不打印的图层，以逗号分隔（* 表示全部）
+Layers to hide, separated by commas (* for all)	要隐藏的图层，以逗号分隔（* 表示全部）
+Layers to print, separated by commas (* for all)	要打印的图层，以逗号分隔（* 表示全部）
+Layers to show, separated by commas (* for all)	要显示的图层，以逗号分隔（* 表示全部）
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	双开门的门扇：从左起的宽度，例如 275 + 525（宽度后加 left 或 right 指定铰链），或等宽门扇的数量；空或 1 表示单扇
 Left edge from the left end of the wall (seen from inside) in mm	左边缘距墙左端的距离（从内侧看），mm
 Left edge in mm	左边缘（毫米）
@@ -455,6 +461,7 @@ Library id or customer rule set name to no longer verify against	不再据以验
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
 Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
+Linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	将流体设备与驱动或监视它的电气设备关联（替换已有关联）
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3)，并在关联的设备之间复制功能文本
 List the busbar systems in the duct and rail totals too	在线槽和导轨汇总中也列出母线系统
@@ -495,6 +502,7 @@ Lists the project options that show or hide model content	列出显示或隐藏�
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	列出插件的提示词：带参数的 AI 助手任务
 Lists the properties of an object with their values and where they come from	列出对象的属性及其值和来源
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	列出属性定义（内置和用户定义）及其对象类别、组、类型和单位
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	列出页和楼层的参考图纸（其他专业的 DXF / DWG）及其放置和图层
 Lists the report blocks with their report, scheme, groups and generated pages	列出报表块及其报表、方案、组和生成的页
 Lists the report schemes (named report forms) with their settings	列出报表方案（命名的报表表单）及其设置
 Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
@@ -551,6 +559,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	光伏阵列在建筑物平面图中的中心（地面安装：在设施中），z，单位 mm
 Milling feed, mm/min	铣削进给，mm/min
 Mirror the symbol	镜像符号
+Modification time of the linked file, seconds since 1970	关联文件的修改时间，自 1970 年起的秒数
 Motions of the simulation	仿真的运动
 Mounting height above the floor in mm (default: that of the part)	距地面的安装高度，单位 mm（默认：部件的高度）
 Mounting plane: its name or its number in the cabinet (1 is the first)	安装平面：其名称或在机柜中的编号（1 为第一个）
@@ -626,6 +635,7 @@ No planned device {}	已规划设备 {} 不存在
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
+No reference drawing {}	没有参考图纸 {}
 No routed item {}	没有已布线的元素 {}
 No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
@@ -685,6 +695,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
 Only this part number	仅限此部件编号
+Only those of this page	仅此页的
 Only wire, cable or tube	仅 wire、cable 或 tube
 Only wires with this state: open, wired, changed or problem	仅限具有此状态的导线：open、wired、changed 或 problem
 Opaque background in the paper colour	纸张颜色的不透明背景
@@ -818,6 +829,7 @@ Property key	属性键
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	属性键和值，例如 {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	放在编号前面，例如 W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	将原理图中的设备放入机柜（安装板上、其导轨上或柜门上）：尺寸取自其部件，卡装到合适的导轨上；若之前放在别处，则会被移动
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	将其他专业的图纸（以 DXF 文本给出）作为参考图纸放在页或楼层下方（工具 add_reference_drawing 从 DXF 或 DWG 文件读取）
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	为保护设备在设施某点的房间中放置插座、开关、灯具、加热元件、接线盒或设备接线盒（吸顶灯放在该处顶部，其他放在最近墙面的安装高度处；在房间外则放在最近墙面的外侧），并加入原理图：在回路的安装页上新增设备，电缆来自前一个设备或指定设备；不指定保护设备时只放入房间（数据和天线插座、烟雾报警器）
 Quantity per end (default 1)	每端数量（默认 1）
 R/X ratio of the supply impedance	电源阻抗的 R/X 比
@@ -828,6 +840,7 @@ Rated current of the supply in A (0: not limited)	电源进线的额定电流 (A
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	供电变压器的额定功率，单位 kVA（0：无，短路电流已给定）
 Rear left corner of the line-up in mm, to the right	柜排左后角，单位 mm，向右
 Rear left corner of the line-up in mm, towards the front	柜排左后角，单位 mm，向前
+Reference drawing: its id, or its name if no other has it	参考图纸：其 ID，若无其他同名则为其名称
 Relative humidity of the ambient air in % (0: no condensation check)	环境空气相对湿度，单位 %（0：不检查凝露）
 Release instead of freeze	释放而不是冻结
 Released pages keep their names: {}	已发布页保留其名称：{}
@@ -846,6 +859,7 @@ Removes a parameter or formula of the template	删除模板的参数或公式
 Removes a planned device from a segment	从规划段中删除已规划设备
 Removes a project function definition; its symbols go back to their built-in one	删除项目功能定义；其符号恢复为内置定义
 Removes a project option; its content stays in the project	删除项目选项；其内容保留在项目中
+Removes a reference drawing from its page or level	从页或楼层删除参考图纸
 Removes a report block; the pages it generated stay	移除报表块；其生成的页保留
 Removes a routing path or reservation	移除布线路径或预留
 Removes a segment with everything below it	删除规划段及其下的所有内容
@@ -863,6 +877,7 @@ Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题
 Replacement	替换内容
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	在整个项目的自由文本、功能文本、页描述、设备描述和电缆描述中替换文本；已发布页保持不变
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	用以 DXF 文本给出的新版本替换参考图纸的图纸：放置和已切换的图层保持不变（工具 reload_reference_drawings 读取关联文件）
 Report blocks and report schemes	报表块和报表方案
 Report name as shown by list_reports	list_reports 显示的报表名称
 Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
@@ -895,6 +910,7 @@ Saves items of an enclosure as a 3D macro of the project	将机柜的元素另�
 Saves the planned devices of a segment as a template	将规划段的已规划设备另存为模板
 Saves the properties placed at a symbol as a placement scheme	将放置在符号处的属性保存为放置方案
 Saw cut	锯切
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	比例 1 : n：图纸的毫米数，对应页的每毫米（楼层下为 1）
 Second port as station:port	第二个端口，格式为 station:port
 Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
@@ -974,6 +990,7 @@ Simulation: voltages and currents	仿真：电压和电流
 Single-line diagrams	单线图
 Single-line pages and their multi-line counterparts	单线页及其对应的多线页
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	符号库中符号的大小系数（1 = 原始大小）；其文字保持大小，连接的导线端随之移动
+Size of the linked file in bytes	关联文件的大小（字节）
 Slot number	插槽编号
 Smallest bend radius in mm	最小弯曲半径 (mm)
 Smallest distance in mm	最小距离，单位 mm
@@ -1052,13 +1069,16 @@ The copies would leave the page	副本将移出页面
 The counting step must be at least 1	计数步长必须至少为 1
 The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 10000 ms 之间
 The devices do not fit onto rail {}	设备无法放入导轨 {}
+The drawing as DXF text	DXF 文本形式的图纸
 The end: from or to	端点：from 或 to
 The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
+The file the new revision was read from, to link instead (default: the linked file stays)	读取新版本所用的文件，改为关联该文件（默认：保持关联文件不变）
 The first page number must not be negative	起始页码不能为负数
 The format xlsx needs a path	xlsx 格式需要路径
 The items would leave the page	这些元素将移出页面
 The length must not be negative	长度不能为负数
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
+The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
 The name must not be empty	名称不能为空
 The number of copies must be between 1 and 100	副本数必须介于 1 和 100 之间
@@ -1070,6 +1090,7 @@ The plugin program did not answer within {} s and was stopped	插件程序在 {}
 The plugin program failed: {}	插件程序失败：{}
 The program as Structured Text	结构化文本形式的程序
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
+The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
@@ -1095,6 +1116,7 @@ Top edge in the coordinates of the face it is parallel to, mm	上边缘，按其
 Top edge on the face in mm	面上的上边缘 (mm)
 Top edge on the mounting plate in mm	安装板上的上边缘 (mm)
 Translated line	翻译后的行
+Turn about the origin in degrees, counter-clockwise	绕原点旋转的角度（度），逆时针
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	绕垂直轴旋转的角度（度），从上方看为逆时针（90：正面朝右）
 Two wires at a connection point share a twin ferrule	同一连接点的两根导线共用一个双线管型端子
 Unit, e.g. A	单位，例如 A
@@ -1182,6 +1204,8 @@ Voltage, e.g. 400 V AC	电压，例如 400 V AC
 What it is: motor, valve, sensor, …	设备类型：电机、阀、传感器 …
 What the circuit is to do, e.g. a motor starter with overload relay	回路的功能，例如带过载继电器的电动机启动器
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	触点映像的绘制位置：symbol（符号下方，默认）或 bottom（页面底部）
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	图纸原点所在的位置：x，单位 mm，页的（楼层下为建筑的）
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	图纸原点所在的位置：y，单位 mm，页的，向下（楼层下为建筑的 z）
 Which line the position is on: top (first), middle or bottom (last)	位置所在的行：top（第一行）、middle 或 bottom（最后一行）
 Who accepted it	接受者
 Whole words only	仅全字匹配
@@ -1286,6 +1310,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is the source language	{} 是源语言
 {} must be at least {}	{} 必须至少为 {}
 {} must be between {} and {}	{} 必须介于 {} 和 {} 之间
+{} names several reference drawings; give its id	{} 对应多个参考图纸；请指定其 ID
 {} of job {} changed since the hand-off	自移交以来，作业 {1} 的 {0} 已更改
 {} segments need {} bends	{} 个段需要 {} 个折弯
 {} would stand outside the room {}	{} 将位于房间 {} 之外

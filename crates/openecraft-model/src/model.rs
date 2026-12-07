@@ -74,6 +74,8 @@ pub mod manufacturing;
 pub mod climate;
 pub mod props;
 pub mod arrangement;
+pub mod ref_drawing;
+pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 /// The file format this version writes and the newest it reads: 3 has the hidden
@@ -959,6 +961,9 @@ pub struct Page {
     pub dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub images: Vec<ImageItem>,
+    /// Reference drawings under the page: drawings of other trades (DXF / DWG).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1383,6 +1388,7 @@ impl Page {
             shapes: Vec::new(),
             dimensions: Vec::new(),
             images: Vec::new(),
+            ref_drawings: Vec::new(),
             conn_defs: Vec::new(),
             cable_defs: Vec::new(),
             junctions: Vec::new(),

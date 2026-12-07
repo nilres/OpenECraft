@@ -43,6 +43,12 @@ pub trait Draw {
     fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
         self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
     }
+    /// The part of the page that can be seen and how many pixels a millimetre of the
+    /// page has there (on screen); none: everything is drawn (exports). Large
+    /// reference drawings leave out what lies outside or is too small to see.
+    fn view(&self) -> Option<(R, f32)> {
+        None
+    }
     /// Marks the area `min`..`max` as a link to another page (PDF export).
     fn link(&mut self, _min: P, _max: P, _page: usize) {}
     /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).

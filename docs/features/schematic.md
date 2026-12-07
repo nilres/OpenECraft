@@ -162,6 +162,10 @@ name of another page (a top-level page `19` beside `1.4.19`). *Default for new
 projects* below the page setting is a user setting: the page naming of the projects
 created with *New project* (a project template carries its own).
 
+PLC inputs and outputs refer to the main function of their card, the PLC box or black
+box with the same tag (`/2.1`), and that main function lists them, as a main function
+lists its contacts; points without such a box refer to nothing.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with
@@ -366,6 +370,10 @@ a function right beside one of the same device in the same row (such as surge
 arresters drawn pole by pole) is shown once, at the first of them, like the strip tag
 of a row of terminals and the plug tag of a row of plug pins and sockets. A tag block
 placed by hand stays where it is.
+
+PLC inputs and outputs write their card tag and their address in fields of their own;
+their tag block holds their function text and is placed, dragged and set in *Property
+placement* (*Display* in the properties) like that of the other symbols.
 
 ## Find
 

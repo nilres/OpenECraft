@@ -41,6 +41,7 @@ mod plc_channels;
 mod plc_hw;
 mod plugs;
 mod potentials;
+mod references;
 mod production;
 mod routing;
 mod routing3d;

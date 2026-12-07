@@ -40,6 +40,8 @@ pub enum Purpose {
     Drawing,
     /// The netlist of a board designed in KiCad, to add the board as a device.
     KicadBoard,
+    /// A drawing (DXF, DWG) of another trade as a reference drawing.
+    RefDrawing(RefTarget),
     /// A floor plan on paper (PDF, picture) to put under a level (its id).
     FloorPlan(u64),
     /// A table (CSV) changed in a spreadsheet.
@@ -96,6 +98,15 @@ pub enum Purpose {
     Favorites,
 }
 
+/// What a drawing file is read for as a reference drawing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RefTarget {
+    /// A new reference drawing under a page or a level.
+    New(openecraft_core::ref_drawing::Owner),
+    /// A new revision of the reference drawing with this id.
+    Revision(u64),
+}
+
 impl FileKind for Purpose {
     fn writable(self) -> bool {
         self == Purpose::Project
@@ -130,7 +141,7 @@ impl FileKind for Purpose {
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "*"]),
-            Purpose::Drawing => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
+            Purpose::Drawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),
             Purpose::Aml => ("AutomationML", &["aml", "xml"]),

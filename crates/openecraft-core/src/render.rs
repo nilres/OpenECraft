@@ -60,6 +60,7 @@ fn link_text(d: &mut dyn Draw, pos: P, text: &str, size: f32, h: Anchor, page: u
 mod cable_labels;
 mod drilling;
 mod model_view;
+pub mod ref_drawing;
 pub mod installation_plan;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
 
@@ -97,6 +98,10 @@ pub struct Opts {
     pub screen: bool,
     /// Draw the macro boxes (on screen only).
     pub macro_boxes: bool,
+    /// Leave out the reference drawings.
+    pub hide_ref_drawings: bool,
+    /// Leave out the plot frame and the title block (the page's own elements alone).
+    pub hide_frame: bool,
 }
 
 /// Draws a complete page including frame and title block.
@@ -108,8 +113,15 @@ pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pa
 /// The editor shares one page layout between drawing, hit testing and dragging.
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
-    draw_frame(d, prj, page_i);
-    crate::forms::draw_stamp(d, prj, page_i);
+    if !opts.hide_ref_drawings {
+        for r in &page.ref_drawings {
+            ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
+        }
+    }
+    if !opts.hide_frame {
+        draw_frame(d, prj, page_i);
+        crate::forms::draw_stamp(d, prj, page_i);
+    }
     let frame = crate::frame::of_page(prj, page_i);
     match page.kind {
         PageKind::Cover => draw_cover(d, prj, &frame),
@@ -126,7 +138,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
-        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame),
+        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
         PageKind::Document => crate::document::draw(d, &frame, page.document.as_ref()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
@@ -1321,7 +1333,7 @@ fn block_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
             Some([]) | None => refs.push(("?".into(), None)),
             Some(mains) => refs.extend(mains.iter().map(|m| (m.reference_from(prj, page_i), Some(m.page)))),
         },
-        Func::Overview => {
+        Func::Overview | Func::Plc => {
             if let Some(dev) = dev {
                 refs.extend(dev.mains.iter().map(|m| (m.reference_from(prj, page_i), Some(m.page))));
             }
@@ -1333,7 +1345,13 @@ fn block_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
         }
         Func::Main { mirror: false } => {
             if let Some(dev) = dev {
-                refs.extend(dev.auxs.iter().chain(dev.boxes.iter().filter(|b| b.page != page_i)).map(|a| (a.reference_from(prj, page_i), Some(a.page))));
+                refs.extend(dev.auxs.iter().chain(&dev.plc_points).chain(dev.boxes.iter().filter(|b| b.page != page_i)).map(|a| (a.reference_from(prj, page_i), Some(a.page))));
+            }
+        }
+        // Its contacts are in the contact image, its PLC points here.
+        Func::Main { mirror: true } => {
+            if let Some(dev) = dev {
+                refs.extend(dev.plc_points.iter().map(|p| (p.reference_from(prj, page_i), Some(p.page))));
             }
         }
         _ => {}
@@ -1371,19 +1389,36 @@ fn neighbours<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst) -> Vec<(&'a S
         .collect()
 }
 
+/// Areas of the device tag written by the fields of the symbol (outside its bounds,
+/// like the card tag of a PLC point), which its tag block keeps clear of.
+fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
+    if s.tag.is_empty() {
+        return Vec::new();
+    }
+    def.prims
+        .iter()
+        .filter_map(|prim| match prim {
+            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } => {
+                Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s), VAnchor::Middle))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
 /// Lines of the tag block (tag, function text and cross references) and the side of
 /// the symbol it goes on.
 ///
 /// The tag of a function right beside one before it of the same device (same row
 /// and turn) is left out where it would run into that function, so that it is shown
 /// once at the first of them, like the strip tag of a row of terminals. A block that
-/// runs into another symbol on its usual side goes on the first other side that is
-/// clear of symbols and wires, else it stays. Blocks placed by hand stay where they
-/// are.
+/// runs into another symbol or a tag field of its own on its usual side goes on the
+/// first other side that is clear of them and of wires, else it stays. Blocks placed
+/// by hand stay where they are.
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { s.function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page, field: None }));
-    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s)).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
+    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
         lines.splice(0..0, tag);
@@ -1405,7 +1440,8 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
             lines.remove(0);
         }
     }
-    let hits_symbol = |r: &R| near.iter().any(|(_, _, ob)| r.overlaps(ob));
+    let fields = tag_field_boxes(def, s);
+    let hits_symbol = |r: &R| near.iter().any(|(_, _, ob)| r.overlaps(ob)) || fields.iter().any(|f| r.overlaps(f));
     if lines.is_empty() || !hits_symbol(&place(&lines, usual)) {
         return (lines, usual);
     }
@@ -1428,6 +1464,10 @@ pub fn tag_block_bounds(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
         return None;
     }
     let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+    // Nothing to show and no hidden tag a drag could bring back.
+    if lines.is_empty() && (s.tag.is_empty() || def.has_tag_field()) {
+        return None;
+    }
     let (x, y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
     Some(lines_box(x, y, anchor, &lines))
 }

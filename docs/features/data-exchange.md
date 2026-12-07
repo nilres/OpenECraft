@@ -50,6 +50,28 @@ with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in 
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
 
+**Reference drawings** (*Insert › Reference drawing…*; the section *Reference drawings*
+of the *Page properties* and, for a level, of the tab *Floor plan on paper* of the
+*Buildings* pane): the DXF or DWG of another trade – the architect's floor plan, the
+HVAC layout – lies faintly under a page or a level without becoming part of it. It is
+linked to its file (relative to the project folder where the file lies in it or beside
+it) and kept as an embedded copy, so the project opens anywhere. Its origin lies at a
+point of the page and its millimetres are divided by the page's scale: the first one on
+a page without a scale gives the page a standard scale it fits into, the next ones take
+the placement of the first, so all share their coordinates. Under a level the drawing
+lies in the millimetres of the building from its origin and is drawn on the
+installation plans of the level and in its site plan. Name, origin, scale, angle and
+how faint it is drawn are changed in the section, and each of its layers is shown or
+hidden, printed or not. When the file changed the section says so: *Reload* reads it
+again (*Insert › Reload reference drawings* all of them), the placement and the layers
+switched stay; *Reload from…* reads a new revision from another file and links that
+one. The DXF / DWG export of a page with the option `reference` writes the page in the
+coordinates of that reference drawing, without the frame, for the other trade to take
+in as an external reference; `with_reference` adds the reference drawings themselves
+on layers of their own. The command line and the MCP server have
+`add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
+`set_reference_drawing` and `delete_reference_drawing`.
+
 ## Enterprise integration
 
 **Enterprise integration** (*Tools › Enterprise integration…*): one integration

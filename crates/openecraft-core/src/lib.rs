@@ -28,6 +28,8 @@ pub mod forms;
 pub mod grid;
 pub mod grips;
 pub mod inspection;
+pub mod dxf_geometry;
+pub mod ref_drawing;
 pub mod marking;
 pub mod modelview;
 pub mod numbering;

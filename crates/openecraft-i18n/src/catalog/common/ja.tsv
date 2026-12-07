@@ -254,6 +254,7 @@ Height above floor	床面からの高さ
 Highest short-circuit current	最大短絡電流
 History	履歴
 Hose no.	ホース番号
+How faint it is drawn, per cent towards the paper (0: in its own colours)	描画の薄さ、用紙の色に向けたパーセント（0：本来の色）
 IT system	IT 系統
 Identifier	識別子
 Identifying letter	識別文字
@@ -364,6 +365,7 @@ Mounting rail	取付レール
 NC contact	b接点
 NO contact	a接点
 Name	名前
+Name (default: the name of the file)	名前（既定：ファイル名）
 Name of the block	ブロックの名前
 Name of the plot, e.g. the cadastral parcel	敷地の名前（例：地番）
 Name of the point, e.g. a survey point	点の名前（例：測量点）
@@ -465,6 +467,7 @@ Page name as shown by list_pages	list_pages で表示されるページ名
 Page names, separated by ','	ページ名 (',' 区切り)
 Page properties	ページプロパティ
 Page templates	ページテンプレート
+Page to put it under	下に置くページ
 Page type	ページタイプ
 Page {}	ページ {}
 Page {} of {}	{} / {} ページ
@@ -724,8 +727,10 @@ The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The plugin Sheets is switched off	プラグイン シートはオフです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
+The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります

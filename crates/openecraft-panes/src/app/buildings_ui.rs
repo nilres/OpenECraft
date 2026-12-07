@@ -1122,7 +1122,7 @@ pub fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi)
 /// shown and its installation. The tab of the floor plans on paper and of the
 /// installation show their settings above it, for a level (the first one when all were
 /// shown); gives the level a floor plan file is to be opened for.
-pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, an: &openecraft_core::analysis::Analysis) -> Option<u64> {
+pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, an: &openecraft_core::analysis::Analysis, folder: Option<&std::path::Path>, ref_action: &mut Option<super::ref_drawings_ui::RefAction>) -> Option<u64> {
     let layout = &prj.layout;
     let b = layout.buildings.get(st.sel)?;
     let one_level = matches!(st.tab, Tab::FloorPlan | Tab::Installation);
@@ -1155,6 +1155,8 @@ pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut Building
             if st.floor.section(ui, prj, st.level) {
                 open = Some(st.level);
             }
+            ui.separator();
+            *ref_action = super::ref_drawings_ui::section(ui, prj, openecraft_core::ref_drawing::Owner::Level(st.level), folder);
             ui.separator();
         }
         Tab::Installation if st.level != 0 => {

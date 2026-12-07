@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Изменяет ячейку таблицы: обозначение устройства, текст функции, описание, изделие; номер провода, цвет, сечение, кабель, жила; колодка, клемма
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Изменяет дверь или окно помещения: как открывается (петли слева или справа, внутрь или наружу, или раздвижная), положение вдоль стены, размер и подоконник
 Changes a placed symbol; when it moves, connected wire ends follow	Изменяет размещённый символ; при его перемещении подключённые концы проводов следуют за ним
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Изменяет опорный чертёж: имя, связанный файл, размещение (начало координат, масштаб, угол), степень блёклости отображения и то, какие его слои показываются и печатаются
 Changes a text (only the given properties)	Изменяет текст (только указанные свойства)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Изменяет заземлитель здания: место, длину, расстояние от стен, глубину, ячейку, изделие или шину; переименовывает или удаляет его
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Переводит устройства с изделиями, снимаемыми или снятыми с производства, на изделия-преемники (преемники должны быть изделиями проекта)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Создаёт многолинейную схему (силовые символы, проводники, катушки контакторов) для однолинейных символов листа на новом листе после него
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
+Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Язык, на котором написаны тексты проекта, например en
 Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
 Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
+Layers not to print, separated by commas (* for all)	Слои, которые не печатать, через запятую (* для всех)
+Layers to hide, separated by commas (* for all)	Слои, которые скрыть, через запятую (* для всех)
+Layers to print, separated by commas (* for all)	Слои для печати, через запятую (* для всех)
+Layers to show, separated by commas (* for all)	Слои для показа, через запятую (* для всех)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Створки двустворчатой двери: их ширины слева, напр. 275 + 525 (с left или right после ширины для её петли), или их число для створок равной ширины; пусто или 1 для одной створки
 Left edge from the left end of the wall (seen from inside) in mm	Левый край от левого конца стены (вид изнутри), мм
 Left edge in mm	Левый край в мм
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	ID библиотеки �
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)
 Line in the source language	Строка на исходном языке
 Line-to-line voltage in V	Линейное напряжение в V
+Linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Связывает устройство гидропневматики с электрическими устройствами, которые приводят его в действие или контролируют (заменяет связи)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций между связанными устройствами
 List the busbar systems in the duct and rail totals too	Также перечислять системы сборных шин в итогах по каналам и рейкам
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Выводит спи�
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Перечисляет промпты плагинов: задачи для ИИ-помощника с их параметрами
 Lists the properties of an object with their values and where they come from	Выводит список свойств объекта с их значениями и источником
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Выводит список определений свойств (встроенных и пользовательских) с классом объекта, группой, типом и единицей измерения
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Перечисляет опорные чертежи (DXF / DWG других специальностей) страниц и уровней с их размещением и слоями
 Lists the report blocks with their report, scheme, groups and generated pages	Выводит список блоков отчётов с их отчётом, схемой, группами и созданными листами
 Lists the report schemes (named report forms) with their settings	Выводит список схем отчётов (именованных форм отчётов) с их настройками
 Lists the reports (built-in and of plugins): name for report and title	Выводит список отчётов (встроенных и из плагинов): имя для report и заголовок
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Середина фотоэлектрического поля на плане здания (наземное поле: в установке), z в мм
 Milling feed, mm/min	Подача при фрезеровании, мм/мин
 Mirror the symbol	Отразить символ
+Modification time of the linked file, seconds since 1970	Время изменения связанного файла, секунды с 1970 года
 Motions of the simulation	Движения симуляции
 Mounting height above the floor in mm (default: that of the part)	Высота монтажа над полом в mm (по умолчанию: из изделия)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
@@ -633,6 +642,7 @@ No planned device {}	Нет запланированного устройств�
 No plot frame named {}	Нет рамки листа с именем {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
+No reference drawing {}	Нет опорного чертежа {}
 No routed item {}	Нет проложенного элемента {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Только эти виды, через запятую: page, function_text, text, description
 Only these pages (names separated by commas)	Только эти листы (имена через запятую)
 Only this part number	Только этот номер изделия
+Only those of this page	Только с этой страницы
 Only wire, cable or tube	Только wire, cable или tube
 Only wires with this state: open, wired, changed or problem	Только провода с этим состоянием: open, wired, changed или problem
 Opaque background in the paper colour	Непрозрачный фон цвета бумаги
@@ -826,6 +837,7 @@ Property key	Ключ свойства
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ключи и значения свойств, например {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Ставится перед номерами, например W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Помещает устройство схемы в шкаф (на монтажную панель, на рейку на ней или на дверь): его размер по изделию, защёлкнуто на подходящую рейку; размещённое ранее в другом месте перемещается
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Помещает чертёж другой специальности, заданный как текст DXF, под страницу или уровень как опорный чертёж (инструмент add_reference_drawing читает его из файла DXF или DWG)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Помещает розетку, выключатель, светильник, нагревательный элемент, распределительную коробку или коробку для подключения прибора для защитного устройства в помещение в точке установки (потолочный светильник там на потолок, всё остальное на ближайшую стену на его высоте монтажа; вне помещения на внешнюю сторону его ближайшей стены) и в схему: новое устройство на странице электроустановки цепи с кабелем от предыдущего устройства или от указанного устройства; без защитного устройства только в помещение (розетки передачи данных и антенные, дымовые извещатели)
 Quantity per end (default 1)	Количество на конец (по умолчанию 1)
 R/X ratio of the supply impedance	Отношение R/X полного сопротивления сети
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	Номинальный ток 
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номинальная мощность трансформатора, питающего сеть, в kVA (0: нет, токи короткого замыкания заданы)
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
+Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
 Relative humidity of the ambient air in % (0: no condensation check)	Относительная влажность окружающего воздуха в % (0: без проверки конденсации)
 Release instead of freeze	Освободить вместо фиксации
 Released pages keep their names: {}	Выпущенные листы сохраняют свои имена: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Удаляет параметр �
 Removes a planned device from a segment	Удаляет запланированное устройство из сегмента
 Removes a project function definition; its symbols go back to their built-in one	Удаляет определение функции проекта; его символы снова получают встроенное определение
 Removes a project option; its content stays in the project	Удаляет опцию проекта; её содержимое остаётся в проекте
+Removes a reference drawing from its page or level	Удаляет опорный чертёж с его страницы или уровня
 Removes a report block; the pages it generated stay	Удаляет блок отчёта; созданные им листы остаются
 Removes a routing path or reservation	Удаляет путь прокладки или резервирование
 Removes a segment with everything below it	Удаляет сегмент со всем, что находится под ним
@@ -871,6 +885,7 @@ Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания
 Replacement	Замена
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Заменяет текст в свободных текстах, текстах функций, описаниях листов, устройств и кабелей всего проекта; выпущенные листы не изменяются
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Заменяет чертёж опорного чертежа новой ревизией, заданной как текст DXF: размещение и переключённые слои сохраняются (инструмент reload_reference_drawings читает связанные файлы)
 Report blocks and report schemes	Блоки отчётов и схемы отчётов
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Сохраняет эл
 Saves the planned devices of a segment as a template	Сохраняет запланированные устройства сегмента как шаблон
 Saves the properties placed at a symbol as a placement scheme	Сохраняет свойства, размещённые у символа, как схему размещения
 Saw cut	Пропил
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Масштаб 1 : n: миллиметры чертежа на миллиметр страницы (1 под уровнем)
 Second port as station:port	Второй порт в виде станция:порт
 Seconds for the whole way (default: 1)	Секунд на весь путь (по умолчанию: 1)
 Segment path, e.g. Plant/Area 1	Путь сегмента, например Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Симуляция: напряжения и т
 Single-line diagrams	Однолинейные схемы
 Single-line pages and their multi-line counterparts	Однолинейные листы и соответствующие им многолинейные
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Размер символа из библиотеки символов как коэффициент (1 = как нарисован); его тексты сохраняют размер, концы подключенных проводов следуют за ним
+Size of the linked file in bytes	Размер связанного файла в байтах
 Slot number	Номер слота
 Smallest bend radius in mm	Наименьший радиус изгиба в мм
 Smallest distance in mm	Минимальное расстояние в мм
@@ -1060,13 +1077,16 @@ The copies would leave the page	Копии вышли бы за пределы �
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
+The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The format xlsx needs a path	Для формата xlsx требуется путь
 The items would leave the page	Элементы вышли бы за пределы листа
 The length must not be negative	Длина не может быть отрицательной
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
+The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The message text, kept for the list of accepted messages	Текст сообщения, сохраняемый для списка принятых сообщений
 The name must not be empty	Имя не может быть пустым
 The number of copies must be between 1 and 100	Число копий должно быть от 1 до 100
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	Программа
 The plugin program failed: {}	Сбой программы плагина: {}
 The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
+The reference drawing {} has no layer {}	У опорного чертежа {} нет слоя {}
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The text height must be at least 0.5 mm	Высота текста должна быть не меньше 0,5 мм
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Верхний к�
 Top edge on the face in mm	Верхний край на поверхности в мм
 Top edge on the mounting plate in mm	Верхний край на монтажной панели в мм
 Translated line	Переведённая строка
+Turn about the origin in degrees, counter-clockwise	Поворот вокруг начала координат в градусах, против часовой стрелки
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Поворот вокруг вертикальной оси в градусах, против часовой стрелки при виде сверху (90: лицевые стороны обращены вправо)
 Two wires at a connection point share a twin ferrule	Два провода в точке подключения получают общий двойной наконечник
 Unit, e.g. A	Единица, например A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Напряжение, например 400 V AC
 What it is: motor, valve, sensor, …	Что это: двигатель, клапан, датчик, …
 What the circuit is to do, e.g. a motor starter with overload relay	Что должна делать цепь, например пускатель двигателя с реле перегрузки
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Где рисуются зеркала контактов: symbol (под символом, по умолчанию) или bottom (внизу страницы)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Где находится начало координат чертежа: x в мм страницы (здания под уровнем)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Где находится начало координат чертежа: y в мм страницы, вниз (z здания под уровнем)
 Which line the position is on: top (first), middle or bottom (last)	На какой строке находится позиция: top (первая), middle или bottom (последняя)
 Who accepted it	Кто принял сообщение
 Whole words only	Только слова целиком
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is the source language	{} – исходный язык
 {} must be at least {}	{} должно быть не меньше {}
 {} must be between {} and {}	{} должно быть от {} до {}
+{} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id
 {} of job {} changed since the hand-off	{} задания {} изменилось после передачи
 {} segments need {} bends	Для участков ({}) требуется гибов: {}
 {} would stand outside the room {}	{} оказался бы за пределами помещения {}

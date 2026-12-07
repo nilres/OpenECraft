@@ -9,7 +9,9 @@ pub(crate) use openecraft_panes::app::buildings_ui::*;
 impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn buildings_pane(&mut self, ui: &mut egui::Ui) {
+        let folder = self.ref_folder();
         let (prj, st, an) = (self.session.prj.legacy_mut(), &mut self.buildings_ui, &self.session.analysis);
+        let mut ref_action = None;
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("New building")).on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).clicked() {
                 let name = bld::free_building_name(&prj.layout);
@@ -86,8 +88,11 @@ impl App {
                 Tab::Earthing => earthing_section(ui, prj, bi),
             }
             ui.separator();
-            open_plan = site_plan_section(ui, prj, st, an);
+            open_plan = site_plan_section(ui, prj, st, an, folder.as_deref(), &mut ref_action);
         });
+        if let Some(a) = ref_action {
+            self.ref_drawing_action(ui.ctx(), a);
+        }
         if let Some(tool) = site_tool {
             self.panel_ui.choose_site_tool(tool);
         }

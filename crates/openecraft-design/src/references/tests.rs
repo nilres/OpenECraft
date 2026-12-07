@@ -117,3 +117,41 @@ fn the_text_of_interruption_points_is_saved_only_when_it_differs() {
     assert_eq!(back.xref.interruption_text, "{device.short}:{pin} {ref}");
     assert_eq!(Project::from_json(&interrupted().to_json()).unwrap().xref.interruption_text, crate::model::DEFAULT_INTERRUPTION_TEXT);
 }
+
+/// A PLC card `-A1` drawn as a box on page 1 and its inputs and outputs on page 2.
+fn plc_card() -> Project {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", crate::model::PageKind::Schematic));
+    prj.pages[0].symbols.push(SymbolInst { id: 10, sym: "plcbox_di8".into(), tag: "-A1".into(), pos: p(60., 80.), ..Default::default() });
+    for (id, sym, x, label) in [(11, "plc_out", 200., "Q0.0"), (12, "plc_in", 60., "I0.0")] {
+        prj.pages[1].symbols.push(SymbolInst { id, sym: sym.into(), tag: "-A1".into(), label: label.into(), pos: p(x, 180.), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn plc_points_and_the_main_function_of_their_card_refer_to_each_other() {
+    let prj = plc_card();
+    let idx = Index::build(&prj);
+    let refs = |page: usize, i: usize| {
+        let s = &prj.pages[page].symbols[i];
+        of_symbol(&prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s)
+    };
+    let card = idx.devices["-A1"].mains[0].reference_from(&prj, 1);
+    assert_eq!(refs(1, 0), [Reference { text: card.clone(), page: Some(0) }]);
+    assert_eq!(refs(1, 1), [Reference { text: card, page: Some(0) }]);
+    // The card lists its points in schematic order, like the contacts of a coil.
+    let points: Vec<String> = [12, 11].map(|id| {
+        let loc = idx.devices["-A1"].plc_points.iter().find(|l| l.sym_id == id).unwrap();
+        loc.reference_from(&prj, 0)
+    }).into();
+    assert_eq!(refs(0, 0).iter().map(|r| r.text.clone()).collect::<Vec<_>>(), points);
+    assert!(refs(0, 0).iter().all(|r| r.page == Some(1)));
+    // Without a main function the points refer to nothing (and ask for nothing).
+    let mut alone = plc_card();
+    alone.pages[0].symbols.clear();
+    let idx = Index::build(&alone);
+    let s = &alone.pages[1].symbols[0];
+    assert!(of_symbol(&alone, &idx, 1, &alone.symbol(&s.sym).unwrap(), s).is_empty());
+}

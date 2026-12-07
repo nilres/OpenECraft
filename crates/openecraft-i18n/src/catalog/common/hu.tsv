@@ -259,6 +259,7 @@ Height above floor	Padló feletti magasság
 Highest short-circuit current	Legnagyobb zárlati áram
 History	Előzmények
 Hose no.	Tömlőszám
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Mennyire halványan rajzolódik, százalékban a papír felé (0: a saját színeivel)
 IT system	IT-rendszer
 Identifier	Azonosító
 Identifying letter	Kódbetű
@@ -370,6 +371,7 @@ Mounting rail	Szerelősín
 NC contact	Nyitóérintkező
 NO contact	Záróérintkező
 Name	Név
+Name (default: the name of the file)	Név (alapértelmezés: a fájl neve)
 Name of the block	A blokk neve
 Name of the plot, e.g. the cadastral parcel	A telek neve, pl. a helyrajzi szám
 Name of the point, e.g. a survey point	A pont neve, pl. egy geodéziai pont
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
 Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
 Page templates	Oldalsablonok
+Page to put it under	Az oldal, amely alá kerül
 Page type	Oldaltípus
 Page {}	Oldal {}
 Page {} of {}	{}. oldal (összesen: {})
@@ -731,8 +734,10 @@ The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum

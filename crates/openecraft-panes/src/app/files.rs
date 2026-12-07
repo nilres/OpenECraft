@@ -15,6 +15,8 @@ pub enum Done {
     Parts { list: Result<Vec<parts::Part>, String>, merge: bool, source: openecraft_edz::report::Source },
     /// The sheets of a floor plan for a level (its id).
     FloorPlan { level: u64, name: String, sheets: Result<Vec<openecraft_scan::Sheet>, String> },
+    /// Drawing files read for reference drawings.
+    RefDrawings(Vec<super::ref_drawings_ui::Reading>),
 }
 
 /// Runs the exporter `e` on the project with its texts in `lang` (and an analysis in

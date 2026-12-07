@@ -165,6 +165,7 @@ Only the projects that match these search terms	Pouze projekty odpovídající t
 Only this block	Jen tento blok
 Only this device	Pouze tento přístroj
 Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
+Only those whose file changed since it was read (default: false)	Pouze ty, jejichž soubor se změnil od načtení (výchozí: false)
 Open (true) or close (false) the registration	Otevřít (true) nebo uzavřít (false) registraci
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
 Opens a project file or archive (files of older versions are converted)	Otevře projektový soubor nebo archiv (soubory starších verzí se převedou)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Projektové soubory oddělené ';'
 Properties to remove, separated by ','	Vlastnosti k odebrání oddělené ','
 Properties to rename (old name: new name)	Vlastnosti k přejmenování (starý název: nový název)
 Property {} needs a text or a number	Vlastnost {} vyžaduje text nebo číslo
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Umístí výkres DXF nebo DWG jiné profese pod stránku nebo hladinu jako referenční výkres: propojený se souborem, uložený jako vložená kopie, umístěný podle původu výkresu v měřítku stránky
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Uloží projekt, export, export konektoru nebo místní soubor do trezoru Vault; soubor se stejným názvem ve složce dostane novou verzi (rezervace a vrácení se změnami), jinak se soubor přidá
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor nebo Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Načte soubor jiného systému (CSV, JSON, seznam sítí KiCad nebo dokument FreeCAD) pomocí konektoru a vypíše změny; s apply se převezmou (konflikty jen s overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Znovu načte propojené soubory referenčních výkresů: jejich výkres se nahradí, umístění a přepnuté vrstvy zůstanou
 Reads the project files and archives of a folder (and its subfolders) into the project database	Načte projektové soubory a archivy složky (a jejích podsložek) do databáze projektů
 Reads translations from CSV: first column the source line, one column per language code	Načte překlady z CSV: první sloupec zdrojový řádek, jeden sloupec na kód jazyka
 Redoes the last undone change	Znovu provede poslední vrácenou změnu
+Reference drawing: its id, or its name if no other has it (default: all)	Referenční výkres: jeho id, nebo jeho název, pokud jej nemá žádný jiný (výchozí: všechny)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Odstranit záznamy historie starší než tento počet dní; nejnovější záznam artiklu zůstane (výchozí: nastavení serveru)
 Remove the grants of the user or group (only of this role and scope, if given)	Odebrat přidělení uživatele nebo skupiny (pouze této role a rozsahu, jsou-li zadány)
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
