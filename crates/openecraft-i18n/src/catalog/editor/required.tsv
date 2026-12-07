@@ -648,6 +648,7 @@ Compare with a baseline, a revision or another project file and take differences
 Compartments: {}	Abteile: {}	Compartiments : {}	Compartimentos: {}
 Complete harness data for machines and tools	Vollständige Kabelbaumdaten für Maschinen und Werkzeuge	Données complètes du faisceau pour machines et outils	Datos completos del mazo para máquinas y herramientas
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Vollständiges Kennzeichen: {}\nFehlende Aspekte werden von der Seite (=Funktion +Ort) oder dem Strukturkasten übernommen, in dem das Symbol liegt.	Repère complet : {}\nLes aspects manquants sont repris de la page (=fonction +emplacement) ou du cadre de structure dans lequel se trouve le symbole.	Designación completa: {}\nLos aspectos que faltan se toman de la página (=función +ubicación) o del recuadro de estructura en el que está el símbolo.
+Compress project	Projekt komprimieren	Compresser le projet	Comprimir proyecto
 Concrete base	Betonsockel	Socle béton	Base de hormigón
 Condition	Bedingung	Condition	Condición
 Condition (OPTION=value & …)	Bedingung (OPTION=Wert & …)	Condition (OPTION=valeur & …)	Condición (OPCIÓN=valor & …)
@@ -1014,6 +1015,7 @@ Drop onto a level to put the room on it	Auf eine Ebene ziehen, um den Raum darau
 Drop {} here	{} hier ablegen	Déposer {} ici	Soltar {} aquí
 Drop {} onto one of the highlighted places	{} auf einer der hervorgehobenen Stellen ablegen	Déposez {} sur l'un des emplacements mis en évidence	Suelte {} sobre uno de los lugares resaltados
 Drop {} onto {} to add it to the device	{} auf {} ablegen, um es dem Betriebsmittel hinzuzufügen	Déposez {} sur {} pour l'ajouter à l'appareil	Suelte {} sobre {} para añadirlo al dispositivo
+Drops the accepted check messages that no finding matches any more	Entfernt die akzeptierten Prüfmeldungen, zu denen es keinen Befund mehr gibt	Supprime les messages de contrôle acceptés auxquels plus aucun résultat ne correspond	Elimina los mensajes de comprobación aceptados a los que ya no corresponde ningún hallazgo
 Drops the stored topology	Verwirft die gespeicherte Topologie	Abandonne la topologie enregistrée	Descarta la topología guardada
 Duct fill	Kanalfüllung	Remplissage goulottes	Llenado de canaletas
 Duct fill limit	Grenzwert Kanalfüllung	Limite de remplissage des goulottes	Límite de llenado de canaletas
@@ -2215,6 +2217,7 @@ Parts import	Artikelimport	Import des articles	Importación de artículos
 Parts management	Artikelverwaltung	Gestion des articles	Gestión de artículos
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Für Bodenmontage gekennzeichnete Artikel (Pumpen, Behälter, Kompressoren): einen wählen, dann an die Stelle auf dem Boden des Raums klicken	Articles marqués pour le montage au sol (pompes, réservoirs, compresseurs) : en choisir un, puis cliquer à son emplacement sur le sol de la salle	Artículos marcados para montaje en suelo (bombas, depósitos, compresores): elija uno y haga clic donde va en el suelo de la sala
 Parts marked for wall mounting (inverters, charge controllers, …): choose one, then click where it goes on the wall of the room	Für Wandmontage gekennzeichnete Artikel (Wechselrichter, Laderegler, …): einen wählen, dann an die Stelle der Raumwand klicken	Articles marqués pour le montage mural (onduleurs, régulateurs de charge, …) : en choisir un, puis cliquer à son emplacement sur le mur de la salle	Artículos marcados para montaje mural (inversores, reguladores de carga, …): elija uno y haga clic donde va en la pared de la sala
+Parts nothing in the project names ({})	Artikel, die nichts im Projekt nennt ({})	Articles que rien dans le projet ne nomme ({})	Artículos que nada en el proyecto nombra ({})
 Parts of the device tags	Teile der Betriebsmittelkennzeichen	Parties des repères d'appareils	Partes de los identificadores de los equipos
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artikel der Produktgruppe SPS liefern ebenfalls Beschreibungen (technische Daten: Inputs, Outputs, Slots, Bus, Ports).	Les articles du groupe de produits automate fournissent aussi des descriptions (données techniques : Inputs, Outputs, Slots, Bus, Ports).	Los artículos del grupo de productos PLC también dan descripciones (datos técnicos: Inputs, Outputs, Slots, Bus, Ports).
 Parts of {}	Artikel von {}	Articles de {}	Artículos de {}
@@ -2353,6 +2356,7 @@ Profiles	Profile	Profils	Perfiles
 Program	Programm	Programme	Programa
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
+Project compressed	Projekt komprimiert	Projet compressé	Proyecto comprimido
 Project database	Projektdatenbank	Base de données de projets	Base de datos de proyectos
 Project database, batch changes of project properties, subprojects, options, archives and verification	Projektdatenbank, Sammeländerungen von Projekteigenschaften, Teilprojekte, Optionen, Archive und Prüfung	Base de données de projets, modifications groupées des propriétés de projet, sous-projets, options, archives et vérification	Base de datos de proyectos, cambios en bloque de propiedades de proyecto, subproyectos, opciones, archivos comprimidos y verificación
 Project default: {}	Projektstandard: {}	Par défaut du projet : {}	Predeterminado del proyecto: {}
@@ -2361,6 +2365,8 @@ Project file	Projektdatei	Fichier de projet	Archivo de proyecto
 Project file…	Projektdatei…	Fichier de projet…	Archivo de proyecto…
 Project information	Projektinformationen	Informations sur le projet	Información del proyecto
 Project language	Projektsprache	Langue du projet	Idioma del proyecto
+Project maintenance	Projektpflege	Maintenance du projet	Mantenimiento del proyecto
+Project maintenance…	Projektpflege…	Maintenance du projet…	Mantenimiento del proyecto…
 Project margin	Rand des Projekts	Marge du projet	Margen del proyecto
 Project of another program	Projekt eines anderen Programms	Projet d'un autre programme	Proyecto de otro programa
 Project on the project server	Projekt auf dem Projektserver	Projet sur le serveur de projets	Proyecto en el servidor de proyectos
@@ -2382,6 +2388,7 @@ Projects on the server	Projekte auf dem Server	Projets sur le serveur	Proyectos 
 Projects you open or save appear here.	Hier erscheinen die Projekte, die Sie öffnen oder speichern.	Les projets que vous ouvrez ou enregistrez apparaissent ici.	Aquí aparecen los proyectos que abre o guarda.
 Properties pane	Eigenschaftenfenster	Panneau des propriétés	Panel de propiedades
 Properties…	Eigenschaften…	Propriétés…	Propiedades…
+Property arrangements nothing uses ({})	Eigenschaftsanordnungen, die nichts verwendet ({})	Dispositions des propriétés que rien n'utilise ({})	Disposiciones de propiedades que nada usa ({})
 Property database	Eigenschaftsdatenbank	Base de propriétés	Base de propiedades
 Property definitions	Eigenschaftsdefinitionen	Définitions de propriétés	Definiciones de propiedades
 Property definitions of inserted macros	Eigenschaftsdefinitionen eingefügter Makros	Définitions de propriétés des macros insérées	Definiciones de propiedades de macros insertadas
@@ -2391,6 +2398,7 @@ Property groups	Eigenschaftsgruppen	Groupes de propriétés	Grupos de propiedade
 Property name shown	Eigenschaftsname angezeigt	Nom de la propriété affiché	Nombre de la propiedad mostrado
 Property placement	Eigenschaftsplatzierung	Placement des propriétés	Colocación de propiedades
 Property removed with {} values	Eigenschaft mit {} Werten entfernt	Propriété supprimée avec {} valeurs	Propiedad eliminada con {} valores
+Property values no definition explains ({})	Eigenschaftswerte, die keine Definition erklärt ({})	Valeurs de propriétés qu'aucune définition n'explique ({})	Valores de propiedades que ninguna definición explica ({})
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
 Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
 Publish	Veröffentlichen	Publier	Publicar
@@ -2492,6 +2500,7 @@ Remove numbers	Nummern entfernen	Supprimer les numéros	Quitar números
 Remove part	Artikel entfernen	Retirer l'article	Quitar artículo
 Remove profile	Profil entfernen	Supprimer le profil	Eliminar perfil
 Remove property	Eigenschaft entfernen	Supprimer la propriété	Quitar propiedad
+Remove resolved check messages	Erledigte Prüfmeldungen entfernen	Supprimer les messages de contrôle résolus	Eliminar mensajes de comprobación resueltos
 Remove segment	Segment entfernen	Supprimer le segment	Eliminar segmento
 Remove station	Station entfernen	Supprimer la station	Eliminar estación
 Remove the definition (pages and devices keep the identifier)	Definition entfernen (Seiten und Betriebsmittel behalten das Kennzeichen)	Supprimer la définition (les pages et appareils gardent l'identificateur)	Eliminar la definición (páginas y dispositivos conservan el identificador)
@@ -2511,6 +2520,7 @@ Remove {} old marks	{} alte Markierungen entfernen	Supprimer {} anciennes marque
 Removes the definitions no page or device uses	Entfernt die Definitionen, die keine Seite und kein Betriebsmittel verwendet	Supprime les définitions qu'aucune page ni aucun appareil n'utilise	Elimina las definiciones que ninguna página ni dispositivo usa
 Removes the mounting plane with everything mounted on it	Entfernt die Montageebene mit allem, was darauf montiert ist	Retire le plan de montage avec tout ce qui y est monté	Quita el plano de montaje con todo lo montado sobre él
 Removes the option; its content stays in the project	Entfernt die Option; ihr Inhalt bleibt im Projekt	Supprime l'option ; son contenu reste dans le projet	Quita la opción; su contenido permanece en el proyecto
+Removes what the project no longer uses and the accepted check messages no finding matches any more	Entfernt, was das Projekt nicht mehr verwendet, und die akzeptierten Prüfmeldungen, zu denen es keinen Befund mehr gibt	Supprime ce que le projet n'utilise plus et les messages de contrôle acceptés auxquels plus aucun résultat ne correspond	Elimina lo que el proyecto ya no usa y los mensajes de comprobación aceptados a los que ya no corresponde ningún hallazgo
 Removing the saved sign-in…	Gespeicherte Anmeldung wird entfernt…	Suppression de la connexion enregistrée…	Eliminando la sesión guardada…
 Rename	Umbenennen	Renommer	Renombrar
 Rename cable	Kabel umbenennen	Renommer le câble	Renombrar cable
@@ -3005,6 +3015,7 @@ Structure (function / location)…	Struktur (Funktion / Ort)…	Structure (fonct
 Structure box	Strukturkasten	Cadre de structure	Recuadro de estructura
 Structure box: draw a rectangle around an area whose devices take other function (=) or location (+) identifiers than the page	Strukturkasten: ein Rechteck um einen Bereich ziehen, dessen Betriebsmittel andere Funktions- (=) oder Ortskennzeichen (+) als die Seite erhalten	Cadre de structure : tracer un rectangle autour d'une zone dont les appareils prennent d'autres identifiants de fonction (=) ou d'emplacement (+) que la page	Recuadro de estructura: trace un rectángulo alrededor de una zona cuyos dispositivos toman otros identificadores de función (=) o ubicación (+) que la página
 Structure identifiers (IEC 81346), templates and work areas	Strukturkennzeichen (IEC 81346), Vorlagen und Arbeitsbereiche	Identificateurs de structure (CEI 81346), modèles et zones de travail	Identificadores de estructura (IEC 81346), plantillas y áreas de trabajo
+Structure identifiers nothing uses ({})	Strukturkennzeichen, die nichts verwendet ({})	Identifiants de structure que rien n'utilise ({})	Identificadores de estructura que nada usa ({})
 Structure in the box	Struktur im Kasten	Structure dans le cadre	Estructura en el recuadro
 Structure management	Strukturkennzeichenverwaltung	Gestion des identificateurs de structure	Gestión de identificadores de estructura
 Structure of the target page	Struktur der Zielseite	Structure de la page cible	Estructura de la página destino
@@ -3326,6 +3337,7 @@ Touch screen	Touchscreen	Écran tactile	Pantalla táctil
 Town	Ort	Ville	Localidad
 Transfer project parts to database	Projektartikel in die Datenbank übernehmen	Transférer les articles du projet dans la base	Transferir los artículos del proyecto a la base de datos
 Translate the project texts; documentation per language	Projekttexte übersetzen; Dokumentation je Sprache	Traduire les textes du projet ; documentation par langue	Traducir los textos del proyecto; documentación por idioma
+Translations of texts that are gone ({})	Übersetzungen von Texten, die es nicht mehr gibt ({})	Traductions de textes disparus ({})	Traducciones de textos que ya no existen ({})
 Transparency: how much of the paper shows through	Transparenz: wie viel vom Papier durchscheint	Transparence : part du papier qui transparaît	Transparencia: cuánto del papel se ve a través
 Try again	Erneut versuchen	Réessayer	Reintentar
 Try again now	Jetzt erneut versuchen	Réessayer maintenant	Intentar de nuevo ahora
@@ -3886,12 +3898,14 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} removed	{} entfernt	{} retiré	{} quitado
 {} renamed: {} pages and devices	{} umbenannt: {} Seiten und Betriebsmittel	{} renommé : {} pages et appareils	{} renombrado: {} páginas y dispositivos
 {} report pages output to {}	{} Auswertungsseiten ausgegeben nach {}	{} pages de rapport sorties dans {}	{} páginas de informe emitidas a {}
+{} resolved check messages removed	{} erledigte Prüfmeldungen entfernt	{} messages de contrôle résolus supprimés	{} mensajes de comprobación resueltos eliminados
 {} rooms made with {} doors and {} windows	{} Räume mit {} Türen und {} Fenstern angelegt	{} pièces créées avec {} portes et {} fenêtres	{} salas creadas con {} puertas y {} ventanas
 {} rooms not made: {}	{} Räume nicht angelegt: {}	{} pièces non créées : {}	{} salas no creadas: {}
 {} routes frozen	{} Verlegungen eingefroren	{} tracés figés	{} recorridos congelados
 {} rows of tables of {} × {} = {}, {}	{} Reihen von Modultischen mit {} × {} = {}, {}	{} rangées de tables de {} × {} = {}, {}	{} filas de mesas de {} × {} = {}, {}
 {} segments created, {} devices added, {} updated	{} Segmente angelegt, {} Geräte hinzugefügt, {} geändert	{} segments créés, {} appareils ajoutés, {} modifiés	{} segmentos creados, {} equipos añadidos, {} actualizados
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	{} Stationen, {} Bussysteme, {} Karten zugeordnet, {} Adressen geändert, {} Verbindungen, {} Kabel	{} stations, {} systèmes de bus, {} cartes affectées, {} adresses modifiées, {} liaisons, {} câbles	{} estaciones, {} sistemas de bus, {} tarjetas asignadas, {} direcciones cambiadas, {} conexiones, {} cables
+{} stay because a revision shows them	{} bleiben, weil eine Revision sie zeigt	{} restent car une révision les montre	{} se quedan porque una revisión los muestra
 {} stopped with an error: {}	{} mit einem Fehler abgebrochen: {}	{} interrompu par une erreur : {}	{} se detuvo con un error: {}
 {} structure identifiers added	{} Strukturkennzeichen hinzugefügt	{} identificateurs de structure ajoutés	{} identificadores de estructura añadidos
 {} symbols added, {} replaced	{} Symbole hinzugefügt, {} ersetzt	{} symboles ajoutés, {} remplacés	{} símbolos añadidos, {} reemplazados

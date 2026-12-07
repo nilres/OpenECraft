@@ -54,6 +54,7 @@ mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
 mod navigator;
+mod maintenance_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
@@ -213,6 +214,8 @@ pub struct App {
     shutdown: Option<crate::shutdown::Shutdown>,
     /// Page (id) whose deletion waits for the confirmation.
     confirm_delete_page: Option<u64>,
+    /// The window Project maintenance, when open.
+    maintenance: Option<maintenance_ui::Maintenance>,
     /// The index of a split project picked in the browser: its folder is asked for.
     pick_folder: Option<(String, Option<openecraft_ui::io::Handle>)>,
     /// The file or folder the browser opened the project from: Save writes there.
@@ -579,6 +582,7 @@ impl App {
             closed,
             shutdown: None,
             confirm_delete_page: None,
+            maintenance: None,
             pick_folder: None,
             web_target: None,
             web_saving: None,

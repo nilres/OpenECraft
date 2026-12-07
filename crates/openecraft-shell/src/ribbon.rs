@@ -226,7 +226,7 @@ pub static TABS: &[Tab] = &[
             g(
                 "management",
                 tr_const!("Management"),
-                &[L(C::ProjectManagement), S(C::ProjectProperties), S(C::ExportSettings), S(C::ImportSettings)],
+                &[L(C::ProjectManagement), S(C::ProjectProperties), S(C::ProjectMaintenance), S(C::ExportSettings), S(C::ImportSettings)],
             ),
         ],
     },
@@ -451,7 +451,7 @@ impl Page {
             Page::Import => &[C::ImportProject, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates],
             Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault],
             Page::Print => &[C::PrintAll, C::PrintPage],
-            Page::Info => &[C::ProjectProperties, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId],
+            Page::Info => &[C::ProjectProperties, C::ProjectMaintenance, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId],
             Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate, C::DownloadUpdate, C::SkipUpdate, C::PostponeUpdate],
         }
     }
