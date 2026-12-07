@@ -266,18 +266,91 @@ fn a_project_that_replaces_a_working_copy_goes_on_as_it() {
     assert_eq!(new.new_id(), given + 1);
 }
 
+/// Adds an enclosure and a mounting page that shows it (a reference by id); returns
+/// their ids.
+fn add_mounting(prj: &mut Project, name: &str) -> (u64, u64) {
+    let enclosure = prj.new_id();
+    prj.layout.enclosures.push(openecraft_core::model::panel::Enclosure { id: enclosure, name: name.into(), ..Default::default() });
+    let page = prj.new_id();
+    prj.pages.push(Page::new(page, name, name, PageKind::Mounting(enclosure)));
+    (enclosure, page)
+}
+
 #[test]
-fn a_clash_shows_as_a_conflict_of_the_client_file() {
-    // Two computers that took the same number before either pushed.
-    // shortcut: renumbering the local copy before the merge is roadmap 3.28 PR 2
+fn a_clash_on_pull_renumbers_the_local_copy_and_the_merge_succeeds() {
+    // Two clones on two computers take the same number before either pushed.
+    let (one, two) = (computer(1), computer(2));
     let base = split(&demo_project()).unwrap();
-    let mut a = checkout(&base, &computer(1), 100);
-    let mut b = checkout(&base, &computer(2), 100);
+    let mut a = checkout(&base, &one, 100);
+    let mut b = checkout(&base, &two, 100);
     assert_eq!(a.client, b.client);
-    add(&mut a, "A", 1);
-    add(&mut b, "B", 1);
+    let number = a.client;
+    let theirs_ids = add(&mut b, "B", 2);
+    add_mounting(&mut b, "+B");
+    add(&mut a, "A", 3);
+    let (enclosure, page) = add_mounting(&mut a, "+A");
+    // Without the renumbering the merge conflicts on the client file and on the ids.
     let (_, conflicts) = merge_files(&base, &split(&a).unwrap(), &split(&b).unwrap());
-    assert!(conflicts.iter().any(|c| c.starts_with(&format!("data/clients/{}.json", a.client))), "{conflicts:?}");
+    assert!(conflicts.iter().any(|c| c.starts_with(&format!("data/clients/{number}.json"))), "{conflicts:?}");
+    // B pushed first; A pulls: the clash is found before the merge.
+    let theirs = join(&split(&b).unwrap()).unwrap().0;
+    let pushed = join(&base).unwrap().0;
+    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), Some(number));
+    assert_eq!(clash(&b, &theirs, &two.id_in(KEY)), None, "their own number");
+    let done = a.resolve_clash(&theirs, Some(&pushed), &one, KEY).unwrap();
+    assert_eq!(done.from, number);
+    assert_ne!(done.to, number);
+    assert!(theirs.clients.get(done.to).is_none());
+    assert_eq!(done.ids.len(), 6, "the page, its three texts, the enclosure and its page");
+    assert_eq!(a.client, done.to);
+    assert!(a.object_ids().iter().all(|id| openecraft_core::objectid::client_of(*id) != number), "no id of the number left");
+    // Every reference follows its object.
+    let (enclosure, page) = (done.ids[&enclosure], done.ids[&page]);
+    let mounting = a.pages.iter().find(|p| p.id == page).unwrap();
+    assert_eq!(mounting.kind.enclosure(), Some(enclosure));
+    assert!(a.layout.enclosures.iter().any(|e| e.id == enclosure && e.name == "+A"));
+    // The computer is registered under the new number; the old one is left to the other side.
+    assert_eq!(a.clients.of_computer(&one.id_in(KEY)).map(|c| c.number), Some(done.to));
+    assert!(a.clients.get(number).is_none());
+    assert_eq!(openecraft_core::objectid::client_of(a.new_id()), done.to);
+    assert_eq!(counter_of(a.new_id()), 7, "goes on after the renumbered ids");
+    // The merge succeeds: no conflict, no id twice, both sides' objects kept.
+    let (merged, conflicts) = merge_files(&base, &split(&a).unwrap(), &split(&b).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&merged).unwrap().0;
+    assert!(unique(&merged));
+    assert!(theirs_ids.iter().all(|id| merged.object_ids().contains(id)), "nothing pushed renumbered");
+    assert_eq!(merged.clients.get(number).map(|c| c.computer.clone()), Some(two.id_in(KEY)));
+    assert_eq!(merged.clients.get(done.to).map(|c| c.computer.clone()), Some(one.id_in(KEY)));
+    assert_eq!(merged.pages.iter().find(|p| p.id == page).and_then(|p| p.kind.enclosure()), Some(enclosure));
+    // After the merge the clash is gone, and a reclone finds the new number.
+    assert_eq!(clash(&a, &merged, &one.id_in(KEY)), None);
+    assert_eq!(checkout(&split(&merged).unwrap(), &one, 5).client, done.to);
+}
+
+#[test]
+fn objects_that_were_pushed_keep_their_ids_and_no_clash_is_no_change() {
+    let one = computer(1);
+    let base_prj = checkout(&split(&demo_project()).unwrap(), &one, 100);
+    let mut shared = base_prj.clone();
+    let pushed = add(&mut shared, "P", 1);
+    // Their side has our client file: nothing clashes, nothing changes.
+    let mut a = shared.clone();
+    add(&mut a, "A", 1);
+    let before = a.clone();
+    assert_eq!(a.resolve_clash(&shared, Some(&shared), &one, KEY), None);
+    assert_eq!(a, before);
+    // Their side lost our client file but holds objects of the number we do not have (a
+    // copy that ran without a record): a clash; what the base holds keeps its id.
+    let mut theirs = shared.clone();
+    theirs.clients.0.retain(|c| c.number != a.client);
+    theirs.pages.push(Page::new(make(a.client, 50), "T", "T", PageKind::Schematic));
+    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), Some(a.client));
+    let done = a.resolve_clash(&theirs, Some(&shared), &one, KEY).unwrap();
+    assert!(pushed.iter().all(|id| a.object_ids().contains(id) && !done.ids.contains_key(id)));
+    assert_eq!(done.ids.len(), 2, "the page and the text made after the push");
+    // Client 0, a project from before client numbers, never clashes.
+    assert_eq!(clash(&demo_project(), &theirs, &one.id_in(KEY)), None);
 }
 
 #[test]

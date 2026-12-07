@@ -155,6 +155,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
+  Zwei Arbeitskopien eines Projektordners, die dieselbe Clientnummer nahmen, bevor eine
+  davon pushte, kollidieren: Der Treiber scheitert an ihrer Clientdatei
+  (`data/clients/<n>.json`) und nennt `resolve_client_clash`. Führen Sie es vor dem Merge
+  aus (zuvor `git merge --abort`, falls einer begonnen hat):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (Standard: der Upstream-Branch) gibt dieser Kopie eine neue Clientnummer und nummeriert
+  ihre Objekte, die die andere Seite nicht hat, mit allen Verweisen darauf um; committen
+  Sie die geänderten Dateien und mergen Sie erneut. Gepushte Objekte behalten ihre IDs.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

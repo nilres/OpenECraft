@@ -62,15 +62,19 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   written before the files that hold new IDs, which are not written when it cannot be. A run whose record cannot be
   kept at all takes an unused number for itself and registers none. A working copy never takes client 0, so two
   computers that open a project from before 3.28 do not clash; a single project file and a subproject stay client 0,
-  and the split files of a client-0 project (also in an archive) keep its counter in `data/next_id.json`. The open block of each kind is added with kind blocks (3.25a), the renumbering of a
-  clash with the second pull request of 3.28; until then a clash shows as a conflict of the client file in the merge.
+  and the split files of a client-0 project (also in an archive) keep its counter in `data/next_id.json`. The open block of each kind is added with kind blocks (plan 3.25 PR 5: `Project::new_id`
+  takes every id from one counter until then, so there is no open block to keep).
   Copies on one computer share its number and counter: two copies edited at the same time (two worktrees open in
   two editors) each go on from the counter the record held when they were opened, so their new objects can get the
   same IDs; this too waits for the second pull request.
 - **A clash** (two working copies picked the same number before either pushed) is found when a pull or merge brings
-  in a `data/clients/<n>.json` with another computer ID. Before merging, the editor, `openecraft-cli` or the merge
-  driver gives the local copy a new client number and renumbers its objects that were not pushed yet, with every
-  reference to them, and then merges. Pushed objects are never renumbered.
+  in a `data/clients/<n>.json` with another computer ID, or objects of the number this copy does not have
+  (`working_copy::clash`). Before merging, `openecraft-cli resolve_client_clash` (also over MCP) reads the other side
+  and the merge base from git, gives the local copy a new client number and renumbers its objects the base does not
+  have, with every reference to them, as one change (`Project::resolve_clash`); the client file moves to the new
+  number, the computer's record counts on under it, and the merge then succeeds. Pushed objects are never
+  renumbered. The merge driver cannot renumber a whole project from one file: it fails on the client file and names
+  the command (`merge::client_clash`). The editor has no git pane yet (3.29) and leaves the step to the command line.
 - **Server:** each user, device, agent or branch that joins a project gets the lowest unused client number of the
   project's client table and keeps it. It can then create objects offline without ever colliding with another
   client. This replaces today's project server, which reserves a block of 1,000,000 counters per session.

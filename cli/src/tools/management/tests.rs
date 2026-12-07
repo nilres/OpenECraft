@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::BTreeMap;
 use openecraft_core::store::ProjectStore;
 use crate::testing::*;
 use openecraft_core::model::Project;
@@ -350,4 +351,101 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert_eq!(std::fs::read(&other).unwrap(), old);
     assert!(dir.join("other.oec").is_file());
     assert!(!dir.join("other.oecz.format0.bak").exists());
+}
+
+/// The files of a project folder after a merge of `ours` and `theirs` from `base` (files by
+/// path), as git merges them with the merge driver: a file changed on one side is taken
+/// from it, one changed on both is merged by the driver.
+fn merged_folder(base: &BTreeMap<String, Vec<u8>>, ours: &BTreeMap<String, Vec<u8>>, theirs: &BTreeMap<String, Vec<u8>>) -> (BTreeMap<String, Vec<u8>>, Vec<String>) {
+    let (mut out, mut conflicts) = (BTreeMap::new(), Vec::new());
+    for path in base.keys().chain(ours.keys()).chain(theirs.keys()).collect::<std::collections::BTreeSet<_>>() {
+        let (b, o, t) = (base.get(path), ours.get(path), theirs.get(path));
+        let content = if o == t || t == b {
+            o.cloned()
+        } else if o == b {
+            t.cloned()
+        } else if let (Some(o), Some(t)) = (o, t) {
+            if merge::client_clash(path, o, t).is_some() {
+                conflicts.push(path.clone());
+            }
+            let m = merge::merge_file(path, b.map_or(&[][..], |b| b), o, t).unwrap();
+            conflicts.extend(m.conflicts.iter().map(|c| format!("{path}: {c}")));
+            Some(m.content)
+        } else {
+            conflicts.push(path.clone());
+            o.or(t).cloned()
+        };
+        out.extend(content.map(|c| (path.clone(), c)));
+    }
+    (out, conflicts)
+}
+
+#[test]
+fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
+    let dir = std::env::temp_dir().join(format!("openecraft-cli-clash-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let sh = |args: &[&str]| git(&dir, args, None).map(|out| String::from_utf8_lossy(&out).trim().to_string());
+    if sh(&["init", "-q"]).is_err() {
+        return; // no git on this computer
+    }
+    for (key, value) in [("user.name", "test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
+        sh(&["config", key, value]).unwrap();
+    }
+    // The project folder in a folder of the repository.
+    let manifest = dir.join("P").join("P.oecproj");
+    ProjectFolderStore::create(&manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let commit = |message: &str| {
+        sh(&["add", "-A"]).unwrap();
+        sh(&["commit", "-q", "-m", message]).unwrap();
+    };
+    commit("base");
+    let main = sh(&["rev-parse", "--abbrev-ref", "HEAD"]).unwrap();
+    let key = layout::project_key(&manifest).unwrap();
+    let (one, two) = (working_copy::Computer::new(|| 1), working_copy::Computer::new(|| 2));
+    // Each side a working copy that took the same number, with a page of its own.
+    let edit_as = |computer: &working_copy::Computer, page: &str| {
+        let mut s = session();
+        s.open(&manifest.display().to_string()).unwrap();
+        s.edit("work", |prj| {
+            prj.work_as(computer, &key, 100);
+            let id = prj.new_id();
+            prj.pages.push(openecraft_core::model::Page::new(id, page, page, openecraft_core::model::PageKind::Schematic));
+        })
+        .unwrap();
+        s.save(None).unwrap();
+        s
+    };
+    sh(&["checkout", "-q", "-b", "theirs"]).unwrap();
+    let theirs_session = edit_as(&two, "T");
+    let number = theirs_session.project().unwrap().client;
+    commit("theirs");
+    sh(&["checkout", "-q", &main]).unwrap();
+    let mut s = edit_as(&one, "O");
+    assert_eq!(s.project().unwrap().client, number, "the same number");
+    commit("ours");
+    let clients = |n: u16| dir.join("P").join("data").join("clients").join(format!("{n}.json"));
+    assert!(clients(number).is_file());
+
+    let out = resolve_clash_with(&mut s, "theirs", &one).unwrap();
+    assert_eq!(out["clash"], json!(true), "{out}");
+    let to = out["to"].as_u64().unwrap() as u16;
+    assert_eq!((out["from"].as_u64(), out["renumbered"].as_u64()), (Some(u64::from(number)), Some(1)));
+    s.write_back().unwrap();
+    assert!(!clients(number).exists() && clients(to).is_file(), "the client file moved to the new number");
+    commit("renumbered");
+    // Run again: nothing left to resolve.
+    assert_eq!(resolve_clash_with(&mut s, "theirs", &one).unwrap(), json!({ "clash": false }));
+
+    // The merge succeeds: no conflict, both pages, no id twice.
+    let at = |rev: &str| git_files(&dir.join("P"), rev).unwrap();
+    let base = sh(&["merge-base", "HEAD", "theirs"]).unwrap();
+    let (files, conflicts) = merged_folder(&at(&base), &at("HEAD"), &at("theirs"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = layout::read_files(&files).unwrap();
+    assert!(["T", "O"].iter().all(|name| merged.pages.iter().any(|p| p.name == *name)));
+    let ids = merged.object_ids();
+    assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len());
+    drop(theirs_session);
+    let _ = std::fs::remove_dir_all(&dir);
 }

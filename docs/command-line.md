@@ -137,6 +137,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
+  Two working copies of a project folder that took the same client number before either
+  pushed clash: the driver fails on its client file (`data/clients/<n>.json`) and names
+  `resolve_client_clash`. Run it before the merge (`git merge --abort` first if one
+  started): `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (default: the upstream branch) gives this copy a new client number and renumbers its
+  objects the other side does not have, with every reference to them; commit the changed
+  files and merge again. Objects that were pushed keep their ids.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

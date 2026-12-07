@@ -8,6 +8,7 @@ use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::subproject;
+use openecraft_core::working_copy;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
@@ -95,6 +96,13 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: merge_project_file,
+    },
+    Tool {
+        name: "resolve_client_clash",
+        help: tr_const!("Before a pull or merge of a project folder in git: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed, with every reference to them; commit the changed files, then merge"),
+        params: &[optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)"))],
+        needs_project: true,
+        run: resolve_client_clash,
     },
     Tool {
         name: "extract_subproject",
@@ -312,13 +320,90 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     let (ours, name) = (Path::new(a.req("ours")), a.req("name"));
-    let merged = merge::merge_file(name, &read(Path::new(a.req("base")))?, &read(ours)?, &read(Path::new(a.req("theirs")))?)?;
+    let theirs = read(Path::new(a.req("theirs")))?;
+    let ours_bytes = read(ours)?;
+    if let Some(number) = merge::client_clash(name, &ours_bytes, &theirs) {
+        return Err(tr_fmt!("Client number {} was taken by another working copy too: abort the merge, run resolve_client_clash, commit and merge again", number));
+    }
+    let merged = merge::merge_file(name, &read(Path::new(a.req("base")))?, &ours_bytes, &theirs)?;
     write(ours, &merged.content)?;
     if merged.conflicts.is_empty() {
         Ok(json!({ "file": name, "conflicts": [] }))
     } else {
         Err(tr_fmt!("{}: {} conflicts, the values of this side were kept: {}", name, merged.conflicts.len(), merged.conflicts.join(", ")))
     }
+}
+
+fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let computer = working_copy::with_installed(|record| record.computer().clone()).ok_or_else(|| tr("This computer keeps no record of its working copies"))?;
+    resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)
+}
+
+/// [`resolve_client_clash`] of the open project folder with the revision `rev` of its git
+/// repository, as the working copy of `computer`.
+pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_copy::Computer) -> Result<Value, String> {
+    let manifest = s.path.clone().filter(|p| layout::is_manifest(p)).ok_or_else(|| tr("The project is not a project folder"))?;
+    let key = layout::project_key(&manifest).ok_or_else(|| tr("The project is not a project folder"))?;
+    let dir = manifest.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    let theirs = layout::read_files(&git_files(dir, rev)?)?;
+    let base = match git(dir, &["merge-base", "HEAD", rev], None) {
+        Ok(out) => Some(git_files(dir, String::from_utf8_lossy(&out).trim())?).filter(|files| !files.is_empty()).map(|files| layout::read_files(&files)).transpose()?,
+        Err(_) => None,
+    };
+    let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.to_json()).map_err(|e| e.to_string());
+    let args = json!({
+        "theirs": json(&theirs)?,
+        "base": base.as_ref().map(json).transpose()?,
+        "computer": computer.id_in(&key),
+        "counters": computer.counters.get(&key).cloned().unwrap_or_default(),
+    });
+    let command = s.plugins.command("renumber_working_copy").cloned().ok_or_else(|| tr("The plugin Project management is switched off").to_string())?;
+    s.run_command(&command, args.as_object().unwrap_or(&serde_json::Map::new()))
+}
+
+/// Runs git in `dir` with `input` on its standard input; its output, or what it said.
+pub(crate) fn git(dir: &Path, args: &[&str], input: Option<Vec<u8>>) -> Result<Vec<u8>, String> {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let mut child = Command::new("git").arg("-C").arg(dir).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    let stdin = child.stdin.take();
+    let feeder = std::thread::spawn(move || {
+        if let (Some(mut stdin), Some(input)) = (stdin, input) {
+            let _ = stdin.write_all(&input);
+        }
+    });
+    let out = child.wait_with_output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    let _ = feeder.join();
+    if out.status.success() {
+        Ok(out.stdout)
+    } else {
+        Err(tr_fmt!("git {} failed: {}", args.join(" "), String::from_utf8_lossy(&out.stderr).trim()))
+    }
+}
+
+/// The files below `dir` at the revision `rev` of its git repository, by their paths in `dir`.
+pub(crate) fn git_files(dir: &Path, rev: &str) -> Result<std::collections::BTreeMap<String, Vec<u8>>, String> {
+    let listing = git(dir, &["ls-tree", "-r", "-z", rev, "--", "."], None)?;
+    let mut blobs = Vec::new();
+    for entry in listing.split(|b| *b == 0).filter(|e| !e.is_empty()) {
+        let entry = String::from_utf8_lossy(entry);
+        let Some((meta, path)) = entry.split_once('\t') else { continue };
+        if let [_, "blob", oid] = meta.split(' ').collect::<Vec<_>>()[..] {
+            blobs.push((path.to_string(), oid.to_string()));
+        }
+    }
+    let input: String = blobs.iter().map(|(_, oid)| format!("{oid}\n")).collect();
+    let out = git(dir, &["cat-file", "--batch"], Some(input.into_bytes()))?;
+    let (mut files, mut at) = (std::collections::BTreeMap::new(), 0);
+    for (path, _) in blobs {
+        let end = out[at..].iter().position(|b| *b == b'\n').map(|n| at + n).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", path))?;
+        let header = String::from_utf8_lossy(&out[at..end]).to_string();
+        let size: usize = header.rsplit(' ').next().and_then(|n| n.parse().ok()).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", header))?;
+        let content = out.get(end + 1..end + 1 + size).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", header))?;
+        files.insert(path, content.to_vec());
+        at = end + 2 + size;
+    }
+    Ok(files)
 }
 
 fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {

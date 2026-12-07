@@ -149,6 +149,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   versiones en el archivo; un archivo así se
   nombra al abrir el proyecto: tome una versión (`git checkout --ours` o `--theirs`) y
   configure el controlador.
+  Dos copias de trabajo de una carpeta de proyecto que tomaron el mismo número de cliente
+  antes de que una de ellas hiciera push colisionan: el controlador falla en su archivo de
+  cliente (`data/clients/<n>.json`) y nombra `resolve_client_clash`. Ejecútelo antes de la
+  fusión (antes `git merge --abort` si ya empezó):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (predeterminado: la rama upstream) da a esta copia un número de cliente nuevo y renumera
+  sus objetos que el otro lado no tiene, con todas las referencias a ellos; confirme los
+  archivos modificados y fusione de nuevo. Los objetos enviados conservan sus
+  identificadores.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

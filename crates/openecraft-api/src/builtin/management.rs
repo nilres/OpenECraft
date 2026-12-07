@@ -47,6 +47,17 @@ pub static COMMANDS: &[Spec] = &[
 /// The commands that change the project, through a [`Ctx`].
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
+        name: "renumber_working_copy",
+        help: tr_const!("Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects the merge base does not have, with every reference to them (resolve_client_clash of the command line reads both sides from git)"),
+        params: &[
+            param("theirs", Kind::Object, tr_const!("The project of the other side, as the JSON of a project file")),
+            optional("base", Kind::Object, tr_const!("The project of the merge base, as the JSON of a project file (none: nothing was shared)")),
+            param("computer", Kind::Str, tr_const!("The ID this computer has in the project (its client file)")),
+            optional("counters", Kind::Object, tr_const!("The counters this computer kept for the project, by client number")),
+        ],
+        run: renumber_working_copy,
+    },
+    CtxSpec {
         name: "check_project_data",
         help: tr_const!("Verifies the project data (ids, references, options, subprojects) and runs the checks; optionally repairs what can be repaired"),
         params: &[optional("repair", Kind::Bool, tr_const!("Repair the repairable findings"))],
@@ -146,6 +157,19 @@ fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<Stri
         .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
         .collect();
     json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired })
+}
+
+fn renumber_working_copy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let project = |name: &str| a.value(name).filter(|v| !v.is_null()).map(|v| Project::from_json(&v.to_string())).transpose();
+    let theirs = project("theirs")?.ok_or_else(|| tr_fmt!("Missing parameter: {}", "theirs"))?;
+    let base = project("base")?;
+    let counters: std::collections::BTreeMap<u16, u64> = a.value("counters").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
+    ctx.edit(|prj| {
+        Ok(match prj.resolve_clash_as(&theirs, base.as_ref(), a.req("computer"), &counters) {
+            Some(r) => json!({ "clash": true, "from": r.from, "to": r.to, "renumbered": r.ids.len() }),
+            None => json!({ "clash": false }),
+        })
+    })
 }
 
 fn list_subprojects(prj: &mut Project, _: &Args) -> Result<Value, String> {

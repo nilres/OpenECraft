@@ -21,14 +21,19 @@
 //! which is still where it was ([`Computer::place`]). The folder opened first counts as
 //! the original. A folder in a git work tree is never told: it cannot be told from a
 //! clone, which goes on as the same project, as the client numbers above expect.
-//! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
+//!
+//! Two copies that took the same number before either pushed clash: a pull or merge
+//! brings in the client file of that number with another computer, or objects of it this
+//! copy does not have ([`clash`]). Before the merge the local copy takes a new number and
+//! renumbers the objects the merge base does not have, with every reference to them
+//! ([`Project::resolve_clash`]); what was pushed keeps its id.
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
 
 use crate::fsys::{FileSystem, Native};
 use crate::model::Project;
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Mutex;
 
@@ -123,8 +128,7 @@ impl Computer {
     /// Each project starts elsewhere, so that two computers that meet in one project do
     /// not meet in every other one too.
     pub fn seed(&self, project: &str) -> u64 {
-        let own = self.id_in(project);
-        own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+        seed_of(&self.id_in(project))
     }
 
     /// The ID this computer registers its number with in `project`: made from its own ID
@@ -288,6 +292,11 @@ impl Computer {
     }
 }
 
+/// [`Computer::seed`] of the ID a computer has in a project.
+fn seed_of(own: &str) -> u64 {
+    own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+}
+
 fn cannot_write(path: &Path, e: &std::io::Error) -> String {
     openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(e))
 }
@@ -406,6 +415,145 @@ impl Project {
     }
 }
 
+/// The client number of this working copy (`ours`) when the other side of a pull or merge
+/// (`theirs`) clashes with it: there the number is registered to another computer than
+/// `own` (this computer's ID in the project, [`Computer::id_in`]), or, not registered to
+/// this computer, it holds objects of the number that this copy does not have.
+pub fn clash(ours: &Project, theirs: &Project, own: &str) -> Option<u16> {
+    let number = ours.client;
+    if number == 0 || ours.subprojects.parent.is_some() {
+        return None;
+    }
+    match theirs.clients.get(number) {
+        Some(c) if c.computer == own && !own.is_empty() => None,
+        Some(_) => Some(number),
+        None => {
+            let have = ids_of(&ours.to_json(), Some(number));
+            ids_of(&theirs.to_json(), Some(number)).iter().any(|id| !have.contains(id)).then_some(number)
+        }
+    }
+}
+
+/// What [`Project::resolve_clash`] did: the client number given up, the one taken and the
+/// objects renumbered (old id to new id).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Renumbered {
+    pub from: u16,
+    pub to: u16,
+    pub ids: BTreeMap<u64, u64>,
+}
+
+/// The lowest id of a client other than 0: smaller numbers are no ids of working copies
+/// and stay as they are when ids are looked for in the JSON of a project.
+const FIRST_ID: u64 = 1 << crate::objectid::CLIENT_SHIFT;
+
+/// The ids of clients other than 0 in the JSON of a project (of `client` alone when
+/// given): every whole number at or above 2^47 and every text or key that writes one
+/// in decimal. No coordinate, count or name of a project comes near that size.
+fn ids_of(json: &str, client: Option<u16>) -> BTreeSet<u64> {
+    fn walk(v: &serde_json::Value, found: &mut BTreeSet<u64>) {
+        use serde_json::Value;
+        match v {
+            Value::Number(n) => found.extend(n.as_u64()),
+            Value::String(s) => found.extend(decimal(s)),
+            Value::Array(list) => list.iter().for_each(|x| walk(x, found)),
+            Value::Object(map) => map.iter().for_each(|(k, x)| {
+                found.extend(decimal(k));
+                walk(x, found);
+            }),
+            _ => {}
+        }
+    }
+    let mut found = BTreeSet::new();
+    if let Ok(value) = serde_json::from_str::<serde_json::Value>(json) {
+        walk(&value, &mut found);
+    }
+    found.retain(|id| *id >= FIRST_ID && *id < 1 << 63 && client.is_none_or(|c| crate::objectid::client_of(*id) == c));
+    found
+}
+
+/// The number a text writes in decimal, exactly (no sign, no leading zero).
+fn decimal(text: &str) -> Option<u64> {
+    let n = text.parse::<u64>().ok()?;
+    (n.to_string() == text).then_some(n)
+}
+
+/// `json` with the ids of `map` replaced, where [`ids_of`] finds them.
+fn renumbered(json: &str, map: &BTreeMap<u64, u64>) -> Result<String, String> {
+    fn walk(v: &mut serde_json::Value, map: &BTreeMap<u64, u64>) {
+        use serde_json::Value;
+        match v {
+            Value::Number(n) => {
+                if let Some(new) = n.as_u64().and_then(|id| map.get(&id)) {
+                    *v = Value::from(*new);
+                }
+            }
+            Value::String(s) => {
+                if let Some(new) = decimal(s).and_then(|id| map.get(&id)) {
+                    *s = new.to_string();
+                }
+            }
+            Value::Array(list) => list.iter_mut().for_each(|x| walk(x, map)),
+            Value::Object(fields) => {
+                let old = std::mem::take(fields);
+                for (k, mut x) in old {
+                    walk(&mut x, map);
+                    let k = decimal(&k).and_then(|id| map.get(&id)).map_or(k, |new| new.to_string());
+                    fields.insert(k, x);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut value: serde_json::Value = serde_json::from_str(json).map_err(|e| e.to_string())?;
+    walk(&mut value, map);
+    serde_json::to_string(&value).map_err(|e| e.to_string())
+}
+
+impl Project {
+    /// Resolves a clash of this working copy on `computer` with `theirs`, the other side of
+    /// a pull or merge of `project`, before the merge ([`clash`]): the copy takes a number
+    /// that neither side uses, registered to the computer in place of the old one, and its
+    /// objects of the old number that `base` (the common ancestor; none: nothing is shared)
+    /// does not have get ids of the new one, with every reference to them. None without a
+    /// clash, or when no number is left.
+    pub fn resolve_clash(&mut self, theirs: &Project, base: Option<&Project>, computer: &Computer, project: &str) -> Option<Renumbered> {
+        let counters = computer.counters.get(project).cloned().unwrap_or_default();
+        self.resolve_clash_as(theirs, base, &computer.id_in(project), &counters)
+    }
+
+    /// [`Project::resolve_clash`] by the computer's ID in the project (`own`) and the
+    /// counters it kept for the project by client number.
+    pub fn resolve_clash_as(&mut self, theirs: &Project, base: Option<&Project>, own: &str, counters: &BTreeMap<u16, u64>) -> Option<Renumbered> {
+        let from = clash(self, theirs, own)?;
+        let json = self.to_json();
+        let theirs_json = theirs.to_json();
+        let mut taken = self.clients.clone();
+        for c in &theirs.clients.0 {
+            taken.add(c.clone());
+        }
+        for id in ids_of(&json, None).into_iter().chain(ids_of(&theirs_json, None)) {
+            let number = crate::objectid::client_of(id);
+            if taken.get(number).is_none() {
+                taken.add(Client { number, ..Default::default() });
+            }
+        }
+        let to = choose(&taken, "", seed_of(own).rotate_left(17))?;
+        let pushed = base.map(|b| ids_of(&b.to_json(), Some(from))).unwrap_or_default();
+        let start = counters.get(&to).copied().unwrap_or(0);
+        let ids: BTreeMap<u64, u64> = ids_of(&json, Some(from)).into_iter().filter(|id| !pushed.contains(id)).zip(start..).map(|(old, counter)| (old, crate::objectid::make(to, counter))).collect();
+        let mut prj = Project::from_json(&renumbered(&json, &ids).ok()?).ok()?;
+        let mut clients = self.clients.clone();
+        clients.0.retain(|c| !(c.number == from && (c.computer == own || c.computer.is_empty())));
+        clients.add(Client { number: to, name: NAME.into(), computer: own.into() });
+        prj.clients = clients;
+        prj.use_client(to);
+        prj.id_floor.0 = start + ids.len() as u64;
+        *self = prj;
+        Some(Renumbered { from, to, ids })
+    }
+}
+
 /// Reads and writes the record of this computer (a file in the local data folder, the
 /// browser's storage).
 pub struct Store {
@@ -428,6 +576,11 @@ pub struct Installed {
 impl Installed {
     pub fn new(computer: Computer, store: Option<Store>) -> Installed {
         Installed { computer, store, unsaved: false }
+    }
+
+    /// The record as this program holds it.
+    pub fn computer(&self) -> &Computer {
+        &self.computer
     }
 
     /// [`Project::keep_counter`]; the record is written when the counter changed or the
