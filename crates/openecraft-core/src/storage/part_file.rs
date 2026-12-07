@@ -13,7 +13,8 @@
 //! - A leading dot, a leading or trailing space and a trailing dot are written so as well
 //!   (hidden files, names Windows trims).
 //! - A name whose text before its first dot is a reserved name of Windows (`CON`, `PRN`,
-//!   `AUX`, `NUL`, `COM0` to `COM9`, `LPT0` to `LPT9`, in any case) gets a `%` before it.
+//!   `AUX`, `NUL`, `COM0` to `COM9`, `LPT0` to `LPT9`, `CONIN$`, `CONOUT$`, in any case) gets a
+//!   `%` before it.
 //! - A number with a lower-case letter, or a name cut to [`MAX_REST`] or [`MAX_PREFIX`]
 //!   characters, gets `~` and 8 hex digits of the BLAKE3 hash of the exact number on its file
 //!   name, so two numbers that differ only in case never share a file on Windows or macOS.
@@ -37,10 +38,11 @@ pub const NO_PREFIX: &str = "_";
 /// The characters besides ASCII letters and digits a name holds as they are.
 const PLAIN: &str = " -_+=.#()[]{},;'!@$&^";
 
-/// The names Windows reserves for devices, also with an extension. The superscript digits
-/// never reach a name (they are escaped), but are reserved all the same.
-const RESERVED: [&str; 30] = [
-    "CON", "PRN", "AUX", "NUL", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2", "LPT3", "LPT4",
+/// The names Windows reserves for devices, also with an extension (`CONIN$` and `CONOUT$`: git
+/// for Windows refuses a path with them). The superscript digits never reach a name (they are
+/// escaped), but are reserved all the same.
+const RESERVED: [&str; 32] = [
+    "CON", "CONIN$", "CONOUT$", "PRN", "AUX", "NUL", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2", "LPT3", "LPT4",
     "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u{b9}", "LPT\u{b2}", "LPT\u{b3}",
 ];
 

@@ -208,6 +208,20 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // A part a side before layout 6 removed may still be in its part file on the side that wrote
+    // the part files, which names it otherwise (an old name is a hash of the number): every part
+    // the older side removed and the newer side no longer names is a conflict, so that the
+    // removal is not lost without a word.
+    if let (true, Some(Node::List(base_keys))) = (part_order(path), &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        let lost = |older: &Node, newer: &Node, key: &Node| !part_stems(older) && part_stems(newer) && !has(older, key) && !has(newer, key);
+        for key in base_keys {
+            let Node::Value(Value::String(stem)) = key else { continue };
+            if !stem.contains('/') && (lost(&ours, &theirs, key) || lost(&theirs, &ours, key)) {
+                m.conflicts.push(format!("[{stem}]"));
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
@@ -231,6 +245,18 @@ fn group_order(path: &str) -> bool {
     let Some(at) = path.rfind("data/") else { return false };
     let rest = &path[at..];
     super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// The file is the order of the parts (`data/parts/order.json`, `library/<standard>/part.order.json`).
+fn part_order(path: &str) -> bool {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
+}
+
+/// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not
+/// only the files of the older names (`<name>~<hash>`).
+fn part_stems(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('/'))))
 }
 
 /// An order that names records by the number of their id (a grouped kind before layout 5).

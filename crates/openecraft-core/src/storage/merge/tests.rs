@@ -811,3 +811,20 @@ fn two_branches_that_change_different_parts_merge_cleanly() {
     assert_eq!(conflicts, [format!("data/parts/{stem}.json: description")]);
     assert_eq!(merged.parts[n - 7].description, "Ours");
 }
+
+#[test]
+fn a_part_removed_on_a_branch_of_layout_5_is_a_conflict_with_a_branch_of_part_files() {
+    // The branch of part files holds the part `SIE.Y` in `SIE/Y.json`; the branch of layout 5 removed its file.
+    let base = r#"["SIE.X~11111111","SIE.Y~22222222"]"#;
+    for path in ["data/parts/order.json", "library/general/part.order.json"] {
+        let (out, conflicts) = merged(path, base, r#"["SIE/X","SIE/Y"]"#, r#"["SIE.X~11111111"]"#);
+        assert_eq!(conflicts, ["[SIE.Y~22222222]"], "{path}");
+        assert_eq!(out, canon(r#"["SIE/X","SIE/Y"]"#));
+        assert_eq!(merged(path, base, r#"["SIE.X~11111111"]"#, r#"["SIE/X","SIE/Y"]"#).1, ["[SIE.Y~22222222]"], "{path}");
+    }
+    // A part added on that branch is no conflict; neither is an order of one layout, nor a removal the other side made too.
+    assert!(merged("data/parts/order.json", r#"["SIE.X~11111111"]"#, r#"["SIE/X"]"#, r#"["SIE.X~11111111","SIE.Z~33333333"]"#).1.is_empty());
+    assert!(merged("data/parts/order.json", r#"["SIE/X","SIE/Y"]"#, r#"["SIE/X","SIE/Y","SIE/Z"]"#, r#"["SIE/X"]"#).1.is_empty());
+    assert!(merged("data/parts/order.json", base, r#"["SIE.Y~22222222","SIE/X"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
+    assert!(merged("data/symbols/order.json", base, r#"["SIE/X","SIE/Y"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
+}

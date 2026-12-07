@@ -260,7 +260,8 @@ is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()
 hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
 and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
 written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
-`COM0` to `COM9`, `LPT0` to `LPT9`, also with an extension) gets a `%` before it. A prefix of one letter `A` to `F` is
+`COM0` to `COM9`, `LPT0` to `LPT9`, and `CONIN$`, `CONOUT$`, which git for Windows refuses, also with an extension)
+gets a `%` before it. A prefix of one letter `A` to `F` is
 written `%41` to `%46`, as the folders `a` to `f` of the part files before layout 6 are the same folders where case
 is ignored. The prefix folder is cut to 16 characters and the file name to 60; a number with a lower-case letter,
 or a name that was cut, gets `~` and 8 hex digits of the BLAKE3 hash of the exact number (within the 60), so two
@@ -275,7 +276,9 @@ two lines that give the library files of the parts the driver (`library/*/part/*
 that writes the parts removes them; older builds refuse the result by its index layout, archives included, so the
 archive version stays. A part in an old file and in its file of this layout (a merge of a branch of each layout,
 which git sees as two files) is read once, from the file of this layout, and the next save of the parts removes the
-old one. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
+old one. A part a branch of the older layout removed is a conflict of the merged order of the parts when the other
+branch wrote the part files (the old name, a hash, does not say which part file is the same part), so that the
+removal is not lost without a word, as for the cables of layout 4. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
 a project folder writes no part file in that commit (the parts stay in their old files until they are read again,
 counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. Not built yet: `check` reporting a file whose
 name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
