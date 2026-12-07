@@ -217,7 +217,7 @@ Deletes a page template of the project	Usuwa szablon strony projektu
 Deletes a plot frame of the project that no page uses	Usuwa ramkę rysunku projektu, której nie używa żadna strona
 Deletes a potential definition	Usuwa definicję potencjału
 Deletes a simulation scenario	Usuwa scenariusz symulacji
-Deletes a title block of the project; pages using it get the project default	Usuwa tabliczkę rysunkową projektu; strony, które jej używają, otrzymują domyślną projektu
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Usuwa tabliczkę rysunkową projektu; strony, szablony stron, ramki wydruku i typy stron, które ją wybrały, otrzymują domyślną
 Deletes a work area	Usuwa obszar roboczy
 Deletes symbols, wires, texts and shapes	Usuwa symbole, przewody, teksty i kształty
 Depth in mm	Głębokość w mm
@@ -607,6 +607,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natywne makro w formacie JSON lub biblioteka makr (JSON) z makrem wskazanym nazwą
 New device tag	Nowe oznaczenie urządzenia
 New identifier	Nowy identyfikator
+New name of the title block	Nowa nazwa tabliczki rysunkowej
 New page name	Nowa nazwa strony
 New parent segment (empty: top level)	Nowy segment nadrzędny (puste: najwyższy poziom)
 New value	Nowa wartość
@@ -868,6 +869,7 @@ Removes the rule	Usuwa regułę
 Removes the wiring marks of wires that no longer exist	Usuwa znaczniki okablowania przewodów, które już nie istnieją
 Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszystkimi jego funkcjami
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Zmienia nazwę identyfikatora struktury w całym projekcie: strony, urządzenia, kable, definicja i obszary robocze
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Zmienia nazwę tabliczki rysunkowej projektu; strony, szablony stron, ramki wydruku i typy stron, które ją wybrały, podążają za nią
 Renames the station	Zmienia nazwę stacji
 Repair the repairable findings	Napraw usterki, które można naprawić
 Replacement	Zamiennik

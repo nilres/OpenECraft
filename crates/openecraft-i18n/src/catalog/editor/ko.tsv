@@ -93,7 +93,6 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	전달용 템플릿 파일. 새로 만들기 › 템플릿 파일에서…로 이 파일에서 프로젝트를 시작합니다
 A template of this name is replaced.	이 이름의 템플릿이 교체됩니다.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	템플릿은 새 페이지의 페이지 유형, 플롯 프레임, 표제란, 구조 및 설명을 설정하고 내용을 배치합니다.
-A title block needs a name	표제란에는 이름이 필요합니다
 A way through free air costs this many times the way in a duct or routing path	자유 공간을 지나는 경로의 비용이 덕트나 배선 경로를 지나는 경우의 몇 배인지
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	작업 영역은 탐색기의 페이지와 장치를 프로젝트의 일부로 제한합니다. 필터: 비우면 모두, * = 임의의 문자. A1은 A1.2도 포함합니다.
 AI agents on this computer (MCP)	이 컴퓨터의 AI 에이전트(MCP)
@@ -2575,7 +2574,6 @@ The service answered with an error: {}	서비스가 오류로 응답했습니다
 The service cannot be reached: {}	서비스에 연결할 수 없습니다: {}
 The service is busy or the limit of the account is reached ({}): {}	서비스가 사용 중이거나 계정 한도에 도달했습니다({}): {}
 The service refused the key ({}): {}	서비스가 키를 거부했습니다({}): {}
-The sheets plugin is switched off	시트 플러그인이 꺼져 있습니다
 The side of {} is open	{}의 측면이 개방되어 있습니다
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값

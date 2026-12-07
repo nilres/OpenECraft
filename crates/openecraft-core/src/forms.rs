@@ -4,7 +4,7 @@
 //! own title blocks and share them as files; report forms choose the columns, their
 //! order and the rows per report page.
 
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
 use crate::model::{PageKind, Project, ReportId, ReportKind};
 use crate::params::Text;
@@ -279,27 +279,35 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     true
 }
 
-/// The places that choose a title block by name: pages, page templates, plot frames, page
-/// types and the project default.
+/// The places that choose a title block by name: pages (also those parked in model options), page
+/// templates, plot frames, page types and the project default.
 fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
-    let pages = prj.pages.iter_mut().map(|pg| &mut pg.title_block);
+    use crate::model::options::Item;
+    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
+        Item::Page(pg) => Some(&mut pg.title_block),
+        _ => None,
+    });
+    let pages = prj.pages.iter_mut().map(|pg| &mut pg.title_block).chain(parked);
     let templates = prj.page_templates.iter_mut().map(|t| &mut t.title_block);
     let frames = prj.forms.frames.iter_mut().map(|f| &mut f.title_block);
     let types = prj.forms.page_type_title_blocks.values_mut();
     pages.chain(templates).chain(frames).chain(types).chain(std::iter::once(&mut prj.forms.default_title_block))
 }
 
-/// Renames the project's title block `old` (the first of that name) together with the places
-/// that choose it. Fails for empty names and names of title blocks there are, built-in ones too.
-pub fn rename_title_block(prj: &mut Project, old: &str, new: &str) -> bool {
+/// Renames the project's title block `old` (the first of that name) to `new`, trimmed, together with the places
+/// that choose it. Refuses, saying why, empty names and names of title blocks there are, built-in ones too.
+pub fn rename_title_block(prj: &mut Project, old: &str, new: &str) -> Result<(), String> {
     let new = new.trim();
-    if new.is_empty() || names(prj).iter().any(|n| n == new) {
-        return false;
+    if new.is_empty() {
+        return Err(tr("A title block needs a name").into());
     }
-    let Some(f) = prj.forms.title_blocks.iter_mut().find(|f| f.name == old) else { return false };
+    if names(prj).iter().any(|n| n == new) {
+        return Err(tr_fmt!("{} exists already", new));
+    }
+    let f = prj.forms.title_blocks.iter_mut().find(|f| f.name == old).ok_or_else(|| tr_fmt!("No title block of the project named {}", old))?;
     f.name = new.to_string();
     title_block_refs(prj).filter(|r| *r == old).for_each(|r| *r = new.to_string());
-    true
+    Ok(())
 }
 
 /// Deletes the project's title block `name` (the first of that name); the places that chose it

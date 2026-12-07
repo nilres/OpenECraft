@@ -445,7 +445,10 @@ impl App {
     /// Runs the PLC command `name` as one undo step (for what changes more than the PLC hardware);
     /// an edit still open is committed first.
     fn plc_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
-        super::plugins_ui::run_of_plugin(&mut self.session, &self.plugins, name, args, tr("The PLC plugin is switched off"))
+        if self.plugins.command(name).is_none() {
+            return Err(tr("The PLC plugin is switched off").to_string());
+        }
+        super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)
     }
 
     /// Runs `name` and shows its error.

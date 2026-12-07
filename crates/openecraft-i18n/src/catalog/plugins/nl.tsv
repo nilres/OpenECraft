@@ -217,7 +217,7 @@ Deletes a page template of the project	Verwijdert een paginasjabloon van het pro
 Deletes a plot frame of the project that no page uses	Verwijdert een plotkader van het project dat door geen enkele pagina wordt gebruikt
 Deletes a potential definition	Verwijdert een potentiaaldefinitie
 Deletes a simulation scenario	Verwijdert een simulatiescenario
-Deletes a title block of the project; pages using it get the project default	Verwijdert een titelblok van het project; pagina's die het gebruiken krijgen de projectstandaard
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Verwijdert een titelblok van het project; pagina's, paginasjablonen, plotkaders en paginatypen die het kozen krijgen de standaard
 Deletes a work area	Verwijdert een werkgebied
 Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en vormen
 Depth in mm	Diepte in mm
@@ -606,6 +606,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Native macro als JSON, of een macrobibliotheek (JSON) met de macro opgegeven op naam
 New device tag	Nieuwe apparaataanduiding
 New identifier	Nieuwe aanduiding
+New name of the title block	Nieuwe naam van het titelblok
 New page name	Nieuwe paginanaam
 New parent segment (empty: top level)	Nieuw bovenliggend segment (leeg: hoogste niveau)
 New value	Nieuwe waarde
@@ -867,6 +868,7 @@ Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Hernoemt een structuuraanduiding in het hele project: pagina's, apparaten, kabels, definitie en werkgebieden
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Hernoemt een titelblok van het project; pagina's, paginasjablonen, plotkaders en paginatypen die het kozen volgen
 Renames the station	Hernoemt het station
 Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging

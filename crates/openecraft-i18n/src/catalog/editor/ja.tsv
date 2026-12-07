@@ -93,7 +93,6 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	受け渡し用のテンプレートファイル。「新規 › テンプレートファイルから…」でそこからプロジェクトを開始できます
 A template of this name is replaced.	この名前のテンプレートは置き換えられます。
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	テンプレートは、新しいページのページタイプ、図枠、表題欄、構造、説明を設定し、その内容を配置します。
-A title block needs a name	表題欄には名前が必要です
 A way through free air costs this many times the way in a duct or routing path	空中を通る経路のコストは、ダクトまたは配線経路を通る場合のこの倍数になります
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	作業領域は、ナビゲーター内のページとデバイスをプロジェクトの一部に限定します。フィルター: 空 = すべて、* = 任意の文字。A1 は A1.2 も含みます。
 AI agents on this computer (MCP)	このコンピューター上の AI エージェント (MCP)
@@ -2578,7 +2577,6 @@ The service answered with an error: {}	サービスがエラーを返しまし�
 The service cannot be reached: {}	サービスに接続できません: {}
 The service is busy or the limit of the account is reached ({}): {}	サービスが混み合っているか、アカウントの上限に達しました ({}): {}
 The service refused the key ({}): {}	サービスがキーを拒否しました ({}): {}
-The sheets plugin is switched off	シートのプラグインがオフになっています
 The side of {} is open	{} の側面は開放されています
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値

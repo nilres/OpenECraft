@@ -446,21 +446,29 @@ fn renaming_and_deleting_a_title_block_follow_every_place_that_chooses_it() {
     prj.forms.page_type_title_blocks.insert("schematic".into(), " Mine ".into());
     prj.forms.default_title_block = " Mine ".into();
     prj.pages[1].title_block = " Mine ".into();
+    // A page parked in a model option that is switched off.
+    let mut parked = prj.pages[2].clone();
+    parked.title_block = " Mine ".into();
+    let item = crate::model::options::Item::Page(Box::new(parked));
+    prj.model_options.options.push(crate::model::options::ModelOption { parked: vec![crate::model::options::Parked { page: 0, index: 0, item, order: Vec::new() }], ..Default::default() });
     let before = prj.clone();
-    assert!(!rename_title_block(&mut prj, " Mine ", "  "), "an empty name");
-    assert!(!rename_title_block(&mut prj, " Mine ", COMPACT), "a built-in name");
-    assert!(!rename_title_block(&mut prj, "Other", "New"), "no such title block");
+    assert_eq!(rename_title_block(&mut prj, " Mine ", "  "), Err(tr("A title block needs a name").into()));
+    assert_eq!(rename_title_block(&mut prj, " Mine ", COMPACT), Err(tr_fmt!("{} exists already", COMPACT)));
+    assert_eq!(rename_title_block(&mut prj, "Other", "New"), Err(tr_fmt!("No title block of the project named {}", "Other")));
     assert_eq!(prj, before);
     // A name stored untrimmed by an older version is found as it is; the new one is trimmed.
-    assert!(rename_title_block(&mut prj, " Mine ", " Ours "));
+    assert_eq!(rename_title_block(&mut prj, " Mine ", " Ours "), Ok(()));
     assert_eq!(prj.forms.title_blocks.last().unwrap().name, "Ours");
-    let chosen = |prj: &Project| [&prj.pages[1].title_block, &prj.page_templates.last().unwrap().title_block, &prj.forms.frames.last().unwrap().title_block, &prj.forms.default_title_block].map(String::clone);
-    assert_eq!(chosen(&prj), ["Ours"; 4].map(String::from));
+    let chosen = |prj: &Project| {
+        let crate::model::options::Item::Page(parked) = &prj.model_options.options.last().unwrap().parked[0].item else { panic!("a parked page") };
+        [&prj.pages[1].title_block, &parked.title_block, &prj.page_templates.last().unwrap().title_block, &prj.forms.frames.last().unwrap().title_block, &prj.forms.default_title_block].map(String::clone)
+    };
+    assert_eq!(chosen(&prj), ["Ours"; 5].map(String::from));
     assert_eq!(prj.forms.page_type_title_blocks["schematic"], "Ours");
     assert!(!delete_title_block(&mut prj, " Mine "));
     assert!(delete_title_block(&mut prj, "Ours"));
     assert!(prj.forms.title_blocks.iter().all(|f| f.name != "Ours"));
-    assert_eq!(chosen(&prj), [""; 4].map(String::from));
+    assert_eq!(chosen(&prj), [""; 5].map(String::from));
     assert!(!prj.forms.page_type_title_blocks.contains_key("schematic"), "the page type takes the default");
 }
 

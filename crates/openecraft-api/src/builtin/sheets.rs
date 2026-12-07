@@ -131,8 +131,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| title_block_from_dxf(p, a)),
     },
     CtxSpec {
+        name: "rename_title_block",
+        help: tr_const!("Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the title block")), param("new_name", Kind::Str, tr_const!("New name of the title block"))],
+        run: rename_title_block,
+    },
+    CtxSpec {
         name: "delete_title_block",
-        help: tr_const!("Deletes a title block of the project; pages using it get the project default"),
+        help: tr_const!("Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default"),
         params: &[param("name", Kind::Str, tr_const!("Name of the title block"))],
         run: delete_title_block,
     },
@@ -396,6 +402,14 @@ pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String
     v["unmapped"] = json!(tb.unmapped);
     v["not_imported"] = json!(tb.skipped);
     Ok(v)
+}
+
+fn rename_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (name, new) = (a.req("name"), a.req("new_name"));
+        forms::rename_title_block(prj, name, new)?;
+        Ok(json!({ "renamed": name, "name": new.trim() }))
+    })
 }
 
 fn delete_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

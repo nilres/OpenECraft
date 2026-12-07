@@ -214,7 +214,7 @@ Deletes a page template of the project	プロジェクトのページテンプ�
 Deletes a plot frame of the project that no page uses	どのページでも使用されていないプロジェクトの図枠を削除します
 Deletes a potential definition	電位定義を削除します
 Deletes a simulation scenario	シミュレーションのシナリオを削除します
-Deletes a title block of the project; pages using it get the project default	プロジェクトの表題欄を削除します。それを使うページはプロジェクトの既定を使います
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	プロジェクトの表題欄を削除します。それを選んだページ、ページテンプレート、プロットフレーム、ページタイプは既定を使います
 Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Depth in mm	奥行き (mm)
@@ -599,6 +599,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)
 New device tag	新しいデバイスタグ
 New identifier	新しい識別子
+New name of the title block	表題欄の新しい名前
 New page name	新しいページ名
 New parent segment (empty: top level)	新しい親セグメント (空欄: 最上位)
 New value	新しい値
@@ -859,6 +860,7 @@ Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	プロジェクト全体で構造識別子の名前を変更します: ページ、デバイス、ケーブル、定義、作業領域
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	プロジェクトの表題欄の名前を変更します。それを選んだページ、ページテンプレート、プロットフレーム、ページタイプも変わります
 Renames the station	ステーションの名前を変更します
 Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト

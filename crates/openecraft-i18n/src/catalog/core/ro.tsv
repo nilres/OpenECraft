@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Un număr de secțiune nu po
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motor trifazat în ambele sensuri de rotație cu contactoare interblocate: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motor trifazat pornit în stea și funcționând în triunghi: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motor trifazat cu pornire directă: circuitul de putere și cel de comandă dimensionate după puterea motorului, opțional schemă de borne, listă de conexiuni, listă de dispozitive și listă de materiale
+A title block needs a name	Un cartuș are nevoie de un nume
 A value expected at the end of the program	Se așteaptă o valoare la sfârșitul programului
 A value expected instead of {}	Se așteaptă o valoare în loc de {}
 A variable needs a name	O variabilă are nevoie de un nume

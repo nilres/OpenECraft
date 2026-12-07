@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Ett avsnittsnummer får inte
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasmotor i båda rotationsriktningarna med förreglade kontaktorer: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfria rapportsidor
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	En trefasmotor som startar i stjärna och går i triangel: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfria rapportsidor
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	En direktstartad trefasmotor: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfritt plintschema, förbindelselista, apparatlista och stycklista
+A title block needs a name	En namnruta behöver ett namn
 A value expected at the end of the program	Ett värde förväntas i slutet av programmet
 A value expected instead of {}	Ett värde förväntas i stället för {}
 A variable needs a name	En variabel behöver ett namn

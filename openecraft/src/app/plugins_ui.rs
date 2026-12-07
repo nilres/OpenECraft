@@ -341,13 +341,5 @@ pub(super) fn run_named(session: &mut crate::session::Session, plugins: &openecr
     session.run_command(plugins, command, openecraft_core::engine::Origin::Editor, &args.as_object().cloned().unwrap_or_default())
 }
 
-/// [`run_named`] for the command of a built-in plugin a pane runs; fails with `off` when the plugin is switched off.
-pub(super) fn run_of_plugin(session: &mut crate::session::Session, plugins: &openecraft_api::Plugins, name: &str, args: Value, off: &str) -> Result<Value, String> {
-    if plugins.command(name).is_none() {
-        return Err(off.to_string());
-    }
-    run_named(session, plugins, name, args)
-}
-
 #[cfg(test)]
 mod tests;

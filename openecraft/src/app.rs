@@ -1218,7 +1218,6 @@ impl App {
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
-        self.forms_ui.forget_renames(self.current);
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -1641,19 +1640,30 @@ impl App {
     }
 }
 
-/// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)
-/// otherwise.
-/// Changes the project by `f` on a copy of the committed one as one undo step named `command`, made of the typed ops of
-/// what it did (`engine::diff`; where old files repeat page ids, the pages are set whole); an edit still open is committed
-/// first. When `f` fails or the ops do not fit nothing changes and the error is given.
-pub(super) fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
-        let mut next = prj.clone();
-        f(&mut next)?;
-        Ok(openecraft_core::engine::diff(prj, &next))
-    })
+/// The typed ops of what `f` does to a copy of `prj` (`engine::diff`; where old files repeat page ids, the pages are set
+/// whole), the library items it added, removed or renamed keeping their ids.
+fn copy_ops(prj: &Project, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<Vec<openecraft_core::engine::TypedOp>, String> {
+    let mut next = prj.clone();
+    f(&mut next)?;
+    next.follow_library_ids(prj);
+    Ok(openecraft_core::engine::diff(prj, &next))
 }
 
+/// Changes the project by `f` on a copy of the committed one as one undo step named `command`; an edit still open is
+/// committed first. When `f` fails or the ops do not fit nothing changes and the error is given.
+pub(super) fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| copy_ops(prj, f))
+}
+
+/// Changes the project by `f` on a copy as an open edit, one undo step with the rest of the gesture (typing); when `f`
+/// fails nothing changes and the error is given.
+pub(super) fn open_copy(session: &mut Session, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    let ops = copy_ops(&session.prj, f)?;
+    session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
+/// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)
+/// otherwise.
 pub(super) fn counted(n: usize, one: &str, many: String) -> String {
     if n == 1 { one.to_string() } else { many }
 }

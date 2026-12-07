@@ -217,7 +217,7 @@ Deletes a page template of the project	Elimina un modello di pagina del progetto
 Deletes a plot frame of the project that no page uses	Elimina una cornice di stampa del progetto non utilizzata da alcuna pagina
 Deletes a potential definition	Elimina una definizione di potenziale
 Deletes a simulation scenario	Elimina uno scenario di simulazione
-Deletes a title block of the project; pages using it get the project default	Elimina un cartiglio del progetto; le pagine che lo usano ricevono quello predefinito del progetto
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Elimina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto ricevono quello predefinito
 Deletes a work area	Elimina un'area di lavoro
 Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e forme
 Depth in mm	Profondità in mm
@@ -606,6 +606,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa in JSON, oppure una libreria macro (JSON) con la macro indicata per nome
 New device tag	Nuova sigla dispositivo
 New identifier	Nuovo identificatore
+New name of the title block	Nuovo nome del cartiglio
 New page name	Nuovo nome pagina
 New parent segment (empty: top level)	Nuovo segmento superiore (vuoto: livello superiore)
 New value	Nuovo valore
@@ -867,6 +868,7 @@ Removes the rule	Rimuove la regola
 Removes the wiring marks of wires that no longer exist	Rimuove i contrassegni di cablatura dei conduttori che non esistono più
 Renames a device with all its functions	Rinomina un dispositivo con tutte le sue funzioni
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Rinomina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto lo seguono
 Renames the station	Rinomina la stazione
 Repair the repairable findings	Ripara i risultati riparabili
 Replacement	Testo sostitutivo

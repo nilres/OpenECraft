@@ -217,7 +217,7 @@ Deletes a page template of the project	Poistaa projektin sivumallin
 Deletes a plot frame of the project that no page uses	Poistaa projektin piirustuskehyksen, jota mikään sivu ei käytä
 Deletes a potential definition	Poistaa potentiaalin määrityksen
 Deletes a simulation scenario	Poistaa simulaatioskenaarion
-Deletes a title block of the project; pages using it get the project default	Poistaa projektin nimiön; sitä käyttävät sivut saavat projektin oletuksen
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Poistaa projektin nimiön; sen valinneet sivut, sivumallit, tulostuskehykset ja sivutyypit saavat oletuksen
 Deletes a work area	Poistaa työalueen
 Deletes symbols, wires, texts and shapes	Poistaa symboleja, johtoja, tekstejä ja muotoja
 Depth in mm	Syvyys millimetreinä
@@ -606,6 +606,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natiivi makro JSON-muodossa tai makrokirjasto (JSON), jossa makro annetaan nimellä
 New device tag	Uusi laitetunnus
 New identifier	Uusi tunnus
+New name of the title block	Nimiön uusi nimi
 New page name	Uusi sivun nimi
 New parent segment (empty: top level)	Uusi ylätason segmentti (tyhjä: ylin taso)
 New value	Uusi arvo
@@ -867,6 +868,7 @@ Removes the rule	Poistaa säännön
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, tulostuskehykset ja sivutyypit seuraavat
 Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replacement	Korvaava teksti

@@ -6,7 +6,6 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette, Textures};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
-use serde_json::json;
 use openecraft_core::forms::{self, Form, FormItem, FormLibrary, Forms, Picture, ReportForm, Stamp};
 use openecraft_core::geom::{p, P};
 use crate::io::Purpose;
@@ -51,20 +50,28 @@ pub struct FormsUi {
     choose_picture: bool,
     /// File chosen for the selected image element.
     picture: Option<Picture>,
-    /// The name being typed into the name field of the title block.
-    title_rename: Option<Rename>,
-    /// The name being typed into the name field of the scheme, of that report.
-    scheme_rename: Option<(ReportId, Rename)>,
+    /// The text typed into a name field, as typed.
+    typed_name: Option<TypedName>,
 }
 
-/// A name typed into a name field (`field`) for `old` of the project `project` (its window): the rename waits until
-/// the field loses the focus.
+/// The text typed into the name field `field` of the project `project` (its window): the name is renamed with every
+/// key while the text is a name it may take, so the field shows the text as typed (blanks around it, a name refused).
 #[derive(Clone, Debug)]
-struct Rename {
+struct TypedName {
     project: u32,
     field: egui::Id,
-    old: String,
     typed: String,
+    /// Why the project keeps its name: said when the field is left.
+    refused: Option<String>,
+}
+
+/// A rename typed into a name field.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum Rename {
+    /// The project's title block `old` (the first of that name) to `new`, trimmed.
+    TitleBlock { old: String, new: String },
+    /// The scheme `old` of the report to `new`, trimmed.
+    Scheme(ReportId, String, String),
 }
 
 /// How the controls of a frame changed what they show: a value control keeps the edit open while the user types or
@@ -142,11 +149,9 @@ pub(super) enum Step {
     /// The suggested texts of the stamp in the current language.
     SuggestStamp,
     DeleteTitleBlock(String),
-    RenameTitleBlock { old: String, new: String },
     /// A scheme of the report with the form of its scheme of that name (empty: the report's form).
     NewScheme(ReportId, String),
     DeleteScheme(ReportId, String),
-    RenameScheme(ReportId, String, String),
     /// A button inside a form (its command, the form as it leaves it).
     Put(&'static str, Box<Put>),
 }
@@ -176,12 +181,6 @@ impl FormsUi {
     /// A file was chosen for the selected image element.
     pub fn picture_loaded(&mut self, pic: Picture) {
         self.picture = Some(pic);
-    }
-
-    /// Drops the names typed for the project `project`, which is replaced.
-    pub(super) fn forget_renames(&mut self, project: u32) {
-        self.title_rename.take_if(|r| r.project == project);
-        self.scheme_rename.take_if(|(_, r)| r.project == project);
     }
 
     /// Opens the report form of a report.
@@ -220,50 +219,52 @@ impl App {
     }
 
     /// Runs `step` as one undo step, an edit still open committed first; a refused step changes nothing and says why.
+    /// The steps share the functions of the sheets plugin's commands but not its steps: the pane works with the plugin
+    /// switched off, and on the pages of old files, whose ids repeat, where a command's step is refused.
     pub(super) fn forms_step(&mut self, step: Step) -> Result<(), String> {
         let edit = |app: &mut App, command: &str, f: &mut dyn FnMut(&mut Project) -> Result<(), String>| super::edit_copy(&mut app.session, command, f);
         match step {
             Step::CopyTitleBlock(from) => {
-                let name = unused(&self.session.prj, format!("{from} (copy)"));
-                self.sheets_command("set_title_block", json!({ "name": name, "based_on": from }))?;
+                // Named as the command would trim it.
+                let name = unused(&self.session.prj, format!("{} (copy)", from.trim()));
+                edit(self, "copy_title_block", &mut |prj| {
+                    let f = Form { name: name.clone(), ..forms::find(prj, &from).into_owned() };
+                    prj.forms.title_blocks.push(f);
+                    Ok(())
+                })?;
                 (self.forms_ui.form, self.forms_ui.item) = (name, None);
             }
             Step::NewTitleBlock => {
                 let name = unused(&self.session.prj, "My title block".into());
-                let line = FormItem::line(p(0.0, 0.0), p(forms::AREA_W, 0.0), 0.5);
-                self.sheets_command("set_title_block", json!({ "name": name, "items": { "items": [line] } }))?;
+                edit(self, "new_title_block", &mut |prj| {
+                    let line = FormItem::line(p(0.0, 0.0), p(forms::AREA_W, 0.0), 0.5);
+                    prj.forms.title_blocks.push(Form { name: name.clone(), items: vec![line] });
+                    Ok(())
+                })?;
                 (self.forms_ui.form, self.forms_ui.item) = (name, None);
             }
-            Step::DefaultTitleBlock(name) => _ = self.sheets_command("set_default_title_block", json!({ "name": name }))?,
-            Step::PageTypeTitleBlock(page_type, name) => _ = self.sheets_command("set_default_title_block", json!({ "name": name, "page_type": page_type }))?,
-            Step::SuggestStamp => {
-                let texts = json!({ "draft": tr("DRAFT"), "review": tr("FOR APPROVAL"), "approved": tr("APPROVED"), "released": "" });
-                self.sheets_command("set_stamp", texts)?;
-            }
-            // Not the command delete_title_block: on the pages of old files, whose ids repeat, its step is refused.
+            // The names as stored, also those with blanks around them.
+            Step::DefaultTitleBlock(name) => edit(self, "default_title_block", &mut |prj| {
+                prj.forms.default_title_block = if name == forms::STANDARD { String::new() } else { name.clone() };
+                Ok(())
+            })?,
+            Step::PageTypeTitleBlock(page_type, name) => edit(self, "page_type_title_block", &mut |prj| {
+                if name.is_empty() {
+                    prj.forms.page_type_title_blocks.remove(&page_type);
+                } else {
+                    prj.forms.page_type_title_blocks.insert(page_type.clone(), name.clone());
+                }
+                Ok(())
+            })?,
+            Step::SuggestStamp => edit(self, "suggest_stamp_texts", &mut |prj| {
+                let s = &mut prj.forms.stamp;
+                (s.draft, s.review, s.approved) = (tr("DRAFT").into(), tr("FOR APPROVAL").into(), tr("APPROVED").into());
+                s.released.clear();
+                Ok(())
+            })?,
             Step::DeleteTitleBlock(name) => {
                 edit(self, "remove_title_block", &mut |prj| if forms::delete_title_block(prj, &name) { Ok(()) } else { Err(tr_fmt!("No title block of the project named {}", name)) })?;
                 self.forms_ui.item = None;
-            }
-            Step::RenameTitleBlock { old, new } => {
-                let trimmed = new.trim();
-                if new == old || trimmed == old {
-                    return Ok(());
-                }
-                edit(self, "rename_title_block", &mut |prj| {
-                    if trimmed.is_empty() {
-                        Err(tr("A title block needs a name").to_string())
-                    } else if forms::names(prj).iter().any(|n| n == trimmed) {
-                        Err(tr_fmt!("{} exists already", trimmed))
-                    } else if forms::rename_title_block(prj, &old, trimmed) {
-                        Ok(())
-                    } else {
-                        Err(tr_fmt!("No title block of the project named {}", old))
-                    }
-                })?;
-                if self.forms_ui.form == old {
-                    self.forms_ui.form = trimmed.to_string();
-                }
             }
             Step::NewScheme(kind, from) => {
                 let mut name = String::new();
@@ -284,12 +285,30 @@ impl App {
                 })?;
                 self.forms_ui.scheme.clear();
             }
-            Step::RenameScheme(kind, old, new) => {
-                let trimmed = new.trim();
-                if new == old || trimmed == old {
+            Step::Put(command, p) => edit(self, command, &mut |prj| put(&mut prj.forms, (*p).clone()))?,
+        }
+        Ok(())
+    }
+
+    /// Renames as typed: an open edit, one undo step with the rest of the typing; the pane follows the new name. A
+    /// refused name changes nothing and says why.
+    pub(super) fn forms_rename(&mut self, rename: Rename) -> Result<(), String> {
+        match rename {
+            Rename::TitleBlock { old, new } => {
+                if new.trim() == old {
                     return Ok(());
                 }
-                edit(self, "rename_report_scheme", &mut |prj| {
+                super::open_copy(&mut self.session, |prj| forms::rename_title_block(prj, &old, &new))?;
+                if self.forms_ui.form == old {
+                    self.forms_ui.form = new.trim().to_string();
+                }
+            }
+            Rename::Scheme(kind, old, new) => {
+                let trimmed = new.trim();
+                if trimmed == old {
+                    return Ok(());
+                }
+                super::open_copy(&mut self.session, |prj| {
                     if trimmed.is_empty() {
                         Err(tr("The scheme needs a name").to_string())
                     } else if forms::scheme_names(prj, kind).iter().any(|n| n == trimmed) {
@@ -304,29 +323,22 @@ impl App {
                     self.forms_ui.scheme = trimmed.to_string();
                 }
             }
-            Step::Put(command, p) => edit(self, command, &mut |prj| put(&mut prj.forms, (*p).clone()))?,
         }
         Ok(())
     }
 
-    /// Runs the command `name` of the sheets plugin, which does what a button of the pane does.
-    fn sheets_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
-        super::plugins_ui::run_of_plugin(&mut self.session, &self.plugins, name, args, tr("The sheets plugin is switched off"))
-    }
-
-    /// The renames typed into a name field that lost the focus, also when the field is no longer shown.
-    fn typed_renames(&mut self, ctx: &egui::Context) -> Vec<Step> {
-        // Typed in the window of another project: renamed there.
-        let done = |r: &Rename| r.project == self.current && !ctx.memory(|m| m.has_focus(r.field));
-        let fu = &mut self.forms_ui;
-        let mut steps = Vec::new();
-        if let Some(r) = fu.title_rename.take_if(|r| done(r)) {
-            steps.push(Step::RenameTitleBlock { old: r.old, new: r.typed });
+    /// Renames by the text typed into a name field (`typed`, when it changed), keeping why a name was refused, and says
+    /// it once the field `left` the focus.
+    fn typed_name(&mut self, ctx: &egui::Context, typed: Option<(TypedName, Rename)>, left: Option<egui::Id>) {
+        if let Some((mut name, rename)) = typed {
+            name.refused = self.forms_rename(rename).err();
+            self.forms_ui.typed_name = Some(name);
         }
-        if let Some((kind, r)) = fu.scheme_rename.take_if(|(_, r)| done(r)) {
-            steps.push(Step::RenameScheme(kind, r.old, r.typed));
+        if let Some(field) = left {
+            if let Some(why) = self.forms_ui.typed_name.take_if(|t| t.field == field).and_then(|t| t.refused) {
+                self.notify_error(ctx, why);
+            }
         }
-        steps
     }
 
     /// Writes the edits and then the steps of the pane, saying why one was refused.
@@ -340,8 +352,6 @@ impl App {
 
     pub(super) fn forms_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let renames = self.typed_renames(ctx);
-        self.forms_write(ctx, Vec::new(), renames);
         let mut action = None;
         let mut template_action = None;
         ui.scope(|ui| {
@@ -385,6 +395,7 @@ impl App {
     fn title_block_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let (mut edits, mut steps) = (Vec::new(), Vec::new());
+        let mut name = (None, None);
         let names = forms::names(&self.session.prj);
         let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
         let current = self.current;
@@ -480,9 +491,8 @@ impl App {
                 let mut edit = Edit::None;
                 ui.horizontal(|ui| {
                     ui.label(tr("Name"));
-                    if let Some(r) = name_field(ui, "tbname", current, fu.title_rename.as_ref(), &form.name) {
-                        fu.title_rename = Some(r);
-                    }
+                    let (typed, left) = name_field(ui, "tbname", current, fu.typed_name.as_ref(), &form.name);
+                    name = (typed.map(|t| (t.clone(), Rename::TitleBlock { old: form.name.clone(), new: t.typed })), left);
                 });
                 edit.changed(preview(ui, fu, prj, page, &mut form, true));
                 ui.separator();
@@ -524,7 +534,9 @@ impl App {
                 edits.push((edit, Put::TitleBlock(form.name.clone(), form)));
             }
         }
-        self.forms_write(&ui.ctx().clone(), edits, steps);
+        let ctx = ui.ctx().clone();
+        self.forms_write(&ctx, edits, steps);
+        self.typed_name(&ctx, name.0, name.1);
         action
     }
 
@@ -532,6 +544,7 @@ impl App {
     fn report_form_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let mut steps = Vec::new();
+        let mut name = (None, None);
         let reports = self.report_list("");
         let current = self.current;
         let fu = &mut self.forms_ui;
@@ -589,10 +602,8 @@ impl App {
             egui::Grid::new("rform").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 if !fu.scheme.is_empty() {
                     ui.label(tr("Scheme name"));
-                    let pending = fu.scheme_rename.as_ref().filter(|(k, _)| *k == kind).map(|(_, r)| r);
-                    if let Some(r) = name_field(ui, "rfschemename", current, pending, &fu.scheme) {
-                        fu.scheme_rename = Some((kind, r));
-                    }
+                    let (typed, left) = name_field(ui, "rfschemename", current, fu.typed_name.as_ref(), &fu.scheme);
+                    name = (typed.map(|t| (t.clone(), Rename::Scheme(kind, fu.scheme.clone(), t.typed))), left);
                     ui.end_row();
                 }
                 ui.label(tr("Page heading"));
@@ -661,19 +672,21 @@ impl App {
             });
         });
         let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), form))];
-        self.forms_write(&ui.ctx().clone(), edits, steps);
+        let ctx = ui.ctx().clone();
+        self.forms_write(&ctx, edits, steps);
+        self.typed_name(&ctx, name.0, name.1);
         action
     }
 }
 
-/// A single-line field over the name `name` that renames on leaving it: the text typed is kept (`pending`, of the
-/// field) while the field has the focus, also where the project would refuse it. Gives the rename when the text changed.
-fn name_field(ui: &mut egui::Ui, salt: &str, project: u32, pending: Option<&Rename>, name: &str) -> Option<Rename> {
+/// A single-line field over the name `name` of the project `project`, showing the text as typed (`typed`) while it has
+/// the focus. Gives the text when it changed, and the field when it lost the focus.
+fn name_field(ui: &mut egui::Ui, salt: &str, project: u32, typed: Option<&TypedName>, name: &str) -> (Option<TypedName>, Option<egui::Id>) {
     let field = ui.make_persistent_id(salt);
-    let typed = pending.filter(|r| r.project == project && r.field == field && r.old == name);
-    let mut text = typed.map_or_else(|| name.to_string(), |r| r.typed.clone());
-    let changed = ui.add(egui::TextEdit::singleline(&mut text).id(field).desired_width(320.0)).changed();
-    changed.then(|| Rename { project, field, old: name.to_string(), typed: text })
+    let focused = ui.memory(|m| m.has_focus(field));
+    let mut text = typed.filter(|t| focused && t.project == project && t.field == field).map_or_else(|| name.to_string(), |t| t.typed.clone());
+    let r = ui.add(egui::TextEdit::singleline(&mut text).id(field).desired_width(320.0));
+    (r.changed().then_some(TypedName { project, field, typed: text, refused: None }), r.lost_focus().then_some(field))
 }
 
 /// The rows per page of a report form: the default of the form being edited, as a

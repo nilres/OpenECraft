@@ -214,7 +214,7 @@ Deletes a page template of the project	프로젝트의 페이지 템플릿을 �
 Deletes a plot frame of the project that no page uses	어떤 페이지도 사용하지 않는 프로젝트의 플롯 프레임을 삭제합니다
 Deletes a potential definition	전위 정의를 삭제합니다
 Deletes a simulation scenario	시뮬레이션 시나리오를 삭제합니다
-Deletes a title block of the project; pages using it get the project default	프로젝트의 표제란을 삭제합니다. 이를 사용하는 페이지는 프로젝트 기본값을 받습니다
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	프로젝트의 표제란을 삭제합니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형은 기본값을 받습니다
 Deletes a work area	작업 영역을 삭제합니다
 Deletes symbols, wires, texts and shapes	심볼, 전선, 텍스트 및 도형을 삭제합니다
 Depth in mm	깊이(mm)
@@ -599,6 +599,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 New device tag	새 장치 태그
 New identifier	새 식별자
+New name of the title block	표제란의 새 이름
 New page name	새 페이지 이름
 New parent segment (empty: top level)	새 상위 세그먼트(비워 두면 최상위 수준)
 New value	새 값
@@ -859,6 +860,7 @@ Removes the rule	규칙을 제거합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	전체 프로젝트에서 구조 식별자의 이름을 바꿉니다: 페이지, 장치, 케이블, 정의 및 작업 영역
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	프로젝트의 표제란 이름을 바꿉니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형도 따라갑니다
 Renames the station	스테이션 이름을 바꿉니다
 Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용

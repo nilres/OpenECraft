@@ -217,7 +217,7 @@ Deletes a page template of the project	Odstraní šablonu stránky projektu
 Deletes a plot frame of the project that no page uses	Odstraní rámeček výkresu projektu, který nepoužívá žádná stránka
 Deletes a potential definition	Odstraní definici potenciálu
 Deletes a simulation scenario	Odstraní scénář simulace
-Deletes a title block of the project; pages using it get the project default	Odstraní rohové razítko projektu; stránky, které ho používají, dostanou výchozí razítko projektu
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Odstraní rohové razítko projektu; stránky, šablony stránek, rámečky tisku a typy stránek, které ho zvolily, dostanou výchozí
 Deletes a work area	Odstraní pracovní oblast
 Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a grafiku
 Depth in mm	Hloubka v mm
@@ -606,6 +606,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativní makro ve formátu JSON nebo knihovna maker (JSON) s makrem zadaným názvem
 New device tag	Nové označení přístroje
 New identifier	Nový identifikátor
+New name of the title block	Nový název rohového razítka
 New page name	Nový název stránky
 New parent segment (empty: top level)	Nový nadřazený segment (prázdné: nejvyšší úroveň)
 New value	Nová hodnota
@@ -867,6 +868,7 @@ Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Přejmenuje rohové razítko projektu; stránky, šablony stránek, rámečky tisku a typy stránek, které ho zvolily, ho následují
 Renames the station	Přejmenuje stanici
 Repair the repairable findings	Opravit opravitelné nálezy
 Replacement	Náhrada
