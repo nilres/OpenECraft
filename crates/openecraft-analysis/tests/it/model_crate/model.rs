@@ -120,3 +120,28 @@ fn fuse_overview_pages_of_the_import_open_as_the_distribution_board_overview() {
     assert_eq!(back.kind, PageKind::Report(ReportKind::BoardOverview.into()));
     assert_eq!(ReportId::new("fuse_overview").builtin(), Some(ReportKind::BoardOverview));
 }
+
+#[test]
+fn an_item_is_moved_before_another_or_to_the_end() {
+    let mut v = vec!["a", "b", "c", "d"];
+    assert!(move_in_list(&mut v, 3, Some(0)));
+    assert_eq!(v, ["d", "a", "b", "c"]);
+    assert!(move_in_list(&mut v, 0, None));
+    assert_eq!(v, ["a", "b", "c", "d"]);
+    assert!(move_in_list(&mut v, 0, Some(2)), "before a later item: one place less after the removal");
+    assert_eq!(v, ["b", "a", "c", "d"]);
+    for (i, before) in [(1, Some(1)), (1, Some(2)), (3, None), (9, None)] {
+        assert!(!move_in_list(&mut v, i, before), "{i} {before:?}");
+    }
+    assert_eq!(v, ["b", "a", "c", "d"]);
+}
+
+#[test]
+fn up_and_down_name_the_item_and_the_one_to_put_it_before() {
+    let v = ["a", "b", "c"];
+    assert_eq!(list_step(&v, 1, true), Some(("b", Some("a"))));
+    assert_eq!(list_step(&v, 0, false), Some(("a", Some("c"))));
+    assert_eq!(list_step(&v, 1, false), Some(("b", None)));
+    assert_eq!(list_step(&v, 0, true), None);
+    assert_eq!(list_step(&v, 2, false), None);
+}

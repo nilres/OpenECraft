@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Snit, sprængt vis
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} har samme id som et andet segment og kan ikke ændres her
 Segments	Afsnit
 Segregation	Adskillelse
 Segregation factor	Adskillelsesfaktor
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	Procesteknikkens plugin er sl�
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The point's coordinates in the coordinate reference system	Punktets koordinater i referencesystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
+The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	Ledningerne f
 The wires of the connection take these values again	Forbindelsens ledninger overtager disse værdier igen
 Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer, mål og skinner indstilles i ruden Bygninger.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
+There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:
 Thickness	Tykkelse
 Thinner air needs more air flow	Tyndere luft kræver større luftstrøm
@@ -2969,7 +2973,6 @@ not translated into {}	ikke oversat til {}
 only here: taking over removes it	kun her: Overtagelse fjerner det
 only there: taking over adds it	kun der: Overtagelse tilføjer det
 own class	egen klasse
-page {}	side {}
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet
 per designation (&EFS/1 and &EMA/1)	pr. betegnelse (&EFS/1 og &EMA/1)

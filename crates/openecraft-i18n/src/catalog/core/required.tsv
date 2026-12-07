@@ -443,6 +443,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kupferschiene {}:
 Copper bar {}: {} mm are too thick for {}	Kupferschiene {}: {} mm sind zu dick für {}	Barre de cuivre {} : {} mm sont trop épais pour {}	Pletina de cobre {}: {} mm son demasiado gruesos para {}
 Copper bar {}: {} segments need {} bends	Kupferschiene {}: {} Abschnitte brauchen {} Biegungen	Barre de cuivre {} : {} segments nécessitent {} pliages	Pletina de cobre {}: {} tramos necesitan {} dobleces
 Copper-bonded steel	Verkupferter Stahl	Acier cuivré	Acero cobreado
+Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
@@ -1318,6 +1319,7 @@ New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouve
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
 Nibbling	Nibbeln	Grignotage	Roedura
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
+No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Seite	Aucune boîte d'appareil avec cet ID sur la page	No hay ninguna caja de dispositivo con este ID en la página
 No device connection point with this id on the page	Kein Geräteanschlusspunkt mit dieser ID auf der Seite	Aucun point de connexion d'appareil avec cet ID sur la page	No hay ningún punto de conexión del dispositivo con este ID en la página
 No devices to add to the single-line diagram	Keine Geräte, die in den Übersichtsschaltplan aufzunehmen sind	Aucun appareil à ajouter au schéma unifilaire	No hay equipos que añadir al esquema unifilar
@@ -1329,6 +1331,7 @@ No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem
 No identifying letter for the device tag.	Kein Kennbuchstabe für das Betriebsmittelkennzeichen.	Pas de lettre d'identification pour le repère d'appareil.	Falta la letra identificativa de la designación del dispositivo.
 No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin separación interna
 No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune colonne connue dans la ligne d'en-tête	Ninguna columna conocida en la fila de encabezado
+No layer {}	Keine Ebene {}	Aucun calque {}	No hay capa {}
 No meter cabinet fits the plan	Kein Zählerschrank passt zur Planung	Aucune armoire de comptage ne convient au projet	Ningún armario de contadores se ajusta a la planificación
 No national rules are known for the country {}	Für das Land {} sind keine nationalen Regeln bekannt	Aucune règle nationale n'est connue pour le pays {}	No se conocen reglas nacionales para el país {}
 No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
@@ -2729,6 +2732,7 @@ yellow	gelb	jaune	amarillo
 {} already has a value that wins over its format	{} hat schon einen Wert, der Vorrang vor seinem Format hat	{} a déjà une valeur qui l'emporte sur son format	{} ya tiene un valor que prevalece sobre su formato
 {} already has values	{} hat bereits Werte	{} a déjà des valeurs	{} ya tiene valores
 {} and {} are not selective	{} und {} sind nicht selektiv	{} et {} ne sont pas sélectifs	{} y {} no son selectivos
+{} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} und {} enthalten verschiedene Werte von {}: die Zusammenführung einer Seitendatei einer früheren Version. Entfernen Sie ihn aus einer der beiden Dateien und öffnen Sie das Projekt dann erneut	{} et {} contiennent des valeurs différentes de {} : la fusion d'un fichier de page d'une version antérieure. Retirez-la de l'un des deux fichiers, puis ouvrez de nouveau le projet	{} y {} contienen valores distintos de {}: la fusión de un archivo de página de una versión anterior. Quítelo de uno de los dos archivos y vuelva a abrir el proyecto
 {} belongs inside join	{} gehört in join	{} doit se trouver dans join	{} debe estar dentro de join
 {} busbar systems have no short-circuit withstand data	{} Sammelschienensysteme haben keine Angaben zur Kurzschlussfestigkeit	{} jeux de barres n'ont pas de données de tenue aux courts-circuits	{} sistemas de embarrado no tienen datos de resistencia al cortocircuito
 {} cannot be changed	{} kann nicht geändert werden	{} ne peut pas être modifié	{} no se puede modificar

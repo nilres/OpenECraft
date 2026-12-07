@@ -403,6 +403,7 @@ No page {}	Немає сторінки {}
 No part {}	Немає виробу {}
 No part {} in the project	Немає виробу {} у проєкті
 No parts found	Виробів не знайдено
+No planned device {}	Немає запланованого пристрою {}
 No plug {}	Немає штекера {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
 No protective measure of its own	Без власного заходу захисту
@@ -826,6 +827,7 @@ normal	звичайний
 not bonded	не підключено
 not connected	не підключено
 open	відкрито
+page {}	сторінка {}
 pcs	шт.
 portrait	книжкова
 rejected	відхилено

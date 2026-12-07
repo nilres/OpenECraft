@@ -397,6 +397,7 @@ No page {}	ページ {} がありません
 No part {}	部品 {} がありません
 No part {} in the project	プロジェクトに部品 {} がありません
 No parts found	部品が見つかりません
+No planned device {}	計画済みデバイス {} がありません
 No plug {}	プラグ {} はありません
 No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
 No protective measure of its own	独自の保護方式なし
@@ -817,6 +818,7 @@ normal	標準
 not bonded	未ボンディング
 not connected	未接続
 open	開
+page {}	ページ {}
 pcs	個
 portrait	縦
 rejected	却下

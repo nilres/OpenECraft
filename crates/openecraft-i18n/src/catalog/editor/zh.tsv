@@ -2228,6 +2228,7 @@ Section, exploded view and dimensions below belong to view 1.	下方的截面、
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
+Segment {} shares its id with another segment and cannot be changed here	规划段 {} 与另一规划段的 ID 相同，无法在此更改
 Segments	布线段
 Segregation	隔离
 Segregation factor	隔离系数
@@ -2574,6 +2575,7 @@ The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
 The point's coordinates in the coordinate reference system	该点在坐标参考系中的坐标
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
+The pre-planning plugin is switched off	预规划插件已关闭
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
@@ -2620,6 +2622,8 @@ The wires get the free cores of the cable in order (left to right)	导线按顺�
 The wires of the connection take these values again	连接的导线重新采用这些值
 Their places, sizes and busbars are set in the Buildings pane.	其位置、尺寸和母线在“建筑物”窗格中设置。
 Theme	主题
+There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
+There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
 Thickness	厚度
 Thinner air needs more air flow	空气越稀薄，所需风量越大
@@ -2921,7 +2925,6 @@ not translated into {}	未翻译为 {}
 only here: taking over removes it	仅此处有：采用后将移除
 only there: taking over adds it	仅对方有：采用后将添加
 own class	自有类别
-page {}	页 {}
 part number	部件编号
 part {} not found	未找到部件 {}
 per designation (&EFS/1 and &EMA/1)	按标识 (&EFS/1 和 &EMA/1)

@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Řez, rozložený 
 See-through PV modules	Průhledné FV moduly
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Pohled na čelní strany konektorů; barvy jsou barvy vodičů a žil kabelů na pinech.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} má stejné ID jako jiný segment a zde jej nelze změnit
 Segments	Úseky
 Segregation	Oddělení
 Segregation factor	Faktor oddělení
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	Plugin procesní techniky je v
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The point's coordinates in the coordinate reference system	Souřadnice bodu v souřadnicovém referenčním systému
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky
+The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
 The project changed since the search.	Projekt se od hledání změnil.
 The project check	Kontrola projektu
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	Vodiče dosta
 The wires of the connection take these values again	Vodiče spojení znovu převezmou tyto hodnoty
 Their places, sizes and busbars are set in the Buildings pane.	Jejich místa, rozměry a přípojnice se nastavují v panelu Budovy.
 Theme	Motiv
+There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
+There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
 These settings are edited in their panes:	Tato nastavení se upravují v jejich panelech:
 Thickness	Tloušťka
 Thinner air needs more air flow	Řidší vzduch vyžaduje větší průtok vzduchu
@@ -2969,7 +2973,6 @@ not translated into {}	nepřeloženo do jazyka {}
 only here: taking over removes it	jen zde: převzetí jej odebere
 only there: taking over adds it	jen tam: převzetí jej přidá
 own class	vlastní třída
-page {}	stránka {}
 part number	číslo artiklu
 part {} not found	artikl {} nenalezen
 per designation (&EFS/1 and &EMA/1)	pro každé označení (&EFS/1 a &EMA/1)

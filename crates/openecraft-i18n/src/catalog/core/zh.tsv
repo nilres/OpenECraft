@@ -333,6 +333,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	铜排 {}：{} mm
 Copper bar {}: {} mm are too thick for {}	铜排 {}：{} mm 对于 {} 来说太厚
 Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折弯
 Copper-bonded steel	铜包钢
+Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
@@ -1059,11 +1060,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须�
 New own item of the visual inspection	目视检查的新自定义项目
 Nibbling	步冲
 No connection {}	没有连接 {}
+No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No identifying letter for the device tag.	设备标识符没有标识字母。
 No known column in the header row	标题行中没有已知列
+No layer {}	没有图层 {}
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
 No page with id {}	不存在 ID 为 {} 的页

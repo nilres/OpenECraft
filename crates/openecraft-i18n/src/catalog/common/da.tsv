@@ -403,6 +403,7 @@ No page {}	Ingen side {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen del {} i projektet
 No parts found	Ingen artikler fundet
+No planned device {}	Ingen planlagt enhed {}
 No plug {}	Intet stik {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
@@ -825,6 +826,7 @@ normal	normal
 not bonded	ikke tilsluttet
 not connected	ikke tilsluttet
 open	åben
+page {}	side {}
 pcs	stk.
 portrait	stående
 rejected	afvist

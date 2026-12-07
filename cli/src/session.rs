@@ -10,7 +10,7 @@ use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, Changeset, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_session::copies::{self, CopyNotice};
 use std::path::{Path, PathBuf};
@@ -368,7 +368,8 @@ impl Session {
         }
         let done = ProjectFolderStore::open(&path).and_then(|mut store| {
             let stale = !checked && store.pages_stale(&base)?;
-            store.commit(&Changeset::between_as(Some(&base), prj, stale)?)
+            let changes = store.changes(Some(&base), prj, stale)?;
+            store.commit(&changes)
         });
         // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
         if done.is_ok() {

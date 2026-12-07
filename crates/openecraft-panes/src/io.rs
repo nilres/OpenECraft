@@ -283,7 +283,11 @@ impl WebTarget {
             WebTarget::File { archive: true, .. } => Ok((Write::File(archive()), None)),
             WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
             WebTarget::Folder { dir, index, files, .. } => {
-                let new = openecraft_core::storage::split(prj)?;
+                // A large record keeps the file of its own it has (`storage::split_in`).
+                let mut new = openecraft_core::storage::split_in(prj, &|name| files.contains_key(name))?;
+                // A group file whose last record went stays, empty.
+                let emptied = openecraft_core::storage::emptied_groups(files.keys(), &new);
+                new.extend(emptied);
                 let (write, after) = folder_write(dir, index, files, new);
                 Ok((write, Some(after)))
             }
@@ -303,10 +307,15 @@ impl WebTarget {
 /// (the guards); files others changed and the project did not are left as they are.
 /// So are the files of an older layout the project did not change: written again only in
 /// the form of this version, they would refuse the save for any change another program made
-/// (not those of an older format: a conversion is written whole, `folder::reformed`).
-fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, Files) {
-    use openecraft_core::storage::{EMBEDDED, INDEX};
+/// (not those of an older format, nor the pages and the index of a layout before the
+/// graphics files, nor the cables and harnesses of a layout before the group files, nor the
+/// parts of a layout before the part files by number: those are written whole, `folder::reformed`).
+fn folder_write(dir: &str, index: &str, old: &Files, mut new: Files) -> (Write, Files) {
+    use openecraft_core::storage::{graphics, EMBEDDED, INDEX};
     let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
+    // The graphics file of a page that stays stays too.
+    let stay = graphics::stay(old.keys(), &new);
+    new.extend(stay);
     let (writes, removes) = folder::changes(old, &new);
     let reformed = folder::reformed(old);
     let (unchanged, mut writes): (Vec<String>, Vec<String>) = writes.into_iter().partition(|name| old.contains_key(name) && reformed.get(name) == new.get(name));

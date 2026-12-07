@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Corte, vista explo
 See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment {}	Segmento {}
+Segment {} shares its id with another segment and cannot be changed here	O segmento {} tem o mesmo ID de outro segmento e não pode ser alterado aqui
 Segments	Trechos
 Segregation	Segregação
 Segregation factor	Fator de segregação
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	O plug-in da engenharia de pro
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The point's coordinates in the coordinate reference system	As coordenadas do ponto no sistema de referência de coordenadas
 The post; its accessories are the table beams, rails and clamps	A estaca; seus acessórios são as vigas da mesa, os trilhos e as braçadeiras
+The pre-planning plugin is switched off	O plug-in de pré-planejamento está desativado
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	O programa que o CLP executa na simulação (texto estruturado) e suas entradas, saídas e variáveis para observar e definir manualmente
 The project changed since the search.	O projeto foi alterado desde a pesquisa.
 The project check	A verificação do projeto
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	Os fios receb
 The wires of the connection take these values again	Os fios da conexão recebem esses valores novamente
 Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, medidas e barramentos são definidos no painel Edifícios.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
+There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:
 Thickness	Espessura
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar
@@ -2969,7 +2973,6 @@ not translated into {}	não traduzido para {}
 only here: taking over removes it	somente aqui: aplicar o remove
 only there: taking over adds it	somente lá: aplicar o adiciona
 own class	classe própria
-page {}	página {}
 part number	número da peça
 part {} not found	peça {} não encontrada
 per designation (&EFS/1 and &EMA/1)	por designação (&EFS/1 e &EMA/1)

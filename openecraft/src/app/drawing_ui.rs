@@ -763,6 +763,7 @@ impl App {
         let mut rename: Option<(String, String)> = None;
         let mut refused: Option<&'static str> = None;
         let mut remove: Option<String> = None;
+        let mut moved: Option<(usize, bool)> = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             egui::Grid::new("layers").num_columns(6).striped(true).show(ui, |ui| {
                 ui.label("");
@@ -779,13 +780,21 @@ impl App {
                 for (i, l) in self.session.prj.legacy_mut().layers.iter_mut().enumerate() {
                     // Hidden or locked layers cannot take new items.
                     let usable = l.visible && !l.locked;
-                    ui.add_enabled_ui(usable, |ui| ui.radio_value(&mut self.editor.active_layer, l.name.clone(), ""))
-                        .inner
-                        .on_hover_text(tr("New items go onto this layer"))
-                        .on_disabled_hover_text(tr("A hidden or locked layer cannot take new items"));
+                    ui.horizontal(|ui| {
+                        ui.add_enabled_ui(usable, |ui| ui.radio_value(&mut self.editor.active_layer, l.name.clone(), ""))
+                            .inner
+                            .on_hover_text(tr("New items go onto this layer"))
+                            .on_disabled_hover_text(tr("A hidden or locked layer cannot take new items"));
+                        if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                            moved = Some((i, true));
+                        }
+                        if ui.add_enabled_ui(i + 1 < names.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                            moved = Some((i, false));
+                        }
+                    });
                     // The name is edited in a scratch copy and renamed once on Enter or
                     // when the field is left.
-                    let buffer = ui.make_persistent_id(("layer_name", i));
+                    let buffer = ui.make_persistent_id(("layer_name", &l.name));
                     let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| l.name.clone());
                     let problem = graphics::layer_rename_problem(&names, &l.name, &name);
                     let mut edit = egui::TextEdit::singleline(&mut name).desired_width(90.0);
@@ -857,20 +866,19 @@ impl App {
                 ui.end_row();
             }
         });
-        if let Some((old, new)) = rename {
-            graphics::rename_layer(self.session.prj.legacy_mut(), &old, &new);
-            if self.editor.active_layer == old {
-                self.editor.active_layer = new;
-            }
-        }
+        let ctx = ui.ctx().clone();
         if let Some(p) = refused {
-            let ctx = ui.ctx().clone();
             self.notify_error(&ctx, tr(p));
         }
-        if let Some(name) = remove {
-            graphics::remove_layer(self.session.prj.legacy_mut(), &name);
-            if self.editor.active_layer == name {
-                self.editor.active_layer.clear();
+        for (name, args) in layer_commands(&names, rename, remove, moved) {
+            if self.named_step(&ctx, name, args.clone()).is_none() {
+                break;
+            }
+            let active = args["layer"] == self.editor.active_layer.as_str();
+            match name {
+                "rename_layer" if active => self.editor.active_layer = args["name"].as_str().unwrap_or_default().into(),
+                "remove_layer" if active => self.editor.active_layer.clear(),
+                _ => {}
             }
         }
         // Selected items on hidden or locked layers are deselected.
@@ -968,6 +976,7 @@ impl App {
         let mut jump = None;
         let mut draw = None;
         let mut rename = None;
+        let mut moved: Option<(String, usize, bool)> = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for c in &self.session.prj.cables {
                 let used = cores.get(c.tag.as_str()).cloned().unwrap_or_default();
@@ -978,17 +987,36 @@ impl App {
                     if ui.selectable_label(target, tr("Draw cable definition")).on_hover_text(tr("Draw a line across the wires that are cores of this cable")).clicked() {
                         draw = Some(c.tag.clone());
                     }
-                    let mut used = used.clone();
-                    used.sort_by(|a, b| natural_cmp(&a.0, &b.0));
-                    for (core, pi, wid) in &used {
-                        let page = structure::page_full_name(&self.session.prj.pages[*pi]);
-                        if ui.link(tr_fmt!("{}  ›  page {}", core, page)).clicked() {
+                    let pages = &self.session.prj.pages;
+                    let mut link = |ui: &mut egui::Ui, (core, pi, wid): &(String, usize, u64)| {
+                        if ui.link(tr_fmt!("{}  ›  page {}", core, structure::page_full_name(&pages[*pi]))).clicked() {
                             jump = Some((*pi, *wid));
                         }
+                    };
+                    // The cores in their order, which the next wires take; each with its wires.
+                    let list = c.core_list();
+                    let rows = core_wires(&list, &used);
+                    for (i, core) in list.iter().enumerate() {
+                        ui.horizontal_wrapped(|ui| {
+                            if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                                moved = Some((c.tag.clone(), i, true));
+                            }
+                            if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                                moved = Some((c.tag.clone(), i, false));
+                            }
+                            if !used.iter().any(|u| &u.0 == core) {
+                                ui.weak(tr_fmt!("{}  (free)", core));
+                            } else if rows[i].is_empty() {
+                                // A designation the cable has again: its wires are listed at the first one.
+                                ui.weak(core.as_str());
+                            }
+                            rows[i].iter().for_each(|w| link(ui, w));
+                        });
                     }
-                    for free in c.core_list().iter().filter(|k| !used.iter().any(|u| &u.0 == *k)) {
-                        ui.weak(tr_fmt!("{}  (free)", free));
-                    }
+                    // Wires with a core the cable does not have come after them.
+                    let mut other: Vec<_> = used.iter().filter(|u| !list.contains(&u.0)).collect();
+                    other.sort_by(|a, b| natural_cmp(&a.0, &b.0));
+                    other.into_iter().for_each(|w| link(ui, w));
                     for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
                         let page = structure::page_full_name(&self.session.prj.pages[*pi]);
                         if ui.link(tr_fmt!("Cable definition on page {}", page)).clicked() {
@@ -1015,6 +1043,10 @@ impl App {
             self.editor.set_tool(Tool::CableDef);
         }
         if let Some(id) = rename { self.open_cable_rename(id); }
+        let step = moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
+        if let Some(((core, before), cable)) = step {
+            self.named_step(&ui.ctx().clone(), "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
+        }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
         }
@@ -1078,3 +1110,34 @@ impl App {
         }
     }
 }
+
+/// The commands the Layers pane runs after a frame (`names` the layers as drawn), in order:
+/// the rename first, then the move and the delete with the names after it, as the click on
+/// a row's button also ends the editing of a name in the same frame.
+fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Option<String>, moved: Option<(usize, bool)>) -> Vec<(&'static str, serde_json::Value)> {
+    let (mut names, mut remove, mut out) = (names.to_vec(), remove, Vec::new());
+    if let Some((old, new)) = rename {
+        names.iter_mut().filter(|n| **n == old).for_each(|n| n.clone_from(&new));
+        remove = remove.map(|r| if r == old { new.clone() } else { r });
+        out.push(("rename_layer", serde_json::json!({ "layer": old, "name": new })));
+    }
+    if let Some((layer, before)) = moved.and_then(|(i, up)| list_step(&names, i, up)) {
+        out.push(("move_layer", super::plugins_ui::move_args(serde_json::json!({ "layer": layer }), before)));
+    }
+    if let Some(name) = remove {
+        out.push(("remove_layer", serde_json::json!({ "layer": name })));
+    }
+    out
+}
+
+/// The wires (core, page, wire id) the cable navigator lists at each core of `list`: a
+/// designation the cable has more than once lists its wires at its first core only.
+fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<&'a (String, usize, u64)>> {
+    list.iter()
+        .enumerate()
+        .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests;

@@ -403,6 +403,7 @@ No page {}	Geen pagina {}
 No part {}	Geen artikel {}
 No part {} in the project	Geen artikel {} in het project
 No parts found	Geen artikelen gevonden
+No planned device {}	Geen gepland apparaat {}
 No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
 No protective measure of its own	Geen eigen beschermingsmaatregel
@@ -825,6 +826,7 @@ normal	normaal
 not bonded	niet aangesloten
 not connected	niet aangesloten
 open	open
+page {}	pagina {}
 pcs	st.
 portrait	staand
 rejected	afgewezen

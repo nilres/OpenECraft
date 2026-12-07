@@ -248,3 +248,44 @@ fn text_bounds_follow_the_text_style_of_the_layer() {
     prj.layers[0].text_size = 0.0;
     assert!(styled.width() > openecraft_core::render::text_bounds(&prj, 0, &t).width());
 }
+
+#[test]
+fn layers_are_moved_by_name() {
+    let mut prj = Project::default();
+    for name in ["A", "B", "C"] {
+        prj.layers.push(Layer::new(name));
+    }
+    let names = |prj: &Project| prj.layers.iter().map(|l| l.name.clone()).collect::<Vec<_>>();
+    move_layer(&mut prj, "C", Some("A")).unwrap();
+    assert_eq!(names(&prj), ["C", "A", "B"]);
+    move_layer(&mut prj, "C", None).unwrap();
+    assert_eq!(names(&prj), ["A", "B", "C"]);
+    move_layer(&mut prj, "B", Some("B")).unwrap();
+    assert_eq!(names(&prj), ["A", "B", "C"]);
+    assert_eq!(move_layer(&mut prj, "X", None).unwrap_err(), "No layer X");
+    assert_eq!(move_layer(&mut prj, "A", Some("X")).unwrap_err(), "No layer X");
+    assert!(move_layer(&mut prj, "", None).is_err(), "the default layer is not in the list");
+    assert_eq!(names(&prj), ["A", "B", "C"]);
+}
+
+#[test]
+fn only_layers_with_a_name_can_be_renamed_or_removed() {
+    let mut prj = Project::default();
+    prj.layers.push(Layer::new("A"));
+    prj.pages[0].texts.push(TextItem { id: 5, layer: "Used".into(), ..Default::default() });
+    assert_eq!(layer_problem(&prj, "A"), None);
+    assert_eq!(layer_problem(&prj, "Used"), None, "a layer only used by items");
+    assert!(layer_problem(&prj, "").is_some());
+    assert!(layer_problem(&prj, "X").is_some());
+}
+
+/// #577 review: rename and remove took a layer only items use, the move refused it.
+#[test]
+fn a_layer_only_items_use_is_defined_and_moved() {
+    let mut prj = Project::default();
+    prj.layers.push(Layer::new("A"));
+    prj.pages[0].texts.push(TextItem { id: 5, layer: "Used".into(), ..Default::default() });
+    move_layer(&mut prj, "Used", Some("A")).unwrap();
+    let names: Vec<_> = prj.layers.iter().map(|l| l.name.as_str()).collect();
+    assert_eq!(names, ["Used", "A"]);
+}

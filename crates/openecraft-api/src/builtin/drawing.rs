@@ -17,7 +17,7 @@ use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, macro_boxes, render, routing};
+use openecraft_core::{cabledef, conndef, graphics, macro_boxes, render, routing};
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -317,6 +317,52 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
         ],
         run: |c, a| c.edit(|p| update_text(p, a)),
+    },
+    CtxSpec {
+        name: "move_layer",
+        help: tr_const!("Moves a layer before another layer; the order is the one of the layer list"),
+        params: &[
+            param("layer", Kind::Str, tr_const!("Layer name")),
+            optional("before", Kind::Str, tr_const!("Layer to put it before; without it: at the end")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                graphics::move_layer(prj, a.req("layer"), a.str("before"))?;
+                Ok(layers_json(prj))
+            })
+        },
+    },
+    CtxSpec {
+        name: "rename_layer",
+        help: tr_const!("Renames a layer together with the layer of its items"),
+        params: &[param("layer", Kind::Str, tr_const!("Layer name")), param("name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                let (old, new) = (a.req("layer"), a.req("name"));
+                if let Some(problem) = graphics::layer_problem(prj, old) {
+                    return Err(problem);
+                }
+                if let Some(problem) = graphics::layer_rename_problem(&graphics::layer_names(prj), old, new) {
+                    return Err(tr(problem).to_string());
+                }
+                graphics::rename_layer(prj, old, new);
+                Ok(layers_json(prj))
+            })
+        },
+    },
+    CtxSpec {
+        name: "remove_layer",
+        help: tr_const!("Removes a layer; its items move to the default layer"),
+        params: &[param("layer", Kind::Str, tr_const!("Layer name"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                if let Some(problem) = graphics::layer_problem(prj, a.req("layer")) {
+                    return Err(problem);
+                }
+                graphics::remove_layer(prj, a.req("layer"));
+                Ok(layers_json(prj))
+            })
+        },
     },
     CtxSpec {
         name: "move_items",
@@ -1334,6 +1380,11 @@ fn add_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let out = text_json(&t);
     prj.pages[i].texts.push(t);
     Ok(out)
+}
+
+/// The names of the layers in their order, those only items use after the defined ones.
+fn layers_json(prj: &Project) -> Value {
+    json!({ "layers": graphics::layer_names(prj) })
 }
 
 fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {

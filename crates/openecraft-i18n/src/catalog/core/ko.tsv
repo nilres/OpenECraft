@@ -336,6 +336,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	동바 {}: {} mm�
 Copper bar {}: {} mm are too thick for {}	동바 {}: {} mm는 {}에 비해 너무 두껍습니다
 Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}개가 필요합니다
 Copper-bonded steel	동피복강
+Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	페이지 {}의 모서리가 연결선과 맞지 않습니다: 두 방향에 각각 하나의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
@@ -1066,11 +1067,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘�
 New own item of the visual inspection	외관 검사의 새 자체 항목
 Nibbling	니블링
 No connection {}	연결 {} 없음
+No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
 No known column in the header row	머리글 행에 알려진 열이 없습니다
+No layer {}	레이어 {} 없음
 No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No page with id {}	ID가 {}인 페이지가 없습니다

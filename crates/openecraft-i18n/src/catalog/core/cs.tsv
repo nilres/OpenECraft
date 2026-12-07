@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Měděná přípo
 Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je příliš silná pro {}
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
 Copper-bonded steel	Poměděná ocel
+Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Roh na straně {} neodpovídá svým vodičům: potřebuje jeden vodič v každém ze svých dvou směrů a žádný připojovací bod v místě
@@ -1108,11 +1109,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče mu
 New own item of the visual inspection	Nový vlastní bod prohlídky
 Nibbling	Prostřihování
 No connection {}	Žádné spojení {}
+No core {} on cable {}	Žádná žíla {} na kabelu {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Na plochách, kterými může kabel vystupovat, není volné místo pro vývodku: uvolněte místo nebo přidejte přírubu kabelových vstupů
 No identifying letter for the device tag.	Žádné kódové písmeno pro označení přístroje.
 No known column in the header row	V záhlaví není žádný známý sloupec
+No layer {}	Žádná vrstva {}
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}

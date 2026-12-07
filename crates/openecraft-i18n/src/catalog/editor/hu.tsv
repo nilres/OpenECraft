@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
+Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	A folyamattechnika bővítmén
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
+The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	A vezetékek 
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
 Theme	Téma
+There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
+There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
@@ -2969,7 +2973,6 @@ not translated into {}	nincs lefordítva erre: {}
 only here: taking over removes it	csak itt: az átvétel eltávolítja
 only there: taking over adds it	csak ott: az átvétel hozzáadja
 own class	saját osztály
-page {}	{}. oldal
 part number	cikkszám
 part {} not found	a(z) {} alkatrész nem található
 per designation (&EFS/1 and &EMA/1)	jelölésenként (&EFS/1 és &EMA/1)

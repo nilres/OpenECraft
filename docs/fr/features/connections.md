@@ -23,7 +23,9 @@ fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde coul
 Définitions de câble (repère, type, conducteurs, section, longueur, article du
 groupe de produits *Câbles*). Les fils sont affectés à des conducteurs (plusieurs fils à
 la fois reçoivent les conducteurs libres dans l'ordre, les fils d'une même liaison
-partagent un conducteur) ; les conducteurs et le repère du câble sont montrés sur le
+partagent un conducteur ; *Monter* et *Descendre* du navigateur des câbles, ou
+`move_cable_core`, changent l'ordre des conducteurs, et donc le conducteur libre que reçoit
+le fil suivant, tandis que les fils gardent le leur) ; les conducteurs et le repère du câble sont montrés sur le
 schéma, avec un trait en travers du fil là où une ligne de définition de câble du câble
 le croise (sinon à 30 % du fil). La désignation du conducteur et le repère du câble d'un
 fil sélectionné peuvent être glissés en place et gardent leur décalage à partir de là ;

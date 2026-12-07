@@ -72,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Поле или свой
 File content instead of a file	Содержимое файла вместо файла
 File id (see the attachments of parts_get)	ID файла (см. attachments в parts_get)
 File name in the vault	Имя файла в хранилище
+File of a project folder or split project	Файл папки проекта или разделённого проекта
 File of the common ancestor (%O of git)	Файл общего предка (%O в git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Файл другой программы, например проект Elektroplanung (.epr)
 File of the other side (%B of git)	Файл другой стороны (%B в git)
@@ -80,8 +81,11 @@ File to embed	Файл для встраивания
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Файл, в который сохраняется проект (.oec; .oecproj: папка проекта; .oecp: разделённый проект в папке файла)
 File to upload	Выгружаемый файл
 File to write	Записываемый файл
+Files of a project folder or split project, separated by ';'	Файлы папки проекта или разделённого проекта через ';'
+Files that do not read as their type ({}): {}	Файлы, которые не читаются как их тип ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Ищет проекты в базе данных проектов или папке: условия через ';', каждое в виде ключ=значение, ключ~текст или простой текст
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Ищет элементы Vault для изделий проекта (по номеру элемента или свойству Part Number) и выводит изменения ID позиции, ревизии и состояния жизненного цикла; с apply они принимаются
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Находит файлы и строки устройства: полное обозначение, например =PLANT+CAB1-K1, или обозначение без структуры, например -K1, для каждого устройства с этим именем
 Folder id (default root)	ID папки (по умолчанию root)
 Folder with project files	Папка с файлами проектов
 Folder with project files (instead of a database; default: the current folder)	Папка с файлами проектов (вместо базы данных; по умолчанию: текущая папка)
@@ -91,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Дополн
 GSDML or ESI file	Файл GSDML или ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Создаёт лист схемы для каждого запланированного устройства, у которого есть макрос листа и которого ещё нет на схеме
 Generates the pages of the report blocks again (replacing the pages they generated before)	Заново создаёт листы блоков отчётов (заменяя ранее созданные ими листы)
+Give a device tag	Укажите обозначение устройства
 Give either template or path	Укажите либо template, либо path
+Give the project (path) or its files (files)	Укажите проект (path) или его файлы (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Height in mm; the image keeps its aspect ratio inside	Высота в мм; изображение сохраняет внутри свои пропорции
@@ -160,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Не�
 Not a valid catalog: {}	Недопустимый каталог: {}
 Not a valid part: {}	Недопустимое изделие: {}
 Not connected to a vault: use vault_connect first	Нет подключения к хранилищу Vault: сначала используйте vault_connect
+Not in the canonical form ({}): {}	Не в канонической форме ({}): {}
 Nothing to change: pass set, remove, replace or rename	Нечего изменять: укажите set, remove, replace или rename
 Number of hits to skip	Число пропускаемых результатов
 Only show the changes, write nothing	Только показать изменения, ничего не записывать
@@ -203,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Файл проекта, который получает листы
 Project file to write (default: the file itself; archives: next to it as .oec)	Записываемый файл проекта (по умолчанию: сам файл; архивы: рядом с ним как .oec)
 Project files, separated by ';'	Файлы проектов через ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Папка проекта, её файл .oecproj или индекс разделённого проекта (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Папка проекта, её файл .oecproj или индекс разделённого проекта (.oecp): все его файлы
 Properties to remove, separated by ','	Удаляемые свойства через ','
 Properties to rename (old name: new name)	Переименовываемые свойства (старое имя: новое имя)
 Property {} needs a text or a number	Свойству {} нужен текст или число
@@ -246,6 +255,7 @@ Segment path (default: all segments)	Путь сегмента (по умолч�
 Server URL, e.g. http://127.0.0.1:8090	URL сервера, например http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Задаёт сервер изделий (URL и маркер доступа или пользователь и пароль) и показывает его состояние
 Settings scheme file (JSON)	Файл схемы настроек (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Показывает файл папки проекта или разделённого проекта с именем после каждого ID объекта (обозначение устройства и кабеля, имя листа, номер провода, обозначение структуры)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Показывает таблицу (устройства, соединения, клеммы, кабели, штекеры, ПЛК, листы или изделия) с её строками; ключ строки служит для её изменения
 Shows the changes of a part on the parts server, or the part as of one change	Показывает изменения изделия на сервере изделий или изделие в состоянии на момент изменения
 Shows the favorites of the signed in user, optionally adding or removing a part	Показывает избранное вошедшего пользователя и при необходимости добавляет или удаляет изделие
@@ -310,8 +320,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecproj (папка проекта в собственной папке), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект
 Write the table as CSV to this file	Записать таблицу в этот файл в формате CSV
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ничего не записывает: перечисляет файлы не в канонической форме и завершается с ошибкой, если они есть
 Writes the check scheme of the project (checks switched off, message levels) to a file	Записывает схему проверки проекта (отключённые проверки, уровни сообщений) в файл
 Writes the embedded file of a document page	Записывает встроенный файл листа документа
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Записывает файлы папки проекта или разделённого проекта в той форме, в которой их пишет редактор, не меняя их содержимого: одно свойство на строку, а в файлах, которые драйвер слияния читает по их типу (листы, устройства, кабели, ...), ключи в порядке записи и значения по умолчанию опущены. Для файлов, изменённых вручную или агентом
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Записывает проект в архив (.oecz: проект, манифест, внедрённые файлы, при необходимости PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Записывает определения свойств, определения функций и схемы проекта в файл библиотеки
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Записывает настройки проекта (нумерация проводов, потенциалы, параметры и цвета проводов по умолчанию, маркировка, параметры шлангов по умолчанию, перекрёстные ссылки, схема проверки) в файл
@@ -320,14 +332,21 @@ csv (default) or eplan_xml	csv (по умолчанию) или eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad или freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad или exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach нужны адрес и маркер редактора (настройки ИИ-помощника): --attach <url> --token <token> или OPENECRAFT_EDITOR_URL и OPENECRAFT_EDITOR_TOKEN
+on page {}	на листе {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nПередаёт сообщения серверу MCP запущенного редактора (адрес и маркер в настройках его ИИ-помощника, также OPENECRAFT_EDITOR_URL и OPENECRAFT_EDITOR_TOKEN): агент работает с проектом, открытым в редакторе.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nПоказывает версию командной строки (также --version или -V)\n
+section {}	раздел {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo и redo работают только в сеансе MCP: командная строка открывает проект заново для каждой команды
 user or group	user или group
+wire {} on page {}	провод {} на листе {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — это архив, он не изменяется: сохраните проект как файл проекта (save_project --path <file>.oec) или преобразуйте архив (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — это архив: укажите путь, чтобы сохранить проект как файл проекта
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} имеет устаревший формат файла {} и не записывается: сначала преобразуйте его в формат {} с помощью convert_project (оригинал сохраняется рядом)
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} имеет устаревший формат файла {} и не записывается: откройте или сохраните его с upgrade, чтобы записать в формате {} (оригинал сохраняется рядом)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} имеет устаревший формат файла {}: укажите upgrade, чтобы перезаписать его в формате {} (оригинал сохраняется рядом)
+{} is no file of a project folder or split project	{} не является файлом папки проекта или разделённого проекта
+{} is no project folder or split project	{} не является папкой проекта или разделённым проектом
 {} is not a device of the circuit	{} не является устройством схемы
+{} on page {}	{} на листе {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записан более старой версией: откройте его в редакторе или в командной строке и сохраните один раз, затем запустите fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}

@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Koperrail {}: {} 
 Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
+Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
@@ -1107,11 +1108,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutrale geleiders m
 New own item of the visual inspection	Nieuw eigen punt van de visuele inspectie
 Nibbling	Nibbelen
 No connection {}	Geen verbinding {}
+No core {} on cable {}	Geen ader {} op kabel {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
 No known column in the header row	Geen bekende kolom in de koprij
+No layer {}	Geen laag {}
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No page with id {}	Geen pagina met de ID {}

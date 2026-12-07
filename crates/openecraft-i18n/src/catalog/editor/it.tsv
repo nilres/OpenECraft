@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Sezione, vista esp
 See-through PV modules	Moduli FV trasparenti
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista sulle facce di accoppiamento; i colori sono quelli dei fili e dei conduttori del cavo ai pin.
 Segment {}	Segmento {}
+Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
 Segments	Tratti
 Segregation	Separazione
 Segregation factor	Fattore di separazione
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	Il plugin dell'ingegneria di p
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
 The point's coordinates in the coordinate reference system	Le coordinate del punto nel sistema di riferimento delle coordinate
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
+The pre-planning plugin is switched off	Il plugin di preprogettazione è disattivato
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project changed since the search.	Il progetto è cambiato dopo la ricerca.
 The project check	La verifica del progetto
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	I conduttori 
 The wires of the connection take these values again	I conduttori del collegamento assumono di nuovo questi valori
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
+There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
 Thickness	Spessore
 Thinner air needs more air flow	L'aria più rarefatta richiede una maggiore portata d'aria
@@ -2969,7 +2973,6 @@ not translated into {}	non tradotto in {}
 only here: taking over removes it	solo qui: l'acquisizione lo rimuove
 only there: taking over adds it	solo lì: l'acquisizione lo aggiunge
 own class	classe propria
-page {}	pagina {}
 part number	codice articolo
 part {} not found	articolo {} non trovato
 per designation (&EFS/1 and &EMA/1)	per designazione (&EFS/1 e &EMA/1)

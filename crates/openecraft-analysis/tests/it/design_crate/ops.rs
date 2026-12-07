@@ -1176,3 +1176,39 @@ fn clips_turn_and_mirror_with_their_symbols_and_connection_objects() {
     turned.transform(1, false);
     assert_eq!((turned.symbols[0].rot, turned.junctions[0].dir), (2, TeeDir::Left));
 }
+#[test]
+fn a_moved_core_keeps_its_wires_and_the_next_wire_takes_the_new_order() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "BN BK GY GNYE".into(), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 10, a: p(0.0, 0.0), b: p(0.0, 9.0), cable: "-W1".into(), core: "BK".into(), ..Default::default() });
+    move_cable_core(&mut prj, "-W1", "GNYE", Some("BN")).unwrap();
+    assert_eq!(prj.cables[0].cores, "GNYE BN BK GY");
+    move_cable_core(&mut prj, "-W1", " BK ", None).unwrap();
+    assert_eq!(prj.cables[0].cores, "GNYE BN GY BK");
+    assert_eq!(prj.pages[0].wires[0].core, "BK");
+    prj.pages[0].wires.push(Wire { id: 11, a: p(40.0, 10.0), b: p(40.0, 30.0), ..Default::default() });
+    assert_eq!(assign_cores(&mut prj, 0, &BTreeSet::from([11]), "-W1"), 1);
+    assert_eq!(prj.pages[0].wires[1].core, "GNYE");
+    assert_eq!(move_cable_core(&mut prj, "-W1", "RD", None).unwrap_err(), "No core RD on cable -W1");
+    assert_eq!(move_cable_core(&mut prj, "-W1", "BN", Some("RD")).unwrap_err(), "No core RD on cable -W1");
+    assert_eq!(move_cable_core(&mut prj, "-W9", "BN", None).unwrap_err(), "No cable -W9");
+    assert_eq!(prj.cables[0].cores, "GNYE BN GY BK");
+}
+
+/// #577 review: with a designation twice the first core moved, not the one clicked.
+#[test]
+fn a_core_designation_the_cable_has_twice_is_not_moved() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "BK BK GY".into(), ..Default::default() });
+    assert_eq!(move_cable_core(&mut prj, "-W1", "GY", Some("BK")).unwrap_err(), "Core BK occurs more than once on cable -W1");
+    assert_eq!(move_cable_core(&mut prj, "-W1", "BK", None).unwrap_err(), "Core BK occurs more than once on cable -W1");
+    assert_eq!(prj.cables[0].cores, "BK BK GY");
+    let cores = prj.cables[0].core_list();
+    assert_eq!(core_step(&cores, 2, true), None, "GY up would go before a BK");
+    assert_eq!(core_step(&cores, 1, false), None);
+    assert_eq!(core_step(&cores, 0, false), None);
+    let cores: Vec<String> = ["BK", "GY", "BN"].map(String::from).to_vec();
+    assert_eq!(core_step(&cores, 2, true), Some(("BN".into(), Some("GY".into()))));
+}

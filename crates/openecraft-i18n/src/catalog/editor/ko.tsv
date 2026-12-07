@@ -2225,6 +2225,7 @@ Section, exploded view and dimensions below belong to view 1.	아래의 단면, 
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
+Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
 Segments	구간
 Segregation	분리
 Segregation factor	분리 계수
@@ -2571,6 +2572,7 @@ The plugin of process engineering is switched off	프로세스 엔지니어링 �
 The plugin of the simulation is switched off	시뮬레이션 플러그인이 꺼져 있습니다
 The point's coordinates in the coordinate reference system	좌표 참조계에서의 점의 좌표
 The post; its accessories are the table beams, rails and clamps	말뚝; 부속품은 가대 보, 레일과 클램프입니다
+The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있습니다
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사
@@ -2616,6 +2618,8 @@ The wires get the free cores of the cable in order (left to right)	전선은 케
 The wires of the connection take these values again	연결의 전선이 이 값을 다시 받습니다
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.
 Theme	테마
+There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
+There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
 Thickness	두께
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다
@@ -2918,7 +2922,6 @@ not translated into {}	{}(으)로 번역되지 않음
 only here: taking over removes it	여기에만 있음: 가져오면 제거됨
 only there: taking over adds it	저기에만 있음: 가져오면 추가됨
 own class	자체 클래스
-page {}	페이지 {}
 part number	부품 번호
 part {} not found	부품 {}을(를) 찾을 수 없음
 per designation (&EFS/1 and &EMA/1)	식별자별(&EFS/1 및 &EMA/1)

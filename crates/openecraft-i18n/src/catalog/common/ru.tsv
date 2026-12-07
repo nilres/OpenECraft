@@ -403,6 +403,7 @@ No page {}	Нет листа {}
 No part {}	Нет изделия {}
 No part {} in the project	Нет изделия {} в проекте
 No parts found	Изделия не найдены
+No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No protective measure of its own	Без собственной меры защиты
@@ -826,6 +827,7 @@ normal	обычный
 not bonded	не подключён
 not connected	не подключено
 open	открыто
+page {}	лист {}
 pcs	шт.
 portrait	книжная
 rejected	отклонено

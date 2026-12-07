@@ -403,6 +403,7 @@ No page {}	Žádná stránka {}
 No part {}	Žádný artikl {}
 No part {} in the project	Žádný díl {} v projektu
 No parts found	Nebyly nalezeny žádné artikly
+No planned device {}	Žádný plánovaný přístroj {}
 No plug {}	Žádný konektor {}
 No project is open: use open_project or new_project first	Není otevřen žádný projekt: nejprve použijte open_project nebo new_project
 No protective measure of its own	Žádné vlastní ochranné opatření
@@ -826,6 +827,7 @@ normal	normální
 not bonded	nepospojeno
 not connected	nepřipojeno
 open	otevřený
+page {}	stránka {}
 pcs	ks
 portrait	na výšku
 rejected	zamítnuto

@@ -72,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Fält eller egenskap var
 File content instead of a file	Filinnehåll i stället för en fil
 File id (see the attachments of parts_get)	Fil-ID (se attachments i parts_get)
 File name in the vault	Filnamn i valvet
+File of a project folder or split project	Fil i en projektmapp eller ett delat projekt
 File of the common ancestor (%O of git)	Den gemensamma förfaderns fil (%O i git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Fil från det andra programmet, t.ex. ett projekt från Elektroplanung (.epr)
 File of the other side (%B of git)	Den andra sidans fil (%B i git)
@@ -80,8 +81,11 @@ File to embed	Fil att bädda in
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Fil som projektet sparas i (.oec; .oecproj: en projektmapp; .oecp: ett delat projekt i filens mapp)
 File to upload	Fil som ska laddas upp
 File to write	Fil som ska skrivas
+Files of a project folder or split project, separated by ';'	Filer i en projektmapp eller ett delat projekt, åtskilda med ';'
+Files that do not read as their type ({}): {}	Filer som inte kan läsas som sin typ ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Söker projekt i projektdatabasen eller en mapp: termer åtskilda med ';', var och en nyckel=värde, nyckel~text eller vanlig text
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Söker Vault-objekten för projektartiklarna (via objektnummer eller egenskapen Part Number) och listar ändringarna av artikel-ID, revision och livscykelstatus; med apply överförs de
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Hittar filerna och raderna för en apparat: en fullständig beteckning som =PLANT+CAB1-K1, eller en beteckning utan struktur som -K1 för varje apparat med det namnet
 Folder id (default root)	Mapp-ID (standard root)
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
@@ -91,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Ytterligare 
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererar en schemasida för varje planerad apparat som har ett sidmakro och ännu inte finns i kretsschemat
 Generates the pages of the report blocks again (replacing the pages they generated before)	Genererar sidorna för rapportblocken på nytt (ersätter de sidor de genererade tidigare)
+Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
+Give the project (path) or its files (files)	Ange projektet (path) eller dess filer (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Height in mm; the image keeps its aspect ratio inside	Höjd i mm; bilden behåller sitt bildförhållande inuti
@@ -160,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen
 Not a valid catalog: {}	Ingen giltig katalog: {}
 Not a valid part: {}	Inte en giltig artikel: {}
 Not connected to a vault: use vault_connect first	Inte ansluten till ett vault: använd vault_connect först
+Not in the canonical form ({}): {}	Inte i kanonisk form ({}): {}
 Nothing to change: pass set, remove, replace or rename	Inget att ändra: ange set, remove, replace eller rename
 Number of hits to skip	Antal träffar att hoppa över
 Only show the changes, write nothing	Visa bara ändringarna, skriv ingenting
@@ -203,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Projektfil som får sidorna
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektfil som ska skrivas (standard: själva filen; arkiv: bredvid som .oec)
 Project files, separated by ';'	Projektfiler, åtskilda med ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Projektmapp, dess .oecproj-fil eller index för ett delat projekt (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektmapp, dess .oecproj-fil eller index för ett delat projekt (.oecp): alla dess filer
 Properties to remove, separated by ','	Egenskaper som ska tas bort, åtskilda med ','
 Properties to rename (old name: new name)	Egenskaper som ska byta namn (gammalt namn: nytt namn)
 Property {} needs a text or a number	Egenskapen {} kräver en text eller ett tal
@@ -246,6 +255,7 @@ Segment path (default: all segments)	Segmentsökväg (standard: alla segment)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, t.ex. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Anger artikelservern (URL och åtkomsttoken, eller användare och lösenord) och visar dess status
 Settings scheme file (JSON)	Inställningsschemafil (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Visar en fil i en projektmapp eller ett delat projekt med namnet efter varje objekt-ID (apparat- och kabelbeteckning, sidnamn, ledningsnummer, strukturbeteckning)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Visar en tabell (apparater, förbindelser, plintar, kablar, kontaktdon, PLC, sidor eller artiklar) med dess rader; en rads nyckel används för att ändra den
 Shows the changes of a part on the parts server, or the part as of one change	Visar ändringarna av en artikel på artikelservern, eller artikeln som den var vid en ändring
 Shows the favorites of the signed in user, optionally adding or removing a part	Visar den inloggade användarens favoriter och lägger valfritt till eller tar bort en artikel
@@ -310,8 +320,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecproj (projektmapp i en egen mapp), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beräknar värdena i en projektmall för de angivna parametrarna (märkström, inställningsområden, artiklar) utan att starta ett projekt
 Write the table as CSV to this file	Skriv tabellen som CSV till den här filen
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Skriver ingenting: listar filerna som inte är i kanonisk form och misslyckas om det finns några
 Writes the check scheme of the project (checks switched off, message levels) to a file	Skriver projektets kontrollschema (avstängda kontroller, meddelandenivåer) till en fil
 Writes the embedded file of a document page	Skriver den inbäddade filen för en dokumentsida
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Skriver filerna i en projektmapp eller ett delat projekt i den form editorn skriver dem, utan att ändra innehållet: en egenskap per rad och, i filerna som sammanslagningsdrivrutinen läser efter deras typ (sidor, apparater, kablar, ...), nycklarna i skrivarens ordning och standardvärdena utelämnade. För filer som redigerats för hand eller av en agent
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Skriver projektet till ett arkiv (.oecz: projekt, manifest, inbäddade filer, valfritt en PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Skriver projektets egenskapsdefinitioner, funktionsdefinitioner och scheman som en biblioteksfil
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Skriver projektets inställningar (ledningsnumrering, potentialer, standardvärden och färger för ledningar, märkning, standardvärden för slangar, korsreferenser, kontrollschema) till en fil
@@ -320,14 +332,21 @@ csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad eller exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach behöver redigerarens adress och token (AI-assistentens inställningar): --attach <url> --token <token> eller OPENECRAFT_EDITOR_URL och OPENECRAFT_EDITOR_TOKEN
+on page {}	på sida {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nSkickar vidare meddelandena till MCP-servern i den körande redigeraren (adress och token i dess AI-assistents inställningar, även OPENECRAFT_EDITOR_URL och OPENECRAFT_EDITOR_TOKEN): agenten arbetar med projektet som är öppet i redigeraren.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nVisar kommandoradens version (även --version eller -V)\n
+section {}	avsnitt {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo och redo fungerar bara i en MCP-session: kommandoraden öppnar projektet på nytt för varje kommando
 user or group	user eller group
+wire {} on page {}	ledning {} på sida {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} har det äldre filformatet {} och skrivs inte: konvertera det först till format {} med convert_project (originalet behålls bredvid)
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} har det äldre filformatet {} och skrivs inte: öppna eller spara det med upgrade för att skriva det i format {} (originalet behålls bredvid)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} har det äldre filformatet {}: ange upgrade för att skriva över det i format {} (originalet behålls bredvid)
+{} is no file of a project folder or split project	{} är ingen fil i en projektmapp eller ett delat projekt
+{} is no project folder or split project	{} är ingen projektmapp och inget delat projekt
 {} is not a device of the circuit	{} är ingen apparat i kretsen
+{} on page {}	{} på sida {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} skrevs av en äldre version: öppna det med editorn eller kommandoraden och spara det en gång, kör sedan fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}

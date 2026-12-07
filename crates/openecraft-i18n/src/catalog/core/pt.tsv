@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra de cobre {}
 Copper bar {}: {} mm are too thick for {}	Barra de cobre {}: {} mm é espesso demais para {}
 Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam de {} dobras
 Copper-bonded steel	Aço cobreado
+Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
@@ -1108,11 +1109,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutro
 New own item of the visual inspection	Novo item próprio da inspeção visual
 Nibbling	Roedura
 No connection {}	Nenhuma conexão {}
+No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
 No document embedded - choose a file in the page properties	Nenhum documento incorporado - escolha um arquivo nas propriedades da página
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Não há lugar livre para um prensa-cabo nas faces por onde o cabo pode sair: abra espaço ou adicione uma flange de entrada de cabos
 No identifying letter for the device tag.	Nenhuma letra de identificação para o identificador de dispositivo.
 No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalho
+No layer {}	Nenhuma camada {}
 No option {}	Nenhuma opção {}
 No page or page item with id {}	Nenhuma página ou item de página com o ID {}
 No page with id {}	Nenhuma página com o ID {}

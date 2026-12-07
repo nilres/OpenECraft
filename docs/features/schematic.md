@@ -304,7 +304,9 @@ polygons (width, colour, dashed, filled), dimensions (aligned / horizontal / ver
 scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
 (navigator › Layers): visible, locked, printed, colour, line type, line weight, text height,
 bold / italic, transparency and plot style name; new items land on the default layer of their kind;
-DXF / DWG export per layer.
+DXF / DWG export per layer. *Move up* and *Move down* change the order of the list (command
+`move_layer`; renaming and deleting are `rename_layer` and `remove_layer`); the order is for
+display only and does not change what draws on top.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 
@@ -388,7 +390,7 @@ to the hits and replaces text in free texts, function texts and descriptions
 Pages (optionally grouped by structure with the descriptions of the
 structure management), devices (select on page, place further functions, rename),
 connections (filter, show, select, add a connection definition), cables (cores in
-use and free, cable definitions, draw a cable definition), layers and the check.
+their order with their wires, *Move up* / *Move down*, cable definitions, draw a cable definition), layers and the check.
 The *Unplaced* tab lists what the project data has but the schematic does not: the
 channels of PLC cards with a device description that have no input / output symbol
 (with their address), and the functions of the assigned parts that no symbol uses

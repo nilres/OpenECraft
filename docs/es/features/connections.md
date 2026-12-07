@@ -23,7 +23,9 @@ dibujan discontinuos en su segundo color.
 Definiciones de cable (identificador, tipo, conductores, sección, longitud, artículo del
 grupo de productos *Cables*). Los hilos se asignan a conductores (varios hilos a la vez
 reciben los conductores libres en orden, los hilos de una misma conexión comparten un
-conductor); los conductores y el identificador del cable se muestran en el esquema, con
+conductor; *Subir* y *Bajar* del navegador de cables, o `move_cable_core`, cambian el orden
+de los conductores, y con él qué conductor libre recibe el hilo siguiente, mientras los hilos
+conservan el suyo); los conductores y el identificador del cable se muestran en el esquema, con
 un trazo sobre el hilo donde lo cruza una línea de definición de cable del cable (si no,
 al 30 % del hilo). La designación del conductor y el identificador del cable de un hilo
 seleccionado se pueden arrastrar a su sitio y conservan su desplazamiento desde allí;

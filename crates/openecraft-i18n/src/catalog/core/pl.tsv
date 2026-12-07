@@ -354,6 +354,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
+Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
@@ -1118,12 +1119,14 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Przewody neutralne m
 New own item of the visual inspection	Nowy własny punkt oględzin
 Nibbling	Nadkrawanie
 No connection {}	Brak połączenia {}
+No core {} on cable {}	Brak żyły {} w kablu {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
 No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urządzenia.
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
+No layer {}	Brak warstwy {}
 No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
 No page with id {}	Brak strony o identyfikatorze {}

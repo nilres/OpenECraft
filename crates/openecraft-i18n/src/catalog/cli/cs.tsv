@@ -72,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Pole nebo vlastnost, jej
 File content instead of a file	Obsah souboru místo souboru
 File id (see the attachments of parts_get)	ID souboru (viz attachments z parts_get)
 File name in the vault	Název souboru v trezoru Vault
+File of a project folder or split project	Soubor složky projektu nebo rozděleného projektu
 File of the common ancestor (%O of git)	Soubor společného předka (%O v gitu)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Soubor jiného programu, např. projekt Elektroplanung (.epr)
 File of the other side (%B of git)	Soubor druhé strany (%B v gitu)
@@ -80,8 +81,11 @@ File to embed	Soubor k vložení
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Soubor, do kterého se projekt ukládá (.oec; .oecproj: složka projektu; .oecp: rozdělený projekt ve složce souboru)
 File to upload	Soubor k nahrání
 File to write	Soubor k zápisu
+Files of a project folder or split project, separated by ';'	Soubory složky projektu nebo rozděleného projektu oddělené ';'
+Files that do not read as their type ({}): {}	Soubory, které nelze přečíst jako jejich typ ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Vyhledá projekty v databázi projektů nebo ve složce: výrazy oddělené ';', každý klíč=hodnota, klíč~text nebo prostý text
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Najde položky Vault artiklů projektu (podle čísla položky nebo vlastnosti Part Number) a vypíše změny ID položky, revize a stavu životního cyklu; s apply se převezmou
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Najde soubory a řádky přístroje: úplné označení, např. =PLANT+CAB1-K1, nebo označení bez struktury, např. -K1, pro každý přístroj s tímto názvem
 Folder id (default root)	ID složky (výchozí root)
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
@@ -91,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Další para
 GSDML or ESI file	Soubor GSDML nebo ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Vygeneruje stránku schématu pro každý plánovaný přístroj, který má makro stránky a ještě není ve schématu
 Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
+Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
+Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho soubory (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Height in mm; the image keeps its aspect ratio inside	Výška v mm; obrázek si v ní zachová poměr stran
@@ -160,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žád
 Not a valid catalog: {}	Není platný katalog: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not connected to a vault: use vault_connect first	Není připojeno k Vault: nejprve použijte vault_connect
+Not in the canonical form ({}): {}	Není v kanonickém tvaru ({}): {}
 Nothing to change: pass set, remove, replace or rename	Není co měnit: zadejte set, remove, replace nebo rename
 Number of hits to skip	Počet výsledků, které se mají přeskočit
 Only show the changes, write nothing	Pouze zobrazit změny, nic nezapisovat
@@ -203,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Soubor projektu, který stránky obdrží
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektový soubor k zápisu (výchozí: samotný soubor; archivy: vedle něj jako .oec)
 Project files, separated by ';'	Projektové soubory oddělené ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp): všechny jeho soubory
 Properties to remove, separated by ','	Vlastnosti k odebrání oddělené ','
 Properties to rename (old name: new name)	Vlastnosti k přejmenování (starý název: nový název)
 Property {} needs a text or a number	Vlastnost {} vyžaduje text nebo číslo
@@ -246,6 +255,7 @@ Segment path (default: all segments)	Cesta segmentu (výchozí: všechny segment
 Server URL, e.g. http://127.0.0.1:8090	Adresa URL serveru, např. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Nastaví server artiklů (URL a přístupový token nebo uživatele a heslo) a zobrazí jeho stav
 Settings scheme file (JSON)	Soubor schématu nastavení (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Zobrazí soubor složky projektu nebo rozděleného projektu s názvem za každým ID objektu (označení přístroje a kabelu, název stránky, číslo vodiče, označení struktury)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Zobrazí tabulku (přístroje, spojení, svorky, kabely, konektory, PLC, stránky nebo artikly) s jejími řádky; řádek se mění pomocí jeho klíče
 Shows the changes of a part on the parts server, or the part as of one change	Zobrazí změny artiklu na serveru artiklů nebo artikl ve stavu jedné změny
 Shows the favorites of the signed in user, optionally adding or removing a part	Zobrazí oblíbené položky přihlášeného uživatele, volitelně přidá nebo odebere artikl
@@ -310,8 +320,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecproj (složka projektu ve vlastní složce), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Vypočítá hodnoty šablony projektu pro zadané parametry (jmenovitý proud, rozsahy nastavení, artikly), aniž by založil projekt
 Write the table as CSV to this file	Zapsat tabulku jako CSV do tohoto souboru
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nic nezapisuje: vypíše soubory, které nejsou v kanonickém tvaru, a selže, pokud nějaké jsou
 Writes the check scheme of the project (checks switched off, message levels) to a file	Zapíše schéma kontroly projektu (vypnuté kontroly, úrovně hlášení) do souboru
 Writes the embedded file of a document page	Zapíše vložený soubor stránky dokumentu
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Zapíše soubory složky projektu nebo rozděleného projektu v tvaru, v jakém je zapisuje editor, beze změny jejich obsahu: jedna vlastnost na řádek a v souborech, které ovladač slučování čte podle jejich typu (stránky, přístroje, kabely, ...), klíče v pořadí zapisovače a výchozí hodnoty vynechané. Pro soubory upravené ručně nebo agentem
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapíše projekt do archivu (.oecz: projekt, manifest, vložené soubory, volitelně PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapíše definice vlastností, definice funkcí a schémata projektu jako soubor knihovny
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapíše nastavení projektu (číslování vodičů, potenciály, výchozí hodnoty a barvy vodičů, popisování, výchozí hodnoty hadic, křížové odkazy, schéma kontroly) do souboru
@@ -320,14 +332,21 @@ csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad nebo exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach potřebuje adresu a token editoru (nastavení asistenta AI): --attach <url> --token <token> nebo OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN
+on page {}	na stránce {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nPředává zprávy serveru MCP běžícího editoru (adresa a token v nastavení jeho asistenta AI, také OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN): agent pracuje na projektu otevřeném v editoru.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nZobrazí verzi příkazového řádku (také --version nebo -V)\n
+section {}	oddíl {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo a redo fungují jen v relaci MCP: příkazový řádek otevírá projekt pro každý příkaz znovu
 user or group	user nebo group
+wire {} on page {}	vodič {} na stránce {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} je ve starším formátu souboru {} a nezapisuje se: nejprve jej převeďte pomocí convert_project na formát {} (originál zůstane zachován vedle)
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} je ve starším formátu souboru {} a nezapisuje se: otevřete nebo uložte jej s upgrade, abyste jej zapsali ve formátu {} (originál zůstane zachován vedle)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} je ve starším formátu souboru {}: zadejte upgrade, abyste jej přepsali ve formátu {} (originál zůstane zachován vedle)
+{} is no file of a project folder or split project	{} není soubor složky projektu ani rozděleného projektu
+{} is no project folder or split project	{} není složka projektu ani rozdělený projekt
 {} is not a device of the circuit	{} není přístrojem obvodu
+{} on page {}	{} na stránce {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak spusťte fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}

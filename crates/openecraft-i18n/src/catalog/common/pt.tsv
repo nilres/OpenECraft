@@ -403,6 +403,7 @@ No page {}	Nenhuma página {}
 No part {}	Nenhuma peça {}
 No part {} in the project	Nenhuma peça {} no projeto
 No parts found	Nenhuma peça encontrada
+No planned device {}	Nenhum dispositivo planejado {}
 No plug {}	Nenhum plugue {}
 No project is open: use open_project or new_project first	Nenhum projeto está aberto: use primeiro open_project ou new_project
 No protective measure of its own	Sem medida de proteção própria
@@ -826,6 +827,7 @@ normal	normal
 not bonded	não equipotencializado
 not connected	não conectado
 open	aberto
+page {}	página {}
 pcs	un.
 portrait	retrato
 rejected	rejeitado

@@ -2264,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Разрез, ра
 See-through PV modules	Прозрачные модули ФЭ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вид со стороны сочленения; цвета соответствуют проводам и жилам кабелей на контактах.
 Segment {}	Сегмент {}
+Segment {} shares its id with another segment and cannot be changed here	Сегмент {} имеет тот же ID, что и другой сегмент, и не может быть изменён здесь
 Segments	Участки
 Segregation	Разделение
 Segregation factor	Коэффициент разделения
@@ -2616,6 +2617,7 @@ The plugin of process engineering is switched off	Плагин технолог�
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
 The post; its accessories are the table beams, rails and clamps	Стойка; её принадлежности — балки стола, рейки и зажимы
+The pre-planning plugin is switched off	Плагин предварительного планирования отключён
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Программа, которую ПЛК выполняет в симуляции (структурированный текст), и его входы, выходы и переменные для наблюдения и задания вручную
 The project changed since the search.	Проект изменился после поиска.
 The project check	Проверка проекта
@@ -2662,6 +2664,8 @@ The wires get the free cores of the cable in order (left to right)	Провод�
 The wires of the connection take these values again	Провода соединения снова получают эти значения
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
+There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
+There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 Thickness	Толщина
 Thinner air needs more air flow	Разреженный воздух требует большего расхода воздуха
@@ -2968,7 +2972,6 @@ not translated into {}	не переведено на {}
 only here: taking over removes it	только здесь: при переносе удаляется
 only there: taking over adds it	только там: при переносе добавляется
 own class	собственный класс
-page {}	лист {}
 part number	номер изделия
 part {} not found	изделие {} не найдено
 per designation (&EFS/1 and &EMA/1)	по обозначениям (&EFS/1 и &EMA/1)

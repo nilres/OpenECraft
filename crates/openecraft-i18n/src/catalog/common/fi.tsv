@@ -403,6 +403,7 @@ No page {}	Sivua {} ei ole
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
 No parts found	Osia ei löytynyt
+No planned device {}	Suunniteltua laitetta {} ei ole
 No plug {}	Ei pistoliitintä {}
 No project is open: use open_project or new_project first	Projektia ei ole avattu: käytä ensin komentoa open_project tai new_project
 No protective measure of its own	Ei omaa suojausta
@@ -827,6 +828,7 @@ normal	normaali
 not bonded	ei liitetty
 not connected	ei liitetty
 open	avoin
+page {}	sivu {}
 pcs	kpl
 portrait	pysty
 rejected	hylätty

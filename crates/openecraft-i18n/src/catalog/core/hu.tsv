@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	{} rézsín: {} m
 Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: {}
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
+Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	A(z) {}. lapon lévő sarok nem illik a vezetékeihez: mindkét irányában egy vezeték kell, és nem lehet ott csatlakozási pont
@@ -1108,11 +1109,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek v
 New own item of the visual inspection	A szemrevételezés új saját pontja
 Nibbling	Nibbelés
 No connection {}	Nincs {} összeköttetés
+No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nincs szabad hely tömszelencének azokon az oldalakon, amelyeken a kábel kiléphet: csináljon helyet, vagy adjon hozzá kábelbevezető karimát
 No identifying letter for the device tag.	Nincs kódbetű a készülékazonosítóhoz.
 No known column in the header row	A fejlécsorban nincs ismert oszlop
+No layer {}	Nincs {} réteg
 No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
 No page with id {}	Nincs {} azonosítójú oldal

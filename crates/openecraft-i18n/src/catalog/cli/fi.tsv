@@ -72,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Kenttä tai ominaisuus, 
 File content instead of a file	Tiedoston sisältö tiedoston sijaan
 File id (see the attachments of parts_get)	Tiedoston ID (katso parts_get-komennon attachments)
 File name in the vault	Tiedostonimi Vaultissa
+File of a project folder or split project	Projektikansion tai jaetun projektin tiedosto
 File of the common ancestor (%O of git)	Yhteisen edeltäjän tiedosto (gitin %O)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Toisen ohjelman tiedosto, esim. Elektroplanung-projekti (.epr)
 File of the other side (%B of git)	Toisen puolen tiedosto (gitin %B)
@@ -80,8 +81,11 @@ File to embed	Upotettava tiedosto
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Tiedosto, johon projekti tallennetaan (.oec; .oecproj: projektikansio; .oecp: jaettu projekti tiedoston kansiossa)
 File to upload	Palvelimelle ladattava tiedosto
 File to write	Kirjoitettava tiedosto
+Files of a project folder or split project, separated by ';'	Projektikansion tai jaetun projektin tiedostot merkillä ';' erotettuina
+Files that do not read as their type ({}): {}	Tiedostot, joita ei voi lukea tyyppinään ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Etsii projekteja projektitietokannasta tai kansiosta: ehdot erotetaan merkillä ';', kukin muodossa avain=arvo, avain~teksti tai pelkkä teksti
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Etsii projektin osien Vault-nimikkeet (nimikenumeron tai ominaisuuden Part Number perusteella) ja luettelee nimikkeen ID:n, revision ja elinkaaren tilan muutokset; valinnalla apply ne otetaan käyttöön
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Etsii laitteen tiedostot ja rivit: täydellinen tunnus kuten =PLANT+CAB1-K1 tai tunnus ilman rakennetta kuten -K1 jokaiselle sen nimiselle laitteelle
 Folder id (default root)	Kansion ID (oletus root)
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
@@ -91,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Viennin muut
 GSDML or ESI file	GSDML- tai ESI-tiedosto
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Luo piirikaaviosivun jokaiselle suunnitellulle laitteelle, jolla on sivumakro ja joka ei vielä ole piirikaaviossa
 Generates the pages of the report blocks again (replacing the pages they generated before)	Luo raporttilohkojen sivut uudelleen (korvaa niiden aiemmin luomat sivut)
+Give a device tag	Anna laitetunnus
 Give either template or path	Anna joko template tai path
+Give the project (path) or its files (files)	Anna projekti (path) tai sen tiedostot (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Height in mm; the image keeps its aspect ratio inside	Korkeus millimetreinä; kuva säilyttää sen sisällä kuvasuhteensa
@@ -160,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ei ma
 Not a valid catalog: {}	Ei kelvollinen luettelo: {}
 Not a valid part: {}	Ei kelvollinen osa: {}
 Not connected to a vault: use vault_connect first	Ei yhteyttä Vaultiin: käytä ensin komentoa vault_connect
+Not in the canonical form ({}): {}	Ei kanonisessa muodossa ({}): {}
 Nothing to change: pass set, remove, replace or rename	Ei muutettavaa: anna set, remove, replace tai rename
 Number of hits to skip	Ohitettavien osumien määrä
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään
@@ -203,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Projektitiedosto, joka saa sivut
 Project file to write (default: the file itself; archives: next to it as .oec)	Kirjoitettava projektitiedosto (oletus: tiedosto itse; arkistot: sen viereen .oec-tiedostona)
 Project files, separated by ';'	Projektitiedostot merkillä ';' erotettuina
+Project folder, its .oecproj file or the index of a split project (.oecp)	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp): kaikki sen tiedostot
 Properties to remove, separated by ','	Poistettavat ominaisuudet merkillä ',' erotettuina
 Properties to rename (old name: new name)	Uudelleennimettävät ominaisuudet (vanha nimi: uusi nimi)
 Property {} needs a text or a number	Ominaisuus {} vaatii tekstin tai luvun
@@ -246,6 +255,7 @@ Segment path (default: all segments)	Segmentin polku (oletus: kaikki segmentit)
 Server URL, e.g. http://127.0.0.1:8090	Palvelimen URL, esim. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Asettaa osapalvelimen (URL ja käyttöoikeustokeni tai käyttäjä ja salasana) ja näyttää sen tilan
 Settings scheme file (JSON)	Asetusskeematiedosto (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Näyttää projektikansion tai jaetun projektin tiedoston ja jokaisen objektitunnuksen perässä sen nimen (laitteen ja kaapelin tunnus, sivun nimi, johdon numero, rakennetunnus)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Näyttää taulukon (laitteet, yhteydet, riviliittimet, kaapelit, pistoliittimet, PLC, sivut tai osat) riveineen; rivin avainta käytetään sen muuttamiseen
 Shows the changes of a part on the parts server, or the part as of one change	Näyttää osan muutokset osapalvelimella tai osan tietyn muutoksen mukaisena
 Shows the favorites of the signed in user, optionally adding or removing a part	Näyttää kirjautuneen käyttäjän suosikit ja valinnaisesti lisää tai poistaa osan
@@ -311,8 +321,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecproj (projektikansio omassa kansiossaan), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Laskee projektimallin arvot annetuille parametreille (mitoitusvirta, asettelualueet, osat) aloittamatta projektia
 Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ei kirjoita mitään: luettelee tiedostot, jotka eivät ole kanonisessa muodossa, ja epäonnistuu, jos niitä on
 Writes the check scheme of the project (checks switched off, message levels) to a file	Kirjoittaa projektin tarkistusskeeman (käytöstä poistetut tarkistukset, ilmoitustasot) tiedostoon
 Writes the embedded file of a document page	Kirjoittaa dokumenttisivun upotetun tiedoston
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Kirjoittaa projektikansion tai jaetun projektin tiedostot muotoon, jossa editori ne kirjoittaa, muuttamatta niiden sisältöä: yksi ominaisuus riville ja tiedostoissa, jotka yhdistämisajuri lukee tyyppinsä mukaan (sivut, laitteet, kaapelit, ...), avaimet kirjoittajan järjestyksessä ja oletusarvot pois jätettyinä. Käsin tai agentin muokkaamille tiedostoille
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Kirjoittaa projektin arkistoon (.oecz: projekti, manifesti, upotetut tiedostot, valinnaisesti PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Kirjoittaa projektin ominaisuusmäärittelyt, toimintomäärittelyt ja skeemat kirjastotiedostoksi
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Kirjoittaa projektin asetukset (johtojen numerointi, potentiaalit, johtojen oletukset ja värit, merkinnät, letkujen oletukset, ristiviittaukset, tarkistusskeema) tiedostoon
@@ -321,14 +333,21 @@ csv (default) or eplan_xml	csv (oletus) tai eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad tai freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad tai exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach tarvitsee editorin osoitteen ja tokenin (tekoälyavustajan asetukset): --attach <url> --token <token> tai OPENECRAFT_EDITOR_URL ja OPENECRAFT_EDITOR_TOKEN
+on page {}	sivulla {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nVälittää viestit käynnissä olevan editorin MCP-palvelimelle (osoite ja tokeni sen tekoälyavustajan asetuksissa, myös OPENECRAFT_EDITOR_URL ja OPENECRAFT_EDITOR_TOKEN): agentti työskentelee editorissa avoinna olevan projektin parissa.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nNäyttää komentorivin version (myös --version tai -V)\n
+section {}	osio {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo ja redo toimivat vain MCP-istunnossa: komentorivi avaa projektin uudelleen jokaista komentoa varten
 user or group	user tai group
+wire {} on page {}	johto {} sivulla {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} on arkisto eikä muutu: tallenna projekti projektitiedostona (save_project --path <file>.oec) tai muunna arkisto (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} on arkisto: anna polku tallentaaksesi projektin projektitiedostona
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: muunna se ensin muotoon {} komennolla convert_project (alkuperäinen säilyy sen vieressä)
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: avaa tai tallenna se valinnalla upgrade kirjoittaaksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {}: anna upgrade korvataksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
+{} is no file of a project folder or split project	{} ei ole projektikansion tai jaetun projektin tiedosto
+{} is no project folder or split project	{} ei ole projektikansio eikä jaettu projekti
 {} is not a device of the circuit	{} ei ole virtapiirin laite
+{} on page {}	{} sivulla {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}

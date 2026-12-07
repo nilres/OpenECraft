@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengew
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	De plugin van de procestechnie
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The point's coordinates in the coordinate reference system	De coördinaten van het punt in het coördinatenreferentiesysteem
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
+The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
 The project check	De projectcontrole
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	De draden kri
 The wires of the connection take these values again	De draden van de verbinding nemen deze waarden opnieuw over
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
+There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
+There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
@@ -2969,7 +2973,6 @@ not translated into {}	niet vertaald in {}
 only here: taking over removes it	alleen hier: overnemen verwijdert het
 only there: taking over adds it	alleen daar: overnemen voegt het toe
 own class	eigen klasse
-page {}	pagina {}
 part number	artikelnummer
 part {} not found	artikel {} niet gevonden
 per designation (&EFS/1 and &EMA/1)	per aanduiding (&EFS/1 en &EMA/1)

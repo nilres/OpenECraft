@@ -935,7 +935,7 @@ pub struct Page {
     #[serde(skip_serializing_if = "is_unit")]
     pub scale: f32,
     /// File of a document page.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "document_left_out")]
     pub document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
@@ -955,14 +955,14 @@ pub struct Page {
     pub wires: Vec<Wire>,
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
-    #[serde(skip_serializing_if = "stored_default")]
+    #[serde(skip_serializing_if = "graphics_left_out")]
     pub shapes: Vec<Shape>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "graphics_without")]
     pub dimensions: Vec<Dimension>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "graphics_without")]
     pub images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "graphics_without")]
     pub ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
@@ -2289,6 +2289,30 @@ pub fn sort_manually<T>(items: &mut Vec<T>, order: &[String], label: impl Fn(&T)
     items.extend(ranked.into_iter().map(|(_, t)| t));
 }
 
+/// Moves item `i` of `v` before item `before` (`None`: to the end), both indexes before the
+/// move; whether the order changed.
+pub fn move_in_list<T>(v: &mut Vec<T>, i: usize, before: Option<usize>) -> bool {
+    let at = before.unwrap_or(v.len());
+    if i >= v.len() || at == i || at == i + 1 {
+        return false;
+    }
+    let item = v.remove(i);
+    v.insert(if at > i { at - 1 } else { at }, item);
+    true
+}
+
+/// Where the up and down buttons move item `i` of `items`: the item and the one to put it
+/// before (`None`: the end); `None` when it cannot move that way.
+pub fn list_step<T: Clone>(items: &[T], i: usize, up: bool) -> Option<(T, Option<T>)> {
+    let item = items.get(i)?.clone();
+    if up {
+        Some((item, Some(items.get(i.checked_sub(1)?)?.clone())))
+    } else {
+        items.get(i + 1)?;
+        Some((item, items.get(i + 2).cloned()))
+    }
+}
+
 /// How the terminals of a jumper are bridged.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum JumperKind {
@@ -2758,6 +2782,38 @@ fn is_unit(v: &f32) -> bool {
 thread_local! {
     /// Writing the split files ([`split_form`]): values at their default are left out.
     static SPLIT_FORM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Writing the engineering file of a page ([`graphics_apart`]).
+    static GRAPHICS_APART: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `work` with the graphics of a page left out of it (`storage::graphics`): a page is
+/// written as its engineering file without a copy.
+pub fn graphics_apart<R>(work: impl FnOnce() -> R) -> R {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            GRAPHICS_APART.with(|f| f.set(self.0));
+        }
+    }
+    let _restore = Restore(GRAPHICS_APART.with(|f| f.replace(true)));
+    work()
+}
+
+fn apart() -> bool {
+    GRAPHICS_APART.with(|f| f.get())
+}
+
+/// `skip_serializing_if` of the graphics of a page: left out of its engineering file.
+fn graphics_left_out<T>(list: &[T]) -> bool {
+    apart() || (stored_default(&()) && list.is_empty())
+}
+
+fn graphics_without<T>(list: &[T]) -> bool {
+    apart() || list.is_empty()
+}
+
+fn document_left_out(doc: &Option<document::Document>) -> bool {
+    apart() || doc.is_none()
 }
 
 /// Runs `work` with the values at their default left out, as the split files write them
@@ -2776,7 +2832,7 @@ pub fn split_form<R>(work: impl FnOnce() -> R) -> R {
 
 /// `skip_serializing_if` of a value at its default that the split files leave out
 /// ([`split_form`]).
-pub(crate) fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
+pub fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
     SPLIT_FORM.with(|f| f.get()) && *v == T::default()
 }
 

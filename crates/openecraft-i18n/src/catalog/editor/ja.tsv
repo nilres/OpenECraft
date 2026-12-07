@@ -2228,6 +2228,7 @@ Section, exploded view and dimensions below belong to view 1.	下の断面、分
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}
+Segment {} shares its id with another segment and cannot be changed here	セグメント {} は別のセグメントと同じ ID を持つため、ここでは変更できません
 Segments	区間
 Segregation	離隔
 Segregation factor	離隔係数
@@ -2574,6 +2575,7 @@ The plugin of process engineering is switched off	プロセス工学のプラグ
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The point's coordinates in the coordinate reference system	座標参照系での点の座標
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
+The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
@@ -2620,6 +2622,8 @@ The wires get the free cores of the cable in order (left to right)	電線には�
 The wires of the connection take these values again	接続の電線がこれらの値を再び引き継ぎます
 Their places, sizes and busbars are set in the Buildings pane.	位置、寸法、ブスバーは建物ペインで設定します。
 Theme	テーマ
+There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
+There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
 Thickness	厚さ
 Thinner air needs more air flow	空気が薄いほど多くの風量が必要です
@@ -2922,7 +2926,6 @@ not translated into {}	{} に未翻訳
 only here: taking over removes it	こちらのみ: 反映すると削除されます
 only there: taking over adds it	相手側のみ: 反映すると追加されます
 own class	独自のクラス
-page {}	ページ {}
 part number	部品番号
 part {} not found	部品 {} が見つかりません
 per designation (&EFS/1 and &EMA/1)	識別子ごと (&EFS/1 と &EMA/1)

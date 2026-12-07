@@ -158,9 +158,6 @@ pub fn process_action(session: &mut Session, plugins: &Plugins, st: &mut Process
         }
         Action::Synchronize => {
             // Links and function texts of the pages: the command of the plugin.
-            if session.has_open_ops() {
-                session.commit(true);
-            }
             let ran = match plugins.command("sync_electro_fluid") {
                 Some(command) => session.run_command(plugins, command, Origin::Editor, &serde_json::Map::new()),
                 None => Err(tr("The plugin of process engineering is switched off").to_string()),

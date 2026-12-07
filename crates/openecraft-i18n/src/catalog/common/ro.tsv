@@ -403,6 +403,7 @@ No page {}	Nu există pagina {}
 No part {}	Niciun articol {}
 No part {} in the project	Nicio piesă {} în proiect
 No parts found	Nu s-au găsit articole
+No planned device {}	Nu există dispozitivul planificat {}
 No plug {}	Niciun conector {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
 No protective measure of its own	Fără măsură de protecție proprie
@@ -826,6 +827,7 @@ normal	normală
 not bonded	nelegat
 not connected	neconectat
 open	deschis
+page {}	pagina {}
 pcs	buc.
 portrait	portret
 rejected	respins

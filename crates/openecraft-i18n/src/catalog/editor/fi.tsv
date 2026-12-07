@@ -2289,6 +2289,7 @@ Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkau
 See-through PV modules	Läpinäkyvät aurinkopaneelit
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Nähtynä liitinpinnoilta; värit ovat nastojen johtimien ja kaapelijohtimien värit.
 Segment {}	Segmentti {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
 Segments	Osuudet
 Segregation	Erottelu
 Segregation factor	Erottelukerroin
@@ -2647,6 +2648,7 @@ The plugin of process engineering is switched off	Prosessitekniikan laajennus on
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
 The post; its accessories are the table beams, rails and clamps	Paalu; sen tarvikkeita ovat pöydän palkit, kiskot ja kiinnittimet
+The pre-planning plugin is switched off	Esisuunnittelun laajennus on poistettu käytöstä
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
@@ -2703,6 +2705,8 @@ The wires get the free cores of the cable in order (left to right)	Johdot saavat
 The wires of the connection take these values again	Yhteyden johdot saavat nämä arvot uudelleen
 Their places, sizes and busbars are set in the Buildings pane.	Niiden paikat, mitat ja kiskot asetetaan Rakennukset-paneelissa.
 Theme	Teema
+There are several planned devices {} in the segment: change the tag of one of them	Segmentissä on useita suunniteltuja laitteita {}: muuta yhden niistä tunnusta
+There are several segments {}: rename one of them	Segmenttejä {} on useita: nimeä yksi niistä uudelleen
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 Thickness	Paksuus
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
@@ -3013,7 +3017,6 @@ not translated into {}	ei käännetty kielelle {}
 only here: taking over removes it	vain täällä: käyttöönotto poistaa sen
 only there: taking over adds it	vain siellä: käyttöönotto lisää sen
 own class	oma luokka
-page {}	sivu {}
 part number	osanumero
 part {} not found	osaa {} ei löytynyt
 per designation (&EFS/1 and &EMA/1)	tunnuksittain (&EFS/1 ja &EMA/1)

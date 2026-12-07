@@ -71,14 +71,9 @@ pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) 
     let mut labels = designations(prj, plug);
     let pin = find_pin(&labels, pin, plug)?.clone();
     let before = before.map(|b| find_pin(&labels, b, plug).cloned()).transpose()?;
-    if before.as_ref() == Some(&pin) {
-        return Ok(());
-    }
     let i = labels.iter().position(|x| *x == pin).unwrap_or_default();
-    let moved = labels.remove(i);
-    let at = before.and_then(|b| labels.iter().position(|x| *x == b)).unwrap_or(labels.len());
-    if at != i {
-        labels.insert(at, moved);
+    let at = before.and_then(|b| labels.iter().position(|x| *x == b));
+    if move_in_list(&mut labels, i, at) {
         prj.plugs.entry(plug.to_string()).or_default().order = labels;
     }
     Ok(())
@@ -87,14 +82,7 @@ pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) 
 /// Where the up and down buttons move the pin at `index` (in plug order): its designation
 /// and the pin to put it before (`None`: the end); `None` when it cannot move that way.
 pub fn step(prj: &Project, plug: &str, index: usize, up: bool) -> Option<(String, Option<String>)> {
-    let labels = designations(prj, plug);
-    let pin = labels.get(index)?.clone();
-    if up {
-        Some((pin, Some(labels.get(index.checked_sub(1)?)?.clone())))
-    } else {
-        labels.get(index + 1)?;
-        Some((pin, labels.get(index + 2).cloned()))
-    }
+    list_step(&designations(prj, plug), index, up)
 }
 
 /// Forgets the stored order: pins sorted by designation.

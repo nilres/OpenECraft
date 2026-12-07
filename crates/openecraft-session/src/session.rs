@@ -3,7 +3,7 @@
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
 use openecraft_core::store::split_folder::Tracked;
-use openecraft_core::store::{layout, Changeset, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
@@ -528,7 +528,8 @@ impl Session {
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
-            store.commit_counted(&Changeset::between_as(Some(base), &self.prj, stale)?)
+            let changes = store.changes(Some(base), &self.prj, stale)?;
+            store.commit_counted(&changes)
         };
         match folder.and_then(write) {
             Ok(saved) => {
@@ -756,8 +757,12 @@ impl Session {
 
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
-    /// its undo step. Gives its answer with what the fixups did added.
+    /// its undo step. An edit still open is committed first, as a step of its own. Gives its
+    /// answer with what the fixups did added.
     pub fn run_command(&mut self, plugins: &Plugins, command: &openecraft_api::Command, origin: openecraft_core::engine::Origin, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
+        if self.has_open_ops() {
+            self.commit(true);
+        }
         // Nothing written beyond the last commit: the step compares the pages its ops name, not the project.
         self.history.set_known(self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy);
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);

@@ -59,11 +59,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ([project templates](features/schematic.md#project-templates)).
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
-  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template and layer in `library/general/<kind>/`). Give a `.oecproj` file as
+  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template and layer in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as
   `--project` or `path`: every command that changes the project writes the changed files
   at once, so there is nothing to save. `convert_project --format oecproj` writes one,
   `--format oecz` packs it with its `library` files, `--format oec` exports it. A
-  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/` and `data/`. Limits: the files
+  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/`, `data/` and the part files in `library/`; the first save of a folder of an earlier version adds the lines of the part files (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`) to the `.gitattributes` it has and keeps its other lines. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
 - **Integrity and backups of a project folder:** every write records the hashes of the
@@ -81,9 +81,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
   like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
-  the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
-  per device, part, cable … and per area of the project-wide data; the files of a kind
-  are spread over 16 folders, so that none grows too large) and `files` (embedded
+  the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
+  `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
+  of a document page, once the page has any), `data` (one file per device, part … and per area of the project-wide data; the files of a kind other than the parts
+  are spread over 16 folders, so that none grows too large; cables and harnesses in files by ranges of 16 IDs,
+  `data/cables/0.16-31.json`, which hold few cables while every kind takes its IDs from one counter, and one larger than 64 KB in a file of its own; a part in the folder of its manufacturer prefix, named by its part number, `data/parts/SIE/3RT2015-1BB41.json`: the file holds the exact number, the name is ASCII: every character other than letters, digits and a few signs is written as `%` and two hex digits per byte, and a number with lower-case letters gets a short hash in its name, so that two numbers that differ only in case get two files) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the
   `.oec` file: `convert_project --path plant.oec --format oecp` writes
   `plant/plant.oecp`, `--format oec` or `--format oecz` convert back, and `--project
@@ -107,7 +109,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   would change every file and damage the embedded ones; a `.gitignore` written with it
   leaves out the journal and the temporary files of a save in progress. And the merge driver merges
   the JSON files record by record, so that changes to different symbols of a page, or
-  to different fields of one, do not conflict; set it up once per clone:
+  to different fields of one, or to different cables of one file, do not conflict; set it up once per clone:
 
   ```bash
   git config merge.openecraft.name "OpenECraft split project"
@@ -116,12 +118,36 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   Where both sides changed the same value, the file keeps the value of the current
   branch, the command names the places and git marks the file as conflicted: open the
-  project, set what is right and `git add` the file. Without the driver git merges
+  project, set what is right and `git add` the file. The first lines drawn on one page
+  on two branches are such a conflict: each adds the page's `<id>.graphics.json`. Without the driver git merges
   the files as text, line by line: changes on lines apart merge without a word, also
   when together they are wrong (two objects with the same id), and changes on the same
   or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
+- **File tools** for files edited by hand or by an agent, on the command line and over
+  MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
+  `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
+  form the editor writes them without changing what they hold: one property per line and,
+  in the files the merge driver reads by their type (pages, devices, cables, ...), the keys
+  in the writer's order and the values at their default left out; other files keep the
+  order of their keys. Running it again changes nothing; `--check` writes nothing, lists
+  the files that are not in this form and fails if there are any. A typed file that does
+  not read as its type (a value of another kind, for example) is listed
+  (`not_typed`) and left as it is, and `--check` fails on it. `fmt` takes only the files
+  of a project of this version: open a project of an older version with the editor or the
+  command line and save it once first. `show_file` prints a file of a project with the
+  name after every object ID (device and cable tag, page name, wire number, structure
+  identifier), `find_device` the file, the line and the record of a device by its full
+  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). A `check` of the files
+  (schemas, IDs, references) and a pre-commit hook come later.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects
   on their branches do not give them the same ids. The number is picked at random among

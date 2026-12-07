@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Secțiunea, vedere
 See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
 Segment {}	Segmentul {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
 Segments	Segmente
 Segregation	Separare
 Segregation factor	Factor de separare
@@ -2617,6 +2618,7 @@ The plugin of process engineering is switched off	Pluginul ingineriei de proces 
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The point's coordinates in the coordinate reference system	Coordonatele punctului în sistemul de coordonate de referință
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
+The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
@@ -2663,6 +2665,8 @@ The wires get the free cores of the cable in order (left to right)	Conductoarele
 The wires of the connection take these values again	Conductoarele conexiunii preiau din nou aceste valori
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
+There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
+There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 Thickness	Grosime
 Thinner air needs more air flow	Aerul mai rarefiat necesită un debit de aer mai mare
@@ -2969,7 +2973,6 @@ not translated into {}	netradus în {}
 only here: taking over removes it	doar aici: preluarea îl elimină
 only there: taking over adds it	doar acolo: preluarea îl adaugă
 own class	clasă proprie
-page {}	pagina {}
 part number	număr de articol
 part {} not found	articolul {} nu a fost găsit
 per designation (&EFS/1 and &EMA/1)	pe denumire (&EFS/1 și &EMA/1)

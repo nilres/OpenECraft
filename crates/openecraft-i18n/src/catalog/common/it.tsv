@@ -403,6 +403,7 @@ No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
 No part {} in the project	Nessun articolo {} nel progetto
 No parts found	Nessun articolo trovato
+No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
@@ -826,6 +827,7 @@ normal	normale
 not bonded	non collegato
 not connected	non collegato
 open	aperto
+page {}	pagina {}
 pcs	pz.
 portrait	verticale
 rejected	rifiutato
