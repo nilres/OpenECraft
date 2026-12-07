@@ -99,8 +99,8 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
 ```text
 Plant A/
   library/general/symbol/K_NO.json                unchanged: envelope and item, no hash, no date
-  history/12/2026-12-07-e4f1-a1b2.jsonl            working copy e4f1, editor session a1b2, that day (UTC)
-  history/12/2026-12-07-e4f1-cli-main.jsonl        working copy e4f1, the command line's runs on branch main that day
+  history/12/2026-12-07-e4f1c07a-a1b2.jsonl        working copy e4f1c07a, editor session a1b2, that day (UTC)
+  history/12/2026-12-07-e4f1c07a-cli-main.jsonl    working copy e4f1c07a, the command line's runs on branch main that day
   journal/history.lock                             held while a line is written (not in git)
 ```
 
@@ -139,7 +139,7 @@ Plant A/
 before the journal exists. One line per save or commit and origin that changed library items:
 
 ```json
-{"v": 1, "copy": "e4f1", "seq": 812, "client": "12", "session": "e4f1-a1b2", "time": "2026-12-07T14:05:09.120Z", "front_end": "editor", "author": "ann", "command": "save", "library": [{"kind": "symbol", "id": "0193a4c2-…", "key": "K_NO", "hash": "9f2c…", "prev": ["41aa…"]}]}
+{"v": 1, "copy": "e4f1c07a", "seq": 812, "client": "12", "session": "e4f1c07a-a1b2", "time": "2026-12-07T14:05:09.120Z", "front_end": "editor", "author": "ann", "command": "save", "library": [{"kind": "symbol", "id": "0193a4c2-…", "key": "K_NO", "hash": "9f2c…", "prev": ["41aa…"]}]}
 ```
 
 - **Entries:** one per item added (`prev` empty), changed (`prev` the hash of the item the save replaced), renamed
@@ -151,26 +151,31 @@ before the journal exists. One line per save or commit and origin that changed l
   `store::history::revisions(old, new)` makes the entries, matched by ID. Order files and record items without a
   file of their own (an empty or repeated key) make no entry. A file another program changed is kept by the save
   (`saved.foreign`) and makes no entry.
-- **The working copy's ID (`copy`):** a random 4-byte hex name per working copy, kept in the computer's record
-  (`Computer`, a new map by project ID and canonical folder path, beside `counters`), so a reclone at the same place
-  finds it again, while two clones on one computer, a folder copied by hand and two computers never share one. A run
-  without a record (a browser without storage, no data folder) draws one per open. It does not rely on
-  `Project::client`, which is 0 for such runs and shared by copies on one computer.
-- **Segments:** `history/<client>/<date>-<copy>-<session>.jsonl`, the date in UTC. The editor's session is a random
-  name per open; the command line and MCP use `cli-<branch>` (the branch read from the `.git/HEAD` above the folder,
-  `cli` outside git), so their runs of one working copy, day and branch share one segment ([D-S6](../decisions.md#d-s6))
-  and no two working copies ever write the same file: git merges of `history/` never conflict.
+- **The working copy's ID (`copy`):** a random 4-byte name per working copy, written as 8 hex digits, kept in the
+  computer's record (`Computer`, a new map by project ID and canonical folder path, beside `counters`), so a reclone at
+  the same place finds it again, while two clones on one computer, a folder copied by hand and two computers never share
+  one (4 bytes, so that two of a project's working copies practically never draw the same one). A run without a record
+  (a browser without storage, no data folder) draws one per open. It does not rely on `Project::client`, which is 0 for
+  such runs and shared by copies on one computer.
+- **Segments:** `history/<client>/<date>-<copy>-<session>.jsonl`, the date in UTC. The editor's session is a random name
+  per open; the command line and MCP use `cli-<branch>` (the branch read from the `HEAD` of the git folder above the
+  folder, following a `.git` file's `gitdir:` in a worktree or submodule; `detached` for a detached HEAD, `cli` outside
+  git), so their runs of one working copy, day and branch share one segment ([D-S6](../decisions.md#d-s6)) and no two
+  working copies ever write the same file: git merges of `history/` never conflict.
 - **Sequence number:** counted per working copy, kept in the computer's record with `copy`. Before the first line of
   a writer it is raised to the highest `seq` of the working copy's own segments (`history/*/*-<copy>-*.jsonl`), so a
   record that was lost or reset never gives a number twice. The pair (`copy`, `seq`) identifies a line across all
   copies; the reader and the sync de-duplicate by it. `journal/folded.json` gets no field; plan 3.26 then takes its
   writer's number from the same record rather than from `folded.json` (see Order).
 - **Writing under a lock:** `FileSystem` has no append yet (3.26 PR 1 adds it). The writer takes `fsys::Lock` on
-  `journal/history.lock` (ignored by git, as all of `journal/`), raises `seq`, reads the segment, adds the line,
-  writes it with `write_atomic` and drops the lock. Holding the lock also makes the writer the only user of the
-  segment's `.tmp` file. A lock held longer than 2 s (a killed program left it) is reported and the line is kept for
-  the next save; the session shows a warning, and `check` names the stale lock. A line that cannot be written does
-  not fail the save; it is kept in memory and written by the next.
+  `journal/history.lock` (ignored by git, as all of `journal/`), raises `seq`, reads the segment, adds the line, writes
+  it with `write_atomic` and drops the lock. Holding the lock also makes the writer the only user of the segment's
+  `.tmp` file. A lock still held after 2 s is waited for no longer and the line is kept for the next save. A lock file
+  older than 30 s (its `Stat::modified`; writing a line takes milliseconds) was left by a killed program: the writer
+  removes it, takes the lock again and reports the take-over once (the session's warning, `check`). A line that cannot
+  be written does not fail the save; it is kept in memory and written by the next. Lines still pending when the session
+  closes are written then; those that still cannot be written are dropped and counted, and `check` reports them as a
+  gap.
 - **The writer belongs to the open project:** `store::history::Writer { copy, session, front_end, author, pending }`
   is a value made when a front end opens a folder and kept by its session (`openecraft_session::Session`, the
   command line's `Session`), passed to every save and commit (`ProjectFolderStore::save_to` and `commit` gain a
@@ -236,9 +241,11 @@ together") with the removals added:
 - **Never replaced silently:** without a decision (the tools without `take`) only the "source newer" and "new" items
   are taken; the others are listed with their case and both dates. `take` names the keys to take (or remove)
   despite their case.
-- **Taking an item:** its source envelope replaces the project's item through the library files (`restore` of the
-  kinds touched), so it reaches the model as an open would read it, as one edit (`Session::edit`): one undo step,
-  journalled under 3.26. The project keeps its ID for an item matched by key.
+- **Taking an item:** its source envelope replaces the project's item through the library files (`restore` of the kinds
+  touched), so it reaches the model as an open would read it, as typed ops (`Session::edit_ops`, a `set_field` op per
+  record field the take touches; `Ctx::edit` in the command line's session), not `Session::edit`, which
+  `legacy_writes.txt` counts as a bypass: one undo step, journalled under 3.26. The project keeps its ID for an item
+  matched by key.
 - **One owner of the take's history:** the sync does not write history itself. It leaves a pending note per taken ID
   on the session's `Writer` (`pending`: command `sync_library`, the source's chain head for a diverged take, the
   source's entries of the item the project lacks). The save that follows writes, under the same lock, the copied
@@ -315,12 +322,13 @@ the editor, the session crate and the command line keep one per open project; `c
   computer record deleted too, `seq` still continues above every line of that working copy; a folder copied by hand
   gets a new `copy`;
 - two writers on one `MemoryFs` that interleave reading, adding and writing keep both lines; a lock left behind is
-  reported and the line is written by the next save once it is gone; a line that cannot be written is written by the
-  next save;
+  waited for, and one older than 30 s is taken over and reported; a line that cannot be written is written by the
+  next save, and pending lines are written when the session closes;
 - Save as and an import from `.oec` write no history and no entries, and the first change of an item there names
   the hash it came with;
-- the item files of every example are byte for byte unchanged; a folder of this version opens and saves in the code
-  of the build before.
+- the item files of every example are byte for byte unchanged; after a save with a writer every file outside
+  `history/` (item, order and record files, `project.json`, the manifest with layout 10) equals that of a save
+  without one, so a build before, which already carries `history/`, reads the folder as today.
 
 **PR 3 (M). Revisions shown.** `store::history::library` (section 4) with the order, gaps and skipped lines; the
 tool `library_history`; the Library items pane, its command and ribbon place, the rows module; texts in four
@@ -393,8 +401,8 @@ working copies' IDs and counters. Nothing is converted on open.
 
 - **History lines before the journal:** a second form of writing `history/` until 3.26 PR 4 replaces it. Kept small:
   the line form is 3.26's, and PR 2's writer is one function the journal replaces.
-- **A lock left by a killed program** stops revision lines until it is removed, never the save itself; `check` and
-  the session's warning name it. 3.26's `.lock` of the folder replaces it.
+- **A lock left by a killed program** delays revision lines for at most 30 s, never the save itself: the next writer
+  takes it over and reports it. 3.26's `.lock` of the folder replaces it.
 - **The computer's record** now also keeps working copy IDs; a record lost with its counters is recovered from the
   segments (section 2), so it costs at most a new `copy` for a reclone at another place.
 - **A serde change makes revisions:** a model change that writes items differently records a revision of every item
@@ -413,7 +421,7 @@ PR 1: hash equal to the file's item for every example, independent of ID, key or
 stable under a repeated save, the command through `Plugins`. PR 2: one line per edit, rename, delete, none when
 unchanged or foreign, segments per open, per command line day and branch and per working copy, two clones merged,
 reclones with and without the record, interleaved writers, stale lock, failed writes retried, Save as and import
-without history, item files unchanged, older build compatibility. PR 3: revisions and changed date, merged branches
+without history, item files unchanged, nothing but `history/` added. PR 3: revisions and changed date, merged branches
 without a false gap, clock skew, time forms, gaps, damaged lines, the rows of the demo, shell places. PR 4: every row
 of the table with the removals, the older copy kept (done-when 1), repeated sync, IDs, one entry per take, diverged
 takes, undo of a take, `EditorHost`'s tools. PR 5: the dialog model, shell places. PR 6: older form library kept,
