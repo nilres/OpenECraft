@@ -3,6 +3,9 @@ use crate::jobs::{Job, Outcome};
 use openecraft_ui::part_editor as pe;
 pub(crate) use openecraft_panes::app::files::*;
 
+/// Opens the project of an [`Upgrade`].
+pub(super) type OpenUpgraded = Box<dyn FnOnce(&mut App, &egui::Context)>;
+
 /// A project of an older file format that opens once the user agrees to upgrade it (D-R5).
 pub(super) struct Upgrade {
     /// The file or folder, as the question names it.
@@ -12,7 +15,7 @@ pub(super) struct Upgrade {
     /// The file or folder the browser opened it from: kept while the question waits.
     pub(super) handle: Option<openecraft_ui::io::Handle>,
     /// Opens the project (Upgrade).
-    pub(super) open: Box<dyn FnOnce(&mut App, &egui::Context)>,
+    pub(super) open: OpenUpgraded,
     /// Leaves it unopened (Cancel).
     pub(super) decline: fn(&mut App),
 }
