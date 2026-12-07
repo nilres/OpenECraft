@@ -46,6 +46,21 @@ fn add(prj: &mut Project, name: &str, texts: usize) -> Vec<u64> {
     ids
 }
 
+fn json(prj: &Project) -> serde_json::Value {
+    serde_json::from_str(&prj.to_json()).unwrap()
+}
+
+/// [`Project::resolve_clash`] of `prj` on `computer` with its counters of the project.
+fn resolve(prj: &mut Project, theirs: &Project, base: Option<&Project>, computer: &Computer) -> Result<Option<Renumbered>, String> {
+    let counters = computer.counters.get(KEY).cloned().unwrap_or_default();
+    prj.resolve_clash(&json(theirs), base.map(json).as_ref(), &computer.id_in(KEY), &counters)
+}
+
+/// The numbers of `ours` that `theirs` clashes with (none when it cannot be resolved).
+fn clash(ours: &Project, theirs: &Project, own: &str) -> Vec<u16> {
+    ours.clone().resolve_clash(&json(theirs), None, own, &BTreeMap::new()).ok().flatten().map(|r| r.from).unwrap_or_default()
+}
+
 fn unique(prj: &Project) -> bool {
     let ids = prj.object_ids();
     ids.iter().collect::<BTreeSet<_>>().len() == ids.len()
@@ -297,7 +312,7 @@ fn a_clash_on_pull_renumbers_the_local_copy_and_the_merge_succeeds() {
     let pushed = join(&base).unwrap().0;
     assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), vec![number]);
     assert_eq!(clash(&b, &theirs, &two.id_in(KEY)), Vec::<u16>::new(), "their own number");
-    let done = a.resolve_clash(&theirs, Some(&pushed), &one, KEY).unwrap().unwrap();
+    let done = resolve(&mut a, &theirs, Some(&pushed), &one).unwrap().unwrap();
     assert_eq!(done.from, [number]);
     assert_ne!(done.to, number);
     assert!(theirs.clients.get(done.to).is_none());
@@ -338,7 +353,7 @@ fn objects_that_were_pushed_keep_their_ids_and_no_clash_is_no_change() {
     let mut a = shared.clone();
     add(&mut a, "A", 1);
     let before = a.clone();
-    assert_eq!(a.resolve_clash(&shared, Some(&shared), &one, KEY), Ok(None));
+    assert_eq!(resolve(&mut a, &shared, Some(&shared), &one), Ok(None));
     assert_eq!(a, before);
     // Their side lost our client file but holds objects of the number we do not have (a
     // copy that ran without a record): a clash; what the base holds keeps its id.
@@ -346,7 +361,7 @@ fn objects_that_were_pushed_keep_their_ids_and_no_clash_is_no_change() {
     theirs.clients.0.retain(|c| c.number != a.client);
     theirs.pages.push(Page::new(make(a.client, 50), "T", "T", PageKind::Schematic));
     assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), vec![a.client]);
-    let done = a.resolve_clash(&theirs, Some(&shared), &one, KEY).unwrap().unwrap();
+    let done = resolve(&mut a, &theirs, Some(&shared), &one).unwrap().unwrap();
     assert!(pushed.iter().all(|id| a.object_ids().contains(id) && !done.ids.contains_key(id)));
     assert_eq!(done.ids.len(), 2, "the page and the text made after the push");
     // Client 0, a project from before client numbers, never clashes.
@@ -519,7 +534,7 @@ fn texts_and_property_values_that_look_like_ids_stay_and_make_no_clash() {
     assert!(clash(&a, &theirs, &computer(1).id_in(KEY)).is_empty());
     // A real clash: the page is renumbered, its text and values stay as they were.
     add(&mut b, "B", 0);
-    let done = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
     assert!(!done.ids.contains_key(&IMEI));
     assert_eq!(done.ids.len(), 2, "the page and its text");
     let page = done.ids[&page];
@@ -536,13 +551,13 @@ fn a_resolve_undone_is_found_and_resolved_again_under_the_same_number() {
     add(&mut a, "A", 1);
     add(&mut b, "B", 1);
     let mut history = History::new(&a);
-    let first = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    let first = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
     history.track(&a, true);
     history.undo(&mut a);
     // The old ids and the registration of the number given up are back.
     assert!(a.object_ids().iter().any(|id| openecraft_core::objectid::client_of(*id) == number));
     assert_eq!(clash(&a, &b, &computer(1).id_in(KEY)), vec![number]);
-    let again = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    let again = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
     assert_eq!(again.to, first.to, "the number the computer took before");
     assert!(a.clients.get(number).is_none());
     assert!(a.object_ids().iter().all(|id| openecraft_core::objectid::client_of(*id) != number));
@@ -555,7 +570,7 @@ fn a_number_the_other_side_registers_to_this_computer_is_taken_again() {
     add(&mut a, "A", 1);
     // Another clone on this computer resolved first and pushed: its number is in their files.
     b.clients.add(Client { number: 40, name: NAME.into(), computer: computer(1).id_in(KEY) });
-    let done = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
     assert_eq!(done.to, 40);
     assert_eq!(a.clients.0.iter().filter(|c| c.computer == computer(1).id_in(KEY)).count(), 1);
 }
@@ -570,11 +585,11 @@ fn a_clash_that_cannot_be_resolved_is_an_error() {
             full.clients.add(Client { number, name: "x".into(), computer: "other".into() });
         }
     }
-    let err = a.clone().resolve_clash(&full, Some(&base), &computer(1), KEY).unwrap_err();
+    let err = resolve(&mut a.clone(), &full, Some(&base), &computer(1)).unwrap_err();
     assert!(err.contains("No client number is left"), "{err}");
     // An ID of no computer of the project, or none.
-    assert!(a.resolve_clash_as(&b, Some(&base), "", &BTreeMap::new()).is_err());
-    assert!(a.resolve_clash_as(&b, Some(&base), "not registered", &BTreeMap::new()).is_err());
+    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "", &BTreeMap::new()).is_err());
+    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "not registered", &BTreeMap::new()).is_err());
 }
 
 #[test]
@@ -592,10 +607,126 @@ fn a_program_that_goes_on_as_a_number_given_up_stops_writing() {
     add(&mut open, "E", 0);
     let err = editor.keep(&open, KEY).unwrap_err();
     assert!(err.contains(&number.to_string()), "{err}");
+    // A later save without a new id is refused too: the refused counter was not kept.
+    assert!(editor.keep(&open, KEY).is_err(), "refused again");
+    assert_eq!(editor.computer().next(KEY, number), 0);
     // Opened again, the copy does not take the number again.
     let mut again = join(&base).unwrap().0;
     again.work_with(&mut editor, KEY);
     assert_ne!(again.client, number);
     // The record of a version before keeps nothing given up.
     assert!(Computer::parse(Some(br#"{ "id": "abc" }"#)).unwrap().retired.is_empty());
+}
+
+#[test]
+fn a_number_given_up_in_one_split_project_stops_no_other() {
+    let (file, fail) = (Arc::default(), Arc::default());
+    let me = computer(1);
+    let mut editor = Installed::new(me.clone(), Some(shared(&file, &fail)));
+    let mut cli = Installed::new(me, Some(shared(&file, &fail)));
+    // Split projects share one key: two of them work as the same number.
+    let mut other = demo_project();
+    other.work_with(&mut editor, SHARED);
+    cli.retire(SHARED, &[other.client]).unwrap();
+    add(&mut other, "B", 0);
+    editor.keep(&other, SHARED).unwrap();
+    assert!(!cli.computer().is_retired(SHARED, other.client));
+}
+
+#[test]
+fn the_counters_of_the_record_are_read_again_and_the_new_ids_start_above_them() {
+    let (file, fail) = (Arc::default(), Arc::default());
+    let me = computer(1);
+    let mut stale = Installed::new(me.clone(), Some(shared(&file, &fail)));
+    let mut editor = Installed::new(me.clone(), Some(shared(&file, &fail)));
+    // Another worktree on this computer gave ids of 40 since this program read the record.
+    let mut w1 = demo_project();
+    w1.work_as(&me, KEY, 39);
+    assert_eq!(w1.client, 40);
+    for _ in 0..20 {
+        w1.new_id();
+    }
+    editor.keep(&w1, KEY).unwrap();
+    assert_eq!(stale.computer().next(KEY, 40), 0, "not read yet");
+    assert_eq!(stale.project_of(&me.id_in(KEY)), None, "the stale record knows no project yet");
+    let counters = stale.counters(KEY);
+    assert_eq!(counters.get(&40), Some(&20));
+    assert_eq!(stale.project_of(&me.id_in(KEY)).as_deref(), Some(KEY));
+    // A clash resolved to 40 starts above what was given.
+    let (base, mut a, mut b) = same_number(100);
+    a.clients.add(Client { number: 40, name: NAME.into(), computer: me.id_in(KEY) });
+    b.clients.add(Client { number: 40, name: NAME.into(), computer: me.id_in(KEY) });
+    let ids = add(&mut a, "A", 1);
+    add(&mut b, "B", 0);
+    let done = a.resolve_clash(&json(&b), Some(&json(&base)), &me.id_in(KEY), &counters).unwrap().unwrap();
+    assert_eq!(done.to, 40);
+    assert_eq!(ids.iter().map(|id| counter_of(done.ids[id])).collect::<Vec<_>>(), [20, 21]);
+    assert_eq!(counter_of(a.new_id()), 22);
+}
+
+#[test]
+fn custom_properties_defined_under_the_clashing_number_are_renumbered() {
+    use openecraft_core::model::{prop_value::PropValue, properties::{PropDef, PropId}};
+    let (base, mut a, mut b) = same_number(100);
+    let number = a.client;
+    let define = |prj: &mut Project, key: &str| {
+        prj.property_db.properties.push(PropDef { key: key.into(), ..Default::default() });
+        prj.normalize();
+        prj.property_db.properties.iter().find(|d| d.key == key).unwrap().id
+    };
+    let (mine, theirs) = (define(&mut a, "Mine"), define(&mut b, "Theirs"));
+    assert_eq!(mine, theirs, "the same id on both sides");
+    assert_eq!(mine.0 >> 16, u32::from(number) + 1);
+    let page = add(&mut a, "A", 0)[0];
+    a.property_rows.set(page, mine, 0, Some(PropValue::Text("x".into())));
+    add(&mut b, "B", 0);
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
+    let moved = PropId(done.props[&mine.0]);
+    assert_eq!(moved.0 >> 16, u32::from(done.to) + 1);
+    let def = a.property_db.properties.iter().find(|d| d.key == "Mine").unwrap();
+    assert_eq!(def.id, moved);
+    assert_eq!(a.property_rows.get(done.ids[&page], moved, 0), Some(&PropValue::Text("x".into())));
+    assert!(a.property_rows.props().iter().all(|p| *p != mine));
+    // A property that was pushed keeps its id.
+    let mut pushed = checkout(&split(&a).unwrap(), &computer(1), 100);
+    assert_eq!(pushed.client, done.to);
+    let shared = define(&mut pushed, "Shared");
+    let mut theirs_now = pushed.clone();
+    theirs_now.clients.0.retain(|c| c.number != pushed.client);
+    theirs_now.clients.add(Client { number: pushed.client, name: NAME.into(), computer: "other".into() });
+    let again = resolve(&mut pushed.clone(), &theirs_now, Some(&pushed), &computer(1)).unwrap().unwrap();
+    assert!(!again.props.contains_key(&shared.0));
+}
+
+#[test]
+fn ids_kept_as_text_follow_their_objects() {
+    use openecraft_core::model::checks::Accepted;
+    let (base, mut a, mut b) = same_number(100);
+    let ids = add(&mut a, "A", 1);
+    let (page, text) = (ids[0], ids[1]);
+    a.integration.baseline.entry("connector".into()).or_default().insert("Document|A|page_id".into(), page.to_string());
+    a.integration.baseline.entry("connector".into()).or_default().insert("Document|A|name".into(), page.to_string());
+    a.check_settings.accepted.push(Accepted { id: format!("E001:0000abcd:{text}"), message: "m".into(), ..Default::default() });
+    add(&mut b, "B", 0);
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
+    let baseline = &a.integration.baseline["connector"];
+    assert_eq!(baseline["Document|A|page_id"], done.ids[&page].to_string());
+    assert_eq!(baseline["Document|A|name"], page.to_string(), "a value that is no id field stays");
+    assert_eq!(a.check_settings.accepted[0].id, format!("E001:0000abcd:{}", done.ids[&text]));
+}
+
+#[test]
+fn a_subproject_taken_out_with_ids_to_renumber_is_inserted_first() {
+    use openecraft_core::model::subproject::Child;
+    let (base, mut a, mut b) = same_number(100);
+    let page = add(&mut a, "A", 0)[0];
+    a.subprojects.children.push(Child { name: "S".into(), pages: vec![page], out: true, ..Default::default() });
+    add(&mut b, "B", 0);
+    let before = a.clone();
+    let err = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap_err();
+    assert!(err.contains("Subproject S"), "{err}");
+    assert_eq!(a, before, "nothing changed");
+    // Inserted again (no longer out): resolved.
+    a.subprojects.children[0].out = false;
+    assert!(resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().is_some());
 }

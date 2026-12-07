@@ -48,12 +48,13 @@ pub static COMMANDS: &[Spec] = &[
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "renumber_working_copy",
-        help: tr_const!("Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects the merge base does not have, with every reference to them (resolve_client_clash of the command line reads both sides from git)"),
+        help: tr_const!("Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)"),
         params: &[
             param("theirs", Kind::Object, tr_const!("The project of the other side, as the JSON of a project file")),
             optional("base", Kind::Object, tr_const!("The project of the merge base, as the JSON of a project file (none: nothing was shared)")),
             param("computer", Kind::Str, tr_const!("The ID this computer has in the project, as its entry in the client table holds it")),
             optional("counters", Kind::Object, tr_const!("The counters this computer kept for the project, by client number")),
+            optional("project", Kind::Str, tr_const!("The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)")),
         ],
         run: renumber_working_copy,
     },
@@ -160,16 +161,20 @@ fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<Stri
 }
 
 fn renumber_working_copy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let project = |name: &str| a.value(name).filter(|v| !v.is_null()).map(|v| Project::from_json(&v.to_string())).transpose();
-    let theirs = project("theirs")?.ok_or_else(|| tr_fmt!("Missing parameter: {}", "theirs"))?;
-    let base = project("base")?;
-    let counters: std::collections::BTreeMap<u16, u64> = match a.value("counters").filter(|v| !v.is_null()) {
+    let side = |name: &str| a.value(name).filter(|v| !v.is_null());
+    let theirs = side("theirs").ok_or_else(|| tr_fmt!("Missing parameter: {}", "theirs"))?;
+    let counters: std::collections::BTreeMap<u16, u64> = match side("counters") {
         Some(v) => serde_json::from_value(v.clone()).map_err(|e| tr_fmt!("Invalid value for {}: {}", "counters", e))?,
         None => Default::default(),
     };
+    let project = a.str("project").filter(|p| !p.is_empty());
     ctx.edit(|prj| {
-        Ok(match prj.resolve_clash_as(&theirs, base.as_ref(), a.req("computer"), &counters)? {
-            Some(r) => json!({ "clash": true, "from": r.from, "to": r.to, "renumbered": r.ids.len() }),
+        Ok(match openecraft_core::working_copy::resolve_here(prj, theirs, side("base"), a.req("computer"), project, &counters)? {
+            Some(r) => {
+                let ids: Vec<Value> = r.ids.iter().map(|(old, new)| json!({ "from": openecraft_core::storage::id_key(*old), "to": openecraft_core::storage::id_key(*new) })).collect();
+                let props: Vec<Value> = r.props.iter().map(|(old, new)| json!({ "from": old, "to": new })).collect();
+                json!({ "clash": true, "from": r.from, "to": r.to, "renumbered": r.ids.len(), "ids": ids, "properties": props })
+            }
             None => json!({ "clash": false }),
         })
     })

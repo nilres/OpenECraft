@@ -164,6 +164,30 @@ fn files_of_a_split_project_are_merged_for_git() {
 }
 
 #[test]
+fn the_merge_driver_refuses_a_client_file_of_two_computers() {
+    let dir = temp_dir("mgmt-merge-client");
+    let mut s = session();
+    let file = |name: &str, text: &str| {
+        let path = dir.join(name);
+        std::fs::write(&path, text).unwrap();
+        path.display().to_string()
+    };
+    let client = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n");
+    let (base, ours, theirs) = (file("base", ""), file("ours", &client("aaaa")), file("theirs", &client("bbbb")));
+    let err = run(&mut s, "merge_project_file", json!({ "base": base, "ours": ours, "theirs": theirs, "name": "data/clients/12.json" })).unwrap_err();
+    assert!(err.contains("resolve_client_clash") && err.contains("12"), "{err}");
+    assert_eq!(std::fs::read_to_string(&ours).unwrap(), client("aaaa"), "ours stays as it was");
+}
+
+#[test]
+fn the_manifest_is_found_in_a_revision_whatever_its_case() {
+    let files: BTreeMap<String, Vec<u8>> = [("Plant.oecproj".to_string(), Vec::new()), ("pages/1.json".to_string(), Vec::new())].into_iter().collect();
+    assert_eq!(entry_in(&files, "plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&files, "Plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&files, "other.oecproj"), "other.oecproj", "missing: named as asked");
+}
+
+#[test]
 fn subprojects_are_extracted_and_inserted() {
     let dir = temp_dir("mgmt-sub");
     let mut s = demo_session();
@@ -353,30 +377,12 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert!(!dir.join("other.oecz.format0.bak").exists());
 }
 
-/// The files of a project folder after a merge of `ours` and `theirs` from `base` (files by
-/// path), as git merges them with the merge driver: a file changed on one side is taken
-/// from it, one changed on both is merged by the driver.
+/// The files of a project folder after a merge of `ours` and `theirs` from `base` as git
+/// merges them with the merge driver ([`merge::merge_files`]), and the conflicts, also the
+/// client files the driver refuses ([`merge::client_clash`]).
 fn merged_folder(base: &BTreeMap<String, Vec<u8>>, ours: &BTreeMap<String, Vec<u8>>, theirs: &BTreeMap<String, Vec<u8>>) -> (BTreeMap<String, Vec<u8>>, Vec<String>) {
-    let (mut out, mut conflicts) = (BTreeMap::new(), Vec::new());
-    for path in base.keys().chain(ours.keys()).chain(theirs.keys()).collect::<std::collections::BTreeSet<_>>() {
-        let (b, o, t) = (base.get(path), ours.get(path), theirs.get(path));
-        let content = if o == t || t == b {
-            o.cloned()
-        } else if o == b {
-            t.cloned()
-        } else if let (Some(o), Some(t)) = (o, t) {
-            if merge::client_clash(path, o, t).is_some() {
-                conflicts.push(path.clone());
-            }
-            let m = merge::merge_file(path, b.map_or(&[][..], |b| b), o, t).unwrap();
-            conflicts.extend(m.conflicts.iter().map(|c| format!("{path}: {c}")));
-            Some(m.content)
-        } else {
-            conflicts.push(path.clone());
-            o.or(t).cloned()
-        };
-        out.extend(content.map(|c| (path.clone(), c)));
-    }
+    let (out, mut conflicts) = merge::merge_files(base, ours, theirs);
+    conflicts.extend(ours.iter().filter(|(path, o)| theirs.get(*path).is_some_and(|t| merge::client_clash(path, o, t).is_some())).map(|(path, _)| path.clone()));
     (out, conflicts)
 }
 
@@ -386,8 +392,11 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let sh = |args: &[&str]| git(&dir, args, None).map(|out| String::from_utf8_lossy(&out).trim().to_string());
-    if sh(&["init", "-q"]).is_err() {
-        return; // no git on this computer
+    if let Err(e) = sh(&["init", "-q"]) {
+        // CI always has git: there the test must run.
+        assert!(std::env::var_os("CI").is_none(), "git is needed: {e}");
+        eprintln!("skipped: no git on this computer ({e})");
+        return;
     }
     for (key, value) in [("user.name", "test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
         sh(&["config", key, value]).unwrap();
@@ -427,6 +436,11 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     let clients = |n: u16| dir.join("P").join("data").join("clients").join(format!("{n}.json"));
     assert!(clients(number).is_file());
 
+    // A revision is never read as an option of git.
+    for bad in ["--help", "-h", "no-such-branch"] {
+        let err = resolve_clash_with(&mut s, bad, &one).unwrap_err();
+        assert!(err.contains(bad), "{err}");
+    }
     // A merge under way (stopped or not) is aborted first.
     let _ = sh(&["merge", "--no-commit", "--no-ff", "theirs"]);
     assert!(sh(&["rev-parse", "-q", "--verify", "MERGE_HEAD"]).is_ok(), "a merge under way");
@@ -442,6 +456,13 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     commit("renumbered");
     // Run again: nothing left to resolve.
     assert_eq!(resolve_clash_with(&mut s, "theirs", &one).unwrap(), json!({ "clash": false }));
+    // Opened under another case of its name (where the file system ignores it): found as git keeps it.
+    let lower = dir.join("P").join("p.oecproj");
+    if lower.is_file() {
+        let mut other = session();
+        other.open(&lower.display().to_string()).unwrap();
+        assert_eq!(resolve_clash_with(&mut other, "theirs", &one).unwrap()["clash"], json!(false));
+    }
 
     // The merge succeeds: no conflict, both pages, no id twice.
     let at = |rev: &str| git_files(&dir.join("P"), rev).unwrap();

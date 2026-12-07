@@ -155,18 +155,27 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Deux copies de travail d'un dossier de projet ou d'un projet fractionné qui ont pris le
   même numéro de client avant que l'une d'elles ne pousse entrent en collision : le pilote
   échoue sur leur fichier de client (`data/clients/<n>.json`) et nomme
-  `resolve_client_clash`. Exécutez-le avant la fusion, après `git fetch` (`git merge
-  --abort` d'abord si elle a commencé ; il refuse pendant une fusion, un rebase ou un
-  cherry-pick en cours) :
+  `resolve_client_clash` ; un fichier de client que git a fusionné comme texte (sans le
+  pilote) est signalé avec le même conseil à l'ouverture du projet. Exécutez-le avant la
+  fusion, après `git fetch` (`git merge --abort` d'abord si elle a commencé ; il refuse
+  pendant une fusion, un rebase ou un cherry-pick en cours) :
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (par défaut : la branche amont) donne à cette copie un nouveau numéro de client et
-  renumérote ses objets non poussés (que la base de fusion n'a pas), avec toutes les
-  références à eux ; les textes et les valeurs de propriétés restent tels quels. Validez
-  les fichiers modifiés et fusionnez à nouveau par une fusion, pas un rebase
-  (`git pull --no-rebase`) : un rebase rejoue les commits d'avant la renumérotation. Les
-  objets poussés gardent leurs identifiants. Le numéro abandonné est noté dans le
-  registre de l'ordinateur : un éditeur ou une session MCP encore ouverts sur le projet
-  n'enregistrent plus de nouveaux objets sous ce numéro ; rouvrez-y le projet.
+  renumérote ses objets et propriétés personnalisées non poussés, avec toutes les
+  références à eux, y compris les identifiants de pages des exports de connecteurs et les
+  objets des messages de vérification acceptés ; les textes et les valeurs de propriétés
+  restent tels quels, et le résultat liste les identifiants modifiés. Validez les fichiers
+  modifiés et fusionnez à nouveau par une fusion, pas un rebase (`git pull --no-rebase`) :
+  un rebase rejoue les commits d'avant la renumérotation. Poussé signifie ce que contient
+  la base de fusion avec la révision donnée : les objets poussés seulement sur une autre
+  branche sont renumérotés aussi ; résolvez donc contre la branche que la copie partage,
+  avant que d'autres ne s'appuient dessus. Un sous-projet sorti avec des identifiants à
+  renuméroter doit d'abord être réinséré. Le numéro abandonné est noté sur l'ordinateur :
+  un éditeur ou une session MCP encore ouverts sur le dossier de projet n'enregistrent plus
+  de nouveaux objets sous ce numéro ; rouvrez-y le projet. Les projets fractionnés
+  partagent une même clé dans ce registre, leurs sessions ouvertes ne sont donc pas
+  arrêtées : fermez-les avant. Tous les programmes de l'ordinateur doivent être de cette
+  version : un programme plus ancien écrit le registre sans les numéros abandonnés.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

@@ -264,6 +264,7 @@ Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
 Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Numărul de client {} al acestei copii de lucru a fost abandonat la rezolvarea unui conflict: deschideți din nou proiectul
 Clip / snap-on	Clemă / fixare prin clic
 Clockwise	Sens orar
 Cloud	Nor
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Conductoare de nul și de protecți
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Conductoarele neutre trebuie să fie albastru deschis (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Punct propriu nou al examinării vizuale
 Nibbling	Nibelare
+No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
 No connection {}	Nicio conexiune {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Mască de subrețea
 Subproject {} is already out	Subproiectul {} este deja extras
 Subproject {} is being edited outside (since {})	Subproiectul {} este editat în exterior (de la {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Subproiectul {} este extras cu ID-uri ale numărului de client în conflict: inserați-l mai întâi, apoi rezolvați conflictul
 Subproject {} was not taken out of this project	Subproiectul {} nu a fost extras din acest proiect
 Subproject {}: {} of its pages no longer exist	Subproiectul {}: {} dintre paginile sale nu mai există
 Substation 1	Substația 1
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termometru / pirometru
+This computer has no ID in the project	Acest calculator nu are ID în proiect
+This computer is registered in the client table of neither side	Acest calculator nu este înregistrat în tabelul de clienți al niciunei părți
 This format needs a page	Acest format necesită o pagină
 This is subproject {} of {}	Acesta este subproiectul {} al {}
 This project is not a subproject	Acest proiect nu este un subproiect
@@ -2298,6 +2303,7 @@ yellow	galben
 {} has no input {}	{} nu are nicio intrare {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash, configurați driverul de îmbinare și îmbinați din nou; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} conține un conflict de îmbinare git nerezolvat: fișierul a fost îmbinat ca text. Luați o versiune a fișierului (git checkout --ours sau --theirs), apoi configurați driverul de îmbinare pentru proiecte divizate (merge_project_file) înainte de a îmbina din nou
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} conține ambele părți ale unui conflict de îmbinare: rezolvați conflictul în git, apoi redeschideți proiectul
 {} is a built-in function definition	{} este o definiție de funcție integrată
@@ -2309,6 +2315,7 @@ yellow	galben
 {} is damaged: {}	{} este deteriorat: {}
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
+{} is missing at this revision	{} lipsește din această revizie
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră

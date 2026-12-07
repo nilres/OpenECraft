@@ -264,6 +264,7 @@ Circuit diagrams	Schemi elettrici
 Circuits, protective devices, switches and terminals labelled	Circuiti, dispositivi di protezione, interruttori e morsetti identificati
 Circular milling	Fresatura circolare
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classi dell'edizione 2019 secondo la funzione intrinseca: -KF1 relè, -QA1 contattore, -SJ1 pulsante
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Il numero client {} di questa copia di lavoro è stato abbandonato risolvendo una collisione: riaprire il progetto
 Clip / snap-on	Clip / a scatto
 Clockwise	Rotazione oraria
 Cloud	Nuvola
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Conduttori di neutro e di protezion
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	I conduttori di neutro devono essere blu chiaro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nuova voce propria dell'esame a vista
 Nibbling	Roditura
+No client number is left for this working copy	Non resta alcun numero client per questa copia di lavoro
 No connection {}	Nessun collegamento {}
 No core {} on cable {}	Nessuna anima {} sul cavo {}
 No devices to add to the single-line diagram	Nessun dispositivo da aggiungere allo schema unifilare
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Subnet mask
 Subproject {} is already out	Il sottoprogetto {} è già estratto
 Subproject {} is being edited outside (since {})	Il sottoprogetto {} è in modifica all'esterno (dal {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Il sottoprogetto {} è estratto con ID del numero client in collisione: reinserirlo prima, poi risolvere la collisione
 Subproject {} was not taken out of this project	Il sottoprogetto {} non è stato estratto da questo progetto
 Subproject {}: {} of its pages no longer exist	Sottoprogetto {}: {} delle sue pagine non esistono più
 Substation 1	Sottostazione 1
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Termistore (PTC)
 Thermistor NTC	Termistore NTC
 Thermistor PTC	Termistore PTC
 Thermometer / pyrometer	Termometro / pirometro
+This computer has no ID in the project	Questo computer non ha un ID nel progetto
+This computer is registered in the client table of neither side	Questo computer non è registrato nella tabella dei client di nessuno dei due lati
 This format needs a page	Questo formato richiede una pagina
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This project is not a subproject	Questo progetto non è un sottoprogetto
@@ -2298,6 +2303,7 @@ yellow	giallo
 {} has no input {}	{} non ha alcun ingresso {}
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has three phases: it needs a three-phase protective device	{} ha tre fasi: richiede un dispositivo di protezione tripolare
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} contiene un conflitto di merge di git: due copie di lavoro hanno preso lo stesso numero client. Interrompere il merge (git merge --abort), eseguire resolve_client_clash, configurare il driver di merge e ripetere il merge; tenere una sola versione lascerebbe ID usati due volte
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contiene un conflitto di merge di git non risolto: il file è stato unito come testo. Prendere una versione del file (git checkout --ours o --theirs), quindi configurare il driver di merge per i progetti suddivisi (merge_project_file) prima di unire di nuovo
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} contiene entrambe le parti di un conflitto di merge: risolvi il conflitto in git, poi riapri il progetto
 {} is a built-in function definition	{} è una definizione di funzione predefinita
@@ -2309,6 +2315,7 @@ yellow	giallo
 {} is damaged: {}	{} è danneggiato: {}
 {} is declared twice	{} è dichiarato due volte
 {} is defined twice	{} è definito due volte
+{} is missing at this revision	{} manca in questa revisione
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
 {} is no valid name: letters, digits and _, not starting with a digit	{} non è un nome valido: lettere, cifre e _, senza iniziare con una cifra

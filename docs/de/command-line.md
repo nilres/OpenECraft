@@ -157,18 +157,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   den Treiber ein.
   Zwei Arbeitskopien eines Projektordners oder geteilten Projekts, die dieselbe
   Clientnummer nahmen, bevor eine davon pushte, kollidieren: Der Treiber scheitert an
-  ihrer Clientdatei (`data/clients/<n>.json`) und nennt `resolve_client_clash`. Führen
-  Sie es vor dem Merge nach `git fetch` aus (zuvor `git merge --abort`, falls einer
-  begonnen hat; während eines Merge, Rebase oder Cherry-Pick verweigert es die Arbeit):
+  ihrer Clientdatei (`data/clients/<n>.json`) und nennt `resolve_client_clash`; eine
+  Clientdatei, die git als Text gemergt hat (ohne den Treiber), wird beim Öffnen des
+  Projekts mit demselben Rat genannt. Führen Sie es vor dem Merge nach `git fetch` aus
+  (zuvor `git merge --abort`, falls einer begonnen hat; während eines Merge, Rebase oder
+  Cherry-Pick verweigert es die Arbeit):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (Standard: der Upstream-Branch) gibt dieser Kopie eine neue Clientnummer und nummeriert
-  ihre nicht gepushten Objekte (die die Merge-Basis nicht hat) mit allen Verweisen darauf
-  um; Texte und Eigenschaftswerte bleiben, wie sie sind. Committen Sie die geänderten
-  Dateien und mergen Sie erneut mit einem Merge, nicht mit einem Rebase
-  (`git pull --no-rebase`): Ein Rebase spielt die Commits von vor der Umnummerierung
-  erneut ein. Gepushte Objekte behalten ihre IDs. Die aufgegebene Nummer wird im Eintrag
-  des Computers vermerkt: Ein Editor oder eine MCP-Sitzung, die das Projekt noch offen
-  hat, speichert keine neuen Objekte mehr darunter; öffnen Sie das Projekt dort erneut.
+  ihre nicht gepushten Objekte und benutzerdefinierten Eigenschaften mit allen Verweisen
+  darauf um, auch die Seiten-IDs von Connector-Exporten und die Objekte akzeptierter
+  Prüfmeldungen; Texte und Eigenschaftswerte bleiben, wie sie sind, und das Ergebnis
+  listet die geänderten IDs. Committen Sie die geänderten Dateien und mergen Sie erneut
+  mit einem Merge, nicht mit einem Rebase (`git pull --no-rebase`): Ein Rebase spielt die
+  Commits von vor der Umnummerierung erneut ein. Gepusht heißt, was die Merge-Basis mit
+  der angegebenen Revision hat: Nur auf einen anderen Zweig gepushte Objekte werden
+  ebenfalls umnummeriert; lösen Sie die Kollision daher gegen den Zweig, den die Kopie
+  teilt, bevor andere darauf aufbauen. Ein ausgelagertes Teilprojekt mit umzunummerierenden
+  IDs muss zuerst wieder eingefügt werden. Die aufgegebene Nummer wird auf dem Computer
+  vermerkt: Ein Editor oder eine MCP-Sitzung, die den Projektordner noch offen hat,
+  speichert keine neuen Objekte mehr darunter; öffnen Sie das Projekt dort erneut.
+  Geteilte Projekte teilen sich in diesem Eintrag einen Schlüssel, daher werden ihre
+  offenen Sitzungen nicht gestoppt: Schließen Sie sie vorher. Alle Programme auf dem
+  Computer müssen diese Version haben: Ein älteres schreibt den Eintrag ohne die
+  aufgegebenen Nummern.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
@@ -197,7 +208,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
-  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
+  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,
   sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben
   IDs geben. Die Nummer wird beim ersten Bearbeiten durch einen Computer zufällig unter
   den unbenutzten von 1 bis 63 gewählt und in `data/clients/<n>.json` mit einer ID

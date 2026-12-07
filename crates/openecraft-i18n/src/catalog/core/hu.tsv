@@ -264,6 +264,7 @@ Circuit diagrams	Áramútrajzok
 Circuits, protective devices, switches and terminals labelled	Áramkörök, védőkészülékek, kapcsolók és sorkapcsok jelölve
 Circular milling	Körkörös marás
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Ennek a munkapéldánynak a(z) {} kliensszámáról lemondtak egy ütközés feloldásakor: nyissa meg újra a projektet
 Clip / snap-on	Bepattintás
 Clockwise	Jobbra forgás
 Cloud	Felhő
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Nulla- és védővezetők jelölve
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek világoskéknek kell lenniük (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	A szemrevételezés új saját pontja
 Nibbling	Nibbelés
+No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
 No connection {}	Nincs {} összeköttetés
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
 Subproject {} is being edited outside (since {})	A(z) {} alprojektet külsőleg szerkesztik ({} óta)
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	A(z) {} alprojekt az ütköző kliensszám azonosítóival van kivéve: előbb illessze vissza, majd oldja fel az ütközést
 Subproject {} was not taken out of this project	A(z) {} alprojektet nem ebből a projektből emelték ki
 Subproject {}: {} of its pages no longer exist	{} alprojekt: {} oldala már nem létezik
 Substation 1	1. alállomás
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Termisztor (PTC)
 Thermistor NTC	NTC termisztor
 Thermistor PTC	Termisztor, PTC
 Thermometer / pyrometer	Hőmérő / pirométer
+This computer has no ID in the project	Ennek a számítógépnek nincs azonosítója a projektben
+This computer is registered in the client table of neither side	Ez a számítógép egyik oldal klienstáblájában sem szerepel
 This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
@@ -2298,6 +2303,7 @@ yellow	sárga
 {} has no input {}	{}: nincs {} bemenet
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot, állítsa be az egyesítési illesztőt, és egyesítsen újra; az egyik változat megtartása kétszer használt azonosítókat hagyna
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	A(z) {} feloldatlan git egyesítési ütközést tartalmaz: a fájl szövegként lett egyesítve. Vegye át a fájl egyik verzióját (git checkout --ours vagy --theirs), majd az újabb egyesítés előtt állítsa be a felosztott projektek egyesítő illesztőjét (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} egy egyesítési ütközés mindkét oldalát tartalmazza: oldja fel az ütközést a gitben, majd nyissa meg újra a projektet
 {} is a built-in function definition	{} beépített funkciódefiníció
@@ -2309,6 +2315,7 @@ yellow	sárga
 {} is damaged: {}	{} sérült: {}
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva
+{} is missing at this revision	{} hiányzik ebből a revízióból
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel

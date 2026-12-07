@@ -152,18 +152,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Dos copias de trabajo de una carpeta de proyecto o de un proyecto dividido que tomaron
   el mismo número de cliente antes de que una de ellas hiciera push colisionan: el
   controlador falla en su archivo de cliente (`data/clients/<n>.json`) y nombra
-  `resolve_client_clash`. Ejecútelo antes de la fusión, después de `git fetch` (antes
-  `git merge --abort` si ya empezó; se niega mientras haya una fusión, un rebase o un
-  cherry-pick en curso):
+  `resolve_client_clash`; un archivo de cliente que git fusionó como texto (sin el
+  controlador) se indica con el mismo consejo al abrir el proyecto. Ejecútelo antes de la
+  fusión, después de `git fetch` (antes `git merge --abort` si ya empezó; se niega
+  mientras haya una fusión, un rebase o un cherry-pick en curso):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (predeterminado: la rama upstream) da a esta copia un número de cliente nuevo y renumera
-  sus objetos no enviados (que la base de la fusión no tiene), con todas las referencias a
-  ellos; los textos y los valores de propiedades quedan como están. Confirme los archivos
-  modificados y fusione de nuevo con una fusión, no con un rebase (`git pull --no-rebase`):
-  un rebase vuelve a aplicar los commits de antes de la renumeración. Los objetos enviados
-  conservan sus identificadores. El número abandonado se anota en el registro del
-  ordenador: un editor o una sesión MCP que aún tenga abierto el proyecto deja de guardar
-  objetos nuevos con él; vuelva a abrir allí el proyecto.
+  sus objetos y propiedades personalizadas no enviados, con todas las referencias a ellos,
+  también los identificadores de página de las exportaciones de conectores y los objetos
+  de los mensajes de comprobación aceptados; los textos y los valores de propiedades
+  quedan como están, y el resultado lista los identificadores que cambiaron. Confirme los
+  archivos modificados y fusione de nuevo con una fusión, no con un rebase
+  (`git pull --no-rebase`): un rebase vuelve a aplicar los commits de antes de la
+  renumeración. Enviado significa lo que tiene la base de la fusión con la revisión
+  indicada: los objetos enviados solo a otra rama también se renumeran, así que resuelva
+  contra la rama que comparte la copia antes de que otros trabajen sobre ella. Un
+  subproyecto extraído con identificadores por renumerar debe insertarse primero. El
+  número abandonado se anota en el ordenador: un editor o una sesión MCP que aún tenga
+  abierta la carpeta de proyecto deja de guardar objetos nuevos con él; vuelva a abrir allí
+  el proyecto. Los proyectos divididos comparten una misma clave en ese registro, así que
+  sus sesiones abiertas no se detienen: ciérrelas antes. Todos los programas del ordenador
+  deben ser de esta versión: uno más antiguo escribe el registro sin los números
+  abandonados.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

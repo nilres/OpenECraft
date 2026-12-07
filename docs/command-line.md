@@ -139,17 +139,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   up the driver.
   Two working copies of a project folder or split project that took the same client
   number before either pushed clash: the driver fails on its client file
-  (`data/clients/<n>.json`) and names `resolve_client_clash`. Run it before the merge,
-  after `git fetch` (`git merge --abort` first if one started; it refuses while a merge,
-  rebase or cherry-pick is under way):
+  (`data/clients/<n>.json`) and names `resolve_client_clash`; a client file git merged
+  as text (without the driver) is named with the same advice when the project is opened.
+  Run it before the merge, after `git fetch` (`git merge --abort` first if one started;
+  it refuses while a merge, rebase or cherry-pick is under way):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (default: the upstream branch) gives this copy a new client number and renumbers its
-  objects that were not pushed (that the merge base does not have), with every reference
-  to them; texts and property values stay as they are. Commit the changed files and merge
-  again with a merge, not a rebase (`git pull --no-rebase`): a rebase replays the commits
-  from before the renumbering. Objects that were pushed keep their ids. The number given
-  up is marked in the computer's record: an editor or MCP session still open on the
-  project stops saving new objects under it; open the project there again.
+  objects and custom properties that were not pushed, with every reference to them, also
+  the page ids of connector exports and the objects of accepted check messages; texts and
+  property values stay as they are, and the result lists the ids that changed. Commit the
+  changed files and merge again with a merge, not a rebase (`git pull --no-rebase`): a
+  rebase replays the commits from before the renumbering. Pushed means what the merge
+  base with the revision given has: objects pushed only to another branch are renumbered
+  too, so resolve against the branch the copy shares before others build on it. A
+  subproject taken out with ids to renumber has to be inserted first. The number given up
+  is recorded on the computer: an editor or MCP session still open on the project folder
+  stops saving new objects under it; open the project there again. Split projects share
+  one key in that record, so their open sessions are not stopped: close them first. All
+  programs on the computer have to be of this version: an older one writes the record
+  without the numbers given up.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

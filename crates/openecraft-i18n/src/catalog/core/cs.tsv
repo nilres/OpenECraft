@@ -264,6 +264,7 @@ Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
 Circular milling	Kruhové frézování
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Třídy vydání z roku 2019 podle vlastní funkce: -KF1 relé, -QA1 stykač, -SJ1 tlačítko
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Číslo klienta {} této pracovní kopie bylo při řešení kolize opuštěno: otevřete projekt znovu
 Clip / snap-on	Svorka / nacvaknutí
 Clockwise	Chod vpravo
 Cloud	Oblak
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Nulové a ochranné vodiče označe
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče musí být světle modré (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nový vlastní bod prohlídky
 Nibbling	Prostřihování
+No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
 No connection {}	Žádné spojení {}
 No core {} on cable {}	Žádná žíla {} na kabelu {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Maska podsítě
 Subproject {} is already out	Podprojekt {} je již vyčleněn
 Subproject {} is being edited outside (since {})	Podprojekt {} se upravuje externě (od {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Dílčí projekt {} je vyjmut s ID kolidujícího čísla klienta: nejprve jej vložte, pak vyřešte kolizi
 Subproject {} was not taken out of this project	Podprojekt {} nebyl vyčleněn z tohoto projektu
 Subproject {}: {} of its pages no longer exist	Podprojekt {}: {} jeho stránek již neexistuje
 Substation 1	Transformovna 1
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Teploměr / pyrometr
+This computer has no ID in the project	Tento počítač nemá v projektu ID
+This computer is registered in the client table of neither side	Tento počítač není zapsán v tabulce klientů ani jedné strany
 This format needs a page	Tento formát vyžaduje stránku
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
@@ -2298,6 +2303,7 @@ yellow	žlutá
 {} has no input {}	{} nemá vstup {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash, nastavte ovladač sloučení a slučte znovu; ponechání jedné verze by zachovalo dvakrát použitá ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} obsahuje obě strany konfliktu sloučení: vyřešte konflikt v gitu a pak projekt otevřete znovu
 {} is a built-in function definition	{} je vestavěná definice funkce
@@ -2309,6 +2315,7 @@ yellow	žlutá
 {} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
+{} is missing at this revision	{} v této revizi chybí
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí

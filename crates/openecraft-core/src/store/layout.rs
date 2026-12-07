@@ -244,7 +244,7 @@ fn same_folder(at: &str, other: &str) -> bool {
 }
 
 /// The key of the projects that name no ID ([`project_key`]).
-pub const SHARED_KEY: &str = "*";
+pub const SHARED_KEY: &str = crate::working_copy::SHARED;
 
 /// Where a project folder saved as `chosen` goes: there, if the folder is empty or holds
 /// a project folder already, otherwise into a new folder named like the file.
@@ -337,7 +337,7 @@ fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
 /// The project of a project folder or split project whose files are given by their paths in
 /// its folder (`pages/0.3.json`), as a commit of git holds them: `entry` is the name of its
 /// manifest (`.oecproj`) or index (`.oecp`), read as the folder on disk is read. For the
-/// other side of a pull or merge before it is merged ([`crate::working_copy::clash`]).
+/// other side of a pull or merge before it is merged (`resolve_client_clash`, [`crate::working_copy::resolve_here`]).
 pub fn read_files(entry: &str, files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> {
     if !files.contains_key(entry) {
         return Err(tr_fmt!("{} is missing at this revision", entry));

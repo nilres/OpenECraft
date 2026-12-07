@@ -99,7 +99,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "resolve_client_clash",
-        help: tr_const!("Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base does not have), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)"),
+        help: tr_const!("Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)"),
         params: &[optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)"))],
         needs_project: true,
         run: resolve_client_clash,
@@ -337,12 +337,7 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {
     // A record of this run alone names no number of the files: the clash cannot be told.
     let computer = working_copy::with_installed(|record| record.keeps().then(|| record.computer().clone())).flatten().ok_or_else(|| tr("This computer keeps no record of its working copies"))?;
-    let out = resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)?;
-    if let (Some(from), Some(key)) = (out["from"].as_array(), s.path.as_deref().and_then(layout::project_key)) {
-        let from: Vec<u16> = from.iter().filter_map(|n| n.as_u64()).map(|n| n as u16).collect();
-        working_copy::with_installed(|record| record.retire(&key, &from)).transpose()?;
-    }
-    Ok(out)
+    resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)
 }
 
 /// [`resolve_client_clash`] of the open project folder or split project with the revision
@@ -367,9 +362,22 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
     if String::from_utf8_lossy(&git(dir, &["rev-parse", "--is-shallow-repository"], None)?).trim() == "true" {
         return Err(tr("The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)").into());
     }
-    let theirs = layout::read_files(&name, &git_files(dir, rev)?)?;
-    let base = match git_status(dir, &["merge-base", "HEAD", rev])? {
-        (0, out, _) => Some(git_files(dir, String::from_utf8_lossy(&out).trim())?).filter(|files| files.contains_key(&name)).map(|files| layout::read_files(&name, &files)).transpose()?,
+    // A revision is never read as an option of git.
+    if rev.starts_with('-') {
+        return Err(tr_fmt!("Not a git revision: {}", rev));
+    }
+    let rev = match git_status(dir, &["rev-parse", "-q", "--verify", &format!("{rev}^{{commit}}")])? {
+        (0, out, _) => String::from_utf8_lossy(&out).trim().to_string(),
+        _ => return Err(tr_fmt!("Not a git revision: {}", rev)),
+    };
+    let theirs_files = git_files(dir, &rev)?;
+    let theirs = layout::read_files(&entry_in(&theirs_files, &name), &theirs_files)?;
+    let base = match git_status(dir, &["merge-base", "HEAD", &rev])? {
+        (0, out, _) => {
+            let files = git_files(dir, String::from_utf8_lossy(&out).trim())?;
+            let entry = entry_in(&files, &name);
+            files.contains_key(&entry).then(|| layout::read_files(&entry, &files)).transpose()?
+        }
         // No common ancestor: nothing was shared.
         (1, out, err) if out.is_empty() && err.is_empty() => None,
         (_, _, err) => return Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
@@ -380,9 +388,19 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
         "base": base.as_ref().map(json).transpose()?,
         "computer": computer.id_in(&key),
         "counters": computer.counters.get(&key).cloned().unwrap_or_default(),
+        "project": key,
     });
     let command = s.plugins.command("renumber_working_copy").cloned().ok_or_else(|| tr("The plugin Project management is switched off").to_string())?;
     s.run_command(&command, args.as_object().unwrap_or(&serde_json::Map::new()))
+}
+
+/// The name of the manifest or index `name` among the files of a revision: as git keeps
+/// it, also when the project was opened under another case of it.
+fn entry_in(files: &std::collections::BTreeMap<String, Vec<u8>>, name: &str) -> String {
+    if files.contains_key(name) {
+        return name.to_string();
+    }
+    files.keys().find(|f| f.eq_ignore_ascii_case(name)).cloned().unwrap_or_else(|| name.to_string())
 }
 
 /// Runs git in `dir`: its exit code, output and error output.

@@ -264,6 +264,7 @@ Circuit diagrams	Piirikaaviot
 Circuits, protective devices, switches and terminals labelled	Virtapiirit, suojalaitteet, kytkimet ja liittimet merkitty
 Circular milling	Ympyräjyrsintä
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Vuoden 2019 painoksen luokat luontaisen toiminnon mukaan: -KF1 rele, -QA1 kontaktori, -SJ1 painike
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Tämän työkopion asiakasnumerosta {} luovuttiin ristiriitaa ratkaistaessa: avaa projekti uudelleen
 Clip / snap-on	Pidike / napsautuskiinnitys
 Clockwise	Myötäpäivään
 Cloud	Pilvi
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Nolla- ja suojajohtimet merkitty
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nollajohtimien on oltava vaaleansinisiä (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Uusi oma silmämääräisen tarkastuksen kohta
 Nibbling	Nakerrus
+No client number is left for this working copy	Tälle työkopiolle ei ole jäljellä asiakasnumeroa
 No connection {}	Ei yhteyttä {}
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Aliverkon peite
 Subproject {} is already out	Aliprojekti {} on jo irrotettu
 Subproject {} is being edited outside (since {})	Aliprojektia {} muokataan ulkoisesti ({} alkaen)
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Aliprojekti {} on otettu ulos ristiriitaisen asiakasnumeron tunnuksilla: lisää se ensin takaisin ja ratkaise sitten ristiriita
 Subproject {} was not taken out of this project	Aliprojektia {} ei ole irrotettu tästä projektista
 Subproject {}: {} of its pages no longer exist	Aliprojekti {}: {} sen sivuista ei enää ole
 Substation 1	Sähköasema 1
@@ -1964,6 +1967,8 @@ Thermistor (PTC)	Termistori (PTC)
 Thermistor NTC	Termistori NTC
 Thermistor PTC	Termistori PTC
 Thermometer / pyrometer	Lämpömittari / pyrometri
+This computer has no ID in the project	Tällä tietokoneella ei ole tunnusta projektissa
+This computer is registered in the client table of neither side	Tätä tietokonetta ei ole kirjattu kummankaan puolen asiakastaulukkoon
 This format needs a page	Tämä muoto vaatii sivun
 This is subproject {} of {}	Tämä on projektin {1} aliprojekti {0}
 This project is not a subproject	Tämä projekti ei ole aliprojekti
@@ -2300,6 +2305,7 @@ yellow	keltainen
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} sisältää gitin yhdistämisristiriidan: kaksi työkopiota otti saman asiakasnumeron. Keskeytä yhdistäminen (git merge --abort), suorita resolve_client_clash, ota yhdistämisajuri käyttöön ja yhdistä uudelleen; yhden version valinta jättäisi kahdesti käytettyjä tunnuksia
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} sisältää ratkaisemattoman gitin yhdistämisristiriidan: tiedosto yhdistettiin tekstinä. Ota tiedostosta yksi versio (git checkout --ours tai --theirs) ja määritä sitten jaettujen projektien yhdistämisajuri (merge_project_file) ennen uutta yhdistämistä
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} sisältää yhdistämisristiriidan molemmat puolet: ratkaise ristiriita gitissä ja avaa projekti sitten uudelleen
 {} is a built-in function definition	{} on sisäinen toimintomäärittely
@@ -2311,6 +2317,7 @@ yellow	keltainen
 {} is damaged: {}	{} on vioittunut: {}
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
+{} is missing at this revision	{} puuttuu tästä revisiosta
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla

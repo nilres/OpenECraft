@@ -264,6 +264,7 @@ Circuit diagrams	Esquemas elétricos
 Circuits, protective devices, switches and terminals labelled	Circuitos, dispositivos de proteção, interruptores e bornes identificados
 Circular milling	Fresamento circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classes da edição de 2019 segundo a função inerente: -KF1 relé, -QA1 contator, -SJ1 botão
+Client number {} of this working copy was given up when a clash was resolved: open the project again	O número de cliente {} desta cópia de trabalho foi abandonado ao resolver uma colisão: abra o projeto novamente
 Clip / snap-on	Clipe / encaixe
 Clockwise	Sentido horário
 Cloud	Nuvem
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Condutores neutro e de proteção i
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutros devem ser azul-claro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Novo item próprio da inspeção visual
 Nibbling	Roedura
+No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
 Subproject {} is being edited outside (since {})	O subprojeto {} está sendo editado externamente (desde {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	O subprojeto {} está extraído com IDs do número de cliente em colisão: insira-o primeiro e depois resolva a colisão
 Subproject {} was not taken out of this project	O subprojeto {} não foi retirado deste projeto
 Subproject {}: {} of its pages no longer exist	Subprojeto {}: {} de suas páginas não existem mais
 Substation 1	Subestação 1
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termômetro / pirômetro
+This computer has no ID in the project	Este computador não tem ID no projeto
+This computer is registered in the client table of neither side	Este computador não está registrado na tabela de clientes de nenhum dos lados
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
@@ -2298,6 +2303,7 @@ yellow	amarelo
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash, configure o driver de mesclagem e mescle novamente; ficar com uma versão manteria IDs usados duas vezes
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contém um conflito de mesclagem do git não resolvido: o arquivo foi mesclado como texto. Use uma versão do arquivo (git checkout --ours ou --theirs) e depois configure o driver de mesclagem para projetos divididos (merge_project_file) antes de mesclar novamente
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} contém os dois lados de um conflito de mesclagem: resolva o conflito no git e abra o projeto novamente
 {} is a built-in function definition	{} é uma definição de função integrada
@@ -2309,6 +2315,7 @@ yellow	amarelo
 {} is damaged: {}	{} está danificado: {}
 {} is declared twice	{} está declarado duas vezes
 {} is defined twice	{} está definido duas vezes
+{} is missing at this revision	{} falta nesta revisão
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito

@@ -264,6 +264,7 @@ Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
 Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клиента {} этой рабочей копии был отдан при разрешении конфликта: откройте проект заново
 Clip / snap-on	Защёлка
 Clockwise	Вращение вправо
 Cloud	Облако
@@ -1109,6 +1110,7 @@ Neutral and protective conductors identified	Нулевые и защитные 
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральные проводники должны быть голубыми (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новый собственный пункт осмотра
 Nibbling	Высечка
+No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection {}	Нет соединения {}
 No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
@@ -1789,6 +1791,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Подпроект {} извлечён с ID конфликтующего номера клиента: сначала вставьте его, затем разрешите конфликт
 Subproject {} was not taken out of this project	Подпроект {} не выносился из этого проекта
 Subproject {}: {} of its pages no longer exist	Подпроект {}: его листов больше не существует: {}
 Substation 1	Подстанция 1
@@ -1962,6 +1965,8 @@ Thermistor (PTC)	Термистор (PTC)
 Thermistor NTC	Термистор NTC
 Thermistor PTC	Термистор PTC
 Thermometer / pyrometer	Термометр / пирометр
+This computer has no ID in the project	У этого компьютера нет ID в проекте
+This computer is registered in the client table of neither side	Этот компьютер не зарегистрирован в таблице клиентов ни одной из сторон
 This format needs a page	Для этого формата нужен лист
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
@@ -2298,6 +2303,7 @@ yellow	жёлтый
 {} has no input {}	У {} нет входа {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash, настройте драйвер слияния и выполните слияние снова; выбор одной версии оставит дважды использованные ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} содержит обе стороны конфликта слияния: разрешите конфликт в git, затем снова откройте проект
 {} is a built-in function definition	{} – встроенное определение функции
@@ -2309,6 +2315,7 @@ yellow	жёлтый
 {} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
+{} is missing at this revision	{} отсутствует в этой ревизии
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
