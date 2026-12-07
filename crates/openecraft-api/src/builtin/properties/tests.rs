@@ -535,3 +535,80 @@ fn regular_expressions_run_in_formats_through_the_registry() {
     let runaway = eval(&mut s, "regex_match(repeat(\"a\", 40) & \"c\", \"^(a|aa)+\\\\1$\")");
     assert!(runaway["errors"][0].as_str().unwrap().contains("10000 steps"), "{runaway}");
 }
+
+/// One typed step of `name` checked as `Chain::step` does, noted in `done`.
+fn step(c: &mut crate::builtin::step_testing::Chain, done: &mut Vec<&'static str>, name: &'static str, args: Value) {
+    c.step(name, args);
+    done.push(name);
+}
+
+#[test]
+fn the_property_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut done = Vec::new();
+    let mut c = Chain::new(new_session().project().unwrap().clone());
+    let id = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 100, "y": 100 }))["id"].clone();
+    c.prj.cables.push(openecraft_core::model::Cable { id: 900_000, tag: "-W1".into(), ..Default::default() });
+    step(&mut c, &mut done, "rename_cable", json!({ "cable": "-W1", "tag": "-W2" }));
+    step(&mut c, &mut done, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" }));
+    step(&mut c, &mut done, "set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4", "device.speed": "1450" } }));
+    step(&mut c, &mut done, "rename_property", json!({ "property": "user.code", "key": "user.customer_code" }));
+    step(&mut c, &mut done, "set_project_defaults", json!({ "values": { "user.customer_code": "Z1" } }));
+    step(&mut c, &mut done, "reset_property", json!({ "object": "device:-M1", "keys": "user.customer_code" }));
+    step(&mut c, &mut done, "define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "format": "\"K:\" & user.customer_code" }));
+    step(&mut c, &mut done, "freeze_property", json!({ "object": "device:-M1", "keys": "user.label" }));
+    step(&mut c, &mut done, "remove_property_definition", json!({ "key": "user.customer_code" }));
+    step(&mut c, &mut done, "define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
+    step(&mut c, &mut done, "remove_replacement_table", json!({ "name": "colours" }));
+    step(&mut c, &mut done, "define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5" } }));
+    step(&mut c, &mut done, "assign_function_definition", json!({ "id": id, "function": "user.pump_motor" }));
+    step(&mut c, &mut done, "remove_function_definition", json!({ "key": "user.pump_motor" }));
+    step(&mut c, &mut done, "place_property", json!({ "id": id, "key": "device.rated_power", "name": true }));
+    step(&mut c, &mut done, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "bold": true, "dx": 1.5 } }));
+    step(&mut c, &mut done, "save_property_scheme", json!({ "name": "Plate", "id": id }));
+    let m2 = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 }))["id"].clone();
+    step(&mut c, &mut done, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] }));
+    step(&mut c, &mut done, "edit_property_schemes", json!({ "schemes": "Plate", "settings": { "italic": true } }));
+    step(&mut c, &mut done, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
+    // The commands that read make no step, whatever their effect is called.
+    let reads = [
+        ("list_function_parts", json!({})),
+        ("list_property_definitions", json!({ "filter": "label" })),
+        ("eval_format", json!({ "object": "device:-M1", "text": "user.label & \"!\"" })),
+        ("check_format", json!({ "text": "user.label" })),
+        ("query_property", json!({ "path": "device.rated_power" })),
+        ("get_properties", json!({ "object": "device:-M1" })),
+        ("list_function_definitions", json!({ "filter": "motor" })),
+        ("list_property_schemes", json!({})),
+        ("list_unused_property_schemes", json!({})),
+    ];
+    for (name, args) in &reads {
+        let mut work = c.prj.clone();
+        let mut h = openecraft_core::history::History::new(&work);
+        let command = c.plugins.command(name).unwrap();
+        c.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(h.log().entries().is_empty() && work == c.prj, "{name} made a step");
+    }
+    for s in CTX_COMMANDS {
+        assert!(crate::builtin::TYPED.contains(&s.name) && c.plugins.command(s.name).unwrap().ctx.is_some(), "{}: not typed", s.name);
+        assert!(done.contains(&s.name) || reads.iter().any(|(n, _)| *n == s.name), "{}: no typed step", s.name);
+    }
+}
+
+#[test]
+fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number" })).unwrap();
+    for bad in ["NaN", "inf", "-Infinity", "1e999"] {
+        assert!(run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "user.factor": bad } })).is_err(), "{bad}");
+        assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": bad } })).is_err(), "{bad}");
+    }
+    for bad in ["nan..1", "0..inf"] {
+        assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
+    }
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).is_err());
+    assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e6 })).unwrap();
+}

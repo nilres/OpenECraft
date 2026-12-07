@@ -2450,7 +2450,6 @@ yellow	黄
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} が {} の EMC クリアランス ({} mm) 内にあります
 {}: {} is inside the ventilation clearance of {}	{}: {} が {} の換気クリアランス内にあります
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} は取付レール用ですが、取付板に直接取り付けられています
-{}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください
 {}: {} is not one of its choices	{}: {} は選択肢にありません
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)

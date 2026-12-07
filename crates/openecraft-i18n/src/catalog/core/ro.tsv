@@ -2511,7 +2511,6 @@ yellow	galben
 {}: {} is inside the ventilation clearance of {}	{}: {} se află în distanța de ventilație a {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} este destinat unei șine de montaj, dar este fixat direct pe placă
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} este făcut pentru sisteme de bare cu distanța între axe de {} mm, barele pe care stă sunt la {} mm una de alta
-{}: {} is not a number	{}: {} nu este un număr
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nu este destinat montajului pe perete, montați-l pe o șină
 {}: {} is not one of its choices	{}: {} nu este una dintre opțiunile sale de alegere
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} este la {} … {} mm deasupra podelei, permis {} … {} mm

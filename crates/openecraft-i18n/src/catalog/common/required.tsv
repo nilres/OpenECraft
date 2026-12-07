@@ -923,4 +923,5 @@ yes	ja	oui	sí
 {} wires	{} Leitungen	{} fils	{} hilos
 {}, together with the wire to {}	{}, zusammen mit der Leitung nach {}	{}, avec le fil vers {}	{}, junto con el cable hacia {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
+{}: {} is not a number	{}: {} ist keine Zahl	{} : {} n'est pas un nombre	{}: {} no es un número
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio

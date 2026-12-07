@@ -1,0 +1,2 @@
+- **Property commands as one undo step each:** the commands of the property database (`set_properties`, `define_property`, `place_property`, the placement schemes, function definitions and replacement tables, …) are each one named undo step that keeps the ids of what they change. A real number or quantity value that is no finite number (`NaN`, `inf`, a number too large) is refused, so are such bounds of a property and text offsets of `place_property`, `arrange_symbol_text` and `edit_property_schemes`
+  ([#602](https://github.com/nilres/OpenECraft/issues/602)).

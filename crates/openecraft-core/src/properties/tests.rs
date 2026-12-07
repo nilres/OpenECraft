@@ -932,3 +932,21 @@ fn a_quantity_is_frozen_unchanged_in_a_language_with_a_decimal_comma() {
         assert_eq!((get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice")), before);
     });
 }
+
+#[test]
+fn values_and_bounds_that_are_no_finite_number_are_refused() {
+    let (mut prj, dev) = typed("user.r", DataType::Real, "", "");
+    set(&mut prj, &dev, "user.r", "1,5").unwrap();
+    for bad in ["NaN", "inf", "-infinity", "1e999"] {
+        assert!(set(&mut prj, &dev, "user.r", bad).is_err(), "{bad}");
+    }
+    assert_eq!(get(&prj, &dev, "user.r"), "1.5");
+    let (mut prj, dev) = typed("user.power", DataType::Quantity, "power", "kW");
+    let huge = "9".repeat(400);
+    assert!(set(&mut prj, &dev, "user.power", &huge).is_err());
+    assert!(set_project_default(&mut prj, "user.power", &format!("{huge} W")).is_err());
+    for bad in ["nan..5", "0..inf", "-inf..", "..NaN"] {
+        assert!(parse_bounds(bad).is_err(), "{bad}");
+    }
+    assert_eq!(parse_bounds("-1,5..").unwrap().map(|b| (b.min, b.max)), Some((Some(-1.5), None)));
+}

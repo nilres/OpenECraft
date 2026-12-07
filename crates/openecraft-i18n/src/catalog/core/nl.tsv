@@ -2512,7 +2512,6 @@ yellow	geel
 {}: {} is inside the ventilation clearance of {}	{}: {} ligt binnen de ventilatieafstand van {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} is bedoeld voor een montagerail, maar zit direct op de plaat
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} is gemaakt voor railsystemen met {} mm hartafstand, de rails waarop het zit liggen {} mm uit elkaar
-{}: {} is not a number	{}: {} is geen getal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} is niet bedoeld voor wandmontage, monteer het op een rail
 {}: {} is not one of its choices	{}: {} is geen van de keuzes
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligt {} … {} mm boven de vloer, toegestaan {} … {} mm

@@ -31,7 +31,6 @@ crates/openecraft-api/src/builtin/manufacturing.rs 7
 crates/openecraft-api/src/builtin/panel.rs 6
 crates/openecraft-api/src/builtin/panel_checks.rs 2
 crates/openecraft-api/src/builtin/preplanning.rs 1
-crates/openecraft-api/src/builtin/properties.rs 28
 crates/openecraft-api/src/builtin/reports.rs 2
 crates/openecraft-api/src/builtin/simulation.rs 11
 crates/openecraft-api/src/builtin/terminals.rs 2

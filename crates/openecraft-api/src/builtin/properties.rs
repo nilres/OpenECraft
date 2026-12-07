@@ -3,8 +3,8 @@
 
 use crate::builtin::common::int_in;
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::block_format::{self, tables};
 use openecraft_core::format_lang::Value as FormatValue;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
@@ -27,36 +27,38 @@ impl Plugin for Properties {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project in one `Ctx::edit`, so each is one named step of typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "rename_cable",
         help: tr_const!("Renames a cable and updates its references throughout the project"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
             param("tag", Kind::Str, tr_const!("New tag")),
         ],
-        run: rename_cable,
+        run: |c, a| c.edit(|prj| rename_cable(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_function_parts",
         help: tr_const!("Lists the selected part and editable attribute values of every placed function"),
         params: &[],
-        run: list_function_parts,
+        run: |c, a| list_function_parts(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_property_definitions",
         help: tr_const!("Lists the property definitions (built-in and user defined) with object class, group, type and unit"),
         params: &[
             optional("class", Kind::Str, tr_const!("project, page, device, function, terminal, plc, cable or part")),
             optional("filter", Kind::Str, tr_const!("Part of the key or name")),
         ],
-        run: list_definitions,
+        run: |c, a| list_definitions(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_property",
         help: tr_const!("Defines a user property or changes it"),
         params: &[
@@ -77,24 +79,24 @@ pub static COMMANDS: &[Spec] = &[
             optional("overrides", Kind::Str, tr_const!("Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)")),
             optional("format", Kind::Str, tr_const!("Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it")),
         ],
-        run: define_property,
+        run: |c, a| c.edit(|prj| define_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "eval_format",
         help: tr_const!("Evaluates a format for an object: its value, the steps taken, the properties it read and the errors"),
         params: &[OBJECT, param("text", Kind::Str, tr_const!("The format, e.g. join(\" / \", name, device.rated_voltage)"))],
-        run: eval_format,
+        run: |c, a| eval_format(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "check_format",
         help: tr_const!("Checks the text of a format without evaluating it: its syntax, the properties its names stand for and the steps it is estimated to take"),
         params: &[
             param("text", Kind::Str, tr_const!("The format, e.g. join(\" / \", name, device.rated_voltage)")),
             optional("class", Kind::Str, tr_const!("Object class of the property the format is for, which decides what its names can mean (default: device)")),
         ],
-        run: check_format,
+        run: |c, a| check_format(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_replacement_table",
         help: tr_const!("Defines a replacement table for the function replace of formats (the project's own or a global one that travels with the property library), or changes it"),
         params: &[
@@ -103,27 +105,27 @@ pub static COMMANDS: &[Spec] = &[
             optional("level", Kind::Str, tr_const!("project (default) or global: a global table is exported and imported with the property library")),
             optional("fallback", Kind::Bool, tr_const!("A project table asks the global table of the same name for the values it does not list; without it a value it lacks stays as it is")),
         ],
-        run: define_replacement_table,
+        run: |c, a| c.edit(|prj| define_replacement_table(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "remove_replacement_table",
         help: tr_const!("Removes a replacement table; one that a format names is kept as long as no table of that name stays at the other level"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the table")),
             optional("level", Kind::Str, tr_const!("project (default) or global")),
         ],
-        run: remove_replacement_table,
+        run: |c, a| c.edit(|prj| remove_replacement_table(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "rename_property",
         help: tr_const!("Gives a user property a new key; its id, values and placements stay"),
         params: &[
             param("property", Kind::Str, tr_const!("Key or id of the property")),
             param("key", Kind::Str, tr_const!("New key, e.g. user.customer_number")),
         ],
-        run: rename_property,
+        run: |c, a| c.edit(|prj| rename_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "query_property",
         help: tr_const!("Finds the objects whose property path has a value, or one that satisfies a comparison such as > 5 kW"),
         params: &[
@@ -131,15 +133,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("compare", Kind::Str, tr_const!("Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. \"> 5 kW\"; without it every object with a value")),
             optional("kind", Kind::Str, tr_const!("Object class to search (default: the first name of the path)")),
         ],
-        run: query_property,
+        run: |c, a| query_property(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "remove_property_definition",
         help: tr_const!("Removes a user property with all its values and placements"),
         params: &[param("key", Kind::Str, tr_const!("Key"))],
-        run: remove_definition,
+        run: |c, a| c.edit(|prj| remove_definition(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "get_properties",
         help: tr_const!("Lists the properties of an object with their values and where they come from"),
         params: &[
@@ -147,39 +149,39 @@ pub static COMMANDS: &[Spec] = &[
             optional("all", Kind::Bool, tr_const!("Also properties without a value")),
             optional("filter", Kind::Str, tr_const!("Part of the key or name")),
         ],
-        run: get_properties,
+        run: |c, a| get_properties(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
         params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
-        run: set_properties,
+        run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "reset_property",
         help: tr_const!("Removes the value of an object so that the inherited one shows again"),
         params: &[OBJECT, param("keys", Kind::Str, tr_const!("Property keys separated by commas"))],
-        run: reset_property,
+        run: |c, a| c.edit(|prj| reset_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "freeze_property",
         help: tr_const!("Turns the value a property's format computes into the object's own value (one undo step); reset_property lets the format apply again"),
         params: &[OBJECT, param("keys", Kind::Str, tr_const!("Property keys separated by commas"))],
-        run: freeze_property,
+        run: |c, a| c.edit(|prj| freeze_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
         params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
-        run: set_project_defaults,
+        run: |c, a| c.edit(|prj| set_project_defaults(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_function_definitions",
         help: tr_const!("Lists the function definitions with category, function template kind, letter, default symbol and usage"),
         params: &[optional("filter", Kind::Str, tr_const!("Part of the key or name"))],
-        run: list_functions,
+        run: |c, a| list_functions(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_function",
         help: tr_const!("Defines a reusable project function definition or changes it"),
         params: &[
@@ -193,45 +195,45 @@ pub static COMMANDS: &[Spec] = &[
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
-        run: define_function,
+        run: |c, a| c.edit(|prj| define_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "remove_function_definition",
         help: tr_const!("Removes a project function definition; its symbols go back to their built-in one"),
         params: &[param("key", Kind::Str, tr_const!("Key"))],
-        run: remove_function,
+        run: |c, a| c.edit(|prj| remove_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "assign_function_definition",
         help: tr_const!("Assigns a function definition to a placed symbol (designations and scheme are taken over)"),
         params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("function", Kind::Str, tr_const!("Function definition key"))],
-        run: assign_function,
+        run: |c, a| c.edit(|prj| assign_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_property_schemes",
         help: tr_const!("Lists the placement schemes with their properties and the number of symbols using them"),
         params: &[],
-        run: list_schemes,
+        run: |c, a| list_schemes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "save_property_scheme",
         help: tr_const!("Saves the properties placed at a symbol as a placement scheme"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), param("id", Kind::Int, tr_const!("Symbol id"))],
-        run: save_scheme,
+        run: |c, a| c.edit(|prj| save_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "apply_property_scheme",
         help: tr_const!("Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), optional("ids", Kind::Ids, tr_const!("Symbol ids"))],
-        run: apply_scheme,
+        run: |c, a| c.edit(|prj| apply_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_unused_property_schemes",
         help: tr_const!("Lists the project's placement schemes that no symbol was taken from and that are no default of a symbol or function definition"),
         params: &[],
-        run: list_unused_schemes,
+        run: |c, a| list_unused_schemes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "edit_property_schemes",
         help: tr_const!("Changes a setting of many placement schemes at once (all project schemes, or the named ones) and places them again at the symbols using them"),
         params: &[
@@ -241,9 +243,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("settings", Kind::Object, tr_const!("Settings by the names of place_property (target properties) or of arrange_symbol_text")),
             optional("remove", Kind::Bool, tr_const!("Remove the entry of pin_labels or contact_image instead")),
         ],
-        run: edit_schemes,
+        run: |c, a| c.edit(|prj| edit_schemes(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "arrange_symbol_text",
         help: tr_const!("Sets how the connection point designations or the contact image of a symbol are drawn: text settings, height, angle and shift"),
         params: &[
@@ -252,19 +254,19 @@ pub static COMMANDS: &[Spec] = &[
             optional("settings", Kind::Object, tr_const!("font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy")),
             optional("remove", Kind::Bool, tr_const!("Remove the entry: the texts are drawn as without an arrangement")),
         ],
-        run: arrange_symbol_text,
+        run: |c, a| on_symbol_page(c, a, arrange_symbol_text),
     },
-    Spec {
+    CtxSpec {
         name: "set_default_property_scheme",
         help: tr_const!("Makes a placement scheme the default of a symbol variant: new symbols of it get its properties (empty scheme: none)"),
         params: &[param("symbol", Kind::Str, tr_const!("Symbol library key")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
-        run: set_default_scheme,
+        run: |c, a| c.edit(|prj| set_default_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "place_property",
         help: tr_const!("Shows a property as a text beside a symbol, or changes the settings of the text already placed: text, format, text box, alignment box, value and unit and position"),
         params: placement::PARAMS,
-        run: place_property,
+        run: |c, a| on_symbol_page(c, a, place_property),
     },
 ];
 
@@ -296,7 +298,7 @@ fn def_json(d: &PropDef) -> Value {
     })
 }
 
-fn list_definitions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_definitions(prj: &Project, a: &Args) -> Result<Value, String> {
     let class = a.str("class").map(class_of).transpose()?;
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = properties::all_defs(prj)
@@ -402,7 +404,7 @@ fn remove_replacement_table(prj: &mut Project, a: &Args) -> Result<Value, String
     Ok(json!({ "name": a.req("name"), "level": level.key(), "entries_removed": n }))
 }
 
-fn eval_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn eval_format(prj: &Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let text = a.req("text");
     match block_format::evaluate_text(prj, &obj, text) {
@@ -419,7 +421,7 @@ fn eval_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
 }
 
-fn check_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn check_format(prj: &Project, a: &Args) -> Result<Value, String> {
     let class = match a.str("class").map(str::trim).filter(|c| !c.is_empty()) {
         Some(c) => class_of(c)?,
         None => ObjectClass::Device,
@@ -447,7 +449,7 @@ fn rename_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "property": def_json(Schema::of(prj).by_id(id).unwrap()), "values_moved": moved }))
 }
 
-fn query_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn query_property(prj: &Project, a: &Args) -> Result<Value, String> {
     let path = Path::parse(a.req("path"))?;
     let kind = match a.str("kind").map(str::trim).filter(|k| !k.is_empty()) {
         Some(k) => class_of(k)?,
@@ -487,7 +489,7 @@ fn origin_key(o: Origin) -> &'static str {
     }
 }
 
-fn get_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = properties::keys_of(prj, &obj, false, !a.flag("all"))
@@ -579,7 +581,7 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
     })
 }
 
-fn list_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let usage = functions::usage(prj);
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = functions::all(prj)
@@ -661,7 +663,7 @@ fn scheme_json(sc: &Scheme, used: usize) -> Value {
     json!({ "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
-fn list_unused_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(sc, 0)).collect()))
 }
 
@@ -770,7 +772,7 @@ fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "symbol": symbol, "scheme": scheme }))
 }
 
-fn list_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     let used = |name: &str| prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.scheme == name).count();
     Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(sc, used(&sc.name))).collect()))
 }
@@ -852,6 +854,15 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "key": key, "text": text, "placed": sym.props.len(), "settings": settings }))
 }
 
+/// Runs `f` on the page of the symbol `id` alone (the whole project when there is none: `f` says so).
+fn on_symbol_page(c: &mut Ctx, a: &Args, f: fn(&mut Project, &Args) -> Result<Value, String>) -> Result<Value, String> {
+    let page = symbol_id(a).ok().and_then(|id| c.project().pages.iter().find(|pg| pg.symbols.iter().any(|s| s.id == id)).map(|pg| pg.id));
+    match page {
+        Some(pg) => c.on_pages(&[pg]).edit(|prj| f(prj, a)),
+        None => c.edit(|prj| f(prj, a)),
+    }
+}
+
 /// Why the symbols of page `pi` cannot change: a released page is refused with the pages the next revision unlocks.
 fn not_editable(prj: &Project, pi: usize) -> String {
     match prj.pages[pi].locked {
@@ -867,7 +878,7 @@ fn rename_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "tag": a.req("tag").trim(), "changed": changed }))
 }
 
-fn list_function_parts(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_function_parts(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows = prj.pages.iter().flat_map(|page| page.symbols.iter().map(|s| {
         let object = Object::Function(s.id);
         let value = |key: &str| properties::get(prj, &object, key);

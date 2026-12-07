@@ -2511,7 +2511,6 @@ yellow	sárga
 {}: {} is inside the ventilation clearance of {}	{}: {} a(z) {} szellőzési szabad terében van
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} szerelősínre készült, de közvetlenül a lapon ül
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} {} mm osztástávolságú gyűjtősín-rendszerekhez készült, a sínek, amelyeken ül, {} mm-re vannak egymástól
-{}: {} is not a number	{}: a(z) {} nem szám
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nem falra szerelésre készült, szerelje sínre
 {}: {} is not one of its choices	{}: a(z) {} nem tartozik a választható értékei közé
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} {} … {} mm-rel van a padló felett, megengedett {} … {} mm

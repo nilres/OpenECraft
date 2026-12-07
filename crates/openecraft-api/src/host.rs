@@ -367,10 +367,9 @@ impl Plugins {
                         if sync_ids {
                             p.sync_device_ids();
                         }
-                        // Ops that name pages only add, remove or rename no library item.
-                        if named.is_none() {
-                            p.follow_library_ids(before);
-                        }
+                        // The library items lie beside the pages: a step that names pages only may still add, remove or rename one
+                        // (it compares their keys, no copy).
+                        p.follow_library_ids(before);
                         done = Some((kept, glands));
                         Ok(())
                     });
