@@ -130,7 +130,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   one derived from kind and key (`Project::ONE_ITEM_KINDS`), so two branches that each add it write the same file
   head. Rule sets are a list keyed by name, like the other lists: a name repeated keeps the rule sets in
   `data/electrical.json` and their IDs in `project.json` until the names differ again, and the IDs of the names typed
-  over stay meanwhile, so a rename that passes through another's name keeps its ID; the editor names a new rule set
+  over stay for the next edit, so a rename that passes through another's name keeps its ID; the editor names a new rule set
   with the first free `Rule set <n>`. A copy of a file of a map or single item that names the key of its original
   loses to the file of that key; a copy given a new key in its envelope cannot be told from an item of its own and
   keeps the ID only if its path comes first, the other item gets the ID derived from its key. The dictionary is one

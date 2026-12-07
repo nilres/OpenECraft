@@ -628,6 +628,26 @@ fn rule_sets_of_a_repeated_name_stay_in_their_record_and_a_rename_through_it_kee
 }
 
 #[test]
+fn while_a_name_stays_repeated_a_removed_rule_set_is_kept_for_one_edit_and_a_later_rename_keeps_its_id() {
+    let mut prj = with_every_kind();
+    let was = prj.clone();
+    for name in ["Plant rules", "Third", "Fourth"] {
+        prj.electrical.rule_sets.push(crate::model::rules::RuleSet { name: name.into(), ..Default::default() });
+    }
+    prj.follow_library_ids(&was);
+    let fourth = prj.library_ids["rule_set"]["Fourth"].clone();
+    let was = prj.clone();
+    prj.electrical.rule_sets.retain(|r| r.name != "Third");
+    prj.follow_library_ids(&was);
+    // The repeated name stays; the next rename is one, and the removed rule set is gone.
+    let was = prj.clone();
+    prj.electrical.rule_sets.iter_mut().find(|r| r.name == "Fourth").unwrap().name = "Fifth".into();
+    prj.follow_library_ids(&was);
+    assert_eq!(prj.library_ids["rule_set"]["Fifth"], fourth);
+    assert!(!prj.library_ids["rule_set"].contains_key("Third") && !prj.library_ids["rule_set"].contains_key("Fourth"), "{:?}", prj.library_ids["rule_set"]);
+}
+
+#[test]
 fn the_files_of_layout_8_hold_no_library_files_of_the_further_kinds() {
     let prj = with_every_kind();
     let old = layout_8_files(&prj);

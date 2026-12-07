@@ -152,8 +152,8 @@ impl Project {
     /// of the other items stay as they are. When the keys of a kind lost one key and
     /// gained one, that is a rename and the ID goes along; the typed operations of 3.5 will
     /// carry the ID instead. While two items of a kind share a key (a name typed over that of
-    /// another), the IDs of the keys gone are kept, so that the rename that follows takes its ID
-    /// along. An ID two items share stays with the item it is derived from, else with the first;
+    /// another), the IDs of the keys gone in that edit are kept for the next one, so that the rename
+    /// that follows takes its ID along. An ID two items share stays with the item it is derived from, else with the first;
     /// the other gets a new one. The item of a kind of [`Project::ONE_ITEM_KINDS`] keeps the
     /// derived ID.
     pub fn sync_library_ids(&mut self, before: &Project) {
@@ -169,12 +169,14 @@ impl Project {
             let had = |key: &str| stored.get(key).cloned().unwrap_or_else(|| Project::derived_library_id(kind, key));
             let gone: Vec<&str> = known.difference(&keys).copied().collect();
             let new: Vec<&str> = keys.difference(&known).copied().collect();
-            let renamed = match (&gone[..], &new[..]) {
-                ([gone], [new]) => Some((*new, had(gone))),
+            // The keys gone in this edit; the others were kept by the edit before.
+            let now: Vec<&str> = gone.iter().copied().filter(|key| prior.get(kind).is_some_and(|prior| prior.contains(key))).collect();
+            let renamed = match (&now[..], &gone[..], &new[..]) {
+                ([gone], _, [new]) | ([], [gone], [new]) => Some((*new, had(gone))),
                 _ => None,
             };
             if count != keys.len() && renamed.is_none() {
-                found.extend(gone.iter().map(|gone| (kind, gone.to_string(), had(gone), false)));
+                found.extend(now.iter().map(|gone| (kind, gone.to_string(), had(gone), false)));
             }
             for key in keys {
                 let id = match &renamed {
