@@ -52,6 +52,9 @@ fn through_of(path: &str) -> Option<Through> {
         return match name {
             "revisions.json" => Some(through::<Vec<Revision>>),
             "page_templates.json" => Some(through::<Vec<PageTemplate>>),
+            // An empty dictionary one side wrote (layout 9) and the other left out (its entries moved to
+            // the library file) is the same value, not a removal.
+            "languages.json" => Some(through::<crate::model::translation::Languages>),
             _ => None,
         };
     }
@@ -115,9 +118,10 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
     let through = through_of(path);
     let typed = read_typed(through, base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect());
-    // A group file new on both sides holds the records each side added to its range.
+    // A group file new on both sides holds the records each side added to its range; the file of a
+    // library item of which a project has one (the dictionary) is the same item on both sides.
     let group = group_file(path);
-    let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
+    let base_node = base_node.or_else(|| (group || super::library::one_item_file(path)).then(|| Node::Map(Vec::new())));
     let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
     // The order of a grouped kind of a side before layout 5 names the records by the number of
     // their id: in the form of this layout (`client.counter`) for the merge.

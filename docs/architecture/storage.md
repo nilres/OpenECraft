@@ -111,7 +111,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   format version, displayed name and content. Keys are written in a fixed order with one value per line, so a change
   shows as a small diff in git.
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
-  property arrangements, function definitions, property definitions, global replacement tables, page templates and layers
+  property arrangements, function definitions, property definitions, global replacement tables, page templates,
+  layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
+  (`plot_style_table`) and the dictionary (`dictionary`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -119,8 +121,34 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   rewrite the other files. The IDs of a kind whose items stay in their record (an empty or a repeated key) stay in
   `project.json`. A copied item file does not take over the ID of its original: the file of the key keeps it, the
   other item gets one of its own. The folder is of layout 6: older builds refuse it, and the first save or commit
-  of a folder of layout 5 writes every file in the new form. Plot style tables, the forms of the report kinds,
-  report definitions, dictionaries, rule sets, views and scripts are not library files yet.
+  of a folder of layout 5 writes every file in the new form.
+- Second slice (folder layout 10): a kind need not be a list keyed by a field of its items. The forms of the report
+  kinds are a map (`Forms::reports`): an item per entry, keyed by its report (`parts_list`), which the item does
+  not hold, so the envelope's key is read; no order file, the map is sorted by its keys. The plot style table
+  (`Project::plot_table`) and the dictionary (`Languages::dictionary`) are one value each: one item keyed `project`
+  (`library/general/dictionary/project~<hash>.json`), none while the value is absent or empty; its ID is always the
+  one derived from kind and key (`Project::ONE_ITEM_KINDS`), so two branches that each add it write the same file
+  head. Rule sets are a list keyed by name, like the other lists: a name repeated keeps the rule sets in
+  `data/electrical.json` and their IDs in `project.json` until the names differ again, and the IDs of the names typed
+  over stay for the next edit, so a rename that passes through another's name keeps its ID; the editor names a new rule set
+  with the first free `Rule set <n>`. A copy of a file of a map or single item that names the key of its original
+  loses to the file of that key; a copy given a new key in its envelope cannot be told from an item of its own and
+  keeps the ID only if its path comes first, the other item gets the ID derived from its key. The dictionary is one
+  file for all its entries, so its library file gets the merge driver (`library/*/dictionary/*.json
+  merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or commit); the files of
+  the other new kinds merge as those of the first slice. Folders of layout 9 and before keep these items in
+  `data/forms.json`, `data/electrical.json`, `data/languages.json` and `project.json`; they are read as before and
+  the first save or commit moves them, with the IDs derived from their keys. A merge with a branch of such a layout
+  can leave items in both places: reading takes the items of the record whose key has no file (a list's after
+  those of the files, an entry of a map, what a single value holds beyond its file, such as further entries of the
+  dictionary), and the next save moves them; the item of a file wins over a record item of the same key, and a
+  single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
+  both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
+- Not built yet: report definitions (3.20), views (navigator, tree, list filter, property overview) and stored
+  scripts, which the model has no kind for; the labeling schemes (`marking::Settings::schemes`, named lists held
+  inside the marking settings, a later slice); the project template (`Project::template`) is not a library item
+  either.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash
   is computed from the content (and kept in the open cache); the revisions, with their previous hash, date and

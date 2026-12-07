@@ -162,3 +162,20 @@ fn undo_from_the_ribbon_drops_an_open_edit_of_a_fresh_project() {
     assert_eq!(app.session.prj.electrical, start);
     assert!(!app.session.history.can_undo(), "no step of the dropped edit");
 }
+
+#[test]
+fn a_rule_set_added_after_a_removal_gets_a_name_of_its_own_and_the_others_keep_their_ids() {
+    let (_, mut app) = app();
+    let n = app.session.prj.electrical.rule_sets.len();
+    app.electrical_action(Action::AddRuleSet);
+    app.electrical_action(Action::AddRuleSet);
+    let (first, second) = (app.session.prj.electrical.rule_sets[n].name.clone(), app.session.prj.electrical.rule_sets[n + 1].name.clone());
+    let id = app.session.prj.library_id("rule_set", &second);
+    app.electrical_action(Action::RemoveRuleSet(n));
+    app.electrical_action(Action::AddRuleSet);
+    let names: Vec<String> = app.session.prj.electrical.rule_sets[n..].iter().map(|r| r.name.clone()).collect();
+    assert_eq!(names, [second.clone(), first]);
+    // Unique names: each rule set is a library file with an ID of its own, the second keeps its ID.
+    assert_eq!(app.session.prj.library_id("rule_set", &second), id);
+    assert_ne!(app.session.prj.library_id("rule_set", &names[1]), id);
+}

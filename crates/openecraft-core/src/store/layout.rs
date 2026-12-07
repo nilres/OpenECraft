@@ -35,12 +35,13 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
-/// The lines of [`ATTRIBUTES`] a folder before layout 9 lacks: the first save or commit of this
-/// version adds them to the `.gitattributes` it has (`attribute_own_files`).
-const PART_ATTRIBUTES: [&str; 2] = ["library/*/part/**/*.json merge=openecraft", "library/*/part.order.json merge=openecraft"];
-/// The folder layout that writes a file per part ([`PART_ATTRIBUTES`]).
-const PART_FOLDER_LAYOUT: u32 = 9;
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
+/// The lines of [`ATTRIBUTES`] a folder of an older layout lacks, with the folder layout that
+/// added them (9 the part files, 10 the dictionary): the first save or commit of this version
+/// adds those of the layouts after the folder's to the `.gitattributes` it has
+/// (`attribute_own_files`).
+const LATER_ATTRIBUTES: [(u32, &str); 3] =
+    [(9, "library/*/part/**/*.json merge=openecraft"), (9, "library/*/part.order.json merge=openecraft"), (10, "library/*/dictionary/*.json merge=openecraft")];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
@@ -616,7 +617,7 @@ impl ProjectFolder {
                 }
             }
         }
-        attribute_own_files(fs, dir, self.manifest.layout < PART_FOLDER_LAYOUT)?;
+        attribute_own_files(fs, dir, self.manifest.layout)?;
         ignore_own_files(fs, dir)?;
         // The ID and the standards may have been changed on disk meanwhile; a manifest
         // left damaged or half-merged is kept for the user to resolve.
@@ -669,8 +670,8 @@ impl ProjectFolder {
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
-        if self.manifest.layout < PART_FOLDER_LAYOUT {
-            attribute_own_files(fs, dir, true)?;
+        if self.manifest.layout < FOLDER_LAYOUT {
+            attribute_own_files(fs, dir, self.manifest.layout)?;
         }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
@@ -826,19 +827,19 @@ impl ProjectFolder {
     }
 }
 
-/// Writes the whole `.gitattributes` when the folder has none; on the `upgrade` of a folder before
-/// layout 9 adds the lines of [`PART_ATTRIBUTES`] the one it has lacks (the other lines stay as
-/// the user has them); one that is no text stays as it is.
-fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, upgrade: bool) -> Result<(), String> {
+/// Writes the whole `.gitattributes` when the folder has none; for a folder of the older layout
+/// `from` adds the lines of [`LATER_ATTRIBUTES`] of the layouts after it that the one it has lacks
+/// (the other lines stay as the user has them); one that is no text stays as it is.
+fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, from: u32) -> Result<(), String> {
     let path = dir.join(".gitattributes");
     if !fs.exists(&path) {
         return write_atomic(fs, &path, ATTRIBUTES.as_bytes());
     }
-    if !upgrade {
+    if from >= FOLDER_LAYOUT {
         return Ok(());
     }
     let Ok(mut text) = fs.read(&path).map_err(drop).and_then(|b| String::from_utf8(b).map_err(drop)) else { return Ok(()) };
-    let missing: Vec<&str> = PART_ATTRIBUTES.iter().copied().filter(|own| !text.lines().any(|l| l.trim() == *own)).collect();
+    let missing: Vec<&str> = LATER_ATTRIBUTES.iter().filter(|(layout, own)| *layout > from && !text.lines().any(|l| l.trim() == *own)).map(|(_, own)| *own).collect();
     if missing.is_empty() {
         return Ok(());
     }
@@ -912,10 +913,11 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
 /// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
 /// and harnesses in group files by id (split layout 5); 9 one file per part named by its
-/// number, `library/general/part/<prefix>/<rest>.json` (split layout 6). A save or commit of
-/// an older folder raises it and writes every file: the versions before do not take the
-/// files of this one.
-const FOLDER_LAYOUT: u32 = 9;
+/// number, `library/general/part/<prefix>/<rest>.json` (split layout 6); 10 the library files
+/// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
+/// (roadmap 3.4). A save or commit of an older folder raises it and writes every file: the
+/// versions before do not take the files of this one.
+const FOLDER_LAYOUT: u32 = 10;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
