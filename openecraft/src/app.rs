@@ -205,6 +205,8 @@ pub struct App {
     layout_name: Option<String>,
     /// What waits for the user to keep or drop the unsaved changes.
     discard: crate::session::Guard<Replace>,
+    /// A project of an older file format that waits for the user to agree to upgrade it.
+    upgrade: crate::session::Guard<files::Upgrade>,
     /// Recovery data is ready: the next close request is not cancelled.
     closing: bool,
     /// File › Close project: no project is open, the start page takes the place of the
@@ -575,6 +577,7 @@ impl App {
             layouts,
             layout_name: None,
             discard: Default::default(),
+            upgrade: Default::default(),
             closing: false,
             closed,
             shutdown: None,
@@ -691,7 +694,11 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
             match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
-                Ok((prj, _, read)) => app.session.replace(prj, Some(path), Some(read)),
+                Ok((prj, conv, read)) => {
+                    let (name, keep) = (path.clone(), files::Keep::Backup(path.clone()));
+                    let open = Box::new(move |app: &mut App, _: &egui::Context| app.session.replace(prj, Some(path), Some(read)));
+                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, handle: None, open, decline: App::detach });
+                }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
                     app.session.file_name = None;
@@ -701,6 +708,12 @@ impl App {
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
             app.reopen_folder(&cc.egui_ctx, path, false);
+        }
+        if let Some((path, conv)) = app.session.file_name.clone().and_then(|f| older_file(&f).map(|conv| (f, conv))) {
+            // The recovery copy is attached to a project file of an older format: saving
+            // writes over it.
+            let keep = files::Keep::Backup(path.clone());
+            app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name: path, conv, keep, handle: None, open: Box::new(|_, _| {}), decline: App::detach });
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
         app.assistant.load_secrets(&cc.egui_ctx);
@@ -853,14 +866,18 @@ impl App {
         match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
             Ok(loaded) => {
                 let merged = io::changed_note(&loaded.project, &loaded.changed);
-                if unsaved {
-                    self.session.attach_store_to(loaded.project);
-                } else {
-                    self.session.replace(loaded.project, Some(path), None);
-                }
-                if let Some(merged) = merged {
-                    self.notify_warning(ctx, merged);
-                }
+                let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone()));
+                let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
+                    if unsaved {
+                        app.session.attach_store_to(project);
+                    } else {
+                        app.session.replace(project, Some(path), None);
+                    }
+                    if let Some(merged) = merged {
+                        app.notify_warning(ctx, merged);
+                    }
+                });
+                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, handle: None, open, decline: App::detach });
             }
             Err(e) => {
                 self.session.file_name = None;
@@ -868,6 +885,14 @@ impl App {
                 self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
             }
         }
+    }
+
+    /// The project restored at the start stays unsaved, detached from its file or folder
+    /// of an older format that the user did not agree to upgrade: Save asks for a place.
+    fn detach(&mut self) {
+        self.session.file_name = None;
+        self.session.attach_store();
+        self.session.mark_unsaved();
     }
 
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
@@ -984,6 +1009,8 @@ impl App {
         if let Some(path) = &file_name {
             self.remember_recent(path);
         }
+        // A question about the project of the start-up is no longer about the open one.
+        self.upgrade.cancel();
         // The files of a split project as they were just read, if this is that project.
         let tracked = self.opened.take();
         self.web_target = None;
@@ -1640,6 +1667,20 @@ impl eframe::App for App {
         stored::set(storage, UI_KEY, &shell);
         stored::set(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::chosen_lang().code());
     }
+}
+
+/// The conversion of the project file `path` of an older format, read on the desktop; none
+/// for an archive, which is never written over, and for a project folder or split project.
+fn older_file(path: &str) -> Option<openecraft_core::archive::Conversion> {
+    use openecraft_core::archive;
+    if io::is_split(path) || openecraft_core::store::layout::is_manifest(std::path::Path::new(path)) {
+        return None;
+    }
+    let bytes = openecraft_ui::io::has_file_system().then(|| openecraft_ui::io::read_file(path).ok()).flatten()?;
+    if archive::is_archive(&bytes) || archive::file_format(&bytes) >= FORMAT {
+        return None;
+    }
+    archive::read_project(&bytes).ok().map(|(_, conv)| conv)
 }
 
 #[cfg(test)]

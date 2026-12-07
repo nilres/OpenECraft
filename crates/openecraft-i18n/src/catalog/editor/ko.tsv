@@ -793,6 +793,7 @@ Each example builds on the one before and shows more of the features.	각 예제
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
+Earlier versions of OpenECraft cannot open the upgraded project.	이전 버전의 OpenECraft에서는 변환된 프로젝트를 열 수 없습니다.
 Earth electrodes	접지극
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	건물의 접지극 (기초 및 환상 접지극, 배치도에서 클릭해 놓는 접지봉)과 지붕에 클릭해 놓는 피뢰침을 포함한 피뢰
 Earth fault	지락
@@ -2690,6 +2691,10 @@ Update report blocks	보고서 블록 업데이트
 Update {} changed macros	변경된 매크로 {}개 업데이트
 Updates	업데이트
 Updates the project parts with the current database data	현재 데이터베이스 데이터로 프로젝트 부품을 업데이트합니다
+Upgrade	변환
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
+Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.
+Upgrade {} from file format {} to {}? The original stays as it is.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 그대로 유지됩니다.
 Upload	업로드
 Upload database ({})	데이터베이스 업로드({})
 Upload selected part	선택한 부품 업로드
@@ -3140,6 +3145,7 @@ x y	x y
 {} warnings	경고 {}개
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	그동안 {}이(가) 프로젝트 서버에서 변경되었습니다. 입력한 내용은 유지됩니다. 현재 저장된 상태를 복사하려면 사본을 다시 만드세요.
 {} was imported into the parts database; its page no longer exists	{}을(를) 부품 데이터베이스로 가져왔습니다. 해당 페이지는 더 이상 없습니다
+{} was not opened: the original could not be kept.	{}을(를) 열지 못했습니다: 원본을 보관할 수 없습니다.
 {} windows	창 {}개
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires are cores of the cable	전선 {}개가 케이블의 심선입니다

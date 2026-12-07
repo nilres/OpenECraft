@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Cada exemp
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
+Earlier versions of OpenECraft cannot open the upgraded project.	Versões anteriores do OpenECraft não conseguem abrir o projeto convertido.
 Earth electrodes	Eletrodos de aterramento
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Eletrodos de aterramento de um edifício (de fundação e em anel, hastes colocadas com um clique na planta de situação) e a sua proteção contra descargas atmosféricas com os captores colocados com um clique nos telhados
 Earth fault	Falta à terra
@@ -2738,6 +2739,10 @@ Update {} changed macros	Atualizar {} macros alteradas
 Updates	Atualizações
 Updates the project parts with the current database data	Atualiza as peças do projeto com os dados atuais do banco de dados
 Updating the 3D routing	Atualizando o roteamento 3D
+Upgrade	Converter
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Converter {} do formato de arquivo {} para {}? Salvar sobrescreve o original: nenhum backup é mantido.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Converter {} do formato de arquivo {} para {}? O original é mantido como {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Converter {} do formato de arquivo {} para {}? O original permanece como está.
 Upload	Enviar
 Upload database ({})	Enviar banco de dados ({})
 Upload selected part	Enviar peça selecionada
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	{} avisos
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} foi alterado no servidor de projetos nesse meio-tempo. O que você digitou foi mantido; crie a cópia novamente para copiar o estado salvo atual.
 {} was imported into the parts database; its page no longer exists	{} foi importada para o banco de dados de peças; a página dela não existe mais
+{} was not opened: the original could not be kept.	{} não foi aberto: não foi possível manter o original.
 {} windows	{} janelas
 {} wire pieces joined	{} trechos de fio unidos
 {} wires are cores of the cable	{} fios são veias do cabo

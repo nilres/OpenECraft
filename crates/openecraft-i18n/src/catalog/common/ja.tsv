@@ -732,8 +732,8 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	プラグイン シートはオフです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
-The scheme needs a name	スキームには名前が必要です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
+The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります

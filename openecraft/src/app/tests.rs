@@ -319,3 +319,73 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_stay_after_the_start_up() {
     eframe::App::save(&mut app, &mut storage);
     assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed), Some(file_name)));
 }
+
+#[test]
+fn a_folder_of_an_older_format_reopened_at_the_start_asks_first() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-older-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    openecraft_core::store::layout::ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap().display().to_string();
+    let index = dir.join("plant/project.json");
+    let mut json: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    json["project"]["format"] = 2.into();
+    let old = serde_json::to_string_pretty(&json).unwrap();
+    std::fs::write(&index, &old).unwrap();
+    let backup = dir.join("plant.format2.bak");
+    for unsaved in [false, true] {
+        // Cancel: the recovered project stays, unsaved and detached from the folder.
+        let (mut app, ctx) = demo_app();
+        app.session.file_name = Some(manifest.clone());
+        app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        let up = app.upgrade.discard().expect("the question waits");
+        (up.decline)(&mut app);
+        assert_eq!(app.session.file_name, None, "Save asks for a new place");
+        assert!(app.session.dirty());
+        assert_eq!(std::fs::read_to_string(&index).unwrap(), old);
+        assert!(!backup.exists());
+        // Upgrade: the folder is kept beside it first.
+        app.session.file_name = Some(manifest.clone());
+        app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        let up = app.upgrade.discard().unwrap();
+        app.agree_upgrade(&ctx, up);
+        assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));
+        assert!(backup.join("project.json").is_file());
+        std::fs::remove_dir_all(&backup).unwrap();
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_recovery_copy_of_an_older_project_file_asks_at_the_start() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-older-file", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("old.oec");
+    let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+    std::fs::write(&file, old).unwrap();
+    let backup = dir.join("old.oec.format0.bak");
+    let mut storage = Memory::default();
+    // The recovery copy itself is of the current format: it is the app's own.
+    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    storage.set_string("file_name", serde_json::to_string(&Some(file.display().to_string())).unwrap());
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    // Cancel: the copy stays, unsaved and detached from the file.
+    let mut app = App::new(&cc);
+    let up = app.upgrade.discard().expect("the question waits");
+    (up.decline)(&mut app);
+    assert_eq!(app.session.file_name, None);
+    assert!(app.session.dirty());
+    assert!(!backup.exists());
+    // Upgrade: the original is kept, the copy stays attached to the file.
+    let mut app = App::new(&cc);
+    let up = app.upgrade.discard().unwrap();
+    app.agree_upgrade(&cc.egui_ctx, up);
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), old);
+    // A start-up that opens no project of the last session drops the question.
+    let app = App::new(&cc).start(false, false, None);
+    assert!(app.upgrade.pending().is_none());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
+    let _ = std::fs::remove_dir_all(&dir);
+}

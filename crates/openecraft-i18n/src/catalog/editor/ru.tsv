@@ -806,6 +806,7 @@ Each example builds on the one before and shows more of the features.	Кажды
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
+Earlier versions of OpenECraft cannot open the upgraded project.	Более ранние версии OpenECraft не могут открыть преобразованный проект.
 Earth electrodes	Заземлители
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлители здания (фундаментный и кольцевой, вертикальные заземлители щелчком на ситуационном плане) и его молниезащита с молниеприёмными стержнями, установленными щелчком на крышах
 Earth fault	Замыкание на землю
@@ -2737,6 +2738,10 @@ Update {} changed macros	Обновить изменённые макросы ({
 Updates	Обновления
 Updates the project parts with the current database data	Обновляет изделия проекта текущими данными из базы данных
 Updating the 3D routing	Обновление 3D-прокладки
+Upgrade	Преобразовать
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Преобразовать {} из формата файла {} в {}? Сохранение перезапишет оригинал: резервная копия не создаётся.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Преобразовать {} из формата файла {} в {}? Оригинал сохраняется как {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Преобразовать {} из формата файла {} в {}? Оригинал остаётся без изменений.
 Upload	Выгрузить
 Upload database ({})	Выгрузить базу данных ({})
 Upload selected part	Выгрузить выбранное изделие
@@ -3197,6 +3202,7 @@ x y	x y
 {} warnings	Предупреждений: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тем временем {} был изменён на сервере проектов. Введённое вами сохранено; создайте копию ещё раз, чтобы скопировать текущее сохранённое состояние.
 {} was imported into the parts database; its page no longer exists	{} импортировано в базу данных изделий; его страница больше не существует
+{} was not opened: the original could not be kept.	{} не открыт: не удалось сохранить оригинал.
 {} windows	Окон: {}
 {} wire pieces joined	Объединено отрезков проводов: {}
 {} wires are cores of the cable	Проводов, являющихся жилами кабеля: {}

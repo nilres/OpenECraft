@@ -816,6 +816,7 @@ Each example builds on the one before and shows more of the features.	Jokainen e
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Earlier in the order of the pages	Aiemmaksi sivujen järjestyksessä
+Earlier versions of OpenECraft cannot open the upgraded project.	OpenECraftin aiemmat versiot eivät voi avata muunnettua projektia.
 Earth electrodes	Maadoituselektrodit
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Rakennuksen maadoituselektrodit (perustus- ja rengasmaadoitus, asemapiirrokseen napsautetut maadoitussauvat) ja sen ukkossuojaus katoille napsautettuine ukkosenjohdatintankoineen
 Earth fault	Maasulku
@@ -2780,6 +2781,10 @@ Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
 Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
+Upgrade	Muunna
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilytetään nimellä {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilyy ennallaan.
 Upload	Lataa palvelimelle
 Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
@@ -3243,6 +3248,7 @@ x y	x y
 {} warnings	Varoituksia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Projektia {} on sillä välin muutettu projektipalvelimella. Syöttämäsi tiedot säilyvät; luo kopio uudelleen, jotta nykyinen tallennettu tila kopioidaan.
 {} was imported into the parts database; its page no longer exists	{} tuotiin osatietokantaan; sen sivua ei enää ole
+{} was not opened: the original could not be kept.	Tiedostoa {} ei avattu: alkuperäistä ei voitu säilyttää.
 {} windows	{} ikkunaa
 {} wire pieces joined	{} johdonpalaa yhdistetty
 {} wires are cores of the cable	{} johtoa on kaapelin johtimia

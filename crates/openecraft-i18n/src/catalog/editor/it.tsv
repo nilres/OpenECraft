@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Ogni esemp
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
+Earlier versions of OpenECraft cannot open the upgraded project.	Le versioni precedenti di OpenECraft non possono aprire il progetto convertito.
 Earth electrodes	Dispersori
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Dispersori di un edificio (di fondazione e ad anello, picchetti posizionati con un clic nella planimetria) e la sua protezione contro i fulmini con le aste di captazione posizionate con un clic sui tetti
 Earth fault	Guasto a terra
@@ -2738,6 +2739,10 @@ Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
 Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
+Upgrade	Converti
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertire {} dal formato di file {} al {}? Il salvataggio sovrascrive l'originale: non viene conservata alcuna copia di sicurezza.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Convertire {} dal formato di file {} al {}? L'originale viene conservato come {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Convertire {} dal formato di file {} al {}? L'originale resta invariato.
 Upload	Carica
 Upload database ({})	Carica database ({})
 Upload selected part	Carica articolo selezionato
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	{} avvisi
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Nel frattempo {} è stato modificato sul server di progetto. I tuoi inserimenti sono conservati; crea di nuovo la copia per copiare lo stato salvato attuale.
 {} was imported into the parts database; its page no longer exists	{} è stato importato nel database articoli; la sua pagina non esiste più
+{} was not opened: the original could not be kept.	{} non è stato aperto: non è stato possibile conservare l'originale.
 {} windows	{} finestre
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires are cores of the cable	{} conduttori sono anime del cavo

@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Hvert ekse
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
+Earlier versions of OpenECraft cannot open the upgraded project.	Tidligere versioner af OpenECraft kan ikke åbne det konverterede projekt.
 Earth electrodes	Jordelektroder
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En bygnings jordelektroder (fundament- og ringjord, jordspyd klikket ind i situationsplanen) og dens lynbeskyttelse med fangstængerne klikket på tagene
 Earth fault	Jordslutning
@@ -2738,6 +2739,10 @@ Update {} changed macros	Opdater {} ændrede makroer
 Updates	Opdateringer
 Updates the project parts with the current database data	Opdaterer projektartiklerne med de aktuelle data fra databasen
 Updating the 3D routing	Opdaterer 3D-føringen
+Upgrade	Konvertér
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertér {} fra filformat {} til {}? Gem overskriver originalen: der gemmes ingen sikkerhedskopi.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertér {} fra filformat {} til {}? Originalen gemmes som {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Konvertér {} fra filformat {} til {}? Originalen forbliver uændret.
 Upload	Upload
 Upload database ({})	Upload database ({})
 Upload selected part	Upload valgt artikel
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	{} advarsler
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} er i mellemtiden ændret på projektserveren. Dine indtastninger bevares; opret kopien igen for at kopiere den aktuelt gemte tilstand.
 {} was imported into the parts database; its page no longer exists	{} blev importeret til artikeldatabasen; dens side findes ikke længere
+{} was not opened: the original could not be kept.	{} blev ikke åbnet: originalen kunne ikke gemmes.
 {} windows	{} vinduer
 {} wire pieces joined	{} ledningsstykker sammenføjet
 {} wires are cores of the cable	{} ledninger er ledere i kablet

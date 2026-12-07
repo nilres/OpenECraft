@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Fiecare ex
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
+Earlier versions of OpenECraft cannot open the upgraded project.	Versiunile anterioare ale OpenECraft nu pot deschide proiectul convertit.
 Earth electrodes	Prize de pământ
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Prizele de pământ ale unei clădiri (de fundație și inelare, electrozi verticali plasați cu clic în planul de situație) și protecția ei contra trăsnetului cu tijele de captare plasate cu clic pe acoperișuri
 Earth fault	Punere la pământ
@@ -2738,6 +2739,10 @@ Update {} changed macros	Actualizare {} macro-uri modificate
 Updates	Actualizări
 Updates the project parts with the current database data	Actualizează articolele proiectului cu datele actuale din baza de date
 Updating the 3D routing	Se actualizează pozarea 3D
+Upgrade	Convertire
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertiți {} din formatul de fișier {} în {}? Salvarea suprascrie originalul: nu se păstrează nicio copie de siguranță.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Convertiți {} din formatul de fișier {} în {}? Originalul se păstrează ca {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Convertiți {} din formatul de fișier {} în {}? Originalul rămâne neschimbat.
 Upload	Încărcare
 Upload database ({})	Încărcare bază de date ({})
 Upload selected part	Încărcare articol selectat
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	Avertismente: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Între timp, {} a fost modificat pe serverul de proiecte. Ce ați introdus se păstrează; creați din nou copia pentru a copia starea salvată curentă.
 {} was imported into the parts database; its page no longer exists	{} a fost importat în baza de date de articole; pagina sa nu mai există
+{} was not opened: the original could not be kept.	{} nu a fost deschis: originalul nu a putut fi păstrat.
 {} windows	{} ferestre
 {} wire pieces joined	{} segmente de conductor unite
 {} wires are cores of the cable	{} conductoare sunt fire ale cablului

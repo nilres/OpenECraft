@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Każdy prz
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
+Earlier versions of OpenECraft cannot open the upgraded project.	Wcześniejsze wersje OpenECraft nie mogą otworzyć przekonwertowanego projektu.
 Earth electrodes	Uziomy
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Uziomy budynku (fundamentowy i otokowy, uziomy pionowe klikane na planie sytuacyjnym) i jego ochrona odgromowa z iglicami klikanymi na dachach
 Earth fault	Zwarcie doziemne
@@ -2740,6 +2741,10 @@ Update {} changed macros	Aktualizuj zmienione makra ({})
 Updates	Aktualizacje
 Updates the project parts with the current database data	Aktualizuje artykuły projektu bieżącymi danymi z bazy danych
 Updating the 3D routing	Aktualizacja prowadzenia 3D
+Upgrade	Konwertuj
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Przekonwertować {} z formatu pliku {} do {}? Zapisanie nadpisze oryginał: kopia zapasowa nie zostanie zachowana.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Przekonwertować {} z formatu pliku {} do {}? Oryginał zostanie zachowany jako {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Przekonwertować {} z formatu pliku {} do {}? Oryginał pozostanie bez zmian.
 Upload	Prześlij
 Upload database ({})	Prześlij bazę danych ({})
 Upload selected part	Prześlij wybrany artykuł
@@ -3203,6 +3208,7 @@ x y	x y
 {} warnings	Ostrzeżenia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	W międzyczasie {} zmieniono na serwerze projektów. Twoje wpisy zostały zachowane; utwórz kopię ponownie, aby skopiować aktualnie zapisany stan.
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
+{} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
 {} windows	Okna: {}
 {} wire pieces joined	Scalone odcinki przewodów: {}
 {} wires are cores of the cable	Przewody będące żyłami kabla: {}

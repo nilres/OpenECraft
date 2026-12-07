@@ -796,6 +796,7 @@ Each example builds on the one before and shows more of the features.	每个示�
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
 Earlier in the order of the pages	在页顺序中前移
+Earlier versions of OpenECraft cannot open the upgraded project.	较早版本的 OpenECraft 无法打开转换后的项目。
 Earth electrodes	接地极
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建筑物的接地极（基础接地极和环形接地极，在总平面图中单击放置的垂直接地极）及其防雷，包括在屋顶上单击放置的接闪杆
 Earth fault	接地故障
@@ -2694,6 +2695,10 @@ Update report blocks	更新报表块
 Update {} changed macros	更新 {} 个已更改的宏
 Updates	更新
 Updates the project parts with the current database data	用当前数据库数据更新项目部件
+Upgrade	转换
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	将 {} 从文件格式 {} 转换为 {}？保存会覆盖原文件：不保留备份。
+Upgrade {} from file format {} to {}? The original is kept as {}.	将 {} 从文件格式 {} 转换为 {}？原文件保存为 {}。
+Upgrade {} from file format {} to {}? The original stays as it is.	将 {} 从文件格式 {} 转换为 {}？原文件保持不变。
 Upload	上传
 Upload database ({})	上传数据库（{}）
 Upload selected part	上传所选部件
@@ -3144,6 +3149,7 @@ x y	x y
 {} warnings	{} 个警告
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} 已在项目服务器上被更改。您输入的内容已保留；请再次创建副本以复制当前保存的状态。
 {} was imported into the parts database; its page no longer exists	{} 已导入部件数据库；其页面已不存在
+{} was not opened: the original could not be kept.	未打开 {}：无法保留原文件。
 {} windows	{} 个窗口
 {} wire pieces joined	已合并 {} 段导线
 {} wires are cores of the cable	{} 条导线是电缆的芯线

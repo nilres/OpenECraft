@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Varje exem
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
+Earlier versions of OpenECraft cannot open the upgraded project.	Tidigare versioner av OpenECraft kan inte öppna det konverterade projektet.
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
 Earth fault	Jordfel
@@ -2738,6 +2739,10 @@ Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
 Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
+Upgrade	Konvertera
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertera {} från filformat {} till {}? Originalet sparas som {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Konvertera {} från filformat {} till {}? Originalet förblir oförändrat.
 Upload	Ladda upp
 Upload database ({})	Ladda upp databas ({})
 Upload selected part	Ladda upp markerad artikel
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	{} varningar
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} har under tiden ändrats på projektservern. Dina inmatningar behålls; skapa kopian igen för att kopiera det nu sparade läget.
 {} was imported into the parts database; its page no longer exists	{} importerades till artikeldatabasen; dess sida finns inte längre
+{} was not opened: the original could not be kept.	{} öppnades inte: originalet kunde inte sparas.
 {} windows	{} fönster
 {} wire pieces joined	{} ledningsdelar sammanslagna
 {} wires are cores of the cable	{} ledningar är ledare i kabeln

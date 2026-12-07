@@ -29,21 +29,47 @@ pub fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openec
     })
 }
 
-/// The message for an opened project file. The original of a converted file stays as
-/// `<file>.format<N>.bak` (an archive is never overwritten, so it needs none); a
-/// backup that fails is told, because the next save replaces the only original.
-pub fn opened_note(name: &str, bytes: &[u8], conv: &openecraft_core::archive::Conversion, is_archive: bool) -> String {
-    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(name)));
-    if is_archive {
-        return note;
+/// What happens to the original of a project of an older file format that is upgraded
+/// as it opens (D-R5); it picks the question.
+pub enum Keep {
+    /// A file or folder on this computer (its path): the original is kept beside it first.
+    Backup(String),
+    /// An archive, a file of the vault or one the browser cannot write: it stays as it is.
+    Stays,
+    /// A file or folder the browser writes back to: saving writes over it.
+    Overwrites,
+}
+
+impl Keep {
+    /// The question whether to upgrade the project `name` of the file format `from`.
+    pub fn question(&self, name: &str, from: u32) -> String {
+        let name = io::short_name(name);
+        match self {
+            Keep::Backup(path) => tr_fmt!("Upgrade {} from file format {} to {}? The original is kept as {}.", name, from, FORMAT, backup_name(path, from)),
+            Keep::Stays => tr_fmt!("Upgrade {} from file format {} to {}? The original stays as it is.", name, from, FORMAT),
+            Keep::Overwrites => tr_fmt!("Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.", name, from, FORMAT),
+        }
     }
-    let path = std::path::Path::new(name);
-    let backup = if openecraft_core::store::layout::is_manifest(path) { openecraft_core::store::layout::backup_original(path, conv) } else { openecraft_core::archive::backup_original(path, bytes, conv) };
-    match backup {
-        Ok(Some(b)) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
-        Ok(None) => note,
-        Err(e) => tr_fmt!("{} (the original could not be kept: {})", note, e),
+
+    /// Keeps the original of the converted project `name` (`Backup`): the message for the
+    /// opened project, or why the original could not be kept.
+    pub fn keep(&self, name: &str, conv: &openecraft_core::archive::Conversion) -> Result<String, String> {
+        let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(name)));
+        let Keep::Backup(path) = self else { return Ok(note) };
+        Ok(match openecraft_core::store::backup_original(std::path::Path::new(path), conv)? {
+            Some(b) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
+            None => note,
+        })
     }
+}
+
+/// The name of the copy of the original of `path` (`store::backup_original`): of its
+/// folder for a project folder or split project.
+fn backup_name(path: &str, from: u32) -> String {
+    let p = std::path::Path::new(path);
+    let folder = openecraft_core::store::layout::is_manifest(p) || openecraft_core::store::is_split_index(p);
+    let dir = p.parent().and_then(|d| d.file_name()).and_then(|d| d.to_str()).filter(|_| folder);
+    format!("{}.format{}.bak", dir.unwrap_or(io::short_name(path)), from)
 }
 
 /// The extension Save suggests: a project folder (`.oecproj`, saved per operation) on the

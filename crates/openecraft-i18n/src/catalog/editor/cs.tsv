@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Každý p�
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
+Earlier versions of OpenECraft cannot open the upgraded project.	Starší verze OpenECraft nemohou převedený projekt otevřít.
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
 Earth fault	Zemní spojení
@@ -2738,6 +2739,10 @@ Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
 Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
+Upgrade	Převést
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Převést {} z formátu souboru {} na {}? Originál se uchová jako {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Převést {} z formátu souboru {} na {}? Originál zůstane beze změny.
 Upload	Nahrát
 Upload database ({})	Nahrát databázi ({})
 Upload selected part	Nahrát vybraný artikl
@@ -3198,6 +3203,7 @@ x y	x y
 {} warnings	Varování: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} byl mezitím na projektovém serveru změněn. Vaše zadání zůstávají; vytvořte kopii znovu, aby se zkopíroval aktuálně uložený stav.
 {} was imported into the parts database; its page no longer exists	{} byl importován do databáze artiklů; jeho stránka už neexistuje
+{} was not opened: the original could not be kept.	{} nebyl otevřen: originál nebylo možné uchovat.
 {} windows	Okna: {}
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires are cores of the cable	Vodiče, které jsou žílami kabelu: {}
