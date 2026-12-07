@@ -234,15 +234,46 @@ impl Session {
     /// read from, refuses without consent, otherwise keeps the original beside it first.
     fn keep_original(&mut self, target: &Path) -> Result<(), String> {
         let Some(o) = self.older.as_ref().filter(|o| same_file(&o.path, target)) else { return Ok(()) };
+        if o.upgrade != Upgrade::Agreed {
+            return Err(self.not_written().unwrap_or_default());
+        }
+        backup_original(&o.path, &o.conv)?;
+        self.older = None;
+        Ok(())
+    }
+
+    /// Why the file of an older format the project was read from is not written, and what
+    /// agrees to it; none when it may be written.
+    pub fn not_written(&self) -> Option<String> {
+        let o = self.older.as_ref()?;
         let name = o.path.display();
         match o.upgrade {
-            Upgrade::Ask => Err(tr_fmt!("{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Convert => Err(tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Agreed => {
-                backup_original(&o.path, &o.conv)?;
-                self.older = None;
-                Ok(())
-            }
+            Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
+            Upgrade::Convert => Some(tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT)),
+            Upgrade::Agreed => None,
+        }
+    }
+
+    /// The changes of a project folder that [`Session::commit`] could not write for want of
+    /// consent: the answer of the tool says so, they are not dropped in silence.
+    pub fn unwritten(&self) -> Option<String> {
+        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        if folder && self.unsaved() { self.not_written() } else { None }
+    }
+
+    /// Agrees that the file of an older format the project was read from is written over
+    /// (`save_project` with `upgrade`): the changes made since opening it stay.
+    pub fn agree_upgrade(&mut self) {
+        if let Some(o) = &mut self.older {
+            o.upgrade = Upgrade::Agreed;
+        }
+    }
+
+    /// `path` was converted on disk (`convert_project`): the project read from it no longer
+    /// writes over a file of an older format.
+    pub fn converted_on_disk(&mut self, path: &Path) {
+        if self.older.as_ref().is_some_and(|o| same_file(&o.path, path)) {
+            self.older = None;
         }
     }
 
@@ -530,16 +561,14 @@ fn no_project() -> String {
     tr("No project is open: use open_project or new_project first").to_string()
 }
 
-/// Keeps the original of a project that opening converted beside it: a project folder or
-/// split project as a copy of its folder (`<folder>.format<N>.bak`), a project file as
-/// `<file>.format<N>.bak`. An archive is never written over and gets none.
+/// Keeps the original of a project of an older format before it is written over: a
+/// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
+/// project file or archive as `<file>.format<N>.bak`.
 pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
     if layout::is_manifest(path) || folder::is_index(path) {
         layout::backup_original(path, conv)?;
     } else if let Ok(bytes) = std::fs::read(path) {
-        if !archive::is_archive(&bytes) {
-            archive::backup_original(path, &bytes, conv)?;
-        }
+        archive::backup_original(path, &bytes, conv)?;
     }
     Ok(())
 }

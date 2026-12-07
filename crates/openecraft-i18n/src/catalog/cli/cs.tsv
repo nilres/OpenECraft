@@ -289,7 +289,6 @@ Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor
 Unknown {}: {} (possible: {})	Neznámá hodnota pro {}: {} (možné: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Převést projekt ve starším formátu souboru na aktuální; originál zůstane zachován jako <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Převést projekt ve starším formátu souboru; verze ve vaultu zůstane beze změny
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Použití: openecraft-cli [--project <soubor>] [--server <url>] [--token <token>] [--lang <kód>] [--plugins <složka>] <příkaz> [--<parametr> <hodnota>]…\n\nopenecraft-cli mcp        spustí server Model Context Protocol na stdin / stdout\nopenecraft-cli <příkaz> --help   zobrazí parametry příkazu\n\nPříkazy:\n
 User defined properties (name: value; an empty value removes it)	Uživatelské vlastnosti (název: hodnota; prázdná hodnota vlastnost odebere)
 User name to sign in with	Uživatelské jméno pro přihlášení
@@ -320,7 +319,11 @@ user or group	user nebo group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} je ve starším formátu souboru {} a nezapisuje se: nejprve jej převeďte pomocí convert_project na formát {} (originál zůstane zachován vedle)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} je ve starším formátu souboru {}: otevřete jej s upgrade, abyste jej uložili ve formátu {} (originál zůstane zachován vedle)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} je ve starším formátu souboru {}: otevřete jej s upgrade, abyste jej uložili do {} ve formátu {} (verze ve vaultu zůstane beze změny)
 {} is not a device of the circuit	{} není přístrojem obvodu
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} je ve starším formátu souboru {} a nezapisuje se: otevřete nebo uložte jej s upgrade, abyste jej zapsali ve formátu {} (originál zůstane zachován vedle)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} je ve starším formátu souboru {}: zadejte upgrade, abyste jej přepsali ve formátu {} (originál zůstane zachován vedle)
+Agree to write over a project of an older file format at path; the original is kept beside it	Souhlas s přepsáním projektu ve starším formátu souboru v path; originál zůstane zachován vedle
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Souhlas s přepsáním projektu ve starším formátu souboru na aktuální; originál zůstane zachován vedle
+Open it with upgrade and save it, or convert it with convert_project	Otevřete jej s upgrade a uložte, nebo jej převeďte pomocí convert_project
+Convert the archive with convert_project first	Nejprve převeďte archiv pomocí convert_project

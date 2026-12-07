@@ -36,14 +36,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`save_project --path <file>.oec`) o convierta el archivo comprimido (`convert_project`).
 - **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior se
   abre y se lee como cualquier otro, convertido en memoria; no se escribe nada. Solo se
-  sobrescribe con consentimiento: ábralo con `open_project --upgrade`, y el primer
-  guardado conserva el original como `<file>.format<N>.bak` (`<folder>.format<N>.bak`, la
-  carpeta entera, en una carpeta de proyecto o un proyecto dividido) y luego escribe el
-  formato actual. `--project` lo lee pero no lo escribe: convierta el archivo con
-  `convert_project`, que conserva el original de la misma forma. `vault_open --upgrade`
-  solo hace falta para guardar un proyecto así sobre un archivo local con `path`; la
-  versión del almacén no cambia. `batch_project_properties` no reescribe un archivo así
-  (una prueba en seco lista sus cambios).
+  sobrescribe con consentimiento: `open_project --upgrade`, o `save_project --upgrade`,
+  que conserva los cambios hechos desde que se abrió. Hasta entonces lo dice la respuesta
+  de `open_project` (`not_written`), y un cambio no escrito de una carpeta de proyecto
+  también lo dice (`warning`). La primera escritura conserva el original como
+  `<file>.format<N>.bak` (`<folder>.format<N>.bak`, una copia de la carpeta entera sin
+  `.git`, en una carpeta de proyecto o un proyecto dividido) y luego escribe el formato
+  actual. `--project` lo lee pero no lo escribe: conviértalo con `convert_project`, que
+  conserva el original de la misma forma y convierte una carpeta de proyecto en su sitio.
+  `vault_open --path` pide `upgrade` cuando el proyecto local en `path` es de un formato
+  anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
+  archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el

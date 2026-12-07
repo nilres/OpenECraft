@@ -61,7 +61,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "save_project",
         help: tr_const!("Saves the project to its file or to a new path"),
-        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)"))],
+        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it"))],
         needs_project: true,
         run: save_project,
     },
@@ -182,6 +182,10 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }
+    // Changes to a project of an older format stay in memory until the user agrees.
+    if let Some(note) = s.not_written() {
+        out["not_written"] = json!(note);
+    }
     add_changed(s, &mut out)?;
     add_copy(s, &mut out);
     Ok(out)
@@ -269,6 +273,9 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if a.flag("upgrade") {
+        s.agree_upgrade();
+    }
     let path = s.save(a.str("path"))?;
     let mut out = json!({ "path": path.display().to_string() });
     // Files another program changed meanwhile were kept and read in.

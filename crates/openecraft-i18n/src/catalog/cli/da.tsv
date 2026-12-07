@@ -289,7 +289,6 @@ Unknown structure template: {}	Ukendt strukturskabelon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ukendt skabelon {}: angiv en indbygget ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Ukendt {}: {} (mulige: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Opgrader et projekt i et ældre filformat til det aktuelle; originalen bevares som <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Opgrader et projekt i et ældre filformat; versionen i boksen forbliver uændret
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Brug: openecraft-cli [--project <fil>] [--server <url>] [--token <token>] [--lang <kode>] [--plugins <mappe>] <kommando> [--<parameter> <værdi>]…\n\nopenecraft-cli mcp        kører en Model Context Protocol-server på stdin / stdout\nopenecraft-cli <kommando> --help   viser parametrene for en kommando\n\nKommandoer:\n
 User defined properties (name: value; an empty value removes it)	Brugerdefinerede egenskaber (navn: værdi; en tom værdi fjerner den)
 User name to sign in with	Brugernavn til logon
@@ -320,7 +319,11 @@ user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} er et arkiv og forbliver uændret: gem projektet som projektfil (save_project --path <file>.oec), eller konvertér arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} er et arkiv: angiv en sti for at gemme projektet som projektfil
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} har det ældre filformat {} og skrives ikke: konvertér det først til format {} med convert_project (originalen bevares ved siden af)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} har det ældre filformat {}: åbn det med upgrade for at gemme det i format {} (originalen bevares ved siden af)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} har det ældre filformat {}: åbn det med upgrade for at gemme det som {} i format {} (versionen i boksen forbliver uændret)
 {} is not a device of the circuit	{} er ikke en enhed i kredsløbet
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} har det ældre filformat {} og skrives ikke: åbn eller gem det med upgrade for at skrive det i format {} (originalen bevares ved siden af)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} har det ældre filformat {}: angiv upgrade for at overskrive det i format {} (originalen bevares ved siden af)
+Agree to write over a project of an older file format at path; the original is kept beside it	Acceptér at et projekt i et ældre filformat på path overskrives; originalen bevares ved siden af
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptér at et projekt i et ældre filformat overskrives i det aktuelle; originalen bevares ved siden af
+Open it with upgrade and save it, or convert it with convert_project	Åbn det med upgrade og gem det, eller konvertér det med convert_project
+Convert the archive with convert_project first	Konvertér først arkivet med convert_project

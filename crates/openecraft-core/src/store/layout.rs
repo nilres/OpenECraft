@@ -217,15 +217,19 @@ pub fn place(chosen: &Path) -> PathBuf {
 }
 
 /// Keeps the original of a folder that opening converted: a copy of the whole folder as
-/// `<folder>.format<N>.bak` beside it (an earlier backup stays). Returns the copy, or
-/// none when nothing was converted.
+/// `<folder>.format<N>.bak` beside it (an earlier backup stays; `.git` is left out, git
+/// keeps its own history). Returns the copy, or none when nothing was converted. A folder
+/// at the root of a drive has no place beside it and is refused.
 pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
     let fs: &dyn FileSystem = &fsys::Native;
     if !conv.converted() {
         return Ok(None);
     }
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
-    let mut name = dir.file_name().unwrap_or_default().to_owned();
+    let Some(name) = dir.file_name() else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let mut name = name.to_owned();
     name.push(format!(".format{}.bak", conv.from));
     let backup = dir.with_file_name(name);
     if !fs.exists(&backup) {
@@ -237,6 +241,10 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     make_dir(fs, to)?;
     for entry in fs.list(from).map_err(|e| cannot_read(from, &e))? {
+        // A target inside the source is not copied into itself; git keeps its own history.
+        if entry.path == to || entry.name == ".git" {
+            continue;
+        }
         let target = to.join(&entry.name);
         if entry.stat.is_dir {
             copy_dir(fs, &entry.path, &target)?;

@@ -289,7 +289,6 @@ Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Convertește un proiect dintr-un format de fișier mai vechi în cel actual; originalul se păstrează ca <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Convertește un proiect dintr-un format de fișier mai vechi; versiunea din seif rămâne neschimbată
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Utilizare: openecraft-cli [--project <fișier>] [--server <url>] [--token <token>] [--lang <cod>] [--plugins <folder>] <comandă> [--<parametru> <valoare>]…\n\nopenecraft-cli mcp        rulează un server Model Context Protocol pe stdin / stdout\nopenecraft-cli <comandă> --help   afișează parametrii unei comenzi\n\nComenzi:\n
 User defined properties (name: value; an empty value removes it)	Proprietăți definite de utilizator (nume: valoare; o valoare goală o elimină)
 User name to sign in with	Numele de utilizator pentru conectare
@@ -320,7 +319,11 @@ user or group	user sau group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva în formatul {} (originalul se păstrează alături)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} are formatul de fișier mai vechi {}: deschideți-l cu upgrade pentru a-l salva ca {} în formatul {} (versiunea din seif rămâne neschimbată)
 {} is not a device of the circuit	{} nu este un dispozitiv al circuitului
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: deschideți-l sau salvați-l cu upgrade pentru a-l scrie în formatul {} (originalul se păstrează alături)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: indicați upgrade pentru a-l suprascrie în formatul {} (originalul se păstrează alături)
+Agree to write over a project of an older file format at path; the original is kept beside it	Acceptați suprascrierea unui proiect cu un format de fișier mai vechi la path; originalul se păstrează alături
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptați ca un proiect cu un format de fișier mai vechi să fie suprascris în cel actual; originalul se păstrează alături
+Open it with upgrade and save it, or convert it with convert_project	Deschideți-l cu upgrade și salvați-l sau convertiți-l cu convert_project
+Convert the archive with convert_project first	Convertiți mai întâi arhiva cu convert_project

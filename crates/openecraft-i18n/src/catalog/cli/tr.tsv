@@ -289,7 +289,6 @@ Unknown structure template: {}	Bilinmeyen yapı şablonu: {}
 Unknown template {}: give a built-in one ({}) or a project file	Bilinmeyen şablon {}: yerleşik bir şablon ({}) veya bir proje dosyası belirtin
 Unknown {}: {} (possible: {})	Bilinmeyen {}: {} (olası: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Eski dosya biçimindeki bir projeyi güncel biçime yükselt; orijinal <file>.format<N>.bak olarak korunur
-Upgrade a project of an older file format; the version in the vault stays as it is	Eski dosya biçimindeki bir projeyi yükselt; kasadaki sürüm olduğu gibi kalır
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Kullanım: openecraft-cli [--project <dosya>] [--server <url>] [--token <belirteç>] [--lang <kod>] [--plugins <klasör>] <komut> [--<parametre> <değer>]…\n\nopenecraft-cli mcp        stdin / stdout üzerinde bir Model Context Protocol sunucusu çalıştırır\nopenecraft-cli <komut> --help   bir komutun parametrelerini gösterir\n\nKomutlar:\n
 User defined properties (name: value; an empty value removes it)	Kullanıcı tanımlı özellikler (ad: değer; boş değer özelliği kaldırır)
 User name to sign in with	Oturum açmak için kullanıcı adı
@@ -320,7 +319,11 @@ user or group	user veya group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} bir arşiv ve değişmeden kalır: projeyi proje dosyası olarak kaydedin (save_project --path <file>.oec) veya arşivi dönüştürün (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} bir arşiv: projeyi proje dosyası olarak kaydetmek için bir yol belirtin
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} eski dosya biçimi {} içinde ve yazılmaz: önce convert_project ile {} biçimine dönüştürün (orijinal yanında korunur)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} eski dosya biçimi {} içinde: {} biçiminde kaydetmek için upgrade ile açın (orijinal yanında korunur)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} eski dosya biçimi {} içinde: {} konumuna {} biçiminde kaydetmek için upgrade ile açın (kasadaki sürüm olduğu gibi kalır)
 {} is not a device of the circuit	{} devrenin bir cihazı değil
 {}: {} conflicts, the values of this side were kept: {}	{}: {} çakışma, bu tarafın değerleri korundu: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} eski dosya biçimi {} içinde ve yazılmaz: {} biçiminde yazmak için upgrade ile açın veya kaydedin (orijinal yanında korunur)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} eski dosya biçimi {} içinde: {} biçiminde üzerine yazmak için upgrade verin (orijinal yanında korunur)
+Agree to write over a project of an older file format at path; the original is kept beside it	path konumundaki eski dosya biçimindeki bir projenin üzerine yazılmasını kabul et; orijinal yanında korunur
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Eski dosya biçimindeki bir projenin güncel biçimde üzerine yazılmasını kabul et; orijinal yanında korunur
+Open it with upgrade and save it, or convert it with convert_project	upgrade ile açıp kaydedin veya convert_project ile dönüştürün
+Convert the archive with convert_project first	Önce arşivi convert_project ile dönüştürün

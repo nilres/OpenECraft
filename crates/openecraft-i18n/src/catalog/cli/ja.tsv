@@ -282,7 +282,6 @@ Unknown structure template: {}	不明な構造テンプレート: {}
 Unknown template {}: give a built-in one ({}) or a project file	不明なテンプレート {}: 組み込みのもの ({}) かプロジェクトファイルを指定してください
 Unknown {}: {} (possible: {})	不明な {}: {} (使用可能: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	古いファイル形式のプロジェクトを現在の形式にアップグレード。元のファイルは <file>.format<N>.bak として保持
-Upgrade a project of an older file format; the version in the vault stays as it is	古いファイル形式のプロジェクトをアップグレード。Vault 内のバージョンは変更されません
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	使い方: openecraft-cli [--project <ファイル>] [--server <URL>] [--token <トークン>] [--lang <コード>] [--plugins <フォルダー>] <コマンド> [--<パラメーター> <値>]…\n\nopenecraft-cli mcp        stdin / stdout で Model Context Protocol サーバーを実行します\nopenecraft-cli <コマンド> --help   コマンドのパラメーターを表示します\n\nコマンド:\n
 User defined properties (name: value; an empty value removes it)	ユーザー定義プロパティ (名前: 値。空の値を指定すると削除されます)
 User name to sign in with	サインインに使用するユーザー名
@@ -313,6 +312,10 @@ user or group	user または group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} は古いファイル形式 {} のため書き込まれません: 先に convert_project で形式 {} に変換してください (元のファイルは横に保持されます)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} は古いファイル形式 {} です: 形式 {} で保存するには upgrade を指定して開いてください (元のファイルは横に保持されます)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{0} は古いファイル形式 {1} です: {2} に形式 {3} で保存するには upgrade を指定して開いてください (Vault 内のバージョンは変更されません)
 {} is not a device of the circuit	{} は回路のデバイスではありません
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} は古いファイル形式 {} のため書き込まれません: 形式 {} で書き込むには upgrade を指定して開くか保存してください (元のファイルは横に保持されます)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} は古いファイル形式 {} です: 形式 {} で上書きするには upgrade を指定してください (元のファイルは横に保持されます)
+Agree to write over a project of an older file format at path; the original is kept beside it	path にある古いファイル形式のプロジェクトの上書きに同意。元のファイルは横に保持
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	古いファイル形式のプロジェクトを現在の形式で上書きすることに同意。元のファイルは横に保持
+Open it with upgrade and save it, or convert it with convert_project	upgrade を指定して開いて保存するか、convert_project で変換してください
+Convert the archive with convert_project first	先に convert_project でアーカイブを変換してください

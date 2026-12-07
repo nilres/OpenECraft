@@ -300,7 +300,7 @@ impl Batch {
             return Ok((self.apply(&mut prj)?, None));
         }
         match self.apply_to_file(&bytes, date, pdf)? {
-            (changes, Some(new)) if write => {
+            (changes, Some(new)) => {
                 std::fs::write(file, &new).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
                 Ok((changes, Some(Entry::read(path, &new, None))))
             }
@@ -333,7 +333,7 @@ impl Batch {
 /// D-R5: a batch never rewrites a project of an older file format in the current one behind the user's back.
 fn refuse_older(conv: &archive::Conversion) -> Result<(), String> {
     if conv.converted() {
-        return Err(tr_fmt!("The project is in the older file format {}: open it and save it to upgrade it first", conv.from));
+        return Err(tr_fmt!("The project is in the older file format {}: upgrade it first", conv.from));
     }
     Ok(())
 }

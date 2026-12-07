@@ -167,7 +167,7 @@ Only this device	Только это устройство
 Only this further variant (default: the whole macro)	Только этот дополнительный вариант (по умолчанию: весь макрос)
 Open (true) or close (false) the registration	Открыть (true) или закрыть (false) регистрацию
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Открыть сам шаблон, чтобы изменить его: заполнители, параметры и условия листов сохраняются (save_project_template сохраняет его)
-Opens a project file or archive (one of an older file format is saved only with upgrade)	Открывает файл проекта или архив (устаревшего формата файла сохраняется только с upgrade)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Открывает файл проекта или архив (файл устаревшего формата сохраняется только с upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Открывает файл проекта или архив из хранилища; vault_upload без цели возвращает его новую версию
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект; у него нет файла, пока save_project не получит путь
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price или Modified
@@ -289,7 +289,6 @@ Unknown structure template: {}	Неизвестный шаблон структ�
 Unknown template {}: give a built-in one ({}) or a project file	Неизвестный шаблон {}: укажите встроенный ({}) или файл проекта
 Unknown {}: {} (possible: {})	Неизвестное значение {}: {} (допустимо: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Преобразовать проект устаревшего формата файла в текущий; оригинал сохраняется как <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Преобразовать проект устаревшего формата файла; версия в хранилище остаётся без изменений
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Использование: openecraft-cli [--project <файл>] [--server <url>] [--token <маркер>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значение>]…\n\nopenecraft-cli mcp        запускает сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показывает параметры команды\n\nКоманды:\n
 User defined properties (name: value; an empty value removes it)	Пользовательские свойства (имя: значение; пустое значение удаляет свойство)
 User name to sign in with	Имя пользователя для входа
@@ -320,7 +319,11 @@ user or group	user или group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — это архив, он не изменяется: сохраните проект как файл проекта (save_project --path <file>.oec) или преобразуйте архив (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — это архив: укажите путь, чтобы сохранить проект как файл проекта
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} имеет устаревший формат файла {} и не записывается: сначала преобразуйте его в формат {} с помощью convert_project (оригинал сохраняется рядом)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} имеет устаревший формат файла {}: откройте его с upgrade, чтобы сохранить в формате {} (оригинал сохраняется рядом)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} имеет устаревший формат файла {}: откройте его с upgrade, чтобы сохранить в {} в формате {} (версия в хранилище остаётся без изменений)
 {} is not a device of the circuit	{} не является устройством схемы
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} имеет устаревший формат файла {} и не записывается: откройте или сохраните его с upgrade, чтобы записать в формате {} (оригинал сохраняется рядом)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} имеет устаревший формат файла {}: укажите upgrade, чтобы перезаписать его в формате {} (оригинал сохраняется рядом)
+Agree to write over a project of an older file format at path; the original is kept beside it	Согласиться на перезапись проекта устаревшего формата файла в path; оригинал сохраняется рядом
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Согласиться на перезапись проекта устаревшего формата файла в текущем формате; оригинал сохраняется рядом
+Open it with upgrade and save it, or convert it with convert_project	Откройте его с upgrade и сохраните или преобразуйте с помощью convert_project
+Convert the archive with convert_project first	Сначала преобразуйте архив с помощью convert_project

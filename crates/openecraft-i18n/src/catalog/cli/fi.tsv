@@ -290,7 +290,6 @@ Unknown structure template: {}	Tuntematon rakennemalli: {}
 Unknown template {}: give a built-in one ({}) or a project file	Tuntematon malli {}: anna sisäänrakennettu malli ({}) tai projektitiedosto
 Unknown {}: {} (possible: {})	Tuntematon {}: {} (mahdolliset: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Päivitä vanhemman tiedostomuodon projekti; holvin versio pysyy ennallaan
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Käyttö: openecraft-cli [--project <tiedosto>] [--server <url>] [--token <tokeni>] [--lang <koodi>] [--plugins <kansio>] <komento> [--<parametri> <arvo>]…\n\nopenecraft-cli mcp        käynnistää Model Context Protocol -palvelimen (stdin / stdout)\nopenecraft-cli <komento> --help   näyttää komennon parametrit\n\nKomennot:\n
 User defined properties (name: value; an empty value removes it)	Käyttäjän määrittämät ominaisuudet (nimi: arvo; tyhjä arvo poistaa sen)
 User name to sign in with	Kirjautumisessa käytettävä käyttäjänimi
@@ -321,7 +320,11 @@ user or group	user tai group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} on arkisto eikä muutu: tallenna projekti projektitiedostona (save_project --path <file>.oec) tai muunna arkisto (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} on arkisto: anna polku tallentaaksesi projektin projektitiedostona
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: muunna se ensin muotoon {} komennolla convert_project (alkuperäinen säilyy sen vieressä)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {}: avaa se valinnalla upgrade tallentaaksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} on vanhemmassa tiedostomuodossa {}: avaa se valinnalla upgrade tallentaaksesi sen nimellä {} muodossa {} (holvin versio pysyy ennallaan)
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: avaa tai tallenna se valinnalla upgrade kirjoittaaksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {}: anna upgrade korvataksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
+Agree to write over a project of an older file format at path; the original is kept beside it	Hyväksy, että sijainnin path vanhemman tiedostomuodon projekti korvataan; alkuperäinen säilyy sen vieressä
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Hyväksy, että vanhemman tiedostomuodon projekti korvataan nykyisessä muodossa; alkuperäinen säilyy sen vieressä
+Open it with upgrade and save it, or convert it with convert_project	Avaa se valinnalla upgrade ja tallenna, tai muunna se komennolla convert_project
+Convert the archive with convert_project first	Muunna arkisto ensin komennolla convert_project

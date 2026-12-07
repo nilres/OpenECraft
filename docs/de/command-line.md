@@ -37,14 +37,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`convert_project`).
 - **Ältere Dateiformate:** Ein Projekt eines älteren Dateiformats öffnet sich und wird
   gelesen wie jedes andere, im Speicher konvertiert; nichts wird geschrieben. Überschrieben
-  wird es nur mit Zustimmung: Öffnen Sie es mit `open_project --upgrade`, dann bewahrt das
-  erste Speichern das Original als `<file>.format<N>.bak` auf (`<folder>.format<N>.bak`,
-  den ganzen Ordner, bei einem Projektordner oder geteilten Projekt) und schreibt danach
-  das aktuelle Format. `--project` liest es, schreibt es aber nicht: Konvertieren Sie die
-  Datei mit `convert_project`, das das Original ebenso aufbewahrt. `vault_open --upgrade`
-  ist nur nötig, um ein solches Projekt mit `path` über eine lokale Datei zu speichern;
-  die Version im Vault bleibt unverändert. `batch_project_properties` schreibt eine
-  solche Datei nicht neu (ein Probelauf listet ihre Änderungen).
+  wird es nur mit Zustimmung: `open_project --upgrade` oder `save_project --upgrade`, das
+  die Änderungen seit dem Öffnen behält. Bis dahin sagt es die Antwort von `open_project`
+  (`not_written`), und eine nicht geschriebene Änderung eines Projektordners sagt es auch
+  (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
+  (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
+  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
+  `--project` liest es, schreibt es aber nicht: Konvertieren Sie es mit `convert_project`,
+  das das Original ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
+  `vault_open --path` verlangt `upgrade`, wenn das lokale Projekt unter `path` ein älteres
+  Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
+  Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
+  ihre Änderungen).
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).

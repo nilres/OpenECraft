@@ -220,7 +220,15 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
         }
         match b.apply_on_disk(&name, &date, !dry, Some((openecraft_formats::pdf::document_with, openecraft_analysis::reports::builtin()))) {
             Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written.is_some() })),
-            Err(e) => out.push(json!({ "file": name, "error": e })),
+            Err(e) => {
+                let mut item = json!({ "file": name, "error": e });
+                // A file of an older format is not rewritten: say how to upgrade it here.
+                let entry = Entry::load(&name, None);
+                if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
+                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                }
+                out.push(item);
+            }
         }
     }
     Ok(json!(out))
@@ -246,7 +254,7 @@ fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(serde_json::to_value(m).unwrap_or_default())
 }
 
-fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
+fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
     let (prj, conv, is_archive) = crate::session::read_project(path)?;
     let format = a.str("format");
@@ -282,6 +290,10 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         INDEX_EXT => {
             FolderStore::create(&output, &prj)?;
         }
+        // A project folder converted in place is saved over, keeping its project ID.
+        layout::EXT if layout::is_manifest(path) && output == path => {
+            ProjectFolderStore::save_to(&output, &prj)?;
+        }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
         }
@@ -292,6 +304,8 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         }
         _ => write(&output, prj.to_json().as_bytes())?,
     }
+    // The open project read from that file no longer writes over an older format.
+    s.converted_on_disk(&output);
     Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
 }
 

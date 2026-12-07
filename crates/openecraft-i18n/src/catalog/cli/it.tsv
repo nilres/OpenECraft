@@ -289,7 +289,6 @@ Unknown structure template: {}	Modello di struttura sconosciuto: {}
 Unknown template {}: give a built-in one ({}) or a project file	Modello sconosciuto {}: indica uno integrato ({}) o un file di progetto
 Unknown {}: {} (possible: {})	{} sconosciuto: {} (possibili: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Convertire un progetto di un vecchio formato di file in quello attuale; l'originale viene conservato come <file>.format<N>.bak
-Upgrade a project of an older file format; the version in the vault stays as it is	Convertire un progetto di un vecchio formato di file; la versione nel vault resta invariata
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Uso: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <codice>] [--plugins <cartella>] <comando> [--<parametro> <valore>]…\n\nopenecraft-cli mcp        avvia un server Model Context Protocol su stdin / stdout\nopenecraft-cli <comando> --help   mostra i parametri di un comando\n\nComandi:\n
 User defined properties (name: value; an empty value removes it)	Proprietà definite dall'utente (nome: valore; un valore vuoto la rimuove)
 User name to sign in with	Nome utente per l'accesso
@@ -320,7 +319,11 @@ user or group	user o group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} è un archivio e resta invariato: salva il progetto come file di progetto (save_project --path <file>.oec) o converti l'archivio (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} è un archivio: indica un percorso per salvare il progetto come file di progetto
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: convertilo prima nel formato {} con convert_project (l'originale viene conservato accanto)
-{} is in the older file format {}: open it with upgrade to save it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {}: aprilo con upgrade per salvarlo nel formato {} (l'originale viene conservato accanto)
-{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)	{} è nel vecchio formato di file {}: aprilo con upgrade per salvarlo in {} nel formato {} (la versione nel vault resta invariata)
 {} is not a device of the circuit	{} non è un dispositivo del circuito
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitti, sono stati mantenuti i valori di questo lato: {}
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: aprilo o salvalo con upgrade per scriverlo nel formato {} (l'originale viene conservato accanto)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {}: indica upgrade per sovrascriverlo nel formato {} (l'originale viene conservato accanto)
+Agree to write over a project of an older file format at path; the original is kept beside it	Accettare che un progetto di un vecchio formato di file in path venga sovrascritto; l'originale viene conservato accanto
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Accettare che un progetto di un vecchio formato di file venga sovrascritto in quello attuale; l'originale viene conservato accanto
+Open it with upgrade and save it, or convert it with convert_project	Aprilo con upgrade e salvalo, oppure convertilo con convert_project
+Convert the archive with convert_project first	Converti prima l'archivio con convert_project

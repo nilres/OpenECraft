@@ -36,13 +36,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   convert the archive (`convert_project`).
 - **Older file formats:** a project of an older file format opens and is read like any
   other, converted in memory; nothing is written. It is written over only with consent:
-  open it with `open_project --upgrade`, and the first save keeps the original as
-  `<file>.format<N>.bak` (`<folder>.format<N>.bak`, the whole folder, for a project
-  folder or split project) and then writes the current format. `--project` reads it but
-  refuses to write it: upgrade the file with `convert_project`, which keeps the original
-  the same way. `vault_open --upgrade` is needed only to save such a project over a local
-  file with `path`; the version in the vault stays as it is. `batch_project_properties`
-  does not rewrite such a file (a dry run lists its changes).
+  `open_project --upgrade`, or `save_project --upgrade`, which keeps the changes made
+  since opening it. Before that the answer of `open_project` says so (`not_written`) and
+  a change of a project folder that is not written says so too (`warning`). The first
+  write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
+  the whole folder without `.git`, for a project folder or split project) and then writes
+  the current format. `--project` reads it but refuses to write it: upgrade it with
+  `convert_project`, which keeps the original the same way and converts a project folder
+  in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
+  an older format, and keeps it the same way. `batch_project_properties` does not rewrite
+  such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses
