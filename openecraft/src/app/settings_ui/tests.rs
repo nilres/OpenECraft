@@ -58,7 +58,7 @@ fn the_project_settings_wait_for_a_project() {
 }
 
 #[test]
-fn setting_row_names_the_origin() {
+fn origin_text_names_the_level() {
     use openecraft_core::settings::SettingLevel;
     openecraft_i18n::with_lang(Lang::En, || {
         assert_eq!(origin_text(SettingLevel::User), "From: User");

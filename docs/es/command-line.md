@@ -58,9 +58,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   el nombre de una incluida ocupa su lugar. `new_project --edit` abre una plantilla en
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
-- **Niveles de configuración**: una configuración resulta del valor predeterminado del
+- **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
-  más específico. `list_settings` lista la configuración con su valor y el nivel del que
+  más específico. `list_settings` lista los ajustes con su valor y el nivel del que
   procede (`--level user`), `get_setting --key warn_moved` muestra el valor en cada nivel,
   `set_setting --key warn_moved --value true` establece el valor del proyecto y
   `reset_setting` lo elimina, de modo que vuelve a contar el nivel superior.
@@ -68,9 +68,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` en la carpeta de datos del usuario, `settings/workstation.json` en su
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
-  proyecto nunca los guarda. La primera configuración es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos); las demás del cuadro de
-  configuración seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
+  por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
+  ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
