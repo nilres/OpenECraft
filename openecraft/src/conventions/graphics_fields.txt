@@ -25,8 +25,9 @@ crates/openecraft-model/src/engine/object.rs 8
 crates/openecraft-model/src/graphics.rs 13
 crates/openecraft-model/src/model/page_graphics.rs 5
 crates/openecraft-model/src/options.rs 10
+crates/openecraft-panes/src/app/pages_ui.rs 1
 crates/openecraft-pdf/src/pdf.rs 1
 crates/openecraft-session/src/session.rs 4
 openecraft/src/app/drawing_ui.rs 3
-openecraft/src/app/pages_ui.rs 2
+openecraft/src/app/pages_ui.rs 1
 openecraft/src/app/windows.rs 1
