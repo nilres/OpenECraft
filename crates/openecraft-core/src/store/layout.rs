@@ -35,7 +35,7 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
@@ -851,10 +851,11 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
 /// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
-/// and harnesses in group files by id (split layout 5). A save or commit of an older
-/// folder raises it and writes every file: the versions before do not take the files of
-/// this one.
-const FOLDER_LAYOUT: u32 = 8;
+/// and harnesses in group files by id (split layout 5); 9 one file per part named by its
+/// number, `library/general/part/<prefix>/<rest>.json` (split layout 6). A save or commit of
+/// an older folder raises it and writes every file: the versions before do not take the
+/// files of this one.
+const FOLDER_LAYOUT: u32 = 9;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

@@ -755,3 +755,59 @@ fn removing_the_last_cable_of_a_range_and_adding_one_to_it_merge() {
     let tags: Vec<String> = join(&out).unwrap().0.cables.iter().map(|c| c.tag.clone()).collect();
     assert_eq!(tags, ["-W40", "-W9"]);
 }
+
+/// The files of a project as a project folder holds them: the parts in their library files.
+fn folder_files(prj: &Project) -> crate::storage::Files {
+    let mut files = split(prj).unwrap();
+    crate::storage::library::extract(&mut files).unwrap();
+    files
+}
+
+/// `files` of a project folder read back.
+fn join_folder(files: &crate::storage::Files) -> Project {
+    let library: crate::storage::Files = files.iter().filter(|(p, _)| crate::storage::library::is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let mut rest: crate::storage::Files = files.iter().filter(|(p, _)| !library.contains_key(*p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    crate::storage::library::restore(&mut rest, &library).unwrap();
+    join(&rest).unwrap().0
+}
+
+#[test]
+fn two_branches_that_change_different_parts_merge_cleanly() {
+    let base = crate::storage::with_odd_parts();
+    let n = base.parts.len();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.parts[n - 7].description = "Ours".into();
+    theirs.parts[n - 6].price = 12.5;
+    // Each adds a part, too.
+    ours.parts.push(openecraft_parts::Part { number: "OURS.1".into(), ..Default::default() });
+    theirs.parts.push(openecraft_parts::Part { number: "theirs.1".into(), ..Default::default() });
+    let mut both = ours.clone();
+    both.parts[n - 6].price = 12.5;
+    // Theirs behind the part it follows in their order, as for every list.
+    both.parts.insert(n, theirs.parts[n].clone());
+    // The split files and the files of a project folder: each part a file of its own, the order merged by name.
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(merged.parts == both.parts);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(join_folder(&out).parts == both.parts);
+    // One part changed on both sides is merged field by field as a part, in both forms.
+    let mut field = base.clone();
+    field.parts[n - 7].price = 3.0;
+    let stem = crate::storage::part_file::stem(&base.parts[n - 7].number);
+    for (path, sides) in [(format!("data/parts/{stem}.json"), [split(&base), split(&ours), split(&field)]), (format!("library/general/part/{stem}.json"), [Ok(folder_files(&base)), Ok(folder_files(&ours)), Ok(folder_files(&field))])] {
+        let [b, o, t] = sides.map(Result::unwrap);
+        let m = merge_file(&path, &b[&path], &o[&path], &t[&path]).unwrap();
+        assert!(m.conflicts.is_empty(), "{path}: {:?}", m.conflicts);
+        let mut expected = ours.clone();
+        expected.parts[n - 7].price = 3.0;
+        let written = if path.starts_with("data/") { split(&expected).unwrap() } else { folder_files(&expected) };
+        assert!(m.content == written[&path], "{path}");
+    }
+    // A value both changed differently is a conflict that keeps ours.
+    theirs.parts[n - 7].description = "Theirs".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, [format!("data/parts/{stem}.json: description")]);
+    assert_eq!(merged.parts[n - 7].description, "Ours");
+}

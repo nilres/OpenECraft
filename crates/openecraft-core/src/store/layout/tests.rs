@@ -1027,6 +1027,9 @@ fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record(
 /// Writes the files of `prj` into its folder as layout 2 wrote them: the files of the project
 /// on one line with every default written out, the library files as pretty JSON with the
 /// keys of the item sorted, the manifest of 2. Returns the files of this layout.
+/// The folder of the library files of the parts.
+const PART_FILES: &str = "library/general/part/";
+
 fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, Vec<u8>> {
     #[derive(Serialize, Deserialize)]
     struct Envelope {
@@ -1041,8 +1044,10 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     let canonical = disk(dir);
     let mut old = storage::layout_2_files(prj);
     library::extract(&mut old).unwrap();
-    // The records of the grouped kinds were one file each before layout 5.
-    for rel in canonical.keys().filter(|rel| storage::group_kind(rel).is_some()) {
+    // The records of the grouped kinds were one file each before layout 5, the part files had
+    // other names before layout 6.
+    let older = |rel: &str| storage::group_kind(rel).is_some() || rel.starts_with(PART_FILES);
+    for rel in canonical.keys().filter(|rel| older(rel)) {
         std::fs::remove_file(dir.join(rel)).unwrap();
     }
     for (name, content) in old.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
@@ -1055,7 +1060,7 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
             serde_json::to_string_pretty(&serde_json::from_slice::<Envelope>(content).unwrap()).unwrap()
         };
         let rel = disk_name(name);
-        assert!(canonical.contains_key(&rel) || storage::group_kind(&rel).is_some(), "{rel}");
+        assert!(canonical.contains_key(&rel) || older(&rel), "{rel}");
         std::fs::create_dir_all(dir.join(&rel).parent().unwrap()).unwrap();
         std::fs::write(dir.join(rel), content + "\n").unwrap();
     }
@@ -1621,5 +1626,75 @@ fn a_record_file_of_layout_4_another_program_changed_holds_its_kind_back() {
     let now = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!(now.cables.len(), prj.cables.len());
     assert_eq!((now.cables[0].description.as_str(), now.pages[1].description.as_str()), ("Theirs", "Changed"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A folder of layout 8 (split layout 5) of `prj` in `dir`: the library file of a part named as
+/// the record file of split layout 5. Returns its manifest and the files this layout writes of `prj`.
+fn layout_8_folder(dir: &Path, prj: &Project) -> (PathBuf, BTreeMap<String, Vec<u8>>) {
+    let manifest = ProjectFolder::create(dir, prj).unwrap().manifest_path;
+    let new = disk(dir);
+    for rel in new.keys().filter(|rel| rel.starts_with(PART_FILES)) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    let old = library::layout_8_files(prj);
+    for (name, content) in old.iter().filter(|(name, _)| name.starts_with(PART_FILES) || *name == "library/general/part.order.json" || *name == storage::INDEX) {
+        let path = dir.join(disk_name(name));
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, content).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 8}"#).unwrap();
+    (manifest, new)
+}
+
+/// The library files of the parts of a folder in the folders of their prefixes.
+fn part_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.strip_prefix(PART_FILES).is_some_and(|rest| rest.contains('/'))).collect()
+}
+
+#[test]
+fn old_part_files_of_layout_8_are_converted_on_load_and_written_by_number() {
+    use crate::store::ProjectStore;
+    let prj = storage::with_odd_parts();
+    // A save writes the part files by their numbers and removes those of the older names.
+    let dir = temp_dir("layout-8-save").join("plant");
+    let (manifest, new) = layout_8_folder(&dir, &prj);
+    assert!(part_files(&disk(&dir)).is_empty());
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 8);
+    assert!(folder.load().unwrap().project == prj);
+    folder.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(json_files(&disk(&dir)), json_files(&new));
+    assert!(dir.join("library/general/part/SIE/3RT2015-1BB41.json").is_file());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, as the editor and the command line make it.
+    let dir = temp_dir("layout-8-commit").join("plant");
+    let (manifest, new) = layout_8_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "files of an older layout");
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let set = store.changes(Some(&base), &edited, stale).unwrap();
+    store.commit(&set).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files = disk(&dir);
+    assert_eq!(part_files(&files).len(), prj.parts.len());
+    let page = format!("pages/{}.json", edited.pages[1].id);
+    for (rel, content) in json_files(&files) {
+        assert!(*rel == page || new.get(rel) == Some(content), "{rel}");
+    }
+    assert!(json_files(&new).iter().all(|(rel, _)| files.contains_key(*rel)));
+    assert!(store.load().unwrap().project == edited);
+    // A part removed takes its file along.
+    let mut fewer = edited.clone();
+    let gone = fewer.parts.remove(fewer.parts.len() - 7);
+    let set = store.changes(Some(&edited), &fewer, false).unwrap();
+    store.commit(&set).unwrap();
+    assert!(!dir.join(format!("{PART_FILES}{}.json", storage::part_file::stem(&gone.number))).exists());
+    assert!(store.load().unwrap().project == fewer);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

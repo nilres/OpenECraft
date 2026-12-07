@@ -688,10 +688,11 @@ fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
     let prj = with_document();
     let old = crate::storage::layout_2_files(&prj);
     let (read, _) = join(&old).unwrap();
-    // Not the pages, the index and the grouped records: a page file before layout 4 holds the
-    // graphics of the page too, a group file is read as one record before layout 5.
+    // Not the pages, the index, the grouped records and the parts: a page file before layout 4
+    // holds the graphics of the page too, a group file is read as one record before layout 5, a
+    // part is looked for by another name before layout 6.
     let mut records = split(&read).unwrap();
-    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none());
+    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none() && !name.starts_with("data/parts/"));
     assert!(!reformed(&old).is_empty() && reformed(&old) == records);
     // Files of this layout are in their form.
     assert!(reformed(&split(&prj).unwrap()).is_empty());
