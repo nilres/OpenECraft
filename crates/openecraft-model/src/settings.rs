@@ -90,25 +90,29 @@ impl Levels {
 
 /// The values of a level file: a JSON object of setting keys and texts. Keys that are no
 /// setting and values the setting refuses are left out (a newer program may have written
-/// them), with a note each.
+/// them), with a note each. A setting given both by its key and by its last part takes
+/// the key's value, with a note.
 pub fn parse(text: &str) -> Result<(Values, Vec<String>), String> {
-    let map: BTreeMap<String, serde_json::Value> = serde_json::from_str(text).map_err(|e| tr_fmt!("Not a settings file: {}", e))?;
+    let map: BTreeMap<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| tr_fmt!("Not a settings file: {}", e))?;
     let (mut values, mut notes) = (Values::new(), Vec::new());
-    for (key, v) in map {
-        let text = match v {
-            serde_json::Value::String(s) => s,
-            other => other.to_string(),
-        };
-        if let Err(e) = set_in(&mut values, &key, &text) {
+    for (key, v) in &map {
+        if let Some(d) = def(key).filter(|d| d.key != *key && map.contains_key(&d.key)) {
+            notes.push(tr_fmt!("Setting {} is given twice: its full key counts", d.key));
+            continue;
+        }
+        if let Err(e) = set_in(&mut values, key, &value_text(v.clone())) {
             notes.push(e);
         }
     }
     Ok((values, notes))
 }
 
-/// A level file of `values` (JSON).
-pub fn to_text(values: &Values) -> String {
-    serde_json::to_string_pretty(values).unwrap_or_default()
+/// The text of a value of a settings file: a JSON text as it is, anything else as JSON.
+pub fn value_text(v: serde_json::Value) -> String {
+    match v {
+        serde_json::Value::String(s) => s,
+        other => other.to_string(),
+    }
 }
 
 /// Sets `key` to `value` in the values of a level ("" removes it), checked as the setting
@@ -195,14 +199,15 @@ fn known(name: &str) -> Result<&'static PropDef, String> {
 
 /// The value of a setting for the project and the level it comes from.
 pub fn resolve(prj: &Project, key: &str) -> (String, SettingLevel) {
-    let level = match properties::origin(prj, &Object::Project, key) {
+    let (value, origin) = properties::get_origin(prj, &Object::Project, key);
+    let level = match origin {
         Origin::User => SettingLevel::User,
         Origin::Workstation => SettingLevel::Workstation,
         Origin::Company => SettingLevel::Company,
         Origin::Default | Origin::None => SettingLevel::Default,
         _ => SettingLevel::Project,
     };
-    (properties::get(prj, &Object::Project, key), level)
+    (value, level)
 }
 
 /// A yes / no setting; no value is no.
@@ -218,7 +223,7 @@ pub fn at_levels(prj: &Project, key: &str) -> Vec<(SettingLevel, String)> {
         .map(|l| {
             let v = match l {
                 SettingLevel::Default => def(key).map(|d| d.default.clone()),
-                SettingLevel::Project => properties::stored(prj, &Object::Project, key).map(|v| v.into_owned()).or_else(|| legacy(prj, key)),
+                SettingLevel::Project => project_value(prj, key),
                 _ => levels.of(l).and_then(|v| v.get(key).cloned()),
             };
             (l, v.unwrap_or_default())
@@ -241,7 +246,13 @@ pub fn reset(prj: &mut Project, key: &str) -> Result<&'static str, String> {
 /// The project's own values of the settings (the project level), with those of the fields
 /// of older versions.
 pub fn project_values(prj: &Project) -> Values {
-    defs().filter_map(|d| Some((d.key.clone(), properties::stored(prj, &Object::Project, &d.key).map(|v| v.into_owned()).or_else(|| legacy(prj, &d.key))?))).collect()
+    defs().filter_map(|d| Some((d.key.clone(), project_value(prj, &d.key)?))).collect()
+}
+
+/// The project's own value of a setting (the project level), else that of the field of
+/// older versions.
+pub fn project_value(prj: &Project, key: &str) -> Option<String> {
+    properties::stored(prj, &Object::Project, key).map(|v| v.into_owned()).or_else(|| legacy(prj, key))
 }
 
 #[cfg(test)]

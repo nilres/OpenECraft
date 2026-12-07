@@ -67,7 +67,7 @@ pub fn shown(prj: &Project, key: &str) -> Value {
 
 fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     let only = a.str("level").map(SettingLevel::parse).transpose()?;
-    let list: Vec<Value> = settings::defs().filter(|d| only.is_none_or(|l| settings::resolve(prj, &d.key).1 == l)).map(|d| shown(prj, &d.key)).collect();
+    let list: Vec<Value> = settings::defs().map(|d| shown(prj, &d.key)).filter(|v| only.is_none_or(|l| v["level"] == l.key())).collect();
     Ok(json!({ "settings": list }))
 }
 

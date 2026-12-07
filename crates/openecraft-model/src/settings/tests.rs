@@ -72,7 +72,6 @@ fn levels_round_trip_through_json_and_ignore_unknown_keys() {
     let (read, notes) = parse(r#"{ "project.warn_moved": true, "setting.unknown": "x" }"#).unwrap();
     assert_eq!(read, values(&[(WARN_MOVED, "true")]));
     assert_eq!(notes.len(), 1);
-    assert_eq!(parse(&to_text(&read)).unwrap(), (read, Vec::new()));
     assert_eq!(parse(r#"{ "warn_moved": "maybe" }"#).unwrap().1.len(), 1);
     assert!(parse("[1]").is_err());
     let mut v = Values::new();
@@ -105,4 +104,18 @@ fn the_project_file_holds_only_the_project_level() {
     assert_eq!(prj.info.properties.get(WARN_MOVED).map(String::as_str), Some("true"));
     let json = serde_json::to_string(&prj).unwrap();
     assert!(json.contains(WARN_MOVED) && !json.contains("\"warn_moved\""));
+}
+
+#[test]
+fn a_level_file_with_a_byte_order_mark_is_read() {
+    let (read, notes) = parse("\u{feff}{ \"project.warn_moved\": \"true\" }").unwrap();
+    assert_eq!((read, notes), (values(&[(WARN_MOVED, "true")]), Vec::new()));
+}
+
+#[test]
+fn the_full_key_wins_over_the_short_name_with_a_note() {
+    // The short name sorts after the full key, so the order of the file must not decide.
+    let (read, notes) = parse(r#"{ "warn_moved": true, "project.warn_moved": "false" }"#).unwrap();
+    assert_eq!(read, values(&[(WARN_MOVED, "false")]));
+    assert_eq!(notes.len(), 1);
 }

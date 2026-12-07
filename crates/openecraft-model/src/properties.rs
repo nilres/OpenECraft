@@ -1152,7 +1152,7 @@ pub const CHAIN: [Level; 8] = [Level::Own, Level::Device, Level::Symbol, Level::
 
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
-        Level::Own if d.setting => stored(prj, obj, key).map(|v| v.into_owned()).or_else(|| crate::settings::legacy(prj, key)),
+        Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
@@ -1273,11 +1273,16 @@ pub enum Origin {
 }
 
 pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
+    get_origin(prj, obj, key).1
+}
+
+/// The value of a property ("" = none) and where it comes from, in one walk of the chain.
+pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
     let (value, level) = resolve(prj, obj, key);
     if value.is_empty() {
-        return Origin::None;
+        return (value, Origin::None);
     }
-    match level {
+    let origin = match level {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
@@ -1291,7 +1296,8 @@ pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
             _ => Origin::User,
         },
         Level::Default => Origin::Default,
-    }
+    };
+    (value, origin)
 }
 
 /// Sets a property ("" removes the value).
