@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Budynek {} w x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budynek {} w x {} m, z {} m, obrócony o {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Budynek {} w x {} m, z {} m, obrócony o {}°: stoi poza granicą działki
 Built-in frames cannot be changed; copy one to adapt it.	Wbudowanych ramek nie można zmieniać; skopiuj jedną, aby ją dostosować.
-Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Wbudowane tabliczki rysunkowe są tylko do odczytu – użyj „Kopiuj jako nowy”, aby utworzyć własną.
 Bundle Ø	Ø wiązki
 Bus	Magistrala
@@ -808,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Każdy prz
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
+Earlier versions of OpenECraft cannot open the upgraded project.	Wcześniejsze wersje OpenECraft nie mogą otworzyć przekonwertowanego projektu.
 Earth electrodes	Uziomy
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Uziomy budynku (fundamentowy i otokowy, uziomy pionowe klikane na planie sytuacyjnym) i jego ochrona odgromowa z iglicami klikanymi na dachach
 Earth fault	Zwarcie doziemne
@@ -1412,6 +1412,7 @@ Move left	Przesuń w lewo
 Move left in the 3D view (held)	Ruch w lewo w widoku 3D (przytrzymaj)
 Move page down	Przesuń stronę w dół
 Move page up	Przesuń stronę w górę
+Move right	Przesuń w prawo
 Move right in the 3D view (held)	Ruch w prawo w widoku 3D (przytrzymaj)
 Move selection by	Przesuń zaznaczenie o
 Move selection by…	Przesuń zaznaczenie o…
@@ -1772,7 +1773,6 @@ Pages and templates using the frame follow	Strony i szablony używające tej ram
 Pages of revision {}	Strony rewizji {}
 Pages of the selected block	Strony wybranego bloku
 Pages sorted by designation	Strony posortowane według oznaczenia
-Pages using it get the project default	Strony, które go używają, otrzymują wartość domyślną projektu
 Pages, panel layout and plans	Strony, zabudowa szafy i rzuty
 Pairs in schematic order (1-2, 3-4 …)	Par w kolejności schematu (1-2, 3-4 …)
 Pan the 3D view	Przesuwanie widoku 3D
@@ -2266,6 +2266,7 @@ Section, exploded view and dimensions below belong to view 1.	Przekrój, widok r
 See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} ma ten sam identyfikator co inny segment i nie można go tu zmienić
 Segments	Odcinki
 Segregation	Separacja
 Segregation factor	Współczynnik separacji
@@ -2610,14 +2611,17 @@ The page shown goes along with the request	Wyświetlana strona jest dołączana 
 The page type, plot frame, title block, structure, description and the whole content are saved.	Zapisywane są typ strony, ramka rysunku, tabliczka rysunkowa, struktura, opis i cała zawartość.
 The pages are already in the order of their designation	Strony są już w kolejności ich oznaczenia
 The pages it generated stay	Wygenerowane przez niego strony pozostają
+The pages, page templates, plot frames and page types that chose it get the default	Strony, szablony stron, ramki rysunku i typy stron, które ją wybrały, otrzymują domyślną
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
+The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona
 The point's coordinates in the coordinate reference system	Współrzędne punktu w układzie odniesienia współrzędnych
 The post; its accessories are the table beams, rails and clamps	Słup; jego akcesoria to belki stołu, szyny i zaciski
+The pre-planning plugin is switched off	Wtyczka planowania wstępnego jest wyłączona
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program wykonywany przez PLC w symulacji (tekst strukturalny) oraz jego wejścia, wyjścia i zmienne do obserwowania i ręcznego ustawiania
 The project changed since the search.	Projekt zmienił się od czasu wyszukiwania.
 The project check	Kontrola projektu
@@ -2664,6 +2668,8 @@ The wires get the free cores of the cable in order (left to right)	Przewody otrz
 The wires of the connection take these values again	Przewody połączenia ponownie przejmują te wartości
 Their places, sizes and busbars are set in the Buildings pane.	Ich miejsca, wymiary i szyny ustawia się w panelu Budynki.
 Theme	Motyw
+There are several planned devices {} in the segment: change the tag of one of them	W segmencie jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
+There are several segments {}: rename one of them	Istnieje kilka segmentów {}: zmień nazwę jednego z nich
 These settings are edited in their panes:	Te ustawienia edytuje się w ich panelach:
 Thickness	Grubość
 Thinner air needs more air flow	Rozrzedzone powietrze wymaga większego przepływu powietrza
@@ -2735,6 +2741,10 @@ Update {} changed macros	Aktualizuj zmienione makra ({})
 Updates	Aktualizacje
 Updates the project parts with the current database data	Aktualizuje artykuły projektu bieżącymi danymi z bazy danych
 Updating the 3D routing	Aktualizacja prowadzenia 3D
+Upgrade	Konwertuj
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Przekonwertować {} z formatu pliku {} do {}? Zapisanie nadpisze oryginał: kopia zapasowa nie zostanie zachowana.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Przekonwertować {} z formatu pliku {} do {}? Oryginał zostanie zachowany jako {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Przekonwertować {} z formatu pliku {} do {}? Oryginał pozostanie bez zmian.
 Upload	Prześlij
 Upload database ({})	Prześlij bazę danych ({})
 Upload selected part	Prześlij wybrany artykuł
@@ -2971,7 +2981,6 @@ not translated into {}	nie przetłumaczono na {}
 only here: taking over removes it	tylko tutaj: przejęcie usuwa element
 only there: taking over adds it	tylko tam: przejęcie dodaje element
 own class	własna klasa
-page {}	strona {}
 part number	numer artykułu
 part {} not found	nie znaleziono artykułu {}
 per designation (&EFS/1 and &EMA/1)	dla każdego oznaczenia (&EFS/1 i &EMA/1)
@@ -3199,6 +3208,7 @@ x y	x y
 {} warnings	Ostrzeżenia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	W międzyczasie {} zmieniono na serwerze projektów. Twoje wpisy zostały zachowane; utwórz kopię ponownie, aby skopiować aktualnie zapisany stan.
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
+{} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
 {} windows	Okna: {}
 {} wire pieces joined	Scalone odcinki przewodów: {}
 {} wires are cores of the cable	Przewody będące żyłami kabla: {}

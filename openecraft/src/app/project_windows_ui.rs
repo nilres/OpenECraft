@@ -90,6 +90,7 @@ impl App {
                 self.notify_warning(ctx, tr_fmt!("Save {} before closing its window.", name));
             } else {
                 self.parked.retain(|p| p.project != n);
+                self.forms_ui.forget_typed(n);
                 self.projects.close(n);
             }
         }

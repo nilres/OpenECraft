@@ -8,6 +8,7 @@ use crate::netlist::{pin_designation, Connection};
 use crate::panel::Face;
 use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
+use openecraft_i18n::tr_fmt;
 pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
 
 /// A label (or several equal ones) to print.
@@ -133,6 +134,13 @@ pub fn schemes(s: &Settings) -> Vec<Scheme> {
 
 pub fn is_builtin(name: &str) -> bool {
     builtin_schemes().iter().any(|s| s.name == name)
+}
+
+/// Moves `column` of the scheme before `before` (`None`: to the end); both must be columns
+/// of the scheme.
+pub fn move_column(s: &mut Scheme, column: Column, before: Option<Column>) -> Result<(), String> {
+    let at = |v: &[Column], c: Column| v.iter().position(|x| *x == c).ok_or_else(|| tr_fmt!("{} is not a column of the scheme", c.code()));
+    crate::model::move_before_by(&mut s.columns, column, before, at).map(|_| ())
 }
 
 /// The scheme of that name (the selected one with `None`; the standard scheme if none

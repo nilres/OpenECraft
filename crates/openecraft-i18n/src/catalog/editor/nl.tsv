@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Gebouw {} op x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Gebouw {} op x {} m, z {} m, {}° gedraaid
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebouw {} op x {} m, z {} m, {}° gedraaid: het staat buiten de perceelgrens
 Built-in frames cannot be changed; copy one to adapt it.	Ingebouwde kaders kunnen niet worden gewijzigd; kopieer er een om het aan te passen.
-Built-in scheme: copy it to change it.	Ingebouwd schema: kopieer het om het te wijzigen.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Ingebouwde titelblokken zijn alleen-lezen – gebruik ‘Als nieuw kopiëren’ om je eigen titelblok te maken.
 Bundle Ø	Bundel-Ø
 Bus	Bus
@@ -808,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Elk voorbe
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
+Earlier versions of OpenECraft cannot open the upgraded project.	Eerdere versies van OpenECraft kunnen het geconverteerde project niet openen.
 Earth electrodes	Aardelektroden
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Aardelektroden van een gebouw (funderings- en ringaarde, aardpennen met een klik in de situatietekening) en zijn bliksembeveiliging met de opvangstaven die met een klik op de daken worden geplaatst
 Earth fault	Aardsluiting
@@ -1411,6 +1411,7 @@ Move left	Naar links
 Move left in the 3D view (held)	Naar links bewegen in de 3D-weergave (ingedrukt houden)
 Move page down	Pagina omlaag verplaatsen
 Move page up	Pagina omhoog verplaatsen
+Move right	Naar rechts
 Move right in the 3D view (held)	Naar rechts bewegen in de 3D-weergave (ingedrukt houden)
 Move selection by	Selectie verplaatsen met
 Move selection by…	Selectie verplaatsen met…
@@ -1771,7 +1772,6 @@ Pages and templates using the frame follow	Pagina's en sjablonen die het kader g
 Pages of revision {}	Pagina's van revisie {}
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
-Pages using it get the project default	Pagina's die het gebruiken, krijgen de projectstandaard
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
 Pan the 3D view	De 3D-weergave verschuiven
@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengew
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
@@ -2609,14 +2610,17 @@ The page shown goes along with the request	De getoonde pagina gaat mee met de aa
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
 The pages are already in the order of their designation	De pagina's staan al in de volgorde van hun aanduiding
 The pages it generated stay	De gegenereerde pagina's blijven behouden
+The pages, page templates, plot frames and page types that chose it get the default	Pagina's, paginasjablonen, plotkaders en paginatypen die het kozen krijgen de standaard
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
+The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
 The point's coordinates in the coordinate reference system	De coördinaten van het punt in het coördinatenreferentiesysteem
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
+The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
 The project check	De projectcontrole
@@ -2663,6 +2667,8 @@ The wires get the free cores of the cable in order (left to right)	De draden kri
 The wires of the connection take these values again	De draden van de verbinding nemen deze waarden opnieuw over
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
+There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
+There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
@@ -2733,6 +2739,10 @@ Update {} changed macros	{} gewijzigde macro's bijwerken
 Updates	Updates
 Updates the project parts with the current database data	Werkt de projectartikelen bij met de actuele gegevens uit de database
 Updating the 3D routing	3D-routering wordt bijgewerkt
+Upgrade	Converteren
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} converteren van bestandsformaat {} naar {}? Opslaan overschrijft het origineel: er wordt geen back-up bewaard.
+Upgrade {} from file format {} to {}? The original is kept as {}.	{} converteren van bestandsformaat {} naar {}? Het origineel wordt bewaard als {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	{} converteren van bestandsformaat {} naar {}? Het origineel blijft ongewijzigd.
 Upload	Uploaden
 Upload database ({})	Database uploaden ({})
 Upload selected part	Geselecteerd artikel uploaden
@@ -2969,7 +2979,6 @@ not translated into {}	niet vertaald in {}
 only here: taking over removes it	alleen hier: overnemen verwijdert het
 only there: taking over adds it	alleen daar: overnemen voegt het toe
 own class	eigen klasse
-page {}	pagina {}
 part number	artikelnummer
 part {} not found	artikel {} niet gevonden
 per designation (&EFS/1 and &EMA/1)	per aanduiding (&EFS/1 en &EMA/1)
@@ -3194,6 +3203,7 @@ x y	x y
 {} warnings	{} waarschuwingen
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
+{} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
 {} windows	{} vensters
 {} wire pieces joined	{} draadstukken samengevoegd
 {} wires are cores of the cable	{} draden zijn aders van de kabel

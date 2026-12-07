@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Číslo oddílu nesmí být 
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Třífázový motor v obou směrech otáčení se vzájemně blokovanými stykači: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Třífázový motor rozbíhaný do hvězdy a provozovaný v trojúhelníku: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
+A title block needs a name	Rohové razítko potřebuje název
 A value expected at the end of the program	Na konci programu se očekává hodnota
 A value expected instead of {}	Místo {} se očekává hodnota
 A variable needs a name	Proměnná potřebuje název
@@ -348,6 +349,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Měděná přípo
 Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je příliš silná pro {}
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
 Copper-bonded steel	Poměděná ocel
+Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Roh na straně {} neodpovídá svým vodičům: potřebuje jeden vodič v každém ze svých dvou směrů a žádný připojovací bod v místě
@@ -1108,11 +1110,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče mu
 New own item of the visual inspection	Nový vlastní bod prohlídky
 Nibbling	Prostřihování
 No connection {}	Žádné spojení {}
+No core {} on cable {}	Žádná žíla {} na kabelu {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Na plochách, kterými může kabel vystupovat, není volné místo pro vývodku: uvolněte místo nebo přidejte přírubu kabelových vstupů
 No identifying letter for the device tag.	Žádné kódové písmeno pro označení přístroje.
 No known column in the header row	V záhlaví není žádný známý sloupec
+No layer {}	Žádná vrstva {}
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}
@@ -1923,6 +1927,7 @@ The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z 
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
+The project is in the older file format {}: upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej převeďte
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
@@ -1935,7 +1940,6 @@ The revision is not approved	Revize není schválena
 The revision is not in review	Revize není v kontrole
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The row lies on a released page	Řádek leží na uvolněné stránce
-The scheme needs a name	Schéma potřebuje název
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
@@ -2297,6 +2301,7 @@ yellow	žlutá
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is above the last step	{} je nad posledním stupněm
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
@@ -2304,6 +2309,8 @@ yellow	žlutá
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
+{} is not a column of the report	{} není sloupec sestavy
+{} is not a column of the scheme	{} není sloupec schématu
 {} is not a name	{} není název
 {} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}

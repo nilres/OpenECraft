@@ -112,6 +112,11 @@ impl App {
     pub(super) fn plugin_commands_pane(&mut self, ui: &mut egui::Ui) {
         let mut start = None;
         let mut star = None;
+        let mut moved = None;
+        // The favorites as the Plugins tab shows them: of the plugins switched on.
+        let groups = self.plugin_groups();
+        let all: Vec<&Command> = groups.iter().flat_map(|(_, c)| c).collect();
+        let favorites: Vec<String> = crate::plugin_commands::pick(&self.plugin_cmds.favorites, &all, |c| &c.name).into_iter().map(|c| c.name.clone()).collect();
         ui.horizontal(|ui| {
             icons::show(ui, Icon::Find, 16.0);
             ui.add(egui::TextEdit::singleline(&mut self.plugin_cmds.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(f32::INFINITY));
@@ -120,10 +125,10 @@ impl App {
         let searching = !self.plugin_cmds.query.trim().is_empty();
         let mut found = 0;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            for (plugin, commands) in self.plugin_groups() {
+            for (plugin, commands) in &groups {
                 let hits: Vec<&Command> = commands
                     .iter()
-                    .filter(|c| self.plugin_cmds.matches(&[&super::ribbon_ui::humanize(&c.name), text(&c.help), &plugin, &c.name]))
+                    .filter(|c| self.plugin_cmds.matches(&[&super::ribbon_ui::humanize(&c.name), text(&c.help), plugin, &c.name]))
                     .collect();
                 if hits.is_empty() {
                     continue;
@@ -137,6 +142,14 @@ impl App {
                             let tip = if fav { tr("Remove from favorites") } else { tr("Add to favorites") };
                             if icons::toggle_button(ui, if fav { Icon::StarFilled } else { Icon::Star }, tip, fav).clicked() {
                                 star = Some(c.name.clone());
+                            }
+                            if let Some(i) = favorites.iter().position(|f| *f == c.name) {
+                                for (up, icon, tip) in [(true, Icon::Upload, tr("Move up")), (false, Icon::Download, tr("Move down"))] {
+                                    let step = openecraft_core::model::list_step(&favorites, i, up);
+                                    if ui.add_enabled_ui(step.is_some(), |ui| icons::button(ui, icon, tip)).inner.clicked() {
+                                        moved = step;
+                                    }
+                                }
                             }
                             let enabled = self.plugin_commands_enabled();
                             let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
@@ -154,6 +167,9 @@ impl App {
         });
         if let Some(name) = star {
             self.plugin_cmds.toggle_favorite(&name);
+        }
+        if let Some((name, before)) = moved {
+            self.plugin_cmds.move_favorite(&name, before.as_deref());
         }
         if let Some(c) = start {
             self.start_plugin_command(c);

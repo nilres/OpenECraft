@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	{} épület: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	{} épület: x {} m, z {} m, {}°-kal elforgatva
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	{} épület: x {} m, z {} m, {}°-kal elforgatva: a telekhatáron kívül áll
 Built-in frames cannot be changed; copy one to adapt it.	A beépített keretek nem módosíthatók; az átalakításhoz másoljon le egyet.
-Built-in scheme: copy it to change it.	Beépített séma: a módosításhoz másolja le.
 Built-in title blocks are read only – use “Copy as new” to make your own.	A beépített szövegmezők csak olvashatók – saját létrehozásához használja a „Másolás újként” parancsot.
 Bundle Ø	Köteg-Ø
 Bus	Busz
@@ -808,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Minden pé
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
 Each request can still be taken back with one undo or Restore	Minden kérés továbbra is visszavonható egyetlen visszavonással vagy a Visszaállítással
 Earlier in the order of the pages	Előbbre az oldalak sorrendjében
+Earlier versions of OpenECraft cannot open the upgraded project.	Az OpenECraft korábbi verziói nem tudják megnyitni az átalakított projektet.
 Earth electrodes	Földelők
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Egy épület földelői (alap- és körföldelő, a helyszínrajzra kattintott rúdföldelők) és villámvédelme a tetőkre kattintott felfogórudakkal
 Earth fault	Földzárlat
@@ -1411,6 +1411,7 @@ Move left	Mozgatás balra
 Move left in the 3D view (held)	Balra a 3D nézetben (nyomva tartva)
 Move page down	Oldal mozgatása lefelé
 Move page up	Oldal mozgatása felfelé
+Move right	Mozgatás jobbra
 Move right in the 3D view (held)	Jobbra a 3D nézetben (nyomva tartva)
 Move selection by	Kijelölés mozgatása ennyivel
 Move selection by…	Kijelölés mozgatása…
@@ -1771,7 +1772,6 @@ Pages and templates using the frame follow	Az ezt a keretet használó oldalak �
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
-Pages using it get the project default	Az ezt használó oldalak a projekt alapértelmezését kapják
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
 Pan the 3D view	A 3D nézet mozgatása
@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
+Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
@@ -2609,14 +2610,17 @@ The page shown goes along with the request	A megjelenített oldal a kéréssel e
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
 The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
+The pages, page templates, plot frames and page types that chose it get the default	Az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
+The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
+The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
@@ -2663,6 +2667,8 @@ The wires get the free cores of the cable in order (left to right)	A vezetékek 
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
 Theme	Téma
+There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
+There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
@@ -2733,6 +2739,10 @@ Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
 Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
+Upgrade	Átalakítás
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti {} néven megmarad.
+Upgrade {} from file format {} to {}? The original stays as it is.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti változatlan marad.
 Upload	Feltöltés
 Upload database ({})	Adatbázis feltöltése ({})
 Upload selected part	Kijelölt alkatrész feltöltése
@@ -2969,7 +2979,6 @@ not translated into {}	nincs lefordítva erre: {}
 only here: taking over removes it	csak itt: az átvétel eltávolítja
 only there: taking over adds it	csak ott: az átvétel hozzáadja
 own class	saját osztály
-page {}	{}. oldal
 part number	cikkszám
 part {} not found	a(z) {} alkatrész nem található
 per designation (&EFS/1 and &EMA/1)	jelölésenként (&EFS/1 és &EMA/1)
@@ -3194,6 +3203,7 @@ x y	x y
 {} warnings	Figyelmeztetések: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} időközben módosult a projektszerveren. A beírt adatok megmaradnak; hozza létre újra a másolatot a jelenleg mentett állapot másolásához.
 {} was imported into the parts database; its page no longer exists	{} bekerült az alkatrész-adatbázisba; az oldala már nem létezik
+{} was not opened: the original could not be kept.	{} nem nyílt meg: az eredetit nem sikerült megőrizni.
 {} windows	{} ablak
 {} wire pieces joined	{} vezetékdarab egyesítve
 {} wires are cores of the cable	{} vezeték a kábel ere

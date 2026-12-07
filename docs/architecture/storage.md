@@ -12,9 +12,10 @@ Plant A/
   Plant A.oecproj            the file people open: name, format version, state, the project's ID and the master
                              libraries it uses, in order
   project.json               the index: layout version, page order, small project-wide fields
-  pages/                     per page its engineering file (`17.json`: symbols, wires, definition points, one
-                             object per line) and, when the page has drawn content, its graphics file
-                             (`17.graphics.json`: lines, shapes, free texts, dimensions, pictures)
+  pages/                     per page its engineering file (`17.json`: symbols, wires, definition points, texts,
+                             one object per line) and, when the page has drawn content, its graphics file
+                             (`17.graphics.json`: lines and shapes, dimensions, pictures, reference
+                             drawings, the document of a document page)
   data/                      records (devices, cables, terminal strips, …) grouped 16 of a kind per file by a key
                              that follows from the ID; one file per part, in a folder per manufacturer;
                              `clients/<n>.json`, one file per client number; one file per area of the project-wide
@@ -110,7 +111,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   format version, displayed name and content. Keys are written in a fixed order with one value per line, so a change
   shows as a small diff in git.
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
-  property arrangements, function definitions, property definitions, global replacement tables, page templates and layers
+  property arrangements, function definitions, property definitions, global replacement tables, page templates,
+  layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
+  (`plot_style_table`) and the dictionary (`dictionary`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -118,8 +121,34 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   rewrite the other files. The IDs of a kind whose items stay in their record (an empty or a repeated key) stay in
   `project.json`. A copied item file does not take over the ID of its original: the file of the key keeps it, the
   other item gets one of its own. The folder is of layout 6: older builds refuse it, and the first save or commit
-  of a folder of layout 5 writes every file in the new form. Plot style tables, the forms of the report kinds,
-  report definitions, dictionaries, rule sets, views and scripts are not library files yet.
+  of a folder of layout 5 writes every file in the new form.
+- Second slice (folder layout 10): a kind need not be a list keyed by a field of its items. The forms of the report
+  kinds are a map (`Forms::reports`): an item per entry, keyed by its report (`parts_list`), which the item does
+  not hold, so the envelope's key is read; no order file, the map is sorted by its keys. The plot style table
+  (`Project::plot_table`) and the dictionary (`Languages::dictionary`) are one value each: one item keyed `project`
+  (`library/general/dictionary/project~<hash>.json`), none while the value is absent or empty; its ID is always the
+  one derived from kind and key (`Project::ONE_ITEM_KINDS`), so two branches that each add it write the same file
+  head. Rule sets are a list keyed by name, like the other lists: a name repeated keeps the rule sets in
+  `data/electrical.json` and their IDs in `project.json` until the names differ again, and the IDs of the names typed
+  over stay for the next edit, so a rename that passes through another's name keeps its ID; the editor names a new rule set
+  with the first free `Rule set <n>`. A copy of a file of a map or single item that names the key of its original
+  loses to the file of that key; a copy given a new key in its envelope cannot be told from an item of its own and
+  keeps the ID only if its path comes first, the other item gets the ID derived from its key. The dictionary is one
+  file for all its entries, so its library file gets the merge driver (`library/*/dictionary/*.json
+  merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or commit); the files of
+  the other new kinds merge as those of the first slice. Folders of layout 9 and before keep these items in
+  `data/forms.json`, `data/electrical.json`, `data/languages.json` and `project.json`; they are read as before and
+  the first save or commit moves them, with the IDs derived from their keys. A merge with a branch of such a layout
+  can leave items in both places: reading takes the items of the record whose key has no file (a list's after
+  those of the files, an entry of a map, what a single value holds beyond its file, such as further entries of the
+  dictionary), and the next save moves them; the item of a file wins over a record item of the same key, and a
+  single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
+  both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
+- Not built yet: report definitions (3.20), views (navigator, tree, list filter, property overview) and stored
+  scripts, which the model has no kind for; the labeling schemes (`marking::Settings::schemes`, named lists held
+  inside the marking settings, a later slice); the project template (`Project::template`) is not a library item
+  either.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash
   is computed from the content (and kept in the open cache); the revisions, with their previous hash, date and
@@ -156,8 +185,9 @@ providers of tablets and phones, which hand out handles rather than paths. Nothi
 operating system's file functions.
 
 **Hash and date together.** The hash says whether two copies differ. Every hash of the project is BLAKE3: library
-items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (SHA-256 on `arch/next`
-today, changed with plan 3.25 PR 1). The item's history and its date say
+items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (`journal/folded.json`
+and the tracking since [3.27](../roadmap/phase-3-project-file.md#3-27) PR 1, which keeps the SHA-256 hashes beside them
+for older builds). The item's history and its date say
 which copy is newer, so an older version is never taken over a newer one.
 
 - Every library item, document, model and cached result records the hash of its content.
@@ -184,13 +214,138 @@ are generated, and their user data sits on definition points of the page ([domai
 
 | Part | Design |
 | --- | --- |
-| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines, shapes, free texts, dimensions, pictures |
+| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, texts, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines and shapes, dimensions, pictures, reference drawings, the document of a document page, see "Engineering and graphics of a page" below |
 | Records | Grouped 16 of a kind per file by default (a project setting per kind: 1, 16, 64 or 256), by kind blocks: aligned blocks of IDs reserved for the kind from the client's counter ([plan 3.25](../roadmap/plans/3-25-readable-files.md#grouping-key-open)); a file is named by its range (`data/devices/0.0-15.json`) and is a JSON object keyed by ID, one property per line. A record changes file only by the size rule (one above 64 KB gets a file of its own, named by its ID, and goes back below 48 KB) or a relayout of its kind. Parts have one file each, `data/parts/<prefix>/<rest of the number>.json`, the same file as in the parts library: the part number is written exactly in the file, and the file name is only a safe form of it |
 | Project-wide data | One file per area (`data/<area>.json`): settings, numbering, forms in use |
 | Properties | A JSON object per object, keyed by property ID, in a fixed order; empty means not set, so inherited values still apply |
 | Multilingual values | A small JSON object per value, one entry per language |
 | Large values | Long texts and notes as values of their own lines; embedded files in `documents/` by hash |
 | Order | Lists keep their order in an `order.json` beside the records, so adding a record does not rewrite the others |
+
+**Engineering and graphics of a page.** The rule of plan [3.25](../roadmap/plans/3-25-readable-files.md#2-engineering-and-graphics-apart):
+what any check, report, connection or cross-reference reads is engineering, what is only drawn is graphics. The
+readers of each `Page` field in `netlist`, `analysis`, the checks, the reports, `references`, `functions` and
+`device_boxes` (directly or through the helpers they call: `text::function_text`, `frame::of_page`, `conndef`,
+`cabledef`, `structure_boxes`, `properties`, `translation`):
+
+| Field | Read by | Side |
+| --- | --- | --- |
+| `id`, `name`, `kind` | netlist, analysis, checks, reports, references, device boxes | Engineering |
+| `description`, `designation`, structure (`assignment` to `product`), `section`, `values` | reports, properties, checks (translations), netlist (`values`) | Engineering |
+| `frame` | references, checks and reports (`frame::of_page`: the columns of cross-references) | Engineering |
+| `title_block`, `scale`, `locked`, `generated`, `condition`, `plan`, `model`, `report` | none; page properties, kept with them | Engineering |
+| `symbols`, `wires`, `junctions`, `conn_defs`, `cable_defs`, `structure_boxes`, `macro_boxes`, `moved_lines` | netlist, checks, reports, references, functions, device boxes | Engineering |
+| `texts` | reports (path function texts, `text::function_text`), checks (the translations check counts every text) | Engineering, against the plan's table |
+| `extra` (fields of a newer version) | unknown | Engineering |
+| `shapes`, `dimensions`, `images`, `ref_drawings`, `document` | none | Graphics |
+
+Free texts stay in the page file: the check of the translations reads the text of every one, and a path function
+text gives the functions of its column their function text. The revision marks (`revision::pending`, a query of the
+analysis) compare whole pages with the released revision, drawing included: they are a comparison, not a reader of
+fields, and read both files (with pages on demand they compare the graphics by hash, [plan 3.27](../roadmap/plans/3-27-open-cache.md#6-graphics-on-demand-33)). A test lists every field
+with its side and does not compile for a new one (`storage::graphics`). The graphics files came with split layout 4
+and folder layout 7: older builds refuse them, and the first save or commit of an older folder or split project writes
+every page file in full, with the graphics files beside it. A page keeps its graphics file, empty once its drawing is
+erased, until the page goes: git stops at a file one branch removed and the other changed. A page file that still holds
+graphics (layout 3, or a git merge of one with a file of layout 4) is joined with the graphics file by id; a document
+that differs between the two is reported and the project is not opened.
+
+**Readers of the drawn fields (plan [3.27](../roadmap/plans/3-27-open-cache.md#6-graphics-on-demand-33), PR 7).**
+Before the graphics of a page can stay on disk until it is shown, every read and write of `document`, `shapes`,
+`dimensions`, `images` and `ref_drawings` goes through the accessors of `Page` (`openecraft_model::model::page_graphics`):
+`graphics()` (loads; jobs, commands, exports), `graphics_mut()` (an edit), `graphics_ready()` (what drawing uses: none
+and a load requested while on disk), `graphics_if_loaded()` (never loads), `has_graphics()` and `with_graphics(f)`
+(whole-project readers: loads for one call). `PageGraphics::parts` is the one list of the five fields; comparison,
+`assign` and the graphics file (`storage::graphics::Graphics`) are built on it, and the test of the sides of `Page`
+fails for a drawn field that `PageGraphics::FIELDS` lacks. Until the last part of PR 7 the fields stay public and
+loaded and the accessors borrow them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt`
+counts the direct uses per file and only lets them fall: `.document`, `.shapes`, `.dimensions`, `.images` and
+`.ref_drawings` that are not a method call, outside comments and strings, and the five names passed to a macro of the
+same file (`renumber!` of `verify` and `subproject`, `take_list!` of `options`, `page_objects!` of the engine, which
+expand to `pg.shapes`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
+of copy, macros and page templates, the reference drawings of levels, `ModelView::dimensions`, import results, the PDF
+writer's images, `self`). The uses of a page's fields when the accessors came:
+
+| Crate | Uses | Kind: files |
+| --- | --- | --- |
+| `openecraft-core` | 49 | Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions and images, `renumber!`), `subproject` (inserted pages renumbered, `renumber!`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
+| `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
+| `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
+| `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
+| `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
+| `openecraft-api` | 2 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
+| `openecraft-pdf` | 1 | Export: the document of a document page attached |
+| `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
+| `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
+| `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
+
+No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)
+reaches them, and the repair of `verify` renumbers the IDs of drawn objects directly (`renumber!`); its check of
+duplicate IDs reads them through `options::item_ids`. Both have to load the graphics of every page once they are on
+disk. Tests read the fields directly and are not counted.
+
+**Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
+split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
+are counters 16 to 31 of client 0, a JSON object keyed by `"client.counter"` in the order of the IDs, each record
+with its ID as its first line; `data/cables/order.json` keeps the order of the cable list. The path follows from
+the ID alone, so a record never changes file when others are added or removed. A record above 64 KB in the
+canonical form is in `data/cables/0.52.json`; it keeps that file down to 48 KB and goes back to its group below
+(`storage::split_in`: the store says which files it has, `ProjectStore::changes`, and a folder or split project
+saved without its stamps looks at the files on disk; the archive of a folder keeps the files the folder has; only
+a split without any files, such as `storage::split` of a new archive, decides by the 64 KB alone). The merge
+driver merges a group file record by record, and a group file new on both branches holds the records both added;
+the same ID added on both is a conflict. A group file whose last record goes stays as `{}` while its kind has
+records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left.
+
+Stale files go by what the store holds, not by the project before: a commit that writes a kind removes every file
+of the kind's records the new files do not hold (a record file of layout 4 a merge brought in, the second copy of a
+record a merge left in a group and an own file). A group file another program changed (another editor, the
+command line) is merged record by record into the commit (`ProjectFolder::commit`, `storage::save_tracked`); the
+editor takes the result over when it reads the project again, and one record changed on both sides keeps their file
+and counts it as foreign, as for every file. A whole save without the project saved before (`ProjectFolder::save`)
+does not merge: it keeps the changed file and counts it. A record file of layout 4 another program changed holds
+its kind back: the commit writes nothing of the kind (counted as foreign), so its records are neither lost nor read
+twice; the first commit after the project was read again writes the kind. A record a branch of layout 4 removed is a
+conflict of the order when merged with a branch of layout 5 (`[0.20]`): git cannot tell the merge driver that the
+record file went, so the record stays in the group file and has to be deleted again. Not built yet:
+the group size is fixed at 16 (the project setting of 1, 16, 64 or 256 comes with the relayout command), and the
+ranges are plain aligned ranges of the client's counter, not kind blocks: every kind takes its IDs from one
+counter, so a group file of cables holds few cables until `Project::new_id` reserves blocks per kind (with the
+devices, plan 3.25 PR 5). The record files of layout 4 (`data/cables/<x>/<id>.json`, the order naming them by the
+number of the ID) are read, and the first save or commit writes the group files and removes them; older builds
+refuse the result by its index layout, archives included, so the archive version stays.
+
+**Part files (built).** Since split layout 6 and folder layout 9 every part has a file named by its number
+(`storage::Rule::Part`, `storage::part_file`): `data/parts/SIE/3RT2015-1BB41.json`, in the folder of the prefix (the
+text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
+exactly as its second line; the name is only a safe form of it and readers never take the number from it. The name
+is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()[]{},;'!@$&^`` is written `%` and two
+hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
+and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
+written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
+`COM0` to `COM9`, `LPT0` to `LPT9`, and `CONIN$`, `CONOUT$`, which git for Windows refuses, also with an extension)
+gets a `%` before it. A prefix of one letter `A` to `F` is
+written `%41` to `%46`, as the folders `a` to `f` of the part files before layout 6 are the same folders where case
+is ignored. The prefix folder is cut to 16 characters and the file name to 60; a number with a lower-case letter,
+or a name that was cut, gets `~` and 8 hex digits of the BLAKE3 hash of the exact number (within the 60), so two
+numbers that differ only in case never share a file on Windows or macOS and a part path stays about as long as the
+record names before it (`library/general/part/` and at most 82 characters). In a project folder the part is in its library file (3.4) of the same path below
+`library/general/part/`, which holds the part file as its `item`; the order of the parts stays in
+`data/parts/order.json` and `library/general/part.order.json`. The merge driver merges a part file and its library
+file field by field as a part and the order by name; the first save or commit of a folder before layout 9 adds the
+two lines that give the library files of the parts the driver (`library/*/part/**/*.json merge=openecraft`,
+`library/*/part.order.json merge=openecraft`) to its `.gitattributes`, keeping the user's lines. Older part files
+(`data/parts/<x>/<name>~<hash>.json`, the library file without the folder) are read, and the first save or commit
+that writes the parts removes them; older builds refuse the result by its index layout, archives included, so the
+archive version stays. A part in an old file and in its file of this layout (a merge of a branch of each layout,
+which git sees as two files) is read once, from the file of this layout, and the next save of the parts removes the
+old one. A part a branch of the older layout removed is a conflict of the merged order of the parts when the other
+branch wrote the part files (the old name, a hash, does not say which part file is the same part), so that the
+removal is not lost without a word, as for the cables of layout 4. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
+a project folder writes no part file in that commit (the parts stay in their old files until they are read again,
+counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. Not built yet: `check` reporting a file whose
+name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
@@ -330,8 +485,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   operation journal (3.26) takes over, out of git so two branches never conflict on it; opening parses the files
   whose hash differs (all of them without a record) for conflict markers and names the first file the reader
   cannot parse; a record that did not change is not written again, and one that cannot be written does not fail
-  the write. Files that differ are listed on every open until this app writes the folder. The hashes are
-  SHA-256 like the rest of the folder code until the operation journal brings BLAKE3.
+  the write. Files that differ are listed on every open until this app writes the folder. The hashes are BLAKE3
+  (`"blake3"`, 3.27 PR 1); the SHA-256 hashes of the builds before stay beside them (`"hashes"`, for every file the
+  record names: taken over from the record for a file whose BLAKE3 hash it has, computed for the others), so that an
+  older build still finds only the files really changed; they go with the first release after 3.26. No layout was
+  raised: the hashes are not in the project files, and embedded files keep their SHA-256 names.
 - **After a git merge** a file that git merged as text, with both versions in it, is named on open, and
   `check_project_data --repair` renumbers IDs used twice. Built (3.17a): the files that differ from the recorded
   hashes come with the loaded project (`Loaded::changed`); the command line answers `open_project`, a
@@ -464,7 +622,7 @@ A new run fills the *gc* column and corrects these numbers:
 | Batched folds | The changed files are written after 2 s without an edit, at most every 10 s, and at once on Save, close, a branch switch and before a commit, all in one save; a burst of edits writes each file once |
 | Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else |
 | Bulk operations in one save | Inserting a macro or renaming a thousand devices is one journal entry and one save |
-| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed |
+| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed. Built so far (3.27 PR 1): the stamps, one table for the split project's tracking (`Tracked`) and the project folder (`storage::stamps`): size, change time (on Unix also the inode's change time and number), BLAKE3 hash and the time of the file system at which the stamp was taken: the change time of the file a save wrote or of the file `.oecclock.tmp` a save writes into the folder and removes before it lists it, never the clock; reading a project writes nothing, so the stamps of a read have no time and the next check hashes their files. The racily clean rule is per stamp: a file whose change time is not older than its stamp's time minus the resolution (2 s when every listed time is a whole second, otherwise the coarsest of 100, 10 and 1 ms the times show) is hashed at every check until a later stamp of it is older, so a table written later cannot make it look clean. A link is stat'ed through to its target and hashed at every check (its target may lie on another file system, with another clock and resolution); one whose target is gone gets the hash `gone`, so a save counts it as changed by another program and keeps it; saves write into the target of a link. A `Tracked` keeps its stamps under `stamps`: those of a version before (SHA-256, under `files`) are compared once by SHA-256 at the next save, and a version before finds no `files` in the new form, so to it every file is unknown, never falsely its own. The project folder records its stamps in the same table but, until the open cache (PR 2), still reads every file at open. Left open: Windows lists no inode, so a file restored with the size and time of its stamp is missed until its next change |
 | Results cache | The same cache layer as the open cache, with the same staleness check: per-page results (the page's scan, its index entries, the findings of local checks) keyed by the BLAKE3 hashes of every input the query read (the page's engineering file and the records, parts, library items and standards it looked up, as the incremental queries record them), the engine version and the language, in `.cache/results/`; a reopen recomputes only changed pages, and project-wide results are rebuilt from the cached per-page ones |
 | Indexes at open | The in-memory indexes the engine needs are named and kept in the open cache with the model, so an open does not scan every record: links back to their source, objects made by a generator, finding states by key, library keys, and the last change of each object and page (revision, author, time), derived from `history/` and the journal rather than stored in the files |
 | Pages on demand | Opening reads the index, the records and the engineering file of every page (analysis needs them, from the open cache when valid); a page's graphics file is read when the page is shown or exported. On tablets and phones this is required, not only faster: memory, not time, is the limit there |

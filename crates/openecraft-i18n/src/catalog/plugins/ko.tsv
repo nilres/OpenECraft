@@ -90,6 +90,7 @@ Both classes are needed	두 클래스가 모두 필요합니다
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	건물 (위치, 예: +B1); 건물과 지붕이 없으면: 부지의 지상형 어레이
 Building (location, e.g. +B1); without it: all buildings	건물(위치, 예: +B1). 지정하지 않으면 모든 건물
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	설비의 건물: 층, 샤프트, 계단, 태양광 어레이가 있는 지붕, 접지극과 피뢰, 층의 방, 건물 간 연결
+Built-in report, e.g. device_list	기본 제공 보고서(예: device_list)
 Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
@@ -136,6 +137,10 @@ Colour as #RRGGBB	색(#RRGGBB)
 Column and row strips	열 및 행 눈금
 Column mapping {field code: column name}	열 매핑 {필드 코드: 열 이름}
 Column name, e.g. Description	열 이름(예: Description)
+Column to move (its header)	옮길 열(열 머리글)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	옮길 열: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	그 앞에 둘 열, 생략 시: 끝에
+Column {} is listed twice	열 {}이(가) 두 번 지정되었습니다
 Columns of the pattern	패턴의 열
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	열(쉼표로 구분): Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	등전위 본딩이 필요한 도전성 프레임
@@ -154,6 +159,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	항목을 일정한 간격으로 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	요소를 그 위에 장착된 요소와 함께 면의 x / y 위치로 복사합니다(다른 외함으로도 가능). 장치는 제외됩니다(장치는 한 번만 배치됩니다)
 Copper bar cutting list	동바 절단 목록
+Core designation	심선 명칭
+Core designation to put it before; without it: at the end	그 앞에 둘 심선의 명칭, 생략 시: 끝에
 Corner points in metres	꼭짓점(m)
 Corner points on the mounting plate in mm	장착 플레이트 위의 꺾임점(mm)
 Correction of the time estimate	시간 추정 보정
@@ -215,7 +222,7 @@ Deletes a page template of the project	프로젝트의 페이지 템플릿을 �
 Deletes a plot frame of the project that no page uses	어떤 페이지도 사용하지 않는 프로젝트의 플롯 프레임을 삭제합니다
 Deletes a potential definition	전위 정의를 삭제합니다
 Deletes a simulation scenario	시뮬레이션 시나리오를 삭제합니다
-Deletes a title block of the project; pages using it get the project default	프로젝트의 표제란을 삭제합니다. 이를 사용하는 페이지는 프로젝트 기본값을 받습니다
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	프로젝트의 표제란을 삭제합니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형은 기본값을 받습니다
 Deletes a work area	작업 영역을 삭제합니다
 Deletes symbols, wires, texts and shapes	심볼, 전선, 텍스트 및 도형을 삭제합니다
 Depth in mm	깊이(mm)
@@ -438,6 +445,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
 Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
+Layer name	레이어 이름
+Layer to put it before; without it: at the end	그 앞에 둘 레이어, 생략 시: 끝에
 Layers not to print, separated by commas (* for all)	인쇄하지 않을 레이어, 쉼표로 구분(* 는 모두)
 Layers to hide, separated by commas (* for all)	숨길 레이어, 쉼표로 구분(* 는 모두)
 Layers to print, separated by commas (* for all)	인쇄할 레이어, 쉼표로 구분(* 는 모두)
@@ -565,8 +574,12 @@ Mounting height above the floor in mm (default: that of the part)	바닥에서�
 Mounting plane: its name or its number in the cabinet (1 is the first)	장착면: 이름 또는 외함 내 번호(1이 첫 번째)
 Mounting plate size as width and height; empty object restores the centred plate	장착 플레이트 크기(너비와 높이). 빈 객체는 가운데 장착 플레이트로 되돌립니다
 Mounting size must contain a positive width and height	장착 크기에는 양수인 너비와 높이가 있어야 합니다
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	라벨링 스키마의 열을 다른 열 앞으로 옮깁니다. 내보낸 마킹은 이 순서를 따릅니다
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	전선, 케이블 또는 튜브 경로의 경유점을 이동: 경로가 그 점을 지날 수 없으면 배선에서 오류를 보고합니다
+Moves a core of a cable before another core; wires keep their cores	케이블의 심선을 다른 심선 앞으로 옮깁니다. 와이어는 심선을 유지합니다
+Moves a layer before another layer; the order is the one of the layer list	레이어를 다른 레이어 앞으로 옮깁니다. 순서는 레이어 목록의 순서입니다
 Moves a pin of a plug before another pin; nothing is renumbered	플러그의 핀을 다른 핀 앞으로 옮깁니다. 번호는 다시 매기지 않습니다
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	보고서 양식의 표시된 열을 다른 표시된 열 앞으로 옮깁니다. 숨겨진 열은 계속 숨겨집니다
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	구조 식별자를 같은 레벨의 식별자 사이에서, 또는 페이지 측면의 코드를 코드 사이에서 이동합니다. 번호는 다시 매기지 않습니다
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	단자를 단자대의 다른 단자 앞으로 옮깁니다. 심볼에 단이 있는 단자대에서는 블록 전체가 옮겨집니다. 번호는 다시 매기지 않습니다
 Moves an air-termination rod, changes its height, renames or removes it	피뢰침을 이동하고 높이를 변경하며 이름을 바꾸거나 삭제합니다
@@ -593,8 +606,10 @@ Name of the mounting plane	장착면의 이름
 Name of the page	페이지 이름
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자리 표시자 이름(예: {POWER_KW}의 경우 POWER_KW): 문자, 숫자 및 _
 Name of the prompt	지시문 이름
+Name of the report scheme (empty: the standard form of the report)	보고서 스키마 이름(비우면: 보고서의 표준 양식)
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
+Name of the scheme (empty: the selected one)	스키마 이름(비우면: 선택된 스키마)
 Name of the segment	세그먼트 이름
 Name of the title block	표제란 이름
 Name of the title block (with page_type: empty removes the choice)	표제란 이름(page_type과 함께: 비어 있으면 선택 제거)
@@ -608,6 +623,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 New device tag	새 장치 태그
 New identifier	새 식별자
+New name of the title block	표제란의 새 이름
 New page name	새 페이지 이름
 New parent segment (empty: top level)	새 상위 세그먼트(비워 두면 최상위 수준)
 New value	새 값
@@ -631,7 +647,6 @@ No item {}	항목 {} 없음
 No motion named {}	이름이 {}인 모션 없음
 No page template named {}	이름이 {}인 페이지 템플릿 없음
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
-No planned device {}	계획된 장치 {}이(가) 없습니다
 No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
@@ -823,7 +838,7 @@ Project languages, dictionary and translations	프로젝트 언어, 사전 및 �
 Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
-Projects of other programs opened as a project: Elektroplanung (.epr)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr), EPLAN 프로젝트 내보내기 (.epj)
 Prompts	지시문
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
@@ -854,6 +869,7 @@ Remove the scheme from the project	프로젝트에서 스키마 제거
 Remove unused definitions (default: false)	사용하지 않는 정의 제거(기본값: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	전선, 케이블 또는 튜브 경로의 경유점 하나 또는 전부를 제거
 Removes a copper bar	동바를 제거합니다
+Removes a layer; its items move to the default layer	레이어를 제거합니다. 레이어의 항목은 기본 레이어로 이동합니다
 Removes a mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	노드(해당 구간 및 배치 포함), 구간, 배치, 외곽선, 본딩 도체 또는 부속품을 제거합니다
 Removes a parameter or formula of the template	템플릿의 매개 변수 또는 수식을 제거합니다
@@ -873,7 +889,9 @@ Removes the machine from the project	프로젝트에서 기계를 제거합니�
 Removes the rule	규칙을 제거합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
+Renames a layer together with the layer of its items	레이어 이름을 바꾸고 그 항목의 레이어도 바꿉니다
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	전체 프로젝트에서 구조 식별자의 이름을 바꿉니다: 페이지, 장치, 케이블, 정의 및 작업 영역
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	프로젝트의 표제란 이름을 바꿉니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형도 따라갑니다
 Renames the station	스테이션 이름을 바꿉니다
 Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용

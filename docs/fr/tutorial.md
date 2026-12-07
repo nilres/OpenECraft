@@ -37,7 +37,7 @@ ci-dessous peuvent y être essayées.
   (le dossier contient le fichier `Name.oecproj` avec le nom, le format de fichier,
   l'ID du projet et les normes, `project.json`, les dossiers `pages`, `data`, `documents`
   pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
-  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page et calque dans `library/general/<kind>/`).
+  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport et jeu de règles, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/`).
   Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
   nouveau dossier. Ce dossier est un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main (dans le gestionnaire de fichiers) garde l'ID de son original : ouvert alors que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, l'éditeur demande si la copie reçoit un nouvel ID de projet (*Donner un nouvel ID*) ou le garde (*Conserver*, pour une copie qui doit continuer comme le même projet) ; *Fichier › Informations sur le projet › Nouvel ID de projet* en donne un plus tard. Un dossier déplacé ne fait pas l'objet de la question, ni aucun dossier dans un arbre de travail git, où une copie ne se distingue pas d'un clone. Le dossier que cet ordinateur a ouvert en premier compte comme l'original. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs
@@ -94,7 +94,8 @@ ci-dessous peuvent y être essayées.
   placées ; `*` et `?` sont des caractères génériques. Cliquez sur une entrée, puis
   cliquez dans la page pour la placer. Le placement continue jusqu'à Esc ou un clic
   droit. L'étoile garde une entrée parmi les favoris ; les dernières utilisées viennent
-  en premier.
+  en premier. *Monter* et *Descendre* dans le menu contextuel d'un favori changent leur
+  ordre.
 - R fait pivoter et M reflète le symbole en cours de placement (ou la sélection). Les
   touches se modifient dans *Fichier › Paramètres › Touches et gestes*, comme les boutons
   de la souris et les touches de modification.
@@ -254,4 +255,5 @@ commande (`cargo run -p openecraft-cli -- help`) et le serveur MCP pour les agen
 (`openecraft-cli mcp`) offrent les mêmes commandes, vérifications, rapports et exports, et
 les plugins ajoutent les leurs (voir [plugins.md](plugins.md)) ; dans l'éditeur, ils se
 trouvent dans *Plugins › Commandes de plugin*, où l'étoile épingle une commande à
+l'onglet *Plugins* ; *Monter* / *Descendre* à côté d'un favori fixent l'ordre de
 l'onglet *Plugins*.

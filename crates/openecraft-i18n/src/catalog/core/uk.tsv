@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Номер розділу н
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трифазний двигун із пуском у зірці та роботою в трикутнику: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трифазний двигун із прямим увімкненням: силове коло та коло керування, розраховані за потужністю двигуна, за вибором схема клем, перелік з’єднань, перелік пристроїв і специфікація
+A title block needs a name	Основному напису потрібна назва
 A value expected at the end of the program	У кінці програми очікується значення
 A value expected instead of {}	Замість {} очікується значення
 A variable needs a name	Змінній потрібне ім'я
@@ -348,6 +349,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Мідна шин
 Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – надто товста для {}
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
 Copper-bonded steel	Обміднена сталь
+Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
@@ -1108,11 +1110,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральні
 New own item of the visual inspection	Новий власний пункт огляду
 Nibbling	Висічка
 No connection {}	Немає з’єднання {}
+No core {} on cable {}	Немає жили {} у кабелі {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
 No known column in the header row	У рядку заголовка немає відомих стовпців
+No layer {}	Немає шару {}
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No page with id {}	Немає сторінки з ідентифікатором {}
@@ -1923,6 +1927,7 @@ The project folder holds a backup of {}: {}	У теці проєкту є рез
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
 The project has no panel layout	Проєкт не має компонування шафи
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проєкт збережено у форматі файлу {} новішою версією OpenECraft; ця версія ({}) відкриває формати файлів до {}. Оновіть OpenECraft, щоб відкрити його.
+The project is in the older file format {}: upgrade it first	Проєкт має застарілий формат файлу {}: спочатку перетворіть його
 The project was written by a newer version (file layout {})	Проєкт записано новішою версією (структура файлів {})
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
@@ -1935,7 +1940,6 @@ The revision is not approved	Ревізію не погоджено
 The revision is not in review	Ревізія не на рецензуванні
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The row lies on a released page	Рядок лежить на затвердженій сторінці
-The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
@@ -2297,6 +2301,7 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is above the last step	{} вище останнього ступеня
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}
 {} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі
@@ -2304,6 +2309,8 @@ yellow	жовтий
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
+{} is not a column of the report	{} не є стовпцем звіту
+{} is not a column of the scheme	{} не є стовпцем схеми
 {} is not a name	{} не є іменем
 {} is not a number	{} не є числом
 {} is not a property of {}	{} не є властивістю {}

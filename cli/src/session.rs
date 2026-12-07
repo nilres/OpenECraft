@@ -8,12 +8,29 @@ use openecraft_core::archive::{self, Conversion};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::history::History;
-use openecraft_core::model::Project;
+use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, Changeset, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_session::copies::{self, CopyNotice};
 use std::path::{Path, PathBuf};
+
+/// Whether a project of an older file format may be written over in the current format.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Upgrade {
+    /// `open_project` with `upgrade`: the original is kept beside it, then written over.
+    Agreed,
+    /// `open_project` without `upgrade`: it is not written; opening it with `upgrade` agrees.
+    Ask,
+    /// `--project`, which has no way to agree: `convert_project` upgrades the file.
+    Convert,
+}
+
+struct Older {
+    path: PathBuf,
+    conv: Conversion,
+    upgrade: Upgrade,
+}
 
 pub struct Session {
     project: Option<Project>,
@@ -38,6 +55,9 @@ pub struct Session {
     history: Option<History>,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
+    /// The file the project was read from when opening converted it from an older format:
+    /// it is written over only with consent, after a backup of it (D-R5).
+    older: Option<Older>,
     /// Files of the project folder changed since this app last wrote it, as [`Session::open`]
     /// or a save that met changes of another program found them (a git merge or pull): the
     /// project data is to be checked.
@@ -78,6 +98,7 @@ impl Session {
             rows_checked: false,
             history: None,
             queries: QueryDb::default(),
+            older: None,
             changed: Vec::new(),
             server,
             vault,
@@ -145,6 +166,7 @@ impl Session {
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
         self.rows_checked = false;
+        self.older = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
             (key, registered)
@@ -165,47 +187,101 @@ impl Session {
         self.simulation = None;
     }
 
-    /// Opens a project file or archive (converted to the current file format).
+    /// Opens a project file or archive for `--project`: one of an older file format is
+    /// read, but not written ([`Upgrade::Convert`]).
     pub fn open(&mut self, path: &str) -> Result<Conversion, String> {
+        self.open_as(path, Upgrade::Convert)
+    }
+
+    /// Opens a project file or archive, converted to the current file format in memory:
+    /// nothing is written. Whether a file of an older format may be written over is `upgrade`.
+    pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
-        if folder::is_index(Path::new(path)) {
-            let (prj, conv, tracked) = folder::open_tracked(Path::new(path))?;
-            self.replace_tracked(prj, Some(PathBuf::from(path)), Some(tracked));
-            return Ok(conv);
-        }
-        if layout::is_manifest(Path::new(path)) {
-            let Loaded { project, conversion: conv, changed } = ProjectFolderStore::open(Path::new(path))?.load()?;
-            // The original folder stays as it was (`<folder>.format<N>.bak`).
-            layout::backup_original(Path::new(path), &conv)?;
-            self.replace(project, Some(PathBuf::from(path)));
+        let file = PathBuf::from(path);
+        let (conv, is_archive) = if folder::is_index(&file) {
+            let (prj, conv, tracked) = folder::open_tracked(&file)?;
+            self.replace_tracked(prj, Some(file.clone()), Some(tracked));
+            (conv, false)
+        } else if layout::is_manifest(&file) {
+            let Loaded { project, conversion: conv, changed } = ProjectFolderStore::open(&file)?.load()?;
+            self.replace(project, Some(file.clone()));
             self.changed = changed;
-            return Ok(conv);
-        }
-        let (prj, conv, is_archive) = read_project(Path::new(path))?;
+            (conv, false)
+        } else {
+            let (prj, conv, is_archive) = read_project(&file)?;
+            // Saving writes a project file, not the archive.
+            self.replace(prj, (!is_archive).then(|| file.clone()));
+            if is_archive {
+                // Counts as saved: only changes made after opening are refused.
+                self.saved = self.project.clone();
+                self.archive = Some(file.clone());
+            }
+            (conv, is_archive)
+        };
+        // An archive is never written over.
         if conv.converted() && !is_archive {
-            // The original stays as it was (`<file>.format<N>.bak`).
-            archive::backup_original(Path::new(path), &std::fs::read(path).unwrap_or_default(), &conv)?;
-        }
-        // Saving writes a project file, not the archive.
-        let file = (!is_archive).then(|| PathBuf::from(path));
-        self.replace(prj, file);
-        if is_archive {
-            // Counts as saved: only changes made after opening are refused.
-            self.saved = self.project.clone();
-            self.archive = Some(PathBuf::from(path));
+            self.older = Some(Older { path: file, conv: conv.clone(), upgrade });
         }
         Ok(conv)
+    }
+
+    /// Before `target` is written: when it is the file of an older format the project was
+    /// read from, refuses without consent, otherwise keeps the original beside it first.
+    fn keep_original(&mut self, target: &Path) -> Result<(), String> {
+        let Some(o) = self.older.as_ref().filter(|o| same_file(&o.path, target)) else { return Ok(()) };
+        if o.upgrade != Upgrade::Agreed {
+            return Err(self.not_written().unwrap_or_default());
+        }
+        backup_original(&o.path, &o.conv)?;
+        self.older = None;
+        Ok(())
+    }
+
+    /// Why the file of an older format the project was read from is not written, and what
+    /// agrees to it; none when it may be written.
+    pub fn not_written(&self) -> Option<String> {
+        let o = self.older.as_ref()?;
+        let name = o.path.display();
+        match o.upgrade {
+            Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
+            Upgrade::Convert => Some(tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT)),
+            Upgrade::Agreed => None,
+        }
+    }
+
+    /// The changes of a project folder that [`Session::commit`] could not write for want of
+    /// consent: the answer of the tool says so, they are not dropped in silence.
+    pub fn unwritten(&self) -> Option<String> {
+        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        if folder && self.unsaved() { self.not_written() } else { None }
+    }
+
+    /// Agrees that the file of an older format the project was read from is written over
+    /// (`save_project` with `upgrade`): the changes made since opening it stay.
+    pub fn agree_upgrade(&mut self) {
+        if let Some(o) = &mut self.older {
+            o.upgrade = Upgrade::Agreed;
+        }
+    }
+
+    /// `path` was converted on disk (`convert_project`): the project read from it no longer
+    /// writes over a file of an older format.
+    pub fn converted_on_disk(&mut self, path: &Path) {
+        if self.older.as_ref().is_some_and(|o| same_file(&o.path, path)) {
+            self.older = None;
+        }
     }
 
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         self.legacy_mut()?.sync_device_ids();
-        let prj = self.project.as_ref().ok_or_else(no_project)?;
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
+        self.keep_original(&path)?;
+        let prj = self.project.as_ref().ok_or_else(no_project)?;
         // The record of the counter before the files that hold the new ids: without it they are not written.
         self.keep_counter()?;
         if layout::is_manifest(&path) {
@@ -270,6 +346,12 @@ impl Session {
         if prj == saved {
             return;
         }
+        // Without consent the folder of an older format stays as it is: `write_back` names what to do.
+        let path = path.clone();
+        if self.keep_original(&path).is_err() {
+            return;
+        }
+        let (Some(prj), Some(saved)) = (&self.project, &self.saved) else { return };
         // The files as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let checked = self.rows_checked;
         // The record of the counter before the files that hold the new ids: without it the
@@ -284,9 +366,10 @@ impl Session {
         if let Some((_, true)) = self.working {
             base.clients.0.retain(|c| c.number != prj.client);
         }
-        let done = ProjectFolderStore::open(path).and_then(|mut store| {
+        let done = ProjectFolderStore::open(&path).and_then(|mut store| {
             let stale = !checked && store.pages_stale(&base)?;
-            store.commit(&Changeset::between_as(Some(&base), prj, stale)?)
+            let changes = store.changes(Some(&base), prj, stale)?;
+            store.commit(&changes)
         });
         // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
         if done.is_ok() {
@@ -320,6 +403,9 @@ impl Session {
     /// a client number registered with the new ID. The counter of the old ID is kept
     /// first: the folder it was copied from goes on with it. Returns the new ID.
     pub fn new_project_id(&mut self) -> Result<String, String> {
+        if let Some(path) = self.path.clone() {
+            self.keep_original(&path)?;
+        }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
         self.work_on_copy();
         Ok(id)
@@ -455,6 +541,16 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
 
 fn no_project() -> String {
     tr("No project is open: use open_project or new_project first").to_string()
+}
+
+/// Keeps the original of a project of an older format before it is written over
+/// ([`openecraft_core::store::backup_original`]).
+pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
+    openecraft_core::store::backup_original(path, conv, None).map(|_| ())
+}
+
+pub fn same_file(a: &Path, b: &Path) -> bool {
+    a == b || matches!((a.canonicalize(), b.canonicalize()), (Ok(x), Ok(y)) if x == y)
 }
 
 #[cfg(test)]

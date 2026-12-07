@@ -93,6 +93,7 @@ Both classes are needed	As duas classes são necessárias
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Edifício (local, p. ex. +B1); sem edifício e telhado: um arranjo no solo no terreno
 Building (location, e.g. +B1); without it: all buildings	Edifício (local, p. ex. +B1); sem ele: todos os edifícios
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Edifícios da planta com níveis, shafts, escadas e telhados com arranjos FV, eletrodos de aterramento e proteção contra descargas atmosféricas, ambientes nos níveis e ligações entre edifícios
+Built-in report, e.g. device_list	Relatório integrado, p. ex. device_list
 Bus system name	Nome do sistema de barramento
 Bus system name, e.g. PN/IE_1	Nome do sistema de barramento, por exemplo, PN/IE_1
 Busbar machine program (CSV)	Programa da máquina de processamento de barramentos (CSV)
@@ -139,6 +140,10 @@ Colour as #RRGGBB	Cor como #RRGGBB
 Column and row strips	Faixas de colunas e linhas
 Column mapping {field code: column name}	Mapeamento de colunas {código do campo: nome da coluna}
 Column name, e.g. Description	Nome da coluna, por exemplo, Description
+Column to move (its header)	Coluna a mover (o seu cabeçalho)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coluna a mover: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Coluna antes da qual colocá-la; sem ela: no final
+Column {} is listed twice	A coluna {} aparece duas vezes
 Columns of the pattern	Colunas do padrão
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colunas, separadas por vírgula: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Estrutura condutora que precisa de equipotencialização
@@ -157,6 +162,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Copia itens várias vezes a uma distância fixa; os dispositivos recebem novos identificadores, os bornes, novos números
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Copia elementos com os elementos montados neles para x / y numa face, também de outro gabinete; os dispositivos são omitidos (um dispositivo é posicionado uma única vez)
 Copper bar cutting list	Lista de corte de barras de cobre
+Core designation	Designação da veia
+Core designation to put it before; without it: at the end	Designação da veia antes da qual colocá-la; sem ela: no final
 Corner points in metres	Pontos de canto em metros
 Corner points on the mounting plate in mm	Pontos de canto na placa de montagem em mm
 Correction of the time estimate	Correção da estimativa de tempo
@@ -218,7 +225,7 @@ Deletes a page template of the project	Exclui um modelo de página do projeto
 Deletes a plot frame of the project that no page uses	Exclui uma moldura de plotagem do projeto que nenhuma página usa
 Deletes a potential definition	Exclui uma definição de potencial
 Deletes a simulation scenario	Exclui um cenário de simulação
-Deletes a title block of the project; pages using it get the project default	Exclui um selo do projeto; as páginas que o usam recebem o padrão do projeto
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Exclui um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
 Deletes a work area	Exclui uma área de trabalho
 Deletes symbols, wires, texts and shapes	Exclui símbolos, fios, textos e formas
 Depth in mm	Profundidade em mm
@@ -444,6 +451,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Idioma em que os textos do projeto são escritos, por exemplo, en
 Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
 Largest difference between hole and tool, mm	Maior diferença entre furo e ferramenta, mm
+Layer name	Nome da camada
+Layer to put it before; without it: at the end	Camada antes da qual colocá-la; sem ela: no final
 Layers not to print, separated by commas (* for all)	Camadas a não imprimir, separadas por vírgulas (* para todas)
 Layers to hide, separated by commas (* for all)	Camadas a ocultar, separadas por vírgulas (* para todas)
 Layers to print, separated by commas (* for all)	Camadas a imprimir, separadas por vírgulas (* para todas)
@@ -572,8 +581,12 @@ Mounting height above the floor in mm (default: that of the part)	Altura de mont
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plano de montagem: seu nome ou seu número no armário (1 é o primeiro)
 Mounting plate size as width and height; empty object restores the centred plate	Tamanho da placa de montagem como largura e altura; um objeto vazio restaura a placa centralizada
 Mounting size must contain a positive width and height	O tamanho de montagem deve conter largura e altura positivas
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Move uma coluna de um esquema de etiquetagem para antes de outra coluna; a marcação exportada segue esta ordem
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Move um ponto de passagem da rota de um fio, cabo ou tubo; o roteamento informa um erro onde a rota não pode passar por ele
+Moves a core of a cable before another core; wires keep their cores	Move uma veia de um cabo para antes de outra veia; os fios mantêm suas veias
+Moves a layer before another layer; the order is the one of the layer list	Move uma camada para antes de outra camada; a ordem é a da lista de camadas
 Moves a pin of a plug before another pin; nothing is renumbered	Move um pino de um plugue para antes de outro pino; nada é renumerado
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Move uma coluna exibida de um formulário de relatório para antes de outra coluna exibida; as colunas ocultas continuam ocultas
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Move um identificador de estrutura entre os identificadores do seu nível, ou um código de um aspecto de página entre os códigos; nada é renumerado
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Move um borne para antes de outro borne da sua régua; numa régua com níveis nos seus símbolos o bloco inteiro se move; nada é renumerado
 Moves an air-termination rod, changes its height, renames or removes it	Move um captor tipo haste, altera a sua altura, renomeia-o ou remove-o
@@ -600,8 +613,10 @@ Name of the mounting plane	Nome do plano de montagem
 Name of the page	Nome da página
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nome do espaço reservado, por exemplo, POWER_KW para {POWER_KW}: letras, dígitos e _
 Name of the prompt	Nome do prompt
+Name of the report scheme (empty: the standard form of the report)	Nome do esquema de relatório (vazio: o formulário padrão do relatório)
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
+Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)
 Name of the segment	Nome do segmento
 Name of the title block	Nome do selo
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)
@@ -615,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome
 New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
+New name of the title block	Novo nome do selo
 New page name	Novo nome de página
 New parent segment (empty: top level)	Novo segmento pai (vazio: nível superior)
 New value	Novo valor
@@ -638,7 +654,6 @@ No item {}	Nenhum item {}
 No motion named {}	Nenhum movimento chamado {}
 No page template named {}	Nenhum modelo de página chamado {}
 No panel item with id {}	Nenhum item do painel com o ID {}
-No planned device {}	Nenhum dispositivo planejado {}
 No plot frame named {}	Nenhuma moldura de plotagem chamada {}
 No potential definition {}	Nenhuma definição de potencial {}
 No project function definition {}	Nenhuma definição de função de projeto {}
@@ -831,7 +846,7 @@ Project languages, dictionary and translations	Idiomas do projeto, dicionário e
 Project reports	Relatórios do projeto
 Project statistics	Estatísticas do projeto
 Project templates	Modelos de projeto
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade
@@ -862,6 +877,7 @@ Remove the scheme from the project	Remover o esquema do projeto
 Remove unused definitions (default: false)	Remover definições não usadas (padrão: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Remove um ponto de passagem da rota de um fio, cabo ou tubo, ou todos
 Removes a copper bar	Remove uma barra de cobre
+Removes a layer; its items move to the default layer	Remove uma camada; seus itens passam para a camada padrão
 Removes a mounting plane with everything mounted on it	Remove um plano de montagem com tudo o que está montado nele
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Remove um nó (com seus trechos e posicionamentos), trecho, posicionamento, contorno, condutor de equipotencialização ou acessório
 Removes a parameter or formula of the template	Remove um parâmetro ou uma fórmula do modelo
@@ -881,7 +897,9 @@ Removes the machine from the project	Remove a máquina do projeto
 Removes the rule	Remove a regra
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
+Renames a layer together with the layer of its items	Renomeia uma camada junto com a camada de seus itens
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Renomeia um identificador de estrutura em todo o projeto: páginas, dispositivos, cabos, definição e áreas de trabalho
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Renomeia um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram o acompanham
 Renames the station	Renomeia a estação
 Repair the repairable findings	Reparar as constatações reparáveis
 Replacement	Substituição

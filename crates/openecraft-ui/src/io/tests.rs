@@ -24,8 +24,8 @@ fn a_file_opened_by_path_is_polled() {
     let path = std::env::temp_dir().join(format!("openecraft-ui-open-{}.oec", std::process::id())).display().to_string();
     write_file(&path, b"{}").unwrap();
     let io = FileIo::<()>::default();
-    io.open_path(&path, ());
-    io.open_path(&format!("{path}.missing"), ());
+    io.open_path(&path, ()).unwrap();
+    assert!(io.open_path(&format!("{path}.missing"), ()).is_err());
     let loaded = io.poll().unwrap();
     assert_eq!((loaded.name.as_str(), loaded.bytes.as_slice()), (path.as_str(), b"{}".as_slice()));
     assert!(io.poll().is_none());

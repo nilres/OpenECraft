@@ -1,7 +1,7 @@
 //! Editor of a drawn report form (Forms › Report forms › Own drawn form): the page
 //! graphics and the row drawing on a preview of the report page with its first rows.
 
-use super::forms_ui::{add_buttons, draw_handles, image_outlines, item_list, item_properties, load_pictures, mark_selected, pick, FormsUi};
+use super::forms_ui::{add_buttons, drag, draw_handles, image_outlines, item_list, item_properties, load_pictures, mark_selected, pick, Edit, FormsUi};
 use crate::editor::{EguiDraw, Palette};
 use egui::{vec2, RichText, Sense, Stroke};
 use openecraft_core::forms::{self, FormItem, FormLayout};
@@ -11,7 +11,9 @@ use openecraft_core::model::Project;
 use openecraft_core::table::Table;
 use openecraft_i18n::tr;
 
-pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: usize, layout: &mut FormLayout, table: &Table, title: &str) {
+/// Gives what changed.
+pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: usize, layout: &mut FormLayout, table: &Table, title: &str) -> Edit {
+    let mut edit = Edit::None;
     let area = openecraft_core::frame::of_page(prj, page).area();
     let size = p(area.width(), area.height());
     ui.horizontal_wrapped(|ui| {
@@ -25,11 +27,11 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
         }
         ui.separator();
         ui.label(tr("First row"));
-        ui.add(egui::DragValue::new(&mut layout.first_row.x).speed(0.5).prefix("x "));
-        ui.add(egui::DragValue::new(&mut layout.first_row.y).speed(0.5).prefix("y "));
+        edit.changed(drag(ui, &mut layout.first_row.x, |d| d.speed(0.5).prefix("x ")).changed());
+        edit.changed(drag(ui, &mut layout.first_row.y, |d| d.speed(0.5).prefix("y ")).changed());
         ui.label(tr("Next row"));
-        ui.add(egui::DragValue::new(&mut layout.step.x).speed(0.5).prefix("x ")).on_hover_text(tr("Offset from one row to the next: downwards for lists, sideways for rows side by side"));
-        ui.add(egui::DragValue::new(&mut layout.step.y).speed(0.5).prefix("y "));
+        edit.changed(drag(ui, &mut layout.step.x, |d| d.speed(0.5).prefix("x ")).on_hover_text(tr("Offset from one row to the next: downwards for lists, sideways for rows side by side")).changed());
+        edit.changed(drag(ui, &mut layout.step.y, |d| d.speed(0.5).prefix("y ")).changed());
     });
     let rows = table.rows.len().min(page_rows(layout, size));
     let t = PageTable {
@@ -49,7 +51,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
     let offset = if fu.layout_row { layout.first_row } else { p(0.0, 0.0) };
     let items_origin = origin + vec2(offset.x, offset.y) * zoom;
     let items = if fu.layout_row { &mut layout.row } else { &mut layout.header };
-    pick(fu, &resp, ui, items, items_origin, zoom);
+    edit.changed(pick(fu, &resp, ui, items, items_origin, zoom));
     let all: Vec<FormItem> = layout.header.iter().chain(&layout.row).cloned().collect();
     load_pictures(ui.ctx(), fu, prj, &all);
     let mut d = EguiDraw { painter: &painter, origin, zoom, pal: &pal, force: None, mirror: None, textures: Some(&fu.textures), links: Vec::new() };
@@ -74,6 +76,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
             let mid = if fu.layout_row { p(20.0, 3.0) } else { size * 0.5 };
             if let Some(i) = add_buttons(ui, items, mid, if fu.layout_row { &first } else { "{report}" }) {
                 fu.select(Some(i));
+                edit.clicked(true, "add_form_element");
             }
             if let Some(i) = item_list(ui, "layoutitems", items, fu.selected()) {
                 fu.select(Some(i));
@@ -82,7 +85,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
         ui.separator();
         ui.vertical(|ui| {
             ui.set_width(330.0);
-            item_properties(ui, fu, items);
+            edit.and(item_properties(ui, fu, items));
         });
         ui.separator();
         ui.vertical(|ui| {
@@ -97,6 +100,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
                         if ui.link(RichText::new(&ph).monospace()).clicked() {
                             if let Some(FormItem::Text { text, .. }) = fu.selected().and_then(|i| items.get_mut(i)) {
                                 text.push_str(&ph);
+                                edit.clicked(true, "add_placeholder");
                             }
                         }
                         ui.weak(meaning);
@@ -105,6 +109,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
             });
         });
     });
+    edit
 }
 
 /// Rows that fit the drawing area (at least one, at most 200).

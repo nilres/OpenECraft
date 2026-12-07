@@ -12,12 +12,13 @@
 //! ([`integrity`]).
 //! shortcut: no journal over several files and no `.lock` yet, the operation journal (roadmap 3.26) takes over the crash safety
 
-use super::integrity::{self, BACKUP};
+use super::integrity::{self, Folded, BACKUP};
 use super::split_folder::{self, Saved};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
-use crate::fsys::{self, FileSystem, Fs};
+use crate::fsys::{self, FileSystem, Fs, Stat};
 use crate::model::{Page, Project};
+use crate::storage::stamps::{self, Stamp, Table};
 use crate::storage::{self, library, Files, EMBEDDED, FILE_REF};
 use crate::working_copy::{self, Place};
 use crate::zip::{self, ZipWriter};
@@ -35,7 +36,13 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
+/// The lines of [`ATTRIBUTES`] a folder of an older layout lacks, with the folder layout that
+/// added them (9 the part files, 10 the dictionary): the first save or commit of this version
+/// adds those of the layouts after the folder's to the `.gitattributes` it has
+/// (`attribute_own_files`).
+const LATER_ATTRIBUTES: [(u32, &str); 3] =
+    [(9, "library/*/part/**/*.json merge=openecraft"), (9, "library/*/part.order.json merge=openecraft"), (10, "library/*/dictionary/*.json merge=openecraft")];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
@@ -43,9 +50,48 @@ const NON_PROJECT_FILE: &str = integrity::BACKUP;
 const DB_LAYOUT: u32 = 3;
 const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
 
-/// Hashes of the files of a folder as they were when its project was read or last
-/// saved, by path in the folder (`documents/` files by their name: no hash).
-type Seen = BTreeMap<String, String>;
+/// The files of a folder as they were when its project was read or last saved, by path in
+/// the folder: their stamps (`storage::stamps`; `documents/` files by their name: no hash)
+/// and their SHA-256 hashes, which the record keeps beside the BLAKE3 ones for the builds
+/// before ([`Folded`]).
+#[derive(Clone, Debug, Default)]
+struct Seen {
+    stamps: Table,
+    sha256: BTreeMap<String, String>,
+}
+
+impl Seen {
+    /// The file `rel` holds `content` as it was seen.
+    fn holds(&self, rel: &str, content: &[u8]) -> bool {
+        self.stamps.get(rel).is_some_and(|s| !s.hash.is_empty() && s.hash == stamps::hash(content))
+    }
+
+    /// The file `rel` seen with `content` (read or written) as `stamp`. Its SHA-256 hash is
+    /// the one the record `recorded` or this has for it while its BLAKE3 hash is the same,
+    /// so that an unchanged file is not hashed twice.
+    fn insert(&mut self, rel: String, stamp: Stamp, content: &[u8], recorded: Option<&Folded>) {
+        let same = |blake3: Option<&String>, sha256: Option<&String>| (blake3 == Some(&stamp.hash)).then(|| sha256.cloned()).flatten();
+        let carried = recorded.and_then(|r| same(r.blake3.get(&rel), r.hashes.get(&rel))).or_else(|| same(self.stamps.get(&rel).map(|s| &s.hash), self.sha256.get(&rel)));
+        self.sha256.insert(rel.clone(), carried.unwrap_or_else(|| storage::sha256(content)));
+        self.stamps.insert(rel, stamp);
+    }
+
+    /// A file known by its name (`documents/`): no hash.
+    fn name(&mut self, rel: String) {
+        self.sha256.remove(&rel);
+        self.stamps.insert(rel, Stamp::default());
+    }
+
+    fn remove(&mut self, rel: &str) {
+        self.stamps.remove(rel);
+        self.sha256.remove(rel);
+    }
+
+    /// The hashes for the record.
+    fn folded(&self) -> Folded {
+        Folded { hashes: self.sha256.clone(), blake3: self.stamps.iter().map(|(rel, s)| (rel.clone(), s.hash.clone())).collect() }
+    }
+}
 
 /// A file of a file system ([`FileSystem::id`]): the caches of the process keep the
 /// folders of several file systems at one path apart.
@@ -216,27 +262,68 @@ pub fn place(chosen: &Path) -> PathBuf {
     }
 }
 
-/// Keeps the original of a folder that opening converted: a copy of the whole folder as
-/// `<folder>.format<N>.bak` beside it (an earlier backup stays). Returns the copy, or
-/// none when nothing was converted.
+/// Keeps the original of a folder that opening converted: a copy of the whole folder
+/// beside it ([`backup_path`]; `.git` is left out, git keeps its own history). Returns the
+/// copy, or none when nothing was converted.
 pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
-    let fs: &dyn FileSystem = &fsys::Native;
     if !conv.converted() {
         return Ok(None);
     }
+    let backup = backup_path(manifest, conv.from)?;
+    let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
-    let mut name = dir.file_name().unwrap_or_default().to_owned();
-    name.push(format!(".format{}.bak", conv.from));
-    let backup = dir.with_file_name(name);
     if !fs.exists(&backup) {
         copy_dir(fs, &dir, &backup)?;
     }
     Ok(Some(backup))
 }
 
+/// Where the copy of the folder of `manifest` (a project folder or split project) of the
+/// format `from` goes: `<folder>.format<N>.bak` beside it, or `<folder>.format<N>.<k>.bak`
+/// when that holds another original (an earlier copy stays; a copy of the same files is
+/// kept once). A folder at the root of a drive has no
+/// place beside it and is refused.
+pub fn backup_path(manifest: &Path, from: u32) -> Result<PathBuf, String> {
+    let fs: &dyn FileSystem = &fsys::Native;
+    let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
+    let Some(name) = dir.file_name() else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let backup = (0..)
+        .map(|k| {
+            let mut name = name.to_owned();
+            name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
+            dir.with_file_name(name)
+        })
+        // A copy of the same original is kept once.
+        .find(|b| !fs.exists(b) || same_dir(fs, &dir, b))
+        .expect("a free name");
+    Ok(backup)
+}
+
+/// Whether the folder `copy` holds the files of `dir` as they are, as [`copy_dir`] copies
+/// them (`.git` left out).
+fn same_dir(fs: &dyn FileSystem, dir: &Path, copy: &Path) -> bool {
+    let (Ok(ours), Ok(theirs)) = (fs.list(dir), fs.list(copy)) else { return false };
+    let ours: Vec<_> = ours.into_iter().filter(|e| e.path != copy && e.name != ".git").collect();
+    ours.len() == theirs.len()
+        && ours.iter().all(|e| {
+            let other = copy.join(&e.name);
+            if e.stat.is_dir {
+                fs.is_dir(&other) && same_dir(fs, &e.path, &other)
+            } else {
+                fs.is_file(&other) && fs.read(&e.path).is_ok_and(|a| fs.read(&other).is_ok_and(|b| a == b))
+            }
+        })
+}
+
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     make_dir(fs, to)?;
     for entry in fs.list(from).map_err(|e| cannot_read(from, &e))? {
+        // A target inside the source is not copied into itself; git keeps its own history.
+        if entry.path == to || entry.name == ".git" {
+            continue;
+        }
         let target = to.join(&entry.name);
         if entry.stat.is_dir {
             copy_dir(fs, &entry.path, &target)?;
@@ -359,22 +446,40 @@ impl ProjectFolder {
     /// The project of the folder; the files it was read from are remembered for
     /// [`ProjectFolder::save`]. Of `documents/` only the files the project names are read.
     pub fn load(&self) -> Result<Loaded, String> {
+        let (loaded, seen) = self.read()?;
+        remember(self.key(), seen);
+        Ok(loaded)
+    }
+
+    /// The project of the folder as [`ProjectFolder::load`] reads it, without remembering its
+    /// files: for tools that only read a folder a session of the process may have open.
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.read().map(|(loaded, _)| loaded)
+    }
+
+    /// Whether the folder is of the layout this version writes (an older one is upgraded by
+    /// its next save).
+    pub fn is_current(&self) -> bool {
+        self.manifest.layout >= FOLDER_LAYOUT
+    }
+
+    fn read(&self) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        let (mut files, mut seen) = (Files::new(), Seen::new());
-        read_rows(fs, dir, &mut files, &mut seen)?;
+        let (mut files, mut seen) = (Files::new(), Seen::default());
+        let recorded = integrity::read_hashes(fs, dir);
+        read_rows(fs, dir, recorded.as_ref(), &mut files, &mut seen)?;
         let mut items = Files::new();
-        for path in walk(fs, &dir.join(LIBRARY)) {
+        for (path, stat) in walk_listed(fs, &dir.join(LIBRARY)) {
             let rel = rel_path(dir, &path);
             if library::is_file(&rel) {
                 let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-                seen.insert(rel.clone(), storage::sha256(&content));
+                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
                 items.insert(rel, content);
             }
         }
         // Files this app did not write as they are now (all of them without a record): a
         // merge may have left both versions in one, a disk or a copy may have damaged it.
-        let recorded = integrity::read_hashes(fs, dir);
-        let changed = integrity::changed(recorded.as_ref(), &seen);
+        let changed = integrity::changed(recorded.as_ref(), &seen.folded());
         // The markers here; the JSON is parsed once, by the reader, and a file is named
         // only when that fails.
         let mut json = Vec::new();
@@ -403,13 +508,12 @@ impl ProjectFolder {
         for name in wanted {
             // A missing file is reported by the reader (`storage::join`).
             if let Ok(content) = fs.read(&dir.join(DOCUMENTS).join(&name)) {
-                seen.insert(format!("{DOCUMENTS}/{name}"), String::new());
+                seen.name(format!("{DOCUMENTS}/{name}"));
                 files.insert(format!("{EMBEDDED}{name}"), content);
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        remember(self.key(), seen);
-        Ok(Loaded { project, conversion, changed })
+        Ok((Loaded { project, conversion, changed }, seen))
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
@@ -477,7 +581,7 @@ impl ProjectFolder {
         let mut zip = ZipWriter::new(today);
         let (mut files, mut pages) = (Vec::new(), 0);
         for (rel, content) in entries {
-            if rel.starts_with("pages/") && !rel.ends_with(".graphics.json") {
+            if rel.starts_with("pages/") && !rel.ends_with(storage::graphics::EXT) {
                 pages += 1;
             }
             zip.add(&rel, &content);
@@ -502,8 +606,8 @@ impl ProjectFolder {
     /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(seen);
-        let hash = storage::sha256(json.as_bytes());
+        let json = integrity::hashes_json(&seen.folded());
+        let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&hash) {
@@ -526,20 +630,36 @@ impl ProjectFolder {
         let mut prj = prj.clone();
         prj.sync_device_ids();
         prj.format = prj.file_format();
-        let mut files = storage::split(&prj)?;
+        let (dir, fs) = (self.dir(), &*self.fs);
+        // A large record keeps the file of its own it has (`storage::split_in`).
+        let mut files = storage::split_in(&prj, &|name| fs.is_file(&dir.join(disk_name(name))))?;
         library::extract(&mut files)?;
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now());
-        let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let pages: Vec<String> = walk(fs, &dir.join("pages")).iter().map(|path| rel_path(dir, path)).collect();
+        let stay = storage::graphics::stay(&pages, &files);
+        files.extend(stay);
+        // A group file whose last record went stays, empty (`storage::emptied_groups`).
+        let data: Vec<String> = walk(fs, &dir.join("data")).iter().map(|path| rel_path(dir, path)).collect();
+        let emptied = storage::emptied_groups(&data, &files);
+        files.extend(emptied);
+        let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
+        let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
+        files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
         // The library files first (the record files lose their items), the index last.
         for (name, content) in write_order(files.iter()) {
+            if beside_their_page(fs, dir, name, &seen, |page| files.get(page)) {
+                saved.foreign += 1;
+                continue;
+            }
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
         }
         // Pages and records the project dropped, and embedded files it replaced: only
@@ -551,12 +671,16 @@ impl ProjectFolder {
                     continue;
                 }
                 let named = if top == DOCUMENTS { format!("{EMBEDDED}{}", &rel[DOCUMENTS.len() + 1..]) } else { rel.clone() };
+                if held_kind(&rel).is_some_and(|kind| held.contains(kind)) {
+                    continue;
+                }
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) {
-                    let known = match seen.get(&rel) {
-                        Some(h) if top == DOCUMENTS => h.is_empty(),
-                        Some(h) => fs.read(&path).is_ok_and(|old| *h == storage::sha256(&old)),
-                        None => false,
-                    };
+                    let known = same.contains(&rel)
+                        || match seen.stamps.get(&rel) {
+                            Some(s) if top == DOCUMENTS => s.hash.is_empty(),
+                            Some(_) => fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)),
+                            None => false,
+                        };
                     if known && fs.remove_file(&path).is_ok() {
                         seen.remove(&rel);
                         saved.changed += 1;
@@ -566,9 +690,7 @@ impl ProjectFolder {
                 }
             }
         }
-        if !fs.exists(&dir.join(".gitattributes")) {
-            write_atomic(fs, &dir.join(".gitattributes"), ATTRIBUTES.as_bytes())?;
-        }
+        attribute_own_files(fs, dir, self.manifest.layout)?;
         ignore_own_files(fs, dir)?;
         // The ID and the standards may have been changed on disk meanwhile; a manifest
         // left damaged or half-merged is kept for the user to resolve.
@@ -606,24 +728,41 @@ impl ProjectFolder {
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
         let mut removed = changes.removed.clone();
-        let on_disk = |dir: &str| seen.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
+        let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
-        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
+        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
+        // The empty group files of a kind that has no records left go with its order.
+        removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
+        // Record files of an older layout another program changed (`ungrouped_foreign`).
+        let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
+        let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
+        records.retain(|name, _| !grouped_held(name));
+        removed.retain(|name| !grouped_held(name));
         let all = [&changes.pages, &records, &changes.files];
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
+        if self.manifest.layout < FOLDER_LAYOUT {
+            attribute_own_files(fs, dir, self.manifest.layout)?;
+        }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
+            if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
+                saved.foreign += 1;
+                continue;
+            }
+            // A group file another program changed: merged record by record.
+            if let Some(merged) = merged_group(fs, dir, name, content, &seen, changes.bases.get(name)) {
+                write_atomic(fs, &dir.join(disk_name(name)), &merged)?;
+                saved.changed += 1;
+                continue;
+            }
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
         }
         for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
-            let known = match (seen.get(&rel), fs.read(&path)) {
-                (Some(h), Ok(old)) => *h == storage::sha256(&old),
-                _ => false,
-            };
+            let known = same.contains(&rel) || fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old));
             if known && fs.remove_file(&path).is_ok() {
                 seen.remove(&rel);
                 saved.changed += 1;
@@ -677,7 +816,8 @@ impl ProjectFolder {
             prj.baselines.clear();
             prj.wiring_marks.clear();
         }
-        let mut split = storage::split(&prj)?;
+        // The files as the folder has them: a large record in the file of its own it has there.
+        let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
         let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
@@ -756,6 +896,32 @@ impl ProjectFolder {
     }
 }
 
+/// Writes the whole `.gitattributes` when the folder has none; for a folder of the older layout
+/// `from` adds the lines of [`LATER_ATTRIBUTES`] of the layouts after it that the one it has lacks
+/// (the other lines stay as the user has them); one that is no text stays as it is.
+fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, from: u32) -> Result<(), String> {
+    let path = dir.join(".gitattributes");
+    if !fs.exists(&path) {
+        return write_atomic(fs, &path, ATTRIBUTES.as_bytes());
+    }
+    if from >= FOLDER_LAYOUT {
+        return Ok(());
+    }
+    let Ok(mut text) = fs.read(&path).map_err(drop).and_then(|b| String::from_utf8(b).map_err(drop)) else { return Ok(()) };
+    let missing: Vec<&str> = LATER_ATTRIBUTES.iter().filter(|(layout, own)| *layout > from && !text.lines().any(|l| l.trim() == *own)).map(|(_, own)| *own).collect();
+    if missing.is_empty() {
+        return Ok(());
+    }
+    if !text.is_empty() && !text.ends_with('\n') {
+        text.push('\n');
+    }
+    for own in missing {
+        text.push_str(own);
+        text.push('\n');
+    }
+    write_atomic(fs, &path, text.as_bytes())
+}
+
 /// Adds the lines of [`OWN_FILES`] a `.gitignore` of the folder lacks, or writes the
 /// whole `.gitignore` when there is none; one that is no text stays as it is.
 fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
@@ -792,19 +958,22 @@ fn volatile(rel: &str) -> bool {
     rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
-/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their hashes.
-fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
+/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their stamps;
+/// the SHA-256 hashes of the files the record `recorded` has unchanged are taken from it.
+/// A read writes nothing into the folder, so the stamps have no time: they are hashed at
+/// the next check (`storage::stamps::now`).
+fn read_rows(fs: &dyn FileSystem, dir: &Path, recorded: Option<&Folded>, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
     let index = dir.join(INDEX_FILE);
-    let content = fs.read(&index).map_err(|e| cannot_read(&index, &e))?;
-    seen.insert(INDEX_FILE.into(), storage::sha256(&content));
-    files.insert(storage::INDEX.to_string(), content);
+    let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
+    let mut rows = vec![(index, stat)];
     for top in ["pages", "data"] {
-        for path in walk(fs, &dir.join(top)) {
-            let rel = rel_path(dir, &path);
-            let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-            seen.insert(rel.clone(), storage::sha256(&content));
-            files.insert(rel, content);
-        }
+        rows.extend(walk_listed(fs, &dir.join(top)));
+    }
+    for (path, stat) in rows {
+        let rel = rel_path(dir, &path);
+        let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
+        seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded);
+        files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, content);
     }
     Ok(())
 }
@@ -814,9 +983,13 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
-/// (roadmap 3.4). A save or commit of an older folder raises it and writes every file:
-/// the versions before do not take the files of this one.
-const FOLDER_LAYOUT: u32 = 6;
+/// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
+/// and harnesses in group files by id (split layout 5); 9 one file per part named by its
+/// number, `library/general/part/<prefix>/<rest>.json` (split layout 6); 10 the library files
+/// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
+/// (roadmap 3.4). A save or commit of an older folder raises it and writes every file: the
+/// versions before do not take the files of this one.
+const FOLDER_LAYOUT: u32 = 10;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -826,34 +999,117 @@ fn write_order<'a>(files: impl Iterator<Item = (&'a String, &'a Vec<u8>)>) -> Ve
     files
 }
 
+/// A link whose target is gone: another program's, as in the split format; a write would make
+/// its target and folders again wherever it points (a share not mounted).
+fn gone_link(fs: &dyn FileSystem, path: &Path) -> bool {
+    fs.link_target(path).is_some() && fs.stat(path).is_err()
+}
+
 /// Writes one file of the split format into the folder unless it holds the content
-/// already; a file another program changed since it was read is kept and counted.
+/// already; a file another program changed since it was read is kept and counted, also a
+/// link whose target is gone.
 fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved) -> Result<(), String> {
     let rel = disk_name(name);
     let path = dir.join(&rel);
     if name.starts_with(EMBEDDED) {
         // Named by their content.
+        if gone_link(fs, &path) {
+            saved.foreign += 1;
+            return Ok(());
+        }
         if !fs.is_file(&path) {
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
         }
-        seen.insert(rel, String::new());
+        seen.name(rel);
         return Ok(());
     }
-    let new = storage::sha256(content);
-    match fs.read(&path) {
-        Ok(old) if old == content => {}
-        Ok(old) if seen.get(&rel) != Some(&storage::sha256(&old)) => {
+    let hash = stamps::hash(content);
+    let stamp = match fs.read(&path) {
+        Err(_) if gone_link(fs, &path) => {
+            saved.foreign += 1;
+            return Ok(());
+        }
+        // Unchanged: the stamp it has, or one without a time (hashed at the next check).
+        Ok(old) if old == content => match seen.stamps.get(&rel) {
+            Some(kept) if kept.hash == hash => kept.clone(),
+            _ => Stamp { hash, ..Stamp::default() },
+        },
+        Ok(old) if !seen.holds(&rel, &old) => {
             saved.foreign += 1;
             return Ok(());
         }
         _ => {
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
+            match fs.stat(&path) {
+                Ok(stat) => Stamp::written(&stat, hash),
+                Err(_) => Stamp { hash, ..Stamp::default() },
+            }
+        }
+    };
+    seen.insert(rel, stamp, content, None);
+    Ok(())
+}
+
+/// The record files of an older layout (`data/cables/<x>/<id>.json`, and the part files of a
+/// folder before layout 9, `library/general/part/<name>~<hash>.json`) among `names` that another
+/// program changed or wrote since this process saw the folder, measured against the files `files`
+/// a write puts there (`storage::ungrouped`, `library::old_part`): the kinds whose files the write
+/// leaves as they are, as one such file holds a record with other values than its group file (or
+/// the part file of its number) would (removing the old file would lose them, keeping it beside
+/// the new file would leave the record in two files), and the files that hold what their new
+/// file holds (removed as if they were known). The files of the kinds held back count as foreign
+/// in `saved`.
+fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Seen, names: impl Iterator<Item = &'a String>, files: &Files, saved: &mut Saved) -> (BTreeSet<&'static str>, BTreeSet<String>) {
+    let (mut held, mut same) = (BTreeSet::new(), BTreeSet::new());
+    for name in names.filter(|name| storage::ungrouped_file(name) || storage::old_part_file(name) || library::old_part_file(name)) {
+        let Ok(content) = fs.read(&dir.join(disk_name(name))) else { continue };
+        if seen.holds(name, &content) {
+            continue;
+        }
+        match storage::ungrouped(name, &content, files).or_else(|| library::old_part(name, &content, files)) {
+            Some(storage::Ungrouped::Same) => {
+                same.insert(name.clone());
+            }
+            Some(storage::Ungrouped::Other) => {
+                held.extend(held_kind(name));
+                saved.foreign += 1;
+            }
+            _ => {}
         }
     }
-    seen.insert(rel, new);
-    Ok(())
+    (held, same)
+}
+
+/// The kind [`ungrouped_foreign`] holds back that the file `name` belongs to: a grouped kind, or
+/// the parts (their record files and their library files).
+fn held_kind(name: &str) -> Option<&'static str> {
+    storage::older_kind(name).or_else(|| library::part_file(name).then_some("parts"))
+}
+
+/// The group file `name` merged record by record (`storage::merge`) when another program changed
+/// it since this process saw it: ours (`content`) and theirs (on disk) from `base` (the file as
+/// the store held it). None: not changed by another program, or one record changed on both sides
+/// (the file is kept as theirs and counted, as every file of another program).
+fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &Seen, base: Option<&Vec<u8>>) -> Option<Vec<u8>> {
+    storage::group_kind(name)?;
+    let rel = disk_name(name);
+    let theirs = fs.read(&dir.join(&rel)).ok()?;
+    if theirs == content || seen.holds(&rel, &theirs) {
+        return None;
+    }
+    let merged = storage::merge::merge_file(name, base.map(Vec::as_slice).unwrap_or_default(), content, &theirs).ok()?;
+    merged.conflicts.is_empty().then_some(merged.content)
+}
+
+/// Whether `name` is the graphics file of a page whose file another program changed (and the
+/// project does not write as they did): that page file stays theirs, and one of an older layout
+/// holds the graphics of the page too, so its graphics file is not written beside it.
+fn beside_their_page<'a>(fs: &dyn FileSystem, dir: &Path, name: &str, seen: &Seen, ours: impl Fn(&str) -> Option<&'a Vec<u8>>) -> bool {
+    let Some(page) = storage::graphics::page_file(name) else { return false };
+    let rel = disk_name(&page);
+    fs.read(&dir.join(&rel)).is_ok_and(|old| ours(&page) != Some(&old) && !seen.holds(&rel, &old))
 }
 
 /// `files/<hash>.<ext>` is `documents/<hash>.<ext>` on disk, the index is `project.json`.
@@ -888,24 +1144,22 @@ fn remember(manifest: Key, seen: Seen) {
 /// it counts as another program's and a save keeps it (a project the folder failed to
 /// open never writes over the file someone has to resolve).
 fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
-    let mut seen = Seen::new();
+    let mut seen = Seen::default();
+    let recorded = integrity::read_hashes(fs, dir);
     let sound = |rel: &str, content: &[u8]| !rel.ends_with(".json") || integrity::check_file(rel, content).is_ok();
+    let mut files: Vec<(PathBuf, Stat)> = fs.stat(&dir.join(INDEX_FILE)).map(|stat| (dir.join(INDEX_FILE), stat)).into_iter().collect();
     for top in ["pages", "data", DOCUMENTS, LIBRARY] {
-        for path in walk(fs, &dir.join(top)) {
-            let rel = rel_path(dir, &path);
-            if top == LIBRARY && !library::is_file(&rel) {
-                continue;
-            }
-            if top == DOCUMENTS {
-                seen.insert(rel, String::new());
-            } else if let Ok(content) = fs.read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
-                seen.insert(rel, storage::sha256(&content));
-            }
-        }
+        files.extend(walk_listed(fs, &dir.join(top)));
     }
-    if let Ok(content) = fs.read(&dir.join(INDEX_FILE)) {
-        if sound(INDEX_FILE, &content) {
-            seen.insert(INDEX_FILE.into(), storage::sha256(&content));
+    for (path, stat) in files {
+        let rel = rel_path(dir, &path);
+        if rel.starts_with(&format!("{LIBRARY}/")) && !library::is_file(&rel) {
+            continue;
+        }
+        if rel.starts_with(&format!("{DOCUMENTS}/")) {
+            seen.name(rel);
+        } else if let Ok(content) = fs.read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
+            seen.insert(rel, stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
         }
     }
     seen
@@ -913,19 +1167,27 @@ fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
 
 /// All files below `dir`, without the temporary files of a save.
 fn walk(fs: &dyn FileSystem, dir: &Path) -> Vec<PathBuf> {
+    walk_listed(fs, dir).into_iter().map(|(path, _)| path).collect()
+}
+
+/// [`walk`] with the files as the listings give them.
+fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
     let mut found = Vec::new();
     for entry in fs.list(dir).unwrap_or_default() {
         if entry.stat.is_dir {
-            found.extend(walk(fs, &entry.path));
+            found.extend(walk_listed(fs, &entry.path));
         } else if entry.path.extension().is_none_or(|e| e != "tmp") {
-            found.push(entry.path);
+            found.push((entry.path, entry.stat));
         }
     }
-    found.sort();
+    found.sort_by(|a, b| a.0.cmp(&b.0));
     found
 }
 
+/// Writes `path` through a temporary file and a rename; a link keeps its place, its target
+/// is written.
 fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
+    let path = &fsys::written_path(fs, path);
     if let Some(parent) = path.parent() {
         make_dir(fs, parent)?;
     }
@@ -1004,6 +1266,17 @@ impl ProjectFolderStore {
         } else {
             ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
         }
+    }
+
+    /// The project as [`ProjectStore::load`] reads it, without remembering its files for the
+    /// saves of the folder: for tools that only read ([`ProjectFolder::peek`]).
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.folder.peek()
+    }
+
+    /// Whether the folder is of the layout this version writes.
+    pub fn is_current(&self) -> bool {
+        self.folder.is_current()
     }
 
     /// A save or commit that kept files of another program is refused as the trait says:

@@ -4,7 +4,7 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 
 | Extension | What it is | Editor | Command line / MCP |
 | --- | --- | --- | --- |
-| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
+| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
 | Check | adds issues to the project check | *Messages* pane | `check` |
 | Report | table generated from the project | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
@@ -19,7 +19,8 @@ editor asks for them before the import, the command line takes them as `--option
 importer can also say what to know about a file before it is imported
 (`Registry::notes`): the editor shows these sentences above the parameters, the command
 line with `import_project --inspect`. The built-in plugin `project_imports` reads the
-projects of Elektroplanung (`.epr`) and names the sheets that do not fit their page.
+projects of Elektroplanung (`.epr`) and the project exports of EPLAN (`.epj`); for `.epr` it
+also names the sheets that do not fit their page.
 
 A prompt (`Registry::prompt`) is a frequent task for an AI assistant: its text, for the
 model and in English, is written from the project and the parameters the user gives.
@@ -773,7 +774,9 @@ drawing area; command `set_cover_logo`). `Text` elements take optional `bold`, `
 `angle` (degrees, counter-clockwise) and `width_factor` (0.1 … 10, left out: 1). Placeholders `{page.previous}`, `{page.next}` and
 `{rev.N.name|date|author|description}` (N-th last released revision) are filled like the
 others. The shared commands `list_title_blocks`, `set_title_block` (elements as
-`items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+`items: {"items": [...]}`), `rename_title_block` (the pages, page templates, plot frames and page types that
+chose the title block follow), `delete_title_block` (they get the default),
+`set_default_title_block`,
 `title_block_from_dxf` (read from the `content` of a DXF drawing) and `set_page`
 (`title_block`) edit them; the command line adds `add_title_block_image` and
 `set_project_info` (`logo`) for image files and `title_block_from_file` for a title

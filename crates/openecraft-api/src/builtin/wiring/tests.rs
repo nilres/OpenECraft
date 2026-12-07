@@ -236,7 +236,7 @@ fn ferrule_colour_code_is_set() {
 }
 
 /// The wiring commands that change the project through typed ops.
-const TYPED_HERE: [&str; 8] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "mark_mounted", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+const TYPED_HERE: [&str; 9] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
 
 #[test]
 fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
@@ -285,4 +285,76 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), number: String::new() });
     let after = step(&p, &stale, "remove_old_wiring_marks", json!({}), true, &[]);
     assert!(after.wiring_marks.is_empty());
+}
+
+/// A project with an own labeling scheme `Mine` of the columns Material, Text and Count.
+fn with_own_scheme(mut prj: Project) -> Project {
+    use openecraft_core::marking::{Column, Scheme};
+    prj.marking.schemes.push(Scheme { name: "Mine".into(), columns: vec![Column::Material, Column::Text, Column::Count], ..Scheme::default() });
+    prj
+}
+
+#[test]
+fn move_marking_column_is_a_typed_field_step() {
+    use crate::builtin::step_testing::{changes, setup, step};
+    use openecraft_core::changes::Input;
+    let (p, prj) = setup();
+    let prj = with_own_scheme(prj);
+    let args = json!({ "name": "Mine", "column": "Count", "before": "Material" });
+    step(&p, &prj, "move_marking_column", args.clone(), true, &[]);
+    assert!(changes(&p, &prj, "move_marking_column", args).contains(Input::Area("marking")));
+}
+
+#[test]
+fn undo_restores_the_marking_column_order() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::marking::Column;
+    let (p, prj) = setup();
+    let mut prj = with_own_scheme(prj);
+    prj.marking.scheme = "Mine".into();
+    // Without a name: the selected scheme; without `before`: to the end.
+    let moved = step(&p, &prj, "move_marking_column", json!({ "column": "material" }), true, &[]);
+    assert_eq!(moved.marking.schemes[0].columns, vec![Column::Text, Column::Count, Column::Material]);
+    assert_eq!(prj.marking.schemes[0].columns, vec![Column::Material, Column::Text, Column::Count]);
+}
+
+#[test]
+fn move_marking_column_unknown_scheme_or_column_is_refused() {
+    let mut s = crate::builtin::testing::with_project(with_own_scheme(openecraft_core::sample::demo_project()));
+    let out = run(&mut s, "move_marking_column", json!({ "name": "Mine", "column": "Text", "before": "Material" })).unwrap();
+    let mine = out["schemes"].as_array().unwrap().iter().find(|x| x["name"] == "Mine").unwrap().clone();
+    assert_eq!(mine["columns"], json!(["Text", "Material", "Count"]));
+    let refused = [
+        (json!({ "name": "Nope", "column": "Text" }), "No labeling scheme named Nope"),
+        (json!({ "name": "Mine", "column": "Colour" }), "Unknown column: Colour"),
+        (json!({ "name": "Mine", "column": "Group" }), "Group is not a column of the scheme"),
+        (json!({ "name": "Mine", "column": "Text", "before": "Group" }), "Group is not a column of the scheme"),
+        // A built-in scheme is not changed: copy it first.
+        (json!({ "name": "Brady", "column": "Text" }), "Built-in scheme: copy it to change it."),
+        // Nothing selected: the standard scheme, built in.
+        (json!({ "column": "Text" }), "Built-in scheme: copy it to change it."),
+    ];
+    for (args, error) in refused {
+        assert_eq!(run(&mut s, "move_marking_column", args.clone()).unwrap_err(), error, "{args}");
+    }
+    // No copy of a built-in scheme was made.
+    assert_eq!(s.project().unwrap().marking.schemes.len(), 1);
+}
+
+/// #593 review: an empty `before` was parsed as a column and refused.
+#[test]
+fn move_marking_column_with_an_empty_before_moves_to_the_end() {
+    use openecraft_core::marking::Column;
+    let mut s = crate::builtin::testing::with_project(with_own_scheme(openecraft_core::sample::demo_project()));
+    run(&mut s, "move_marking_column", json!({ "name": "Mine", "column": "Material", "before": " " })).unwrap();
+    assert_eq!(s.project().unwrap().marking.schemes[0].columns, vec![Column::Text, Column::Count, Column::Material]);
+}
+
+/// #593 review: a scheme could list a column twice, and the moves by code then moved the
+/// first one only.
+#[test]
+fn set_marking_scheme_refuses_a_column_listed_twice() {
+    let mut s = demo();
+    assert_eq!(run(&mut s, "set_marking_scheme", json!({ "name": "Twice", "columns": "Text, Material, text" })).unwrap_err(), "Column Text is listed twice");
+    assert!(s.project().unwrap().marking.schemes.iter().all(|x| x.name != "Twice"));
 }

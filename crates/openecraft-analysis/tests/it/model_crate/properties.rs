@@ -141,6 +141,8 @@ fn values_are_checked_and_normalised() {
     let d = |key: &str| builtin_def(key).unwrap();
     assert_eq!(d("device.poles").check(" 3 ").unwrap(), "3");
     assert!(d("device.poles").check("three").is_err());
+    assert!(d("device.rated_current").check("nan").is_err());
+    assert!(d("device.rated_current").check("inf").is_err());
     assert_eq!(d("device.rated_current").check("2,5").unwrap(), "2.5");
     assert_eq!(d("device.safety_relevant").check("yes").unwrap(), "true");
     assert!(d("device.safety_relevant").check("maybe").is_err());
@@ -213,6 +215,10 @@ fn model_fields_are_read_and_written() {
 
     let cable = Object::Cable("-W1".into());
     set(&mut prj, &cable, "cable.length", "12.5").unwrap();
+    assert_eq!(prj.cables[0].length, 12.5);
+    for odd in ["nan", "NaN", "inf", "-inf"] {
+        assert!(set(&mut prj, &cable, "cable.length", odd).is_err(), "{odd}");
+    }
     assert_eq!(prj.cables[0].length, 12.5);
     set(&mut prj, &Object::Project, "project.name", "Plant 7").unwrap();
     assert_eq!(prj.info.name, "Plant 7");
@@ -943,4 +949,22 @@ fn a_quantity_is_frozen_unchanged_in_a_language_with_a_decimal_comma() {
         freeze(&mut prj, &dev, "user.twice").unwrap();
         assert_eq!((get(&prj, &dev, "user.twice"), display(&prj, &dev, "user.twice")), before);
     });
+}
+
+#[test]
+fn values_and_bounds_that_are_no_finite_number_are_refused() {
+    let (mut prj, dev) = typed("user.r", DataType::Real, "", "");
+    set(&mut prj, &dev, "user.r", "1,5").unwrap();
+    for bad in ["NaN", "inf", "-infinity", "1e999"] {
+        assert!(set(&mut prj, &dev, "user.r", bad).is_err(), "{bad}");
+    }
+    assert_eq!(get(&prj, &dev, "user.r"), "1.5");
+    let (mut prj, dev) = typed("user.power", DataType::Quantity, "power", "kW");
+    let huge = "9".repeat(400);
+    assert!(set(&mut prj, &dev, "user.power", &huge).is_err());
+    assert!(set_project_default(&mut prj, "user.power", &format!("{huge} W")).is_err());
+    for bad in ["nan..5", "0..inf", "-inf..", "..NaN"] {
+        assert!(parse_bounds(bad).is_err(), "{bad}");
+    }
+    assert_eq!(parse_bounds("-1,5..").unwrap().map(|b| (b.min, b.max)), Some((Some(-1.5), None)));
 }

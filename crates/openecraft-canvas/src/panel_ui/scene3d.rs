@@ -1635,7 +1635,9 @@ impl PanelUi {
                         (lo[across], hi[across]) = (b0[across] + side, b1[across] - side);
                         (lo[2], hi[2]) = (b0[2] + side, b0[2] + side + depth);
                         channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([0.0, 0.0, 1.0]), rim: panel::duct_walls(it).0 - side, wall: side });
-                        lids.push(seen(up_box(([b0[0], b0[1], b1[2]], [b1[0], b1[1], b1[2] + dpt]))));
+                        // Its cover and what is above it, down to the top of its walls: a way
+                        // into the duct comes in under the cover, through the slots.
+                        lids.push(seen(up_box(([b0[0], b0[1], b0[2] + panel::duct_walls(it).1], [b1[0], b1[1], b1[2] + dpt]))));
                         duct_parts.extend(panel::duct_boxes(e, it, false).into_iter().filter(|(_, _, finger)| !finger).map(|(bx, ..)| seen(up_box(bx))));
                     }
                     for (bx, [r, g, b], finger) in panel::duct_boxes(e, it, !self.open_ducts) {

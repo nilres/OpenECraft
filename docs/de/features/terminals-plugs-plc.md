@@ -233,4 +233,5 @@ Excel-Export; mitgelieferte
 Importtabellen für Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik und Partex (Ausgangspunkte – kopieren und an die Programmversion anpassen),
 eigene Schemata werden im Projekt gespeichert (Befehle `marking_schemes`,
-`set_marking_scheme`, Exporter `marking` / `marking_xlsx` mit `scheme`).
+`set_marking_scheme`, `move_marking_column`, Exporter `marking` / `marking_xlsx` mit
+`scheme`).

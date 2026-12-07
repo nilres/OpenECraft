@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Bölüm numarası boş olama
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kilitlemeli kontaktörlerle iki yönde çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Yıldızda kalkış yapan ve üçgende çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
+A title block needs a name	Bir antetin adı olmalıdır
 A value expected at the end of the program	Programın sonunda bir değer bekleniyor
 A value expected instead of {}	{} yerine bir değer bekleniyor
 A variable needs a name	Bir değişkenin bir adı olmalıdır
@@ -348,6 +349,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Bakır bara {}: {
 Copper bar {}: {} mm are too thick for {}	Bakır bara {}: {} mm, {} için çok kalın
 Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} büküm gerekli
 Copper-bonded steel	Bakır kaplı çelik
+Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sayfa {} üzerindeki köşe tellerine uymuyor: iki yönünün her birinde bir tel gerekir ve orada bağlantı noktası olmamalı
@@ -1108,11 +1110,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nötr iletkenler aç
 New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
 Nibbling	Nibbling
 No connection {}	{} bağlantısı yok
+No core {} on cable {}	{1} kablosunda {0} damarı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
 No document embedded - choose a file in the page properties	Gömülü belge yok - sayfa özelliklerinde bir dosya seçin
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kablonun çıkabileceği yüzeylerde rakor için boş yer yok: yer açın veya bir kablo giriş flanşı ekleyin
 No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf yok.
 No known column in the header row	Başlık satırında bilinen sütun yok
+No layer {}	{} katmanı yok
 No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
 No page with id {}	{} kimlikli sayfa yok
@@ -1922,6 +1926,7 @@ The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir ye
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
 The project has no panel layout	Projede pano yerleşimi yok
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
+The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
 The project was written by a newer version (file layout {})	Proje daha yeni bir sürümle yazılmış (dosya düzeni {})
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil
@@ -1934,7 +1939,6 @@ The revision is not approved	Revizyon onaylanmadı
 The revision is not in review	Revizyon incelemede değil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
 The row lies on a released page	Satır yayımlanmış bir sayfada
-The scheme needs a name	Şema için bir ad gerekli
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
 The subproject needs a name	Alt proje için bir ad gerekli
@@ -2296,6 +2300,7 @@ yellow	sarı
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is above the last step	{} son kademenin üzerinde
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
 {} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
@@ -2303,6 +2308,8 @@ yellow	sarı
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
+{} is not a column of the report	{} raporun bir sütunu değil
+{} is not a column of the scheme	{} düzenin bir sütunu değil
 {} is not a name	{} bir ad değil
 {} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil

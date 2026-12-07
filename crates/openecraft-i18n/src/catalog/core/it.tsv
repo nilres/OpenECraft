@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Un numero di sezione non pu�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motore trifase nei due sensi di rotazione con contattori interbloccati: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motore trifase avviato a stella e in marcia a triangolo: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motore trifase ad avviamento diretto: circuito di potenza e di comando dimensionati in base alla potenza del motore, schema morsetti, lista collegamenti, lista dispositivi e distinta base opzionali
+A title block needs a name	Un cartiglio richiede un nome
 A value expected at the end of the program	È atteso un valore alla fine del programma
 A value expected instead of {}	È atteso un valore al posto di {}
 A variable needs a name	Una variabile richiede un nome
@@ -348,6 +349,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra di rame {}:
 Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo spessi per {}
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
 Copper-bonded steel	Acciaio ramato
+Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	L'angolo a pagina {} non corrisponde ai suoi conduttori: serve un conduttore in ciascuna delle sue due direzioni e nessun punto di collegamento lì
@@ -1108,11 +1110,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	I conduttori di neut
 New own item of the visual inspection	Nuova voce propria dell'esame a vista
 Nibbling	Roditura
 No connection {}	Nessun collegamento {}
+No core {} on cable {}	Nessuna anima {} sul cavo {}
 No devices to add to the single-line diagram	Nessun dispositivo da aggiungere allo schema unifilare
 No document embedded - choose a file in the page properties	Nessun documento incorporato - scegli un file nelle proprietà della pagina
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nessun posto libero per un pressacavo sulle facce da cui il cavo può uscire: fare spazio o aggiungere una flangia di ingresso cavi
 No identifying letter for the device tag.	Nessuna lettera identificativa per la sigla dispositivo.
 No known column in the header row	Nessuna colonna nota nella riga di intestazione
+No layer {}	Nessun livello {}
 No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No page with id {}	Nessuna pagina con ID {}
@@ -1923,6 +1927,7 @@ The project folder holds a backup of {}: {}	La cartella del progetto contiene un
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
+The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
@@ -1935,7 +1940,6 @@ The revision is not approved	La revisione non è approvata
 The revision is not in review	La revisione non è in riesame
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The row lies on a released page	La riga si trova su una pagina rilasciata
-The scheme needs a name	Lo schema richiede un nome
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The slanted walls of {} rooms: they got corners at right angles	Le pareti oblique di {} locali: hanno ricevuto angoli retti
 The subproject needs a name	Il sottoprogetto richiede un nome
@@ -2297,6 +2301,7 @@ yellow	giallo
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is above the last step	{} è oltre l'ultimo gradino
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}
 {} is declared twice	{} è dichiarato due volte
 {} is defined twice	{} è definito due volte
@@ -2304,6 +2309,8 @@ yellow	giallo
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
 {} is no valid name: letters, digits and _, not starting with a digit	{} non è un nome valido: lettere, cifre e _, senza iniziare con una cifra
 {} is not a busbar machine	{} non è una macchina per la lavorazione delle barre
+{} is not a column of the report	{} non è una colonna del report
+{} is not a column of the scheme	{} non è una colonna dello schema
 {} is not a name	{} non è un nome
 {} is not a number	{} non è un numero
 {} is not a property of {}	{} non è una proprietà di {}

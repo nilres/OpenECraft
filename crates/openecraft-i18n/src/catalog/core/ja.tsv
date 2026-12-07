@@ -34,6 +34,7 @@ A section number must not be empty or contain a dot	セクション番号は空�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
+A title block needs a name	表題欄には名前が必要です
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
 A variable needs a name	変数には名前が必要です
@@ -336,6 +337,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	銅バー {}: {} 
 Copper bar {}: {} mm are too thick for {}	銅バー {}: {} mm は {} には厚すぎます
 Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所の曲げが必要です
 Copper-bonded steel	銅覆鋼
+Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
@@ -1081,11 +1083,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性線は水色�
 New own item of the visual inspection	目視点検の新しい独自項目
 Nibbling	ニブリング
 No connection {}	接続 {} はありません
+No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
 No known column in the header row	ヘッダー行に既知の列がありません
+No layer {}	レイヤー {} はありません
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No page with id {}	ID {} のページがありません
@@ -1873,6 +1877,7 @@ The project folder holds a backup of {}: {}	プロジェクト フォルダー�
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
+The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
@@ -1884,7 +1889,6 @@ The revision is not approved	このリビジョンは承認されていません
 The revision is not in review	このリビジョンはレビュー中ではありません
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The row lies on a released page	この行はリリース済みのページ上にあります
-The scheme needs a name	スキームには名前が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
@@ -2243,6 +2247,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is above the last step	{} が最後の段階を超えています
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
@@ -2250,6 +2255,8 @@ yellow	黄
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
+{} is not a column of the report	{} はレポートの列ではありません
+{} is not a column of the scheme	{} はスキームの列ではありません
 {} is not a name	{} は名前ではありません
 {} is not a number	{} は数値ではありません
 {} is not a property of {}	{} は {} のプロパティではありません

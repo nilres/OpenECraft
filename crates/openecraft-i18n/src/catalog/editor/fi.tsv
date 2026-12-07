@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Rakennus {} kohdassa x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°: se on tontin rajan ulkopuolella
 Built-in frames cannot be changed; copy one to adapt it.	Sisäisiä kehyksiä ei voi muuttaa; kopioi kehys mukauttaaksesi sitä.
-Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Sisäiset nimiöt ovat vain luku -tilassa – tee oma käyttämällä toimintoa ”Kopioi uutena”.
 Bundle Ø	Nipun Ø
 Bus	Väylä
@@ -817,6 +816,7 @@ Each example builds on the one before and shows more of the features.	Jokainen e
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Earlier in the order of the pages	Aiemmaksi sivujen järjestyksessä
+Earlier versions of OpenECraft cannot open the upgraded project.	OpenECraftin aiemmat versiot eivät voi avata muunnettua projektia.
 Earth electrodes	Maadoituselektrodit
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Rakennuksen maadoituselektrodit (perustus- ja rengasmaadoitus, asemapiirrokseen napsautetut maadoitussauvat) ja sen ukkossuojaus katoille napsautettuine ukkosenjohdatintankoineen
 Earth fault	Maasulku
@@ -1424,6 +1424,7 @@ Move left	Siirrä vasemmalle
 Move left in the 3D view (held)	Liiku vasemmalle 3D-näkymässä (pidä painettuna)
 Move page down	Siirrä sivua alaspäin
 Move page up	Siirrä sivua ylöspäin
+Move right	Siirrä oikealle
 Move right in the 3D view (held)	Liiku oikealle 3D-näkymässä (pidä painettuna)
 Move selection by	Siirrä valintaa
 Move selection by…	Siirrä valintaa…
@@ -1791,7 +1792,6 @@ Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit
 Pages of revision {}	Revision {} sivut
 Pages of the selected block	Valitun lohkon sivut
 Pages sorted by designation	Sivut lajiteltu tunnuksen mukaan
-Pages using it get the project default	Sitä käyttävät sivut saavat projektin oletuksen
 Pages, panel layout and plans	Sivut, kaappiasennus ja piirrokset
 Pairs in schematic order (1-2, 3-4 …)	Parit piirikaavion järjestyksessä (1-2, 3-4 …)
 Pan the 3D view	Panoroi 3D-näkymää
@@ -2289,6 +2289,7 @@ Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkau
 See-through PV modules	Läpinäkyvät aurinkopaneelit
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Nähtynä liitinpinnoilta; värit ovat nastojen johtimien ja kaapelijohtimien värit.
 Segment {}	Segmentti {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
 Segments	Osuudet
 Segregation	Erottelu
 Segregation factor	Erottelukerroin
@@ -2639,14 +2640,17 @@ The page shown goes along with the request	Näytetty sivu lähetetään pyynnön
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sivutyyppi, piirustuskehys, nimiö, rakenne, kuvaus ja koko sisältö tallennetaan.
 The pages are already in the order of their designation	Sivut ovat jo tunnuksensa mukaisessa järjestyksessä
 The pages it generated stay	Sen luomat sivut jäävät
+The pages, page templates, plot frames and page types that chose it get the default	Sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Osatietokanta on kaikkien projektien yhteinen. Osat kopioidaan projektiin, kun ne määritetään laitteelle.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
+The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
 The post; its accessories are the table beams, rails and clamps	Paalu; sen tarvikkeita ovat pöydän palkit, kiskot ja kiinnittimet
+The pre-planning plugin is switched off	Esisuunnittelun laajennus on poistettu käytöstä
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
@@ -2703,6 +2707,8 @@ The wires get the free cores of the cable in order (left to right)	Johdot saavat
 The wires of the connection take these values again	Yhteyden johdot saavat nämä arvot uudelleen
 Their places, sizes and busbars are set in the Buildings pane.	Niiden paikat, mitat ja kiskot asetetaan Rakennukset-paneelissa.
 Theme	Teema
+There are several planned devices {} in the segment: change the tag of one of them	Segmentissä on useita suunniteltuja laitteita {}: muuta yhden niistä tunnusta
+There are several segments {}: rename one of them	Segmenttejä {} on useita: nimeä yksi niistä uudelleen
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 Thickness	Paksuus
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
@@ -2775,6 +2781,10 @@ Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
 Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
+Upgrade	Muunna
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilytetään nimellä {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilyy ennallaan.
 Upload	Lataa palvelimelle
 Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
@@ -3013,7 +3023,6 @@ not translated into {}	ei käännetty kielelle {}
 only here: taking over removes it	vain täällä: käyttöönotto poistaa sen
 only there: taking over adds it	vain siellä: käyttöönotto lisää sen
 own class	oma luokka
-page {}	sivu {}
 part number	osanumero
 part {} not found	osaa {} ei löytynyt
 per designation (&EFS/1 and &EMA/1)	tunnuksittain (&EFS/1 ja &EMA/1)
@@ -3239,6 +3248,7 @@ x y	x y
 {} warnings	Varoituksia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Projektia {} on sillä välin muutettu projektipalvelimella. Syöttämäsi tiedot säilyvät; luo kopio uudelleen, jotta nykyinen tallennettu tila kopioidaan.
 {} was imported into the parts database; its page no longer exists	{} tuotiin osatietokantaan; sen sivua ei enää ole
+{} was not opened: the original could not be kept.	Tiedostoa {} ei avattu: alkuperäistä ei voitu säilyttää.
 {} windows	{} ikkunaa
 {} wire pieces joined	{} johdonpalaa yhdistetty
 {} wires are cores of the cable	{} johtoa on kaapelin johtimia

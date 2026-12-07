@@ -34,6 +34,7 @@ A section number must not be empty or contain a dot	구역 번호는 비어 있�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	인터록된 접촉기로 양방향 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	스타로 기동하고 델타로 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	직입 기동하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 단자 다이어그램, 연결 목록, 장치 목록 및 자재 명세서
+A title block needs a name	표제란에는 이름이 필요합니다
 A value expected at the end of the program	프로그램 끝에 값이 필요합니다
 A value expected instead of {}	{} 대신 값이 필요합니다
 A variable needs a name	변수에는 이름이 필요합니다
@@ -336,6 +337,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	동바 {}: {} mm�
 Copper bar {}: {} mm are too thick for {}	동바 {}: {} mm는 {}에 비해 너무 두껍습니다
 Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}개가 필요합니다
 Copper-bonded steel	동피복강
+Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	페이지 {}의 모서리가 연결선과 맞지 않습니다: 두 방향에 각각 하나의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
@@ -1066,11 +1068,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘�
 New own item of the visual inspection	외관 검사의 새 자체 항목
 Nibbling	니블링
 No connection {}	연결 {} 없음
+No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
 No known column in the header row	머리글 행에 알려진 열이 없습니다
+No layer {}	레이어 {} 없음
 No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No page with id {}	ID가 {}인 페이지가 없습니다
@@ -1853,6 +1857,7 @@ The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업�
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	이 프로젝트는 파일 형식 {}이며 더 새로운 버전의 OpenECraft로 작성되었습니다. 이 버전({})은 파일 형식 {}까지 열 수 있습니다. 열려면 OpenECraft를 업데이트하세요.
+The project is in the older file format {}: upgrade it first	프로젝트가 이전 파일 형식 {}입니다: 먼저 업그레이드하세요
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	나란히 연결된 두 개의 자립형 외함에 설치된 펌프장: 부스바 시스템, 레일과 덕트, 도어 장치와 손잡이, 필터 팬, 조명, PE 바, 케이블 글랜드, 케이블 통로, 외함 기후 계산, 덕트 충전율 및 3D 라우팅.
@@ -1864,7 +1869,6 @@ The revision is not approved	개정이 승인되지 않았습니다
 The revision is not in review	개정이 검토 중이 아닙니다
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
 The row lies on a released page	행이 릴리스된 페이지에 있습니다
-The scheme needs a name	스키마에는 이름이 필요합니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
@@ -2223,6 +2227,7 @@ yellow	노랑
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
@@ -2230,6 +2235,8 @@ yellow	노랑
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
+{} is not a column of the report	{}은(는) 보고서의 열이 아닙니다
+{} is not a column of the scheme	{}은(는) 스키마의 열이 아닙니다
 {} is not a name	{}은(는) 이름이 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다

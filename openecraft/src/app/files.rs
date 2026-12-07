@@ -3,6 +3,27 @@ use crate::jobs::{Job, Outcome};
 use openecraft_ui::part_editor as pe;
 pub(crate) use openecraft_panes::app::files::*;
 
+/// Opens the project of an [`Upgrade`].
+pub(super) type OpenUpgraded = Box<dyn FnOnce(&mut App, &egui::Context)>;
+
+/// A project of an older file format that opens once the user agrees to upgrade it (D-R5).
+pub(super) struct Upgrade {
+    /// The file or folder, as the question names it.
+    pub(super) name: String,
+    pub(super) conv: openecraft_core::archive::Conversion,
+    pub(super) keep: Keep,
+    /// The question, filled in by `ask_upgrade`.
+    pub(super) question: String,
+    /// Told when the project opens without a conversion; none tells nothing (start-up).
+    pub(super) note: Option<String>,
+    /// The file or folder the browser opened it from: kept while the question waits.
+    pub(super) handle: Option<openecraft_ui::io::Handle>,
+    /// Opens the project (Upgrade).
+    pub(super) open: OpenUpgraded,
+    /// Leaves it unopened (Cancel).
+    pub(super) decline: fn(&mut App),
+}
+
 impl App {
     pub(super) fn suggested_name(&self, ext: &str) -> String {
         let base: String = self
@@ -16,6 +37,8 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
+        // A name being typed is saved too.
+        self.forms_rename_typed(ctx);
         // The record of the counter before the files that hold the new ids: without it
         // the working copy is not written (a copy saved as a new file does not need it).
         if let (Err(e), false) = (self.session.keep_counter(), save_as) {
@@ -117,8 +140,48 @@ impl App {
     /// The files and folders the browser opened that are still needed: the place
     /// Save writes to and the one a folder picker starts at.
     pub(super) fn release_handles(&self) {
-        let keep: Vec<_> = self.web_target.as_ref().map(io::WebTarget::handle).into_iter().chain(self.pick_folder.as_ref().and_then(|(_, start)| *start)).collect();
+        let keep: Vec<_> = self.web_target.as_ref().map(io::WebTarget::handle).into_iter()
+            .chain(self.pick_folder.as_ref().and_then(|(_, start)| *start))
+            .chain(self.upgrade.pending().and_then(|u| u.handle))
+            .collect();
         openecraft_ui::io::keep_handles(&keep);
+    }
+
+    /// Opens `up` at once when it is of the current format, otherwise asks first whether to
+    /// upgrade it (`upgrade_window`). One whose original has no place is not opened. A
+    /// question still waiting (one of the start-up) is dropped: another project is opened.
+    pub(super) fn ask_upgrade(&mut self, ctx: &egui::Context, mut up: Upgrade) {
+        self.upgrade.cancel();
+        if up.conv.converted() {
+            match up.keep.question(&up.name, up.conv.from) {
+                Ok(question) => up.question = question,
+                Err(e) => return self.not_kept(ctx, up, e),
+            }
+        }
+        if let Some(up) = self.upgrade.request(up.conv.converted(), up) {
+            self.agree_upgrade(ctx, up);
+        }
+    }
+
+    /// The original of `up` could not be kept (`e`): it is not opened.
+    fn not_kept(&mut self, ctx: &egui::Context, up: Upgrade, e: String) {
+        (up.decline)(self);
+        self.notify_failure(ctx, tr_fmt!("{} was not opened: the original could not be kept.", io::short_name(&up.name)), e);
+    }
+
+    /// Upgrade: the original is kept, then the project opens. One whose original could
+    /// not be kept is not opened, its next save would write over the only original.
+    pub(super) fn agree_upgrade(&mut self, ctx: &egui::Context, up: Upgrade) {
+        match up.keep.keep(&up.conv) {
+            // Told first: what opening warns of comes after it.
+            Ok(note) => {
+                if let Some(note) = note.or(up.note) {
+                    self.notify_ok(ctx, note);
+                }
+                (up.open)(self, ctx);
+            }
+            Err(e) => self.not_kept(ctx, up, e),
+        }
     }
 
     /// Saves the project as a split project: a folder of small files for version
@@ -482,7 +545,7 @@ impl App {
     /// the web editor. Unsaved work of the last session is asked about first.
     pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
         match code.map(openecraft_core::share::project) {
-            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }
@@ -603,10 +666,10 @@ impl App {
             Purpose::OutputTarget => self.output_reports(ctx, &loaded),
             Purpose::Aml | Purpose::DeviceDescription => self.plc_file_loaded(ctx, loaded.purpose, &loaded.name, &loaded.text()),
             Purpose::StructureTemplate => match structure::Structures::from_json(&loaded.text()) {
-                Ok(file) => {
-                    let n = self.session.prj.legacy_mut().structures.merge(&file);
-                    self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
-                }
+                Ok(file) => match super::structure_ui::structure_step(&mut self.session, &self.plugins, super::structure_ui::Step::MergeTemplate(Box::new(file))) {
+                    Ok(text) => self.notify(ctx, text.unwrap_or_default()),
+                    Err(e) => self.notify_error(ctx, e),
+                },
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::Document => self.load_document(ctx, &loaded),
@@ -777,16 +840,21 @@ impl App {
             };
             return match opened {
                 Ok((prj, conv, target)) => {
-                    self.opened = None;
-                    self.replace_project(prj, None);
-                    if target.is_some() {
-                        self.session.file_name = Some(io::short_name(&loaded.name).to_string());
-                        self.session.work_on_copy();
-                        self.session.mark_saved();
-                    }
-                    self.web_target = target;
-                    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(&loaded.name)));
-                    self.notify_ok(ctx, note);
+                    let name = loaded.name.clone();
+                    // A folder picked in the browser has no place beside it for a copy.
+                    let keep = if target.is_some() { Keep::Overwrites } else { Keep::Stays };
+                    let open = Box::new(move |app: &mut App, _: &egui::Context| {
+                        app.opened = None;
+                        app.replace_project(prj, None);
+                        if target.is_some() {
+                            app.session.file_name = Some(io::short_name(&name).to_string());
+                            app.session.work_on_copy();
+                            app.session.mark_saved();
+                        }
+                        app.web_target = target;
+                    });
+                    let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
+                    self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle: loaded.handle, open, decline: |_| {} });
                 }
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
             };
@@ -798,24 +866,32 @@ impl App {
         match io::open_project(&loaded.name, &loaded.bytes) {
             Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
                 let merged = io::changed_note(&prj, &changed);
-                self.opened = tracked;
-                let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
+                let keep = match loaded.handle {
+                    Some(_) => Keep::Overwrites,
+                    None if is_archive || !openecraft_ui::io::has_file_system() => Keep::Stays,
+                    None => Keep::Backup(loaded.name.clone(), std::mem::take(&mut loaded.bytes)),
+                };
                 // An archive is opened like a new project: saving writes a project file.
                 // Opened in the browser with a handle, saving writes it back.
                 let file = (!is_archive).then(|| loaded.name.clone());
-                if new_window {
-                    self.open_project_window(prj, file);
-                } else {
-                    self.replace_project(prj, file);
-                    if let Some(handle) = loaded.handle {
-                        self.session.file_name = Some(loaded.name.clone());
-                        self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                let (name, handle) = (loaded.name.clone(), loaded.handle);
+                let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
+                    app.opened = tracked;
+                    if new_window {
+                        app.open_project_window(prj, file);
+                    } else {
+                        app.replace_project(prj, file);
+                        if let Some(handle) = handle {
+                            app.session.file_name = Some(name);
+                            app.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                        }
                     }
-                }
-                self.notify_ok(ctx, note);
-                if let Some(merged) = merged {
-                    self.notify_warning(ctx, merged);
-                }
+                    if let Some(merged) = merged {
+                        app.notify_warning(ctx, merged);
+                    }
+                });
+                let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
+                self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle, open, decline: |_| {} });
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
         }

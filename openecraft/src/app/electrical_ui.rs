@@ -111,8 +111,8 @@ impl App {
             }),
             Action::AddRuleSet => {
                 self.electrical_step("rule_sets", |el| {
-                    let n = el.rule_sets.len() + 1;
-                    el.rule_sets.push(RuleSet { name: tr_fmt!("Rule set {}", n), active: true, ..Default::default() });
+                    let name = new_rule_set_name(&el.rule_sets);
+                    el.rule_sets.push(RuleSet { name, active: true, ..Default::default() });
                 });
                 self.electrical_ui.rule_set = self.session.prj.electrical.rule_sets.len().checked_sub(1);
             }
@@ -452,6 +452,12 @@ impl App {
             Err(e) => self.notify_error(ctx, e),
         }
     }
+}
+
+/// The name of a new rule set: the first `Rule set {n}` none of `sets` has, as the name is the key
+/// of its library file (a repeated name keeps the rule sets in their record).
+fn new_rule_set_name(sets: &[RuleSet]) -> String {
+    (1..).map(|n| tr_fmt!("Rule set {}", n)).find(|name| !sets.iter().any(|r| &r.name == name)).unwrap_or_default()
 }
 
 #[cfg(test)]

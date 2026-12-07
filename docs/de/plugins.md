@@ -4,7 +4,7 @@ OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hin
 
 | Erweiterung | Was sie ist | Editor | Kommandozeile / MCP |
 | --- | --- | --- | --- |
-| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
+| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
 | Prüfung | fügt der Projektprüfung Meldungen hinzu | Bereich *Meldungen* | `check` |
 | Bericht | aus dem Projekt erzeugte Tabelle | Bereich *Berichte*, Berichtsseiten und Auswertungsblöcke | `report --kind <name>` |
 | Exporter | aus dem Projekt erzeugte Datei | *Datei › Export* | `export --format <name>` |
@@ -19,8 +19,8 @@ kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie al
 `--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
 sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
 Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
-`project_imports` liest die Projekte von Elektroplanung (`.epr`) und nennt die Blätter,
-die nicht auf ihre Seite passen.
+`project_imports` liest die Projekte von Elektroplanung (`.epr`) und die Projektexporte von EPLAN (`.epj`); bei
+`.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.
 
 Ein Prompt (`Registry::prompt`) ist eine häufige Aufgabe für einen KI-Assistenten: Sein
 Text, für das Modell und auf Englisch, wird aus dem Projekt und den Parametern des
@@ -835,8 +835,9 @@ Deckblatt zeigt: über dem Projektnamen oder eingepasst in `info.cover_logo` (`x
 gegen den Uhrzeigersinn) und `width_factor` an (0,1 … 10, weggelassen: 1). Die Platzhalter `{page.previous}`, `{page.next}` und
 `{rev.N.name|date|author|description}` (N-letzte freigegebene Revision) werden wie die
 anderen gefüllt. Die gemeinsamen Befehle `list_title_blocks`, `set_title_block`
-(Elemente als `items: {"items": [...]}`), `delete_title_block`,
-`set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
+(Elemente als `items: {"items": [...]}`), `rename_title_block` (die Seiten, Seitenvorlagen, Plotrahmen und Seitentypen, die
+das Schriftfeld gewählt haben, folgen), `delete_title_block` (sie erhalten den
+Standard), `set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
 DXF-Zeichnung) und `set_page` (`title_block`) bearbeiten sie; die Kommandozeile fügt
 `add_title_block_image` und `set_project_info` (`logo`) für Bilddateien und
 `title_block_from_file` für ein aus einer DXF- oder DWG-Datei gelesenes Schriftfeld

@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Будівля {} у x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Будівля {} у x {} м, z {} м, повернута на {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Будівля {} у x {} м, z {} м, повернута на {}°: вона стоїть за межею ділянки
 Built-in frames cannot be changed; copy one to adapt it.	Вбудовані рамки не можна змінити; скопіюйте рамку, щоб адаптувати її.
-Built-in scheme: copy it to change it.	Вбудована схема: скопіюйте її, щоб змінити.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Вбудовані основні написи доступні лише для читання – скористайтеся «Копіювати як новий», щоб створити власний.
 Bundle Ø	Ø пучка
 Bus	Шина
@@ -807,6 +806,7 @@ Each example builds on the one before and shows more of the features.	Кожен
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
 Each request can still be taken back with one undo or Restore	Кожен запит і надалі можна скасувати одним скасуванням або кнопкою «Відновити»
 Earlier in the order of the pages	Раніше в порядку сторінок
+Earlier versions of OpenECraft cannot open the upgraded project.	Попередні версії OpenECraft не можуть відкрити перетворений проєкт.
 Earth electrodes	Заземлювачі
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлювачі будівлі (фундаментний і кільцевий, вертикальні заземлювачі клацанням на ситуаційному плані) та її блискавкозахист із блискавкоприймальними стрижнями, встановленими клацанням на дахах
 Earth fault	Замикання на землю
@@ -1410,6 +1410,7 @@ Move left	Перемістити ліворуч
 Move left in the 3D view (held)	Рухатися ліворуч у 3D-вигляді (утримувати)
 Move page down	Перемістити сторінку вниз
 Move page up	Перемістити сторінку вгору
+Move right	Перемістити праворуч
 Move right in the 3D view (held)	Рухатися праворуч у 3D-вигляді (утримувати)
 Move selection by	Перемістити вибране на
 Move selection by…	Перемістити вибране на…
@@ -1770,7 +1771,6 @@ Pages and templates using the frame follow	Сторінки й шаблони з
 Pages of revision {}	Сторінки ревізії {}
 Pages of the selected block	Сторінки вибраного блоку
 Pages sorted by designation	Сторінки відсортовані за позначенням
-Pages using it get the project default	Сторінки, які його використовують, отримують стандарт проєкту
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
 Pairs in schematic order (1-2, 3-4 …)	Пари в порядку схеми (1-2, 3-4 …)
 Pan the 3D view	Зсувати 3D-вигляд
@@ -2264,6 +2264,7 @@ Section, exploded view and dimensions below belong to view 1.	Розріз, ро
 See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
 Segment {}	Сегмент {}
+Segment {} shares its id with another segment and cannot be changed here	Сегмент {} має той самий ID, що й інший сегмент, і його не можна змінити тут
 Segments	Ділянки
 Segregation	Розділення
 Segregation factor	Коефіцієнт розділення
@@ -2608,14 +2609,17 @@ The page shown goes along with the request	Показана сторінка д�
 The page type, plot frame, title block, structure, description and the whole content are saved.	Зберігаються тип сторінки, рамка аркуша, основний напис, структура, опис і весь вміст.
 The pages are already in the order of their designation	Сторінки вже розташовані в порядку їхнього позначення
 The pages it generated stay	Згенеровані ним сторінки залишаються
+The pages, page templates, plot frames and page types that chose it get the default	Сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
+The plugin of wiring is switched off	Плагін монтажу проводів вимкнено
 The point's coordinates in the coordinate reference system	Координати точки в системі координат
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі
+The pre-planning plugin is switched off	Плагін попереднього планування вимкнено
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Програма, яку ПЛК виконує в симуляції (структурований текст), та його входи, виходи і змінні для спостереження й задавання вручну
 The project changed since the search.	Проєкт змінився після пошуку.
 The project check	Перевірка проєкту
@@ -2662,6 +2666,8 @@ The wires get the free cores of the cable in order (left to right)	Провод�
 The wires of the connection take these values again	Проводи з’єднання знову беруть ці значення
 Their places, sizes and busbars are set in the Buildings pane.	Їхні місця, розміри й шини задаються на панелі «Будівлі».
 Theme	Тема
+There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
+There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:
 Thickness	Товщина
 Thinner air needs more air flow	Розріджене повітря потребує більшої витрати повітря
@@ -2732,6 +2738,10 @@ Update {} changed macros	Оновити змінені макроси ({})
 Updates	Оновлення
 Updates the project parts with the current database data	Оновлює вироби проєкту поточними даними бази даних
 Updating the 3D routing	Оновлення 3D-прокладання
+Upgrade	Перетворити
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Перетворити {} з формату файлу {} на {}? Оригінал зберігається як {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Перетворити {} з формату файлу {} на {}? Оригінал залишається без змін.
 Upload	Вивантажити
 Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
@@ -2968,7 +2978,6 @@ not translated into {}	не перекладено мовою {}
 only here: taking over removes it	лише тут: перенесення вилучає його
 only there: taking over adds it	лише там: перенесення додає його
 own class	власний клас
-page {}	сторінка {}
 part number	номер виробу
 part {} not found	виріб {} не знайдено
 per designation (&EFS/1 and &EMA/1)	за позначеннями (&EFS/1 і &EMA/1)
@@ -3193,6 +3202,7 @@ x y	x y
 {} warnings	Попереджень: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тим часом {} було змінено на сервері проєктів. Введене вами збережено; створіть копію ще раз, щоб скопіювати поточний збережений стан.
 {} was imported into the parts database; its page no longer exists	{} імпортовано до бази даних виробів; його сторінки більше немає
+{} was not opened: the original could not be kept.	{} не відкрито: не вдалося зберегти оригінал.
 {} windows	Вікон: {}
 {} wire pieces joined	Об’єднано відрізків проводів: {}
 {} wires are cores of the cable	Проводів, які є жилами кабелю: {}

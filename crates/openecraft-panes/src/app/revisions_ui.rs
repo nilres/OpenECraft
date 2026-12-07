@@ -4,8 +4,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use crate::session::Session;
-use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
-use openecraft_core::model::Project;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::revision::{self, Status};
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
@@ -301,7 +300,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
 pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, step: Step) -> Option<Result<String, String>> {
     match step {
         // By index: old files repeat page ids.
-        Step::LockPage(page, locked) => edit(session, "lock_page", |prj| {
+        Step::LockPage(page, locked) => super::edit_copy(session, "lock_page", |prj| {
             if let Some(pg) = prj.pages.get_mut(page) {
                 pg.locked = locked;
             }
@@ -309,7 +308,7 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
         })
         .err()
         .map(Err),
-        Step::LockAll(locked) => edit(session, "lock_pages", |prj| {
+        Step::LockAll(locked) => super::edit_copy(session, "lock_pages", |prj| {
             prj.pages.iter_mut().for_each(|pg| pg.locked = locked);
             Ok(())
         })
@@ -317,7 +316,7 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
         .map(Err),
         Step::Create => {
             let name = st.name.trim().to_string();
-            let result = edit(session, "create_revision", |prj| {
+            let result = super::edit_copy(session, "create_revision", |prj| {
                 revision::create(prj, &name, &st.date, &st.author, &st.description, st.lock);
                 Ok(())
             });
@@ -330,13 +329,13 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
         Step::Revision(i, action) => {
             let name = session.prj.revisions.get(i)?.name.clone();
             Some(match action {
-                Action::Submit => edit(session, "submit_revision", |prj| revision::submit(prj, i)).map(|_| tr_fmt!("Revision {} submitted for review", name)),
-                Action::Withdraw => edit(session, "withdraw_revision", |prj| {
+                Action::Submit => super::edit_copy(session, "submit_revision", |prj| revision::submit(prj, i)).map(|_| tr_fmt!("Revision {} submitted for review", name)),
+                Action::Withdraw => super::edit_copy(session, "withdraw_revision", |prj| {
                     revision::withdraw(prj, i);
                     Ok(())
                 })
                 .map(|_| tr_fmt!("Revision {} withdrawn", name)),
-                Action::Discard => edit(session, "discard_revision", |prj| {
+                Action::Discard => super::edit_copy(session, "discard_revision", |prj| {
                     revision::discard(prj, i);
                     Ok(())
                 })
@@ -346,14 +345,14 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
                 }),
                 Action::Decide(approved) => {
                     let date = openecraft_ui::io::today();
-                    let result = edit(session, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, st.note.trim()));
+                    let result = super::edit_copy(session, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, st.note.trim()));
                     // The note is kept for another try when the decision was not recorded.
                     result.map(|_| {
                         st.note.clear();
                         if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) }
                     })
                 }
-                Action::Release => edit(session, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
+                Action::Release => super::edit_copy(session, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
             })
         }
     }
@@ -366,15 +365,4 @@ pub fn open_workflow(session: &mut Session, after: revision::Workflow) {
         // Made from the project's own field: the op fits.
         _ = session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::workflow(session.prj.workflow.clone()), FieldValue::workflow(after)))]);
     }
-}
-
-/// Changes the project by `f` as one undo step named `command`, made of the typed ops of what it did; when `f`
-/// fails or the ops do not fit nothing changes and the error is given.
-pub fn edit(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(Origin::Editor, command, |prj| {
-        let mut next = prj.clone();
-        f(&mut next)?;
-        // Where old files repeat page ids, the pages are set whole.
-        Ok(engine::diff(prj, &next))
-    })
 }

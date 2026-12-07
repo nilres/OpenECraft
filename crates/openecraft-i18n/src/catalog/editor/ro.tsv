@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Clădirea {} la x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Clădirea {} la x {} m, z {} m, rotită cu {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Clădirea {} la x {} m, z {} m, rotită cu {}°: se află în afara limitei terenului
 Built-in frames cannot be changed; copy one to adapt it.	Chenarele integrate nu pot fi modificate; copiați unul pentru a-l adapta.
-Built-in scheme: copy it to change it.	Schemă integrată: copiați-o pentru a o modifica.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Cartușele integrate sunt doar în citire – folosiți „Copiere ca nou” pentru a crea unul propriu.
 Bundle Ø	Ø mănunchi
 Bus	Magistrală
@@ -808,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Fiecare ex
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
+Earlier versions of OpenECraft cannot open the upgraded project.	Versiunile anterioare ale OpenECraft nu pot deschide proiectul convertit.
 Earth electrodes	Prize de pământ
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Prizele de pământ ale unei clădiri (de fundație și inelare, electrozi verticali plasați cu clic în planul de situație) și protecția ei contra trăsnetului cu tijele de captare plasate cu clic pe acoperișuri
 Earth fault	Punere la pământ
@@ -1411,6 +1411,7 @@ Move left	Mutare la stânga
 Move left in the 3D view (held)	Deplasare la stânga în vederea 3D (ținut apăsat)
 Move page down	Mutare pagină în jos
 Move page up	Mutare pagină în sus
+Move right	Mutare la dreapta
 Move right in the 3D view (held)	Deplasare la dreapta în vederea 3D (ținut apăsat)
 Move selection by	Mutare selecție cu
 Move selection by…	Mutare selecție cu…
@@ -1771,7 +1772,6 @@ Pages and templates using the frame follow	Paginile și șabloanele care foloses
 Pages of revision {}	Paginile reviziei {}
 Pages of the selected block	Paginile blocului selectat
 Pages sorted by designation	Pagini sortate după denumire
-Pages using it get the project default	Paginile care îl folosesc primesc valoarea implicită a proiectului
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
 Pan the 3D view	Deplasarea vederii 3D
@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Secțiunea, vedere
 See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
 Segment {}	Segmentul {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
 Segments	Segmente
 Segregation	Separare
 Segregation factor	Factor de separare
@@ -2609,14 +2610,17 @@ The page shown goes along with the request	Pagina afișată însoțește cererea
 The page type, plot frame, title block, structure, description and the whole content are saved.	Se salvează tipul paginii, chenarul, cartușul, structura, descrierea și întregul conținut.
 The pages are already in the order of their designation	Paginile sunt deja în ordinea denumirii lor
 The pages it generated stay	Paginile generate de acesta rămân
+The pages, page templates, plot frames and page types that chose it get the default	Paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
 The plastic covers of all panels of the field grids of every enclosure	Capacele din plastic ale tuturor câmpurilor grilelor fiecărei carcase
 The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
+The plugin of wiring is switched off	Pluginul cablării este dezactivat
 The point's coordinates in the coordinate reference system	Coordonatele punctului în sistemul de coordonate de referință
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
+The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
@@ -2663,6 +2667,8 @@ The wires get the free cores of the cable in order (left to right)	Conductoarele
 The wires of the connection take these values again	Conductoarele conexiunii preiau din nou aceste valori
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
+There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
+There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 Thickness	Grosime
 Thinner air needs more air flow	Aerul mai rarefiat necesită un debit de aer mai mare
@@ -2733,6 +2739,10 @@ Update {} changed macros	Actualizare {} macro-uri modificate
 Updates	Actualizări
 Updates the project parts with the current database data	Actualizează articolele proiectului cu datele actuale din baza de date
 Updating the 3D routing	Se actualizează pozarea 3D
+Upgrade	Convertire
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertiți {} din formatul de fișier {} în {}? Salvarea suprascrie originalul: nu se păstrează nicio copie de siguranță.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Convertiți {} din formatul de fișier {} în {}? Originalul se păstrează ca {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Convertiți {} din formatul de fișier {} în {}? Originalul rămâne neschimbat.
 Upload	Încărcare
 Upload database ({})	Încărcare bază de date ({})
 Upload selected part	Încărcare articol selectat
@@ -2969,7 +2979,6 @@ not translated into {}	netradus în {}
 only here: taking over removes it	doar aici: preluarea îl elimină
 only there: taking over adds it	doar acolo: preluarea îl adaugă
 own class	clasă proprie
-page {}	pagina {}
 part number	număr de articol
 part {} not found	articolul {} nu a fost găsit
 per designation (&EFS/1 and &EMA/1)	pe denumire (&EFS/1 și &EMA/1)
@@ -3194,6 +3203,7 @@ x y	x y
 {} warnings	Avertismente: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Între timp, {} a fost modificat pe serverul de proiecte. Ce ați introdus se păstrează; creați din nou copia pentru a copia starea salvată curentă.
 {} was imported into the parts database; its page no longer exists	{} a fost importat în baza de date de articole; pagina sa nu mai există
+{} was not opened: the original could not be kept.	{} nu a fost deschis: originalul nu a putut fi păstrat.
 {} windows	{} ferestre
 {} wire pieces joined	{} segmente de conductor unite
 {} wires are cores of the cable	{} conductoare sunt fire ale cablului

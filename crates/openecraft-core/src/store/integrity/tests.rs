@@ -22,17 +22,43 @@ fn map(entries: &[(&str, &str)]) -> BTreeMap<String, String> {
     entries.iter().map(|(p, h)| (p.to_string(), h.to_string())).collect()
 }
 
+/// Hashes of both kinds; the SHA-256 ones in upper case, to tell them apart.
+fn folded(entries: &[(&str, &str)]) -> Folded {
+    let sha = entries.iter().map(|(p, h)| (*p, h.to_uppercase())).collect::<Vec<_>>();
+    Folded { hashes: map(&sha.iter().map(|(p, h)| (*p, h.as_str())).collect::<Vec<_>>()), blake3: map(entries) }
+}
+
 #[test]
 fn changed_files_are_those_that_differ_from_the_record() {
-    let recorded = map(&[("project.json", "a"), ("pages/1.json", "b"), ("pages/2.json", "c")]);
-    let read = map(&[("project.json", "a"), ("pages/1.json", "B"), ("pages/3.json", "d"), ("documents/x.pdf", "")]);
+    let recorded = folded(&[("project.json", "a"), ("pages/1.json", "b"), ("pages/2.json", "c")]);
+    let read = folded(&[("project.json", "a"), ("pages/1.json", "x"), ("pages/3.json", "d"), ("documents/x.pdf", "")]);
     assert_eq!(changed(Some(&recorded), &read), ["pages/1.json", "pages/2.json", "pages/3.json"]);
     assert!(changed(Some(&recorded), &recorded).is_empty());
     // Without a record nothing is known.
     assert!(changed(None, &read).is_empty());
     let json = hashes_json(&read);
     assert!(!json.contains("documents/") && json.contains("pages/3.json"));
-    assert_eq!(serde_json::from_str::<Folded>(&json).unwrap().hashes.len(), 3);
+    let back = serde_json::from_str::<Folded>(&json).unwrap();
+    assert_eq!((back.hashes.len(), back.blake3.len()), (3, 3));
+    assert_eq!(back.hashes["pages/1.json"], "X");
+}
+
+#[test]
+fn a_record_of_a_build_before_blake3_is_compared_by_sha256() {
+    // Such a build wrote only the SHA-256 hashes.
+    let old = Folded { blake3: BTreeMap::new(), ..folded(&[("project.json", "a"), ("pages/1.json", "b")]) };
+    let json = serde_json::to_string(&old).unwrap();
+    assert!(!json.contains("blake3"), "{json}");
+    let recorded: Folded = serde_json::from_str(&json).unwrap();
+    let read = folded(&[("project.json", "a"), ("pages/1.json", "c")]);
+    assert_eq!(changed(Some(&recorded), &read), ["pages/1.json"]);
+    // A build before reads a record of this one by its SHA-256 hashes, which stay.
+    #[derive(Deserialize)]
+    struct Before {
+        hashes: BTreeMap<String, String>,
+    }
+    let before: Before = serde_json::from_str(&hashes_json(&read)).unwrap();
+    assert_eq!(before.hashes, read.hashes);
 }
 
 fn backup(generator: &str, archived: &str, keep_until: &str) -> archive::Manifest {

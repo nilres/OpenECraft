@@ -37,7 +37,7 @@ pasos siguientes se pueden probar en él.
 - El primer *Archivo › Guardar* de un proyecto nuevo escribe, en la versión de escritorio, una **carpeta de proyecto** `Name.oecproj` (la carpeta contiene el archivo `Name.oecproj` con el nombre, el formato
   de archivo, el ID del proyecto y las normas, `project.json`, las carpetas `pages`,
   `data`, `documents` para los archivos incrustados, `models` y, cuando el proyecto las
-  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página y capa en
+  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en
   `library/general/<kind>/`). Después, una carpeta de proyecto se guarda con cada cambio, también al deshacer y rehacer: ya no hay nada que guardar, y *Archivo › Guardar como…* escribe una
   carpeta nueva. Esa carpeta es un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano (en el gestor de archivos) conserva el ID de su original: si se abre mientras el original sigue donde este ordenador lo abrió por última vez, el editor pregunta si la copia recibe un nuevo ID de proyecto (*Dar nuevo ID*) o lo conserva (*Conservar*, para una copia que ha de continuar como el mismo proyecto); *Archivo › Información del proyecto › Nuevo ID de proyecto* da uno más tarde. Por una carpeta movida no se pregunta, ni por ninguna carpeta dentro de un árbol de trabajo de git, donde una copia no se distingue de un clon. La carpeta que este ordenador abrió primero cuenta como el original. *Archivar proyecto…* (`.oecz`) empaqueta la carpeta, con sus archivos
   `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos
@@ -91,7 +91,8 @@ pasos siguientes se pueden probar en él.
   P&ID, plano de instalación, …), macros, dispositivos a partir de artículos y funciones
   no colocadas; `*` y `?` son comodines. Haga clic en una entrada y después en la página
   para colocarla. La colocación continúa hasta Esc o un clic derecho. La estrella guarda
-  una entrada entre los favoritos; las usadas por última vez aparecen primero.
+  una entrada entre los favoritos; las usadas por última vez aparecen primero. *Subir* y
+  *Bajar* en el menú contextual de un favorito cambian su orden.
 - R gira y M refleja el símbolo que se está colocando (o la selección). Las teclas se
   pueden cambiar en *Archivo › Ajustes › Teclas y gestos*, igual que los botones del
   ratón y los modificadores.
@@ -249,4 +250,5 @@ comandos (`cargo run -p openecraft-cli -- help`) y el servidor MCP para agentes 
 (`openecraft-cli mcp`) ofrecen los mismos comandos, comprobaciones, informes y
 exportaciones, y los plugins añaden los suyos (véase [plugins.md](plugins.md)); en el
 editor están en *Plugins › Comandos de plugin*, donde la estrella fija un comando a la
-pestaña *Plugins*.
+pestaña *Plugins*; *Subir* / *Bajar* junto a un favorito fijan el orden de la pestaña
+*Plugins*.

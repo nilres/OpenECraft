@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Byggnad {} vid x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Byggnad {} vid x {} m, z {} m, vriden {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Byggnad {} vid x {} m, z {} m, vriden {}°: den står utanför tomtgränsen
 Built-in frames cannot be changed; copy one to adapt it.	Inbyggda ramar kan inte ändras; kopiera en för att anpassa den.
-Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Inbyggda namnrutor är skrivskyddade – använd ”Kopiera som ny” för att skapa en egen.
 Bundle Ø	Knippe-Ø
 Bus	Buss
@@ -808,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Varje exem
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
+Earlier versions of OpenECraft cannot open the upgraded project.	Tidigare versioner av OpenECraft kan inte öppna det konverterade projektet.
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
 Earth fault	Jordfel
@@ -1411,6 +1411,7 @@ Move left	Flytta åt vänster
 Move left in the 3D view (held)	Flytta åt vänster i 3D-vyn (håll ned)
 Move page down	Flytta sidan nedåt
 Move page up	Flytta sidan uppåt
+Move right	Flytta åt höger
 Move right in the 3D view (held)	Flytta åt höger i 3D-vyn (håll ned)
 Move selection by	Flytta markeringen med
 Move selection by…	Flytta markeringen med…
@@ -1771,7 +1772,6 @@ Pages and templates using the frame follow	Sidor och mallar som använder ramen 
 Pages of revision {}	Sidor i revision {}
 Pages of the selected block	Sidor i det markerade blocket
 Pages sorted by designation	Sidor sorterade efter beteckning
-Pages using it get the project default	Sidor som använder den får projektstandarden
 Pages, panel layout and plans	Sidor, skåplayout och planer
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
 Pan the 3D view	Panorera 3D-vyn
@@ -2265,6 +2265,7 @@ Section, exploded view and dimensions below belong to view 1.	Snitt, sprängvy o
 See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segmentet {} har samma id som ett annat segment och kan inte ändras här
 Segments	Avsnitt
 Segregation	Separation
 Segregation factor	Separationsfaktor
@@ -2609,14 +2610,17 @@ The page shown goes along with the request	Den visade sidan följer med förfrå
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.
 The pages are already in the order of their designation	Sidorna är redan i ordning efter sin beteckning
 The pages it generated stay	De sidor det genererade finns kvar
+The pages, page templates, plot frames and page types that chose it get the default	Sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
 The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
+The plugin of wiring is switched off	Inkopplingens plugin är avstängt
 The point's coordinates in the coordinate reference system	Punktens koordinater i referenssystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
+The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
 The project changed since the search.	Projektet har ändrats sedan sökningen.
 The project check	Projektkontrollen
@@ -2663,6 +2667,8 @@ The wires get the free cores of the cable in order (left to right)	Ledningarna f
 The wires of the connection take these values again	Förbindelsens ledningar får de här värdena igen
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
+There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
 Thickness	Tjocklek
 Thinner air needs more air flow	Tunnare luft kräver större luftflöde
@@ -2733,6 +2739,10 @@ Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
 Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
+Upgrade	Konvertera
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertera {} från filformat {} till {}? Originalet sparas som {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Konvertera {} från filformat {} till {}? Originalet förblir oförändrat.
 Upload	Ladda upp
 Upload database ({})	Ladda upp databas ({})
 Upload selected part	Ladda upp markerad artikel
@@ -2969,7 +2979,6 @@ not translated into {}	inte översatt till {}
 only here: taking over removes it	bara här: överföring tar bort det
 only there: taking over adds it	bara där: överföring lägger till det
 own class	egen klass
-page {}	sida {}
 part number	artikelnummer
 part {} not found	artikel {} hittades inte
 per designation (&EFS/1 and &EMA/1)	per beteckning (&EFS/1 och &EMA/1)
@@ -3194,6 +3203,7 @@ x y	x y
 {} warnings	{} varningar
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} har under tiden ändrats på projektservern. Dina inmatningar behålls; skapa kopian igen för att kopiera det nu sparade läget.
 {} was imported into the parts database; its page no longer exists	{} importerades till artikeldatabasen; dess sida finns inte längre
+{} was not opened: the original could not be kept.	{} öppnades inte: originalet kunde inte sparas.
 {} windows	{} fönster
 {} wire pieces joined	{} ledningsdelar sammanslagna
 {} wires are cores of the cable	{} ledningar är ledare i kabeln

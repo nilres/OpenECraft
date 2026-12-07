@@ -110,6 +110,7 @@ const STORE_MODULES: &[&str] = &[
     "crates/openecraft-core/src/store.rs",
     "crates/openecraft-core/src/store/",
     "crates/openecraft-core/src/storage/folder.rs",
+    "crates/openecraft-core/src/storage/stamps.rs",
     "crates/openecraft-core/src/working_copy.rs",
 ];
 
@@ -427,7 +428,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("review", &["geom", "model", "render", "structure", "symbols"]),
     ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "structure"]),
     ("config", &["macros", "model"]),
-    ("macros", &["device_boxes", "model", "ops", "properties", "symbols", "symlib"]),
+    ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
@@ -459,6 +460,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "model", "ops", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["geom", "model", "symbols"]),
+    ("epj", &["frame", "geom", "macros", "model", "ops", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
@@ -474,7 +476,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "fsys", "model", "parallel"]),
+    ("storage", &["archive", "document", "fsys", "model", "objectid", "parallel"]),
     ("store", &["archive", "fsys", "model", "storage", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
@@ -829,13 +831,14 @@ fn the_open_project_is_handed_out_only_through_counted_functions() {
     }
 }
 
-fn listed_writes(list: &str) -> BTreeMap<String, usize> {
+/// The lines `<path> <count>` of the ratchet file `file` (named in the panics).
+fn listed_writes(list: &str, file: &str) -> BTreeMap<String, usize> {
     list.lines()
         .map(str::trim)
         .filter(|l| !l.is_empty() && !l.starts_with('#'))
         .map(|l| {
-            let (path, count) = l.rsplit_once(' ').unwrap_or_else(|| panic!("legacy_writes.txt: `{l}` is not `<path> <count>`"));
-            (path.to_string(), count.parse().unwrap_or_else(|_| panic!("legacy_writes.txt: `{l}` has no count")))
+            let (path, count) = l.rsplit_once(char::is_whitespace).unwrap_or_else(|| panic!("{file}: `{l}` is not `<path> <count>`"));
+            (path.trim_end().to_string(), count.parse().unwrap_or_else(|_| panic!("{file}: `{l}` has no count")))
         })
         .collect()
 }
@@ -867,7 +870,7 @@ fn writes_that_bypass_an_operation_are_on_the_legacy_list() {
         .map(|p| (display(&p), write_sites(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(LEGACY_WRITES));
+    let problems = legacy_write_problems(&found, &listed_writes(LEGACY_WRITES, "legacy_writes.txt"));
     assert!(problems.is_empty(), "write guard (openecraft/src/conventions/legacy_writes.txt):\n{}", problems.join("\n"));
 }
 
@@ -911,7 +914,7 @@ fn the_write_guard_fails_a_new_site_and_a_stale_count() {
         "// s.legacy_mut()",
     ];
     assert_eq!(bypasses.map(write_sites), [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]);
-    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n");
+    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n", "legacy_writes.txt");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("b.rs".to_string(), 1), ("new.rs".to_string(), 1)]);
     let problems = legacy_write_problems(&found, &listed);
     assert_eq!(problems.len(), 2, "{problems:?}");
@@ -988,7 +991,7 @@ fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), tag_text_writes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(TAG_TEXT_WRITES));
+    let problems = legacy_write_problems(&found, &listed_writes(TAG_TEXT_WRITES, "structure_text.txt"));
     assert!(problems.is_empty(), "tag text guard (openecraft/src/conventions/structure_text.txt): set a symbol's tag with `set_tag`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1012,7 +1015,7 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES));
+    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES, "cable_text.txt"));
     assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1040,7 +1043,7 @@ fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES));
+    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES, "layout_text.txt"));
     assert!(problems.is_empty(), "layout text guard (openecraft/src/conventions/layout_text.txt): set the device and owner of an enclosure or panel item with `set_device_tag` / `set_owner_device`:\n{}", problems.join("\n"));
 }
 
@@ -1088,7 +1091,7 @@ fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES));
+    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES, "harness_text.txt"));
     assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
 }
 
@@ -1096,6 +1099,195 @@ fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 fn the_harness_text_guard_counts_writes_and_borrows() {
     assert_eq!(field_text_writes("e.at = x;\nif a.at == b {}\nlet d = &mut e.at;\nf.at.clear();\ng.device = y;", ".at", true), 3);
     assert_eq!(field_text_writes("e.device = x;\nif a.device == b {}\nlet d = &mut e.device;\nf.device.clear();\ng.device_ref = r;", ".device", true), 3);
+}
+
+/// The ratchet of the drawn fields of a page (`graphics_fields.txt`, plan 3.27 / 3.3, PR 7):
+/// the document, shapes, dimensions, images and reference drawings are read and written through
+/// `Page::graphics`, `graphics_mut`, `graphics_ready`, `graphics_if_loaded`, `has_graphics` and
+/// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
+/// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
+/// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
+/// same file (`renumber!(shapes, …)` expands to `pg.shapes`). The readers move crate by crate;
+/// the last part makes the fields private.
+const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
+
+/// Names of the drawn fields of a page.
+const GRAPHICS_FIELDS: [&str; 5] = ["document", "shapes", "dimensions", "images", "ref_drawings"];
+
+/// Holders of fields of the same names that are no page (the last name before the field):
+/// the clipboard (`clip`, `m.clip`, `t.content`, `c` of a macro), levels (`l`, `lv`, `level`),
+/// model views (`m`, `model`, `view`), import results (`r`, `import`), the PDF writer and the
+/// clipboard's own methods (`self`, `d`).
+const OTHER_HOLDERS: [&str; 13] = ["c", "clip", "content", "d", "import", "l", "level", "lv", "m", "model", "r", "self", "view"];
+
+/// A line without its comment and with its string literals emptied.
+fn code_of(line: &str) -> String {
+    let mut out = String::new();
+    let (mut in_string, mut escaped) = (false, false);
+    let mut chars = line.chars().peekable();
+    while let Some(c) = chars.next() {
+        if in_string {
+            match c {
+                _ if escaped => escaped = false,
+                '\\' => escaped = true,
+                '"' => {
+                    in_string = false;
+                    out.push('"');
+                }
+                _ => {}
+            }
+        } else if c == '\'' && (chars.clone().take(2).eq(['"', '\'']) || chars.clone().take(3).eq(['\\', '"', '\''])) {
+            // A quote as a char literal (`'"'`, `'\"'`) opens no string.
+            for c in chars.by_ref() {
+                if c == '\'' {
+                    break;
+                }
+            }
+            out.push_str("''");
+        } else if c == '"' {
+            in_string = true;
+            out.push('"');
+        } else if c == '/' && chars.peek() == Some(&'/') {
+            break;
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// The last name of the holder that ends at `end` of `code`: `pg` of `pg`, `pages` of
+/// `prj.pages[i]`, `clip` of `m.clip`; empty when the line starts with the field.
+fn holder_name(code: &str, end: usize) -> &str {
+    let mut depth = 0;
+    let mut start = end;
+    for (i, c) in code[..end].char_indices().rev() {
+        match c {
+            ']' => depth += 1,
+            '[' if depth > 0 => depth -= 1,
+            _ if depth > 0 => {}
+            c if c.is_alphanumeric() || c == '_' => {}
+            _ => break,
+        }
+        start = i;
+    }
+    let holder = &code[start..end];
+    let last = holder.rsplit('.').next().unwrap_or_default();
+    &last[..last.find('[').unwrap_or(last.len())]
+}
+
+/// Names of the macros a source text defines (`macro_rules! name`).
+fn local_macros(text: &str) -> Vec<String> {
+    text.split("macro_rules!").skip(1).filter_map(|rest| rest.split(|c: char| !(c.is_alphanumeric() || c == '_')).find(|w| !w.is_empty())).map(str::to_string).collect()
+}
+
+/// Direct uses of the drawn fields of a page in a source text (see [`GRAPHICS_FIELD_USES`]).
+fn graphics_field_uses(text: &str) -> usize {
+    let macros: Vec<String> = local_macros(text).into_iter().map(|m| format!("{m}!")).collect();
+    let mut n = 0;
+    let mut in_macro = 0usize;
+    for line in text.lines() {
+        let code = code_of(line);
+        for field in GRAPHICS_FIELDS {
+            let dotted = format!(".{field}");
+            n += code
+                .match_indices(&dotted)
+                .filter(|(i, _)| {
+                    let after = &code[i + dotted.len()..];
+                    !after.starts_with(|c: char| c.is_alphanumeric() || c == '_') && !after.trim_start().starts_with('(') && !OTHER_HOLDERS.contains(&holder_name(&code, *i))
+                })
+                .count();
+        }
+        // The names passed to a macro of the file, from its call to its closing bracket.
+        let mut rest = code.as_str();
+        if in_macro == 0 {
+            let Some(at) = macros.iter().filter_map(|m| code.find(m.as_str()).filter(|&i| !code[..i].ends_with("macro_rules! ")).map(|i| i + m.len())).min() else { continue };
+            rest = &code[at..];
+        }
+        for c in rest.chars() {
+            match c {
+                '(' | '[' | '{' => in_macro += 1,
+                ')' | ']' | '}' => in_macro = in_macro.saturating_sub(1),
+                _ => {}
+            }
+        }
+        n += rest
+            .split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '.'))
+            .filter(|w| GRAPHICS_FIELDS.contains(w))
+            .count();
+    }
+    n
+}
+
+/// What differs between the uses of the drawn fields found and `graphics_fields.txt`.
+fn graphics_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+    let mut problems = Vec::new();
+    for (path, &n) in found {
+        match listed.get(path) {
+            None => problems.push(format!("{path}: {n} direct use(s) of the drawn fields of a page, not on the list: use `graphics()`, `graphics_mut()` or `graphics_ready()` instead; a field of the same name of another type: add its holder to `OTHER_HOLDERS` or the file with its count to graphics_fields.txt")),
+            Some(&l) if n > l => problems.push(format!("{path}: {n} direct uses, {l} listed: do not add direct uses of the drawn fields of a page; a field of the same name of another type: add its holder to `OTHER_HOLDERS` or raise the count in graphics_fields.txt")),
+            Some(&l) if n < l => problems.push(format!("{path}: only {n} direct uses, {l} listed: lower the count in graphics_fields.txt to {n}")),
+            _ => {}
+        }
+    }
+    for (path, &l) in listed {
+        if !found.contains_key(path) {
+            problems.push(format!("{path}: no direct uses left, {l} listed: remove the line from graphics_fields.txt"));
+        }
+    }
+    problems
+}
+
+#[test]
+fn drawn_fields_of_pages_are_reached_through_the_accessors_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), graphics_field_uses(&std::fs::read_to_string(&p).unwrap())))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = graphics_field_problems(&found, &listed_writes(GRAPHICS_FIELD_USES, "graphics_fields.txt"));
+    assert!(problems.is_empty(), "drawn fields guard (openecraft/src/conventions/graphics_fields.txt):\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_drawn_fields_guard_fails_a_new_direct_use_and_a_stale_count() {
+    let text = "for s in &pg.shapes {}\npg.images.push(i);\nlet d = page.document.as_ref();\n// pg.shapes.clear();\nlet g = pg.graphics().shapes();\nx.documents.len();\nlet n = r.shapes_len;\npg.graphics_mut().images_mut().push(i);\nlet r = &mut pg.ref_drawings;\nprj.pages[i].dimensions.clear();";
+    assert_eq!(graphics_field_uses(text), 5, "fields count, accessors and other names do not");
+    let listed = listed_writes("a.rs 1", "graphics_fields.txt");
+    let more = BTreeMap::from([("a.rs".to_string(), graphics_field_uses("pg.shapes.len();\npg.images.len();"))]);
+    assert!(graphics_field_problems(&more, &listed)[0].contains("2 direct uses, 1 listed"));
+    let new = BTreeMap::from([("b.rs".to_string(), graphics_field_uses("let n = page.dimensions.len();"))]);
+    let problem = &graphics_field_problems(&new, &BTreeMap::new())[0];
+    assert!(problem.contains("not on the list") && problem.contains("another type"), "{problem}");
+    let fewer = BTreeMap::from([("a.rs".to_string(), 1)]);
+    assert!(graphics_field_problems(&fewer, &listed_writes("a.rs 2", "graphics_fields.txt"))[0].contains("lower the count"));
+    assert_eq!(graphics_field_uses("pg.graphics().shapes().len();"), 0);
+    assert!(graphics_field_problems(&BTreeMap::new(), &listed)[0].contains("no direct uses left"));
+    assert!(graphics_field_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed).is_empty());
+}
+
+#[test]
+fn the_drawn_fields_guard_skips_comments_strings_and_other_holders() {
+    assert_eq!(graphics_field_uses("let n = pg.graphics().shapes().len(); // was pg.shapes.len()"), 0);
+    assert_eq!(graphics_field_uses("r(\"page.document\", \"x // y\"); let u = \"http://a.images\";"), 0);
+    assert_eq!(graphics_field_uses("let s = \"a\\\" .shapes\"; pg.images.len();"), 1, "an escaped quote stays in the string");
+    assert_eq!(graphics_field_uses("if c == '\"' || c == '\\\"' { pg.shapes.clear(); }"), 1, "a quote as a char literal opens no string");
+    let others = "for s in &clip.shapes {}\nm.clip.shapes = v;\nt.content.shapes.len();\nlevel.ref_drawings.push(r);\nlv.ref_drawings.iter();\nm.dimensions.clear();\nself.images.push(i);\nr.shapes";
+    assert_eq!(graphics_field_uses(others), 0);
+    assert_eq!(graphics_field_uses("prj.pages[page_i].shapes.push(s);\nold.shapes.iter();\n    .shapes\n"), 3);
+    let nested = "x(&prj.pages[a[0]].shapes";
+    assert_eq!(holder_name(nested, nested.find(".shapes").unwrap()), "pages");
+}
+
+#[test]
+fn the_drawn_fields_guard_counts_the_names_passed_to_a_macro_of_the_file() {
+    let renumber = "macro_rules! renumber {\n    ($($list:ident),*) => { $(for x in &mut pg.$list {})* };\n}\nrenumber!(symbols, wires, shapes, dimensions, images, conn_defs);";
+    assert_eq!(graphics_field_uses(renumber), 3);
+    let table = "macro_rules! page_objects { () => {} }\npage_objects!(\n    Symbol(SymbolInst) => symbols,\n    Shape(Shape) => shapes,\n    RefDrawing(RefDrawing) => ref_drawings,\n);\nlet shapes = 1;";
+    assert_eq!(graphics_field_uses(table), 2, "inside the call only");
+    // Macros of other files (`vec!`, `json!`, `format!`) are not followed.
+    assert_eq!(graphics_field_uses("let v = vec![shapes, images];\nformat!(\"{}\", document);"), 0);
 }
 
 #[test]
@@ -1296,7 +1488,7 @@ fn panes_taking_the_app_are_on_the_list() {
         .map(|p| (display(&p), app_panes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = pane_problems(&found, &listed_writes(PANES_ON_APP));
+    let problems = pane_problems(&found, &listed_writes(PANES_ON_APP, "panes_on_app.txt"));
     assert!(problems.is_empty(), "panes on App (openecraft/src/conventions/panes_on_app.txt):\n{}", problems.join("\n"));
 }
 
@@ -1310,7 +1502,7 @@ fn navigator(
 fn start_page(&mut self, ui: &mut egui::Ui) {}
 fn navigator_header(&mut self, ui: &mut egui::Ui) {}";
     assert_eq!(app_panes(text), 3);
-    let listed = listed_writes("a.rs 2\nb.rs 1\n");
+    let listed = listed_writes("a.rs 2\nb.rs 1\n", "panes_on_app.txt");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("new.rs".to_string(), 1)]);
     assert_eq!(pane_problems(&found, &listed).len(), 3);
     assert!(pane_problems(&BTreeMap::from([("a.rs".to_string(), 1), ("b.rs".to_string(), 1)]), &listed)[0].contains("lower the count"));
@@ -1368,4 +1560,12 @@ fn sqlite_dependencies_are_found_in_every_manifest_form() {
     for line in ["# rusqlite was removed", "serde = \"1\"", "name = \"x\" # no rusqlite here"] {
         assert!(!sqlite_dependency(line), "{line}");
     }
+}
+
+#[test]
+fn a_ratchet_list_names_its_file_and_takes_a_tab() {
+    assert_eq!(listed_writes("a.rs\t3", "graphics_fields.txt")["a.rs"], 3);
+    let panic = std::panic::catch_unwind(|| listed_writes("crates/x/src/a.rs", "graphics_fields.txt")).unwrap_err();
+    let message = panic.downcast_ref::<String>().unwrap();
+    assert!(message.starts_with("graphics_fields.txt: "), "{message}");
 }

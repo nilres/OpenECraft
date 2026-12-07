@@ -12,7 +12,7 @@ use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, 
 use openecraft_core::wiring::{self, Mark, Order, Status};
 use openecraft_core::marking;
 use openecraft_core::wirenum;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Wiring;
@@ -110,6 +110,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("remove", Kind::Bool, tr_const!("Remove the scheme from the project")),
         ],
         run: set_marking_scheme,
+    },
+    CtxSpec {
+        name: "move_marking_column",
+        help: tr_const!("Moves a column of a labeling scheme before another column; the order is the one of the exported marking"),
+        params: &[
+            optional("name", Kind::Str, tr_const!("Name of the scheme (empty: the selected one)")),
+            param("column", Kind::Str, tr_const!("Column to move: Material, Category, Text, Count, Enclosure, Group, No")),
+            optional("before", Kind::Str, tr_const!("Column to put it before; without it: at the end")),
+        ],
+        run: move_marking_column,
     },
     CtxSpec {
         name: "mark_mounted",
@@ -282,6 +292,10 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if s.columns.is_empty() {
                 return Err(tr_fmt!("Unknown column: {}", cols));
             }
+            // A column once: the editor and `move_marking_column` name a column by its code.
+            if let Some(c) = s.columns.iter().enumerate().find(|(i, c)| s.columns[..*i].contains(c)).map(|(_, c)| c) {
+                return Err(tr_fmt!("Column {} is listed twice", c.code()));
+            }
         }
         if let Some(sep) = a.str("separator") {
             s.separator = match sep.trim() {
@@ -310,6 +324,23 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if a.flag("select") {
             prj.marking.scheme = name;
         }
+        marking_schemes(prj, a)
+    })
+}
+
+fn move_marking_column(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = match a.str("name").map(str::trim).filter(|n| !n.is_empty()) {
+            Some(n) => n.to_string(),
+            None => marking::scheme(&prj.marking, None).map(|s| s.name).unwrap_or_default(),
+        };
+        let column = |c: &str| marking::Column::parse(c).ok_or_else(|| tr_fmt!("Unknown column: {}", c));
+        // An empty `before`: at the end, as an omitted one.
+        let (col, before) = (column(a.req("column"))?, a.str("before").map(str::trim).filter(|b| !b.is_empty()).map(column).transpose()?);
+        let Some(s) = prj.marking.schemes.iter_mut().find(|x| x.name == name) else {
+            return Err(if marking::is_builtin(&name) { tr("Built-in scheme: copy it to change it.").to_string() } else { tr_fmt!("No labeling scheme named {}", name) });
+        };
+        marking::move_column(s, col, before)?;
         marking_schemes(prj, a)
     })
 }

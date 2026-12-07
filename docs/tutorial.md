@@ -31,7 +31,7 @@ panel layout. Most steps below can be tried on it.
   small file per page, device and part, so a change touches only the files it concerns.
 - The first *File › Save* of a new project on the desktop writes a **project folder** `Name.oecproj` (the folder holds the file `Name.oecproj` with the name, file format, project ID and
   standards, `project.json`, the folders `pages`, `data`, `documents` for embedded
-  files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template and layer in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. That folder is a project of its own with a new project ID. A folder copied by hand (in the file manager) keeps the ID of its original: opened while the original is still where this computer last opened it, the editor asks whether the copy gets a new project ID (*Give new ID*) or keeps it (*Keep*, for a copy that is to go on as the same project); *File › Project information › New project ID* gives one later. A moved folder is not asked about, nor is any folder inside a git work tree, where a copy cannot be told from a clone. The folder this computer opened first counts as the original. *Archive project…* (`.oecz`) packs the folder, with its
+  files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. That folder is a project of its own with a new project ID. A folder copied by hand (in the file manager) keeps the ID of its original: opened while the original is still where this computer last opened it, the editor asks whether the copy gets a new project ID (*Give new ID*) or keeps it (*Keep*, for a copy that is to go on as the same project); *File › Project information › New project ID* gives one later. A moved folder is not asked about, nor is any folder inside a git work tree, where a copy cannot be told from a clone. The folder this computer opened first counts as the original. *Archive project…* (`.oecz`) packs the folder, with its
   `library` files, into one file to send. Limits: a save writes several files one after
   the other and is not journaled across them yet, so a crash in the middle of a save can
   leave a mix of old and new files; keep a copy or use git. Before the first change of a
@@ -79,6 +79,7 @@ panel layout. Most steps below can be tried on it.
   devices from parts and unplaced functions; `*` and `?` are placeholders. Click an
   entry, then click into the page to place it. Placing continues until Esc or a right
   click. The star keeps an entry among the favorites; the ones used last come first.
+  *Move up* and *Move down* in the context menu of a favorite change their order.
 - R rotates and M mirrors the symbol being placed (or the selection). Keys can be
   changed in *File › Settings › Keys and gestures*, like the mouse buttons and modifiers.
 - Device tags are assigned automatically from the identifying letter (`-K1`, `-S2`).
@@ -218,4 +219,5 @@ Everything above is also available without the user interface: the command line
 (`cargo run -p openecraft-cli -- help`) and the MCP server for AI agents
 (`openecraft-cli mcp`) offer the same commands, checks, reports and exports, and
 plugins add their own (see [plugins.md](plugins.md)); in the editor they are in
-*Plugins › Plugin commands*, where the star pins a command to the *Plugins* tab.
+*Plugins › Plugin commands*, where the star pins a command to the *Plugins* tab;
+*Move up* / *Move down* beside a favorite set the order of the *Plugins* tab.

@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adres van de Vault-server, bijv. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Voegt een afbeelding (bijv. het bedrijfslogo) toe aan een titelblok van het project; zonder bestand toont het het projectlogo
 Adds the definitions and schemes of a property library file to the project	Voegt de definities en schema's van een eigenschappenbibliotheekbestand toe aan het project
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat in het huidige wordt overschreven; het origineel blijft ernaast bewaard
+Agree to write over a project of an older file format at path; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat op path wordt overschreven; het origineel blijft ernaast bewaard
 All project files of a folder	Alle projectbestanden van een map
 Also list the code of every object class	Ook de code van elke objectklasse weergeven
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Ook de facetten retourneren: waarden van groepen, fabrikanten, catalogi, levenscyclus en technische gegevens met hun aantallen
@@ -37,6 +39,7 @@ Comment stored in the archive	In het archief opgeslagen opmerking
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergelijkt de projectartikelen met de artikelserver: nieuwere versies, uitlopende, niet meer leverbare en verwijderde artikelen
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	In plaats daarvan een connectorexport: erp, pdm, plm, ecad, mcad, procurement, wiring_machine of exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Maakt verbinding met Autodesk Vault (Vault Data API, Vault Professional 2025.2 of nieuwer): meldt zich aan met een Vault-account of gebruikt een toegangstoken, en toont de verbinding
+Convert the archive with convert_project first	Converteer het archief eerst met convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converteert een project naar de huidige bestandsindeling of naar een andere opslagvorm: projectbestand, gesplitst project (een map voor versiebeheer) of archief
 Creates a new project (optionally the demo project) and saves it if a path is given	Maakt een nieuw project (optioneel het demoproject) en slaat het op als een pad is opgegeven
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Maakt een catalogus op de artikelserver of wijzigt deze (ID, naam, fabrikant, versie, beschrijving)
@@ -69,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Veld of eigenschap waarv
 File content instead of a file	Bestandsinhoud in plaats van een bestand
 File id (see the attachments of parts_get)	Bestands-ID (zie de attachments van parts_get)
 File name in the vault	Bestandsnaam in de vault
+File of a project folder or split project	Bestand van een projectmap of gesplitst project
 File of the common ancestor (%O of git)	Bestand van de gemeenschappelijke voorouder (%O van git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Bestand van het andere programma, bijv. een project van Elektroplanung (.epr)
 File of the other side (%B of git)	Bestand van de andere kant (%B van git)
@@ -77,8 +81,11 @@ File to embed	In te sluiten bestand
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Bestand waarin het project wordt opgeslagen (.oec; .oecproj: een projectmap; .oecp: een gesplitst project in de map van het bestand)
 File to upload	Te uploaden bestand
 File to write	Te schrijven bestand
+Files of a project folder or split project, separated by ';'	Bestanden van een projectmap of gesplitst project, gescheiden door ';'
+Files that do not read as their type ({}): {}	Bestanden die zich niet als hun type laten lezen ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Zoekt projecten in de projectdatabase of een map: termen gescheiden door ';', elk sleutel=waarde, sleutel~tekst of gewone tekst
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Zoekt de Vault-items van de projectartikelen (op itemnummer of de eigenschap Part Number) en toont de wijzigingen van item-ID, revisie en levenscyclusstatus; met apply worden ze overgenomen
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Vindt de bestanden en regels van een apparaat: een volledige aanduiding zoals =PLANT+CAB1-K1, of een aanduiding zonder structuur zoals -K1 voor elk apparaat met die naam
 Folder id (default root)	Map-ID (standaard root)
 Folder with project files	Map met projectbestanden
 Folder with project files (instead of a database; default: the current folder)	Map met projectbestanden (in plaats van een database; standaard: de huidige map)
@@ -88,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Verdere para
 GSDML or ESI file	GSDML- of ESI-bestand
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genereert een schemapagina per gepland apparaat dat een paginamacro heeft en nog niet in het schema staat
 Generates the pages of the report blocks again (replacing the pages they generated before)	Genereert de pagina's van de rapportblokken opnieuw (vervangt de pagina's die ze eerder hebben gegenereerd)
+Give a device tag	Geef een apparaataanduiding op
 Give either template or path	Geef template of path op
+Give the project (path) or its files (files)	Geef het project (path) of zijn bestanden (files) op
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Geeft een gebruiker of groep een rol voor een fabrikant (bereik) van de artikelserver, ontneemt met deny de rechten ervan, verwijdert met revoke toekenningen (alleen beheerders)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Height in mm; the image keeps its aspect ratio inside	Hoogte in mm; de afbeelding behoudt daarbinnen haar beeldverhouding
@@ -157,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Geen 
 Not a valid catalog: {}	Geen geldige catalogus: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not connected to a vault: use vault_connect first	Niet verbonden met een vault: gebruik eerst vault_connect
+Not in the canonical form ({}): {}	Niet in de canonieke vorm ({}): {}
 Nothing to change: pass set, remove, replace or rename	Niets te wijzigen: geef set, remove, replace of rename op
 Number of hits to skip	Aantal resultaten dat moet worden overgeslagen
 Only show the changes, write nothing	Alleen de wijzigingen tonen, niets schrijven
@@ -167,8 +177,9 @@ Only this device	Alleen dit apparaat
 Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
 Only those whose file changed since it was read (default: false)	Alleen die waarvan het bestand is gewijzigd sinds het is ingelezen (standaard: false)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
+Open it with upgrade and save it, or convert it with convert_project	Open het met upgrade en sla het op, of converteer het met convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
-Opens a project file or archive (files of older versions are converted)	Opent een projectbestand of archief (bestanden van oudere versies worden geconverteerd)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Opent een projectbestand of archief (een van een ouder bestandsformaat wordt alleen met upgrade opgeslagen)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Opent een projectbestand of archief uit de vault; vault_upload zonder doel checkt er een nieuwe versie van in
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Opent het projectbestand van een ander programma, bijv. van Elektroplanung (.epr), als nieuw project; het heeft geen bestand totdat save_project een pad krijgt
 Order: Number, Manufacturer, Description, Price or Modified	Volgorde: Number, Manufacturer, Description, Price of Modified
@@ -199,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Projectbestand dat de pagina's ontvangt
 Project file to write (default: the file itself; archives: next to it as .oec)	Te schrijven projectbestand (standaard: het bestand zelf; archieven: ernaast als .oec)
 Project files, separated by ';'	Projectbestanden, gescheiden door ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Projectmap, het .oecproj-bestand ervan of de index van een gesplitst project (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projectmap, het .oecproj-bestand ervan of de index van een gesplitst project (.oecp): al zijn bestanden
 Properties to remove, separated by ','	Te verwijderen eigenschappen, gescheiden door ','
 Properties to rename (old name: new name)	Te hernoemen eigenschappen (oude naam: nieuwe naam)
 Property {} needs a text or a number	Eigenschap {} vereist een tekst of een getal
@@ -242,6 +255,7 @@ Segment path (default: all segments)	Segmentpad (standaard: alle segmenten)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, bijv. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Stelt de artikelserver in (URL en toegangstoken, of gebruiker en wachtwoord) en toont de status ervan
 Settings scheme file (JSON)	Instellingenschemabestand (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Toont een bestand van een projectmap of gesplitst project met de naam achter elke object-ID (apparaat- en kabelaanduiding, paginanaam, draadnummer, structuuraanduiding)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Toont een tabel (apparaten, verbindingen, klemmen, kabels, stekkers, PLC, pagina's of artikelen) met de rijen; de sleutel van een rij dient om deze te wijzigen
 Shows the changes of a part on the parts server, or the part as of one change	Toont de wijzigingen van een artikel op de artikelserver, of het artikel zoals het was bij een wijziging
 Shows the favorites of the signed in user, optionally adding or removing a part	Toont de favorieten van de aangemelde gebruiker en voegt optioneel een artikel toe of verwijdert het
@@ -292,6 +306,7 @@ Unknown plugin: {}	Onbekende plugin: {}
 Unknown structure template: {}	Onbekende structuursjabloon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Onbekende sjabloon {}: geef een ingebouwde ({}) of een projectbestand op
 Unknown {}: {} (possible: {})	Onbekend voor {}: {} (mogelijk: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Een project van een ouder bestandsformaat naar het huidige converteren; het origineel blijft bewaard als <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Gebruik: openecraft-cli [--project <bestand>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <map>] <opdracht> [--<parameter> <waarde>]…\n\nopenecraft-cli mcp        start een Model Context Protocol-server op stdin / stdout\nopenecraft-cli <opdracht> --help   toont de parameters van een opdracht\n\nOpdrachten:\n
 User defined properties (name: value; an empty value removes it)	Door de gebruiker gedefinieerde eigenschappen (naam: waarde; een lege waarde verwijdert de eigenschap)
 User name to sign in with	Gebruikersnaam voor het aanmelden
@@ -305,8 +320,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecproj (projectmap in een eigen map), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten
 Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Schrijft niets: somt de bestanden op die niet in de canonieke vorm zijn en mislukt als er zijn
 Writes the check scheme of the project (checks switched off, message levels) to a file	Schrijft het controleschema van het project (uitgeschakelde controles, meldingsniveaus) naar een bestand
 Writes the embedded file of a document page	Schrijft het ingesloten bestand van een documentpagina
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Schrijft de bestanden van een projectmap of gesplitst project in de vorm waarin de editor ze schrijft, zonder hun inhoud te wijzigen: één eigenschap per regel en, in de bestanden die het merge-stuurprogramma naar hun type leest (pagina's, apparaten, kabels, ...), de sleutels in de volgorde van de schrijver en de standaardwaarden weggelaten. Voor bestanden die met de hand of door een agent zijn bewerkt
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Schrijft het project naar een archief (.oecz: project, manifest, ingesloten bestanden, optioneel een PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Schrijft de eigenschapsdefinities, functiedefinities en schema's van het project naar een bibliotheekbestand
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Schrijft de instellingen van het project (draadnummering, potentialen, standaardwaarden en kleuren van draden, markering, standaardwaarden voor slangen, kruisverwijzingen, controleschema) naar een bestand
@@ -315,11 +332,21 @@ csv (default) or eplan_xml	csv (standaard) of eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad of freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad of exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach heeft het adres en het token van de editor nodig (instellingen van de AI-assistent): --attach <url> --token <token> of OPENECRAFT_EDITOR_URL en OPENECRAFT_EDITOR_TOKEN
+on page {}	op pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nGeeft de berichten door aan de MCP-server van de draaiende editor (adres en token in de instellingen van zijn AI-assistent, ook OPENECRAFT_EDITOR_URL en OPENECRAFT_EDITOR_TOKEN): de agent werkt aan het in de editor geopende project.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nToont de versie van de opdrachtregel (ook --version of -V)\n
+section {}	sectie {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo en redo werken alleen in een MCP-sessie: de opdrachtregel opent het project voor elke opdracht opnieuw
 user or group	user of group
+wire {} on page {}	draad {} op pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} is een archief en blijft ongewijzigd: sla het project op als projectbestand (save_project --path <file>.oec) of converteer het archief (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} heeft het oudere bestandsformaat {} en wordt niet geschreven: converteer het eerst met convert_project naar formaat {} (het origineel blijft ernaast bewaard)
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} heeft het oudere bestandsformaat {} en wordt niet geschreven: open of sla het op met upgrade om het in formaat {} te schrijven (het origineel blijft ernaast bewaard)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} heeft het oudere bestandsformaat {}: geef upgrade op om het in formaat {} te overschrijven (het origineel blijft ernaast bewaard)
+{} is no file of a project folder or split project	{} is geen bestand van een projectmap of gesplitst project
+{} is no project folder or split project	{} is geen projectmap en geen gesplitst project
 {} is not a device of the circuit	{} is geen apparaat van de schakeling
+{} on page {}	{} op pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel en sla het eenmaal op, voer daarna fmt uit
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

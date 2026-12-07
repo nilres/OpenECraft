@@ -90,6 +90,7 @@ Both classes are needed	両方のクラスが必要です
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建物 (場所、例 +B1)。建物と屋根がなければ敷地上の野立てアレイ
 Building (location, e.g. +B1); without it: all buildings	建物 (場所、例: +B1)。指定なし: すべての建物
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	施設の建物: 階、シャフト、階段、PVアレイ付きの屋根、接地極と雷保護、階の部屋、建物間の接続
+Built-in report, e.g. device_list	組み込みのレポート (例: device_list)
 Bus system name	バスシステム名
 Bus system name, e.g. PN/IE_1	バスシステム名 (例: PN/IE_1)
 Busbar machine program (CSV)	ブスバー加工機プログラム (CSV)
@@ -136,6 +137,10 @@ Colour as #RRGGBB	色（#RRGGBB）
 Column and row strips	列と行の区域帯
 Column mapping {field code: column name}	列マッピング {フィールドコード: 列名}
 Column name, e.g. Description	列名 (例: Description)
+Column to move (its header)	移動する列 (その見出し)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	移動する列: Material、Category、Text、Count、Enclosure、Group、No
+Column to put it before; without it: at the end	その前に置く列。省略時: 末尾
+Column {} is listed twice	列 {} が2回指定されています
 Columns of the pattern	パターンの列数
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
 Conductive frame that needs equipotential bonding	等電位ボンディングが必要な導電性フレーム
@@ -154,6 +159,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	アイテムを一定の間隔で複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	要素をその上に取り付けられた要素と一緒に面上の x / y へコピーします (別のエンクロージャーにも可)。デバイスは除外されます (デバイスは一度だけ配置されます)
 Copper bar cutting list	銅バー切断リスト
+Core designation	心線の名称
+Core designation to put it before; without it: at the end	その前に置く心線の名称。省略時: 末尾
 Corner points in metres	頂点 (m)
 Corner points on the mounting plate in mm	取付板上のコーナー点 (mm)
 Correction of the time estimate	時間見積もりの補正
@@ -215,7 +222,7 @@ Deletes a page template of the project	プロジェクトのページテンプ�
 Deletes a plot frame of the project that no page uses	どのページでも使用されていないプロジェクトの図枠を削除します
 Deletes a potential definition	電位定義を削除します
 Deletes a simulation scenario	シミュレーションのシナリオを削除します
-Deletes a title block of the project; pages using it get the project default	プロジェクトの表題欄を削除します。それを使うページはプロジェクトの既定を使います
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	プロジェクトの表題欄を削除します。それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
 Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Depth in mm	奥行き (mm)
@@ -438,6 +445,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
 Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
 Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
+Layer name	レイヤー名
+Layer to put it before; without it: at the end	その前に置くレイヤー。省略時: 末尾
 Layers not to print, separated by commas (* for all)	印刷しないレイヤー、カンマ区切り（* ですべて）
 Layers to hide, separated by commas (* for all)	非表示にするレイヤー、カンマ区切り（* ですべて）
 Layers to print, separated by commas (* for all)	印刷するレイヤー、カンマ区切り（* ですべて）
@@ -565,8 +574,12 @@ Mounting height above the floor in mm (default: that of the part)	床からの�
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
 Mounting size must contain a positive width and height	取付サイズには正の幅と高さが必要です
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	ラベリングスキームの列を別の列の前に移動します。エクスポートされるマーキングはこの順序になります
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	電線、ケーブル、チューブのルートの経由点を移動します: ルートがそこを通せない場合、配線はエラーを報告します
+Moves a core of a cable before another core; wires keep their cores	ケーブルの心線を別の心線の前に移動します。ワイヤーは心線を保持します
+Moves a layer before another layer; the order is the one of the layer list	レイヤーを別のレイヤーの前に移動します。順序はレイヤー一覧の順序です
 Moves a pin of a plug before another pin; nothing is renumbered	プラグのピンを別のピンの前に移動します。番号は振り直しません
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	レポートフォームの表示されている列を別の表示されている列の前に移動します。非表示の列は非表示のままです
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	構造識別子を同じレベルの識別子の間で、またはページアスペクトのコードをコードの間で移動します。番号は振り直しません
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	端子を端子台の別の端子の前に移動します。シンボルに段がある端子台ではブロック全体が移動します。番号は振り直しません
 Moves an air-termination rod, changes its height, renames or removes it	突針を移動し、高さを変更し、名前を変更または削除します
@@ -593,8 +606,10 @@ Name of the mounting plane	取付面の名前
 Name of the page	ページの名前
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	プレースホルダーの名前 (例: {POWER_KW} の POWER_KW): 英字、数字、_
 Name of the prompt	プロンプトの名前
+Name of the report scheme (empty: the standard form of the report)	レポートスキームの名前 (空: レポートの標準フォーム)
 Name of the safety function to remove	削除する安全機能の名前
 Name of the scenario	シナリオの名前
+Name of the scheme (empty: the selected one)	スキームの名前 (空: 選択中のもの)
 Name of the segment	セグメントの名前
 Name of the title block	表題欄の名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）
@@ -608,6 +623,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)
 New device tag	新しいデバイスタグ
 New identifier	新しい識別子
+New name of the title block	表題欄の新しい名前
 New page name	新しいページ名
 New parent segment (empty: top level)	新しい親セグメント (空欄: 最上位)
 New value	新しい値
@@ -631,7 +647,6 @@ No item {}	アイテム {} はありません
 No motion named {}	{} という名前のモーションはありません
 No page template named {}	{} という名前のページテンプレートはありません
 No panel item with id {}	ID {} の盤アイテムがありません
-No planned device {}	計画済みデバイス {} がありません
 No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
@@ -823,7 +838,7 @@ Project languages, dictionary and translations	プロジェクト言語、辞書
 Project reports	プロジェクトレポート
 Project statistics	プロジェクトの統計
 Project templates	プロジェクトテンプレート
-Projects of other programs opened as a project: Elektroplanung (.epr)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)、EPLANプロジェクトのエクスポート (.epj)
 Prompts	プロンプト
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
@@ -854,6 +869,7 @@ Remove the scheme from the project	スキームをプロジェクトから削除
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
+Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移ります
 Removes a mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	ノード (区間と配置を含む)、区間、配置、輪郭、ボンディング導体、または付属品を削除します
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
@@ -873,7 +889,9 @@ Removes the machine from the project	機械をプロジェクトから削除し�
 Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
+Renames a layer together with the layer of its items	レイヤーの名前を変更し、そのアイテムのレイヤーも変更します
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	プロジェクト全体で構造識別子の名前を変更します: ページ、デバイス、ケーブル、定義、作業領域
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	プロジェクトの表題欄の名前を変更します。それを選んだページ、ページテンプレート、図枠、ページタイプも変わります
 Renames the station	ステーションの名前を変更します
 Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト

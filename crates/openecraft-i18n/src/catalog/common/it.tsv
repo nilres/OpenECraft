@@ -49,6 +49,7 @@ Breaking capacity of {} below the fault current at the origin	Potere di interruz
 Bridge	Ponte
 Building	Edificio
 Buildings	Edifici
+Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Bundles	Fasci
 Busbar	Sbarra
 Busbar holder	Supporto per sbarre
@@ -403,6 +404,7 @@ No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
 No part {} in the project	Nessun articolo {} nel progetto
 No parts found	Nessun articolo trovato
+No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
@@ -738,6 +740,7 @@ The plugin Sheets is switched off	Il plugin Fogli è disattivato
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The reference drawing {} has no linked file	Il disegno di riferimento {} non ha un file collegato
+The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
@@ -826,6 +829,7 @@ normal	normale
 not bonded	non collegato
 not connected	non collegato
 open	aperto
+page {}	pagina {}
 pcs	pz.
 portrait	verticale
 rejected	rifiutato

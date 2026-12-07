@@ -92,6 +92,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-dwg` | `crates/openecraft-dwg` | DWG drawings written and read (`acadrust`) |
 | `openecraft-pdf` | `crates/openecraft-pdf` | PDF output (bookmarks, linked cross references, PDF/A, embedded fonts) and the comments read back from a PDF |
 | `openecraft-epr` | `crates/openecraft-epr` | Projects of Elektroplanung (.epr) read: the container, its records, symbols and floor plans |
+| `openecraft-epj` | `crates/openecraft-epj` | EPLAN project exports (.epj) read: the schematic pages with their devices, drawn with the symbols the export defines |
 | `openecraft-kicad` | `crates/openecraft-kicad` | Exchange with KiCad: netlists, boards as devices, symbol libraries |
 | `openecraft-freecad` | `crates/openecraft-freecad` | Exchange with FreeCAD: the panel layout as a macro, device positions read from a document |
 | `openecraft-aml` | `crates/openecraft-aml` | AutomationML exchange of the PLC hardware |

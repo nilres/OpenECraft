@@ -793,7 +793,7 @@ fn writing_into_a_project_file_of_the_store_form_keeps_the_structure_of_its_page
 
 #[test]
 fn rows_that_loading_joined_away_are_not_named_by_unchanged_pages() {
-    use openecraft_core::store::{Changeset, FolderStore, ProjectStore};
+    use openecraft_core::store::{FolderStore, ProjectStore};
     let prj = structured();
     let base = openecraft_core::storage::split(&prj).unwrap();
     // Two branches give different pages the same new identifier: two rows, two ids.
@@ -826,7 +826,8 @@ fn rows_that_loading_joined_away_are_not_named_by_unchanged_pages() {
         } else {
             let stale = store.pages_stale(&loaded).unwrap();
             assert!(stale, "the files hold two rows the project has one of");
-            store.commit(&Changeset::between_as(Some(&loaded), &edited, stale).unwrap()).unwrap();
+            let changes = store.changes(Some(&loaded), &edited, stale).unwrap();
+            store.commit(&changes).unwrap();
         }
         let back = FolderStore::open(&index).unwrap().load().unwrap().project;
         assert_eq!((back.pages[0].function.as_str(), back.pages[3].function.as_str()), ("NEW", "NEW"), "via_save {via_save}");
@@ -898,7 +899,7 @@ fn a_rename_by_another_program_is_not_undone_when_it_is_taken_over() {
 
 #[test]
 fn a_format_5_folder_gets_its_pages_in_the_new_form_by_the_first_operation_commit() {
-    use openecraft_core::store::{Changeset, FolderStore, ProjectStore};
+    use openecraft_core::store::{FolderStore, ProjectStore};
     let prj = structured();
     let dir = std::env::temp_dir().join(format!("oec-f5-commit-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
@@ -917,7 +918,8 @@ fn a_format_5_folder_gets_its_pages_in_the_new_form_by_the_first_operation_commi
     assert!(store.pages_stale(&base).unwrap());
     let mut edited = base.clone();
     edited.pages[1].description = "x".into();
-    store.commit(&Changeset::between_as(Some(&base), &edited, true).unwrap()).unwrap();
+    let changes = store.changes(Some(&base), &edited, true).unwrap();
+    store.commit(&changes).unwrap();
     for pg in &prj.pages {
         let text = String::from_utf8(store.read_file(&format!("pages/{}.json", pg.id)).unwrap().unwrap()).unwrap();
         assert!(!text.contains("\"A1.P2\"") && !text.contains("\"CAB1\"") && !text.contains("\"FIELD\""), "page {}: {text}", pg.id);
@@ -1217,7 +1219,7 @@ fn the_conversion_of_a_format_6_file_reports_the_identifiers_of_blocks_and_segme
 
 #[test]
 fn a_format_6_folder_gets_its_blocks_and_segments_in_the_new_form_by_the_first_operation_commit() {
-    use openecraft_core::store::{Changeset, FolderStore, ProjectStore};
+    use openecraft_core::store::{FolderStore, ProjectStore};
     let prj = structured();
     let dir = std::env::temp_dir().join(format!("oec-f6-commit-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
@@ -1240,7 +1242,8 @@ fn a_format_6_folder_gets_its_blocks_and_segments_in_the_new_form_by_the_first_o
     // An edit that touches neither of them still writes them in the new form.
     let mut edited = base.clone();
     edited.pages[1].description = "x".into();
-    store.commit(&Changeset::between_as(Some(&base), &edited, true).unwrap()).unwrap();
+    let changes = store.changes(Some(&base), &edited, true).unwrap();
+    store.commit(&changes).unwrap();
     for name in ["report_blocks", "preplanning"] {
         let text = String::from_utf8(store.read_file(&format!("data/{name}.json")).unwrap().unwrap()).unwrap();
         assert!(!text.contains("\"A1") && !text.contains("\"CAB1\"") && !text.contains("\"FIELD\""), "{name}: {text}");

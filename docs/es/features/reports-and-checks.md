@@ -173,7 +173,8 @@ Sello*, `set_stamp`).
 propios del proyecto se publican en el servidor de artículos y se cargan en otros
 proyectos (*Cajetines › Biblioteca de la empresa*, `parts_company_forms` (`publish`);
 publicar requiere el derecho a editar catálogos). Los formularios de informe eligen las
-columnas, su orden, el encabezado y las filas por página de informe, la alineación de
+columnas, su orden (comando `move_report_column` para los informes integrados), el
+encabezado y las filas por página de informe, la alineación de
 cada columna, las columnas sumadas en una fila de totales bajo la última fila (con la
 unidad de sus valores) y el sombreado de una de cada dos filas.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
