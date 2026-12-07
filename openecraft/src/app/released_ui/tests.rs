@@ -1,4 +1,7 @@
-use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_core::engine::Origin;
+use openecraft_core::model::Project;
 use openecraft_core::{ops, revision, subproject};
 
 fn released_app() -> (App, String) {
@@ -55,7 +58,7 @@ fn renaming_a_level_of_released_pages_offers_the_next_revision_and_one_undo_take
     assert_eq!(app.session.prj, before);
     // Yes: the next revision takes the rename, as one undo step.
     let prompt = app.released.take().unwrap();
-    app.session.edit_in_next_revision(Origin::Editor, "rename_structure", &prompt.refusal, "2026-12-03", |prj| openecraft_core::structure::rename(prj, aspect, &old, "ZZ9").map(|_| ())).unwrap();
+    app.session.edit_in_next_revision(Origin::Editor, "rename_structure", &prompt.refusal, "2026-12-03", |prj| openecraft_core::ops::rename_level(prj, aspect, &old, "ZZ9").map(|_| ())).unwrap();
     assert_eq!(app.session.prj.revisions.len(), 2);
     assert!(app.session.prj.pages.iter().any(|pg| openecraft_core::structure::Dt::of_page(pg).get(aspect) == "ZZ9" && !pg.locked));
     app.session.undo();

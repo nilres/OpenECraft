@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
 use openecraft_core::model::Project;
 
 fn frame(session: &mut Session, st: &mut LanguagesUi) -> LanguagesOut {

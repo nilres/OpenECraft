@@ -1,0 +1,10 @@
+[package]
+name = "openecraft-dxf"
+version.workspace = true
+edition = "2021"
+description = "DXF drawings read into pages and symbols of a project of openecraft-core"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }

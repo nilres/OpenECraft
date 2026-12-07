@@ -259,6 +259,7 @@ Height above floor	Высота над полом
 Highest short-circuit current	Наибольший ток короткого замыкания
 History	История
 Hose no.	№ шланга
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Насколько блёкло он рисуется, в процентах в сторону бумаги (0: в собственных цветах)
 IT system	Система IT
 Identifier	Идентификатор
 Identifying letter	Буквенный код
@@ -370,6 +371,7 @@ Mounting rail	Монтажная рейка
 NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
+Name (default: the name of the file)	Имя (по умолчанию: имя файла)
 Name of the block	Имя блока
 Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Имя листа, как его показыв
 Page names, separated by ','	Имена листов через ','
 Page properties	Свойства листа
 Page templates	Шаблоны листов
+Page to put it under	Страница, под которую его поместить
 Page type	Тип листа
 Page {}	Страница {}
 Page {} of {}	Страница {} из {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Идентификатор не может бы
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
+The plugin Sheets is switched off	Плагин «Оформление листов» отключён
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
+The reference drawing {} has no linked file	У опорного чертежа {} нет связанного файла
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения

@@ -48,6 +48,7 @@
 3D view in new window	3D-vy i nytt fönster
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = inte i schemat ännu
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	En baslinje lagrar hela projektet (sidor, apparater, artiklar, inställningar). När en revision frisläpps lagras en.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
 A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
@@ -896,6 +897,7 @@ Extend guides to canvas edges	Dra ut hjälplinjerna till arbetsytans kanter
 Extras	Extra
 FOR APPROVAL	FÖR GODKÄNNANDE
 Facing	Riktning
+Faded	Blekning
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Fläktar, filter, kabelförskruvningar, belysning, handtag: välj ett och klicka sedan där det ska sitta
 Fastening hardware in the bill of materials	Fästelement i stycklistan
 Fault	Fel
@@ -1237,6 +1239,7 @@ Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
 Layer {}	Lager {}
 Layer: {}	Lager: {}
+Layers ({})	Lager ({})
 Layers of graphics, texts, dimensions and images	Lager för grafik, texter, måttsättningar och bilder
 Laying in rooms	Förläggning i rum
 Laying out the wires, cables and tubes…	Ledningar, kablar och slangar läggs ut…
@@ -1284,6 +1287,7 @@ Line width	Linjebredd
 Line-up	Skåprad
 Line-up and cable passages	Skåprad och kabelgenomföringar
 Linked data	Länkade data
+Linked file	Länkad fil
 Linked to this request	Länkad till den här begäran
 Links between buildings	Förbindelser mellan byggnader
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter
@@ -1371,6 +1375,7 @@ Middle	Mitten
 Middle button	Mittenknapp
 Middle of the PV array in the floor plan of the building	Mitten av solcellsfältet i byggnadens planritning
 Middle of the PV array in the plant	Mitten av solcellsfältet i anläggningen
+Millimetres of the drawing per millimetre of the page	Millimeter av ritningen per millimeter av sidan
 Min. bend radius	Min. böjradie
 Minimize	Minimera
 Minimize the ribbon	Minimera menyfliksområdet
@@ -1701,6 +1706,9 @@ Ordinary cable	Vanlig kabel
 Orientation	Orientering
 Origin	Ursprung
 Origin of the plant	Anläggningens origo
+Origin x	Ursprung x
+Origin y	Ursprung y
+Origin z	Ursprung z
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
@@ -1901,6 +1909,7 @@ Previous wire	Föregående ledning
 Print	Skriv ut
 Print all pages…	Skriv ut alla sidor…
 Print current page…	Skriv ut aktuell sida…
+Printed	Utskriven
 Printing and export	Utskrift och export
 Printing failed: {}	Utskriften misslyckades: {}
 Priority	Prioritet
@@ -1947,6 +1956,7 @@ Put the pane back into the main window	Lägg tillbaka panelen i huvudfönstret
 Put the pane back into the workspace	Lägg tillbaka panelen i arbetsytan
 Puts a pane hidden to an edge back into the workspace	Lägger tillbaka en panel dold mot en kant i arbetsytan
 Puts every device of the simulation back to rest and its time to zero	Återställer varje apparat i simuleringen till vila och dess tid till noll
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Lägger DXF- / DWG-ritningen från en annan disciplin under sidan, länkad till sin fil och placerad efter sitt ursprung i sidans skala; dess element kan inte redigeras
 Puts the page back into the main window	Lägger tillbaka sidan i huvudfönstret
 Puts the project into the folder it was opened from	Lägger projektet i mappen som det öppnades från
 Quick guide	Snabbguide
@@ -1960,7 +1970,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Läs en fil
 Readdress card	Adressera om kort
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
+Reading the reference drawing failed: {}	Det gick inte att läsa referensritningen: {}
+Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
+Reads a new revision from another file and links that file	Läser en ny revision från en annan fil och länkar den filen
+Reads the linked file again: placement and the layers switched stay	Läser den länkade filen igen: placeringen och de växlade lagren finns kvar
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Läser referensritningarnas länkade filer igen; placeringen och de växlade lagren finns kvar
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Verklig längd per millimeter på sidan, t.ex. 10 för en ritning i 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Verklig längd per millimeter på sidan: storlekarna på former visas i den, nya måttsättningar mäter i den
 Real time	Realtid
@@ -1973,11 +1988,18 @@ Record	Spela in
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Spela in: gör gesten i fältet som visas, med en modifieringstangent nedtryckt om du vill (Esc avbryter). Lägg till behåller befintliga gester. Högerklick i markeringsverktyget öppnar snabbmenyn.
 Recorded values (CSV)	Registrerade värden (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: ska ändras · Greenline: ändrat enligt utförande
+Reference drawing {} placed: {} drawing elements	Referensritningen {} placerad: {} ritelement
+Reference drawing {} placed: {} drawing elements (not shown: {})	Referensritningen {} placerad: {} ritelement (visas inte: {})
+Reference drawing {} read again: {} drawing elements	Referensritningen {} inläst igen: {} ritelement
+Reference drawing {} read again: {} drawing elements (not shown: {})	Referensritningen {} inläst igen: {} ritelement (visas inte: {})
+Reference drawings	Referensritningar
+Reference drawing…	Referensritning…
 Reference point	Referenspunkt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenspunkten placerad vid x {} m, z {} m; ange dess koordinater i panelen Byggnader
 Refresh example catalog parts (GEN.*)	Uppdatera exempelkatalogens artiklar (GEN.*)
 Rejected and closed ones too	Även avvisade och stängda
 Relative column width	Relativ kolumnbredd
+Relative to the project folder where the file lies in it or beside it	Relativ till projektmappen när filen ligger i den eller bredvid den
 Release	Frisläpp
 Release all	Frigör alla
 Release page	Versionens sida
@@ -1991,6 +2013,8 @@ Released pages keep their name.	Frisläppta sidor behåller sitt namn.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Originalets frisläppta revisioner, baslinjer, kommentarer, markeringar, godkännanden och ändringsbegäranden. Utan dem börjar kopian som ett nytt projekt.
 Releases all locks; the project stays open as a local copy	Släpper alla lås; projektet förblir öppet som en lokal kopia
 Releasing…	Låser upp…
+Reload from…	Läs in igen från…
+Reload reference drawings	Läs in referensritningar igen
 Remove all control points	Ta bort alla stödpunkter
 Remove control point	Ta bort stödpunkt
 Remove from cable	Ta bort från kabel
@@ -2210,6 +2234,7 @@ Saving failed: {}	Det gick inte att spara: {}
 Saving the project access…	Sparar projektåtkomsten…
 Saving the properties of {}…	Sparar egenskaperna för {}…
 Saving to the project server…	Sparar på projektservern…
+Scale 1 :	Skala 1 :
 Schematic crosshair	Hårkors i schemat
 Scheme	Schema
 Scheme name	Schemanamn
@@ -2558,6 +2583,8 @@ The items selected on the page go along with the request	Objekten som är marker
 The key {} cannot be written in a format.	Nyckeln {} kan inte skrivas i ett format.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
+The linked file changed since it was read	Den länkade filen har ändrats sedan den lästes
+The linked file is not found; the embedded copy is drawn	Den länkade filen hittas inte; den inbäddade kopian ritas
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
 The lock was refused	Låset nekades
 The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas till detta område med bibehållet bildförhållande
@@ -2596,6 +2623,7 @@ The project check	Projektkontrollen
 The project data is locked by {}: the properties cannot be changed now.	Projektdata är låsta av {}: egenskaperna kan inte ändras nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
+The project has no reference drawings	Projektet har inga referensritningar
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
@@ -2786,6 +2814,7 @@ When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt
 Where neither wire has a termination chosen for it	Där ingen av ledarna har en vald avslutning
+Where the drawing's origin lies	Var ritningens ursprung ligger
 Where the point is in the plant; y: its height above the ground level of the plant	Var punkten ligger i anläggningen; y: dess höjd över anläggningens marknivå
 Where the roof was clicked in the 3D view	Där taket klickades i 3D-vyn
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Varifrån apparatens struktur kommer: aspekter som är lika med strukturen runt symbolen ärvs och följer med när den flyttas in i eller ut ur en strukturruta; andra aspekter är apparatens egna och står kvar.

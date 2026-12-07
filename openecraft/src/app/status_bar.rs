@@ -1,11 +1,8 @@
-//! The status bar: position of the cursor (and typed coordinates), grid, layer, zoom,
-//! the hint of the tool, the work area, the language, the lock of the page, the state
-//! of the servers and the messages of the session. Segments open what they show.
-
 use super::*;
 use crate::commands::Cmd;
 use crate::remote::Link;
 use crate::server_save::State;
+pub(crate) use openecraft_panes::app::status_bar::*;
 
 impl App {
     #[allow(clippy::too_many_lines)]
@@ -249,28 +246,3 @@ impl App {
         r.clicked() && origin.is_server()
     }
 }
-
-/// The tools of the panel layout whose tooltip says what they expect.
-const LAYOUT_TOOLS: [Cmd; 21] = [
-    Cmd::LayoutPlotBoundary,
-    Cmd::LayoutReferencePoint,
-    Cmd::LayoutMeasure,
-    Cmd::LayoutSelect,
-    Cmd::LayoutRail,
-    Cmd::LayoutDuct,
-    Cmd::LayoutBusbar,
-    Cmd::LayoutCutout,
-    Cmd::LayoutPlatePlane,
-    Cmd::LayoutPartition,
-    Cmd::LayoutBarrier,
-    Cmd::LayoutSwingFrame,
-    Cmd::LayoutRoutingPath,
-    Cmd::LayoutReservation,
-    Cmd::LayoutDrawWalls,
-    Cmd::LayoutInnerWalls,
-    Cmd::LayoutRoomDoor,
-    Cmd::LayoutRoomWindow,
-    Cmd::LayoutRoomPenetration,
-    Cmd::LayoutRoomEntry,
-    Cmd::LayoutPipeRun,
-];

@@ -48,6 +48,7 @@
 3D view in new window	新しいウィンドウで 3D ビュー
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	ベースラインはプロジェクト全体 (ページ、デバイス、部品、設定) を保存します。リビジョンをリリースするとベースラインが 1 つ保存されます。
 A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
@@ -883,6 +884,7 @@ Extend guides to canvas edges	ガイドをキャンバスの端まで延長
 Extras	その他
 FOR APPROVAL	承認前
 Facing	向き
+Faded	薄め
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	ファン、フィルター、ケーブルグランド、照明、ハンドル: いずれかを選択し、取り付ける位置をクリックします
 Fastening hardware in the bill of materials	部品表に固定用部品を含める
 Fault	故障
@@ -1216,6 +1218,7 @@ Later in the order of the pages	ページの順序で後へ
 Latitude, longitude	緯度、経度
 Layer {}	レイヤー {}
 Layer: {}	レイヤー: {}
+Layers ({})	レイヤー ({})
 Layers of graphics, texts, dimensions and images	図形、テキスト、寸法、画像のレイヤー
 Laying in rooms	部屋内の敷設方法
 Laying out the wires, cables and tubes…	電線、ケーブル、チューブを配置しています…
@@ -1261,6 +1264,7 @@ Line width	線幅
 Line-up	列盤
 Line-up and cable passages	列盤とケーブル貫通口
 Linked data	リンクされたデータ
+Linked file	リンクされたファイル
 Linked to this request	この依頼にリンク
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	電磁弁を同じ番号のコイル (-QM3 › -MB3) とリンクし、機能テキストをコピーします
 List projects	プロジェクトを一覧表示
@@ -1347,6 +1351,7 @@ Middle	中央
 Middle button	中ボタン
 Middle of the PV array in the floor plan of the building	建物の平面図におけるPVアレイの中心
 Middle of the PV array in the plant	施設内のPVアレイの中心
+Millimetres of the drawing per millimetre of the page	ページの 1 ミリメートルあたりの図面のミリメートル数
 Min. bend radius	最小曲げ半径
 Minimize	最小化
 Minimize the ribbon	リボンを最小化
@@ -1672,6 +1677,9 @@ Ordinary cable	通常のケーブル
 Orientation	向き
 Origin	発生元
 Origin of the plant	設備の原点
+Origin x	原点 x
+Origin y	原点 y
+Origin z	原点 z
 Other service (OpenAI compatible)	その他のサービス (OpenAI 互換)
 Other values ({})	その他の値 ({})
 Otherwise from the plant layout, or next to the other line-ups	それ以外の場合はプラントレイアウトから、または他の列盤の隣に配置
@@ -1870,6 +1878,7 @@ Previous wire	前の電線
 Print	印刷
 Print all pages…	すべてのページを印刷…
 Print current page…	現在のページを印刷…
+Printed	印刷済み
 Printing and export	印刷とエクスポート
 Printing failed: {}	印刷に失敗しました: {}
 Priority	優先度
@@ -1914,6 +1923,7 @@ Put the pane back into the main window	ペインをメインウィンドウに�
 Put the pane back into the workspace	ペインをワークスペースに戻す
 Puts a pane hidden to an edge back into the workspace	端に隠したペインをワークスペースに戻します
 Puts every device of the simulation back to rest and its time to zero	シミュレーションのすべてのデバイスを初期状態に戻し、時間をゼロに戻します
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	他の工種の DXF / DWG 図面をページの下に置き、そのファイルにリンクして、原点でページの尺度で配置します。その要素は編集できません
 Puts the page back into the main window	ページをメインウィンドウに戻します
 Puts the project into the folder it was opened from	プロジェクトを開いたフォルダーにプロジェクトを格納します
 Quick guide	クイックガイド
@@ -1926,6 +1936,11 @@ Rated current of the supply	電源供給の定格電流
 Read a file of the other system (CSV or JSON) and review the changes	相手システムのファイル (CSV または JSON) を読み込んで変更を確認します
 Readdress card	カードのアドレスを再設定
 Reading the folder…	フォルダーを読み込んでいます…
+Reading the reference drawing failed: {}	参照図面の読み込みに失敗しました：{}
+Reading the reference drawings	参照図面を読み込んでいます
+Reads a new revision from another file and links that file	別のファイルから新しい版を読み込み、そのファイルにリンクします
+Reads the linked file again: placement and the layers switched stay	リンクされたファイルを再読み込みします：配置と切り替えたレイヤーは維持されます
+Reads the linked files of the reference drawings again; placement and the layers switched stay	参照図面のリンクされたファイルを再読み込みします。配置と切り替えたレイヤーは維持されます
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	ページ上の 1 mm あたりの実長 (例: 1:10 の図面では 10)
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	ページ上の 1 mm あたりの実長: 図形のサイズはこれで表示され、新しい寸法はこれで測ります
 Real time	リアルタイム
@@ -1938,11 +1953,18 @@ Record	記録
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	記録：表示される領域でジェスチャーを行います。必要ならモディファイアキーを押したままにします（Esc でキャンセル）。追加は既存のジェスチャーを残します。選択ツールでの右クリックはコンテキストメニューを開きます。
 Recorded values (CSV)	記録した値 (CSV)
 Redline: to be changed · Greenline: changed as built	レッドライン: 変更予定 · グリーンライン: 施工どおりに変更済み
+Reference drawing {} placed: {} drawing elements	参照図面 {} を配置しました：図面要素 {} 個
+Reference drawing {} placed: {} drawing elements (not shown: {})	参照図面 {} を配置しました：図面要素 {} 個（非表示：{}）
+Reference drawing {} read again: {} drawing elements	参照図面 {} を再読み込みしました：図面要素 {} 個
+Reference drawing {} read again: {} drawing elements (not shown: {})	参照図面 {} を再読み込みしました：図面要素 {} 個（非表示：{}）
+Reference drawings	参照図面
+Reference drawing…	参照図面…
 Reference point	基準点
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	基準点を x {} m、z {} m に配置しました。建物ペインで座標を入力してください
 Refresh example catalog parts (GEN.*)	サンプルカタログの部品 (GEN.*) を更新
 Rejected and closed ones too	却下済みとクローズ済みも表示
 Relative column width	相対列幅
+Relative to the project folder where the file lies in it or beside it	ファイルがプロジェクトフォルダー内または隣にある場合は、プロジェクトフォルダーからの相対パス
 Release	リリース
 Release all	すべて解除
 Release page	リリースページ
@@ -1956,6 +1978,8 @@ Released pages keep their name.	リリース済みのページは名前を維持
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	元のプロジェクトのリリース済みリビジョン、ベースライン、コメント、マークアップ、承認、変更依頼。これらがない場合、コピーは新しいプロジェクトとして始まります。
 Releases all locks; the project stays open as a local copy	すべてのロックを解放します。プロジェクトはローカルコピーとして開いたままになります
 Releasing…	解放しています…
+Reload from…	再読み込み元…
+Reload reference drawings	参照図面を再読み込み
 Remove all control points	すべての経由点を削除
 Remove control point	経由点を削除
 Remove from cable	ケーブルから削除
@@ -2173,6 +2197,7 @@ Saving failed: {}	保存に失敗しました: {}
 Saving the project access…	プロジェクトへのアクセスを保存しています…
 Saving the properties of {}…	{} のプロパティを保存しています…
 Saving to the project server…	プロジェクトサーバーに保存しています…
+Scale 1 :	尺度 1 :
 Schematic crosshair	回路図のクロスヘア
 Scheme	スキーム
 Scheme name	スキーム名
@@ -2515,6 +2540,8 @@ The items selected on the page go along with the request	ページで選択し�
 The key {} cannot be written in a format.	キー {} は書式に書けません。
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
+The linked file changed since it was read	リンクされたファイルは読み込み後に変更されました
+The linked file is not found; the embedded copy is drawn	リンクされたファイルが見つかりません。埋め込みコピーを描画します
 The local recovery copy is of {}: your latest changes are not in it yet	ローカル復元コピーは {} のものです: 最新の変更はまだ含まれていません
 The lock was refused	ロックが拒否されました
 The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を保ってこの領域に収まります
@@ -2553,6 +2580,7 @@ The project check	プロジェクトのチェック
 The project data is locked by {}: the properties cannot be changed now.	プロジェクトデータは {} によってロックされています: 現在プロパティは変更できません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
+The project has no reference drawings	プロジェクトに参照図面はありません
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。
@@ -2741,6 +2769,7 @@ When it differs from the page	ページと異なる場合
 Where	位置
 Where it is on its way; drag to put it there by hand	行程上の現在位置。ドラッグすると手動でその位置に移動できます
 Where neither wire has a termination chosen for it	どちらの電線にも端末処理が選ばれていない場合
+Where the drawing's origin lies	図面の原点の位置
 Where the point is in the plant; y: its height above the ground level of the plant	設備内の点の位置。y：設備の地盤面からの高さ
 Where the roof was clicked in the 3D view	3D ビューで屋根をクリックした位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	デバイスの構造の由来: シンボル周囲の構造と等しいアスペクトは継承され、構造ボックスへの出し入れに追従します。その他のアスペクトはデバイス固有のもので、変わりません。

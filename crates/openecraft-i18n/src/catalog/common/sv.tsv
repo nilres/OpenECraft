@@ -259,6 +259,7 @@ Height above floor	Höjd över golv
 Highest short-circuit current	Högsta kortslutningsström
 History	Historik
 Hose no.	Slangnr
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Hur blekt den ritas, procent mot papperet (0: i sina egna färger)
 IT system	IT-system
 Identifier	Identifierare
 Identifying letter	Kodbokstav
@@ -370,6 +371,7 @@ Mounting rail	Monteringsskena
 NC contact	Brytande kontakt
 NO contact	Slutande kontakt
 Name	Namn
+Name (default: the name of the file)	Namn (standard: filens namn)
 Name of the block	Blockets namn
 Name of the plot, e.g. the cadastral parcel	Tomtens namn, t.ex. fastighetsbeteckningen
 Name of the point, e.g. a survey point	Punktens namn, t.ex. en mätpunkt
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Sidnamn som det visas av list_pages
 Page names, separated by ','	Sidnamn, åtskilda med ','
 Page properties	Sidegenskaper
 Page templates	Sidmallar
+Page to put it under	Sida som den läggs under
 Page type	Sidtyp
 Page {}	Sida {}
 Page {} of {}	Sida {} av {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Beteckningen får inte vara tom
 The long side of the modules along the rows	Modulernas långsida längs raderna
 The macro needs a name	Makrot behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
+The plugin Sheets is switched off	Tillägget Blad är avstängt
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
+The reference drawing {} has no linked file	Referensritningen {} har ingen länkad fil
 The sign-in was cancelled	Inloggningen avbröts
 The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten

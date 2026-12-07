@@ -259,6 +259,7 @@ Height above floor	Висота над підлогою
 Highest short-circuit current	Найбільший струм короткого замикання
 History	Журнал
 Hose no.	№ шланга
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Наскільки бліде воно малюється, у відсотках до паперу (0: у власних кольорах)
 IT system	Система IT
 Identifier	Ідентифікатор
 Identifying letter	Літерний код
@@ -370,6 +371,7 @@ Mounting rail	Монтажна рейка
 NC contact	Розмикальний контакт
 NO contact	Замикальний контакт
 Name	Назва
+Name (default: the name of the file)	Назва (типово: назва файлу)
 Name of the block	Назва блоку
 Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр. кадастрова ділянка
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Назва сторінки, як її пока
 Page names, separated by ','	Назви сторінок через ','
 Page properties	Властивості сторінки
 Page templates	Шаблони сторінок
+Page to put it under	Сторінка, під яку його розмістити
 Page type	Тип сторінки
 Page {}	Сторінка {}
 Page {} of {}	Сторінка {} з {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Позначення не може бути п�
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
+The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання

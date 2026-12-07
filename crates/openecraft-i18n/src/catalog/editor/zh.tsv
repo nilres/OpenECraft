@@ -48,6 +48,7 @@
 3D view in new window	在新窗口中显示 3D 视图
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 尚未在原理图中
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	基线存储整个项目（页、设备、部件、设置）。发布修订时会存储一个基线。
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
@@ -884,6 +885,7 @@ Extend guides to canvas edges	将辅助线延伸到画布边缘
 Extras	附加功能
 FOR APPROVAL	待批准
 Facing	朝向
+Faded	淡化
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	风扇、过滤器、电缆密封接头、照明灯、把手：选择一个，然后单击其安装位置
 Fastening hardware in the bill of materials	物料清单中的紧固件
 Fault	故障
@@ -1217,6 +1219,7 @@ Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
 Layer {}	图层 {}
 Layer: {}	图层：{}
+Layers ({})	图层 ({})
 Layers of graphics, texts, dimensions and images	图形、文本、尺寸标注和图像的图层
 Laying in rooms	房间内敷设方式
 Laying out the wires, cables and tubes…	正在排布导线、电缆和管子…
@@ -1262,6 +1265,7 @@ Line width	线宽
 Line-up	并柜排列
 Line-up and cable passages	并柜排列和电缆过孔
 Linked data	链接的数据
+Linked file	关联文件
 Linked to this request	已关联到此请求
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3) 并复制功能文本
 List projects	列出项目
@@ -1348,6 +1352,7 @@ Middle	中间
 Middle button	中键
 Middle of the PV array in the floor plan of the building	光伏阵列在建筑平面图中的中心
 Middle of the PV array in the plant	光伏阵列在设施中的中心
+Millimetres of the drawing per millimetre of the page	图纸的毫米数，对应页的每毫米
 Min. bend radius	最小弯曲半径
 Minimize	最小化
 Minimize the ribbon	最小化功能区
@@ -1673,6 +1678,9 @@ Ordinary cable	普通电缆
 Orientation	方向
 Origin	来源
 Origin of the plant	设施原点
+Origin x	原点 x
+Origin y	原点 y
+Origin z	原点 z
 Other service (OpenAI compatible)	其他服务（兼容 OpenAI）
 Other values ({})	其他值 ({})
 Otherwise from the plant layout, or next to the other line-ups	否则根据工厂布局放置，或放在其他柜排旁边
@@ -1871,6 +1879,7 @@ Previous wire	上一条导线
 Print	打印
 Print all pages…	打印所有页…
 Print current page…	打印当前页…
+Printed	已打印
 Printing and export	打印和导出
 Printing failed: {}	打印失败：{}
 Priority	优先级
@@ -1915,6 +1924,7 @@ Put the pane back into the main window	将窗格放回主窗口
 Put the pane back into the workspace	将窗格放回工作区
 Puts a pane hidden to an edge back into the workspace	将隐藏到边缘的窗格放回工作区
 Puts every device of the simulation back to rest and its time to zero	将仿真的所有设备恢复到初始状态，并将仿真时间重置为零
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	将其他专业的 DXF / DWG 图纸放在页下方，与其文件关联，按其原点以页的比例放置；其元素无法编辑
 Puts the page back into the main window	将页面放回主窗口
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Quick guide	快速指南
@@ -1927,6 +1937,11 @@ Rated current of the supply	电源进线的额定电流
 Read a file of the other system (CSV or JSON) and review the changes	读取其他系统的文件（CSV 或 JSON）并审阅更改
 Readdress card	重新为卡件分配地址
 Reading the folder…	正在读取文件夹…
+Reading the reference drawing failed: {}	读取参考图纸失败：{}
+Reading the reference drawings	正在读取参考图纸
+Reads a new revision from another file and links that file	从另一个文件读取新版本并关联该文件
+Reads the linked file again: placement and the layers switched stay	重新读取关联文件：放置和已切换的图层保持不变
+Reads the linked files of the reference drawings again; placement and the layers switched stay	重新读取参考图纸的关联文件；放置和已切换的图层保持不变
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	页上每毫米对应的实际长度，例如 1:10 图纸为 10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	页上每毫米对应的实际长度：形状尺寸按此显示，新尺寸标注按此测量
 Real time	实时
@@ -1939,11 +1954,18 @@ Record	录制
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	录制：在出现的区域中做出动作，可按住组合键（Esc 取消）。添加会保留已有的动作。在选择工具中右键单击会打开上下文菜单。
 Recorded values (CSV)	记录的值 (CSV)
 Redline: to be changed · Greenline: changed as built	红线：待更改 · 绿线：已按竣工状态更改
+Reference drawing {} placed: {} drawing elements	已放置参考图纸 {}：{} 个图纸元素
+Reference drawing {} placed: {} drawing elements (not shown: {})	已放置参考图纸 {}：{} 个图纸元素（未显示：{}）
+Reference drawing {} read again: {} drawing elements	参考图纸 {} 已重新读取：{} 个图纸元素
+Reference drawing {} read again: {} drawing elements (not shown: {})	参考图纸 {} 已重新读取：{} 个图纸元素（未显示：{}）
+Reference drawings	参考图纸
+Reference drawing…	参考图纸…
 Reference point	参考点
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	参考点已放置在 x {} m、z {} m；请在建筑窗格中输入其坐标
 Refresh example catalog parts (GEN.*)	刷新示例目录部件 (GEN.*)
 Rejected and closed ones too	包括已拒绝和已关闭的
 Relative column width	相对列宽
+Relative to the project folder where the file lies in it or beside it	文件位于项目文件夹内或其旁边时，相对于项目文件夹
 Release	发布
 Release all	全部释放
 Release page	版本页面
@@ -1957,6 +1979,8 @@ Released pages keep their name.	已发布页保留其名称。
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	原项目的已发布修订、基线、批注、标记、批准和变更请求。不复制它们时，副本作为新项目开始。
 Releases all locks; the project stays open as a local copy	释放所有锁定；项目作为本地副本保持打开
 Releasing…	正在释放…
+Reload from…	重新加载自…
+Reload reference drawings	重新加载参考图纸
 Remove all control points	删除所有控制点
 Remove control point	删除控制点
 Remove from cable	从电缆中移除
@@ -2174,6 +2198,7 @@ Saving failed: {}	保存失败：{}
 Saving the project access…	正在保存项目访问权限…
 Saving the properties of {}…	正在保存 {} 的属性…
 Saving to the project server…	正在保存到项目服务器…
+Scale 1 :	比例 1 :
 Scheme	方案
 Scheme name	方案名称
 Scheme placed again at {} symbols	已在 {} 个符号处重新放置方案
@@ -2515,6 +2540,8 @@ The items selected on the page go along with the request	页上所选对象随�
 The key {} cannot be written in a format.	键 {} 无法写入格式。
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	上次保存失败：{}。您的更改未保存到项目服务器；自动保存将重试。
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
+The linked file changed since it was read	关联文件自读取后已更改
+The linked file is not found; the embedded copy is drawn	找不到关联文件；绘制嵌入副本
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -2553,6 +2580,7 @@ The project check	项目检查
 The project data is locked by {}: the properties cannot be changed now.	项目数据已被 {} 锁定：现在无法更改属性。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
+The project has no reference drawings	项目没有参考图纸
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
@@ -2740,6 +2768,7 @@ When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处
 Where neither wire has a termination chosen for it	两根导线都未选择端接方式时
+Where the drawing's origin lies	图纸原点所在的位置
 Where the point is in the plant; y: its height above the ground level of the plant	该点在设施中的位置；y：其高于设施地面的高度
 Where the roof was clicked in the 3D view	在 3D 视图中单击屋顶的位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	设备结构的来源：与符号周围结构相同的结构部分为继承，符号移入或移出结构框时随之改变；其他结构部分属于设备本身，保持不变。

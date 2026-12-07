@@ -48,6 +48,7 @@
 3D view in new window	Vista 3D in una nuova finestra
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Una baseline salva l'intero progetto (pagine, dispositivi, articoli, impostazioni). Il rilascio di una revisione ne salva una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Una scheda progettata in KiCad come box dispositivo con un punto di connessione per ogni pin dei suoi connettori, dalla sua netlist
 A bug report takes along what the import knows about the file; the file itself is not sent.	Una segnalazione di bug include ciò che l'importazione sa del file; il file stesso non viene inviato.
@@ -896,6 +897,7 @@ Extend guides to canvas edges	Estendi le guide fino ai bordi dell'area di disegn
 Extras	Extra
 FOR APPROVAL	PER APPROVAZIONE
 Facing	Orientamento
+Faded	Sbiadito
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Ventilatori, filtri, pressacavi, lampade, maniglie: scegline uno, poi fai clic nel punto di montaggio
 Fastening hardware in the bill of materials	Materiale di fissaggio nella distinta base
 Fault	Guasto
@@ -1237,6 +1239,7 @@ Later in the order of the pages	Dopo nell'ordine delle pagine
 Latitude, longitude	Latitudine, longitudine
 Layer {}	Livello {}
 Layer: {}	Livello: {}
+Layers ({})	Livelli ({})
 Layers of graphics, texts, dimensions and images	Livelli di grafica, testi, quote e immagini
 Laying in rooms	Posa nei locali
 Laying out the wires, cables and tubes…	Disposizione di conduttori, cavi e tubi…
@@ -1284,6 +1287,7 @@ Line width	Spessore linea
 Line-up	Affiancamento
 Line-up and cable passages	Affiancamento e passaggi cavi
 Linked data	Dati collegati
+Linked file	File collegato
 Linked to this request	Collegato a questa richiesta
 Links between buildings	Collegamenti tra edifici
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Collega le elettrovalvole alla bobina con lo stesso numero (-QM3 › -MB3) e copia i testi funzione
@@ -1371,6 +1375,7 @@ Middle	Al centro
 Middle button	Tasto centrale
 Middle of the PV array in the floor plan of the building	Centro del campo fotovoltaico nella pianta dell'edificio
 Middle of the PV array in the plant	Centro del campo FV nell'impianto
+Millimetres of the drawing per millimetre of the page	Millimetri del disegno per millimetro della pagina
 Min. bend radius	Raggio di curvatura min.
 Minimize	Riduci a icona
 Minimize the ribbon	Riduci la barra multifunzione
@@ -1701,6 +1706,9 @@ Ordinary cable	Cavo normale
 Orientation	Orientamento
 Origin	Origine
 Origin of the plant	Origine dell'impianto
+Origin x	Origine x
+Origin y	Origine y
+Origin z	Origine z
 Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
@@ -1901,6 +1909,7 @@ Previous wire	Conduttore precedente
 Print	Stampa
 Print all pages…	Stampa tutte le pagine…
 Print current page…	Stampa la pagina corrente…
+Printed	Stampato
 Printing and export	Stampa ed esportazione
 Printing failed: {}	Stampa non riuscita: {}
 Priority	Priorità
@@ -1947,6 +1956,7 @@ Put the pane back into the main window	Rimetti il riquadro nella finestra princi
 Put the pane back into the workspace	Riporta il riquadro nell'area di lavoro
 Puts a pane hidden to an edge back into the workspace	Riporta nell'area di lavoro un riquadro nascosto su un bordo
 Puts every device of the simulation back to rest and its time to zero	Riporta a riposo ogni dispositivo della simulazione e ne azzera il tempo
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Posiziona il disegno DXF / DWG di un altro settore sotto la pagina, collegato al suo file e posizionato dalla sua origine nella scala della pagina; i suoi elementi non sono modificabili
 Puts the page back into the main window	Rimette la pagina nella finestra principale
 Puts the project into the folder it was opened from	Inserisce il progetto nella cartella da cui è stato aperto
 Quick guide	Guida rapida
@@ -1960,7 +1970,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Leggi un fi
 Readdress card	Reindirizza scheda
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
+Reading the reference drawing failed: {}	Lettura del disegno di riferimento non riuscita: {}
+Reading the reference drawings	Lettura dei disegni di riferimento
 Reading {}	Lettura di {}
+Reads a new revision from another file and links that file	Legge una nuova revisione da un altro file e collega quel file
+Reads the linked file again: placement and the layers switched stay	Rilegge il file collegato: posizionamento e livelli commutati restano
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Rilegge i file collegati dei disegni di riferimento; posizionamento e livelli commutati restano
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Lunghezza reale per millimetro sulla pagina, ad es. 10 per un disegno in scala 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Lunghezza reale per millimetro sulla pagina: le dimensioni delle forme sono mostrate in essa, le nuove quote misurano in essa
 Real time	Tempo reale
@@ -1973,11 +1988,18 @@ Record	Registra
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Registra: eseguire il gesto nel campo che appare, tenendo premuto un modificatore se si desidera (Esc annulla). Aggiungi mantiene i gesti esistenti. Il clic destro nello strumento di selezione apre il menu contestuale.
 Recorded values (CSV)	Valori registrati (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: da modificare · Greenline: modificato come costruito
+Reference drawing {} placed: {} drawing elements	Disegno di riferimento {} posizionato: {} elementi di disegno
+Reference drawing {} placed: {} drawing elements (not shown: {})	Disegno di riferimento {} posizionato: {} elementi di disegno (non mostrati: {})
+Reference drawing {} read again: {} drawing elements	Disegno di riferimento {} riletto: {} elementi di disegno
+Reference drawing {} read again: {} drawing elements (not shown: {})	Disegno di riferimento {} riletto: {} elementi di disegno (non mostrati: {})
+Reference drawings	Disegni di riferimento
+Reference drawing…	Disegno di riferimento…
 Reference point	Punto di riferimento
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punto di riferimento posizionato in x {} m, z {} m; inserisci le sue coordinate nel riquadro Edifici
 Refresh example catalog parts (GEN.*)	Aggiorna articoli del catalogo di esempio (GEN.*)
 Rejected and closed ones too	Anche quelle rifiutate e chiuse
 Relative column width	Larghezza relativa della colonna
+Relative to the project folder where the file lies in it or beside it	Relativo alla cartella del progetto quando il file si trova al suo interno o accanto
 Release	Rilascia
 Release all	Sblocca tutto
 Release page	Pagina della versione
@@ -1991,6 +2013,8 @@ Released pages keep their name.	Le pagine rilasciate mantengono il loro nome.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Revisioni rilasciate, baseline, commenti, marcature, approvazioni e richieste di modifica dell'originale. Senza di essi la copia inizia come un nuovo progetto.
 Releases all locks; the project stays open as a local copy	Rilascia tutti i blocchi; il progetto resta aperto come copia locale
 Releasing…	Rilascio in corso…
+Reload from…	Ricarica da…
+Reload reference drawings	Ricarica i disegni di riferimento
 Remove all control points	Rimuovi tutti i punti di passaggio
 Remove control point	Rimuovi punto di passaggio
 Remove from cable	Rimuovi dal cavo
@@ -2210,6 +2234,7 @@ Saving failed: {}	Salvataggio non riuscito: {}
 Saving the project access…	Salvataggio dell'accesso al progetto…
 Saving the properties of {}…	Salvataggio delle proprietà di {}…
 Saving to the project server…	Salvataggio sul server di progetto…
+Scale 1 :	Scala 1 :
 Schematic crosshair	Mirino dello schema elettrico
 Scheme	Schema
 Scheme name	Nome dello schema
@@ -2558,6 +2583,8 @@ The items selected on the page go along with the request	Gli elementi selezionat
 The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
+The linked file changed since it was read	Il file collegato è cambiato dopo la lettura
+The linked file is not found; the embedded copy is drawn	Il file collegato non è stato trovato; viene disegnata la copia incorporata
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
 The lock was refused	Il blocco è stato rifiutato
 The logo is fitted into this area keeping its aspect ratio	Il logo viene adattato a quest'area mantenendo le proporzioni
@@ -2596,6 +2623,7 @@ The project check	La verifica del progetto
 The project data is locked by {}: the properties cannot be changed now.	I dati del progetto sono bloccati da {}: le proprietà non possono essere modificate ora.
 The project database needs the desktop version: the browser cannot search folders.	Il database dei progetti richiede la versione desktop: il browser non può cercare nelle cartelle.
 The project folder has a new project ID	La cartella di progetto ha un nuovo ID progetto
+The project has no reference drawings	Il progetto non ha disegni di riferimento
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.
@@ -2786,6 +2814,7 @@ When it differs from the page	Se differisce dalla pagina
 Where	Posizione
 Where it is on its way; drag to put it there by hand	Dove si trova lungo la corsa; trascina per portarlo lì a mano
 Where neither wire has a termination chosen for it	Dove nessuno dei due conduttori ha una terminazione scelta
+Where the drawing's origin lies	Dove si trova l'origine del disegno
 Where the point is in the plant; y: its height above the ground level of the plant	Dove si trova il punto nell'impianto; y: la sua altezza sopra il livello del terreno dell'impianto
 Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.

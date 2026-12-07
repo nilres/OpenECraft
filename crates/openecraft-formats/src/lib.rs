@@ -1,11 +1,15 @@
-//! The output and exchange formats of OpenECraft that hold heavy dependencies: PDF (with the
-//! fonts it embeds), DWG (`acadrust`) and the 3D exports (glTF, STEP, IGES, IFC, JT, Parasolid XT),
-//! and the registry entries of the built-in exports (`exporters`). They are read from
-//! `openecraft-core` (the project, its analysis and the drawing code) and are kept out of it, so
-//! that a server that draws nothing builds without them.
+//! The 3D exports of OpenECraft (glTF, STEP, IGES, IFC, JT, Parasolid XT) and the registry entries of
+//! the built-in exports and importers (`exporters`, `importers`): core's lists with the entries of the
+//! format crates (PDF, DWG, KiCad, FreeCAD, AutomationML, the harness formats, Elektroplanung) at
+//! their places. They read what `openecraft-core` holds (the project, its analysis and the drawing
+//! code) and core never refers back, so that a server that draws nothing builds without them.
 
-pub mod dwg;
+use openecraft_core::{ext, params};
+use openecraft_dwg::dwg;
+use openecraft_epr::epr;
+use openecraft_pdf::pdf;
+
 pub mod export3d;
 pub mod exporters;
-pub mod pdf;
+pub mod importers;
 pub mod simulation;

@@ -1,7 +1,18 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use crate::server_save::State;
+use crate::remote::{Link, Remote};
+use openecraft_core::collab::{CopySource, ProjectMeta, ProjectRight, Shared, Snapshot, Target};
+use openecraft_i18n::{tr, tr_fmt};
+use crate::startup::ReconnectState;
 use openecraft_core::model::{Page, PageKind, Project};
-use openecraft_core::collab::{Opened, ProjectAccess, ProjectRole, ProjectSummary, Shared};
-use crate::startup::{Reconnect, ReconnectState, ServerProject};
+use openecraft_core::collab::Opened;
+use openecraft_core::collab::ProjectAccess;
+use openecraft_core::collab::ProjectRole;
+use openecraft_core::collab::ProjectSummary;
+use crate::startup::Reconnect;
+use crate::startup::ServerProject;
 use std::collections::HashMap;
 
 fn frame(app: &mut App, ctx: &egui::Context) {

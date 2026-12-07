@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Ändrar en cell i en tabell: apparatbeteckning, funktionstext, beskrivning, artikel; ledningsnummer, färg, tvärsnitt, kabel, ledare; plintrad, plint
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Ändrar en dörr eller ett fönster i ett rum: hur det öppnas (gångjärn till vänster eller höger, inåt eller utåt, eller skjutbart), dess plats längs väggen, storlek och bröstning
 Changes a placed symbol; when it moves, connected wire ends follow	Ändrar en placerad symbol; när den flyttas följer anslutna ledningsändar med
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Ändrar en referensritning: namn, länkad fil, placering (ursprung, skala, vinkel), hur blekt den ritas och vilka av dess lager som visas och skrivs ut
 Changes a text (only the given properties)	Ändrar en text (endast de angivna egenskaperna)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Ändrar ett jordtag i en byggnad: plats, längd, avstånd från väggarna, djup, maska, artikel eller skena; byter namn på det eller tar bort det
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Byter apparater med artiklar som fasas ut eller har utgått till efterföljande artiklar (efterföljarna måste vara projektartiklar)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererar flerlinjeschemat (kraftsymboler, ledare, kontaktorspolar) för enlinjesymbolerna på en sida, på en ny sida efter den
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererar programmet för skenbearbetningsmaskinen: kapningar, stansade hål och bockningar
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
+Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Ger en byggnad ett åskskydd eller ändrar det: klass, antal nedledare och ledarnas artikel; uppfångningsledare på nockar och valmar (en maska på platta tak), nedledare med provklämmor till jordtagen; eller tar bort det
 Greatest distance of the conductor holders, mm (default 1000)	Största avstånd mellan ledarhållarna, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Språk som projekttexterna är skrivna på, t.ex. en
 Larger round holes are milled, mm	Större runda hål fräses, mm
 Largest difference between hole and tool, mm	Största skillnad mellan hål och verktyg, mm
+Layers not to print, separated by commas (* for all)	Lager som inte ska skrivas ut, åtskilda med kommatecken (* för alla)
+Layers to hide, separated by commas (* for all)	Lager som ska döljas, åtskilda med kommatecken (* för alla)
+Layers to print, separated by commas (* for all)	Lager som ska skrivas ut, åtskilda med kommatecken (* för alla)
+Layers to show, separated by commas (* for all)	Lager som ska visas, åtskilda med kommatecken (* för alla)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Dörrblad i en pardörr: deras bredder från vänster, t.ex. 275 + 525 (med left eller right efter en bredd för dess gångjärn), eller deras antal för lika breda blad; tomt eller 1 för ett blad
 Left edge from the left end of the wall (seen from inside) in mm	Vänster kant från väggens vänstra ände (sett inifrån) i mm
 Left edge in mm	Vänsterkant i mm
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	Biblioteks-ID eller namn 
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
 Line in the source language	Rad på källspråket
 Line-to-line voltage in V	Huvudspänning i V
+Linked file, relative to the project folder or absolute	Länkad fil, relativ till projektmappen eller absolut
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Länkar en fluidapparat med de elektriska apparater som manövrerar eller övervakar den (ersätter länkarna)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter mellan länkade apparater
 List the busbar systems in the duct and rail totals too	Ta även med samlingsskenesystemen i summorna för kanaler och skenor
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Listar de projektalter
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Listar pluginens prompter: uppgifter för en AI-assistent med deras parametrar
 Lists the properties of an object with their values and where they come from	Listar egenskaperna för ett objekt med deras värden och ursprung
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listar egenskapsdefinitionerna (inbyggda och användardefinierade) med objektklass, grupp, typ och enhet
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Listar referensritningarna (DXF / DWG från andra discipliner) för sidorna och våningarna med deras placering och lager
 Lists the report blocks with their report, scheme, groups and generated pages	Listar rapportblocken med deras rapport, schema, grupper och genererade sidor
 Lists the report schemes (named report forms) with their settings	Listar rapportschemana (namngivna rapportformulär) med deras inställningar
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mitten av solcellsfältet i byggnadens planritning (markmonterat: i anläggningen), z i mm
 Milling feed, mm/min	Fräsmatning, mm/min
 Mirror the symbol	Spegelvänd symbolen
+Modification time of the linked file, seconds since 1970	Ändringstid för den länkade filen, sekunder sedan 1970
 Motions of the simulation	Simuleringens rörelser
 Mounting height above the floor in mm (default: that of the part)	Monteringshöjd över golvet i mm (standard: artikelns)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dess namn eller dess nummer i skåpet (1 är det första)
@@ -633,6 +642,7 @@ No planned device {}	Ingen planerad apparat {}
 No plot frame named {}	Ingen ritningsram med namnet {}
 No potential definition {}	Ingen potentialdefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
+No reference drawing {}	Ingen referensritning {}
 No routed item {}	Inget draget objekt {}
 No routed wire {} – {}	Ingen dragen ledning {} – {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these pages (names separated by commas)	Endast de här sidorna (namn åtskilda med kommatecken)
 Only this part number	Endast det här artikelnumret
+Only those of this page	Bara de på den här sidan
 Only wire, cable or tube	Endast wire, cable eller tube
 Only wires with this state: open, wired, changed or problem	Endast ledningar med den här statusen: open, wired, changed eller problem
 Opaque background in the paper colour	Täckande bakgrund i pappersfärgen
@@ -826,6 +837,7 @@ Property key	Egenskapsnyckel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskapsnycklar och värden, t.ex. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Placeras före numren, t.ex. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Placerar en apparat från schemat i ett skåp (på montageplattan, på en skena där eller på dörren): dess storlek från dess artikel, fastsnäppt på en skena den passar på; placerad på annat ställe tidigare flyttas den
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lägger en ritning från en annan disciplin, given som DXF-text, under en sida eller en våning som referensritning (verktyget add_reference_drawing läser den från en DXF- eller DWG-fil)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Placerar ett vägguttag, en strömbrytare, en armatur, ett värmeelement, en kopplingsdosa eller en apparatanslutningsdosa för ett skyddsdon i ett rum vid en punkt i anläggningen (en takarmatur i taket där, allt annat på närmaste vägg på dess monteringshöjd; utanför rummet på utsidan av dess närmaste vägg) och i schemat: en ny apparat på gruppens installationssida med en kabel från apparaten före eller från den angivna apparaten; utan skyddsdon bara i rummet (data- och antennuttag, brandvarnare)
 Quantity per end (default 1)	Antal per ände (standard 1)
 R/X ratio of the supply impedance	R/X-förhållande för nätimpedansen
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	Matningens märkström i A (0:
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Märkeffekt för transformatorn som matar nätet i kVA (0: ingen, kortslutningsströmmarna är angivna)
 Rear left corner of the line-up in mm, to the right	Skåpsradens bakre vänstra hörn i mm, åt höger
 Rear left corner of the line-up in mm, towards the front	Skåpsradens bakre vänstra hörn i mm, framåt
+Reference drawing: its id, or its name if no other has it	Referensritning: dess id, eller dess namn om ingen annan har det
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivningsluftens relativa fuktighet i % (0: ingen kondenskontroll)
 Release instead of freeze	Frigör i stället för att frysa
 Released pages keep their names: {}	Frisläppta sidor behåller sina namn: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Tar bort en parameter eller forme
 Removes a planned device from a segment	Tar bort en planerad apparat från ett segment
 Removes a project function definition; its symbols go back to their built-in one	Tar bort en funktionsdefinition i projektet; dess symboler får tillbaka sin inbyggda definition
 Removes a project option; its content stays in the project	Tar bort ett projektalternativ; dess innehåll stannar i projektet
+Removes a reference drawing from its page or level	Tar bort en referensritning från dess sida eller våning
 Removes a report block; the pages it generated stay	Tar bort ett rapportblock; de sidor det genererade finns kvar
 Removes a routing path or reservation	Tar bort en dragningsväg eller reservation
 Removes a segment with everything below it	Tar bort ett segment med allt under det
@@ -871,6 +885,7 @@ Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Ersätter text i fria texter, funktionstexter, sid-, apparat- och kabelbeskrivningar i hela projektet; frisläppta sidor lämnas orörda
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Ersätter ritningen i en referensritning med en ny revision given som DXF-text: placeringen och de växlade lagren finns kvar (verktyget reload_reference_drawings läser de länkade filerna)
 Report blocks and report schemes	Rapportblock och rapportscheman
 Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Sparar objekt i en kaps
 Saves the planned devices of a segment as a template	Sparar de planerade apparaterna i ett segment som en mall
 Saves the properties placed at a symbol as a placement scheme	Sparar de egenskaper som placerats på en symbol som ett placeringsschema
 Saw cut	Sågsnitt
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter av ritningen per millimeter av sidan (1 under en våning)
 Second port as station:port	Andra port som station:port
 Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Simulering: spänningar och strömmar
 Single-line diagrams	Enlinjescheman
 Single-line pages and their multi-line counterparts	Enlinjesidor och deras motsvarigheter i flerlinjeutförande
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Storlek på en symbol i symbolbiblioteket som faktor (1 = som ritad); dess texter behåller sin storlek och anslutna ledningsändar följer med
+Size of the linked file in bytes	Den länkade filens storlek i byte
 Slot number	Kortplatsnummer
 Smallest bend radius in mm	Minsta böjradie i mm
 Smallest distance in mm	Minsta avstånd i mm
@@ -1060,13 +1077,16 @@ The copies would leave the page	Kopiorna skulle hamna utanför sidan
 The counting step must be at least 1	Räknesteget måste vara minst 1
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
+The drawing as DXF text	Ritningen som DXF-text
 The end: from or to	Änden: from eller to
 The feedback (CSV with header or JSON)	Återkopplingen (CSV med rubrikrad eller JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Filen som den nya revisionen lästes från, att länka i stället (standard: den länkade filen behålls)
 The first page number must not be negative	Första sidnumret får inte vara negativt
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
 The items would leave the page	Objekten skulle hamna utanför sidan
 The length must not be negative	Längden får inte vara negativ
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
+The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
 The message text, kept for the list of accepted messages	Meddelandetexten, som sparas för listan över godkända meddelanden
 The name must not be empty	Namnet får inte vara tomt
 The number of copies must be between 1 and 100	Antalet kopior måste ligga mellan 1 och 100
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	Plugin-programmet 
 The plugin program failed: {}	Plugin-programmet misslyckades: {}
 The program as Structured Text	Programmet som strukturerad text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
+The reference drawing {} has no layer {}	Referensritningen {} har inget lager {}
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Texthöjden måste vara minst 0,5 mm
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Överkant i koordi
 Top edge on the face in mm	Överkant på ytan i mm
 Top edge on the mounting plate in mm	Överkant på monteringsplåten i mm
 Translated line	Översatt rad
+Turn about the origin in degrees, counter-clockwise	Vridning kring ursprunget i grader, moturs
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Vridning kring lodlinjen i grader, moturs sett ovanifrån (90: fronterna pekar åt höger)
 Two wires at a connection point share a twin ferrule	Två ledare vid en anslutningspunkt delar en dubbel ändhylsa
 Unit, e.g. A	Enhet, t.ex. A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Spänning, t.ex. 400 V AC
 What it is: motor, valve, sensor, …	Vad det är: motor, ventil, givare, …
 What the circuit is to do, e.g. a motor starter with overload relay	Vad kretsen ska göra, t.ex. en motorstartare med överlastrelä
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Var kontaktavbildningar ritas: symbol (under symbolen, standard) eller bottom (längst ned på sidan)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Var ritningens ursprung ligger: x i mm av sidan (av byggnaden under en våning)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Var ritningens ursprung ligger: y i mm av sidan, nedåt (z av byggnaden under en våning)
 Which line the position is on: top (first), middle or bottom (last)	Vilken rad positionen gäller: top (första), middle eller bottom (sista)
 Who accepted it	Vem som godkände det
 Whole words only	Endast hela ord
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is the source language	{} är källspråket
 {} must be at least {}	{} måste vara minst {}
 {} must be between {} and {}	{} måste ligga mellan {} och {}
+{} names several reference drawings; give its id	{} anger flera referensritningar; ange dess id
 {} of job {} changed since the hand-off	{} i order {} har ändrats sedan överlämningen
 {} segments need {} bends	{} avsnitt kräver {} bockningar
 {} would stand outside the room {}	{} skulle stå utanför rummet {}

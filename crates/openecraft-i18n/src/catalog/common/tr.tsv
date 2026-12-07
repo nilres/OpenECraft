@@ -259,6 +259,7 @@ Height above floor	Zeminden yükseklik
 Highest short-circuit current	En yüksek kısa devre akımı
 History	Geçmiş
 Hose no.	Hortum no.
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Ne kadar soluk çizildiği, kağıda doğru yüzde olarak (0: kendi renkleriyle)
 IT system	IT sistemi
 Identifier	Tanımlayıcı
 Identifying letter	Tanıtıcı harf
@@ -370,6 +371,7 @@ Mounting rail	Montaj rayı
 NC contact	NK kontak
 NO contact	NA kontak
 Name	Ad
+Name (default: the name of the file)	Ad (varsayılan: dosyanın adı)
 Name of the block	Bloğun adı
 Name of the plot, e.g. the cadastral parcel	Arsanın adı, ör. kadastro parseli
 Name of the point, e.g. a survey point	Noktanın adı, ör. bir ölçüm noktası
@@ -471,6 +473,7 @@ Page name as shown by list_pages	list_pages tarafından gösterilen sayfa adı
 Page names, separated by ','	Sayfa adları, ',' ile ayrılmış
 Page properties	Sayfa özellikleri
 Page templates	Sayfa şablonları
+Page to put it under	Altına konulacak sayfa
 Page type	Sayfa tipi
 Page {}	Sayfa {}
 Page {} of {}	Sayfa {} / {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Tanımlayıcı boş olamaz
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Toplam genişlik ve yükseklik ölçülendirilir (üstten görünüşte derinlik; izometrik görünüşte değil)
+The plugin Sheets is switched off	Paftalar eklentisi kapalı
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
+The reference drawing {} has no linked file	{} referans çiziminin ilişkilendirilmiş dosyası yok
 The sign-in was cancelled	Oturum açma iptal edildi
 The template has no parameter {}	Şablonda {} parametresi yok
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var

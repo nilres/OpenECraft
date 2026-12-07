@@ -37,7 +37,7 @@ pub struct ArchiveOptions {
     pub comment: String,
     /// Archive date (`YYYY-MM-DD`).
     pub date: String,
-    /// Adds a PDF of all pages, written by this function (`openecraft_formats::pdf::document_with`;
+    /// Adds a PDF of all pages, written by this function (`openecraft_pdf::pdf::document_with`;
     /// core draws no PDF itself).
     pub pdf: Option<PdfWriter>,
     /// Leaves out stored baselines and wiring marks.

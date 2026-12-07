@@ -263,6 +263,7 @@ Height above floor	Wysokość nad podłogą
 Highest short-circuit current	Największy prąd zwarciowy
 History	Historia
 Hose no.	Nr węża
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak blado jest rysowany, w procentach w stronę papieru (0: we własnych kolorach)
 IT system	Układ IT
 Identifier	Identyfikator
 Identifying letter	Litera kodu
@@ -374,6 +375,7 @@ Mounting rail	Szyna montażowa
 NC contact	Styk rozwierny
 NO contact	Styk zwierny
 Name	Nazwa
+Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
 Name of the block	Nazwa bloku
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
@@ -475,6 +477,7 @@ Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list
 Page names, separated by ','	Nazwy stron, rozdzielone znakiem ','
 Page properties	Właściwości strony
 Page templates	Szablony stron
+Page to put it under	Strona, pod którą go umieścić
 Page type	Typ strony
 Page {}	Strona {}
 Page {} of {}	Strona {} z {}
@@ -735,8 +738,10 @@ The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
 The macro needs a name	Makro wymaga nazwy
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
+The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia

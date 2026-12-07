@@ -4,7 +4,7 @@
 
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::integration::{self, Change, CONNECTORS};
+use openecraft_integration::integration::{self, Change, CONNECTORS};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -150,7 +150,7 @@ fn import_kicad(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("path");
     let prj = s.legacy_mut()?;
-    if openecraft_core::kicad::is_kind(&text, "kicad_symbol_lib") {
+    if openecraft_kicad::kicad::is_kind(&text, "kicad_symbol_lib") {
         let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
         args.entry("library").or_insert_with(|| json!(file.rsplit_once('.').map_or(file, |x| x.0)));
         args.insert("symbols".into(), json!(text));

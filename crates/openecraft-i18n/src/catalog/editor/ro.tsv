@@ -48,6 +48,7 @@
 3D view in new window	Vedere 3D într-o fereastră nouă
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = încă nu este în schemă
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF sau DWG al altei specialități sub desen: legat de fișierul său, păstrat ca o copie încorporată, plasat după originea sa
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	O versiune de referință stochează întregul proiect (pagini, dispozitive, articole, setări). Aprobarea unei revizii stochează una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	O placă proiectată în KiCad ca o casetă de dispozitiv cu un punct de conexiune pentru fiecare pin al conectorilor săi, pe baza listei sale de conexiuni
 A bug report takes along what the import knows about the file; the file itself is not sent.	Un raport de eroare include ceea ce importul știe despre fișier; fișierul în sine nu este trimis.
@@ -896,6 +897,7 @@ Extend guides to canvas edges	Extinde ghidajele până la marginile zonei de des
 Extras	Extra
 FOR APPROVAL	PENTRU APROBARE
 Facing	Orientare
+Faded	Șters
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Ventilatoare, filtre, presetupe, lămpi, mânere: alegeți unul, apoi faceți clic unde trebuie montat
 Fastening hardware in the bill of materials	Elemente de fixare în lista de materiale
 Fault	Defect
@@ -1237,6 +1239,7 @@ Later in the order of the pages	Mai târziu în ordinea paginilor
 Latitude, longitude	Latitudine, longitudine
 Layer {}	Stratul {}
 Layer: {}	Strat: {}
+Layers ({})	Straturi ({})
 Layers of graphics, texts, dimensions and images	Straturi pentru grafică, texte, cote și imagini
 Laying in rooms	Pozare în încăperi
 Laying out the wires, cables and tubes…	Se așază conductoarele, cablurile și tuburile…
@@ -1284,6 +1287,7 @@ Line width	Grosime linie
 Line-up	Rând de carcase
 Line-up and cable passages	Rând de carcase și treceri de cabluri
 Linked data	Date legate
+Linked file	Fișier legat
 Linked to this request	Legat de această cerere
 Links between buildings	Legături între clădiri
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție
@@ -1371,6 +1375,7 @@ Middle	Mijloc
 Middle button	Butonul din mijloc
 Middle of the PV array in the floor plan of the building	Mijlocul câmpului fotovoltaic în planul clădirii
 Middle of the PV array in the plant	Mijlocul câmpului PV în instalație
+Millimetres of the drawing per millimetre of the page	Milimetri ai desenului pe milimetru al paginii
 Min. bend radius	Rază min. de curbură
 Minimize	Minimizare
 Minimize the ribbon	Minimizarea panglicii
@@ -1701,6 +1706,9 @@ Ordinary cable	Cablu obișnuit
 Orientation	Orientare
 Origin	Origine
 Origin of the plant	Originea instalației
+Origin x	Origine x
+Origin y	Origine y
+Origin z	Origine z
 Other service (OpenAI compatible)	Alt serviciu (compatibil OpenAI)
 Other values ({})	Alte valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altfel din planul de amplasare a instalației sau lângă celelalte rânduri de carcase
@@ -1901,6 +1909,7 @@ Previous wire	Conductorul anterior
 Print	Tipărire
 Print all pages…	Tipărire toate paginile…
 Print current page…	Tipărire pagina curentă…
+Printed	Tipărit
 Printing and export	Imprimare și export
 Printing failed: {}	Tipărirea nu a reușit: {}
 Priority	Prioritate
@@ -1947,6 +1956,7 @@ Put the pane back into the main window	Pune panoul înapoi în fereastra princip
 Put the pane back into the workspace	Readucerea panoului în spațiul de lucru
 Puts a pane hidden to an edge back into the workspace	Readuce în spațiul de lucru un panou ascuns la o margine
 Puts every device of the simulation back to rest and its time to zero	Readuce fiecare dispozitiv al simulării în repaus și timpul ei la zero
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Plasează desenul DXF / DWG al altei specialități sub pagină, legat de fișierul său și plasat după originea sa la scara paginii; elementele sale nu pot fi editate
 Puts the page back into the main window	Pune pagina înapoi în fereastra principală
 Puts the project into the folder it was opened from	Plasează proiectul în folderul din care a fost deschis
 Quick guide	Ghid rapid
@@ -1960,7 +1970,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Citiți un 
 Readdress card	Readresare card
 Reading the folder…	Se citește folderul…
 Reading the parts file	Se citește fișierul de piese
+Reading the reference drawing failed: {}	Citirea desenului de referință a eșuat: {}
+Reading the reference drawings	Se citesc desenele de referință
 Reading {}	Se citește {}
+Reads a new revision from another file and links that file	Citește o revizie nouă dintr-un alt fișier și leagă acel fișier
+Reads the linked file again: placement and the layers switched stay	Citește din nou fișierul legat: plasarea și straturile comutate rămân
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Citește din nou fișierele legate ale desenelor de referință; plasarea și straturile comutate rămân
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Lungimea reală pe milimetru pe pagină, de ex. 10 pentru un desen 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Lungimea reală pe milimetru pe pagină: dimensiunile formelor sunt afișate în ea, cotele noi măsoară în ea
 Real time	Timp real
@@ -1973,11 +1988,18 @@ Record	Înregistrare
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Înregistrare: faceți gestul în câmpul care apare, ținând apăsată o tastă modificatoare dacă doriți (Esc anulează). Adăugare păstrează gesturile existente. Clicul dreapta în instrumentul de selectare deschide meniul contextual.
 Recorded values (CSV)	Valori înregistrate (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: de modificat · Greenline: modificat conform execuției
+Reference drawing {} placed: {} drawing elements	Desen de referință {} plasat: {} elemente de desen
+Reference drawing {} placed: {} drawing elements (not shown: {})	Desen de referință {} plasat: {} elemente de desen (neafișate: {})
+Reference drawing {} read again: {} drawing elements	Desen de referință {} citit din nou: {} elemente de desen
+Reference drawing {} read again: {} drawing elements (not shown: {})	Desen de referință {} citit din nou: {} elemente de desen (neafișate: {})
+Reference drawings	Desene de referință
+Reference drawing…	Desen de referință…
 Reference point	Punct de referință
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punct de referință plasat la x {} m, z {} m; introduceți coordonatele lui în panoul Clădiri
 Refresh example catalog parts (GEN.*)	Reîmprospătare articole din catalogul exemplu (GEN.*)
 Rejected and closed ones too	Și cele respinse și închise
 Relative column width	Lățime relativă a coloanei
+Relative to the project folder where the file lies in it or beside it	Relativ la folderul proiectului când fișierul se află în el sau lângă el
 Release	Aprobare
 Release all	Eliberare toate
 Release page	Pagina versiunii
@@ -1991,6 +2013,8 @@ Released pages keep their name.	Paginile aprobate își păstrează numele.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Reviziile aprobate, versiunile de referință, comentariile, marcajele, aprobările și cererile de modificare ale originalului. Fără ele, copia începe ca proiect nou.
 Releases all locks; the project stays open as a local copy	Eliberează toate blocările; proiectul rămâne deschis ca copie locală
 Releasing…	Se eliberează…
+Reload from…	Reîncărcare din…
+Reload reference drawings	Reîncarcă desenele de referință
 Remove all control points	Eliminare toate punctele de trecere
 Remove control point	Eliminare punct de trecere
 Remove from cable	Eliminare din cablu
@@ -2210,6 +2234,7 @@ Saving failed: {}	Salvarea nu a reușit: {}
 Saving the project access…	Se salvează accesul la proiect…
 Saving the properties of {}…	Se salvează proprietățile {}…
 Saving to the project server…	Se salvează pe serverul de proiecte…
+Scale 1 :	Scară 1 :
 Schematic crosshair	Reticulul schemei electrice
 Scheme	Schemă
 Scheme name	Nume schemă
@@ -2558,6 +2583,8 @@ The items selected on the page go along with the request	Elementele selectate pe
 The key {} cannot be written in a format.	Cheia {} nu poate fi scrisă într-un format.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
+The linked file changed since it was read	Fișierul legat s-a modificat de la citire
+The linked file is not found; the embedded copy is drawn	Fișierul legat nu a fost găsit; se desenează copia încorporată
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
 The lock was refused	Blocarea a fost refuzată
 The logo is fitted into this area keeping its aspect ratio	Sigla este încadrată în această zonă păstrând proporțiile
@@ -2596,6 +2623,7 @@ The project check	Verificarea proiectului
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
+The project has no reference drawings	Proiectul nu are desene de referință
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
@@ -2786,6 +2814,7 @@ When it differs from the page	Când diferă de pagină
 Where	Poziție
 Where it is on its way; drag to put it there by hand	Unde se află pe cursa ei; trageți pentru a o așeza acolo manual
 Where neither wire has a termination chosen for it	Unde niciunul dintre conductoare nu are o terminație aleasă
+Where the drawing's origin lies	Unde se află originea desenului
 Where the point is in the plant; y: its height above the ground level of the plant	Unde se află punctul în instalație; y: înălțimea lui deasupra nivelului solului instalației
 Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în vederea 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.

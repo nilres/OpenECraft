@@ -259,6 +259,7 @@ Height above floor	Korkeus lattiasta
 Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
 Hose no.	Letkunro
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Kuinka vaaleana se piirretään, prosentteina kohti paperia (0: omilla väreillään)
 IT system	IT-järjestelmä
 Identifier	Tunniste
 Identifying letter	Tunnuskirjain
@@ -370,6 +371,7 @@ Mounting rail	Asennuskisko
 NC contact	Avautuva kosketin
 NO contact	Sulkeutuva kosketin
 Name	Nimi
+Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
 Name of the block	Lohkon nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Sivun nimi list_pages-komennon näyttämässä 
 Page names, separated by ','	Sivujen nimet merkillä ',' erotettuina
 Page properties	Sivun ominaisuudet
 Page templates	Sivumallit
+Page to put it under	Sivu, jonka alle se sijoitetaan
 Page type	Sivutyyppi
 Page {}	Sivu {}
 Page {} of {}	Sivu {} / {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
+The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
 The sign-in was cancelled	Kirjautuminen peruttiin
 The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli

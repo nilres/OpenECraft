@@ -254,6 +254,7 @@ Height above floor	离地高度
 Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
+How faint it is drawn, per cent towards the paper (0: in its own colours)	绘制的淡化程度，朝纸张颜色的百分比（0：保持自身颜色）
 IT system	IT 系统
 Identifier	标识
 Identifying letter	标识字母
@@ -364,6 +365,7 @@ Mounting rail	安装导轨
 NC contact	常闭触点
 NO contact	常开触点
 Name	名称
+Name (default: the name of the file)	名称（默认：文件名）
 Name of the block	块名称
 Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
@@ -465,6 +467,7 @@ Page name as shown by list_pages	list_pages 显示的页名
 Page names, separated by ','	页名，以 ',' 分隔
 Page properties	页属性
 Page templates	页模板
+Page to put it under	放置在其下方的页
 Page type	页类型
 Page {}	页 {}
 Page {} of {}	第 {} 页，共 {} 页
@@ -724,8 +727,10 @@ The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The plugin Sheets is switched off	插件图纸已关闭
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
+The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号

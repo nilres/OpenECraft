@@ -186,6 +186,11 @@ junto a `1.4.19`). *Predeterminado para proyectos nuevos* bajo el ajuste de la p
 un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo proyecto*
 (una plantilla de proyecto trae el suyo).
 
+Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
+o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
+como una función principal enumera sus contactos; los puntos sin una caja así no
+remiten a nada.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
@@ -411,6 +416,11 @@ los descargadores de sobretensiones dibujados polo a polo) se muestra una vez, e
 primera de ellas, como el identificador de regleta de una fila de bornes y el
 identificador de conector de una fila de clavijas y casquillos. Un bloque de
 identificador colocado a mano se queda donde está.
+
+Las entradas y salidas del PLC escriben el identificador de su tarjeta y su dirección en
+campos propios; su bloque de identificador contiene su texto de función y se coloca, se
+arrastra y se ajusta en *Colocación de propiedades* (*Presentación* en las propiedades)
+como el de los demás símbolos.
 
 ## Buscar
 

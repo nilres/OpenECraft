@@ -259,6 +259,7 @@ Height above floor	Înălțime deasupra podelei
 Highest short-circuit current	Cel mai mare curent de scurtcircuit
 History	Istoric
 Hose no.	Nr. furtun
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Cât de șters este desenat, procent spre hârtie (0: în culorile sale)
 IT system	Schemă IT
 Identifier	Identificator
 Identifying letter	Literă de identificare
@@ -370,6 +371,7 @@ Mounting rail	Șină de montaj
 NC contact	Contact normal închis
 NO contact	Contact normal deschis
 Name	Nume
+Name (default: the name of the file)	Nume (implicit: numele fișierului)
 Name of the block	Numele blocului
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pag
 Page names, separated by ','	Nume de pagini, separate prin ','
 Page properties	Proprietăți pagină
 Page templates	Șabloane de pagină
+Page to put it under	Pagina sub care se plasează
 Page type	Tip pagină
 Page {}	Pagina {}
 Page {} of {}	Pagina {} din {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
+The plugin Sheets is switched off	Pluginul Foi este dezactivat
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
+The reference drawing {} has no linked file	Desenul de referință {} nu are fișier legat
 The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct

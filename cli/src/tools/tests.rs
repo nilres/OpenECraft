@@ -26,10 +26,11 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // Built-in tools are the ones that need the session or the machine (files, parts
     // server, Autodesk Vault, undo, the registry of the plugins); everything else is a
     // plugin command.
-    // 106: `new_project_id` writes the manifest of the project folder.
-    // 109: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
+    // 106: `new_project_id` writes the manifest of the project folder; 108:
+    // `add_reference_drawing` and `reload_reference_drawings` read the linked files.
+    // 111: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
     // disk, which a plugin command never sees.
-    assert!(all().count() <= 109, "the project commands are plugin commands: {}", all().count());
+    assert!(all().count() <= 111, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

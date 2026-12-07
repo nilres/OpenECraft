@@ -259,6 +259,7 @@ Height above floor	Altezza dal pavimento
 Highest short-circuit current	Corrente di cortocircuito massima
 History	Cronologia
 Hose no.	N. tubo flessibile
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Quanto è sbiadito il disegno, in percentuale verso la carta (0: nei suoi colori)
 IT system	Sistema IT
 Identifier	Identificatore
 Identifying letter	Lettera identificativa
@@ -370,6 +371,7 @@ Mounting rail	Guida di montaggio
 NC contact	Contatto NC
 NO contact	Contatto NA
 Name	Nome
+Name (default: the name of the file)	Nome (predefinito: il nome del file)
 Name of the block	Nome del blocco
 Name of the plot, e.g. the cadastral parcel	Nome del lotto, p. es. la particella catastale
 Name of the point, e.g. a survey point	Nome del punto, p. es. un caposaldo
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Nome pagina come mostrato da list_pages
 Page names, separated by ','	Nomi delle pagine, separati da ','
 Page properties	Proprietà pagina
 Page templates	Modelli di pagina
+Page to put it under	Pagina sotto cui posizionarlo
 Page type	Tipo di pagina
 Page {}	Pagina {}
 Page {} of {}	Pagina {} di {}
@@ -731,8 +734,10 @@ The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Larghezza e altezza d'ingombro quotate (la profondità in una vista dall'alto; non in una vista isometrica)
+The plugin Sheets is switched off	Il plugin Fogli è disattivato
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
+The reference drawing {} has no linked file	Il disegno di riferimento {} non ha un file collegato
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto

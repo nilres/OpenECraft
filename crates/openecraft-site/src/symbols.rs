@@ -137,7 +137,7 @@ pub fn kicad_file(def: &SymbolDef) -> String {
 
 /// The symbol alone as a KiCad symbol library, as the export of the editor writes it.
 pub fn kicad(def: &SymbolDef) -> String {
-    openecraft_core::kicad::sym::export(&[def])
+    openecraft_kicad::kicad::sym::export(&[def])
 }
 
 fn card(def: &SymbolDef, place: Place) -> String {
@@ -311,7 +311,7 @@ pub fn overview(lang: Lang) -> Page {
 /// the page of every symbol.
 pub fn site() -> Vec<File> {
     let mut out = files(Langs::All, overview);
-    out.push(File::text(format!("{FOLDER}/{KICAD_LIBRARY}"), openecraft_core::kicad::sym::export(&library().iter().collect::<Vec<_>>())));
+    out.push(File::text(format!("{FOLDER}/{KICAD_LIBRARY}"), openecraft_kicad::kicad::sym::export(&library().iter().collect::<Vec<_>>())));
     for category in categories() {
         out.extend(files(Langs::All, |lang| category_page(category, lang)));
         for def in of(category) {

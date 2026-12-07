@@ -48,6 +48,7 @@
 3D view in new window	새 창에서 3D 보기
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 아직 회로도에 없음
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	도면 아래에 놓는 다른 공종의 DXF 또는 DWG: 파일에 연결하고, 포함된 사본으로 저장하며, 원점 기준으로 배치
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	기준선은 전체 프로젝트(페이지, 장치, 부품, 설정)를 저장합니다. 개정을 릴리스하면 기준선이 하나 저장됩니다.
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
@@ -881,6 +882,7 @@ Extend guides to canvas edges	안내선을 가장자리까지 연장
 Extras	추가 기능
 FOR APPROVAL	승인 대기
 Facing	방향
+Faded	흐리게
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	팬, 필터, 케이블 글랜드, 조명, 손잡이: 하나를 선택한 후 설치할 위치를 클릭하세요
 Fastening hardware in the bill of materials	자재 명세서의 고정 부품
 Fault	고장
@@ -1214,6 +1216,7 @@ Later in the order of the pages	페이지 순서에서 뒤로
 Latitude, longitude	위도, 경도
 Layer {}	레이어 {}
 Layer: {}	레이어: {}
+Layers ({})	레이어 ({})
 Layers of graphics, texts, dimensions and images	그래픽, 텍스트, 치수 및 이미지의 레이어
 Laying in rooms	방 안 배선 방법
 Laying out the wires, cables and tubes…	전선, 케이블 및 튜브 배치 중…
@@ -1259,6 +1262,7 @@ Line width	선 두께
 Line-up	열 배치
 Line-up and cable passages	열 배치 및 케이블 통로
 Linked data	연결된 데이터
+Linked file	연결된 파일
 Linked to this request	이 요청에 연결됨
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 기능 텍스트를 복사합니다
 List projects	프로젝트 나열
@@ -1345,6 +1349,7 @@ Middle	가운데
 Middle button	가운데 단추
 Middle of the PV array in the floor plan of the building	건물 평면도에서 태양광 어레이의 중심
 Middle of the PV array in the plant	설비 안에서 태양광 어레이의 중심
+Millimetres of the drawing per millimetre of the page	페이지 1밀리미터당 도면의 밀리미터 수
 Min. bend radius	최소 굽힘 반경
 Minimize	최소화
 Minimize the ribbon	리본 최소화
@@ -1670,6 +1675,9 @@ Ordinary cable	일반 케이블
 Orientation	방향
 Origin	출처
 Origin of the plant	설비 원점
+Origin x	원점 x
+Origin y	원점 y
+Origin z	원점 z
 Other service (OpenAI compatible)	기타 서비스(OpenAI 호환)
 Other values ({})	기타 값({})
 Otherwise from the plant layout, or next to the other line-ups	그렇지 않으면 플랜트 레이아웃에서 가져오거나 다른 열 배치 옆에 배치
@@ -1867,6 +1875,7 @@ Previous wire	이전 전선
 Print	인쇄
 Print all pages…	모든 페이지 인쇄…
 Print current page…	현재 페이지 인쇄…
+Printed	인쇄됨
 Printing and export	인쇄 및 내보내기
 Printing failed: {}	인쇄 실패: {}
 Priority	우선순위
@@ -1911,6 +1920,7 @@ Put the pane back into the main window	창을 기본 창으로 되돌립니다
 Put the pane back into the workspace	창을 작업 공간으로 되돌리기
 Puts a pane hidden to an edge back into the workspace	가장자리에 숨긴 창을 작업 공간으로 되돌립니다
 Puts every device of the simulation back to rest and its time to zero	시뮬레이션의 모든 장치를 초기 상태로, 시간을 0으로 되돌립니다
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	다른 공종의 DXF / DWG 도면을 페이지 아래에 놓고, 해당 파일에 연결하여 원점 기준으로 페이지의 배율에 맞춰 배치합니다. 요소는 편집할 수 없습니다
 Puts the page back into the main window	페이지를 기본 창으로 되돌립니다
 Puts the project into the folder it was opened from	프로젝트를 연 폴더에 프로젝트를 넣습니다
 Quick guide	빠른 안내
@@ -1923,6 +1933,11 @@ Rated current of the supply	전원 공급의 정격 전류
 Read a file of the other system (CSV or JSON) and review the changes	다른 시스템의 파일(CSV 또는 JSON)을 읽고 변경 내용 검토
 Readdress card	카드 주소 재지정
 Reading the folder…	폴더를 읽는 중…
+Reading the reference drawing failed: {}	참조 도면을 읽지 못했습니다: {}
+Reading the reference drawings	참조 도면을 읽는 중
+Reads a new revision from another file and links that file	다른 파일에서 새 판을 읽고 그 파일에 연결합니다
+Reads the linked file again: placement and the layers switched stay	연결된 파일을 다시 읽습니다: 배치와 전환한 레이어는 유지됩니다
+Reads the linked files of the reference drawings again; placement and the layers switched stay	참조 도면의 연결된 파일을 다시 읽습니다. 배치와 전환한 레이어는 유지됩니다
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	페이지의 밀리미터당 실제 길이(예: 1:10 도면은 10)
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	페이지의 밀리미터당 실제 길이: 도형 크기가 이 값으로 표시되고 새 치수가 이 값으로 측정됩니다
 Real time	실시간
@@ -1935,11 +1950,18 @@ Record	기록
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	기록: 나타나는 영역에서 제스처를 하고, 원하면 보조키를 누른 채로 합니다(Esc는 취소). 추가는 기존 제스처를 유지합니다. 선택 도구에서 마우스 오른쪽 클릭은 상황에 맞는 메뉴를 엽니다.
 Recorded values (CSV)	기록된 값(CSV)
 Redline: to be changed · Greenline: changed as built	레드라인: 변경 예정 · 그린라인: 시공 상태대로 변경됨
+Reference drawing {} placed: {} drawing elements	참조 도면 {}을(를) 배치했습니다: 도면 요소 {}개
+Reference drawing {} placed: {} drawing elements (not shown: {})	참조 도면 {}을(를) 배치했습니다: 도면 요소 {}개(표시 안 됨: {})
+Reference drawing {} read again: {} drawing elements	참조 도면 {}을(를) 다시 읽었습니다: 도면 요소 {}개
+Reference drawing {} read again: {} drawing elements (not shown: {})	참조 도면 {}을(를) 다시 읽었습니다: 도면 요소 {}개(표시 안 됨: {})
+Reference drawings	참조 도면
+Reference drawing…	참조 도면…
 Reference point	기준점
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	기준점을 x {} m, z {} m에 배치했습니다. 건물 창에서 좌표를 입력하십시오
 Refresh example catalog parts (GEN.*)	예제 카탈로그 부품(GEN.*) 새로 고침
 Rejected and closed ones too	거부 및 종료된 항목 포함
 Relative column width	상대 열 너비
+Relative to the project folder where the file lies in it or beside it	파일이 프로젝트 폴더 안이나 그 옆에 있으면 프로젝트 폴더 기준 상대 경로
 Release	릴리스
 Release all	모두 고정 해제
 Release page	릴리스 페이지
@@ -1953,6 +1975,8 @@ Released pages keep their name.	릴리스된 페이지는 이름을 유지합니
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	원본의 릴리스된 개정, 기준선, 주석, 마크업, 승인 및 변경 요청입니다. 이것이 없으면 사본은 새 프로젝트로 시작합니다.
 Releases all locks; the project stays open as a local copy	모든 잠금을 해제합니다. 프로젝트는 로컬 복사본으로 열린 상태로 유지됩니다
 Releasing…	잠금 해제 중…
+Reload from…	다시 불러오기…
+Reload reference drawings	참조 도면 다시 불러오기
 Remove all control points	모든 경유점 제거
 Remove control point	경유점 제거
 Remove from cable	케이블에서 제거
@@ -2170,6 +2194,7 @@ Saving failed: {}	저장 실패: {}
 Saving the project access…	프로젝트 액세스를 저장하는 중…
 Saving the properties of {}…	{}의 속성을 저장하는 중…
 Saving to the project server…	프로젝트 서버에 저장 중…
+Scale 1 :	배율 1 :
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -2512,6 +2537,8 @@ The items selected on the page go along with the request	페이지에서 선택�
 The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
+The linked file changed since it was read	연결된 파일이 읽은 후 변경되었습니다
+The linked file is not found; the embedded copy is drawn	연결된 파일을 찾을 수 없습니다. 포함된 사본을 그립니다
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
 The lock was refused	잠금이 거부됨
 The logo is fitted into this area keeping its aspect ratio	로고는 가로세로 비율을 유지하며 이 영역에 맞춰집니다
@@ -2550,6 +2577,7 @@ The project check	프로젝트 검사
 The project data is locked by {}: the properties cannot be changed now.	프로젝트 데이터를 {}이(가) 잠갔습니다. 지금은 속성을 변경할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
+The project has no reference drawings	프로젝트에 참조 도면이 없습니다
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.
@@ -2737,6 +2765,7 @@ When it differs from the page	페이지와 다를 때
 Where	위치
 Where it is on its way; drag to put it there by hand	이동 경로상의 현재 위치. 끌어서 수동으로 해당 위치에 놓을 수 있습니다
 Where neither wire has a termination chosen for it	두 전선 모두 마감을 선택하지 않은 경우
+Where the drawing's origin lies	도면의 원점이 있는 위치
 Where the point is in the plant; y: its height above the ground level of the plant	설비 내 점의 위치. y: 설비 지반면 위의 높이
 Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
