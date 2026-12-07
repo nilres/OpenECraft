@@ -87,7 +87,7 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
 - Before writing, the writer checks that each file still has the hash it had when read; a file changed by someone
   else is merged first ([decision 4](#decisions-2026-12-03)).
 - The same atomic save writes `journal/folded.json`: the last folded sequence number and the BLAKE3 hashes of the
-  files.
+  files (BLAKE3 since [plan 3.27](3-27-open-cache.md) PR 1, with the SHA-256 hashes beside them for older builds).
 - **Durable order:** the new files and the save journal are flushed to the disk, then renamed into place, then the
   folder is flushed (`FlushFileBuffers` on Windows); only then are the history lines appended and the folded lines
   dropped from the journal. A rename refused because another program holds the file (antivirus, search indexer,

@@ -157,8 +157,8 @@ providers of tablets and phones, which hand out handles rather than paths. Nothi
 operating system's file functions.
 
 **Hash and date together.** The hash says whether two copies differ. Every hash of the project is BLAKE3: library
-items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (SHA-256 on `arch/next`
-today, changed with plan 3.25 PR 1). The item's history and its date say
+items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (SHA-256 today,
+changed by [plan 3.27](../roadmap/plans/3-27-open-cache.md) PR 1, which keeps the SHA-256 hashes beside them for older builds). The item's history and its date say
 which copy is newer, so an older version is never taken over a newer one.
 
 - Every library item, document, model and cached result records the hash of its content.
@@ -213,7 +213,7 @@ readers of each `Page` field in `netlist`, `analysis`, the checks, the reports, 
 Free texts stay in the page file: the check of the translations reads the text of every one, and a path function
 text gives the functions of its column their function text. The revision marks (`revision::pending`, a query of the
 analysis) compare whole pages with the released revision, drawing included: they are a comparison, not a reader of
-fields, and read both files (the open of 3.3 has to load the graphics files for them). A test lists every field
+fields, and read both files (with pages on demand they compare the graphics by hash, [plan 3.27](../roadmap/plans/3-27-open-cache.md#6-graphics-on-demand-33)). A test lists every field
 with its side and does not compile for a new one (`storage::graphics`). The graphics files came with split layout 4
 and folder layout 7: older builds refuse them, and the first save or commit of an older folder or split project writes
 every page file in full, with the graphics files beside it. A page keeps its graphics file, empty once its drawing is
@@ -422,7 +422,7 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   whose hash differs (all of them without a record) for conflict markers and names the first file the reader
   cannot parse; a record that did not change is not written again, and one that cannot be written does not fail
   the write. Files that differ are listed on every open until this app writes the folder. The hashes are
-  SHA-256 like the rest of the folder code until the operation journal brings BLAKE3.
+  SHA-256 like the rest of the folder code until plan [3.27](../roadmap/plans/3-27-open-cache.md) PR 1 adds BLAKE3.
 - **After a git merge** a file that git merged as text, with both versions in it, is named on open, and
   `check_project_data --repair` renumbers IDs used twice. Built (3.17a): the files that differ from the recorded
   hashes come with the loaded project (`Loaded::changed`); the command line answers `open_project`, a

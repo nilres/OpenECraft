@@ -259,8 +259,8 @@ system.
 **PR 1 (M). Canonical writer.** `storage::canonical` replaces `line` for every split file; the `skip_serializing_if`
 audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest (split files only: `.oec` keeps every value);
 whole numbers without `.0`. `LAYOUT` 3 (3.28 took 2 for the client files), folder layout 5; layouts 1 and 2 still
-read, and the first save or commit after reading them writes every file. IDs written as `"client.counter"` strings and
-the change of the tracking hashes from SHA-256 to BLAKE3 moved to a later PR: each needs another raise of `LAYOUT`. Tests: same bytes after a second save, a default object writes only its keys, every example
+read, and the first save or commit after reading them writes every file. IDs written as `"client.counter"` strings moved to a later PR:
+it needs another raise of `LAYOUT`. The tracking hashes move from SHA-256 to BLAKE3 in [plan 3.27](3-27-open-cache.md) PR 1, without a raise: they are not in the project files (the names of embedded files stay SHA-256). Tests: same bytes after a second save, a default object writes only its keys, every example
 project round-trips, a one-symbol move is a one-line diff.
 
 **PR 2 (M). Engineering and graphics apart.** The reader list of every `Page` field (above), the split in `split` and

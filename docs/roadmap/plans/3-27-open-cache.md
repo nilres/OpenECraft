@@ -5,74 +5,74 @@ loaded on demand), with the cache layer of [2.11](../phase-2-object-model.md#2-1
 [ADR 0015](../../adr/0015-json-project-store.md) ("Fast open"), [ADR 0004](../../adr/0004-incremental-analysis.md),
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer) (open cache, results cache, indexes at open,
 pages on demand), [speed.md](../../architecture/speed.md). Cited code is `master` at `0a5d56284`, read and not run.
-**Assumption** marks what was not verified in code.
+**Assumption** marks what was not verified in code. Revised after the review of #610.
 
 The two items are one plan: the cache makes the engineering of every page cheap to open, and pages on demand keep
 the drawn content out of the open and out of memory. The cache never holds graphics.
 
 ## Goal and done-when
 
-A project opens in under a second at any size, its memory holds the engineering of every page and the drawing of
-the pages in use, and a file changed by git, an agent or another editor is never missed.
+A project folder (`.oecproj`) opens in under a second at any size, its memory holds the engineering of every page and
+the drawing of the pages in use, and a file changed by git, an agent or another editor is never missed.
 
 1. **Fast open.** A 5,000-page project opens from the cache in under 1 s (model and open-time indexes in memory, the
    first page drawn and editable), in the benchmark (3.27).
-2. **Never stale.** A file changed by git invalidates its part of the cache; an edit of the same size right after the
-   cache was written is found (racily clean); a cache of another program version, or a damaged one, is rebuilt, in
-   tests (3.27).
+2. **Never stale.** A file changed by git invalidates its part of the cache; an edit of the same size in the same
+   time step as its stamp was taken is found (racily clean); a cache of another program version, another folder or
+   user, or a damaged one, is rebuilt, in tests (3.27).
 3. **Graphics on demand.** Opening a 5,000-page project and showing one page loads the graphics of that page only,
    shown by the counter of loaded pages in a test (3.3).
-4. **Analysis without graphics.** Analysis, checks and reports of every example run with a graphics source that fails
-   the test on any load (3.3).
+4. **Analysis without graphics.** Analysis (revision marks included), checks and reports of every example, and an
+   external check that declares it needs no graphics, run with a graphics source that fails the test on any load (3.3).
 5. **Memory measured.** The benchmark reports the memory of an open project, from files and from the cache, at 1,000
    and 5,000 pages (3.27).
+
+Not in the done-when: split projects (`.oecp`) and the project server, which keeps them (section 7).
 
 ## Current state (`master`)
 
 - **Folder read** `crates/openecraft-core/src/store/layout.rs`: `ProjectFolder::load` → `read` → `read_rows` reads
-  `project.json` and every file below `pages/` and `data/` (`walk` lists with `fsys::FileSystem::list`), then every
-  library file, and hashes each with SHA-256 (`storage::sha256`) into `Seen`, kept per folder in the process
-  (`remember`, `SEEN`) so a save can tell its own changes from another program's. `integrity::read_hashes` reads the
-  hashes this app last wrote (`journal/folded.json`, `integrity::HASHES`), and `integrity::changed` names the files
-  that differ; only those are checked for merge markers. The `documents/` files named by the JSON are read too.
-- **Join** `crates/openecraft-core/src/storage.rs`: `storage::join` parses the index and every file, builds one JSON
-  text of the whole project (`serde_json::to_string(&project)`) and parses it again through `archive::convert`
-  (migrations of older formats), so every byte is parsed twice. `join_pages` joins a page file with its graphics file
-  (`storage/graphics.rs`, `graphics::join_into`) before the page is parsed.
-- **Graphics apart since #563** (3.25 PR 2, split layout 4, folder layout 7): `pages/<id>.json` and
-  `pages/<id>.graphics.json`; `Graphics` (`storage/graphics.rs`) holds `document`, `shapes`, `dimensions`, `images`,
-  `ref_drawings`; `engineering_eq` names every `Page` field, so a new field does not compile until it has a side. The
-  test `the_analysis_equals_the_analysis_without_the_graphics_files` (`crates/openecraft-analysis/tests/it/graphics_files.rs`)
-  proved netlist, index, issues, wiring and reports equal without the graphics files; the revision marks were left out.
-- **Model** `crates/openecraft-model/src/model.rs` (since the crate split, #592): `Project::pages: Vec<Page>`; the five
-  graphics fields are plain `pub` fields of `Page`, serialized with `graphics_left_out`, `graphics_without` and
-  `document_left_out` (left out of the engineering file through the thread-local `graphics_apart`). About 200 reads
-  and writes of them in about 40 files outside tests, the most in `openecraft-design/src/ops.rs`,
-  `openecraft-core/src/grips.rs`, `openecraft-canvas/src/editor.rs`, `openecraft-model/src/graphics.rs`,
-  `model/ops.rs`, `openecraft-epr/src/epr/convert.rs`, `openecraft-pdf/src/pdf.rs`, `render.rs`, `compare.rs`,
-  `revision.rs`, `spatial.rs` and the engine (`engine/object.rs`: `Shape(Shape) => shapes`).
-- **IDs:** `Project::normalize` calls `fix_next_id`, which takes the highest ID of `object_ids`; that includes
-  `options::item_ids(pg)`, the IDs of shapes, dimensions, images and reference drawings. A page whose graphics are not
-  loaded would hide its IDs from the counter.
-- **Revision marks:** `revision::pending` (a query of the analysis, `analysis/queries.rs`) compares whole pages with
-  the pages of the last released revision (`Snapshot(Arc<Vec<Page>>)`), drawing included.
-- **Query inputs** already hold pages as `Arc<Page>` (`analysis/queries.rs`); `Project` does not (2.4 PR E5).
-- **Opening in the front ends:** the editor reads a folder on the UI thread (`openecraft-panes/src/io.rs`
-  `open_project`, `App::reopen_folder` in `openecraft/src/app.rs`), then `Session::new` / `Session::replace`
-  normalise the project and build the analysis on a thread (`Session::open_in_background`), showing a loading screen
-  (`Session::opening`) until it is done. The command line reads folders in `cli/src/session.rs`.
-- **File system layer** `crates/openecraft-base/src/fsys.rs` (3.30): `FileSystem` with `list` giving size and change
-  time per entry (`Entry`, `Stat`), `write_atomic`, `flush`, `hold`; `Native` and `MemoryFs` (a counter as its clock,
-  one microsecond per write). No OPFS yet.
-- **Ignored already:** `.cache/` is in the folder's `.gitignore` (`IGNORE`) and in `NON_PROJECT_DIRS`, so archives
-  and backups leave it out. No code writes it; no results cache (2.11) exists.
-- **Dependencies:** `blake3` (core), `serde_json`, `miniz_oxide`, `zstd` (in the lock file through another crate,
-  **assumption**: not usable on the web), `memmap2`. No binary serde format.
-- **Measured:** the speed benchmark's open (`crates/openecraft-analysis/benches/speed.rs`: `Project::from_json` of
-  one JSON text plus `Analysis::build`) takes about 6 s at 1,000 pages on Windows; the storage benchmark opens 5,000
-  pages in blocks of 16 (9,062 files, read and parsed on all threads, no analysis) in 4.7 s on Windows, about 0.5 ms
-  per file ([storage.md](../../architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6)). Neither
-  measures memory.
+  `project.json` and every file below `pages/` and `data/` (`walk` over `FileSystem::list`), then every library
+  file, and hashes each with SHA-256 into `Seen`, kept per folder in the process (`remember`, `SEEN`) for the save's
+  foreign-change check. `integrity::read_hashes` reads the hashes this app last wrote (`journal/folded.json`), and
+  `integrity::changed` names the files that differ; only those are checked for merge markers.
+- **Split projects** `crates/openecraft-core/src/storage/folder.rs` (`store::split_folder`, index `*.oecp`):
+  `open_tracked` / `save_tracked` keep a `Tracked` with a `Stamp { len, modified, hash }` per file; `on_disk` reuses a
+  stamp whose size and time match and hashes the rest (SHA-256, no racily clean rule). Used by the editor
+  (`openecraft-panes/src/io.rs`), the command line (`cli/src/session.rs`) and the project server
+  (`project-server/src/store.rs`), which opens every shared project at start and saves each change this way. Whether
+  `.oecp` stays a project format is question 3 of [plan 3.1](3-1-project-folder-store.md#open-questions-for-the-maintainer).
+- **Join** `storage::join` parses every file, builds one JSON text of the whole project and parses it again through
+  `archive::convert`; `join_pages` joins a page file with its graphics file. Structure identifiers and names are
+  stored as IDs (`structure_refs::store_form`) and resolved at the end of `Project::read_json`
+  (`resolve_structure_refs`, `resolve_names`) under thread-local switches: a rename changes one row and no page.
+- **Graphics apart since #563** (3.25 PR 2): `pages/<id>.graphics.json` holds `document`, `shapes`, `dimensions`,
+  `images`, `ref_drawings`, and exists only for a page that has drawn content (`storage/graphics.rs`);
+  `engineering_eq` names every `Page` field. The test `the_analysis_equals_the_analysis_without_the_graphics_files`
+  (`openecraft-analysis/tests/it/graphics_files.rs`) left the revision marks out.
+- **Model** `crates/openecraft-model/src/model.rs` (since #592): the graphics fields are plain `pub` fields of `Page`,
+  read and written at about 200 places in about 40 files outside tests (most in `openecraft-design/src/ops.rs`,
+  `openecraft-core/src/grips.rs`, `openecraft-canvas/src/editor.rs`, `openecraft-model/src/graphics.rs`, the engine's
+  `engine/object.rs`, `openecraft-pdf`, `render.rs`, `compare.rs`, `revision.rs`).
+- **Readers of graphics inside the analysis:** the revision marks (`pending` in `analysis/queries.rs` →
+  `revision::pending` → `revision::compare`) compare whole pages, `document` included, with the last released
+  revision (`Snapshot(Arc<Vec<Page>>)`). `fix_next_id` (`Project::normalize`) takes the highest of `object_ids`, which
+  include the graphics' IDs (`options::item_ids`).
+- **External plugins** `crates/openecraft-api/src/external.rs`: `project_value` sends the whole project
+  (`serde_json::to_value`) with every check, report, export, command and prompt; `answered_project` parses a command's
+  answer back.
+- **Opening in the front ends:** the editor reads a folder on the UI thread (`io::open_project`,
+  `App::reopen_folder`); `Session::new` / `replace` normalise and build the analysis on a thread behind a loading
+  screen (`Session::opening`). In the browser there are no threads: `openecraft_ui::io::background` runs work at once.
+- **File system layer** `crates/openecraft-base/src/fsys.rs` (3.30): `list` gives size and change time per entry
+  (`Stat`), not following links; `Native` and `MemoryFs` (one microsecond per write). No OPFS yet.
+- **`.gitignore`:** the full `IGNORE` (with `/.cache/`) is written only into a folder without one; an existing one
+  gets only `OWN_FILES` (`/journal/`, `/backup.oecz`), so folders of earlier builds do not ignore `.cache/`.
+- **Dependencies:** `blake3` (core), `serde_json`, `miniz_oxide`, `memmap2`; no binary serde format.
+- **Measured:** the speed benchmark's open (`Project::from_json` of one JSON text plus `Analysis::build`) takes about
+  6 s at 1,000 pages on Windows; the storage benchmark opens 5,000 pages in blocks of 16 (9,062 files, no analysis)
+  in 4.7 s, about 0.5 ms per file ([storage.md](../../architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6)).
+  Neither measures memory.
 
 ## Target
 
@@ -80,29 +80,36 @@ the pages in use, and a file changed by git, an agent or another editor is never
 Plant A/
   pages/0.17.json              engineering: read at open, or taken from the cache
   pages/0.17.graphics.json     graphics: read when the page is shown, edited or exported
+  journal/folded.json          the hashes this app last wrote: SHA-256 as today and BLAKE3 beside them
   .cache/                      ignored by git; can always be deleted
     open.bin                   the open cache (3.27)
-    results/                   the results cache (2.11), the same file table and header
+    results/                   the results cache (2.11), the same stamps and header
 ```
 
-### 1. The file table (3.27, shared with 2.11)
+### 1. One table of stamps (3.27, shared with `.oecp` and 2.11)
 
-One module, `openecraft_core::store::cache`, knows whether a file is still what the cache was built from:
+`Stamp` and `on_disk` move out of `storage/folder.rs` into `storage::stamps`, the one implementation used by
+`Tracked` (`.oecp`), by `ProjectFolder` in place of `Seen`, by the cache and by 2.11:
 
-- **Entry per file:** path in the folder, size, change time (nanoseconds as the listing gives them), BLAKE3 hash, and
-  for a graphics file the highest ID of each client in it and whether it is empty.
-- **Check on open:** list the folder (`pages/`, `data/`, `library/`, `project.json`, the manifest; `documents/` by
-  name), which on Windows and Linux gives size and time without opening a file. A file whose size and time equal its
-  entry is unchanged; any other is read and hashed. Equal hash (a checkout that touched it): only its entry changes.
-  New hash: the file changed.
-- **Racily clean, as in git:** the table records the change time of `open.bin` itself as the file system gave it
-  after the write, not the clock. A file whose change time is not older than that time minus the file system's
-  resolution is hashed on every open until a later cache is written. The resolution is taken as 2 s when every
-  listed time of the folder has a whole second (FAT, some shares), otherwise as the finest step seen, at least 1 ms.
-- **BLAKE3 for the tracking too:** `Seen` and `journal/folded.json` switch from SHA-256 to BLAKE3 (storage.md: every
-  hash of the project is BLAKE3), so the save's foreign-change check and the integrity check take their hashes from
-  the file table and an open from the cache reads no file. A `folded.json` of SHA-256 hashes (named by a new field
-  `"hash"`, absent today) counts as no record: every file is checked once, as for a folder without one.
+- **Stamp per file:** size, change time, on Unix also the inode's change time (`ctime`) and number (both from the
+  listing's `lstat`), BLAKE3 hash, the file system time at which the stamp was taken, and for a graphics file the
+  highest ID of each client in it.
+- **Check:** a file whose size and times equal its stamp is unchanged; any other is read and hashed. Equal hash (a
+  checkout that touched it): only its stamp changes. A link is stat'ed through to its target (`Stat` learns
+  `is_link`); a link whose target cannot be stat'ed is hashed at every check.
+- **Racily clean, per stamp:** a file whose change time is not older than its stamp's capture time minus the file
+  system's resolution is hashed at every check until a later stamp of it is older. The capture time is a time of the
+  file system (the change time of a file the same step wrote: the save's files, a touched `.cache/clock` at open),
+  never the clock. The resolution is 2 s when every listed time of the folder is a whole second (FAT, some shares),
+  otherwise the finest step seen, at least 1 ms. Each stamp carries its own time, so writing the table later (the
+  cache a minute after a save) cannot make a racy stamp look clean.
+- **Left open:** on Windows the listing gives no file ID or `ctime`, so a file restored with the same size and the
+  time of its stamp (a copy tool that keeps times) is missed until its next change; Unix catches it by `ctime`.
+- **Hashes on disk** (owned here; plans 3.25 and 3.26 and storage.md point to this PR): `journal/folded.json` gains
+  `"blake3"` beside its SHA-256 `"hashes"`, which stay for the files written, so a build before this one keeps
+  finding only the files really changed; they are dropped later ([question 8](#open-questions-for-the-maintainer)).
+  No layout is raised: the hashes are not in the project files, and embedded files keep their SHA-256 names. A
+  `Tracked` stored with a session before this (SHA-256 stamps) counts as `Tracked::unknown`.
 
 ### 2. The cache file (3.27)
 
@@ -110,227 +117,261 @@ One module, `openecraft_core::store::cache`, knows whether a file is still what 
 
 | Part | Content |
 | --- | --- |
-| Header | Magic `OECOPEN`, cache format version, program version and build ID, `storage::LAYOUT`, `FOLDER_LAYOUT`, codec, the BLAKE3 hash of the body, the length of each part |
-| File table | Section 1 |
-| Sections | One per source file: the index fields, each page's engineering (`Page` without graphics), each record group or record file, each `data/<area>.json`, each library item; the converted model, not the JSON |
+| Header | Magic `OECOPEN`, cache format version, program version and build ID, `storage::LAYOUT`, `FOLDER_LAYOUT`, codec, the canonical path of the folder, the folded sequence number (3.26), a keyed BLAKE3 hash of everything after it, the length of each part |
+| Stamps | Section 1, as of the save or fold the sections show |
+| Sections | One per source file: the index fields, each page's engineering, each record group or record file, each `data/<area>.json`, each library item; the converted model in the store form (identifiers as IDs, not resolved), not the JSON |
 | Indexes | One section per named open-time index, each with its own version (section 4) |
 
-- **Any header mismatch** (format, program version, build ID, layouts, codec, body hash) is a miss: the folder is
-  read from its files as today and the cache is written anew. A damaged or truncated cache is a miss, never an error.
-- **Sections by file** give the two things the open needs: a changed file replaces only its section (a page, a
-  group's records, one area), and the sections are decoded on all threads (`parallel::par_map`).
-- **Codec: MessagePack (`rmp-serde`) through the model's serde derives.** The model needs a self-describing format:
-  `#[serde(flatten)] extra` on `Project`, `Page`, symbols and others, two `#[serde(untagged)]` enums, and about 900
-  `skip_serializing_if` rule out positional formats (`bincode`, `postcard`), which cannot skip fields or call
-  `deserialize_any`. Derive-based formats (`rkyv`, `bitcode`) would need a second derive on every model type. The
-  cache is written with every value (not `split_form`), so nothing depends on defaults. PR 2 measures JSON in one file
-  (no new crate) against MessagePack on the 5,000-page project and takes MessagePack only if it opens at least twice
-  as fast ([question 1](#open-questions-for-the-maintainer)); the header's codec field keeps both readable.
-- **No graphics in the cache:** a page section holds the engineering; its graphics file has only its file table entry.
-- **Not compressed** at first; PR 6 measures a share (`OEC_STORAGE_DIR`), [question 4](#open-questions-for-the-maintainer).
+- **A miss is never an error:** any mismatch of the header (format, version, build ID, layouts, codec, folder path,
+  sequence number) or of the keyed hash is a miss: the folder is read from its files and the cache written anew.
+- **Keyed to the user and the folder:** the hash key is a random key per user in the settings folder (in the
+  browser, in the origin's storage). A cache copied with a folder, planted by another user on a share, or made for
+  another folder is a miss, so the files always win over a cache this user did not write here.
+- **Sections by file** give the two things an open needs: a changed file replaces only its section, and the sections
+  are decoded on all threads (`parallel::par_map`), each thread inside the reading switches of the model
+  (`structure_refs::reading` and the document reader). Identifiers are resolved once on the assembled model
+  (`resolve_structure_refs`, `resolve_names`), so a renamed structure row reaches every page without touching its
+  section.
+- **Codec: MessagePack with named fields** (`rmp_serde::to_vec_named`, `Serializer::with_struct_map`) through the
+  model's serde derives. The model needs a self-describing form: `#[serde(flatten)] extra`, two `untagged` enums and
+  about 900 `skip_serializing_if` rule out positional forms (`bincode`, `postcard`, and MessagePack's own default of
+  structs as arrays, where a skipped field shifts the next value into the wrong field). Derive-based formats (`rkyv`,
+  `bitcode`) would need a second derive on every model type. PR 2 measures JSON in one file (no new crate) against
+  named MessagePack on 5,000 pages and takes MessagePack only if it opens at least twice as fast
+  ([question 1](#open-questions-for-the-maintainer)); the header's codec keeps both readable.
+- **Not in the cache:** graphics (a page section holds the engineering; its graphics file has only its stamp).
+  Not compressed at first ([question 4](#open-questions-for-the-maintainer)).
+- **Build ID:** `OPENECRAFT_BUILD_ID` when the build sets it (CI and the Docker builds pass the commit they already
+  know as a build argument), else the git commit and a dirty flag from a build script, else in a release build the
+  program version alone; a debug build without any writes no cache ([question 2](#open-questions-for-the-maintainer)).
 
 ### 3. Open with the cache (3.27)
 
-1. Read the manifest (as today), then `open.bin`; check the header.
-2. List the folder and compare it with the file table (section 1).
+1. Read the manifest (as today), then `open.bin`; check the header and the keyed hash.
+2. List the folder and check it against the stamps (section 1).
 3. Unchanged files: their sections. Changed, added or removed files: read and parsed alone into their section (a
    page into a `Page`, a group file into its records, an area into its field, the index into page order and the
    small fields) and checked for merge markers (`integrity::check_markers`), as today only for changed files.
    `Loaded::changed` names them as today.
-4. A changed file that cannot be applied alone (a file of an older layout, one that needs `archive::convert`, an
-   index whose layout changed) makes the open read every file, as today.
-5. The model is assembled, the indexes of unchanged inputs are taken and the others rebuilt (first version: all of
-   them when any file changed), and `Seen` is filled from the file table, so `save` and `commit` work as after a read.
-6. With 3.26: the journal is replayed after this, and `journal/folded.json` is checked through the same file table.
+4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
+5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others
+   rebuilt (first version: all of them when any file changed); the save's tracking is filled from the stamps.
+6. With 3.26: the journal is replayed after the folded sequence number the header and `folded.json` agree on.
 
 ### 4. Open-time indexes (3.27, with 3.14 and 3.15)
 
 The indexes the engine builds on every open are named and kept in the cache: what `Project::normalize` derives
 (device IDs, `fix_next_id`, the pins of symbols, part assignments), the symbol table, and later the indexes of
-storage.md ("Indexes at open": links back to their source, generated objects, finding states, library keys, the last
-change of each object and page from `history/`). PR 5 first measures the open in phases (list, read, parse, convert,
+storage.md ("Indexes at open"). PR 5 first measures the open in phases (list, read, parse, convert, resolve,
 normalise, session indexes, analysis) and caches what is a pure function of the files, largest first.
 **Assumption:** `normalize` and the session's indexes are a large share of an open from one JSON text.
 
 ### 5. Writing the cache (3.27)
 
-- **Off the UI thread:** serialised from a clone of the project (pages shared once 2.4 PR E5 holds them as `Arc`) on
-  a job of `openecraft-jobs`, section by section into the temporary file of `write_atomic`; a newer write cancels an
-  older one (`Slots`). A cancelled or failed write leaves the old cache, which the next open checks as usual.
-- **When:** after an open that read files (a miss or a partial update), after a save or fold at most once a minute,
-  and on close. The table entries of the files a save wrote come from the save itself.
+- **The saved state only:** the cache shows the project as the last save or fold wrote it, never a later edit: the
+  save hands the writer the project it wrote (as `Tracked` keeps `last`) with the stamps it took, and the header
+  records the folded sequence number. An edit after the fold lives in the journal only, so a reopen applies it once.
+- **Off the UI thread:** on desktops a job of `openecraft-jobs`, writing section by section into the temporary file
+  of `write_atomic`; a newer write cancels an older one (`Slots`). In the browser the OPFS worker of 3.30 writes and
+  decodes the cache, not `openecraft_jobs::Runner`, which runs inline there. A cancelled or failed write leaves the
+  old cache.
+- **When:** after an open that read files, after a save or fold at most once a minute, and on close.
 - **Who:** the program that writes the folder (the host of [plan 3.26](3-26-operation-journal.md), decision 5); a
-  client that joined it, or a program that opened the folder read-only, reads the cache and never writes it.
-- **Never in the project:** not in git (`.gitignore`), archives, backups or `Reorganise`'s output; `Reorganise`
-  deletes it.
+  client or a read-only open reads the cache and never writes it.
+- **Never in the project:** `ignore_own_files` adds `/.cache/` (with `/.session/`, `/.save/`, `/output/`) to an
+  existing `.gitignore`; archives and backups leave `.cache/` out; `Reorganise` deletes it.
 
 ### 6. Graphics on demand (3.3)
 
-- **In memory:** the five graphics fields move into `PageGraphics` (`document`, `shapes`, `dimensions`, `images`,
-  `ref_drawings`), held by `Page` as a private `Drawn`: loaded (`Arc<PageGraphics>`, copied on write) or on disk (the
-  page's graphics file, its table entry and a shared `GraphicsSource`). Readers call `pg.graphics()`, which loads on
-  first use; writers `pg.graphics_mut()`; `pg.graphics_if_loaded()` and `pg.has_graphics()` answer without loading.
-  A reader cannot forget to load: the fields are not reachable otherwise. (Rejected: keeping the fields and leaving
-  them empty until loaded; a reader or a save that forgot would see or write an empty drawing.)
-- **Same file forms:** `Page`'s serde form is unchanged (`.oec`, the exchange form of plugins and the split files are
-  byte for byte the same; a test over every example), so serialising a page loads its graphics.
-- **Cheap copies and comparisons:** a clone shares `Drawn`; two pages whose graphics are on disk from the same file
-  entry are equal without loading. So undo snapshots, the history's base, the query inputs and `engine::diff` never
-  load a page they did not change.
-- **Opening:** the folder store reads the engineering files only; a page with a graphics file gets `Drawn::OnDisk`.
-  `.oec`, `.oecz` and a folder picked in the browser are read whole, as today (`Drawn::Loaded`).
-- **Loading:** `GraphicsSource::load(page)` reads and parses the graphics file and the `documents/` files it names
-  (embedded documents and pictures, the heaviest part of a drawing, are no longer read at open). A file whose hash
-  differs from its entry at open was changed by another program: it is loaded and the page is reported as changed,
-  as `Loaded::changed` does. A file that is missing or does not parse leaves the page's drawing marked failed: shown
-  with a message on the page, and its graphics file is never written until it loads.
-- **Counter:** `GraphicsSource::loaded()` counts loads; the done-when test reads it.
-- **Unloading:** graphics that equal their file (loaded and not changed since) of pages not shown are dropped after
-  the most recent N pages (an LRU; [question 5](#open-questions-for-the-maintainer)). Undo steps that hold an older
-  `Arc` keep theirs.
-- **Saving:** a page whose graphics were never loaded or are unchanged writes no graphics file (`Changeset` compares
-  `engineering_eq` and the graphics' `Arc` or file entry, never by loading).
-- **IDs:** `fix_next_id` takes the highest ID of each graphics file from its table entry; on an open from files
-  without a cache it takes the counter kept on the computer ([3.28](../phase-3-project-file.md#3-28)), and without
-  either the graphics files are scanned for their highest ID before the project can be edited (the slow path of a
-  first open of a clone).
-- **Analysis:** never calls `graphics()`; the done-when test runs it with a source that panics on load. Search reads
-  no graphics field (free texts are engineering, PR 2 of 3.25). **Assumption:** no check or report reads a graphics
-  field; PR 7's reader list confirms it.
-- **Revision marks:** `revision::pending` compares the engineering with `engineering_eq` and the graphics by hash:
-  the file hash of graphics not loaded or unchanged, the hash of the canonical graphics file of changed ones, against
-  the hash of the released page's graphics (computed once per revision and kept). No page is loaded for the marks.
-- **Exports and whole-project readers:** PDF, SVG, DXF, print, page pictures (3.19), archives, Save as `.oec` and
-  the project comparison (`compare.rs`) run as jobs that load each page's graphics in turn through
-  `Page::with_graphics`, which does not keep graphics that were not loaded before, so memory stays bounded. The data
-  check after a merge (`changed_note`) loads only the graphics files that changed.
-- **Engine:** an operation on a graphics object (`engine/object.rs`) goes through `graphics_mut`, so a command line
-  or MCP edit, or a journal replay (3.26), of an unloaded page loads it first.
+- **In memory:** the five graphics fields move into `PageGraphics`, held by `Page` as a private `Drawn`: loaded
+  (`Arc<PageGraphics>`, copied on write), loading, or on disk. A page on disk holds a cell shared by all its clones
+  (the file's stamp, the folder's `GraphicsSource`), so loading through any clone loads it for the undo steps that
+  share it. A reader cannot forget to load: the fields are not reachable otherwise. (Rejected: fields left empty until
+  loaded; a reader or a save that forgot would see or write an empty drawing.)
+- **Accessors:** `pg.graphics()` (loads synchronously; for jobs, commands and exports on desktops),
+  `pg.graphics_mut()`, `pg.graphics_ready()` (the loaded graphics, or none and a load requested, after which the
+  front end repaints; what the canvas uses, so drawing never waits on the disk, also in the browser, where the OPFS
+  worker loads), `pg.graphics_if_loaded()`, `pg.has_graphics()` and `Page::with_graphics` (loads for one call and
+  keeps nothing that was not loaded before). In the browser a synchronous load of a page on disk is a debug
+  assertion: a command that needs the graphics of pages asks the session to load them first.
+- **Same file forms:** `Page`'s serde form is unchanged (`.oec`, the exchange form of plugins and the split files,
+  byte for byte; a test over every example), so serialising a page loads its graphics.
+- **Cheap copies and comparisons:** two pages on disk from the same stamp are equal without loading, so undo
+  snapshots, the history's base, the query inputs and `engine::diff` never load a page they did not change.
+- **Opening:** the folder store reads the engineering files only; a page with a graphics file is on disk. `.oec`,
+  `.oecz` and a folder picked in the browser are read whole, as today.
+- **Loading:** `GraphicsSource::load(page)` reads the graphics file and the `documents/` files it names (embedded
+  documents and pictures are no longer read at open) and counts the load (`loaded()`, read by the done-when test).
+  A file whose hash differs from its stamp, or that is missing (git removed the drawing: no file means no drawing),
+  was changed by another program: the page takes it (an empty drawing for a missing file), is reported as changed as
+  `Loaded::changed` does, and stays editable. A file that exists and does not parse marks the drawing failed, shown
+  on the page; its graphics file is never written until it loads.
+- **Unloading:** graphics equal to their file of pages not shown are dropped after the most recent N pages (an LRU,
+  [question 5](#open-questions-for-the-maintainer)); undo steps that hold an older `Arc` keep theirs.
+- **Saving:** a page whose graphics are on disk or unchanged writes no graphics file (`Changeset` compares
+  `engineering_eq` and the graphics' `Arc` or stamp, never by loading). Before a save removes or overwrites a graphics
+  file whose cell is not loaded (a page deleted), it loads the cell, so an undo of the delete still has the drawing.
+- **Save as and other targets:** Save as into a folder copies the graphics through `with_graphics` and then rebinds
+  every page on disk to the new folder's source and the stamps the save took; Save as `.oec` or `.oecz` loads them
+  into memory. A reopen or branch switch replaces the project and its source as today.
+- **IDs:** `fix_next_id` takes the highest ID of each graphics file from its stamp; without a cache it takes the
+  counter kept on the computer ([3.28](../phase-3-project-file.md#3-28)), and without either the graphics files are
+  scanned for their highest ID before the project can be edited (a first open of a clone).
+- **Revision marks** compare the engineering with `engineering_eq` and the graphics by hash: the stamp's hash of
+  graphics on disk or unchanged, the hash of the canonical graphics file of changed ones, against the hash of the
+  released page's graphics (computed once per revision). No page is loaded for the marks.
+- **Analysis and search** never call `graphics()`; free texts are engineering (3.25 PR 2). **Assumption:** no other
+  built-in check or report reads a graphics field; PR 7's reader list confirms it.
+- **External plugins** (an extension point first, as AGENTS.md asks): a check, report, export or command declares in
+  its manifest entry that it needs no graphics (`"graphics": false`, default true for compatibility); the host then
+  sends the engineering form only. After a command's answer, graphics are compared by the hash of their canonical
+  file with the stamp, so unchanged ones stay on disk. In the `Registry`, the external protocol, `docs/plugins.md`
+  and every front end; `API_VERSION` is not raised (an old plugin omits the field).
+- **Whole-project readers:** PDF, SVG, DXF, print, page pictures (3.19), archives and the project comparison
+  (`compare.rs`) run as jobs through `with_graphics`, so memory stays bounded. The data check after a merge
+  (`changed_note`) loads only the graphics files that changed.
+- **Engine:** an operation on a graphics object goes through `graphics_mut`, so a command line or MCP edit, or a
+  journal replay (3.26), of a page on disk loads it first.
+
+### 7. Split projects and the project server
+
+`.oecp` projects get the shared stamps of section 1 (BLAKE3, links, the racily clean rule) in PR 1, and PR 7's
+accessors with everything loaded, but no open cache and no graphics on demand: they stay fully loaded until question
+3 of plan 3.1 is decided. The project server, which keeps its shared projects in that form, likewise
+([question 6](#open-questions-for-the-maintainer)).
 
 ## Steps (each a pull request: buildable, tested, editor, CLI/MCP and website work as before)
 
-**PR 1 (S). File table and BLAKE3 tracking.** `store::cache::FileTable` (entries, the check against a listing, the
-racily clean rule, the resolution from the listing); `Seen` and `journal/folded.json` in BLAKE3 with the `"hash"`
-field; `MemoryFs` gets a setting for a coarse clock (2 s steps). Tests: an unchanged folder hashes nothing (reads
-counted on `MemoryFs`), a touched file with the same content changes only its entry, a same-size edit within the
-resolution of the cache's time is found, a SHA-256 `folded.json` checks every file once, a renamed or removed file is
-found.
+**PR 1 (M). One table of stamps.** `storage::stamps` from `Stamp` and `on_disk`, used by `Tracked` and in place of
+`Seen`; BLAKE3, `ctime` and inode on Unix, links, the capture time per stamp; `"blake3"` in `folded.json` beside
+the SHA-256 hashes; `MemoryFs` gets a coarse clock (2 s steps) and links. Tests: an unchanged folder hashes nothing
+(reads counted on `MemoryFs`), a touched file with the same content changes only its stamp, a same-size edit in the
+time step of a stamp's capture is found when the table is written a minute later, a linked library file whose target
+changes is found, a `.oecp` folder gets the same rules, a build before this one reading the new `folded.json` sees
+only the files really changed, an old stored `Tracked` counts as unknown.
 
-**PR 2 (M). The cache file.** `.cache/open.bin`: header, file table, sections per file, the codec measured and chosen
-(section 2), the build ID; a full hit assembles the model from the sections on all threads, a miss reads the files
-and writes the cache; the command line and the editor open through it. Tests: the project from the cache equals the
-project from the files for the demo and every example (`assert_eq!` of the model and of `split`), a cache of another
-program version, build ID or layout is rebuilt, a truncated cache and one with a flipped bit are rebuilt without an
-error, `.cache/` is not in an archive, a backup or `git status`.
+**PR 2 (M). The cache file.** Section 2: header, stamps, sections in the store form, the keyed hash, named
+MessagePack measured against JSON, the build ID with `OPENECRAFT_BUILD_ID` in CI and the Docker builds; a full hit
+assembles the model on all threads and resolves it, a miss reads the files and writes the cache; `/.cache/` added to
+existing `.gitignore` files. Tests: the project from the cache equals the project from the files for the demo and
+every example, a cache of another version, build ID, layout, folder or user is rebuilt, a truncated cache and one
+with a flipped bit are rebuilt without an error, a folder with the `.gitignore` of an earlier build ignores
+`.cache/` after the first open, `.cache/` is not in an archive or backup; the editor-web image's check script
+(`installer/docker/check-editor-web.sh`) asserts that the build ID is set.
 
-**PR 3 (M). Changed files patch the cache.** Section 3 steps 3 and 4: a changed page, record group, area or index
-replaces its section; a file that cannot be applied alone falls back to a full read; `Loaded::changed` and the marker
-check as today. Tests: a checkout that changes three pages reads three files, a page added and one removed, the page
-order changed through the index, a group file changed by a merge, a file of an older layout reads every file, a file
-with merge markers is refused as today.
+**PR 3 (M). Changed files patch the cache.** Section 3 steps 3 and 4. Tests: a checkout that changes three pages
+reads three files, a page added and one removed, the page order changed through the index, a group file changed by a
+merge, a structure row renamed in its file only changes the identifiers on every page, a file of an older layout
+reads every file, a file with merge markers is refused as today.
 
-**PR 4 (M). Written in the background.** Section 5: the job, the times, only the writing program, cancellation. The
-editor's open of a folder moves to a job too, so the UI thread never reads the folder. Tests: the UI thread never
-waits on a slow file system (inline runner against a `MemoryFs` that sleeps), a write cancelled halfway leaves the old
-cache valid, a read-only client never writes the cache, a save followed by an open reads no file.
+**PR 4 (M). Written in the background.** Section 5: the saved state, the job, the times, the writing program only,
+cancellation; the editor's open of a folder moves to a job too. Tests: the UI thread never waits on a slow file
+system (a `MemoryFs` that sleeps), a write cancelled halfway leaves the old cache valid, a read-only client never
+writes the cache, an edit after a save then a cache write and a kill reopens with the files' project (with 3.26: the
+operation applied once), a save followed by an open reads no file.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
-named and versioned index sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the
-cache equal those built from the files for every example; a changed file rebuilds the indexes it feeds.
+named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache
+equal those built from the files for every example; a changed file rebuilds the indexes it feeds.
 
 **PR 6 (S). Benchmark and memory.** `speed.rs` writes the bench project as a folder and times an open from files and
-from the cache at 1,000 and 5,000 pages (limits as the other budgets: measured plus half, lowered as work lands); a
-counting allocator in the bench reports the bytes of an open project; storage.md gets the results, also on a share.
-Done-when 1 and 5 (5,000 pages under 1 s from the cache).
+from the cache at 1,000 and 5,000 pages (limits measured plus half, lowered as work lands); a counting allocator in
+the bench reports the bytes of an open project; storage.md gets the results, also on a share. Done-when 1 and 5.
 
-**PR 7 (L, in parts). `PageGraphics` behind accessors.** The reader list (every read and write of the five fields
-by crate, which side it is: drawing, editing, export, comparison, IDs) in storage.md; `graphics()`,
-`graphics_mut()`, `with_graphics` added while the fields stay; the readers moved crate by crate (one S pull request
-each: model and engine, core, design, canvas and editor, formats, CLI and API), with a ratchet file
+**PR 7 (L, in parts). `PageGraphics` behind accessors.** The reader list in storage.md (every read and write of the
+five fields by crate and kind: drawing, editing, export, comparison, IDs, and the readers inside the analysis:
+`revision::compare` with `document`, `options::item_ids`); the accessors of section 6, `graphics_ready` included,
+added while the fields stay; the readers moved crate by crate (one S pull request each), with a ratchet file
 `graphics_fields.txt` in the conventions tests counting direct field uses per file (as `legacy_writes.txt`); the last
-part makes the fields private in `PageGraphics`. Everything stays loaded. Tests: the `.oec` and split files of every
-example are byte for byte unchanged, an edit of a shape copies one `Arc`, the ratchet fails a new direct use.
+part makes the fields private. Everything stays loaded. Tests: the `.oec` and split files of every example are byte
+for byte unchanged, an edit of a shape copies one `Arc`, a `.oecp` save writes no graphics file for an unchanged
+page, the ratchet fails a new direct use.
 
-**PR 8 (M). Graphics loaded on demand.** `Drawn::OnDisk`, `GraphicsSource` with its counter, the folder open without
-graphics files, load errors, foreign changes at load, the LRU, saves that never write unloaded graphics, the IDs of
-section 6. Tests: done-when 3 (5,000 pages, one page shown, `loaded() == 1`), done-when 4 (analysis, checks and
-reports of every example with a source that panics), an edit of the engineering of an unloaded page writes no
-graphics file, a graphics file changed after the open is reported, a damaged graphics file is never written over, a
-new shape never takes the ID of an unloaded one.
+**PR 8 (M). Graphics loaded on demand.** The on-disk and loading states, `GraphicsSource` with its counter, the folder
+open without graphics files, missing and damaged files, foreign changes at load, the LRU, saves that never write
+unloaded graphics and load before removing, the IDs, and the revision marks by hash. Tests: done-when 3 (5,000 pages,
+one page shown, `loaded() == 1`), done-when 4 for the built-in analysis (every example, a released revision
+included, with a source that panics), the revision marks equal the whole-page comparison on the examples with
+drawing changes and without, an edit of the engineering of a page on disk writes no graphics file, a graphics file
+changed after the open is reported, a branch switch that removes a graphics file leaves an empty, editable drawing,
+a damaged graphics file is never written over, an unloaded page deleted, saved, undone, saved and reopened keeps its
+drawing, a new shape never takes the ID of an unloaded one.
 
-**PR 9 (M). Whole-project readers.** Exports, archives, Save as, the project comparison and the data check through
-`with_graphics` on jobs; the revision marks by hash. Tests: exporting 5,000 pages keeps at most N graphics loaded,
-the revision marks equal the whole-page comparison on the examples with drawing changes and without, an archive of a
-folder with unloaded pages equals the archive of the loaded project.
+**PR 9 (M). Whole-project readers and Save as.** Exports, archives, the project comparison and the data check
+through `with_graphics` on jobs; Save as rebinding. Tests: exporting 5,000 pages keeps at most N graphics loaded, an
+archive of a folder with pages on disk equals the archive of the loaded project, Save as into a new folder then
+deleting the old one shows every page, Save as `.oec` holds every drawing.
 
-**PR 10 (S). Cache and graphics together.** The file table's graphics entries (highest IDs, empty) feed section 6 on
-an open from the cache; the benchmark opens 5,000 pages from the cache, shows one page and reports loaded pages and
-memory. Done-when 1 and 3 together.
+**PR 10 (S). External plugins without graphics.** The manifest field, the engineering form, the hash comparison of a
+command's answer; `docs/plugins.md`. Tests: done-when 4 with an external check declaring `"graphics": false`
+registered in a `Plugins`, an external command that changes one field writes one page file, an old plugin without
+the field still gets the whole project.
 
-**PR 11 (S). Browser.** After the OPFS implementation of 3.30: the cache and the graphics source on OPFS in the web
-build, through the same file system layer. Tests in the web build: a reopen from OPFS uses the cache, one page loads
-one graphics file.
+**PR 11 (S). Cache and graphics together.** The stamps' graphics entries (highest IDs) feed section 6 on an open
+from the cache; the benchmark opens 5,000 pages from the cache, shows one page and reports loaded pages and memory.
+Done-when 1 and 3 together.
 
-**Conversion.** Neither item changes a project file. `journal/folded.json` gains the `"hash"` field (PR 1); an older
-build reads it as before and finds every file changed once. The cache is ignored by every older build.
+**PR 12 (S). Browser.** After the OPFS implementation of 3.30: the cache and the graphics source in the OPFS worker,
+`graphics_ready` answered from it. Tests in the web build: a reopen from OPFS uses the cache, a page shown loads one
+graphics file without blocking the frame.
+
+**Conversion.** Neither item changes a project file or raises a layout. `folded.json` gains `"blake3"` (PR 1); a
+build before it reads the SHA-256 hashes as before. The cache is ignored by every older build.
 
 ## Order and parallelism
 
-- **3.27:** PR 1 → PR 2 → PR 3 → PR 4; PR 5 after PR 2; PR 6 after PR 4, again after PR 5 and PR 10.
-- **3.3:** PR 7 can start at once, in parallel with PR 1 to 3 (its parts in parallel after the accessors exist);
-  PR 8 after PR 7 and PR 1 (it needs the file table, not the cache); PR 9 after PR 8; PR 10 after PR 4 and PR 8;
-  PR 11 after 3.30's OPFS.
-- **With other items:** 3.26 (operation journal) replays on top of section 3 and checks `folded.json` through the
-  file table; 2.11 (results cache, 2.4 PR E6) writes `.cache/results/` with the same header, file table and writer;
-  2.4 PR E5 (pages as `Arc`) makes the cache write's clone cheap and is not required; 3.14 and 3.15 put their
-  indexes into PR 5's sections; 3.28's computer counter makes the ID scan of section 6 rare.
+- **3.27:** PR 1 → PR 2 → PR 3 → PR 4; PR 5 after PR 2; PR 6 after PR 4, again after PR 5 and PR 11.
+- **3.3:** PR 7 can start at once, in parallel with PR 1 to 3 (its parts in parallel once the accessors exist);
+  PR 8 after PR 7 and PR 1 (it needs the stamps, not the cache); PR 9 and PR 10 after PR 8; PR 11 after PR 4 and
+  PR 8; PR 12 after 3.30's OPFS. The roadmap row of 3.3 lists 3.27 (PR 1) and 3.30 for this.
+- **With other items:** 3.26 replays after section 3 and stores the folded sequence number the cache header checks;
+  2.11 (2.4 PR E6) writes `.cache/results/` with the same header, stamps and writer; 2.4 PR E5 (pages as `Arc`)
+  makes the saved state cheap to keep and is not required; 3.14 and 3.15 put their indexes into PR 5's sections;
+  3.28's computer counter makes the ID scan of section 6 rare.
 
 ## Risks
 
-- **A stale cache gives a wrong project, silently.** Header versions and build ID, the body hash, the racily clean
-  rule and a full read on anything unexpected; tests and debug builds can compare the cache with the files on every
-  open (an environment variable, used by CI's tests); the cache can always be deleted. Left open, as in git: a file
-  changed to the same size with its old change time restored (a copy tool that keeps times) is missed until its
-  next change.
-- **Change times on shares, OneDrive placeholders and antivirus:** a listing that gives no time or a time that moves
-  makes files hash on every open: slower, never wrong. PR 6 measures a share.
-- **Model change between development builds** with the same program version: the build ID covers it; a build without
-  one writes no cache ([question 2](#open-questions-for-the-maintainer)).
-- **Memory of the cache write:** a clone of the project and its serialised sections at once; written section by
-  section into the file, so only one section is held as bytes.
-- **The migration of 3.3 is large** (about 200 sites): the ratchet lets it land in small parts, and the fields go
-  private only at the end.
-- **A hidden reader of all pages on the UI thread** (a navigator, a thumbnail list, a search) would load every
-  graphics file: the counter test, and a debug warning for loads on the UI thread of pages that are not shown.
-- **IDs in unloaded graphics:** handled in section 6; a test with a clone without cache and counter.
-- **Revision snapshots hold whole pages,** drawing included, in memory (`data/` of the revisions): not on demand in
-  this plan ([question 6](#open-questions-for-the-maintainer)).
+- **A stale cache gives a wrong project, silently.** Versions, build ID, folder path, sequence number and the keyed
+  hash in the header, the per-stamp racily clean rule, a full read on anything unexpected; tests and debug builds can
+  compare the cache with the files on every open (an environment variable, set in CI's tests); the cache can always
+  be deleted. Left open: the Windows gap of section 1.
+- **Change times on shares, OneDrive placeholders and antivirus:** a listing without a time, or with one that moves,
+  hashes files on every open: slower, never wrong. PR 6 measures a share.
+- **The cache write's memory:** the saved project and one section as bytes at a time.
+- **The migration of 3.3 is large** (about 200 sites): the ratchet lets it land in small parts.
+- **A hidden reader of all pages** (a navigator, a thumbnail list, a plugin that does not declare `"graphics":
+  false`) loads every graphics file: the counter test, and a debug warning for synchronous loads on the UI thread.
+- **Revision snapshots hold whole pages,** drawing included ([question 7](#open-questions-for-the-maintainer)).
 
 ## Tests per step
 
-PR 1: nothing hashed when unchanged, touched files, racily clean edits, SHA-256 records, renames. PR 2: cache equals
-files for every example, version, build ID and layout mismatches, damaged caches, `.cache/` stays out. PR 3: three
-pages changed read three files, added and removed pages, page order, merged group files, older layouts, merge
-markers. PR 4: slow file system, cancelled write, read-only client, save then open. PR 5: indexes equal, indexes
-rebuilt by a change. PR 6: the benchmark with memory. PR 7: byte-identical files, one `Arc` copied per edit, the
-ratchet. PR 8: one page loaded of 5,000, analysis with a panicking source, no graphics file written for unloaded
-pages, foreign changes, damaged files, IDs. PR 9: bounded exports, revision marks by hash, archives. PR 10: the
-benchmark with loaded pages and memory. PR 11: web build. Every PR: `cargo test --workspace`, both clippy lines,
-glyph and catalog tests (new messages in all four languages).
+PR 1: nothing hashed when unchanged, touched files, racy edits a minute before the table is written, links, `.oecp`,
+an older build's view, old `Tracked`. PR 2: cache equals files for every example, mismatches of version, build ID,
+layout, folder and user, damaged caches, old `.gitignore`, the image's build ID. PR 3: three pages read three files,
+added and removed pages, order, merged groups, a renamed structure row, older layouts, markers. PR 4: slow file
+system, cancelled write, read-only client, edit then kill, save then open. PR 5: indexes equal and rebuilt. PR 6:
+the benchmark with memory. PR 7: byte-identical files, one `Arc` per edit, `.oecp` saves, the ratchet. PR 8: one page
+of 5,000, the built-in analysis and revision marks with a panicking source, no unloaded graphics written, foreign,
+missing and damaged files, delete and undo, IDs. PR 9: bounded exports, archives, Save as. PR 10: external check
+without graphics, one field changed, old plugins. PR 11: the benchmark with loaded pages. PR 12: web build. Every
+PR: `cargo test --workspace`, both clippy lines, glyph and catalog tests (new messages in all four languages).
 
 ## Open questions for the maintainer
 
-1. **Codec of the cache:** a new dependency, `rmp-serde` (MessagePack), if it opens at least twice as fast as one
-   JSON file in PR 2's measurement; otherwise JSON in one file, no new crate. Default: as measured.
-2. **Build ID:** the program version alone misses model changes between development builds. Default: the version
-   plus the git commit and a dirty flag from a build script; a build without them writes no cache.
+1. **Codec of the cache:** a new dependency, `rmp-serde` (named MessagePack), if it opens at least twice as fast as
+   one JSON file in PR 2's measurement; otherwise JSON in one file. Default: as measured.
+2. **Build ID:** `OPENECRAFT_BUILD_ID`, else the git commit from a build script, else the program version in release
+   builds; a debug build without any writes no cache. Default: as written.
 3. **What "opens in under 1 s" includes:** default: the model, the open-time indexes and the first page drawn and
-   editable; the analysis comes from the results cache of 2.11 and is not in the budget of 3.27. Until 2.11 the
-   editor shows the page while the analysis is built, instead of the loading screen of `Session::opening`.
+   editable; the analysis comes from the results cache of 2.11. Until 2.11 the editor shows the page while the
+   analysis is built, instead of the loading screen of `Session::opening`.
 4. **Compression of the cache:** default none; revisited if PR 6 finds a share slower than reading the files.
 5. **How many pages keep their graphics:** default the 32 most recently shown on desktops and 4 on phones and
    tablets, a setting; or a memory budget instead of a count.
-6. **Revision snapshots on demand:** the released pages are a copy of every page with its drawing. Default: left to a
-   follow-up item; measured by PR 6's memory numbers.
-7. **Memory budget for phones and tablets:** which number at 5,000 pages fails the benchmark. Default: none until PR
-   6 has measured, then the measurement plus half, as the other limits.
+6. **`.oecp` and the project server:** default fully loaded, without the cache, until question 3 of plan 3.1 is
+   decided; the project server then moves to project folders and gets both.
+7. **Revision snapshots on demand:** the released pages are a copy of every page with its drawing. Default: a
+   follow-up item, sized by PR 6's memory numbers.
+8. **When the SHA-256 hashes leave `folded.json`:** default with the first release after 3.26, after which older
+   builds no longer share folders with newer ones.
+9. **Memory budget for phones and tablets:** default none until PR 6 has measured, then the measurement plus half.
