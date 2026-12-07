@@ -1,4 +1,11 @@
+use openecraft_core::plc_hw::HardwareExt;
 use super::*;
+// uses of the module
+use openecraft_i18n::tr;
+use super::super::App;
+use openecraft_core::engine::Origin;
+use openecraft_core::plc_hw::{PortRef, Scheme};
+use serde_json::json;
 
 #[test]
 fn the_pane_writes_one_undo_step_per_action() {

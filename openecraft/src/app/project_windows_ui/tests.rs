@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::projects::MAIN;
 
 fn app() -> (App, egui::Context) {
     let ctx = egui::Context::default();

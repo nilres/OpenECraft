@@ -432,7 +432,7 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let r = openecraft_core::aml::import(prj, a.req("text"))?;
+        let r = openecraft_aml::aml::import(prj, a.req("text"))?;
         let mut v = hardware_json(prj);
         v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts });
         Ok(v)

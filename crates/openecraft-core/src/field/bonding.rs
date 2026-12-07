@@ -10,39 +10,6 @@ use openecraft_i18n::tr;
 use std::collections::HashMap;
 pub use crate::model::field::{Bond, BondKind};
 
-impl BondKind {
-    pub const ALL: [BondKind; 3] = [BondKind::Main, BondKind::Supplementary, BondKind::Functional];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            BondKind::Main => tr("Main bonding"),
-            BondKind::Supplementary => tr("Supplementary bonding"),
-            BondKind::Functional => tr("Functional bonding"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            BondKind::Main => "main",
-            BondKind::Supplementary => "supplementary",
-            BondKind::Functional => "functional",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<BondKind> {
-        BondKind::ALL.into_iter().find(|k| k.key() == key.trim().to_ascii_lowercase())
-    }
-
-    /// Smallest copper cross-section in mm².
-    pub fn minimum(self) -> f32 {
-        match self {
-            BondKind::Main => 6.0,
-            BondKind::Supplementary => 2.5,
-            BondKind::Functional => 0.0,
-        }
-    }
-}
-
 /// What a bonding point is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PointKind {

@@ -1,56 +1,11 @@
-//! Integration window: exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and
-//! wiring machines through the connectors of the integration layer. Imports are shown
-//! as a list of changes (conflicts unchecked) and the checked ones are taken over.
-
 use openecraft_ui::icons::{self, Icon};
 use super::App;
-use openecraft_core::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
+use openecraft_integration::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
 use crate::io::Purpose;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-enum Tab {
-    #[default]
-    Exchange,
-    Profiles,
-    Linked,
-    Log,
-}
-
-/// A file of another system that was read.
-struct Import {
-    connector: usize,
-    name: String,
-    text: String,
-    mapping: BTreeMap<String, String>,
-    preview: Result<Preview, String>,
-    /// History revision the preview was computed for.
-    rev: u64,
-    checked: BTreeSet<usize>,
-}
-
-#[derive(Default)]
-pub struct IntegrationUi {
-    pub open: bool,
-    tab: Tab,
-    connector: usize,
-    /// Profile whose column mapping imports use, empty for none.
-    profile: String,
-    import: Option<Import>,
-    new_profile: String,
-}
-
-enum Action {
-    Export,
-    ExportExchange,
-    Import,
-    Apply,
-    Discard,
-    AddProfile,
-    RemoveProfile(usize),
-}
+pub(crate) use openecraft_panes::app::integration_ui::*;
 
 impl App {
     pub(super) fn integration_pane(&mut self, ui: &mut egui::Ui) {

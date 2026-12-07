@@ -3,6 +3,7 @@
 //! production, and how they are laid in rooms (surface- or flush-mounted, the
 //! installation zones).
 
+use openecraft_core::panel::EnclosureExt;
 use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};

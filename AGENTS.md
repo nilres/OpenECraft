@@ -78,12 +78,23 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 
 | Crate | Path | Purpose |
 | --- | --- | --- |
-| `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`) |
+| `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`): `App`, its `impl App` items and the composition of the crates below |
 | `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, uuid, raster, wallscan, fsys, sort_key), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
-| `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written), the storage benchmark of the file formats (`benches/storage.rs`) |
+| `openecraft-model` | `crates/openecraft-model` | The data model of a project below core: the project and its pages, symbols and symbol libraries, object ids, operations engine and undo history, structure, identity and names of devices, graphics, documents, properties and their schema, block formats, translation, the working copy; core re-exports its modules (`openecraft_core::model`); no UI |
+| `openecraft-design` | `crates/openecraft-design` | The design functions below core: netlist and device index, potentials and wire numbers, edits (`ops`, macros, wire routing, boxes), electrical sizing, protection and short circuit, PLC, fluid, plugs and terminal strips, harnesses, panel layout, production and manufacturing, 3D routing, climate, building installation; feature methods on model types are extension traits (`panel::LayoutExt`); core re-exports its modules; no UI |
+| `openecraft-core` | `crates/openecraft-core` | Headless project model on top of `openecraft-model` and `openecraft-design` (re-exported under their old paths): the analysis and the registry kinds of checks, reports and exports, rendering, SVG and 3D exports, report blocks, reviews and revisions, storage and the project store, sample and example projects, templates, simulation, the storage benchmark of the file formats (`benches/storage.rs`) |
 | `openecraft-parts` | `crates/openecraft-parts` | Shared library: part model, function templates, CSV/JSON, catalog, EPLAN product groups, parts server API types, data portal rules (faceted search, lifecycle, update check), role based access control of both servers (`access`), the legal notice of who runs a web editor or a server (`legal`), the version history of `CHANGELOG.md` (`changelog`: editor and website) |
 | `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`), the benchmark of what still reads everything (`benches/reads.rs`: the times of `openecraft/src/conventions/reads_everything.txt`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
 | `openecraft-formats` | `crates/openecraft-formats` | The output and exchange formats with heavy dependencies, read from `openecraft-core`: PDF (fonts, PNG), DWG (`acadrust`), the glTF / STEP / IGES / IFC / JT / Parasolid exports of the panel layout and the harnesses, and the registry entries of these exports (`exporters::builtin()` is core's list with them inserted); the server side builds without it |
+| `openecraft-integration` | `crates/openecraft-integration` | Enterprise integration: ERP, PLM and MCAD connectors, their field mappings, the bill of materials as data and the checks of the integration settings |
+| `openecraft-harness-formats` | `crates/openecraft-harness-formats` | Harness exchange files: KBL (VDA 4964), the harness interface (JSON, wire processing list), the files of wire processing machines |
+| `openecraft-dxf` | `crates/openecraft-dxf` | DXF drawings read into pages and symbols |
+| `openecraft-dwg` | `crates/openecraft-dwg` | DWG drawings written and read (`acadrust`) |
+| `openecraft-pdf` | `crates/openecraft-pdf` | PDF output (bookmarks, linked cross references, PDF/A, embedded fonts) and the comments read back from a PDF |
+| `openecraft-epr` | `crates/openecraft-epr` | Projects of Elektroplanung (.epr) read: the container, its records, symbols and floor plans |
+| `openecraft-kicad` | `crates/openecraft-kicad` | Exchange with KiCad: netlists, boards as devices, symbol libraries |
+| `openecraft-freecad` | `crates/openecraft-freecad` | Exchange with FreeCAD: the panel layout as a macro, device positions read from a document |
+| `openecraft-aml` | `crates/openecraft-aml` | AutomationML exchange of the PLC hardware |
 | `openecraft-i18n` | `crates/openecraft-i18n` | Languages and UI translations (English, German, French, Spanish and 16 further languages); no dependencies |
 | `openecraft-fonts` | `crates/openecraft-fonts` | Bundled Chinese, Japanese and Korean fonts (Noto Sans subsets, `subset.py`) and the order of the fallback fonts, used on screen (`openecraft-ui`) and in PDF exports (`openecraft-core`); no dependencies |
 | `openecraft-step` | `crates/openecraft-step` | STEP, IGES, Parasolid and SolidCraft import (B-rep → part mesh) with the `monstertruck` CAD kernel (Parasolid parsed by `parasolid-core`, SolidCraft designs read by `openecraft_core::solidcraft`); kept out of `openecraft-parts` because of its size |
@@ -101,6 +112,8 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-assistant` | `crates/openecraft-assistant` | The AI assistant without UI: model providers (Anthropic, OpenAI and compatible services) and their streamed answers, the agent loop with approvals, the tools a host offers AI agents (`Host`; the editor's open project, the command line's file) and the MCP protocol of both; the editor's MCP endpoint for agents on this computer (`endpoint`); the agent programs of subscriptions (Claude Code, Codex, Gemini CLI) that run a request with the editor's tools (`program`) |
 | `openecraft-session` | `crates/openecraft-session` | The open project of an application (`Session`): undo history, analysis with the checks and reports of the plugins, device index, saved state; no UI |
 | `openecraft-canvas` | `crates/openecraft-canvas` | The drawing views of the editor: page editor (`editor`), panel layout in 2D and 3D (`panel_ui`), background jobs; shared by the editor and the website |
+| `openecraft-remote` | `crates/openecraft-remote` | The editor's link to a project server: the shared project, its sign-in and saves (`remote`, `server_save`), the projects to open at the start (`startup`); no window |
+| `openecraft-panes` | `crates/openecraft-panes` | The panes, dialogs and tools of the editor outside its `App`: their state, drawing and helpers (`app::<pane>`, the counterpart of the editor's `app/<pane>.rs`, which keeps the `impl App` items), file io (`io`), the parts, mounting and wiring windows, insert center, vault, assistant, updater, autosave |
 | `openecraft-site` | `crates/openecraft-site` | The pages of the website its build writes: symbol library with a page for every symbol, example projects with their sheets, documentation (Markdown of `docs/` and its translations), release notes with their feed, the content files of `website/content` (questions, guides, tools, reference tables, videos, comparisons), each in the frame of the site and in its languages, the pictures of links to the pages of the symbols and the examples, the page for a missing address, `llms.txt` and the days the pages last changed (`pages.tsv`); no UI (`docs/website.md`) |
 | `openecraft-view` | `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page (pages by structure, devices and their places, page icons, `ProjectView`); no UI |
 | `openecraft-web` | `crates/openecraft-web` | What the web pages of both servers share: `common.js` (texts, requests, sign-in, rights), `access.js` (roles, grants, directories), `web.css`, logo, `WebTexts` |
@@ -117,9 +130,16 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   never duplicated.
   - `openecraft-parts` stays free of UI and platform dependencies (only `serde` /
     `serde_json`); pure logic such as 3D math (`vec3`) goes here.
-  - `openecraft-core` holds everything about a project that needs no window; the editor
-    only adds the UI (`app`, `editor`, `panel_ui`, `parts_ui`, `io`). It must not depend
-    on egui or an application crate.
+  - `openecraft-core` holds everything about a project that needs no window, with the
+    crates it is split into below it (`openecraft-model`: the data; `openecraft-design`:
+    the design functions on it) and the format crates above it; the editor only adds the
+    UI. None of them may depend on egui or an application crate. A data type goes to
+    `openecraft-model`, a function on it to the lowest crate that has what it reads; a
+    method of a feature on a model type is an extension trait there (`LayoutExt`).
+  - The editor's panes, dialogs and tools keep their state, drawing and helpers in
+    `openecraft-panes` (`app::<pane>`); the editor's `app/<pane>.rs` holds only the
+    `impl App` items that join them to the window (roadmap 2.46 turns these into
+    functions of the panes).
   - `openecraft-ui` holds egui widgets and platform code shared by the editor and the
     parts manager. It must not depend on an application crate.
   - `openecraft-shell`, `openecraft-session` and `openecraft-canvas` hold what the

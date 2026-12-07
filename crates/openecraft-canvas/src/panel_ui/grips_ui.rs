@@ -2,6 +2,8 @@
 //! routing reservation or path selected over the mounting plate. Dragging a grip
 //! changes the size of a cutout or reservation, the corner of a path.
 
+use openecraft_core::routing3d::RoutingPathExt;
+use openecraft_core::panel::EnclosureExt;
 use super::PanelUi;
 use crate::editor::Palette;
 use crate::handles::{Handle, Handles};

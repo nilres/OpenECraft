@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn tutorial_has_thirteen_numbered_chapters() {

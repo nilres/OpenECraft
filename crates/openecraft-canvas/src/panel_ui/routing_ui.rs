@@ -2,6 +2,8 @@
 //! mounting plate, the routed cables and tubes, the routing rules and the freezing of
 //! routes for production.
 
+use openecraft_core::routing3d::RoutingPathExt;
+use openecraft_core::panel::EnclosureExt;
 use super::{PanelUi, PATH_COLOR, RESERVE_COLOR, WIRE_HIGHLIGHT};
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::Project;

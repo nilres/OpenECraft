@@ -1,3 +1,4 @@
+use openecraft_core::panel::EnclosureExt;
 use super::*;
 use openecraft_core::panel::buildings as bld;
 use openecraft_core::panel::{PLATE_MARGIN, PLATE_Z};

@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use openecraft_core::forms::FormItem;
+use openecraft_core::geom::p;
+use openecraft_core::symbols::Anchor;
 use egui::{Context, RawInput};
 
 /// The elements after their properties were shown for a few frames with the element
