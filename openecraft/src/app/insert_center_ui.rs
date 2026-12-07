@@ -373,9 +373,11 @@ impl App {
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
         let window = p.eplan_variants.iter().find(|v| key.is_some() && v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref()));
         if let Some((variant, m)) = window {
-            if let Err(e) = insert_center_step(&mut self.session, Step::Install(vec![variant])) {
-                self.notify_warning(ctx, e);
-                return;
+            if self.session.prj.symbol(&variant.symbol.key).is_none() {
+                if let Err(e) = insert_center_step(&mut self.session, Step::Install(vec![variant])) {
+                    self.notify_warning(ctx, e);
+                    return;
+                }
             }
             let values = Default::default();
             self.set_tool(Tool::Insert);
@@ -383,13 +385,17 @@ impl App {
             self.editor.insert_macro = Some((m, values));
             return;
         }
-        let choice = match insert_center_step(&mut self.session, Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
-            Ok(Done::Symbol(choice)) => choice,
-            Ok(_) => None,
-            Err(e) => {
-                self.notify_warning(ctx, e);
-                return;
-            }
+        // Only a definition to put in is a step; the project is not copied for a symbol it has.
+        let choice = match openecraft_core::symlib::ema::part_symbol_ready(&self.session.prj, &p, key) {
+            openecraft_core::symlib::ema::Ready::Symbol(choice) => choice,
+            openecraft_core::symlib::ema::Ready::NeedsInstall => match insert_center_step(&mut self.session, Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
+                Ok(Done::Symbol(choice)) => choice,
+                Ok(_) => None,
+                Err(e) => {
+                    self.notify_warning(ctx, e);
+                    return;
+                }
+            },
         };
         let Some((sym, pins)) = choice.or_else(|| if key.is_none() { openecraft_core::unplaced::part_symbol(&p) } else { None }) else { return };
         self.set_tool(Tool::Place(sym));

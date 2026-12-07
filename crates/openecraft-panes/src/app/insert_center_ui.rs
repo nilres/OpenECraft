@@ -36,8 +36,11 @@ pub enum Step {
     /// A macro entry: the property definitions it brings along are taken over as the project setting says; a page macro
     /// is inserted after page `after` (the values fill its placeholders).
     Macro(usize, Macro, BTreeMap<String, String>),
-    /// A page macro as a new page after page `after`, when the definitions are settled (the question about them was answered).
-    InsertPage(usize, Macro, BTreeMap<String, String>),
+    /// A page macro as a new page after page `after`, when the question about its definitions is answered: with `true` they
+    /// are taken over in the same step.
+    InsertPage(usize, Macro, BTreeMap<String, String>, bool),
+    /// The property definitions of a window macro, after the question about them was answered with yes.
+    TakeProperties(Macro),
     /// The symbols of the representations of a part, put in the project for the previews or the window macro.
     Install(Vec<ema::Variant>),
     /// The symbol and pin labels the part places (the representation `key`; none: its main function); the definition
@@ -79,11 +82,19 @@ pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, Str
             })?;
             Ok(done)
         }
-        Step::InsertPage(after, m, values) => {
+        Step::TakeProperties(m) => edit_copy(session, "insert_macro", |prj| {
+            macros::accept_properties(prj, &m);
+            Ok(())
+        })
+        .map(|()| Done::Window),
+        Step::InsertPage(after, m, values, accept) => {
             let mut at = 0;
             edit_copy(session, "insert_macro", |prj| {
                 if m.kind != MacroKind::Page {
                     return Err(tr_fmt!("The macro {} is not a page macro", m.name));
+                }
+                if accept {
+                    macros::accept_properties(prj, &m);
                 }
                 at = macros::insert_page(prj, after, &m, &values);
                 Ok(())

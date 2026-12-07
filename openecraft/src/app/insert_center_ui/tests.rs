@@ -184,10 +184,10 @@ fn a_page_macro_after_the_question_is_one_step_and_a_window_macro_is_refused() {
     let mut s = session();
     let m = page_macro(&s);
     let values = BTreeMap::from([("NAME".to_string(), "pump".to_string())]);
-    let done = one_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, values))).unwrap();
+    let done = one_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, values, false))).unwrap();
     assert!(matches!(done, Done::Page(1)));
     let window = window_macro(&s);
-    let error = no_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, window, BTreeMap::new())));
+    let error = no_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, window.clone(), BTreeMap::new(), true)));
     assert_eq!(error.err(), Some(tr_fmt!("The macro {} is not a page macro", "Contactor")));
 }
 
@@ -210,4 +210,35 @@ fn the_symbols_of_a_part_come_in_as_one_step_and_only_once() {
     assert_eq!(again, key);
     let none = no_step(&mut s, |s| insert_center_step(s, Step::PartSymbol(Box::default(), None)));
     assert!(matches!(none, Ok(Done::Symbol(None))));
+}
+
+#[test]
+fn taking_the_definitions_over_after_the_question_is_one_step_with_the_page() {
+    // The default setting asks, the click changes nothing; the answer yes is one step with the page.
+    let mut s = session_with(AcceptProperties::Ask);
+    let m = with_definition(page_macro(&s));
+    assert!(matches!(no_step(&mut s, |s| insert_center_step(s, Step::Macro(0, m.clone(), BTreeMap::new()))), Ok(Done::Missing(_))));
+    let done = one_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m.clone(), BTreeMap::new(), true))).unwrap();
+    assert!(matches!(done, Done::Page(1)));
+    assert_eq!(definitions(&s), 1);
+    // The answer no leaves them out.
+    let mut s = session_with(AcceptProperties::Ask);
+    one_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, BTreeMap::new(), false))).unwrap();
+    assert_eq!(definitions(&s), 0);
+    // A window macro: the definitions alone are one step.
+    let mut s = session_with(AcceptProperties::Ask);
+    let w = with_definition(window_macro(&s));
+    one_step(&mut s, |s| insert_center_step(s, Step::TakeProperties(w))).unwrap();
+    assert_eq!(definitions(&s), 1);
+}
+
+#[test]
+fn a_part_whose_symbol_the_project_has_needs_no_step() {
+    let (part, variants) = card();
+    let mut s = session();
+    assert_eq!(ema::part_symbol_ready(&s.prj, &part, None), ema::Ready::NeedsInstall);
+    assert_eq!(ema::part_symbol_ready(&s.prj, &Part::default(), None), ema::Ready::Symbol(None));
+    let Ok(Done::Symbol(Some(found))) = one_step(&mut s, |s| insert_center_step(s, Step::PartSymbol(Box::new(part.clone()), None))) else { panic!("installed") };
+    assert_eq!(ema::part_symbol_ready(&s.prj, &part, None), ema::Ready::Symbol(Some(found)));
+    drop(variants);
 }

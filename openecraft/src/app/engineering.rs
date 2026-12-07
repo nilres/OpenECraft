@@ -28,17 +28,35 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
-    /// Inserts the macro when the question about its property definitions is settled.
-    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
+    /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
+    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {
             let page = self.session.page;
-            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone())) {
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
                 Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
                 Ok(_) => {}
                 Err(e) => self.notify_warning(ctx, e),
             }
+        } else if accept {
+            match insert_center_step(&mut self.session, InsertStep::TakeProperties(m.clone())) {
+                Ok(_) => self.window_macro_ready(m),
+                Err(e) => self.notify_warning(ctx, e),
+            }
         } else {
             self.window_macro_ready(m);
+        }
+    }
+
+    /// Inserts the macro `i` of the library with the values typed in the list; the question about its property
+    /// definitions keeps them.
+    fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
+        let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
+        let page = self.session.page;
+        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
+            Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
+            Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+            Ok(_) => self.window_macro_ready(m),
+            Err(e) => self.notify_warning(ctx, e),
         }
     }
 
@@ -83,10 +101,7 @@ impl App {
             if cancel || esc {
                 return;
             }
-            if yes {
-                self.session.edit(openecraft_core::engine::Origin::Editor, "accept_macro_properties", |prj| macros::accept_properties(prj, &m));
-            }
-            self.insert_macro_now(ctx, m);
+            self.insert_macro_now(ctx, m, yes);
         }
     }
 
@@ -348,16 +363,7 @@ impl App {
             self.save_as_macro(whole_page);
         }
         match action {
-            Some(MacroAction::Insert(i)) => {
-                let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
-                let page = self.session.page;
-                match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
-                    Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing),
-                    Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
-                    Ok(_) => self.window_macro_ready(m),
-                    Err(e) => self.notify_warning(ctx, e),
-                }
-            }
+            Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
             Some(MacroAction::Delete(i)) => {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;
