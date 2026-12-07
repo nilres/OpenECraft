@@ -211,7 +211,7 @@ impl Writer {
             let bytes: String = self.queue.iter().take(run).map(|q| q.json.as_str()).collect();
             match self.sink.append(&segment, bytes.as_bytes()) {
                 Ok(()) => {
-                    let last = self.queue.drain(..run).last().map_or(0, |q| q.seq);
+                    let last = self.queue.drain(..run).next_back().map_or(0, |q| q.seq);
                     self.appended = self.appended.max(last);
                     self.unsynced.insert(segment);
                     let written = self.appended;
