@@ -245,7 +245,7 @@ pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
 }
 
 /// The kind of a file in the folder of a grouped kind (`data/cables/…`).
-pub(crate) fn group_kind(name: &str) -> Option<&'static str> {
+pub fn group_kind(name: &str) -> Option<&'static str> {
     let rest = name.strip_prefix("data/")?;
     RULES.iter().find(|(field, rule)| *rule == Rule::Group && rest.strip_prefix(field).is_some_and(|end| end.starts_with('/'))).map(|(field, _)| *field)
 }
