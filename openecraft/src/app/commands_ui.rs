@@ -314,7 +314,7 @@ impl App {
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(ctx),
+            Cmd::CheckInVault => self.check_in_project(),
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
             Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),

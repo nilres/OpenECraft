@@ -238,7 +238,7 @@ fn checking_in_to_the_vault_takes_the_main_project_whichever_window_is_in_front(
     app.activate(n);
     assert_ne!(app.session.history.rev, rev);
     app.vault.origin = Some(crate::vault::Origin { folder: "1".into(), name: "plant.ecp".into() });
-    app.check_in_project(&_ctx);
+    app.check_in_project();
     assert_eq!(app.vault_ui.saving_rev, rev, "the main project is checked in, and marked saved by the answer");
     assert_eq!(app.current, n);
 }
