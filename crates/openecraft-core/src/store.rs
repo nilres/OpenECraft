@@ -208,14 +208,16 @@ impl Core {
     }
 
     fn apply(&mut self, changes: &Changeset) -> Revision {
-        for name in &changes.removed {
+        // The empty group files of a kind that has no records left go with its order.
+        let emptied = storage::groups_of_emptied_kinds(self.files.keys(), &changes.removed, &changes.records);
+        for name in changes.removed.iter().chain(&emptied) {
             self.files.remove(name);
         }
         for set in [&changes.pages, &changes.records, &changes.files] {
             self.files.extend(set.iter().map(|(path, content)| (path.clone(), content.clone())));
         }
         self.revision += 1;
-        self.last = Saved { changed: changes.removed.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
+        self.last = Saved { changed: changes.removed.len() + emptied.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
         self.revision
     }
 

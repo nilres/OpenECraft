@@ -633,6 +633,8 @@ impl ProjectFolder {
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
+        // The empty group files of a kind that has no records left go with its order.
+        removed.extend(storage::groups_of_emptied_kinds(seen.keys(), &changes.removed, &records));
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
