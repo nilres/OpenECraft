@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Номер розділу н
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трифазний двигун із пуском у зірці та роботою в трикутнику: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трифазний двигун із прямим увімкненням: силове коло та коло керування, розраховані за потужністю двигуна, за вибором схема клем, перелік з’єднань, перелік пристроїв і специфікація
+A title block needs a name	Основному напису потрібна назва
 A value expected at the end of the program	У кінці програми очікується значення
 A value expected instead of {}	Замість {} очікується значення
 A variable needs a name	Змінній потрібне ім'я
@@ -1939,7 +1940,6 @@ The revision is not approved	Ревізію не погоджено
 The revision is not in review	Ревізія не на рецензуванні
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The row lies on a released page	Рядок лежить на затвердженій сторінці
-The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва

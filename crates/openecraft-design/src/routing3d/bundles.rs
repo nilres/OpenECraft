@@ -1158,11 +1158,14 @@ pub fn lay_out(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[Chan
     for (w, (points, radii)) in ways.iter().zip(&mut laid).filter(|(w, _)| !w.held) {
         radii.resize(points.len(), 0.0);
         // (Where the routing planned the straight way out of the end, without turning
-        // back and into nothing it did not run into before.)
+        // back and into nothing it did not run into before: no obstacle, and neither the
+        // inside of a channel nor its wall, where it would stand up through the ways laid
+        // in the channel.)
         let hits = |p: &[V3]| -> Vec<usize> {
             let r = w.diameter / 2.0;
-            let grown = |(lo, hi): (V3, V3)| (lo.map(|v| v - r), hi.map(|v| v + r));
-            (0..obstacles.len()).filter(|&o| p.windows(2).take(2).any(|s| segment_in_box(s[0], s[1], grown(obstacles[o])).is_some())).collect()
+            let grown = |(lo, hi): (V3, V3), g: f32| (lo.map(|v| v - g), hi.map(|v| v + g));
+            let boxes = obstacles.iter().map(|b| grown(*b, r)).chain(channels.iter().map(|c| grown(c.inside, c.wall + r)));
+            boxes.enumerate().filter(|(_, b)| p.windows(2).take(2).any(|s| segment_in_box(s[0], s[1], *b).is_some())).map(|(o, _)| o).collect()
         };
         for k in 0..2 {
             let (mut p, mut r) = (points.clone(), radii.clone());

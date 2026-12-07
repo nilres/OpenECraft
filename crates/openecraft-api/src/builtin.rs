@@ -337,7 +337,7 @@ pub const TYPED: &[&str] = &[
     "set_wall_opening", "mount_on_wall", "add_pipe_run",
     "store_harness_topology", "clear_harness_topology", "set_harness_node", "set_harness_segment", "set_harness_protection", "set_harness_fixing",
     "set_harness_end", "set_harness_part",
-    "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
+    "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template",
     "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_bus_system", "connect_ports", "create_bus_cables",
     "disconnect_port", "import_automationml",

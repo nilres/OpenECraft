@@ -1742,7 +1742,6 @@ Pages and templates using the frame follow	使用该图框的页和模板随之�
 Pages of revision {}	修订 {} 的页
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
-Pages using it get the project default	使用它的页将获得项目默认值
 Pages, panel layout and plans	页面、安装板布局和平面图
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
 Pan the 3D view	平移 3D 视图
@@ -2567,6 +2566,7 @@ The page shown goes along with the request	显示的页随请求一起发送
 The page type, plot frame, title block, structure, description and the whole content are saved.	将保存页类型、图框、标题栏、结构、描述和全部内容。
 The pages are already in the order of their designation	页已按其标识排序
 The pages it generated stay	其生成的页保留
+The pages, page templates, plot frames and page types that chose it get the default	选择它的页、页模板、图框和页类型改用默认标题栏
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板

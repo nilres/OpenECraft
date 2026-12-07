@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	As páginas e os modelos que usam a m
 Pages of revision {}	Páginas da revisão {}
 Pages of the selected block	Páginas do bloco selecionado
 Pages sorted by designation	Páginas ordenadas por designação
-Pages using it get the project default	As páginas que o utilizam recebem o padrão do projeto
 Pages, panel layout and plans	Páginas, layout do painel e plantas
 Pairs in schematic order (1-2, 3-4 …)	Pares na ordem do esquema elétrico (1-2, 3-4 …)
 Pan the 3D view	Mover a vista 3D
@@ -2610,6 +2609,7 @@ The page shown goes along with the request	A página exibida acompanha a solicit
 The page type, plot frame, title block, structure, description and the whole content are saved.	O tipo de página, a moldura de plotagem, o selo, a estrutura, a descrição e todo o conteúdo são salvos.
 The pages are already in the order of their designation	As páginas já estão na ordem de sua designação
 The pages it generated stay	As páginas geradas por ele permanecem
+The pages, page templates, plot frames and page types that chose it get the default	As páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete

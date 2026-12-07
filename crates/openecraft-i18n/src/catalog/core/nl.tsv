@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Een sectienummer mag niet le
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor die in ster start en in driehoek draait: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Een direct ingeschakelde draaistroommotor: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optioneel klemmenplan, verbindingslijst, apparatenlijst en stuklijst
+A title block needs a name	Een titelblok heeft een naam nodig
 A value expected at the end of the program	Aan het einde van het programma wordt een waarde verwacht
 A value expected instead of {}	In plaats van {} wordt een waarde verwacht
 A variable needs a name	Een variabele heeft een naam nodig
@@ -1940,7 +1941,6 @@ The revision is not approved	De revisie is niet goedgekeurd
 The revision is not in review	De revisie is niet in review
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
 The row lies on a released page	De rij ligt op een vrijgegeven pagina
-The scheme needs a name	Het schema heeft een naam nodig
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig

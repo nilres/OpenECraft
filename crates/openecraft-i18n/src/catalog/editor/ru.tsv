@@ -1770,7 +1770,6 @@ Pages and templates using the frame follow	Листы и шаблоны с эт�
 Pages of revision {}	Листы ревизии {}
 Pages of the selected block	Листы выбранного блока
 Pages sorted by designation	Листы отсортированы по обозначению
-Pages using it get the project default	Листы, использующие её, получают значение по умолчанию для проекта
 Pages, panel layout and plans	Страницы, компоновка шкафа и планы
 Pairs in schematic order (1-2, 3-4 …)	Пары в порядке схемы (1-2, 3-4 …)
 Pan the 3D view	Сдвигать 3D-вид
@@ -2609,6 +2608,7 @@ The page shown goes along with the request	Показанный лист при�
 The page type, plot frame, title block, structure, description and the whole content are saved.	Сохраняются тип листа, рамка, основная надпись, структура, описание и всё содержимое.
 The pages are already in the order of their designation	Листы уже расположены в порядке их обозначения
 The pages it generated stay	Созданные им листы остаются
+The pages, page templates, plot frames and page types that chose it get the default	Листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База данных изделий общая для всех проектов. Изделия копируются в проект, когда их назначают устройству.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа

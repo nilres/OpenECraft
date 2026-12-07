@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Pagina's en sjablonen die het kader g
 Pages of revision {}	Pagina's van revisie {}
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
-Pages using it get the project default	Pagina's die het gebruiken, krijgen de projectstandaard
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
 Pan the 3D view	De 3D-weergave verschuiven
@@ -2610,6 +2609,7 @@ The page shown goes along with the request	De getoonde pagina gaat mee met de aa
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
 The pages are already in the order of their designation	De pagina's staan al in de volgorde van hun aanduiding
 The pages it generated stay	De gegenereerde pagina's blijven behouden
+The pages, page templates, plot frames and page types that chose it get the default	Pagina's, paginasjablonen, plotkaders en paginatypen die het kozen krijgen de standaard
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing

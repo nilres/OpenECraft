@@ -774,7 +774,9 @@ drawing area; command `set_cover_logo`). `Text` elements take optional `bold`, `
 `angle` (degrees, counter-clockwise) and `width_factor` (0.1 … 10, left out: 1). Placeholders `{page.previous}`, `{page.next}` and
 `{rev.N.name|date|author|description}` (N-th last released revision) are filled like the
 others. The shared commands `list_title_blocks`, `set_title_block` (elements as
-`items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+`items: {"items": [...]}`), `rename_title_block` (the pages, page templates, plot frames and page types that
+chose the title block follow), `delete_title_block` (they get the default),
+`set_default_title_block`,
 `title_block_from_dxf` (read from the `content` of a DXF drawing) and `set_page`
 (`title_block`) edit them; the command line adds `add_title_block_image` and
 `set_project_info` (`logo`) for image files and `title_block_from_file` for a title

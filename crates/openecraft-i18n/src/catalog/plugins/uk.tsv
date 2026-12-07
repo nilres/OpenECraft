@@ -225,7 +225,7 @@ Deletes a page template of the project	Видаляє шаблон сторін�
 Deletes a plot frame of the project that no page uses	Видаляє рамку аркуша проєкту, яку не використовує жодна сторінка
 Deletes a potential definition	Видаляє визначення потенціалу
 Deletes a simulation scenario	Видаляє сценарій симуляції
-Deletes a title block of the project; pages using it get the project default	Видаляє основний напис проєкту; сторінки, що його використовують, отримують типовий напис проєкту
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Видаляє основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
 Deletes a work area	Видаляє робочу область
 Deletes symbols, wires, texts and shapes	Видаляє символи, проводи, тексти та фігури
 Depth in mm	Глибина в мм
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативний макрос у JSON або бібліотека макросів (JSON) із макросом, указаним за назвою
 New device tag	Нове позначення пристрою
 New identifier	Нове позначення
+New name of the title block	Нова назва основного напису
 New page name	Нова назва сторінки
 New parent segment (empty: top level)	Новий батьківський сегмент (порожньо: верхній рівень)
 New value	Нове значення
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Вилучає позна
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна

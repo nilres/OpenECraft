@@ -225,7 +225,7 @@ Deletes a page template of the project	Exclui um modelo de página do projeto
 Deletes a plot frame of the project that no page uses	Exclui uma moldura de plotagem do projeto que nenhuma página usa
 Deletes a potential definition	Exclui uma definição de potencial
 Deletes a simulation scenario	Exclui um cenário de simulação
-Deletes a title block of the project; pages using it get the project default	Exclui um selo do projeto; as páginas que o usam recebem o padrão do projeto
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Exclui um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
 Deletes a work area	Exclui uma área de trabalho
 Deletes symbols, wires, texts and shapes	Exclui símbolos, fios, textos e formas
 Depth in mm	Profundidade em mm
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome
 New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
+New name of the title block	Novo nome do selo
 New page name	Novo nome de página
 New parent segment (empty: top level)	Novo segmento pai (vazio: nível superior)
 New value	Novo valor
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Remove as marcas de fiaç
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
 Renames a layer together with the layer of its items	Renomeia uma camada junto com a camada de seus itens
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Renomeia um identificador de estrutura em todo o projeto: páginas, dispositivos, cabos, definição e áreas de trabalho
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Renomeia um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram o acompanham
 Renames the station	Renomeia a estação
 Repair the repairable findings	Reparar as constatações reparáveis
 Replacement	Substituição

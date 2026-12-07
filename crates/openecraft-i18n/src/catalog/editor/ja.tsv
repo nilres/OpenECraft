@@ -1741,7 +1741,6 @@ Pages and templates using the frame follow	この図枠を使用しているペ�
 Pages of revision {}	リビジョン {} のページ
 Pages of the selected block	選択したブロックのページ
 Pages sorted by designation	識別子順に並べ替えたページ
-Pages using it get the project default	これを使用しているページにはプロジェクトの既定値が適用されます
 Pages, panel layout and plans	ページ、盤レイアウト、図面
 Pairs in schematic order (1-2, 3-4 …)	回路図の順序でペア (1-2、3-4 …)
 Pan the 3D view	3D ビューをパン
@@ -2567,6 +2566,7 @@ The page shown goes along with the request	表示中のページがリクエス�
 The page type, plot frame, title block, structure, description and the whole content are saved.	ページタイプ、図枠、表題欄、構造、説明、すべての内容が保存されます。
 The pages are already in the order of their designation	ページはすでに識別子順に並んでいます
 The pages it generated stay	生成されたページは残ります
+The pages, page templates, plot frames and page types that chose it get the default	それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー

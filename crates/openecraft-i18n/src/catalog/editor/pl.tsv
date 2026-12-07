@@ -1772,7 +1772,6 @@ Pages and templates using the frame follow	Strony i szablony używające tej ram
 Pages of revision {}	Strony rewizji {}
 Pages of the selected block	Strony wybranego bloku
 Pages sorted by designation	Strony posortowane według oznaczenia
-Pages using it get the project default	Strony, które go używają, otrzymują wartość domyślną projektu
 Pages, panel layout and plans	Strony, zabudowa szafy i rzuty
 Pairs in schematic order (1-2, 3-4 …)	Par w kolejności schematu (1-2, 3-4 …)
 Pan the 3D view	Przesuwanie widoku 3D
@@ -2611,6 +2610,7 @@ The page shown goes along with the request	Wyświetlana strona jest dołączana 
 The page type, plot frame, title block, structure, description and the whole content are saved.	Zapisywane są typ strony, ramka rysunku, tabliczka rysunkowa, struktura, opis i cała zawartość.
 The pages are already in the order of their designation	Strony są już w kolejności ich oznaczenia
 The pages it generated stay	Wygenerowane przez niego strony pozostają
+The pages, page templates, plot frames and page types that chose it get the default	Strony, szablony stron, ramki rysunku i typy stron, które ją wybrały, otrzymują domyślną
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy

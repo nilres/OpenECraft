@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Um número de seção não p
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Um motor trifásico nos dois sentidos de rotação com contatores intertravados: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Um motor trifásico com partida em estrela e funcionamento em triângulo: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Um motor trifásico com partida direta: circuito de potência e de comando dimensionados a partir da potência do motor, diagrama de bornes, lista de conexões, lista de dispositivos e lista de materiais opcionais
+A title block needs a name	Um selo precisa de um nome
 A value expected at the end of the program	Um valor é esperado no fim do programa
 A value expected instead of {}	Um valor é esperado em vez de {}
 A variable needs a name	Uma variável precisa de um nome
@@ -1939,7 +1940,6 @@ The revision is not approved	A revisão não está aprovada
 The revision is not in review	A revisão não está em análise
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The row lies on a released page	A linha está em uma página liberada
-The scheme needs a name	O esquema precisa de um nome
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome

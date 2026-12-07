@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Номер раздела н
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с пуском в звезде и работой в треугольнике: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трёхфазный двигатель с прямым включением: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору схема клемм, список соединений, список устройств и спецификация
+A title block needs a name	Основной надписи нужно имя
 A value expected at the end of the program	В конце программы ожидается значение
 A value expected instead of {}	Вместо {} ожидается значение
 A variable needs a name	Переменной нужно имя
@@ -1939,7 +1940,6 @@ The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The row lies on a released page	Строка находится на выпущенном листе
-The scheme needs a name	Для схемы требуется имя
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя

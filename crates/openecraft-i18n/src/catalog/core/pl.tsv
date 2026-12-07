@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Numer sekcji nie może być 
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Silnik trójfazowy pracujący w obu kierunkach z wzajemnie blokowanymi stycznikami: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalne strony raportów
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Silnik trójfazowy uruchamiany w gwiazdę i pracujący w trójkąt: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalne strony raportów
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Silnik trójfazowy załączany bezpośrednio: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalnie schemat zacisków, lista połączeń, lista urządzeń i zestawienie materiałów
+A title block needs a name	Tabliczka rysunkowa musi mieć nazwę
 A value expected at the end of the program	Na końcu programu oczekiwano wartości
 A value expected instead of {}	Oczekiwano wartości zamiast {}
 A variable needs a name	Zmienna wymaga nazwy
@@ -1956,7 +1957,6 @@ The revision is not approved	Rewizja nie jest zatwierdzona
 The revision is not in review	Rewizja nie jest w przeglądzie
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The row lies on a released page	Wiersz znajduje się na wydanej stronie
-The scheme needs a name	Schemat wymaga nazwy
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
 The subproject needs a name	Podprojekt wymaga nazwy

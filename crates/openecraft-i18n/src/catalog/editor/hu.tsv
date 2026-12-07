@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Az ezt a keretet használó oldalak �
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
-Pages using it get the project default	Az ezt használó oldalak a projekt alapértelmezését kapják
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
 Pan the 3D view	A 3D nézet mozgatása
@@ -2610,6 +2609,7 @@ The page shown goes along with the request	A megjelenített oldal a kéréssel e
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
 The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
+The pages, page templates, plot frames and page types that chose it get the default	Az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata

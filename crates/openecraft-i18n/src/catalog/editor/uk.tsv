@@ -1770,7 +1770,6 @@ Pages and templates using the frame follow	Сторінки й шаблони з
 Pages of revision {}	Сторінки ревізії {}
 Pages of the selected block	Сторінки вибраного блоку
 Pages sorted by designation	Сторінки відсортовані за позначенням
-Pages using it get the project default	Сторінки, які його використовують, отримують стандарт проєкту
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
 Pairs in schematic order (1-2, 3-4 …)	Пари в порядку схеми (1-2, 3-4 …)
 Pan the 3D view	Зсувати 3D-вигляд
@@ -2609,6 +2608,7 @@ The page shown goes along with the request	Показана сторінка д�
 The page type, plot frame, title block, structure, description and the whole content are saved.	Зберігаються тип сторінки, рамка аркуша, основний напис, структура, опис і весь вміст.
 The pages are already in the order of their designation	Сторінки вже розташовані в порядку їхнього позначення
 The pages it generated stay	Згенеровані ним сторінки залишаються
+The pages, page templates, plot frames and page types that chose it get the default	Сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи

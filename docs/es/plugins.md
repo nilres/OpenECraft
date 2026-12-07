@@ -851,7 +851,9 @@ opcionales. Los marcadores de posición
 `{page.previous}`, `{page.next}` y
 `{rev.N.name|date|author|description}` (la N-ésima última revisión liberada) se rellenan
 como los demás. Los comandos compartidos `list_title_blocks`, `set_title_block` (elementos
-como `items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+como `items: {"items": [...]}`), `rename_title_block` (las páginas, plantillas de página, marcos y tipos de página
+que eligieron el cajetín lo siguen), `delete_title_block` (reciben el
+predeterminado), `set_default_title_block`,
 `title_block_from_dxf` (leído del `content` de un dibujo DXF) y `set_page`
 (`title_block`) los editan; la línea de comandos añade `add_title_block_image` y
 `set_project_info` (`logo`) para los archivos de imagen y `title_block_from_file` para

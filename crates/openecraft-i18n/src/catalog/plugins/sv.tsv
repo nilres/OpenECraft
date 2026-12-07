@@ -225,7 +225,7 @@ Deletes a page template of the project	Tar bort en sidmall i projektet
 Deletes a plot frame of the project that no page uses	Tar bort en ritningsram i projektet som ingen sida använder
 Deletes a potential definition	Tar bort en potentialdefinition
 Deletes a simulation scenario	Tar bort ett simuleringsscenario
-Deletes a title block of the project; pages using it get the project default	Tar bort en namnruta i projektet; sidor som använder den får projektets standard
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Tar bort en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
 Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Depth in mm	Djup i mm
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn
 New device tag	Ny apparatbeteckning
 New identifier	Ny beteckning
+New name of the title block	Nytt namn på namnrutan
 New page name	Nytt sidnamn
 New parent segment (empty: top level)	Nytt överordnat segment (tomt: översta nivån)
 New value	Nytt värde
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarke
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
 Renames a layer together with the layer of its items	Byter namn på ett lager tillsammans med lagret för dess objekt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den följer med
 Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning

@@ -225,7 +225,7 @@ Deletes a page template of the project	Удаляет шаблон листа п
 Deletes a plot frame of the project that no page uses	Удаляет рамку листа проекта, которая не используется ни одним листом
 Deletes a potential definition	Удаляет определение потенциала
 Deletes a simulation scenario	Удаляет сценарий симуляции
-Deletes a title block of the project; pages using it get the project default	Удаляет основную надпись проекта; листы, которые её используют, получают надпись проекта по умолчанию
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Удаляет основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
 Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
 Depth in mm	Глубина в мм
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
 New device tag	Новое обозначение устройства
 New identifier	Новый идентификатор
+New name of the title block	Новое имя основной надписи
 New page name	Новое имя листа
 New parent segment (empty: top level)	Новый родительский сегмент (пусто: верхний уровень)
 New value	Новое значение
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Удаляет отмет
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
 Renames a layer together with the layer of its items	Переименовывает слой вместе со слоем его объектов
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, следуют за ней
 Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания
 Replacement	Замена

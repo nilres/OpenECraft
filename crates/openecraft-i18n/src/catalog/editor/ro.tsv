@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Paginile și șabloanele care foloses
 Pages of revision {}	Paginile reviziei {}
 Pages of the selected block	Paginile blocului selectat
 Pages sorted by designation	Pagini sortate după denumire
-Pages using it get the project default	Paginile care îl folosesc primesc valoarea implicită a proiectului
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
 Pan the 3D view	Deplasarea vederii 3D
@@ -2610,6 +2609,7 @@ The page shown goes along with the request	Pagina afișată însoțește cererea
 The page type, plot frame, title block, structure, description and the whole content are saved.	Se salvează tipul paginii, chenarul, cartușul, structura, descrierea și întregul conținut.
 The pages are already in the order of their designation	Paginile sunt deja în ordinea denumirii lor
 The pages it generated stay	Paginile generate de acesta rămân
+The pages, page templates, plot frames and page types that chose it get the default	Paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase

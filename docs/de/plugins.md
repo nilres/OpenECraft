@@ -835,8 +835,9 @@ Deckblatt zeigt: über dem Projektnamen oder eingepasst in `info.cover_logo` (`x
 gegen den Uhrzeigersinn) und `width_factor` an (0,1 … 10, weggelassen: 1). Die Platzhalter `{page.previous}`, `{page.next}` und
 `{rev.N.name|date|author|description}` (N-letzte freigegebene Revision) werden wie die
 anderen gefüllt. Die gemeinsamen Befehle `list_title_blocks`, `set_title_block`
-(Elemente als `items: {"items": [...]}`), `delete_title_block`,
-`set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
+(Elemente als `items: {"items": [...]}`), `rename_title_block` (die Seiten, Seitenvorlagen, Plotrahmen und Seitentypen, die
+das Schriftfeld gewählt haben, folgen), `delete_title_block` (sie erhalten den
+Standard), `set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
 DXF-Zeichnung) und `set_page` (`title_block`) bearbeiten sie; die Kommandozeile fügt
 `add_title_block_image` und `set_project_info` (`logo`) für Bilddateien und
 `title_block_from_file` für ein aus einer DXF- oder DWG-Datei gelesenes Schriftfeld

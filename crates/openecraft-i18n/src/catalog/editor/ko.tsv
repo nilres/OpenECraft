@@ -1739,7 +1739,6 @@ Pages and templates using the frame follow	이 프레임을 사용하는 페이�
 Pages of revision {}	개정 {}의 페이지
 Pages of the selected block	선택한 블록의 페이지
 Pages sorted by designation	식별자순으로 정렬된 페이지
-Pages using it get the project default	이를 사용하는 페이지는 프로젝트 기본값을 받습니다
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
 Pan the 3D view	3D 보기 이동
@@ -2564,6 +2563,7 @@ The page shown goes along with the request	표시된 페이지를 요청과 함�
 The page type, plot frame, title block, structure, description and the whole content are saved.	페이지 유형, 플롯 프레임, 표제란, 구조, 설명 및 전체 내용이 저장됩니다.
 The pages are already in the order of their designation	페이지가 이미 식별자순으로 정렬되어 있습니다
 The pages it generated stay	생성된 페이지는 유지됩니다
+The pages, page templates, plot frames and page types that chose it get the default	이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형은 기본값을 받습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버

@@ -225,7 +225,7 @@ Deletes a page template of the project	Töröl egy oldalsablont a projektből
 Deletes a plot frame of the project that no page uses	Töröl a projektből egy olyan rajzkeretet, amelyet egyetlen oldal sem használ
 Deletes a potential definition	Töröl egy potenciáldefiníciót
 Deletes a simulation scenario	Töröl egy szimulációs forgatókönyvet
-Deletes a title block of the project; pages using it get the project default	Törli a projekt egyik szövegmezőjét; az azt használó oldalak a projekt alapértelmezését kapják
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Törli a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
 Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
 Depth in mm	Mélység mm-ben
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natív makró JSON-ként, vagy makrókönyvtár (JSON) a névvel megadott makróval
 New device tag	Új készülékazonosító
 New identifier	Új azonosító
+New name of the title block	A szövegmező új neve
 New page name	Új oldalnév
 New parent segment (empty: top level)	Új szülőszegmens (üres: legfelső szint)
 New value	Új érték
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem 
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték

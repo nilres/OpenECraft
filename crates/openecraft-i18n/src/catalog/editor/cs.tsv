@@ -1771,7 +1771,6 @@ Pages and templates using the frame follow	Stránky a šablony s tímto rámečk
 Pages of revision {}	Stránky revize {}
 Pages of the selected block	Stránky vybraného bloku
 Pages sorted by designation	Stránky seřazené podle označení
-Pages using it get the project default	Stránky, které jej používají, dostanou výchozí nastavení projektu
 Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
 Pan the 3D view	Posouvat 3D pohled
@@ -2610,6 +2609,7 @@ The page shown goes along with the request	Zobrazená stránka se odešle s pož
 The page type, plot frame, title block, structure, description and the whole content are saved.	Uloží se typ stránky, rámeček výkresu, rohové razítko, struktura, popis a celý obsah.
 The pages are already in the order of their designation	Stránky jsou již v pořadí svého označení
 The pages it generated stay	Stránky, které vytvořil, zůstanou
+The pages, page templates, plot frames and page types that chose it get the default	Stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, dostanou výchozí
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně

@@ -840,7 +840,9 @@ facultatifs. Les espaces réservés
 `{page.previous}`, `{page.next}` et
 `{rev.N.name|date|author|description}` (N-ième dernière révision diffusée) sont remplis
 comme les autres. Les commandes communes `list_title_blocks`, `set_title_block` (éléments
-sous la forme `items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+sous la forme `items: {"items": [...]}`), `rename_title_block` (les pages, modèles de page, cadres et types de page qui ont
+choisi le cartouche suivent), `delete_title_block` (ils reçoivent celui par
+défaut), `set_default_title_block`,
 `title_block_from_dxf` (lu dans le `content` d'un dessin DXF) et `set_page`
 (`title_block`) les modifient ; la ligne de commande ajoute `add_title_block_image` et
 `set_project_info` (`logo`) pour les fichiers d'image et `title_block_from_file` pour un

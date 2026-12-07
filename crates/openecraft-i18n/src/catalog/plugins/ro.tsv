@@ -225,7 +225,7 @@ Deletes a page template of the project	Șterge un șablon de pagină al proiectu
 Deletes a plot frame of the project that no page uses	Șterge un chenar al proiectului pe care nu îl folosește nicio pagină
 Deletes a potential definition	Șterge o definiție de potențial
 Deletes a simulation scenario	Șterge un scenariu de simulare
-Deletes a title block of the project; pages using it get the project default	Șterge un cartuș al proiectului; paginile care îl folosesc primesc cartușul implicit al proiectului
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Șterge un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
 Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
 Depth in mm	Adâncime în mm
@@ -630,6 +630,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume
 New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
+New name of the title block	Numele nou al cartușului
 New page name	Nume de pagină nou
 New parent segment (empty: top level)	Segment părinte nou (gol: nivelul superior)
 New value	Valoare nouă
@@ -897,6 +898,7 @@ Removes the wiring marks of wires that no longer exist	Elimină marcajele de cab
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
 Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor
