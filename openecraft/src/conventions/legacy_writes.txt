@@ -72,7 +72,6 @@ openecraft/src/app/insert_center_ui.rs 5
 openecraft/src/app/integration_ui.rs 5
 openecraft/src/app/layout_panes.rs 8
 openecraft/src/app/numbering_ui.rs 2
-openecraft/src/app/pages_ui.rs 6
 openecraft/src/app/part_drop.rs 3
 openecraft/src/app/plc_ui.rs 1
 openecraft/src/app/projects_ui.rs 13

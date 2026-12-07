@@ -108,6 +108,14 @@ impl PlotFrame {
         PlotFrame { name: name.into(), paper, landscape, columns, rows, ..Default::default() }
     }
 
+    /// Whether `self` and `other` hold the same values, a measure that is not a number too (`==` never finds such a
+    /// frame equal to itself).
+    pub fn same(&self, other: &PlotFrame) -> bool {
+        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.title_height.to_bits());
+        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, title_height: 0.0, ..f.clone() };
+        self == other || (bits(self) == bits(other) && bare(self) == bare(other))
+    }
+
     /// Paper width and height in mm.
     pub fn size(&self) -> (f32, f32) {
         match self.paper.size() {
