@@ -225,32 +225,36 @@ that differs between the two is reported and the project is not opened.
 Before the graphics of a page can stay on disk until it is shown, every read and write of `document`, `shapes`,
 `dimensions`, `images` and `ref_drawings` goes through the accessors of `Page` (`openecraft_model::model::page_graphics`):
 `graphics()` (loads; jobs, commands, exports), `graphics_mut()` (an edit), `graphics_ready()` (what drawing uses: none
-and a load requested while on disk), `graphics_if_loaded()`, `has_graphics()` and `with_graphics(f)` (whole-project
-readers: loads for one call). Until the last part of PR 7 the fields stay public and loaded and the accessors borrow
-them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt` counts the direct uses per file
-(`.document`, `.shapes`, `.dimensions`, `.images`, `.ref_drawings` that are not a method call, of any holder) and only
-lets them fall. The uses when the accessors came, of a page's fields and, apart, of the same names on other types
-(the clipboard `Clip` of copy, macros and page templates, `ModelView::dimensions`, the reference drawings of levels,
-the PDF writer's images, import counts, property names in strings):
+and a load requested while on disk), `graphics_if_loaded()` (never loads), `has_graphics()` and `with_graphics(f)`
+(whole-project readers: loads for one call). `PageGraphics::parts` is the one list of the five fields; comparison,
+`assign` and the graphics file (`storage::graphics::Graphics`) are built on it, and the test of the sides of `Page`
+fails for a drawn field that `PageGraphics::FIELDS` lacks. Until the last part of PR 7 the fields stay public and
+loaded and the accessors borrow them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt`
+counts the direct uses per file and only lets them fall: `.document`, `.shapes`, `.dimensions`, `.images` and
+`.ref_drawings` that are not a method call, outside comments and strings, and the five names passed to a macro of the
+same file (`renumber!` of `verify` and `subproject`, `take_list!` of `options`, `page_objects!` of the engine, which
+expand to `pg.shapes`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
+of copy, macros and page templates, the reference drawings of levels, `ModelView::dimensions`, import results, the PDF
+writer's images, `self`). The uses of a page's fields when the accessors came:
 
-| Crate | Page fields | Other holders | Kind: files |
-| --- | --- | --- | --- |
-| `openecraft-model` | 37 | 15 | Accessors: `model/page_graphics` (10). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts; the lists themselves through `page_objects!`, which the count does not see). `Page::is_empty` |
-| `openecraft-core` | 48 | 13 | Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). Storage: `storage::graphics` (`Graphics::of` through the accessors, `combined`). Test helper: `store/conformance` |
-| `openecraft-design` | 21 | 6 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
-| `openecraft-canvas` | 14 | 9 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
-| `openecraft` (editor) | 6 | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
-| `openecraft-session` | 4 | 0 | `Session::page_items` (what deleting a page loses) |
-| `openecraft-api` | 2 | 5 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
-| `openecraft-pdf` | 1 | 5 | Export: the document of a document page attached |
-| `openecraft-dxf` | 1 | 0 | Import: shapes of a DXF / DWG drawing |
-| `openecraft-cli` | 1 | 1 | Export: `tools/sheets` (the document of a page saved) |
-| `openecraft-epr` | 0 | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
-| `openecraft-panes`, `openecraft-parts`, `openecraft-website` | 0 | 6 | none (clipboard, model views, part dashboard, import counts) |
+| Crate | Uses | Kind: files |
+| --- | --- | --- |
+| `openecraft-core` | 49 | Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions and images, `renumber!`), `subproject` (inserted pages renumbered, `renumber!`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
+| `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
+| `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
+| `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
+| `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
+| `openecraft-api` | 2 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
+| `openecraft-pdf` | 1 | Export: the document of a document page attached |
+| `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
+| `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
+| `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
 
 No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)
-and `verify` (through `options::item_ids`, the IDs of drawn objects) reach them, as the plan's assumption says. Tests
-read the fields directly and are not counted.
+reaches them, and the repair of `verify` renumbers the IDs of drawn objects directly (`renumber!`); its check of
+duplicate IDs reads them through `options::item_ids`. Both have to load the graphics of every page once they are on
+disk. Tests read the fields directly and are not counted.
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
 split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs

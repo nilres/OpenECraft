@@ -16,54 +16,62 @@ pub struct PageGraphics<'a> {
     pg: &'a Page,
 }
 
+/// The drawn fields of a page, all at once: the one list of them that comparison, `Debug`,
+/// [`PageGraphics::is_empty`], [`PageGraphicsMut::assign`] and the graphics file of a page
+/// (`storage::graphics`) are built on, in the order of [`PageGraphics::FIELDS`].
+pub type Parts<'a> = (Option<&'a Document>, &'a [Shape], &'a [Dimension], &'a [ImageItem], &'a [RefDrawing]);
+
 impl PartialEq for PageGraphics<'_> {
     fn eq(&self, other: &Self) -> bool {
-        self.document() == other.document()
-            && self.shapes() == other.shapes()
-            && self.dimensions() == other.dimensions()
-            && self.images() == other.images()
-            && self.ref_drawings() == other.ref_drawings()
+        self.parts() == other.parts()
     }
 }
 
 impl std::fmt::Debug for PageGraphics<'_> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("PageGraphics")
-            .field("document", &self.document())
-            .field("shapes", &self.shapes())
-            .field("dimensions", &self.dimensions())
-            .field("images", &self.images())
-            .field("ref_drawings", &self.ref_drawings())
-            .finish()
+        let (document, shapes, dimensions, images, ref_drawings) = self.parts();
+        let [d, s, m, i, r] = PageGraphics::FIELDS;
+        f.debug_struct("PageGraphics").field(d, &document).field(s, &shapes).field(m, &dimensions).field(i, &images).field(r, &ref_drawings).finish()
     }
 }
 
 impl<'a> PageGraphics<'a> {
+    /// Names of the drawn fields of [`Page`]: those of the graphics side of its split files
+    /// (`storage::graphics`, whose test compares the two).
+    pub const FIELDS: [&'static str; 5] = ["document", "shapes", "dimensions", "images", "ref_drawings"];
+
+    /// The drawn fields, in the order of [`Self::FIELDS`].
+    pub fn parts(&self) -> Parts<'a> {
+        let Page { document, shapes, dimensions, images, ref_drawings, .. } = self.pg;
+        (document.as_ref(), shapes, dimensions, images, ref_drawings)
+    }
+
     /// File of a document page.
     pub fn document(&self) -> Option<&'a Document> {
-        self.pg.document.as_ref()
+        self.parts().0
     }
 
     pub fn shapes(&self) -> &'a [Shape] {
-        &self.pg.shapes
+        self.parts().1
     }
 
     pub fn dimensions(&self) -> &'a [Dimension] {
-        &self.pg.dimensions
+        self.parts().2
     }
 
     pub fn images(&self) -> &'a [ImageItem] {
-        &self.pg.images
+        self.parts().3
     }
 
     /// Reference drawings under the page.
     pub fn ref_drawings(&self) -> &'a [RefDrawing] {
-        &self.pg.ref_drawings
+        self.parts().4
     }
 
     /// No drawn content: no document and no drawn object.
     pub fn is_empty(&self) -> bool {
-        self.document().is_none() && self.shapes().is_empty() && self.dimensions().is_empty() && self.images().is_empty() && self.ref_drawings().is_empty()
+        let (document, shapes, dimensions, images, ref_drawings) = self.parts();
+        document.is_none() && shapes.is_empty() && dimensions.is_empty() && images.is_empty() && ref_drawings.is_empty()
     }
 }
 
@@ -92,6 +100,13 @@ impl<'a> PageGraphicsMut<'a> {
 
     pub fn ref_drawings_mut(self) -> &'a mut Vec<RefDrawing> {
         &mut self.pg.ref_drawings
+    }
+
+    /// Replaces every drawn field with a copy of those of `from`.
+    pub fn assign(self, from: PageGraphics<'_>) {
+        let (document, shapes, dimensions, images, ref_drawings) = from.parts();
+        let Page { document: d, shapes: s, dimensions: m, images: i, ref_drawings: r, .. } = self.pg;
+        (*d, *s, *m, *i, *r) = (document.cloned(), shapes.to_vec(), dimensions.to_vec(), images.to_vec(), ref_drawings.to_vec());
     }
 }
 

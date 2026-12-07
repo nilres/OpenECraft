@@ -188,7 +188,7 @@ fn files_by_hash<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S,
 /// the drawing goes, removed with the page.
 fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
     let old = demo.clone();
-    let p = old.pages.iter().position(|pg| storage::graphics::Graphics::of(pg).is_empty()).expect("a page without drawn content");
+    let p = old.pages.iter().position(|pg| !pg.has_graphics()).expect("a page without drawn content");
     let mut drawn = old.clone();
     let id = drawn.new_id();
     drawn.pages[p].shapes.push(crate::model::Shape { id, ..Default::default() });

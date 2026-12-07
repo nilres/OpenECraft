@@ -72,3 +72,23 @@ fn a_page_has_graphics_when_any_drawn_field_holds_something() {
     // Engineering alone is no drawn content.
     assert!(!only(|p| p.texts.push(Default::default())));
 }
+
+#[test]
+fn assign_copies_every_drawn_field() {
+    let from = drawn();
+    let mut pg = Page { name: "2".into(), ..Default::default() };
+    pg.texts.push(Default::default());
+    pg.graphics_mut().assign(from.graphics());
+    assert_eq!(pg.graphics(), from.graphics());
+    assert_eq!((pg.name.as_str(), pg.texts.len()), ("2", 1), "the engineering stays");
+    pg.graphics_mut().assign(Page::default().graphics());
+    assert!(!pg.has_graphics());
+}
+
+#[test]
+fn the_parts_follow_the_names_of_the_fields() {
+    let shown = format!("{:?}", drawn().graphics());
+    let at: Vec<usize> = PageGraphics::FIELDS.iter().map(|f| shown.find(&format!("{f}: ")).unwrap_or_else(|| panic!("{f} in {shown}"))).collect();
+    assert!(at.windows(2).all(|w| w[0] < w[1]), "{shown}");
+    assert!(shown.contains("a.pdf"));
+}
