@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_api::Plugins;
+use openecraft_core::parts::PartsDb;
 
 #[test]
 fn the_pane_lists_the_cables_without_writing() {

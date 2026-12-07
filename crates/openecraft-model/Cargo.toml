@@ -1,0 +1,18 @@
+[package]
+name = "openecraft-model"
+version.workspace = true
+edition = "2021"
+description = "The data model of an OpenECraft project: pages, symbols, devices, structure, properties, the object engine and the undo history; no UI, no analysis"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+serde_path_to_error = "0.1"
+openecraft-parts = { path = "../openecraft-parts" }
+openecraft-base = { path = "../openecraft-base" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-query = { path = "../openecraft-query" }
+rstar = "0.12"
+miniz_oxide = "0.8"
+sha2 = "0.10"

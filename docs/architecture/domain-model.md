@@ -74,7 +74,7 @@ A project setting `active_representation_types` lists the types that are enabled
 | --- | --- | --- |
 | `place_function(function, type, container, position, symbol)` | Adds a placement | Type inactive; type not allowed on the container's page kind ([Page kinds](#page-kinds)); function already placed in a non-repeatable type |
 | `move_placement(placement, container, position)` | Moves it, possibly to another container | Same checks as `place_function` |
-| `replace_symbol(placement, symbol)` | Changes the drawing only; the definition stays | The symbol has a different number of connection points than the function's connection points ([Connection points](#connection-points)) |
+| `replace_symbol(placement, symbol)` | Changes the drawing only; the function definition stays unless it does not fit the new symbol, then it is cleared | The symbol has a different number of connection points than the function's connection points ([Connection points](#connection-points)) |
 | `remove_placement(placement)` | Deletes it | It carries the main role and the function is placed nowhere else; the device keeps the role until it is moved |
 | `set_main_function(device, function)` | Moves the role in one operation | The function has no placement of a type with `main_allowed` |
 | `set_function_definition(function, definition)` | Changes the logic; the drawing stays | The definition does not fit the symbol ([object-model.md](object-model.md#object-model)) |

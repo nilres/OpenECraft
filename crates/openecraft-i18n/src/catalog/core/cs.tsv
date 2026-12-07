@@ -1118,10 +1118,13 @@ No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}
 No pin {} on plug {}	Žádný pin {} na konektoru {}
 No plugs	Žádné konektory
+No reference drawing {} on the page	Žádný referenční výkres {} na stránce
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
 No subproject {}	Žádný podprojekt {}
 No such object: {}	Žádný takový objekt: {}
+No such page or level	Taková stránka ani hladina neexistuje
+No such reference drawing on the page	Takový referenční výkres na stránce neexistuje
 No surge protective device at the supply (IEC 60364-4-44)	Na přívodu není přepěťová ochrana (IEC 60364-4-44)
 No template of the user is named {}	Žádná šablona uživatele se nejmenuje {}
 No terminal {}	Žádná svorka {}
@@ -1517,6 +1520,7 @@ Rectifier	Usměrňovač
 Rectifier / inverter AC/DC, bidirectional	Usměrňovač / střídač AC/DC, obousměrný
 Redline	Redline
 Redundancy	Redundance
+Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenční výkres (název nebo id): stránka, která jej obsahuje, v jeho souřadnicích, aby jej jiná profese převzala jako externí referenci
 Reference to another page	Odkaz na jinou stránku
 Relay / contactor coil	Cívka relé / stykače
 Relay coil (NFPA)	Cívka relé (NFPA)
@@ -1883,6 +1887,7 @@ The coordinates of the reference point {} are not valid	Souřadnice referenční
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
+The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
@@ -1922,6 +1927,7 @@ The project was written by a newer version (file layout {})	Projekt byl zapsán 
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Čerpací stanice vestavěná do dvou řazených stojanových skříní: přípojnicový systém, lišty a kabelové žlaby, přístroje ve dveřích a rukojeti, ventilátor s filtrem, osvětlení, přípojnice PE, kabelové vývodky, kabelová průchodka, výpočet klimatizace, zaplnění žlabů a 3D trasování.
+The reference drawing has no scale	Referenční výkres nemá měřítko
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
 The result of a format needs at least one part	Výsledek formátu potřebuje alespoň jednu část
 The revision is already released	Revize je již uvolněna
@@ -2142,6 +2148,7 @@ Wiring machine	Automat na zpracování vodičů
 Wiring machine job list (CSV)	Seznam zakázek pro automat na zpracování vodičů (CSV)
 Wiring marks	Značky zapojení
 Wiring problem {} – {}: {}	Problém zapojení {} – {}: {}
+With the reference drawings themselves (with reference)	Se samotnými referenčními výkresy (s referencí)
 Within a suite, free-standing	Uvnitř řady, volně stojící
 Within a suite, wall mounted	Uvnitř řady, montáž na stěnu
 Within a suite, wall mounted, roof covered	Uvnitř řady, montáž na stěnu, zakrytá střecha

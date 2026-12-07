@@ -6,7 +6,7 @@
 
 use openecraft_i18n::{tr, tr_const};
 use crate::geom::{p, P};
-use crate::model::{PageKind, Project, ReportId, ReportKind};
+use crate::model::{PageKind, Project, ReportId};
 use crate::params::Text;
 use crate::render::{Draw, Ink, VAnchor};
 use crate::table::header_matches;
@@ -23,109 +23,6 @@ pub const AREA_H: f32 = crate::frame::TITLE_H;
 pub const STANDARD: &str = "Standard";
 pub const COMPACT: &str = "Compact";
 pub const NONE: &str = "None";
-
-impl FormItem {
-    pub fn kind_name(&self) -> &'static str {
-        match self {
-            FormItem::Line { .. } => tr("Line"),
-            FormItem::Rect { .. } => tr("Rectangle"),
-            FormItem::Text { .. } => tr("Text"),
-            FormItem::Image { picture: Some(_), .. } => tr("Image"),
-            FormItem::Image { picture: None, .. } => tr("Project logo"),
-            FormItem::Qr { .. } => tr("QR code"),
-        }
-    }
-
-    pub fn line(a: P, b: P, width: f32) -> FormItem {
-        FormItem::Line { a, b, width, color: None, dashed: false, show: Show::default() }
-    }
-
-    pub fn rect(a: P, b: P, width: f32, fill: bool) -> FormItem {
-        FormItem::Rect { a, b, width, fill, color: None, dashed: false, show: Show::default() }
-    }
-
-    /// A plain text (no label, no limit, not rotated).
-    pub fn text(pos: P, text: &str, size: f32, anchor: Anchor) -> FormItem {
-        FormItem::Text { pos, text: text.into(), size, anchor, label: false, max_width: 0.0, width_factor: 1.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() }
-    }
-
-    /// A label: a text in the frame colour.
-    pub fn label(pos: P, text: &str, size: f32, max_width: f32) -> FormItem {
-        let mut t = FormItem::text(pos, text, size, Anchor::Left);
-        if let FormItem::Text { label, max_width: m, .. } = &mut t {
-            (*label, *m) = (true, max_width);
-        }
-        t
-    }
-
-    pub fn image(a: P, b: P, picture: Option<Picture>) -> FormItem {
-        FormItem::Image { a, b, picture, show: Show::default() }
-    }
-
-    pub fn qr(a: P, size: f32, text: &str) -> FormItem {
-        FormItem::Qr { a, size, text: text.into(), show: Show::default() }
-    }
-
-    /// Where the element is drawn.
-    pub fn show(&self) -> &Show {
-        match self {
-            FormItem::Line { show, .. } | FormItem::Rect { show, .. } | FormItem::Text { show, .. } | FormItem::Image { show, .. } | FormItem::Qr { show, .. } => show,
-        }
-    }
-
-    pub fn show_mut(&mut self) -> &mut Show {
-        match self {
-            FormItem::Line { show, .. } | FormItem::Rect { show, .. } | FormItem::Text { show, .. } | FormItem::Image { show, .. } | FormItem::Qr { show, .. } => show,
-        }
-    }
-
-    /// Corners of the area of an image or QR code.
-    fn area(&self) -> Option<(P, P)> {
-        match self {
-            FormItem::Image { a, b, .. } => Some((p(a.x.min(b.x), a.y.min(b.y)), p(a.x.max(b.x), a.y.max(b.y)))),
-            FormItem::Qr { a, size, .. } => Some((*a, *a + p(*size, *size))),
-            _ => None,
-        }
-    }
-
-    /// Distance from `q` (title block coordinates) for picking in the editor.
-    pub fn distance(&self, q: P) -> f32 {
-        match self {
-            FormItem::Line { a, b, .. } => crate::geom::dist_to_segment(q, *a, *b),
-            FormItem::Rect { a, b, .. } => {
-                let c = [*a, p(b.x, a.y), *b, p(a.x, b.y), *a];
-                c.windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
-            }
-            FormItem::Image { .. } | FormItem::Qr { .. } => {
-                let (lo, hi) = self.area().unwrap_or_default();
-                let dx = (lo.x - q.x).max(q.x - hi.x).max(0.0);
-                let dy = (lo.y - q.y).max(q.y - hi.y).max(0.0);
-                (dx * dx + dy * dy).sqrt()
-            }
-            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
-                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
-                let x0 = match anchor {
-                    Anchor::Left => pos.x,
-                    Anchor::Center => pos.x - w / 2.0,
-                    Anchor::Right => pos.x - w,
-                };
-                let dx = (x0 - q.x).max(q.x - (x0 + w)).max(0.0);
-                let dy = ((q.y - pos.y).abs() - size * 0.6).max(0.0);
-                (dx * dx + dy * dy).sqrt()
-            }
-        }
-    }
-
-    pub fn translate(&mut self, d: P) {
-        match self {
-            FormItem::Line { a, b, .. } | FormItem::Rect { a, b, .. } | FormItem::Image { a, b, .. } => {
-                *a = *a + d;
-                *b = *b + d;
-            }
-            FormItem::Text { pos, .. } | FormItem::Qr { a: pos, .. } => *pos = *pos + d,
-        }
-    }
-}
 
 /// Page types of the conditions of elements and of the title blocks by page type:
 /// (key, title).
@@ -155,49 +52,6 @@ pub fn page_type(kind: PageKind) -> &'static str {
         PageKind::Document => "document",
         PageKind::InstallationPlan(_) => "installation_plan",
         PageKind::Model(_) => "model_view",
-    }
-}
-
-impl FilterOp {
-    pub const ALL: [FilterOp; 7] =
-        [FilterOp::Contains, FilterOp::NotContains, FilterOp::Equals, FilterOp::NotEquals, FilterOp::StartsWith, FilterOp::Empty, FilterOp::NotEmpty];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            FilterOp::Contains => tr("contains"),
-            FilterOp::NotContains => tr("does not contain"),
-            FilterOp::Equals => tr("is"),
-            FilterOp::NotEquals => tr("is not"),
-            FilterOp::StartsWith => tr("starts with"),
-            FilterOp::Empty => tr("is empty"),
-            FilterOp::NotEmpty => tr("is not empty"),
-        }
-    }
-
-    /// Needs a value to compare with.
-    pub fn has_value(self) -> bool {
-        !matches!(self, FilterOp::Empty | FilterOp::NotEmpty)
-    }
-}
-
-impl RowFilter {
-    pub fn passes(&self, cell: &str) -> bool {
-        let (c, v) = (cell.to_lowercase(), self.value.trim().to_lowercase());
-        match self.op {
-            FilterOp::Contains => c.contains(&v),
-            FilterOp::NotContains => !c.contains(&v),
-            FilterOp::Equals => c == v,
-            FilterOp::NotEquals => c != v,
-            FilterOp::StartsWith => c.starts_with(&v),
-            FilterOp::Empty => c.trim().is_empty(),
-            FilterOp::NotEmpty => !c.trim().is_empty(),
-        }
-    }
-}
-
-impl Default for ReportScheme {
-    fn default() -> Self {
-        ReportScheme { name: String::new(), kind: ReportKind::DeviceList.into(), form: ReportForm::default() }
     }
 }
 
@@ -922,6 +776,41 @@ pub fn report_columns(form: Option<&ReportForm>, headers: &[Text]) -> Vec<usize>
 /// The value a form stores for a header (by key or any of its translations).
 pub fn header_value<'a, T>(map: &'a BTreeMap<String, T>, header: &Text) -> Option<&'a T> {
     map.iter().find(|(k, _)| header_matches(header, k)).map(|(_, v)| v)
+}
+
+/// Behaviour of [`FormItem`] that needs more than the model.
+pub trait FormItemExt {
+    /// Distance from `q` (title block coordinates) for picking in the editor.
+    fn distance(&self, q: P) -> f32;
+}
+
+impl FormItemExt for FormItem {
+    fn distance(&self, q: P) -> f32 {
+        match self {
+            FormItem::Line { a, b, .. } => crate::geom::dist_to_segment(q, *a, *b),
+            FormItem::Rect { a, b, .. } => {
+                let c = [*a, p(b.x, a.y), *b, p(a.x, b.y), *a];
+                c.windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
+            }
+            FormItem::Image { .. } | FormItem::Qr { .. } => {
+                let (lo, hi) = self.area().unwrap_or_default();
+                let dx = (lo.x - q.x).max(q.x - hi.x).max(0.0);
+                let dy = (lo.y - q.y).max(q.y - hi.y).max(0.0);
+                (dx * dx + dy * dy).sqrt()
+            }
+            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
+                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
+                let x0 = match anchor {
+                    Anchor::Left => pos.x,
+                    Anchor::Center => pos.x - w / 2.0,
+                    Anchor::Right => pos.x - w,
+                };
+                let dx = (x0 - q.x).max(q.x - (x0 + w)).max(0.0);
+                let dy = ((q.y - pos.y).abs() - size * 0.6).max(0.0);
+                (dx * dx + dy * dy).sqrt()
+            }
+        }
+    }
 }
 
 #[cfg(test)]

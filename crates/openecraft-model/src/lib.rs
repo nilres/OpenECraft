@@ -1,0 +1,36 @@
+//! The data model of an OpenECraft project: pages, symbols, devices, structure, properties, the object engine and the undo history; no UI, no analysis
+#![cfg_attr(not(test), warn(clippy::too_many_lines))]
+
+pub use openecraft_base::{format_lang, formula, fsys, geom, issue, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, uuid, wallscan, xlsx, xml, zip};
+
+pub mod block_format;
+pub mod changes;
+pub mod checks;
+pub mod devdesc;
+pub mod document;
+pub mod draw;
+pub mod engine;
+pub mod frame;
+pub mod functions;
+pub mod graphics;
+pub mod history;
+pub mod identity;
+pub mod model;
+pub mod mounting;
+pub mod names;
+pub mod objectid;
+pub mod options;
+pub mod parts;
+pub mod properties;
+pub mod props;
+pub mod schema;
+pub mod sections;
+pub mod settings_scheme;
+pub mod snap_lines;
+pub mod solidcraft;
+pub mod structure;
+pub mod symbols;
+pub mod symlib;
+pub mod text;
+pub mod translation;
+pub mod working_copy;

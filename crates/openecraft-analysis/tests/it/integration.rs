@@ -1,4 +1,4 @@
-use openecraft_core::integration::*;
+use openecraft_integration::integration::*;
 use openecraft_core::sample::demo_project;
 
 use openecraft_core::model::Project;

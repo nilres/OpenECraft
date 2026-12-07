@@ -51,22 +51,6 @@ pub fn limit(h: &Header, key: &str) -> f32 {
     h.limits.get(key).copied().or_else(|| LIMITS.iter().find(|l| l.0 == key).map(|l| l.2)).unwrap_or(0.0)
 }
 
-impl Inspection {
-    pub fn is_empty(&self) -> bool {
-        self.results.is_empty() && self.sources.is_empty() && self.header.is_empty()
-    }
-
-    /// The results of the circuit with the protective device `circuit`.
-    pub fn result(&self, circuit: &str) -> Option<&TestResult> {
-        self.results.iter().find(|r| r.circuit == circuit)
-    }
-
-    /// The results of the source `device`.
-    pub fn source(&self, device: &str) -> Option<&SourceResult> {
-        self.sources.iter().find(|r| r.device == device)
-    }
-}
-
 /// Records of both lists by key; of a record in both the one with more edits (on a tie
 /// `theirs`). Order of `theirs`, then the new records of `mine`.
 fn merge_by<T: Clone>(theirs: &[T], mine: &[T], key: impl Fn(&T) -> &str, rev: impl Fn(&T) -> u64) -> Vec<T> {

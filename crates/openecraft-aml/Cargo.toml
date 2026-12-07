@@ -1,0 +1,9 @@
+[package]
+name = "openecraft-aml"
+version.workspace = true
+edition = "2021"
+description = "AutomationML exchange of the PLC hardware of a project of openecraft-core"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
