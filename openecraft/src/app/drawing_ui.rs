@@ -1263,7 +1263,7 @@ impl App {
                                 // A designation the cable has again: its wires are listed at the first one.
                                 ui.weak(core.as_str());
                             }
-                            rows[i].iter().for_each(|w| link(ui, *w));
+                            rows[i].iter().for_each(|w| link(ui, w));
                         });
                     }
                     // Wires with a core the cable does not have come after them.
