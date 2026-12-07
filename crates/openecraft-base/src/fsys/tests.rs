@@ -49,6 +49,17 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.flush(&a).unwrap();
     fs.flush(&dir).unwrap();
 
+    let log = dir.join("log.jsonl");
+    fs.append(&log, b"one
+").unwrap();
+    fs.append(&log, b"two
+").unwrap();
+    assert_eq!(fs.read(&log).unwrap(), b"one
+two
+", "an append makes the file and adds to its end");
+    assert!(fs.append(&dir.join("missing").join("log.jsonl"), b"x").is_err(), "an append needs its folder");
+    fs.remove_file(&log).unwrap();
+
     let moved = dir.join("moved");
     assert!(fs.rename(&dir.join("pages"), &sub.join("inner")).is_err(), "a folder never moves into itself");
     assert_eq!(fs.read(&sub.join("p.json")).unwrap(), b"p", "a refused move leaves the folder as it was");

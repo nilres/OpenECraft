@@ -119,6 +119,18 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.stat(path).is_ok()
     }
 
+    /// Adds `bytes` to the end of the file, made if missing (the folder must exist). The
+    /// default reads the file and writes it whole; the desktop appends.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        let mut all = match self.read(path) {
+            Ok(old) => old,
+            Err(e) if e.kind() == ErrorKind::NotFound => Vec::new(),
+            Err(e) => return Err(e),
+        };
+        all.extend_from_slice(bytes);
+        self.write(path, &all)
+    }
+
     /// Copies a file; returns the number of bytes.
     fn copy(&self, from: &Path, to: &Path) -> io::Result<u64> {
         let bytes = self.read(from)?;
@@ -234,6 +246,11 @@ impl FileSystem for Native {
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
         std::fs::rename(from, to)
+    }
+
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        use std::io::Write;
+        std::fs::OpenOptions::new().append(true).create(true).open(path)?.write_all(bytes)
     }
 
     fn remove_file(&self, path: &Path) -> io::Result<()> {
