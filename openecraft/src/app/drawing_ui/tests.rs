@@ -22,3 +22,14 @@ fn a_rename_and_a_move_or_delete_in_one_frame_both_happen() {
     assert_eq!(after_frame(Some(("A", "Walls")), Some("A"), None), ["B"]);
     assert_eq!(after_frame(None, None, Some((0, false))), ["A", "B"]);
 }
+
+/// #577 review: the cable navigator listed the wires of a designation the cable has twice
+/// at both of its cores.
+#[test]
+fn the_wires_of_a_repeated_core_designation_are_listed_once() {
+    let list: Vec<String> = ["BK", "BK", "GY", "BN"].map(String::from).to_vec();
+    let used: Vec<(String, usize, u64)> = vec![("BK".to_string(), 0, 7), ("GY".to_string(), 1, 8), ("GY".to_string(), 1, 9)];
+    let rows = core_wires(&list, &used);
+    assert_eq!(rows.iter().map(Vec::len).collect::<Vec<_>>(), [1, 0, 2, 0]);
+    assert_eq!(rows[0][0].2, 7);
+}

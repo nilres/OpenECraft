@@ -1248,6 +1248,7 @@ impl App {
                     };
                     // The cores in their order, which the next wires take; each with its wires.
                     let list = c.core_list();
+                    let rows = core_wires(&list, &used);
                     for (i, core) in list.iter().enumerate() {
                         ui.horizontal_wrapped(|ui| {
                             if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
@@ -1256,11 +1257,13 @@ impl App {
                             if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
                                 moved = Some((c.tag.clone(), i, false));
                             }
-                            let wires: Vec<_> = used.iter().filter(|u| &u.0 == core).collect();
-                            if wires.is_empty() {
+                            if !used.iter().any(|u| &u.0 == core) {
                                 ui.weak(tr_fmt!("{}  (free)", core));
+                            } else if rows[i].is_empty() {
+                                // A designation the cable has again: its wires are listed at the first one.
+                                ui.weak(core.as_str());
                             }
-                            wires.into_iter().for_each(|w| link(ui, w));
+                            rows[i].iter().for_each(|w| link(ui, *w));
                         });
                     }
                     // Wires with a core the cable does not have come after them.
@@ -1497,6 +1500,15 @@ fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Op
         out.push(("remove_layer", serde_json::json!({ "layer": name })));
     }
     out
+}
+
+/// The wires (core, page, wire id) the cable navigator lists at each core of `list`: a
+/// designation the cable has more than once lists its wires at its first core only.
+fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<&'a (String, usize, u64)>> {
+    list.iter()
+        .enumerate()
+        .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
+        .collect()
 }
 
 #[cfg(test)]
