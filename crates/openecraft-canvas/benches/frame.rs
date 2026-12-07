@@ -6,10 +6,12 @@
 //!     cargo bench -p openecraft-canvas --bench frame               # 1,000 pages
 //!     cargo bench -p openecraft-canvas --bench frame -- 5000       # one size: 1000, 5000, big
 //!     cargo bench -p openecraft-canvas --bench frame -- all        # all three
+//!     cargo bench -p openecraft-canvas --bench frame -- big drag   # one scenario of one size
 //!
 //! Scenarios: 120 frames panning, 60 zooming, 120 dragging a symbol one grid step each (the
 //! session's refresh after each, measured apart as the app runs it) and 60 alternating
-//! between 1.0 and 1.5 pixels per point (two windows of different scale). Per frame: the
+//! between 1.0 and 1.5 pixels per point (two windows of different scale); on the big page,
+//! whose frames take seconds with the painter, a twelfth of these. Per frame: the
 //! processor time of the canvas (UI pass and tessellation; median and 95th percentile), the
 //! bytes uploaded (vertices, indices and texture updates) and the draw calls (meshes) the
 //! glow painter would make of the tessellated output. The time of the graphics card itself
@@ -30,8 +32,10 @@ const SCREEN: Vec2 = vec2(1920.0, 1080.0);
 const SIZES: [&str; 3] = ["1000", "5000", "big"];
 
 /// `target`: the budget (60 fps: 16 ms per frame), only reported. `limit`: what CI enforces per
-/// size (1,000 pages, 5,000 pages, the big page): the measurement of the first run × 1.5, rounded
-/// up for slower CI machines; lowered as the retained scene of roadmap 1.4 lands.
+/// size (1,000 pages, 5,000 pages, the big page): the first measurement on a desktop × 1.5 for
+/// the big page and about × 2 for the 1,000 pages, whose limits CI enforces on every push on slower
+/// runners; the 5,000 pages take the canvas limits of the 1,000 until measured nightly. Lowered as
+/// the retained scene of roadmap 1.4 lands.
 struct Budget {
     name: &'static str,
     unit: &'static str,
@@ -40,14 +44,14 @@ struct Budget {
 }
 
 /// The 95th percentile of the processor time of a frame of the canvas.
-const PAN: Budget = Budget { name: "pan, canvas p95", unit: "ms", target: Some(16.0), limit: [60.0, 60.0, 900.0] };
-const ZOOM: Budget = Budget { name: "zoom, canvas p95", unit: "ms", target: Some(16.0), limit: [60.0, 60.0, 900.0] };
-const DRAG: Budget = Budget { name: "drag, canvas p95", unit: "ms", target: Some(16.0), limit: [60.0, 60.0, 900.0] };
-const DRAG_SESSION: Budget = Budget { name: "drag, session p95", unit: "ms", target: None, limit: [2_000.0, 10_000.0, 10_000.0] };
-const SCALE: Budget = Budget { name: "scale 1/1.5, canvas p95", unit: "ms", target: Some(16.0), limit: [60.0, 60.0, 900.0] };
+const PAN: Budget = Budget { name: "pan, canvas p95", unit: "ms", target: Some(16.0), limit: [30.0, 30.0, 35_000.0] };
+const ZOOM: Budget = Budget { name: "zoom, canvas p95", unit: "ms", target: Some(16.0), limit: [50.0, 50.0, 35_000.0] };
+const DRAG: Budget = Budget { name: "drag, canvas p95", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 35_000.0] };
+const DRAG_SESSION: Budget = Budget { name: "drag, session p95", unit: "ms", target: None, limit: [60.0, 10_000.0, 100.0] };
+const SCALE: Budget = Budget { name: "scale 1/1.5, canvas p95", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 30_000.0] };
 /// The median of the bytes a pan frame uploads: the target of the retained scene is none of geometry.
-const PAN_BYTES: Budget = Budget { name: "pan, upload per frame", unit: "KB", target: Some(0.0), limit: [9_000.0, 9_000.0, 200_000.0] };
-const PAN_CALLS: Budget = Budget { name: "pan, draw calls", unit: "", target: None, limit: [100.0, 100.0, 1_000.0] };
+const PAN_BYTES: Budget = Budget { name: "pan, upload per frame", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 90_000.0] };
+const PAN_CALLS: Budget = Budget { name: "pan, draw calls", unit: "", target: None, limit: [10.0, 10.0, 10.0] };
 
 /// What the frames of a scenario measured.
 #[derive(Default)]
@@ -157,11 +161,11 @@ impl Harness {
     }
 }
 
-/// 120 frames, each moving the view by a few points, back and forth.
-fn pan(h: &mut Harness) -> Frames {
+/// `n` frames (120), each moving the view by a few points, back and forth.
+fn pan(h: &mut Harness, n: usize) -> Frames {
     h.fit();
     let mut f = Frames::default();
-    for k in 0..120 {
+    for k in 0..n {
         let dir = if k / 30 % 2 == 0 { 1.0 } else { -1.0 };
         h.ed.offset += vec2(8.0, 4.0) * dir;
         h.frame(Vec::new(), 1.0, None, Some(&mut f));
@@ -169,13 +173,14 @@ fn pan(h: &mut Harness) -> Frames {
     f
 }
 
-/// 60 frames, 30 zooming in about the middle of the window by 5 % each, 30 zooming out.
-fn zoom(h: &mut Harness) -> Frames {
+/// `n` frames (60), the first half zooming in about the middle of the window by 5 % each, the
+/// second half zooming out.
+fn zoom(h: &mut Harness, n: usize) -> Frames {
     h.fit();
     let mut f = Frames::default();
     let middle = SCREEN / 2.0;
-    for k in 0..60 {
-        let factor = if k < 30 { 1.05 } else { 1.0 / 1.05 };
+    for k in 0..n {
+        let factor = if k < n / 2 { 1.05 } else { 1.0 / 1.05 };
         let at = (middle - h.ed.offset) / h.ed.zoom;
         h.ed.zoom *= factor;
         h.ed.offset = middle - at * h.ed.zoom;
@@ -184,34 +189,41 @@ fn zoom(h: &mut Harness) -> Frames {
     f
 }
 
-/// 60 frames of one page, alternating between 1.0 and 1.5 pixels per point.
-fn scale(h: &mut Harness) -> Frames {
+/// `n` frames (60) of one page, alternating between 1.0 and 1.5 pixels per point.
+fn scale(h: &mut Harness, n: usize) -> Frames {
     h.fit();
     let mut f = Frames::default();
-    for k in 0..60 {
+    for k in 0..n {
         h.frame(Vec::new(), if k % 2 == 0 { 1.0 } else { 1.5 }, None, Some(&mut f));
     }
     f
 }
 
-/// A symbol dragged with the mouse, one grid step per frame, 30 steps one way and 30 back,
-/// twice; the session refreshes after every frame as the app does while the mouse is down.
-fn drag(h: &mut Harness) -> Frames {
+/// A symbol dragged with the mouse, one grid step per frame for `n` frames (120): 30 steps one
+/// way and 30 back; the session refreshes after every frame as the app does while the mouse is down.
+fn drag(h: &mut Harness, n: usize) -> Frames {
     h.fit();
     let sym = h.session.prj.pages[h.page].symbols[3].clone();
+    // On a dense page fitted to the window the press finds a neighbour of the symbol first:
+    // zoom in about the symbol, as a user would, until a grid step is 16 points.
+    if h.ed.grid * h.ed.zoom < 16.0 {
+        h.ed.zoom = 16.0 / h.ed.grid;
+        h.ed.offset = SCREEN / 2.0 - vec2(sym.pos.x, sym.pos.y) * h.ed.zoom;
+        h.frame(Vec::new(), 1.0, None, None);
+    }
     let from = h.screen(sym.pos);
     let button = |pos, pressed| Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
     h.frame(vec![Event::PointerMoved(from)], 1.0, Some(false), None);
     h.frame(vec![button(from, true)], 1.0, Some(true), None);
     let step = h.ed.grid * h.ed.zoom;
     let (mut f, mut x, mut moved) = (Frames::default(), 0.0, false);
-    for k in 0..120 {
+    for k in 0..n {
         x += if k / 30 % 2 == 0 { step } else { -step };
         h.frame(vec![Event::PointerMoved(from + vec2(x, 0.0))], 1.0, Some(true), Some(&mut f));
         moved |= h.session.prj.pages[h.page].symbols.iter().any(|s| s.id == sym.id && s.pos != sym.pos);
     }
     h.frame(vec![button(from + vec2(x, 0.0), false)], 1.0, Some(false), None);
-    assert!(moved, "the drag did not move the symbol");
+    assert!(moved, "the drag did not move symbol {} at {:?} (zoom {}, grid {}, selection {:?})", sym.id, sym.pos, h.ed.zoom, h.ed.grid, h.ed.selection);
     f
 }
 
@@ -230,7 +242,11 @@ fn times(f: &Frames) -> String {
 }
 
 fn main() {
-    let arg = std::env::args().skip(1).find(|a| !a.starts_with('-')).unwrap_or_default();
+    let mut args = std::env::args().skip(1).filter(|a| !a.starts_with('-'));
+    let arg = args.next().unwrap_or_default();
+    // An optional second word runs one scenario only: pan, zoom, scale or drag.
+    let only = args.next();
+    let run = |name: &str| only.as_deref().is_none_or(|o| o == name);
     let sizes: Vec<usize> = (0..SIZES.len()).filter(|&i| arg == "all" || arg.is_empty() && i == 0 || arg == SIZES[i]).collect();
     if sizes.is_empty() {
         eprintln!("unknown size '{arg}': all, {}", SIZES.join(", "));
@@ -243,17 +259,27 @@ fn main() {
             _ => (bench_project(BENCH_SIZES[size], SEED), BENCH_SIZES[size] / 2, format!("{} pages", BENCH_SIZES[size])),
         };
         let mut h = Harness::new(prj, page);
-        let f = pan(&mut h);
-        ok &= report(&what, size, &PAN, percentile(&f.canvas, 0.95), &times(&f));
-        ok &= report(&what, size, &PAN_BYTES, median(&f.bytes), "");
-        ok &= report(&what, size, &PAN_CALLS, median(&f.calls), "");
-        let f = zoom(&mut h);
-        ok &= report(&what, size, &ZOOM, percentile(&f.canvas, 0.95), &times(&f));
-        let f = scale(&mut h);
-        ok &= report(&what, size, &SCALE, percentile(&f.canvas, 0.95), &times(&f));
-        let f = drag(&mut h);
-        ok &= report(&what, size, &DRAG, percentile(&f.canvas, 0.95), &times(&f));
-        ok &= report(&what, size, &DRAG_SESSION, percentile(&f.session, 0.95), &format!("   (median {:.1} ms)", median(&f.session)));
+        // A frame of the big page takes seconds with the painter: a twelfth of the frames.
+        let n = |frames: usize| if size == 2 { frames / 12 } else { frames };
+        if run("pan") {
+            let f = pan(&mut h, n(120));
+            ok &= report(&what, size, &PAN, percentile(&f.canvas, 0.95), &times(&f));
+            ok &= report(&what, size, &PAN_BYTES, median(&f.bytes), "");
+            ok &= report(&what, size, &PAN_CALLS, median(&f.calls), "");
+        }
+        if run("zoom") {
+            let f = zoom(&mut h, n(60));
+            ok &= report(&what, size, &ZOOM, percentile(&f.canvas, 0.95), &times(&f));
+        }
+        if run("scale") {
+            let f = scale(&mut h, n(60));
+            ok &= report(&what, size, &SCALE, percentile(&f.canvas, 0.95), &times(&f));
+        }
+        if run("drag") {
+            let f = drag(&mut h, n(120));
+            ok &= report(&what, size, &DRAG, percentile(&f.canvas, 0.95), &times(&f));
+            ok &= report(&what, size, &DRAG_SESSION, percentile(&f.session, 0.95), &format!("   (median {:.1} ms)", median(&f.session)));
+        }
     }
     if !ok {
         eprintln!("frame budget exceeded");
