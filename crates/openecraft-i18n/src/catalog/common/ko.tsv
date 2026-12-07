@@ -846,4 +846,5 @@ yes	예
 {} wires	전선 {}개
 {}, together with the wire to {}	{}, {}(으)로 가는 전선과 함께
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {}은(는) 바닥 설치형이 아닙니다. 바닥 설치형 부품을 선택하십시오
+{}: {} is not a number	{}: {}은(는) 숫자가 아닙니다
 ➕ Add accessory	➕ 부속품 추가

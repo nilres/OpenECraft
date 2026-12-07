@@ -2518,7 +2518,6 @@ yellow	жовтий
 {}: {} is inside the ventilation clearance of {}	{}: {} знаходиться у відстані для вентиляції {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} призначено для монтажної рейки, але встановлено безпосередньо на панель
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} розрахований на системи збірних шин з міжосьовою відстанню {} мм, шини, на яких він встановлений, розташовані через {} мм
-{}: {} is not a number	{}: {} не є числом
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} не призначений для настінного монтажу, встановіть його на рейку
 {}: {} is not one of its choices	{}: {} не є одним із його варіантів вибору
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} розташовано на {} … {} мм над підлогою, допустимо {} … {} мм

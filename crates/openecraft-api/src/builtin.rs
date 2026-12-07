@@ -96,6 +96,7 @@ const READ: &[&str] = &[
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
     "integration_status", "preplanning", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "fitting_places", "make_macro", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
+    "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
 ];
 
 /// What the built-in command or tool `name` does: `list_…`, `get_…` and the commands of
@@ -351,12 +352,17 @@ pub const TYPED: &[&str] = &[
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
     "electrical_settings", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_place", "field_add_outline", "field_route",
     "field_add_bond", "field_add_accessory", "field_remove", "field_rules", "field_plan", "grid_settings", "import_grid_profiles",
+    "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "generate_meter_cabinet",
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol",
     // management, manufacturing, pages, panel checks
     "check_project_data", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option",
     "set_accept_properties_from_macros", "apply_model_options", "set_cnc_machine", "machining_strategy", "add_copper_bar", "remove_copper_bar", "copper_bar_rules",
     "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page", "set_model_view",
+    "cnc_machines", "machining_plan", "cnc_program", "copper_bars", "copper_bar_program", "export_enclosure_configuration", "production_status", "place_copper_bar",
     "panel_rules", "set_collision_rule", "set_item_class", "set_enclosure_elevation", "set_enclosure_site",
+    // simulation
+    "list_simulation_scenarios", "get_plc_program", "list_simulation_motions",
+    "set_simulation_scenario", "delete_simulation_scenario", "set_plc_program", "set_simulation_options", "set_simulation_motion", "delete_simulation_motion",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrules",

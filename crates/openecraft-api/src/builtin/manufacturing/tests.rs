@@ -144,21 +144,80 @@ fn handoff_feedback_and_status() {
 
 #[test]
 fn the_manufacturing_commands_make_typed_steps_that_undo() {
-    use crate::builtin::step_testing::step;
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(demo_project());
+    c.step("set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }));
+    c.step("machining_strategy", json!({ "face": "door", "machine": "punch_turret", "tap": false }));
+    c.step("add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100, 200, 100", "bends": "90; 90", "end_holes": 9 }));
+    c.step("copper_bar_rules", json!({ "stock_length": 300 }));
+    let id = c.prj.layout.manufacturing.bars[0].id;
+    c.step("place_copper_bar", json!({ "id": id, "x": 100, "y": 50, "along": "-y" }));
+    let cfg = c.prepare("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).to_string().replace("+CAB1", "+CAB7");
+    c.step("import_enclosure_configuration", json!({ "text": cfg }));
+    c.step("configure_enclosure", json!({ "enclosure": "+CAB1", "system": "compact" }));
+    c.step("manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }));
+    c.step("production_feedback", json!({ "text": "job;program;status;time
+CAB1-1;CAB1_plate.nc;done;600
+CAB1-1;CAB1_door.nc;failed;
+" }));
+    c.step("calibrate_machines", json!({ "apply": true }));
+    // The commands that read make no step.
+    let reads = [
+        ("cnc_machines", json!({})),
+        ("machining_plan", json!({ "enclosure": "+CAB1", "face": "plate" })),
+        ("cnc_program", json!({ "enclosure": "+CAB1", "face": "plate" })),
+        ("copper_bars", json!({})),
+        ("copper_bar_program", json!({})),
+        ("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })),
+        ("production_status", json!({})),
+    ];
+    let read: Vec<&str> = CTX_COMMANDS.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
+    assert_eq!(read, reads.iter().map(|(n, _)| *n).collect::<Vec<_>>());
+    for (name, args) in reads {
+        let mut work = c.prj.clone();
+        let mut h = openecraft_core::history::History::new(&work);
+        let command = c.plugins.command(name).unwrap();
+        c.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(h.log().entries().is_empty() && work == c.prj, "{name} made a step");
+    }
+    c.step("remove_copper_bar", json!({ "id": id }));
+    c.covers(CTX_COMMANDS);
+}
+
+/// Numbers that are no finite number (`NaN`, `inf`, one too large for the model) are refused or, in the texts
+/// that the parsers read, not taken as numbers.
+#[test]
+fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let p = Plugins::new(Vec::<String>::new());
-    let prj = demo_project();
-    let prj = step(&p, &prj, "set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }), true, &[]);
-    let prj = step(&p, &prj, "machining_strategy", json!({ "face": "door", "machine": "punch_turret", "tap": false }), true, &[]);
-    let prj = step(&p, &prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100, 200, 100", "bends": "90; 90", "end_holes": 9 }), true, &[]);
-    let prj = step(&p, &prj, "copper_bar_rules", json!({ "stock_length": 300 }), true, &[]);
-    let id = prj.layout.manufacturing.bars[0].id;
-    step(&p, &prj, "remove_copper_bar", json!({ "id": id }), true, &[]);
-    let cfg = run(&p, &mut prj.clone(), "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap().to_string().replace("+CAB1", "+CAB7");
-    step(&p, &prj, "import_enclosure_configuration", json!({ "text": cfg }), true, &[]);
-    step(&p, &prj, "configure_enclosure", json!({ "enclosure": "+CAB1", "system": "compact" }), true, &[]);
-    let handed = step(&p, &prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }), true, &[]);
-    let fed = step(&p, &handed, "production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;600\nCAB1-1;CAB1_door.nc;failed;\n" }), true, &[]);
-    step(&p, &fed, "calibrate_machines", json!({ "apply": true }), true, &[]);
+    let mut prj = demo_project();
+    let id = run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100" })).unwrap()["id"].clone();
+    let before = prj.clone();
+    for bad in [json!({ "id": id, "x": 1e39, "y": 1 }), json!({ "id": id, "x": 1, "y": -1e39 })] {
+        assert!(run(&p, &mut prj, "place_copper_bar", bad.clone()).unwrap_err().contains("must be"), "{bad}");
+    }
+    for bad in ["D4.2 T1; Dinf T2", "DNaN T1"] {
+        assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "my_mill", "tools": bad })).is_err(), "{bad}");
+    }
+    assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "my_mill", "feed": 1e39 })).is_err());
+    assert!(run(&p, &mut prj, "copper_bar_rules", json!({ "kerf": 1e39 })).is_err());
+    for bad in ["100, inf", "NaN"] {
+        assert!(run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L2", "segments": bad })).is_err(), "{bad}");
+    }
+    assert_eq!(prj, before);
+    // A size of the configurator that is no number is not taken: the enclosure keeps its own.
+    let mut cfg = run(&p, &mut prj, "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap();
+    let size = cfg["size"].clone();
+    cfg["size"] = json!([1e39, 600, 300]);
+    cfg["width"] = json!("inf");
+    cfg.as_object_mut().unwrap().remove("system");
+    run(&p, &mut prj, "import_enclosure_configuration", json!({ "text": cfg.to_string() })).unwrap();
+    assert_eq!(run(&p, &mut prj, "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap()["size"], size);
+    // Feedback times that are no number count as none.
+    run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" })).unwrap();
+    run(&p, &mut prj, "production_feedback", json!({ "text": "job;program;status;time
+CAB1-1;CAB1_plate.nc;done;NaN
+" })).unwrap();
+    assert!(prj.layout.manufacturing.feedback.iter().all(|f| f.time.is_finite()));
 }
 
 #[test]

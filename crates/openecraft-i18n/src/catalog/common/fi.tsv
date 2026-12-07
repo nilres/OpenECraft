@@ -855,4 +855,5 @@ yes	kyllä
 {} wires	{} johtoa
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} ei seiso lattialla, valitse lattialle sijoitettava osa
+{}: {} is not a number	{}: {} ei ole luku
 ➕ Add accessory	➕ Lisää tarvike

@@ -2427,7 +2427,6 @@ yellow	黄色
 {}: {} is inside the EMC clearance of {} ({} mm)	{}：{} 位于 {} 的 EMC 间距内 ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}：{} 位于 {} 的通风间距内
 {}: {} is made for a mounting rail but sits directly on the plate	{}：{} 设计用于安装导轨，但直接安装在安装板上
-{}: {} is not a number	{}：{} 不是数字
 {}: {} is not made for wall mounting, mount it on a rail	{}：{} 不适合墙面安装，请安装在导轨上
 {}: {} is not one of its choices	{}：{} 不是其选项值之一
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}：{} 离地 {} … {} mm，允许 {} … {} mm

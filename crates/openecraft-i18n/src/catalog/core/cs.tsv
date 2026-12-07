@@ -2518,7 +2518,6 @@ yellow	žlutá
 {}: {} is inside the ventilation clearance of {}	{}: {} leží ve větracím odstupu {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} je určen pro montážní lištu, ale sedí přímo na desce
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} je určen pro přípojnicové systémy s roztečí {} mm, přípojnice, na kterých je namontován, jsou od sebe {} mm
-{}: {} is not a number	{}: {} není číslo
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} není určen pro montáž na stěnu, namontujte jej na lištu
 {}: {} is not one of its choices	{}: {} není jednou z jeho možností výběru
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
