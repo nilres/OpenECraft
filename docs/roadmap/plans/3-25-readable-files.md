@@ -115,6 +115,12 @@ Plant A/
   A block left half full (after a branch switch or a reclone) stays so; the next record starts a new block. Rejected: bits of the ID for the kind (IDs no longer unique
   without the kind, a kind fixed into the ID, a change of ADR 0001) and counter modulo N (records made together
   spread over all files, N grows with the project).
+- **Result (PR 3):** `cables` and `harnesses` are `Rule::Group` (split layout 5, folder layout 8): group files of
+  16 by plain aligned ranges of the client's counter, `order.json` for the list order, the large-record rule with its
+  hysteresis decided by the file the store has (`storage::split_in`). The group size setting and kind blocks are not
+  built: the size stays 16 until the relayout command, and kind blocks come with the devices (PR 5), where the
+  groups fill; until then a cable group file holds few cables. Details in
+  [storage.md](../../architecture/storage.md) ("Group files").
 - **Changing the size** is a relayout command, committed on its own: every record of the kind moves to its new file,
   so open branches should be merged first and the command says so. The editor suggests a change (smaller groups when
   a group file passes about 1 MB, groups when a size-1 project passes about 20,000 files) and never changes it alone.

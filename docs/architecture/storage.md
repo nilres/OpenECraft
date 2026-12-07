@@ -221,6 +221,22 @@ erased, until the page goes: git stops at a file one branch removed and the othe
 graphics (layout 3, or a git merge of one with a file of layout 4) is joined with the graphics file by id; a document
 that differs between the two is reported and the project is not opened.
 
+**Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
+split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
+are counters 16 to 31 of client 0, a JSON object keyed by `"client.counter"` in the order of the IDs, each record
+with its ID as its first line; `data/cables/order.json` keeps the order of the cable list. The path follows from
+the ID alone, so a record never changes file when others are added or removed. A record above 64 KB in the
+canonical form is in `data/cables/0.52.json`; it keeps that file down to 48 KB and goes back to its group below
+(`storage::split_in`: the store says which files it has, `ProjectStore::changes`; a split without a store, such
+as an archive, decides by the 64 KB alone). The merge driver merges a group file record by record, and a group
+file new on both branches holds the records both added; the same ID added on both is a conflict. Not built yet:
+the group size is fixed at 16 (the project setting of 1, 16, 64 or 256 comes with the relayout command), and the
+ranges are plain aligned ranges of the client's counter, not kind blocks: every kind takes its IDs from one
+counter, so a group file of cables holds few cables until `Project::new_id` reserves blocks per kind (with the
+devices, plan 3.25 PR 5). The record files of layout 4 (`data/cables/<x>/<id>.json`, the order naming them by the
+number of the ID) are read, and the first save or commit writes the group files and removes them; older builds
+refuse the result by its index layout, archives included, so the archive version stays.
+
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
 point per line, and length never changes the layout. Moving a symbol or renaming a device is a one-line diff and the merge

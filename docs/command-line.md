@@ -71,8 +71,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
-  of a document page, once the page has any), `data` (one file per device, part, cable … and per area of the project-wide data; the files of a kind
-  are spread over 16 folders, so that none grows too large) and `files` (embedded
+  of a document page, once the page has any), `data` (one file per device, part … and per area of the project-wide data; the files of a kind
+  are spread over 16 folders, so that none grows too large; cables and harnesses 16 to a file by their ID,
+  `data/cables/0.16-31.json`, and one larger than 64 KB in a file of its own) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the
   `.oec` file: `convert_project --path plant.oec --format oecp` writes
   `plant/plant.oecp`, `--format oec` or `--format oecz` convert back, and `--project
@@ -96,7 +97,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   would change every file and damage the embedded ones; a `.gitignore` written with it
   leaves out the journal and the temporary files of a save in progress. And the merge driver merges
   the JSON files record by record, so that changes to different symbols of a page, or
-  to different fields of one, do not conflict; set it up once per clone:
+  to different fields of one, or to different cables of one file, do not conflict; set it up once per clone:
 
   ```bash
   git config merge.openecraft.name "OpenECraft split project"

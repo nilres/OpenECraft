@@ -73,9 +73,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
-  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo por dispositivo, artículo, cable … y por área de
+  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo por dispositivo, artículo … y por área de
   los datos de todo el proyecto; los archivos de una clase se reparten en 16 carpetas, para
-  que ninguna crezca demasiado) y `files` (los documentos e imágenes incrustados como
+  que ninguna crezca demasiado; los cables y los mazos de 16 en 16 por archivo según su ID,
+  `data/cables/0.16-31.json`, y uno de más de 64 KB en un archivo propio) y `files` (los documentos e imágenes incrustados como
   archivos normales). Contiene el mismo proyecto que el archivo `.oec`:
   `convert_project --path plant.oec --format oecp` escribe `plant/plant.oecp`,
   `--format oec` o `--format oecz` lo convierten de vuelta, y `--project
@@ -102,7 +103,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   línea, lo que cambiaría todos los archivos y dañaría los incrustados; un `.gitignore`
   escrito con él deja fuera el diario y los archivos temporales de un guardado en curso. Y el controlador de fusión fusiona
   los archivos JSON registro a registro, de modo que los cambios en símbolos distintos de
-  una página, o en campos distintos de uno, no entran en conflicto; configúrelo una vez por
+  una página, en campos distintos de uno o en cables distintos de un archivo no entran en conflicto; configúrelo una vez por
   clon:
 
   ```bash
