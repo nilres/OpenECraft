@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Лист для каждого уровня, у которого его ещё нет
 A picture kept in the form, e.g. the company logo	Изображение, хранящееся в форме, например логотип компании
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
+A profile needs a name that no other profile has	Профилю нужно имя, которого нет ни у одного другого профиля
 A project definition based on this one, with its own defaults and scheme	Определение проекта на основе этого, с собственными значениями по умолчанию и схемой
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Вместо этого открывается файл проекта, открытый из файлового менеджера. Несохранённые изменения последнего сеанса никогда не отбрасываются без вопроса.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проекта — это папка с файлами: браузер не может её открыть. Сначала преобразуйте её в файл проекта (.oec).
@@ -2613,12 +2614,14 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
+The plugin of integration is switched off	Плагин интеграции отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
 The post; its accessories are the table beams, rails and clamps	Стойка; её принадлежности — балки стола, рейки и зажимы
 The pre-planning plugin is switched off	Плагин предварительного планирования отключён
+The profile is not there any more	Профиля больше нет
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Программа, которую ПЛК выполняет в симуляции (структурированный текст), и его входы, выходы и переменные для наблюдения и задания вручную
 The project changed since the search.	Проект изменился после поиска.
 The project check	Проверка проекта

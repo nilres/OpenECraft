@@ -327,14 +327,19 @@ impl App {
             }
             Action::Import => self.io.open(ctx, Purpose::Integration),
             Action::Apply => {
-                let Some(imp) = self.integration_ui.import.take() else { return };
+                let Some(imp) = &self.integration_ui.import else { return };
                 let Ok(p) = &imp.preview else { return };
                 let picked: Vec<_> = imp.checked.iter().filter_map(|&i| p.changes.get(i).cloned()).collect();
+                let connector = &CONNECTORS[imp.connector];
                 // Checked conflicts were chosen to overwrite the project's values.
                 let today = self.today();
-                match integration_step(&mut self.session, &self.plugins, Step::Apply(&CONNECTORS[imp.connector], picked, today)) {
-                    Ok(Done::Count(n)) => self.notify(ctx, tr_fmt!("{} values taken over", n)),
-                    Ok(_) => {}
+                // The review stays when the step fails: the file, the mapping and the checked changes are not lost.
+                match integration_step(&mut self.session, &self.plugins, Step::Apply(connector, picked, today)) {
+                    Ok(Done::Count(n)) => {
+                        self.integration_ui.import = None;
+                        self.notify(ctx, tr_fmt!("{} values taken over", n));
+                    }
+                    Ok(_) => self.integration_ui.import = None,
                     Err(e) => self.notify_error(ctx, e),
                 }
             }

@@ -79,19 +79,22 @@ pub enum Done {
 }
 
 /// Runs `f` on a copy of the project with the analysis the connectors read, as one undo step named `command` (an edit
-/// still open is committed first). The analysis is made from the project as the step finds it.
+/// still open is committed first). The analysis is made from the project as the step finds it; it is moved out of the
+/// session while the step runs, so the copy `edit_copy` makes is the only one.
 fn edit_with_analysis<R>(session: &mut Session, plugins: &Plugins, command: &str, f: impl FnOnce(&mut Project, &Analysis) -> R) -> Result<R, String> {
     if session.has_open_ops() {
         session.commit(true);
     }
     session.analysis_now(plugins);
-    let mut next = Project::clone(&session.prj);
-    let done = f(&mut next, &session.analysis);
-    edit_copy(session, command, |prj| {
-        *prj = next;
+    let analysis = std::mem::take(&mut session.analysis);
+    let mut done = None;
+    let result = edit_copy(session, command, |prj| {
+        done = Some(f(prj, &analysis));
         Ok(())
-    })?;
-    Ok(done)
+    });
+    session.analysis = analysis;
+    result?;
+    done.ok_or_else(|| "the step did not run".to_string())
 }
 
 /// Runs the click `step` as one undo step. Adding a profile runs the command `set_integration_profile` of the integration

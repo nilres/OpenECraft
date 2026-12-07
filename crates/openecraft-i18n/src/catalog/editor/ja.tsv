@@ -80,6 +80,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
+A profile needs a name that no other profile has	プロファイルには、他のプロファイルにない名前が必要です
 A project definition based on this one, with its own defaults and scheme	これを基にした、独自の既定値とスキームを持つプロジェクト定義
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	代わりにファイルマネージャーから開いたプロジェクトファイルが開きます。前回のセッションの未保存の変更は、確認なしに破棄されることはありません。
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	プロジェクトフォルダーはファイルのフォルダーです。ブラウザーでは開けません。先にプロジェクトファイル（.oec）に変換してください。
@@ -2571,12 +2572,14 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
+The plugin of integration is switched off	統合のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています
 The point's coordinates in the coordinate reference system	座標参照系での点の座標
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
+The profile is not there any more	プロファイルはもう存在しません
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック

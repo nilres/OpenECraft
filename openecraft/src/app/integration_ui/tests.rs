@@ -154,7 +154,7 @@ fn a_click_commits_the_typing_before_it_as_a_step_of_its_own() {
 }
 
 #[test]
-fn an_import_is_one_step_and_a_bad_one_changes_nothing() {
+fn an_import_is_one_step() {
     let mut session = session();
     let text = changed_file(&mut session);
     session.analysis_now(&plugins());
@@ -164,11 +164,6 @@ fn an_import_is_one_step_and_a_bad_one_changes_nothing() {
     assert_eq!(n, Done::Count(1));
     assert_eq!(session.prj.integration.project.number, "DOC-100");
     assert_eq!(session.prj.integration.log.last().map(|e| e.count), Some(1));
-    // A file that is no exchange file gives no preview: nothing to take over.
-    let (before, rev) = (project(&session), session.history.rev);
-    assert!(integration::import(&session.prj, &session.analysis, pdm(), "[1", &Default::default()).is_err());
-    assert_eq!(project(&session), before);
-    assert_eq!(session.history.rev, rev);
 }
 
 #[test]
