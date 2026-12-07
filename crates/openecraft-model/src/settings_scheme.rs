@@ -1,0 +1,135 @@
+//! Settings schemes (in the spirit of EPLAN's settings schemes): the settings of a
+//! project – wire numbering, potentials and wire defaults, wire colours, wire crossings
+//! and connections, marking, hose defaults, cross references, the check scheme and the
+//! layers – as one file to start other projects with the same settings. Every part is
+//! optional, so a file may carry only some of them.
+
+use crate::model::checks::Level;
+use crate::model::graphics::{DefaultLayers, Layer};
+use crate::model::potentials::{PotentialDef, WireDefaults};
+use crate::model::{CrossRefs, Project, WireNumbering, WireSettings};
+use openecraft_i18n::{tr_const, tr_fmt};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SettingsScheme {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wire_numbering: Option<WireNumbering>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub potentials: Option<Vec<PotentialDef>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wire_defaults: Option<WireDefaults>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wire_colors: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wire_settings: Option<WireSettings>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub marking: Option<crate::model::marking::Settings>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fluid: Option<crate::model::fluid::FluidSettings>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cross_references: Option<CrossRefs>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub checks_off: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message_levels: Option<BTreeMap<String, Level>>,
+    /// Layers with their settings (visible, locked, printed, colour).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layers: Option<Vec<Layer>>,
+    /// The default layer of each kind of object.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default_layers: Option<DefaultLayers>,
+}
+
+/// The settings of the project as a scheme file (JSON).
+pub fn export(prj: &Project) -> String {
+    let s = SettingsScheme {
+        wire_numbering: Some(prj.wire_numbering.clone()),
+        potentials: Some(prj.potentials.clone()),
+        wire_defaults: Some(prj.wire_defaults.clone()),
+        wire_colors: Some(prj.wire_colors),
+        wire_settings: Some(prj.wire_settings.clone()),
+        marking: Some(prj.marking.clone()),
+        fluid: Some(prj.fluid.clone()),
+        cross_references: Some(prj.xref.clone()),
+        checks_off: Some(prj.check_settings.disabled.clone()),
+        message_levels: Some(prj.check_settings.levels.clone()),
+        layers: Some(prj.layers.clone()),
+        default_layers: Some(prj.default_layers.clone()),
+    };
+    serde_json::to_string_pretty(&s).unwrap_or_default()
+}
+
+/// The layers of the project alone as a scheme file (JSON).
+pub fn export_layers(prj: &Project) -> String {
+    let s = SettingsScheme { layers: Some(prj.layers.clone()), default_layers: Some(prj.default_layers.clone()), ..Default::default() };
+    serde_json::to_string_pretty(&s).unwrap_or_default()
+}
+
+/// Takes the settings a scheme file carries; returns the names of the parts taken
+/// (English, translate where shown).
+pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String> {
+    let value: serde_json::Value = serde_json::from_str(json).map_err(|e| tr_fmt!("Not a settings scheme: {}", e))?;
+    if !value.is_object() {
+        return Err(tr_fmt!("Not a settings scheme: {}", "JSON object expected"));
+    }
+    let s: SettingsScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Not a settings scheme: {}", e))?;
+    let mut taken = Vec::new();
+    if let Some(v) = s.wire_numbering {
+        prj.wire_numbering = v;
+        taken.push(tr_const!("Wire numbering"));
+    }
+    if let Some(v) = s.potentials {
+        prj.potentials = v;
+        taken.push(tr_const!("Potentials"));
+    }
+    if let Some(v) = s.wire_defaults {
+        prj.wire_defaults = v;
+        taken.push(tr_const!("Wire defaults"));
+    }
+    if let Some(v) = s.wire_colors {
+        prj.wire_colors = v;
+        taken.push(tr_const!("Wire colours"));
+    }
+    if let Some(v) = s.wire_settings {
+        prj.wire_settings = v;
+        taken.push(tr_const!("Wire crossings and connections"));
+    }
+    if let Some(v) = s.marking {
+        prj.marking = v;
+        taken.push(tr_const!("Marking"));
+    }
+    if let Some(v) = s.fluid {
+        prj.fluid = v;
+        taken.push(tr_const!("Hose defaults"));
+    }
+    if let Some(v) = s.cross_references {
+        prj.xref = v;
+        taken.push(tr_const!("Cross references"));
+    }
+    if let Some(v) = s.checks_off {
+        prj.check_settings.disabled = v;
+        taken.push(tr_const!("Checks"));
+    }
+    if let Some(v) = s.message_levels {
+        prj.check_settings.levels = v;
+        taken.push(tr_const!("Message levels"));
+    }
+    // Layers of the file are added or take its settings; the project's others stay,
+    // its items may be on them.
+    if let Some(v) = s.layers {
+        for l in v.into_iter().filter(|l| !l.name.trim().is_empty()) {
+            match prj.layers.iter_mut().find(|x| x.name == l.name) {
+                Some(x) => *x = l,
+                None => prj.layers.push(l),
+            }
+        }
+        taken.push(tr_const!("Layers"));
+    }
+    if let Some(v) = s.default_layers {
+        prj.default_layers = v;
+    }
+    Ok(taken)
+}

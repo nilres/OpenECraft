@@ -329,5 +329,23 @@ impl Analysis {
 }
 
 mod queries;
+impl crate::harness::Wired for Analysis {
+    fn connections(&self) -> &[Connection] {
+        &self.connections
+    }
+
+    fn open(&self) -> &Netlist {
+        &self.open
+    }
+
+    fn wiring(&self) -> &[RoutedWire] {
+        &self.wiring
+    }
+
+    fn routing(&self) -> &crate::routing3d::Routing {
+        &self.routing
+    }
+}
+
 #[cfg(test)]
 mod tests;

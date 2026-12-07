@@ -1,6 +1,8 @@
 //! Backend independent page rendering. The same code draws to the egui canvas and
 //! to SVG export, so what you see is what you print.
 
+use crate::panel::EnclosureExt;
+use crate::panel::PanelItemExt;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::index::{Index, Loc};
@@ -14,73 +16,10 @@ use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Ink {
-    Line,
-    Wire,
-    Text,
-    Frame,
-    FrameText,
-    Selected,
-    Highlight,
-    Ghost,
-    Pin,
-    CrossRef,
-    Error,
-    /// Light fill of mounting plates.
-    Plate,
-    /// Fill of devices / ducts in mounting layouts.
-    Fill,
-    /// Wire drawn in its own colour (RGB).
-    Color([u8; 3]),
-    /// Paper colour (opaque backgrounds of texts).
-    Paper,
-}
 
+pub use crate::draw::{image_placeholder, Draw, Ink};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
-pub trait Draw {
-    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool);
-    fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool);
-    fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool);
-    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink);
-    /// Text with rotation and style (free texts); back ends that cannot draw them
-    /// show the plain text.
-    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
-        self.text(pos, text, style.size, style.h, style.v, ink);
-    }
-    fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
-        self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
-    }
-    /// Marks the area `min`..`max` as a link to another page (PDF export).
-    fn link(&mut self, _min: P, _max: P, _page: usize) {}
-    /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
-    fn link_url(&mut self, _min: P, _max: P, _url: &str) {}
-    /// Draws a bitmap; back ends that cannot show it draw a frame with its name.
-    fn image(&mut self, img: &ImageItem) {
-        image_placeholder(self, img);
-    }
-    /// Bitmap on an affine quadrilateral, used by rotated and mirrored symbols.
-    fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
-        let mut image = img.clone();
-        let mut bounds = R::from_points(corners[0], corners[2]);
-        for corner in corners { bounds.extend(*corner); }
-        image.a = bounds.min;
-        image.b = bounds.max;
-        self.image(&image);
-    }
-    /// The ink the next element was drawn in before a plot style changed it (PDF layer groups).
-    fn group(&mut self, _ink: Ink) {}
-    /// Layer of the following elements (DXF layers); None = by ink.
-    fn layer(&mut self, _name: Option<&str>) {}
-    /// The following elements up to [`Draw::end_symbol`] draw the placed symbol `s`
-    /// with its texts (DXF / DWG: a block reference).
-    fn begin_symbol(&mut self, _def: &SymbolDef, _s: &SymbolInst) {}
-    fn end_symbol(&mut self) {}
-    /// The following texts show the field `name` of the symbol, such as `TAG` or
-    /// `PIN_1` (DXF / DWG: attributes); None = plain texts.
-    fn field(&mut self, _name: Option<&str>) {}
-}
 
 /// Draws a text of the field `name` of a symbol (see [`Draw::field`]).
 fn with_field(d: &mut dyn Draw, name: &str, f: impl FnOnce(&mut dyn Draw)) {
@@ -101,14 +40,6 @@ fn field_name(kind: FieldKind) -> String {
     }
 }
 
-/// Frame with crossed diagonals and the file name in place of a bitmap.
-pub fn image_placeholder<D: Draw + ?Sized>(d: &mut D, img: &ImageItem) {
-    let r = R::from_points(img.a, img.b);
-    d.rect(r.min, r.max, SYMBOL_W, Ink::Frame, false);
-    d.line(r.min, r.max, SYMBOL_W * 0.5, Ink::Frame, false);
-    d.line(p(r.min.x, r.max.y), p(r.max.x, r.min.y), SYMBOL_W * 0.5, Ink::Frame, false);
-    d.text(r.center(), &img.file.name, 2.0, Anchor::Center, VAnchor::Middle, Ink::FrameText);
-}
 
 /// Estimated width of a text.
 fn text_width(text: &str, size: f32) -> f32 {
@@ -129,6 +60,7 @@ fn link_text(d: &mut dyn Draw, pos: P, text: &str, size: f32, h: Anchor, page: u
 mod cable_labels;
 mod drilling;
 mod model_view;
+pub mod ref_drawing;
 pub mod installation_plan;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
 
@@ -143,7 +75,7 @@ mod report_graphics;
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};
 
-pub const SYMBOL_W: f32 = 0.25;
+pub use crate::draw::SYMBOL_W;
 pub const WIRE_W: f32 = 0.35;
 pub const TAG_SIZE: f32 = 2.5;
 pub const SMALL_SIZE: f32 = 1.8;
@@ -166,6 +98,10 @@ pub struct Opts {
     pub screen: bool,
     /// Draw the macro boxes (on screen only).
     pub macro_boxes: bool,
+    /// Leave out the reference drawings.
+    pub hide_ref_drawings: bool,
+    /// Leave out the plot frame and the title block (the page's own elements alone).
+    pub hide_frame: bool,
 }
 
 /// Draws a complete page including frame and title block.
@@ -177,8 +113,15 @@ pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pa
 /// The editor shares one page layout between drawing, hit testing and dragging.
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
-    draw_frame(d, prj, page_i);
-    crate::forms::draw_stamp(d, prj, page_i);
+    if !opts.hide_ref_drawings {
+        for r in &page.ref_drawings {
+            ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
+        }
+    }
+    if !opts.hide_frame {
+        draw_frame(d, prj, page_i);
+        crate::forms::draw_stamp(d, prj, page_i);
+    }
     let frame = crate::frame::of_page(prj, page_i);
     match page.kind {
         PageKind::Cover => draw_cover(d, prj, &frame),
@@ -195,7 +138,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
-        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame),
+        PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
         PageKind::Document => crate::document::draw(d, &frame, page.document.as_ref()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
@@ -1390,7 +1333,7 @@ fn block_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
             Some([]) | None => refs.push(("?".into(), None)),
             Some(mains) => refs.extend(mains.iter().map(|m| (m.reference_from(prj, page_i), Some(m.page)))),
         },
-        Func::Overview => {
+        Func::Overview | Func::Plc => {
             if let Some(dev) = dev {
                 refs.extend(dev.mains.iter().map(|m| (m.reference_from(prj, page_i), Some(m.page))));
             }
@@ -1402,7 +1345,13 @@ fn block_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
         }
         Func::Main { mirror: false } => {
             if let Some(dev) = dev {
-                refs.extend(dev.auxs.iter().chain(dev.boxes.iter().filter(|b| b.page != page_i)).map(|a| (a.reference_from(prj, page_i), Some(a.page))));
+                refs.extend(dev.auxs.iter().chain(&dev.plc_points).chain(dev.boxes.iter().filter(|b| b.page != page_i)).map(|a| (a.reference_from(prj, page_i), Some(a.page))));
+            }
+        }
+        // Its contacts are in the contact image, its PLC points here.
+        Func::Main { mirror: true } => {
+            if let Some(dev) = dev {
+                refs.extend(dev.plc_points.iter().map(|p| (p.reference_from(prj, page_i), Some(p.page))));
             }
         }
         _ => {}
@@ -1440,19 +1389,36 @@ fn neighbours<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst) -> Vec<(&'a S
         .collect()
 }
 
+/// Areas of the device tag written by the fields of the symbol (outside its bounds,
+/// like the card tag of a PLC point), which its tag block keeps clear of.
+fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
+    if s.tag.is_empty() {
+        return Vec::new();
+    }
+    def.prims
+        .iter()
+        .filter_map(|prim| match prim {
+            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } => {
+                Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s), VAnchor::Middle))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
 /// Lines of the tag block (tag, function text and cross references) and the side of
 /// the symbol it goes on.
 ///
 /// The tag of a function right beside one before it of the same device (same row
 /// and turn) is left out where it would run into that function, so that it is shown
 /// once at the first of them, like the strip tag of a row of terminals. A block that
-/// runs into another symbol on its usual side goes on the first other side that is
-/// clear of symbols and wires, else it stays. Blocks placed by hand stay where they
-/// are.
+/// runs into another symbol or a tag field of its own on its usual side goes on the
+/// first other side that is clear of them and of wires, else it stays. Blocks placed
+/// by hand stay where they are.
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { s.function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page, field: None }));
-    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s)).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
+    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
         lines.splice(0..0, tag);
@@ -1474,7 +1440,8 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
             lines.remove(0);
         }
     }
-    let hits_symbol = |r: &R| near.iter().any(|(_, _, ob)| r.overlaps(ob));
+    let fields = tag_field_boxes(def, s);
+    let hits_symbol = |r: &R| near.iter().any(|(_, _, ob)| r.overlaps(ob)) || fields.iter().any(|f| r.overlaps(f));
     if lines.is_empty() || !hits_symbol(&place(&lines, usual)) {
         return (lines, usual);
     }
@@ -1497,6 +1464,10 @@ pub fn tag_block_bounds(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
         return None;
     }
     let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+    // Nothing to show and no hidden tag a drag could bring back.
+    if lines.is_empty() && (s.tag.is_empty() || def.has_tag_field()) {
+        return None;
+    }
     let (x, y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
     Some(lines_box(x, y, anchor, &lines))
 }

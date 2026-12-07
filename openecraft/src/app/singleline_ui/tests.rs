@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
 
 #[test]
 fn the_pane_draws_the_demo_project_without_the_app_and_without_writing() {

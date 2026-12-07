@@ -23,16 +23,16 @@ journal (3.26) and a daily `.oecz` backup.
 
 ## Current state (base: `feat/object-ids-format-3`)
 
-- **No store, no operations.** The project is one in-memory `Project` (`crates/openecraft-core/src/model.rs`: `FORMAT = 3`,
+- **No store, no operations.** The project is one in-memory `Project` (`crates/openecraft-model/src/model.rs`: `FORMAT = 3`,
   `BASE_FORMAT = 2`, `Project::from_json` / `to_json`). Undo is snapshot comparison: `History::track`
-  (`crates/openecraft-core/src/history.rs`) clones the whole `Project` per change; `Session::commit`
+  (`crates/openecraft-model/src/history.rs`) clones the whole `Project` per change; `Session::commit`
   (`crates/openecraft-session/src/session.rs`) calls it. Operations (item 2.3) do not exist yet.
 - **A split format already exists** and is the nearest thing to a store: `crates/openecraft-core/src/storage.rs` (`split`,
   `split_since`, `join`: `pages/<id>.json`, `data/<field>/<x>/<key>.json`, `files/<sha256>.<ext>`, index `*.oecp`) and
   `storage/folder.rs` (`open_tracked`, `save_tracked`, `Tracked`, journal-based atomic multi-file save, detection of
   foreign changes). It writes only changed files, so it is already "diff to units". It has no database, log or snapshots.
 - **Save is explicit and file based.** CLI: `cli/src/session.rs` `Session::open` / `save` / `unsaved` / `write_back`
-  (`folder::is_index`, else `Project::to_json`). Editor: `openecraft/src/io.rs` `open_project`, `openecraft/src/autosave.rs`
+  (`folder::is_index`, else `Project::to_json`). Editor: `crates/openecraft-panes/src/io.rs` `open_project`, `crates/openecraft-panes/src/autosave.rs`
   (app `Store`, IndexedDB in the browser, whole project), `Session::dirty` / `mark_saved` / `Guard` (`session.rs`) drive the
   unsaved prompt. Project server: `project-server/src/store.rs` `Store::{open, save, create}` uses `folder::` directly plus
   a `<name>.state.json`.
@@ -72,7 +72,7 @@ server working until the last PR moves the default.
 - No caller changes.
 
 **PR 2. Route every caller through the trait** (3.2)
-- `cli/src/session.rs` (`open`, `save`, `write_back`), `openecraft/src/io.rs` `open_project`, `project-server/src/store.rs`
+- `cli/src/session.rs` (`open`, `save`, `write_back`), `crates/openecraft-panes/src/io.rs` `open_project`, `project-server/src/store.rs`
   call `ProjectStore` instead of `folder::`. Extend `conventions/tests.rs`: `storage::folder` may be named only inside
   `store`, so "storage logic outside `ProjectStore`" fails CI (the done-when of 3.2).
 - Behaviour identical; existing tests (`storage/tests.rs`, CLI session, project-server) prove it.

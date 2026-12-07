@@ -5,7 +5,7 @@
 
 use super::{Fields, Files};
 use crate::document::Document;
-use crate::model::{Dimension, ImageItem, Page, Shape};
+use crate::model::{Dimension, ImageItem, Page, RefDrawing, Shape};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -37,6 +37,8 @@ pub(crate) struct Graphics<'a> {
     dimensions: Cow<'a, [Dimension]>,
     #[serde(skip_serializing_if = "none")]
     images: Cow<'a, [ImageItem]>,
+    #[serde(skip_serializing_if = "none")]
+    ref_drawings: Cow<'a, [RefDrawing]>,
 }
 
 /// An empty list is left out of the split files only: the merge driver reads a list emptied
@@ -52,12 +54,13 @@ impl<'a> Graphics<'a> {
             shapes: Cow::Borrowed(&pg.shapes),
             dimensions: Cow::Borrowed(&pg.dimensions),
             images: Cow::Borrowed(&pg.images),
+            ref_drawings: Cow::Borrowed(&pg.ref_drawings),
         }
     }
 
     /// The page has no drawn content: no graphics file, unless it had one ([`stay`]).
     pub(crate) fn is_empty(&self) -> bool {
-        self.document.is_none() && self.shapes.is_empty() && self.dimensions.is_empty() && self.images.is_empty()
+        self.document.is_none() && self.shapes.is_empty() && self.dimensions.is_empty() && self.images.is_empty() && self.ref_drawings.is_empty()
     }
 }
 
@@ -103,6 +106,7 @@ pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
         shapes: _,
         dimensions: _,
         images: _,
+        ref_drawings: _,
         conn_defs,
         cable_defs,
         junctions,
@@ -148,7 +152,7 @@ pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
 
 /// The page of `own` (its engineering) with the graphics of `drawn`.
 pub(crate) fn combined(own: &Page, drawn: &Page) -> Page {
-    Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ..own.clone() }
+    Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ref_drawings: drawn.ref_drawings.clone(), ..own.clone() }
 }
 
 /// The graphics files of `old` that `new` (all files of a project) lacks while it has their

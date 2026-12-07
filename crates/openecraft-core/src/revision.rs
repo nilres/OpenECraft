@@ -13,36 +13,6 @@ use crate::model::{natural_cmp, CableDef, ConnDef, Dimension, ImageItem, Junctio
 use std::sync::Arc;
 pub use crate::model::revision::{Revision, Snapshot, State, Workflow};
 
-impl PartialEq for Snapshot {
-    fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
-    }
-}
-
-impl Workflow {
-    pub fn is_default(&self) -> bool {
-        *self == Workflow::default()
-    }
-
-    pub fn active(&self) -> bool {
-        self.approvers.iter().any(|a| !a.trim().is_empty())
-    }
-
-    pub fn needed(&self) -> usize {
-        let n = self.approvers.iter().filter(|a| !a.trim().is_empty()).count();
-        if self.required == 0 {
-            n
-        } else {
-            self.required.min(n)
-        }
-    }
-
-    pub fn is_approver(&self, user: &str) -> bool {
-        let user = user.trim();
-        !user.is_empty() && self.approvers.iter().any(|a| a.trim().eq_ignore_ascii_case(user))
-    }
-}
-
 /// Status of a revision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {

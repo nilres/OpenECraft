@@ -1,3 +1,4 @@
+use openecraft_core::panel::EnclosureExt;
 use super::*;
 use crate::{Args, Origin, Plugins};
 use openecraft_core::analysis::Analysis;

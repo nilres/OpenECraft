@@ -2,7 +2,7 @@
 //! unit of the group and back, and the parsing of typed values ("1,5 kW"). The table is
 //! data; a unit is found by its symbol (case sensitive) or an alias within one group.
 
-use openecraft_i18n::{decimal, lang, tr, tr_const};
+use openecraft_i18n::{decimal, lang, tr, tr_const, tr_fmt};
 
 /// A kind of quantity; its units convert into each other.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -353,6 +353,60 @@ pub fn format(si: f64, unit: &Unit, decimals: usize) -> String {
 /// Converts a value between two units of the same group; `None` for different groups.
 pub fn convert(value: f64, from: &Unit, to: &Unit) -> Option<f64> {
     (from.group == to.group).then(|| to.from_si(from.to_si(value)))
+}
+
+/// Rated current from a current text: the largest value given in A ("2.5 - 4 A" → 4,
+/// "9 A (AC-3)" → 9).
+pub fn parse_current(text: &str) -> Option<f32> {
+    let chars: Vec<char> = text.chars().collect();
+    let mut best: Option<f32> = None;
+    let mut i = 0;
+    while i < chars.len() {
+        if chars[i].is_ascii_digit() && (i == 0 || !chars[i - 1].is_alphanumeric()) {
+            let start = i;
+            while i < chars.len() && (chars[i].is_ascii_digit() || chars[i] == '.' || chars[i] == ',') {
+                i += 1;
+            }
+            let num: String = chars[start..i].iter().collect();
+            let mut j = i;
+            while j < chars.len() && chars[j] == ' ' {
+                j += 1;
+            }
+            let unit = j < chars.len() && chars[j] == 'A' && (j + 1 == chars.len() || !chars[j + 1].is_alphabetic());
+            if let (true, Ok(v)) = (unit, num.replace(',', ".").parse::<f32>()) {
+                best = Some(best.map_or(v, |b: f32| b.max(v)));
+            }
+        } else {
+            i += 1;
+        }
+    }
+    best
+}
+
+/// Checks a rated current (`part.current`) or voltage (`part.voltage`) typed for a part:
+/// empty, or a text the sizing reads ("16 A", "400 V AC"). `16` alone would be kept
+/// and shown, yet the protection and the loads would find no rating in it. A voltage
+/// written with a slash ("400/690 V", "230 V AC / 24 V DC") is accepted when a piece
+/// of it has the unit.
+pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
+    let value = value.trim();
+    match key {
+        _ if value.is_empty() => Ok(()),
+        "part.current" if parse_current(value).is_none() => Err(tr_fmt!("Not a current in A: {}", value)),
+        "part.voltage" if !value.split('/').any(|piece| parse_voltage(piece.trim()).is_some()) => Err(tr_fmt!("Not a voltage in V: {}", value)),
+        _ => Ok(()),
+    }
+}
+
+/// First voltage value of a text ("400 V AC" → 400, "230 V AC / 24 V DC" → 230).
+pub fn parse_voltage(text: &str) -> Option<f32> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let num: String = text[start..].chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
+    let rest = text[start + num.len()..].trim_start();
+    if !rest.starts_with('V') {
+        return None;
+    }
+    num.replace(',', ".").parse().ok()
 }
 
 #[cfg(test)]

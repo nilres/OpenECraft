@@ -1,7 +1,4 @@
-//! PLC hardware window: stations with racks and modules, bus systems with the port
-//! connections and a topology view, device descriptions, automatic configuration and
-//! the exchange with PLC programming systems (AutomationML, IEC 61131-3).
-
+use openecraft_core::plc_hw::HardwareExt;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
@@ -9,58 +6,11 @@ use crate::io::Purpose;
 use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
 use openecraft_core::model::{ByDevice, PlcCard};
 use openecraft_core::plc_hw::{self, BusKind, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
-use openecraft_core::{aml, plc};
+use openecraft_core::plc;
+use openecraft_aml::aml;
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
 use serde_json::json;
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-enum Tab {
-    #[default]
-    Stations,
-    Bus,
-    Descriptions,
-}
-
-#[derive(Default)]
-pub struct PlcUi {
-    pub open: bool,
-    tab: Tab,
-    station: String,
-    rename: String,
-    new_a: PortRef,
-    new_b: PortRef,
-    new_cable: String,
-    /// The automatic configuration creates no bus cables.
-    no_cables: bool,
-}
-
-enum Action {
-    Auto,
-    ExportAml,
-    ImportAml,
-    ExportIec,
-    ImportDescriptions,
-    AddStation,
-    RemoveStation(String),
-    Rename(String, String),
-    Scheme(usize, Scheme),
-    AddCard(String),
-    Card(String, PlcCard),
-    AddNetwork,
-    RemoveNetwork(String),
-    Connect,
-    Disconnect(usize),
-    CreateCables,
-}
-
-fn combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: &mut String, options: &[String], width: f32) {
-    egui::ComboBox::from_id_salt(id).width(width).selected_text(value.as_str()).show_ui(ui, |ui| {
-        ui.selectable_value(value, String::new(), "–");
-        for o in options {
-            ui.selectable_value(value, o.clone(), o);
-        }
-    });
-}
+pub(crate) use openecraft_panes::app::plc_ui::*;
 
 impl App {
     pub(super) fn plc_hw_pane(&mut self, ui: &mut egui::Ui) {
@@ -438,7 +388,7 @@ impl App {
     fn plc_open_edit(&mut self, hw: Hardware) {
         if hw != self.session.prj.plc {
             // Made from the project's own hardware: the op fits.
-            _ = self.session.apply_ops(vec![plc_op(&self.session.prj.plc, hw)]);
+            _ = self.session.apply_ops(vec![Op::Typed(plc_op(&self.session.prj.plc, hw))]);
         }
     }
 
@@ -533,23 +483,19 @@ impl App {
     /// no command of the plugin: the pane keeps working with the plugin switched off. An edit still
     /// open is committed first.
     fn plc_step(&mut self, command: &str, f: impl FnOnce(&mut Hardware, &mut ByDevice<PlcCard>)) {
-        if self.session.has_open_ops() {
-            self.session.commit(true);
-        }
-        let prj = &self.session.prj;
-        let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
-        f(&mut hw, &mut cards);
-        let mut ops = Vec::new();
-        if cards != prj.plc_cards {
-            ops.push(Op::Typed(TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards))));
-        }
-        if hw != prj.plc {
-            ops.push(plc_op(&prj.plc, hw));
-        }
-        if !ops.is_empty() {
-            // Made from the project's own fields: the ops fit.
-            _ = self.session.edit_ops(Origin::Editor, command, ops);
-        }
+        // Made from the project's own fields: the ops fit.
+        _ = self.session.edit_typed(Origin::Editor, command, |prj| {
+            let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
+            f(&mut hw, &mut cards);
+            let mut ops = Vec::new();
+            if cards != prj.plc_cards {
+                ops.push(TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards)));
+            }
+            if hw != prj.plc {
+                ops.push(plc_op(&prj.plc, hw));
+            }
+            Ok(ops)
+        });
     }
 
     /// Loaded AutomationML or device description file.
@@ -573,11 +519,6 @@ impl App {
             },
         }
     }
-}
-
-/// The op that sets the PLC hardware of the project, now `before`, to `after`.
-fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
 }
 
 #[cfg(test)]

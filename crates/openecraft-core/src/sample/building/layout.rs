@@ -1,6 +1,7 @@
 //! Cables, the two rooms with their enclosures, the devices on the walls and floors,
 //! the 19-inch rack, the building entries and the wall penetrations between the rooms.
 
+use crate::panel::EnclosureExt;
 use super::*;
 use crate::geom::p;
 use crate::model::panel::{Opening, SitePlace};

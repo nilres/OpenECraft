@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn commands_in_settings_keep_the_window_contents_open() {

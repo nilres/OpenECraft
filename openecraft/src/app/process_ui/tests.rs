@@ -1,4 +1,11 @@
 use super::*;
+// uses of the module
+use openecraft_i18n::tr;
+use crate::session::Session;
+use openecraft_api::Plugins;
+use openecraft_core::electrofluid::{self};
+use openecraft_core::fluid::{self, Medium};
+use openecraft_core::model::Wire;
 
 fn plugins() -> Plugins {
     Plugins::new(Vec::<String>::new())

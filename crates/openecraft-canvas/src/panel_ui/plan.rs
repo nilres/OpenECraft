@@ -2,6 +2,8 @@
 //! them, the cabinets and the parts standing in the room dragged to their places, the
 //! pipe runs seen from above.
 
+use openecraft_core::panel::EnclosureExt;
+use openecraft_core::panel::OpeningExt;
 use super::routing_ui::PIPE_COLOR;
 use super::{PanelUi, Tool, View};
 use crate::commands::Cmd;

@@ -259,6 +259,7 @@ Height above floor	Výška nad podlahou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak světle se kreslí, v procentech směrem k papíru (0: ve svých vlastních barvách)
 IT system	Soustava IT
 Identifier	Identifikátor
 Identifying letter	Kódové písmeno
@@ -370,6 +371,7 @@ Mounting rail	Montážní lišta
 NC contact	Rozpínací kontakt
 NO contact	Spínací kontakt
 Name	Název
+Name (default: the name of the file)	Název (výchozí: název souboru)
 Name of the block	Název bloku
 Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální parcela
 Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
 Page names, separated by ','	Názvy stránek oddělené ','
 Page properties	Vlastnosti stránky
 Page templates	Šablony stránek
+Page to put it under	Stránka, pod kterou se umístí
 Page type	Typ stránky
 Page {}	Stránka {}
 Page {} of {}	Stránka {} z {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
+The reference drawing {} has no linked file	Referenční výkres {} nemá propojený soubor
 The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
