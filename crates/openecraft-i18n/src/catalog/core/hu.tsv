@@ -1916,6 +1916,7 @@ The netlist has no component {} with connected pins	A hálózati listában nincs
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
+The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni

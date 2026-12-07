@@ -1933,6 +1933,7 @@ The netlist has no component {} with connected pins	Lista połączeń nie zawier
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
 The operation journal cannot be written ({}): {}	Nie można zapisać dziennika operacji ({}): {}
+The operation journal stopped: its lines are not written	Dziennik operacji zatrzymał się: jego wiersze nie są zapisywane
 The option needs a name	Opcja wymaga nazwy
 The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie

@@ -532,8 +532,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   Built (3.26 PR 1): the writer `store::journal` appends each transaction as a line (`engine::journal`) to
   `journal/<client>-<date>-<session>.jsonl` on a thread of its own, flushes to the disk at least once a second,
   keeps lines it cannot write in memory and reports read-only until they are written; a failed append goes on in a
-  new segment, so its half line stays a torn last line. No session feeds it yet, so the files are still written by
-  saves alone.
+  new segment, so its half line stays a torn last line (lines it wrote whole are written again there, and reading
+  keeps the first line of each number). The order of the lines is that of their numbers; the sequence goes on after
+  the highest number of every line that is not torn and the `seq` of `journal/folded.json`, which every save keeps,
+  and a journal whose segments cannot all be read is not opened. No session feeds it yet, so the files are still
+  written by saves alone.
 
 ## Speed of the storage layer
 

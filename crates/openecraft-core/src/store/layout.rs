@@ -89,7 +89,7 @@ impl Seen {
 
     /// The hashes for the record.
     fn folded(&self) -> Folded {
-        Folded { hashes: self.sha256.clone(), blake3: self.stamps.iter().map(|(rel, s)| (rel.clone(), s.hash.clone())).collect() }
+        Folded { hashes: self.sha256.clone(), blake3: self.stamps.iter().map(|(rel, s)| (rel.clone(), s.hash.clone())).collect(), seq: 0 }
     }
 }
 
@@ -606,7 +606,9 @@ impl ProjectFolder {
     /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        // The number of the operation journal in the record stays as the journal left it.
+        let seq = integrity::read_hashes(&*self.fs, self.dir()).map_or(0, |f| f.seq);
+        let json = integrity::hashes_json(&Folded { seq, ..seen.folded() });
         let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());

@@ -68,8 +68,8 @@ fn a_torn_line_in_the_middle_is_an_error() {
     let text = a.to_json() + "{\"v\":1,\"se\n" + &b.to_json();
     let error = read_segment(text.as_bytes()).unwrap_err();
     assert_eq!(error.line, 2);
-    let (good, bad) = lines(text.as_bytes());
-    assert_eq!((good, bad.map(|e| e.line)), (vec![a, b], Some(2)), "the lines around it can still be read");
+    let read = lines(text.as_bytes());
+    assert_eq!((read.lines, read.error.map(|e| e.line), read.max_seq), (vec![a, b], Some(2), 2), "the lines around it can still be read");
 }
 
 #[test]
@@ -78,4 +78,29 @@ fn a_line_of_a_newer_format_is_an_error() {
     line.v = VERSION + 1;
     let text = line.to_json() + &Line::of(2, 0, "s", &txn(vec![])).to_json();
     assert!(read_segment(text.as_bytes()).unwrap_err().message.contains("newer"));
+}
+
+#[test]
+fn a_complete_last_line_of_a_newer_format_is_an_error_not_a_torn_line() {
+    let mut line = Line::of(7, 0, "s", &txn(vec![]));
+    line.v = VERSION + 1;
+    let read = lines(line.to_json().as_bytes());
+    assert_eq!((read.lines.len(), read.error.map(|e| e.line), read.max_seq), (0, Some(1), 7));
+    let trailing = line.to_json() + "\n";
+    assert_eq!(lines(trailing.as_bytes()).error.map(|e| e.line), Some(1), "an empty line after it changes nothing");
+}
+
+#[test]
+fn a_last_line_with_an_unknown_op_is_an_error_and_counts_its_number() {
+    let known = Line::of(1, 0, "s", &txn(vec![])).to_json();
+    let unknown = r#"{"v":1,"seq":9,"client":"0","session":"s","time":"2026-12-03T14:05:09.120Z","front_end":"cli","command":"x","ops":[{"typed":{"weld":{}}}]}"#;
+    let read = lines((known + unknown + "\n").as_bytes());
+    assert_eq!((read.lines.len(), read.error.map(|e| e.line), read.max_seq), (1, Some(2), 9));
+}
+
+#[test]
+fn a_complete_last_line_that_is_no_json_is_torn() {
+    let a = Line::of(3, 0, "s", &txn(vec![]));
+    let read = lines((a.to_json() + "{\"v\":1,\"se\n").as_bytes());
+    assert_eq!((read.lines, read.error, read.max_seq), (vec![a], None, 3));
 }

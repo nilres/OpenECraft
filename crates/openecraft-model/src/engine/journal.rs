@@ -10,7 +10,8 @@ use super::object::TypedOp;
 use super::op::Op;
 use super::txn::{Origin, Txn};
 
-/// The version of the line format (`v`); lines of an older version are upgraded when read.
+/// The version of the line format (`v`). A line of a newer version is refused (an error
+/// when read); there is no older version yet.
 pub const VERSION: u32 = 1;
 
 /// One transaction of the journal.
@@ -52,14 +53,19 @@ impl LineOp {
 }
 
 impl Line {
-    /// The line of `txn` with the sequence number `seq`, written by `client` in `session`.
+    /// The line of `txn` with the sequence number `seq`, written by `client` in `session`, at the time of `txn`.
     pub fn of(seq: u64, client: u16, session: &str, txn: &Txn) -> Line {
+        Line::at(seq, client, session, txn, txn.time_ms)
+    }
+
+    /// [`Line::of`] at the time `time_ms` (milliseconds since 1970, UTC).
+    pub fn at(seq: u64, client: u16, session: &str, txn: &Txn, time_ms: u64) -> Line {
         Line {
             v: VERSION,
             seq,
             client: client.to_string(),
             session: session.to_string(),
-            time: utc_time(txn.time_ms),
+            time: utc_time(time_ms),
             front_end: txn.origin,
             command: txn.command.clone(),
             ops: txn.ops.iter().map(LineOp::of).collect(),
@@ -91,49 +97,80 @@ pub struct LineError {
     pub message: String,
 }
 
-/// The lines of a segment that can be read, and the first one that cannot. A last line
-/// without its newline, or that does not parse, is from a crash and is left out without an
-/// error; a bad line anywhere else is the error. Empty lines are skipped.
-pub fn lines(bytes: &[u8]) -> (Vec<Line>, Option<LineError>) {
-    let (mut out, mut error) = (Vec::new(), None);
+/// What a segment holds.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Read {
+    /// The lines that can be read, in the order of the segment.
+    pub lines: Vec<Line>,
+    /// The first line that cannot be read, before a torn last line.
+    pub error: Option<LineError>,
+    /// The highest sequence number of every line but a torn last one, lines that cannot be
+    /// read in full included (a newer format, an op this version does not know): a writer
+    /// goes on after it, so that no number is given twice.
+    pub max_seq: u64,
+}
+
+/// The lines of a segment. Only a last line without its newline, or one that is not JSON,
+/// is from a crash and is left out without an error; any other line that cannot be read
+/// (not JSON before the end, a newer format, an unknown op) is the error. Empty lines are
+/// skipped.
+pub fn lines(bytes: &[u8]) -> Read {
+    #[derive(Deserialize)]
+    struct Seq {
+        seq: u64,
+    }
+    let mut read = Read::default();
     let ends_complete = bytes.ends_with(b"\n");
     let parts: Vec<&[u8]> = bytes.split(|b| *b == b'\n').collect();
     // `split` gives an empty piece after the last newline.
     let count = if ends_complete { parts.len() - 1 } else { parts.len() };
+    let last = parts.iter().take(count).rposition(|p| !p.iter().all(u8::is_ascii_whitespace));
     for (i, part) in parts.iter().take(count).enumerate() {
         let part = part.strip_suffix(b"\r").unwrap_or(part);
         if part.iter().all(u8::is_ascii_whitespace) {
             continue;
         }
-        let last = i + 1 == count;
-        if last && !ends_complete {
+        let is_last = Some(i) == last;
+        if is_last && i + 1 == count && !ends_complete {
             break;
         }
+        let json = serde_json::from_slice::<serde_json::Value>(part);
+        if is_last && json.is_err() {
+            break;
+        }
+        if let Some(seq) = json.ok().and_then(|v| serde_json::from_value::<Seq>(v).ok()) {
+            read.max_seq = read.max_seq.max(seq.seq);
+        }
         match parse(part) {
-            Ok(line) => out.push(line),
-            Err(_) if last => break,
+            Ok(line) => read.lines.push(line),
             Err(message) => {
-                error.get_or_insert(LineError { line: i + 1, message });
+                read.error.get_or_insert(LineError { line: i + 1, message });
             }
         }
     }
-    (out, error)
+    read
 }
 
-/// The lines of a segment ([`lines`]), or the first bad line before its end.
+/// The lines of a segment ([`lines`]), or the first line that cannot be read.
 pub fn read_segment(bytes: &[u8]) -> Result<Vec<Line>, LineError> {
-    match lines(bytes) {
-        (_, Some(e)) => Err(e),
-        (lines, None) => Ok(lines),
+    let read = lines(bytes);
+    match read.error {
+        Some(e) => Err(e),
+        None => Ok(read.lines),
     }
 }
 
 fn parse(text: &[u8]) -> Result<Line, String> {
-    let line: Line = serde_json::from_slice(text).map_err(|e| e.to_string())?;
-    if line.v > VERSION {
-        return Err(format!("line format {} is newer than {VERSION}", line.v));
+    #[derive(Deserialize)]
+    struct Version {
+        v: u32,
     }
-    Ok(line)
+    if let Ok(Version { v }) = serde_json::from_slice::<Version>(text) {
+        if v > VERSION {
+            return Err(format!("line format {v} is newer than {VERSION}"));
+        }
+    }
+    serde_json::from_slice(text).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
