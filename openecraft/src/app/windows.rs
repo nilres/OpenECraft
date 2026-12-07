@@ -155,7 +155,7 @@ impl App {
     /// Cancel keeps the open project as it is.
     fn upgrade_window(&mut self, ctx: &egui::Context) {
         let Some(up) = self.upgrade.pending() else { return };
-        let question = up.keep.question(&up.name, up.conv.from);
+        let question = up.question.clone();
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm_upgrade")).show(ctx, |ui| {
             ui.set_width(380.0);

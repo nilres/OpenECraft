@@ -107,23 +107,29 @@ fn an_older_project_opens_only_after_the_upgrade_is_agreed() {
     // Cancel: the open project, its file and the older file stay as they were, no copy is made.
     app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
     let up = app.upgrade.discard().expect("the question waits");
-    assert!(up.keep.question(&up.name, up.conv.from).contains("old.oec.format0.bak"));
+    assert!(up.question.contains("old.oec.format0.bak"), "{}", up.question);
     (up.decline)(&mut app);
     assert_eq!((app.session.prj.info.name.as_str(), app.session.file_name.as_deref()), (name.as_str(), Some("open.oec")));
     assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
     assert!(!backup.exists());
-    // Upgrade: the original is kept beside it, then the project opens.
+    // Upgrade: the original as it was read is kept beside it, then the project opens, even
+    // when the file changed while the question waited.
     app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    std::fs::write(&file, "changed meanwhile").unwrap();
     let up = app.upgrade.discard().unwrap();
+    app.messages.clear();
     app.agree_upgrade(&ctx, up);
+    assert_eq!(app.messages.len(), 1, "one message: {:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
     assert_eq!(app.session.prj.info.name, "Old");
     assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
     assert_eq!(std::fs::read_to_string(&backup).unwrap(), OLD);
     // A project of the current format opens without the question.
     let current = dir.join("current.oec");
     std::fs::write(&current, openecraft_core::sample::demo_project().to_json()).unwrap();
+    app.messages.clear();
     app.open_loaded_project(&ctx, &mut load(&current, Purpose::Project), false);
     assert!(app.upgrade.pending().is_none());
+    assert_eq!(app.messages.iter().map(|m| m.text.as_str()).collect::<Vec<_>>(), ["Opened current.oec"]);
     assert_eq!(app.session.file_name.as_deref(), Some(current.display().to_string().as_str()));
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -179,4 +185,22 @@ fn a_picked_folder_of_an_older_format_asks_and_keeps_no_copy() {
     assert_eq!(app.session.file_name.as_deref(), Some("open.oec"));
     app.agree_upgrade(&ctx, up);
     assert_eq!(app.session.file_name, None, "saving downloads a project file");
+}
+
+#[test]
+fn an_older_project_with_a_backup_of_another_original_keeps_its_own() {
+    let (dir, file) = older_file("other-backup", "old");
+    std::fs::write(dir.join("old.oec.format0.bak"), "the first original").unwrap();
+    let (mut app, ctx) = app();
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().unwrap();
+    assert!(up.question.contains("old.oec.format0.1.bak"), "{}", up.question);
+    app.agree_upgrade(&ctx, up);
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), "the first original");
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.1.bak")).unwrap(), OLD);
+    // The same original again: its backup is kept once.
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().unwrap();
+    assert!(up.question.contains("old.oec.format0.1.bak"), "{}", up.question);
+    let _ = std::fs::remove_dir_all(&dir);
 }

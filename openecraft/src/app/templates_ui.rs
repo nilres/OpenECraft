@@ -61,7 +61,7 @@ impl App {
         }
         if let Some(i) = edit {
             let prj = templates::from_template(&lib[i].0, "", &openecraft_ui::io::today());
-            self.request_replace(&ctx, Replace::Project(Box::new(prj), None, Vec::new()));
+            self.request_replace(&ctx, Replace::Project(Box::new(prj), None));
             self.show_pane(crate::dock::Pane::Tool(crate::dock::ToolPane::ProjectTemplate));
         }
         if let Some(i) = delete {
@@ -71,7 +71,7 @@ impl App {
 
     fn start_from_template(&mut self, ctx: &egui::Context, t: &Project, values: &BTreeMap<String, String>, name: &str) {
         match templates::instantiate(t, name, &openecraft_ui::io::today(), values) {
-            Ok(prj) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
+            Ok(prj) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
             Err(e) => self.notify_error(ctx, e),
         }
     }

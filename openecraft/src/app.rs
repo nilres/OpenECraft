@@ -695,9 +695,9 @@ impl App {
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
             match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                 Ok((prj, conv, read)) => {
-                    let (name, keep) = (path.clone(), files::Keep::Backup(path.clone()));
+                    let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
                     let open = Box::new(move |app: &mut App, _: &egui::Context| app.session.replace(prj, Some(path), Some(read)));
-                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, handle: None, open, decline: App::detach });
+                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
                 }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
@@ -709,11 +709,23 @@ impl App {
             // A project folder is read again, so that it is saved per operation from the start.
             app.reopen_folder(&cc.egui_ctx, path, false);
         }
-        if let Some((path, conv)) = app.session.file_name.clone().and_then(|f| older_file(&f).map(|conv| (f, conv))) {
-            // The recovery copy is attached to a project file of an older format: saving
-            // writes over it.
-            let keep = files::Keep::Backup(path.clone());
-            app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name: path, conv, keep, handle: None, open: Box::new(|_, _| {}), decline: App::detach });
+        // The recovery copy is attached to a project file of an older format, or with unsaved
+        // changes to a split project of one (a clean one was read again above): saving
+        // writes over it.
+        if let Some(path) = app.session.file_name.clone().filter(|f| unsaved || !io::is_split(f)) {
+            match older_file(&path) {
+                Ok(Some((conv, read))) => {
+                    let keep = files::Keep::Backup(path.clone(), read);
+                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), decline: App::detach };
+                    app.ask_upgrade(&cc.egui_ctx, up);
+                }
+                Ok(None) => {}
+                // Its format is not known: the copy is not attached to it.
+                Err(e) => {
+                    app.detach();
+                    app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+                }
+            }
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
         app.assistant.load_secrets(&cc.egui_ctx);
@@ -810,12 +822,17 @@ impl App {
     }
 
     /// Opens a project at the start; the project restored from the last session may
-    /// have unsaved changes, the discard dialog asks first.
+    /// have unsaved changes, the discard dialog asks first. A question about upgrading the
+    /// restored project is dropped: another one is opened.
     fn open_at_start(&mut self, target: crate::startup::Target) {
+        self.upgrade.cancel();
         match target {
             crate::startup::Target::File(path) => {
                 if let Some(Replace::Path(path)) = self.discard.request(self.session.dirty(), Replace::Path(path)) {
-                    self.io.open_path(&path, Purpose::Project);
+                    // As before the frame: a file that cannot be read is logged.
+                    if let Err(e) = self.io.open_path(&path, Purpose::Project) {
+                        log::error!("Could not read {path}: {e}");
+                    }
                 }
             }
             crate::startup::Target::Server(mut project) => {
@@ -866,7 +883,7 @@ impl App {
         match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
             Ok(loaded) => {
                 let merged = io::changed_note(&loaded.project, &loaded.changed);
-                let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone()));
+                let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
                 let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
                     if unsaved {
                         app.session.attach_store_to(project);
@@ -877,13 +894,20 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, handle: None, open, decline: App::detach });
+                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
             }
             Err(e) => {
                 self.session.file_name = None;
                 self.session.attach_store();
                 self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
             }
+        }
+    }
+
+    /// Reads the project file `path` to open it; a file that cannot be read is told.
+    fn open_path(&mut self, ctx: &egui::Context, path: &str) {
+        if let Err(e) = self.io.open_path(path, Purpose::Project) {
+            self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(path)), e);
         }
     }
 
@@ -946,14 +970,9 @@ impl App {
     fn perform(&mut self, ctx: &egui::Context, r: Replace) {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
-            Replace::Project(prj, file, notes) => {
-                self.replace_project(*prj, file);
-                for note in notes {
-                    self.post(ctx, note);
-                }
-            }
+            Replace::Project(prj, file) => self.replace_project(*prj, file),
             Replace::Path(path) => {
-                self.io.open_path(&path, Purpose::Project);
+                self.open_path(ctx, &path);
                 self.backstage = None;
             }
             Replace::Shared(name) => self.remote.open(&name),
@@ -1669,18 +1688,25 @@ impl eframe::App for App {
     }
 }
 
-/// The conversion of the project file `path` of an older format, read on the desktop; none
-/// for an archive, which is never written over, and for a project folder or split project.
-fn older_file(path: &str) -> Option<openecraft_core::archive::Conversion> {
+/// The conversion of the project `path` restored at the start when it is of an older
+/// format, read on the desktop, with the bytes of a project file; none for an archive,
+/// which is never written over, for a project folder (read again at the start) and for
+/// a file that is not there. An error when it cannot be read.
+fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion, Vec<u8>)>, String> {
     use openecraft_core::archive;
-    if io::is_split(path) || openecraft_core::store::layout::is_manifest(std::path::Path::new(path)) {
-        return None;
+    let p = std::path::Path::new(path);
+    if !openecraft_ui::io::has_file_system() || openecraft_core::store::layout::is_manifest(p) || p.try_exists().is_ok_and(|there| !there) {
+        return Ok(None);
     }
-    let bytes = openecraft_ui::io::has_file_system().then(|| openecraft_ui::io::read_file(path).ok()).flatten()?;
+    if io::is_split(path) {
+        let (_, conv, _) = openecraft_core::store::split_folder::open_tracked(p)?;
+        return Ok(conv.converted().then_some((conv, Vec::new())));
+    }
+    let bytes = openecraft_ui::io::read_file(path)?;
     if archive::is_archive(&bytes) || archive::file_format(&bytes) >= FORMAT {
-        return None;
+        return Ok(None);
     }
-    archive::read_project(&bytes).ok().map(|(_, conv)| conv)
+    archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
 }
 
 #[cfg(test)]

@@ -25,7 +25,7 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
 - **Upgrade before opening:** a project in an older format asks the user to upgrade it to the current format. Yes
   makes a backup and upgrades it; no leaves it closed and the open project as it was. A backup that cannot be made
   does not open the project. The editor keeps a file or folder on the computer as `<file>.format<N>.bak` (a
-  project folder or split project as a copy of its folder); an archive, a file of the vault and a file the browser
+  project folder or split project as a copy of its folder; `<file>.format<N>.<k>.bak` when that name holds another original); an archive, a file of the vault and a file the browser
   cannot write back stay as they are, and the question says that saving writes over a file or folder the browser
   writes back to. The editor's own recovery copy is exempt; when it is attached to a file or folder of an older
   format at start-up, the editor asks before it is written there, and no detaches it (Save asks for a new place).

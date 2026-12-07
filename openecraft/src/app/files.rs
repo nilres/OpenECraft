@@ -12,6 +12,10 @@ pub(super) struct Upgrade {
     pub(super) name: String,
     pub(super) conv: openecraft_core::archive::Conversion,
     pub(super) keep: Keep,
+    /// The question, filled in by `ask_upgrade`.
+    pub(super) question: String,
+    /// Told when the project opens without a conversion; none tells nothing (start-up).
+    pub(super) note: Option<String>,
     /// The file or folder the browser opened it from: kept while the question waits.
     pub(super) handle: Option<openecraft_ui::io::Handle>,
     /// Opens the project (Upgrade).
@@ -144,29 +148,39 @@ impl App {
     }
 
     /// Opens `up` at once when it is of the current format, otherwise asks first whether to
-    /// upgrade it (`upgrade_window`). A question still waiting is answered with Cancel.
-    pub(super) fn ask_upgrade(&mut self, ctx: &egui::Context, up: Upgrade) {
-        if let Some(old) = self.upgrade.discard() {
-            (old.decline)(self);
+    /// upgrade it (`upgrade_window`). One whose original has no place is not opened. A
+    /// question still waiting (one of the start-up) is dropped: another project is opened.
+    pub(super) fn ask_upgrade(&mut self, ctx: &egui::Context, mut up: Upgrade) {
+        self.upgrade.cancel();
+        if up.conv.converted() {
+            match up.keep.question(&up.name, up.conv.from) {
+                Ok(question) => up.question = question,
+                Err(e) => return self.not_kept(ctx, up, e),
+            }
         }
         if let Some(up) = self.upgrade.request(up.conv.converted(), up) {
             self.agree_upgrade(ctx, up);
         }
     }
 
+    /// The original of `up` could not be kept (`e`): it is not opened.
+    fn not_kept(&mut self, ctx: &egui::Context, up: Upgrade, e: String) {
+        (up.decline)(self);
+        self.notify_failure(ctx, tr_fmt!("{} was not opened: the original could not be kept.", io::short_name(&up.name)), e);
+    }
+
     /// Upgrade: the original is kept, then the project opens. One whose original could
     /// not be kept is not opened, its next save would write over the only original.
     pub(super) fn agree_upgrade(&mut self, ctx: &egui::Context, up: Upgrade) {
-        match up.keep.keep(&up.name, &up.conv) {
+        match up.keep.keep(&up.conv) {
             // Told first: what opening warns of comes after it.
             Ok(note) => {
-                self.notify_ok(ctx, note);
+                if let Some(note) = note.or(up.note) {
+                    self.notify_ok(ctx, note);
+                }
                 (up.open)(self, ctx);
             }
-            Err(e) => {
-                (up.decline)(self);
-                self.notify_failure(ctx, tr_fmt!("{} was not opened: the original could not be kept.", io::short_name(&up.name)), e);
-            }
+            Err(e) => self.not_kept(ctx, up, e),
         }
     }
 
@@ -531,7 +545,7 @@ impl App {
     /// the web editor. Unsaved work of the last session is asked about first.
     pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
         match code.map(openecraft_core::share::project) {
-            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }
@@ -839,7 +853,8 @@ impl App {
                         }
                         app.web_target = target;
                     });
-                    self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, handle: loaded.handle, open, decline: |_| {} });
+                    let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
+                    self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle: loaded.handle, open, decline: |_| {} });
                 }
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
             };
@@ -854,7 +869,7 @@ impl App {
                 let keep = match loaded.handle {
                     Some(_) => Keep::Overwrites,
                     None if is_archive || !openecraft_ui::io::has_file_system() => Keep::Stays,
-                    None => Keep::Backup(loaded.name.clone()),
+                    None => Keep::Backup(loaded.name.clone(), std::mem::take(&mut loaded.bytes)),
                 };
                 // An archive is opened like a new project: saving writes a project file.
                 // Opened in the browser with a handle, saving writes it back.
@@ -875,7 +890,8 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, handle, open, decline: |_| {} });
+                let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
+                self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle, open, decline: |_| {} });
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
         }
