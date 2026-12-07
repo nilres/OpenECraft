@@ -328,22 +328,35 @@ pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
     n
 }
 
-/// Removes project parts that no device uses any more.
+/// Removes the project parts nothing uses any more ([`unused`]).
 pub fn purge_unused(prj: &mut Project) -> usize {
     let unused = unused(prj);
     prj.parts.retain(|p| !unused.contains(&p.number));
     unused.len()
 }
 
-/// The numbers of the project parts no device uses, nor as an accessory of a part it uses.
+/// The numbers of the project parts nothing in the project names (devices, enclosures,
+/// rails, ducts, cables, …), nor as an accessory of a part it uses.
 pub fn unused(prj: &Project) -> Vec<String> {
-    let mut used: Vec<String> = prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.clone())).collect();
-    let acc: Vec<String> = prj
-        .parts
-        .iter()
-        .filter(|p| used.contains(&p.number))
-        .flat_map(|p| p.accessories.clone())
-        .collect();
+    // shortcut: any text of the project equal to a part number counts as a use, since the fields that name parts are spread over many types; upgrade to a list of those fields once there is one
+    fn texts(v: &serde_json::Value, out: &mut std::collections::BTreeSet<String>) {
+        match v {
+            serde_json::Value::String(s) => {
+                out.insert(s.clone());
+            }
+            serde_json::Value::Array(a) => a.iter().for_each(|v| texts(v, out)),
+            serde_json::Value::Object(m) => m.values().for_each(|v| texts(v, out)),
+            _ => {}
+        }
+    }
+    // A project that cannot be read as JSON keeps all its parts.
+    let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return Vec::new() };
+    // The parts themselves, and the baselines, which hold projects of their own.
+    m.remove("parts");
+    m.remove("baselines");
+    let mut used = std::collections::BTreeSet::new();
+    m.values().for_each(|v| texts(v, &mut used));
+    let acc: Vec<String> = prj.parts.iter().filter(|p| used.contains(&p.number)).flat_map(|p| p.accessories.clone()).collect();
     used.extend(acc);
     prj.parts.iter().filter(|p| !used.contains(&p.number)).map(|p| p.number.clone()).collect()
 }

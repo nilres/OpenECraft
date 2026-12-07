@@ -1,12 +1,12 @@
 //! Project management commands: project database, batch changes of project properties,
-//! subprojects, model options, archives, version conversion and verification.
+//! subprojects, model options, archives, version conversion, verification and maintenance.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::issue::Severity;
 use openecraft_core::model::Project;
-use openecraft_core::{options, subproject, verify};
+use openecraft_core::{maintenance, options, subproject, verify};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -101,6 +101,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets whether macros bring their property definitions along when inserted (ask, always or never; ask counts as always here)"),
         params: &[optional("value", Kind::Str, tr_const!("ask, always or never; empty: only report the setting"))],
         run: set_accept_properties_from_macros,
+    },
+    CtxSpec {
+        name: "compress_project",
+        help: tr_const!("Removes what the project no longer uses: parts nothing names, unused structure identifiers, translations, property arrangements and unknown property values; what a revision shows stays. Only lists them unless dry_run is false"),
+        params: &[
+            optional("dry_run", Kind::Bool, tr_const!("Only list what would be removed (default: true)")),
+            optional("parts", Kind::Bool, tr_const!("Parts nothing in the project names (default: true)")),
+            optional("structure", Kind::Bool, tr_const!("Structure identifiers and page codes nothing uses (default: true)")),
+            optional("translations", Kind::Bool, tr_const!("Dictionary entries of texts that are gone (default: true)")),
+            optional("schemes", Kind::Bool, tr_const!("Property arrangements nothing uses (default: true)")),
+            optional("unknown", Kind::Bool, tr_const!("Property values no definition explains, also those of a newer version and of removed properties (default: true)")),
+        ],
+        run: compress_project,
+    },
+    CtxSpec {
+        name: "remove_resolved_state",
+        help: tr_const!("Drops the accepted check messages that no finding of the built-in checks matches any more"),
+        params: &[],
+        run: remove_resolved_state,
     },
     CtxSpec {
         name: "apply_model_options",
@@ -262,6 +281,25 @@ fn apply_model_options(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
         let switched: Vec<Value> = switched.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
         Ok(json!({ "switched": switched, "options": options_json(prj) }))
     })
+}
+
+fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let on = |name: &str| a.value(name).and_then(Value::as_bool).unwrap_or(true);
+    let opts = maintenance::Opts { parts: on("parts"), structure: on("structure"), translations: on("translations"), schemes: on("schemes"), unknown: on("unknown") };
+    let dry_run = on("dry_run");
+    let p = if dry_run { maintenance::plan(ctx.project(), &opts) } else { ctx.beside_pages().edit(|prj| Ok(maintenance::compress(prj, &opts)))? };
+    let items = |i: &maintenance::Items| json!({ "parts": i.parts, "structure": i.structure, "translations": i.translations, "schemes": i.schemes });
+    Ok(json!({ "dry_run": dry_run, "removed": items(&p.remove), "unknown_values": p.unknown, "kept_for_revisions": items(&p.kept) }))
+}
+
+fn remove_resolved_state(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().map(|c| c.name).filter(|n| openecraft_core::checks::is_enabled(prj, n)).collect();
+    let ids = maintenance::resolved_state(prj, &openecraft_analysis::checked_analysis(prj).issues, &ran);
+    if !ids.is_empty() {
+        ctx.beside_pages().edit(|prj| Ok(maintenance::remove_resolved_state(prj, &ids)))?;
+    }
+    Ok(json!({ "removed": ids, "accepted": ctx.project().check_settings.accepted.len() }))
 }
 
 #[cfg(test)]
