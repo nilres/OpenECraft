@@ -739,8 +739,8 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Плагин «Оформление листов» отключён
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
-The scheme needs a name	Для схемы требуется имя
 The reference drawing {} has no linked file	У опорного чертежа {} нет связанного файла
+The scheme needs a name	Для схемы требуется имя
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
