@@ -1915,6 +1915,7 @@ The macro box has no items left	Il riquadro macro non ha più elementi
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The operation journal cannot be written ({}): {}	Impossibile scrivere il giornale delle operazioni ({}): {}
 The option needs a name	L'opzione richiede un nome
 The page needs a number	La pagina richiede un numero
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	La pagina di {} è piena: il deviatore successivo del suo circuito deve essere disegnato sulla stessa pagina

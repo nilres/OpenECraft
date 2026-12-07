@@ -529,6 +529,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   operations in memory, turns read-only with a banner that says why, and writes them as soon as it can; a fold that
   fails, or a rename refused because another program holds the file (antivirus, search indexer, sync tools on
   Windows), is retried with backoff. Nothing confirmed is dropped.
+  Built (3.26 PR 1): the writer `store::journal` appends each transaction as a line (`engine::journal`) to
+  `journal/<client>-<date>-<session>.jsonl` on a thread of its own, flushes to the disk at least once a second,
+  keeps lines it cannot write in memory and reports read-only until they are written; a failed append goes on in a
+  new segment, so its half line stays a torn last line. No session feeds it yet, so the files are still written by
+  saves alone.
 
 ## Speed of the storage layer
 

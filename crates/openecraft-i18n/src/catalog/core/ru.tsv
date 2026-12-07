@@ -1915,6 +1915,7 @@ The macro box has no items left	В рамке макроса не осталос
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
 The option needs a name	Для опции требуется имя
 The page needs a number	Для листа требуется номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Страница {} заполнена: следующий выключатель его проходной схемы должен быть нарисован на той же странице

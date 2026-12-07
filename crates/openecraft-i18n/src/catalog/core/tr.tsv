@@ -1914,6 +1914,7 @@ The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
+The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The option needs a name	Seçenek için bir ad gerekli
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
