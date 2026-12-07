@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adresa serverului Vault, de ex. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
 Adds the definitions and schemes of a property library file to the project	Adaugă în proiect definițiile și schemele unui fișier de bibliotecă de proprietăți
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptați ca un proiect cu un format de fișier mai vechi să fie suprascris în cel actual; originalul se păstrează alături
+Agree to write over a project of an older file format at path; the original is kept beside it	Acceptați suprascrierea unui proiect cu un format de fișier mai vechi la path; originalul se păstrează alături
 All project files of a folder	Toate fișierele de proiect ale unui folder
 Also list the code of every object class	Listează și codul fiecărei clase de obiecte
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnează și fațetele: valorile grupelor, producătorilor, cataloagelor, ciclului de viață și datelor tehnice cu numărul lor
@@ -37,6 +39,7 @@ Comment stored in the archive	Comentariu stocat în arhivă
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Compară articolele proiectului cu serverul de articole: versiuni mai noi, articole în curs de retragere, scoase din fabricație și eliminate
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Export de conector în schimb: erp, pdm, plm, ecad, mcad, procurement, wiring_machine sau exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Se conectează la Autodesk Vault (Vault Data API, Vault Professional 2025.2 sau mai nou): se autentifică cu un cont Vault sau folosește un token de acces și afișează conexiunea
+Convert the archive with convert_project first	Convertiți mai întâi arhiva cu convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Convertește un proiect în formatul de fișier curent sau în altă formă de stocare: fișier de proiect, proiect divizat (un dosar pentru controlul versiunilor) sau arhivă
 Creates a new project (optionally the demo project) and saves it if a path is given	Creează un proiect nou (opțional proiectul demonstrativ) și îl salvează dacă se indică o cale
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Creează sau modifică un catalog pe serverul de articole (ID, nume, producător, versiune, descriere)
@@ -69,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Câmpul sau proprietatea
 File content instead of a file	Conținutul fișierului în locul unui fișier
 File id (see the attachments of parts_get)	ID fișier (vezi attachments din parts_get)
 File name in the vault	Numele fișierului în vault
+File of a project folder or split project	Fișier al unui dosar de proiect sau al unui proiect divizat
 File of the common ancestor (%O of git)	Fișierul strămoșului comun (%O din git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Fișierul celuilalt program, de ex. un proiect Elektroplanung (.epr)
 File of the other side (%B of git)	Fișierul celeilalte părți (%B din git)
@@ -77,8 +81,11 @@ File to embed	Fișier de încorporat
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Fișierul în care se salvează proiectul (.oec; .oecproj: un dosar de proiect; .oecp: un proiect divizat în dosarul fișierului)
 File to upload	Fișierul de încărcat
 File to write	Fișierul de scris
+Files of a project folder or split project, separated by ';'	Fișiere ale unui dosar de proiect sau ale unui proiect divizat, separate prin ';'
+Files that do not read as their type ({}): {}	Fișiere care nu se citesc ca tipul lor ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Găsește proiecte în baza de date de proiecte sau într-un folder: termeni separați prin ';', fiecare cheie=valoare, cheie~text sau text simplu
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Găsește elementele Vault ale articolelor proiectului (după numărul elementului sau proprietatea Part Number) și listează modificările ID-ului de articol, reviziei și stării ciclului de viață; cu apply sunt preluate
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Găsește fișierele și liniile unui dispozitiv: un identificator complet precum =PLANT+CAB1-K1 sau un identificator fără structură precum -K1 pentru fiecare dispozitiv cu acest nume
 Folder id (default root)	ID folder (implicit root)
 Folder with project files	Folder cu fișiere de proiect
 Folder with project files (instead of a database; default: the current folder)	Folder cu fișiere de proiect (în locul unei baze de date; implicit: folderul curent)
@@ -88,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Alți parame
 GSDML or ESI file	Fișier GSDML sau ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generează o pagină de schemă pentru fiecare dispozitiv planificat care are un macro de pagină și nu este încă în schemă
 Generates the pages of the report blocks again (replacing the pages they generated before)	Generează din nou paginile blocurilor de raport (înlocuind paginile generate anterior de acestea)
+Give a device tag	Indicați un identificator de dispozitiv
 Give either template or path	Indicați fie template, fie path
+Give the project (path) or its files (files)	Indicați proiectul (path) sau fișierele sale (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Acordă unui utilizator sau grup un rol pentru un producător (domeniu) al serverului de articole, cu deny îi retrage drepturile, cu revoke elimină atribuiri (numai administratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Height in mm; the image keeps its aspect ratio inside	Înălțime în mm; imaginea își păstrează proporțiile în interior
@@ -157,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciu
 Not a valid catalog: {}	Nu este un catalog valid: {}
 Not a valid part: {}	Nu este un articol valid: {}
 Not connected to a vault: use vault_connect first	Nu există conexiune la un vault: folosiți mai întâi vault_connect
+Not in the canonical form ({}): {}	Nu sunt în forma canonică ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nimic de modificat: indicați set, remove, replace sau rename
 Number of hits to skip	Număr de rezultate de omis
 Only show the changes, write nothing	Numai afișează modificările, nu scrie nimic
@@ -167,8 +177,9 @@ Only this device	Doar acest dispozitiv
 Only this further variant (default: the whole macro)	Doar această variantă suplimentară (implicit: întregul macro)
 Only those whose file changed since it was read (default: false)	Doar cele al căror fișier s-a modificat de la citire (implicit: false)
 Open (true) or close (false) the registration	Deschideți (true) sau închideți (false) înregistrarea
+Open it with upgrade and save it, or convert it with convert_project	Deschideți-l cu upgrade și salvați-l sau convertiți-l cu convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
-Opens a project file or archive (files of older versions are converted)	Deschide un fișier de proiect sau o arhivă (fișierele versiunilor mai vechi sunt convertite)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Deschide un fișier de proiect sau o arhivă (unul într-un format de fișier mai vechi se salvează doar cu upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Deschide fișierul de proiect al altui program, de ex. Elektroplanung (.epr), ca proiect nou; nu are fișier până când save_project primește o cale
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price sau Modified
@@ -199,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Fișierul de proiect care primește paginile
 Project file to write (default: the file itself; archives: next to it as .oec)	Fișierul de proiect de scris (implicit: fișierul însuși; arhive: alături, ca .oec)
 Project files, separated by ';'	Fișiere de proiect, separate prin ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Dosar de proiect, fișierul său .oecproj sau indexul unui proiect divizat (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Dosar de proiect, fișierul său .oecproj sau indexul unui proiect divizat (.oecp): toate fișierele sale
 Properties to remove, separated by ','	Proprietăți de eliminat, separate prin ','
 Properties to rename (old name: new name)	Proprietăți de redenumit (nume vechi: nume nou)
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
@@ -243,6 +256,7 @@ Server URL, e.g. http://127.0.0.1:8090	URL server, de ex. http://127.0.0.1:8090
 Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Stabilește o setare pentru fiecare proiect de pe acest computer: în fișierul de setări al utilizatorului, al stației de lucru sau al companiei (OPENECRAFT_COMPANY_SETTINGS); valoarea proprie a proiectului are prioritate
 Sets the parts server (URL and access token, or user and password) and shows its state	Setează serverul de articole (URL și token de acces sau utilizator și parolă) și afișează starea acestuia
 Settings scheme file (JSON)	Fișier de schemă de setări (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Afișează un fișier al unui dosar de proiect sau al unui proiect divizat cu numele după fiecare ID de obiect (identificator de dispozitiv și de cablu, numele paginii, numărul conductorului, identificator de structură)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Afișează un tabel (dispozitive, conexiuni, borne, cabluri, conectori, PLC, pagini sau articole) cu rândurile lui; cheia unui rând servește la modificarea lui
 Shows the changes of a part on the parts server, or the part as of one change	Afișează modificările unui articol pe serverul de articole sau articolul în starea de la o modificare
 Shows the favorites of the signed in user, optionally adding or removing a part	Afișează favoritele utilizatorului conectat, cu opțiunea de a adăuga sau elimina un articol
@@ -294,6 +308,7 @@ Unknown plugin: {}	Plugin necunoscut: {}
 Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Convertește un proiect dintr-un format de fișier mai vechi în cel actual; originalul se păstrează ca <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Utilizare: openecraft-cli [--project <fișier>] [--server <url>] [--token <token>] [--lang <cod>] [--plugins <folder>] <comandă> [--<parametru> <valoare>]…\n\nopenecraft-cli mcp        rulează un server Model Context Protocol pe stdin / stdout\nopenecraft-cli <comandă> --help   afișează parametrii unei comenzi\n\nComenzi:\n
 User defined properties (name: value; an empty value removes it)	Proprietăți definite de utilizator (nume: valoare; o valoare goală o elimină)
 User name to sign in with	Numele de utilizator pentru conectare
@@ -307,8 +322,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecproj (dosar de proiect într-un dosar propriu), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nu scrie nimic: listează fișierele care nu sunt în forma canonică și eșuează dacă există
 Writes the check scheme of the project (checks switched off, message levels) to a file	Scrie schema de verificare a proiectului (verificări dezactivate, niveluri de mesaj) într-un fișier
 Writes the embedded file of a document page	Scrie fișierul încorporat al unei pagini de document
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Scrie fișierele unui dosar de proiect sau ale unui proiect divizat în forma în care le scrie editorul, fără a schimba conținutul lor: o proprietate pe linie și, în fișierele pe care driverul de îmbinare le citește după tipul lor (pagini, dispozitive, cabluri, ...), cheile în ordinea scriitorului și valorile implicite omise. Pentru fișiere editate manual sau de un agent
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Scrie proiectul într-o arhivă (.oecz: proiect, manifest, fișiere încorporate, opțional un PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Scrie definițiile de proprietăți, definițiile de funcție și schemele proiectului ca fișier bibliotecă
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Scrie setările proiectului (numerotarea conductoarelor, potențiale, valori implicite și culori ale conductoarelor, marcare, valori implicite ale furtunurilor, referințe încrucișate, schemă de verificare) într-un fișier
@@ -317,12 +334,22 @@ csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad sau exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach are nevoie de adresa și tokenul editorului (setările asistentului IA): --attach <url> --token <token> sau OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN
+on page {}	pe pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nTransmite mesajele serverului MCP al editorului în execuție (adresa și tokenul în setările asistentului său IA, de asemenea OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN): agentul lucrează la proiectul deschis în editor.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nAfișează versiunea liniei de comandă (și --version sau -V)\n
+section {}	secțiunea {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo și redo funcționează doar într-o sesiune MCP: linia de comandă redeschide proiectul pentru fiecare comandă
 user or group	user sau group
 user, workstation or company	user, workstation sau company
+wire {} on page {}	conductorul {} pe pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: deschideți-l sau salvați-l cu upgrade pentru a-l scrie în formatul {} (originalul se păstrează alături)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: indicați upgrade pentru a-l suprascrie în formatul {} (originalul se păstrează alături)
+{} is no file of a project folder or split project	{} nu este un fișier al unui dosar de proiect sau al unui proiect divizat
+{} is no project folder or split project	{} nu este un dosar de proiect și nici un proiect divizat
 {} is not a device of the circuit	{} nu este un dispozitiv al circuitului
+{} on page {}	{} pe pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} a fost scris de o versiune mai veche: deschideți-l cu editorul sau cu linia de comandă și salvați-l o dată, apoi rulați fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}

@@ -215,13 +215,9 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
     let command = if sort {
         Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
     } else {
-        moved.and_then(|(i, up)| plugs::step(&session.prj, &plug, i, up)).map(|(pin, before)| {
-            let mut args = serde_json::json!({ "plug": plug, "pin": pin });
-            if let Some(b) = before {
-                args["before"] = b.into();
-            }
-            ("move_plug_pin", args)
-        })
+        moved
+            .and_then(|(i, up)| plugs::step(&session.prj, &plug, i, up))
+            .map(|(pin, before)| ("move_plug_pin", super::plugins_ui::move_args(serde_json::json!({ "plug": plug, "pin": pin }), before)))
     };
     let error = command.and_then(|(name, args)| super::plugins_ui::run_named(session, plugins, name, args).err());
     PlugsOut { diagram, jump, error }

@@ -13,8 +13,10 @@ impl App {
         let nets: Vec<&openecraft_core::netlist::Net> = units.iter().map(|n| &**n).filter(|n| !n.wires.is_empty() && !n.pins.is_empty()).collect();
         let numbered = nets.iter().filter(|n| !wirenum::number_of(&self.session.prj, n).is_empty()).count();
         let total = nets.len();
+        let mut settings = self.session.prj.wire_numbering.clone();
+        let can_number = self.plugins.command("renumber_wires").is_some();
         ui.scope(|ui| {
-            let s = &mut self.session.prj.legacy_mut().wire_numbering;
+            let s = &mut settings;
             for per in NumberPer::ALL {
                 ui.radio_value(&mut s.per, per, per.title());
             }
@@ -66,22 +68,30 @@ impl App {
                 NumberPer::Wire => tr_fmt!("{} of {} wires numbered", numbered, total),
             });
             ui.horizontal(|ui| {
-                number = ui.button(tr("Number wires")).clicked();
+                number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
                 remove = ui.button(tr("Remove numbers")).clicked();
             });
         });
+        if let Err(e) = open_numbering(&mut self.session, settings) {
+            self.notify(ctx, e);
+        }
         if number {
-            self.session.analysis_now(&self.plugins);
-            let n = wirenum::renumber(self.session.prj.legacy_mut(), &self.session.analysis.open, &self.session.analysis.netlist, self.numbering_overwrite);
-            let text = match self.session.prj.wire_numbering.per {
-                NumberPer::Connection => tr_fmt!("{} connections numbered", n),
-                NumberPer::Wire => tr_fmt!("{} wires numbered", n),
-            };
-            self.notify(ctx, text);
+            match number_wires(&mut self.session, &self.plugins, self.numbering_overwrite) {
+                Ok(n) => {
+                    let text = match self.session.prj.wire_numbering.per {
+                        NumberPer::Connection => tr_fmt!("{} connections numbered", n),
+                        NumberPer::Wire => tr_fmt!("{} wires numbered", n),
+                    };
+                    self.notify(ctx, text);
+                }
+                Err(e) => self.notify(ctx, e),
+            }
         }
         if remove {
-            let n = wirenum::clear(self.session.prj.legacy_mut(), self.numbering_overwrite);
-            self.notify(ctx, tr_fmt!("Numbers removed from {} wires", n));
+            match remove_numbers(&mut self.session, self.numbering_overwrite) {
+                Ok(n) => self.notify(ctx, tr_fmt!("Numbers removed from {} wires", n)),
+                Err(e) => self.notify(ctx, e),
+            }
         }
     }
 }

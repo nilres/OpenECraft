@@ -46,7 +46,7 @@ impl Project {
     }
 
     /// Tags that name a device: placed, unplaced and of the cabinet layouts.
-    pub(crate) fn device_tags(&self) -> BTreeSet<&str> {
+    pub fn device_tags(&self) -> BTreeSet<&str> {
         let placed = self.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.tag.as_str());
         placed.chain(self.unplaced_tags()).filter(|t| !t.is_empty()).collect()
     }

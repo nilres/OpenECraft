@@ -49,6 +49,7 @@ Breaking capacity of {} below the fault current at the origin	Отключающ
 Bridge	Мост
 Building	Здание
 Buildings	Здания
+Built-in scheme: copy it to change it.	Встроенная схема: чтобы изменить, скопируйте её.
 Bundles	Пучки
 Busbar	Шина
 Busbar holder	Держатель сборных шин
@@ -404,6 +405,7 @@ No page {}	Нет листа {}
 No part {}	Нет изделия {}
 No part {} in the project	Нет изделия {} в проекте
 No parts found	Изделия не найдены
+No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No protective measure of its own	Без собственной меры защиты
@@ -739,6 +741,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Плагин «Оформление листов» отключён
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
+The scheme needs a name	Для схемы требуется имя
 The reference drawing {} has no linked file	У опорного чертежа {} нет связанного файла
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
@@ -829,6 +832,7 @@ normal	обычный
 not bonded	не подключён
 not connected	не подключено
 open	открыто
+page {}	лист {}
 pcs	шт.
 portrait	книжная
 rejected	отклонено

@@ -103,13 +103,8 @@ pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Optio
     let before = before.map(designation).transpose()?;
     let mut blocks = order_blocks(prj, strip, &list);
     let Some(i) = blocks.iter().position(|b| b.contains(&label)) else { return Ok(()) };
-    if before.as_ref().is_some_and(|b| blocks[i].contains(b)) {
-        return Ok(());
-    }
-    let block = blocks.remove(i);
-    let at = before.and_then(|b| blocks.iter().position(|x| x.contains(&b))).unwrap_or(blocks.len());
-    if at != i {
-        blocks.insert(at, block);
+    let at = before.and_then(|b| blocks.iter().position(|x| x.contains(&b)));
+    if move_in_list(&mut blocks, i, at) {
         prj.strips.entry(strip.to_string()).or_default().order = blocks.concat();
     }
     Ok(())
@@ -123,13 +118,8 @@ pub fn step(prj: &Project, strip: &str, index: usize, up: bool) -> Option<(Strin
     let label = list.get(index)?.label.clone();
     let blocks = order_blocks(prj, strip, &list);
     let i = blocks.iter().position(|b| b.contains(&label))?;
-    let first = |k: usize| blocks.get(k).map(|b| b[0].clone());
-    if up {
-        Some((label, Some(first(i.checked_sub(1)?)?)))
-    } else {
-        blocks.get(i + 1)?;
-        Some((label, first(i + 2)))
-    }
+    let (_, before) = list_step(&(0..blocks.len()).collect::<Vec<_>>(), i, up)?;
+    Some((label, before.map(|k| blocks[k][0].clone())))
 }
 
 /// Levels of multi-level terminals: 1 (bottom) to 9.

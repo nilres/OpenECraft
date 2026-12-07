@@ -46,12 +46,12 @@ impl App {
         let searching = !self.insert_center.query.trim().is_empty();
         egui::ScrollArea::vertical().id_salt("insert_center").auto_shrink([false, false]).show(ui, |ui| {
             if !searching {
-                for (title, list) in [(tr("Favorites"), self.insert_center.favorites()), (tr("Recently used"), self.insert_center.recent())] {
+                for (title, list, favorites) in [(tr("Favorites"), self.insert_center.shown_favorites(|e| self.entry_texts(e).is_some()), true), (tr("Recently used"), self.insert_center.recent(), false)] {
                     if list.is_empty() {
                         continue;
                     }
                     ui.label(RichText::new(title).strong());
-                    self.entry_tiles(ui, &list, &mut pick);
+                    self.entry_tiles(ui, &list, favorites, &mut pick);
                     ui.separator();
                 }
             }
@@ -170,6 +170,9 @@ impl App {
         match pick {
             Some(Pick::Insert(e)) => self.insert_entry(e),
             Some(Pick::Favorite(e)) => self.insert_center.toggle_favorite(&e),
+            Some(Pick::MoveFavorite(key, before)) => {
+                self.insert_center.move_favorite(&key, before.as_deref());
+            }
             Some(Pick::Variant(number,key)) => self.arm_part(&number,Some(&key)),
             Some(Pick::Unplaced(u)) => {
                 self.set_tool(Tool::Place(u.symbol));
@@ -183,7 +186,7 @@ impl App {
     /// Entries as rows with a small preview; right click or the star adds a favorite.
     fn entry_rows(&self, ui: &mut egui::Ui, list: &[Entry], pick: &mut Option<Pick>) {
         if self.insert_center.tiles {
-            self.entry_tiles(ui, list, pick);
+            self.entry_tiles(ui, list, false, pick);
             return;
         }
         let active = match &self.editor.tool {
@@ -260,13 +263,15 @@ impl App {
         });
     }
 
-    /// Entries as tiles (favorites, recently used, tile view).
-    fn entry_tiles(&self, ui: &mut egui::Ui, list: &[Entry], pick: &mut Option<Pick>) {
+    /// Entries as tiles (favorites, recently used, tile view); the favorites move up and down
+    /// in their context menu.
+    fn entry_tiles(&self, ui: &mut egui::Ui, list: &[Entry], favorites: bool, pick: &mut Option<Pick>) {
+        let keys: Vec<String> = list.iter().map(Entry::key).collect();
         let columns = ((ui.available_width() + ui.spacing().item_spacing.x) / (64.0 + ui.spacing().item_spacing.x)).floor().max(1.0) as usize;
         let height = 40.0 + ui.spacing().item_spacing.y + 2.0 * egui::TextStyle::Small.resolve(ui.style()).size * 1.5;
         visible_rows(ui, height, list.len().div_ceil(columns), |ui, row| {
             ui.horizontal(|ui| {
-            for e in list.iter().skip(row * columns).take(columns) {
+            for (index, e) in list.iter().enumerate().skip(row * columns).take(columns) {
                 let Some((title, _, icon)) = self.entry_texts(e) else { continue };
                 ui.vertical(|ui| {
                     ui.set_width(64.0);
@@ -294,6 +299,15 @@ impl App {
                         if ui.button(if fav { tr("Remove from favorites") } else { tr("Add to favorites") }).clicked() {
                             *pick = Some(Pick::Favorite(e.clone()));
                             ui.close();
+                        }
+                        if favorites {
+                            for (up, title) in [(true, tr("Move up")), (false, tr("Move down"))] {
+                                let step = openecraft_core::model::list_step(&keys, index, up);
+                                if ui.add_enabled(step.is_some(), egui::Button::new(title)).clicked() {
+                                    *pick = step.map(|(key, before)| Pick::MoveFavorite(key, before));
+                                    ui.close();
+                                }
+                            }
                         }
                     });
                 });

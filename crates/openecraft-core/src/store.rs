@@ -57,7 +57,7 @@ pub struct Meta {
 /// The rows to change in one commit. Paths are those of the split format.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Changeset {
-    /// `pages/<id>.json`.
+    /// `pages/<id>.json` and `pages/<id>.graphics.json` (`storage::graphics`).
     pub pages: Files,
     /// The index and the `data/` files.
     pub records: Files,
@@ -65,6 +65,9 @@ pub struct Changeset {
     pub removed: BTreeSet<String>,
     /// `files/<sha256>.<ext>`: embedded files.
     pub files: Files,
+    /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
+    /// of `old`): a folder merges a copy another program changed with them record by record.
+    pub bases: Files,
 }
 
 impl Changeset {
@@ -76,15 +79,37 @@ impl Changeset {
     }
 
     /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
-    /// format, or with other rows (`storage::pages_stale`): every file is written.
+    /// format, or with other rows (`storage::pages_stale`): every file is written. For a store
+    /// without files of its own yet; a store that has files commits [`ProjectStore::changes`].
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
-        let (changed, kept) = storage::split_since_as(new, old, upgrade)?;
+        Changeset::between_in(old, new, upgrade, &storage::nothing_present)
+    }
+
+    /// [`Changeset::between_as`] for a store whose files `present` names: a large record keeps
+    /// the file of its own it has there (`storage::split_in`). [`ProjectStore::changes`].
+    pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
+        let (mut changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
         // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
-        let removed = match old {
-            Some(old) => storage::split(old)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
-            None => BTreeSet::new(),
-        };
-        let mut set = Changeset { removed, ..Default::default() };
+        let before = old.map(|old| storage::split_in(old, present)).transpose()?.unwrap_or_default();
+        let mut gone: BTreeSet<String> = before.keys().filter(|name| !changed.contains_key(*name) && !kept.covers(name)).cloned().collect();
+        // Files of the grouped kinds the store has that the split of `old` does not name: a copy of a
+        // record a merge left in another file, a record file of an older layout.
+        let projects: Vec<&Project> = old.into_iter().chain([new]).collect();
+        gone.extend(storage::grouped_leftovers(&projects, &changed, &kept).into_iter().filter(|name| present(name)));
+        // A group file whose last record went stays, empty (`storage::emptied_groups`).
+        let emptied = storage::emptied_groups(gone.iter(), &changed);
+        gone.retain(|name| !emptied.contains_key(name));
+        changed.extend(emptied);
+        let bases: Files = before.into_iter().filter(|(name, _)| storage::group_kind(name).is_some() && changed.contains_key(name)).collect();
+        // A page removed takes its graphics file along, also an empty one the split of `old` does not name.
+        let ids: BTreeSet<u64> = new.pages.iter().map(|pg| pg.id).collect();
+        gone.extend(old.iter().flat_map(|old| &old.pages).filter(|pg| !ids.contains(&pg.id)).map(|pg| storage::graphics::path(pg.id)));
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let page_stays = |page: &String| changed.contains_key(page) || kept.covers(page);
+        let (stay, removed): (Vec<String>, Vec<String>) = gone.into_iter().partition(|name| storage::graphics::page_file(name).is_some_and(|page| page_stays(&page)));
+        changed.extend(stay.into_iter().map(|name| (name, storage::graphics::empty_file())));
+        let removed: BTreeSet<String> = removed.into_iter().collect();
+        let mut set = Changeset { removed, bases, ..Default::default() };
         for (path, content) in changed {
             set.file_set(&path).insert(path, content);
         }
@@ -128,12 +153,19 @@ pub trait ProjectStore {
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
         let Loaded { project: old, conversion, .. } = self.load()?;
         let stale = conversion.converted() || self.pages_stale(&old)?;
-        self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
+        let changes = self.changes(Some(&old), prj, stale)?;
+        self.commit(&changes)
+    }
+
+    /// [`Changeset::between_as`] for this store: a large record keeps the file of its own it has
+    /// in the store (`storage::split_in`).
+    fn changes(&self, old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
+        Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
     }
 
     /// Whether the files of the store are of an older layout or format, or name other rows than `base`
     /// has (`storage::pages_stale`): the next commit writes every file. Ask once after the project was
-    /// read and pass the answer to [`Changeset::between_as`].
+    /// read and pass the answer to [`ProjectStore::changes`].
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {
         let (index, structures) = (self.read_file(storage::INDEX)?, self.read_file("data/structures.json")?);
         Ok(storage::pages_stale(index.as_deref(), structures.as_deref(), base))
@@ -176,14 +208,16 @@ impl Core {
     }
 
     fn apply(&mut self, changes: &Changeset) -> Revision {
-        for name in &changes.removed {
+        // The empty group files of a kind that has no records left go with its order.
+        let emptied = storage::groups_of_emptied_kinds(self.files.keys(), &changes.removed, &changes.records);
+        for name in changes.removed.iter().chain(&emptied) {
             self.files.remove(name);
         }
         for set in [&changes.pages, &changes.records, &changes.files] {
             self.files.extend(set.iter().map(|(path, content)| (path.clone(), content.clone())));
         }
         self.revision += 1;
-        self.last = Saved { changed: changes.removed.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
+        self.last = Saved { changed: changes.removed.len() + emptied.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
         self.revision
     }
 

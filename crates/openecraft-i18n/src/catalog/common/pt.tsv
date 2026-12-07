@@ -49,6 +49,7 @@ Breaking capacity of {} below the fault current at the origin	Capacidade de inte
 Bridge	Ponte
 Building	Edifício
 Buildings	Edifícios
+Built-in scheme: copy it to change it.	Esquema integrado: copie-o para alterá-lo.
 Bundles	Feixes
 Busbar	Barramento
 Busbar holder	Suporte de barramento
@@ -404,6 +405,7 @@ No page {}	Nenhuma página {}
 No part {}	Nenhuma peça {}
 No part {} in the project	Nenhuma peça {} no projeto
 No parts found	Nenhuma peça encontrada
+No planned device {}	Nenhum dispositivo planejado {}
 No plug {}	Nenhum plugue {}
 No project is open: use open_project or new_project first	Nenhum projeto está aberto: use primeiro open_project ou new_project
 No protective measure of its own	Sem medida de proteção própria
@@ -739,6 +741,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	O plugin Folhas está desativado
 The project changed: the simulation starts at rest again	O projeto foi alterado: a simulação recomeça em repouso
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
+The scheme needs a name	O esquema precisa de um nome
 The reference drawing {} has no linked file	O desenho de referência {} não tem arquivo vinculado
 The sign-in was cancelled	O login foi cancelado
 The template has no parameter {}	O modelo não tem o parâmetro {}
@@ -829,6 +832,7 @@ normal	normal
 not bonded	não equipotencializado
 not connected	não conectado
 open	aberto
+page {}	página {}
 pcs	un.
 portrait	retrato
 rejected	rejeitado

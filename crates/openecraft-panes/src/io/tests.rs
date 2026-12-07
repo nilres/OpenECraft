@@ -290,12 +290,46 @@ fn files_of_an_older_layout_the_project_did_not_change_are_left_as_they_are() {
     let new = split(&edited).unwrap();
     let (write, after) = folder_write("", "p.oecp", &old, new.clone());
     let Write::Folder { writes, guards, .. } = write else { unreachable!() };
-    // Only the page we changed: a change another program made to any other file but the
-    // index, which names the format, does not refuse the save.
-    let page = format!("pages/{}.json", prj.pages[1].id);
-    assert_eq!(writes, [(page.clone(), new[&page].clone())]);
-    assert_eq!(guards.iter().map(|g| g.path.as_str()).collect::<Vec<_>>(), [folder::JOURNAL, page.as_str(), "p.oecp"]);
+    // The pages, the index, the grouped records and the parts are written whole (a page file
+    // before layout 4 holds the graphics of the page too, a group file is read as one record
+    // before layout 5, a part is looked for by another name before layout 6); the other records
+    // only in their form are left: a change another program made to one of them does not refuse
+    // the save.
+    let whole = |name: &str| name.starts_with("pages/") || name == INDEX || openecraft_core::storage::group_kind(name).is_some() || name.starts_with("data/parts/");
+    let named = |path: &str| if path == "p.oecp" { INDEX.to_string() } else { path.to_string() };
+    assert!(writes.iter().any(|(path, _)| path == "p.oecp") && writes.iter().all(|(path, content)| whole(&named(path)) && new[&named(path)] == *content), "{writes:?}");
+    assert!(guards.iter().all(|g| g.path == folder::JOURNAL || whole(&named(&g.path))));
     for (name, content) in &old {
-        assert!(after[name] == if *name == page { new[&page].clone() } else { content.clone() }, "{name}");
+        assert!(after[name] == if whole(name) { new[name].clone() } else { content.clone() }, "{name}");
     }
+}
+
+#[test]
+fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
+    use openecraft_core::model::Shape;
+    use openecraft_core::storage::{graphics, join, split, INDEX};
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages[1].shapes.push(Shape { id, ..Default::default() });
+    // The files of layout 3: each page whole in its page file.
+    let mut old = split(&prj).unwrap();
+    for drawn in old.keys().filter(|name| name.ends_with(graphics::EXT)).cloned().collect::<Vec<_>>() {
+        let gfx: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&old.remove(&drawn).unwrap()).unwrap();
+        let page = drawn.replace(graphics::EXT, ".json");
+        let mut whole: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&old[&page]).unwrap();
+        whole.extend(gfx);
+        old.insert(page, serde_json::to_vec_pretty(&whole).unwrap());
+    }
+    let mut index: serde_json::Value = serde_json::from_slice(&old[INDEX]).unwrap();
+    index["layout"] = 3.into();
+    old.insert(INDEX.into(), serde_json::to_vec_pretty(&index).unwrap());
+    assert!(join(&old).unwrap().0 == prj);
+    // The drawing of a page deleted and nothing else: the shapes stay gone.
+    let mut edited = prj.clone();
+    edited.pages[1].shapes.clear();
+    let new = split(&edited).unwrap();
+    let (_, after) = folder_write("", "p.oecp", &old, new.clone());
+    assert!(join(&after).unwrap().0 == edited);
+    // No graphics file beside an index of layout 3.
+    assert!(after[INDEX] == new[INDEX]);
 }

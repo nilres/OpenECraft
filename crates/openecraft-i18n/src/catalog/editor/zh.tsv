@@ -298,7 +298,6 @@ Building {} at x {} m, z {} m	建筑物 {} 位于 x {} m，z {} m
 Building {} at x {} m, z {} m, turned {}°	建筑物 {} 位于 x {} m，z {} m，旋转 {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	建筑物 {} 位于 x {} m，z {} m，旋转 {}°：它位于场地边界之外
 Built-in frames cannot be changed; copy one to adapt it.	内置图框无法更改；请复制一个进行调整。
-Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Built-in title blocks are read only – use “Copy as new” to make your own.	内置标题栏为只读 – 使用“复制为新项”创建自己的标题栏。
 Bundle Ø	线束 Ø
 Bus	总线
@@ -1391,6 +1390,7 @@ Move left	左移
 Move left in the 3D view (held)	在 3D 视图中向左移动（按住）
 Move page down	下移页
 Move page up	上移页
+Move right	右移
 Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…
@@ -1745,7 +1745,6 @@ Pages and templates using the frame follow	使用该图框的页和模板随之�
 Pages of revision {}	修订 {} 的页
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
-Pages using it get the project default	使用它的页将获得项目默认值
 Pages, panel layout and plans	页面、安装板布局和平面图
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
 Pan the 3D view	平移 3D 视图
@@ -2232,6 +2231,7 @@ Section, exploded view and dimensions below belong to view 1.	下方的截面、
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
+Segment {} shares its id with another segment and cannot be changed here	规划段 {} 与另一规划段的 ID 相同，无法在此更改
 Segments	布线段
 Segregation	隔离
 Segregation factor	隔离系数
@@ -2570,14 +2570,17 @@ The page shown goes along with the request	显示的页随请求一起发送
 The page type, plot frame, title block, structure, description and the whole content are saved.	将保存页类型、图框、标题栏、结构、描述和全部内容。
 The pages are already in the order of their designation	页已按其标识排序
 The pages it generated stay	其生成的页保留
+The pages, page templates, plot frames and page types that chose it get the default	选择它的页、页模板、图框和页类型改用默认标题栏
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
 The plastic covers of all panels of the field grids of every enclosure	每个机柜区域网格中所有面板的塑料盖板
 The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
+The plugin of wiring is switched off	接线插件已关闭
 The point's coordinates in the coordinate reference system	该点在坐标参考系中的坐标
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
+The pre-planning plugin is switched off	预规划插件已关闭
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
@@ -2624,6 +2627,8 @@ The wires get the free cores of the cable in order (left to right)	导线按顺�
 The wires of the connection take these values again	连接的导线重新采用这些值
 Their places, sizes and busbars are set in the Buildings pane.	其位置、尺寸和母线在“建筑物”窗格中设置。
 Theme	主题
+There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
+There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
 Thickness	厚度
 Thinner air needs more air flow	空气越稀薄，所需风量越大
@@ -2926,7 +2931,6 @@ not translated into {}	未翻译为 {}
 only here: taking over removes it	仅此处有：采用后将移除
 only there: taking over adds it	仅对方有：采用后将添加
 own class	自有类别
-page {}	页 {}
 part number	部件编号
 part {} not found	未找到部件 {}
 per designation (&EFS/1 and &EMA/1)	按标识 (&EFS/1 和 &EMA/1)

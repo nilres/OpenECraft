@@ -188,6 +188,20 @@ fn exploded_symbols_keep_their_texts() {
     assert_eq!(exploded_texts, shown);
 }
 
+/// #577 review: colliding DXF names were numbered in the order of the layer list, so a
+/// move swapped them, and a returned DXF put the items on the other layer.
+#[test]
+fn moving_a_layer_keeps_the_dxf_names_of_layers_that_collide() {
+    let mut prj = Project::default();
+    for name in ["Notes_1", "Notes 1"] {
+        prj.layers.push(crate::graphics::Layer::new(name));
+    }
+    let before = exported_layers(&prj);
+    assert_eq!((before["user_notes_1"].as_str(), before["user_notes_1_2"].as_str()), ("Notes 1", "Notes_1"), "byte order");
+    crate::graphics::move_layer(&mut prj, "Notes 1", Some("Notes_1")).unwrap();
+    assert_eq!(exported_layers(&prj), before);
+}
+
 /// A page of the demo with the plan of a 10 m wall (layer WALLS) as reference drawing.
 fn page_on_plan() -> (crate::model::Project, usize, u64) {
     let mut prj = demo_project();

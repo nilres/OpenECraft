@@ -1564,6 +1564,34 @@ pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
     changed
 }
 
+/// Moves core `core` of cable `tag` before core `before`, or to the end (`None`); wires
+/// keep their cores, the next free core is taken in the new order. Cores are found
+/// without the blanks around them; a designation the cable has twice is refused, as it
+/// does not say which core is meant.
+pub fn move_cable_core(prj: &mut Project, tag: &str, core: &str, before: Option<&str>) -> Result<(), String> {
+    let cable = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
+    let mut cores = cable.core_list();
+    let index = |k: &str| match cores.iter().filter(|c| *c == k.trim()).count() {
+        0 => Err(tr_fmt!("No core {} on cable {}", k, tag)),
+        1 => Ok(cores.iter().position(|c| c == k.trim()).unwrap_or_default()),
+        _ => Err(tr_fmt!("Core {} occurs more than once on cable {}", k.trim(), tag)),
+    };
+    let i = index(core)?;
+    let at = before.map(index).transpose()?;
+    if move_in_list(&mut cores, i, at) {
+        cable.cores = cores.join(" ");
+    }
+    Ok(())
+}
+
+/// Where the up and down buttons move core `i` of `cores` ([`list_step`]); `None` also when
+/// the core or the one to put it before has a designation the cable has twice
+/// ([`move_cable_core`] refuses those).
+pub fn core_step(cores: &[String], i: usize, up: bool) -> Option<(String, Option<String>)> {
+    let unique = |k: &String| cores.iter().filter(|c| *c == k).count() == 1;
+    list_step(cores, i, up).filter(|(core, before)| unique(core) && before.as_ref().is_none_or(unique))
+}
+
 /// Assigns wires of a page to the free cores of a cable in order (left to right,
 /// top to bottom). The wires of one connection (joined at their ends) share a core,
 /// also one they already have of the cable. Returns the number of wires that got a

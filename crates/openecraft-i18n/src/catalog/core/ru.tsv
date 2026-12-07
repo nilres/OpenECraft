@@ -38,6 +38,7 @@ A section number must not be empty or contain a dot	Номер раздела н
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с пуском в звезде и работой в треугольнике: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трёхфазный двигатель с прямым включением: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору схема клемм, список соединений, список устройств и спецификация
+A title block needs a name	Основной надписи нужно имя
 A value expected at the end of the program	В конце программы ожидается значение
 A value expected instead of {}	Вместо {} ожидается значение
 A variable needs a name	Переменной нужно имя
@@ -348,6 +349,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Медная ши
 Copper bar {}: {} mm are too thick for {}	Медная шина {}: толщина {} мм слишком велика для {}
 Copper bar {}: {} segments need {} bends	Медная шина {}: для участков ({}) требуется гибов: {}
 Copper-bonded steel	Омеднённая сталь
+Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там
@@ -1108,11 +1110,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральны
 New own item of the visual inspection	Новый собственный пункт осмотра
 Nibbling	Высечка
 No connection {}	Нет соединения {}
+No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
 No known column in the header row	В строке заголовка нет известных столбцов
+No layer {}	Нет слоя {}
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
 No page with id {}	Нет листа с идентификатором {}
@@ -1924,6 +1928,7 @@ The project folder holds a backup of {}: {}	В папке проекта ест�
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no panel layout	В проекте нет компоновки шкафа
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
+The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
 The project was written by a newer version (file layout {})	Проект записан более новой версией (структура файлов {})
 The property needs a name	Для свойства требуется имя
 The protective measure is SELV, PELV, electrical separation or none, not {}	Мера защиты: БСНН, ЗСНН, электрическое разделение или нет, а не {}
@@ -1936,7 +1941,6 @@ The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The row lies on a released page	Строка находится на выпущенном листе
-The scheme needs a name	Для схемы требуется имя
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя
@@ -2301,6 +2305,7 @@ yellow	жёлтый
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is above the last step	{} выше последней ступени
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку
 {} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
@@ -2308,6 +2313,8 @@ yellow	жёлтый
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
+{} is not a column of the report	{} не является столбцом отчёта
+{} is not a column of the scheme	{} не является столбцом схемы
 {} is not a name	{} не является именем
 {} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}

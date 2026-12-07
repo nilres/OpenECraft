@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bygning {} ved x {} m, z {} m, drejet {}°: den står uden for grundgrænsen
 Built-in frames cannot be changed; copy one to adapt it.	Indbyggede rammer kan ikke ændres; kopiér en for at tilpasse den.
-Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Indbyggede tegningshoveder er skrivebeskyttede – brug »Kopiér som ny« for at lave dit eget.
 Bundle Ø	Bundt-Ø
 Bus	Bus
@@ -1414,6 +1413,7 @@ Move left	Flyt til venstre
 Move left in the 3D view (held)	Flyt til venstre i 3D-visningen (hold nede)
 Move page down	Flyt side ned
 Move page up	Flyt side op
+Move right	Flyt til højre
 Move right in the 3D view (held)	Flyt til højre i 3D-visningen (hold nede)
 Move selection by	Flyt markeringen med
 Move selection by…	Flyt markeringen med…
@@ -1774,7 +1774,6 @@ Pages and templates using the frame follow	Sider og skabeloner, der bruger ramme
 Pages of revision {}	Sider i revision {}
 Pages of the selected block	Siderne i den valgte blok
 Pages sorted by designation	Sider sorteret efter betegnelse
-Pages using it get the project default	Sider, der bruger den, får projektstandarden
 Pages, panel layout and plans	Sider, tavlelayout og planer
 Pairs in schematic order (1-2, 3-4 …)	Par i diagramrækkefølge (1-2, 3-4 …)
 Pan the 3D view	Panorer 3D-visningen
@@ -2269,6 +2268,7 @@ Section, exploded view and dimensions below belong to view 1.	Snit, sprængt vis
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment {}	Segment {}
+Segment {} shares its id with another segment and cannot be changed here	Segment {} har samme id som et andet segment og kan ikke ændres her
 Segments	Afsnit
 Segregation	Adskillelse
 Segregation factor	Adskillelsesfaktor
@@ -2613,14 +2613,17 @@ The page shown goes along with the request	Den viste side følger med anmodninge
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
 The pages are already in the order of their designation	Siderne er allerede i rækkefølge efter deres betegnelse
 The pages it generated stay	De sider, den har genereret, bevares
+The pages, page templates, plot frames and page types that chose it get the default	Sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
+The plugin of wiring is switched off	Ledningsføringens plugin er slået fra
 The point's coordinates in the coordinate reference system	Punktets koordinater i referencesystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
+The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
@@ -2667,6 +2670,8 @@ The wires get the free cores of the cable in order (left to right)	Ledningerne f
 The wires of the connection take these values again	Forbindelsens ledninger overtager disse værdier igen
 Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer, mål og skinner indstilles i ruden Bygninger.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
+There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:
 Thickness	Tykkelse
 Thinner air needs more air flow	Tyndere luft kræver større luftstrøm
@@ -2974,7 +2979,6 @@ not translated into {}	ikke oversat til {}
 only here: taking over removes it	kun her: Overtagelse fjerner det
 only there: taking over adds it	kun der: Overtagelse tilføjer det
 own class	egen klasse
-page {}	side {}
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet
 per designation (&EFS/1 and &EMA/1)	pr. betegnelse (&EFS/1 og &EMA/1)

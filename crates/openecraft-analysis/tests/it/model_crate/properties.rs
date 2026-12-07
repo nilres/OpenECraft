@@ -141,6 +141,8 @@ fn values_are_checked_and_normalised() {
     let d = |key: &str| builtin_def(key).unwrap();
     assert_eq!(d("device.poles").check(" 3 ").unwrap(), "3");
     assert!(d("device.poles").check("three").is_err());
+    assert!(d("device.rated_current").check("nan").is_err());
+    assert!(d("device.rated_current").check("inf").is_err());
     assert_eq!(d("device.rated_current").check("2,5").unwrap(), "2.5");
     assert_eq!(d("device.safety_relevant").check("yes").unwrap(), "true");
     assert!(d("device.safety_relevant").check("maybe").is_err());
@@ -213,6 +215,10 @@ fn model_fields_are_read_and_written() {
 
     let cable = Object::Cable("-W1".into());
     set(&mut prj, &cable, "cable.length", "12.5").unwrap();
+    assert_eq!(prj.cables[0].length, 12.5);
+    for odd in ["nan", "NaN", "inf", "-inf"] {
+        assert!(set(&mut prj, &cable, "cable.length", odd).is_err(), "{odd}");
+    }
     assert_eq!(prj.cables[0].length, 12.5);
     set(&mut prj, &Object::Project, "project.name", "Plant 7").unwrap();
     assert_eq!(prj.info.name, "Plant 7");

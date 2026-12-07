@@ -93,6 +93,7 @@ Both classes are needed	Molemmat luokat tarvitaan
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Rakennus (sijainti, esim. +B1); ilman rakennusta ja kattoa: maa-asennettu kenttä tontilla
 Building (location, e.g. +B1); without it: all buildings	Rakennus (sijainti, esim. +B1); ilman: kaikki rakennukset
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Laitoksen rakennukset kerroksineen, kuiluineen, portaineen ja aurinkopaneelikenttäisine katoineen, maadoituselektrodeineen ja ukkossuojauksineen, kerrosten huoneineen ja rakennusten välisine yhteyksineen
+Built-in report, e.g. device_list	Sisäinen raportti, esim. device_list
 Bus system name	Väyläjärjestelmän nimi
 Bus system name, e.g. PN/IE_1	Väyläjärjestelmän nimi, esim. PN/IE_1
 Busbar machine program (CSV)	Kiskontyöstökoneen ohjelma (CSV)
@@ -139,6 +140,10 @@ Colour as #RRGGBB	Väri muodossa #RRGGBB
 Column and row strips	Sarake- ja rivinauhat
 Column mapping {field code: column name}	Sarakemääritys {kenttäkoodi: sarakkeen nimi}
 Column name, e.g. Description	Sarakkeen nimi, esim. Description
+Column to move (its header)	Siirrettävä sarake (sen otsikko)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Sarake, jonka eteen se sijoitetaan; ilman: loppuun
+Column {} is listed twice	Sarake {} on lueteltu kahdesti
 Columns of the pattern	Kuvion sarakkeet
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Johtava runko, joka on liitettävä potentiaalintasaukseen
@@ -157,6 +162,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopioi kohteita useita kertoja kiinteällä etäisyydellä; laitteet saavat uudet tunnukset, riviliittimet uudet numerot
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopioi kohteet niihin asennettuine kohteineen pinnan kohtaan x / y, myös toiseen koteloon; laitteet jätetään pois (laite sijoitetaan vain kerran)
 Copper bar cutting list	Kuparikiskojen leikkuuluettelo
+Core designation	Johtimen nimitys
+Core designation to put it before; without it: at the end	Sen johtimen nimitys, jonka eteen se sijoitetaan; ilman: loppuun
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
 Correction of the time estimate	Aika-arvion korjaus
@@ -218,7 +225,7 @@ Deletes a page template of the project	Poistaa projektin sivumallin
 Deletes a plot frame of the project that no page uses	Poistaa projektin piirustuskehyksen, jota mikään sivu ei käytä
 Deletes a potential definition	Poistaa potentiaalin määrityksen
 Deletes a simulation scenario	Poistaa simulaatioskenaarion
-Deletes a title block of the project; pages using it get the project default	Poistaa projektin nimiön; sitä käyttävät sivut saavat projektin oletuksen
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Poistaa projektin nimiön; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
 Deletes a work area	Poistaa työalueen
 Deletes symbols, wires, texts and shapes	Poistaa symboleja, johtoja, tekstejä ja muotoja
 Depth in mm	Syvyys millimetreinä
@@ -444,6 +451,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Kieli, jolla projektin tekstit on kirjoitettu, esim. en
 Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
 Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
+Layer name	Tason nimi
+Layer to put it before; without it: at the end	Taso, jonka eteen se sijoitetaan; ilman: loppuun
 Layers not to print, separated by commas (* for all)	Tasot, joita ei tulosteta, pilkuilla erotettuina (* kaikille)
 Layers to hide, separated by commas (* for all)	Piilotettavat tasot, pilkuilla erotettuina (* kaikille)
 Layers to print, separated by commas (* for all)	Tulostettavat tasot, pilkuilla erotettuina (* kaikille)
@@ -573,8 +582,12 @@ Mounting height above the floor in mm (default: that of the part)	Asennuskorkeus
 Mounting plane: its name or its number in the cabinet (1 is the first)	Asennustaso: sen nimi tai numero kaapissa (1 on ensimmäinen)
 Mounting plate size as width and height; empty object restores the centred plate	Asennuslevyn koko leveytenä ja korkeutena; tyhjä objekti palauttaa keskitetyn levyn
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Siirtää merkintäskeeman sarakkeen toisen sarakkeen eteen; viety merkintä noudattaa tätä järjestystä
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Siirtää johdon, kaapelin tai putken reitin ohjauspistettä; reititys ilmoittaa virheestä, jos reittiä ei voi ohjata sen kautta
+Moves a core of a cable before another core; wires keep their cores	Siirtää kaapelin johtimen toisen johtimen eteen; johdot pitävät johtimensa
+Moves a layer before another layer; the order is the one of the layer list	Siirtää tason toisen tason eteen; järjestys on tasoluettelon järjestys
 Moves a pin of a plug before another pin; nothing is renumbered	Siirtää pistoliittimen nastan toisen nastan eteen; mitään ei numeroida uudelleen
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Siirtää raporttilomakkeen näytetyn sarakkeen toisen näytetyn sarakkeen eteen; piilotetut sarakkeet pysyvät piilossa
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Siirtää rakennetunnusta oman tasonsa tunnusten kesken tai sivuaspektin koodia koodien kesken; mitään ei numeroida uudelleen
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Siirtää riviliittimen saman riman toisen riviliittimen eteen; rimassa, jonka symboleilla on kerroksia, koko lohko siirtyy; mitään ei numeroida uudelleen
 Moves an air-termination rod, changes its height, renames or removes it	Siirtää ukkosenjohdatintankoa, muuttaa sen korkeutta, nimeää sen uudelleen tai poistaa sen
@@ -601,8 +614,10 @@ Name of the mounting plane	Asennustason nimi
 Name of the page	Sivun nimi
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Paikkamerkin nimi, esim. POWER_KW merkinnälle {POWER_KW}: kirjaimet, numerot ja _
 Name of the prompt	Kehotteen nimi
+Name of the report scheme (empty: the standard form of the report)	Raporttimallin nimi (tyhjä: raportin vakiolomake)
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
+Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (with page_type: empty removes the choice)	Nimiön nimi (page_type-arvon kanssa: tyhjä poistaa valinnan)
@@ -616,6 +631,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natiivi makro JSON-muodossa tai makrokirjasto (JSON), jossa makro annetaan nimellä
 New device tag	Uusi laitetunnus
 New identifier	Uusi tunnus
+New name of the title block	Nimiön uusi nimi
 New page name	Uusi sivun nimi
 New parent segment (empty: top level)	Uusi ylätason segmentti (tyhjä: ylin taso)
 New value	Uusi arvo
@@ -639,7 +655,6 @@ No item {}	Ei kohdetta {}
 No motion named {}	Ei liikettä nimeltä {}
 No page template named {}	Ei sivumallia nimeltä {}
 No panel item with id {}	Asennusosaa tunnuksella {} ei ole
-No planned device {}	Suunniteltua laitetta {} ei ole
 No plot frame named {}	Ei piirustuskehystä nimeltä {}
 No potential definition {}	Ei potentiaalin määritystä {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
@@ -832,7 +847,7 @@ Project languages, dictionary and translations	Projektin kielet, sanasto ja kä�
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
-Projects of other programs opened as a project: Elektroplanung (.epr)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property key	Ominaisuusavain
@@ -863,6 +878,7 @@ Remove the scheme from the project	Poista skeema projektista
 Remove unused definitions (default: false)	Poista käyttämättömät määritykset (oletus: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Poistaa johdon, kaapelin tai putken reitin ohjauspisteen tai kaikki
 Removes a copper bar	Poistaa kuparikiskon
+Removes a layer; its items move to the default layer	Poistaa tason; sen kohteet siirtyvät oletustasolle
 Removes a mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Poistaa solmun (osuuksineen ja sijoituksineen), osuuden, sijoituksen, ääriviivan, potentiaalintasausjohtimen tai tarvikkeen
 Removes a parameter or formula of the template	Poistaa mallin parametrin tai kaavan
@@ -883,7 +899,9 @@ Removes the project's value, so the setting resolves from the level above	Poista
 Removes the rule	Poistaa säännön
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
+Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat
 Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replacement	Korvaava teksti

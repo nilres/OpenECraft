@@ -90,6 +90,7 @@ Both classes are needed	需要两个类别
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建筑物（位置，例如 +B1）；未给出建筑物和屋顶时：场地上的地面阵列
 Building (location, e.g. +B1); without it: all buildings	建筑（位置，例如 +B1）；不指定：所有建筑
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	设施的建筑物，包括楼层、竖井、楼梯和带光伏阵列的屋顶、接地极和防雷、楼层上的房间以及建筑物之间的连接
+Built-in report, e.g. device_list	内置报表，例如 device_list
 Bus system name	总线系统名称
 Bus system name, e.g. PN/IE_1	总线系统名称，例如 PN/IE_1
 Busbar machine program (CSV)	母线加工机程序 (CSV)
@@ -136,6 +137,10 @@ Colour as #RRGGBB	颜色，格式 #RRGGBB
 Column and row strips	列和行条
 Column mapping {field code: column name}	列映射 {字段代码: 列名}
 Column name, e.g. Description	列名，例如 Description
+Column to move (its header)	要移动的列（其标题）
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	要移动的列：Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	要放在其前面的列；省略：放在末尾
+Column {} is listed twice	列 {} 列出了两次
 Columns of the pattern	阵列的列数
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列，以逗号分隔：Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	需要等电位联结的导电框架
@@ -154,6 +159,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	以固定距离多次复制元素；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
 Copper bar cutting list	铜排下料清单
+Core designation	芯线标识
+Core designation to put it before; without it: at the end	要放在其前面的芯线标识；省略：放在末尾
 Corner points in metres	角点，单位为米
 Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Correction of the time estimate	时间估算修正
@@ -215,7 +222,7 @@ Deletes a page template of the project	删除项目的页模板
 Deletes a plot frame of the project that no page uses	删除项目中没有页使用的图框
 Deletes a potential definition	删除电位定义
 Deletes a simulation scenario	删除仿真场景
-Deletes a title block of the project; pages using it get the project default	删除项目的标题栏；使用它的页改用项目默认标题栏
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	删除项目的标题栏；选择它的页、页模板、图框和页类型改用默认标题栏
 Deletes a work area	删除工作区
 Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Depth in mm	深度 (mm)
@@ -438,6 +445,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
 Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Layer name	图层名称
+Layer to put it before; without it: at the end	要放在其前面的图层；省略：放在末尾
 Layers not to print, separated by commas (* for all)	不打印的图层，以逗号分隔（* 表示全部）
 Layers to hide, separated by commas (* for all)	要隐藏的图层，以逗号分隔（* 表示全部）
 Layers to print, separated by commas (* for all)	要打印的图层，以逗号分隔（* 表示全部）
@@ -566,8 +575,12 @@ Mounting height above the floor in mm (default: that of the part)	距地面的�
 Mounting plane: its name or its number in the cabinet (1 is the first)	安装平面：其名称或在机柜中的编号（1 为第一个）
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	将标记方案的一列移到另一列之前；导出的标记按此顺序排列
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	移动导线、电缆或管子布线的一个控制点；布线无法经过该点时会报告错误
+Moves a core of a cable before another core; wires keep their cores	将电缆的一根芯线移到另一根芯线之前；导线保留其芯线
+Moves a layer before another layer; the order is the one of the layer list	将图层移到另一个图层之前；顺序即图层列表的顺序
 Moves a pin of a plug before another pin; nothing is renumbered	将插头的一个引脚移到另一个引脚之前；不重新编号
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	将报表表单中显示的一列移到另一显示列之前；隐藏的列保持隐藏
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	将端子移到其端子排中另一个端子之前；在符号上带有层的端子排中整个块一起移动；不重新编号
 Moves an air-termination rod, changes its height, renames or removes it	移动接闪杆，更改其高度，重命名或删除
@@ -594,8 +607,10 @@ Name of the mounting plane	安装平面的名称
 Name of the page	页名称
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	占位符名称，例如 POWER_KW 对应 {POWER_KW}：字母、数字和 _
 Name of the prompt	提示词名称
+Name of the report scheme (empty: the standard form of the report)	报表方案名称（空：报表的标准表单）
 Name of the safety function to remove	要移除的安全功能的名称
 Name of the scenario	场景名称
+Name of the scheme (empty: the selected one)	方案名称（空：所选方案）
 Name of the segment	规划段名称
 Name of the title block	标题栏名称
 Name of the title block (with page_type: empty removes the choice)	标题栏名称（与 page_type 一起使用时：空 = 删除选择）
@@ -609,6 +624,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	原生宏 JSON，或按名称指定宏的宏库（JSON）
 New device tag	新设备标识符
 New identifier	新标识符
+New name of the title block	标题栏的新名称
 New page name	新页名
 New parent segment (empty: top level)	新的上级规划段（留空：顶层）
 New value	新值
@@ -632,7 +648,6 @@ No item {}	没有元素 {}
 No motion named {}	没有名为 {} 的运动
 No page template named {}	没有名为 {} 的页模板
 No panel item with id {}	不存在 ID 为 {} 的布局元件
-No planned device {}	已规划设备 {} 不存在
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
@@ -824,7 +839,7 @@ Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
 Project templates	项目模板
-Projects of other programs opened as a project: Elektroplanung (.epr)	作为项目打开的其他程序的项目：Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	作为项目打开的其他程序的项目：Elektroplanung (.epr)，EPLAN 项目导出文件 (.epj)
 Prompts	提示词
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
@@ -855,6 +870,7 @@ Remove the scheme from the project	从项目中删除该方案
 Remove unused definitions (default: false)	移除未使用的定义（默认：false）
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
 Removes a copper bar	删除铜排
+Removes a layer; its items move to the default layer	移除图层；其元素将移到默认图层
 Removes a mounting plane with everything mounted on it	删除安装平面及其上安装的所有内容
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	删除节点（连同其布线段和放置）、布线段、放置、轮廓、等电位联结导体或附件
 Removes a parameter or formula of the template	删除模板的参数或公式
@@ -875,7 +891,9 @@ Removes the project's value, so the setting resolves from the level above	删除
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
 Renames a device with all its functions	重命名设备及其所有功能
+Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
 Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题
 Replacement	替换内容

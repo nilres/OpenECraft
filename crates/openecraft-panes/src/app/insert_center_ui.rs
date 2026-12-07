@@ -20,6 +20,8 @@ impl Entry {
 pub enum Pick {
     Insert(Entry),
     Favorite(Entry),
+    /// A favorite and the one to put it before (`None`: the end).
+    MoveFavorite(String, Option<String>),
     Variant(String, String),
     Unplaced(openecraft_core::unplaced::Unplaced),
 }

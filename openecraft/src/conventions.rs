@@ -103,6 +103,7 @@ pub const CORE_FAMILY: &[&str] = &[
     "openecraft-freecad",
     "openecraft-aml",
     "openecraft-epr",
+    "openecraft-epj",
     "openecraft-dxf",
     "openecraft-harness-formats",
     "openecraft-integration",

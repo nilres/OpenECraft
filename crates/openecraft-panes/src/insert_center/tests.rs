@@ -169,3 +169,60 @@ fn search_finds_abbreviations_and_synonyms() {
     let groups = symbol_groups(&Project::default(), &PartsDb { parts: vec![] }, &ic);
     assert!(groups.iter().flat_map(|g| &g.entries).any(|e| *e == Entry::Symbol("rcd4".into())));
 }
+
+fn three_favorites() -> InsertCenter {
+    InsertCenter { favorites: vec!["symbol:coil".into(), "macro:M1".into(), "part:P1".into()], ..Default::default() }
+}
+
+#[test]
+fn a_moved_favorite_keeps_its_place_in_the_storage_json() {
+    let mut ic = three_favorites();
+    assert!(ic.move_favorite("part:P1", Some("symbol:coil")));
+    let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
+    assert_eq!(stored.favorites, ["part:P1", "symbol:coil", "macro:M1"]);
+    assert!(ic.move_favorite("part:P1", None));
+    assert_eq!(ic.favorites, ["symbol:coil", "macro:M1", "part:P1"]);
+    assert!(!ic.move_favorite("part:P9", None), "not a favorite");
+    assert!(!ic.move_favorite("part:P1", Some("part:P9")), "before one that is no favorite");
+}
+
+#[test]
+fn moving_the_first_favorite_up_and_the_last_down_changes_nothing() {
+    let mut ic = three_favorites();
+    let keys = ic.favorites.clone();
+    assert_eq!(openecraft_core::model::list_step(&keys, 0, true), None);
+    assert_eq!(openecraft_core::model::list_step(&keys, 2, false), None);
+    // The step of the menu: the last one down is the end it is at already.
+    assert!(!ic.move_favorite("part:P1", None));
+    assert!(!ic.move_favorite("symbol:coil", Some("symbol:coil")));
+    assert_eq!(ic, three_favorites());
+}
+
+#[test]
+fn export_and_import_keep_the_order() {
+    let mut ic = three_favorites();
+    ic.move_favorite("macro:M1", Some("symbol:coil"));
+    let json = ic.favorites_json();
+    let mut other = InsertCenter::default();
+    assert_eq!(other.import_favorites(&json), Ok(3));
+    assert_eq!(other.favorites, ["macro:M1", "symbol:coil", "part:P1"]);
+}
+
+/// #593 review: the steps went over favorites the Insert center does not show (a symbol of
+/// another project, a part not reachable), so a click changed nothing visible.
+#[test]
+fn favorites_step_over_the_shown_ones_and_the_hidden_ones_keep_their_place() {
+    let mut ic = InsertCenter { favorites: vec!["symbol:A".into(), "symbol:X".into(), "symbol:B".into()], ..Default::default() };
+    let shown = |ic: &InsertCenter| ic.shown_favorites(|e| *e != Entry::Symbol("X".into())).iter().map(Entry::key).collect::<Vec<_>>();
+    let keys = shown(&ic);
+    assert_eq!(keys, ["symbol:A", "symbol:B"]);
+    assert_eq!(openecraft_core::model::list_step(&keys, 1, false), None, "B is the last one shown");
+    let (key, before) = openecraft_core::model::list_step(&keys, 1, true).unwrap();
+    assert!(ic.move_favorite(&key, before.as_deref()));
+    assert_eq!(shown(&ic), ["symbol:B", "symbol:A"]);
+    assert_eq!(ic.favorites, ["symbol:B", "symbol:A", "symbol:X"]);
+    let (key, before) = openecraft_core::model::list_step(&shown(&ic), 0, false).unwrap();
+    assert!(ic.move_favorite(&key, before.as_deref()));
+    assert_eq!(shown(&ic), ["symbol:A", "symbol:B"]);
+    assert!(ic.favorites.contains(&"symbol:X".to_string()));
+}

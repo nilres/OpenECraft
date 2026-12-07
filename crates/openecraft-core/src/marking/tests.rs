@@ -138,3 +138,23 @@ fn columns_and_categories_parse_their_codes() {
     assert!(Category::ALL.iter().all(|c| Category::parse(c.code()) == Some(*c)));
     assert_eq!(Category::parse("plug"), None);
 }
+
+#[test]
+fn a_moved_marking_column_changes_the_export_order() {
+    let (prj, an) = demo();
+    let markers = markers(&prj, &an.connections);
+    let mut s = Scheme { name: "Own".into(), columns: vec![Column::Material, Column::Text, Column::Count], ..Scheme::default() };
+    move_column(&mut s, Column::Count, Some(Column::Material)).unwrap();
+    assert_eq!(s.columns, vec![Column::Count, Column::Material, Column::Text]);
+    assert!(text(&markers, &s).trim_start_matches('\u{feff}').starts_with("Count;Material;Text\n"));
+    move_column(&mut s, Column::Count, None).unwrap();
+    assert_eq!(s.columns, vec![Column::Material, Column::Text, Column::Count]);
+}
+
+#[test]
+fn move_column_refuses_a_column_not_in_the_scheme() {
+    let mut s = Scheme { name: "Own".into(), columns: vec![Column::Material, Column::Text], ..Scheme::default() };
+    assert!(move_column(&mut s, Column::Group, None).is_err());
+    assert!(move_column(&mut s, Column::Text, Some(Column::Group)).is_err());
+    assert_eq!(s.columns, vec![Column::Material, Column::Text]);
+}

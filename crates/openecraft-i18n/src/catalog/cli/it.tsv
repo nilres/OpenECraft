@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Indirizzo del server Vault, ad es. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds the definitions and schemes of a property library file to the project	Aggiunge al progetto le definizioni e gli schemi di un file di libreria di proprietà
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Accettare che un progetto di un vecchio formato di file venga sovrascritto in quello attuale; l'originale viene conservato accanto
+Agree to write over a project of an older file format at path; the original is kept beside it	Accettare che un progetto di un vecchio formato di file in path venga sovrascritto; l'originale viene conservato accanto
 All project files of a folder	Tutti i file di progetto di una cartella
 Also list the code of every object class	Elenca anche il codice di ogni classe di oggetti
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Restituisci anche i facet: valori di gruppi, produttori, cataloghi, ciclo di vita e dati tecnici con il relativo conteggio
@@ -37,6 +39,7 @@ Comment stored in the archive	Commento salvato nell'archivio
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Confronta gli articoli del progetto con il server articoli: versioni più recenti, articoli in dismissione, fuori produzione e rimossi
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Esportazione tramite connettore invece: erp, pdm, plm, ecad, mcad, procurement, wiring_machine o exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Si connette ad Autodesk Vault (Vault Data API, Vault Professional 2025.2 o successivo): accede con un account Vault o usa un token di accesso e mostra la connessione
+Convert the archive with convert_project first	Converti prima l'archivio con convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converte un progetto nel formato di file attuale o in un'altra forma di archiviazione: file di progetto, progetto suddiviso (una cartella per il controllo di versione) o archivio
 Creates a new project (optionally the demo project) and saves it if a path is given	Crea un nuovo progetto (facoltativamente il progetto demo) e lo salva se viene indicato un percorso
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Crea o modifica un catalogo sul server articoli (ID, nome, produttore, versione, descrizione)
@@ -69,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Campo o proprietà il cu
 File content instead of a file	Contenuto del file invece di un file
 File id (see the attachments of parts_get)	ID file (vedi gli attachments di parts_get)
 File name in the vault	Nome del file nel vault
+File of a project folder or split project	File di una cartella di progetto o di un progetto suddiviso
 File of the common ancestor (%O of git)	File dell'antenato comune (%O di git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	File dell'altro programma, ad es. un progetto di Elektroplanung (.epr)
 File of the other side (%B of git)	File dell'altro lato (%B di git)
@@ -77,8 +81,11 @@ File to embed	File da incorporare
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	File in cui salvare il progetto (.oec; .oecproj: una cartella di progetto; .oecp: un progetto suddiviso nella cartella del file)
 File to upload	File da caricare
 File to write	File da scrivere
+Files of a project folder or split project, separated by ';'	File di una cartella di progetto o di un progetto suddiviso, separati da ';'
+Files that do not read as their type ({}): {}	File che non si leggono come il loro tipo ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Cerca progetti nel database dei progetti o in una cartella: termini separati da ';', ciascuno chiave=valore, chiave~testo o testo semplice
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Cerca gli elementi di Vault degli articoli del progetto (tramite il numero dell'elemento o la proprietà Part Number) ed elenca le modifiche di ID elemento, revisione e stato del ciclo di vita; con apply vengono applicate
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Trova i file e le righe di un dispositivo: una sigla completa come =PLANT+CAB1-K1, o una sigla senza struttura come -K1 per ogni dispositivo con quel nome
 Folder id (default root)	ID cartella (predefinito root)
 Folder with project files	Cartella con i file di progetto
 Folder with project files (instead of a database; default: the current folder)	Cartella con i file di progetto (invece di un database; predefinita: la cartella corrente)
@@ -88,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Altri parame
 GSDML or ESI file	File GSDML o ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genera una pagina di schema per ogni dispositivo pianificato che ha una macro di pagina e non è ancora nello schema
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rigenera le pagine dei blocchi di report (sostituendo le pagine generate in precedenza)
+Give a device tag	Indicare una sigla di dispositivo
 Give either template or path	Indica template oppure path
+Give the project (path) or its files (files)	Indicare il progetto (path) o i suoi file (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Assegna a un utente o gruppo un ruolo su un produttore (ambito) del server articoli, con deny ne revoca i diritti, con revoke rimuove le assegnazioni (solo amministratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
 Height in mm; the image keeps its aspect ratio inside	Altezza in mm; l'immagine vi mantiene le proporzioni
@@ -157,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nessu
 Not a valid catalog: {}	Non è un catalogo valido: {}
 Not a valid part: {}	Articolo non valido: {}
 Not connected to a vault: use vault_connect first	Non connesso a un vault: usa prima vault_connect
+Not in the canonical form ({}): {}	Non nella forma canonica ({}): {}
 Nothing to change: pass set, remove, replace or rename	Niente da modificare: indica set, remove, replace o rename
 Number of hits to skip	Numero di risultati da ignorare
 Only show the changes, write nothing	Mostra solo le modifiche, non scrivere nulla
@@ -167,8 +177,9 @@ Only this device	Solo questo dispositivo
 Only this further variant (default: the whole macro)	Solo questa altra variante (predefinito: l'intera macro)
 Only those whose file changed since it was read (default: false)	Solo quelli il cui file è cambiato dopo la lettura (predefinito: false)
 Open (true) or close (false) the registration	Apri (true) o chiudi (false) la registrazione
+Open it with upgrade and save it, or convert it with convert_project	Aprilo con upgrade e salvalo, oppure convertilo con convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
-Opens a project file or archive (files of older versions are converted)	Apre un file di progetto o un archivio (i file di versioni precedenti vengono convertiti)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Apre un file di progetto o un archivio (uno di un vecchio formato di file viene salvato solo con upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Apre un file di progetto o un archivio dal vault; vault_upload senza destinazione ne esegue il check-in di una nuova versione
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Apre il file di progetto di un altro programma, ad es. di Elektroplanung (.epr), come nuovo progetto; non ha un file finché save_project non riceve un percorso
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price o Modified
@@ -199,6 +210,8 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	File di progetto che riceve le pagine
 Project file to write (default: the file itself; archives: next to it as .oec)	File di progetto da scrivere (predefinito: il file stesso; archivi: accanto come .oec)
 Project files, separated by ';'	File di progetto, separati da ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp): tutti i suoi file
 Properties to remove, separated by ','	Proprietà da rimuovere, separate da ','
 Properties to rename (old name: new name)	Proprietà da rinominare (vecchio nome: nuovo nome)
 Property {} needs a text or a number	La proprietà {} richiede un testo o un numero
@@ -243,6 +256,7 @@ Server URL, e.g. http://127.0.0.1:8090	URL del server, ad es. http://127.0.0.1:8
 Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Imposta un'impostazione per ogni progetto su questo computer: nel file di impostazioni dell'utente, della postazione di lavoro o dell'azienda (OPENECRAFT_COMPANY_SETTINGS); un valore proprio del progetto prevale
 Sets the parts server (URL and access token, or user and password) and shows its state	Imposta il server articoli (URL e token di accesso, o utente e password) e ne mostra lo stato
 Settings scheme file (JSON)	File dello schema delle impostazioni (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Mostra un file di una cartella di progetto o di un progetto suddiviso con il nome dopo ogni ID di oggetto (sigla di dispositivo e di cavo, nome della pagina, numero del conduttore, identificativo di struttura)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Mostra una tabella (dispositivi, collegamenti, morsetti, cavi, connettori, PLC, pagine o articoli) con le sue righe; la chiave di una riga serve a modificarla
 Shows the changes of a part on the parts server, or the part as of one change	Mostra le modifiche di un articolo sul server articoli o l'articolo allo stato di una modifica
 Shows the favorites of the signed in user, optionally adding or removing a part	Mostra i preferiti dell'utente connesso, aggiungendo o rimuovendo facoltativamente un articolo
@@ -294,6 +308,7 @@ Unknown plugin: {}	Plugin sconosciuto: {}
 Unknown structure template: {}	Modello di struttura sconosciuto: {}
 Unknown template {}: give a built-in one ({}) or a project file	Modello sconosciuto {}: indica uno integrato ({}) o un file di progetto
 Unknown {}: {} (possible: {})	{} sconosciuto: {} (possibili: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Convertire un progetto di un vecchio formato di file in quello attuale; l'originale viene conservato come <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Uso: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <codice>] [--plugins <cartella>] <comando> [--<parametro> <valore>]…\n\nopenecraft-cli mcp        avvia un server Model Context Protocol su stdin / stdout\nopenecraft-cli <comando> --help   mostra i parametri di un comando\n\nComandi:\n
 User defined properties (name: value; an empty value removes it)	Proprietà definite dall'utente (nome: valore; un valore vuoto la rimuove)
 User name to sign in with	Nome utente per l'accesso
@@ -307,8 +322,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecproj (cartella di progetto in una cartella propria), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcola i valori di un modello di progetto per i parametri indicati (corrente nominale, campi di regolazione, articoli) senza avviare un progetto
 Write the table as CSV to this file	Scrivi la tabella come CSV in questo file
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Non scrive nulla: elenca i file che non sono nella forma canonica e fallisce se ce ne sono
 Writes the check scheme of the project (checks switched off, message levels) to a file	Scrive lo schema di verifica del progetto (verifiche disattivate, livelli dei messaggi) in un file
 Writes the embedded file of a document page	Scrive il file incorporato di una pagina documento
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Scrive i file di una cartella di progetto o di un progetto suddiviso nella forma in cui li scrive l'editor, senza cambiarne il contenuto: una proprietà per riga e, nei file che il driver di merge legge secondo il loro tipo (pagine, dispositivi, cavi, ...), le chiavi nell'ordine di chi scrive e i valori predefiniti omessi. Per file modificati a mano o da un agente
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Scrive il progetto in un archivio (.oecz: progetto, manifest, file incorporati, facoltativamente un PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Scrive le definizioni delle proprietà, le definizioni di funzione e gli schemi del progetto come file di libreria
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Scrive le impostazioni del progetto (numerazione conduttori, potenziali, valori predefiniti e colori dei conduttori, marcatura, valori predefiniti dei tubi flessibili, riferimenti incrociati, schema di verifica) in un file
@@ -317,12 +334,22 @@ csv (default) or eplan_xml	csv (predefinito) o eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad o freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad o exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach richiede l'indirizzo e il token dell'editor (impostazioni dell'assistente IA): --attach <url> --token <token> o OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN
+on page {}	nella pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nInoltra i messaggi al server MCP dell'editor in esecuzione (indirizzo e token nelle impostazioni del suo assistente IA, anche OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN): l'agente lavora sul progetto aperto nell'editor.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nMostra la versione della riga di comando (anche --version o -V)\n
+section {}	sezione {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo e redo funzionano solo in una sessione MCP: la riga di comando riapre il progetto a ogni comando
 user or group	user o group
 user, workstation or company	user, workstation o company
+wire {} on page {}	conduttore {} nella pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} è un archivio e resta invariato: salva il progetto come file di progetto (save_project --path <file>.oec) o converti l'archivio (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} è un archivio: indica un percorso per salvare il progetto come file di progetto
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: convertilo prima nel formato {} con convert_project (l'originale viene conservato accanto)
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: aprilo o salvalo con upgrade per scriverlo nel formato {} (l'originale viene conservato accanto)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {}: indica upgrade per sovrascriverlo nel formato {} (l'originale viene conservato accanto)
+{} is no file of a project folder or split project	{} non è un file di una cartella di progetto né di un progetto suddiviso
+{} is no project folder or split project	{} non è una cartella di progetto né un progetto suddiviso
 {} is not a device of the circuit	{} non è un dispositivo del circuito
+{} on page {}	{} nella pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} è stato scritto da una versione precedente: aprirlo con l'editor o la riga di comando e salvarlo una volta, poi eseguire fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitti, sono stati mantenuti i valori di questo lato: {}

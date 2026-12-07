@@ -37,3 +37,20 @@ fn search_and_pick() {
     let names = vec!["c".to_string(), "gone".to_string(), "a".to_string()];
     assert_eq!(pick(&names, &all, |s| s), vec![&"c", &"a"]);
 }
+
+#[test]
+fn a_moved_favorite_command_keeps_its_place_among_the_picked_commands() {
+    let mut p = PluginCommands { favorites: vec!["a".into(), "off".into(), "b".into(), "c".into()], ..Default::default() };
+    // `off` belongs to a plugin switched off: the pane and the Plugins tab do not show it.
+    let all = ["a", "b", "c"];
+    let shown = |p: &PluginCommands| pick(&p.favorites, &all, |c| *c).into_iter().map(|c| c.to_string()).collect::<Vec<_>>();
+    let (name, before) = openecraft_core::model::list_step(&shown(&p), 1, true).unwrap();
+    assert!(p.move_favorite(&name, before.as_deref()));
+    assert_eq!(shown(&p), ["b", "a", "c"]);
+    let (name, before) = openecraft_core::model::list_step(&shown(&p), 1, false).unwrap();
+    assert!(p.move_favorite(&name, before.as_deref()));
+    assert_eq!(shown(&p), ["b", "c", "a"]);
+    assert!(p.favorites.contains(&"off".to_string()));
+    let stored: PluginCommands = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
+    assert_eq!(stored.favorites, p.favorites);
+}

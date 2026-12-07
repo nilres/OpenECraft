@@ -93,6 +93,7 @@ Both classes are needed	Потрібні обидва класи
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Будівля (місце, напр. +B1); без будівлі й даху: наземне поле на ділянці
 Building (location, e.g. +B1); without it: all buildings	Будівля (місце, наприклад +B1); без неї: усі будівлі
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Будівлі установки з рівнями, шахтами, сходами й дахами з фотоелектричними полями, заземлювачами та блискавкозахистом, приміщеннями на рівнях і зв'язками між будівлями
+Built-in report, e.g. device_list	Вбудований звіт, наприклад device_list
 Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
@@ -139,6 +140,10 @@ Colour as #RRGGBB	Колір у вигляді #RRGGBB
 Column and row strips	Смуги стовпців і рядків
 Column mapping {field code: column name}	Зіставлення стовпців {код поля: назва стовпця}
 Column name, e.g. Description	Назва стовпця, напр. Description
+Column to move (its header)	Стовпець для переміщення (його заголовок)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Стовпець для переміщення: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Стовпець, перед яким його поставити; без нього: в кінець
+Column {} is listed twice	Стовпець {} указано двічі
 Columns of the pattern	Стовпці масиву
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Стовпці через кому: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Струмопровідна рама, яку потрібно включити у вирівнювання потенціалів
@@ -157,6 +162,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню; пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
 Copper bar cutting list	Карта розкрою мідних шин
+Core designation	Позначення жили
+Core designation to put it before; without it: at the end	Позначення жили, перед якою її поставити; без нього: в кінець
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Correction of the time estimate	Корекція оцінки часу
@@ -218,7 +225,7 @@ Deletes a page template of the project	Видаляє шаблон сторін�
 Deletes a plot frame of the project that no page uses	Видаляє рамку аркуша проєкту, яку не використовує жодна сторінка
 Deletes a potential definition	Видаляє визначення потенціалу
 Deletes a simulation scenario	Видаляє сценарій симуляції
-Deletes a title block of the project; pages using it get the project default	Видаляє основний напис проєкту; сторінки, що його використовують, отримують типовий напис проєкту
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Видаляє основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
 Deletes a work area	Видаляє робочу область
 Deletes symbols, wires, texts and shapes	Видаляє символи, проводи, тексти та фігури
 Depth in mm	Глибина в мм
@@ -444,6 +451,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
 Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
 Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
+Layer name	Назва шару
+Layer to put it before; without it: at the end	Шар, перед яким його поставити; без нього: в кінець
 Layers not to print, separated by commas (* for all)	Шари, які не друкувати, через кому (* для всіх)
 Layers to hide, separated by commas (* for all)	Шари, які приховати, через кому (* для всіх)
 Layers to print, separated by commas (* for all)	Шари для друку, через кому (* для всіх)
@@ -573,8 +582,12 @@ Mounting height above the floor in mm (default: that of the part)	Висота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажна площина: її назва або номер у шафі (1 — перша)
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Переміщує стовпець схеми маркування перед іншим стовпцем; експорт маркування дотримується цього порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
+Moves a core of a cable before another core; wires keep their cores	Переміщує жилу кабелю перед іншою жилою; проводи зберігають свої жили
+Moves a layer before another layer; the order is the one of the layer list	Переміщує шар перед іншим шаром; порядок — це порядок списку шарів
 Moves a pin of a plug before another pin; nothing is renumbered	Переміщує контакт штекера перед іншим контактом; нічого не перенумеровується
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Переміщує показаний стовпець форми звіту перед іншим показаним стовпцем; приховані стовпці лишаються прихованими
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Переміщує структурне позначення серед позначень його рівня або код аспекту сторінки серед кодів; нічого не перенумеровується
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Переміщує клему перед іншою клемою її колодки; у колодці з ярусами на символах переміщується весь блок; нічого не перенумеровується
 Moves an air-termination rod, changes its height, renames or removes it	Переміщує блискавкоприймальний стрижень, змінює його висоту, перейменовує чи видаляє його
@@ -601,8 +614,10 @@ Name of the mounting plane	Назва монтажної площини
 Name of the page	Назва сторінки
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Назва заповнювача, наприклад POWER_KW для {POWER_KW}: літери, цифри та _
 Name of the prompt	Назва промпту
+Name of the report scheme (empty: the standard form of the report)	Назва схеми звіту (порожньо: стандартна форма звіту)
 Name of the safety function to remove	Назва функції безпеки для вилучення
 Name of the scenario	Назва сценарію
+Name of the scheme (empty: the selected one)	Назва схеми (порожньо: вибрана)
 Name of the segment	Назва сегмента
 Name of the title block	Назва основного напису
 Name of the title block (with page_type: empty removes the choice)	Назва основного напису (з page_type: порожньо видаляє вибір)
@@ -616,6 +631,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативний макрос у JSON або бібліотека макросів (JSON) із макросом, указаним за назвою
 New device tag	Нове позначення пристрою
 New identifier	Нове позначення
+New name of the title block	Нова назва основного напису
 New page name	Нова назва сторінки
 New parent segment (empty: top level)	Новий батьківський сегмент (порожньо: верхній рівень)
 New value	Нове значення
@@ -639,7 +655,6 @@ No item {}	Немає елемента {}
 No motion named {}	Немає руху з назвою {}
 No page template named {}	Немає шаблону сторінки з назвою {}
 No panel item with id {}	Немає елемента компонування з ідентифікатором {}
-No planned device {}	Немає запланованого пристрою {}
 No plot frame named {}	Немає рамки аркуша з назвою {}
 No potential definition {}	Немає визначення потенціалу {}
 No project function definition {}	Немає визначення функції проєкту {}
@@ -832,7 +847,7 @@ Project languages, dictionary and translations	Мови проєкту, слов
 Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
-Projects of other programs opened as a project: Elektroplanung (.epr)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr), експорти проєктів EPLAN (.epj)
 Prompts	Промпти
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
@@ -863,6 +878,7 @@ Remove the scheme from the project	Вилучити схему з проєкту
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
 Removes a copper bar	Вилучає мідну шину
+Removes a layer; its items move to the default layer	Видаляє шар; його об’єкти переміщуються на стандартний шар
 Removes a mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Вилучає вузол (з його ділянками та розміщеннями), ділянку, розміщення, контур, провідник вирівнювання потенціалів або аксесуар
 Removes a parameter or formula of the template	Вилучає параметр або формулу шаблону
@@ -883,7 +899,9 @@ Removes the project's value, so the setting resolves from the level above	Вид
 Removes the rule	Вилучає правило
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
+Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна

@@ -19,6 +19,9 @@ pub fn builtin() -> Vec<Importer> {
         crate::epr::import_with(bytes, options).map(|i| Imported { project: i.project, left_out: i.left_out })
     })
     .notes(crate::epr::notes);
+    reg.importer_with("epj", tr_const!("EPLAN project export (.epj)"), &["epj"], vec![], |bytes, _| {
+        crate::epj::import(bytes).map(|i| Imported { project: i.project, left_out: i.left_out })
+    });
     reg.importers
 }
 

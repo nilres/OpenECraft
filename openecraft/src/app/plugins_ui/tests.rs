@@ -72,3 +72,33 @@ fn a_command_run_by_name_is_one_step_and_a_missing_one_says_so() {
     assert_eq!(err, tr_fmt!("Unknown command: {}", "move_terminal"));
     assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
 }
+
+#[test]
+fn layers_and_cable_cores_are_moved_by_name() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layers = ["A", "B"].map(openecraft_core::graphics::Layer::new).to_vec();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_layer", json!({ "layer": "B", "before": "A" })).unwrap();
+    let moved = s.history.rev;
+    assert!(moved > rev);
+    assert_eq!(s.prj.layers[0].name, "B");
+    run_named(&mut s, &plugins, "move_cable_core", json!({ "cable": "-W1", "core": "GNYE", "before": "BN" })).unwrap();
+    assert!(s.history.rev > moved);
+    assert_eq!(s.prj.cable("-W1").unwrap().cores, "GNYE BN BK GY");
+}
+
+#[test]
+fn move_marking_column_runs_as_a_step_in_the_session() {
+    use openecraft_core::marking::{Column, Scheme};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.marking.schemes.push(Scheme { name: "Mine".into(), columns: vec![Column::Material, Column::Text], ..Scheme::default() });
+    prj.marking.scheme = "Mine".into();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_marking_column", move_args(json!({ "name": "Mine", "column": "Text" }), Some("Material".into()))).unwrap();
+    assert!(s.history.rev > rev);
+    assert_eq!(s.prj.marking.schemes[0].columns, vec![Column::Text, Column::Material]);
+}

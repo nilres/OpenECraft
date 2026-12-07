@@ -59,6 +59,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("version", Kind::Str, tr_const!("Id of the file version (version_id of vault_browse)")),
             optional("path", Kind::Str, tr_const!("Also save the project in this local file")),
+            optional("upgrade", Kind::Bool, tr_const!("Agree to write over a project of an older file format at path; the original is kept beside it")),
         ],
         needs_project: false,
         run: open,
@@ -204,6 +205,18 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let file = s.vault.file_version(id)?;
     let bytes = s.vault.download(id)?;
     let (prj, conv) = archive::read_project(&bytes)?;
+    // Saving over a local project of an older format (file, archive, project folder or split
+    // project) writes it over: only with consent, after a backup of it.
+    if let Some(path) = a.str("path").map(std::path::Path::new).filter(|p| p.exists()) {
+        if let Ok((_, local, _)) = crate::session::read_project(path) {
+            if local.converted() {
+                if !a.flag("upgrade") {
+                    return Err(tr_fmt!("{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)", path.display(), local.from, openecraft_core::model::FORMAT));
+                }
+                crate::session::backup_original(path, &local)?;
+            }
+        }
+    }
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });

@@ -94,7 +94,8 @@ ci-dessous peuvent y être essayées.
   placées ; `*` et `?` sont des caractères génériques. Cliquez sur une entrée, puis
   cliquez dans la page pour la placer. Le placement continue jusqu'à Esc ou un clic
   droit. L'étoile garde une entrée parmi les favoris ; les dernières utilisées viennent
-  en premier.
+  en premier. *Monter* et *Descendre* dans le menu contextuel d'un favori changent leur
+  ordre.
 - R fait pivoter et M reflète le symbole en cours de placement (ou la sélection). Les
   touches se modifient dans *Fichier › Paramètres › Touches et gestes*, comme les boutons
   de la souris et les touches de modification.
@@ -254,4 +255,5 @@ commande (`cargo run -p openecraft-cli -- help`) et le serveur MCP pour les agen
 (`openecraft-cli mcp`) offrent les mêmes commandes, vérifications, rapports et exports, et
 les plugins ajoutent les leurs (voir [plugins.md](plugins.md)) ; dans l'éditeur, ils se
 trouvent dans *Plugins › Commandes de plugin*, où l'étoile épingle une commande à
+l'onglet *Plugins* ; *Monter* / *Descendre* à côté d'un favori fixent l'ordre de
 l'onglet *Plugins*.

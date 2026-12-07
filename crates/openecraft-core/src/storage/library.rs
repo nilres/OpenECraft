@@ -22,9 +22,15 @@
 //! ID, also through a rename (`Project::follow_library_ids`), and an item added gets a
 //! UUIDv7.
 //! The standard is `general` until the standards of a project are used (3.4).
+//!
+//! A part has the file its record has in `data/parts/` (`storage::part_file`), in the folder of
+//! its prefix: `library/general/part/SIE/3RT2015-1BB41.json` holds the part whose record file
+//! is `data/parts/SIE/3RT2015-1BB41.json`, the record as its `item`. A folder written before
+//! (`library/general/part/<name>~<hash>.json`) is read as before; the first save or commit
+//! that writes the parts removes those files.
 
 use crate::model::Project;
-use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, record_path, Files, INDEX};
+use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -43,8 +49,10 @@ const IDS: &str = "library_ids";
 
 /// Where the project keeps the items of a kind.
 enum Source {
-    /// A list stored as one record file per item (`data/<folder>/`), named by this field.
-    List { folder: &'static str, key: &'static str },
+    /// A list stored as one record file per item (`data/<folder>/`), named by this field;
+    /// `nested`: the record file is in a folder of its own below `data/<folder>/` that the
+    /// library file keeps (the prefix of a part), not in one of the 16 folders that spread them.
+    List { folder: &'static str, key: &'static str, nested: bool },
     /// A list field of a whole-file record (`data/forms.json`, `data/layout.json`) or of
     /// the index ([`INDEX`]), or the whole record when `field` is empty
     /// (`data/page_templates.json`); its items named by their field `key`.
@@ -61,8 +69,8 @@ const PROPERTY_DB: &str = "data/property_db.json";
 
 /// The kinds, with the names of `Project::library_keys`.
 const KINDS: [Kind; 12] = [
-    Kind { name: "part", source: Source::List { folder: "parts", key: "number" } },
-    Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key" } },
+    Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true } },
+    Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false } },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" } },
     Kind { name: "plot_frame", source: Source::Whole { file: FORMS, field: "frames", key: "name" } },
     Kind { name: "macro", source: Source::Whole { file: "data/layout.json", field: "macros", key: "name" } },
@@ -78,16 +86,17 @@ const KINDS: [Kind; 12] = [
 /// The IDs of the items by kind and key.
 type Ids = BTreeMap<String, BTreeMap<String, String>>;
 
+/// A library file: the item as its record file holds it (keys in their order), or read as the
+/// model type `T` (the merge driver of a part file, `Envelope<Part>`).
 #[derive(Serialize, Deserialize)]
-struct Envelope {
+pub(crate) struct Envelope<T = Box<RawValue>> {
     format: u32,
     id: String,
     kind: String,
     standard: String,
     key: String,
     name: String,
-    /// The item as its record file holds it, keys in their order.
-    item: Box<RawValue>,
+    item: T,
 }
 
 fn item_dir(kind: &Kind) -> String {
@@ -102,11 +111,55 @@ fn order_path(kind: &Kind) -> String {
 /// other files stay as they are).
 pub fn is_file(rel: &str) -> bool {
     let Some(rest) = rel.strip_prefix(DIR).and_then(|r| r.strip_prefix('/')).and_then(|r| r.strip_prefix(STANDARD)).and_then(|r| r.strip_prefix('/')) else { return false };
+    let item = |file: &str| file.ends_with(".json") && file != ".json";
     match rest.split('/').collect::<Vec<_>>()[..] {
-        [kind, file] => KINDS.iter().any(|k| k.name == kind) && file.ends_with(".json") && file != ".json",
+        [kind, file] => KINDS.iter().any(|k| k.name == kind) && item(file),
+        [kind, folder, file] => KINDS.iter().any(|k| k.name == kind && matches!(k.source, Source::List { nested: true, .. })) && !folder.is_empty() && item(file),
         [file] => file.strip_suffix(".order.json").is_some_and(|kind| KINDS.iter().any(|k| k.name == kind)),
         _ => false,
     }
+}
+
+/// Whether `rel` is a library file of the parts: of a part, or their order.
+pub(crate) fn part_file(rel: &str) -> bool {
+    rel.starts_with(&item_dir(&KINDS[0])) || rel == order_path(&KINDS[0])
+}
+
+/// Whether `rel` may be the library file of a part as a folder before layout 9 named it
+/// (`library/general/part/<name>~<hash>.json`); [`old_part`] tells by the number it holds.
+pub(crate) fn old_part_file(rel: &str) -> bool {
+    rel.strip_prefix(item_dir(&KINDS[0]).as_str()).and_then(|file| file.strip_suffix(".json")).is_some_and(|stem| !stem.contains('/') && stem.contains('~'))
+}
+
+/// [`Ungrouped`] of the library file of a part a folder before layout 9 named `rel` (holding
+/// `content`) against the library file of its number in `files` (none: `rel` is no such file).
+pub(crate) fn old_part(rel: &str, content: &[u8], files: &Files) -> Option<Ungrouped> {
+    let dir = item_dir(&KINDS[0]);
+    let stem = rel.strip_prefix(dir.as_str()).and_then(|file| file.strip_suffix(".json")).filter(|stem| !stem.contains('/'))?;
+    let envelope: Envelope = serde_json::from_slice(content).ok()?;
+    let number = Head::of(&envelope.item).text("number").filter(|number| stem_of(number) == stem)?;
+    let ours = files.get(&format!("{dir}{}.json", part_file::stem(&number))).and_then(|file| serde_json::from_slice::<Envelope>(file).ok());
+    Some(match ours {
+        None => Ungrouped::Absent,
+        Some(ours) if canonical(&ours.item).ok() == canonical(&envelope.item).ok() => Ungrouped::Same,
+        Some(_) => Ungrouped::Other,
+    })
+}
+
+/// The stem of the library file of the record file `path` of a list kind (`data/<folder>/…`):
+/// the path below the folder for a nested kind (`SIE/3RT2015-1BB41`), else the file name.
+fn record_stem<'a>(path: &'a str, folder: &str, nested: bool) -> &'a str {
+    let below = path.strip_prefix("data/").and_then(|p| p.strip_prefix(folder)).and_then(|p| p.strip_prefix('/')).and_then(|p| p.strip_suffix(".json"));
+    match below {
+        Some(below) if nested => below,
+        _ => stem_of_path(path),
+    }
+}
+
+/// The stem of the library file `path` of a kind: the path below the folder of its kind.
+fn item_stem<'a>(path: &'a str, kind: &Kind) -> &'a str {
+    let dir = item_dir(kind);
+    path.strip_prefix(dir.as_str()).and_then(|p| p.strip_suffix(".json")).unwrap_or_else(|| stem_of_path(path))
 }
 
 /// The ID an item without one of its own has: that of version 1.
@@ -237,7 +290,7 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
     let mut left = Ids::new();
     for kind in &KINDS {
         match kind.source {
-            Source::List { folder, key } => {
+            Source::List { folder, key, nested } => {
                 let prefix = format!("data/{folder}/");
                 let paths: Vec<String> = files.keys().filter(|p| p.starts_with(&prefix) && p.ends_with(".json")).cloned().collect();
                 // A list kept whole (a repeated key), or not written now and held by the folder as records: its IDs stay in the index.
@@ -255,7 +308,7 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
                     let item: Box<RawValue> = serde_json::from_slice(&files[&path]).map_err(|e| e.to_string())?;
                     let head = Head::of(&item);
                     let Some(text) = head.text(key) else { continue };
-                    let file = format!("{}{}.json", item_dir(kind), stem_of_path(&path));
+                    let file = format!("{}{}.json", item_dir(kind), record_stem(&path, folder, nested));
                     let content = wrap(kind, &text, head.text("name"), item, &ids)?;
                     files.remove(&path);
                     files.insert(file, content);
@@ -325,10 +378,10 @@ pub(crate) fn fields_with_other_ids(a: &Ids, b: &Ids) -> Vec<&'static str> {
 pub fn removals(removed: &BTreeSet<String>) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     for kind in &KINDS {
-        if let Source::List { folder, .. } = kind.source {
+        if let Source::List { folder, nested, .. } = kind.source {
             let prefix = format!("data/{folder}/");
             for path in removed.iter().filter(|p| p.starts_with(&prefix) && p.ends_with(".json")) {
-                out.insert(if *path == format!("{prefix}order.json") { order_path(kind) } else { format!("{}{}.json", item_dir(kind), stem_of_path(path)) });
+                out.insert(if *path == format!("{prefix}order.json") { order_path(kind) } else { format!("{}{}.json", item_dir(kind), record_stem(path, folder, nested)) });
             }
         }
     }
@@ -337,10 +390,19 @@ pub fn removals(removed: &BTreeSet<String>) -> BTreeSet<String> {
 
 /// Of the library files that the folder knows, those of items of a whole-file record
 /// that `changed` holds (before [`extract`]) or `removed` names (a record without items
-/// is not written at all) which the new `files` (after it) no
-/// longer hold.
+/// is not written at all), or of a list kind whose records `changed` or `removed` name
+/// (a list is written whole: a file of an older name goes), which the new `files` (after
+/// it) no longer hold.
 pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, known: impl Iterator<Item = &'a String>) -> BTreeSet<String> {
-    let forms: Vec<&Kind> = KINDS.iter().filter(|k| matches!(k.source, Source::Whole { file, .. } if changed.contains_key(file) || removed.contains(file))).collect();
+    let named = |name: &String, folder: &str| name.strip_prefix("data/").and_then(|n| n.strip_prefix(folder)).is_some_and(|end| end == ".json" || end.starts_with('/'));
+    let written = |folder: &str| changed.keys().chain(removed).any(|name| named(name, folder));
+    let forms: Vec<&Kind> = KINDS
+        .iter()
+        .filter(|k| match k.source {
+            Source::Whole { file, .. } => changed.contains_key(file) || removed.contains(file),
+            Source::List { folder, .. } => written(folder),
+        })
+        .collect();
     known.filter(|rel| !files.contains_key(*rel) && forms.iter().any(|k| rel.starts_with(&item_dir(k)) || **rel == order_path(k))).cloned().collect()
 }
 
@@ -361,7 +423,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
             if envelope.format > VERSION {
                 return Err(invalid(format!("format {}", envelope.format)));
             }
-            items.push((stem_of_path(path).to_string(), envelope));
+            items.push((item_stem(path, kind).to_string(), envelope));
         }
         let (Source::List { key: field_key, .. } | Source::Whole { key: field_key, .. }) = kind.source;
         for (_, envelope) in &items {
@@ -379,10 +441,10 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
             Source::List { folder, .. } => {
                 let folder = format!("data/{folder}");
                 for (stem, envelope) in items {
-                    files.insert(record_path(&folder, &stem, true), canonical(&envelope.item)?);
+                    files.insert(list_path(&folder, &stem, true), canonical(&envelope.item)?);
                 }
                 if let Some(mut stems) = order {
-                    stems.retain(|stem| files.contains_key(&record_path(&folder, stem, true)));
+                    stems.retain(|stem| files.contains_key(&list_path(&folder, stem, true)));
                     files.insert(format!("{folder}/order.json"), canonical(&stems)?);
                 }
             }
@@ -418,6 +480,21 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         *changed = true;
     }
     records.write(files)
+}
+
+/// The files of the project as a folder of layout 8 (split layout 5) held them: the library
+/// file of a part named as its record file of split layout 5, without its folder.
+#[cfg(test)]
+pub(crate) fn layout_8_files(prj: &Project) -> Files {
+    let mut files = crate::storage::layout_5_files(prj);
+    extract(&mut files).unwrap();
+    let dir = item_dir(&KINDS[0]);
+    let nested: Vec<String> = files.keys().filter(|p| p.strip_prefix(dir.as_str()).is_some_and(|rest| rest.contains('/'))).cloned().collect();
+    for path in nested {
+        let content = files.remove(&path).unwrap();
+        files.insert(format!("{dir}{}.json", stem_of_path(&path)), content);
+    }
+    files
 }
 
 #[cfg(test)]

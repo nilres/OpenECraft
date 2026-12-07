@@ -4,7 +4,7 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 
 | Extension | Ce que c'est | Éditeur | Ligne de commande / MCP |
 | --- | --- | --- | --- |
-| Commande | fonction sur le projet avec des paramètres typés, renvoie du JSON | volet *Commandes de plugin* (onglet *Plugins* : chaque commande par plugin avec une recherche ; les favoris, les commandes utilisées récemment et un menu par plugin externe sur l'onglet ; un formulaire pour les paramètres) et la recherche de commandes | une commande / un outil à part entière |
+| Commande | fonction sur le projet avec des paramètres typés, renvoie du JSON | volet *Commandes de plugin* (onglet *Plugins* : chaque commande par plugin avec une recherche ; les favoris, dans l'ordre que leur donnent *Monter* / *Descendre* dans le volet, les commandes utilisées récemment et un menu par plugin externe sur l'onglet ; un formulaire pour les paramètres) et la recherche de commandes | une commande / un outil à part entière |
 | Contrôle | ajoute des messages au contrôle du projet | volet *Messages* | `check` |
 | Rapport | tableau généré à partir du projet | volet *Rapports*, pages de rapport et blocs de rapports | `report --kind <name>` |
 | Exportateur | fichier généré à partir du projet | *Fichier › Export* | `export --format <name>` |
@@ -20,7 +20,8 @@ avant l'import, la ligne de commande les prend comme `--options`. Un importateur
 aussi dire ce qu'il faut savoir d'un fichier avant de l'importer (`Registry::notes`) :
 l'éditeur affiche ces phrases au-dessus des paramètres, la ligne de commande avec
 `import_project --inspect`. Le plugin intégré `project_imports` lit les projets
-d'Elektroplanung (`.epr`) et nomme les feuilles qui ne tiennent pas sur leur page.
+d'Elektroplanung (`.epr`) et les exports de projet d'EPLAN (`.epj`) ; pour `.epr`, il nomme
+aussi les feuilles qui ne tiennent pas sur leur page.
 
 Une invite (`Registry::prompt`) est une tâche fréquente pour un assistant IA : son texte,
 destiné au modèle et en anglais, est rédigé à partir du projet et des paramètres donnés
@@ -839,7 +840,9 @@ facultatifs. Les espaces réservés
 `{page.previous}`, `{page.next}` et
 `{rev.N.name|date|author|description}` (N-ième dernière révision diffusée) sont remplis
 comme les autres. Les commandes communes `list_title_blocks`, `set_title_block` (éléments
-sous la forme `items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+sous la forme `items: {"items": [...]}`), `rename_title_block` (les pages, modèles de page, cadres et types de page qui ont
+choisi le cartouche suivent), `delete_title_block` (ils reçoivent celui par
+défaut), `set_default_title_block`,
 `title_block_from_dxf` (lu dans le `content` d'un dessin DXF) et `set_page`
 (`title_block`) les modifient ; la ligne de commande ajoute `add_title_block_image` et
 `set_project_info` (`logo`) pour les fichiers d'image et `title_block_from_file` pour un

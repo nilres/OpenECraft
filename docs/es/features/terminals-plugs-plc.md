@@ -215,5 +215,5 @@ separador, el encabezado y una fila por etiqueta impresa, para la exportación C
 texto y Excel; tablas de importación integradas para Phoenix Contact CLIP PROJECT,
 Weidmüller M-Print PRO, Brady, Murrplastik y Partex (puntos de partida – cópielos y
 ajústelos a la versión del programa), los esquemas propios se guardan en el proyecto
-(comandos `marking_schemes`, `set_marking_scheme`, exportadores `marking` /
-`marking_xlsx` con `scheme`).
+(comandos `marking_schemes`, `set_marking_scheme`, `move_marking_column`,
+exportadores `marking` / `marking_xlsx` con `scheme`).

@@ -91,7 +91,8 @@ pasos siguientes se pueden probar en él.
   P&ID, plano de instalación, …), macros, dispositivos a partir de artículos y funciones
   no colocadas; `*` y `?` son comodines. Haga clic en una entrada y después en la página
   para colocarla. La colocación continúa hasta Esc o un clic derecho. La estrella guarda
-  una entrada entre los favoritos; las usadas por última vez aparecen primero.
+  una entrada entre los favoritos; las usadas por última vez aparecen primero. *Subir* y
+  *Bajar* en el menú contextual de un favorito cambian su orden.
 - R gira y M refleja el símbolo que se está colocando (o la selección). Las teclas se
   pueden cambiar en *Archivo › Ajustes › Teclas y gestos*, igual que los botones del
   ratón y los modificadores.
@@ -249,4 +250,5 @@ comandos (`cargo run -p openecraft-cli -- help`) y el servidor MCP para agentes 
 (`openecraft-cli mcp`) ofrecen los mismos comandos, comprobaciones, informes y
 exportaciones, y los plugins añaden los suyos (véase [plugins.md](plugins.md)); en el
 editor están en *Plugins › Comandos de plugin*, donde la estrella fija un comando a la
-pestaña *Plugins*.
+pestaña *Plugins*; *Subir* / *Bajar* junto a un favorito fijan el orden de la pestaña
+*Plugins*.

@@ -303,7 +303,7 @@ impl PropDef {
             DataType::Text | DataType::Link => Ok(v.to_string()),
             DataType::MultiLine | DataType::MultiText => Ok(value.trim_end().to_string()),
             DataType::Integer => v.parse::<i64>().map(|n| n.to_string()).map_err(|_| bad()),
-            DataType::Real => v.replace(',', ".").parse::<f64>().map(|_| v.replace(',', ".")).map_err(|_| bad()),
+            DataType::Real => v.replace(',', ".").parse::<f64>().ok().filter(|x| x.is_finite()).map(|_| v.replace(',', ".")).ok_or_else(bad),
             DataType::Bool => match v.to_lowercase().as_str() {
                 "true" | "yes" | "1" | "x" => Ok("true".into()),
                 "false" | "no" | "0" => Ok("false".into()),
@@ -1833,7 +1833,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
         }
         Object::Cable(tag) => {
             let c = prj.cables.iter_mut().find(|c| c.tag == *tag).ok_or_else(missing)?;
-            let f = || v.parse::<f32>().unwrap_or(0.0);
+            let f = || v.parse::<f32>().ok().filter(|x| x.is_finite()).unwrap_or(0.0);
             match key {
                 "cable.type" => c.cable_type = v.clone(),
                 "cable.description" => c.description = v.clone(),

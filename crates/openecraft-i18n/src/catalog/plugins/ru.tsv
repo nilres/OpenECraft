@@ -93,6 +93,7 @@ Both classes are needed	Требуются оба класса
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Здание (место, напр. +B1); без здания и крыши: наземное поле на участке
 Building (location, e.g. +B1); without it: all buildings	Здание (место, например +B1); без него: все здания
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Здания установки с уровнями, шахтами, лестницами и крышами с фотоэлектрическими полями, заземлителями и молниезащитой, помещениями на уровнях и связями между зданиями
+Built-in report, e.g. device_list	Встроенный отчёт, например device_list
 Bus system name	Имя шинной системы
 Bus system name, e.g. PN/IE_1	Имя шинной системы, например PN/IE_1
 Busbar machine program (CSV)	Программа станка для обработки шин (CSV)
@@ -139,6 +140,10 @@ Colour as #RRGGBB	Цвет в виде #RRGGBB
 Column and row strips	Полосы столбцов и строк
 Column mapping {field code: column name}	Сопоставление столбцов {код поля: имя столбца}
 Column name, e.g. Description	Имя столбца, например Description
+Column to move (its header)	Перемещаемый столбец (его заголовок)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Перемещаемый столбец: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Столбец, перед которым его поставить; без него: в конец
+Column {} is listed twice	Столбец {} указан дважды
 Columns of the pattern	Столбцы массива
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
@@ -157,6 +162,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом; устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
 Copper bar cutting list	Карта раскроя медных шин
+Core designation	Обозначение жилы
+Core designation to put it before; without it: at the end	Обозначение жилы, перед которой её поставить; без него: в конец
 Corner points in metres	Угловые точки в метрах
 Corner points on the mounting plate in mm	Угловые точки на монтажной панели в мм
 Correction of the time estimate	Поправка оценки времени
@@ -218,7 +225,7 @@ Deletes a page template of the project	Удаляет шаблон листа п
 Deletes a plot frame of the project that no page uses	Удаляет рамку листа проекта, которая не используется ни одним листом
 Deletes a potential definition	Удаляет определение потенциала
 Deletes a simulation scenario	Удаляет сценарий симуляции
-Deletes a title block of the project; pages using it get the project default	Удаляет основную надпись проекта; листы, которые её используют, получают надпись проекта по умолчанию
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Удаляет основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
 Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
 Depth in mm	Глубина в мм
@@ -444,6 +451,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Язык, на котором написаны тексты проекта, например en
 Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
 Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
+Layer name	Имя слоя
+Layer to put it before; without it: at the end	Слой, перед которым его поставить; без него: в конец
 Layers not to print, separated by commas (* for all)	Слои, которые не печатать, через запятую (* для всех)
 Layers to hide, separated by commas (* for all)	Слои, которые скрыть, через запятую (* для всех)
 Layers to print, separated by commas (* for all)	Слои для печати, через запятую (* для всех)
@@ -573,8 +582,12 @@ Mounting height above the floor in mm (default: that of the part)	Высота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Перемещает столбец схемы маркировки перед другим столбцом; экспорт маркировки следует этому порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Перемещает опорную точку трассы провода, кабеля или трубки; прокладка сообщает об ошибке, если трассу нельзя провести через неё
+Moves a core of a cable before another core; wires keep their cores	Перемещает жилу кабеля перед другой жилой; провода сохраняют свои жилы
+Moves a layer before another layer; the order is the one of the layer list	Перемещает слой перед другим слоем; порядок — это порядок списка слоёв
 Moves a pin of a plug before another pin; nothing is renumbered	Перемещает контакт штекера перед другим контактом; ничего не перенумеровывается
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Перемещает показанный столбец формы отчёта перед другим показанным столбцом; скрытые столбцы остаются скрытыми
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Перемещает идентификатор структуры среди идентификаторов его уровня или код аспекта листа среди кодов; ничего не перенумеровывается
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Перемещает клемму перед другой клеммой её колодки; в колодке с ярусами на символах перемещается весь блок; ничего не перенумеровывается
 Moves an air-termination rod, changes its height, renames or removes it	Перемещает молниеприёмный стержень, изменяет его высоту, переименовывает или удаляет его
@@ -601,8 +614,10 @@ Name of the mounting plane	Имя монтажной плоскости
 Name of the page	Имя листа
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Имя заполнителя, например POWER_KW для {POWER_KW}: буквы, цифры и _
 Name of the prompt	Имя промпта
+Name of the report scheme (empty: the standard form of the report)	Имя схемы отчёта (пусто: стандартная форма отчёта)
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
+Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)
 Name of the segment	Имя сегмента
 Name of the title block	Имя основной надписи
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
@@ -616,6 +631,7 @@ Name: rotation in degrees counter-clockwise (90 reads from bottom to top); witho
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
 New device tag	Новое обозначение устройства
 New identifier	Новый идентификатор
+New name of the title block	Новое имя основной надписи
 New page name	Новое имя листа
 New parent segment (empty: top level)	Новый родительский сегмент (пусто: верхний уровень)
 New value	Новое значение
@@ -639,7 +655,6 @@ No item {}	Нет элемента {}
 No motion named {}	Нет движения с именем {}
 No page template named {}	Нет шаблона листа с именем {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
-No planned device {}	Нет запланированного устройства {}
 No plot frame named {}	Нет рамки листа с именем {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
@@ -832,7 +847,7 @@ Project languages, dictionary and translations	Языки проекта, сло
 Project reports	Отчёты проекта
 Project statistics	Статистика проекта
 Project templates	Шаблоны проектов
-Projects of other programs opened as a project: Elektroplanung (.epr)	Проекты других программ, открываемые как проект: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проекты других программ, открываемые как проект: Elektroplanung (.epr), экспорты проектов EPLAN (.epj)
 Prompts	Промпты
 Property and function definitions, property values and placement schemes	Определения свойств и функций, значения свойств и схемы размещения
 Property key	Ключ свойства
@@ -863,6 +878,7 @@ Remove the scheme from the project	Удалить схему из проекта
 Remove unused definitions (default: false)	Удалить неиспользуемые определения (по умолчанию: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Удаляет опорную точку трассы провода, кабеля или трубки или все
 Removes a copper bar	Удаляет медную шину
+Removes a layer; its items move to the default layer	Удаляет слой; его объекты переносятся на слой по умолчанию
 Removes a mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Удаляет узел (с его участками и размещениями), участок, размещение, контур, проводник уравнивания потенциалов или принадлежность
 Removes a parameter or formula of the template	Удаляет параметр или формулу шаблона
@@ -883,7 +899,9 @@ Removes the project's value, so the setting resolves from the level above	Уда
 Removes the rule	Удаляет правило
 Removes the wiring marks of wires that no longer exist	Удаляет отметки монтажа проводов, которых больше нет
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
+Renames a layer together with the layer of its items	Переименовывает слой вместе со слоем его объектов
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, следуют за ней
 Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания
 Replacement	Замена

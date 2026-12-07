@@ -301,7 +301,6 @@ Building {} at x {} m, z {} m	Edificio {} a x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edificio {} a x {} m, z {} m, ruotato di {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Edificio {} a x {} m, z {} m, ruotato di {}°: si trova fuori dal confine del lotto
 Built-in frames cannot be changed; copy one to adapt it.	Le cornici integrate non possono essere modificate; copiane una per adattarla.
-Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Built-in title blocks are read only – use “Copy as new” to make your own.	I cartigli integrati sono di sola lettura: usa “Copia come nuovo” per crearne uno personalizzato.
 Bundle Ø	Ø fascio
 Bus	Bus
@@ -1414,6 +1413,7 @@ Move left	Sposta a sinistra
 Move left in the 3D view (held)	Spostarsi a sinistra nella vista 3D (tenere premuto)
 Move page down	Sposta pagina in basso
 Move page up	Sposta pagina in alto
+Move right	Sposta a destra
 Move right in the 3D view (held)	Spostarsi a destra nella vista 3D (tenere premuto)
 Move selection by	Sposta selezione di
 Move selection by…	Sposta selezione di…
@@ -1774,7 +1774,6 @@ Pages and templates using the frame follow	Le pagine e i modelli che usano la co
 Pages of revision {}	Pagine della revisione {}
 Pages of the selected block	Pagine del blocco selezionato
 Pages sorted by designation	Pagine ordinate per designazione
-Pages using it get the project default	Le pagine che lo usano ricevono il predefinito del progetto
 Pages, panel layout and plans	Pagine, layout del quadro e piante
 Pairs in schematic order (1-2, 3-4 …)	Coppie nell'ordine dello schema (1-2, 3-4 …)
 Pan the 3D view	Spostare la vista 3D
@@ -2269,6 +2268,7 @@ Section, exploded view and dimensions below belong to view 1.	Sezione, vista esp
 See-through PV modules	Moduli FV trasparenti
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista sulle facce di accoppiamento; i colori sono quelli dei fili e dei conduttori del cavo ai pin.
 Segment {}	Segmento {}
+Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
 Segments	Tratti
 Segregation	Separazione
 Segregation factor	Fattore di separazione
@@ -2613,14 +2613,17 @@ The page shown goes along with the request	La pagina mostrata accompagna la rich
 The page type, plot frame, title block, structure, description and the whole content are saved.	Vengono salvati tipo di pagina, cornice di stampa, cartiglio, struttura, descrizione e l'intero contenuto.
 The pages are already in the order of their designation	Le pagine sono già nell'ordine della loro designazione
 The pages it generated stay	Le pagine generate restano
+The pages, page templates, plot frames and page types that chose it get the default	Le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto ricevono quello predefinito
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
 The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
+The plugin of wiring is switched off	Il plugin della cablatura è disattivato
 The point's coordinates in the coordinate reference system	Le coordinate del punto nel sistema di riferimento delle coordinate
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
+The pre-planning plugin is switched off	Il plugin di preprogettazione è disattivato
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project changed since the search.	Il progetto è cambiato dopo la ricerca.
 The project check	La verifica del progetto
@@ -2667,6 +2670,8 @@ The wires get the free cores of the cable in order (left to right)	I conduttori 
 The wires of the connection take these values again	I conduttori del collegamento assumono di nuovo questi valori
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
+There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
+There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
 Thickness	Spessore
 Thinner air needs more air flow	L'aria più rarefatta richiede una maggiore portata d'aria
@@ -2974,7 +2979,6 @@ not translated into {}	non tradotto in {}
 only here: taking over removes it	solo qui: l'acquisizione lo rimuove
 only there: taking over adds it	solo lì: l'acquisizione lo aggiunge
 own class	classe propria
-page {}	pagina {}
 part number	codice articolo
 part {} not found	articolo {} non trovato
 per designation (&EFS/1 and &EMA/1)	per designazione (&EFS/1 e &EMA/1)

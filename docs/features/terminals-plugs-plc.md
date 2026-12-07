@@ -198,4 +198,5 @@ header and one row per printed label, for CSV / text and Excel export; built-in
 import tables for Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik and Partex (starting points – copy and adjust to the program version),
 own schemes are stored in the project (commands `marking_schemes`,
-`set_marking_scheme`, exporters `marking` / `marking_xlsx` with `scheme`).
+`set_marking_scheme`, `move_marking_column`, exporters `marking` / `marking_xlsx` with
+`scheme`).

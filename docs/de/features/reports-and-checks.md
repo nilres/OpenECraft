@@ -179,7 +179,8 @@ Freigabe (*Formulare › Schriftfelder › Stempel*, `set_stamp`).
 Projekts werden
 auf dem Artikelserver veröffentlicht und in andere Projekte geladen (*Schriftfelder ›
 Firmenbibliothek*, `parts_company_forms` (`publish`); das Veröffentlichen braucht das
-Recht, Kataloge zu bearbeiten). Berichtsformulare wählen die Spalten, ihre Reihenfolge,
+Recht, Kataloge zu bearbeiten). Berichtsformulare wählen die Spalten, ihre Reihenfolge
+(Befehl `move_report_column` für die mitgelieferten Auswertungen),
 die Überschrift und
 die Zeilen je Berichtsseite, die Ausrichtung jeder Spalte, Spalten, die in einer
 Summenzeile
