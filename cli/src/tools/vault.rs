@@ -211,7 +211,7 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("{} is in the older file format {}: open it with upgrade to save it to {} in format {} (the version in the vault stays as it is)", file.name, conv.from, path.display(), openecraft_core::model::FORMAT));
         }
         // A project file of an older format there is kept as `<file>.format<N>.bak`.
-        let plain = !openecraft_core::store::layout::is_manifest(path) && !openecraft_core::storage::folder::is_index(path);
+        let plain = !openecraft_core::store::layout::is_manifest(path) && !openecraft_core::store::is_split_index(path);
         if let Some(local) = std::fs::read(path).ok().filter(|b| plain && !archive::is_archive(b)) {
             archive::backup_original(path, &local, &archive::Conversion { from: archive::file_format(&local), steps: Vec::new() })?;
         }
