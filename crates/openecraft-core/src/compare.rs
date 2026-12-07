@@ -12,12 +12,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 pub use crate::model::compare::{Baseline, Stored};
 
-impl PartialEq for Stored {
-    fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
-    }
-}
-
 /// The project as stored in a baseline: without revisions, baselines and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();

@@ -5,7 +5,7 @@
 //! copy and keeps the placement and the layers the user switched. The drawing is
 //! decoded once ([`geometry`]) and kept while a project holds its copy.
 
-use crate::dxf_import::{self, Geo};
+use crate::dxf_geometry::{self, Geo};
 use crate::geom::{p, P, R};
 use crate::model::document::Document;
 use crate::model::Project;
@@ -53,7 +53,7 @@ pub struct Geometry {
 impl Geometry {
     /// The elements of the DXF drawing `text`.
     pub fn decode(text: &str) -> Result<Geometry, String> {
-        let (geo, table, skipped) = dxf_import::geometry(text)?;
+        let (geo, table, skipped) = dxf_geometry::geometry(text)?;
         let mut layers: Vec<RefLayer> = Vec::new();
         let index = |name: &str, layers: &mut Vec<RefLayer>| match layers.iter().position(|l| l.name.eq_ignore_ascii_case(name)) {
             Some(i) => i,
@@ -73,9 +73,9 @@ impl Geometry {
                 Geo::Line(a, b, dash) => Element::Line(a, b, dash),
                 Geo::Poly(pts, closed, dash) => Element::Path(pts, closed, dash),
                 Geo::Circle(c, r, _) => Element::Circle(c, r),
-                Geo::Arc(c, r, start, sweep, dash) => Element::Path(dxf_import::arc_points(c, r, start, start + sweep), false, dash),
+                Geo::Arc(c, r, start, sweep, dash) => Element::Path(dxf_geometry::arc_points(c, r, start, start + sweep), false, dash),
                 Geo::Ellipse(c, m, ratio, dash) => {
-                    let mut pts = dxf_import::ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU);
+                    let mut pts = dxf_geometry::ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU);
                     pts.pop();
                     Element::Path(pts, true, dash)
                 }

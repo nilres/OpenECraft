@@ -3,8 +3,10 @@
 use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_formats::dwg;
-use openecraft_core::{dxf_import, pdf_comments, ref_drawing};
+use openecraft_dwg::dwg;
+use openecraft_pdf::pdf_comments;
+use openecraft_dxf::dxf_import;
+use openecraft_core::ref_drawing;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 

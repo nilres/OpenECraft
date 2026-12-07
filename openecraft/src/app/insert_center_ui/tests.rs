@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 fn list_frame(ctx: &egui::Context, offset: f32, count: usize) -> (Vec<(usize, egui::Id, f32)>, f32) {
     let mut rows = Vec::new();

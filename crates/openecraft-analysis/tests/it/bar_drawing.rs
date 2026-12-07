@@ -1,3 +1,4 @@
+use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_analysis::builtin_analysis;
 use openecraft_core::forms::ReportForm;
 use openecraft_core::geom::{p, P};

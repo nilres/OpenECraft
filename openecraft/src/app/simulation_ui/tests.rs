@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use openecraft_core::model::simulation::Fault;
+use openecraft_canvas::simulation::reading_ui;
+use openecraft_core::simulation::st::Value;
+use openecraft_core::simulation::{live, scenario};
 
 /// The editor with the self-holding relay open and analysed.
 fn app() -> (App, egui::Context) {

@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
 
 fn frame(session: &mut Session, st: &mut CompareUi) -> CompareOut {
     let ctx = egui::Context::default();

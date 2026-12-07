@@ -4,6 +4,7 @@
 //! at a drawing scale (that of the page or the largest that fits), centred on the rooms
 //! chosen and cut off at the edge of the drawing area.
 
+use crate::panel::EnclosureExt;
 use super::*;
 use crate::installation::{self, Placed};
 use crate::model::panel::Opening;

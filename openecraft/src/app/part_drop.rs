@@ -1,10 +1,3 @@
-//! Parts dropped onto a schematic page from the parts management or the data portal:
-//! a part that is not in the parts database yet is imported into it first (from the
-//! example catalog at once, from the parts server when it has arrived), then its main
-//! function is placed as a new device with the part assigned. Enclosures dropped into
-//! the navigator of the panel layout that only the parts server has are imported the
-//! same way, then made into an enclosure.
-
 use super::*;
 use crate::parts_ui::{drop_source, DropSource, PendingDrop};
 use openecraft_core::geom::P;

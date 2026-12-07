@@ -1,6 +1,8 @@
 //! Backend independent page rendering. The same code draws to the egui canvas and
 //! to SVG export, so what you see is what you print.
 
+use crate::panel::EnclosureExt;
+use crate::panel::PanelItemExt;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::index::{Index, Loc};
@@ -14,79 +16,10 @@ use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Ink {
-    Line,
-    Wire,
-    Text,
-    Frame,
-    FrameText,
-    Selected,
-    Highlight,
-    Ghost,
-    Pin,
-    CrossRef,
-    Error,
-    /// Light fill of mounting plates.
-    Plate,
-    /// Fill of devices / ducts in mounting layouts.
-    Fill,
-    /// Wire drawn in its own colour (RGB).
-    Color([u8; 3]),
-    /// Paper colour (opaque backgrounds of texts).
-    Paper,
-}
 
+pub use crate::draw::{image_placeholder, Draw, Ink};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
-pub trait Draw {
-    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool);
-    fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool);
-    fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool);
-    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink);
-    /// Text with rotation and style (free texts); back ends that cannot draw them
-    /// show the plain text.
-    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
-        self.text(pos, text, style.size, style.h, style.v, ink);
-    }
-    fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
-        self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
-    }
-    /// The part of the page that can be seen and how many pixels a millimetre of the
-    /// page has there (on screen); none: everything is drawn (exports). Large
-    /// reference drawings leave out what lies outside or is too small to see.
-    fn view(&self) -> Option<(R, f32)> {
-        None
-    }
-    /// Marks the area `min`..`max` as a link to another page (PDF export).
-    fn link(&mut self, _min: P, _max: P, _page: usize) {}
-    /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
-    fn link_url(&mut self, _min: P, _max: P, _url: &str) {}
-    /// Draws a bitmap; back ends that cannot show it draw a frame with its name.
-    fn image(&mut self, img: &ImageItem) {
-        image_placeholder(self, img);
-    }
-    /// Bitmap on an affine quadrilateral, used by rotated and mirrored symbols.
-    fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
-        let mut image = img.clone();
-        let mut bounds = R::from_points(corners[0], corners[2]);
-        for corner in corners { bounds.extend(*corner); }
-        image.a = bounds.min;
-        image.b = bounds.max;
-        self.image(&image);
-    }
-    /// The ink the next element was drawn in before a plot style changed it (PDF layer groups).
-    fn group(&mut self, _ink: Ink) {}
-    /// Layer of the following elements (DXF layers); None = by ink.
-    fn layer(&mut self, _name: Option<&str>) {}
-    /// The following elements up to [`Draw::end_symbol`] draw the placed symbol `s`
-    /// with its texts (DXF / DWG: a block reference).
-    fn begin_symbol(&mut self, _def: &SymbolDef, _s: &SymbolInst) {}
-    fn end_symbol(&mut self) {}
-    /// The following texts show the field `name` of the symbol, such as `TAG` or
-    /// `PIN_1` (DXF / DWG: attributes); None = plain texts.
-    fn field(&mut self, _name: Option<&str>) {}
-}
 
 /// Draws a text of the field `name` of a symbol (see [`Draw::field`]).
 fn with_field(d: &mut dyn Draw, name: &str, f: impl FnOnce(&mut dyn Draw)) {
@@ -107,14 +40,6 @@ fn field_name(kind: FieldKind) -> String {
     }
 }
 
-/// Frame with crossed diagonals and the file name in place of a bitmap.
-pub fn image_placeholder<D: Draw + ?Sized>(d: &mut D, img: &ImageItem) {
-    let r = R::from_points(img.a, img.b);
-    d.rect(r.min, r.max, SYMBOL_W, Ink::Frame, false);
-    d.line(r.min, r.max, SYMBOL_W * 0.5, Ink::Frame, false);
-    d.line(p(r.min.x, r.max.y), p(r.max.x, r.min.y), SYMBOL_W * 0.5, Ink::Frame, false);
-    d.text(r.center(), &img.file.name, 2.0, Anchor::Center, VAnchor::Middle, Ink::FrameText);
-}
 
 /// Estimated width of a text.
 fn text_width(text: &str, size: f32) -> f32 {
@@ -150,7 +75,7 @@ mod report_graphics;
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};
 
-pub const SYMBOL_W: f32 = 0.25;
+pub use crate::draw::SYMBOL_W;
 pub const WIRE_W: f32 = 0.35;
 pub const TAG_SIZE: f32 = 2.5;
 pub const SMALL_SIZE: f32 = 1.8;

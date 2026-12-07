@@ -1,0 +1,194 @@
+use openecraft_core::ops::ClipExt;
+use openecraft_core::macro_boxes::*;
+// uses of the module
+use openecraft_core::geom::p;
+use openecraft_core::macros::{Macro, MacroLibrary};
+use openecraft_core::model::Project;
+use openecraft_core::ops::{self, Clip};
+
+
+use std::collections::{BTreeMap, BTreeSet};
+use openecraft_core::macros::from_selection;
+use openecraft_core::sample::demo_project;
+
+/// The demo with an empty schematic page at the end and a library with a macro made of
+/// the first symbol (with a wire) of page 2.
+fn setup() -> (Project, MacroLibrary) {
+    let mut prj = demo_project();
+    let src = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag.starts_with("-K")) && !p.wires.is_empty()).unwrap();
+    let sym = prj.pages[src].symbols.iter().find(|s| s.tag.starts_with("-K")).unwrap().id;
+    let sel: BTreeSet<u64> = [sym, prj.pages[src].wires[0].id].into();
+    let m = from_selection(&prj.pages[src], &sel, "Unit");
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
+    (prj, MacroLibrary { macros: vec![m] })
+}
+
+#[test]
+fn placed_macros_are_recorded_and_updated_from_the_library() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0));
+    assert_eq!(ids.len(), 2);
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    assert_eq!(b.items.len(), 2);
+    assert_eq!(state(&lib, &b), State::Current);
+    let area = bounds(&prj, pi, &b).unwrap();
+    assert!(area.min.x > 80.0 && area.min.y > 80.0, "{area:?}");
+    // The library macro changes: the box is outdated and updated in place.
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(changed);
+    assert_eq!(state(&lib, &prj.pages[pi].macro_boxes[0]), State::Outdated);
+    let res = update(&mut prj, &lib);
+    assert_eq!(res.updated, 1);
+    assert!(prj.pages[pi].texts.iter().any(|t| t.text == "NEW"));
+    let b = &prj.pages[pi].macro_boxes[0];
+    assert_eq!(b.items.len(), 3);
+    assert!(ids.iter().all(|i| !b.items.contains(i)), "old items replaced");
+    assert_eq!(state(&lib, b), State::Current);
+    assert_eq!(update(&mut prj, &lib).updated, 0);
+}
+
+#[test]
+fn boxes_edited_on_the_page_are_saved_back() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    let sym = b.items.iter().find(|i| prj.pages[pi].symbols.iter().any(|s| s.id == **i)).copied().unwrap();
+    prj.pages[pi].symbols.iter_mut().find(|s| s.id == sym).unwrap().function_text = "Edited".into();
+    save_to_library(&mut prj, pi, b.id, &mut lib).unwrap();
+    assert!(lib.get("Unit").unwrap().clip.symbols.iter().any(|s| s.function_text == "Edited"));
+    assert_eq!(state(&lib, &prj.pages[pi].macro_boxes[0]), State::Current);
+}
+
+#[test]
+fn missing_macros_locked_pages_and_empty_boxes() {
+    let (mut prj, lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    let empty = MacroLibrary::default();
+    assert_eq!(state(&empty, &prj.pages[pi].macro_boxes[0]), State::Missing);
+    assert_eq!(update(&mut prj, &empty).missing, vec!["Unit".to_string()]);
+    let mut other = lib.clone();
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "X".into(), size: 3.0, ..Default::default() });
+    other.upsert(changed);
+    prj.pages[pi].locked = true;
+    assert_eq!(update(&mut prj, &other).locked, 1);
+    prj.pages[pi].locked = false;
+    ops::delete(&mut prj.pages[pi], &ids);
+    assert_eq!(remove_empty(&mut prj), 1);
+    assert!(prj.pages[pi].macro_boxes.is_empty());
+}
+
+#[test]
+fn renamed_devices_keep_their_tags_when_updated() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    // The second copy gets a new tag: the macro's tag is taken.
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 150.0));
+    let tag_of = |prj: &Project, ids: &[u64]| prj.pages[pi].symbols.iter().find(|s| ids.contains(&s.id)).map(|s| s.tag.clone()).unwrap();
+    let second: Vec<u64> = ids.into_iter().collect();
+    let renamed = tag_of(&prj, &second);
+    assert_ne!(renamed, m.clip.symbols[0].tag, "renamed when placed");
+    assert!(!renamed.is_empty());
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(changed);
+    assert_eq!(update(&mut prj, &lib).updated, 2);
+    let b = prj.pages[pi].macro_boxes[1].clone();
+    assert_eq!(tag_of(&prj, &b.items), renamed, "the renamed tag stays");
+}
+
+#[test]
+fn updates_keep_the_content_in_place() {
+    // A box of a single symbol: its drawing reaches beyond its insertion point.
+    let mut prj = demo_project();
+    let src = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag.starts_with("-K"))).unwrap();
+    let sym = prj.pages[src].symbols.iter().find(|s| s.tag.starts_with("-K")).unwrap().id;
+    let m = from_selection(&prj.pages[src], &[sym].into(), "Unit");
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let pi = prj.pages.len() - 1;
+    place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0));
+    let before = prj.pages[pi].symbols[0].pos;
+    for n in 0..3 {
+        let mut changed = lib.get("Unit").unwrap().clone();
+        changed.clip.symbols[0].function_text = format!("v{n}");
+        lib.upsert(changed);
+        assert_eq!(update(&mut prj, &lib).updated, 1);
+        assert_eq!(prj.pages[pi].symbols[0].pos, before, "update {n}");
+    }
+}
+
+/// A macro without wires whose inserting connects two of its three pins (facing right,
+/// facing left, facing right); the third faces an item of the page at (180, 140).
+fn wireless() -> (Project, Macro) {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:right".into(), pins: vec![UserPin::default()], pin_directions: [(0, 2)].into(), ..Default::default() });
+    let at = |id: u64, x: f32, y: f32, mirror: bool| openecraft_core::model::SymbolInst { id, sym: "user:right".into(), pos: p(x, y), mirror, ..Default::default() };
+    prj.pages[0].symbols.push(at(1, 180.0, 140.0, true));
+    prj.next_id = 10;
+    let mut clip = Clip::new();
+    clip.symbols = vec![at(1, 0.0, 0.0, false), at(2, 40.0, 0.0, true), at(3, 0.0, 40.0, false)];
+    (prj, Macro { name: "Window".into(), clip, autoconnect: true, ..Default::default() })
+}
+
+#[test]
+fn automatic_connections_of_a_macro_belong_to_its_box() {
+    let (mut prj, m) = wireless();
+    let ids = place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    // Only the macro's own pins are connected, not the one facing the page's item.
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(wires.len(), 1);
+    assert_eq!((wires[0].a, wires[0].b), (p(100.0, 100.0), p(140.0, 100.0)));
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(b.items.contains(&wires[0].id) && !ids.contains(&wires[0].id));
+    // With the page: the free pin is connected too, outside the box.
+    let (mut prj, m) = wireless();
+    let ids = ops::paste(&mut prj, 0, &m.resolve(&BTreeMap::new()), p(100.0, 100.0));
+    let id = record(&mut prj, 0, &m, &BTreeMap::new(), &ids);
+    assert_eq!(connect(&mut prj, 0, id, &m, &ids, true), 2);
+    let outer = prj.pages[0].wires.iter().find(|w| w.a.x == 180.0 || w.b.x == 180.0).unwrap().id;
+    assert!(!prj.pages[0].macro_boxes[0].items.contains(&outer));
+    // A macro without automatic connections draws none.
+    let mut plain = m.clone();
+    plain.autoconnect = false;
+    let ids = ops::paste(&mut prj, 0, &plain.resolve(&BTreeMap::new()), p(300.0, 300.0));
+    assert_eq!(connect(&mut prj, 0, id, &plain, &ids, true), 0);
+}
+
+#[test]
+fn boxes_with_automatic_connections_are_updated_and_saved_with_their_wires() {
+    let (mut prj, m) = wireless();
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    // The library moves the left facing pin: the old wire goes, the new one is the box's.
+    let mut moved = m.clone();
+    moved.clip.symbols[1].pos = p(60.0, 0.0);
+    lib.upsert(moved);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(wires.len(), 1);
+    assert_eq!((wires[0].a, wires[0].b), (p(100.0, 100.0), p(160.0, 100.0)));
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(b.items.contains(&wires[0].id));
+    // Saved back, the macro keeps the wire and its automatic connections.
+    save_to_library(&mut prj, 0, b.id, &mut lib).unwrap();
+    let saved = lib.get("Window").unwrap().clone();
+    assert!(saved.autoconnect);
+    assert_eq!(saved.clip.wires.len(), 1);
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "Copy", openecraft_core::model::PageKind::Schematic));
+    place(&mut prj, 1, &saved, &BTreeMap::new(), p(100.0, 100.0));
+    assert_eq!(prj.pages[1].wires.len(), 1, "no second wire beside the saved one");
+}

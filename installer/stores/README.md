@@ -17,7 +17,7 @@ builds anything.
 | Flathub | requirements below, **no manifest** | PR to `flathub/flathub`, branch `new-pr` | Flathub refuses AI-written manifests |
 
 The editor updates itself from GitHub for the Windows setup, the AppImage and the
-macOS app bundles (`openecraft/src/updater.rs`); every other installation only shows
+macOS app bundles (`crates/openecraft-panes/src/updater.rs`); every other installation only shows
 that a new version exists. The notes per store say what that means there.
 
 ## winget

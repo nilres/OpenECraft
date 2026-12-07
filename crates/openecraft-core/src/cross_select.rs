@@ -6,7 +6,7 @@
 //! completely leaves all views at once: its functions, its places and its data.
 
 use crate::analysis::Analysis;
-use crate::model::Project;
+use crate::model::{Project, ReportKind};
 use crate::netlist::{pin_designation, Connection};
 use crate::panel::{self, ItemKind, PanelItem};
 use crate::symbols::Func;
@@ -254,6 +254,42 @@ fn delete(prj: &mut Project, tags: &BTreeSet<String>, mut items: BTreeSet<(usize
 pub fn on_one_page(found: &[(usize, u64)], current: usize) -> Option<(usize, Vec<u64>)> {
     let page = if found.iter().any(|f| f.0 == current) { current } else { found.first()?.0 };
     Some((page, found.iter().filter(|f| f.0 == page).map(|f| f.1).collect()))
+}
+
+/// A number written by another system ("1.234,5", "12,5", "3 pcs").
+pub fn number(text: &str) -> Option<f32> {
+    let t: String = text.trim().chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+' | ' ')).filter(|c| *c != ' ').collect();
+    let t = match (t.rfind(','), t.rfind('.')) {
+        (Some(c), Some(d)) if c > d => t.replace('.', "").replace(',', "."),
+        (Some(_), Some(_)) => t.replace(',', ""),
+        (Some(_), None) => t.replace(',', "."),
+        _ => t,
+    };
+    t.parse().ok()
+}
+
+/// A line of the bill of materials.
+#[derive(Clone, Debug, PartialEq)]
+pub struct BomLine {
+    pub part: String,
+    pub quantity: f32,
+    pub unit: String,
+    pub devices: Vec<String>,
+}
+
+/// The bill of materials (as in the report) as data.
+pub fn bom(prj: &Project, an: &Analysis) -> Vec<BomLine> {
+    let Some(t) = an.report(prj, ReportKind::BillOfMaterials) else { return Vec::new() };
+    t.rows
+        .iter()
+        .filter(|r| r.len() > 7 && !r[3].is_empty())
+        .map(|r| BomLine {
+            part: r[3].clone(),
+            quantity: number(&r[1]).unwrap_or(1.0),
+            unit: r[2].clone(),
+            devices: r[7].split(", ").filter(|s| !s.is_empty()).map(str::to_string).collect(),
+        })
+        .collect()
 }
 
 #[cfg(test)]

@@ -1,6 +1,7 @@
 //! Connection diagrams (terminals, plug pins, cables, devices), the terminal line-up
 //! and strip overview, and the legend of the panel layout.
 
+use openecraft_core::panel::PanelItemExt;
 use super::{cable_connections, loc_str, sorted_cables, Table};
 use openecraft_core::index::Index;
 use openecraft_core::model::*;

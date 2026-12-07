@@ -27,9 +27,8 @@ const LAYERS: [(&str, u8); 7] = [
     ("OEC_FILL", 9),
 ];
 
-/// Text style of all texts and its font.
-pub const TEXT_STYLE: &str = "OEC";
-const FONT: &str = "arial.ttf";
+pub use crate::dxf_header::{header, TEXT_STYLE};
+use crate::dxf_header::header_with;
 
 /// Invisible attributes of every symbol block: the full device tag and the symbol.
 pub const TAG_ATTRIBUTE: &str = "OEC_TAG";
@@ -188,7 +187,7 @@ fn layer_attributes(l: &crate::graphics::Layer) -> String {
 
 /// The layer of the project each DXF layer of an export of `prj` was written from, by
 /// the lower case DXF name: the layers by kind are the default layer ("").
-pub(crate) fn exported_layers(prj: &Project) -> HashMap<String, String> {
+pub fn exported_layers(prj: &Project) -> HashMap<String, String> {
     let mut layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
     let mut out: HashMap<String, String> = LAYERS.iter().map(|(n, _)| (n.to_lowercase(), String::new())).collect();
     out.extend(user_layers(prj, &mut layers, &mut HashMap::new()).into_iter().map(|(name, dxf)| (dxf.to_lowercase(), name)));
@@ -430,32 +429,6 @@ impl Draw for DxfDraw {
     }
 }
 
-/// DXF header with line types, the text style and the given layers (name, AutoCAD
-/// colour index).
-pub fn header(out: &mut String, layers: &[(String, u8)]) {
-    header_with(out, layers, &HashMap::new());
-}
-
-/// [`header`] where `attrs` give the line type and further group codes of layers.
-fn header_with(out: &mut String, layers: &[(String, u8)], attrs: &HashMap<String, String>) {
-    out.push_str("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n");
-    out.push_str("0\nSECTION\n2\nTABLES\n");
-    out.push_str("0\nTABLE\n2\nLTYPE\n70\n3\n");
-    out.push_str("0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n");
-    out.push_str("0\nLTYPE\n2\nDASHED\n70\n0\n3\nDashed\n72\n65\n73\n2\n40\n2.5\n49\n1.5\n49\n-1.0\n");
-    out.push_str("0\nLTYPE\n2\nDASHDOT\n70\n0\n3\nDash dot\n72\n65\n73\n4\n40\n8.8\n49\n6.0\n49\n-1.2\n49\n0.4\n49\n-1.2\n");
-    out.push_str("0\nENDTAB\n");
-    out.push_str("0\nTABLE\n2\nSTYLE\n70\n3\n");
-    out.push_str("0\nSTYLE\n2\nSTANDARD\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\ntxt\n4\n\n");
-    out.push_str("0\nSTYLE\n2\nMONO\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\ncour.ttf\n4\n\n");
-    let _ = write!(out, "0\nSTYLE\n2\n{TEXT_STYLE}\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\n{FONT}\n4\n\n0\nENDTAB\n");
-    let _ = write!(out, "0\nTABLE\n2\nLAYER\n70\n{}\n", layers.len());
-    for (name, color) in layers {
-        let line = attrs.get(name).map_or("6\nCONTINUOUS\n", |a| a.as_str());
-        let _ = write!(out, "0\nLAYER\n2\n{name}\n70\n0\n62\n{color}\n{line}");
-    }
-    out.push_str("0\nENDTAB\n0\nENDSEC\n");
-}
 
 /// A free drawing `h` mm high as a DXF drawing (DXF y runs upwards): a symbol alone,
 /// as [`crate::svg::drawing_svg`] draws it as a picture.

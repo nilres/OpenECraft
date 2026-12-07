@@ -6,6 +6,7 @@
 //! cables and tubes are laid out side by side on another thread ([`Layouts`]); until
 //! that is done the scene shows them as they were routed.
 
+use openecraft_core::panel::EnclosureExt;
 use super::routing_ui::RouteRef;
 use super::{door_swing, door_swing_dir, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, WIRE_HIGHLIGHT};
 use openecraft_core::analysis::Analysis;
