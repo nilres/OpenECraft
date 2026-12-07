@@ -1118,10 +1118,13 @@ No page or page item with id {}	Nu există nicio pagină sau element de pagină 
 No page with id {}	Nu există nicio pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
 No plugs	Niciun conector
+No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
 No subproject {}	Nu există subproiectul {}
 No such object: {}	Nu există obiectul: {}
+No such page or level	Nu există o astfel de pagină sau un astfel de nivel
+No such reference drawing on the page	Nu există un astfel de desen de referință pe pagină
 No surge protective device at the supply (IEC 60364-4-44)	Niciun dispozitiv de protecție la supratensiune la alimentare (IEC 60364-4-44)
 No template of the user is named {}	Niciun șablon al utilizatorului nu se numește {}
 No terminal {}	Nicio bornă {}
@@ -1517,6 +1520,7 @@ Rectifier	Redresor
 Rectifier / inverter AC/DC, bidirectional	Redresor / invertor c.a./c.c., bidirecțional
 Redline	Redline
 Redundancy	Redundanță
+Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desen de referință (nume sau id): pagina care îl are, în coordonatele ei, pentru ca cealaltă specialitate să îl preia ca referință externă
 Reference to another page	Trimitere la altă pagină
 Relay / contactor coil	Bobină de releu / contactor
 Relay coil (NFPA)	Bobină de releu (NFPA)
@@ -1883,6 +1887,7 @@ The coordinates of the reference point {} are not valid	Coordonatele punctului d
 The corners of the plot boundary must be numbers	Colțurile limitei terenului trebuie să fie numere
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Proiectul demonstrativ: intrări și ieșiri PLC, amplasarea în dulap cu șine, canale de cablu și aparate pe ușă, fasciculul ușii și cablul motorului.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Desenul a {} foi este mai mare decât zona de desen a paginii: opțiunea de potrivire îl micșorează
+The embedded copy of the reference drawing is damaged	Copia încorporată a desenului de referință este deteriorată
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
@@ -1922,6 +1927,7 @@ The project was written by a newer version (file layout {})	Proiectul a fost scr
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
+The reference drawing has no scale	Desenul de referință nu are scară
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
 The result of a format needs at least one part	Rezultatul unui format are nevoie de cel puțin o parte
 The revision is already released	Revizia este deja aprobată
@@ -2142,6 +2148,7 @@ Wiring machine	Automat de prelucrare a conductoarelor
 Wiring machine job list (CSV)	Listă de lucrări pentru automatul de prelucrare a conductoarelor (CSV)
 Wiring marks	Marcaje de cablare
 Wiring problem {} – {}: {}	Problemă de cablare {} – {}: {}
+With the reference drawings themselves (with reference)	Cu desenele de referință înseși (cu referință)
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită

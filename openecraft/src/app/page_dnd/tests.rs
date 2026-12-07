@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use openecraft_core::sections;
 
 /// Cover page 1, section 1 with pages 1.1, 1.2, subsection 1.1 with page 1.1.1 and
 /// section 2.

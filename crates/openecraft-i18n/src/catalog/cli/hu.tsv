@@ -165,6 +165,7 @@ Only the projects that match these search terms	Csak az ezeknek a keresési kife
 Only this block	Csak ez a blokk
 Only this device	Csak ez a készülék
 Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
+Only those whose file changed since it was read (default: false)	Csak azok, amelyek fájlja a beolvasás óta megváltozott (alapértelmezés: false)
 Open (true) or close (false) the registration	A regisztráció megnyitása (true) vagy lezárása (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
 Opens a project file or archive (files of older versions are converted)	Megnyit egy projektfájlt vagy archívumot (a régebbi verziók fájljai átalakításra kerülnek)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Projektfájlok, ';' karakterrel elválasztva
 Properties to remove, separated by ','	Eltávolítandó tulajdonságok, ',' karakterrel elválasztva
 Properties to rename (old name: new name)	Átnevezendő tulajdonságok (régi név: új név)
 Property {} needs a text or a number	A(z) {} tulajdonsághoz szöveg vagy szám kell
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Egy más szakág DXF- vagy DWG-rajzát referenciarajzként egy oldal vagy szint alá helyezi: a fájlhoz kapcsolva, beágyazott másolatként tárolva, a rajz eredeténél fogva, az oldal léptékében elhelyezve
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	A projektet, egy exportot, egy összekötő-exportot vagy egy helyi fájlt helyez a vaultba; a mappában lévő azonos nevű fájl új verziót kap (kivétel és beadás), különben a fájl hozzáadódik
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor vagy Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Beolvassa egy másik rendszer fájlját (CSV, JSON, KiCad hálózati lista vagy FreeCAD-dokumentum) egy összekötővel, és felsorolja a változásokat; apply esetén átveszi őket (ütközéseket csak overwrite esetén)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Újra beolvassa a referenciarajzok kapcsolt fájljait: a rajzuk lecserélődik, az elhelyezés és az átkapcsolt rétegek megmaradnak
 Reads the project files and archives of a folder (and its subfolders) into the project database	Beolvassa egy mappa (és almappái) projektfájljait és archívumait a projektadatbázisba
 Reads translations from CSV: first column the source line, one column per language code	Fordításokat olvas be CSV-ből: az első oszlop a forrássor, nyelvkódonként egy oszlop
 Redoes the last undone change	Újra végrehajtja az utoljára visszavont módosítást
+Reference drawing: its id, or its name if no other has it (default: all)	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen (alapértelmezés: mind)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Az ennyi napnál régebbi előzménybejegyzések eltávolítása; egy alkatrész legújabb bejegyzése megmarad (alapértelmezés: a szerver beállítása)
 Remove the grants of the user or group (only of this role and scope, if given)	A felhasználó vagy csoport hozzárendeléseinek eltávolítása (ha meg van adva, csak ennek a szerepkörnek és hatókörnek a hozzárendeléseié)
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása

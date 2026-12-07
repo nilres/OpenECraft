@@ -1,6 +1,11 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_core::block_format::SetSizes;
+use openecraft_core::format_lang::{Elements, List};
+use openecraft_core::model::Project;
+use openecraft_core::properties::{self, FormatDef, ObjectClass, PropDef};
 use openecraft_core::engine::Origin;
-use openecraft_core::properties::FormatDef;
 
 const LABEL: &str = "-- the label\n\"K:\" & user.code";
 

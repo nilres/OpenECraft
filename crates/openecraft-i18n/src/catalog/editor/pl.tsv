@@ -48,6 +48,7 @@
 3D view in new window	Widok 3D w nowym oknie
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = jeszcze nie na schemacie
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Plik DXF lub DWG innej branży pod rysunkiem: powiązany ze swoim plikiem, zapisany jako osadzona kopia, umieszczony według swojego początku
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Wersja bazowa zapisuje cały projekt (strony, urządzenia, artykuły, ustawienia). Wydanie rewizji zapisuje wersję bazową.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Płytka zaprojektowana w KiCad jako skrzynka urządzenia z punktem przyłączeniowym dla każdego pinu jej złączy, na podstawie jej listy połączeń
 A bug report takes along what the import knows about the file; the file itself is not sent.	Zgłoszenie błędu zawiera to, co import wie o pliku; sam plik nie jest wysyłany.
@@ -896,6 +897,7 @@ Extend guides to canvas edges	Rozciągnij linie pomocnicze do krawędzi obszaru 
 Extras	Dodatki
 FOR APPROVAL	DO ZATWIERDZENIA
 Facing	Orientacja
+Faded	Wyblakły
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Wentylatory, filtry, dławiki kablowe, oświetlenie, uchwyty: wybierz jedno, a następnie kliknij miejsce docelowe
 Fastening hardware in the bill of materials	Elementy mocujące w zestawieniu materiałów
 Fault	Usterka
@@ -1238,6 +1240,7 @@ Later in the order of the pages	Później w kolejności stron
 Latitude, longitude	Szerokość, długość geograficzna
 Layer {}	Warstwa {}
 Layer: {}	Warstwa: {}
+Layers ({})	Warstwy ({})
 Layers of graphics, texts, dimensions and images	Warstwy grafiki, tekstów, wymiarów i obrazów
 Laying in rooms	Układanie w pomieszczeniach
 Laying out the wires, cables and tubes…	Układanie przewodów, kabli i węży…
@@ -1285,6 +1288,7 @@ Line width	Grubość linii
 Line-up	Szeregowanie
 Line-up and cable passages	Szeregowanie i przepusty kablowe
 Linked data	Powiązane dane
+Linked file	Powiązany plik
 Linked to this request	Powiązane z tym wnioskiem
 Links between buildings	Połączenia między budynkami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji
@@ -1372,6 +1376,7 @@ Middle	Środek
 Middle button	Środkowy przycisk
 Middle of the PV array in the floor plan of the building	Środek instalacji PV w rzucie budynku
 Middle of the PV array in the plant	Środek pola PV w instalacji
+Millimetres of the drawing per millimetre of the page	Milimetry rysunku na milimetr strony
 Min. bend radius	Min. promień gięcia
 Minimize	Minimalizuj
 Minimize the ribbon	Minimalizuj wstążkę
@@ -1702,6 +1707,9 @@ Ordinary cable	Zwykły kabel
 Orientation	Orientacja
 Origin	Pochodzenie
 Origin of the plant	Początek układu instalacji
+Origin x	Początek x
+Origin y	Początek y
+Origin z	Początek z
 Other service (OpenAI compatible)	Inna usługa (zgodna z OpenAI)
 Other values ({})	Inne wartości ({})
 Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razie z planu instalacji lub obok innych szeregów szaf
@@ -1902,6 +1910,7 @@ Previous wire	Poprzedni przewód
 Print	Drukuj
 Print all pages…	Drukuj wszystkie strony…
 Print current page…	Drukuj bieżącą stronę…
+Printed	Drukowane
 Printing and export	Drukowanie i eksport
 Printing failed: {}	Drukowanie nie powiodło się: {}
 Priority	Priorytet
@@ -1948,6 +1957,7 @@ Put the pane back into the main window	Umieść panel z powrotem w oknie główn
 Put the pane back into the workspace	Przywróć panel do obszaru roboczego
 Puts a pane hidden to an edge back into the workspace	Przywraca do obszaru roboczego panel ukryty przy krawędzi
 Puts every device of the simulation back to rest and its time to zero	Przywraca każde urządzenie symulacji do stanu spoczynku, a jej czas do zera
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Umieszcza rysunek DXF / DWG innej branży pod stroną, powiązany ze swoim plikiem i umieszczony według swojego początku w skali strony; jego elementów nie można edytować
 Puts the page back into the main window	Umieszcza stronę z powrotem w oknie głównym
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Quick guide	Krótki przewodnik
@@ -1961,7 +1971,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Odczytaj pl
 Readdress card	Zmień adresację karty
 Reading the folder…	Odczytywanie folderu…
 Reading the parts file	Odczyt pliku części
+Reading the reference drawing failed: {}	Wczytanie rysunku referencyjnego nie powiodło się: {}
+Reading the reference drawings	Wczytywanie rysunków referencyjnych
 Reading {}	Odczyt {}
+Reads a new revision from another file and links that file	Wczytuje nową wersję z innego pliku i łączy ten plik
+Reads the linked file again: placement and the layers switched stay	Wczytuje powiązany plik ponownie: położenie i przełączone warstwy pozostają
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Wczytuje ponownie powiązane pliki rysunków referencyjnych; położenie i przełączone warstwy pozostają
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Rzeczywista długość na milimetr strony, np. 10 dla rysunku 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Rzeczywista długość na milimetr strony: w niej są pokazywane rozmiary kształtów i mierzą nowe wymiary
 Real time	Czas rzeczywisty
@@ -1974,11 +1989,18 @@ Record	Nagraj
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Nagraj: wykonaj gest w polu, które się pojawi, w razie potrzeby z przytrzymanym klawiszem modyfikującym (Esc anuluje). Dodaj zachowuje istniejące gesty. Prawy przycisk w narzędziu zaznaczania otwiera menu kontekstowe.
 Recorded values (CSV)	Zarejestrowane wartości (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: do zmiany · Greenline: zmienione zgodnie z wykonaniem
+Reference drawing {} placed: {} drawing elements	Rysunek referencyjny {} umieszczony: elementów rysunku: {}
+Reference drawing {} placed: {} drawing elements (not shown: {})	Rysunek referencyjny {} umieszczony: elementów rysunku: {} (niepokazane: {})
+Reference drawing {} read again: {} drawing elements	Rysunek referencyjny {} wczytany ponownie: elementów rysunku: {}
+Reference drawing {} read again: {} drawing elements (not shown: {})	Rysunek referencyjny {} wczytany ponownie: elementów rysunku: {} (niepokazane: {})
+Reference drawings	Rysunki referencyjne
+Reference drawing…	Rysunek referencyjny…
 Reference point	Punkt odniesienia
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punkt odniesienia umieszczony w x {} m, z {} m; wprowadź jego współrzędne w panelu Budynki
 Refresh example catalog parts (GEN.*)	Odśwież artykuły katalogu przykładowego (GEN.*)
 Rejected and closed ones too	Także odrzucone i zamknięte
 Relative column width	Względna szerokość kolumny
+Relative to the project folder where the file lies in it or beside it	Względem folderu projektu, gdy plik leży w nim lub obok
 Release	Wydaj
 Release all	Zwolnij wszystkie
 Release page	Strona wydania
@@ -1992,6 +2014,8 @@ Released pages keep their name.	Wydane strony zachowują swoją nazwę.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Wydane rewizje, wersje bazowe, komentarze, oznaczenia, zatwierdzenia i wnioski o zmianę oryginału. Bez nich kopia zaczyna jako nowy projekt.
 Releases all locks; the project stays open as a local copy	Zwalnia wszystkie blokady; projekt pozostaje otwarty jako kopia lokalna
 Releasing…	Zwalnianie…
+Reload from…	Wczytaj ponownie z…
+Reload reference drawings	Wczytaj ponownie rysunki referencyjne
 Remove all control points	Usuń wszystkie punkty pośrednie
 Remove control point	Usuń punkt pośredni
 Remove from cable	Usuń z kabla
@@ -2211,6 +2235,7 @@ Saving failed: {}	Zapisywanie nie powiodło się: {}
 Saving the project access…	Zapisywanie dostępu do projektu…
 Saving the properties of {}…	Zapisywanie właściwości {}…
 Saving to the project server…	Zapisywanie na serwerze projektów…
+Scale 1 :	Skala 1 :
 Schematic crosshair	Celownik schematu
 Scheme	Wzorzec
 Scheme name	Nazwa wzorca
@@ -2559,6 +2584,8 @@ The items selected on the page go along with the request	Elementy zaznaczone na 
 The key {} cannot be written in a format.	Klucza {} nie można zapisać w formacie.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ostatni zapis nie powiódł się: {}. Twoje zmiany nie są zapisane na serwerze projektów; automatyczny zapis ponowi próbę.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
+The linked file changed since it was read	Powiązany plik zmienił się od wczytania
+The linked file is not found; the embedded copy is drawn	Nie znaleziono powiązanego pliku; rysowana jest osadzona kopia
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -2597,6 +2624,7 @@ The project check	Kontrola projektu
 The project data is locked by {}: the properties cannot be changed now.	Dane projektu są zablokowane przez {}: właściwości nie można teraz zmienić.
 The project database needs the desktop version: the browser cannot search folders.	Baza danych projektów wymaga wersji desktopowej: przeglądarka nie może przeszukiwać folderów.
 The project folder has a new project ID	Folder projektu ma nowy identyfikator projektu
+The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
@@ -2788,6 +2816,7 @@ When it differs from the page	Gdy różni się od strony
 Where	Położenie
 Where it is on its way; drag to put it there by hand	Gdzie znajduje się na swojej drodze; przeciągnij, aby ustawić go tam ręcznie
 Where neither wire has a termination chosen for it	Tam, gdzie dla żadnego z przewodów nie wybrano zakończenia
+Where the drawing's origin lies	Gdzie leży początek rysunku
 Where the point is in the plant; y: its height above the ground level of the plant	Położenie punktu w instalacji; y: jego wysokość nad poziomem terenu instalacji
 Where the roof was clicked in the 3D view	Miejsce kliknięcia dachu w widoku 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Skąd pochodzi struktura urządzenia: aspekty równe strukturze wokół symbolu są dziedziczone i zmieniają się, gdy przesuwa się on do ramki struktury lub z niej; pozostałe aspekty należą do urządzenia i pozostają.

@@ -1,5 +1,8 @@
 use super::*;
+// uses of the module
 use super::super::dock_ui::PaneRequest;
+use crate::dock::{self, Pane};
+use crate::pane_windows::Geometry;
 use eframe::Storage as _;
 
 fn app() -> (App, egui::Context) {

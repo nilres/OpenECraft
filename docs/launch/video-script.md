@@ -67,7 +67,7 @@ ribbon and the open report switch language at once; back to English.
 ## Check before recording
 
 - The command names above were taken from `crates/openecraft-shell/src/commands.rs`,
-  `ribbon.rs` and `openecraft/src/wiring_ui.rs` at ab8ee925. Click through once in the
+  `ribbon.rs` and `crates/openecraft-panes/src/wiring_ui.rs` at ab8ee925. Click through once in the
   build you record: names change quickly in this project.
 - In scene 2, make sure the placed lamp does not leave the project check with an error
   (connect both ends); if a warning shows, either fix it on screen or skip F4 in

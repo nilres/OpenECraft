@@ -1118,10 +1118,13 @@ No page or page item with id {}	Nenhuma página ou item de página com o ID {}
 No page with id {}	Nenhuma página com o ID {}
 No pin {} on plug {}	Nenhum pino {} no plugue {}
 No plugs	Sem conectores
+No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
 No subproject {}	Nenhum subprojeto {}
 No such object: {}	Objeto inexistente: {}
+No such page or level	Página ou nível inexistente
+No such reference drawing on the page	Nenhum desenho de referência desse tipo na página
 No surge protective device at the supply (IEC 60364-4-44)	Nenhum dispositivo de proteção contra surtos na alimentação (IEC 60364-4-44)
 No template of the user is named {}	Nenhum modelo do usuário se chama {}
 No terminal {}	Nenhum borne {}
@@ -1517,6 +1520,7 @@ Rectifier	Retificador
 Rectifier / inverter AC/DC, bidirectional	Retificador / inversor CA/CC, bidirecional
 Redline	Redline
 Redundancy	Redundância
+Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desenho de referência (nome ou id): a página que o contém, em suas coordenadas, para que a outra disciplina o incorpore como referência externa
 Reference to another page	Referência a outra página
 Relay / contactor coil	Bobina de relé / contator
 Relay coil (NFPA)	Bobina de relé (NFPA)
@@ -1883,6 +1887,7 @@ The coordinates of the reference point {} are not valid	As coordenadas do ponto 
 The corners of the plot boundary must be numbers	Os vértices do limite do terreno devem ser números
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	O desenho de {} folhas é maior que a área de desenho da página: a opção de ajuste o reduz
+The embedded copy of the reference drawing is damaged	A cópia incorporada do desenho de referência está danificada
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
@@ -1922,6 +1927,7 @@ The project was written by a newer version (file layout {})	O projeto foi gravad
 The property needs a name	A propriedade precisa de um nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A estação de bombeamento montada em dois painéis de piso em linha: sistema de barramentos, trilhos e canaletas, dispositivos de porta e puxadores, ventilador com filtro, luminária, barra de terra, prensa-cabos, uma passagem de cabos, cálculo de climatização, ocupação das canaletas e roteamento 3D.
+The reference drawing has no scale	O desenho de referência não tem escala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
 The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
 The revision is already released	A revisão já está liberada
@@ -2142,6 +2148,7 @@ Wiring machine	Máquina de processamento de fios
 Wiring machine job list (CSV)	Lista de ordens para máquina de processamento de fios (CSV)
 Wiring marks	Marcas de fiação
 Wiring problem {} – {}: {}	Problema de fiação {} – {}: {}
+With the reference drawings themselves (with reference)	Com os próprios desenhos de referência (com referência)
 Within a suite, free-standing	Dentro de uma fileira, autoportante
 Within a suite, wall mounted	Dentro de uma fileira, montado na parede
 Within a suite, wall mounted, roof covered	Dentro de uma fileira, montado na parede, teto coberto

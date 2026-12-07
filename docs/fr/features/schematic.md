@@ -184,6 +184,11 @@ Il en va de même d'un renvoi dont le nom court est aussi le nom complet d'une a
 sous le réglage de la page est un réglage utilisateur : le nom de page des projets créés
 avec *Nouveau projet* (un modèle de projet apporte le sien).
 
+Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
+API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
+liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
+ne renvoient à rien.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
@@ -411,6 +416,11 @@ côté d'une fonction du même appareil dans la même rangée (comme des parafou
 pôle par pôle) est montré une seule fois, à la première d'entre elles, comme le repère de
 bornier d'une rangée de bornes et le repère de connecteur d'une rangée de broches et de
 douilles. Un bloc de repère placé à la main reste où il est.
+
+Les entrées et sorties API écrivent leur repère de carte et leur adresse dans des champs
+à elles ; leur bloc de repère contient leur texte de fonction et se place, se déplace et
+se règle dans *Placement des propriétés* (*Affichage* dans les propriétés) comme celui
+des autres symboles.
 
 ## Rechercher
 

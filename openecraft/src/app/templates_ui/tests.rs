@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
 
 #[test]
 fn the_pane_asks_to_save_only_when_the_button_is_used() {

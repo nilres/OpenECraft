@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Zmienia komórkę tabeli: oznaczenie urządzenia, tekst funkcji, opis, artykuł; numer przewodu, kolor, przekrój, kabel, żyła; listwa, zacisk
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Zmienia drzwi lub okno pomieszczenia: sposób otwierania (zawiasy z lewej lub prawej, do wewnątrz lub na zewnątrz, albo przesuwnie), położenie wzdłuż ściany, wymiary i parapet
 Changes a placed symbol; when it moves, connected wire ends follow	Zmienia umieszczony symbol; gdy jest przesuwany, podłączone końce przewodów podążają za nim
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Zmienia rysunek referencyjny: nazwę, powiązany plik, położenie (początek, skala, kąt), stopień wyblaknięcia oraz to, które jego warstwy są pokazywane i drukowane
 Changes a text (only the given properties)	Zmienia tekst (tylko podane właściwości)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Zmienia uziom budynku: miejsce, długość, odległość od ścian, głębokość, oczko, część lub szynę; zmienia jego nazwę lub go usuwa
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Przestawia urządzenia z wycofywanymi lub wycofanymi artykułami na artykuły następcze (następcy muszą być artykułami projektu)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generuje schemat wielokreskowy (symbole mocy, przewody, cewki styczników) dla symboli jednokreskowych strony na nowej stronie za nią
 Generates the program of the busbar machine: cuts, punched holes and bends	Generuje program maszyny do obróbki szyn: cięcia, wykrawane otwory i gięcia
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
+Give either a page or a building and a level	Podaj stronę albo budynek i poziom
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Nadaje budynkowi ochronę odgromową lub ją zmienia: klasę, liczbę przewodów odprowadzających i część przewodów; zwody na kalenicach i narożach (siatka na dachach płaskich), przewody odprowadzające ze złączami kontrolnymi do uziomów; albo ją usuwa
 Greatest distance of the conductor holders, mm (default 1000)	Największy odstęp uchwytów przewodu, mm (domyślnie 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Największy odstęp haków dachowych wzdłuż szyny (pole naziemne: słupów wzdłuż stołu) w mm
@@ -443,6 +445,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Język, w którym są pisane teksty projektu, np. en
 Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
 Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
+Layers not to print, separated by commas (* for all)	Warstwy, które nie są drukowane, rozdzielone przecinkami (* dla wszystkich)
+Layers to hide, separated by commas (* for all)	Warstwy do ukrycia, rozdzielone przecinkami (* dla wszystkich)
+Layers to print, separated by commas (* for all)	Warstwy do drukowania, rozdzielone przecinkami (* dla wszystkich)
+Layers to show, separated by commas (* for all)	Warstwy do pokazania, rozdzielone przecinkami (* dla wszystkich)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Skrzydła drzwi dwuskrzydłowych: ich szerokości od lewej, np. 275 + 525 (z left lub right po szerokości dla jego zawiasu), albo ich liczba dla skrzydeł równej szerokości; puste lub 1 dla jednego skrzydła
 Left edge from the left end of the wall (seen from inside) in mm	Lewa krawędź od lewego końca ściany (patrząc od wewnątrz) w mm
 Left edge in mm	Lewa krawędź w mm
@@ -463,6 +469,7 @@ Library id or customer rule set name to verify against	Identyfikator biblioteki 
 Library the symbols are listed under (default: KiCad)	Biblioteka, pod którą wyświetlane są symbole (domyślnie: KiCad)
 Line in the source language	Wiersz w języku źródłowym
 Line-to-line voltage in V	Napięcie międzyfazowe w V
+Linked file, relative to the project folder or absolute	Powiązany plik, względem folderu projektu lub bezwzględny
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Wiąże urządzenie płynowe z urządzeniami elektrycznymi, które je uruchamiają lub monitorują (zastępuje powiązania)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji między powiązanymi urządzeniami
 List the busbar systems in the duct and rail totals too	Uwzględnij też systemy szyn zbiorczych w sumach kanałów i szyn
@@ -503,6 +510,7 @@ Lists the project options that show or hide model content	Wyświetla listę opcj
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Wyświetla prompty wtyczek: zadania dla asystenta AI z ich parametrami
 Lists the properties of an object with their values and where they come from	Wyświetla listę właściwości obiektu z ich wartościami i pochodzeniem
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Wyświetla listę definicji właściwości (wbudowanych i zdefiniowanych przez użytkownika) z klasą obiektu, grupą, typem i jednostką
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Wyświetla rysunki referencyjne (DXF / DWG innych branż) stron i poziomów wraz z ich położeniem i warstwami
 Lists the report blocks with their report, scheme, groups and generated pages	Wyświetla listę bloków raportów z ich raportem, wzorcem, grupami i wygenerowanymi stronami
 Lists the report schemes (named report forms) with their settings	Wyświetla listę wzorców raportów (nazwanych formularzy raportów) z ich ustawieniami
 Lists the reports (built-in and of plugins): name for report and title	Wyświetla listę raportów (wbudowanych i z wtyczek): nazwa dla report i tytuł
@@ -559,6 +567,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Środek pola PV w rzucie budynku (pole naziemne: w instalacji), z w mm
 Milling feed, mm/min	Posuw frezowania, mm/min
 Mirror the symbol	Odbij symbol
+Modification time of the linked file, seconds since 1970	Czas modyfikacji powiązanego pliku, sekundy od 1970
 Motions of the simulation	Ruchy symulacji
 Mounting height above the floor in mm (default: that of the part)	Wysokość montażu nad podłogą w mm (domyślnie: ta z artykułu)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Płaszczyzna montażowa: jej nazwa lub numer w szafie (1 to pierwsza)
@@ -634,6 +643,7 @@ No planned device {}	Brak zaplanowanego urządzenia {}
 No plot frame named {}	Brak ramki rysunku o nazwie {}
 No potential definition {}	Brak definicji potencjału {}
 No project function definition {}	Brak definicji funkcji projektu {}
+No reference drawing {}	Brak rysunku referencyjnego {}
 No routed item {}	Brak poprowadzonego elementu {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No routing path or reservation {}	Brak ścieżki prowadzenia lub rezerwacji {}
@@ -693,6 +703,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Tylko te rodzaje, rozdzielone przecinkami: page, function_text, text, description
 Only these pages (names separated by commas)	Tylko te strony (nazwy rozdzielone przecinkami)
 Only this part number	Tylko ten numer artykułu
+Only those of this page	Tylko te z tej strony
 Only wire, cable or tube	Tylko wire, cable lub tube
 Only wires with this state: open, wired, changed or problem	Tylko przewody w tym stanie: open, wired, changed lub problem
 Opaque background in the paper colour	Nieprzezroczyste tło w kolorze papieru
@@ -827,6 +838,7 @@ Property key	Klucz właściwości
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Klucze i wartości właściwości, np. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Umieszczane przed numerami, np. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Umieszcza urządzenie ze schematu w obudowie (na płycie montażowej, na szynie na niej lub na drzwiach): jego rozmiar z jego artykułu, zatrzaśnięte na pasującej szynie; wcześniej umieszczone gdzie indziej, zostaje przesunięte
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umieszcza rysunek innej branży, podany jako tekst DXF, pod stroną lub poziomem jako rysunek referencyjny (narzędzie add_reference_drawing wczytuje go z pliku DXF lub DWG)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Umieszcza gniazdo wtyczkowe, łącznik, oprawę, element grzejny, puszkę rozgałęźną lub puszkę przyłączeniową urządzenia dla urządzenia zabezpieczającego w pomieszczeniu w punkcie instalacji (oprawę sufitową tam na suficie, wszystko inne na najbliższej ścianie na jego wysokości montażu; poza pomieszczeniem na zewnętrznej stronie jego najbliższej ściany) oraz na schemacie: nowe urządzenie na stronie instalacji obwodu z kablem od poprzedniego urządzenia lub od podanego urządzenia; bez urządzenia zabezpieczającego tylko w pomieszczeniu (gniazda danych i antenowe, czujki dymu)
 Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
@@ -837,6 +849,7 @@ Rated current of the supply in A (0: not limited)	Prąd znamionowy zasilania w A
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Moc znamionowa transformatora zasilającego w kVA (0: brak, prądy zwarciowe są podane)
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
 Rear left corner of the line-up in mm, towards the front	Tylny lewy narożnik szeregu szaf w mm, do przodu
+Reference drawing: its id, or its name if no other has it	Rysunek referencyjny: jego id lub jego nazwa, jeśli nie ma jej żaden inny
 Relative humidity of the ambient air in % (0: no condensation check)	Wilgotność względna powietrza otoczenia w % (0: bez sprawdzania kondensacji)
 Release instead of freeze	Zwolnij zamiast zamrażać
 Released pages keep their names: {}	Wydane strony zachowują swoje nazwy: {}
@@ -855,6 +868,7 @@ Removes a parameter or formula of the template	Usuwa parametr lub formułę szab
 Removes a planned device from a segment	Usuwa zaplanowane urządzenie z segmentu
 Removes a project function definition; its symbols go back to their built-in one	Usuwa definicję funkcji projektu; jej symbole otrzymują z powrotem definicję wbudowaną
 Removes a project option; its content stays in the project	Usuwa opcję projektu; jej zawartość pozostaje w projekcie
+Removes a reference drawing from its page or level	Usuwa rysunek referencyjny z jego strony lub poziomu
 Removes a report block; the pages it generated stay	Usuwa blok raportu; wygenerowane przez niego strony pozostają
 Removes a routing path or reservation	Usuwa ścieżkę prowadzenia lub rezerwację
 Removes a segment with everything below it	Usuwa segment wraz z całą zawartością poniżej
@@ -872,6 +886,7 @@ Renames the station	Zmienia nazwę stacji
 Repair the repairable findings	Napraw usterki, które można naprawić
 Replacement	Zamiennik
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Zamienia tekst w tekstach swobodnych, tekstach funkcji, opisach stron, urządzeń i kabli w całym projekcie; wydane strony pozostają bez zmian
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Zastępuje rysunek rysunku referencyjnego nową wersją podaną jako tekst DXF: położenie i przełączone warstwy pozostają (narzędzie reload_reference_drawings wczytuje powiązane pliki)
 Report blocks and report schemes	Bloki raportów i wzorce raportów
 Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_reports
 Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
@@ -904,6 +919,7 @@ Saves items of an enclosure as a 3D macro of the project	Zapisuje elementy obudo
 Saves the planned devices of a segment as a template	Zapisuje zaplanowane urządzenia segmentu jako szablon
 Saves the properties placed at a symbol as a placement scheme	Zapisuje właściwości umieszczone przy symbolu jako schemat rozmieszczenia
 Saw cut	Rzaz piły
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: milimetry rysunku na milimetr strony (1 pod poziomem)
 Second port as station:port	Drugi port jako stacja:port
 Seconds for the whole way (default: 1)	Sekundy na całą drogę (domyślnie: 1)
 Segment path, e.g. Plant/Area 1	Ścieżka segmentu, np. Plant/Area 1
@@ -983,6 +999,7 @@ Simulation: voltages and currents	Symulacja: napięcia i prądy
 Single-line diagrams	Schematy jednokreskowe
 Single-line pages and their multi-line counterparts	Strony jednokreskowe i ich odpowiedniki wielokreskowe
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Rozmiar symbolu z biblioteki symboli jako współczynnik (1 = jak narysowano); jego teksty zachowują rozmiar, a końce podłączonych przewodów podążają za nim
+Size of the linked file in bytes	Rozmiar powiązanego pliku w bajtach
 Slot number	Numer gniazda
 Smallest bend radius in mm	Najmniejszy promień gięcia w mm
 Smallest distance in mm	Najmniejszy odstęp w mm
@@ -1061,13 +1078,16 @@ The copies would leave the page	Kopie wyszłyby poza stronę
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
 The cycle time has to be between 1 and 10000 ms	Czas cyklu musi mieścić się w zakresie od 1 do 10000 ms
 The devices do not fit onto rail {}	Urządzenia nie mieszczą się na szynie {}
+The drawing as DXF text	Rysunek jako tekst DXF
 The end: from or to	Koniec: from lub to
 The feedback (CSV with header or JSON)	Informacja zwrotna (CSV z nagłówkiem lub JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Plik, z którego wczytano nową wersję, do powiązania w jego miejsce (domyślnie: powiązany plik pozostaje)
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
 The format xlsx needs a path	Format xlsx wymaga ścieżki
 The items would leave the page	Elementy wyszłyby poza stronę
 The length must not be negative	Długość nie może być ujemna
 The line of a crossing is vertical or horizontal, not {}	Linia skrzyżowania to vertical lub horizontal, nie {}
+The linked file, relative to the project folder or absolute	Powiązany plik, względem folderu projektu lub bezwzględny
 The message text, kept for the list of accepted messages	Tekst komunikatu, zachowywany na liście zaakceptowanych komunikatów
 The name must not be empty	Nazwa nie może być pusta
 The number of copies must be between 1 and 100	Liczba kopii musi wynosić od 1 do 100
@@ -1079,6 +1099,7 @@ The plugin program did not answer within {} s and was stopped	Program wtyczki ni
 The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
 The program as Structured Text	Program jako tekst strukturalny
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
+The reference drawing {} has no layer {}	Rysunek referencyjny {} nie ma warstwy {}
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia prosta skrzyżowania: vertical lub horizontal (domyślnie vertical)
 The text height must be at least 0.5 mm	Wysokość tekstu musi wynosić co najmniej 0,5 mm
@@ -1106,6 +1127,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Górna krawędź w
 Top edge on the face in mm	Górna krawędź na ścianie w mm
 Top edge on the mounting plate in mm	Górna krawędź na płycie montażowej w mm
 Translated line	Przetłumaczony wiersz
+Turn about the origin in degrees, counter-clockwise	Obrót wokół początku w stopniach, przeciwnie do ruchu wskazówek zegara
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Obrót wokół osi pionowej w stopniach, przeciwnie do ruchu wskazówek zegara patrząc z góry (90: fronty skierowane w prawo)
 Two wires at a connection point share a twin ferrule	Dwa przewody w punkcie połączenia dzielą tulejkę podwójną
 Unit, e.g. A	Jednostka, np. A
@@ -1193,6 +1215,8 @@ Voltage, e.g. 400 V AC	Napięcie, np. 400 V AC
 What it is: motor, valve, sensor, …	Czym jest: silnik, zawór, czujnik, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co ma robić obwód, np. rozrusznik silnika z przekaźnikiem przeciążeniowym
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Gdzie rysowane są obrazy styków: symbol (pod symbolem, domyślnie) lub bottom (na dole strony)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Gdzie leży początek rysunku: x w mm strony (budynku pod poziomem)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Gdzie leży początek rysunku: y w mm strony, w dół (z budynku pod poziomem)
 Which line the position is on: top (first), middle or bottom (last)	Wiersz, w którym znajduje się pozycja: top (pierwszy), middle lub bottom (ostatni)
 Who accepted it	Kto go zaakceptował
 Whole words only	Tylko całe wyrazy
@@ -1297,6 +1321,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is the source language	{} jest językiem źródłowym
 {} must be at least {}	{} musi wynosić co najmniej {}
 {} must be between {} and {}	{} musi mieścić się w zakresie od {} do {}
+{} names several reference drawings; give its id	{} wskazuje kilka rysunków referencyjnych; podaj jego id
 {} of job {} changed since the hand-off	{} zlecenia {} zmienił się od przekazania
 {} segments need {} bends	{} odcinków wymaga {} gięć
 {} would stand outside the room {}	{} stałaby poza pomieszczeniem {}

@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 /// The editor with the demo project open.
 fn app() -> (App, egui::Context) {

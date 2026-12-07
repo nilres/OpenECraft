@@ -259,6 +259,7 @@ Height above floor	Højde over gulv
 Highest short-circuit current	Højeste kortslutningsstrøm
 History	Historik
 Hose no.	Slangenr.
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Hvor svagt den tegnes, procent mod papiret (0: i sine egne farver)
 IT system	IT-system
 Identifier	Id
 Identifying letter	Kendebogstav
@@ -370,6 +371,7 @@ Mounting rail	Monteringsskinne
 NC contact	Brydekontakt
 NO contact	Sluttekontakt
 Name	Navn
+Name (default: the name of the file)	Navn (standard: filens navn)
 Name of the block	Blokkens navn
 Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
@@ -471,6 +473,7 @@ Page name as shown by list_pages	Sidenavn som vist af list_pages
 Page names, separated by ','	Sidenavne adskilt af ','
 Page properties	Sideegenskaber
 Page templates	Sideskabeloner
+Page to put it under	Side, den lægges under
 Page type	Sidetype
 Page {}	Side {}
 Page {} of {}	Side {} af {}
@@ -731,8 +734,10 @@ The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
+The plugin Sheets is switched off	Pluginet Ark er slået fra
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
+The reference drawing {} has no linked file	Referencetegningen {} har ingen tilknyttet fil
 The sign-in was cancelled	Login blev annulleret
 The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt

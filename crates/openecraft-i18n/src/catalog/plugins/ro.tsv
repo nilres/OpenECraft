@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Modifică o celulă a unui tabel: identificator de dispozitiv, text de funcție, descriere, articol; număr de conductor, culoare, secțiune, cablu, fir; șir, bornă
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Modifică o ușă sau o fereastră a unei încăperi: cum se deschide (balamale în stânga sau în dreapta, spre interior sau exterior, sau glisant), locul de-a lungul peretelui, dimensiunea și parapetul
 Changes a placed symbol; when it moves, connected wire ends follow	Modifică un simbol plasat; când acesta se mută, capetele conductoarelor conectate îl urmează
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Modifică un desen de referință: nume, fișier legat, plasare (origine, scară, unghi), cât de șters este desenat și care dintre straturile sale sunt afișate și tipărite
 Changes a text (only the given properties)	Modifică un text (numai proprietățile indicate)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Modifică o priză de pământ a unei clădiri: locul, lungimea, distanța față de pereți, adâncimea, ochiul, articolul sau bara; o redenumește sau o elimină
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Trece dispozitivele cu articole în curs de retragere sau scoase din fabricație la articolele succesoare (succesorii trebuie să fie articole ale proiectului)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generează schema multifilară (simboluri de putere, conductoare, bobine de contactor) pentru simbolurile monofilare ale unei pagini, pe o pagină nouă după aceasta
 Generates the program of the busbar machine: cuts, punched holes and bends	Generează programul mașinii de prelucrare a barelor: tăieri, găuri poansonate și îndoiri
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
+Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dă unei clădiri o protecție contra trăsnetului sau o modifică: clasa, numărul conductoarelor de coborâre și articolul conductoarelor; conductoare de captare pe coame și muchii (o rețea pe acoperișurile plate), conductoare de coborâre cu piese de separație până la prizele de pământ; sau o elimină
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
 Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
+Layers not to print, separated by commas (* for all)	Straturi care nu se tipăresc, separate prin virgule (* pentru toate)
+Layers to hide, separated by commas (* for all)	Straturi de ascuns, separate prin virgule (* pentru toate)
+Layers to print, separated by commas (* for all)	Straturi de tipărit, separate prin virgule (* pentru toate)
+Layers to show, separated by commas (* for all)	Straturi de afișat, separate prin virgule (* pentru toate)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Canaturile unei uși duble: lățimile lor de la stânga, de ex. 275 + 525 (cu left sau right după o lățime pentru balamaua sa), sau numărul lor pentru canaturi de lățime egală; gol sau 1 pentru un canat
 Left edge from the left end of the wall (seen from inside) in mm	Marginea stângă de la capătul stâng al peretelui (văzut din interior), în mm
 Left edge in mm	Marginea stângă în mm
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	ID-ul bibliotecii sau num
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
 Line in the source language	Rând în limba sursă
 Line-to-line voltage in V	Tensiunea între faze în V
+Linked file, relative to the project folder or absolute	Fișier legat, relativ la folderul proiectului sau absolut
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Leagă un dispozitiv de fluid de dispozitivele electrice care îl acționează sau îl monitorizează (înlocuiește legăturile)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție între dispozitivele legate
 List the busbar systems in the duct and rail totals too	Listează și sistemele de bare colectoare în totalurile canalelor și șinelor
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Listează opțiunile d
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Listează prompturile pluginurilor: sarcini pentru un asistent IA cu parametrii lor
 Lists the properties of an object with their values and where they come from	Listează proprietățile unui obiect cu valorile lor și proveniența acestora
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listează definițiile de proprietăți (integrate și definite de utilizator) cu clasa de obiect, grupul, tipul și unitatea
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Listează desenele de referință (DXF / DWG ale altor specialități) ale paginilor și ale nivelurilor cu plasarea și straturile lor
 Lists the report blocks with their report, scheme, groups and generated pages	Listează blocurile de raport cu raportul, schema, grupele și paginile generate
 Lists the report schemes (named report forms) with their settings	Listează schemele de raport (formulare de raport denumite) cu setările lor
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mijlocul câmpului PV în planul clădirii (la sol: în instalație), z în mm
 Milling feed, mm/min	Avans de frezare, mm/min
 Mirror the symbol	Oglindire simbol
+Modification time of the linked file, seconds since 1970	Ora modificării fișierului legat, secunde de la 1970
 Motions of the simulation	Mișcările simulării
 Mounting height above the floor in mm (default: that of the part)	Înălțimea de montaj deasupra pardoselii în mm (implicit: cea a articolului)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de montaj: numele său sau numărul său în dulap (1 este primul)
@@ -633,6 +642,7 @@ No planned device {}	Nu există dispozitivul planificat {}
 No plot frame named {}	Niciun chenar cu numele {}
 No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
+No reference drawing {}	Niciun desen de referință {}
 No routed item {}	Niciun element pozat {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Numai aceste tipuri, separate prin virgule: page, function_text, text, description
 Only these pages (names separated by commas)	Numai aceste pagini (nume separate prin virgule)
 Only this part number	Numai acest număr de articol
+Only those of this page	Doar cele ale acestei pagini
 Only wire, cable or tube	Doar wire, cable sau tube
 Only wires with this state: open, wired, changed or problem	Doar conductoarele cu această stare: open, wired, changed sau problem
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
@@ -826,6 +837,7 @@ Property key	Cheie de proprietate
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Plasat în fața numerelor, de ex. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Pune un aparat din schemă într-o carcasă (pe placa de montaj, pe o șină de pe ea sau pe ușă): dimensiunea sa din articolul său, fixat pe o șină pe care încape; plasat anterior în altă parte, este mutat
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Pune o priză, un întrerupător, un corp de iluminat, un element de încălzire, o doză de derivație sau o doză de conectare a aparatului pentru un dispozitiv de protecție într-o încăpere într-un punct al instalației (un corp de iluminat de tavan pe tavan acolo, orice altceva pe cel mai apropiat perete la înălțimea sa de montaj; în afara încăperii pe exteriorul celui mai apropiat perete) și în schemă: un aparat nou pe pagina de instalație a circuitului cu un cablu de la aparatul dinainte sau de la aparatul indicat; fără dispozitiv de protecție doar în încăpere (prize de date și de antenă, detectoare de fum)
 Quantity per end (default 1)	Cantitate pe capăt (implicit 1)
 R/X ratio of the supply impedance	Raportul R/X al impedanței rețelei de alimentare
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	Curentul nominal al alimentăr
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Puterea nominală a transformatorului care alimentează rețeaua, în kVA (0: niciunul, curenții de scurtcircuit sunt indicați)
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
+Reference drawing: its id, or its name if no other has it	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are
 Relative humidity of the ambient air in % (0: no condensation check)	Umiditatea relativă a aerului ambiant în % (0: fără verificarea condensului)
 Release instead of freeze	Eliberare în loc de fixare
 Released pages keep their names: {}	Paginile aprobate își păstrează numele: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Elimină un parametru sau o formu
 Removes a planned device from a segment	Elimină un dispozitiv planificat dintr-un segment
 Removes a project function definition; its symbols go back to their built-in one	Elimină o definiție de funcție a proiectului; simbolurile sale revin la cea integrată
 Removes a project option; its content stays in the project	Elimină o opțiune de proiect; conținutul său rămâne în proiect
+Removes a reference drawing from its page or level	Elimină un desen de referință de pe pagina sau nivelul său
 Removes a report block; the pages it generated stay	Elimină un bloc de raport; paginile generate de acesta rămân
 Removes a routing path or reservation	Elimină o cale de pozare sau o rezervare
 Removes a segment with everything below it	Elimină un segment cu tot ce se află sub el
@@ -871,6 +885,7 @@ Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Înlocuiește textul în textele libere, textele de funcție, descrierile paginilor, dispozitivelor și cablurilor din întregul proiect; paginile aprobate rămân neschimbate
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Înlocuiește desenul unui desen de referință cu o revizie nouă dată ca text DXF: plasarea și straturile comutate rămân (instrumentul reload_reference_drawings citește fișierele legate)
 Report blocks and report schemes	Blocuri de raport și scheme de raport
 Report name as shown by list_reports	Numele raportului, așa cum este afișat de list_reports
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Salvează elemente ale 
 Saves the planned devices of a segment as a template	Salvează dispozitivele planificate ale unui segment ca șablon
 Saves the properties placed at a symbol as a placement scheme	Salvează proprietățile plasate la un simbol ca schemă de plasare
 Saw cut	Tăietură de ferăstrău
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scară 1 : n: milimetri ai desenului pe milimetru al paginii (1 sub un nivel)
 Second port as station:port	Al doilea port ca stație:port
 Seconds for the whole way (default: 1)	Secunde pentru întreaga cursă (implicit: 1)
 Segment path, e.g. Plant/Area 1	Calea segmentului, de ex. Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Simulare: tensiuni și curenți
 Single-line diagrams	Scheme monofilare
 Single-line pages and their multi-line counterparts	Pagini monofilare și corespondentele lor multifilare
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Mărimea unui simbol din biblioteca de simboluri ca factor (1 = cum este desenat); textele lui își păstrează mărimea, iar capetele conductoarelor conectate îl urmează
+Size of the linked file in bytes	Dimensiunea fișierului legat în octeți
 Slot number	Număr slot
 Smallest bend radius in mm	Raza de curbură minimă în mm
 Smallest distance in mm	Cea mai mică distanță în mm
@@ -1060,13 +1077,16 @@ The copies would leave the page	Copiile ar ieși din pagină
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
 The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
+The drawing as DXF text	Desenul ca text DXF
 The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Fișierul din care s-a citit revizia nouă, de legat în loc (implicit: fișierul legat rămâne)
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
 The format xlsx needs a path	Formatul xlsx necesită o cale
 The items would leave the page	Elementele ar ieși din pagină
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
+The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
 The message text, kept for the list of accepted messages	Textul mesajului, păstrat pentru lista mesajelor acceptate
 The name must not be empty	Numele nu poate fi gol
 The number of copies must be between 1 and 100	Numărul de copii trebuie să fie între 1 și 100
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	Programul pluginul
 The plugin program failed: {}	Programul pluginului a eșuat: {}
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
+The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Marginea de sus î
 Top edge on the face in mm	Marginea de sus pe față în mm
 Top edge on the mounting plate in mm	Marginea de sus pe placa de montaj în mm
 Translated line	Rând tradus
+Turn about the origin in degrees, counter-clockwise	Rotire în jurul originii în grade, în sens antiorar
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Rotire în jurul verticalei în grade, în sens antiorar văzut de sus (90: fețele frontale sunt orientate spre dreapta)
 Two wires at a connection point share a twin ferrule	Două conductoare la un punct de conexiune împart un manșon dublu
 Unit, e.g. A	Unitate, de ex. A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Tensiune, de ex. 400 V AC
 What it is: motor, valve, sensor, …	Ce este: motor, supapă, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Ce trebuie să facă circuitul, de ex. un demaror de motor cu releu de suprasarcină
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Unde se desenează imaginile contactelor: symbol (sub simbol, implicit) sau bottom (în partea de jos a paginii)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Unde se află originea desenului: x în mm ai paginii (ai clădirii sub un nivel)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Unde se află originea desenului: y în mm ai paginii, în jos (z al clădirii sub un nivel)
 Which line the position is on: top (first), middle or bottom (last)	Rândul pe care se află poziția: top (primul), middle sau bottom (ultimul)
 Who accepted it	Cine l-a acceptat
 Whole words only	Numai cuvinte întregi
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is the source language	{} este limba sursă
 {} must be at least {}	{} trebuie să fie cel puțin {}
 {} must be between {} and {}	{} trebuie să fie între {} și {}
+{} names several reference drawings; give its id	{} denumește mai multe desene de referință; indicați id-ul său
 {} of job {} changed since the hand-off	{} din comanda de lucru {} s-a modificat de la predare
 {} segments need {} bends	{} segmente necesită {} îndoiri
 {} would stand outside the room {}	{} ar sta în afara încăperii {}

@@ -45,6 +45,7 @@ fn every_page_field_has_a_side() {
         shapes: "graphics",
         dimensions: "graphics",
         images: "graphics",
+        ref_drawings: "graphics",
         conn_defs: "engineering",
         cable_defs: "engineering",
         junctions: "engineering",
@@ -66,7 +67,7 @@ fn every_page_field_has_a_side() {
     assert!(own.get("texts").is_some());
     // The engineering of two pages that differ only in their drawing is the same.
     let mut plain = pg.clone();
-    (plain.document, plain.shapes, plain.dimensions, plain.images) = (None, Vec::new(), Vec::new(), Vec::new());
+    (plain.document, plain.shapes, plain.dimensions, plain.images, plain.ref_drawings) = (None, Vec::new(), Vec::new(), Vec::new(), Vec::new());
     assert!(engineering_eq(&pg, &plain) && !engineering_eq(&pg, &Page { description: "Other".into(), ..plain }));
 }
 
@@ -77,6 +78,7 @@ fn drawn_page() -> Page {
     pg.shapes.push(Shape { id: 2, ..Default::default() });
     pg.dimensions.push(Dimension { id: 3, ..Default::default() });
     pg.images.push(ImageItem { id: 4, ..Default::default() });
+    pg.ref_drawings.push(RefDrawing { id: 5, ..Default::default() });
     pg.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     pg
 }

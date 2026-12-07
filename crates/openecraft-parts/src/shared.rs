@@ -29,6 +29,11 @@ impl<T> Shared<T> {
     pub fn ptr_eq(&self, other: &Shared<T>) -> bool {
         Arc::ptr_eq(&self.0, &other.0)
     }
+
+    /// How many holders the value has (this one included).
+    pub fn holders(&self) -> usize {
+        Arc::strong_count(&self.0)
+    }
 }
 
 impl<T> Clone for Shared<T> {
