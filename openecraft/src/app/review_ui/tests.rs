@@ -222,3 +222,128 @@ fn the_review_tools_add_one_step_each_and_a_failing_step_keeps_the_state_of_the_
     assert_eq!((app.review_ui.reply.as_str(), app.review_ui.selected), ("typed reply", Some(Hit::Comment(id))));
     assert_eq!((project(&app.session), app.session.history.rev), (before, rev));
 }
+
+fn same_review(a: &review::Review, b: &review::Review) -> bool {
+    // As text: a position that is not a number is not equal to itself.
+    format!("{a:?}") == format!("{b:?}")
+}
+
+fn draw(ctx: &egui::Context, app: &mut App) {
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| app.review_tab(ui)).drop_without_applying_deltas();
+    app.session.commit(true);
+}
+
+#[test]
+fn a_review_with_a_position_that_is_not_a_number_can_still_be_edited_in_one_step_each() {
+    let mut session = session();
+    let comment = add_comment(&mut session);
+    let markup = add_markup(&mut session, MarkupKind::Text, "a");
+    {
+        let r = &mut session.prj.legacy_mut().review;
+        r.comments[0].pos = p(f32::NAN, 1.0);
+        r.markups[0].b = p(2.0, f32::NAN);
+    }
+    session.commit(true);
+    let clicks = vec![
+        Step::Status(comment, Status::Resolved),
+        Step::Reply { target: comment, user: "a".into(), date: "d".into(), text: "t".into() },
+        Step::MarkupDone(markup, true),
+        Step::DeleteMarkup(markup),
+        Step::AddComment { page: page(&session), at: p(1.0, 1.0), user: "a".into(), date: "d".into() },
+    ];
+    for click in clicks {
+        let (before, rev) = (session.prj.review.clone(), session.history.rev);
+        review_step(&mut session, click).unwrap();
+        assert_eq!(session.history.rev, rev + 1, "one undo step");
+        let after = session.prj.review.clone();
+        session.undo();
+        assert!(same_review(&session.prj.review, &before));
+        session.redo();
+        assert!(same_review(&session.prj.review, &after));
+    }
+    let (before, rev) = (session.prj.review.clone(), session.history.rev);
+    open_text(&mut session, comment, "typed").unwrap();
+    open_text(&mut session, comment, "typed more").unwrap();
+    assert!(session.commit(true));
+    assert_eq!((session.history.rev, session.prj.review.comments[0].text.as_str()), (rev + 1, "typed more"));
+    session.undo();
+    assert!(same_review(&session.prj.review, &before));
+}
+
+#[test]
+fn a_comment_listed_in_a_later_row_of_a_repeated_id_is_the_one_selected_and_acted_on() {
+    let (ctx, mut app) = app();
+    let mut session = session();
+    add_comment(&mut session);
+    let mut twin = session.prj.review.comments[0].clone();
+    twin.text = "second".into();
+    session.edit(openecraft_core::engine::Origin::Editor, "twin", |prj| prj.review.comments.push(twin));
+    let id = session.prj.review.comments[0].id;
+    app.replace_project(Project::clone(&session.prj), None);
+    app.review_ui.select_comment(id, 1);
+    assert_eq!(app.review_ui.selected_comment(&app.session.prj.review), Some(Target::Comment { id, row: 1 }));
+    let rev = app.session.history.rev;
+    draw(&ctx, &mut app);
+    assert_eq!(app.review_ui.reply_for, Some(Target::Comment { id, row: 1 }), "the details are those of the second one");
+    assert_eq!(app.session.history.rev, rev);
+    // What the canvas hit has no row: the first live one of its id.
+    app.review_ui.select(Some(Hit::Comment(id)));
+    assert_eq!(app.review_ui.selected_comment(&app.session.prj.review), Some(Target::Comment { id, row: 0 }));
+    // A row that no longer holds the id is not followed.
+    app.review_ui.select_comment(id, 7);
+    assert_eq!(app.review_ui.selected_comment(&app.session.prj.review), Some(Target::Comment { id, row: 0 }));
+    // The pane acts on the selected row.
+    app.review_ui.select_comment(id, 1);
+    let target = app.review_ui.selected_comment(&app.session.prj.review).unwrap();
+    assert!(app.review_edit(&ctx, Step::Status(target, Status::Rejected)));
+    assert_eq!((app.session.prj.review.comments[0].status, app.session.prj.review.comments[1].status), (Status::Open, Status::Rejected));
+}
+
+#[test]
+fn a_reply_typed_for_one_comment_is_not_offered_to_another() {
+    let (ctx, mut app) = app();
+    let mut session = session();
+    add_comment(&mut session);
+    add_comment(&mut session);
+    app.replace_project(Project::clone(&session.prj), None);
+    let ids: Vec<u64> = app.session.prj.review.comments.iter().map(|c| c.id).collect();
+    app.review_ui.select_comment(ids[0], 0);
+    draw(&ctx, &mut app);
+    app.review_ui.reply = "for the first".into();
+    draw(&ctx, &mut app);
+    assert_eq!(app.review_ui.reply, "for the first");
+    app.review_ui.select_comment(ids[1], 1);
+    draw(&ctx, &mut app);
+    assert_eq!(app.review_ui.reply, "", "another comment starts with no reply");
+    // The first one was deleted by someone else: the reply typed for it is gone with it.
+    app.review_ui.select_comment(ids[0], 0);
+    draw(&ctx, &mut app);
+    app.review_ui.reply = "for the first".into();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "gone", |prj| prj.review.comments[0].deleted = true);
+    draw(&ctx, &mut app);
+    assert_eq!(app.review_ui.selected, None);
+    app.review_ui.select_comment(ids[1], 1);
+    draw(&ctx, &mut app);
+    assert_eq!(app.review_ui.reply, "");
+}
+
+#[test]
+fn the_selection_and_the_reply_belong_to_the_project_window() {
+    let (_ctx, mut app) = app();
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    let mut other = session();
+    let target = add_comment(&mut other);
+    let Target::Comment { id, .. } = target else { unreachable!() };
+    app.open_project_window(Project::clone(&other.prj), None);
+    let n = app.parked[0].project;
+    let main = app.current;
+    app.activate(n);
+    app.review_ui.select_comment(id, 0);
+    app.review_ui.reply = "typed in the other".into();
+    app.review_ui.all_pages = true;
+    app.activate(main);
+    assert_eq!((app.review_ui.selected, app.review_ui.reply.as_str()), (None, ""));
+    assert!(app.review_ui.all_pages, "what the pane lists is the user's choice");
+    app.activate(n);
+    assert_eq!((app.review_ui.selected, app.review_ui.reply.as_str()), (Some(Hit::Comment(id)), "typed in the other"));
+}

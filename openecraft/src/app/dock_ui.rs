@@ -343,7 +343,7 @@ impl App {
                     self.goto_page(pi, 0);
                 }
                 if let Some(hit) = out.review {
-                    self.review_ui.selected = Some(hit);
+                    self.review_ui.select(Some(hit));
                     self.show_tab(LeftTab::Review);
                 }
             }

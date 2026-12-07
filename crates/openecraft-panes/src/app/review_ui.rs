@@ -17,9 +17,36 @@ pub struct ReviewUi {
     /// Also list resolved and rejected comments.
     pub show_done: bool,
     pub pen: Pen,
+    /// The reply typed so far and the comment it is typed for: shown and sent only for that one.
     pub reply: String,
+    pub reply_for: Option<Target>,
+    /// The row of the selected comment as listed, with its id (old files may repeat an id).
+    comment_row: Option<(u64, usize)>,
     /// Text of the next text markup.
     pub markup_text: String,
+}
+
+impl ReviewUi {
+    /// Selects what the canvas or the requests pane hit.
+    pub fn select(&mut self, hit: Option<Hit>) {
+        self.selected = hit;
+        self.comment_row = None;
+    }
+
+    /// Selects the comment in the row `row` of the stored list.
+    pub fn select_comment(&mut self, id: u64, row: usize) {
+        self.selected = Some(Hit::Comment(id));
+        self.comment_row = Some((id, row));
+    }
+
+    /// The selected comment: the row it was listed in when it still holds it, else the first live one of its id.
+    pub fn selected_comment(&self, review: &Review) -> Option<Target> {
+        let Some(Hit::Comment(id)) = self.selected else { return None };
+        match self.comment_row.filter(|&(i, row)| i == id && review.comments.get(row).is_some_and(|c| c.id == id && !c.deleted)) {
+            Some((_, row)) => Some(Target::Comment { id, row }),
+            None => Target::comment(review, id),
+        }
+    }
 }
 
 pub fn status_color(s: Status) -> Color32 {

@@ -57,10 +57,10 @@ impl App {
                     self.review_ui.reply.clear();
                 }
                 if delete {
-                    self.review_ui.selected = None;
+                    self.review_ui.select(None);
                 }
                 if let Some(hit) = hit {
-                    self.review_ui.selected = Some(hit);
+                    self.review_ui.select(Some(hit));
                     self.show_tab(LeftTab::Review);
                 }
                 true
@@ -79,7 +79,7 @@ impl App {
         }
         let page = self.session.prj.pages[self.session.page].id;
         let tolerance = 6.0 / self.editor.zoom;
-        self.review_ui.selected = review::hit(&self.session.prj, page, at, tolerance);
+        self.review_ui.select(review::hit(&self.session.prj, page, at, tolerance));
         if self.review_ui.selected.is_some() {
             self.editor.selection.clear();
             self.show_tab(LeftTab::Review);
@@ -103,12 +103,15 @@ impl App {
         let open = self.session.prj.review.live_comments().filter(|c| !c.status.is_done()).count();
         ui.label(RichText::new(tr_fmt!("Comments ({} open)", open)).strong());
         let mut goto = None;
+        let selected = self.review_ui.selected_comment(&self.session.prj.review);
         egui::ScrollArea::vertical().id_salt("review_list").max_height(220.0).auto_shrink([false, true]).show(ui, |ui| {
-            for c in self.session.prj.review.live_comments() {
-                if !self.review_ui.all_pages && c.page != page_id || !self.review_ui.show_done && c.status.is_done() && self.review_ui.selected != Some(Hit::Comment(c.id)) {
+            let mut n = 0;
+            for (row, c) in self.session.prj.review.comments.iter().enumerate().filter(|(_, c)| !c.deleted) {
+                n += 1;
+                let this = selected == Some(Target::Comment { id: c.id, row });
+                if !self.review_ui.all_pages && c.page != page_id || !self.review_ui.show_done && c.status.is_done() && !this {
                     continue;
                 }
-                let n = self.session.prj.review.comment_number(c.id);
                 let page = self.session.prj.pages.iter().position(|p| p.id == c.page);
                 let page_name = page.map(|i| structure::page_full_name(&self.session.prj.pages[i])).unwrap_or_default();
                 let first = c.text.lines().next().unwrap_or("");
@@ -117,22 +120,27 @@ impl App {
                 job.append(&format!("#{n} "), 0.0, normal.clone());
                 job.append(&format!("• {} ", c.status.title()), 0.0, egui::TextFormat { color: status_color(c.status), ..normal.clone() });
                 job.append(&format!("{page_name} · {}: {first}", c.author), 0.0, normal);
-                if ui.selectable_label(self.review_ui.selected == Some(Hit::Comment(c.id)), job).clicked() {
-                    goto = Some((page, Hit::Comment(c.id)));
+                if ui.selectable_label(this, job).clicked() {
+                    goto = Some((page, c.id, row));
                 }
             }
         });
-        if let Some((page, hit)) = goto {
+        if let Some((page, id, row)) = goto {
             if let Some(pi) = page {
                 if pi != self.session.page {
                     self.goto_page(pi, 0);
                 }
             }
-            self.review_ui.selected = Some(hit);
+            self.review_ui.select_comment(id, row);
         }
-        if let Some(Hit::Comment(id)) = self.review_ui.selected {
-            ui.separator();
-            self.comment_details(ui, id);
+        match self.review_ui.selected_comment(&self.session.prj.review) {
+            Some(target) => {
+                ui.separator();
+                self.comment_details(ui, target);
+            }
+            // The comment is gone (deleted by another user of a shared project).
+            None if matches!(self.review_ui.selected, Some(Hit::Comment(_))) => self.review_ui.select(None),
+            None => {}
         }
 
         ui.separator();
@@ -149,7 +157,7 @@ impl App {
             ui.horizontal(|ui| {
                 let label = RichText::new(format!("{} {}", m.pen.title(), m.kind.title())).color(pen_color(m.pen));
                 if ui.selectable_label(self.review_ui.selected == Some(Hit::Markup(m.id)), label).on_hover_text(format!("{} {}", m.author, m.date)).clicked() {
-                    self.review_ui.selected = Some(Hit::Markup(m.id));
+                    self.review_ui.select(Some(Hit::Markup(m.id)));
                 }
                 let mut done = m.done;
                 if ui.checkbox(&mut done, tr("taken over")).on_hover_text(tr("Taken into the drawing: drawn faded")).changed() {
@@ -182,16 +190,19 @@ impl App {
         }
     }
 
-    fn comment_details(&mut self, ui: &mut egui::Ui, id: u64) {
+    fn comment_details(&mut self, ui: &mut egui::Ui, target: Target) {
         let ctx = ui.ctx().clone();
-        let (Some(c), Some(target)) = (self.session.prj.review.comment(id).cloned(), Target::comment(&self.session.prj.review, id)) else {
-            self.review_ui.selected = None;
-            return;
-        };
+        let Target::Comment { id, row } = target else { return };
+        let Some(c) = self.session.prj.review.comments.get(row).cloned() else { return };
+        // A reply typed for another comment is not this one's.
+        if self.review_ui.reply_for != Some(target) {
+            self.review_ui.reply.clear();
+            self.review_ui.reply_for = Some(target);
+        }
         let mut steps = Vec::new();
         let mut text = c.text.clone();
         let (mut status, mut request) = (c.status, c.request);
-        ui.label(RichText::new(tr_fmt!("Comment #{} – {} {}", self.session.prj.review.comment_number(id), c.author, c.date)).strong());
+        ui.label(RichText::new(tr_fmt!("Comment #{} – {} {}", self.session.prj.review.comments[..=row].iter().filter(|c| !c.deleted).count(), c.author, c.date)).strong());
         ui.add(egui::TextEdit::multiline(&mut text).hint_text(tr("What should be checked or changed?")).desired_rows(3).desired_width(f32::INFINITY));
         ui.horizontal(|ui| {
             ui.label(tr("Status"));

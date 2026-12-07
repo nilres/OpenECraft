@@ -99,6 +99,7 @@ macro_rules! project_fields {
                 match (self, other) {
                     (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
                     (FieldValue::forms(a), FieldValue::forms(b)) => a.same(b),
+                    (FieldValue::review(a), FieldValue::review(b)) => a.same(b),
                     _ => self == other,
                 }
             }
@@ -110,6 +111,9 @@ macro_rules! project_fields {
                 }
                 if let FieldValue::forms(v) = self {
                     return p.forms.same(v);
+                }
+                if let FieldValue::review(v) = self {
+                    return p.review.same(v);
                 }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
@@ -141,12 +145,13 @@ macro_rules! project_fields {
     };
 }
 
-/// Whether the field named `f` is the cables or the forms and `a` and `b` hold the same ones: a cable length or a
-/// measure of a plot frame that is not a number is never `==` to itself.
+/// Whether the field named `f` is the cables, the forms or the review and `a` and `b` hold the same ones: a cable length or a
+/// measure of a plot frame or a position of the review that is not a number is never `==` to itself.
 fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
     match f {
         "cables" => Cable::same_list(&a.cables, &b.cables),
         "forms" => a.forms.same(&b.forms),
+        "review" => a.review.same(&b.review),
         _ => false,
     }
 }
