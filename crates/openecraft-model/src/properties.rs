@@ -907,6 +907,13 @@ pub fn unknown_rows(prj: &Project) -> usize {
     prj.property_rows.unknown(|id| schema.by_id(id).is_some())
 }
 
+/// Removes the rows [`unknown_rows`] counts. Returns how many.
+pub fn remove_unknown_rows(prj: &mut Project) -> usize {
+    let schema = crate::schema::Schema::of(prj);
+    let known: std::collections::BTreeSet<_> = prj.property_rows.props().into_iter().filter(|id| schema.by_id(*id).is_some()).collect();
+    prj.property_rows.remove_unknown(|id| known.contains(&id))
+}
+
 /// Removes a user defined property and its values in the `values` maps. Its rows stay,
 /// hidden (their id is not given again, see [`define`]), so the values come back when
 /// the definition is restored from a library. Returns the number of values removed or

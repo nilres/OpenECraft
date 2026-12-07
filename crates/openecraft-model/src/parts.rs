@@ -330,6 +330,13 @@ pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
 
 /// Removes project parts that no device uses any more.
 pub fn purge_unused(prj: &mut Project) -> usize {
+    let unused = unused(prj);
+    prj.parts.retain(|p| !unused.contains(&p.number));
+    unused.len()
+}
+
+/// The numbers of the project parts no device uses, nor as an accessory of a part it uses.
+pub fn unused(prj: &Project) -> Vec<String> {
     let mut used: Vec<String> = prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.clone())).collect();
     let acc: Vec<String> = prj
         .parts
@@ -338,9 +345,7 @@ pub fn purge_unused(prj: &mut Project) -> usize {
         .flat_map(|p| p.accessories.clone())
         .collect();
     used.extend(acc);
-    let before = prj.parts.len();
-    prj.parts.retain(|p| used.contains(&p.number));
-    before - prj.parts.len()
+    prj.parts.iter().filter(|p| !used.contains(&p.number)).map(|p| p.number.clone()).collect()
 }
 
 // ---------------------------------------------------------------------- accessories
