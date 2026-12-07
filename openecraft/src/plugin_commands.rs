@@ -45,9 +45,7 @@ impl PluginCommands {
     /// Moves the favorite `name` before the favorite `before` (`None`: to the end); whether
     /// the order changed.
     pub fn move_favorite(&mut self, name: &str, before: Option<&str>) -> bool {
-        let at = |n: &str| self.favorites.iter().position(|f| f == n);
-        let (Some(i), Some(before)) = (at(name), before.map(|b| at(b).ok_or(())).transpose().ok()) else { return false };
-        openecraft_core::model::move_in_list(&mut self.favorites, i, before)
+        openecraft_core::model::move_before_by(&mut self.favorites, name, before, |v, k| v.iter().position(|f| f == k).ok_or(())).unwrap_or(false)
     }
 
     /// Whether the texts of a command match the search (all words, `*` / `?` placeholders).

@@ -93,6 +93,7 @@ Both classes are needed	Требуются оба класса
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Здание (место, напр. +B1); без здания и крыши: наземное поле на участке
 Building (location, e.g. +B1); without it: all buildings	Здание (место, например +B1); без него: все здания
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Здания установки с уровнями, шахтами, лестницами и крышами с фотоэлектрическими полями, заземлителями и молниезащитой, помещениями на уровнях и связями между зданиями
+Built-in report, e.g. device_list	Встроенный отчёт, например device_list
 Bus system name	Имя шинной системы
 Bus system name, e.g. PN/IE_1	Имя шинной системы, например PN/IE_1
 Busbar machine program (CSV)	Программа станка для обработки шин (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Цвет в виде #RRGGBB
 Column and row strips	Полосы столбцов и строк
 Column mapping {field code: column name}	Сопоставление столбцов {код поля: имя столбца}
 Column name, e.g. Description	Имя столбца, например Description
+Column to move (its header)	Перемещаемый столбец (его заголовок)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Перемещаемый столбец: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Столбец, перед которым его поставить; без него: в конец
+Column {} is listed twice	Столбец {} указан дважды
 Columns of the pattern	Столбцы массива
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Перемещает жилу кабеля перед другой жилой; провода сохраняют свои жилы
 Moves a layer before another layer; the order is the one of the layer list	Перемещает слой перед другим слоем; порядок — это порядок списка слоёв
 Moves a pin of a plug before another pin; nothing is renumbered	Перемещает контакт штекера перед другим контактом; ничего не перенумеровывается
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Перемещает показанный столбец формы отчёта перед другим показанным столбцом; скрытые столбцы остаются скрытыми
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Перемещает идентификатор структуры среди идентификаторов его уровня или код аспекта листа среди кодов; ничего не перенумеровывается
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Перемещает клемму перед другой клеммой её колодки; в колодке с ярусами на символах перемещается весь блок; ничего не перенумеровывается
 Moves an air-termination rod, changes its height, renames or removes it	Перемещает молниеприёмный стержень, изменяет его высоту, переименовывает или удаляет его
@@ -600,6 +604,7 @@ Name of the mounting plane	Имя монтажной плоскости
 Name of the page	Имя листа
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Имя заполнителя, например POWER_KW для {POWER_KW}: буквы, цифры и _
 Name of the prompt	Имя промпта
+Name of the report scheme (empty: the standard form of the report)	Имя схемы отчёта (пусто: стандартная форма отчёта)
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
 Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)

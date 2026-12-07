@@ -32,3 +32,14 @@ fn showing_an_image_of_zero_size_keeps_it() {
     let items = vec![FormItem::image(p(8.0, -32.0), p(88.0, -32.0), None)];
     assert_eq!(shown(items.clone(), 0), items);
 }
+
+#[test]
+fn a_built_in_report_moves_its_column_by_the_command_a_plugin_report_in_the_form() {
+    let headers: Vec<Text> = ["Tag", "Name"].map(Text::Borrowed).to_vec();
+    let mut form = ReportForm::default();
+    let args = column_move(ReportKind::DeviceList.into(), "", &mut form, &headers, ("Name".into(), Some("Tag".into()))).unwrap();
+    assert_eq!(args, serde_json::json!({ "kind": "device_list", "scheme": "", "column": "Name", "before": "Tag" }));
+    assert_eq!(form, ReportForm::default(), "the command changes it");
+    assert!(column_move(ReportId::new("plugin_report"), "", &mut form, &headers, ("Name".into(), Some("Tag".into()))).is_none());
+    assert_eq!(form.columns, ["Name", "Tag"]);
+}

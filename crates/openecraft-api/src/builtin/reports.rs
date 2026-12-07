@@ -74,6 +74,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("name", Kind::Str, tr_const!("Name of the block"))],
         run: remove_report_block,
     },
+    CtxSpec {
+        name: "move_report_column",
+        help: tr_const!("Moves a shown column of a report form before another shown column; hidden columns stay hidden"),
+        params: &[
+            param("kind", Kind::Str, tr_const!("Built-in report, e.g. device_list")),
+            optional("scheme", Kind::Str, tr_const!("Name of the report scheme (empty: the standard form of the report)")),
+            param("column", Kind::Str, tr_const!("Column to move (its header)")),
+            optional("before", Kind::Str, tr_const!("Column to put it before; without it: at the end")),
+        ],
+        run: move_report_column,
+    },
 ];
 
 pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Value {
@@ -101,6 +112,31 @@ fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let i = prj.report_blocks.iter().position(|b| b.name == name).ok_or_else(|| tr_fmt!("No report block named {}", name))?;
         prj.report_blocks.remove(i);
         Ok(json!({ "removed": name }))
+    })
+}
+
+fn move_report_column(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::forms;
+    use openecraft_core::model::{ReportId, ReportKind};
+    let name = a.req("kind").trim().to_ascii_lowercase().replace('-', "_");
+    // The headers of a report of a plugin are not known here: built-in reports only.
+    let kind = ReportKind::from_name(&name).ok_or_else(|| tr_fmt!("Unknown report: {}", name))?;
+    let id = ReportId::from(kind);
+    let table = openecraft_analysis::builtin_analysis(ctx.project()).report(ctx.project(), id).ok_or_else(|| tr_fmt!("Unknown report: {}", name))?;
+    let scheme = a.str("scheme").map(str::trim).unwrap_or_default().to_string();
+    let before = a.str("before").map(str::trim).filter(|b| !b.is_empty());
+    ctx.edit(|prj| {
+        let form = if scheme.is_empty() {
+            prj.forms.reports.entry(id).or_default()
+        } else {
+            &mut prj.forms.schemes.iter_mut().find(|s| s.kind == id && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", scheme))?.form
+        };
+        forms::move_report_column(form, &table.headers, a.req("column").trim(), before)?;
+        let columns = form.columns.clone();
+        if scheme.is_empty() && prj.forms.reports.get(&id) == Some(&forms::ReportForm::default()) {
+            prj.forms.reports.remove(&id);
+        }
+        Ok(json!({ "kind": id.as_str(), "scheme": scheme, "columns": columns }))
     })
 }
 

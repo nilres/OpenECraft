@@ -253,4 +253,5 @@ Alles oben Genannte steht auch ohne die Oberfläche zur Verfügung: Die Befehlsz
 (`openecraft-cli mcp`) bieten dieselben Befehle, Prüfungen, Berichte und Exporte, und
 Plugins fügen ihre eigenen hinzu (siehe [plugins.md](plugins.md)); im Editor stehen sie
 in *Plugins › Plugin-Befehle*, wo der Stern einen Befehl an die Registerkarte *Plugins*
-heftet.
+heftet; *Nach oben* / *Nach unten* neben einem Favoriten legen die Reihenfolge der
+Registerkarte *Plugins* fest.

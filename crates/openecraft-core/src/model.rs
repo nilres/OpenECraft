@@ -2296,6 +2296,15 @@ pub fn move_in_list<T>(v: &mut Vec<T>, i: usize, before: Option<usize>) -> bool 
     true
 }
 
+/// Moves the item `item` names before the one `before` names (`None`: to the end), as
+/// [`move_in_list`]; `position` finds an item or says why it is missing. Whether the
+/// order changed.
+pub fn move_before_by<T, Q, E>(v: &mut Vec<T>, item: Q, before: Option<Q>, position: impl Fn(&[T], Q) -> Result<usize, E>) -> Result<bool, E> {
+    let i = position(v, item)?;
+    let at = before.map(|b| position(v, b)).transpose()?;
+    Ok(move_in_list(v, i, at))
+}
+
 /// Where the up and down buttons move item `i` of `items`: the item and the one to put it
 /// before (`None`: the end); `None` when it cannot move that way.
 pub fn list_step<T: Clone>(items: &[T], i: usize, up: bool) -> Option<(T, Option<T>)> {

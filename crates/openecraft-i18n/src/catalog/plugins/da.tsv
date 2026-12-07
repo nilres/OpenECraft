@@ -93,6 +93,7 @@ Both classes are needed	Begge klasser er påkrævet
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Bygning (placering, f.eks. +B1); uden bygning og tag: et jordmonteret felt på grunden
 Building (location, e.g. +B1); without it: all buildings	Bygning (sted, f.eks. +B1); uden: alle bygninger
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anlæggets bygninger med niveauer, skakte, trapper og tage med solcellefelter, jordelektroder og lynbeskyttelse, rum på niveauerne og forbindelser mellem bygninger
+Built-in report, e.g. device_list	Indbygget rapport, f.eks. device_list
 Bus system name	Bussystemets navn
 Bus system name, e.g. PN/IE_1	Bussystemets navn, f.eks. PN/IE_1
 Busbar machine program (CSV)	Program til skinnebearbejdningsmaskine (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Farve som #RRGGBB
 Column and row strips	Kolonne- og rækkelister
 Column mapping {field code: column name}	Kolonnetilknytning {feltkode: kolonnenavn}
 Column name, e.g. Description	Kolonnenavn, f.eks. Description
+Column to move (its header)	Kolonne, der skal flyttes (dens overskrift)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolonne, der skal flyttes: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Kolonne, den skal placeres foran; uden: til sidst
+Column {} is listed twice	Kolonnen {} er angivet to gange
 Columns of the pattern	Mønstrets kolonner
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Ledende ramme, der kræver potentialudligning
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Flytter en leder i et kabel foran en anden leder; ledningerne beholder deres ledere
 Moves a layer before another layer; the order is the one of the layer list	Flytter et lag foran et andet lag; rækkefølgen er lagslistens
 Moves a pin of a plug before another pin; nothing is renumbered	Flytter et ben i et stik foran et andet ben; intet omnummereres
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Flytter en vist kolonne i en rapportformular foran en anden vist kolonne; skjulte kolonner forbliver skjulte
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flytter en strukturbetegnelse blandt betegnelserne på dens niveau eller en kode for et sideaspekt blandt koderne; intet omnummereres
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flytter en klemme foran en anden klemme på dens klemrække; på en klemrække med etager på symbolerne flyttes hele blokken; intet omnummereres
 Moves an air-termination rod, changes its height, renames or removes it	Flytter en fangstang, ændrer dens højde, omdøber eller fjerner den
@@ -600,6 +604,7 @@ Name of the mounting plane	Monteringsplanets navn
 Name of the page	Sidens navn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Pladsholderens navn, f.eks. POWER_KW for {POWER_KW}: bogstaver, cifre og _
 Name of the prompt	Promptens navn
+Name of the report scheme (empty: the standard form of the report)	Navnet på rapportskemaet (tomt: rapportens standardformular)
 Name of the safety function to remove	Navn på den sikkerhedsfunktion, der skal fjernes
 Name of the scenario	Scenariets navn
 Name of the scheme (empty: the selected one)	Skemaets navn (tomt: det valgte)

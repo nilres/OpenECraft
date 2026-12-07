@@ -93,6 +93,7 @@ Both classes are needed	Mindkét osztály szükséges
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Épület (hely, pl. +B1); épület és tető nélkül: szabadföldi mező a telken
 Building (location, e.g. +B1); without it: all buildings	Épület (hely, pl. +B1); nélküle: minden épület
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	A létesítmény épületei szintekkel, aknákkal, lépcsőkkel és PV mezős tetőkkel, földelőkkel és villámvédelemmel, a szinteken lévő helyiségekkel és az épületek közötti kapcsolatokkal
+Built-in report, e.g. device_list	Beépített kimutatás, pl. device_list
 Bus system name	Buszrendszer neve
 Bus system name, e.g. PN/IE_1	Buszrendszer neve, pl. PN/IE_1
 Busbar machine program (CSV)	Sínmegmunkáló gép programja (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Szín #RRGGBB formában
 Column and row strips	Oszlop- és sorsávok
 Column mapping {field code: column name}	Oszlop-hozzárendelés {mezőkód: oszlopnév}
 Column name, e.g. Description	Oszlopnév, pl. Description
+Column to move (its header)	Az áthelyezendő oszlop (a fejléce)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Az áthelyezendő oszlop: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Az az oszlop, amely elé kerül; nélküle: a végére
+Column {} is listed twice	A(z) {} oszlop kétszer szerepel
 Columns of the pattern	A minta oszlopai
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Oszlopok, vesszővel elválasztva: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Vezetőképes váz, amelyet be kell kötni a potenciálkiegyenlítésbe
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Egy kábel erét egy másik ér elé helyezi; a vezetékek megtartják az ereiket
 Moves a layer before another layer; the order is the one of the layer list	Egy réteget egy másik réteg elé helyez; a sorrend a rétegek listájának sorrendje
 Moves a pin of a plug before another pin; nothing is renumbered	Egy csatlakozódugó lábát egy másik láb elé helyezi; semmit sem számoz újra
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Egy kimutatásűrlap megjelenített oszlopát egy másik megjelenített oszlop elé helyezi; a rejtett oszlopok rejtve maradnak
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Áthelyez egy struktúraazonosítót a saját szintjének azonosítói között, vagy egy oldalaspektus kódját a kódok között; semmi sem számozódik át
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
 Moves an air-termination rod, changes its height, renames or removes it	Áthelyez egy felfogórudat, módosítja a magasságát, átnevezi vagy eltávolítja
@@ -600,6 +604,7 @@ Name of the mounting plane	A szerelősík neve
 Name of the page	Az oldal neve
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	A helyőrző neve, pl. POWER_KW a {POWER_KW} esetén: betűk, számjegyek és _
 Name of the prompt	A prompt neve
+Name of the report scheme (empty: the standard form of the report)	A kimutatásséma neve (üres: a kimutatás szabványos űrlapja)
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the scenario	A forgatókönyv neve
 Name of the scheme (empty: the selected one)	A séma neve (üres: a kiválasztott)

@@ -207,3 +207,22 @@ fn export_and_import_keep_the_order() {
     assert_eq!(other.import_favorites(&json), Ok(3));
     assert_eq!(other.favorites, ["macro:M1", "symbol:coil", "part:P1"]);
 }
+
+/// #593 review: the steps went over favorites the Insert center does not show (a symbol of
+/// another project, a part not reachable), so a click changed nothing visible.
+#[test]
+fn favorites_step_over_the_shown_ones_and_the_hidden_ones_keep_their_place() {
+    let mut ic = InsertCenter { favorites: vec!["symbol:A".into(), "symbol:X".into(), "symbol:B".into()], ..Default::default() };
+    let shown = |ic: &InsertCenter| ic.shown_favorites(|e| *e != Entry::Symbol("X".into())).iter().map(Entry::key).collect::<Vec<_>>();
+    let keys = shown(&ic);
+    assert_eq!(keys, ["symbol:A", "symbol:B"]);
+    assert_eq!(openecraft_core::model::list_step(&keys, 1, false), None, "B is the last one shown");
+    let (key, before) = openecraft_core::model::list_step(&keys, 1, true).unwrap();
+    assert!(ic.move_favorite(&key, before.as_deref()));
+    assert_eq!(shown(&ic), ["symbol:B", "symbol:A"]);
+    assert_eq!(ic.favorites, ["symbol:B", "symbol:A", "symbol:X"]);
+    let (key, before) = openecraft_core::model::list_step(&shown(&ic), 0, false).unwrap();
+    assert!(ic.move_favorite(&key, before.as_deref()));
+    assert_eq!(shown(&ic), ["symbol:A", "symbol:B"]);
+    assert!(ic.favorites.contains(&"symbol:X".to_string()));
+}

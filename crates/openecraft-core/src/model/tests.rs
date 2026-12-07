@@ -130,3 +130,15 @@ fn up_and_down_name_the_item_and_the_one_to_put_it_before() {
     assert_eq!(list_step(&v, 0, true), None);
     assert_eq!(list_step(&v, 2, false), None);
 }
+
+#[test]
+fn move_before_by_finds_both_items_or_says_which_is_missing() {
+    let mut v = vec!["a", "b", "c"];
+    let at = |v: &[&str], k: &str| v.iter().position(|x| *x == k).ok_or(k.to_string());
+    assert_eq!(move_before_by(&mut v, "c", Some("a"), at), Ok(true));
+    assert_eq!(v, ["c", "a", "b"]);
+    assert_eq!(move_before_by(&mut v, "b", None, at), Ok(false), "at the end already");
+    assert_eq!(move_before_by(&mut v, "x", None, at), Err("x".to_string()));
+    assert_eq!(move_before_by(&mut v, "a", Some("y"), at), Err("y".to_string()));
+    assert_eq!(v, ["c", "a", "b"]);
+}

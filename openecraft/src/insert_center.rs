@@ -160,12 +160,11 @@ impl InsertCenter {
         }
     }
 
-    /// Moves the favorite `key` before the favorite `before` (`None`: to the end); whether
-    /// the order changed.
+    /// Moves the favorite `key` before the favorite `before` (`None`: to the end) in the
+    /// stored list, where the favorites not shown here keep their places; whether the
+    /// order changed.
     pub fn move_favorite(&mut self, key: &str, before: Option<&str>) -> bool {
-        let at = |k: &str| self.favorites.iter().position(|f| f == k);
-        let (Some(i), Some(before)) = (at(key), before.map(|b| at(b).ok_or(())).transpose().ok()) else { return false };
-        openecraft_core::model::move_in_list(&mut self.favorites, i, before)
+        openecraft_core::model::move_before_by(&mut self.favorites, key, before, |v, k| v.iter().position(|f| f == k).ok_or(())).unwrap_or(false)
     }
 
     /// Whether the texts of an entry match the search (all words, `*` / `?` placeholders);
@@ -181,6 +180,12 @@ impl InsertCenter {
     /// The favorites, then the recent entries, as entries (unknown keys skipped).
     pub fn favorites(&self) -> Vec<Entry> {
         self.favorites.iter().filter_map(|k| Entry::from_key(k)).collect()
+    }
+
+    /// The favorites `shown` keeps: those the open project and the libraries resolve; the
+    /// Move up / Move down steps go over these only.
+    pub fn shown_favorites(&self, shown: impl Fn(&Entry) -> bool) -> Vec<Entry> {
+        self.favorites().into_iter().filter(|e| shown(e)).collect()
     }
 
     pub fn recent(&self) -> Vec<Entry> {

@@ -93,6 +93,7 @@ Both classes are needed	As duas classes são necessárias
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Edifício (local, p. ex. +B1); sem edifício e telhado: um arranjo no solo no terreno
 Building (location, e.g. +B1); without it: all buildings	Edifício (local, p. ex. +B1); sem ele: todos os edifícios
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Edifícios da planta com níveis, shafts, escadas e telhados com arranjos FV, eletrodos de aterramento e proteção contra descargas atmosféricas, ambientes nos níveis e ligações entre edifícios
+Built-in report, e.g. device_list	Relatório integrado, p. ex. device_list
 Bus system name	Nome do sistema de barramento
 Bus system name, e.g. PN/IE_1	Nome do sistema de barramento, por exemplo, PN/IE_1
 Busbar machine program (CSV)	Programa da máquina de processamento de barramentos (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Cor como #RRGGBB
 Column and row strips	Faixas de colunas e linhas
 Column mapping {field code: column name}	Mapeamento de colunas {código do campo: nome da coluna}
 Column name, e.g. Description	Nome da coluna, por exemplo, Description
+Column to move (its header)	Coluna a mover (o seu cabeçalho)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coluna a mover: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Coluna antes da qual colocá-la; sem ela: no final
+Column {} is listed twice	A coluna {} aparece duas vezes
 Columns of the pattern	Colunas do padrão
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colunas, separadas por vírgula: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Estrutura condutora que precisa de equipotencialização
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Move uma veia de um cabo para antes de outra veia; os fios mantêm suas veias
 Moves a layer before another layer; the order is the one of the layer list	Move uma camada para antes de outra camada; a ordem é a da lista de camadas
 Moves a pin of a plug before another pin; nothing is renumbered	Move um pino de um plugue para antes de outro pino; nada é renumerado
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Move uma coluna exibida de um formulário de relatório para antes de outra coluna exibida; as colunas ocultas continuam ocultas
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Move um identificador de estrutura entre os identificadores do seu nível, ou um código de um aspecto de página entre os códigos; nada é renumerado
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Move um borne para antes de outro borne da sua régua; numa régua com níveis nos seus símbolos o bloco inteiro se move; nada é renumerado
 Moves an air-termination rod, changes its height, renames or removes it	Move um captor tipo haste, altera a sua altura, renomeia-o ou remove-o
@@ -600,6 +604,7 @@ Name of the mounting plane	Nome do plano de montagem
 Name of the page	Nome da página
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nome do espaço reservado, por exemplo, POWER_KW para {POWER_KW}: letras, dígitos e _
 Name of the prompt	Nome do prompt
+Name of the report scheme (empty: the standard form of the report)	Nome do esquema de relatório (vazio: o formulário padrão do relatório)
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
 Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)

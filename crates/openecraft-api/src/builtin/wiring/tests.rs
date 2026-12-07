@@ -327,8 +327,8 @@ fn move_marking_column_unknown_scheme_or_column_is_refused() {
     let refused = [
         (json!({ "name": "Nope", "column": "Text" }), "No labeling scheme named Nope"),
         (json!({ "name": "Mine", "column": "Colour" }), "Unknown column: Colour"),
-        (json!({ "name": "Mine", "column": "Group" }), "Unknown column: Group"),
-        (json!({ "name": "Mine", "column": "Text", "before": "Group" }), "Unknown column: Group"),
+        (json!({ "name": "Mine", "column": "Group" }), "Group is not a column of the scheme"),
+        (json!({ "name": "Mine", "column": "Text", "before": "Group" }), "Group is not a column of the scheme"),
         // A built-in scheme is not changed: copy it first.
         (json!({ "name": "Brady", "column": "Text" }), "Built-in scheme: copy it to change it."),
         // Nothing selected: the standard scheme, built in.
@@ -339,4 +339,22 @@ fn move_marking_column_unknown_scheme_or_column_is_refused() {
     }
     // No copy of a built-in scheme was made.
     assert_eq!(s.project().unwrap().marking.schemes.len(), 1);
+}
+
+/// #593 review: an empty `before` was parsed as a column and refused.
+#[test]
+fn move_marking_column_with_an_empty_before_moves_to_the_end() {
+    use openecraft_core::marking::Column;
+    let mut s = crate::builtin::testing::with_project(with_own_scheme(openecraft_core::sample::demo_project()));
+    run(&mut s, "move_marking_column", json!({ "name": "Mine", "column": "Material", "before": " " })).unwrap();
+    assert_eq!(s.project().unwrap().marking.schemes[0].columns, vec![Column::Text, Column::Count, Column::Material]);
+}
+
+/// #593 review: a scheme could list a column twice, and the moves by code then moved the
+/// first one only.
+#[test]
+fn set_marking_scheme_refuses_a_column_listed_twice() {
+    let mut s = demo();
+    assert_eq!(run(&mut s, "set_marking_scheme", json!({ "name": "Twice", "columns": "Text, Material, text" })).unwrap_err(), "Column Text is listed twice");
+    assert!(s.project().unwrap().marking.schemes.iter().all(|x| x.name != "Twice"));
 }

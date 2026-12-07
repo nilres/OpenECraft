@@ -250,4 +250,5 @@ comandos (`cargo run -p openecraft-cli -- help`) y el servidor MCP para agentes 
 (`openecraft-cli mcp`) ofrecen los mismos comandos, comprobaciones, informes y
 exportaciones, y los plugins añaden los suyos (véase [plugins.md](plugins.md)); en el
 editor están en *Plugins › Comandos de plugin*, donde la estrella fija un comando a la
-pestaña *Plugins*.
+pestaña *Plugins*; *Subir* / *Bajar* junto a un favorito fijan el orden de la pestaña
+*Plugins*.

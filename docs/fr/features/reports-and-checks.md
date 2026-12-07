@@ -172,7 +172,8 @@ Cartouches › Tampon*, `set_stamp`).
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
 publication demande le droit de modifier les catalogues). Les formulaires de rapport
-choisissent les colonnes, leur ordre, le titre et les lignes par page de rapport,
+choisissent les colonnes, leur ordre (commande `move_report_column` pour les rapports
+intégrés), le titre et les lignes par page de rapport,
 l'alignement de chaque colonne, les colonnes totalisées dans une ligne de total sous la
 dernière ligne (avec l'unité de leurs valeurs) et une ligne sur deux ombrée.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de

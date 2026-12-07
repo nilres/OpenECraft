@@ -220,11 +220,8 @@ pub fn is_builtin(name: &str) -> bool {
 /// Moves `column` of the scheme before `before` (`None`: to the end); both must be columns
 /// of the scheme.
 pub fn move_column(s: &mut Scheme, column: Column, before: Option<Column>) -> Result<(), String> {
-    let at = |c: Column| s.columns.iter().position(|x| *x == c).ok_or_else(|| tr_fmt!("Unknown column: {}", c.code()));
-    let i = at(column)?;
-    let before = before.map(at).transpose()?;
-    crate::model::move_in_list(&mut s.columns, i, before);
-    Ok(())
+    let at = |v: &[Column], c: Column| v.iter().position(|x| *x == c).ok_or_else(|| tr_fmt!("{} is not a column of the scheme", c.code()));
+    crate::model::move_before_by(&mut s.columns, column, before, at).map(|_| ())
 }
 
 /// The scheme of that name (the selected one with `None`; the standard scheme if none

@@ -2319,6 +2319,7 @@ yellow	żółty
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
 {} is not a column of the report	{} nie jest kolumną raportu
+{} is not a column of the scheme	{} nie jest kolumną wzorca
 {} is not a name	{} nie jest nazwą
 {} is not a number	{} nie jest liczbą
 {} is not a property of {}	{} nie jest właściwością {}

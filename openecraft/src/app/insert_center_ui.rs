@@ -97,7 +97,7 @@ impl App {
         let searching = !self.insert_center.query.trim().is_empty();
         egui::ScrollArea::vertical().id_salt("insert_center").auto_shrink([false, false]).show(ui, |ui| {
             if !searching {
-                for (title, list, favorites) in [(tr("Favorites"), self.insert_center.favorites(), true), (tr("Recently used"), self.insert_center.recent(), false)] {
+                for (title, list, favorites) in [(tr("Favorites"), self.insert_center.shown_favorites(|e| self.entry_texts(e).is_some()), true), (tr("Recently used"), self.insert_center.recent(), false)] {
                     if list.is_empty() {
                         continue;
                     }

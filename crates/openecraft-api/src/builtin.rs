@@ -316,7 +316,7 @@ pub const TYPED: &[&str] = &[
     "add_rack", "mount_in_rack",
     "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
-    "remove_report_block",
+    "remove_report_block", "move_report_column",
     "use_successor_parts",
     // buildings, panel layout, routing
     "list_buildings", "plot", "locate", "measure", "list_cable_parts", "list_routing", "list_cables",

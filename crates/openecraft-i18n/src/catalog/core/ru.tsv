@@ -2301,6 +2301,7 @@ yellow	жёлтый
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
 {} is not a column of the report	{} не является столбцом отчёта
+{} is not a column of the scheme	{} не является столбцом схемы
 {} is not a name	{} не является именем
 {} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}

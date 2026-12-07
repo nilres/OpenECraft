@@ -93,6 +93,7 @@ Both classes are needed	Wymagane są obie klasy
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budynek (miejsce, np. +B1); bez budynku i dachu: naziemne pole na działce
 Building (location, e.g. +B1); without it: all buildings	Budynek (lokalizacja, np. +B1); bez niego: wszystkie budynki
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budynki instalacji z poziomami, szachtami, schodami i dachami z polami PV, uziomami i ochroną odgromową, pomieszczeniami na poziomach i połączeniami między budynkami
+Built-in report, e.g. device_list	Wbudowany raport, np. device_list
 Bus system name	Nazwa systemu magistrali
 Bus system name, e.g. PN/IE_1	Nazwa systemu magistrali, np. PN/IE_1
 Busbar machine program (CSV)	Program maszyny do obróbki szyn (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Kolor jako #RRGGBB
 Column and row strips	Paski kolumn i wierszy
 Column mapping {field code: column name}	Mapowanie kolumn {field code: column name}
 Column name, e.g. Description	Nazwa kolumny, np. Description
+Column to move (its header)	Kolumna do przesunięcia (jej nagłówek)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolumna do przesunięcia: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Kolumna, przed którą ją umieścić; bez niej: na końcu
+Column {} is listed twice	Kolumna {} jest podana dwa razy
 Columns of the pattern	Kolumny wzoru
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolumny, rozdzielone przecinkami: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Rama przewodząca wymagająca połączeń wyrównawczych
@@ -575,6 +578,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Przenosi żyłę kabla przed inną żyłę; przewody zachowują swoje żyły
 Moves a layer before another layer; the order is the one of the layer list	Przenosi warstwę przed inną warstwę; kolejność jest kolejnością listy warstw
 Moves a pin of a plug before another pin; nothing is renumbered	Przenosi pin wtyku przed inny pin; nic nie jest przenumerowywane
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Przesuwa wyświetlaną kolumnę formularza raportu przed inną wyświetlaną kolumnę; ukryte kolumny pozostają ukryte
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Przesuwa identyfikator struktury wśród identyfikatorów jego poziomu lub kod aspektu strony wśród kodów; nic nie jest przenumerowywane
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Przenosi zacisk przed inny zacisk tej samej listwy; na listwie z piętrami na symbolach przenoszony jest cały blok; nic nie jest przenumerowywane
 Moves an air-termination rod, changes its height, renames or removes it	Przesuwa iglicę odgromową, zmienia jej wysokość, nazwę lub ją usuwa
@@ -601,6 +605,7 @@ Name of the mounting plane	Nazwa płaszczyzny montażowej
 Name of the page	Nazwa strony
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nazwa symbolu zastępczego, np. POWER_KW dla {POWER_KW}: litery, cyfry i _
 Name of the prompt	Nazwa promptu
+Name of the report scheme (empty: the standard form of the report)	Nazwa wzorca raportu (puste: formularz standardowy raportu)
 Name of the safety function to remove	Nazwa funkcji bezpieczeństwa do usunięcia
 Name of the scenario	Nazwa scenariusza
 Name of the scheme (empty: the selected one)	Nazwa wzorca (puste: wybrany)

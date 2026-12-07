@@ -93,6 +93,7 @@ Both classes are needed	Beide klassen zijn vereist
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Gebouw (locatie, bijv. +B1); zonder gebouw en dak: een vrijstaand veld op het perceel
 Building (location, e.g. +B1); without it: all buildings	Gebouw (locatie, bijv. +B1); zonder: alle gebouwen
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Gebouwen van de installatie met niveaus, schachten, trappen en daken met PV-velden, aardelektroden en bliksembeveiliging, ruimten op de niveaus en verbindingen tussen gebouwen
+Built-in report, e.g. device_list	Ingebouwd rapport, bijv. device_list
 Bus system name	Naam van het bussysteem
 Bus system name, e.g. PN/IE_1	Naam van het bussysteem, bijv. PN/IE_1
 Busbar machine program (CSV)	Programma van de railbewerkingsmachine (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Kleur als #RRGGBB
 Column and row strips	Kolom- en rijstroken
 Column mapping {field code: column name}	Kolomtoewijzing {veldcode: kolomnaam}
 Column name, e.g. Description	Kolomnaam, bijv. Description
+Column to move (its header)	Te verplaatsen kolom (de kop ervan)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Te verplaatsen kolom: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Kolom waarvóór hij komt; zonder: aan het einde
+Column {} is listed twice	Kolom {} staat er twee keer in
 Columns of the pattern	Kolommen van het patroon
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Geleidend frame dat in de potentiaalvereffening moet worden opgenomen
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Verplaatst een ader van een kabel vóór een andere ader; draden behouden hun aders
 Moves a layer before another layer; the order is the one of the layer list	Verplaatst een laag vóór een andere laag; de volgorde is die van de lagenlijst
 Moves a pin of a plug before another pin; nothing is renumbered	Verplaatst een pin van een stekker vóór een andere pin; er wordt niets hernummerd
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Verplaatst een getoonde kolom van een rapportformulier vóór een andere getoonde kolom; verborgen kolommen blijven verborgen
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Verplaatst een structuuraanduiding tussen de aanduidingen van zijn niveau, of een code van een pagina-aspect tussen de codes; er wordt niets hernummerd
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
 Moves an air-termination rod, changes its height, renames or removes it	Verplaatst een opvangstaaf, wijzigt de hoogte, hernoemt of verwijdert hem
@@ -600,6 +604,7 @@ Name of the mounting plane	Naam van het montagevlak
 Name of the page	Naam van de pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Naam van de tijdelijke aanduiding, bijv. POWER_KW voor {POWER_KW}: letters, cijfers en _
 Name of the prompt	Naam van de prompt
+Name of the report scheme (empty: the standard form of the report)	Naam van het rapportschema (leeg: het standaardformulier van het rapport)
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
 Name of the scenario	Naam van het scenario
 Name of the scheme (empty: the selected one)	Naam van het schema (leeg: het geselecteerde)

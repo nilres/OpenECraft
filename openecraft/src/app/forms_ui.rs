@@ -352,6 +352,7 @@ impl App {
         };
         let stored = stored.unwrap_or_default();
         let mut form = stored.clone();
+        let mut moved = None;
         if new_scheme {
             let name = (1..).map(|i| tr_fmt!("Scheme {}", i)).find(|n| !schemes.contains(n)).unwrap_or_default();
             self.session.prj.legacy_mut().forms.schemes.push(forms::ReportScheme { name: name.clone(), kind, form: form.clone() });
@@ -422,7 +423,7 @@ impl App {
                 ui.separator();
             }
             ui.columns(2, |cols| {
-                columns_editor(&mut cols[0], &mut form, &headers, &titles, &table.widths);
+                moved = columns_editor(&mut cols[0], &mut form, &headers, &titles, &table.widths);
                 filter_editor(&mut cols[1], &mut form, &headers, &titles);
                 cols[1].add_space(8.0);
                 sort_editor(&mut cols[1], &mut form, &headers, &titles);
@@ -434,6 +435,7 @@ impl App {
                 ui.weak(tr("Applies to report pages, the PDF and the print export."));
             });
         });
+        let command = moved.and_then(|m| column_move(kind, &fu.scheme, &mut form, &table.headers, m));
         if form != stored {
             if !fu.scheme.is_empty() {
                 if let Some(s) = self.session.prj.legacy_mut().forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == fu.scheme) {
@@ -444,6 +446,9 @@ impl App {
             } else {
                 self.session.prj.legacy_mut().forms.reports.insert(kind, form);
             }
+        }
+        if let Some(args) = command {
+            self.named_step(&ui.ctx().clone(), "move_report_column", args);
         }
         action
     }
@@ -470,7 +475,21 @@ fn title_of<'a>(column: &'a str, headers: &[&str], titles: &[&'a str]) -> &'a st
 
 /// Shown columns in their order, then the hidden ones; with their widths. `headers`
 /// are the keys stored in the form, `titles` what the user sees.
-fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str], widths: &[f32]) {
+/// A column moved in the columns editor: the arguments of `move_report_column` for a built-in
+/// report, so the step is typed. shortcut: the headers of a plugin's report are not known to a
+/// command, so its `form` changes here with the rest of the form, until commands see the registry.
+fn column_move(kind: ReportId, scheme: &str, form: &mut ReportForm, headers: &[Text], (column, before): (String, Option<String>)) -> Option<serde_json::Value> {
+    if kind.builtin().is_some() {
+        return Some(super::plugins_ui::move_args(serde_json::json!({ "kind": kind.as_str(), "scheme": scheme, "column": column }), before));
+    }
+    // The columns are the ones of the report: the move is not refused.
+    let _ = forms::move_report_column(form, headers, &column, before.as_deref());
+    None
+}
+
+/// The columns of a report form; returns a shown column to move (its header) and the one to
+/// put it before, for `move_report_column`.
+fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str], widths: &[f32]) -> Option<(String, Option<String>)> {
     ui.label(RichText::new(tr("Columns")).strong());
     let texts: Vec<Text> = headers.iter().map(|h| Text::Owned(h.to_string())).collect();
     let shown: Vec<usize> = forms::report_columns(Some(form), &texts);
@@ -526,16 +545,14 @@ fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], ti
         });
     }
     if let Some((column, before)) = step.and_then(|(pos, up)| openecraft_core::model::list_step(&shown, pos, up)) {
-        let name = |c: usize| headers[c];
-        // The columns are the ones of the report: the move is not refused.
-        let _ = forms::move_report_column(form, &texts, name(column), before.map(name));
-        return;
+        return Some((headers[column].to_string(), before.map(|c| headers[c].to_string())));
     }
     if changed {
         let cols: Vec<usize> = order.iter().filter(|(_, on)| *on).map(|(c, _)| *c).collect();
         let all_in_order = cols.len() == headers.len() && cols.iter().enumerate().all(|(i, c)| i == *c);
         form.columns = if all_in_order || cols.is_empty() { Vec::new() } else { cols.iter().map(|&c| headers[c].to_string()).collect() };
     }
+    None
 }
 
 fn column_combo(ui: &mut egui::Ui, id: (&str, usize), column: &mut String, headers: &[&str], titles: &[&str]) {

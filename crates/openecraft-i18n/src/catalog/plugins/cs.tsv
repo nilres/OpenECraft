@@ -93,6 +93,7 @@ Both classes are needed	Jsou potřeba obě třídy
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budova (místo, např. +B1); bez budovy a střechy: pozemní pole na pozemku
 Building (location, e.g. +B1); without it: all buildings	Budova (umístění, např. +B1); bez ní: všechny budovy
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budovy zařízení s podlažími, šachtami, schodišti a střechami s FV poli, zemniči a ochranou před bleskem, místnostmi v podlažích a spojeními mezi budovami
+Built-in report, e.g. device_list	Vestavěný výkaz, např. device_list
 Bus system name	Název sběrnicového systému
 Bus system name, e.g. PN/IE_1	Název sběrnicového systému, např. PN/IE_1
 Busbar machine program (CSV)	Program stroje na zpracování přípojnic (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Barva jako #RRGGBB
 Column and row strips	Pruhy sloupců a řádků
 Column mapping {field code: column name}	Mapování sloupců {kód pole: název sloupce}
 Column name, e.g. Description	Název sloupce, např. Description
+Column to move (its header)	Sloupec k přesunutí (jeho záhlaví)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Sloupec k přesunutí: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Sloupec, před který ho umístit; bez něj: na konec
+Column {} is listed twice	Sloupec {} je uveden dvakrát
 Columns of the pattern	Sloupce vzoru
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sloupce oddělené čárkou: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Vodivý rám, který vyžaduje ochranné pospojování
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Přesune žílu kabelu před jinou žílu; vodiče si ponechají své žíly
 Moves a layer before another layer; the order is the one of the layer list	Přesune vrstvu před jinou vrstvu; pořadí je pořadí seznamu vrstev
 Moves a pin of a plug before another pin; nothing is renumbered	Přesune pin konektoru před jiný pin; nic se nepřečísluje
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Přesune zobrazený sloupec formuláře výkazu před jiný zobrazený sloupec; skryté sloupce zůstanou skryté
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Přesune identifikátor struktury mezi identifikátory jeho úrovně nebo kód aspektu stránky mezi kódy; nic se nepřečíslovává
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Přesune svorku před jinou svorku její svorkovnice; ve svorkovnici s patry na symbolech se přesune celý blok; nic se nepřečísluje
 Moves an air-termination rod, changes its height, renames or removes it	Přesune jímací tyč, změní její výšku, přejmenuje ji nebo odstraní
@@ -600,6 +604,7 @@ Name of the mounting plane	Název montážní roviny
 Name of the page	Název stránky
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Název zástupného symbolu, např. POWER_KW pro {POWER_KW}: písmena, číslice a _
 Name of the prompt	Název promptu
+Name of the report scheme (empty: the standard form of the report)	Název schématu výkazu (prázdné: standardní formulář výkazu)
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
 Name of the scenario	Název scénáře
 Name of the scheme (empty: the selected one)	Název schématu (prázdné: vybrané)

@@ -90,6 +90,7 @@ Both classes are needed	두 클래스가 모두 필요합니다
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	건물 (위치, 예: +B1); 건물과 지붕이 없으면: 부지의 지상형 어레이
 Building (location, e.g. +B1); without it: all buildings	건물(위치, 예: +B1). 지정하지 않으면 모든 건물
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	설비의 건물: 층, 샤프트, 계단, 태양광 어레이가 있는 지붕, 접지극과 피뢰, 층의 방, 건물 간 연결
+Built-in report, e.g. device_list	기본 제공 보고서(예: device_list)
 Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
@@ -135,8 +136,10 @@ Colour as #RRGGBB	색(#RRGGBB)
 Column and row strips	열 및 행 눈금
 Column mapping {field code: column name}	열 매핑 {필드 코드: 열 이름}
 Column name, e.g. Description	열 이름(예: Description)
+Column to move (its header)	옮길 열(열 머리글)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	옮길 열: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	그 앞에 둘 열, 생략 시: 끝에
+Column {} is listed twice	열 {}이(가) 두 번 지정되었습니다
 Columns of the pattern	패턴의 열
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	열(쉼표로 구분): Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	등전위 본딩이 필요한 도전성 프레임
@@ -567,6 +570,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	케이블의 심선을 다른 심선 앞으로 옮깁니다. 와이어는 심선을 유지합니다
 Moves a layer before another layer; the order is the one of the layer list	레이어를 다른 레이어 앞으로 옮깁니다. 순서는 레이어 목록의 순서입니다
 Moves a pin of a plug before another pin; nothing is renumbered	플러그의 핀을 다른 핀 앞으로 옮깁니다. 번호는 다시 매기지 않습니다
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	보고서 양식의 표시된 열을 다른 표시된 열 앞으로 옮깁니다. 숨겨진 열은 계속 숨겨집니다
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	구조 식별자를 같은 레벨의 식별자 사이에서, 또는 페이지 측면의 코드를 코드 사이에서 이동합니다. 번호는 다시 매기지 않습니다
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	단자를 단자대의 다른 단자 앞으로 옮깁니다. 심볼에 단이 있는 단자대에서는 블록 전체가 옮겨집니다. 번호는 다시 매기지 않습니다
 Moves an air-termination rod, changes its height, renames or removes it	피뢰침을 이동하고 높이를 변경하며 이름을 바꾸거나 삭제합니다
@@ -593,6 +597,7 @@ Name of the mounting plane	장착면의 이름
 Name of the page	페이지 이름
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자리 표시자 이름(예: {POWER_KW}의 경우 POWER_KW): 문자, 숫자 및 _
 Name of the prompt	지시문 이름
+Name of the report scheme (empty: the standard form of the report)	보고서 스키마 이름(비우면: 보고서의 표준 양식)
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
 Name of the scheme (empty: the selected one)	스키마 이름(비우면: 선택된 스키마)

@@ -93,6 +93,7 @@ Both classes are needed	Sunt necesare ambele clase
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Clădire (loc, de ex. +B1); fără clădire și acoperiș: un câmp la sol pe teren
 Building (location, e.g. +B1); without it: all buildings	Clădire (loc, de ex. +B1); fără: toate clădirile
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Clădirile instalației cu niveluri, puțuri, scări și acoperișuri cu câmpuri PV, prize de pământ și protecție contra trăsnetului, încăperi pe niveluri și legături între clădiri
+Built-in report, e.g. device_list	Raport integrat, de ex. device_list
 Bus system name	Nume sistem de magistrală
 Bus system name, e.g. PN/IE_1	Nume sistem de magistrală, de ex. PN/IE_1
 Busbar machine program (CSV)	Programul mașinii de prelucrare a barelor (CSV)
@@ -138,8 +139,10 @@ Colour as #RRGGBB	Culoare ca #RRGGBB
 Column and row strips	Benzi de coloane și rânduri
 Column mapping {field code: column name}	Maparea coloanelor {cod câmp: nume coloană}
 Column name, e.g. Description	Nume coloană, de ex. Description
+Column to move (its header)	Coloana de mutat (antetul ei)
 Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coloana de mutat: Material, Category, Text, Count, Enclosure, Group, No
 Column to put it before; without it: at the end	Coloana înaintea căreia să fie plasată; fără: la sfârșit
+Column {} is listed twice	Coloana {} este listată de două ori
 Columns of the pattern	Coloanele modelului
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Coloane, separate prin virgulă: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Cadru conductor care necesită legătură echipotențială
@@ -574,6 +577,7 @@ Moves a control point of the route of a wire, cable or tube; the routing reports
 Moves a core of a cable before another core; wires keep their cores	Mută un fir al unui cablu înaintea altui fir; conductoarele își păstrează firele
 Moves a layer before another layer; the order is the one of the layer list	Mută un strat înaintea altui strat; ordinea este cea a listei de straturi
 Moves a pin of a plug before another pin; nothing is renumbered	Mută un pin al unui conector înaintea altui pin; nu se renumerotează nimic
+Moves a shown column of a report form before another shown column; hidden columns stay hidden	Mută o coloană afișată a unui formular de raport înaintea altei coloane afișate; coloanele ascunse rămân ascunse
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Mută un identificator de structură printre identificatorii nivelului său sau un cod al unui aspect de pagină printre coduri; nimic nu este renumerotat
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Mută o bornă înaintea altei borne din șirul ei; într-un șir cu niveluri pe simboluri se mută tot blocul; nu se renumerotează nimic
 Moves an air-termination rod, changes its height, renames or removes it	Mută o tijă de captare, îi modifică înălțimea, o redenumește sau o elimină
@@ -600,6 +604,7 @@ Name of the mounting plane	Numele planului de montaj
 Name of the page	Numele paginii
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Numele substituentului, de ex. POWER_KW pentru {POWER_KW}: litere, cifre și _
 Name of the prompt	Numele promptului
+Name of the report scheme (empty: the standard form of the report)	Numele schemei de raport (gol: formularul standard al raportului)
 Name of the safety function to remove	Numele funcției de securitate de eliminat
 Name of the scenario	Numele scenariului
 Name of the scheme (empty: the selected one)	Numele schemei (gol: cea selectată)

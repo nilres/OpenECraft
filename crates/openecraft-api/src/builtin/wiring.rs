@@ -292,6 +292,10 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if s.columns.is_empty() {
                 return Err(tr_fmt!("Unknown column: {}", cols));
             }
+            // A column once: the editor and `move_marking_column` name a column by its code.
+            if let Some(c) = s.columns.iter().enumerate().find(|(i, c)| s.columns[..*i].contains(c)).map(|(_, c)| c) {
+                return Err(tr_fmt!("Column {} is listed twice", c.code()));
+            }
         }
         if let Some(sep) = a.str("separator") {
             s.separator = match sep.trim() {
@@ -331,7 +335,8 @@ fn move_marking_column(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             None => marking::scheme(&prj.marking, None).map(|s| s.name).unwrap_or_default(),
         };
         let column = |c: &str| marking::Column::parse(c).ok_or_else(|| tr_fmt!("Unknown column: {}", c));
-        let (col, before) = (column(a.req("column"))?, a.str("before").map(column).transpose()?);
+        // An empty `before`: at the end, as an omitted one.
+        let (col, before) = (column(a.req("column"))?, a.str("before").map(str::trim).filter(|b| !b.is_empty()).map(column).transpose()?);
         let Some(s) = prj.marking.schemes.iter_mut().find(|x| x.name == name) else {
             return Err(if marking::is_builtin(&name) { tr("Built-in scheme: copy it to change it.").to_string() } else { tr_fmt!("No labeling scheme named {}", name) });
         };
