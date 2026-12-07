@@ -653,7 +653,7 @@ impl App {
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::PlotStyles => self.import_plot_styles(ctx, &loaded.bytes),
-            Purpose::CheckScheme => match openecraft_core::checks::apply_scheme(self.session.prj.legacy_mut(), &loaded.text()) {
+            Purpose::CheckScheme => match crate::app::check_ui::check_step(&mut self.session, &self.plugins, crate::app::check_ui::Step::ApplyScheme(loaded.text())) {
                 Ok(()) => self.notify(ctx, tr("Check scheme taken over")),
                 Err(e) => self.notify_error(ctx, e),
             },

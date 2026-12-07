@@ -162,3 +162,16 @@ fn the_commands_with_the_check_settings_plugin_switched_off_are_refused_and_chan
     assert_eq!(project(&session), before);
     assert_eq!(session.history.rev, rev);
 }
+
+#[test]
+fn importing_a_check_scheme_is_one_step_and_a_bad_file_changes_nothing() {
+    let mut session = session();
+    let scheme = r#"{ "disabled": ["wires"], "levels": { "devices.3f9a1c": "Off" } }"#;
+    one_step(&mut session, |s| step(s, Step::ApplyScheme(scheme.into()))).unwrap();
+    assert_eq!(session.prj.check_settings.disabled, ["wires"]);
+    assert_eq!(session.prj.check_settings.levels.get("devices.3f9a1c"), Some(&Level::Off));
+    let (before, rev) = (project(&session), session.history.rev);
+    assert!(step(&mut session, Step::ApplyScheme("[1]".into())).is_err());
+    assert_eq!(project(&session), before);
+    assert_eq!(session.history.rev, rev);
+}

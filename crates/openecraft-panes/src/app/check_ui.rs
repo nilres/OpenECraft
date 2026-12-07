@@ -60,6 +60,8 @@ pub enum Step {
     Check(String, bool),
     /// Takes the acceptance of the messages (by fingerprint) back, as the check no longer reports them.
     RemoveStale(Vec<String>),
+    /// Takes the checks switched off and the message levels of a check scheme file (its text).
+    ApplyScheme(String),
 }
 
 /// The settings `after` (the project's, with a note typed) instead of the project's, as an edit that stays open while the
@@ -75,8 +77,8 @@ pub fn open_check_settings(session: &mut Session, after: CheckSettings) -> Resul
 
 /// Runs the click `step` as one undo step (an edit still open, a note typed, is committed first). Accepting, the
 /// message levels and switching a check on or off run the commands of the check settings plugin, which gives an
-/// error, and changes nothing, when the plugin is switched off; taking back what no check reports any more has no
-/// command and is a step of the pane.
+/// error, and changes nothing, when the plugin is switched off; taking back what no check reports any more and
+/// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
     match step {
         Step::Accept { issue, on, user, date } => {
@@ -95,6 +97,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
             plugins_ui::run_named(session, plugins, "set_message_level", json!({ "code": code, "level": level })).map(|_| ())
         }
         Step::Check(name, enabled) => plugins_ui::run_named(session, plugins, "set_check", json!({ "name": name, "enabled": enabled })).map(|_| ()),
+        Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));
             Ok(())
