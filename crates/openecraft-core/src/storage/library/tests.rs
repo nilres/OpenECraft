@@ -86,9 +86,25 @@ fn with_every_kind() -> Project {
     prj.property_db.replacements.push(properties::ReplacementTable { name: "colours".into(), ..Default::default() });
     prj.page_templates.push(serde_json::from_str(r#"{"name": "PT"}"#).unwrap());
     prj.layers.push(serde_json::from_str(r#"{"name": "LY1"}"#).unwrap());
+    with_further_kinds(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
+}
+
+/// Gives `prj` an item of each kind the second slice of 3.4 added.
+fn with_further_kinds(prj: &mut Project) {
+    use crate::model::{forms, graphics, ReportId};
+    prj.forms.reports.insert(ReportId::new("parts_list"), forms::ReportForm { title: "Parts".into(), rows: 30, ..Default::default() });
+    prj.electrical.rule_sets.push(crate::model::rules::RuleSet { name: "Plant rules".into(), active: true, ..Default::default() });
+    let thin = graphics::PlotStyle { name: "Thin".into(), color: None, weight: Some(0.18), screen: 100 };
+    prj.plot_table = Some(graphics::PlotTable { color_dependent: false, styles: vec![thin] });
+    prj.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Motor".to_string())]));
+}
+
+/// The path of the library file of the item `key` of `kind`.
+fn item_path(kind: &str, key: &str) -> String {
+    format!("library/general/{kind}/{}.json", storage::file_stem(key))
 }
 
 fn library_of(files: &Files) -> Files {
@@ -105,6 +121,12 @@ fn the_kinds_are_those_the_project_keeps_ids_of() {
     let names: Vec<&str> = KINDS.iter().map(|k| k.name).collect();
     let keys: Vec<&str> = Project::default().library_keys().iter().map(|(kind, _)| *kind).collect();
     assert_eq!(names, keys);
+    // A kind of one item has the key the project names it by.
+    for (kind, keys) in with_every_kind().library_keys() {
+        if let Some(Kind { source: Source::One { key, .. }, .. }) = KINDS.iter().find(|k| k.name == kind) {
+            assert_eq!(keys, [*key], "{kind}");
+        }
+    }
 }
 
 #[test]
@@ -401,4 +423,116 @@ fn library_files_of_parts_by_their_older_names_are_read() {
     // Removed records name the library file of their part.
     let removed = BTreeSet::from([format!("data/parts/{}.json", storage::part_file::stem(part))]);
     assert_eq!(removals(&removed), BTreeSet::from([format!("library/general/part/{}.json", storage::part_file::stem(part))]));
+}
+
+#[test]
+fn the_further_kinds_are_files_of_their_own_that_leave_their_records() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope = |kind: &str, key: &str| -> Envelope { serde_json::from_slice(files.get(&item_path(kind, key)).unwrap_or_else(|| panic!("{kind} {key}"))).unwrap() };
+    // The form of a report kind is keyed by its report, the plot style table and the dictionary by `project`.
+    for (kind, key, holds) in [("report_form", "parts_list", "Parts"), ("rule_set", "Plant rules", "Plant rules"), ("plot_style_table", "project", "Thin"), ("dictionary", "project", "Motor")] {
+        let envelope = envelope(kind, key);
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str(), envelope.name.as_str()), (kind, key, key));
+        assert_eq!(envelope.id, prj.library_ids[kind][key]);
+        assert!(envelope.item.get().contains(holds), "{kind}: {}", envelope.item.get());
+    }
+    // A map and a single value have no order; the rule sets have theirs.
+    assert!(files.contains_key("library/general/rule_set.order.json"));
+    assert!(!files.contains_key("library/general/report_form.order.json") && !files.contains_key("library/general/dictionary.order.json"));
+    let text = |path: &str| String::from_utf8(files.get(path).cloned().unwrap_or_default()).unwrap();
+    assert!(!text("data/forms.json").contains("\"reports\""), "{}", text("data/forms.json"));
+    assert!(!text("data/electrical.json").contains("Plant rules"));
+    assert!(!text("data/languages.json").contains("Motor"));
+    assert!(!text(storage::INDEX).contains("plot_table"));
+}
+
+#[test]
+fn a_renamed_rule_set_or_report_form_keeps_its_id_in_its_new_file() {
+    use crate::model::ReportId;
+    let mut prj = with_every_kind();
+    let (was, before) = (prj.clone(), prj.library_ids.clone());
+    prj.electrical.rule_sets.iter_mut().find(|r| r.name == "Plant rules").unwrap().name = "Site rules".into();
+    let form = prj.forms.reports.remove(&ReportId::new("parts_list")).unwrap();
+    prj.forms.reports.insert(ReportId::new("user_parts"), form);
+    // The single items keep theirs under an edit of their content.
+    prj.languages.dictionary.insert("Pump".into(), BTreeMap::from([("de".to_string(), "Pumpe".to_string())]));
+    prj.plot_table.as_mut().unwrap().styles[0].screen = 50;
+    prj.follow_library_ids(&was);
+    assert_eq!(prj.library_ids["rule_set"]["Site rules"], before["rule_set"]["Plant rules"]);
+    assert_eq!(prj.library_ids["report_form"]["user_parts"], before["report_form"]["parts_list"]);
+    for kind in ["plot_style_table", "dictionary"] {
+        assert_eq!(prj.library_ids[kind]["project"], before[kind]["project"], "{kind}");
+    }
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (kind, key, was) in [("rule_set", "Site rules", "Plant rules"), ("report_form", "user_parts", "parts_list")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path(kind, key)]).unwrap();
+        assert_eq!((envelope.key.as_str(), &envelope.id), (key, &before[kind][was]));
+        assert!(!files.contains_key(&item_path(kind, was)), "{kind}");
+    }
+    // Read back: the new keys with their ids, the same files under a second save.
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert!(read == prj);
+    let mut again = storage::split(&read).unwrap();
+    extract(&mut again).unwrap();
+    assert_eq!(again, files);
+}
+
+#[test]
+fn a_copied_file_of_a_report_form_or_the_dictionary_does_not_replace_the_item_of_its_key() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let mut library = library_of(&files);
+    // Copies that name the key of their original, with other content.
+    for (kind, key, field, value) in [("report_form", "parts_list", "title", "Copy"), ("dictionary", "project", "Copy", "x")] {
+        let mut envelope: serde_json::Value = serde_json::from_slice(&files[&item_path(kind, key)]).unwrap();
+        envelope["item"][field] = value.into();
+        // Before the file of the key in the order of the paths, and after it.
+        for copy in ["a copy", "z copy"] {
+            library.insert(item_path(kind, copy), serde_json::to_vec(&envelope).unwrap());
+        }
+    }
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert!(read.forms.reports == prj.forms.reports && read.languages.dictionary == prj.languages.dictionary);
+    assert_eq!(read.library_ids, prj.library_ids);
+}
+
+#[test]
+fn a_map_with_an_empty_key_or_an_empty_item_stays_in_its_record() {
+    let mut files = Files::new();
+    files.insert("data/forms.json".into(), br#"{"reports": {"a": {"title": "A"}, "": {"title": "none"}}}"#.to_vec());
+    files.insert("data/languages.json".into(), br#"{"source": "en", "dictionary": {}}"#.to_vec());
+    let before = files.clone();
+    extract(&mut files).unwrap();
+    assert!(!files.keys().any(|p| is_file(p)), "{:?}", files.keys().collect::<Vec<_>>());
+    assert_eq!(files, before);
+}
+
+#[test]
+fn the_files_of_layout_9_hold_the_further_kinds_in_their_records() {
+    let prj = with_every_kind();
+    let old = layout_9_files(&prj);
+    assert!(old.keys().any(|p| p.starts_with("library/general/part/")));
+    assert!(!old.keys().any(|p| KINDS[FIRST_KINDS..].iter().any(|k| p.starts_with(&item_dir(k)))));
+    assert!(std::str::from_utf8(&old["data/languages.json"]).unwrap().contains("Motor"));
+    // Read back: the project without ids of the further kinds, written with their derived ids.
+    let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&old)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    let mut without = prj.clone();
+    for kind in &KINDS[FIRST_KINDS..] {
+        without.library_ids.remove(kind.name);
+    }
+    assert!(read == without);
+    let mut new = storage::split(&read).unwrap();
+    extract(&mut new).unwrap();
+    let dictionary: Envelope = serde_json::from_slice(&new[&item_path("dictionary", "project")]).unwrap();
+    assert_eq!(dictionary.id, derived_id(&KINDS[15], "project"));
 }

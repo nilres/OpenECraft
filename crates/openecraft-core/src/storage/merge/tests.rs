@@ -811,3 +811,40 @@ fn two_branches_that_change_different_parts_merge_cleanly() {
     assert_eq!(conflicts, [format!("data/parts/{stem}.json: description")]);
     assert_eq!(merged.parts[n - 7].description, "Ours");
 }
+
+#[test]
+fn two_branches_that_change_different_items_of_the_further_library_kinds_merge_cleanly() {
+    use crate::model::{forms::ReportForm, rules::RuleSet, ReportId};
+    let (parts, cables) = (ReportId::new("parts_list"), ReportId::new("cable_overview"));
+    let mut base = demo_project();
+    base.electrical.rule_sets = ["A", "B"].map(|name| RuleSet { name: name.into(), ..Default::default() }).into();
+    base.forms.reports.insert(parts, ReportForm { title: "Parts".into(), ..Default::default() });
+    base.forms.reports.insert(cables, ReportForm { title: "Cables".into(), ..Default::default() });
+    for (line, de) in [("Motor", "Motor"), ("Pump", "Pumpe")] {
+        base.languages.dictionary.insert(line.into(), BTreeMap::from([("de".to_string(), de.to_string())]));
+    }
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.electrical.rule_sets[0].description = "Ours".into();
+    theirs.electrical.rule_sets[1].description = "Theirs".into();
+    ours.forms.reports.get_mut(&parts).unwrap().rows = 10;
+    theirs.forms.reports.get_mut(&cables).unwrap().rows = 20;
+    // The dictionary is one file: different entries of it are merged entry by entry.
+    ours.languages.dictionary.get_mut("Motor").unwrap().insert("fr".into(), "Moteur".into());
+    theirs.languages.dictionary.get_mut("Pump").unwrap().insert("fr".into(), "Pompe".into());
+    let mut both = ours.clone();
+    both.electrical.rule_sets[1].description = "Theirs".into();
+    both.forms.reports.get_mut(&cables).unwrap().rows = 20;
+    both.languages.dictionary.get_mut("Pump").unwrap().insert("fr".into(), "Pompe".into());
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    assert!(merged.electrical == both.electrical);
+    assert!(merged.forms.reports == both.forms.reports);
+    assert_eq!(merged.languages.dictionary, both.languages.dictionary);
+    // The same entry translated differently is a conflict that keeps ours.
+    theirs.languages.dictionary.get_mut("Motor").unwrap().insert("fr".into(), "Moteur électrique".into());
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/dictionary/"), "{conflicts:?}");
+    assert_eq!(join_folder(&out).languages.dictionary["Motor"]["fr"], "Moteur");
+}

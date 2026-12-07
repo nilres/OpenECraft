@@ -1,8 +1,10 @@
 //! Library items as files of the project folder: `library/<standard>/<kind>/<stem>.json`,
 //! one item (a part, a symbol, a title block, a plot frame, a macro, a report scheme, a
 //! property arrangement, a function definition, a property definition, a replacement
-//! table, a page template, a layer) in a minimal envelope (format version, ID, kind,
-//! standard, key, name, the item). The
+//! table, a page template, a layer, the form of a report kind, a rule set, the plot style
+//! table, the dictionary) in a minimal envelope (format version, ID, kind, standard, key,
+//! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
+//! plot style table and the dictionary are one item each, keyed `project`. The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -57,6 +59,12 @@ enum Source {
     /// the index ([`INDEX`]), or the whole record when `field` is empty
     /// (`data/page_templates.json`); its items named by their field `key`.
     Whole { file: &'static str, field: &'static str, key: &'static str },
+    /// A map field of a whole-file record: one item per entry, named by its key, which the
+    /// item does not hold; no order (the map is sorted by its keys).
+    Map { file: &'static str, field: &'static str },
+    /// A field of a whole-file record or of the index that is one item, named `key`; absent
+    /// or empty: no item.
+    One { file: &'static str, field: &'static str, key: &'static str },
 }
 
 struct Kind {
@@ -66,9 +74,11 @@ struct Kind {
 
 const FORMS: &str = "data/forms.json";
 const PROPERTY_DB: &str = "data/property_db.json";
+/// The key of a kind that is one item (`Project::library_keys`).
+const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 12] = [
+const KINDS: [Kind; 16] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true } },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false } },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" } },
@@ -81,7 +91,15 @@ const KINDS: [Kind; 12] = [
     Kind { name: "table", source: Source::Whole { file: PROPERTY_DB, field: "replacements", key: "name" } },
     Kind { name: "page_template", source: Source::Whole { file: "data/page_templates.json", field: "", key: "name" } },
     Kind { name: "layer", source: Source::Whole { file: INDEX, field: "layers", key: "name" } },
+    Kind { name: "report_form", source: Source::Map { file: FORMS, field: "reports" } },
+    Kind { name: "rule_set", source: Source::Whole { file: "data/electrical.json", field: "rule_sets", key: "name" } },
+    Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE } },
+    Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE } },
 ];
+
+/// The kinds of a folder of layout 9 and before (the first slice of 3.4).
+#[cfg(test)]
+const FIRST_KINDS: usize = 12;
 
 /// The IDs of the items by kind and key.
 type Ids = BTreeMap<String, BTreeMap<String, String>>;
@@ -267,6 +285,12 @@ fn to_raw<T: Serialize + ?Sized>(value: &T) -> Result<Box<RawValue>, String> {
     serde_json::value::to_raw_value(value).map_err(|e| e.to_string())
 }
 
+/// Whether the value is no item: null, an empty object or list.
+fn empty(raw: &RawValue) -> bool {
+    let start: String = raw.get().chars().filter(|c| !c.is_whitespace()).take(5).collect();
+    matches!(start.as_str(), "null" | "{}" | "[]")
+}
+
 /// Takes the items out of the files of the split format and puts them into library
 /// files (in place, the content of every file as the project writes it). Returns the
 /// paths in `data/` the items came from. An item without a usable key stays where it
@@ -279,6 +303,11 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
 /// holds library files of a kind (by its folder) whose record `files` lack, so that the
 /// IDs of a kind whose items stay in their record stay in the index.
 pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
+    extract_kinds(files, &KINDS, on_disk)
+}
+
+/// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped.
+fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
     let mut moved = Vec::new();
     let mut records = Records::default();
     let mut ids = {
@@ -288,7 +317,7 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
         ids_of(raw.as_deref())?
     };
     let mut left = Ids::new();
-    for kind in &KINDS {
+    for kind in kinds {
         match kind.source {
             Source::List { folder, key, nested } => {
                 let prefix = format!("data/{folder}/");
@@ -350,6 +379,40 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
                     *changed = true;
                 }
             }
+            Source::Map { file, field } => {
+                let (fields, _) = records.get(files, file)?;
+                let Some(map) = fields.get(field).and_then(|raw| serde_json::from_str::<BTreeMap<String, Box<RawValue>>>(raw.get()).ok()) else {
+                    if !on_disk(&item_dir(kind)) {
+                        left.extend(ids.remove_entry(kind.name));
+                    }
+                    continue;
+                };
+                let stems: BTreeSet<String> = map.keys().map(|key| stem_of(key)).collect();
+                // Entries without a key, or whose keys share a file, stay in their record.
+                if map.is_empty() || map.contains_key("") || stems.len() != map.len() {
+                    left.extend(ids.remove_entry(kind.name));
+                    continue;
+                }
+                for (key, item) in map {
+                    files.insert(format!("{}{}.json", item_dir(kind), stem_of(&key)), wrap(kind, &key, None, item, &ids)?);
+                }
+                let (fields, changed) = records.get(files, file)?;
+                fields.remove(field);
+                *changed = true;
+            }
+            Source::One { file, field, key } => {
+                let (fields, _) = records.get(files, file)?;
+                let Some(item) = fields.get(field).filter(|raw| !empty(raw)).cloned() else {
+                    if fields.contains_key(field) || !on_disk(&item_dir(kind)) {
+                        left.extend(ids.remove_entry(kind.name));
+                    }
+                    continue;
+                };
+                files.insert(format!("{}{}.json", item_dir(kind), stem_of(key)), wrap(kind, key, None, item, &ids)?);
+                let (fields, changed) = records.get(files, file)?;
+                fields.remove(field);
+                *changed = true;
+            }
         }
     }
     if !left.is_empty() {
@@ -369,7 +432,7 @@ pub(crate) fn fields_with_other_ids(a: &Ids, b: &Ids) -> Vec<&'static str> {
         .filter(|k| a.get(k.name) != b.get(k.name))
         .filter_map(|k| match k.source {
             Source::List { folder, .. } => Some(folder),
-            Source::Whole { file, .. } => file.strip_prefix("data/").and_then(|f| f.strip_suffix(".json")),
+            Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => file.strip_prefix("data/").and_then(|f| f.strip_suffix(".json")),
         })
         .collect()
 }
@@ -399,7 +462,7 @@ pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, kno
     let forms: Vec<&Kind> = KINDS
         .iter()
         .filter(|k| match k.source {
-            Source::Whole { file, .. } => changed.contains_key(file) || removed.contains(file),
+            Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => changed.contains_key(file) || removed.contains(file),
             Source::List { folder, .. } => written(folder),
         })
         .collect();
@@ -425,12 +488,21 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
             }
             items.push((item_stem(path, kind).to_string(), envelope));
         }
-        let (Source::List { key: field_key, .. } | Source::Whole { key: field_key, .. }) = kind.source;
-        for (_, envelope) in &items {
-            let key = Head::of(&envelope.item).text(field_key).unwrap_or_else(|| envelope.key.clone());
+        for (stem, envelope) in &items {
+            // The key the item holds, else the one its envelope names (an entry of a map), or the
+            // key of the one item; the file of the key is that of the item, a copy has another.
+            let (key, own) = match kind.source {
+                Source::List { key, .. } | Source::Whole { key, .. } => {
+                    let key = Head::of(&envelope.item).text(key).unwrap_or_else(|| envelope.key.clone());
+                    let own = envelope.key == key;
+                    (key, own)
+                }
+                Source::Map { .. } => (envelope.key.clone(), *stem == stem_of(&envelope.key)),
+                Source::One { key, .. } => (key.to_string(), *stem == stem_of(key)),
+            };
             // A derived ID is that of an item without one; that of the key a file names, of a copied file.
             if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, &key) && envelope.id != derived_id(kind, &envelope.key) {
-                claims.push((kind.name, key.clone(), envelope.id.clone(), envelope.key == key));
+                claims.push((kind.name, key, envelope.id.clone(), own));
             }
         }
         let order: Option<Vec<String>> = match library.get(&order_path(kind)) {
@@ -464,6 +536,24 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 fields.insert(field.into(), to_raw(&list)?);
                 *changed = true;
             }
+            Source::Map { file, field } => {
+                if items.is_empty() {
+                    continue;
+                }
+                // The file of its key last: it wins over a copy that names the same key.
+                items.sort_by_key(|(stem, envelope)| *stem == stem_of(&envelope.key));
+                let map: BTreeMap<&str, &RawValue> = items.iter().map(|(_, envelope)| (envelope.key.as_str(), &*envelope.item)).collect();
+                let (fields, changed) = records.get(files, file)?;
+                fields.insert(field.into(), to_raw(&map)?);
+                *changed = true;
+            }
+            Source::One { file, field, key } => {
+                // The file of the key, else the first.
+                let Some((_, envelope)) = items.iter().find(|(stem, _)| *stem == stem_of(key)).or(items.first()) else { continue };
+                let (fields, changed) = records.get(files, file)?;
+                fields.insert(field.into(), envelope.item.clone());
+                *changed = true;
+            }
         }
     }
     // An ID two files name (a copy, a merge) stays with the file of its key, else with the first.
@@ -494,6 +584,15 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
         let content = files.remove(&path).unwrap();
         files.insert(format!("{dir}{}.json", stem_of_path(&path)), content);
     }
+    files
+}
+
+/// The files of the project as a folder of layout 9 held them: the forms of the report kinds, the
+/// rule sets, the plot style table and the dictionary in their records, without IDs.
+#[cfg(test)]
+pub(crate) fn layout_9_files(prj: &Project) -> Files {
+    let mut files = crate::storage::split(prj).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true).unwrap();
     files
 }
 

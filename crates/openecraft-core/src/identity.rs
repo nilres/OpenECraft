@@ -102,8 +102,9 @@ impl Project {
     }
 
     /// The keys of the library items by kind, as the library files of a project folder
-    /// name them (`storage::library`): one item of a kind per key.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 12] {
+    /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
+    /// its report; the plot style table and the dictionary are one item each, keyed `project`.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 16] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -121,6 +122,10 @@ impl Project {
             ("table", names(&db.replacements, |t| &t.name)),
             ("page_template", names(&self.page_templates, |t| &t.name)),
             ("layer", names(&self.layers, |l| &l.name)),
+            ("report_form", forms.reports.keys().map(|r| r.as_str()).filter(|k| !k.is_empty()).collect()),
+            ("rule_set", names(&self.electrical.rule_sets, |r| &r.name)),
+            ("plot_style_table", self.plot_table.iter().map(|_| "project").collect()),
+            ("dictionary", (!self.languages.dictionary.is_empty()).then_some("project").into_iter().collect()),
         ]
     }
 
