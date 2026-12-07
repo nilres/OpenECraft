@@ -10,6 +10,7 @@ use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
 use openecraft_core::storage::{self, library, merge};
 use openecraft_core::store::{is_split_index, layout, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::{BTreeSet, HashMap};
@@ -165,6 +166,9 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.str("path").is_none() && files.is_empty() {
         return Err(tr("Give the project (path) or its files (files)").to_string());
     }
+    // A file named by `path` and `files`, or twice: once (both give resolved paths).
+    let mut given = BTreeSet::new();
+    files.retain(|(_, file)| given.insert(file.clone()));
     let mut checked = BTreeSet::new();
     for (on, _) in &files {
         if checked.insert(on.dir.clone()) {
@@ -318,7 +322,9 @@ fn find_device(_: &mut Session, a: &Args) -> Result<Value, String> {
         .filter(|r| r.kind == NameKind::Device)
         .filter_map(|r| {
             let full = r.tag(&texts);
-            (full.trim() == tag || r.name.trim() == tag).then_some((full, r.id))
+            // A tag kept verbatim (`=A1=B2-K1`) has no name in its row: the last level of the whole tag.
+            let name = if r.is_irregular() { Dt::parse(&full).name } else { r.name.trim().to_string() };
+            (full.trim() == tag || name == tag).then_some((full, r.id))
         })
         .collect();
     if devices.is_empty() {

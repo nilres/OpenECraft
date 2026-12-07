@@ -309,3 +309,34 @@ fn find_device_finds_a_tag_kept_with_spaces() {
     let found = run(&mut s, "find_device", json!({ "path": dir.to_str().unwrap(), "tag": "-K1" })).unwrap();
     assert!(found["devices"].as_array().unwrap().iter().any(|d| d["tag"].as_str().unwrap().ends_with("-K1 ")), "{found}");
 }
+
+#[test]
+fn find_device_finds_a_tag_kept_verbatim_by_its_name() {
+    let dir = temp_dir("files-verbatim");
+    let mut s = session();
+    let mut prj = openecraft_core::sample::demo_project();
+    let symbol = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|sym| sym.tag == "-K1").unwrap();
+    // An aspect twice: no row builds it, the row keeps the whole tag and no name.
+    symbol.tag = "=A1=B2-K1".into();
+    s.replace(prj, None);
+    run(&mut s, "save_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    let path = dir.to_str().unwrap();
+    let found = run(&mut s, "find_device", json!({ "path": path, "tag": "-K1" })).unwrap();
+    assert!(found["devices"].as_array().unwrap().iter().any(|d| d["tag"] == "=A1=B2-K1"), "{found}");
+    let full = run(&mut s, "find_device", json!({ "path": path, "tag": "=A1=B2-K1" })).unwrap();
+    assert_eq!(full["devices"].as_array().unwrap().len(), 1, "{full}");
+}
+
+#[test]
+fn fmt_takes_a_file_given_twice_once() {
+    let dir = demo_folder("files-twice");
+    let mut s = session();
+    let page = dir.join("pages").join("3.json");
+    let original = edit(&page);
+    let (path, files) = (dir.to_str().unwrap(), format!("{0}; {0}", page.to_str().unwrap()));
+    let err = run(&mut s, "fmt", json!({ "path": path, "files": files, "check": true })).unwrap_err();
+    assert!(err.contains("(1): pages/3.json") && !err.contains("pages/3.json, pages/3.json"), "{err}");
+    let out = run(&mut s, "fmt", json!({ "path": path, "files": files })).unwrap();
+    assert_eq!(out["changed"], json!(["pages/3.json"]), "{out}");
+    assert_eq!(std::fs::read(&page).unwrap(), original);
+}
