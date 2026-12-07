@@ -231,13 +231,16 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
     let backup = backup_path(manifest, conv.from)?;
     let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
-    copy_dir(fs, &dir, &backup)?;
+    if !fs.exists(&backup) {
+        copy_dir(fs, &dir, &backup)?;
+    }
     Ok(Some(backup))
 }
 
 /// Where the copy of the folder of `manifest` (a project folder or split project) of the
 /// format `from` goes: `<folder>.format<N>.bak` beside it, or `<folder>.format<N>.<k>.bak`
-/// when that is taken (an earlier copy stays). A folder at the root of a drive has no
+/// when that holds another original (an earlier copy stays; a copy of the same files is
+/// kept once). A folder at the root of a drive has no
 /// place beside it and is refused.
 pub fn backup_path(manifest: &Path, from: u32) -> Result<PathBuf, String> {
     let fs: &dyn FileSystem = &fsys::Native;
@@ -251,9 +254,26 @@ pub fn backup_path(manifest: &Path, from: u32) -> Result<PathBuf, String> {
             name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
             dir.with_file_name(name)
         })
-        .find(|b| !fs.exists(b))
+        // A copy of the same original is kept once.
+        .find(|b| !fs.exists(b) || same_dir(fs, &dir, b))
         .expect("a free name");
     Ok(backup)
+}
+
+/// Whether the folder `copy` holds the files of `dir` as they are, as [`copy_dir`] copies
+/// them (`.git` left out).
+fn same_dir(fs: &dyn FileSystem, dir: &Path, copy: &Path) -> bool {
+    let (Ok(ours), Ok(theirs)) = (fs.list(dir), fs.list(copy)) else { return false };
+    let ours: Vec<_> = ours.into_iter().filter(|e| e.path != copy && e.name != ".git").collect();
+    ours.len() == theirs.len()
+        && ours.iter().all(|e| {
+            let other = copy.join(&e.name);
+            if e.stat.is_dir {
+                fs.is_dir(&other) && same_dir(fs, &e.path, &other)
+            } else {
+                fs.is_file(&other) && fs.read(&e.path).is_ok_and(|a| fs.read(&other).is_ok_and(|b| a == b))
+            }
+        })
 }
 
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {

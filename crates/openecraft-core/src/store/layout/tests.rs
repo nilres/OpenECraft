@@ -228,6 +228,14 @@ fn a_converted_folder_is_backed_up_as_a_whole() {
     let backup = backup_original(&dir.join("x.oecproj"), &loaded.conversion).unwrap().unwrap();
     assert_eq!(std::fs::read_to_string(backup.join("project.json")).unwrap(), old);
     assert!(backup.join("documents").is_dir());
+    // Upgraded again without a change (opened, not written): the copy of the same files is kept once.
+    assert_eq!(backup_original(&dir.join("x.oecproj"), &loaded.conversion).unwrap().unwrap(), backup);
+    let next = backup.with_file_name("plant.format2.1.bak");
+    assert!(!next.exists());
+    // Another original gets a copy of its own; the earlier one stays.
+    std::fs::write(dir.join("documents").join("added.txt"), b"x").unwrap();
+    assert_eq!(backup_original(&dir.join("x.oecproj"), &loaded.conversion).unwrap().unwrap(), next);
+    assert!(next.join("documents").join("added.txt").is_file() && !backup.join("documents").join("added.txt").exists());
     // A folder in the current format needs none.
     let current = ProjectFolder::create(&dir.parent().unwrap().join("current"), &demo_project()).unwrap();
     assert!(backup_original(&current.manifest_path, &current.load().unwrap().conversion).unwrap().is_none());
