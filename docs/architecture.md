@@ -544,6 +544,12 @@ prints and has no limits, and CI does not run it. Results and what follows from 
   features). Roadmap 2.45 did split it: foundations (`openecraft-base`) and the formats
   with `acadrust`, the PDF fonts, `jt` and `xt` (`openecraft-formats`); clean
   `cargo check -p openecraft-core` fell from 21.7 s to the time in the pull request.
+  It then moved the data model (`openecraft-model`), the design functions
+  (`openecraft-design`) and each exchange format into crates of their own, and the
+  editor's panes into `openecraft-panes` and `openecraft-remote`. A debug build of the
+  editor after a one-line change takes 31 s instead of 38 s in the panel layout and
+  37 s instead of 38 s in the model or a pane; the link of the editor takes most of
+  the rest.
 - **Report names.** Since file format 2 pages, report blocks and forms name reports
   by their snake_case name (`ReportId`), so reports of plugins can be report pages.
   `ReportKind` stays the enum of the built-in kinds; files of format 1 are converted
