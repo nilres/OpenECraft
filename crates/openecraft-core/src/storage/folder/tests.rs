@@ -688,10 +688,11 @@ fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
     let prj = with_document();
     let old = crate::storage::layout_2_files(&prj);
     let (read, _) = join(&old).unwrap();
-    // Not the pages, the index and the grouped records: a page file before layout 4 holds the
-    // graphics of the page too, a group file is read as one record before layout 5.
+    // Not the pages, the index, the grouped records and the parts: a page file before layout 4
+    // holds the graphics of the page too, a group file is read as one record before layout 5, a
+    // part is looked for by another name before layout 6.
     let mut records = split(&read).unwrap();
-    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none());
+    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none() && !name.starts_with("data/parts/"));
     assert!(!reformed(&old).is_empty() && reformed(&old) == records);
     // Files of this layout are in their form.
     assert!(reformed(&split(&prj).unwrap()).is_empty());
@@ -877,6 +878,119 @@ fn a_save_without_stamps_keeps_a_large_cable_in_the_file_of_its_own() {
     let err = save_tracked(&index, &prj, &mut unknown).unwrap_err();
     assert!(err.contains(&alone), "{err}");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A file system that ignores case, as Windows and macOS do: a path names the entry whose name
+/// is the same but for case, and an entry keeps the case it was made with.
+#[derive(Debug, Default)]
+struct Folding(fsys::MemoryFs);
+
+impl Folding {
+    fn fold(&self, path: &Path) -> PathBuf {
+        let mut out = PathBuf::new();
+        for part in path.components() {
+            let name = part.as_os_str().to_string_lossy();
+            let found = self.0.list(&out).ok().and_then(|entries| entries.into_iter().find(|entry| entry.name.eq_ignore_ascii_case(&name)));
+            match found {
+                Some(entry) => out.push(entry.name),
+                None => out.push(part),
+            }
+        }
+        out
+    }
+}
+
+impl FileSystem for Folding {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.0.read(&self.fold(path))
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.0.write(&self.fold(path), bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.0.create_new(&self.fold(path), bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.0.rename(&self.fold(from), &self.fold(to))
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.0.remove_file(&self.fold(path))
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.0.remove_dir(&self.fold(path))
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.0.create_dir_all(&self.fold(path))
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.0.list(&self.fold(dir))
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<fsys::Stat> {
+        self.0.stat(&self.fold(path))
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.0.flush(&self.fold(path))
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.0.canonicalize(&self.fold(path))
+    }
+}
+
+#[test]
+fn parts_of_a_prefix_of_one_hex_letter_open_after_an_upgrade_where_case_is_ignored() {
+    // Layout 5 spread the part files over folders `0` to `9` and `a` to `f`: a part `A.<n>`
+    // in the folder `a`, which a file system that ignores case takes for `A`.
+    let fs = Folding::default();
+    let index = Path::new("/p/plant.oecp");
+    let mut prj = demo_project();
+    let number = (0..).map(|n| format!("A.{n}")).find(|number| crate::storage::old_part_path(number).starts_with("data/parts/a/")).unwrap();
+    prj.parts.push(openecraft_parts::Part { number: number.clone(), description: "In a".into(), ..Default::default() });
+    let old = crate::storage::layout_5_files(&prj);
+    fs.create_dir_all(Path::new("/p")).unwrap();
+    write_in(&fs, index, &old).unwrap();
+    assert!(fs.is_dir(Path::new("/p/data/parts/a")));
+    assert!(open_in(&fs, index).unwrap().0 == prj);
+    // The save of this layout, then the project opens again.
+    write_in(&fs, index, &split(&prj).unwrap()).unwrap();
+    let files = read_in(&fs, index).unwrap();
+    assert!(files.contains_key(&format!("data/parts/{}.json", crate::storage::part_file::stem(&number))), "{:?}", files.keys().filter(|name| name.starts_with("data/parts/")).collect::<Vec<_>>());
+    assert!(open_in(&fs, index).unwrap().0 == prj);
+}
+
+#[test]
+fn an_old_part_file_another_program_changed_goes_or_is_changed_by_both() {
+    let number = "SIE.3RT2015-1BB41";
+    let prj = crate::storage::with_odd_parts(demo_project());
+    let path = crate::storage::old_part_path(number);
+    let described = |prj: &Project, description: &str| {
+        let mut prj = prj.clone();
+        prj.parts.iter_mut().find(|part| part.number == number).unwrap().description = description.into();
+        prj
+    };
+    for (case, ours_too) in [("same", true), ("other", false)] {
+        let dir = temp_dir(&format!("folder-old-part-{case}"));
+        let index = dir.join("p.oecp");
+        write(&index, &crate::storage::layout_5_files(&prj)).unwrap();
+        let (opened, _, tracked) = open_tracked(&index).unwrap();
+        let mut tracked = Some(tracked);
+        // Another program changes a part in its file of layout 5 (a git pull).
+        let theirs = described(&opened, "Theirs");
+        change(&dir.join(&path), &crate::storage::layout_5_files(&theirs)[&path]);
+        let mut ours = if ours_too { theirs.clone() } else { described(&opened, "Ours") };
+        ours.pages[1].description = "Ours".into();
+        let saved = save_tracked(&index, &ours, &mut tracked);
+        if ours_too {
+            // The same part: the old file goes, the part is read once.
+            saved.unwrap();
+            assert!(!dir.join(&path).exists());
+            assert!(open(&index).unwrap().0 == ours);
+        } else {
+            // Other values: a file changed by both, nothing is written.
+            assert_eq!(saved.unwrap_err(), changed_by_both(&[path.as_str()]));
+            assert!(open(&index).unwrap().0 == theirs);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
 
 #[test]

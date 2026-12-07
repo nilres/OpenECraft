@@ -70,14 +70,14 @@ fn pages_and_records_are_canonical_files() {
     assert!(!split(&copy).unwrap().keys().any(|f| f.contains("next_id")));
     assert!(files.contains_key("data/layout.json"));
 
-    // One file per device and part; the order of the parts is a file of its own.
+    // One file per device and part, a part in the folder of its prefix; the order of the parts is a file of its own.
     assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
     let tag = prj.devices.keys().next().unwrap();
     let device = text(&files, &record_path("data/devices", &file_stem(tag), true));
     assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(tag).unwrap())), "{device}");
     assert_eq!(records(&files, "data/parts").count(), prj.parts.len());
     let order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
-    assert_eq!(order, prj.parts.iter().map(|p| file_stem(&p.number)).collect::<Vec<_>>());
+    assert_eq!(order, prj.parts.iter().map(|p| part_file::stem(&p.number)).collect::<Vec<_>>());
 
     // Every file as the canonical writer writes it.
     for (path, content) in files.iter().filter(|(path, _)| !path.starts_with(EMBEDDED)) {
@@ -251,7 +251,7 @@ fn records_missing_in_the_order_are_appended() {
     assert_eq!(back.pages.len(), prj.pages.len());
     assert_eq!(back.pages.last().unwrap().id.to_string(), last.as_str().unwrap());
     assert_eq!(back.parts.len(), prj.parts.len());
-    assert_eq!(file_stem(&back.parts.last().unwrap().number), first);
+    assert_eq!(part_file::stem(&back.parts.last().unwrap().number), first);
 }
 
 #[test]
@@ -324,6 +324,13 @@ fn the_rules_belong_to_the_layout() {
             5,
             "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // One file per part, named by its number.
+        (
+            6,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
     ];
@@ -925,4 +932,123 @@ fn removing_the_last_cable_of_a_range_keeps_its_group_file_empty() {
         assert!(store.read_file(path).unwrap().is_none(), "{path}");
     }
     assert!(store.load().unwrap().project == none);
+}
+
+#[test]
+fn a_part_file_is_named_by_its_number_and_holds_it_exactly() {
+    let prj = with_odd_parts(demo_project());
+    let files = split(&prj).unwrap();
+    for part in &prj.parts {
+        let path = format!("data/parts/{}.json", part_file::stem(&part.number));
+        // The number exactly, as the second line of its file.
+        let content = text(&files, &path);
+        assert_eq!(content.lines().nth(1).unwrap(), format!("  \"number\": {},", serde_json::to_string(&part.number).unwrap()), "{path}");
+    }
+    assert!(files.contains_key("data/parts/SIE/3RT2015-1BB41.json"));
+    assert!(files.contains_key("data/parts/PXC/A%2FB%3AC.json") && files.contains_key("data/parts/_/%CON.json"));
+    assert!(files.contains_key("data/parts/%NUL/%AUX.1.json") && files.contains_key("data/parts/_/NODOT.json"));
+    assert!(files.contains_key("data/parts/SIE/%2EA1.json") && files.contains_key("data/parts/%41/123.json"));
+    // Every name is ASCII, without a dot or space first or last.
+    for path in files.keys().filter(|path| path.starts_with("data/parts/")) {
+        assert!(path.is_ascii(), "{path}");
+        for name in path.split('/') {
+            assert!(!name.starts_with(['.', ' ']) && !name.ends_with(['.', ' ']), "{path}");
+        }
+    }
+    // Two numbers that differ only in case: two files, also where case is ignored.
+    let parts: Vec<String> = records(&files, "data/parts").map(|path| path.to_lowercase()).collect();
+    assert_eq!(parts.iter().collect::<BTreeSet<_>>().len(), prj.parts.len());
+    assert!(join(&files).unwrap().0 == prj);
+}
+
+#[test]
+fn the_number_of_a_part_is_read_from_its_file_not_its_name() {
+    let prj = with_odd_parts(demo_project());
+    let mut files = split(&prj).unwrap();
+    // A file renamed by hand and left out of the order is read with the number it holds.
+    let content = files.remove("data/parts/SIE/3RT2015-1BB41.json").unwrap();
+    files.insert("data/parts/OTHER/renamed.json".into(), content);
+    let mut order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
+    order.retain(|stem| stem != "SIE/3RT2015-1BB41");
+    files.insert("data/parts/order.json".into(), canonical(&order).unwrap());
+    let read = join(&files).unwrap().0;
+    assert_eq!(read.parts.len(), prj.parts.len());
+    assert!(read.parts.iter().any(|p| p.number == "SIE.3RT2015-1BB41" && p.description == "Part SIE.3RT2015-1BB41"));
+    // No part file is named like the graphics file of a page, which the records leave out.
+    let mut graphics = demo_project();
+    graphics.parts.push(openecraft_parts::Part { number: "X.Y.graphics".into(), ..Default::default() });
+    let mut files = split(&graphics).unwrap();
+    assert!(!files.keys().any(|path| path.starts_with("data/parts/") && path.ends_with(graphics::EXT)));
+    files.remove("data/parts/order.json");
+    assert_eq!(join(&files).unwrap().0.parts.len(), graphics.parts.len());
+}
+
+#[test]
+fn a_part_in_its_file_of_layout_5_and_of_layout_6_is_read_once_from_the_newer() {
+    // A merge of a branch of layout 5 and one of layout 6 that both added the part: two
+    // paths, so git merged no file; the order names both.
+    let number = "SIE.Y";
+    let mut prj = demo_project();
+    prj.parts.push(openecraft_parts::Part { number: number.into(), description: "Ours".into(), ..Default::default() });
+    let mut theirs = prj.clone();
+    theirs.parts.last_mut().unwrap().description = "Theirs".into();
+    let old = old_part_path(number);
+    let mut files = split(&prj).unwrap();
+    files.insert(old.clone(), layout_5_files(&theirs)[&old].clone());
+    let mut order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
+    order.push(file_stem(number));
+    files.insert("data/parts/order.json".into(), canonical(&order).unwrap());
+    let (read, _) = join(&files).unwrap();
+    assert_eq!(read.parts.iter().filter(|part| part.number == number).count(), 1);
+    assert!(read == prj);
+    // Also a file of layout 5 the order does not name.
+    files.insert("data/parts/order.json".into(), canonical(&order[..order.len() - 1]).unwrap());
+    assert!(join(&files).unwrap().0 == prj);
+    // The next save writes one file per part and removes the old one.
+    let written = split(&read).unwrap();
+    assert!(written.contains_key("data/parts/SIE/Y.json") && !written.contains_key("data/parts.json"));
+    let mut edited = read.clone();
+    edited.parts[0].description.push_str(" (edited)");
+    let set = crate::store::Changeset::between_in(Some(&read), &edited, false, &|path| files.contains_key(path)).unwrap();
+    assert!(set.removed.contains(&old), "{:?}", set.removed);
+    // A file of layout 5 alone is read.
+    files.remove("data/parts/SIE/Y.json");
+    order.retain(|stem| stem != "SIE/Y");
+    files.insert("data/parts/order.json".into(), canonical(&order).unwrap());
+    let alone = join(&files).unwrap().0;
+    assert_eq!(alone.parts.last().unwrap().description, "Theirs");
+}
+
+#[test]
+fn old_part_files_of_layout_5_are_converted_on_load() {
+    // Layout 5 named a part file by its number cut to safe characters and a hash, in 16 folders.
+    let prj = with_odd_parts(demo_project());
+    let old = layout_5_files(&prj);
+    let part = &prj.parts.last().unwrap().number;
+    assert!(old.contains_key(&old_part_path(part)) && !old.keys().any(|path| path.starts_with("data/parts/_/")));
+    assert!(pages_stale(old.get(INDEX).map(Vec::as_slice), old.get("data/structures.json").map(Vec::as_slice), &prj));
+    let (read, conv) = join(&old).unwrap();
+    assert!(read == prj && !conv.converted());
+    // Written again: the part files of this layout.
+    let files = split(&read).unwrap();
+    assert!(files == split(&prj).unwrap());
+    // The first commit of a store of layout 5 removes the files of the older names.
+    let set = crate::store::Changeset::between_in(Some(&read), &read, true, &|path| old.contains_key(path)).unwrap();
+    for part in &prj.parts {
+        assert!(set.removed.contains(&old_part_path(&part.number)), "{}", part.number);
+        assert!(set.records.contains_key(&format!("data/parts/{}.json", part_file::stem(&part.number))));
+    }
+    // Also through a store, which then reads only the new files.
+    use crate::store::ProjectStore;
+    let mut store = crate::store::MemoryStore::new(&prj).unwrap();
+    let new: BTreeSet<String> = files.keys().filter(|path| path.starts_with("data/parts/") && !path.ends_with("/order.json")).cloned().collect();
+    let records: Files = old.iter().filter(|(path, _)| path.starts_with("data/") || *path == INDEX).map(|(path, content)| (path.clone(), content.clone())).collect();
+    store.commit(&crate::store::Changeset { records, removed: new, ..Default::default() }).unwrap();
+    let loaded = store.load().unwrap().project;
+    assert!(loaded == prj);
+    let set = store.changes(Some(&loaded), &loaded, store.pages_stale(&loaded).unwrap()).unwrap();
+    store.commit(&set).unwrap();
+    assert!(store.read_file(&old_part_path(part)).unwrap().is_none());
+    assert!(store.read_file(&format!("data/parts/{}.json", part_file::stem(part))).unwrap().is_some());
+    assert!(store.load().unwrap().project == prj);
 }

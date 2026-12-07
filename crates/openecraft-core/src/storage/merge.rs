@@ -6,7 +6,8 @@
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
 //! of one, do not conflict; nor do two who changed different records of one group file
-//! (`data/cables/0.16-31.json`). What both sides changed differently is a conflict: the
+//! (`data/cables/0.16-31.json`). A part file (`data/parts/SIE/3RT2015-1BB41.json`, or its library
+//! file in a project folder) is merged field by field as a part. What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
 //! Object ids are not coordinated between branches: two sides that each added an
@@ -16,9 +17,11 @@
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
+use super::library::Envelope;
 use super::Group;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
+use openecraft_parts::Part;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value;
@@ -33,8 +36,12 @@ type Through = fn(&[u8], bool) -> Option<Node>;
 fn through_of(path: &str) -> Option<Through> {
     let parts: Vec<&str> = path.split(['/', '\\']).collect();
     let name = *parts.last()?;
-    if !name.ends_with(".json") || name == "order.json" {
+    if !name.ends_with(".json") || name == "order.json" || name.ends_with(".order.json") {
         return None;
+    }
+    // A part in a project folder: the library file of the part (`library/<standard>/part/…`).
+    if parts.iter().rposition(|part| *part == super::library::DIR).is_some_and(|at| parts.get(at + 2) == Some(&"part") && parts.len() > at + 3) {
+        return Some(through::<Envelope<Part>>);
     }
     if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
         return Some(if name.ends_with(graphics::EXT) { through::<Graphics<'static>> } else { page });
@@ -68,6 +75,7 @@ fn through_of(path: &str) -> Option<Through> {
         "plc_cards" => through::<BTreeMap<String, PlcCard>>,
         "cables" => through::<Cable>,
         "harnesses" => through::<Harness>,
+        "parts" => through::<Part>,
         _ => return None,
     })
 }
@@ -146,7 +154,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         None
     };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
+    // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
     // order is merged as a record: `m.index` stays off for it).
     if m.index || name == "project.json" {
@@ -199,6 +208,20 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // A part a side before layout 6 removed may still be in its part file on the side that wrote
+    // the part files, which names it otherwise (an old name is a hash of the number): every part
+    // the older side removed and the newer side no longer names is a conflict, so that the
+    // removal is not lost without a word.
+    if let (true, Some(Node::List(base_keys))) = (part_order(path), &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        let lost = |older: &Node, newer: &Node, key: &Node| !part_stems(older) && part_stems(newer) && !has(older, key) && !has(newer, key);
+        for key in base_keys {
+            let Node::Value(Value::String(stem)) = key else { continue };
+            if !stem.contains('/') && (lost(&ours, &theirs, key) || lost(&theirs, &ours, key)) {
+                m.conflicts.push(format!("[{stem}]"));
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
@@ -222,6 +245,18 @@ fn group_order(path: &str) -> bool {
     let Some(at) = path.rfind("data/") else { return false };
     let rest = &path[at..];
     super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// The file is the order of the parts (`data/parts/order.json`, `library/<standard>/part.order.json`).
+fn part_order(path: &str) -> bool {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
+}
+
+/// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not
+/// only the files of the older names (`<name>~<hash>`).
+fn part_stems(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('/'))))
 }
 
 /// An order that names records by the number of their id (a grouped kind before layout 5).

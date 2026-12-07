@@ -35,7 +35,12 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
+/// The lines of [`ATTRIBUTES`] a folder before layout 9 lacks: the first save or commit of this
+/// version adds them to the `.gitattributes` it has (`attribute_own_files`).
+const PART_ATTRIBUTES: [&str; 2] = ["library/*/part/**/*.json merge=openecraft", "library/*/part.order.json merge=openecraft"];
+/// The folder layout that writes a file per part ([`PART_ATTRIBUTES`]).
+const PART_FOLDER_LAYOUT: u32 = 9;
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
@@ -541,11 +546,12 @@ impl ProjectFolder {
         let data: Vec<String> = walk(fs, &dir.join("data")).iter().map(|path| rel_path(dir, path)).collect();
         let emptied = storage::emptied_groups(&data, &files);
         files.extend(emptied);
+        let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
-        let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter(), &files, &mut saved);
-        files.retain(|name, _| !storage::group_kind(name).is_some_and(|kind| held.contains(kind)));
+        let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
+        files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
@@ -566,7 +572,7 @@ impl ProjectFolder {
                     continue;
                 }
                 let named = if top == DOCUMENTS { format!("{EMBEDDED}{}", &rel[DOCUMENTS.len() + 1..]) } else { rel.clone() };
-                if storage::group_kind(&rel).is_some_and(|kind| held.contains(kind)) {
+                if held_kind(&rel).is_some_and(|kind| held.contains(kind)) {
                     continue;
                 }
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) {
@@ -585,9 +591,7 @@ impl ProjectFolder {
                 }
             }
         }
-        if !fs.exists(&dir.join(".gitattributes")) {
-            write_atomic(fs, &dir.join(".gitattributes"), ATTRIBUTES.as_bytes())?;
-        }
+        attribute_own_files(fs, dir, self.manifest.layout < PART_FOLDER_LAYOUT)?;
         ignore_own_files(fs, dir)?;
         // The ID and the standards may have been changed on disk meanwhile; a manifest
         // left damaged or half-merged is kept for the user to resolve.
@@ -633,12 +637,15 @@ impl ProjectFolder {
         removed.extend(storage::groups_of_emptied_kinds(seen.keys(), &changes.removed, &records));
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
-        let grouped_held = |name: &str| storage::group_kind(name).is_some_and(|kind| held.contains(kind));
+        let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
         records.retain(|name, _| !grouped_held(name));
         removed.retain(|name| !grouped_held(name));
         let all = [&changes.pages, &records, &changes.files];
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
+        }
+        if self.manifest.layout < PART_FOLDER_LAYOUT {
+            attribute_own_files(fs, dir, true)?;
         }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
@@ -794,6 +801,32 @@ impl ProjectFolder {
     }
 }
 
+/// Writes the whole `.gitattributes` when the folder has none; on the `upgrade` of a folder before
+/// layout 9 adds the lines of [`PART_ATTRIBUTES`] the one it has lacks (the other lines stay as
+/// the user has them); one that is no text stays as it is.
+fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, upgrade: bool) -> Result<(), String> {
+    let path = dir.join(".gitattributes");
+    if !fs.exists(&path) {
+        return write_atomic(fs, &path, ATTRIBUTES.as_bytes());
+    }
+    if !upgrade {
+        return Ok(());
+    }
+    let Ok(mut text) = fs.read(&path).map_err(drop).and_then(|b| String::from_utf8(b).map_err(drop)) else { return Ok(()) };
+    let missing: Vec<&str> = PART_ATTRIBUTES.iter().copied().filter(|own| !text.lines().any(|l| l.trim() == *own)).collect();
+    if missing.is_empty() {
+        return Ok(());
+    }
+    if !text.is_empty() && !text.ends_with('\n') {
+        text.push('\n');
+    }
+    for own in missing {
+        text.push_str(own);
+        text.push('\n');
+    }
+    write_atomic(fs, &path, text.as_bytes())
+}
+
 /// Adds the lines of [`OWN_FILES`] a `.gitignore` of the folder lacks, or writes the
 /// whole `.gitignore` when there is none; one that is no text stays as it is.
 fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
@@ -853,10 +886,11 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
 /// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
-/// and harnesses in group files by id (split layout 5). A save or commit of an older
-/// folder raises it and writes every file: the versions before do not take the files of
-/// this one.
-const FOLDER_LAYOUT: u32 = 8;
+/// and harnesses in group files by id (split layout 5); 9 one file per part named by its
+/// number, `library/general/part/<prefix>/<rest>.json` (split layout 6). A save or commit of
+/// an older folder raises it and writes every file: the versions before do not take the
+/// files of this one.
+const FOLDER_LAYOUT: u32 = 9;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -896,32 +930,40 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
     Ok(())
 }
 
-/// The record files of an older layout (`data/cables/<x>/<id>.json`) among `names` that another
+/// The record files of an older layout (`data/cables/<x>/<id>.json`, and the part files of a
+/// folder before layout 9, `library/general/part/<name>~<hash>.json`) among `names` that another
 /// program changed or wrote since this process saw the folder, measured against the files `files`
-/// a write puts there (`storage::ungrouped`): the kinds whose files the write leaves as they are,
-/// as one such file holds a record with other values than its group file would (removing the
-/// old file would lose them, keeping it beside the group file would read the record twice), and
-/// the files that hold what their group file holds (removed as if they were known). The files
-/// of the kinds held back count as foreign in `saved`.
+/// a write puts there (`storage::ungrouped`, `library::old_part`): the kinds whose files the write
+/// leaves as they are, as one such file holds a record with other values than its group file (or
+/// the part file of its number) would (removing the old file would lose them, keeping it beside
+/// the new file would leave the record in two files), and the files that hold what their new
+/// file holds (removed as if they were known). The files of the kinds held back count as foreign
+/// in `saved`.
 fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Seen, names: impl Iterator<Item = &'a String>, files: &Files, saved: &mut Saved) -> (BTreeSet<&'static str>, BTreeSet<String>) {
     let (mut held, mut same) = (BTreeSet::new(), BTreeSet::new());
-    for name in names.filter(|name| storage::ungrouped_file(name)) {
+    for name in names.filter(|name| storage::ungrouped_file(name) || storage::old_part_file(name) || library::old_part_file(name)) {
         let Ok(content) = fs.read(&dir.join(disk_name(name))) else { continue };
         if seen.get(name) == Some(&storage::sha256(&content)) {
             continue;
         }
-        match storage::ungrouped(name, &content, files) {
+        match storage::ungrouped(name, &content, files).or_else(|| library::old_part(name, &content, files)) {
             Some(storage::Ungrouped::Same) => {
                 same.insert(name.clone());
             }
             Some(storage::Ungrouped::Other) => {
-                held.extend(storage::group_kind(name));
+                held.extend(held_kind(name));
                 saved.foreign += 1;
             }
             _ => {}
         }
     }
     (held, same)
+}
+
+/// The kind [`ungrouped_foreign`] holds back that the file `name` belongs to: a grouped kind, or
+/// the parts (their record files and their library files).
+fn held_kind(name: &str) -> Option<&'static str> {
+    storage::older_kind(name).or_else(|| library::part_file(name).then_some("parts"))
 }
 
 /// The group file `name` merged record by record (`storage::merge`) when another program changed

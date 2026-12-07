@@ -290,11 +290,12 @@ fn files_of_an_older_layout_the_project_did_not_change_are_left_as_they_are() {
     let new = split(&edited).unwrap();
     let (write, after) = folder_write("", "p.oecp", &old, new.clone());
     let Write::Folder { writes, guards, .. } = write else { unreachable!() };
-    // The pages, the index and the grouped records are written whole (a page file before
-    // layout 4 holds the graphics of the page too, a group file is read as one record before
-    // layout 5); the other records only in their form are left: a change another program
-    // made to one of them does not refuse the save.
-    let whole = |name: &str| name.starts_with("pages/") || name == INDEX || openecraft_core::storage::group_kind(name).is_some();
+    // The pages, the index, the grouped records and the parts are written whole (a page file
+    // before layout 4 holds the graphics of the page too, a group file is read as one record
+    // before layout 5, a part is looked for by another name before layout 6); the other records
+    // only in their form are left: a change another program made to one of them does not refuse
+    // the save.
+    let whole = |name: &str| name.starts_with("pages/") || name == INDEX || openecraft_core::storage::group_kind(name).is_some() || name.starts_with("data/parts/");
     let named = |path: &str| if path == "p.oecp" { INDEX.to_string() } else { path.to_string() };
     assert!(writes.iter().any(|(path, _)| path == "p.oecp") && writes.iter().all(|(path, content)| whole(&named(path)) && new[&named(path)] == *content), "{writes:?}");
     assert!(guards.iter().all(|g| g.path == folder::JOURNAL || whole(&named(&g.path))));

@@ -121,6 +121,29 @@ Plant A/
   built: the size stays 16 until the relayout command, and kind blocks come with the devices (PR 5), where the
   groups fill; until then a cable group file holds few cables. Details in
   [storage.md](../../architecture/storage.md) ("Group files").
+- **Result (PR 4):** `parts` is `Rule::Part` (split layout 6, folder layout 9), named by `storage::part_file`. Choices
+  against the text above: the name is ASCII, every byte of the UTF-8 number outside letters, digits and
+  `` -_+=.#()[]{},;'!@$&^`` written `%` and two hex digits (macOS and git on macOS rewrite names to NFD or NFC,
+  file systems that ignore case fold letters beyond ASCII such as the Kelvin sign, Chromium's file access refuses
+  format characters and other spaces at either end, and Linux counts 255 bytes, not characters); the prefix folder
+  is written in upper case (`sie.x` and `SIE.y` share `SIE/` on every system, as a file system that ignores case
+  would merge them anyway; the file of `sie.x` has the hash), and a prefix of one letter `A` to `F` is written `%41`
+  to `%46` (the spread folders `a` to `f` of layout 5 are the same folders where case is ignored); a leading dot,
+  a leading or trailing space and a trailing dot are written `%2E` or `%20` instead of getting a `%` before them
+  (hidden files; Windows drops a trailing dot or space even after a `%`); the reserved names are matched by the text
+  before their first dot (`CON.1` is reserved too) and include `COM0`, `LPT0`, `CONIN$`, `CONOUT$` (git for Windows) and the superscript `COM¹` to `LPT³`;
+  the prefix is cut to 16 characters and the name to 60 (the hash added when cut), not 100, so that a part path stays
+  about as long as the record names before it (Windows' 260 characters, git for Windows without `core.longpaths`); an
+  empty prefix or rest is written `%`. A part in its old file and in its new one (a merge across the layout change)
+  is read once, from the new file; an old file another program changed holds back the parts of that commit unless it
+  equals the new file, as the record files of layout 4 do; a folder's first save or commit adds the driver lines
+  for the part files to its `.gitattributes`. In a project folder the
+  part's file is its library file of 3.4 (`library/general/part/SIE/3RT2015-1BB41.json`): the envelope (format, ID,
+  kind, standard, key, name) holds the part file as its `item`, byte for byte as `data/parts/` has it, so the exact
+  number is its `key` and the item's first line, not the file's second line; folding the envelope away is left to
+  3.10. The name function lives in `openecraft-core` (`storage::part_file`) with the `blake3` crate; the parts
+  library of 3.10 takes it from there, or it moves to `openecraft-base` when the parts server needs it. Details in
+  [storage.md](../../architecture/storage.md) ("Part files").
 - **Changing the size** is a relayout command, committed on its own: every record of the kind moves to its new file,
   so open branches should be merged first and the command says so. The editor suggests a change (smaller groups when
   a group file passes about 1 MB, groups when a size-1 project passes about 20,000 files) and never changes it alone.

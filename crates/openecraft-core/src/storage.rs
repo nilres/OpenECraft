@@ -6,8 +6,9 @@
 //! project.oecp                  index: layout version, page order, small settings
 //! pages/<page id>.json          one file per page: what checks, reports and connections read
 //! pages/<page id>.graphics.json what is only drawn, if the page has any ([`graphics`])
-//! data/<field>/<x>/<key>.json   one file per record (devices, parts, …),
+//! data/<field>/<x>/<key>.json   one file per record (devices, symbols, …),
 //!                               in 16 folders (`x`) so that none grows too large
+//! data/parts/<prefix>/<rest>.json one file per part, named by its number ([`part_file`])
 //! data/<kind>/<c>.<a>-<b>.json  records keyed by id, 16 per file by the counter of their
 //!                               id (cables, harnesses: [`Rule::Group`]); a large record
 //!                               has a file of its own, `data/<kind>/<c>.<n>.json`
@@ -32,6 +33,7 @@ pub mod folder;
 pub mod graphics;
 pub mod library;
 pub mod merge;
+pub mod part_file;
 
 pub use canonical::canonical;
 
@@ -67,11 +69,15 @@ pub const INDEX: &str = "project.oecp";
 /// holds the whole page and is read as before.
 /// 5: cables and harnesses in group files by id ([`Rule::Group`]); their record files of
 /// layout 4 and before are read as before.
-pub const LAYOUT: u32 = 5;
+/// 6: one file per part named by its number, `data/parts/<prefix>/<rest>.json`
+/// ([`Rule::Part`], [`part_file`]); the part files of layout 5 and before are read as before.
+pub const LAYOUT: u32 = 6;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
 /// The layout that put records in group files by id.
 const GROUP_LAYOUT: u32 = 5;
+/// The layout that named the file of a part by its number.
+const PART_LAYOUT: u32 = 6;
 /// Records of a kind per group file: an aligned range of the counter of their ids.
 pub const GROUP: u64 = 16;
 /// A record whose canonical file is larger than this leaves its group for a file of its own ...
@@ -81,6 +87,10 @@ pub const ALONE_ABOVE: usize = 64 * 1024;
 pub const BACK_BELOW: usize = 48 * 1024;
 
 const PAGES: &str = "pages";
+/// The folder of the part files and the field that names them.
+pub(crate) const PARTS: &str = "data/parts";
+const PARTS_FOLDER: &str = "data/parts/";
+const PART_KEY: &str = "number";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
 const ORDER: &str = "order";
@@ -109,6 +119,9 @@ enum Rule {
     /// (`data/cables/0.16-31.json`); a large record has a file of its own named by its id
     /// (`data/cables/0.52.json`). The order of the list is a file of its own.
     Group,
+    /// The parts: one file per part, `data/parts/<prefix>/<rest>.json` by its `number`
+    /// ([`part_file::stem`]), the order of the list a file of its own naming them by the stem.
+    Part,
 }
 
 /// The rules are part of the layout: a version that does not know a rule reads the
@@ -132,7 +145,7 @@ const RULES: &[(&str, Rule)] = &[
     // Changes with every new object: kept out of the index.
     ("next_id", Rule::Whole),
     ("page_templates", Rule::Whole),
-    ("parts", Rule::List("number")),
+    ("parts", Rule::Part),
     ("pct_loops", Rule::Whole),
     ("plc", Rule::Whole),
     ("plc_cards", Rule::Map),
@@ -236,12 +249,14 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 /// holds what the file of that layout does ([`form_only`]). Not the page files of a layout
 /// before 4: such a page file holds the graphics of the page too. Not the index and the files
 /// of the grouped kinds of a layout before 5: the builds of such an index read a graphics
-/// file as a page and a group file as one record.
+/// file as a page and a group file as one record. Not the index and the part files of a layout
+/// before 6: the builds of such an index look for a part by the stem of an older name.
 pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
     let layout = head(index).map_or(0, |(layout, _)| layout);
     let pages = layout >= GRAPHICS_LAYOUT || !name.starts_with("pages/");
     let grouped = layout >= GROUP_LAYOUT || !(name == INDEX || group_kind(name).is_some());
-    pages && grouped
+    let parts = layout >= PART_LAYOUT || !(name == INDEX || name.starts_with(PARTS_FOLDER));
+    pages && grouped && parts
 }
 
 /// The kind of a file in the folder of a grouped kind (`data/cables/…`).
@@ -355,9 +370,11 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
 }
 
 /// The record files of the grouped kinds as layouts before 5 wrote them: one file per
-/// record, in 16 folders by the last hex digit of the id, the order naming them by the id.
+/// record, in 16 folders by the last hex digit of the id, the order naming them by the id;
+/// the part files as layouts before 6 named them ([`old_parts`]).
 #[cfg(test)]
 pub(crate) fn ungroup(files: &mut Files) {
+    old_parts(files);
     for (field, _) in RULES.iter().filter(|(_, rule)| *rule == Rule::Group) {
         let folder = format!("data/{field}");
         let order_file = format!("{folder}/{ORDER}.json");
@@ -375,6 +392,45 @@ pub(crate) fn ungroup(files: &mut Files) {
             files.insert(order_file, canonical(&order).unwrap());
         }
     }
+}
+
+/// The part files as layouts before 6 named them: in 16 folders by the hash of the number
+/// ([`old_part_path`]), the order naming them by that name.
+#[cfg(test)]
+pub(crate) fn old_parts(files: &mut Files) {
+    let order_file = format!("{PARTS}/{ORDER}.json");
+    let Some(order) = files.get(&order_file) else { return };
+    let order: Vec<String> = serde_json::from_slice(order).unwrap();
+    let mut old = Vec::new();
+    for stem in order {
+        let content = files.remove(&list_path(PARTS, &stem, true)).unwrap();
+        let number = serde_json::from_slice::<serde_json::Value>(&content).unwrap()[PART_KEY].as_str().unwrap().to_string();
+        files.insert(old_part_path(&number), content);
+        old.push(file_stem(&number));
+    }
+    files.insert(order_file, canonical(&old).unwrap());
+}
+
+/// `prj` with parts whose numbers need escaping and two that differ only in case.
+#[cfg(test)]
+pub(crate) fn with_odd_parts(mut prj: Project) -> Project {
+    for number in ["SIE.3RT2015-1BB41", "SIE.3rt2015-1bb41", "PXC.A/B:C", "CON", "NUL.AUX.1", "X.trailing.", "NODOT", "SIE..A1", "A.123", "MUE.\u{c4}B-1", "MUE.A\u{308}B-1", "X.\u{212a}", "SIE.3RT2015\u{ad}1BB41", "SIE.A\u{200b}B", "SIE.\u{a0}A\u{a0}"] {
+        prj.parts.push(openecraft_parts::Part { number: number.into(), description: format!("Part {number}"), ..Default::default() });
+    }
+    prj
+}
+
+/// The files of the project as layout 5 wrote them: the part files by their older names.
+#[cfg(test)]
+pub(crate) fn layout_5_files(prj: &Project) -> Files {
+    let mut files = split(prj).unwrap();
+    old_parts(&mut files);
+    let mut index: canonical::Node = serde_json::from_slice(&files[INDEX]).unwrap();
+    if let canonical::Node::Map(fields) = &mut index {
+        fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(5.into()));
+    }
+    files.insert(INDEX.into(), canonical::written(&index));
+    files
 }
 
 /// The files of the project as layout 4 wrote them: the records of the grouped kinds one per file.
@@ -481,7 +537,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
         let folder = format!("data/{field}");
         let records = match rule {
             Rule::Map => split_map(&raw, &folder),
-            Rule::List(key) => match split_list(&raw, key, &folder) {
+            Rule::List(_) | Rule::Part => match split_list(&raw, rule, &folder) {
                 Some((mut records, order)) => {
                     if !order.is_empty() {
                         records.insert(format!("{folder}/{ORDER}.json"), canonical(&order)?);
@@ -719,10 +775,10 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
                     }
                     (!entries.is_empty()).then(|| raw(&entries))
                 }
-                Rule::List(_) => {
+                Rule::List(_) | Rule::Part => {
                     let order_file = format!("{folder}/{ORDER}.json");
                     let order: Vec<String> = if files.contains_key(&order_file) { parse(files, &order_file)? } else { Vec::new() };
-                    let list = join_list(files, &folder, &order, true)?;
+                    let list = if *rule == Rule::Part { join_parts(files, &order)? } else { join_list(files, &folder, &order, true)? };
                     (!list.is_empty()).then(|| raw(&list))
                 }
                 Rule::Numbered(key) => join_numbered(files, &folder, key)?,
@@ -890,7 +946,8 @@ fn raw<T: Serialize>(value: &T) -> Raw {
 }
 
 /// Record files of `folder` (sorted): directly in it or in one of its subfolders,
-/// without its order file and the graphics files of pages.
+/// without its order file and the graphics files of pages (no part file ends so: its name
+/// has the hash where the number has a lower-case letter).
 fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a String> {
     let prefix = format!("{folder}/");
     let order = format!("{prefix}{ORDER}.json");
@@ -899,18 +956,35 @@ fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a Strin
     })
 }
 
-/// File name (without extension) of the record with this key. Keys are device tags,
-/// part numbers and names: characters that are not safe in file names are replaced,
-/// the hash keeps the names of different keys apart (also on file systems that
-/// ignore case).
+/// File name (without extension) of the record with this key. Keys are device tags and
+/// names (and the part numbers of layouts before 6, [`old_part_path`]; since 6 a part file is
+/// named by [`part_file::stem`]): characters that are not safe in file names are replaced,
+/// the hash keeps the names of different keys apart (also on file systems that ignore case).
 pub(crate) fn file_stem(key: &str) -> String {
     let name: String = key.chars().take(48).map(|c| if c.is_ascii_alphanumeric() || "-_+=.".contains(c) { c } else { '_' }).collect();
     format!("{name}~{}", &sha256(key.as_bytes())[..8])
 }
 
-/// Path of the record file `stem` of `folder`. A project has thousands of devices
-/// and parts: `spread` puts their files into 16 folders, by the first digit of the
-/// hash in the name or the last hex digit of an id.
+/// Path of the record file `stem` of a list in `folder`: a part file's stem names its prefix
+/// folder (`SIE/3RT2015-1BB41`, [`part_file::stem`]), others go by [`record_path`].
+pub(crate) fn list_path(folder: &str, stem: &str, spread: bool) -> String {
+    if stem.contains('/') {
+        format!("{folder}/{stem}.json")
+    } else {
+        record_path(folder, stem, spread)
+    }
+}
+
+/// The file of the part `number` as layouts before 6 named it
+/// (`data/parts/<x>/<name>~<hash>.json`).
+pub(crate) fn old_part_path(number: &str) -> String {
+    record_path(PARTS, &file_stem(number), true)
+}
+
+/// Path of the record file `stem` of `folder`. A project has thousands of devices:
+/// `spread` puts their files into 16 folders, by the first digit of the hash in the name
+/// or the last hex digit of an id. Parts went so too before layout 6 ([`old_part_path`]);
+/// since then they are in the folders of their prefixes ([`list_path`]).
 pub(crate) fn record_path(folder: &str, stem: &str, spread: bool) -> String {
     if !spread {
         return format!("{folder}/{stem}.json");
@@ -967,9 +1041,13 @@ fn join_numbered(files: &Files, folder: &str, key: &str) -> Result<Option<Raw>, 
     Ok((!list.is_empty()).then(|| raw(&list.into_iter().map(|(_, record)| record).collect::<Vec<_>>())))
 }
 
-/// One file per record of a list and the file names in the order of the list; none
-/// if `raw` is not a list of records with a unique `key`.
-fn split_list(raw: &RawValue, key: &str, folder: &str) -> Option<(Files, Vec<String>)> {
+/// One file per record of a list (a [`Rule::List`] or the parts) and the file names in the
+/// order of the list; none if `raw` is not a list of records with a unique key.
+fn split_list(raw: &RawValue, rule: &Rule, folder: &str) -> Option<(Files, Vec<String>)> {
+    let key = match rule {
+        Rule::List(key) => *key,
+        _ => PART_KEY,
+    };
     let list: Vec<&RawValue> = serde_json::from_str(raw.get()).ok()?;
     let mut files = Files::new();
     let mut order = Vec::new();
@@ -977,11 +1055,12 @@ fn split_list(raw: &RawValue, key: &str, folder: &str) -> Option<(Files, Vec<Str
         let fields: BTreeMap<String, &RawValue> = serde_json::from_str(record.get()).ok()?;
         let value = fields.get(key)?.get();
         let stem = match serde_json::from_str::<String>(value) {
+            Ok(text) if *rule == Rule::Part => part_file::stem(&text),
             Ok(text) => file_stem(&text),
-            Err(_) if !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) => value.to_string(),
+            Err(_) if *rule != Rule::Part && !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) => value.to_string(),
             Err(_) => return None,
         };
-        if files.insert(record_path(folder, &stem, true), canonical(&record).ok()?).is_some() {
+        if files.insert(list_path(folder, &stem, true), canonical(&record).ok()?).is_some() {
             return None;
         }
         order.push(stem);
@@ -995,9 +1074,37 @@ fn join_list(files: &Files, folder: &str, order: &[String], spread: bool) -> Res
     list_paths(files, folder, order, spread).iter().map(|path| parse(files, path)).collect()
 }
 
+/// The parts of [`join_list`]. A part whose number also has its file of this layout is not read
+/// from its file of a layout before 6 ([`old_part_path`]): a merge of a branch of each layout, or
+/// another program that changed the old file of a folder being upgraded, leaves both, and the
+/// project holds the part once, as the file of this layout has it. The next save that writes the
+/// parts removes the old file.
+fn join_parts(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
+    let paths = list_paths(files, PARTS, order, true);
+    let list: Vec<Raw> = paths.iter().map(|path| parse(files, path)).collect::<Result<_, _>>()?;
+    // Only files of the older names can hold a part a second time.
+    if !paths.iter().any(|path| old_part_file(path)) {
+        return Ok(list);
+    }
+    let numbers: Vec<Option<String>> = list.iter().map(|record| part_number(record.get().as_bytes())).collect();
+    let new: BTreeSet<&String> = paths.iter().zip(&numbers).filter_map(|(path, number)| number.as_ref().filter(|n| *path == list_path(PARTS, &part_file::stem(n), true))).collect();
+    let old = |path: &String, number: &Option<String>| number.as_ref().is_some_and(|n| new.contains(n) && *path == old_part_path(n));
+    let keep: Vec<bool> = paths.iter().zip(&numbers).map(|(path, number)| !old(path, number)).collect();
+    Ok(list.into_iter().zip(keep).filter_map(|(record, keep)| keep.then_some(record)).collect())
+}
+
+/// The number of the part a record holds (none: it holds none).
+fn part_number(content: &[u8]) -> Option<String> {
+    #[derive(Deserialize)]
+    struct Numbered {
+        number: String,
+    }
+    serde_json::from_slice::<Numbered>(content).ok().map(|n| n.number)
+}
+
 /// The paths of the records of [`join_list`].
 fn list_paths(files: &Files, folder: &str, order: &[String], spread: bool) -> Vec<String> {
-    let ordered: Vec<String> = order.iter().map(|stem| record_path(folder, stem, spread)).collect();
+    let ordered: Vec<String> = order.iter().map(|stem| list_path(folder, stem, spread)).collect();
     let listed: BTreeSet<&String> = ordered.iter().collect();
     let other: Vec<String> = records(files, folder).filter(|path| !listed.contains(path)).cloned().collect();
     ordered.into_iter().chain(other).collect()
@@ -1176,10 +1283,15 @@ pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, r
 
 /// The files of the grouped kinds a store may hold for the records of `projects` that `files`
 /// does not write while it writes their kind (it is not `kept`): the group file and the file of
-/// its own of each id, and the record file of a layout before 5. A commit removes those the store
-/// has: a copy a merge left in another file, a file of an older layout a merge brought in.
+/// its own of each id, and the record file of a layout before 5; and the part files of a layout
+/// before 6. A commit removes those the store has: a copy a merge left in another file, a file
+/// of an older layout a merge brought in.
 pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
+    if !kept.covers(&format!("{PARTS}/{ORDER}.json")) {
+        let old = projects.iter().flat_map(|prj| &prj.parts).map(|part| old_part_path(&part.number));
+        out.extend(old.filter(|path| !files.contains_key(path)));
+    }
     for prj in projects {
         let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));
         for (kind, id) in ids {
@@ -1209,8 +1321,32 @@ pub enum Ungrouped {
     Absent,
 }
 
-/// [`Ungrouped`] of the record file `name` with `content`.
+/// Whether `name` may be a part file of a layout before 6 (`data/parts/<x>/<name>~<hash>.json`,
+/// [`old_part_path`]); [`ungrouped`] tells by the number it holds.
+pub fn old_part_file(name: &str) -> bool {
+    let Some((folder, file)) = name.strip_prefix(PARTS_FOLDER).and_then(|rest| rest.split_once('/')) else { return false };
+    folder.len() == 1 && folder.bytes().all(|b| b.is_ascii_hexdigit()) && !file.contains('/') && file.strip_suffix(".json").is_some_and(|stem| stem.contains('~'))
+}
+
+/// The kind of a record file of an older layout ([`ungrouped`]): a grouped kind or `parts`.
+pub fn older_kind(name: &str) -> Option<&'static str> {
+    group_kind(name).or_else(|| name.starts_with(PARTS_FOLDER).then_some("parts"))
+}
+
+/// [`Ungrouped`] of the record file `name` with `content`: a record file of a grouped kind of a
+/// layout before 5 against its group file, or a part file of a layout before 6 against the file
+/// of its number.
 pub fn ungrouped(name: &str, content: &[u8], files: &Files) -> Option<Ungrouped> {
+    if old_part_file(name) {
+        let number = part_number(content).filter(|number| old_part_path(number) == name)?;
+        let record: Raw = serde_json::from_slice(content).ok()?;
+        let ours = files.get(&list_path(PARTS, &part_file::stem(&number), true)).and_then(|file| serde_json::from_slice::<Raw>(file).ok());
+        return Some(match ours {
+            None => Ungrouped::Absent,
+            Some(ours) if canonical(&ours).ok() == canonical(&record).ok() => Ungrouped::Same,
+            Some(_) => Ungrouped::Other,
+        });
+    }
     if !ungrouped_file(name) {
         return None;
     }
