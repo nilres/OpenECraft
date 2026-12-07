@@ -94,6 +94,10 @@ macro_rules! project_fields {
             }
 
             pub(super) fn is_in(&self, p: &Project) -> bool {
+                // A cable length that is not a number is never `==` to itself.
+                if let FieldValue::cables(v) = self {
+                    return Cable::same_list(&p.cables, v);
+                }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
 

@@ -3,10 +3,10 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
-use super::App;
+use super::{edit_copy, App};
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
+use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::model::*;
 use openecraft_core::{ops, parts::{self, PartsDb}, structure, wirenum};
 
@@ -44,12 +44,12 @@ pub(super) struct CablesOut {
 pub(super) enum Step {
     /// A new cable in the structure given.
     Add(String),
-    /// Removes the cable of the id.
-    Remove(u64),
+    /// Removes the cable of the row and the id.
+    Remove(usize, u64),
     /// Gives the cable of the id the tag.
     Rename(u64, String),
-    /// Gives the cable of the id the part (and its type, cores and cross-section).
-    Pick(u64, Box<Part>),
+    /// Gives the cable of the row and the id the part (and its type, cores and cross-section).
+    Pick(usize, u64, Box<Part>),
 }
 
 /// Draws the pane; `parts_db` offers the cable parts.
@@ -104,7 +104,7 @@ pub(super) fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut eg
                         ui.menu_button("…", |ui| {
                             for p in &cable_parts {
                                 if ui.button(format!("{}  {}", p.number, p.description)).clicked() {
-                                    steps.push(Step::Pick(c.id, Box::new(Part::clone(p))));
+                                    steps.push(Step::Pick(i, c.id, Box::new(Part::clone(p))));
                                 }
                             }
                             if cable_parts.is_empty() {
@@ -121,7 +121,7 @@ pub(super) fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut eg
                         ui.label(format!("{n}/{}", c.core_list().len()));
                     }
                     if icons::button(ui, Icon::Delete, tr("Delete cable (its wires are removed from it)")).clicked() {
-                        steps.push(Step::Remove(c.id));
+                        steps.push(Step::Remove(i, c.id));
                     }
                     ui.end_row();
                 }
@@ -131,7 +131,9 @@ pub(super) fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut eg
             }
         });
     });
-    open_cables(session, cables);
+    if let Err(error) = open_cables(session, cables) {
+        out.errors.push(error);
+    }
     for step in steps {
         if let Err(error) = cables_step(session, parts_db, step) {
             out.errors.push(error);
@@ -140,17 +142,18 @@ pub(super) fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut eg
     out
 }
 
-/// The cables `after` instead of the project's, as an edit that stays open while the user types: one undo step
-/// at the commit after the gesture. A part typed in moves the function references of the cable's old part along.
-pub(super) fn open_cables(session: &mut Session, after: Vec<Cable>) {
+/// The cables `after` (the project's in the same order, edited) instead of the project's, as an edit that stays
+/// open while the user types: one undo step at the commit after the gesture. A part typed in moves the function
+/// references of the cable's old part along. Rows are paired by place: old files may repeat cable ids.
+pub(super) fn open_cables(session: &mut Session, after: Vec<Cable>) -> Result<(), String> {
     let prj: &Project = &session.prj;
-    if after == prj.cables {
-        return;
+    if Cable::same_list(&after, &prj.cables) {
+        return Ok(());
     }
-    let parts: Vec<(String, String, String)> = prj.cables.iter().filter_map(|c| {
-        let now = after.iter().find(|a| a.id == c.id)?;
-        (now.part != c.part).then(|| (c.tag.clone(), c.part.clone(), now.part.clone()))
-    }).collect();
+    let parts: Vec<(String, String, String)> = prj.cables.iter().zip(&after)
+        .filter(|(c, now)| now.part != c.part)
+        .map(|(c, now)| (c.tag.clone(), c.part.clone(), now.part.clone()))
+        .collect();
     // Made from the project's own fields: the ops fit.
     let ops = if parts.is_empty() {
         vec![TypedOp::set_field(FieldValue::cables(prj.cables.clone()), FieldValue::cables(after))]
@@ -162,26 +165,27 @@ pub(super) fn open_cables(session: &mut Session, after: Vec<Cable>) {
         }
         engine::diff(prj, &next)
     };
-    _ = session.apply_ops(ops.into_iter().map(Op::Typed).collect());
+    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
 }
 
 /// Runs the click `step` as one undo step; a rename refused gives the reason and changes nothing.
 pub(super) fn cables_step(session: &mut Session, parts_db: &PartsDb, step: Step) -> Result<(), String> {
-    let index = |prj: &Project, id: u64| prj.cables.iter().position(|c| c.id == id);
+    // The row clicked, unless the cables changed since: then the cable of the id.
+    let row = |prj: &Project, i: usize, id: u64| prj.cables.get(i).is_some_and(|c| c.id == id).then_some(i).or_else(|| prj.cables.iter().position(|c| c.id == id));
     match step {
-        Step::Add(structure) => edit(session, "add_cable", |prj| {
+        Step::Add(structure) => edit_copy(session, "add_cable", |prj| {
             ops::add_cable(prj, &structure);
             Ok(())
         }),
-        Step::Remove(id) => edit(session, "remove_cable", |prj| {
-            if let Some(i) = index(prj, id) {
+        Step::Remove(i, id) => edit_copy(session, "remove_cable", |prj| {
+            if let Some(i) = row(prj, i, id) {
                 ops::remove_cable(prj, i);
             }
             Ok(())
         }),
-        Step::Rename(id, tag) => edit(session, "rename_cable", |prj| ops::rename_project_cable(prj, id, &tag).map(|_| ())),
-        Step::Pick(id, part) => edit(session, "apply_cable_part", |prj| {
-            if let Some(i) = index(prj, id) {
+        Step::Rename(id, tag) => edit_copy(session, "rename_cable", |prj| ops::rename_project_cable(prj, id, &tag).map(|_| ())),
+        Step::Pick(i, id, part) => edit_copy(session, "apply_cable_part", |prj| {
+            if let Some(i) = row(prj, i, id) {
                 ops::apply_project_cable_part(prj, i, &part);
                 parts::ensure_in_project(prj, parts_db, &part.number);
             }
@@ -192,44 +196,31 @@ pub(super) fn cables_step(session: &mut Session, parts_db: &PartsDb, step: Step)
 
 /// The numbering settings `after` instead of the project's, as an edit that stays open while the user types or
 /// drags: one undo step at the commit after the gesture.
-pub(super) fn open_numbering(session: &mut Session, after: WireNumbering) {
-    if after != session.prj.wire_numbering {
-        // Made from the project's own field: the op fits.
-        _ = session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::wire_numbering(session.prj.wire_numbering.clone()), FieldValue::wire_numbering(after)))]);
+pub(super) fn open_numbering(session: &mut Session, after: WireNumbering) -> Result<(), String> {
+    if after == session.prj.wire_numbering {
+        return Ok(());
     }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::wire_numbering(session.prj.wire_numbering.clone()), FieldValue::wire_numbering(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
-/// Numbers the wires by the command of the wiring plugin, as one undo step after an edit still open. Gives how
-/// many connections or wires were numbered.
+/// Numbers the wires by the command `renumber_wires` of the wiring plugin, as one undo step after an edit still
+/// open. Gives how many connections or wires were numbered.
 pub(super) fn number_wires(session: &mut Session, plugins: &Plugins, overwrite: bool) -> Result<usize, String> {
-    if session.has_open_ops() {
-        session.commit(true);
-    }
-    let command = plugins.command("renumber_wires").ok_or_else(|| tr("The plugin of wiring is switched off").to_string())?;
-    let mut args = serde_json::Map::new();
-    args.insert("overwrite_fixed".into(), overwrite.into());
-    let answer = session.run_command(plugins, command, Origin::Editor, &args)?;
+    let answer = super::plugins_ui::run_named(session, plugins, "renumber_wires", serde_json::json!({ "overwrite_fixed": overwrite }))?;
     Ok(answer["renumbered"].as_u64().unwrap_or(0) as usize)
 }
 
-/// Removes the wire numbers (with `include_fixed` those set by hand too) as one undo step. Gives how many wires lost theirs.
+/// Removes the wire numbers (with `include_fixed` those set by hand too) as one undo step. Gives how many wires lost
+/// theirs. No command of the plugin removes them: like the settings, a step of the pane.
 pub(super) fn remove_numbers(session: &mut Session, include_fixed: bool) -> Result<usize, String> {
     let mut n = 0;
-    edit(session, "remove_wire_numbers", |prj| {
+    edit_copy(session, "remove_wire_numbers", |prj| {
         n = wirenum::clear(prj, include_fixed);
         Ok(())
     })?;
     Ok(n)
-}
-
-/// Changes the project by `f` as one undo step named `command`, made of the typed ops of what it did; when `f`
-/// fails nothing changes and the error is given.
-fn edit(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(Origin::Editor, command, |prj| {
-        let mut next = prj.clone();
-        f(&mut next)?;
-        Ok(engine::diff(prj, &next))
-    })
 }
 
 impl App {
@@ -241,6 +232,7 @@ impl App {
         let numbered = nets.iter().filter(|n| !wirenum::number_of(&self.session.prj, n).is_empty()).count();
         let total = nets.len();
         let mut settings = self.session.prj.wire_numbering.clone();
+        let can_number = self.plugins.command("renumber_wires").is_some();
         ui.scope(|ui| {
             let s = &mut settings;
             for per in NumberPer::ALL {
@@ -294,11 +286,13 @@ impl App {
                 NumberPer::Wire => tr_fmt!("{} of {} wires numbered", numbered, total),
             });
             ui.horizontal(|ui| {
-                number = ui.button(tr("Number wires")).clicked();
+                number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
                 remove = ui.button(tr("Remove numbers")).clicked();
             });
         });
-        open_numbering(&mut self.session, settings);
+        if let Err(e) = open_numbering(&mut self.session, settings) {
+            self.notify(ctx, e);
+        }
         if number {
             match number_wires(&mut self.session, &self.plugins, self.numbering_overwrite) {
                 Ok(n) => {

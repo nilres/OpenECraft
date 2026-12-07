@@ -2174,6 +2174,20 @@ impl Cable {
     pub fn core_list(&self) -> Vec<String> {
         self.cores.split_whitespace().map(String::from).collect()
     }
+
+    /// Whether `self` and `other` hold the same values, a length or diameter that is not a number too (`==` never
+    /// finds such a cable equal to itself).
+    pub fn same(&self, other: &Cable) -> bool {
+        self == other || {
+            let bare = |c: &Cable| Cable { length: 0.0, diameter: 0.0, ..c.clone() };
+            self.length.to_bits() == other.length.to_bits() && self.diameter.to_bits() == other.diameter.to_bits() && bare(self) == bare(other)
+        }
+    }
+
+    /// [`Cable::same`] for two lists of cables.
+    pub fn same_list(a: &[Cable], b: &[Cable]) -> bool {
+        a.len() == b.len() && a.iter().zip(b).all(|(x, y)| x.same(y))
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]

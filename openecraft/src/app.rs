@@ -1642,6 +1642,17 @@ impl App {
 
 /// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)
 /// otherwise.
+/// Changes the project by `f` on a copy of the committed one as one undo step named `command`, made of the typed ops of
+/// what it did (`engine::diff`; where old files repeat page ids, the pages are set whole); an edit still open is committed
+/// first. When `f` fails or the ops do not fit nothing changes and the error is given.
+pub(super) fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
+        let mut next = prj.clone();
+        f(&mut next)?;
+        Ok(openecraft_core::engine::diff(prj, &next))
+    })
+}
+
 pub(super) fn counted(n: usize, one: &str, many: String) -> String {
     if n == 1 { one.to_string() } else { many }
 }

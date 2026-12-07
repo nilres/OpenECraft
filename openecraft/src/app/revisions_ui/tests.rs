@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::Project;
 
 #[test]
 fn the_pane_fills_the_new_revision_form_without_writing() {
