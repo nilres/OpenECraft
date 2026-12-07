@@ -157,8 +157,9 @@ providers of tablets and phones, which hand out handles rather than paths. Nothi
 operating system's file functions.
 
 **Hash and date together.** The hash says whether two copies differ. Every hash of the project is BLAKE3: library
-items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (SHA-256 on `arch/next`
-today, changed with plan 3.25 PR 1). The item's history and its date say
+items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (`journal/folded.json`
+and the tracking since [3.27](../roadmap/phase-3-project-file.md#3-27) PR 1, which keeps the SHA-256 hashes beside them
+for older builds). The item's history and its date say
 which copy is newer, so an older version is never taken over a newer one.
 
 - Every library item, document, model and cached result records the hash of its content.
@@ -421,8 +422,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   operation journal (3.26) takes over, out of git so two branches never conflict on it; opening parses the files
   whose hash differs (all of them without a record) for conflict markers and names the first file the reader
   cannot parse; a record that did not change is not written again, and one that cannot be written does not fail
-  the write. Files that differ are listed on every open until this app writes the folder. The hashes are
-  SHA-256 like the rest of the folder code until the operation journal brings BLAKE3.
+  the write. Files that differ are listed on every open until this app writes the folder. The hashes are BLAKE3
+  (`"blake3"`, 3.27 PR 1); the SHA-256 hashes of the builds before stay beside them (`"hashes"`, for every file the
+  record names: taken over from the record for a file whose BLAKE3 hash it has, computed for the others), so that an
+  older build still finds only the files really changed; they go with the first release after 3.26. No layout was
+  raised: the hashes are not in the project files, and embedded files keep their SHA-256 names.
 - **After a git merge** a file that git merged as text, with both versions in it, is named on open, and
   `check_project_data --repair` renumbers IDs used twice. Built (3.17a): the files that differ from the recorded
   hashes come with the loaded project (`Loaded::changed`); the command line answers `open_project`, a
@@ -555,7 +559,7 @@ A new run fills the *gc* column and corrects these numbers:
 | Batched folds | The changed files are written after 2 s without an edit, at most every 10 s, and at once on Save, close, a branch switch and before a commit, all in one save; a burst of edits writes each file once |
 | Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else |
 | Bulk operations in one save | Inserting a macro or renaming a thousand devices is one journal entry and one save |
-| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed |
+| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed. Built so far (3.27 PR 1): the stamps, one table for the split project's tracking (`Tracked`) and the project folder (`storage::stamps`): size, change time (on Unix also the inode's change time and number), BLAKE3 hash and the time of the file system at which the stamp was taken, the change time of the file a save wrote or of a `.tmp` file written for it before a folder is listed, never the clock. The racily clean rule is per stamp: a file whose change time is not older than its stamp's time minus the resolution (2 s when every listed time is a whole second, otherwise the coarsest of 100, 10 and 1 ms the times show) is hashed at every check until a later stamp of it is older, so a table written later cannot make it look clean. A link is stat'ed through to its target; one whose target cannot be stat'ed is hashed at every check. A `Tracked` stored before (SHA-256 stamps) counts as unknown. Left open: Windows lists no inode, so a file restored with the size and time of its stamp is missed until its next change |
 | Results cache | The same cache layer as the open cache, with the same staleness check: per-page results (the page's scan, its index entries, the findings of local checks) keyed by the BLAKE3 hashes of every input the query read (the page's engineering file and the records, parts, library items and standards it looked up, as the incremental queries record them), the engine version and the language, in `.cache/results/`; a reopen recomputes only changed pages, and project-wide results are rebuilt from the cached per-page ones |
 | Indexes at open | The in-memory indexes the engine needs are named and kept in the open cache with the model, so an open does not scan every record: links back to their source, objects made by a generator, finding states by key, library keys, and the last change of each object and page (revision, author, time), derived from `history/` and the journal rather than stored in the files |
 | Pages on demand | Opening reads the index, the records and the engineering file of every page (analysis needs them, from the open cache when valid); a page's graphics file is read when the page is shown or exported. On tablets and phones this is required, not only faster: memory, not time, is the limit there |

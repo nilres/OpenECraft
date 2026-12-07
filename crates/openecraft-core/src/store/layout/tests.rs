@@ -968,7 +968,7 @@ fn an_unchanged_record_is_not_written_again() {
     folder.record(&seen).unwrap();
     assert_eq!(std::fs::read_to_string(&path).unwrap(), "kept");
     let mut other = seen.clone();
-    other.insert("pages/x.json".into(), "h".into());
+    other.insert("pages/x.json".into(), Stamp { hash: "h".into(), ..Stamp::default() }, b"x", None);
     folder.record(&other).unwrap();
     assert!(std::fs::read_to_string(&path).unwrap().contains("pages/x.json"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
@@ -1886,4 +1886,118 @@ fn an_older_gitattributes_gets_the_lines_of_the_part_files() {
     store.commit(&changes).unwrap();
     assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), upgraded);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// The files a build before BLAKE3 names as changed: its comparison of the SHA-256 hashes
+/// of the record (all it reads of it) with those of the files.
+fn changed_for_an_older_build(fs: &dyn FileSystem, dir: &Path) -> Vec<String> {
+    #[derive(Deserialize)]
+    struct Before {
+        hashes: BTreeMap<String, String>,
+    }
+    let recorded: Before = serde_json::from_slice(&fs.read(&dir.join(integrity::HASHES)).unwrap()).unwrap();
+    let mut read = BTreeMap::new();
+    for path in std::iter::once(dir.join(INDEX_FILE)).chain(["pages", "data", LIBRARY].iter().flat_map(|top| walk(fs, &dir.join(top)))) {
+        let rel = rel_path(dir, &path);
+        if rel.starts_with(LIBRARY) && !library::is_file(&rel) {
+            continue;
+        }
+        read.insert(rel, storage::sha256(&fs.read(&path).unwrap()));
+    }
+    integrity::changed(Some(&Folded { hashes: recorded.hashes, ..Folded::default() }), &Folded { hashes: read, ..Folded::default() })
+}
+
+/// Changes a JSON file of the folder as another program would: the same data, written
+/// without its line breaks.
+fn rewrite(fs: &dyn FileSystem, path: &Path) {
+    let value: serde_json::Value = serde_json::from_slice(&fs.read(path).unwrap()).unwrap();
+    fs.write(path, &serde_json::to_vec(&value).unwrap()).unwrap();
+}
+
+#[test]
+fn a_build_before_blake3_reading_the_record_sees_only_the_files_really_changed() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/older-build/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = demo_project();
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let record: Folded = serde_json::from_slice(&fs.read(&dir.join(integrity::HASHES)).unwrap()).unwrap();
+    assert!(!record.blake3.is_empty() && record.hashes.keys().eq(record.blake3.keys()), "both hashes of every file");
+    assert!(changed_for_an_older_build(&*fs, &dir).is_empty());
+    let page = |i: usize| format!("pages/{}.json", prj.pages[i].id);
+
+    // Another program changes a page before the folder is read: both builds name it.
+    rewrite(&*fs, &dir.join(page(0)));
+    SEEN.lock().unwrap().remove(&(fs.id(), manifest.clone()));
+    let loaded = store.load().unwrap();
+    assert_eq!(loaded.changed, [page(0)]);
+    assert_eq!(changed_for_an_older_build(&*fs, &dir), [page(0)]);
+
+    // A commit of another page records the files as they are: the SHA-256 hash of the
+    // page read changed, of the page written, and of the others kept from the record.
+    let mut edited = loaded.project.clone();
+    edited.pages[1].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&loaded.project), &edited).unwrap()).unwrap();
+    assert!(changed_for_an_older_build(&*fs, &dir).is_empty());
+    assert!(store.load().unwrap().changed.is_empty());
+
+    // A later change is the only one either build names.
+    rewrite(&*fs, &dir.join(page(2)));
+    assert_eq!(changed_for_an_older_build(&*fs, &dir), [page(2)]);
+    assert_eq!(store.load().unwrap().changed, [page(2)]);
+
+    // A record a build before wrote (SHA-256 only) is still compared.
+    let mut old = record.clone();
+    old.blake3.clear();
+    fs.write(&dir.join(integrity::HASHES), serde_json::to_string(&old).unwrap().as_bytes()).unwrap();
+    RECORDED.lock().unwrap().remove(&(fs.id(), dir.join(integrity::HASHES)));
+    let changed = store.load().unwrap().changed;
+    assert!(changed.contains(&page(0)) && changed.contains(&page(1)) && changed.contains(&page(2)), "{changed:?}");
+}
+
+#[test]
+fn a_linked_library_file_whose_target_changes_is_found() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/linked/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let item = walk(&*fs, &dir.join(LIBRARY)).into_iter().find(|path| library::is_file(&rel_path(&dir, path))).unwrap();
+    let rel = rel_path(&dir, &item);
+    // The item is a link to a file of a shared library.
+    let target = PathBuf::from("/mem/linked/shared/item.json");
+    fs.create_dir_all(target.parent().unwrap()).unwrap();
+    fs.write(&target, &fs.read(&item).unwrap()).unwrap();
+    fs.remove_file(&item).unwrap();
+    memory.link(&item, &target).unwrap();
+    assert!(store.load().unwrap().changed.is_empty(), "the link holds what the folder held");
+    let stamp = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].clone();
+    assert_eq!(stamp.len, fs.stat(&target).unwrap().len, "stamped as its target");
+    // The shared file changes; the link in the folder does not.
+    rewrite(&*fs, &target);
+    assert_eq!(store.load().unwrap().changed, std::slice::from_ref(&rel));
+    assert_ne!(SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].hash, stamp.hash);
+}
+
+#[test]
+fn a_project_folder_keeps_the_stamps_of_the_shared_table() {
+    let memory = std::sync::Arc::new(fsys::MemoryFs::coarse());
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/stamped/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    memory.advance(std::time::Duration::from_secs(10));
+    store.load().unwrap();
+    let seen = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps.clone();
+    // The files as a check of the shared stamps lists them: an unchanged folder reads none.
+    let mut listed = vec![stamps::Listed { name: INDEX_FILE.into(), path: dir.join(INDEX_FILE), stat: fs.stat(&dir.join(INDEX_FILE)).unwrap() }];
+    for top in ["pages", "data", LIBRARY] {
+        listed.extend(walk_listed(&*fs, &dir.join(top)).into_iter().map(|(path, stat)| stamps::Listed { name: rel_path(&dir, &path), path, stat }).filter(|f| !f.name.starts_with(LIBRARY) || library::is_file(&f.name)));
+    }
+    assert_eq!(listed.len(), seen.len() - seen.values().filter(|s| s.hash.is_empty()).count());
+    let reads = memory.reads();
+    let checked = stamps::check(&*fs, &listed, &seen, stamps::now(&*fs, &dir), &|_| true).unwrap();
+    assert_eq!(memory.reads(), reads, "nothing is read");
+    assert!(checked.iter().all(|(rel, stamp)| seen.get(rel) == Some(stamp)));
 }

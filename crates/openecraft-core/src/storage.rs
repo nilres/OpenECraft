@@ -34,6 +34,7 @@ pub mod graphics;
 pub mod library;
 pub mod merge;
 pub mod part_file;
+pub mod stamps;
 
 pub use canonical::canonical;
 

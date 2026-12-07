@@ -13,19 +13,19 @@
 //!   journal names them, and only then they take their places. A crash before the
 //!   journal leaves the project as it was; after it, the next access finishes the
 //!   save. (A power failure can still lose what the system had not written yet.)
-//! - Files are found with the times and sizes the folder listing gives, and read
-//!   and written on all threads.
+//! - Files are found with the times and sizes the folder listing gives ([`stamps`]), and
+//!   read and written on all threads.
 
-use super::{graphics, join, sha256, split, split_in, split_since_in, Files, EMBEDDED, INDEX, INDEX_EXT};
+use super::stamps::{self, Listed, Stamp, Table};
+use super::{graphics, join, split, split_in, split_since_in, Files, EMBEDDED, INDEX, INDEX_EXT};
 use crate::archive::Conversion;
 use crate::fsys::{self, FileSystem};
 use crate::model::Project;
 use crate::parallel::par_map;
 use openecraft_i18n::{io_error, tr, tr_fmt};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize, Serializer};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::time::SystemTime;
 
 /// Folders of the format next to the index.
 const FOLDERS: [&str; 3] = ["pages", "data", "files"];
@@ -159,12 +159,15 @@ pub fn changes(old: &Files, new: &Files) -> (Vec<String>, Vec<String>) {
 ///
 /// It can be stored with a session that is restored later (the editor keeps the
 /// project between runs): the files may change while the program is closed, and
-/// only the stamps of the time the project was read tell that.
+/// only the stamps of the time the project was read tell that. One stored before the
+/// stamps had BLAKE3 hashes is read as [`Tracked::unknown`].
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, from = "Stored")]
 pub struct Tracked {
     index: PathBuf,
-    files: BTreeMap<String, Stamp>,
+    files: Table,
+    /// Names the hash of the stamps.
+    hashes: Blake3,
     /// The project of the last save: what equals it needs no writing. None after
     /// reading, as a project that was read may differ from its files (conversions).
     #[serde(skip)]
@@ -178,6 +181,36 @@ pub struct Tracked {
     /// stamps: the first save may come in a later run.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     reformed: BTreeMap<String, String>,
+}
+
+/// The hash of the stamps of a [`Tracked`] in its stored form: `"blake3"`.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+struct Blake3;
+
+impl Serialize for Blake3 {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(stamps::HASH)
+    }
+}
+
+/// A [`Tracked`] as it is stored.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Stored {
+    index: PathBuf,
+    files: Table,
+    hashes: String,
+    reformed: BTreeMap<String, String>,
+}
+
+impl From<Stored> for Tracked {
+    /// Stamps of another hash (SHA-256, before BLAKE3) tell nothing.
+    fn from(stored: Stored) -> Tracked {
+        if stored.hashes != stamps::HASH {
+            return Tracked::unknown(&stored.index);
+        }
+        Tracked { index: stored.index, files: stored.files, reformed: stored.reformed, ..Default::default() }
+    }
 }
 
 impl Tracked {
@@ -198,16 +231,6 @@ impl Tracked {
     pub fn foreign(&self) -> &BTreeSet<String> {
         &self.foreign
     }
-}
-
-/// A file as it was seen: unchanged while size and time are the same.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-struct Stamp {
-    len: u64,
-    modified: Option<SystemTime>,
-    /// Hash of the content; none for embedded files, whose name is their hash.
-    hash: String,
 }
 
 /// What [`save_tracked`] did.
@@ -237,12 +260,13 @@ pub fn open_tracked(index: &Path) -> Result<(Project, Conversion, Tracked), Stri
 
 fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion, Tracked), String> {
     recover(fs, index)?;
+    let taken = stamps::now(fs, folder(index));
     let (listed, _) = list(fs, index)?;
-    let read = par_map(&listed, |file| read_file(fs, &file.path).map(|content| (hash(&file.name, &content), content)));
-    let (mut files, mut stamps) = (Files::new(), BTreeMap::new());
+    let read = par_map(&listed, |file| read_file(fs, &file.path).map(|content| (file.stamp(fs, hash(&file.name, &content), taken), content)));
+    let (mut files, mut stamps) = (Files::new(), Table::new());
     for (file, read) in listed.into_iter().zip(read) {
-        let (hash, content) = read?;
-        stamps.insert(file.name.clone(), Stamp { len: file.len, modified: file.modified, hash });
+        let (stamp, content) = read?;
+        stamps.insert(file.name.clone(), stamp);
         files.insert(file.name, content);
     }
     if !files.contains_key(INDEX) {
@@ -287,7 +311,11 @@ pub(crate) fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String
 
 /// The files of the project folder as they are now.
 pub fn track(index: &Path) -> Result<Tracked, String> {
-    let fs = &fsys::Native;
+    track_in(&fsys::Native, index)
+}
+
+/// [`track`] on the file system `fs`.
+pub(crate) fn track_in(fs: &dyn FileSystem, index: &Path) -> Result<Tracked, String> {
     recover(fs, index)?;
     Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None)?, ..Default::default() })
 }
@@ -298,14 +326,21 @@ pub fn track(index: &Path) -> Result<Tracked, String> {
 /// written and the files are named. Without `tracked` for this index (a new place)
 /// the folder is made to hold the project, like [`save`].
 pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
-    let fs: &dyn FileSystem = &fsys::Native;
+    save_tracked_in(&fsys::Native, index, prj, tracked)
+}
+
+/// [`save_tracked`] on the file system `fs`.
+pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
     recover(fs, index)?;
     super::refuse_newer_index(fs.read(index).ok().as_deref())?;
     let Some(base) = tracked.as_ref().filter(|t| t.index == index) else {
         let files = split_in(prj, &|name| fs.is_file(&folder(index).join(name)))?;
+        // Taken before the files are compared and written: never after what it stamps.
+        let _ = fs.create_dir_all(folder(index));
+        let taken = stamps::now(fs, folder(index));
         let changed = write_in(fs, index, &files)?;
         let (listed, _) = list(fs, index)?;
-        let stamps = listed.into_iter().filter_map(|file| Some((file.name.clone(), Stamp { len: file.len, modified: file.modified, hash: hash(&file.name, files.get(&file.name)?) }))).collect();
+        let stamps = listed.into_iter().filter_map(|file| Some((file.name.clone(), file.stamp(fs, hash(&file.name, files.get(&file.name)?), taken)))).collect();
         *tracked = Some(Tracked { index: index.to_path_buf(), files: stamps, last: Some(prj.clone()), ..Default::default() });
         return Ok(Saved { changed, foreign: 0 });
     };
@@ -317,7 +352,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &present)?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
     // The graphics file of a page that stays stays too ([`graphics::stay`]).
-    let (empty, empty_hash) = (graphics::empty_file(), sha256(&graphics::empty_file()));
+    let (empty, empty_hash) = (graphics::empty_file(), stamps::hash(&graphics::empty_file()));
     let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
     // A group file whose last record went stays, empty ([`super::emptied_groups`]).
     let emptied = super::emptied_groups(disk.keys(), &new);
@@ -414,10 +449,10 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     for name in &removes {
         files.remove(name);
     }
-    for (name, content, hash) in writes.iter().filter(|(name, _, _)| !merged_hashes.contains(name)) {
+    for (name, _, hash) in writes.iter().filter(|(name, _, _)| !merged_hashes.contains(name)) {
         let path = file_path(dir, index, name);
-        let modified = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?.modified;
-        files.insert(name.clone(), Stamp { len: content.len() as u64, modified, hash: hash.clone() });
+        let stat = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?;
+        files.insert(name.clone(), Stamp::written(&stat, hash.clone()));
     }
     if !removes.is_empty() {
         tidy(fs, dir);
@@ -454,7 +489,7 @@ pub(crate) fn write_in(fs: &dyn FileSystem, index: &Path, files: &Files) -> Resu
     let on_disk: BTreeMap<&str, &Listed> = listed.iter().map(|file| (file.name.as_str(), file)).collect();
     let differs = |(name, content): &(&String, &Vec<u8>)| match on_disk.get(name.as_str()) {
         None => true,
-        Some(file) if file.len != content.len() as u64 => true,
+        Some(file) if file.through(fs).map(|stat| stat.len) != Some(content.len() as u64) => true,
         // Embedded files are named by their content.
         Some(_) if embedded(name) => false,
         Some(file) => fs.read(&file.path).map_or(true, |old| old != **content),
@@ -511,12 +546,13 @@ fn embedded(name: &str) -> bool {
     name.starts_with(EMBEDDED)
 }
 
-/// What tells the content of a file: its hash; for an embedded file its name does.
+/// What tells the content of a file: its hash ([`stamps::hash`]); for an embedded file
+/// its name does.
 fn hash(name: &str, content: &[u8]) -> String {
     if embedded(name) {
         String::new()
     } else {
-        sha256(content)
+        stamps::hash(content)
     }
 }
 
@@ -529,15 +565,6 @@ fn owned(name: &str) -> bool {
     }
 }
 
-/// A file of the project as the folder lists it.
-struct Listed {
-    /// Name in [`Files`].
-    name: String,
-    path: PathBuf,
-    len: u64,
-    modified: Option<SystemTime>,
-}
-
 /// The files of the project: the index and the files of the format in its folders,
 /// with the size and time of the folder listing (no access to the files), and the
 /// temporary files a crash left.
@@ -546,7 +573,7 @@ fn list(fs: &dyn FileSystem, index: &Path) -> Result<(Vec<Listed>, Vec<PathBuf>)
     let (mut files, mut left) = (Vec::new(), Vec::new());
     if let Ok(stat) = fs.stat(index) {
         if !stat.is_dir {
-            files.push(Listed { name: INDEX.into(), path: index.to_path_buf(), len: stat.len, modified: stat.modified });
+            files.push(Listed { name: INDEX.into(), path: index.to_path_buf(), stat });
         }
     }
     let mut dirs: Vec<(String, PathBuf)> = FOLDERS.iter().map(|f| (f.to_string(), dir.join(f))).filter(|(_, path)| fs.is_dir(path)).collect();
@@ -556,7 +583,7 @@ fn list(fs: &dyn FileSystem, index: &Path) -> Result<(Vec<Listed>, Vec<PathBuf>)
             if entry.stat.is_dir {
                 dirs.push((name, entry.path));
             } else if owned(&name) {
-                files.push(Listed { name, path: entry.path, len: entry.stat.len, modified: entry.stat.modified });
+                files.push(Listed { name, path: entry.path, stat: entry.stat });
             } else if name.strip_suffix(TMP).is_some_and(owned) {
                 left.push(entry.path);
             }
@@ -566,19 +593,15 @@ fn list(fs: &dyn FileSystem, index: &Path) -> Result<(Vec<Listed>, Vec<PathBuf>)
 }
 
 /// The files of the folder as they are now; those that look as `known` has them
-/// are not read.
-fn on_disk(fs: &dyn FileSystem, index: &Path, known: Option<&Tracked>) -> Result<BTreeMap<String, Stamp>, String> {
+/// are not read ([`stamps::check`]).
+fn on_disk(fs: &dyn FileSystem, index: &Path, known: Option<&Tracked>) -> Result<Table, String> {
+    let taken = stamps::now(fs, folder(index));
     let (listed, left) = list(fs, index)?;
     for path in left {
         let _ = fs.remove_file(&path);
     }
-    let same = |file: &Listed| known.and_then(|t| t.files.get(&file.name)).filter(|s| s.len == file.len && s.modified == file.modified && s.modified.is_some()).cloned();
-    let stamps = par_map(&listed, |file| match same(file) {
-        Some(stamp) => Ok(stamp),
-        None if embedded(&file.name) => Ok(Stamp { len: file.len, modified: file.modified, hash: String::new() }),
-        None => Ok(Stamp { len: file.len, modified: file.modified, hash: sha256(&read_file(fs, &file.path)?) }),
-    });
-    listed.into_iter().zip(stamps).map(|(file, stamp): (Listed, Result<Stamp, String>)| Ok((file.name, stamp?))).collect()
+    let none = Table::new();
+    stamps::check(fs, &listed, known.map_or(&none, |t| &t.files), taken, &|name| !embedded(name))
 }
 
 /// The files of a save that were written next to their places when it stopped.

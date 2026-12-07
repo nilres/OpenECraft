@@ -12,12 +12,13 @@
 //! ([`integrity`]).
 //! shortcut: no journal over several files and no `.lock` yet, the operation journal (roadmap 3.26) takes over the crash safety
 
-use super::integrity::{self, BACKUP};
+use super::integrity::{self, Folded, BACKUP};
 use super::split_folder::{self, Saved};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
-use crate::fsys::{self, FileSystem, Fs};
+use crate::fsys::{self, FileSystem, Fs, Stat};
 use crate::model::{Page, Project};
+use crate::storage::stamps::{self, Stamp, Table};
 use crate::storage::{self, library, Files, EMBEDDED, FILE_REF};
 use crate::working_copy::{self, Place};
 use crate::zip::{self, ZipWriter};
@@ -26,6 +27,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::time::SystemTime;
 
 pub const EXT: &str = "oecproj";
 const DOCUMENTS: &str = "documents";
@@ -48,9 +50,48 @@ const NON_PROJECT_FILE: &str = integrity::BACKUP;
 const DB_LAYOUT: u32 = 3;
 const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
 
-/// Hashes of the files of a folder as they were when its project was read or last
-/// saved, by path in the folder (`documents/` files by their name: no hash).
-type Seen = BTreeMap<String, String>;
+/// The files of a folder as they were when its project was read or last saved, by path in
+/// the folder: their stamps (`storage::stamps`; `documents/` files by their name: no hash)
+/// and their SHA-256 hashes, which the record keeps beside the BLAKE3 ones for the builds
+/// before ([`Folded`]).
+#[derive(Clone, Debug, Default)]
+struct Seen {
+    stamps: Table,
+    sha256: BTreeMap<String, String>,
+}
+
+impl Seen {
+    /// The file `rel` holds `content` as it was seen.
+    fn holds(&self, rel: &str, content: &[u8]) -> bool {
+        self.stamps.get(rel).is_some_and(|s| !s.hash.is_empty() && s.hash == stamps::hash(content))
+    }
+
+    /// The file `rel` seen with `content` (read or written) as `stamp`. Its SHA-256 hash is
+    /// the one the record `recorded` or this has for it while its BLAKE3 hash is the same,
+    /// so that an unchanged file is not hashed twice.
+    fn insert(&mut self, rel: String, stamp: Stamp, content: &[u8], recorded: Option<&Folded>) {
+        let same = |blake3: Option<&String>, sha256: Option<&String>| (blake3 == Some(&stamp.hash)).then(|| sha256.cloned()).flatten();
+        let carried = recorded.and_then(|r| same(r.blake3.get(&rel), r.hashes.get(&rel))).or_else(|| same(self.stamps.get(&rel).map(|s| &s.hash), self.sha256.get(&rel)));
+        self.sha256.insert(rel.clone(), carried.unwrap_or_else(|| storage::sha256(content)));
+        self.stamps.insert(rel, stamp);
+    }
+
+    /// A file known by its name (`documents/`): no hash.
+    fn name(&mut self, rel: String) {
+        self.sha256.remove(&rel);
+        self.stamps.insert(rel, Stamp::default());
+    }
+
+    fn remove(&mut self, rel: &str) {
+        self.stamps.remove(rel);
+        self.sha256.remove(rel);
+    }
+
+    /// The hashes for the record.
+    fn folded(&self) -> Folded {
+        Folded { hashes: self.sha256.clone(), blake3: self.stamps.iter().map(|(rel, s)| (rel.clone(), s.hash.clone())).collect() }
+    }
+}
 
 /// A file of a file system ([`FileSystem::id`]): the caches of the process keep the
 /// folders of several file systems at one path apart.
@@ -391,21 +432,22 @@ impl ProjectFolder {
 
     fn read(&self) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        let (mut files, mut seen) = (Files::new(), Seen::new());
-        read_rows(fs, dir, &mut files, &mut seen)?;
+        let (mut files, mut seen) = (Files::new(), Seen::default());
+        let taken = stamps::now(fs, dir);
+        let recorded = integrity::read_hashes(fs, dir);
+        read_rows(fs, dir, (taken, recorded.as_ref()), &mut files, &mut seen)?;
         let mut items = Files::new();
-        for path in walk(fs, &dir.join(LIBRARY)) {
+        for (path, stat) in walk_listed(fs, &dir.join(LIBRARY)) {
             let rel = rel_path(dir, &path);
             if library::is_file(&rel) {
                 let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-                seen.insert(rel.clone(), storage::sha256(&content));
+                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded.as_ref());
                 items.insert(rel, content);
             }
         }
         // Files this app did not write as they are now (all of them without a record): a
         // merge may have left both versions in one, a disk or a copy may have damaged it.
-        let recorded = integrity::read_hashes(fs, dir);
-        let changed = integrity::changed(recorded.as_ref(), &seen);
+        let changed = integrity::changed(recorded.as_ref(), &seen.folded());
         // The markers here; the JSON is parsed once, by the reader, and a file is named
         // only when that fails.
         let mut json = Vec::new();
@@ -434,7 +476,7 @@ impl ProjectFolder {
         for name in wanted {
             // A missing file is reported by the reader (`storage::join`).
             if let Ok(content) = fs.read(&dir.join(DOCUMENTS).join(&name)) {
-                seen.insert(format!("{DOCUMENTS}/{name}"), String::new());
+                seen.name(format!("{DOCUMENTS}/{name}"));
                 files.insert(format!("{EMBEDDED}{name}"), content);
             }
         }
@@ -532,8 +574,8 @@ impl ProjectFolder {
     /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(seen);
-        let hash = storage::sha256(json.as_bytes());
+        let json = integrity::hashes_json(&seen.folded());
+        let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&hash) {
@@ -602,9 +644,9 @@ impl ProjectFolder {
                 }
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) {
                     let known = same.contains(&rel)
-                        || match seen.get(&rel) {
-                            Some(h) if top == DOCUMENTS => h.is_empty(),
-                            Some(h) => fs.read(&path).is_ok_and(|old| *h == storage::sha256(&old)),
+                        || match seen.stamps.get(&rel) {
+                            Some(s) if top == DOCUMENTS => s.hash.is_empty(),
+                            Some(_) => fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)),
                             None => false,
                         };
                     if known && fs.remove_file(&path).is_ok() {
@@ -654,12 +696,12 @@ impl ProjectFolder {
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
         let mut removed = changes.removed.clone();
-        let on_disk = |dir: &str| seen.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
+        let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
-        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
+        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
         // The empty group files of a kind that has no records left go with its order.
-        removed.extend(storage::groups_of_emptied_kinds(seen.keys(), &changes.removed, &records));
+        removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
@@ -688,11 +730,7 @@ impl ProjectFolder {
         for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
-            let known = same.contains(&rel)
-                || match (seen.get(&rel), fs.read(&path)) {
-                    (Some(h), Ok(old)) => *h == storage::sha256(&old),
-                    _ => false,
-                };
+            let known = same.contains(&rel) || fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old));
             if known && fs.remove_file(&path).is_ok() {
                 seen.remove(&rel);
                 saved.changed += 1;
@@ -888,19 +926,21 @@ fn volatile(rel: &str) -> bool {
     rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
-/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their hashes.
-fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
+/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their stamps,
+/// taken at `taken`; the SHA-256 hashes of the files the record `recorded` has unchanged are
+/// taken from it.
+fn read_rows(fs: &dyn FileSystem, dir: &Path, (taken, recorded): (Option<SystemTime>, Option<&Folded>), files: &mut Files, seen: &mut Seen) -> Result<(), String> {
     let index = dir.join(INDEX_FILE);
-    let content = fs.read(&index).map_err(|e| cannot_read(&index, &e))?;
-    seen.insert(INDEX_FILE.into(), storage::sha256(&content));
-    files.insert(storage::INDEX.to_string(), content);
+    let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
+    let mut rows = vec![(index, stat)];
     for top in ["pages", "data"] {
-        for path in walk(fs, &dir.join(top)) {
-            let rel = rel_path(dir, &path);
-            let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-            seen.insert(rel.clone(), storage::sha256(&content));
-            files.insert(rel, content);
-        }
+        rows.extend(walk_listed(fs, &dir.join(top)));
+    }
+    for (path, stat) in rows {
+        let rel = rel_path(dir, &path);
+        let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
+        seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded);
+        files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, content);
     }
     Ok(())
 }
@@ -936,13 +976,12 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
         }
-        seen.insert(rel, String::new());
+        seen.name(rel);
         return Ok(());
     }
-    let new = storage::sha256(content);
     match fs.read(&path) {
         Ok(old) if old == content => {}
-        Ok(old) if seen.get(&rel) != Some(&storage::sha256(&old)) => {
+        Ok(old) if !seen.holds(&rel, &old) => {
             saved.foreign += 1;
             return Ok(());
         }
@@ -951,7 +990,8 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             saved.changed += 1;
         }
     }
-    seen.insert(rel, new);
+    let stat = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?;
+    seen.insert(rel, Stamp::written(&stat, stamps::hash(content)), content, None);
     Ok(())
 }
 
@@ -968,7 +1008,7 @@ fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Seen, names: im
     let (mut held, mut same) = (BTreeSet::new(), BTreeSet::new());
     for name in names.filter(|name| storage::ungrouped_file(name) || storage::old_part_file(name) || library::old_part_file(name)) {
         let Ok(content) = fs.read(&dir.join(disk_name(name))) else { continue };
-        if seen.get(name) == Some(&storage::sha256(&content)) {
+        if seen.holds(name, &content) {
             continue;
         }
         match storage::ungrouped(name, &content, files).or_else(|| library::old_part(name, &content, files)) {
@@ -999,7 +1039,7 @@ fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], see
     storage::group_kind(name)?;
     let rel = disk_name(name);
     let theirs = fs.read(&dir.join(&rel)).ok()?;
-    if theirs == content || seen.get(&rel) == Some(&storage::sha256(&theirs)) {
+    if theirs == content || seen.holds(&rel, &theirs) {
         return None;
     }
     let merged = storage::merge::merge_file(name, base.map(Vec::as_slice).unwrap_or_default(), content, &theirs).ok()?;
@@ -1012,7 +1052,7 @@ fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], see
 fn beside_their_page<'a>(fs: &dyn FileSystem, dir: &Path, name: &str, seen: &Seen, ours: impl Fn(&str) -> Option<&'a Vec<u8>>) -> bool {
     let Some(page) = storage::graphics::page_file(name) else { return false };
     let rel = disk_name(&page);
-    fs.read(&dir.join(&rel)).is_ok_and(|old| ours(&page) != Some(&old) && seen.get(&rel) != Some(&storage::sha256(&old)))
+    fs.read(&dir.join(&rel)).is_ok_and(|old| ours(&page) != Some(&old) && !seen.holds(&rel, &old))
 }
 
 /// `files/<hash>.<ext>` is `documents/<hash>.<ext>` on disk, the index is `project.json`.
@@ -1047,24 +1087,22 @@ fn remember(manifest: Key, seen: Seen) {
 /// it counts as another program's and a save keeps it (a project the folder failed to
 /// open never writes over the file someone has to resolve).
 fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
-    let mut seen = Seen::new();
+    let mut seen = Seen::default();
+    let (taken, recorded) = (stamps::now(fs, dir), integrity::read_hashes(fs, dir));
     let sound = |rel: &str, content: &[u8]| !rel.ends_with(".json") || integrity::check_file(rel, content).is_ok();
+    let mut files: Vec<(PathBuf, Stat)> = fs.stat(&dir.join(INDEX_FILE)).map(|stat| (dir.join(INDEX_FILE), stat)).into_iter().collect();
     for top in ["pages", "data", DOCUMENTS, LIBRARY] {
-        for path in walk(fs, &dir.join(top)) {
-            let rel = rel_path(dir, &path);
-            if top == LIBRARY && !library::is_file(&rel) {
-                continue;
-            }
-            if top == DOCUMENTS {
-                seen.insert(rel, String::new());
-            } else if let Ok(content) = fs.read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
-                seen.insert(rel, storage::sha256(&content));
-            }
-        }
+        files.extend(walk_listed(fs, &dir.join(top)));
     }
-    if let Ok(content) = fs.read(&dir.join(INDEX_FILE)) {
-        if sound(INDEX_FILE, &content) {
-            seen.insert(INDEX_FILE.into(), storage::sha256(&content));
+    for (path, stat) in files {
+        let rel = rel_path(dir, &path);
+        if rel.starts_with(&format!("{LIBRARY}/")) && !library::is_file(&rel) {
+            continue;
+        }
+        if rel.starts_with(&format!("{DOCUMENTS}/")) {
+            seen.name(rel);
+        } else if let Ok(content) = fs.read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
+            seen.insert(rel, stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded.as_ref());
         }
     }
     seen
@@ -1072,15 +1110,20 @@ fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
 
 /// All files below `dir`, without the temporary files of a save.
 fn walk(fs: &dyn FileSystem, dir: &Path) -> Vec<PathBuf> {
+    walk_listed(fs, dir).into_iter().map(|(path, _)| path).collect()
+}
+
+/// [`walk`] with the files as the listings give them.
+fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
     let mut found = Vec::new();
     for entry in fs.list(dir).unwrap_or_default() {
         if entry.stat.is_dir {
-            found.extend(walk(fs, &entry.path));
+            found.extend(walk_listed(fs, &entry.path));
         } else if entry.path.extension().is_none_or(|e| e != "tmp") {
-            found.push(entry.path);
+            found.push((entry.path, entry.stat));
         }
     }
-    found.sort();
+    found.sort_by(|a, b| a.0.cmp(&b.0));
     found
 }
 

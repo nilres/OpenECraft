@@ -211,3 +211,43 @@ fn display_paths_lose_the_verbatim_prefix_of_windows() {
     assert_eq!(display_path(Path::new(r"\\?\UNC\server\share\Plant.oecproj")), r"\\server\share\Plant.oecproj");
     assert_eq!(display_path(Path::new("/home/u/Plant.oecproj")), "/home/u/Plant.oecproj");
 }
+
+#[test]
+fn a_coarse_memory_file_system_steps_its_times_by_two_seconds() {
+    let fs = MemoryFs::coarse();
+    fs.write(Path::new("a"), b"1").unwrap();
+    let first = fs.stat(Path::new("a")).unwrap().modified.unwrap();
+    fs.write(Path::new("a"), b"2").unwrap();
+    assert_eq!(fs.stat(Path::new("a")).unwrap().modified, Some(first), "a write in the same step keeps the time");
+    fs.advance(Duration::from_secs(2));
+    fs.write(Path::new("a"), b"3").unwrap();
+    let later = fs.stat(Path::new("a")).unwrap().modified.unwrap();
+    assert_eq!(later.duration_since(first).unwrap(), Duration::from_secs(2));
+    assert_eq!(later.duration_since(UNIX_EPOCH).unwrap().subsec_nanos(), 0);
+}
+
+#[test]
+fn memory_links_lead_to_their_target_and_are_listed_as_links() {
+    let fs = MemoryFs::new();
+    let dir = Path::new("/mem/links");
+    fs.create_dir_all(dir).unwrap();
+    let (target, link) = (dir.join("target.json"), dir.join("link.json"));
+    fs.write(&target, b"target").unwrap();
+    fs.link(&link, &target).unwrap();
+    let reads = fs.reads();
+    assert_eq!(fs.read(&link).unwrap(), b"target");
+    assert_eq!(fs.reads(), reads + 1, "reads are counted");
+    assert_eq!(fs.stat(&link).unwrap(), fs.stat(&target).unwrap(), "stat follows the link");
+    let listed = fs.list(dir).unwrap().into_iter().find(|e| e.name == "link.json").unwrap();
+    assert!(listed.stat.is_link && !listed.stat.is_dir, "the listing has the link itself");
+    // A write goes to the target; the link stays as it was.
+    fs.write(&link, b"through").unwrap();
+    assert_eq!(fs.read(&target).unwrap(), b"through");
+    assert_eq!(fs.list(dir).unwrap().into_iter().find(|e| e.name == "link.json").unwrap().stat, listed.stat);
+    // A link whose target is gone cannot be stat'ed or read.
+    fs.remove_file(&target).unwrap();
+    assert_eq!(fs.stat(&link).unwrap_err().kind(), ErrorKind::NotFound);
+    assert!(fs.read(&link).is_err());
+    fs.remove_file(&link).unwrap();
+    assert!(fs.list(dir).unwrap().is_empty());
+}
