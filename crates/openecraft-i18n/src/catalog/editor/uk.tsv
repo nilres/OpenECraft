@@ -2590,6 +2590,7 @@ The logo is fitted into this area keeping its aspect ratio	Логотип впи
 The logo of the project properties, e.g. the customer's	Логотип із властивостей проєкту, наприклад логотип замовника
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипи каталогів виробників на сервері виробів, поруч із відомостями про виріб
 The macro library has no page macros (Macros › Save page as macro…).	Бібліотека макросів не містить макросів сторінок (Макроси › Зберегти сторінку як макрос…).
+The macro {} is not a page macro	Макрос {} — не макрос сторінки
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вигляду на сторінці в мм від лівого верхнього кута області креслення; інакше поруч з іншими виглядами
 The model declined the request.	Модель відхилила запит.

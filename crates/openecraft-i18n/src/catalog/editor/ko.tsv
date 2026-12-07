@@ -2545,6 +2545,7 @@ The logo is fitted into this area keeping its aspect ratio	로고는 가로세�
 The logo of the project properties, e.g. the customer's	프로젝트 속성의 로고(예: 고객의 로고)
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	부품 서버에 있는 제조업체 카탈로그의 로고를 부품 세부 정보 옆에 표시
 The macro library has no page macros (Macros › Save page as macro…).	매크로 라이브러리에 페이지 매크로가 없습니다(매크로 › 페이지를 매크로로 저장…).
+The macro {} is not a page macro	매크로 {}은(는) 페이지 매크로가 아닙니다
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
 The model declined the request.	모델이 요청을 거부했습니다.

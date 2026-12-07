@@ -2592,6 +2592,7 @@ The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywan
 The logo of the project properties, e.g. the customer's	Logo z właściwości projektu, np. logo klienta
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Loga katalogów producentów na serwerze artykułów, obok szczegółów artykułu
 The macro library has no page macros (Macros › Save page as macro…).	Biblioteka makr nie zawiera makr stron (Makra › Zapisz stronę jako makro…).
+The macro {} is not a page macro	Makro {} nie jest makrem strony
 The messages of the project check go along with the request	Komunikaty kontroli projektu są dołączane do żądania
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Środek widoku na stronie w mm od lewego górnego rogu obszaru rysunku; w przeciwnym razie obok innych widoków
 The model declined the request.	Model odrzucił żądanie.

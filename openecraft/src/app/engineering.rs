@@ -4,6 +4,7 @@ use super::App;
 use crate::editor::Tool;
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
+use openecraft_panes::app::insert_center_ui::{insert_center_step, Done, Step as InsertStep};
 use openecraft_core::macros::{self, Macro, MacroKind};
 use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
@@ -27,17 +28,30 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
+    /// Inserts the macro when the question about its property definitions is settled.
     fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
         if m.kind == MacroKind::Page {
-            let at = macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &self.eng.macro_values);
-            self.goto_page(at, 0);
-            self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+            let page = self.session.page;
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone())) {
+                Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+                Ok(_) => {}
+                Err(e) => self.notify_warning(ctx, e),
+            }
         } else {
-            self.editor.insert = Some(m.resolve(&self.eng.macro_values));
-            self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
-            self.editor.set_tool(Tool::Insert);
-            self.set_workspace(super::Workspace::Schematic);
+            self.window_macro_ready(m);
         }
+    }
+
+    fn macro_page_inserted(&mut self, ctx: &egui::Context, m: &Macro, at: usize) {
+        self.goto_page(at, 0);
+        self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+    }
+
+    fn window_macro_ready(&mut self, m: Macro) {
+        self.editor.insert = Some(m.resolve(&self.eng.macro_values));
+        self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
+        self.editor.set_tool(Tool::Insert);
+        self.set_workspace(super::Workspace::Schematic);
     }
 
     /// Opens the question about the missing definitions of a macro that is to be
@@ -336,11 +350,12 @@ impl App {
         match action {
             Some(MacroAction::Insert(i)) => {
                 let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
-                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| macros::import_properties(prj, &m, true));
-                if missing.is_empty() {
-                    self.insert_macro_now(ctx, m);
-                } else {
-                    self.eng.accepting = Some((m, missing));
+                let page = self.session.page;
+                match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
+                    Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing),
+                    Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+                    Ok(_) => self.window_macro_ready(m),
+                    Err(e) => self.notify_warning(ctx, e),
                 }
             }
             Some(MacroAction::Delete(i)) => {

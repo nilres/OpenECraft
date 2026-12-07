@@ -2591,6 +2591,7 @@ The logo is fitted into this area keeping its aspect ratio	A logó a méretarán
 The logo of the project properties, e.g. the customer's	A projekt tulajdonságaiban megadott logó, pl. az ügyfélé
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	A gyártói katalógusok logói az alkatrész-kiszolgálón, egy alkatrész részletei mellett
 The macro library has no page macros (Macros › Save page as macro…).	A makrókönyvtárban nincsenek oldalmakrók (Makrók › Oldal mentése makróként…).
+The macro {} is not a page macro	A(z) {} makró nem oldalmakró
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	A nézet közepe az oldalon mm-ben a rajzterület bal felső sarkától; különben a többi nézet mellett
 The model declined the request.	A modell elutasította a kérést.

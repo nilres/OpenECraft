@@ -2621,6 +2621,7 @@ The logo is fitted into this area keeping its aspect ratio	Logo sovitetaan täll
 The logo of the project properties, e.g. the customer's	Projektin ominaisuuksien logo, esim. asiakkaan
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Valmistajien luetteloiden logot osapalvelimella osan tietojen vieressä
 The macro library has no page macros (Macros › Save page as macro…).	Makrokirjastossa ei ole sivumakroja (Makrot › Tallenna sivu makrona…).
+The macro {} is not a page macro	Makro {} ei ole sivumakro
 The messages of the project check go along with the request	Projektin tarkistuksen viestit lähetetään pyynnön mukana
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Näkymän keskikohta sivulla millimetreinä piirustusalueen vasemmasta yläkulmasta; muuten muiden näkymien vieressä
 The model declined the request.	Malli kieltäytyi pyynnöstä.

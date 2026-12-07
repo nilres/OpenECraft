@@ -2548,6 +2548,7 @@ The logo is fitted into this area keeping its aspect ratio	标志按原比例缩
 The logo of the project properties, e.g. the customer's	项目属性中的标志，例如客户的标志
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部件服务器上制造商目录的标志，显示在部件详细信息旁边
 The macro library has no page macros (Macros › Save page as macro…).	宏库没有页宏（宏 › 将页另存为宏…）。
+The macro {} is not a page macro	宏 {} 不是页宏
 The messages of the project check go along with the request	项目检查的消息随请求一起发送
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	视图中心在页面上的位置（mm，从绘图区左上角起算）；否则在其他视图旁边
 The model declined the request.	模型拒绝了请求。
