@@ -164,7 +164,7 @@ fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
 
 fn harness_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
-    openecraft_core::harness_export::document(prj, &an, a.str("harness"))
+    openecraft_harness_formats::harness_export::document(prj, &an, a.str("harness"))
 }
 
 fn problem_json(p: &Problem) -> Value {

@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_core::harness::Harness;
 
 #[test]
 fn the_pane_lists_a_harness_without_asking_the_app() {

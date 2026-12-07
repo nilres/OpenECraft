@@ -1,8 +1,3 @@
-//! Autodesk Vault window: signing in, browsing and searching the folders of the vault,
-//! importing one of its files (project, parts, 2D / 3D model of a part, drawing,
-//! document, file of another system) and putting the project, exports and connector
-//! exports into the vault. The client is `crate::vault`.
-
 use openecraft_ui::icons::{self, Icon};
 use super::App;
 use crate::io::{Loaded, Purpose, PROJECT_EXT};
@@ -10,52 +5,11 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_core::integration::{self, CONNECTORS};
+use openecraft_integration::integration::{self, CONNECTORS};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 use serde_json::Map;
-
-/// Example address of a Vault server (not translated).
-const URL_HINT: &str = "https://vault.example.com";
-
-/// What is put into the vault.
-#[derive(Clone, Debug, Default, PartialEq)]
-enum What {
-    #[default]
-    Project,
-    /// An export of the registry, by name.
-    Export(String),
-    /// A connector of the integration layer, by index.
-    Connector(usize),
-}
-
-#[derive(Default)]
-pub struct VaultUi {
-    /// Use of the selected file; None: by its name.
-    using: Option<Use>,
-    /// Project part that gets a downloaded model.
-    model_part: String,
-    /// Connector reading a file of another system.
-    connector: usize,
-    what: What,
-    name: String,
-    comment: String,
-    /// History revision of the project when it was checked in.
-    pub(super) saving_rev: u64,
-}
-
-enum Action {
-    SignIn,
-    SignOut,
-    Refresh,
-    Up(usize),
-    Enter(String, String),
-    Search,
-    Import(FileVersion, Use),
-    Upload,
-    CheckIn,
-    SyncItems,
-}
+pub(crate) use openecraft_panes::app::vault_ui::*;
 
 impl App {
     /// Handles the answers of the vault.
@@ -385,7 +339,7 @@ impl App {
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
         match what {
-            What::Project => self.session.refuse_write().map(|()| self.session.prj.to_json().into_bytes()),
+            What::Project => Ok(self.session.prj.to_json().into_bytes()),
             What::Export(name) => {
                 let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
                 let mut extra = Map::new();
@@ -429,7 +383,7 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 }
             }
-            Action::CheckIn => self.check_in_project(ctx),
+            Action::CheckIn => self.check_in_project(),
             Action::SyncItems => {
                 let numbers = self.session.prj.parts.iter().map(|p| p.number.clone()).collect();
                 self.vault.lookup_items(numbers);
@@ -439,12 +393,9 @@ impl App {
 
     /// Checks the main project in as a new version of the file it was opened from,
     /// whichever window is in front.
-    pub(super) fn check_in_project(&mut self, ctx: &egui::Context) {
+    pub(super) fn check_in_project(&mut self) {
         self.with_main(|app| {
             let Some(o) = app.vault.origin.clone() else { return };
-            if let Err(e) = app.session.refuse_write() {
-                return app.notify_warning(ctx, e);
-            }
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
             app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);

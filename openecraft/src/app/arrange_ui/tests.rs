@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn move_by_has_its_own_distance_of_zero() {

@@ -998,26 +998,6 @@ mod typed {
     }
 }
 
-#[test]
-fn a_project_of_a_newer_format_is_read_only_and_never_written() {
-    let (_dir, manifest) = project_folder("newer");
-    let mut s = open_folder(&manifest);
-    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
-    let before = stored_name(&manifest);
-    s.mark_newer(openecraft_core::model::FORMAT + 1);
-    assert_eq!(s.newer_format(), Some(openecraft_core::model::FORMAT + 1));
-    assert!(!s.saves_per_operation());
-    let err = s.refuse_write().unwrap_err();
-    assert!(err.contains(&(openecraft_core::model::FORMAT + 1).to_string()), "{err}");
-    assert!(s.read_only_reason().is_some());
-    s.prj.legacy_mut().info.name = "Changed".into();
-    s.commit(true);
-    assert_eq!(stored_name(&manifest), before, "a commit does not write the folder of a newer project");
-    // Another project lifts the mark.
-    s.replace(demo_project(), None, None);
-    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
-}
-
 mod queries {
     use super::*;
     use openecraft_core::engine::{Op, Origin, PropRef, TypedOp, Value};

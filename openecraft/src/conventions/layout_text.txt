@@ -1,3 +1,3 @@
 # Writes of `x.device_tag` and `x.owner_device` outside tests, per file (checked by openecraft/src/conventions/tests.rs; the counts may only fall).
 # The devices of enclosures and panel items are set with `set_device_tag` and `set_owner_device` (plan 2.2b PR 3); what is left are the setters.
-crates/openecraft-core/src/model/panel.rs 3
+crates/openecraft-model/src/model/panel.rs 3

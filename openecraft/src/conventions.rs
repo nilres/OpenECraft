@@ -90,24 +90,44 @@ pub fn base_modules() -> Vec<String> {
     list.split(',').map(|m| m.trim().to_string()).filter(|m| !m.is_empty()).collect()
 }
 
-/// The modules of `openecraft-core` (declared in its `lib.rs`) with the modules each
-/// of them refers to through `crate::…` paths, those of `openecraft-base` included.
+/// The crates of the project model whose modules `CORE_RULES` pins (roadmap 2.45): the crates
+/// `openecraft-core` is split into below it (core re-exports them, `openecraft_core::panel`), core,
+/// and the format crates above it. Each takes the modules it uses from the crates below into its
+/// root with `use`, so a module names every other one as `crate::name` (or `openecraft_core::name`)
+/// wherever it lives. The compiler keeps a crate from referring upwards; the table pins the rest.
+pub const CORE_FAMILY: &[&str] = &[
+    "openecraft-model",
+    "openecraft-design",
+    "openecraft-core",
+    "openecraft-kicad",
+    "openecraft-freecad",
+    "openecraft-aml",
+    "openecraft-epr",
+    "openecraft-dxf",
+    "openecraft-harness-formats",
+    "openecraft-integration",
+    "openecraft-pdf",
+    "openecraft-dwg",
+];
+
+/// Source directories of the crates of [`CORE_FAMILY`].
+pub fn family_srcs() -> Vec<PathBuf> {
+    CORE_FAMILY.iter().map(|c| root().join("crates").join(c).join("src")).collect()
+}
+
+/// The modules of the crates of [`CORE_FAMILY`] (declared in their `lib.rs`) with the modules
+/// each of them refers to through `crate::…` paths, those of `openecraft-base` included.
 pub fn core_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
-    let src = core_src();
-    let lib = std::fs::read_to_string(src.join("lib.rs")).unwrap();
-    let modules: Vec<String> = lib
-        .lines()
-        .filter_map(|l| l.trim().strip_prefix("pub mod ").or_else(|| l.trim().strip_prefix("mod ")))
-        .map(|m| m.trim_end_matches(';').to_string())
-        .collect();
+    let modules: Vec<(PathBuf, String)> = family_srcs().into_iter().flat_map(|src| declared_modules(&src).into_iter().map(move |m| (src.clone(), m))).collect();
     assert!(modules.len() > 20, "core modules not found in lib.rs");
-    let known: Vec<String> = modules.iter().cloned().chain(base_modules()).collect();
+    let known: Vec<String> = modules.iter().map(|(_, m)| m.clone()).chain(base_modules()).collect();
     let mut out = BTreeMap::new();
-    for module in &modules {
+    for (src, module) in &modules {
         let mut refs = BTreeSet::new();
-        for file in module_sources(&src, module) {
+        for file in module_sources(src, module) {
             let text = std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{}: {e}", file.display()));
-            refs.extend(crate_references(&text).into_iter().filter(|r| known.contains(r) && r != module));
+            let refs_here = crate_references(&text).into_iter().chain(path_references(&text, "openecraft_core::"));
+            refs.extend(refs_here.filter(|r| known.contains(r) && r != module));
         }
         out.insert(module.clone(), refs);
     }

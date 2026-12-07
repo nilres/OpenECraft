@@ -5,7 +5,7 @@
 //! the background, the command line runs them with [`run_blocking`].
 
 use crate::endpoint::with_content_type;
-use openecraft_core::integration::Field;
+use openecraft_integration::integration::Field;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::api::encode_component;
 use serde::de::DeserializeOwned;

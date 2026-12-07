@@ -4,6 +4,7 @@
 //! accessories of the enclosure, the devices whose part they fit), dropped onto one
 //! they go there.
 
+use openecraft_core::panel::EnclosureExt;
 use super::new_enclosure::find_part;
 use super::PanelUi;
 use egui::{Color32, Pos2, Shape, Stroke};

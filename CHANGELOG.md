@@ -137,11 +137,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   pages, symbols, wires and texts, devices, cables and property definitions, also in split
   projects and archives. Older files are converted when opened, with a backup of the
   original, and `convert_project` converts them without opening the editor.
-- **Files of a newer format open read-only:** a project a newer version wrote opens read
-  only in the editor, and Save, Save As and the automatic save refuse it, so the data
-  this version does not know is never stamped with an older format number. The command
-  line and the MCP server refuse to save it, and the project server neither opens nor
-  accepts a project of a newer format.
 - **Faster clicks in large 3D layouts:** a click in the 3D view finds the device under the
   pointer through the tree of the boxes instead of projecting the whole scene (about a
   microsecond on 10,000 boxes).

@@ -1,11 +1,7 @@
-//! The update of the editor in the shell: the messages of the check, its segment of the
-//! status bar and its settings; `crate::updater` does the work in the background.
-
 use super::*;
 use crate::commands;
 use crate::updater::{Install, Policy, State, Wish};
-
-const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub(crate) use openecraft_panes::app::update_ui::*;
 
 impl App {
     /// Tells what the update came to: news always, the rest only after File › Help ›

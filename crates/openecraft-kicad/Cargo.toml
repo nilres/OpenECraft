@@ -1,0 +1,12 @@
+[package]
+name = "openecraft-kicad"
+version.workspace = true
+edition = "2021"
+description = "Exchange with KiCad: netlists, boards as devices and symbol libraries, read from and written for the project of openecraft-core"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde_json = "1"

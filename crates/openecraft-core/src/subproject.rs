@@ -11,16 +11,6 @@ use crate::model::prop_rows::PropRows;
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::subproject::{Child, Parent, Subprojects, ID_RANGE};
 
-impl Subprojects {
-    pub fn is_empty(&self) -> bool {
-        self.parent.is_none() && self.children.is_empty()
-    }
-
-    pub fn child(&self, name: &str) -> Option<&Child> {
-        self.children.iter().find(|c| c.name == name)
-    }
-}
-
 /// Pages chosen by name and / or by structure (`=A1`, `=A1+CAB1`: pages whose
 /// structure starts with it).
 pub fn select_pages(prj: &Project, names: &[String], structure: &str) -> Result<Vec<u64>, String> {

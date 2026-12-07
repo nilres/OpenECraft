@@ -1,0 +1,361 @@
+//! Main application window: the ribbon with the quick access row and the backstage,
+//! the docked panes (page, navigators, Insert center, properties, panel layout, wiring
+//! assistant, tools), the status bar and the dialogs.
+
+use openecraft_i18n::{tr, tr_fmt};
+use crate::commands::Cmd;
+use crate::editor::Editor;
+use crate::session::Session;
+use crate::workspaces::Workspace;
+use openecraft_core::index::Index;
+use crate::io::{self, PROJECT_EXT};
+use openecraft_core::parts::{self};
+use openecraft_core::model::*;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::structure::{Aspect, Dt};
+use openecraft_core::translation;
+use openecraft_ui::icons::{self, Icon};
+use egui::{Key, RichText};
+use openecraft_api::params::Args;
+use serde_json::Map;
+use crate::dock::{LeftTab, Pane, ToolPane};
+pub mod arrange_ui;
+pub mod arrangement_ui;
+pub mod assistant_ui;
+pub mod backstage;
+pub mod cables_ui;
+pub mod cable_rename;
+pub mod format_ui;
+pub mod released_ui;
+pub mod bug_report_ui;
+pub mod parts_import_ui;
+pub mod check_ui;
+pub mod command_search;
+pub mod commands_ui;
+pub mod cross_select_ui;
+pub mod dialog;
+pub mod dock_ui;
+pub mod edge_tabs_ui;
+pub mod monitors_ui;
+pub mod page_views_ui;
+pub mod pane_windows_ui;
+pub mod project_windows_ui;
+pub mod files;
+pub mod find_ui;
+pub mod help_pane;
+pub mod insert_center_ui;
+pub mod navigator;
+pub mod numbering_ui;
+pub mod properties_panel;
+pub mod ribbon_ui;
+pub mod settings_ui;
+pub mod start_page;
+pub mod status_bar;
+pub mod windows;
+pub mod xref_ui;
+pub mod ref_drawings_ui;
+pub mod wires_ui;
+pub mod compare_ui;
+pub mod engineering;
+pub mod field_ui;
+pub mod form_layout_ui;
+pub mod forms_ui;
+pub mod buildings_ui;
+pub mod floor_plan_ui;
+pub mod installation_ui;
+pub mod harness_ui;
+pub mod integration_ui;
+pub mod languages_ui;
+pub mod config_ui;
+pub mod templates_ui;
+pub mod wizard_ui;
+pub mod drawing_ui;
+pub mod electrical_ui;
+pub mod inspection_ui;
+pub mod plc_ui;
+pub mod plugins_ui;
+pub mod plugs_ui;
+pub mod tables_ui;
+pub mod pages_ui;
+pub mod page_dnd;
+pub mod sections_ui;
+pub mod potentials_ui;
+pub mod projects_ui;
+pub mod properties_ui;
+pub mod structure_ui;
+pub mod preplanning_ui;
+pub mod window_frame_ui;
+pub mod process_ui;
+pub mod typed_text;
+pub mod simulation_ui;
+pub mod singleline_ui;
+pub mod remote_ui;
+pub mod requests_ui;
+pub mod review_ui;
+pub mod revisions_ui;
+pub mod report_blocks_ui;
+pub mod report_page_ui;
+pub mod symbol_editor;
+pub mod update_ui;
+pub mod vault_ui;
+pub mod whats_new;
+
+/// Storage keys of the shell.
+pub const RECENT_KEY: &str = "recent_projects";
+/// The files of the open split project as they were read (`Session::tracked`).
+pub const TRACKED_KEY: &str = "split_project_files";
+pub const UI_KEY: &str = "shell";
+/// The server project of the last session (open or as a local copy).
+pub const SERVER_PROJECT_KEY: &str = "project_server_project";
+
+/// What the shell remembers besides the panes: ribbon state, scale, first start.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct ShellState {
+    pub ribbon_minimized: bool,
+    pub ui_scale: f32,
+    pub tablet: bool,
+    /// Tablet mode for this session only (`--wiring`, `#wiring`), not stored.
+    #[serde(skip)]
+    pub tablet_once: bool,
+    /// The project had unsaved changes when the app was closed.
+    pub dirty: bool,
+    /// No project was open (File › Close project) when the app was closed.
+    pub closed: bool,
+    /// The unsaved changes were discarded when the app was closed: the autosaved
+    /// project is not kept open behind File › Start at the next start.
+    pub discarded: bool,
+    /// The editor was started once.
+    pub started: bool,
+    pub workspace: String,
+    /// Arrangements of the workspaces not shown (key → dock JSON).
+    pub docks: Vec<(String, String)>,
+    /// Panes the user floated or docked against their default (current workspace).
+    pub placement: crate::dock::Placement,
+    /// The pages of the second pages (number, page id).
+    pub page_views: Vec<(u32, u64)>,
+    /// Placement and floating panes of the other workspaces.
+    pub sides: crate::dock::Sides,
+    /// Windows of their own with panes (current workspace).
+    pub windows: crate::pane_windows::PaneWindows,
+    /// Panes hidden to an edge of the dock (current workspace).
+    pub hidden: crate::dock::Hidden,
+    /// The wiring and mounting assistants hide the details of the current step.
+    pub workbench_details_hidden: bool,
+    /// Opacity of the walls in front in the 3D view of the panel layout, 0 … 1.
+    pub wall_opacity: f32,
+    /// Opening angle of the door and orbit direction of the 3D view.
+    pub view_3d: crate::panel_ui::Prefs3d,
+    /// The title bar shows the frame time and the frames per second.
+    pub frame_stats: bool,
+    /// How cross references of new projects name the target page.
+    pub xref_page: openecraft_core::model::XrefPage,
+    /// Extend the schematic placement crosshair to the edges of the canvas.
+    pub full_crosshair: bool,
+    /// Cross-select mode: the schematic and the panel layout select the same.
+    pub cross_select: bool,
+    /// The functions of the selected device are drawn highlighted on every page (View ›
+    /// Highlight device).
+    pub highlight_device: bool,
+    /// A double-click on a device, a cable or a wire shows it in the other view (the
+    /// panel layout or the schematic) instead of opening its properties.
+    pub double_click_other: bool,
+    /// The 3D view of the panel layout is drawn by the graphics card.
+    pub gpu_3d: bool,
+    /// The data portal shows the logos of the parts server's catalogs.
+    pub catalog_logos: bool,
+    /// Look for a new release when the editor starts: what was stored before
+    /// `updates`, kept in step with it for older versions (`migrate_update_check`).
+    pub update_check: bool,
+    /// What the editor does about new releases (Settings › Updates).
+    pub updates: crate::updater::Policy,
+    /// The release the user skipped: a check at start passes it over.
+    pub skipped_version: String,
+    /// The title bar shows the button of the Discord server.
+    pub discord_button: bool,
+    /// The main window keeps the title bar of the system instead of the app's
+    /// (`window_frame_ui`): some graphics drivers draw a window without it shifted
+    /// against the mouse pointer.
+    pub system_title_bar: bool,
+    /// What the wheel, trackpads and touch screens do in the views.
+    pub nav: openecraft_ui::nav::Settings,
+    /// Whether the unknown wheel-source default has been migrated.
+    pub wheel_source_policy_migrated: bool,
+    /// What the editor opens when it starts.
+    pub startup: crate::startup::Startup,
+    /// Reopen last project, the default of earlier versions, became File › Start.
+    pub startup_migrated: bool,
+    /// The version that was started last (What's new shows what came since).
+    pub seen_version: String,
+    /// Automatic saving of shared projects to the project server.
+    pub server_autosave: crate::server_save::Settings,
+}
+
+impl Default for ShellState {
+    fn default() -> Self {
+        ShellState {
+            ribbon_minimized: false,
+            ui_scale: 1.0,
+            tablet: false,
+            tablet_once: false,
+            dirty: false,
+            closed: false,
+            discarded: false,
+            started: false,
+            workspace: "schematic".into(),
+            docks: Vec::new(),
+            placement: crate::dock::Placement::default(),
+            page_views: Vec::new(),
+            sides: crate::dock::Sides::default(),
+            windows: crate::pane_windows::PaneWindows::default(),
+            hidden: crate::dock::Hidden::default(),
+            workbench_details_hidden: false,
+            wall_opacity: crate::panel_ui::WALL_OPACITY,
+            view_3d: crate::panel_ui::Prefs3d::default(),
+            frame_stats: false,
+            xref_page: openecraft_core::model::XrefPage::Full,
+            full_crosshair: false,
+            cross_select: false,
+            highlight_device: true,
+            double_click_other: false,
+            gpu_3d: true,
+            catalog_logos: true,
+            update_check: true,
+            updates: crate::updater::Policy::default(),
+            skipped_version: String::new(),
+            discord_button: true,
+            system_title_bar: false,
+            nav: openecraft_ui::nav::Settings::default(),
+            wheel_source_policy_migrated: false,
+            startup: crate::startup::Startup::default(),
+            startup_migrated: false,
+            seen_version: String::new(),
+            server_autosave: crate::server_save::Settings::default(),
+        }
+    }
+}
+
+impl ShellState {
+    /// The check at start switched off before the policies of updates: off it stays.
+    pub fn migrate_update_check(&mut self) {
+        if !self.update_check {
+            self.updates = crate::updater::Policy::Off;
+        }
+    }
+
+    /// Earlier versions reopened the last project by default and stored that choice:
+    /// the editor starts on File › Start now (Settings › On startup brings it back).
+    pub fn migrate_startup(&mut self) {
+        if !self.startup_migrated {
+            if self.startup == crate::startup::Startup::ReopenLast {
+                self.startup = crate::startup::Startup::ProjectManager;
+            }
+            self.startup_migrated = true;
+        }
+    }
+
+    pub fn migrate_wheel_source_policy(&mut self) {
+        if !self.wheel_source_policy_migrated {
+            self.nav.wheel_source_policy =
+                openecraft_ui::nav::WheelSourcePolicy::AssumeWindowsTrackpad;
+            self.wheel_source_policy_migrated = true;
+        }
+    }
+
+    /// The touch sizes are shown: chosen in the settings or for this session.
+    pub fn tablet(&self) -> bool {
+        self.tablet || self.tablet_once
+    }
+
+    /// Switching tablet mode off also ends the one of this session.
+    pub fn set_tablet(&mut self, on: bool) {
+        self.tablet = on;
+        if !on {
+            self.tablet_once = false;
+        }
+    }
+}
+
+/// What a docked pane asked for while the panes were drawn (`App::in_dock`).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Deferred {
+    Cmd(Cmd),
+    /// A device shown in the panel layout (`true`: in the 3D view).
+    Focus(String, bool),
+    /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
+    Goto(usize, u64),
+    /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned
+    /// to (`App::show_page`).
+    GotoPage(usize, u64, bool),
+    /// A page (id) opened as a second page.
+    SecondPage(crate::page_views::Place, u64),
+    /// A page shown with items on it selected (the first one shown).
+    Select(usize, Vec<u64>),
+    Show(Pane),
+    /// A pane opened in a window of its own.
+    Window(Pane),
+    Workspace(Workspace),
+}
+
+/// An action that replaces the project or ends the app: with unsaved changes it waits
+/// for the answer of the discard dialog (`App::request_replace`).
+#[derive(Clone, Debug)]
+pub enum Replace {
+    /// A command that replaces the project (New, Open, demo, example, template file).
+    Cmd(Cmd),
+    /// A project at hand (built-in template, project database), with the messages about
+    /// it, shown once it is open.
+    Project(Box<Project>, Option<String>, Vec<Message>),
+    /// A project file to load (recent list, file given at the start).
+    Path(String),
+    /// A project of the project server.
+    Shared(String),
+    /// The copy of a project of the project server (`Remote::draft`), created and opened.
+    Copy,
+    /// A project file of the vault.
+    Vault(Box<openecraft_client::vault::FileVersion>),
+    /// The window closes; with `restart` the editor starts again, updated.
+    Close { restart: bool },
+}
+
+/// A message of the status bar and of the message history.
+#[derive(Clone, Debug, Default)]
+pub struct Message {
+    pub text: String,
+    /// Technical detail (shown on hover).
+    pub detail: String,
+    pub level: crate::style::Level,
+}
+
+/// The file of another program that is imported: what was chosen for the parameters
+/// of its importer so far and what the importer says about the file.
+pub struct ImportForm {
+    pub importer: openecraft_api::Importer,
+    pub name: String,
+    pub bytes: Vec<u8>,
+    pub texts: Vec<String>,
+    pub notes: Vec<String>,
+}
+
+/// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)
+/// otherwise.
+pub fn counted(n: usize, one: &str, many: String) -> String {
+    if n == 1 { one.to_string() } else { many }
+}
+
+/// "2 errors, 1 warning": the catalog has the sentence for one and several of each.
+pub fn errors_warnings(errors: usize, warnings: usize) -> String {
+    match (errors == 1, warnings == 1) {
+        (true, true) => tr("1 error, 1 warning").to_string(),
+        (true, false) => tr_fmt!("1 error, {} warnings", warnings),
+        (false, true) => tr_fmt!("{} errors, 1 warning", errors),
+        (false, false) => tr_fmt!("{} errors, {} warnings", errors, warnings),
+    }
+}
+
+/// An entry dragged into the page or clicked: the drag source lies over the entry and
+/// takes its clicks, so it senses them as well.
+pub fn drag_source<P: std::any::Any + Send + Sync>(ui: &mut egui::Ui, id: egui::Id, payload: P, add: impl FnOnce(&mut egui::Ui) -> egui::Response) -> egui::Response {
+    let r = ui.dnd_drag_source(id, payload, add);
+    r.inner.union(r.response.interact(egui::Sense::click()))
+}

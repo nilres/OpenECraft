@@ -55,9 +55,6 @@ pub struct Session {
     history: Option<History>,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
-    /// The format of the newer version that wrote the file the project was read from:
-    /// the project is never written (this version would stamp it with its own format).
-    newer: Option<u32>,
     /// The file the project was read from when opening converted it from an older format:
     /// it is written over only with consent, after a backup of it (D-R5).
     older: Option<Older>,
@@ -101,7 +98,6 @@ impl Session {
             rows_checked: false,
             history: None,
             queries: QueryDb::default(),
-            newer: None,
             older: None,
             changed: Vec::new(),
             server,
@@ -170,7 +166,6 @@ impl Session {
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
         self.rows_checked = false;
-        self.newer = None;
         self.older = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
@@ -277,17 +272,8 @@ impl Session {
         }
     }
 
-    /// The error a save gets when a newer version wrote the project: there is no way to write its data correctly.
-    pub fn refuse_write(&self) -> Result<(), String> {
-        match self.newer {
-            Some(f) => Err(tr_fmt!("This project was written by a newer version (format {}) and cannot be saved: open it with that version", f)),
-            None => Ok(()),
-        }
-    }
-
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
-        self.refuse_write()?;
         self.legacy_mut()?.sync_device_ids();
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
@@ -356,9 +342,6 @@ impl Session {
     /// the last write go into the folder. A failed write leaves the project unsaved,
     /// so that `write_back` tries again with a full save and reports the error.
     fn write_folder(&mut self) {
-        if self.newer.is_some() {
-            return;
-        }
         let (Some(path), Some(prj), Some(saved)) = (self.path.as_ref().filter(|p| layout::is_manifest(p) && p.is_file()), &self.project, &self.saved) else { return };
         if prj == saved {
             return;
@@ -419,7 +402,6 @@ impl Session {
     /// a client number registered with the new ID. The counter of the old ID is kept
     /// first: the folder it was copied from goes on with it. Returns the new ID.
     pub fn new_project_id(&mut self) -> Result<String, String> {
-        self.refuse_write()?;
         if let Some(path) = self.path.clone() {
             self.keep_original(&path)?;
         }
@@ -435,10 +417,9 @@ impl Session {
         Ok(self.copies.keep())
     }
 
-    /// The manifest of the folder this project folder looks like a copy of (canonical);
-    /// none for a project that is read only, which gets no new ID.
+    /// The manifest of the folder this project folder looks like a copy of (canonical).
     pub fn copy_of(&self) -> Option<&str> {
-        self.copies.of().filter(|_| self.newer.is_none())
+        self.copies.of()
     }
 
     /// Keeps the counter of a working copy in the computer's record.

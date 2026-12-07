@@ -1,69 +1,11 @@
-//! Plugins menu and windows: commands of the plugins with a form for their parameters,
-//! plugin reports and exports, and the plugin manager (enable / disable, load errors).
-
 use super::App;
 use egui::RichText;
-use openecraft_api::params::{text, Kind, Param};
-use openecraft_api::{Command, Origin, Table, PLUGIN_PATH_VAR};
+use openecraft_api::params::{text, Kind};
+use openecraft_api::{Command, Origin, PLUGIN_PATH_VAR};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
-use serde_json::{Map, Value};
-
-/// Storage key of the disabled plugin ids.
-pub const STORAGE_KEY: &str = "disabled_plugins";
-pub const FOLDERS_KEY: &str = "plugin_folders";
-
-#[derive(Default)]
-pub struct PluginsUi {
-    /// Plugin manager window.
-    pub open: bool,
-    folder: String,
-    folders: Vec<String>,
-    /// Command whose parameters are entered, with the text typed per parameter.
-    command: Option<(Command, Vec<String>)>,
-    /// Answer of the last command run.
-    result: Option<Result<String, String>>,
-    /// Report shown: its title and table.
-    report: Option<(String, String, Result<Table, String>)>,
-}
-
-impl PluginsUi {
-    pub(super) fn with_folders(folders: Vec<String>) -> Self {
-        Self { folders, ..Default::default() }
-    }
-
-    pub(super) fn folders(&self) -> &[String] {
-        &self.folders
-    }
-
-    fn load_folder(&mut self, plugins: &mut openecraft_api::Plugins) -> bool {
-        let folder = self.folder.trim();
-        if folder.is_empty() || self.folders.iter().any(|p| p == folder) {
-            return false;
-        }
-        let errors = plugins.errors.len();
-        let loaded = plugins.list().len();
-        plugins.load_dir(std::path::Path::new(folder));
-        if plugins.errors.len() != errors && plugins.list().len() == loaded {
-            return false;
-        }
-        self.folders.push(folder.to_string());
-        true
-    }
-}
-
-/// Arguments from the texts of the form; empty fields are left out.
-pub(super) fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String, Value>, String> {
-    let mut out = Map::new();
-    for (p, t) in params.iter().zip(texts) {
-        if t.trim().is_empty() {
-            continue;
-        }
-        let v = p.kind.parse(t).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", p.name))?;
-        out.insert(p.name.to_string(), v);
-    }
-    Ok(out)
-}
+use serde_json::Value;
+pub(crate) use openecraft_panes::app::plugins_ui::*;
 
 impl App {
     /// The commands of the plugins act on the open project: without one they are
@@ -328,17 +270,6 @@ impl App {
             self.plugins_ui.report = Some((name, title, table));
         }
     }
-}
-
-/// Runs the command `name` of `plugins` as one undo step of the editor after committing an
-/// edit still open; a command that is not there, as when its plugin is switched off, is an
-/// error.
-pub(super) fn run_named(session: &mut crate::session::Session, plugins: &openecraft_api::Plugins, name: &str, args: Value) -> Result<Value, String> {
-    if session.has_open_ops() {
-        session.commit(true);
-    }
-    let command = plugins.command(name).ok_or_else(|| tr_fmt!("Unknown command: {}", name))?;
-    session.run_command(plugins, command, openecraft_core::engine::Origin::Editor, &args.as_object().cloned().unwrap_or_default())
 }
 
 #[cfg(test)]

@@ -25,7 +25,7 @@ fn every_built_in_export_runs_on_the_demo_project() {
             Export::Text(t) => assert!(!e.binary && !t.is_empty(), "{}", e.name),
         }
     }
-    assert!(names.contains("svg") && names.contains("kbl") && !names.contains("pdf"));
+    assert!(names.contains("svg") && !names.contains("kbl") && !names.contains("pdf"));
 }
 
 #[test]
@@ -35,22 +35,6 @@ fn exports_check_their_parameters() {
     let svg = builtin().into_iter().find(|e| e.name == "svg").unwrap();
     assert!((svg.run)(&prj, &an, &Args(&Map::new())).is_err(), "svg needs a page");
     assert!((svg.run)(&prj, &an, &Args(&args(json!({ "page": "99" })))).unwrap_err().contains("99"));
-}
-
-#[test]
-fn exports_say_what_they_lack_and_name_their_language() {
-    let mut prj = crate::sample::example("lamp_circuit").unwrap();
-    prj.harnesses.clear();
-    let an = Analysis::build(&prj);
-    let all = builtin();
-    let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
-        assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
-    }
-    let html = run("html").unwrap().text().unwrap();
-    assert!(html.starts_with("<!DOCTYPE html><html lang=\"en\">"), "{}", &html[..60]);
-    // The wire list opens in spreadsheets with its units intact.
-    assert!(run("wire_list").unwrap().text().unwrap().starts_with('\u{feff}'));
 }
 
 #[test]

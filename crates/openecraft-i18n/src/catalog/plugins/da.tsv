@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Ændrer en celle i en tabel: enhedsmærkning, funktionstekst, beskrivelse, artikel; ledningsnummer, farve, tværsnit, kabel, leder; klemrække, klemme
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Ændrer en dør eller et vindue i et rum: hvordan det åbner (hængsler til venstre eller højre, indad eller udad, eller skydes), dets plads langs væggen, størrelse og brystning
 Changes a placed symbol; when it moves, connected wire ends follow	Ændrer et placeret symbol; når det flyttes, følger tilsluttede ledningsender med
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Ændrer en referencetegning: navn, tilknyttet fil, placering (oprindelse, skala, vinkel), hvor svagt den tegnes og hvilke af dens lag der vises og udskrives
 Changes a text (only the given properties)	Ændrer en tekst (kun de angivne egenskaber)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Ændrer en jordelektrode i en bygning: placering, længde, afstand fra væggene, dybde, maske, del eller skinne; omdøber eller fjerner den
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Skifter enheder med udfasede eller udgåede artikler til efterfølgerartiklerne (efterfølgerne skal være projektartikler)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererer det flerstregede diagram (effektsymboler, ledere, kontaktorspoler) for de enstregede symboler på en side på en ny side efter den
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererer programmet til skinnebearbejdningsmaskinen: snit, stansede huller og bukninger
 Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnummer
+Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Giver en bygning en lynbeskyttelse eller ændrer den: klasse, antal nedledere og ledernes del; fangledere på rygninger og grater (en maske på flade tage), nedledere med målesamlinger til jordelektroderne; eller fjerner den
 Greatest distance of the conductor holders, mm (default 1000)	Største afstand mellem lederholderne, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Største afstand mellem tagkrogene langs en skinne (jordmonteret: mellem stolperne langs et bord) i mm
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
 Larger round holes are milled, mm	Større runde huller fræses, mm
 Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
+Layers not to print, separated by commas (* for all)	Lag der ikke skal udskrives, adskilt af kommaer (* for alle)
+Layers to hide, separated by commas (* for all)	Lag der skal skjules, adskilt af kommaer (* for alle)
+Layers to print, separated by commas (* for all)	Lag der skal udskrives, adskilt af kommaer (* for alle)
+Layers to show, separated by commas (* for all)	Lag der skal vises, adskilt af kommaer (* for alle)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Fløje på en dobbeltdør: deres bredder fra venstre, f.eks. 275 + 525 (med left eller right efter en bredde for dens hængsel), eller deres antal for lige brede fløje; tom eller 1 for én fløj
 Left edge from the left end of the wall (seen from inside) in mm	Venstre kant fra væggens venstre ende (set indefra) i mm
 Left edge in mm	Venstre kant i mm
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	Biblioteks-id eller navn 
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
 Line in the source language	Linje på kildesproget
 Line-to-line voltage in V	Spænding mellem faser i V
+Linked file, relative to the project folder or absolute	Tilknyttet fil, relativ til projektmappen eller absolut
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Tilknytter en fluidenhed til de elektriske enheder, der aktiverer eller overvåger den (erstatter tilknytningerne)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Tilknytter magnetventiler til spolen med samme nummer (-QM3 › -MB3) og kopierer funktionstekster mellem tilknyttede enheder
 List the busbar systems in the duct and rail totals too	Medtag også samleskinnesystemerne i summerne for kanaler og skinner
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Viser de projektoption
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Viser plugins' prompts: opgaver til en AI-assistent med deres parametre
 Lists the properties of an object with their values and where they come from	Viser et objekts egenskaber med deres værdier og deres oprindelse
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Viser egenskabsdefinitionerne (indbyggede og brugerdefinerede) med objektklasse, gruppe, type og enhed
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Viser referencetegningerne (DXF / DWG fra andre fag) for siderne og etagerne med deres placering og lag
 Lists the report blocks with their report, scheme, groups and generated pages	Viser rapportblokkene med deres rapport, skema, grupper og genererede sider
 Lists the report schemes (named report forms) with their settings	Viser rapportskemaerne (navngivne rapportformularer) med deres indstillinger
 Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Midten af solcellefeltet i bygningens plantegning (jordmonteret: i anlægget), z i mm
 Milling feed, mm/min	Fræsetilspænding, mm/min
 Mirror the symbol	Spejl symbolet
+Modification time of the linked file, seconds since 1970	Ændringstidspunkt for den tilknyttede fil, sekunder siden 1970
 Motions of the simulation	Simuleringens bevægelser
 Mounting height above the floor in mm (default: that of the part)	Monteringshøjde over gulvet i mm (standard: delens)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dets navn eller dets nummer i skabet (1 er det første)
@@ -633,6 +642,7 @@ No planned device {}	Ingen planlagt enhed {}
 No plot frame named {}	Ingen plotramme med navnet {}
 No potential definition {}	Ingen potentialedefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
+No reference drawing {}	Ingen referencetegning {}
 No routed item {}	Intet ført element {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Kun disse typer, adskilt af kommaer: page, function_text, text, description
 Only these pages (names separated by commas)	Kun disse sider (navne adskilt af kommaer)
 Only this part number	Kun dette artikelnummer
+Only those of this page	Kun dem på denne side
 Only wire, cable or tube	Kun wire, cable eller tube
 Only wires with this state: open, wired, changed or problem	Kun ledninger med denne tilstand: open, wired, changed eller problem
 Opaque background in the paper colour	Uigennemsigtig baggrund i papirfarven
@@ -826,6 +837,7 @@ Property key	Egenskabsnøgle
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskabsnøgler og værdier, f.eks. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Sættes foran numrene, f.eks. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sætter en enhed fra diagrammet i et skab (på monteringspladen, på en skinne der eller på døren): dens størrelse fra dens del, klikket på en skinne den passer på; placeret et andet sted før, flyttes den
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sætter en stikkontakt, en afbryder, en lampe, et varmelegeme, en samledåse eller en apparattilslutningsdåse til en beskyttelsesenhed i et rum ved et punkt i anlægget (en loftslampe i loftet der, alt andet på den nærmeste væg i dens monteringshøjde; uden for rummet på ydersiden af dens nærmeste væg) og i diagrammet: en ny enhed på gruppens installationsside med et kabel fra enheden før eller fra den angivne enhed; uden beskyttelsesenhed kun i rummet (data- og antennestik, røgalarmer)
 Quantity per end (default 1)	Antal pr. ende (standard 1)
 R/X ratio of the supply impedance	R/X-forhold for netimpedansen
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	Forsyningens mærkestrøm i A 
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Mærkeeffekt for den transformer, der forsyner nettet, i kVA (0: ingen, kortslutningsstrømmene er angivet)
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
+Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivelsesluftens relative luftfugtighed i % (0: ingen kontrol af kondensation)
 Release instead of freeze	Frigiv i stedet for at fastlåse
 Released pages keep their names: {}	Frigivne sider beholder deres navne: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Fjerner en parameter eller formel
 Removes a planned device from a segment	Fjerner en planlagt enhed fra et segment
 Removes a project function definition; its symbols go back to their built-in one	Fjerner en funktionsdefinition i projektet; dens symboler får igen den indbyggede
 Removes a project option; its content stays in the project	Fjerner en projektoption; dens indhold forbliver i projektet
+Removes a reference drawing from its page or level	Fjerner en referencetegning fra dens side eller etage
 Removes a report block; the pages it generated stay	Fjerner en rapportblok; de sider, den har genereret, bevares
 Removes a routing path or reservation	Fjerner en føringsvej eller reservation
 Removes a segment with everything below it	Fjerner et segment med alt under det
@@ -871,6 +885,7 @@ Renames the station	Omdøber stationen
 Repair the repairable findings	Reparér de fund, der kan repareres
 Replacement	Erstatning
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Erstatter tekst i frie tekster, funktionstekster, side-, enheds- og kabelbeskrivelser i hele projektet; frigivne sider bevares
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Erstatter tegningen i en referencetegning med en ny revision angivet som DXF-tekst: placeringen og de skiftede lag bevares (værktøjet reload_reference_drawings læser de tilknyttede filer)
 Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Gemmer elementer fra en
 Saves the planned devices of a segment as a template	Gemmer et segments planlagte enheder som en skabelon
 Saves the properties placed at a symbol as a placement scheme	Gemmer de egenskaber, der er placeret ved et symbol, som et placeringsskema
 Saw cut	Savsnit
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter af tegningen pr. millimeter af siden (1 under en etage)
 Second port as station:port	Anden port som station:port
 Seconds for the whole way (default: 1)	Sekunder for hele vejen (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsti, f.eks. Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Simulering: spændinger og strømme
 Single-line diagrams	Enstregsdiagrammer
 Single-line pages and their multi-line counterparts	Enstregede sider og deres flerstregede modstykker
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Størrelse på et symbol i symbolbiblioteket som faktor (1 = som tegnet); dets tekster beholder deres størrelse, og tilsluttede ledningsender følger med
+Size of the linked file in bytes	Den tilknyttede fils størrelse i byte
 Slot number	Slotnummer
 Smallest bend radius in mm	Mindste bøjningsradius i mm
 Smallest distance in mm	Mindste afstand i mm
@@ -1060,13 +1077,16 @@ The copies would leave the page	Kopierne ville komme uden for siden
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
+The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to
 The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsrække eller JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
 The format xlsx needs a path	Formatet xlsx kræver en sti
 The items would leave the page	Elementerne ville komme uden for siden
 The length must not be negative	Længden må ikke være negativ
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
+The linked file, relative to the project folder or absolute	Den tilknyttede fil, relativ til projektmappen eller absolut
 The message text, kept for the list of accepted messages	Meddelelsesteksten, der gemmes til listen over accepterede meddelelser
 The name must not be empty	Navnet må ikke være tomt
 The number of copies must be between 1 and 100	Antallet af kopier skal ligge mellem 1 og 100
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	Plugin-programmet 
 The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The program as Structured Text	Programmet som struktureret tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
+The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Øverste kant i ko
 Top edge on the face in mm	Øverste kant på fladen i mm
 Top edge on the mounting plate in mm	Øverste kant på monteringspladen i mm
 Translated line	Oversat linje
+Turn about the origin in degrees, counter-clockwise	Drejning om oprindelsen i grader, mod uret
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Drejning om lodret akse i grader, mod uret set ovenfra (90: fronterne vender mod højre)
 Two wires at a connection point share a twin ferrule	To ledere ved et tilslutningspunkt deler et dobbelt terminalrør
 Unit, e.g. A	Enhed, f.eks. A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Spænding, f.eks. 400 V AC
 What it is: motor, valve, sensor, …	Hvad det er: motor, ventil, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Hvad kredsen skal gøre, f.eks. en motorstarter med overbelastningsrelæ
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hvor kontaktspejle tegnes: symbol (under symbolet, standard) eller bottom (nederst på siden)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Hvor tegningens oprindelse ligger: x i mm af siden (af bygningen under en etage)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Hvor tegningens oprindelse ligger: y i mm af siden, nedad (z af bygningen under en etage)
 Which line the position is on: top (first), middle or bottom (last)	Hvilken linje positionen er på: top (første), middle eller bottom (sidste)
 Who accepted it	Hvem der har accepteret den
 Whole words only	Kun hele ord
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is the source language	{} er kildesproget
 {} must be at least {}	{} skal være mindst {}
 {} must be between {} and {}	{} skal ligge mellem {} og {}
+{} names several reference drawings; give its id	{} angiver flere referencetegninger; angiv dens id
 {} of job {} changed since the hand-off	{} i ordre {} er ændret siden overdragelsen
 {} segments need {} bends	{} afsnit kræver {} bukninger
 {} would stand outside the room {}	{} ville stå uden for rummet {}

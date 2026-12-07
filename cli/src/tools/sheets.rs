@@ -4,8 +4,7 @@
 use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::document;
-use openecraft_formats::dwg;
+use openecraft_dwg::dwg;
 use openecraft_core::forms::{self, FormItem, Picture};
 use openecraft_core::geom::p;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -104,7 +103,7 @@ fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => prj.pages.len() - 1,
     };
     let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let i = document::add_page(prj, after, file, &bytes);
+    let i = openecraft_core::ops::add_document_page(prj, after, file, &bytes);
     if let Some(d) = a.str("description") {
         prj.pages[i].description = d.into();
     }

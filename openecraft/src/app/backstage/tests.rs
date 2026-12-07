@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn start_draws_and_opening_the_chosen_example_replaces_the_project() {

@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_core::tables::TableKind;
 use openecraft_core::model::Project;
 
 fn frame(session: &mut Session, st: &mut TablesUi) -> TablesOut {

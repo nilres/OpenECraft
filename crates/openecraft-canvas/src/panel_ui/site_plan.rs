@@ -8,7 +8,7 @@ use egui::{pos2, vec2, Color32, Pos2, Rect, Stroke, Vec2};
 use openecraft_core::geom;
 use openecraft_core::model::Project;
 use openecraft_core::render::installation_plan as plan_page;
-use openecraft_core::render::Ink;
+use openecraft_core::render::{ref_drawing, Ink};
 use openecraft_core::panel::{self, buildings as bld, floorplan, plot, roofs, solar, stairs};
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -299,8 +299,35 @@ pub fn paint_scan(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SitePlan, bi:
     }
 }
 
+/// The reference drawings of the level of `plan` (none for all levels), under the rooms.
+fn paint_ref_drawings(painter: &egui::Painter, frame: &Frame, prj: &Project, plan: &SitePlan, dark: bool) {
+    let Some(lv) = bld::level_by_id(&prj.layout, plan.level).filter(|l| !l.ref_drawings.is_empty()) else { return };
+    let pal = crate::editor::Palette::new(dark);
+    let mut d = crate::editor::EguiDraw { painter, origin: frame.origin, zoom: frame.scale, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+    let to_plant = ref_drawing::building_to_plant(prj, plan.level);
+    for r in &lv.ref_drawings {
+        ref_drawing::draw(&mut d, r, &ref_drawing::Affine::of(r).then(&to_plant), false);
+    }
+}
+
+/// The corners of the reference drawings of the level `level` in the plant.
+fn ref_drawing_corners(prj: &Project, level: u64) -> Vec<[f32; 2]> {
+    let Some(lv) = bld::level_by_id(&prj.layout, level) else { return Vec::new() };
+    let to_plant = ref_drawing::building_to_plant(prj, level);
+    lv.ref_drawings
+        .iter()
+        .filter_map(|r| {
+            let g = openecraft_core::ref_drawing::geometry(r);
+            let b = ref_drawing::Affine::of(r).then(&to_plant).rect(&g.as_ref().as_ref().ok()?.bounds);
+            Some([[b.min.x, b.min.y], [b.max.x, b.max.y]])
+        })
+        .flatten()
+        .collect()
+}
+
 /// The site plan of level `level` of building `bi`, fitted to the level: its rooms and
-/// the floor plan on paper under it (all of the plant for no level).
+/// the floor plan on paper and the reference drawings under it (all of the plant for no
+/// level).
 pub fn level_plan(prj: &Project, bi: usize, level: u64) -> SitePlan {
     let mut plan = SitePlan { building: Some(bi), level, ..Default::default() };
     if level == 0 {
@@ -309,6 +336,7 @@ pub fn level_plan(prj: &Project, bi: usize, level: u64) -> SitePlan {
     let poses = panel::site_poses(prj);
     let mut pts: Vec<[f32; 2]> = room_outlines(prj, &poses).into_iter().filter(|(ri, _)| prj.layout.enclosures[*ri].level == level).flat_map(|r| r.1).collect();
     pts.extend(floor_plan_corners(prj, bi, level).map(|c| c.1).into_iter().flatten());
+    pts.extend(ref_drawing_corners(prj, level));
     if !pts.is_empty() {
         let (lo, hi) = panel::bounds(&pts);
         plan.extent = Some(([lo[0] - 1000.0, lo[1] - 1000.0], [hi[0] + 1000.0, hi[1] + 1000.0]));
@@ -442,8 +470,9 @@ pub fn paint(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SitePlan, pointer:
     let scale = frame.scale;
     let at = |q: [f32; 2]| -> Pos2 { frame.at(q) };
     paint_floor_plan(ui, &painter, &frame, prj, plan);
+    paint_ref_drawings(&painter, &frame, prj, plan, visuals.dark_mode);
     let plot = &layout.plot;
-    if rooms.is_empty() && plot.is_default() && !layout.buildings.iter().any(|b| b.levels.iter().any(|l| l.plan.is_some())) {
+    if rooms.is_empty() && plot.is_default() && !layout.buildings.iter().any(|b| b.levels.iter().any(|l| l.plan.is_some() || !l.ref_drawings.is_empty())) {
         painter.text(size.center_top() + vec2(0.0, 24.0), egui::Align2::CENTER_CENTER, tr("No rooms in the plant yet"), egui::FontId::proportional(13.0), weak);
     }
     // The plot boundary below everything, with its corners, name and area.
