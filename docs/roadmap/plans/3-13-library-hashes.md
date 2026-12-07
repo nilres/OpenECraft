@@ -321,7 +321,7 @@ the editor, the session crate and the command line keep one per open project; `c
 - a reclone: the folder deleted and cloned again at the same place continues `seq` above its segments; with the
   computer record deleted too, `seq` still continues above every line of that working copy; a folder copied by hand
   gets a new `copy`;
-- two writers on one `MemoryFs` that interleave reading, adding and writing keep both lines; a lock left behind is
+- two writers on one `MemoryFs` that interleave reading, adding and writing keep both lines; a lock held by another writer is
   waited for, and one older than 30 s is taken over and reported; a line that cannot be written is written by the
   next save, and pending lines are written when the session closes;
 - Save as and an import from `.oec` write no history and no entries, and the first change of an item there names
