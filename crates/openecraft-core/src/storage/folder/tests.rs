@@ -688,9 +688,10 @@ fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
     let prj = with_document();
     let old = crate::storage::layout_2_files(&prj);
     let (read, _) = join(&old).unwrap();
-    // Not the pages and the index: a page file before layout 4 holds the graphics of the page too.
+    // Not the pages, the index and the grouped records: a page file before layout 4 holds the
+    // graphics of the page too, a group file is read as one record before layout 5.
     let mut records = split(&read).unwrap();
-    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX);
+    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX && crate::storage::group_kind(name).is_none());
     assert!(!reformed(&old).is_empty() && reformed(&old) == records);
     // Files of this layout are in their form.
     assert!(reformed(&split(&prj).unwrap()).is_empty());
@@ -798,6 +799,83 @@ fn a_page_file_of_layout_3_another_program_changed_is_not_hidden_by_a_graphics_f
     let files = read(&index).unwrap();
     assert!(files[&other] == their_page && !files.contains_key(&crate::storage::graphics::path(theirs.pages[1].id)), "nothing was written");
     assert!(open(&index).unwrap().0.pages[1].shapes[0].dashed);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The demo with the cables -W1 and -W2 of client 0, both in the group file `0.0-15`.
+fn with_two_cables() -> Project {
+    let mut prj = demo_project();
+    prj.cables.clear();
+    for counter in 1..=2 {
+        prj.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_group_file_another_program_changed_is_merged_cable_by_cable() {
+    let dir = temp_dir("folder-group-merge");
+    let index = dir.join("p.oecp");
+    let prj = with_two_cables();
+    let mut tracked = None;
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    // Another program changes cable 2 ...
+    let mut theirs = prj.clone();
+    theirs.cables[1].description = "Theirs".into();
+    let group = "data/cables/0.0-15.json";
+    change(&dir.join(group), &split(&theirs).unwrap()[group]);
+    // ... and we change cable 1 of the same file: both edits are in it, the project reads theirs again.
+    let mut ours = prj.clone();
+    ours.cables[0].description = "Ours".into();
+    let saved = save_tracked(&index, &ours, &mut tracked).unwrap();
+    assert_eq!(saved.foreign, 1);
+    assert!(tracked.as_ref().unwrap().foreign().contains(group));
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.cables[0].description.as_str(), now.cables[1].description.as_str()), ("Ours", "Theirs"));
+    // The next save keeps their edit too.
+    ours.cables[0].length = 3.0;
+    save_tracked(&index, &ours, &mut tracked).unwrap();
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.cables[0].length, now.cables[1].description.as_str()), (3.0, "Theirs"));
+    // One cable changed by both is a file changed by both.
+    let mut both = now.clone();
+    both.cables[1].description = "Ours too".into();
+    let mut again = now.clone();
+    again.cables[1].description = "Theirs again".into();
+    let (opened, _, read) = open_tracked(&index).unwrap();
+    assert!(opened == now);
+    let mut tracked = Some(read);
+    save_tracked(&index, &opened, &mut tracked).unwrap();
+    change(&dir.join(group), &split(&again).unwrap()[group]);
+    assert!(save_tracked(&index, &both, &mut tracked).unwrap_err().contains(group));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_save_without_stamps_keeps_a_large_cable_in_the_file_of_its_own() {
+    let dir = temp_dir("folder-unknown-alone");
+    let index = dir.join("p.oecp");
+    let mut prj = with_two_cables();
+    prj.cables[1].description = "x".repeat(70 * 1024);
+    save(&index, &prj).unwrap();
+    let alone = crate::storage::alone_path("data/cables", prj.cables[1].id);
+    assert!(dir.join(&alone).exists());
+    // A session restored without its stamps knows the file of its own from the folder: the
+    // project as it is saved is the same as its files.
+    let mut tracked = Some(Tracked::unknown(&index));
+    assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap(), Saved::default());
+    // The cable shrunk to 56 KB stays in that file, not a second copy in the group file.
+    prj.cables[1].description = "x".repeat(56 * 1024);
+    let saved = save_tracked(&index, &prj, &mut tracked).unwrap();
+    assert_eq!(saved, Saved { changed: 1, foreign: 0 });
+    assert!(dir.join(&alone).exists());
+    let (now, _) = open(&index).unwrap();
+    assert!(now == prj, "the cable once");
+    // Without the stamps, a changed cable is a file that differs: refused, named by its own file.
+    prj.cables[1].description = "y".repeat(56 * 1024);
+    let mut unknown = Some(Tracked::unknown(&index));
+    let err = save_tracked(&index, &prj, &mut unknown).unwrap_err();
+    assert!(err.contains(&alone), "{err}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

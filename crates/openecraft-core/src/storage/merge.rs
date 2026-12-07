@@ -5,7 +5,8 @@
 //! The JSON is merged record by record instead of line by line: fields of a record,
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
-//! of one, do not conflict. What both sides changed differently is a conflict: the
+//! of one, do not conflict; nor do two who changed different records of one group file
+//! (`data/cables/0.16-31.json`). What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
 //! Object ids are not coordinated between branches: two sides that each added an
@@ -15,6 +16,7 @@
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
+use super::Group;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use serde::de::DeserializeOwned;
@@ -46,9 +48,17 @@ fn through_of(path: &str) -> Option<Through> {
             _ => None,
         };
     }
-    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`).
+    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`); the records of a
+    // grouped kind in its group files (`data/<kind>/<range>.json`, [`group_file`]).
     if parts.len() < data + 3 {
         return None;
+    }
+    if parts.len() == data + 3 {
+        match parts[data + 1] {
+            "cables" => return Some(through::<Group<Cable>>),
+            "harnesses" => return Some(through::<Group<Harness>>),
+            _ => {}
+        }
     }
     Some(match parts[data + 1] {
         "baselines" => through::<Baseline>,
@@ -118,9 +128,25 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
-    let (base, ours, theirs) = (base_node, ours_node, theirs_node);
+    // A group file new on both sides holds the records each side added to its range.
+    let group = group_file(path);
+    let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
+    let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
+    // The order of a grouped kind of a side before layout 5 names the records by the number of
+    // their id: in the form of this layout (`client.counter`) for the merge.
+    let older_orders = if group_order(path) {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let older: Vec<bool> = sides.iter().map(|side| numbered_order(side)).collect();
+        let mixed = older.iter().any(|o| *o) && sides.iter().any(|side| keyed_order(side));
+        if mixed {
+            sides.iter_mut().for_each(|side| to_keys(side));
+        }
+        mixed.then(|| (older[older.len() - 2], older[older.len() - 1]))
+    } else {
+        None
+    };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
+    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
     // order is merged as a record: `m.index` stays off for it).
     if m.index || name == "project.json" {
@@ -160,12 +186,65 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // A record a side before layout 5 removed is still in the group file of the side of this
+    // layout: a conflict, so that the removal is not lost without a word.
+    if let (Some((ours_older, theirs_older)), Some(Node::List(base_keys))) = (older_orders, &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        for key in base_keys {
+            let lost = |older: &Node, is_older: bool, newer: &Node, is_newer: bool| is_older && !is_newer && !has(older, key) && has(newer, key);
+            if lost(&ours, ours_older, &theirs, theirs_older) || lost(&theirs, theirs_older, &ours, ours_older) {
+                if let Node::Value(Value::String(key)) = key {
+                    m.conflicts.push(format!("[{key}]"));
+                }
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     // Written by the model type again: the defaults left out, the keys in the writer's order.
     let merged = through.filter(|_| typed).and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
     Ok(Merged { content: written(&merged), conflicts: m.conflicts })
+}
+
+/// The file is a group file of a grouped kind, or the file of a large record of one
+/// (`data/cables/0.16-31.json`, `data/cables/0.52.json`): records keyed by id.
+fn group_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is the order of a grouped kind (`data/cables/order.json`).
+fn group_order(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// An order that names records by the number of their id (a grouped kind before layout 5).
+fn numbered_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if !key.contains('.') && key.parse::<u64>().is_ok())))
+}
+
+/// An order that names records by `client.counter`.
+fn keyed_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('.'))))
+}
+
+/// The order with every number of an id written as `client.counter`.
+fn to_keys(node: &mut Node) {
+    if let Node::List(list) = node {
+        for key in list.iter_mut() {
+            if let Node::Value(Value::String(text)) = key {
+                if let Ok(id) = text.parse::<u64>() {
+                    *text = super::id_key(id);
+                }
+            }
+        }
+    }
 }
 
 /// The layout an index names.
@@ -229,6 +308,8 @@ struct Merge {
     order: bool,
     /// The file is the index: its `pages` are the order of the pages.
     index: bool,
+    /// The file is a group file: its entries are records ([`group_file`]).
+    group: bool,
     /// Path to what is merged.
     at: Vec<String>,
     conflicts: Vec<String>,
@@ -260,7 +341,9 @@ impl Merge {
                     _ => Vec::new(),
                 };
                 let sep = if self.at.is_empty() { "" } else { "." };
-                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), false))
+                // The records of a group file: the same id added on both sides is two objects.
+                let records = self.group && self.at.is_empty();
+                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), records))
             }
             (Node::List(o), Node::List(t)) => {
                 let base_list = match base {

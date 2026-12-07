@@ -526,19 +526,26 @@ impl ProjectFolder {
         let mut prj = prj.clone();
         prj.sync_device_ids();
         prj.format = prj.file_format();
-        let mut files = storage::split(&prj)?;
+        let (dir, fs) = (self.dir(), &*self.fs);
+        // A large record keeps the file of its own it has (`storage::split_in`).
+        let mut files = storage::split_in(&prj, &|name| fs.is_file(&dir.join(disk_name(name))))?;
         library::extract(&mut files)?;
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now());
-        let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
         // The graphics file of a page that stays stays too (`storage::graphics::stay`).
         let pages: Vec<String> = walk(fs, &dir.join("pages")).iter().map(|path| rel_path(dir, path)).collect();
         let stay = storage::graphics::stay(&pages, &files);
         files.extend(stay);
+        // A group file whose last record went stays, empty (`storage::emptied_groups`).
+        let data: Vec<String> = walk(fs, &dir.join("data")).iter().map(|path| rel_path(dir, path)).collect();
+        let emptied = storage::emptied_groups(&data, &files);
+        files.extend(emptied);
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
+        let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter(), &files, &mut saved);
+        files.retain(|name, _| !storage::group_kind(name).is_some_and(|kind| held.contains(kind)));
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
@@ -559,12 +566,16 @@ impl ProjectFolder {
                     continue;
                 }
                 let named = if top == DOCUMENTS { format!("{EMBEDDED}{}", &rel[DOCUMENTS.len() + 1..]) } else { rel.clone() };
+                if storage::group_kind(&rel).is_some_and(|kind| held.contains(kind)) {
+                    continue;
+                }
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) {
-                    let known = match seen.get(&rel) {
-                        Some(h) if top == DOCUMENTS => h.is_empty(),
-                        Some(h) => fs.read(&path).is_ok_and(|old| *h == storage::sha256(&old)),
-                        None => false,
-                    };
+                    let known = same.contains(&rel)
+                        || match seen.get(&rel) {
+                            Some(h) if top == DOCUMENTS => h.is_empty(),
+                            Some(h) => fs.read(&path).is_ok_and(|old| *h == storage::sha256(&old)),
+                            None => false,
+                        };
                     if known && fs.remove_file(&path).is_ok() {
                         seen.remove(&rel);
                         saved.changed += 1;
@@ -618,6 +629,13 @@ impl ProjectFolder {
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
+        // The empty group files of a kind that has no records left go with its order.
+        removed.extend(storage::groups_of_emptied_kinds(seen.keys(), &changes.removed, &records));
+        // Record files of an older layout another program changed (`ungrouped_foreign`).
+        let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
+        let grouped_held = |name: &str| storage::group_kind(name).is_some_and(|kind| held.contains(kind));
+        records.retain(|name, _| !grouped_held(name));
+        removed.retain(|name| !grouped_held(name));
         let all = [&changes.pages, &records, &changes.files];
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
@@ -627,15 +645,22 @@ impl ProjectFolder {
                 saved.foreign += 1;
                 continue;
             }
+            // A group file another program changed: merged record by record.
+            if let Some(merged) = merged_group(fs, dir, name, content, &seen, changes.bases.get(name)) {
+                write_atomic(fs, &dir.join(disk_name(name)), &merged)?;
+                saved.changed += 1;
+                continue;
+            }
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
         }
         for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
-            let known = match (seen.get(&rel), fs.read(&path)) {
-                (Some(h), Ok(old)) => *h == storage::sha256(&old),
-                _ => false,
-            };
+            let known = same.contains(&rel)
+                || match (seen.get(&rel), fs.read(&path)) {
+                    (Some(h), Ok(old)) => *h == storage::sha256(&old),
+                    _ => false,
+                };
             if known && fs.remove_file(&path).is_ok() {
                 seen.remove(&rel);
                 saved.changed += 1;
@@ -689,7 +714,8 @@ impl ProjectFolder {
             prj.baselines.clear();
             prj.wiring_marks.clear();
         }
-        let mut split = storage::split(&prj)?;
+        // The files as the folder has them: a large record in the file of its own it has there.
+        let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
         let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
@@ -826,10 +852,11 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
-/// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4). A save
-/// or commit of an older folder raises it and writes every file: the versions before do
-/// not take the files of this one.
-const FOLDER_LAYOUT: u32 = 7;
+/// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
+/// and harnesses in group files by id (split layout 5). A save or commit of an older
+/// folder raises it and writes every file: the versions before do not take the files of
+/// this one.
+const FOLDER_LAYOUT: u32 = 8;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -867,6 +894,49 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
     }
     seen.insert(rel, new);
     Ok(())
+}
+
+/// The record files of an older layout (`data/cables/<x>/<id>.json`) among `names` that another
+/// program changed or wrote since this process saw the folder, measured against the files `files`
+/// a write puts there (`storage::ungrouped`): the kinds whose files the write leaves as they are,
+/// as one such file holds a record with other values than its group file would (removing the
+/// old file would lose them, keeping it beside the group file would read the record twice), and
+/// the files that hold what their group file holds (removed as if they were known). The files
+/// of the kinds held back count as foreign in `saved`.
+fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Seen, names: impl Iterator<Item = &'a String>, files: &Files, saved: &mut Saved) -> (BTreeSet<&'static str>, BTreeSet<String>) {
+    let (mut held, mut same) = (BTreeSet::new(), BTreeSet::new());
+    for name in names.filter(|name| storage::ungrouped_file(name)) {
+        let Ok(content) = fs.read(&dir.join(disk_name(name))) else { continue };
+        if seen.get(name) == Some(&storage::sha256(&content)) {
+            continue;
+        }
+        match storage::ungrouped(name, &content, files) {
+            Some(storage::Ungrouped::Same) => {
+                same.insert(name.clone());
+            }
+            Some(storage::Ungrouped::Other) => {
+                held.extend(storage::group_kind(name));
+                saved.foreign += 1;
+            }
+            _ => {}
+        }
+    }
+    (held, same)
+}
+
+/// The group file `name` merged record by record (`storage::merge`) when another program changed
+/// it since this process saw it: ours (`content`) and theirs (on disk) from `base` (the file as
+/// the store held it). None: not changed by another program, or one record changed on both sides
+/// (the file is kept as theirs and counted, as every file of another program).
+fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &Seen, base: Option<&Vec<u8>>) -> Option<Vec<u8>> {
+    storage::group_kind(name)?;
+    let rel = disk_name(name);
+    let theirs = fs.read(&dir.join(&rel)).ok()?;
+    if theirs == content || seen.get(&rel) == Some(&storage::sha256(&theirs)) {
+        return None;
+    }
+    let merged = storage::merge::merge_file(name, base.map(Vec::as_slice).unwrap_or_default(), content, &theirs).ok()?;
+    merged.conflicts.is_empty().then_some(merged.content)
 }
 
 /// Whether `name` is the graphics file of a page whose file another program changed (and the
