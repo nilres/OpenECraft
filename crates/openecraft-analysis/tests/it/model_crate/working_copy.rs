@@ -295,10 +295,10 @@ fn a_clash_on_pull_renumbers_the_local_copy_and_the_merge_succeeds() {
     // B pushed first; A pulls: the clash is found before the merge.
     let theirs = join(&split(&b).unwrap()).unwrap().0;
     let pushed = join(&base).unwrap().0;
-    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), Some(number));
-    assert_eq!(clash(&b, &theirs, &two.id_in(KEY)), None, "their own number");
-    let done = a.resolve_clash(&theirs, Some(&pushed), &one, KEY).unwrap();
-    assert_eq!(done.from, number);
+    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), vec![number]);
+    assert_eq!(clash(&b, &theirs, &two.id_in(KEY)), Vec::<u16>::new(), "their own number");
+    let done = a.resolve_clash(&theirs, Some(&pushed), &one, KEY).unwrap().unwrap();
+    assert_eq!(done.from, [number]);
     assert_ne!(done.to, number);
     assert!(theirs.clients.get(done.to).is_none());
     assert_eq!(done.ids.len(), 6, "the page, its three texts, the enclosure and its page");
@@ -324,7 +324,7 @@ fn a_clash_on_pull_renumbers_the_local_copy_and_the_merge_succeeds() {
     assert_eq!(merged.clients.get(done.to).map(|c| c.computer.clone()), Some(one.id_in(KEY)));
     assert_eq!(merged.pages.iter().find(|p| p.id == page).and_then(|p| p.kind.enclosure()), Some(enclosure));
     // After the merge the clash is gone, and a reclone finds the new number.
-    assert_eq!(clash(&a, &merged, &one.id_in(KEY)), None);
+    assert_eq!(clash(&a, &merged, &one.id_in(KEY)), Vec::<u16>::new());
     assert_eq!(checkout(&split(&merged).unwrap(), &one, 5).client, done.to);
 }
 
@@ -338,19 +338,19 @@ fn objects_that_were_pushed_keep_their_ids_and_no_clash_is_no_change() {
     let mut a = shared.clone();
     add(&mut a, "A", 1);
     let before = a.clone();
-    assert_eq!(a.resolve_clash(&shared, Some(&shared), &one, KEY), None);
+    assert_eq!(a.resolve_clash(&shared, Some(&shared), &one, KEY), Ok(None));
     assert_eq!(a, before);
     // Their side lost our client file but holds objects of the number we do not have (a
     // copy that ran without a record): a clash; what the base holds keeps its id.
     let mut theirs = shared.clone();
     theirs.clients.0.retain(|c| c.number != a.client);
     theirs.pages.push(Page::new(make(a.client, 50), "T", "T", PageKind::Schematic));
-    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), Some(a.client));
-    let done = a.resolve_clash(&theirs, Some(&shared), &one, KEY).unwrap();
+    assert_eq!(clash(&a, &theirs, &one.id_in(KEY)), vec![a.client]);
+    let done = a.resolve_clash(&theirs, Some(&shared), &one, KEY).unwrap().unwrap();
     assert!(pushed.iter().all(|id| a.object_ids().contains(id) && !done.ids.contains_key(id)));
     assert_eq!(done.ids.len(), 2, "the page and the text made after the push");
     // Client 0, a project from before client numbers, never clashes.
-    assert_eq!(clash(&demo_project(), &theirs, &one.id_in(KEY)), None);
+    assert_eq!(clash(&demo_project(), &theirs, &one.id_in(KEY)), Vec::<u16>::new());
 }
 
 #[test]
@@ -486,4 +486,116 @@ fn a_project_saved_as_a_new_project_is_client_0_again() {
     assert!(!split(&copy).unwrap().contains_key("data/next_id.json"));
     assert!(split(&new).unwrap().contains_key("data/next_id.json"), "the counter is in the files, not in the record");
     assert!(matches!(demo_project().as_new_project(), std::borrow::Cow::Borrowed(_)));
+}
+
+/// The projects of two computers that took the same number (`random` picks it), and the
+/// common ancestor.
+fn same_number(random: u64) -> (Project, Project, Project) {
+    let base = split(&demo_project()).unwrap();
+    let (a, b) = (checkout(&base, &computer(1), random), checkout(&base, &computer(2), random));
+    assert_eq!(a.client, b.client);
+    (join(&base).unwrap().0, a, b)
+}
+
+#[test]
+fn texts_and_property_values_that_look_like_ids_stay_and_make_no_clash() {
+    use openecraft_core::model::{prop_value::PropValue, properties::PropId};
+    // An IMEI: as a number it would be an id of client 2.
+    const IMEI: u64 = 356_938_035_643_809;
+    assert_eq!(openecraft_core::objectid::client_of(IMEI), 2);
+    let (base, mut a, mut b) = same_number(1);
+    assert_eq!(a.client, 2);
+    let page = add(&mut a, "A", 1)[0];
+    a.pages.last_mut().unwrap().texts[0].text = IMEI.to_string();
+    a.property_rows.set(page, PropId(7), 0, Some(PropValue::Int(IMEI as i64)));
+    a.property_rows.set(page, PropId(8), 0, Some(PropValue::Text(IMEI.to_string())));
+    // Their side registers no number 2 but holds the same text and value: no clash.
+    let mut theirs = base.clone();
+    let id = theirs.new_id();
+    let mut t = Page::new(id, "T", "T", PageKind::Schematic);
+    t.texts.push(TextItem { id: theirs.new_id(), text: IMEI.to_string(), ..Default::default() });
+    theirs.pages.push(t);
+    theirs.property_rows.set(id, PropId(7), 0, Some(PropValue::Int(IMEI as i64)));
+    assert!(clash(&a, &theirs, &computer(1).id_in(KEY)).is_empty());
+    // A real clash: the page is renumbered, its text and values stay as they were.
+    add(&mut b, "B", 0);
+    let done = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    assert!(!done.ids.contains_key(&IMEI));
+    assert_eq!(done.ids.len(), 2, "the page and its text");
+    let page = done.ids[&page];
+    let renumbered = a.pages.iter().find(|p| p.id == page).unwrap();
+    assert_eq!(renumbered.texts[0].text, IMEI.to_string());
+    assert_eq!(a.property_rows.get(page, PropId(7), 0), Some(&PropValue::Int(IMEI as i64)));
+    assert_eq!(a.property_rows.get(page, PropId(8), 0), Some(&PropValue::Text(IMEI.to_string())));
+}
+
+#[test]
+fn a_resolve_undone_is_found_and_resolved_again_under_the_same_number() {
+    let (base, mut a, mut b) = same_number(100);
+    let number = a.client;
+    add(&mut a, "A", 1);
+    add(&mut b, "B", 1);
+    let mut history = History::new(&a);
+    let first = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    history.track(&a, true);
+    history.undo(&mut a);
+    // The old ids and the registration of the number given up are back.
+    assert!(a.object_ids().iter().any(|id| openecraft_core::objectid::client_of(*id) == number));
+    assert_eq!(clash(&a, &b, &computer(1).id_in(KEY)), vec![number]);
+    let again = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    assert_eq!(again.to, first.to, "the number the computer took before");
+    assert!(a.clients.get(number).is_none());
+    assert!(a.object_ids().iter().all(|id| openecraft_core::objectid::client_of(*id) != number));
+    assert!(unique(&a));
+}
+
+#[test]
+fn a_number_the_other_side_registers_to_this_computer_is_taken_again() {
+    let (base, mut a, mut b) = same_number(100);
+    add(&mut a, "A", 1);
+    // Another clone on this computer resolved first and pushed: its number is in their files.
+    b.clients.add(Client { number: 40, name: NAME.into(), computer: computer(1).id_in(KEY) });
+    let done = a.resolve_clash(&b, Some(&base), &computer(1), KEY).unwrap().unwrap();
+    assert_eq!(done.to, 40);
+    assert_eq!(a.clients.0.iter().filter(|c| c.computer == computer(1).id_in(KEY)).count(), 1);
+}
+
+#[test]
+fn a_clash_that_cannot_be_resolved_is_an_error() {
+    let (base, mut a, b) = same_number(100);
+    // Every number taken: none is left.
+    let mut full = b.clone();
+    for number in 1..=MAX_NUMBER {
+        if full.clients.get(number).is_none() {
+            full.clients.add(Client { number, name: "x".into(), computer: "other".into() });
+        }
+    }
+    let err = a.clone().resolve_clash(&full, Some(&base), &computer(1), KEY).unwrap_err();
+    assert!(err.contains("No client number is left"), "{err}");
+    // An ID of no computer of the project, or none.
+    assert!(a.resolve_clash_as(&b, Some(&base), "", &BTreeMap::new()).is_err());
+    assert!(a.resolve_clash_as(&b, Some(&base), "not registered", &BTreeMap::new()).is_err());
+}
+
+#[test]
+fn a_program_that_goes_on_as_a_number_given_up_stops_writing() {
+    let (file, fail) = (Arc::default(), Arc::default());
+    let me = computer(1);
+    let mut editor = Installed::new(me.clone(), Some(shared(&file, &fail)));
+    let mut cli = Installed::new(me, Some(shared(&file, &fail)));
+    let base = split(&demo_project()).unwrap();
+    let mut open = join(&base).unwrap().0;
+    open.work_with(&mut editor, KEY);
+    let number = open.client;
+    // The command line resolves a clash and gives the number up.
+    cli.retire(KEY, &[number]).unwrap();
+    add(&mut open, "E", 0);
+    let err = editor.keep(&open, KEY).unwrap_err();
+    assert!(err.contains(&number.to_string()), "{err}");
+    // Opened again, the copy does not take the number again.
+    let mut again = join(&base).unwrap().0;
+    again.work_with(&mut editor, KEY);
+    assert_ne!(again.client, number);
+    // The record of a version before keeps nothing given up.
+    assert!(Computer::parse(Some(br#"{ "id": "abc" }"#)).unwrap().retired.is_empty());
 }

@@ -99,7 +99,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "resolve_client_clash",
-        help: tr_const!("Before a pull or merge of a project folder in git: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed, with every reference to them; commit the changed files, then merge"),
+        help: tr_const!("Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base does not have), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)"),
         params: &[optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)"))],
         needs_project: true,
         run: resolve_client_clash,
@@ -323,7 +323,7 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     let theirs = read(Path::new(a.req("theirs")))?;
     let ours_bytes = read(ours)?;
     if let Some(number) = merge::client_clash(name, &ours_bytes, &theirs) {
-        return Err(tr_fmt!("Client number {} was taken by another working copy too: abort the merge, run resolve_client_clash, commit and merge again", number));
+        return Err(tr_fmt!("Client number {} was taken by another working copy too: abort the merge, run resolve_client_clash, commit and merge again (a merge, not a rebase: git pull --no-rebase)", number));
     }
     let merged = merge::merge_file(name, &read(Path::new(a.req("base")))?, &ours_bytes, &theirs)?;
     write(ours, &merged.content)?;
@@ -335,20 +335,44 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let computer = working_copy::with_installed(|record| record.computer().clone()).ok_or_else(|| tr("This computer keeps no record of its working copies"))?;
-    resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)
+    // A record of this run alone names no number of the files: the clash cannot be told.
+    let computer = working_copy::with_installed(|record| record.keeps().then(|| record.computer().clone())).flatten().ok_or_else(|| tr("This computer keeps no record of its working copies"))?;
+    let out = resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)?;
+    if let (Some(from), Some(key)) = (out["from"].as_array(), s.path.as_deref().and_then(layout::project_key)) {
+        let from: Vec<u16> = from.iter().filter_map(|n| n.as_u64()).map(|n| n as u16).collect();
+        working_copy::with_installed(|record| record.retire(&key, &from)).transpose()?;
+    }
+    Ok(out)
 }
 
-/// [`resolve_client_clash`] of the open project folder with the revision `rev` of its git
-/// repository, as the working copy of `computer`.
+/// [`resolve_client_clash`] of the open project folder or split project with the revision
+/// `rev` of its git repository, as the working copy of `computer`.
 pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_copy::Computer) -> Result<Value, String> {
-    let manifest = s.path.clone().filter(|p| layout::is_manifest(p)).ok_or_else(|| tr("The project is not a project folder"))?;
-    let key = layout::project_key(&manifest).ok_or_else(|| tr("The project is not a project folder"))?;
-    let dir = manifest.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
-    let theirs = layout::read_files(&git_files(dir, rev)?)?;
-    let base = match git(dir, &["merge-base", "HEAD", rev], None) {
-        Ok(out) => Some(git_files(dir, String::from_utf8_lossy(&out).trim())?).filter(|files| !files.is_empty()).map(|files| layout::read_files(&files)).transpose()?,
-        Err(_) => None,
+    let entry = s.path.clone().filter(|p| layout::is_manifest(p) || is_split_index(p)).ok_or_else(|| tr("The project is not a project folder or split project"))?;
+    let key = layout::project_key(&entry).ok_or_else(|| tr("The project is not a project folder or split project"))?;
+    let dir = entry.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    let name = entry.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    // The files of the work tree would hold what a merge under way already brought in.
+    for head in ["MERGE_HEAD", "REBASE_HEAD", "CHERRY_PICK_HEAD"] {
+        if git_status(dir, &["rev-parse", "-q", "--verify", head])?.0 == 0 {
+            return Err(tr("A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash").into());
+        }
+    }
+    for state in ["rebase-merge", "rebase-apply"] {
+        let path = String::from_utf8_lossy(&git(dir, &["rev-parse", "--git-path", state], None)?).trim().to_string();
+        if dir.join(&path).exists() {
+            return Err(tr("A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash").into());
+        }
+    }
+    if String::from_utf8_lossy(&git(dir, &["rev-parse", "--is-shallow-repository"], None)?).trim() == "true" {
+        return Err(tr("The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)").into());
+    }
+    let theirs = layout::read_files(&name, &git_files(dir, rev)?)?;
+    let base = match git_status(dir, &["merge-base", "HEAD", rev])? {
+        (0, out, _) => Some(git_files(dir, String::from_utf8_lossy(&out).trim())?).filter(|files| files.contains_key(&name)).map(|files| layout::read_files(&name, &files)).transpose()?,
+        // No common ancestor: nothing was shared.
+        (1, out, err) if out.is_empty() && err.is_empty() => None,
+        (_, _, err) => return Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
     };
     let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.to_json()).map_err(|e| e.to_string());
     let args = json!({
@@ -359,6 +383,12 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
     });
     let command = s.plugins.command("renumber_working_copy").cloned().ok_or_else(|| tr("The plugin Project management is switched off").to_string())?;
     s.run_command(&command, args.as_object().unwrap_or(&serde_json::Map::new()))
+}
+
+/// Runs git in `dir`: its exit code, output and error output.
+fn git_status(dir: &Path, args: &[&str]) -> Result<(i32, Vec<u8>, Vec<u8>), String> {
+    let out = std::process::Command::new("git").arg("-C").arg(dir).args(args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    Ok((out.status.code().unwrap_or(-1), out.stdout, out.stderr))
 }
 
 /// Runs git in `dir` with `input` on its standard input; its output, or what it said.

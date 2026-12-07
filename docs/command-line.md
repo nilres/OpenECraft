@@ -137,13 +137,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
-  Two working copies of a project folder that took the same client number before either
-  pushed clash: the driver fails on its client file (`data/clients/<n>.json`) and names
-  `resolve_client_clash`. Run it before the merge (`git merge --abort` first if one
-  started): `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  Two working copies of a project folder or split project that took the same client
+  number before either pushed clash: the driver fails on its client file
+  (`data/clients/<n>.json`) and names `resolve_client_clash`. Run it before the merge,
+  after `git fetch` (`git merge --abort` first if one started; it refuses while a merge,
+  rebase or cherry-pick is under way):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (default: the upstream branch) gives this copy a new client number and renumbers its
-  objects the other side does not have, with every reference to them; commit the changed
-  files and merge again. Objects that were pushed keep their ids.
+  objects that were not pushed (that the merge base does not have), with every reference
+  to them; texts and property values stay as they are. Commit the changed files and merge
+  again with a merge, not a rebase (`git pull --no-rebase`): a rebase replays the commits
+  from before the renumbering. Objects that were pushed keep their ids. The number given
+  up is marked in the computer's record: an editor or MCP session still open on the
+  project stops saving new objects under it; open the project there again.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
@@ -180,11 +186,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   written (no data folder, a browser that keeps no storage), a run takes an unused
   number for itself and registers none.
   - Two computers that picked the same number before either pushed (about 1 in 63 for
-    two copies) meet in a merge conflict of `data/clients/<n>.json`. The local copy is
-    not renumbered yet: close the project in the editor and end any MCP session on it,
-    abort the merge (`git merge --abort`), reset the branch to the one pulled, open the
-    project again and make the local changes again; the computer then takes another
-    number.
+    two copies) clash in a merge: the merge driver fails on `data/clients/<n>.json` and
+    names `resolve_client_clash`, which renumbers the local copy before the merge (see
+    the merge driver above).
   - Two copies of one project edited at the same time on one computer (two clones or
     worktrees open in two editors, or the editor and an MCP session) share its number
     and can give the same ids. Run `openecraft-cli -p plant/plant.oecp check_project_data`

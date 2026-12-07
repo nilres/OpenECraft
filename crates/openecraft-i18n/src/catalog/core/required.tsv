@@ -349,6 +349,7 @@ Circuit {}: {} of its devices are placed in no room	Stromkreis {}: {} seiner Bet
 Circuits, protective devices, switches and terminals labelled	Stromkreise, Schutzeinrichtungen, Schalter und Klemmen gekennzeichnet	Circuits, appareils de protection, interrupteurs et bornes repérés	Circuitos, dispositivos de protección, interruptores y bornes identificados
 Circular milling	Zirkularfräsen	Fraisage circulaire	Fresado circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen der Ausgabe von 2019 nach der inhärenten Funktion: -KF1 Relais, -QA1 Schütz, -SJ1 Taster	Classes de l'édition de 2019 selon la fonction inhérente : -KF1 relais, -QA1 contacteur, -SJ1 bouton-poussoir	Clases de la edición de 2019 según la función inherente: -KF1 relé, -QA1 contactor, -SJ1 pulsador
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Die Clientnummer {} dieser Arbeitskopie wurde beim Auflösen einer Kollision aufgegeben: das Projekt erneut öffnen	Le numéro de client {} de cette copie de travail a été abandonné lors de la résolution d'une collision : ouvrez à nouveau le projet	El número de cliente {} de esta copia de trabajo se abandonó al resolver una colisión: abra de nuevo el proyecto
 Clip	Clip	Clip	Clip
 Clip / snap-on	Klemmen / Aufschnappen	Clipsé / encliqueté	Clip / encaje a presión
 Clockwise	Rechtslauf	Sens horaire	Giro a la derecha
@@ -1320,6 +1321,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralleiter müsse
 New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouveau point propre de l'examen visuel	Nuevo punto propio de la inspección visual
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
 Nibbling	Nibbeln	Grignotage	Roedura
+No client number is left for this working copy	Für diese Arbeitskopie ist keine Clientnummer mehr frei	Aucun numéro de client ne reste libre pour cette copie de travail	No queda ningún número de cliente para esta copia de trabajo
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Seite	Aucune boîte d'appareil avec cet ID sur la page	No hay ninguna caja de dispositivo con este ID en la página
@@ -1344,7 +1346,6 @@ No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf de
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
 No plugs	Keine Stecker	Aucun connecteur	Sin conectores
 No profile of the grid operator {} is known	Kein Profil des Netzbetreibers {} ist bekannt	Aucun profil du gestionnaire de réseau {} n'est connu	No se conoce ningún perfil de la distribuidora {}
-No project folder: its .oecproj file is missing	Kein Projektordner: seine .oecproj-Datei fehlt	Pas de dossier de projet : son fichier .oecproj manque	No es una carpeta de proyecto: falta su archivo .oecproj
 No reference drawing {} on the page	Keine Referenzzeichnung {} auf der Seite	Aucun dessin de référence {} sur la page	Ningún dibujo de referencia {} en la página
 No replacement table {}	Keine Ersetzungstabelle {}	Aucune table de remplacement {}	Ninguna tabla de sustitución {}
 No rooms found in the floor plan	Keine Räume im Grundriss erkannt	Aucune pièce détectée dans le plan	No se detectaron salas en el plano
@@ -2374,6 +2375,8 @@ Thermistor (PTC)	Kaltleiter (PTC)	Thermistance (CTP)	Termistor (PTC)
 Thermistor NTC	Heißleiter (NTC)	Thermistance CTN	Termistor NTC
 Thermistor PTC	Kaltleiter PTC	Thermistance CTP	Termistor PTC
 Thermometer / pyrometer	Thermometer / Pyrometer	Thermomètre / pyromètre	Termómetro / pirómetro
+This computer has no ID in the project	Dieser Computer hat keine ID im Projekt	Cet ordinateur n'a pas d'identifiant dans le projet	Este equipo no tiene ID en el proyecto
+This computer is registered in the client table of neither side	Dieser Computer ist in der Clienttabelle keiner der beiden Seiten eingetragen	Cet ordinateur n'est inscrit dans la table des clients d'aucun des deux côtés	Este equipo no está registrado en la tabla de clientes de ninguno de los dos lados
 This format needs a page	Dieses Format braucht eine Seite	Ce format nécessite une page	Este formato necesita una página
 This function runs only inside the evaluator	Diese Funktion läuft nur innerhalb der Auswertung	Cette fonction ne s'exécute que dans l'évaluateur	Esta función solo se ejecuta dentro del evaluador
 This is subproject {} of {}	Dies ist Teilprojekt {} von {}	Ceci est le sous-projet {} de {}	Este es el subproyecto {} de {}
@@ -2808,6 +2811,7 @@ yellow	gelb	jaune	amarillo
 {} is device {} already	{} ist schon das Betriebsmittel {}	{} est déjà l'appareil {}	{} ya es el dispositivo {}
 {} is inside the structure box {} but has another structure	{} liegt im Strukturkasten {}, hat aber eine andere Struktur	{} se trouve dans le cadre de structure {} mais a une autre structure	{} está dentro del recuadro de estructura {} pero tiene otra estructura
 {} is larger than {} MiB	{} ist größer als {} MiB	{} dépasse {} Mio	{} ocupa más de {} MiB
+{} is missing at this revision	{} fehlt in dieser Revision	{} manque dans cette révision	{} falta en esta revisión
 {} is more decimals than a number has	{} sind mehr Dezimalstellen, als eine Zahl hat	{} est plus de décimales qu'un nombre n'en a	{} son más decimales de los que tiene un número
 {} is neither the protective device nor a device of the circuit of {}	{} ist weder das Schutzorgan noch ein Betriebsmittel des Stromkreises von {}	{} n'est ni l'appareil de protection ni un appareil du circuit de {}	{} no es ni el dispositivo de protección ni un equipo del circuito de {}
 {} is no 19-inch part ({} mm wide)	{} ist kein 19-Zoll-Teil ({} mm breit)	{} n'est pas une pièce 19 pouces ({} mm de large)	{} no es una pieza de 19 pulgadas ({} mm de ancho)

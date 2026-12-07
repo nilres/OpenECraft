@@ -143,8 +143,9 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
     let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
     let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order: index || name == "project.json", group, at: Vec::new(), conflicts: Vec::new() };
-    // The index of a split project, or `project.json` of a project folder (its page
-    // order is merged as a record: `m.index` stays off for it).
+    // The index of a split project, or `project.json` of a project folder (its pages are
+    // merged as the order of the pages like those of the index, `page_order`; `m.index`
+    // stays off for it).
     if m.index || name == "project.json" {
         // A side written with a layout or file format this version does not know is
         // not merged under the rules of this one. (Only the index names them: the

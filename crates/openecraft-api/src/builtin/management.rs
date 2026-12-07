@@ -52,7 +52,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("theirs", Kind::Object, tr_const!("The project of the other side, as the JSON of a project file")),
             optional("base", Kind::Object, tr_const!("The project of the merge base, as the JSON of a project file (none: nothing was shared)")),
-            param("computer", Kind::Str, tr_const!("The ID this computer has in the project (its client file)")),
+            param("computer", Kind::Str, tr_const!("The ID this computer has in the project, as its entry in the client table holds it")),
             optional("counters", Kind::Object, tr_const!("The counters this computer kept for the project, by client number")),
         ],
         run: renumber_working_copy,
@@ -163,9 +163,12 @@ fn renumber_working_copy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let project = |name: &str| a.value(name).filter(|v| !v.is_null()).map(|v| Project::from_json(&v.to_string())).transpose();
     let theirs = project("theirs")?.ok_or_else(|| tr_fmt!("Missing parameter: {}", "theirs"))?;
     let base = project("base")?;
-    let counters: std::collections::BTreeMap<u16, u64> = a.value("counters").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
+    let counters: std::collections::BTreeMap<u16, u64> = match a.value("counters").filter(|v| !v.is_null()) {
+        Some(v) => serde_json::from_value(v.clone()).map_err(|e| tr_fmt!("Invalid value for {}: {}", "counters", e))?,
+        None => Default::default(),
+    };
     ctx.edit(|prj| {
-        Ok(match prj.resolve_clash_as(&theirs, base.as_ref(), a.req("computer"), &counters) {
+        Ok(match prj.resolve_clash_as(&theirs, base.as_ref(), a.req("computer"), &counters)? {
             Some(r) => json!({ "clash": true, "from": r.from, "to": r.to, "renumbered": r.ids.len() }),
             None => json!({ "clash": false }),
         })

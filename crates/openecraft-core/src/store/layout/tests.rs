@@ -2233,10 +2233,22 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     for path in walk(&*folder.fs, &dir) {
         files.insert(rel_path(&dir, &path), std::fs::read(&path).unwrap());
     }
-    let read = read_files(&files).unwrap();
+    let manifest = files.keys().find(|rel| rel.ends_with(".oecproj")).unwrap().clone();
+    let read = read_files(&manifest, &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
     assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
-    files.retain(|rel, _| !rel.ends_with(".oecproj"));
-    assert!(read_files(&files).is_err(), "no manifest");
+    // The manifest named as the session has it, whatever its case.
+    let upper = manifest.replace(".oecproj", ".OECPROJ");
+    let content = files.remove(&manifest).unwrap();
+    assert!(read_files(&manifest, &files).unwrap_err().contains(&manifest), "no manifest");
+    files.insert(upper.clone(), content);
+    assert_eq!(read_files(&upper, &files).unwrap().pages.len(), prj.pages.len());
+    // A split project, by its index.
+    let index = dir.join("split").join("plant.oecp");
+    split_folder::save(&index, &prj).unwrap();
+    let root = index.parent().unwrap();
+    let files: BTreeMap<String, Vec<u8>> = walk(&*fsys::native(), root).into_iter().map(|path| (rel_path(root, &path), std::fs::read(&path).unwrap())).collect();
+    let read = read_files("plant.oecp", &files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
     let _ = std::fs::remove_dir_all(&dir);
 }

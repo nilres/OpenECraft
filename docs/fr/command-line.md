@@ -152,15 +152,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
-  Deux copies de travail d'un dossier de projet qui ont pris le même numéro de client avant
-  que l'une d'elles ne pousse entrent en collision : le pilote échoue sur leur fichier de
-  client (`data/clients/<n>.json`) et nomme `resolve_client_clash`. Exécutez-le avant la
-  fusion (`git merge --abort` d'abord si elle a commencé) :
+  Deux copies de travail d'un dossier de projet ou d'un projet fractionné qui ont pris le
+  même numéro de client avant que l'une d'elles ne pousse entrent en collision : le pilote
+  échoue sur leur fichier de client (`data/clients/<n>.json`) et nomme
+  `resolve_client_clash`. Exécutez-le avant la fusion, après `git fetch` (`git merge
+  --abort` d'abord si elle a commencé ; il refuse pendant une fusion, un rebase ou un
+  cherry-pick en cours) :
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (par défaut : la branche amont) donne à cette copie un nouveau numéro de client et
-  renumérote ses objets que l'autre côté n'a pas, avec toutes les références à eux ;
-  validez les fichiers modifiés et fusionnez à nouveau. Les objets poussés gardent leurs
-  identifiants.
+  renumérote ses objets non poussés (que la base de fusion n'a pas), avec toutes les
+  références à eux ; les textes et les valeurs de propriétés restent tels quels. Validez
+  les fichiers modifiés et fusionnez à nouveau par une fusion, pas un rebase
+  (`git pull --no-rebase`) : un rebase rejoue les commits d'avant la renumérotation. Les
+  objets poussés gardent leurs identifiants. Le numéro abandonné est noté dans le
+  registre de l'ordinateur : un éditeur ou une session MCP encore ouverts sur le projet
+  n'enregistrent plus de nouveaux objets sous ce numéro ; rouvrez-y le projet.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
@@ -201,11 +207,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   peut pas être écrit (pas de dossier de données, un navigateur qui ne garde rien), une
   exécution prend un numéro libre pour elle seule et n'en inscrit aucun.
   - Deux ordinateurs qui ont tiré le même numéro avant que l'un d'eux ait poussé (environ
-    1 sur 63 pour deux copies) se rencontrent dans un conflit de fusion de
-    `data/clients/<n>.json`. La copie locale n'est pas encore renumérotée : fermez le
-    projet dans l'éditeur et terminez toute session MCP qui l'utilise, abandonnez la fusion
-    (`git merge --abort`), ramenez la branche à celle qui a été tirée, rouvrez le projet et
-    refaites les modifications locales ; l'ordinateur prend alors un autre numéro.
+    1 sur 63 pour deux copies) entrent en collision lors d'une fusion : le pilote de
+    fusion échoue sur `data/clients/<n>.json` et nomme `resolve_client_clash`, qui
+    renumérote la copie locale avant la fusion (voir le pilote de fusion plus haut).
   - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones ou
     worktrees ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
     numéro et peuvent donner les mêmes identifiants. Lancez

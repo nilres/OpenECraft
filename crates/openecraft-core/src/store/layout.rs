@@ -334,12 +334,14 @@ fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// The project of a project folder whose files are given by their paths in the folder
-/// (`pages/0.3.json`), as a commit of git holds them: read as [`ProjectFolder::peek`] reads
-/// the folder on disk. For the other side of a pull or merge before it is merged
-/// ([`crate::working_copy::clash`]).
-pub fn read_files(files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> {
-    let manifest = files.keys().find(|rel| !rel.contains('/') && rel.ends_with(&format!(".{EXT}"))).ok_or_else(|| tr("No project folder: its .oecproj file is missing"))?;
+/// The project of a project folder or split project whose files are given by their paths in
+/// its folder (`pages/0.3.json`), as a commit of git holds them: `entry` is the name of its
+/// manifest (`.oecproj`) or index (`.oecp`), read as the folder on disk is read. For the
+/// other side of a pull or merge before it is merged ([`crate::working_copy::clash`]).
+pub fn read_files(entry: &str, files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> {
+    if !files.contains_key(entry) {
+        return Err(tr_fmt!("{} is missing at this revision", entry));
+    }
     let memory = fsys::MemoryFs::shared();
     let root = Path::new("/folder");
     for (rel, content) in files {
@@ -348,7 +350,12 @@ pub fn read_files(files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> 
         written.map_err(|e| cannot_write(&path, &e))?;
     }
     let fs: Fs = memory;
-    ProjectFolder::open_in(&fs, &root.join(manifest))?.peek().map(|loaded| loaded.project)
+    let path = root.join(entry);
+    if is_manifest(&path) {
+        ProjectFolder::open_in(&fs, &path)?.peek().map(|loaded| loaded.project)
+    } else {
+        storage::folder::open_in(&*fs, &path).map(|(prj, _)| prj)
+    }
 }
 
 /// An open project folder.

@@ -45,4 +45,11 @@ fn a_working_copy_whose_number_the_other_side_took_is_renumbered() {
     assert!(ours.pages.iter().any(|p| p.name == "O" && openecraft_core::objectid::client_of(p.id) == to));
     // Again: no clash left.
     assert_eq!(run(&mut ours, json!({ "theirs": json(&theirs), "computer": one.id_in("p") })).unwrap(), json!({ "clash": false }));
+    // What cannot be resolved is an error, never "no clash".
+    let mut fresh = base.clone();
+    fresh.work_as(&one, "p", 7);
+    let bad = run(&mut fresh.clone(), json!({ "theirs": json(&theirs), "computer": one.id_in("p"), "counters": { "x": "y" } })).unwrap_err();
+    assert!(bad.contains("counters"), "{bad}");
+    assert!(run(&mut fresh.clone(), json!({ "theirs": json(&theirs), "computer": "" })).is_err());
+    assert!(run(&mut fresh, json!({ "theirs": { "pages": 5 }, "computer": one.id_in("p") })).is_err());
 }

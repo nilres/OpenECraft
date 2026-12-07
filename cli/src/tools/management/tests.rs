@@ -427,10 +427,16 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     let clients = |n: u16| dir.join("P").join("data").join("clients").join(format!("{n}.json"));
     assert!(clients(number).is_file());
 
+    // A merge under way (stopped or not) is aborted first.
+    let _ = sh(&["merge", "--no-commit", "--no-ff", "theirs"]);
+    assert!(sh(&["rev-parse", "-q", "--verify", "MERGE_HEAD"]).is_ok(), "a merge under way");
+    let err = resolve_clash_with(&mut s, "theirs", &one).unwrap_err();
+    assert!(err.contains("git merge --abort"), "{err}");
+    sh(&["merge", "--abort"]).unwrap();
     let out = resolve_clash_with(&mut s, "theirs", &one).unwrap();
     assert_eq!(out["clash"], json!(true), "{out}");
     let to = out["to"].as_u64().unwrap() as u16;
-    assert_eq!((out["from"].as_u64(), out["renumbered"].as_u64()), (Some(u64::from(number)), Some(1)));
+    assert_eq!((out["from"].as_array().map(|a| a.iter().filter_map(|n| n.as_u64()).collect::<Vec<_>>()), out["renumbered"].as_u64()), (Some(vec![u64::from(number)]), Some(1)));
     s.write_back().unwrap();
     assert!(!clients(number).exists() && clients(to).is_file(), "the client file moved to the new number");
     commit("renumbered");
@@ -442,7 +448,7 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     let base = sh(&["merge-base", "HEAD", "theirs"]).unwrap();
     let (files, conflicts) = merged_folder(&at(&base), &at("HEAD"), &at("theirs"));
     assert!(conflicts.is_empty(), "{conflicts:?}");
-    let merged = layout::read_files(&files).unwrap();
+    let merged = layout::read_files("P.oecproj", &files).unwrap();
     assert!(["T", "O"].iter().all(|name| merged.pages.iter().any(|p| p.name == *name)));
     let ids = merged.object_ids();
     assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len());

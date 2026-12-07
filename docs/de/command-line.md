@@ -155,14 +155,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
-  Zwei Arbeitskopien eines Projektordners, die dieselbe Clientnummer nahmen, bevor eine
-  davon pushte, kollidieren: Der Treiber scheitert an ihrer Clientdatei
-  (`data/clients/<n>.json`) und nennt `resolve_client_clash`. Führen Sie es vor dem Merge
-  aus (zuvor `git merge --abort`, falls einer begonnen hat):
+  Zwei Arbeitskopien eines Projektordners oder geteilten Projekts, die dieselbe
+  Clientnummer nahmen, bevor eine davon pushte, kollidieren: Der Treiber scheitert an
+  ihrer Clientdatei (`data/clients/<n>.json`) und nennt `resolve_client_clash`. Führen
+  Sie es vor dem Merge nach `git fetch` aus (zuvor `git merge --abort`, falls einer
+  begonnen hat; während eines Merge, Rebase oder Cherry-Pick verweigert es die Arbeit):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (Standard: der Upstream-Branch) gibt dieser Kopie eine neue Clientnummer und nummeriert
-  ihre Objekte, die die andere Seite nicht hat, mit allen Verweisen darauf um; committen
-  Sie die geänderten Dateien und mergen Sie erneut. Gepushte Objekte behalten ihre IDs.
+  ihre nicht gepushten Objekte (die die Merge-Basis nicht hat) mit allen Verweisen darauf
+  um; Texte und Eigenschaftswerte bleiben, wie sie sind. Committen Sie die geänderten
+  Dateien und mergen Sie erneut mit einem Merge, nicht mit einem Rebase
+  (`git pull --no-rebase`): Ein Rebase spielt die Commits von vor der Umnummerierung
+  erneut ein. Gepushte Objekte behalten ihre IDs. Die aufgegebene Nummer wird im Eintrag
+  des Computers vermerkt: Ein Editor oder eine MCP-Sitzung, die das Projekt noch offen
+  hat, speichert keine neuen Objekte mehr darunter; öffnen Sie das Projekt dort erneut.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
@@ -205,12 +211,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Browser, der nichts speichert), nimmt ein Lauf eine unbenutzte Nummer nur für sich und
   trägt keine ein.
   - Zwei Computer, die dieselbe Nummer gewählt haben, bevor einer von beiden gepusht hat
-    (etwa 1 zu 63 für zwei Kopien), treffen sich in einem Merge-Konflikt von
-    `data/clients/<n>.json`. Die lokale Kopie wird noch nicht umnummeriert: Schließen Sie
-    das Projekt im Editor und beenden Sie jede MCP-Sitzung darauf, brechen Sie den Merge
-    ab (`git merge --abort`), setzen Sie den Zweig auf den geholten zurück, öffnen Sie das
-    Projekt erneut und nehmen Sie die lokalen Änderungen erneut vor; der Computer nimmt
-    dann eine andere Nummer.
+    (etwa 1 zu 63 für zwei Kopien), kollidieren in einem Merge: Der Merge-Treiber
+    scheitert an `data/clients/<n>.json` und nennt `resolve_client_clash`, das die lokale
+    Kopie vor dem Merge umnummeriert (siehe den Merge-Treiber oben).
   - Zwei Kopien eines Projekts, die auf einem Computer gleichzeitig bearbeitet werden
     (zwei Klone oder Worktrees in zwei Editoren, oder der Editor und eine MCP-Sitzung),
     teilen sich seine Nummer und können dieselben IDs vergeben. Führen Sie nach ihrem
