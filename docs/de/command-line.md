@@ -35,6 +35,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).
+- **Ältere Dateiformate:** Ein Projekt eines älteren Dateiformats öffnet sich und wird
+  gelesen wie jedes andere, im Speicher konvertiert; nichts wird geschrieben. Überschrieben
+  wird es nur mit Zustimmung: `open_project --upgrade` oder `save_project --upgrade`, das
+  die Änderungen seit dem Öffnen behält. Bis dahin sagt es die Antwort von `open_project`
+  (`not_written`), und eine nicht geschriebene Änderung eines Projektordners sagt es auch
+  (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
+  (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
+  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
+  `--project` liest es, schreibt es aber nicht: Konvertieren Sie es mit `convert_project`,
+  das das Original ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
+  `vault_open --path` verlangt `upgrade`, wenn das lokale Projekt unter `path` ein älteres
+  Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
+  Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
+  ihre Änderungen).
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).
@@ -48,12 +62,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
-  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage und Ebene in `library/general/<kind>/`). Geben Sie eine
+  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage und Ebene in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
   `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
   `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
-  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/` und `data/`. Grenzen: Die Dateien einer Änderung werden nacheinander
+  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`) und behält seine übrigen Zeilen. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
@@ -73,9 +87,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
-  je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der
-  projektweiten Daten; die Dateien einer Art sind auf 16 Ordner verteilt, damit keiner
-  zu groß wird) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
+  je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
+  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei je Betriebsmittel, Artikel … und je Bereich der
+  projektweiten Daten; die Dateien einer Art außer den Artikeln sind auf 16 Ordner verteilt, damit keiner
+  zu groß wird; Kabel und Kabelbäume in Dateien nach Bereichen von 16 IDs,
+  `data/cables/0.16-31.json`, die wenige Kabel enthalten, solange jede Art ihre IDs aus einem Zähler nimmt, und eines über 64 KB in einer eigenen Datei; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `data/parts/SIE/3RT2015-1BB41.json`: Die Datei enthält die genaue Nummer, der Name ist ASCII: Jedes Zeichen außer Buchstaben, Ziffern und einigen Zeichen wird je Byte als `%` und zwei Hexziffern geschrieben, und eine Nummer mit Kleinbuchstaben erhält einen kurzen Hash im Namen, sodass zwei Nummern, die sich nur in der Groß- und Kleinschreibung unterscheiden, zwei Dateien erhalten) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
   daneben. Es enthält dasselbe Projekt wie die `.oec`-Datei:
   `convert_project --path plant.oec --format oecp` schreibt `plant/plant.oecp`,
   `--format oec` oder `--format oecz` wandeln zurück, und
@@ -106,7 +122,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   würde; eine damit geschriebene `.gitignore` lässt das Journal und die temporären
   Dateien einer laufenden Speicherung aus. Und der Merge-Treiber führt die JSON-Dateien
   Datensatz für Datensatz zusammen, sodass Änderungen an verschiedenen Symbolen einer
-  Seite oder an verschiedenen Feldern eines Symbols keinen Konflikt ergeben; richten
+  Seite, an verschiedenen Feldern eines Symbols oder an verschiedenen Kabeln einer Datei keinen Konflikt ergeben; richten
   Sie ihn einmal je Klon ein:
 
   ```bash
@@ -117,13 +133,42 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
-  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
+  die Datei aus. Die ersten Linien, die auf zwei Zweigen auf dieselbe Seite gezeichnet
+  werden, sind ein solcher Konflikt: Jeder fügt die `<id>.graphics.json` der Seite hinzu.
+  Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
   Zeile: Änderungen auf getrennten Zeilen werden stillschweigend zusammengeführt, auch
   wenn sie zusammen falsch sind (zwei Objekte mit derselben ID), und Änderungen auf
   derselben oder benachbarten Zeilen hinterlassen beide Fassungen in der Datei; eine
   solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
+- **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
+  auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
+  geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
+  Dateien von `--files` (getrennt durch `;`) in der Form, in der der Editor sie schreibt,
+  ohne ihren Inhalt zu ändern: eine Eigenschaft pro Zeile und, in den Dateien, die der
+  Merge-Treiber nach ihrem Typ liest (Seiten, Betriebsmittel, Kabel, ...), die Schlüssel
+  in der Reihenfolge des Schreibers und Werte mit Standardwert weggelassen; andere Dateien
+  behalten die Reihenfolge ihrer Schlüssel. Ein zweiter Lauf ändert nichts; `--check`
+  schreibt nichts, listet die Dateien, die nicht in dieser Form sind, und schlägt fehl,
+  wenn es welche gibt. Eine Datei eines Typs, die sich nicht als dieser Typ lesen lässt
+  (etwa ein Wert einer anderen Art), wird aufgeführt
+  (`not_typed`) und bleibt, wie sie ist, und `--check` schlägt bei ihr fehl. `fmt` nimmt
+  nur die Dateien eines Projekts dieser Version: Öffnen Sie ein Projekt einer älteren
+  Version zuerst mit dem Editor oder der Kommandozeile und speichern Sie es einmal.
+  `show_file` gibt eine Datei eines Projekts mit dem Namen hinter jeder Objekt-ID aus
+  (Betriebsmittel- und Kabelkennzeichen, Seitenname, Verbindungsnummer,
+  Strukturkennzeichen), `find_device` die Datei, die Zeile und den Datensatz eines
+  Betriebsmittels nach seinem vollständigen Kennzeichen (`=PLANT+CAB1-K1`) oder aller
+  Betriebsmittel eines Namens (`-K1`). Eine Prüfung der Dateien mit `check` (Schemas,
+  IDs, Verweise) und ein Pre-Commit-Hook folgen später.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
   sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben
@@ -237,6 +282,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   antwortet mit dem, was die Erwartungen ergeben haben, und dem Zustand der
   Betriebsmittel; `simulation_step` macht dort weiter, wo der Aufruf davor endete
   ([Schaltungssimulation](features/simulation.md)).
+- **Referenzzeichnungen**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
+  legt eine DXF oder DWG eines anderen Gewerks unter eine Seite (`--building`, `--level`:
+  unter eine Etage), mit der Datei verknüpft und als eingebettete Kopie gespeichert;
+  `reload_reference_drawings` (`--changed`: nur die, deren Datei sich geändert hat) liest
+  die verknüpften Dateien erneut, `set_reference_drawing` verschiebt, skaliert und dreht
+  eine und schaltet ihre Layer. `export --format dxf --options "reference=ground"`
+  schreibt die Seite in den Koordinaten dieser Zeichnung
+  ([Referenzzeichnungen](features/data-exchange.md#ausgabe--datenaustausch)).
 
 Der MCP-Server ist `openecraft-cli` der Pakete: unter Windows die Setup-Komponente
 *Kommandozeile und MCP-Server* (Installationsart *Vollständige Installation*, nicht Teil

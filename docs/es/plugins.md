@@ -19,8 +19,8 @@ elegir: el editor los pide antes de la importación, la línea de comandos los t
 `--options`. Un importador puede decir además lo que hay que saber de un archivo antes
 de importarlo (`Registry::notes`): el editor muestra estas frases sobre los parámetros,
 la línea de comandos con `import_project --inspect`. El plugin integrado
-`project_imports` lee los proyectos de Elektroplanung (`.epr`) y nombra las hojas que
-no caben en su página.
+`project_imports` lee los proyectos de Elektroplanung (`.epr`) y las exportaciones de proyecto de EPLAN
+(`.epj`); con `.epr` nombra también las hojas que no caben en su página.
 
 Una instrucción (`Registry::prompt`) es una tarea frecuente para un asistente de IA: su
 texto, para el modelo y en inglés, se escribe a partir del proyecto y de los parámetros

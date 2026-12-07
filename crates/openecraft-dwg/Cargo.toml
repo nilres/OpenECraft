@@ -1,0 +1,16 @@
+[package]
+name = "openecraft-dwg"
+version.workspace = true
+edition = "2021"
+description = "DWG drawings of a project of openecraft-core (acadrust), written and read"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+acadrust = { version = "0.6.6", default-features = false }
+openecraft-dxf = { path = "../openecraft-dxf" }
+
+[dev-dependencies]
+openecraft-analysis = { path = "../openecraft-analysis" }
+serde_json = "1"

@@ -1,17 +1,6 @@
-//! Panes hidden to an edge of the dock (auto hide, see `crate::dock::Hidden`): a strip of
-//! tabs on each edge with hidden panes, and the hidden pane shown over the dock while
-//! the pointer is over its tab or over it (`crate::dock::Peek`).
-
 use super::*;
 use crate::dock::{Edge, PeekInput};
-
-/// Width of the strip of edge tabs.
-const STRIP: f32 = 22.0;
-
-/// The layer of the hidden pane shown over the dock.
-pub(super) fn peek_id() -> egui::Id {
-    egui::Id::unique("edge_peek")
-}
+pub(crate) use openecraft_panes::app::edge_tabs_ui::*;
 
 impl App {
     /// The pane Hide pane to edge hides: the active pane, if it is docked and no document.

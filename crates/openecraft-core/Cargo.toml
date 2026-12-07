@@ -13,9 +13,12 @@ openecraft-parts = { path = "../openecraft-parts" }
 openecraft-base = { path = "../openecraft-base" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-query = { path = "../openecraft-query" }
+openecraft-model = { path = "../openecraft-model" }
+openecraft-design = { path = "../openecraft-design" }
 rstar = "0.12"
 miniz_oxide = "0.8"
 sha2 = "0.10"
+blake3 = "1"
 
 [features]
 # The test kit (`testkit`) for the tests of crates above core that build projects the way core tests do.

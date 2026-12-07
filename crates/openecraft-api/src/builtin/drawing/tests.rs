@@ -1224,6 +1224,25 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
     assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
 }
 
+#[test]
+fn update_symbol_draws_another_symbol_with_the_data_and_wires_of_the_placed_one() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"pb_no","x":60,"y":120})).unwrap();
+    let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"plc_in","x":60,"y":180,"tag":"-A1","label":"I0.0","function_text":"Start button"})).unwrap();
+    run(&mut s, "connect", json!({"page":"1","from":"-S1:14","to":format!("#{}:1", placed["id"])})).unwrap();
+    let out = run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"symbol":"plc_ai"})).unwrap();
+    assert_eq!((out["symbol"].as_str(), out["tag"].as_str(), out["label"].as_str(), out["function_text"].as_str()),
+        (Some("plc_ai"), Some("-A1"), Some("I0.0"), Some("Start button")));
+    let project = s.project().unwrap();
+    let net = openecraft_core::netlist::Netlist::build(project, false);
+    let symbols = &project.pages[0].symbols;
+    assert_eq!(net.pin_net[&(symbols[0].id, 1)], net.pin_net[&(symbols[1].id, 0)], "still wired to the push button");
+    // An unknown symbol changes nothing.
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"symbol":"nothing","x":100})).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+}
+
 /// The remaining writing drawing commands, each one step on the empty project: only typed
 /// ops that never set the pages whole, undo and redo exact with the ids kept, the key of the
 /// page in the change set.
@@ -1475,4 +1494,69 @@ fn a_symbol_placed_onto_a_wire_is_inserted_into_it() {
     let mut ends: Vec<(P, P)> = s.project().unwrap().pages[0].wires.iter().map(|w| (w.a, w.b)).collect();
     ends.sort_by(|x, y| x.0.y.total_cmp(&y.0.y));
     assert_eq!(ends, vec![(p(40., 20.), p(40., 56.)), (p(40., 64.), p(40., 100.))]);
+}
+
+/// Layers A, B and C, a text on B and B as the default layer of texts.
+fn three_layers() -> Project {
+    let (_, mut prj) = setup();
+    for name in ["A", "B", "C"] {
+        prj.layers.push(graphics::Layer::new(name));
+    }
+    let page = prj.pages.iter().position(|pg| pg.is_editable() && !pg.locked).unwrap();
+    let id = prj.new_id();
+    prj.pages[page].texts.push(TextItem { id, layer: "B".into(), ..Default::default() });
+    prj.default_layers.text = "B".into();
+    prj
+}
+
+#[test]
+fn layers_are_moved_renamed_and_removed_by_typed_steps() {
+    let (p, _) = setup();
+    let prj = three_layers();
+    let names = |prj: &Project| prj.layers.iter().map(|l| l.name.clone()).collect::<Vec<_>>();
+    let moved = step(&p, &prj, "move_layer", json!({ "layer": "C", "before": "A" }), true, &[]);
+    assert_eq!(names(&moved), ["C", "A", "B"]);
+    let moved = step(&p, &moved, "move_layer", json!({ "layer": "C" }), true, &[]);
+    assert_eq!(names(&moved), ["A", "B", "C"]);
+    let renamed = step(&p, &moved, "rename_layer", json!({ "layer": "B", "name": "Notes" }), true, &[]);
+    assert_eq!(names(&renamed), ["A", "Notes", "C"]);
+    assert_eq!(renamed.default_layers.text, "Notes");
+    assert!(renamed.pages.iter().flat_map(|pg| &pg.texts).any(|t| t.layer == "Notes"));
+    let removed = step(&p, &renamed, "remove_layer", json!({ "layer": "Notes" }), true, &[]);
+    assert_eq!(names(&removed), ["A", "C"]);
+    assert!(removed.pages.iter().flat_map(|pg| &pg.texts).all(|t| t.layer != "Notes"));
+}
+
+#[test]
+fn layer_commands_refuse_the_default_layer_unknown_and_taken_names() {
+    let mut s = crate::builtin::testing::with_project(three_layers());
+    let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "A", "before": "C" })).unwrap();
+    assert_eq!(out["layers"], json!(["B", "A", "C"]));
+    let refused = [
+        ("move_layer", json!({ "layer": "X" }), "No layer X"),
+        ("move_layer", json!({ "layer": "" }), "No layer "),
+        ("rename_layer", json!({ "layer": "", "name": "All" }), "No layer "),
+        ("rename_layer", json!({ "layer": "X", "name": "Y" }), "No layer X"),
+        ("rename_layer", json!({ "layer": "A", "name": "C" }), "Name already used"),
+        ("rename_layer", json!({ "layer": "A", "name": " " }), "A layer needs a name"),
+        ("remove_layer", json!({ "layer": "" }), "No layer "),
+        ("remove_layer", json!({ "layer": "X" }), "No layer X"),
+    ];
+    for (name, args, error) in refused {
+        assert_eq!(crate::builtin::testing::run(&mut s, name, args.clone()).unwrap_err(), error, "{name} {args}");
+    }
+    assert_eq!(s.project().unwrap().layers.len(), 3);
+}
+
+/// #577 review: the answer listed only defined layers, so a renamed layer that only items
+/// use was missing from it.
+#[test]
+fn the_layer_commands_answer_with_the_layers_only_items_use() {
+    let mut prj = three_layers();
+    prj.layers.retain(|l| l.name != "B");
+    let mut s = crate::builtin::testing::with_project(prj);
+    let out = crate::builtin::testing::run(&mut s, "rename_layer", json!({ "layer": "B", "name": "Notes" })).unwrap();
+    assert_eq!(out["layers"], json!(["A", "C", "Notes"]));
+    let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "Notes", "before": "A" })).unwrap();
+    assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
 }

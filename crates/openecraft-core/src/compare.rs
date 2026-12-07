@@ -12,12 +12,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 pub use crate::model::compare::{Baseline, Stored};
 
-impl PartialEq for Stored {
-    fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
-    }
-}
-
 /// The project as stored in a baseline: without revisions, baselines and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();
@@ -380,6 +374,7 @@ fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
     page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
     page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
     page.shapes.iter_mut().for_each(|s| fresh(&mut s.id));
+    page.ref_drawings.iter_mut().for_each(|s| fresh(&mut s.id));
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {

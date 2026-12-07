@@ -37,7 +37,7 @@ pub struct ArchiveOptions {
     pub comment: String,
     /// Archive date (`YYYY-MM-DD`).
     pub date: String,
-    /// Adds a PDF of all pages, written by this function (`openecraft_formats::pdf::document_with`;
+    /// Adds a PDF of all pages, written by this function (`openecraft_pdf::pdf::document_with`;
     /// core draws no PDF itself).
     pub pdf: Option<PdfWriter>,
     /// Leaves out stored baselines and wiring marks.
@@ -119,12 +119,17 @@ pub fn refuse_newer(format: u32) -> Result<(), String> {
 /// D-R5 for a project file that is written over: one another program rewrote in a
 /// newer format is kept. Only the top-level `format` is read (an archive has none).
 pub fn refuse_newer_file(bytes: &[u8]) -> Result<(), String> {
+    refuse_newer(file_format(bytes))
+}
+
+/// The top-level `format` of a project file; 0 when it has none (an archive or a file of format 0).
+pub fn file_format(bytes: &[u8]) -> u32 {
     #[derive(Deserialize)]
     struct Head {
         #[serde(default)]
         format: u32,
     }
-    refuse_newer(serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format))
+    serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format)
 }
 
 /// Reads a project file of this or an older format version.

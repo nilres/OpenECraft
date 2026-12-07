@@ -3,6 +3,7 @@
 //! production, and how they are laid in rooms (surface- or flush-mounted, the
 //! installation zones).
 
+use openecraft_core::panel::EnclosureExt;
 use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
@@ -213,6 +214,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Changes type, cores, cross-section, length or description of a cable; wires keep their place when the cores are renamed"),
         params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION],
         run: set_cable,
+    },
+    CtxSpec {
+        name: "move_cable_core",
+        help: tr_const!("Moves a core of a cable before another core; wires keep their cores"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            param("core", Kind::Str, tr_const!("Core designation")),
+            optional("before", Kind::Str, tr_const!("Core designation to put it before; without it: at the end")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                let tag = a.req("cable");
+                openecraft_core::ops::move_cable_core(prj, tag, a.req("core"), a.str("before"))?;
+                Ok(prj.cable(tag).map(|c| cable_json(prj, c)).unwrap_or_default())
+            })
+        },
     },
 ];
 

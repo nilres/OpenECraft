@@ -185,6 +185,11 @@ neue Projekte* unter der Seiteneinstellung ist eine Benutzereinstellung: die
 Seitennennung der Projekte, die mit *Neues Projekt* angelegt werden (eine Projektvorlage
 bringt ihre eigene mit).
 
+SPS-Ein- und -Ausgänge verweisen auf die Hauptfunktion ihrer Karte, die SPS-Box oder
+Black Box mit demselben Kennzeichen (`/2.1`), und diese Hauptfunktion listet sie auf,
+wie eine Hauptfunktion ihre Kontakte; Punkte ohne eine solche Box verweisen auf
+nichts.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit
@@ -340,7 +345,9 @@ Polygone (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / hor
 vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). **Ebenen**
 (Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe, Linienart, Linienstärke, Texthöhe,
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
-DXF- / DWG-Export je Ebene.
+DXF- / DWG-Export je Ebene. *Nach oben* und *Nach unten* ändern die Reihenfolge der Liste (Befehl
+`move_layer`; Umbenennen und Löschen sind `rename_layer` und `remove_layer`); die Reihenfolge dient
+nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
@@ -415,6 +422,11 @@ ersten von ihnen, wie das Leistenkennzeichen
 einer Reihe von Klemmen und das Steckerkennzeichen einer Reihe von Steckerstiften und
 -buchsen. Ein von Hand platzierter Kennzeichenblock bleibt, wo er ist.
 
+SPS-Ein- und -Ausgänge schreiben ihr Kartenkennzeichen und ihre Adresse in eigene
+Felder; ihr Kennzeichenblock enthält ihren Funktionstext und wird wie der der anderen
+Symbole platziert, gezogen und in *Eigenschaftsplatzierung* (*Darstellung* in den
+Eigenschaften) eingestellt.
+
 ## Suchen
 
 **Suchen** (*Start › Suchen…*, `Strg+F`): durchsucht das ganze Projekt (Seitennamen und
@@ -429,7 +441,7 @@ freien Texten, Funktionstexten und Beschreibungen
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der
 Strukturkennzeichenverwaltung), Betriebsmittel (auf der Seite auswählen, weitere
 Funktionen platzieren, umbenennen), Verbindungen (filtern, zeigen, auswählen, eine
-Verbindungsdefinition hinzufügen), Kabel (verwendete und freie Adern,
+Verbindungsdefinition hinzufügen), Kabel (Adern in ihrer Reihenfolge mit ihren Leitungen, *Nach oben* / *Nach unten*,
 Kabeldefinitionen, eine Kabeldefinition zeichnen), Ebenen und die Prüfung.
 Die Registerkarte *Nicht platziert* listet, was die Projektdaten haben, der Schaltplan
 aber nicht: die Kanäle von SPS-Karten mit einer Gerätebeschreibung, die kein Ein- /

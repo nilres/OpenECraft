@@ -181,6 +181,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
     c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
     c.step("apply_cable_part", json!({ "cable": "-W5", "part": "GEN.CBL-4G1.5" }));
+    c.step("move_cable_core", json!({ "cable": "-W1", "core": "GNYE", "before": "BN" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -193,4 +194,22 @@ fn a_cable_command_adds_the_missing_glands_inside_its_typed_step() {
     c.prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|i| !i.part.starts_with("GEN.GLAND")));
     c.step("set_cable", json!({ "cable": "-W1", "length": 9 }));
     assert!(c.prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|i| i.part.starts_with("GEN.GLAND")), "the gland follows");
+}
+
+#[test]
+fn cable_cores_are_moved_and_wires_keep_them() {
+    let mut s = demo();
+    let wires = |s: &Session| s.project().unwrap().pages.iter().flat_map(|pg| &pg.wires).filter(|w| w.cable == "-W1").map(|w| (w.id, w.core.clone())).collect::<Vec<_>>();
+    let before = wires(&s);
+    let cores = s.project().unwrap().cable("-W1").unwrap().core_list();
+    let last = cores.last().unwrap().clone();
+    let out = run(&mut s, "move_cable_core", json!({ "cable": "-W1", "core": last, "before": cores[0] })).unwrap();
+    let mut moved = cores.clone();
+    moved.rotate_right(1);
+    assert_eq!(out["cores"], moved.join(" "));
+    let out = run(&mut s, "move_cable_core", json!({ "cable": "-W1", "core": last })).unwrap();
+    assert_eq!(out["cores"], cores.join(" "));
+    assert_eq!(wires(&s), before, "wires keep their cores");
+    assert_eq!(run(&mut s, "move_cable_core", json!({ "cable": "-W1", "core": "RD" })).unwrap_err(), "No core RD on cable -W1");
+    assert_eq!(run(&mut s, "move_cable_core", json!({ "cable": "-W9", "core": "1" })).unwrap_err(), "No cable -W9");
 }

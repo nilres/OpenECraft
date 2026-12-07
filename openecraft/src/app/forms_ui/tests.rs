@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use openecraft_core::forms::{FormItem, Stamp};
+use openecraft_core::geom::p;
+use openecraft_core::model::ReportId;
+use openecraft_core::symbols::Anchor;
 use egui::{Context, RawInput};
 use openecraft_i18n::tr;
 

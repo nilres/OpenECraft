@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ReportKind;
 use crate::sample::demo_project;
 
 #[test]

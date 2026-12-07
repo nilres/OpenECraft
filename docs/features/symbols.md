@@ -77,6 +77,16 @@ A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that
 imported symbols fit the drawing; the wires at its connection points follow.
+A placed symbol can be **replaced** by another symbol of the library (`update_symbol`
+with `symbol`; in the editor from the *Plugin commands* pane): its device tag,
+designation (PLC address, terminal number), function text, connection point
+designations, placed properties and parts stay, and the wires at its connection points
+follow those of the new symbol in their order. A symbol of the library takes the scale
+of the old one, unless its key gives another (`user:x@0.5`). Connection points the new
+symbol does not have leave their wires open; a function definition that does not fit
+the new symbol is cleared. Potentials, interruption points, junctions and graphics are
+only exchanged with symbols of their own kind, since their designation names the net;
+device boxes and symbols whose own library symbol is missing are not exchanged.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of

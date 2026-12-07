@@ -17,7 +17,7 @@ use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, macro_boxes, render, routing};
+use openecraft_core::{cabledef, conndef, graphics, macro_boxes, render, routing};
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -199,6 +199,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             FUNCTION_TEXT,
             PINS,
             optional("scale", Kind::Num, tr_const!("Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow")),
+            optional("symbol", Kind::Str, tr_const!("Another symbol for it (key from list_symbols): tag, label, function text, connection point designations, properties and parts stay, connected wire ends follow its connection points in their order")),
         ],
         run: |c, a| c.edit(|p| update_symbol(p, a)),
     },
@@ -316,6 +317,52 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
         ],
         run: |c, a| c.edit(|p| update_text(p, a)),
+    },
+    CtxSpec {
+        name: "move_layer",
+        help: tr_const!("Moves a layer before another layer; the order is the one of the layer list"),
+        params: &[
+            param("layer", Kind::Str, tr_const!("Layer name")),
+            optional("before", Kind::Str, tr_const!("Layer to put it before; without it: at the end")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                graphics::move_layer(prj, a.req("layer"), a.str("before"))?;
+                Ok(layers_json(prj))
+            })
+        },
+    },
+    CtxSpec {
+        name: "rename_layer",
+        help: tr_const!("Renames a layer together with the layer of its items"),
+        params: &[param("layer", Kind::Str, tr_const!("Layer name")), param("name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                let (old, new) = (a.req("layer"), a.req("name"));
+                if let Some(problem) = graphics::layer_problem(prj, old) {
+                    return Err(problem);
+                }
+                if let Some(problem) = graphics::layer_rename_problem(&graphics::layer_names(prj), old, new) {
+                    return Err(tr(problem).to_string());
+                }
+                graphics::rename_layer(prj, old, new);
+                Ok(layers_json(prj))
+            })
+        },
+    },
+    CtxSpec {
+        name: "remove_layer",
+        help: tr_const!("Removes a layer; its items move to the default layer"),
+        params: &[param("layer", Kind::Str, tr_const!("Layer name"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                if let Some(problem) = graphics::layer_problem(prj, a.req("layer")) {
+                    return Err(problem);
+                }
+                graphics::remove_layer(prj, a.req("layer"));
+                Ok(layers_json(prj))
+            })
+        },
     },
     CtxSpec {
         name: "move_items",
@@ -1023,6 +1070,9 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         ops::check_tag(tag)?;
     }
     let rot = rotation(a)?;
+    if let Some(key) = a.str("symbol") {
+        ops::replace_symbol(prj, i, id, key)?;
+    }
     // A terminal whose key is refused is left as it was; one with a level of its own moves
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
@@ -1330,6 +1380,11 @@ fn add_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let out = text_json(&t);
     prj.pages[i].texts.push(t);
     Ok(out)
+}
+
+/// The names of the layers in their order, those only items use after the defined ones.
+fn layers_json(prj: &Project) -> Value {
+    json!({ "layers": graphics::layer_names(prj) })
 }
 
 fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {

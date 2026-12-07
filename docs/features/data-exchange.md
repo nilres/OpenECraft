@@ -50,6 +50,28 @@ with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in 
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
 
+**Reference drawings** (*Insert › Reference drawing…*; the section *Reference drawings*
+of the *Page properties* and, for a level, of the tab *Floor plan on paper* of the
+*Buildings* pane): the DXF or DWG of another trade – the architect's floor plan, the
+HVAC layout – lies faintly under a page or a level without becoming part of it. It is
+linked to its file (relative to the project folder where the file lies in it or beside
+it) and kept as an embedded copy, so the project opens anywhere. Its origin lies at a
+point of the page and its millimetres are divided by the page's scale: the first one on
+a page without a scale gives the page a standard scale it fits into, the next ones take
+the placement of the first, so all share their coordinates. Under a level the drawing
+lies in the millimetres of the building from its origin and is drawn on the
+installation plans of the level and in its site plan. Name, origin, scale, angle and
+how faint it is drawn are changed in the section, and each of its layers is shown or
+hidden, printed or not. When the file changed the section says so: *Reload* reads it
+again (*Insert › Reload reference drawings* all of them), the placement and the layers
+switched stay; *Reload from…* reads a new revision from another file and links that
+one. The DXF / DWG export of a page with the option `reference` writes the page in the
+coordinates of that reference drawing, without the frame, for the other trade to take
+in as an external reference; `with_reference` adds the reference drawings themselves
+on layers of their own. The command line and the MCP server have
+`add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
+`set_reference_drawing` and `delete_reference_drawing`.
+
 ## Enterprise integration
 
 **Enterprise integration** (*Tools › Enterprise integration…*): one integration
@@ -195,6 +217,37 @@ one dragged on the page moves in the layout. The scale is what a text of the she
 draws beside its rooms (legends, notes) is not imported. A door or a wall drawn up to a
 millimetre beside the wall it belongs to is put onto it. The dialog of the import says
 how many sheets are floor plans and how many rooms, doors and devices each holds.
+
+## Projects of an EPLAN export
+
+A project export of EPLAN (`.epj`, the PXF format, root type `Project`) is opened as a
+project of its own through the same commands as above (*File › Import › Import project
+of another program…*, also *File › Open* in the editor, and `import_project` on the command line). The file is not loaded as a tree: the pages and
+the symbol definitions they need are read from its text, so exports of hundreds of
+megabytes are possible. This first step brings the pages of the drawing; one way only.
+
+| In the export | In the project |
+| --- | --- |
+| Schematic page (multi-line) | schematic page in the order of the export, with its number (`3`, sub-page `3.a`) and description; a number another page has already gets `_2`, `_3` … |
+| Form and drawing scale of a page | the sheet of the page: the size of its form times its scale, as a built-in or a custom plot frame; a page without a form gets the smallest standard sheet from A3 up that holds its content |
+| Function placement | a symbol of its own, drawn with the symbol the export defines, tagged by the designation of its device (`-K11`), with the `=` and `+` texts of the structure box its place lies in, if any (`=A+B-K11`); the same tag on two pages is one device, its first function the main function and the others auxiliary functions; a function without a numbered designation has no tag |
+| Lines, polygons, circles and texts drawn on the page | lines, polygons, circles and texts of the page |
+| Overview, cable overview, panel layout and model view pages | left out: the export holds no drawing for the overview pages, they are generated from the project; the panel layout follows in a later step |
+
+The wires of a page are the automatic connections between connection points that meet;
+the wires of the export are not read. The import says what it left out: the pages of
+each kind and those it could not read (one broken page does not stop the import), the
+placements whose symbol it cannot draw, connection markers, placeholders and transfers,
+and the records it did not understand. Parts, terminals, cables and potentials are not
+imported yet.
+
+The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
+texts, and the export holds no link from them to the texts, so the structure of the pages
+is not imported: pages keep their numbers and devices their plain tags. Only a device in a
+structure box of the page takes the box's `=` and `+` texts. A tag under two different
+structure numbers cannot be told apart: the first keeps it, the later ones are left without
+a tag, and the import counts them. Wires are not drawn across an autoconnect break point of
+the export.
 
 ## Autodesk Vault
 

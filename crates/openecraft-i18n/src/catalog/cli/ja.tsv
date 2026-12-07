@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault サーバーのアドレス (例: https://vault.example.com)
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	プロジェクトの表題欄に画像（例: 会社のロゴ）を追加します。ファイルがない場合はプロジェクトのロゴを表示します
 Adds the definitions and schemes of a property library file to the project	プロパティライブラリファイルの定義とスキームをプロジェクトに追加します
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	古いファイル形式のプロジェクトを現在の形式で上書きすることに同意。元のファイルは横に保持
+Agree to write over a project of an older file format at path; the original is kept beside it	path にある古いファイル形式のプロジェクトの上書きに同意。元のファイルは横に保持
 All project files of a folder	フォルダー内のすべてのプロジェクトファイル
 Also list the code of every object class	各オブジェクトクラスのコードも一覧表示
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	ファセット (グループ、メーカー、カタログ、ライフサイクル、技術データの値とその件数) も返す
@@ -36,6 +38,7 @@ Comment stored in the archive	アーカイブに保存するコメント
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	プロジェクト部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	代わりにコネクターのエクスポートを使用: erp、pdm、plm、ecad、mcad、procurement、wiring_machine または exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault (Vault Data API、Vault Professional 2025.2 以降) に接続します: Vault アカウントでサインインするかアクセストークンを使用し、接続を表示します
+Convert the archive with convert_project first	先に convert_project でアーカイブを変換してください
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	プロジェクトを現在のファイル形式、または別の保存形式に変換します: プロジェクトファイル、分割プロジェクト（バージョン管理用のフォルダー）、アーカイブ
 Creates a new project (optionally the demo project) and saves it if a path is given	新しいプロジェクト (またはデモプロジェクト) を作成し、パスが指定されている場合は保存します
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	部品サーバー上のカタログ (ID、名前、メーカー、バージョン、説明) を作成または変更します
@@ -68,13 +71,17 @@ Field or property whose value is searched ('*' for all)	値を検索するフィ
 File content instead of a file	ファイルの代わりのファイル内容
 File id (see the attachments of parts_get)	ファイル ID (parts_get の attachments を参照)
 File name in the vault	Vault 内のファイル名
+File of a project folder or split project	プロジェクトフォルダーまたは分割プロジェクトのファイル
 File of the other program, e.g. a project of Elektroplanung (.epr)	他のプログラムのファイル。例: Elektroplanung のプロジェクト (.epr)
 File to embed	埋め込むファイル
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	プロジェクトを保存するファイル（.oec、.oecproj: プロジェクトフォルダー、.oecp: ファイルのフォルダー内の分割プロジェクト）
 File to upload	アップロードするファイル
 File to write	書き込むファイル
+Files of a project folder or split project, separated by ';'	プロジェクトフォルダーまたは分割プロジェクトのファイル (';' 区切り)
+Files that do not read as their type ({}): {}	型として読み込めないファイル ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	プロジェクトデータベースまたはフォルダー内のプロジェクトを検索します。条件は ';' で区切り、それぞれ キー=値、キー~テキスト、または単純なテキストで指定します
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	プロジェクト部品の Vault アイテムを (アイテム番号または Part Number プロパティで) 検索し、アイテム ID、リビジョン、ライフサイクル状態の変更を一覧表示します。apply を指定すると反映されます
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	デバイスのファイルと行を検索します: =PLANT+CAB1-K1 のような完全なタグ、またはその名前のすべてのデバイスに対する -K1 のような構造なしのタグ
 Folder id (default root)	フォルダー ID (既定 root)
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
@@ -84,7 +91,9 @@ Further parameters of the export as name=value, separated by commas	エクスポ
 GSDML or ESI file	GSDML または ESI ファイル
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	ページマクロを持ち、まだ回路図にない計画済みデバイスごとに回路図ページを生成します
 Generates the pages of the report blocks again (replacing the pages they generated before)	レポートブロックのページを再生成します (以前に生成されたページを置き換えます)
+Give a device tag	デバイスタグを指定してください
 Give either template or path	template または path のいずれかを指定してください
+Give the project (path) or its files (files)	プロジェクト (path) またはそのファイル (files) を指定してください
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Height in mm; the image keeps its aspect ratio inside	高さ（mm）。画像はその中で縦横比を保ちます
@@ -152,6 +161,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	テ�
 Not a valid catalog: {}	有効なカタログではありません: {}
 Not a valid part: {}	有効な部品ではありません: {}
 Not connected to a vault: use vault_connect first	Vault に接続されていません: 先に vault_connect を使用してください
+Not in the canonical form ({}): {}	正規の形式ではありません ({}): {}
 Nothing to change: pass set, remove, replace or rename	変更する内容がありません。set、remove、replace または rename を指定してください
 Number of hits to skip	スキップするヒット数
 Only show the changes, write nothing	変更内容を表示するだけで書き込まない
@@ -160,9 +170,11 @@ Only the projects that match these search terms	これらの検索条件に一�
 Only this block	このブロックのみ
 Only this device	このデバイスのみ
 Only this further variant (default: the whole macro)	この追加バリアントのみ (既定: マクロ全体)
+Only those whose file changed since it was read (default: false)	読み込み後にファイルが変更されたものだけ（既定：false）
 Open (true) or close (false) the registration	登録の受け付けを開始 (true) または停止 (false)
+Open it with upgrade and save it, or convert it with convert_project	upgrade を指定して開いて保存するか、convert_project で変換してください
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
-Opens a project file or archive (files of older versions are converted)	プロジェクトファイルまたはアーカイブを開きます (旧バージョンのファイルは変換されます)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	プロジェクトファイルまたはアーカイブを開きます (古いファイル形式のものは upgrade を指定した場合のみ保存)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault からプロジェクトファイルまたはアーカイブを開きます。ターゲットを指定しない vault_upload では、その新しいバージョンがチェックインされます
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます。save_project がパスを受け取るまでファイルはありません
 Order: Number, Manufacturer, Description, Price or Modified	並び順: Number、Manufacturer、Description、Price または Modified
@@ -192,14 +204,19 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	ページを受け取るプロジェクトファイル
 Project file to write (default: the file itself; archives: next to it as .oec)	書き込むプロジェクトファイル (既定: ファイル自体。アーカイブの場合: 隣に .oec として)
 Project files, separated by ';'	プロジェクトファイル (';' 区切り)
+Project folder, its .oecproj file or the index of a split project (.oecp)	プロジェクトフォルダー、その .oecproj ファイル、または分割プロジェクトのインデックス (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	プロジェクトフォルダー、その .oecproj ファイル、または分割プロジェクトのインデックス (.oecp): そのすべてのファイル
 Properties to remove, separated by ','	削除するプロパティ (',' 区切り)
 Properties to rename (old name: new name)	名前を変更するプロパティ (旧名: 新名)
 Property {} needs a text or a number	プロパティ {} にはテキストまたは数値が必要です
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	他の工種の DXF または DWG 図面を、ページまたはレベルの下に参照図面として置きます：ファイルにリンクし、埋め込みコピーとして保存し、図面の原点でページの尺度で配置
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	プロジェクト、エクスポート、コネクターのエクスポート、またはローカルファイルを Vault に格納します。フォルダー内に同名のファイルがある場合は新しいバージョンになり (チェックアウトとチェックイン)、ない場合はファイルが追加されます
 Reader, Manufacturer, Editor or Admin	Reader、Manufacturer、Editor または Admin
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	参照図面のリンクされたファイルを再読み込みします：図面は置き換えられ、配置と切り替えたレイヤーは維持されます
 Reads the project files and archives of a folder (and its subfolders) into the project database	フォルダー (およびサブフォルダー) のプロジェクトファイルとアーカイブをプロジェクトデータベースに読み込みます
 Reads translations from CSV: first column the source line, one column per language code	CSV から翻訳を読み込みます: 最初の列はソース行、言語コードごとに 1 列
 Redoes the last undone change	最後に元に戻した変更をやり直します
+Reference drawing: its id, or its name if no other has it (default: all)	参照図面：その ID、または他に同じ名前がなければ名前（既定：すべて）
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	この日数より古い履歴を削除します。部品の最新の履歴は残ります (既定: サーバーの設定)
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除
@@ -231,6 +248,7 @@ Segment path (default: all segments)	セグメントパス (既定: すべての
 Server URL, e.g. http://127.0.0.1:8090	サーバー URL (例: http://127.0.0.1:8090)
 Sets the parts server (URL and access token, or user and password) and shows its state	部品サーバー (URL とアクセストークン、またはユーザーとパスワード) を設定し、その状態を表示します
 Settings scheme file (JSON)	設定スキームファイル (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	プロジェクトフォルダーまたは分割プロジェクトのファイルを、各オブジェクト ID の後にその名前を付けて表示します (デバイスとケーブルのタグ、ページ名、電線番号、構造の識別子)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	表 (デバイス、接続、端子、ケーブル、プラグ、PLC、ページ、部品) を行とともに表示します。行のキーで変更します
 Shows the changes of a part on the parts server, or the part as of one change	部品サーバー上の部品の変更履歴、またはある変更時点の部品を表示します
 Shows the favorites of the signed in user, optionally adding or removing a part	サインインしているユーザーのお気に入りを表示し、必要に応じて部品を追加または削除します
@@ -281,6 +299,7 @@ Unknown plugin: {}	不明なプラグイン: {}
 Unknown structure template: {}	不明な構造テンプレート: {}
 Unknown template {}: give a built-in one ({}) or a project file	不明なテンプレート {}: 組み込みのもの ({}) かプロジェクトファイルを指定してください
 Unknown {}: {} (possible: {})	不明な {}: {} (使用可能: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	古いファイル形式のプロジェクトを現在の形式にアップグレード。元のファイルは <file>.format<N>.bak として保持
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	使い方: openecraft-cli [--project <ファイル>] [--server <URL>] [--token <トークン>] [--lang <コード>] [--plugins <フォルダー>] <コマンド> [--<パラメーター> <値>]…\n\nopenecraft-cli mcp        stdin / stdout で Model Context Protocol サーバーを実行します\nopenecraft-cli <コマンド> --help   コマンドのパラメーターを表示します\n\nコマンド:\n
 User defined properties (name: value; an empty value removes it)	ユーザー定義プロパティ (名前: 値。空の値を指定すると削除されます)
 User name to sign in with	サインインに使用するユーザー名
@@ -294,8 +313,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecproj（専用フォルダー内のプロジェクトフォルダー）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	プロジェクトを開始せずに、指定したパラメーターでのプロジェクトテンプレートの値 (定格電流、設定範囲、部品) を計算します
 Write the table as CSV to this file	表を CSV としてこのファイルに書き込む
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	何も書き込みません: 正規の形式でないファイルを一覧表示し、ある場合は失敗します
 Writes the check scheme of the project (checks switched off, message levels) to a file	プロジェクトのチェックスキーム (オフにしたチェック、メッセージレベル) をファイルに書き込みます
 Writes the embedded file of a document page	ドキュメントページの埋め込みファイルを書き出します
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	プロジェクトフォルダーまたは分割プロジェクトのファイルを、内容を変えずにエディターが書き込む形式で書き込みます: 1 行に 1 つのプロパティ、またマージドライバーが型で読み込むファイル (ページ、デバイス、ケーブル、...) ではキーを書き込み順に並べ、既定値を省略します。手動またはエージェントで編集したファイル用
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	プロジェクトをアーカイブ (.oecz: プロジェクト、マニフェスト、埋め込みファイル、オプションで PDF) に書き込みます
 Writes the project's property definitions, function definitions and schemes as a library file	プロジェクトのプロパティ定義、機能定義、スキームをライブラリファイルとして書き出します
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	プロジェクトの設定 (電線番号付け、電位、電線の既定値と色、マーキング、ホースの既定値、相互参照、チェックスキーム) をファイルに書き込みます
@@ -304,10 +325,20 @@ csv (default) or eplan_xml	csv (既定) または eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp、pdm、plm、ecad、mcad、procurement, wiring_machine, kicad または freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp、pdm、plm、ecad、mcad、procurement、wiring_machine, kicad, freecad または exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach にはエディターのアドレスとトークンが必要です (AI アシスタントの設定): --attach <url> --token <token> または OPENECRAFT_EDITOR_URL と OPENECRAFT_EDITOR_TOKEN
+on page {}	ページ {} 上
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nメッセージを実行中のエディターの MCP サーバーに転送します (アドレスとトークンはその AI アシスタントの設定にあり、OPENECRAFT_EDITOR_URL と OPENECRAFT_EDITOR_TOKEN も使用可): エージェントはエディターで開いているプロジェクトで作業します。\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nコマンドラインのバージョンを表示します (--version または -V でも可)\n
+section {}	セクション {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo と redo は MCP セッションでのみ機能します: コマンドラインはコマンドごとにプロジェクトを開き直します
 user or group	user または group
+wire {} on page {}	ページ {1} 上の電線 {0}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} は古いファイル形式 {} のため書き込まれません: 先に convert_project で形式 {} に変換してください (元のファイルは横に保持されます)
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} は古いファイル形式 {} のため書き込まれません: 形式 {} で書き込むには upgrade を指定して開くか保存してください (元のファイルは横に保持されます)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} は古いファイル形式 {} です: 形式 {} で上書きするには upgrade を指定してください (元のファイルは横に保持されます)
+{} is no file of a project folder or split project	{} はプロジェクトフォルダーまたは分割プロジェクトのファイルではありません
+{} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
+{} on page {}	ページ {1} 上の {0}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

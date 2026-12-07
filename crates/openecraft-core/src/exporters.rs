@@ -1,9 +1,9 @@
 //! The built-in exports as registry entries ([`Exporter`]): drawings of the pages
-//! (SVG, HTML, DXF), production and PLC lists, exchange files (AutomationML, KBL, the
-//! harness interface), the exchange with KiCad and FreeCAD and the translation
-//! dictionary. PDF, DWG and the panel layout and the harnesses in 3D (glTF, STEP, IGES,
-//! IFC, JT, Parasolid XT, SolidCraft) are entries of `openecraft_formats::exporters`, which lists
-//! these too at their places; its pieces `pub` here are what they share. The front ends offer them next to the exports of plugins; the language
+//! (SVG, HTML, DXF), production and PLC lists, marking and the translation dictionary.
+//! PDF, DWG, the exchange files (AutomationML, KBL, the harness interface, the wire
+//! processing machines, KiCad, FreeCAD) and the panel layout and the harnesses in 3D
+//! (glTF, STEP, IGES, IFC, JT, Parasolid XT, SolidCraft) are entries of the format crates,
+//! which `openecraft_formats::exporters` lists with these at their places; its pieces `pub` here are what they share. The front ends offer them next to the exports of plugins; the language
 //! of the texts is the host's business (`translation::with_language`).
 
 use crate::ext::{Export, Exporter, Registry};
@@ -17,10 +17,8 @@ pub const PAGE_OPT: Param = optional("page", Kind::Str, tr_const!("Page name as 
 pub const PAGES: Param = optional("pages", Kind::Str, tr_const!("Pages: names and ranges, e.g. 1-3, 5 (default: all pages)"));
 pub const OUTPUT: Param = optional("output", Kind::Str, tr_const!("Output mode: colour (default), grey or bw (black and white); the plot style table of the project applies"));
 const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1"));
-const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
-const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
@@ -87,32 +85,6 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("plc_mitsubishi", tr_const!("PLC device comments for Mitsubishi GX Works (CSV)"), "csv", false, vec![], text(|prj, an, _| Ok(crate::plc::mitsubishi_comments(prj, &an.netlist))))
     .exporter_with("plc_schneider", tr_const!("PLC variables for Schneider Control Expert (XSY)"), "xsy", false, vec![], text(|prj, an, _| Ok(crate::plc::schneider_xsy(prj, &an.netlist))))
     .exporter_with("plc_plcnext", tr_const!("PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)"), "xml", false, vec![], text(|prj, an, _| Ok(crate::plc::plcnext_xml(prj, &an.netlist))))
-    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![], text(|prj, an, _| Ok(crate::aml::export(prj, &an.netlist))))
-    .exporter_with("kbl", tr_const!("Harness (KBL, VDA 4964)"), "kbl", false, vec![HARNESS_OPT], text(|prj, an, a| crate::kbl::export(prj, an, a.str("harness"))))
-    .exporter_with("kbl_zip", tr_const!("All harnesses as KBL files (ZIP)"), "zip", true, vec![], |prj, an, _| {
-        with_harnesses(prj)?;
-        Ok(Export::Binary(crate::kbl::zip(prj, an)))
-    })
-    .exporter_with("harness_json", tr_const!("Harness interface for machines and tools (JSON)"), "json", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        crate::harness_export::document(prj, an, a.str("harness")).map(|v| serde_json::to_string_pretty(&v).unwrap_or_default())
-    }))
-    .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        crate::harness_export::processing_list(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        crate::wire_machines::komax(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        crate::wire_machines::schleuniger(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        crate::wire_machines::rittal(prj, an, a.str("harness"))
-    }))
     .exporter_with("nailboard", tr_const!("Harness nailboard drawing to scale (SVG)"), "svg", false, vec![HARNESS], text(|prj, an, a| {
         let tag = a.req("harness");
         crate::nailboard::layout(prj, an, tag).map(|nb| crate::nailboard::svg(&nb)).ok_or_else(|| tr_fmt!("Harness {} has no wires", tag))
@@ -132,12 +104,6 @@ pub fn builtin() -> Vec<Exporter> {
         let scheme = marking_scheme(prj, a)?;
         Ok(Export::Binary(crate::marking::xlsx(&crate::marking::markers(prj, &an.connections), &scheme)))
     })
-    .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(crate::kicad::net::export(prj, an))))
-    .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(crate::kicad::sym::export_project(prj, a.flag("all")))))
-    .exporter_with("freecad", tr_const!("Panel layout in 3D for FreeCAD (macro)"), "FCMacro", false, vec![], text(|prj, _, _| {
-        with_layout(prj)?;
-        Ok(crate::freecad::macro_text(prj))
-    }))
     .exporter_with("dictionary", tr_const!("Translation dictionary (CSV)"), "csv", false, vec![], text(|prj, _, _| Ok(crate::translation::to_csv(prj))));
     reg.exporters
 }

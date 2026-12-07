@@ -1,0 +1,17 @@
+[package]
+name = "openecraft-pdf"
+version.workspace = true
+edition = "2021"
+description = "PDF output of a project of openecraft-core (bookmarks, linked cross references, PDF/A, the fonts it embeds) and the comments read back from a PDF"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-fonts = { path = "../openecraft-fonts" }
+miniz_oxide = "0.8"
+png = "0.18"
+epaint_default_fonts = "0.37"
+
+[dev-dependencies]
+openecraft-analysis = { path = "../openecraft-analysis" }

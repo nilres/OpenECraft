@@ -47,7 +47,7 @@ pub mod templates;
 pub mod terminals;
 pub mod wiring;
 mod lifecycle;
-mod preplanning;
+pub mod preplanning;
 #[cfg(test)]
 pub mod testing;
 #[cfg(test)]
@@ -163,7 +163,7 @@ impl Plugin for ProjectExports {
     }
 }
 
-/// The built-in importers of `openecraft_core::importers` as a plugin, so that File ›
+/// The built-in importers of `openecraft_formats::importers` as a plugin, so that File ›
 /// Open and the `import_project` tool list them next to the importers of plugins.
 pub struct ProjectImports;
 
@@ -173,12 +173,12 @@ impl Plugin for ProjectImports {
             id: "project_imports".into(),
             name: Text::Borrowed(tr_const!("Project imports")),
             version: env!("CARGO_PKG_VERSION").into(),
-            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr)")),
+            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)")),
         }
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.importers.extend(openecraft_core::importers::builtin());
+        reg.importers.extend(openecraft_formats::importers::builtin());
         Ok(())
     }
 }
@@ -301,7 +301,7 @@ pub const TYPED: &[&str] = &[
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
+    "add_text", "update_text", "move_layer", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
@@ -328,16 +328,16 @@ pub const TYPED: &[&str] = &[
     "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "set_panel_item", "arrange_panel_items",
     "copy_panel_items", "group_panel_items", "save_panel_macro", "insert_panel_macro",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "add_routing_reservation", "remove_routing_object",
-    "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable",
+    "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable", "move_cable_core",
     // process, rooms, harnesses, sheets, plc
-    "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates",
+    "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates", "list_reference_drawings",
     "set_fluid_port_role", "set_fluid_defaults", "configure_hose", "set_fluid_group", "delete_fluid_group", "link_fluid_device", "sync_electro_fluid",
     "set_pct_loop", "delete_pct_loop",
     "add_room", "set_room", "set_room_outline", "set_room_wall", "add_inner_wall", "set_inner_wall", "place_in_room", "add_wall_profile", "add_wall_opening",
     "set_wall_opening", "mount_on_wall", "add_pipe_run",
     "store_harness_topology", "clear_harness_topology", "set_harness_node", "set_harness_segment", "set_harness_protection", "set_harness_fixing",
     "set_harness_end", "set_harness_part",
-    "set_frame", "delete_frame", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
+    "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template",
     "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_bus_system", "connect_ports", "create_bus_cables",
     "disconnect_port", "import_automationml",

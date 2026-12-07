@@ -14,7 +14,9 @@ openecraft-i18n ──┐
 openecraft-fonts ─┤
 openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / openecraft-edz / openecraft-scan
                   ├─► openecraft-base (foundations of the model; i18n, parts)
-                  └─► openecraft-core (re-exports openecraft-base) ─► openecraft-formats (PDF, DWG, 3D exports; + fonts, jt, xt)
+                  │     └─► openecraft-model (the data of a project) ─► openecraft-design (netlist, edits, electrical, PLC, fluid, harness, panel, routing)
+                  └─► openecraft-core (re-exports base, model and design) ─► openecraft-formats (3D exports; + jt, xt), openecraft-pdf, openecraft-dwg
+                           │                                  └─► openecraft-dxf, -epr, -epj, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
                            │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
@@ -25,6 +27,7 @@ openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
+openecraft-session ─► openecraft-remote (project server link, start-up projects) ─► openecraft-panes (panes, dialogs and tools outside App) ─► editor
 openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
@@ -77,9 +80,32 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   handlers of the directories live in `openecraft_auth::admin`.
 - Autodesk Vault is a server of another vendor: its requests, answer types and the
   operations of several requests (`Job`: uploads with checkout and check-in, the item
-  lookup) live in `openecraft_client::vault`. The editor (`openecraft/src/vault.rs`) runs
+  lookup) live in `openecraft_client::vault`. The editor (`crates/openecraft-panes/src/vault.rs`) runs
   the jobs in the background, the command line (`cli/src/vault.rs`) blocking; item
   links reach the project through the PLM connector of `openecraft_core::integration`.
+
+## Model and design below `openecraft-core`
+
+`openecraft-model` holds the data of a project: the project, its pages, symbols and symbol
+libraries, object ids, the operation engine and the undo history, structure, identity
+and names of devices, graphics, documents, properties with their schema, block formats,
+translation and the working copy. `openecraft-design` holds the design functions on it:
+netlist and device index, potentials and wire numbers, the edits (`ops`, macros, wire
+routing, the boxes), electrical sizing, protection and short circuit, PLC, fluid, plugs and
+terminal strips, harnesses, panel layout, production and manufacturing, 3D routing,
+climate and building installation. `openecraft-core` re-exports the modules of both, so
+`openecraft_core::panel` and `openecraft_core::model` keep their paths; inside each crate
+a root `use` of the crates below keeps the paths `crate::model`, so the layer table below
+pins the modules wherever they live (`CORE_FAMILY` in `openecraft/src/conventions.rs`).
+
+A data type, its `Default` and its integrity methods (identity, names, structure) live in
+`openecraft-model`. A method of a feature on a model type is an extension trait in the
+crate of the feature (`panel::LayoutExt`, `panel::EnclosureExt`), imported where it is
+called. Code that needs the analysis reaches it through a trait the analysis implements
+(`harness::Wired`) or a hook core installs (`properties::set_cross_reference_text`).
+Tests that need the sample projects or the analysis are integration tests of
+`openecraft-analysis` (`tests/it/model_crate`, `tests/it/design_crate`), named like the
+module they test.
 
 ## Analysis outside `openecraft-core`
 
@@ -165,7 +191,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    wrapping, rotation, path function texts), `engine` (owns a project, changes it by
    transactions of typed operations with a log and per-client undo: the `Rebase` marker and `Op::Typed` (`engine/object.rs`: `TypedOp` Create, Delete, SetProp, Update, Move, Reorder over hidden object ids, Device, DeviceId, RenameDevice and PartRow over the device and part tables (a device whose id sits at another tag is one `RenameDevice { id, before, after }`: the id and the row move, undo restores both; the id of a created or deleted device is a `DeviceId`) and SetField over a project field, `PropRef`, `page_ops`); `engine::diff` (`engine/ctx.rs`) finds the typed ops between two states of a project: the objects of the pages by id (created, deleted, reordered, set by property where one exists, else updated whole; a page field without a property updates the page), the device rows by tag, the device ids, the parts by index, and every other changed field as one `SetField`; only where ids repeat are the pages, device rows or parts set whole (`TypedOp::is_whole_objects`). `engine::Ctx` is what a built-in command works on: `ctx.project()` reads, `ctx.set` / `create` / `delete` make typed ops, `ctx.edit(|p| ..)` runs a core function that takes a `&mut Project` and records what it did as the ops of `diff`. A command registered with `Registry::command_ctx` / a `CtxSpec` table (`builtin::add_ctx_commands`) is run by `Plugins::run_txn` through a `Ctx`, and its ops are the step; one listed in `builtin::TYPED` (one line per area) must never set the objects whole: `Engine::apply` and `apply_over` panic in debug and test builds when its step does. Steps found by comparison (`History::track`, the `Spec` commands, the fixups that follow a command in `apply_over`) are the ops of `diff` too, so no step holds anything but typed ops (2.3 PR 16 removed `Op::Legacy`); what is left of plan 2.3 are the real bypasses counted in `legacy_writes.txt` (`legacy_mut()`, `Session::edit`, commands without a context body and the comparisons that find their change; `&mut Project` parameters inside a step are not counted), which 1.2 turns into explicit edits before `track` goes; `ops::emit` turns the edits of `ops` into typed ops, so `ops` uses `engine` and `engine` uses `geom`; `history` is a thin wrapper over it: `docs/roadmap/plans/2-3-operations.md`), `changes` (the input keys of the query engine that a transaction changed, from the engine's patches).
 5. Feature logic and page editing: `ops`, `letter_codes` (the letters of device tags after IEC 81346-2: object classes of devices from their own class, symbol or part, schemes with classes of their own, the letters of new devices, conversion), `routing` (schematic wires: routes, wires that follow a move), `arrange` (align, distribute, multiple copy), `device_boxes` (freely drawn device boxes and their device connection points; `ops` uses it for new points), `grips` (the grips of a selected shape, image, dimension, structure or device box: what dragging one changes; turning shapes, images and texts; `grips::symbol`: the same for the elements of a symbol in the symbol editor), `panel`, `electrical`, `installation` (outlets, switches and lights in the rooms and the final circuits feeding them: cable lengths, voltage drops, spare protective devices), `fluid`, `plc`,
-   `plc_hw`, `field`, `routing3d`, `strips`, `plugs` (the manual order of terminals and plug pins is the list `order` of designations in `StripData` / `PlugData`: `strips::move_before` and `plugs::move_pin` put one before another and write the whole list, a designation not listed takes its place by designation among the listed ones of its kind (the text before the first digit), after them all when its kind is not listed, `model::manual_rank`, so a new terminal or pin writes no order; known limit: two branches that each move a terminal of one strip, or a pin of one plug, conflict in the merge driver at `order`, ours kept), `pinout` (connector faces, flat cables), `harness`, `marking`, `forms`,
+   `plc_hw`, `field`, `routing3d`, `strips`, `plugs` (the manual order of terminals and plug pins is the list `order` of designations in `StripData` / `PlugData`: `strips::move_before` and `plugs::move_pin` put one before another and write the whole list, a designation not listed takes its place by designation among the listed ones of its kind (the text before the first digit), after them all when its kind is not listed, `model::manual_rank`, so a new terminal or pin writes no order; known limit: two branches that each move a terminal of one strip, or a pin of one plug, conflict in the merge driver at `order`, ours kept; layers and cable cores keep their order by position, the list `Project::layers` (for display only: it does not change what draws on top) and the string `Cable::cores` (the next wire takes the first free core in that order), moved by `graphics::move_layer` and `ops::move_cable_core` with `model::move_in_list`; known limit: layers have no ids, so two branches that each change the layer list conflict on the whole list, and two that each move a core of one cable conflict at `cores`, ours kept), `pinout` (connector faces, flat cables), `harness`, `marking`, `forms`,
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
@@ -202,6 +228,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic).
 7. Output and exchange formats: `render`, `svg`, `dxf`, `dxf_import`,
+   `ref_drawing` (reference drawings: a DXF of another trade under a page or a level,
+   its embedded copy, its decoded geometry cached per copy, its placement; drawn by
+   `render::ref_drawing`, the DXF / DWG export in its coordinates by `dxf`),
    `export3d` (the 3D scene of the panel layout; its files are in `openecraft-formats`),
    `solidcraft` (designs of the CAD SolidCraft: read, the meshes of `export3d` written),
    `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
@@ -212,20 +241,28 @@ Layers, bottom up (a module may use its own layer and the layers below):
    layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
    of Elektroplanung read as a project: the container, its records, the drawing of a
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
-   floor plan and their building in the layout; `docs/epr-format.md`).
+   floor plan and their building in the layout; `docs/epr-format.md`), `epj` (the pages of an EPLAN
+   project export read as a project: schematic pages with their devices, drawn with the symbols
+   the export defines).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
-   (split layout 3, plan 3.25; the first commit after reading files of an older layout writes
-   every file); `storage/library` writes the items of a project's library, one file each in
+   (split layout 6, plan 3.25; the first commit after reading files of an older layout writes
+   every file); cables and harnesses are `Rule::Group`: 16 records per file by the counter
+   of their ID, a record above 64 KB in a file of its own until it shrinks below 48 KB
+   (`storage::split_in`, `ProjectStore::changes`); a part is `Rule::Part`, one file per part
+   named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
+   file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
-   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
+   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
+   the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates and layers, each with its hidden UUIDv7
-   (`Project::library_ids`), `FOLDER_LAYOUT` 6, the files of `storage::canonical`, with or without library
+   (`Project::library_ids`), `FOLDER_LAYOUT` 9, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 4, versions 1 to 3 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;
@@ -246,6 +283,12 @@ refer to each other (the registry kinds take an `&Analysis`).
 
 ## The editor
 
+- The editor binary holds `App`, the `impl App` items of its panes and the composition of
+  the crates: `openecraft-panes` keeps each pane's state, drawing and helpers in
+  `app::<pane>` (beside the editor's `app/<pane>.rs`, which imports them), the file io
+  (`io`) and the windows and tools that need no `App`; `openecraft-remote` keeps the
+  link to a project server. A new pane is written in `openecraft-panes` against the
+  session and its own state (roadmap 2.46); only the joint to the window is `impl App`.
 - `crates/openecraft-session/src/session.rs` holds the document state: the open project, its undo
   history, the analysis (rebuilt after committed changes and language changes, with the
   reports and checks of the registry), the device index, the saved revision and the
@@ -269,7 +312,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   values and the pane *PLC program* edits the program of the project
   (`Project::simulation`, written by the command `set_plc_program`) and lists
   `Simulator::watch`.
-- `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
+- `crates/openecraft-panes/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up
   one; once the store works, it packs and writes on another thread.
@@ -306,7 +349,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   changes routes the session searches the 3D routing on another thread as well
   (`QueryDb::analyse_kept`, `routes_pending`). Without threads (the browser) the work
   is done at once.
-- `openecraft/src/updater.rs` updates the installed editor from the GitHub releases on a
+- `crates/openecraft-panes/src/updater.rs` updates the installed editor from the GitHub releases on a
   thread of its own (`openecraft_client::update`: the latest release, versions, the file
   of an installation, the check against `SHA256SUMS`); `App` only shows its state
   (`app/update_ui.rs`). Nothing in the window waits for the network.
@@ -319,7 +362,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   center, properties, panel layout and wiring panes, and every tool as a `ToolPane`)
   with the default arrangement of each workspace (`egui_tiles`, one tree per
   workspace); `crates/openecraft-shell/src/workspaces.rs` the built-in and saved workspaces.
-  `openecraft/src/insert_center.rs` holds the search, favorites and recently used
+  `crates/openecraft-panes/src/insert_center.rs` holds the search, favorites and recently used
   entries of the Insert center, `crates/openecraft-shell/src/shortcuts.rs` the keys of every command,
   `crates/openecraft-shell/src/gestures.rs` the mouse gestures and modifier keys of the views,
   `crates/openecraft-shell/src/style.rs` the state colours (light and dark, tested for contrast).
@@ -512,6 +555,12 @@ prints and has no limits, and CI does not run it. Results and what follows from 
   features). Roadmap 2.45 did split it: foundations (`openecraft-base`) and the formats
   with `acadrust`, the PDF fonts, `jt` and `xt` (`openecraft-formats`); clean
   `cargo check -p openecraft-core` fell from 21.7 s to the time in the pull request.
+  It then moved the data model (`openecraft-model`), the design functions
+  (`openecraft-design`) and each exchange format into crates of their own, and the
+  editor's panes into `openecraft-panes` and `openecraft-remote`. A debug build of the
+  editor after a one-line change takes 31 s instead of 38 s in the panel layout and
+  37 s instead of 38 s in the model or a pane; the link of the editor takes most of
+  the rest.
 - **Report names.** Since file format 2 pages, report blocks and forms name reports
   by their snake_case name (`ReportId`), so reports of plugins can be report pages.
   `ReportKind` stays the enum of the built-in kinds; files of format 1 are converted

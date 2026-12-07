@@ -137,7 +137,7 @@ fn a_symbol_has_a_page_with_its_drawing_to_download() {
     let kicad = kicad(def);
     assert_eq!(kicad_file(def), "art/no.kicad_sym");
     assert!(kicad.starts_with("(kicad_symbol_lib ") && kicad.contains("(symbol \"no\" "));
-    assert_eq!(openecraft_core::kicad::sym::import(&kicad, "OpenECraft").map(|symbols| symbols.len()), Ok(1));
+    assert_eq!(openecraft_kicad::kicad::sym::import(&kicad, "OpenECraft").map(|symbols| symbols.len()), Ok(1));
 }
 
 #[test]

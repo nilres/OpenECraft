@@ -1,7 +1,4 @@
-//! The panes of the panel layout (layout spaces, view, properties) and of the wiring and
-//! mounting assistants (checklist, workbench). They share `PanelUi`; what the panes ask
-//! for (go to the schematic, NC export, mounting page) is handled once per frame.
-
+use openecraft_core::production::SheetExt;
 use super::*;
 
 impl App {
@@ -99,7 +96,7 @@ impl App {
                         self.export(ctx, format!("{what}{base}.dxf"), (tr("DXF drawing"), "dxf"), content);
                     }
                     NcFormat::Dwg => {
-                        let content = openecraft_formats::dwg::nc_dwg(&self.session.prj, ei, face);
+                        let content = openecraft_dwg::dwg::nc_dwg(&self.session.prj, ei, face);
                         self.export_dwg(ctx, format!("{what}{base}.dwg"), content);
                     }
                     NcFormat::Csv => {

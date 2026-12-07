@@ -35,6 +35,9 @@ openecraft-session = { path = "../crates/openecraft-session" }
 openecraft-shell = { path = "../crates/openecraft-shell" }
 openecraft-ui = { path = "../crates/openecraft-ui" }
 openecraft-view = { path = "../crates/openecraft-view" }
+openecraft-dxf = { path = "../crates/openecraft-dxf" }
+openecraft-pdf = { path = "../crates/openecraft-pdf" }
+openecraft-dwg = { path = "../crates/openecraft-dwg" }
 
 [dev-dependencies]
 openecraft-site = { path = "../crates/openecraft-site" }

@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Адреса сервера Vault, напр. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Додає зображення (наприклад, логотип компанії) до основного напису проєкту; без файлу показується логотип проєкту
 Adds the definitions and schemes of a property library file to the project	Додає до проєкту визначення та схеми з файлу бібліотеки властивостей
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в поточному форматі; оригінал зберігається поруч
+Agree to write over a project of an older file format at path; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в path; оригінал зберігається поруч
 All project files of a folder	Усі файли проєктів із папки
 Also list the code of every object class	Також показати код кожного класу об’єктів
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Також повертати фасети: значення груп, виробників, каталогів, життєвого циклу й технічних даних з їхньою кількістю
@@ -37,6 +39,7 @@ Comment stored in the archive	Коментар, що зберігається в
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Порівнює вироби проєкту із сервером виробів: новіші версії, вироби, що знімаються, зняті з виробництва та вилучені
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Натомість експорт конектора: erp, pdm, plm, ecad, mcad, procurement, wiring_machine або exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Підключається до Autodesk Vault (Vault Data API, Vault Professional 2025.2 або новіший): входить з обліковим записом Vault або використовує маркер доступу й показує підключення
+Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів
 Creates a new project (optionally the demo project) and saves it if a path is given	Створює новий проєкт (за бажанням демонстраційний проєкт) і зберігає його, якщо вказано шлях
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Створює або змінює каталог на сервері виробів (ідентифікатор, назва, виробник, версія, опис)
@@ -69,6 +72,7 @@ Field or property whose value is searched ('*' for all)	Поле або влас
 File content instead of a file	Вміст файлу замість файлу
 File id (see the attachments of parts_get)	Ідентифікатор файлу (див. attachments у parts_get)
 File name in the vault	Назва файлу у сховищі
+File of a project folder or split project	Файл папки проєкту або розділеного проєкту
 File of the common ancestor (%O of git)	Файл спільного предка (%O у git)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Файл іншої програми, наприклад проєкт Elektroplanung (.epr)
 File of the other side (%B of git)	Файл іншої сторони (%B у git)
@@ -77,8 +81,11 @@ File to embed	Файл для вбудовування
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Файл, у який зберігається проєкт (.oec; .oecproj: папка проєкту; .oecp: розділений проєкт у папці файлу)
 File to upload	Файл для передавання
 File to write	Файл для запису
+Files of a project folder or split project, separated by ';'	Файли папки проєкту або розділеного проєкту через ';'
+Files that do not read as their type ({}): {}	Файли, які не читаються як їхній тип ({}): {}
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Шукає проєкти в базі даних проєктів або в папці: умови через ';', кожна у вигляді ключ=значення, ключ~текст або простий текст
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Знаходить елементи Vault для виробів проєкту (за номером елемента або властивістю Part Number) і перелічує зміни ідентифікатора позиції, ревізії та стану життєвого циклу; з apply їх буде перенесено
+Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Знаходить файли й рядки пристрою: повне позначення, наприклад =PLANT+CAB1-K1, або позначення без структури, наприклад -K1, для кожного пристрою з цією назвою
 Folder id (default root)	Ідентифікатор папки (за замовчуванням root)
 Folder with project files	Папка з файлами проєктів
 Folder with project files (instead of a database; default: the current folder)	Папка з файлами проєктів (замість бази даних; типово: поточна папка)
@@ -88,7 +95,9 @@ Further parameters of the export as name=value, separated by commas	Додатк
 GSDML or ESI file	Файл GSDML або ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Генерує сторінку схеми для кожного запланованого пристрою, що має макрос сторінки й ще не є на схемі
 Generates the pages of the report blocks again (replacing the pages they generated before)	Повторно генерує сторінки блоків звітів (замінюючи раніше згенеровані ними сторінки)
+Give a device tag	Вкажіть позначення пристрою
 Give either template or path	Вкажіть або template, або path
+Give the project (path) or its files (files)	Вкажіть проєкт (path) або його файли (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Надає користувачу або групі роль для виробника (області) сервера виробів, з deny позбавляє її прав, з revoke вилучає призначення (лише адміністратори)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Групи для генерування, символи підстановки дозволено (-X*, -W1); порожньо: усі
 Height in mm; the image keeps its aspect ratio inside	Висота в мм; зображення зберігає всередині свої пропорції
@@ -157,6 +166,7 @@ No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Не�
 Not a valid catalog: {}	Недійсний каталог: {}
 Not a valid part: {}	Недійсний виріб: {}
 Not connected to a vault: use vault_connect first	Немає підключення до сховища Vault: спочатку скористайтеся vault_connect
+Not in the canonical form ({}): {}	Не в канонічній формі ({}): {}
 Nothing to change: pass set, remove, replace or rename	Нічого змінювати: укажіть set, remove, replace або rename
 Number of hits to skip	Кількість результатів, які слід пропустити
 Only show the changes, write nothing	Лише показати зміни, нічого не записувати
@@ -165,9 +175,11 @@ Only the projects that match these search terms	Лише проєкти, що в
 Only this block	Лише цей блок
 Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
+Only those whose file changed since it was read (default: false)	Лише ті, чий файл змінився від часу читання (типово: false)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
+Open it with upgrade and save it, or convert it with convert_project	Відкрийте його з upgrade і збережіть або перетворіть за допомогою convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
-Opens a project file or archive (files of older versions are converted)	Відкриває файл або архів проєкту (файли старіших версій перетворюються)
+Opens a project file or archive (one of an older file format is saved only with upgrade)	Відкриває файл або архів проєкту (файл застарілого формату зберігається лише з upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Відкриває файл або архів проєкту зі сховища; vault_upload без цілі повертає його нову версію
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт; він не має файла, доки save_project не отримає шлях
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price або Modified
@@ -198,15 +210,20 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Файл проєкту, який отримує сторінки
 Project file to write (default: the file itself; archives: next to it as .oec)	Файл проєкту для запису (за замовчуванням: сам файл; для архівів: поруч як .oec)
 Project files, separated by ';'	Файли проєктів через ';'
+Project folder, its .oecproj file or the index of a split project (.oecp)	Папка проєкту, її файл .oecproj або індекс розділеного проєкту (.oecp)
+Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Папка проєкту, її файл .oecproj або індекс розділеного проєкту (.oecp): усі його файли
 Properties to remove, separated by ','	Властивості для вилучення через ','
 Properties to rename (old name: new name)	Властивості для перейменування (стара назва: нова назва)
 Property {} needs a text or a number	Властивості {} потрібен текст або число
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Розміщує креслення DXF або DWG іншого фаху під сторінкою або поверхом як опорне креслення: пов’язане з файлом, зберігається як вбудована копія, розміщується за початковою точкою креслення в масштабі сторінки
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Поміщає проєкт, експорт, експорт конектора або локальний файл у сховище; однойменний файл у папці отримує нову версію (отримання для редагування й повернення), інакше файл додається
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor або Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Зчитує файл іншої системи (CSV, JSON, список з’єднань KiCad або документ FreeCAD) за допомогою конектора та перелічує зміни; з apply їх буде перенесено (конфлікти лише з overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Знову читає пов’язані файли опорних креслень: їхнє креслення замінюється, розміщення та перемкнені шари зберігаються
 Reads the project files and archives of a folder (and its subfolders) into the project database	Зчитує файли й архіви проєктів із папки (та її вкладених папок) у базу даних проєктів
 Reads translations from CSV: first column the source line, one column per language code	Зчитує переклади з CSV: перший стовпець – рядок оригіналу, по одному стовпцю на код мови
 Redoes the last undone change	Повторює останню скасовану зміну
+Reference drawing: its id, or its name if no other has it (default: all)	Опорне креслення: його id або його назва, якщо її немає в іншого (типово: усі)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Видалити записи журналу, старші за цю кількість днів; останній запис виробу залишається (типово: налаштування сервера)
 Remove the grants of the user or group (only of this role and scope, if given)	Вилучити призначення користувача або групи (лише для цієї ролі та області, якщо їх задано)
 Remove the parts assigned so far	Вилучити досі призначені вироби
@@ -238,6 +255,7 @@ Segment path (default: all segments)	Шлях сегмента (за замов�
 Server URL, e.g. http://127.0.0.1:8090	URL-адреса сервера, напр. http://127.0.0.1:8090
 Sets the parts server (URL and access token, or user and password) and shows its state	Задає сервер виробів (URL і маркер доступу або користувача й пароль) і показує його стан
 Settings scheme file (JSON)	Файл схеми параметрів (JSON)
+Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Показує файл папки проєкту або розділеного проєкту з назвою після кожного ID об'єкта (позначення пристрою й кабелю, назва сторінки, номер проводу, позначення структури)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Показує таблицю (пристрої, з’єднання, клеми, кабелі, штекери, ПЛК, сторінки або вироби) з її рядками; ключ рядка слугує для його зміни
 Shows the changes of a part on the parts server, or the part as of one change	Показує зміни виробу на сервері виробів або виріб у стані певної зміни
 Shows the favorites of the signed in user, optionally adding or removing a part	Показує вибране користувача, що ввійшов, і за потреби додає або вилучає виріб
@@ -288,6 +306,7 @@ Unknown plugin: {}	Невідомий плагін: {}
 Unknown structure template: {}	Невідомий шаблон структури: {}
 Unknown template {}: give a built-in one ({}) or a project file	Невідомий шаблон {}: вкажіть вбудований ({}) або файл проєкту
 Unknown {}: {} (possible: {})	Невідоме значення {}: {} (можливі: {})
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
 User defined properties (name: value; an empty value removes it)	Користувацькі властивості (назва: значення; порожнє значення вилучає властивість)
 User name to sign in with	Ім’я користувача для входу
@@ -301,8 +320,10 @@ What to write: oec (project file), oecp (split project in a folder of its own) o
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Що записується: oec (файл проєкту), oecproj (папка проєкту у власній папці), oecp (розділений проєкт у власній папці) або oecz (архів); типово: за розширенням вихідного файлу
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Обчислює значення шаблону проєкту для заданих параметрів (номінальний струм, діапазони налаштування, вироби), не створюючи проєкт
 Write the table as CSV to this file	Записати таблицю як CSV у цей файл
+Writes nothing: lists the files that are not in the canonical form and fails if there are any	Нічого не записує: перелічує файли не в канонічній формі й завершується помилкою, якщо вони є
 Writes the check scheme of the project (checks switched off, message levels) to a file	Записує схему перевірки проєкту (вимкнені перевірки, рівні повідомлень) у файл
 Writes the embedded file of a document page	Записує вбудований файл сторінки документа
+Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Записує файли папки проєкту або розділеного проєкту в тій формі, у якій їх пише редактор, не змінюючи їхнього вмісту: одна властивість на рядок, а у файлах, які драйвер злиття читає за їхнім типом (сторінки, пристрої, кабелі, ...), ключі в порядку запису й значення за замовчуванням пропущено. Для файлів, змінених вручну або агентом
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Записує проєкт в архів (.oecz: проєкт, маніфест, вбудовані файли, за потреби PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Записує визначення властивостей, визначення функцій і схеми проєкту у файл бібліотеки
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Записує параметри проєкту (нумерація проводів, потенціали, параметри й кольори проводів за замовчуванням, маркування, параметри шлангів за замовчуванням, перехресні посилання, схема перевірки) у файл
@@ -311,11 +332,21 @@ csv (default) or eplan_xml	csv (за замовчуванням) або eplan_xm
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad або freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad або exchange
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach потрібні адреса й токен редактора (параметри ШІ-помічника): --attach <url> --token <token> або OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN
+on page {}	на сторінці {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nПередає повідомлення серверу MCP запущеного редактора (адреса й токен у параметрах його ШІ-помічника, також OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN): агент працює з проєктом, відкритим у редакторі.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nПоказує версію командного рядка (також --version або -V)\n
+section {}	розділ {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo і redo працюють лише в сеансі MCP: командний рядок відкриває проєкт заново для кожної команди
 user or group	user або group
+wire {} on page {}	провід {} на сторінці {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту
+{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} має застарілий формат файлу {} і не записується: спочатку перетворіть його на формат {} за допомогою convert_project (оригінал зберігається поруч)
+{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} має застарілий формат файлу {} і не записується: відкрийте або збережіть його з upgrade, щоб записати у форматі {} (оригінал зберігається поруч)
+{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} має застарілий формат файлу {}: вкажіть upgrade, щоб перезаписати його у форматі {} (оригінал зберігається поруч)
+{} is no file of a project folder or split project	{} не є файлом папки проєкту або розділеного проєкту
+{} is no project folder or split project	{} не є папкою проєкту або розділеним проєктом
 {} is not a device of the circuit	{} не є пристроєм схеми
+{} on page {}	{} на сторінці {}
+{} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записано старішою версією: відкрийте його в редакторі або в командному рядку й збережіть один раз, потім запустіть fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}

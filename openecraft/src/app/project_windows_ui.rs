@@ -1,20 +1,7 @@
-//! Several projects open at once (see `crate::projects`): the first project is in the
-//! main window, every other one in a window of its own that names it. `App` holds the
-//! state of one project in `session` and `editor`: the one in front, whose window has
-//! the focus; the others are parked here and swapped in while their panes are drawn.
-//! The panes without a project of their own follow the window in front. The browser has
-//! one window, so it keeps one project.
-
 use super::*;
 use super::pane_windows_ui::viewport_id;
 use crate::projects::MAIN;
-
-/// A project that is not the one in `App::session`.
-pub(super) struct Parked {
-    pub(super) project: u32,
-    pub(super) session: Session,
-    pub(super) editor: Editor,
-}
+pub(crate) use openecraft_panes::app::project_windows_ui::*;
 
 impl App {
     /// Whether an edit may be in progress (mouse down, text field focused, drag): the

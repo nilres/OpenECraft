@@ -4,6 +4,7 @@
 //! the bottom left corner of its face as the NC data ([`crate::production::nc_csv`]),
 //! and the legend of the kinds with their sizes, threads, operations and counts.
 
+use crate::production::SheetExt;
 use super::*;
 use crate::panel::Sheet;
 use crate::production::{dim, drilling, FaceDrilling};
