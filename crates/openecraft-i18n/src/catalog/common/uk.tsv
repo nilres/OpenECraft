@@ -739,8 +739,8 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
-The scheme needs a name	Схемі потрібна назва
 The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу
+The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
