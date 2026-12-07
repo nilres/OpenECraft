@@ -2556,6 +2556,7 @@ The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Tüm eklentilerin komutları eklentiye göre, aramayla; yıldız bir komutu Eklentiler sekmesine sabitler
+The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.
 The crossed wires get free cores of the cable in order	Kesişen teller kablonun boş damarlarını sırayla alır
 The current page belongs to option {}.	Geçerli sayfa {} seçeneğine ait.

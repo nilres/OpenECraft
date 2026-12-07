@@ -545,7 +545,7 @@ impl App {
             popup.show(|ui| self.page_context_menu(ui));
         }
         if let Some(input) = out.review {
-            self.review_input(input);
+            self.review_input(&ctx, input);
         } else if let Some(at) = out.clicked {
             if self.simulation.sim.running() {
                 self.simulation_click(&ctx, page, at);

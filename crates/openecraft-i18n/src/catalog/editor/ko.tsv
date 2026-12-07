@@ -2510,6 +2510,7 @@ The changes are written in English.	변경 내용은 영어로 작성되어 있�
 The check warns about cable ducts filled above this level	이 한계를 초과하여 채워진 케이블 덕트에 대해 검사가 경고합니다
 The checks keep the distances between classes and let classes overlap as set in Layout checks	검사는 레이아웃 검사에 설정된 대로 클래스 간 거리를 유지하고 클래스 간 겹침을 허용합니다
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	모든 플러그인의 명령을 플러그인별로 검색과 함께 표시합니다. 별표를 누르면 명령이 플러그인 탭에 고정됩니다
+The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
 The current page belongs to option {}.	현재 페이지는 옵션 {}에 속합니다.

@@ -2556,6 +2556,7 @@ The changes are written in English.	As alterações estão escritas em inglês.
 The check warns about cable ducts filled above this level	A verificação avisa sobre canaletas ocupadas acima deste nível
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Os comandos de todos os plug-ins por plug-in, com pesquisa; a estrela fixa um comando na guia Plug-ins
+The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The crossed wires get free cores of the cable in order	Os fios cruzados recebem veias livres do cabo em ordem
 The current page belongs to option {}.	A página atual pertence à opção {}.

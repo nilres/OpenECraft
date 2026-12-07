@@ -2513,6 +2513,7 @@ The changes are written in English.	更改内容用英文编写。
 The check warns about cable ducts filled above this level	线槽填充率超过此值时检查会发出警告
 The checks keep the distances between classes and let classes overlap as set in Layout checks	检查会保持类别之间的距离，并按“布局检查”中的设置允许类别重叠
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	按插件列出所有插件的命令并可搜索；点击星标可将命令固定到插件选项卡
+The comment or markup is no longer in the project	批注或标记已不在项目中
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	副本根据项目服务器上保存的状态创建。其他用户尚未保存的更改不包含在内。会话、锁定和访问权限不会被复制；原项目保持不变。
 The crossed wires get free cores of the cable in order	穿过的导线按顺序获得电缆的空闲芯线
 The current page belongs to option {}.	当前页属于选项 {}。

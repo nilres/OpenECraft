@@ -2,7 +2,7 @@ use openecraft_ui::icons::{self, Icon};
 use super::{App, LeftTab};
 use crate::editor::{ReviewInput, Tool};
 use openecraft_core::geom::P;
-use openecraft_core::review::{self, Hit, MarkupKind, Record, Reply, Status};
+use openecraft_core::review::{self, Hit, MarkupKind, Status};
 use openecraft_core::structure;
 use egui::RichText;
 use openecraft_i18n::{tr, tr_fmt};
@@ -24,15 +24,13 @@ impl App {
         openecraft_ui::io::today()
     }
 
-    /// Adds what a review tool drew on the canvas.
-    pub(super) fn review_input(&mut self, input: ReviewInput) {
+    /// Adds what a review tool drew on the canvas, as one undo step.
+    pub(super) fn review_input(&mut self, ctx: &egui::Context, input: ReviewInput) {
         let page = self.session.prj.pages[self.session.page].id;
         let (user, date) = (self.user_name(), self.today());
-        let hit = match input {
-            ReviewInput::Comment(at) => {
-                self.editor.set_tool(Tool::Select);
-                Hit::Comment(review::add_comment(self.session.prj.legacy_mut(), page, at, &user, &date, ""))
-            }
+        let comment = matches!(input, ReviewInput::Comment(_));
+        let step = match input {
+            ReviewInput::Comment(at) => Step::AddComment { page, at, user, date },
             ReviewInput::Markup(kind, pen, a, b) => {
                 let text = if kind == MarkupKind::Text && self.review_ui.markup_text.trim().is_empty() {
                     tr("Text").to_string()
@@ -40,11 +38,38 @@ impl App {
                     self.review_ui.markup_text.clone()
                 };
                 let text = if kind == MarkupKind::Text { text } else { String::new() };
-                Hit::Markup(review::add_markup(self.session.prj.legacy_mut(), review::Markup { page, kind, pen, a, b, text, author: user, date, ..Default::default() }))
+                Step::AddMarkup(review::Markup { page, kind, pen, a, b, text, author: user, date, ..Default::default() })
             }
         };
-        self.review_ui.selected = Some(hit);
-        self.show_tab(LeftTab::Review);
+        if self.review_edit(ctx, step) && comment {
+            self.editor.set_tool(Tool::Select);
+        }
+    }
+
+    /// Runs the click as one undo step; what it added is selected, what it deleted or sent leaves the pane. The state
+    /// of the pane stays as it is when the step fails.
+    fn review_edit(&mut self, ctx: &egui::Context, step: Step) -> bool {
+        let reply = matches!(step, Step::Reply { .. });
+        let delete = matches!(step, Step::DeleteComment(_) | Step::DeleteMarkup(_));
+        match review_step(&mut self.session, step) {
+            Ok(hit) => {
+                if reply {
+                    self.review_ui.reply.clear();
+                }
+                if delete {
+                    self.review_ui.selected = None;
+                }
+                if let Some(hit) = hit {
+                    self.review_ui.selected = Some(hit);
+                    self.show_tab(LeftTab::Review);
+                }
+                true
+            }
+            Err(e) => {
+                self.notify_error(ctx, e);
+                false
+            }
+        }
     }
 
     /// Selects the comment or markup at a click of the select tool.
@@ -112,68 +137,77 @@ impl App {
 
         ui.separator();
         ui.label(RichText::new(tr("Markup on this page")).strong());
-        let mut remove = None;
-        let markups: Vec<review::Markup> = self.session.prj.review.live_markups().filter(|m| m.page == page_id).cloned().collect();
+        let ctx = ui.ctx().clone();
+        let mut steps = Vec::new();
+        let mut typed = None;
+        let markups: Vec<(usize, review::Markup)> = self.session.prj.review.markups.iter().enumerate().filter(|(_, m)| !m.deleted && m.page == page_id).map(|(row, m)| (row, m.clone())).collect();
         if markups.is_empty() {
             ui.weak(tr("None – draw it with the redline / greenline tools of the toolbar."));
         }
-        for m in markups {
-            let mut edited = m.clone();
+        for (row, m) in markups {
+            let target = Target::Markup { id: m.id, row };
             ui.horizontal(|ui| {
                 let label = RichText::new(format!("{} {}", m.pen.title(), m.kind.title())).color(pen_color(m.pen));
                 if ui.selectable_label(self.review_ui.selected == Some(Hit::Markup(m.id)), label).on_hover_text(format!("{} {}", m.author, m.date)).clicked() {
                     self.review_ui.selected = Some(Hit::Markup(m.id));
                 }
-                ui.checkbox(&mut edited.done, tr("taken over")).on_hover_text(tr("Taken into the drawing: drawn faded"));
+                let mut done = m.done;
+                if ui.checkbox(&mut done, tr("taken over")).on_hover_text(tr("Taken into the drawing: drawn faded")).changed() {
+                    steps.push(Step::MarkupDone(target, done));
+                }
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    remove = Some(m.id);
+                    steps.push(Step::DeleteMarkup(target));
                 }
             });
             if m.kind == MarkupKind::Text && self.review_ui.selected == Some(Hit::Markup(m.id)) {
-                ui.add(egui::TextEdit::multiline(&mut edited.text).desired_rows(2));
-            }
-            if edited != m {
-                self.update_markup(edited);
+                let mut text = m.text.clone();
+                ui.add(egui::TextEdit::multiline(&mut text).desired_rows(2));
+                if text != m.text {
+                    typed = Some((target, text));
+                }
             }
         }
-        if let Some(id) = remove {
-            if let Some(m) = self.session.prj.review.markups.iter().find(|m| m.id == id).cloned() {
-                self.update_markup(review::Markup { deleted: true, ..m });
-            }
-            self.review_ui.selected = None;
+        self.review_typed(&ctx, typed);
+        for step in steps {
+            self.review_edit(&ctx, step);
         }
     }
 
-    fn update_markup(&mut self, mut m: review::Markup) {
-        m.bump();
-        if let Some(old) = self.session.prj.legacy_mut().review.markups.iter_mut().find(|o| o.id == m.id) {
-            *old = m;
+    /// The text typed so far: an open edit, one undo step when the typing ends.
+    fn review_typed(&mut self, ctx: &egui::Context, typed: Option<(Target, String)>) {
+        if let Some((target, text)) = typed {
+            if let Err(e) = open_text(&mut self.session, target, &text) {
+                self.notify_error(ctx, e);
+            }
         }
     }
 
     fn comment_details(&mut self, ui: &mut egui::Ui, id: u64) {
-        let Some(c) = self.session.prj.review.comment(id).cloned() else {
+        let ctx = ui.ctx().clone();
+        let (Some(c), Some(target)) = (self.session.prj.review.comment(id).cloned(), Target::comment(&self.session.prj.review, id)) else {
             self.review_ui.selected = None;
             return;
         };
-        let mut edited = c.clone();
+        let mut steps = Vec::new();
+        let mut text = c.text.clone();
+        let (mut status, mut request) = (c.status, c.request);
         ui.label(RichText::new(tr_fmt!("Comment #{} – {} {}", self.session.prj.review.comment_number(id), c.author, c.date)).strong());
-        ui.add(egui::TextEdit::multiline(&mut edited.text).hint_text(tr("What should be checked or changed?")).desired_rows(3).desired_width(f32::INFINITY));
+        ui.add(egui::TextEdit::multiline(&mut text).hint_text(tr("What should be checked or changed?")).desired_rows(3).desired_width(f32::INFINITY));
         ui.horizontal(|ui| {
             ui.label(tr("Status"));
-            egui::ComboBox::from_id_salt(("comment_status", id)).selected_text(RichText::new(edited.status.title()).color(status_color(edited.status))).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt(("comment_status", id)).selected_text(RichText::new(status.title()).color(status_color(status))).show_ui(ui, |ui| {
                 for s in Status::ALL {
-                    ui.selectable_value(&mut edited.status, s, RichText::new(s.title()).color(status_color(s)));
+                    ui.selectable_value(&mut status, s, RichText::new(s.title()).color(status_color(s)));
                 }
             });
         });
         ui.horizontal(|ui| {
             ui.label(tr("Change request"));
-            let shown = self.session.prj.review.request(edited.request).map(|r| format!("{} {}", r.number, r.title)).unwrap_or_else(|| tr("(none)").to_string());
+            let shown = self.session.prj.review.request(request).map(|r| format!("{} {}", r.number, r.title)).unwrap_or_else(|| tr("(none)").to_string());
             egui::ComboBox::from_id_salt(("comment_request", id)).selected_text(shown).width(160.0).show_ui(ui, |ui| {
-                ui.selectable_value(&mut edited.request, 0, tr("(none)"));
+                ui.selectable_value(&mut request, 0, tr("(none)"));
                 for r in review::sorted_requests(&self.session.prj) {
-                    ui.selectable_value(&mut edited.request, r.id, format!("{} {}", r.number, r.title));
+                    ui.selectable_value(&mut request, r.id, format!("{} {}", r.number, r.title));
                 }
             });
         });
@@ -184,19 +218,24 @@ impl App {
         ui.horizontal(|ui| {
             ui.add(egui::TextEdit::singleline(&mut self.review_ui.reply).hint_text(tr("Reply…")).desired_width(150.0));
             if ui.add_enabled(!self.review_ui.reply.trim().is_empty(), egui::Button::new(tr("Reply"))).clicked() {
-                let text = std::mem::take(&mut self.review_ui.reply);
-                edited.replies.push(Reply { author: self.user_name(), date: self.today(), text: text.trim().to_string() });
+                steps.push(Step::Reply { target, user: self.user_name(), date: self.today(), text: self.review_ui.reply.clone() });
             }
         });
         if icons::text_button(ui, Icon::Delete, tr("Delete comment")).clicked() {
-            edited.deleted = true;
-            self.review_ui.selected = None;
+            steps.push(Step::DeleteComment(target));
         }
-        if edited != c {
-            edited.bump();
-            if let Some(old) = self.session.prj.legacy_mut().review.comments.iter_mut().find(|o| o.id == id) {
-                *old = edited;
-            }
+        if status != c.status {
+            steps.push(Step::Status(target, status));
+        }
+        if request != c.request {
+            steps.push(Step::Request(target, request));
+        }
+        self.review_typed(&ctx, (text != c.text).then_some((target, text)));
+        for step in steps {
+            self.review_edit(&ctx, step);
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
