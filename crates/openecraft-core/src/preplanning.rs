@@ -99,6 +99,10 @@ pub fn path(prj: &Project, id: u64) -> String {
     for _ in 0..32 {
         let Some(s) = segment(prj, at) else { break };
         names.push(s.name.clone());
+        // Parent 0 is the top level, also in a file with a segment of id 0.
+        if s.parent == 0 {
+            break;
+        }
         at = s.parent;
     }
     names.reverse();
@@ -116,6 +120,9 @@ pub fn structure(prj: &Project, id: u64) -> (String, String) {
         }
         if location.is_empty() {
             location = s.location.clone();
+        }
+        if s.parent == 0 {
+            break;
         }
         at = s.parent;
     }
@@ -335,7 +342,7 @@ pub fn import_rows(prj: &mut Project, rows: &[Vec<String>]) -> Result<(usize, us
             }
             continue;
         }
-        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse().unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7) };
+        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse::<f32>().ok().filter(|p| p.is_finite() && *p >= 0.0).unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7) };
         match s.devices.iter_mut().find(|x| x.tag == tag) {
             Some(x) => {
                 if *x != d {

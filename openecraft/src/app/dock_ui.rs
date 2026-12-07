@@ -348,7 +348,7 @@ impl App {
                 }
             }
             T::Preplanning => {
-                let out = super::preplanning_ui::preplanning_pane(&mut self.session, &mut self.preplanning_ui, &self.macro_lib, ui);
+                let out = super::preplanning_ui::preplanning_pane(&mut self.session, &self.plugins, &mut self.preplanning_ui, &self.macro_lib, ui);
                 let ctx = ui.ctx().clone();
                 if out.import {
                     self.io.open(&ctx, Purpose::Preplanning);

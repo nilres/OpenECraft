@@ -1926,6 +1926,7 @@ The project folder holds a backup of {}: {}	La cartella del progetto contiene un
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
+The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
@@ -2300,6 +2301,7 @@ yellow	giallo
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is above the last step	{} è oltre l'ultimo gradino
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}
 {} is declared twice	{} è dichiarato due volte
 {} is defined twice	{} è definito due volte

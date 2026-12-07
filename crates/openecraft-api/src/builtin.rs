@@ -47,7 +47,7 @@ pub mod templates;
 pub mod terminals;
 pub mod wiring;
 mod lifecycle;
-mod preplanning;
+pub mod preplanning;
 #[cfg(test)]
 pub mod testing;
 #[cfg(test)]
@@ -173,7 +173,7 @@ impl Plugin for ProjectImports {
             id: "project_imports".into(),
             name: Text::Borrowed(tr_const!("Project imports")),
             version: env!("CARGO_PKG_VERSION").into(),
-            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr)")),
+            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)")),
         }
     }
 

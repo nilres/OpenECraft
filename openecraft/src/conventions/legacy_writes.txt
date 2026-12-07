@@ -45,7 +45,6 @@ crates/openecraft-panes/src/app/harness_ui.rs 7
 crates/openecraft-panes/src/app/inspection_ui.rs 1
 crates/openecraft-panes/src/app/languages_ui.rs 3
 crates/openecraft-panes/src/app/potentials_ui.rs 1
-crates/openecraft-panes/src/app/preplanning_ui.rs 7
 crates/openecraft-panes/src/app/report_blocks_ui.rs 3
 crates/openecraft-panes/src/app/requests_ui.rs 3
 crates/openecraft-panes/src/app/singleline_ui.rs 3
@@ -79,7 +78,6 @@ openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/pages_ui.rs 6
 openecraft/src/app/part_drop.rs 3
 openecraft/src/app/plc_ui.rs 1
-openecraft/src/app/preplanning_ui.rs 1
 openecraft/src/app/projects_ui.rs 13
 openecraft/src/app/properties_panel.rs 32
 openecraft/src/app/properties_ui.rs 3

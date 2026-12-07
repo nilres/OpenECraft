@@ -1926,6 +1926,7 @@ The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhe
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
 The project has no panel layout	Projektet har intet tavlelayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
+The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
 The project was written by a newer version (file layout {})	Projektet er skrevet af en nyere version (fillayout {})
 The property needs a name	Egenskaben skal have et navn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
@@ -2299,6 +2300,7 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is above the last step	{} ligger over det sidste trin
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange

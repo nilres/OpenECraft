@@ -653,7 +653,6 @@ No item {}	Niciun element {}
 No motion named {}	Nicio mișcare cu numele {}
 No page template named {}	Niciun șablon de pagină cu numele {}
 No panel item with id {}	Niciun element de tablou cu ID-ul {}
-No planned device {}	Nu există dispozitivul planificat {}
 No plot frame named {}	Niciun chenar cu numele {}
 No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Limbile proiectului, dicționar �
 Project reports	Rapoarte de proiect
 Project statistics	Statistici proiect
 Project templates	Șabloane de proiect
-Projects of other programs opened as a project: Elektroplanung (.epr)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr), exporturi de proiect EPLAN (.epj)
 Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate

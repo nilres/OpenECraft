@@ -1926,6 +1926,7 @@ The project folder holds a backup of {}: {}	Folderul proiectului conține o copi
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
+The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
@@ -2300,6 +2301,7 @@ yellow	galben
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is above the last step	{} este peste ultima treaptă
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori

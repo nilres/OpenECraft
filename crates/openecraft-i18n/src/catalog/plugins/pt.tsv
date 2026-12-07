@@ -653,7 +653,6 @@ No item {}	Nenhum item {}
 No motion named {}	Nenhum movimento chamado {}
 No page template named {}	Nenhum modelo de página chamado {}
 No panel item with id {}	Nenhum item do painel com o ID {}
-No planned device {}	Nenhum dispositivo planejado {}
 No plot frame named {}	Nenhuma moldura de plotagem chamada {}
 No potential definition {}	Nenhuma definição de potencial {}
 No project function definition {}	Nenhuma definição de função de projeto {}
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Idiomas do projeto, dicionário e
 Project reports	Relatórios do projeto
 Project statistics	Estatísticas do projeto
 Project templates	Modelos de projeto
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade

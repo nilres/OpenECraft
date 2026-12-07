@@ -1876,6 +1876,7 @@ The project folder holds a backup of {}: {}	プロジェクト フォルダー�
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
+The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
@@ -2246,6 +2247,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is above the last step	{} が最後の段階を超えています
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています

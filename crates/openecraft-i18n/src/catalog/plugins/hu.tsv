@@ -653,7 +653,6 @@ No item {}	Nincs {} elem
 No motion named {}	Nincs {} nevű mozgás
 No page template named {}	Nincs {} nevű oldalsablon
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
-No planned device {}	Nincs ilyen tervezett készülék: {}
 No plot frame named {}	Nincs {} nevű rajzkeret
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Projektnyelvek, szótár és ford
 Project reports	Projektkimutatások
 Project statistics	Projektstatisztika
 Project templates	Projektsablonok
-Projects of other programs opened as a project: Elektroplanung (.epr)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr), EPLAN-projektexportok (.epj)
 Prompts	Promptok
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs

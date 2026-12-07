@@ -14,6 +14,9 @@ pub fn suite<S: ProjectStore>(demo: &Project, make: impl Fn(&Project) -> S, reop
     files_by_hash(demo, &make, &reopen);
     empty_project(&make, &reopen);
     large_project(demo, &make, &reopen);
+    graphics_files(demo, &make, &reopen);
+    group_files(demo, &make, &reopen);
+    part_files(demo, &make, &reopen);
 }
 
 /// For stores that count changes made behind their back: `interfere` changes the
@@ -65,7 +68,7 @@ fn large_project<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S,
     new.pages.truncate(old.pages.len() - 1000);
     new.pages[10].name.push_str(" (edited)");
     let set = Changeset::between(Some(&old), &new).unwrap();
-    assert_eq!(set.removed.len(), 1000);
+    assert_eq!(set.removed.iter().filter(|name| !name.ends_with(storage::graphics::EXT)).count(), 1000);
     store.commit(&set).unwrap();
     let store = reopen(store);
     assert!(holds(store.load().unwrap().project, &new), "the large project survives a commit and a reopen");
@@ -179,4 +182,82 @@ fn files_by_hash<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S,
     let store = reopen(store);
     assert_eq!(store.get_file(&hash).unwrap().as_deref(), Some(&b"%PDF-1.4 test"[..]));
     assert_eq!(store.get_file(&bare).unwrap().as_deref(), Some(&b"no extension"[..]), "kept after a reopen");
+}
+
+/// The graphics of a page in its own file (`pages/<id>.graphics.json`): stored, kept empty when
+/// the drawing goes, removed with the page.
+fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
+    let old = demo.clone();
+    let p = old.pages.iter().position(|pg| storage::graphics::Graphics::of(pg).is_empty()).expect("a page without drawn content");
+    let mut drawn = old.clone();
+    let id = drawn.new_id();
+    drawn.pages[p].shapes.push(crate::model::Shape { id, ..Default::default() });
+    let (page, path) = (drawn.pages[p].id, storage::graphics::path(drawn.pages[p].id));
+    let mut store = make(&old);
+    let set = Changeset::between(Some(&old), &drawn).unwrap();
+    assert!(set.pages.contains_key(&path), "{:?}", set.pages.keys());
+    store.commit(&set).unwrap();
+    let mut store = reopen(store);
+    assert!(store.read_file(&path).unwrap().is_some());
+    assert_eq!(store.read_page(page).unwrap().as_ref(), Some(&drawn.pages[p]));
+    store.commit(&Changeset::between(Some(&drawn), &old).unwrap()).unwrap();
+    assert_eq!(store.read_file(&path).unwrap(), Some(storage::graphics::empty_file()), "the file of a page stays");
+    let mut gone = old.clone();
+    gone.pages.remove(p);
+    store.commit(&Changeset::between(Some(&old), &gone).unwrap()).unwrap();
+    let store = reopen(store);
+    assert!(store.read_file(&path).unwrap().is_none(), "the page took its graphics file along");
+    assert!(holds(store.load().unwrap().project, &gone));
+}
+
+/// Parts in files by their number (`data/parts/SIE/3RT2015-1BB41.json`, the library files of a
+/// project folder): numbers that need escaping and two that differ only in case, each changed
+/// and removed on its own.
+fn part_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
+    let mut old = demo.clone();
+    for number in ["SIE.3RT2015-1BB41", "SIE.3rt2015-1bb41", "PXC.A/B:C|D", "CON", "NUL.AUX.1", "X.end.", "NODOT", "SIE..A1", "A.123", "MUE.A\u{308}B-1", "X.\u{212a}", "SIE.3RT2015\u{ad}1BB41", "SIE.\u{a0}A\u{a0}", "X.\u{90e8}\u{4ef6}\u{756a}\u{53f7}"] {
+        old.parts.push(openecraft_parts::Part { number: number.into(), ..Default::default() });
+    }
+    let mut store = reopen(make(&old));
+    assert!(holds(store.load().unwrap().project, &old));
+    let mut last = old.clone();
+    for step in 0..3 {
+        let mut next = last.clone();
+        match step {
+            0 => next.parts.iter_mut().filter(|p| p.number.starts_with("SIE.")).for_each(|p| p.description = p.number.clone()),
+            1 => next.parts.retain(|p| p.number != "SIE.3RT2015-1BB41"),
+            _ => next.parts.retain(|p| !p.number.contains(['/', '|'])),
+        }
+        let set = store.changes(Some(&last), &next, false).unwrap();
+        store.commit(&set).unwrap();
+        store = reopen(store);
+        assert!(holds(store.load().unwrap().project, &next), "step {step}");
+        last = next;
+    }
+}
+
+/// Cables in group files by id (`data/cables/0.0-15.json`); one above 64 KB in a file of its own
+/// that it keeps down to 48 KB ([`ProjectStore::changes`]), then back in its group.
+fn group_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
+    let mut old = demo.clone();
+    let id = old.new_id();
+    old.cables.push(crate::model::Cable { id, tag: "-W900".into(), ..Default::default() });
+    let sized = |kb: usize| {
+        let mut prj = old.clone();
+        prj.cables.last_mut().unwrap().description = "x".repeat(kb * 1024);
+        prj
+    };
+    let (group, alone) = (storage::group_path("data/cables", id), storage::alone_path("data/cables", id));
+    let mut store = make(&old);
+    assert!(store.read_file(&group).unwrap().is_some());
+    let mut last = old.clone();
+    for (kb, own) in [(70, true), (56, true), (40, false), (56, false)] {
+        let next = sized(kb);
+        let set = store.changes(Some(&last), &next, false).unwrap();
+        store.commit(&set).unwrap();
+        store = reopen(store);
+        assert_eq!(store.read_file(&alone).unwrap().is_some(), own, "{kb} KB");
+        assert!(holds(store.load().unwrap().project, &next), "{kb} KB");
+        last = next;
+    }
 }

@@ -1850,6 +1850,7 @@ The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份�
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
+The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
@@ -2217,6 +2218,7 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is above the last step	{} 超出最后一级
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次

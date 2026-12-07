@@ -404,6 +404,7 @@ No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
 No part {} in the project	Nessun articolo {} nel progetto
 No parts found	Nessun articolo trovato
+No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
@@ -744,7 +745,6 @@ The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 Thermal	Termica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
-This project was written by a newer version (format {}) and cannot be saved: open it with that version	Questo progetto è stato scritto da una versione più recente (formato {}) e non può essere salvato: aprilo con quella versione
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Time	Tempo
 Title block	Cartiglio
@@ -828,6 +828,7 @@ normal	normale
 not bonded	non collegato
 not connected	non collegato
 open	aperto
+page {}	pagina {}
 pcs	pz.
 portrait	verticale
 rejected	rifiutato

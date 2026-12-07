@@ -653,7 +653,6 @@ No item {}	Немає елемента {}
 No motion named {}	Немає руху з назвою {}
 No page template named {}	Немає шаблону сторінки з назвою {}
 No panel item with id {}	Немає елемента компонування з ідентифікатором {}
-No planned device {}	Немає запланованого пристрою {}
 No plot frame named {}	Немає рамки аркуша з назвою {}
 No potential definition {}	Немає визначення потенціалу {}
 No project function definition {}	Немає визначення функції проєкту {}
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Мови проєкту, слов
 Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
-Projects of other programs opened as a project: Elektroplanung (.epr)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr), експорти проєктів EPLAN (.epj)
 Prompts	Промпти
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості

@@ -646,7 +646,6 @@ No item {}	항목 {} 없음
 No motion named {}	이름이 {}인 모션 없음
 No page template named {}	이름이 {}인 페이지 템플릿 없음
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
-No planned device {}	계획된 장치 {}이(가) 없습니다
 No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
@@ -837,7 +836,7 @@ Project languages, dictionary and translations	프로젝트 언어, 사전 및 �
 Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
-Projects of other programs opened as a project: Elektroplanung (.epr)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr), EPLAN 프로젝트 내보내기 (.epj)
 Prompts	지시문
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키

@@ -1926,6 +1926,7 @@ The project folder holds a backup of {}: {}	У теці проєкту є рез
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
 The project has no panel layout	Проєкт не має компонування шафи
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проєкт збережено у форматі файлу {} новішою версією OpenECraft; ця версія ({}) відкриває формати файлів до {}. Оновіть OpenECraft, щоб відкрити його.
+The project is in the older file format {}: upgrade it first	Проєкт має застарілий формат файлу {}: спочатку перетворіть його
 The project was written by a newer version (file layout {})	Проєкт записано новішою версією (структура файлів {})
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
@@ -2300,6 +2301,7 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is above the last step	{} вище останнього ступеня
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}
 {} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі

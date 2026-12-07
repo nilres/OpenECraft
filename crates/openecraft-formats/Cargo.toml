@@ -13,6 +13,7 @@ openecraft-xt = { path = "../openecraft-xt" }
 openecraft-aml = { path = "../openecraft-aml" }
 openecraft-dwg = { path = "../openecraft-dwg" }
 openecraft-epr = { path = "../openecraft-epr" }
+openecraft-epj = { path = "../openecraft-epj" }
 openecraft-freecad = { path = "../openecraft-freecad" }
 openecraft-harness-formats = { path = "../openecraft-harness-formats" }
 openecraft-kicad = { path = "../openecraft-kicad" }

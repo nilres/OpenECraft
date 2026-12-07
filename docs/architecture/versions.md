@@ -23,7 +23,9 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
   only moves forward from the one before, and every later release can upgrade every file written since the
   baseline. Files from before the baseline are converted once, by the converter, on the way in.
 - **Upgrade before opening:** a project in an older format asks the user to upgrade it to the current format. Yes
-  makes a backup and upgrades it; no leaves it closed. A project in a newer format than the app is not opened at
+  makes a backup and upgrades it; no leaves it closed. The command line and MCP tools read one without asking
+  and ask only before writing it over: `open_project` with `upgrade` agrees, `--project` refuses to write
+  it (`convert_project` upgrades it) and batches of project properties skip it. A project in a newer format than the app is not opened at
   all, locally or on a server: the message names the file format of the project, the version of this app and the
   newest format it opens, and tells the user to update OpenECraft (the table below gives the release that first
   opens a format). The editor, the command line and MCP tools, the project server

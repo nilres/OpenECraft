@@ -1021,7 +1021,6 @@ No node {}	Kein Knoten {}	Aucun nœud {}	Ningún nodo {}
 No page template named {}	Keine Seitenvorlage namens {}	Aucun modèle de page nommé {}	Ninguna plantilla de página llamada {}
 No panel item with id {}	Kein Teil mit der Id {}	Aucun élément avec l'id {}	No hay ningún elemento con el id {}
 No part assignment {} on device {}	Keine Bauteilzuweisung {} am Gerät {}	Aucune affectation d’article {} sur l’appareil {}	No hay asignación de artículo {} en el dispositivo {}
-No planned device {}	Kein geplantes Gerät {}	Aucun appareil planifié {}	No hay ningún equipo planificado {}
 No plot frame named {}	Kein Plotrahmen namens {}	Aucun cadre nommé {}	Ningún marco llamado {}
 No potential definition {}	Keine Potenzialdefinition {}	Aucune définition de potentiel {}	No hay definición de potencial {}
 No project function definition {}	Keine Projekt-Funktionsdefinition {}	Aucune définition de fonction de projet {}	No hay definición de función de proyecto {}
@@ -1305,7 +1304,7 @@ Project languages, dictionary and translations	Projektsprachen, Wörterbuch und 
 Project reports	Projektauswertungen	Rapports du projet	Informes del proyecto
 Project statistics	Projektstatistik	Statistiques du projet	Estadísticas del proyecto
 Project templates	Projektvorlagen	Modèles de projet	Plantillas de proyecto
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projekte anderer Programme als Projekt geöffnet: Elektroplanung (.epr)	Projets d'autres programmes ouverts comme projet : Elektroplanung (.epr)	Proyectos de otros programas abiertos como proyecto: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekte anderer Programme als Projekt geöffnet: Elektroplanung (.epr), EPLAN-Projektexporte (.epj)	Projets d'autres programmes ouverts comme projet : Elektroplanung (.epr), exports de projet EPLAN (.epj)	Proyectos de otros programas abiertos como proyecto: Elektroplanung (.epr), exportaciones de proyecto de EPLAN (.epj)
 Prompts	Prompts	Invites	Instrucciones
 Property and function definitions, property values and placement schemes	Eigenschafts- und Funktionsdefinitionen, Eigenschaftswerte und Platzierungsschemata	Définitions de propriétés et de fonctions, valeurs de propriétés et schémas de placement	Definiciones de propiedades y funciones, valores de propiedades y esquemas de colocación
 Property key	Eigenschaftsschlüssel	Clé de propriété	Clave de propiedad

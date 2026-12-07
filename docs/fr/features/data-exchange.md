@@ -244,6 +244,38 @@ porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé 
 boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
 salles, de portes et d'appareils chacune contient.
 
+## Projets d'un export EPLAN
+
+Un export de projet d'EPLAN (`.epj`, le format PXF, racine de type `Project`) s'ouvre comme
+projet à part avec les mêmes commandes que ci-dessus (*Fichier › Importer › Importer le projet
+d'un autre programme…*, dans l'éditeur aussi *Fichier › Ouvrir*, et `import_project` en ligne de commande). Le fichier n'est pas chargé comme arbre : les pages
+et les définitions de symboles dont elles ont besoin sont lues dans son texte ; des exports de
+plusieurs centaines de mégaoctets sont donc possibles. Cette première étape apporte les pages
+du dessin ; dans un seul sens.
+
+| Dans l'export | Dans le projet |
+| --- | --- |
+| Page de schéma (multifilaire) | page de schéma dans l'ordre de l'export, avec son numéro (`3`, sous-page `3.a`) et sa description ; un numéro qu'une autre page a déjà reçoit `_2`, `_3` … |
+| Formulaire et échelle de dessin d'une page | la feuille de la page : la taille de son formulaire multipliée par son échelle, comme cadre de tracé intégré ou propre ; une page sans formulaire reçoit la plus petite feuille standard à partir de A3 qui contient son contenu |
+| Placement de fonction | un symbole à part, dessiné avec le symbole que l'export définit, avec la désignation de son appareil (`-K11`) comme repère, précédée des textes `=` et `+` du cadre de structure où se trouve son emplacement (`=A+B-K11`) ; la même désignation sur deux pages est un seul appareil, sa première fonction la fonction principale, les autres des fonctions auxiliaires ; une fonction sans désignation numérotée n'a pas de repère |
+| Lignes, polygones, cercles et textes dessinés sur la page | lignes, polygones, cercles et textes de la page |
+| Pages de vue d'ensemble, de vue d'ensemble des câbles, d'implantation et de vue du modèle | omises : l'export ne contient aucun dessin des pages de vue d'ensemble, elles sont générées à partir du projet ; l'implantation viendra à une étape ultérieure |
+
+Les fils d'une page sont les connexions automatiques entre les points de connexion qui se
+rejoignent ; les fils de l'export ne sont pas lus. L'import indique ce qu'il a omis : les pages
+de chaque sorte et celles qu'il n'a pas pu lire (une page défectueuse n'arrête pas l'import), les
+placements dont il ne peut pas dessiner le symbole, les repères de connexion, espaces réservés et
+reports et les enregistrements qu'il n'a pas compris. Les articles, bornes, câbles et
+potentiels ne sont pas encore importés.
+
+Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
+structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas
+importée : les pages gardent leurs numéros et les appareils leurs repères simples. Seul un appareil
+dans un cadre de structure de la page prend les textes `=` et `+` du cadre. Un repère sous deux
+numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
+restent sans repère, et l'import les compte. Aucun fil n'est tracé à travers un point
+d'interruption de connexion automatique de l'export.
+
 ## Autodesk Vault
 
 OpenECraft se connecte à Autodesk Vault Professional 2025.2 ou plus récent par la

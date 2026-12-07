@@ -1926,6 +1926,7 @@ The project folder holds a backup of {}: {}	A projektmappában van egy {} napi b
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
+The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}
@@ -2300,6 +2301,7 @@ yellow	sárga
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába
 {} is damaged: {}	{} sérült: {}
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva

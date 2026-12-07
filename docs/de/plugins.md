@@ -19,8 +19,8 @@ kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie al
 `--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
 sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
 Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
-`project_imports` liest die Projekte von Elektroplanung (`.epr`) und nennt die Blätter,
-die nicht auf ihre Seite passen.
+`project_imports` liest die Projekte von Elektroplanung (`.epr`) und die Projektexporte von EPLAN (`.epj`); bei
+`.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.
 
 Ein Prompt (`Registry::prompt`) ist eine häufige Aufgabe für einen KI-Assistenten: Sein
 Text, für das Modell und auf Englisch, wird aus dem Projekt und den Parametern des

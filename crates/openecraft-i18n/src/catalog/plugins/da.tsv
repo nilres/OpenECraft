@@ -653,7 +653,6 @@ No item {}	Intet element {}
 No motion named {}	Ingen bevægelse med navnet {}
 No page template named {}	Ingen sideskabelon med navnet {}
 No panel item with id {}	Intet layoutelement med id {}
-No planned device {}	Ingen planlagt enhed {}
 No plot frame named {}	Ingen plotramme med navnet {}
 No potential definition {}	Ingen potentialedefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Projektsprog, ordbog og oversætt
 Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektskabeloner
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projekter fra andre programmer åbnet som projekt: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekter fra andre programmer åbnet som projekt: Elektroplanung (.epr), EPLAN-projekteksporter (.epj)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Egenskabs- og funktionsdefinitioner, egenskabsværdier og placeringsskemaer
 Property key	Egenskabsnøgle

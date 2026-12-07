@@ -44,12 +44,88 @@ pub const FIRST_VARIANT: &str = "A";
 /// native multi-object macro; its wires are the automatic connections.
 /// Its individual definitions are installed with the variant's symbol library.
 pub fn eplan_window(v: &crate::symlib::ema::Variant) -> Option<Macro> {
-    if v.devices.is_empty() && v.connections.is_empty() {
-        return None;
+    (!v.devices.is_empty() || !v.connections.is_empty()).then(|| window(v))
+}
+
+/// The page macro of a variant read from a page of a project export: what
+/// [`eplan_window`] makes of a window, also for a page that only has graphics.
+///
+/// The items stay where the page has them (no anchor). What the page draws of its own
+/// (lines, polygons, texts) becomes native shapes and texts; what is left of its
+/// drawing is one symbol without an electrical function.
+pub fn eplan_page(v: &crate::symlib::ema::Variant) -> Macro {
+    let mut base = v.symbol.clone();
+    let (shapes, texts) = native_items(&mut base.prims);
+    if base.pins.is_empty() {
+        base.func = crate::symbols::Func::Graphic;
+        base.show_tag = false;
     }
+    let mut m = Macro { kind: MacroKind::Page, page_description: v.description.clone(), ..window_of(v, &base) };
+    m.clip.anchor = None;
+    m.clip.shapes = shapes;
+    m.clip.texts = texts;
+    m
+}
+
+/// The lines, polygons, circles and texts of a drawing as page items (ids from 1);
+/// the other primitives stay in `prims`.
+fn native_items(prims: &mut Vec<crate::symbols::Prim>) -> (Vec<Shape>, Vec<TextItem>) {
+    use crate::symbols::Prim;
+    let (mut shapes, mut texts) = (Vec::new(), Vec::new());
+    let mut id = 0;
+    let mut next = || {
+        id += 1;
+        id
+    };
+    prims.retain(|prim| {
+        match prim {
+            Prim::Line { a, b, dashed } => shapes.push(Shape { id: next(), kind: ShapeKind::Line, a: *a, b: *b, dashed: *dashed, ..Default::default() }),
+            Prim::Poly { pts, closed, fill } => shapes.push(poly(next(), pts, *closed, *fill, 0.0, None, false)),
+            Prim::Path { pts, closed, fill, color, width, dashed } => shapes.push(poly(next(), pts, *closed, *fill, *width, *color, *dashed)),
+            Prim::Circle { c, r, fill, color } => {
+                shapes.push(Shape { id: next(), kind: ShapeKind::Circle, a: *c, b: *c + crate::geom::p(*r, 0.0), fill: *fill, color: *color, ..Default::default() })
+            }
+            Prim::Text { pos, text, size, anchor, angle, color } => {
+                // Upside-down text is turned half a turn and anchored on the other side,
+                // as a symbol draws its texts.
+                let mut angle = ((angle.unwrap_or_default() + 180.0).rem_euclid(360.0)) - 180.0;
+                let mut align = *anchor;
+                let mut valign = VAnchor::Top;
+                if angle > 90.0 || angle <= -90.0 {
+                    angle += if angle > 0.0 { -180.0 } else { 180.0 };
+                    align = match align {
+                        crate::symbols::Anchor::Left => crate::symbols::Anchor::Right,
+                        crate::symbols::Anchor::Right => crate::symbols::Anchor::Left,
+                        centre => centre,
+                    };
+                    valign = VAnchor::Bottom;
+                }
+                texts.push(TextItem { id: next(), pos: *pos, text: text.clone(), size: *size, align, valign, angle, color: *color, ..Default::default() })
+            }
+            _ => return true,
+        }
+        false
+    });
+    (shapes, texts)
+}
+
+fn poly(id: u64, pts: &[crate::geom::P], closed: bool, fill: bool, width: f32, color: Option<[u8; 3]>, dashed: bool) -> Shape {
+    let kind = if closed && fill { ShapeKind::Polygon } else { ShapeKind::Polyline };
+    let mut pts = pts.to_vec();
+    if closed && !fill {
+        pts.extend(pts.first().copied());
+    }
+    Shape { id, kind, pts, width, color, dashed, fill: closed && fill, ..Default::default() }
+}
+
+fn window(v: &crate::symlib::ema::Variant) -> Macro {
+    window_of(v, &v.symbol)
+}
+
+fn window_of(v: &crate::symlib::ema::Variant, base: &crate::symlib::UserSymbol) -> Macro {
     let mut clip = Clip { anchor: Some(Default::default()), ..Clip::new() };
     for (symbol, tag, pos) in
-        std::iter::once((&v.symbol, "", Default::default())).chain(v.devices.iter().map(|d| (&d.symbol, d.tag.as_str(), d.position)))
+        std::iter::once((base, "", Default::default())).chain(v.devices.iter().map(|d| (&d.symbol, d.tag.as_str(), d.position)))
     {
         if symbol.prims.is_empty() && symbol.pins.is_empty() {
             continue;
@@ -71,7 +147,7 @@ pub fn eplan_window(v: &crate::symlib::ema::Variant) -> Option<Macro> {
     clip.junctions.clone_from(&c.junctions);
     clip.conn_defs.clone_from(&c.conn_defs);
     clip.structure_boxes.clone_from(&c.structure_boxes);
-    Some(Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, autoconnect: true, ..Default::default() })
+    Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, autoconnect: true, ..Default::default() }
 }
 
 /// The window macro ([`eplan_window`]) of a variant as a part stores it

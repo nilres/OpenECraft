@@ -389,10 +389,12 @@ pub fn spread_ways(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[
             tos
         };
         // Moved, no run enters an obstacle it did not run through before or comes further
-        // out of an inside it ran in.
+        // out of an inside it ran in. Its ends go along it with the stretches before and
+        // after it that are on their lanes already (a stretch lifted off the plate lengthens
+        // the one coming down from it): it is checked as far as it then runs.
         let clear = |tos: &[V3]| {
             members.iter().zip(tos).all(|(&r, to)| {
-                let (i, _, axis, from, till, at) = runs[r];
+                let (i, j, axis, from, till, at) = runs[r];
                 let (mut a, mut b) = (at, at);
                 (a[axis], b[axis]) = (from, till);
                 let half = ways[i].diameter / 2.0;
@@ -400,10 +402,14 @@ pub fn spread_ways(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[
                     let q = add(o, *to);
                     !within(o, (lo, hi)) || (0..3).all(|k| q[k] >= (lo[k] + half).min(o[k]) - 1e-3 && q[k] <= (hi[k] - half).max(o[k]) + 1e-3)
                 };
+                let neighbour = |k: Option<usize>| k.and_then(|k| moves.get(&(i, k))).map_or(0.0, |m| m[axis]);
+                let (mut p, mut q) = (add(ways[i].points[j], *to), add(ways[i].points[j + 1], *to));
+                p[axis] += neighbour(j.checked_sub(1));
+                q[axis] += neighbour(Some(j + 1));
                 insides.iter().all(|inside| kept(a, *inside) && kept(b, *inside))
                     && obstacles.iter().all(|(lo, hi)| {
                         let bx = (lo.map(|x| x - half), hi.map(|x| x + half));
-                        segment_in_box(add(a, *to), add(b, *to), bx).is_none() || segment_in_box(a, b, bx).is_some()
+                        segment_in_box(p, q, bx).is_none() || segment_in_box(a, b, bx).is_some()
                     })
             })
         };
@@ -418,7 +424,8 @@ pub fn spread_ways(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[
         if cols > 1 && rest.is_some() {
             tries.push((1, if tied { cols * rows } else { members.len() }, (0.0, 0.0)));
         }
-        if let Some(tos) = tries.into_iter().map(|(c, r, aside)| layout(c, r, aside)).find(|tos| clear(tos)) {
+        let chosen = tries.into_iter().map(|(c, r, aside)| layout(c, r, aside)).find(|tos| clear(tos));
+        if let Some(tos) = chosen {
             for (&r, to) in members.iter().zip(tos) {
                 moves.insert((runs[r].0, runs[r].1), to);
             }
@@ -755,7 +762,9 @@ fn groups(ways: &[Way], runs: &[Run]) -> BTreeMap<usize, Vec<usize>> {
 }
 
 /// The moves of ways along `axis` (where they are, their diameter) into the lanes of
-/// the channel `c` (across it), in the given `order` across it.
+/// the channel `c` (across it), in the given `order` across it. In a channel too full
+/// for its lanes the rows lie closer together than the ways are thick: every way stays
+/// inside it, between its floor and its cover (the fill of the duct tells it is over-full).
 fn packed(c: &Channel, axis: usize, ways: &[(V3, f32)], order: &[usize]) -> Vec<V3> {
     let up = (0..3).find(|&k| k != axis && c.floor[k].abs() > 0.5).unwrap_or((axis + 1) % 3);
     let across = 3 - axis - up;
@@ -768,14 +777,23 @@ fn packed(c: &Channel, axis: usize, ways: &[(V3, f32)], order: &[usize]) -> Vec<
     let depth = hi[up] - lo[up];
     let thickest = diameters.iter().fold(0.0f32, |m, d| m.max(*d));
     let (lowest, highest) = lanes.iter().fold((f32::INFINITY, f32::NEG_INFINITY), |(a, b), l| (a.min(l[1]), b.max(l[1])));
+    // The rows from the bottom of their lowest way to the top of their highest one.
+    let (bottom, top) = lanes.iter().zip(&diameters).fold((f32::INFINITY, f32::NEG_INFINITY), |(a, b), (l, d)| (a.min(l[1] - d / 2.0), b.max(l[1] + d / 2.0)));
+    // (Rows higher than the channel is deep drawn together into it.)
+    let over = top - bottom > depth;
+    let room = (depth - thickest).max(0.0);
+    let squeeze = if over && highest - lowest > room { room / (highest - lowest) } else { 1.0 };
+    // The highest the lowest middle may lie with the top of the rows under the cover.
+    let ceiling = if over { (depth - thickest / 2.0 - (highest - lowest) * squeeze).max(thickest / 2.0) } else { (depth - (top - lowest)).max(lowest - bottom) };
     let routed = ways.iter().map(|w| (w.0[up] - base) * sign).fold(f32::INFINITY, f32::min);
-    let floor_row = routed.max(c.rim + thickest / 2.0).min((depth - thickest / 2.0 - (highest - lowest)).max(thickest / 2.0));
+    let floor_row = routed.max(c.rim + thickest / 2.0).min(ceiling);
     ways.iter()
         .zip(lanes)
-        .map(|(&(at, _), [x, y])| {
+        .map(|(&(at, diameter), [x, y])| {
             let mut lane = at;
-            lane[across] = (lo[across] + hi[across]) / 2.0 + x;
-            lane[up] = base + sign * (floor_row + y - lowest);
+            let side = ((hi[across] - lo[across] - diameter) / 2.0).max(0.0);
+            lane[across] = (lo[across] + hi[across]) / 2.0 + x.clamp(-side, side);
+            lane[up] = base + sign * (floor_row + (y - lowest) * squeeze);
             let mut to = sub(lane, at);
             to[axis] = 0.0;
             to

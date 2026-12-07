@@ -653,7 +653,6 @@ No item {}	Žádný prvek {}
 No motion named {}	Žádný pohyb s názvem {}
 No page template named {}	Žádná šablona stránky s názvem {}
 No panel item with id {}	Žádný prvek rozváděče s ID {}
-No planned device {}	Žádný plánovaný přístroj {}
 No plot frame named {}	Žádný rámeček výkresu s názvem {}
 No potential definition {}	Žádná definice potenciálu {}
 No project function definition {}	Žádná projektová definice funkce {}
@@ -845,7 +844,7 @@ Project languages, dictionary and translations	Jazyky projektu, slovník a přek
 Project reports	Výkazy projektu
 Project statistics	Statistika projektu
 Project templates	Šablony projektů
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projekty jiných programů otevřené jako projekt: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekty jiných programů otevřené jako projekt: Elektroplanung (.epr), exporty projektů EPLAN (.epj)
 Prompts	Prompty
 Property and function definitions, property values and placement schemes	Definice vlastností a funkcí, hodnoty vlastností a schémata umístění
 Property key	Klíč vlastnosti

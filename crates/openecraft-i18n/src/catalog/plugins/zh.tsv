@@ -646,7 +646,6 @@ No item {}	没有元素 {}
 No motion named {}	没有名为 {} 的运动
 No page template named {}	没有名为 {} 的页模板
 No panel item with id {}	不存在 ID 为 {} 的布局元件
-No planned device {}	已规划设备 {} 不存在
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
@@ -837,7 +836,7 @@ Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
 Project templates	项目模板
-Projects of other programs opened as a project: Elektroplanung (.epr)	作为项目打开的其他程序的项目：Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	作为项目打开的其他程序的项目：Elektroplanung (.epr)，EPLAN 项目导出文件 (.epj)
 Prompts	提示词
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键

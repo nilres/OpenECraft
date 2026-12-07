@@ -5,10 +5,11 @@ use crate::storage;
 
 #[test]
 fn only_files_of_known_kinds_and_the_standard_are_library_files() {
-    for yes in ["library/general/part/a~1.json", "library/general/title_block.order.json", "library/general/symbol/x.json"] {
+    // A part in the folder of its prefix (and as a folder written before named it).
+    for yes in ["library/general/part/a~1.json", "library/general/part/SIE/a.json", "library/general/title_block.order.json", "library/general/symbol/x.json"] {
         assert!(is_file(yes), "{yes}");
     }
-    for no in ["library/macro.json", "library/other/part/a.json", "library/general/other/a.json","library/general/part/a.json.tmp", "library/general/part/a/b.json", "library/general/part", "library/general/part/.json", "data/parts/a.json"] {
+    for no in ["library/macro.json", "library/other/part/a.json", "library/general/other/a.json","library/general/part/a.json.tmp", "library/general/symbol/a/b.json", "library/general/part//b.json", "library/general/part/a/b/c.json", "library/general/part", "library/general/part/.json", "data/parts/a.json"] {
         assert!(!is_file(no), "{no}");
     }
 }
@@ -350,12 +351,54 @@ fn a_project_never_edited_is_written_with_derived_ids_and_the_same_bytes() {
 #[test]
 fn an_item_is_named_by_its_name_or_else_by_its_key() {
     let mut files = Files::new();
-    files.insert("data/parts/a/P1.json".into(), br#"{"number":"P1","name":"Relay","data":{"a":[1,2]}}"#.to_vec());
-    files.insert("data/parts/a/P2.json".into(), br#"{"number":"P2","name":7}"#.to_vec());
-    files.insert("data/parts/a/P3.json".into(), br#"{"number":4}"#.to_vec());
+    files.insert("data/parts/_/P1.json".into(), br#"{"number":"P1","name":"Relay","data":{"a":[1,2]}}"#.to_vec());
+    files.insert("data/parts/_/P2.json".into(), br#"{"number":"P2","name":7}"#.to_vec());
+    files.insert("data/parts/_/P3.json".into(), br#"{"number":4}"#.to_vec());
     extract(&mut files).unwrap();
     let name = |stem: &str| serde_json::from_slice::<serde_json::Value>(&files[&format!("library/general/part/{stem}.json")]).unwrap()["name"].clone();
-    assert_eq!((name("P1"), name("P2")), ("Relay".into(), "P2".into()));
+    assert_eq!((name("_/P1"), name("_/P2")), ("Relay".into(), "P2".into()));
     // Without a key that is a text the item stays where it was.
-    assert!(files.contains_key("data/parts/a/P3.json"));
+    assert!(files.contains_key("data/parts/_/P3.json"));
+}
+
+#[test]
+fn the_library_file_of_a_part_has_the_name_of_its_part_file_and_holds_it() {
+    let prj = storage::with_odd_parts(demo_project());
+    let files = storage::split(&prj).unwrap();
+    let mut moved = files.clone();
+    extract(&mut moved).unwrap();
+    for part in &prj.parts {
+        let stem = storage::part_file::stem(&part.number);
+        let envelope: Envelope = serde_json::from_slice(&moved[&format!("library/general/part/{stem}.json")]).unwrap();
+        // The key is the exact number, the item the part file byte for byte.
+        assert_eq!(envelope.key, part.number);
+        assert_eq!(canonical(&envelope.item).unwrap(), files[&format!("data/parts/{stem}.json")], "{stem}");
+    }
+    assert_eq!(moved["library/general/part.order.json"], files["data/parts/order.json"]);
+    let mut back: Files = moved.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&moved)).unwrap();
+    assert!(storage::join(&back).unwrap().0 == prj);
+}
+
+#[test]
+fn library_files_of_parts_by_their_older_names_are_read() {
+    // A folder of layout 8 named the library file of a part as its record file of split layout 5.
+    let prj = storage::with_odd_parts(demo_project());
+    let old = layout_8_files(&prj);
+    let part = &prj.parts[0].number;
+    let name = storage::old_part_path(part).rsplit('/').next().unwrap().to_string();
+    assert!(old.contains_key(&format!("library/general/part/{name}")));
+    let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&old)).unwrap();
+    assert!(storage::join(&back).unwrap().0 == prj);
+    // A save that writes the parts takes the files of the older names away.
+    let mut new = storage::split(&prj).unwrap();
+    let changed = new.clone();
+    extract(&mut new).unwrap();
+    let gone = stale(&new, &changed, &BTreeSet::new(), old.keys());
+    assert!(gone.contains(&format!("library/general/part/{name}")) && gone.iter().all(|p| p.starts_with("library/general/part/")), "{gone:?}");
+    assert_eq!(gone.len(), prj.parts.len());
+    // Removed records name the library file of their part.
+    let removed = BTreeSet::from([format!("data/parts/{}.json", storage::part_file::stem(part))]);
+    assert_eq!(removals(&removed), BTreeSet::from([format!("library/general/part/{}.json", storage::part_file::stem(part))]));
 }

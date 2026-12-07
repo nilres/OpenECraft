@@ -1,5 +1,6 @@
 use super::*;
 use crate::testing::*;
+use openecraft_core::model::{Project, ProjectInfo, FORMAT};
 
 fn connected(vault: &FakeVault) -> Session {
     let mut s = session_with_vault(vault);
@@ -123,4 +124,62 @@ fn item_links_are_taken_over_from_vault_items() {
     let items = &s.project().unwrap().integration.items;
     assert_eq!((items[&numbers[0]].item_id.as_str(), items[&numbers[0]].revision.as_str()), (numbers[0].as_str(), "B"));
     assert_eq!((items[&numbers[1]].item_id.as_str(), items[&numbers[1]].lifecycle.as_str()), ("100023", "Work in Progress"));
+}
+
+/// A session with `vault_open` for a project in the vault: of format 0 (`old`) or of this format.
+fn vault_with(old: bool) -> (Session, String) {
+    let vault = FakeVault::default();
+    let current = Project { info: ProjectInfo { name: "Current".into(), ..Default::default() }, ..Default::default() }.to_json();
+    vault.add("7", "Plant.oec", if old { OLD.as_bytes() } else { current.as_bytes() });
+    let version = vault.files.borrow()[0].versions[0].0.clone();
+    (connected(&vault), version)
+}
+
+#[test]
+fn a_project_of_an_older_format_from_the_vault_opens_in_memory_without_consent() {
+    let (mut s, version) = vault_with(true);
+    let opened = run(&mut s, "vault_open", json!({ "version": version })).unwrap();
+    assert_eq!(opened["project"], "Old");
+    assert!(opened["conversion"].is_string());
+    // A local file of this format is written over as before.
+    let dir = temp_dir("vault-older-current");
+    let local = dir.join("plant.oec");
+    std::fs::write(&local, Project::default().to_json()).unwrap();
+    run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap() })).unwrap();
+    assert!(std::fs::read_to_string(&local).unwrap().contains("Old"));
+    assert!(!dir.join(format!("plant.oec.format{}.bak", FORMAT)).exists());
+}
+
+#[test]
+fn a_local_project_file_of_an_older_format_is_written_over_only_with_upgrade() {
+    // The format of the local file decides, also for a project of this format in the vault.
+    let (mut s, version) = vault_with(false);
+    let dir = temp_dir("vault-older-file");
+    let local = dir.join("old.oec");
+    std::fs::write(&local, OLD).unwrap();
+    let e = run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap() })).unwrap_err();
+    assert!(e.contains("old.oec") && e.contains("upgrade") && !e.contains("convert_project"), "{e}");
+    assert_eq!(std::fs::read_to_string(&local).unwrap(), OLD);
+    run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap(), "upgrade": true })).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), OLD);
+    assert!(std::fs::read_to_string(&local).unwrap().contains("Current"));
+}
+
+#[test]
+fn a_local_project_folder_or_split_project_of_an_older_format_is_kept_whole() {
+    for (name, data) in [("plant.oecproj", "project.json"), ("plant.oecp", "plant.oecp")] {
+        let (mut s, version) = vault_with(false);
+        let dir = temp_dir(&format!("vault-older-{name}"));
+        let target = dir.join("plant").join(name);
+        run(&mut s, "new_project", json!({ "name": "Mine", "demo": true, "path": target.to_str().unwrap() })).unwrap();
+        make_older(&dir.join("plant").join(data));
+        let before = relative_bytes(&dir.join("plant"));
+        let args = json!({ "version": version, "path": target.to_str().unwrap() });
+        assert!(run(&mut s, "vault_open", args.clone()).unwrap_err().contains("upgrade"), "{name}");
+        assert_eq!(relative_bytes(&dir.join("plant")), before, "{name}");
+        let mut args = args;
+        args["upgrade"] = json!(true);
+        run(&mut s, "vault_open", args).unwrap();
+        assert_eq!(relative_bytes(&dir.join(format!("plant.format{}.bak", FORMAT - 1))), before, "{name}");
+    }
 }
