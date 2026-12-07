@@ -2578,6 +2578,7 @@ The service answered with an error: {}	服务返回错误：{}
 The service cannot be reached: {}	无法访问服务：{}
 The service is busy or the limit of the account is reached ({}): {}	服务负载过高或已达到帐户限制（{}）：{}
 The service refused the key ({}): {}	服务拒绝了密钥（{}）：{}
+The sheets plugin is switched off	图纸插件已关闭
 The side of {} is open	{} 的侧面是开放的
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值

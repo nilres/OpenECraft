@@ -6,6 +6,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette, Textures};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use serde_json::json;
 use openecraft_core::forms::{self, Form, FormItem, FormLibrary, Forms, Picture, ReportForm, Stamp};
 use openecraft_core::geom::{p, P};
 use crate::io::Purpose;
@@ -56,9 +57,11 @@ pub struct FormsUi {
     scheme_rename: Option<(ReportId, Rename)>,
 }
 
-/// A name typed into a name field (`field`) for `old`: the rename waits until the field loses the focus.
+/// A name typed into a name field (`field`) for `old` of the project `project` (its window): the rename waits until
+/// the field loses the focus.
 #[derive(Clone, Debug)]
 struct Rename {
+    project: u32,
     field: egui::Id,
     old: String,
     typed: String,
@@ -107,8 +110,6 @@ pub(super) enum Put {
     /// The form of a report, or of its scheme of that name.
     Report(ReportId, String, ReportForm),
     Stamp(Stamp),
-    /// The title block of a page type; empty: the project default.
-    PageType(String, String),
 }
 
 /// Writes `put` into `forms`; fails when the form it names is gone.
@@ -124,8 +125,6 @@ fn put(forms: &mut Forms, put: Put) -> Result<(), String> {
         }
         Put::Report(kind, scheme, form) => forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme))?.form = form,
         Put::Stamp(stamp) => forms.stamp = stamp,
-        Put::PageType(key, name) if name.is_empty() => _ = forms.page_type_title_blocks.remove(&key),
-        Put::PageType(key, name) => _ = forms.page_type_title_blocks.insert(key, name),
     }
     Ok(())
 }
@@ -138,6 +137,10 @@ pub(super) enum Step {
     NewTitleBlock,
     /// The title block of that name for the pages that choose none.
     DefaultTitleBlock(String),
+    /// The title block of that name for the pages of a type that choose none; empty: the project default.
+    PageTypeTitleBlock(String, String),
+    /// The suggested texts of the stamp in the current language.
+    SuggestStamp,
     DeleteTitleBlock(String),
     RenameTitleBlock { old: String, new: String },
     /// A scheme of the report with the form of its scheme of that name (empty: the report's form).
@@ -173,6 +176,12 @@ impl FormsUi {
     /// A file was chosen for the selected image element.
     pub fn picture_loaded(&mut self, pic: Picture) {
         self.picture = Some(pic);
+    }
+
+    /// Drops the names typed for the project `project`, which is replaced.
+    pub(super) fn forget_renames(&mut self, project: u32) {
+        self.title_rename.take_if(|r| r.project == project);
+        self.scheme_rename.take_if(|(_, r)| r.project == project);
     }
 
     /// Opens the report form of a report.
@@ -215,32 +224,25 @@ impl App {
         let edit = |app: &mut App, command: &str, f: &mut dyn FnMut(&mut Project) -> Result<(), String>| super::edit_copy(&mut app.session, command, f);
         match step {
             Step::CopyTitleBlock(from) => {
-                let mut name = String::new();
-                edit(self, "copy_title_block", &mut |prj| {
-                    let mut f = forms::find(prj, &from).into_owned();
-                    f.name = unused(prj, format!("{} (copy)", f.name));
-                    name.clone_from(&f.name);
-                    prj.forms.title_blocks.push(f);
-                    Ok(())
-                })?;
+                let name = unused(&self.session.prj, format!("{from} (copy)"));
+                self.sheets_command("set_title_block", json!({ "name": name, "based_on": from }))?;
                 (self.forms_ui.form, self.forms_ui.item) = (name, None);
             }
             Step::NewTitleBlock => {
-                let mut name = String::new();
-                edit(self, "new_title_block", &mut |prj| {
-                    name = unused(prj, "My title block".into());
-                    let line = FormItem::line(p(0.0, 0.0), p(forms::AREA_W, 0.0), 0.5);
-                    prj.forms.title_blocks.push(Form { name: name.clone(), items: vec![line] });
-                    Ok(())
-                })?;
+                let name = unused(&self.session.prj, "My title block".into());
+                let line = FormItem::line(p(0.0, 0.0), p(forms::AREA_W, 0.0), 0.5);
+                self.sheets_command("set_title_block", json!({ "name": name, "items": { "items": [line] } }))?;
                 (self.forms_ui.form, self.forms_ui.item) = (name, None);
             }
-            Step::DefaultTitleBlock(name) => edit(self, "default_title_block", &mut |prj| {
-                prj.forms.default_title_block = if name == forms::STANDARD { String::new() } else { name.clone() };
-                Ok(())
-            })?,
+            Step::DefaultTitleBlock(name) => _ = self.sheets_command("set_default_title_block", json!({ "name": name }))?,
+            Step::PageTypeTitleBlock(page_type, name) => _ = self.sheets_command("set_default_title_block", json!({ "name": name, "page_type": page_type }))?,
+            Step::SuggestStamp => {
+                let texts = json!({ "draft": tr("DRAFT"), "review": tr("FOR APPROVAL"), "approved": tr("APPROVED"), "released": "" });
+                self.sheets_command("set_stamp", texts)?;
+            }
+            // Not the command delete_title_block: on the pages of old files, whose ids repeat, its step is refused.
             Step::DeleteTitleBlock(name) => {
-                edit(self, "delete_title_block", &mut |prj| if forms::delete_title_block(prj, &name) { Ok(()) } else { Err(tr_fmt!("No title block of the project named {}", name)) })?;
+                edit(self, "remove_title_block", &mut |prj| if forms::delete_title_block(prj, &name) { Ok(()) } else { Err(tr_fmt!("No title block of the project named {}", name)) })?;
                 self.forms_ui.item = None;
             }
             Step::RenameTitleBlock { old, new } => {
@@ -307,15 +309,21 @@ impl App {
         Ok(())
     }
 
+    /// Runs the command `name` of the sheets plugin, which does what a button of the pane does.
+    fn sheets_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+        super::plugins_ui::run_of_plugin(&mut self.session, &self.plugins, name, args, tr("The sheets plugin is switched off"))
+    }
+
     /// The renames typed into a name field that lost the focus, also when the field is no longer shown.
     fn typed_renames(&mut self, ctx: &egui::Context) -> Vec<Step> {
-        let done = |field: egui::Id| !ctx.memory(|m| m.has_focus(field));
+        // Typed in the window of another project: renamed there.
+        let done = |r: &Rename| r.project == self.current && !ctx.memory(|m| m.has_focus(r.field));
         let fu = &mut self.forms_ui;
         let mut steps = Vec::new();
-        if let Some(r) = fu.title_rename.take_if(|r| done(r.field)) {
+        if let Some(r) = fu.title_rename.take_if(|r| done(r)) {
             steps.push(Step::RenameTitleBlock { old: r.old, new: r.typed });
         }
-        if let Some((kind, r)) = fu.scheme_rename.take_if(|(_, r)| done(r.field)) {
+        if let Some((kind, r)) = fu.scheme_rename.take_if(|(_, r)| done(r)) {
             steps.push(Step::RenameScheme(kind, r.old, r.typed));
         }
         steps
@@ -379,6 +387,7 @@ impl App {
         let (mut edits, mut steps) = (Vec::new(), Vec::new());
         let names = forms::names(&self.session.prj);
         let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
+        let current = self.current;
         let fu = &mut self.forms_ui;
         let prj: &Project = &self.session.prj;
         if !names.contains(&fu.form) {
@@ -443,7 +452,7 @@ impl App {
                         }
                     });
                     if changed {
-                        edits.push((Edit::Open, Put::PageType(key.to_string(), chosen)));
+                        steps.push(Step::PageTypeTitleBlock(key.to_string(), chosen));
                     }
                     ui.end_row();
                 }
@@ -451,8 +460,11 @@ impl App {
         });
         egui::CollapsingHeader::new(tr("Stamp")).id_salt("tbstamp").show(ui, |ui| {
             let mut stamp = prj.forms.stamp.clone();
-            let edit = stamp_editor(ui, prj, &mut stamp);
+            let (edit, suggest) = stamp_editor(ui, prj, &mut stamp);
             edits.push((edit, Put::Stamp(stamp)));
+            if suggest {
+                steps.push(Step::SuggestStamp);
+            }
         });
         let used = (0..prj.pages.len()).filter(|&i| forms::title_block(prj, i).name == fu.form).count();
         ui.weak(tr_fmt!("Used on {} of {} pages", used, prj.pages.len()));
@@ -468,7 +480,7 @@ impl App {
                 let mut edit = Edit::None;
                 ui.horizontal(|ui| {
                     ui.label(tr("Name"));
-                    if let Some(r) = name_field(ui, "tbname", fu.title_rename.as_ref(), &form.name) {
+                    if let Some(r) = name_field(ui, "tbname", current, fu.title_rename.as_ref(), &form.name) {
                         fu.title_rename = Some(r);
                     }
                 });
@@ -521,6 +533,7 @@ impl App {
         let mut action = None;
         let mut steps = Vec::new();
         let reports = self.report_list("");
+        let current = self.current;
         let fu = &mut self.forms_ui;
         let prj: &Project = &self.session.prj;
         let kind = *fu.report.get_or_insert(ReportKind::DeviceList.into());
@@ -577,7 +590,7 @@ impl App {
                 if !fu.scheme.is_empty() {
                     ui.label(tr("Scheme name"));
                     let pending = fu.scheme_rename.as_ref().filter(|(k, _)| *k == kind).map(|(_, r)| r);
-                    if let Some(r) = name_field(ui, "rfschemename", pending, &fu.scheme) {
+                    if let Some(r) = name_field(ui, "rfschemename", current, pending, &fu.scheme) {
                         fu.scheme_rename = Some((kind, r));
                     }
                     ui.end_row();
@@ -655,12 +668,12 @@ impl App {
 
 /// A single-line field over the name `name` that renames on leaving it: the text typed is kept (`pending`, of the
 /// field) while the field has the focus, also where the project would refuse it. Gives the rename when the text changed.
-fn name_field(ui: &mut egui::Ui, salt: &str, pending: Option<&Rename>, name: &str) -> Option<Rename> {
+fn name_field(ui: &mut egui::Ui, salt: &str, project: u32, pending: Option<&Rename>, name: &str) -> Option<Rename> {
     let field = ui.make_persistent_id(salt);
-    let typed = pending.filter(|r| r.field == field && r.old == name);
+    let typed = pending.filter(|r| r.project == project && r.field == field && r.old == name);
     let mut text = typed.map_or_else(|| name.to_string(), |r| r.typed.clone());
     let changed = ui.add(egui::TextEdit::singleline(&mut text).id(field).desired_width(320.0)).changed();
-    changed.then(|| Rename { field, old: name.to_string(), typed: text })
+    changed.then(|| Rename { project, field, old: name.to_string(), typed: text })
 }
 
 /// The rows per page of a report form: the default of the form being edited, as a
@@ -862,7 +875,8 @@ fn preview(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: usize, form
 }
 
 /// The stamp drawn across all pages by the state of the revision workflow: `s`, the stamp of `prj` being edited.
-fn stamp_editor(ui: &mut egui::Ui, prj: &Project, s: &mut Stamp) -> Edit {
+/// Gives what changed and whether the suggested texts were asked for.
+fn stamp_editor(ui: &mut egui::Ui, prj: &Project, s: &mut Stamp) -> (Edit, bool) {
     ui.weak(tr("A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp."));
     let mut edit = Edit::None;
     egui::Grid::new("stampgrid").num_columns(2).show(ui, |ui| {
@@ -882,17 +896,12 @@ fn stamp_editor(ui: &mut egui::Ui, prj: &Project, s: &mut Stamp) -> Edit {
         ui.end_row();
     });
     let now = forms::stamp_text(prj).map(str::to_string).unwrap_or_else(|| tr("(none)").to_string());
-    ui.horizontal(|ui| {
-        if ui.button(tr("Suggested texts")).on_hover_text(tr("DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released")).clicked() {
-            s.draft = tr("DRAFT").into();
-            s.review = tr("FOR APPROVAL").into();
-            s.approved = tr("APPROVED").into();
-            s.released.clear();
-            edit.clicked(true, "suggest_stamp_texts");
-        }
+    let suggest = ui.horizontal(|ui| {
+        let suggest = ui.button(tr("Suggested texts")).on_hover_text(tr("DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released")).clicked();
         ui.weak(tr_fmt!("Shown now: {}", now));
+        suggest
     });
-    edit
+    (edit, suggest.inner)
 }
 
 /// Loads the textures of the pictures of `items` and of the project logo.

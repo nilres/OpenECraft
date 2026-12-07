@@ -2661,6 +2661,7 @@ The service answered with an error: {}	Palvelu vastasi virheellä: {}
 The service cannot be reached: {}	Palveluun ei saada yhteyttä: {}
 The service is busy or the limit of the account is reached ({}): {}	Palvelu on varattu tai tilin raja on saavutettu ({}): {}
 The service refused the key ({}): {}	Palvelu hylkäsi avaimen ({}): {}
+The sheets plugin is switched off	Arkit-laajennus on poistettu käytöstä
 The side of {} is open	Kohteen {} puoli on avoin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Tallennuksen tila näkyy tilarivillä ja Projektipalvelin-ruudussa: tallennettu, ei vielä tallennettu, tallennetaan, odotetaan palvelinta, epäonnistui tai tallennettu osittain. Paikallista palautuskopiota pidetään lisäksi; se ei ole tallennus projektipalvelimelle.
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa

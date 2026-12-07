@@ -2620,6 +2620,7 @@ The service answered with an error: {}	Служба відповіла поми�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба зайнята або досягнуто ліміту облікового запису ({}): {}
 The service refused the key ({}): {}	Служба відхилила ключ ({}): {}
+The sheets plugin is switched off	Плагін «Аркуші» вимкнено
 The side of {} is open	Сторона {} відкрита
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Стан збереження показано в рядку стану та на панелі «Сервер проєктів»: збережено, ще не збережено, збереження, очікування сервера, помилка або збережено частково. Локальна копія відновлення ведеться додатково; вона не є збереженням на сервері проєктів.
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції

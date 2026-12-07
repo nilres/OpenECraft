@@ -2578,6 +2578,7 @@ The service answered with an error: {}	サービスがエラーを返しまし�
 The service cannot be reached: {}	サービスに接続できません: {}
 The service is busy or the limit of the account is reached ({}): {}	サービスが混み合っているか、アカウントの上限に達しました ({}): {}
 The service refused the key ({}): {}	サービスがキーを拒否しました ({}): {}
+The sheets plugin is switched off	シートのプラグインがオフになっています
 The side of {} is open	{} の側面は開放されています
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値

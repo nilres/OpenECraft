@@ -2621,6 +2621,7 @@ The service answered with an error: {}	De dienst antwoordde met een fout: {}
 The service cannot be reached: {}	De dienst is niet bereikbaar: {}
 The service is busy or the limit of the account is reached ({}): {}	De dienst is bezet of de limiet van het account is bereikt ({}): {}
 The service refused the key ({}): {}	De dienst heeft de sleutel geweigerd ({}): {}
+The sheets plugin is switched off	De plugin Bladen is uitgeschakeld
 The side of {} is open	De zijde van {} is open
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie

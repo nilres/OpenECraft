@@ -2621,6 +2621,7 @@ The service answered with an error: {}	Tjänsten svarade med ett fel: {}
 The service cannot be reached: {}	Tjänsten kan inte nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjänsten är upptagen eller kontots gräns är nådd ({}): {}
 The service refused the key ({}): {}	Tjänsten avvisade nyckeln ({}): {}
+The sheets plugin is switched off	Blad-pluginet är avstängt
 The side of {} is open	Sidan av {} är öppen
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Sparningens tillstånd visas i statusfältet och i panelen Projektserver: sparat, inte sparat ännu, sparar, väntar på servern, misslyckades eller delvis sparat. Den lokala återställningskopian förs dessutom; den är ingen sparning på projektservern.
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid

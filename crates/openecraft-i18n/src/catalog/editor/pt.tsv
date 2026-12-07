@@ -2621,6 +2621,7 @@ The service answered with an error: {}	O serviço respondeu com um erro: {}
 The service cannot be reached: {}	Não é possível acessar o serviço: {}
 The service is busy or the limit of the account is reached ({}): {}	O serviço está ocupado ou o limite da conta foi atingido ({}): {}
 The service refused the key ({}): {}	O serviço recusou a chave ({}): {}
+The sheets plugin is switched off	O plug-in Folhas está desativado
 The side of {} is open	O lado de {} está aberto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação

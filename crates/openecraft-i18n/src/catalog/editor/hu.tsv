@@ -2621,6 +2621,7 @@ The service answered with an error: {}	A szolgáltatás hibával válaszolt: {}
 The service cannot be reached: {}	A szolgáltatás nem érhető el: {}
 The service is busy or the limit of the account is reached ({}): {}	A szolgáltatás foglalt, vagy elérte a fiók korlátját ({}): {}
 The service refused the key ({}): {}	A szolgáltatás elutasította a kulcsot ({}): {}
+The sheets plugin is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The side of {} is open	{} oldala nyitott
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt

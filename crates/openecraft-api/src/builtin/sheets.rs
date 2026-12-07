@@ -401,17 +401,9 @@ pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String
 fn delete_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
-        let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else {
+        let pages = prj.pages.iter().filter(|pg| pg.title_block == name).count();
+        if !forms::delete_title_block(prj, name) {
             return Err(tr_fmt!("No title block of the project named {}", name));
-        };
-        prj.forms.title_blocks.remove(i);
-        let mut pages = 0;
-        for pg in prj.pages.iter_mut().filter(|pg| pg.title_block == name) {
-            pg.title_block.clear();
-            pages += 1;
-        }
-        if prj.forms.default_title_block == name {
-            prj.forms.default_title_block.clear();
         }
         Ok(json!({ "deleted": name, "pages": pages }))
     })

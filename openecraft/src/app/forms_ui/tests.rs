@@ -98,8 +98,12 @@ fn every_button_of_the_pane_is_one_undo_step() {
         .unwrap();
         one_step(&mut app, Step::DeleteTitleBlock("Page".into()));
         assert!(app.session.prj.pages[1].title_block.is_empty());
-        let stamp = Stamp { draft: "DRAFT".into(), ..app.session.prj.forms.stamp.clone() };
-        one_step(&mut app, Step::Put("suggest_stamp_texts", Box::new(Put::Stamp(stamp))));
+        one_step(&mut app, Step::SuggestStamp);
+        assert_eq!(app.session.prj.forms.stamp.draft, tr("DRAFT"));
+        one_step(&mut app, Step::PageTypeTitleBlock("schematic".into(), forms::COMPACT.into()));
+        one_step(&mut app, Step::PageTypeTitleBlock("schematic".into(), String::new()));
+        let stamp = Stamp { draft: "ENTWURF".into(), ..app.session.prj.forms.stamp.clone() };
+        one_step(&mut app, Step::Put("stamp", Box::new(Put::Stamp(stamp))));
         one_step(&mut app, Step::NewScheme(kind, String::new()));
         let scheme = tr_fmt!("Scheme {}", 1);
         assert_eq!(app.forms_ui.scheme, scheme);
@@ -153,7 +157,7 @@ fn refused_renames_change_nothing_and_say_why() {
     assert_eq!((project(&app), app.session.history.rev), (before.clone(), rev));
     // Typed into the name field: refused once the field lost the focus, and told.
     app.forms_ui.open = true;
-    app.forms_ui.title_rename = Some(Rename { field: egui::Id::NULL.with("gone"), old: copy, typed: String::new() });
+    app.forms_ui.title_rename = Some(Rename { project: app.current, field: egui::Id::NULL.with("gone"), old: copy, typed: String::new() });
     ctx.run_ui(egui::RawInput::default(), |ui| app.forms_pane(ui)).drop_without_applying_deltas();
     assert_eq!((project(&app), app.session.history.rev), (before, rev));
     assert!(app.forms_ui.title_rename.is_none());
@@ -166,7 +170,7 @@ fn a_name_typed_into_the_field_renames_once_it_lost_the_focus() {
     app.forms_step(Step::NewTitleBlock).unwrap();
     let rev = app.session.history.rev;
     let field = egui::Id::NULL.with("tbname");
-    app.forms_ui.title_rename = Some(Rename { field, old: "My title block".into(), typed: "Ours".into() });
+    app.forms_ui.title_rename = Some(Rename { project: app.current, field, old: "My title block".into(), typed: "Ours".into() });
     let frame = |app: &mut App| ctx.run_ui(egui::RawInput::default(), |ui| app.forms_pane(ui)).drop_without_applying_deltas();
     ctx.memory_mut(|m| m.request_focus(field));
     frame(&mut app);
@@ -208,4 +212,36 @@ fn showing_the_pane_over_odd_values_writes_nothing() {
         assert_eq!(app.forms_ui.scheme, scheme, "the scheme stays chosen");
     }
     assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes));
+}
+
+#[test]
+fn a_name_typed_for_a_project_is_not_renamed_in_another() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.forms_step(Step::NewTitleBlock).unwrap();
+    let field = egui::Id::NULL.with("tbname");
+    let typed = Rename { project: app.current, field, old: "My title block".into(), typed: "Ours".into() };
+    let frame = |app: &mut App| ctx.run_ui(egui::RawInput::default(), |ui| app.forms_pane(ui)).drop_without_applying_deltas();
+    // The window of another project in front: the rename waits for its own.
+    app.forms_ui.title_rename = Some(Rename { project: app.current + 1, ..typed.clone() });
+    let rev = app.session.history.rev;
+    frame(&mut app);
+    assert_eq!(app.session.history.rev, rev);
+    assert!(app.forms_ui.title_rename.is_some());
+    // The project replaced: what was typed for it is dropped, not renamed in the new one.
+    app.forms_ui.title_rename = Some(typed);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.forms.title_blocks.push(Form { name: "My title block".into(), items: Vec::new() });
+    app.replace_project(prj.clone(), None);
+    let rev = app.session.history.rev;
+    frame(&mut app);
+    assert_eq!((project(&app), app.session.history.rev), (prj, rev));
+}
+
+#[test]
+fn the_buttons_say_when_the_sheets_plugin_is_switched_off() {
+    let (_, mut app) = app(openecraft_core::sample::demo_project());
+    app.plugins.set_enabled("sheets", false);
+    let (before, rev) = (project(&app), app.session.history.rev);
+    assert_eq!(app.forms_step(Step::NewTitleBlock), Err(tr("The sheets plugin is switched off").to_string()));
+    assert_eq!((project(&app), app.session.history.rev), (before, rev));
 }
