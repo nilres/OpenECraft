@@ -878,3 +878,31 @@ fn a_save_without_stamps_keeps_a_large_cable_in_the_file_of_its_own() {
     assert!(err.contains(&alone), "{err}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn an_empty_graphics_file_kept_by_a_save_without_stamps_is_not_another_programs() {
+    use crate::model::Shape;
+    use crate::storage::graphics;
+    let dir = temp_dir("folder-empty-graphics");
+    let index = dir.join("p.oecp");
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let mut drawn = Page::new(id, "9", "Drawn", PageKind::Schematic);
+    drawn.shapes.push(Shape { id: prj.new_id(), ..Default::default() });
+    prj.pages.push(drawn);
+    let mut tracked = None;
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    // The line erased: the graphics file stays, empty.
+    prj.pages.last_mut().unwrap().shapes.clear();
+    save_tracked(&index, &prj, &mut tracked).unwrap();
+    assert_eq!(read(&index).unwrap().get(&graphics::path(id)), Some(&graphics::empty_file()));
+    // Saved without stamps (a new place, a session restored without them), then again: the
+    // empty file is the project's, not one another program changed.
+    for mut tracked in [None, Some(Tracked::unknown(&index))] {
+        assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().foreign, 0);
+        prj.pages[0].description.push('x');
+        assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().foreign, 0);
+    }
+    assert!(open(&index).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&dir);
+}

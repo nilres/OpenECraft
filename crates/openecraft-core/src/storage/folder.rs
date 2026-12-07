@@ -317,7 +317,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &present)?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
     // The graphics file of a page that stays stays too ([`graphics::stay`]).
-    let empty = graphics::empty_file();
+    let (empty, empty_hash) = (graphics::empty_file(), sha256(&graphics::empty_file()));
     let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
     // A group file whose last record went stays, empty ([`super::emptied_groups`]).
     let emptied = super::emptied_groups(disk.keys(), &new);
@@ -338,8 +338,10 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     let (mut ours, mut foreign, mut both) = (Vec::new(), BTreeSet::new(), Vec::new());
     let mut files = BTreeMap::new();
     for name in names {
-        let was = base.files.get(name).map(|s| &s.hash);
         let is = disk.get(name).map(|s| &s.hash);
+        // An empty graphics file of a page that stays is the project's, also one without a stamp
+        // (kept by a save without stamps, or a session restored without them).
+        let was = base.files.get(name).map(|s| &s.hash).or_else(|| is.filter(|is| **is == empty_hash && stays(name)));
         // What was left out is as it was. An embedded file that is new is in the
         // split, although those of the pages left out are not.
         let content = new.get(name).or_else(|| emptied.get(name)).or_else(|| (!kept.covers(name) && was.is_some() && is.is_some() && stays(name)).then_some(&empty));
