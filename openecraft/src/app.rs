@@ -233,6 +233,9 @@ pub struct App {
     /// The docked panes are being drawn (their tree is taken out of `dock`): commands
     /// and device jumps wait in `deferred` until it is back.
     in_dock: bool,
+    /// A window of panes had the mouse down or a focused field when it was last drawn:
+    /// egui keeps pointer and focus per window, `input_busy` sees only the main one.
+    windows_busy: bool,
     /// The ribbon of a window of panes is drawn: it has the system's title bar.
     ribbon_window: bool,
     deferred: Vec<Deferred>,
@@ -588,6 +591,7 @@ impl App {
             routing_worker: openecraft_ui::io::RoutingWorker::start(&cc.egui_ctx),
             routing_search: 0,
             in_dock: false,
+            windows_busy: false,
             ribbon_window: false,
             deferred: Vec::new(),
             jobs: Vec::new(),
