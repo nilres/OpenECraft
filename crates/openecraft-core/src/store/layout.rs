@@ -244,6 +244,26 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
     Ok(Some(backup))
 }
 
+/// Reorganises a project folder (roadmap 3.23): keeps a copy of the folder beside it as
+/// `<folder>.reorganized-<date>.bak` (`-2`, `-3`, … when that is there; `.git` left out),
+/// reads the project and writes every file again in the current layout and format, so
+/// files of pages and records the project no longer has are removed. Returns the copy,
+/// what the save did and the project read.
+pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
+    let fs: &dyn FileSystem = &fsys::Native;
+    let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
+    let Some(name) = dir.file_name().map(|n| n.to_string_lossy().into_owned()) else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let today = openecraft_parts::date_from_unix(now());
+    let backup = (1..).map(|n| dir.with_file_name(if n == 1 { format!("{name}.reorganized-{today}.bak") } else { format!("{name}.reorganized-{today}-{n}.bak") })).find(|b| !fs.exists(b)).unwrap_or_default();
+    copy_dir(fs, &dir, &backup)?;
+    let folder = ProjectFolder::open(manifest)?;
+    let loaded = folder.load()?;
+    let saved = folder.save(&loaded.project)?;
+    Ok((backup, saved, loaded))
+}
+
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     make_dir(fs, to)?;
     for entry in fs.list(from).map_err(|e| cannot_read(from, &e))? {
