@@ -221,26 +221,39 @@ pub fn place(chosen: &Path) -> PathBuf {
     }
 }
 
-/// Keeps the original of a folder that opening converted: a copy of the whole folder as
-/// `<folder>.format<N>.bak` beside it (an earlier backup stays; `.git` is left out, git
-/// keeps its own history). Returns the copy, or none when nothing was converted. A folder
-/// at the root of a drive has no place beside it and is refused.
+/// Keeps the original of a folder that opening converted: a copy of the whole folder
+/// beside it ([`backup_path`]; `.git` is left out, git keeps its own history). Returns the
+/// copy, or none when nothing was converted.
 pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
-    let fs: &dyn FileSystem = &fsys::Native;
     if !conv.converted() {
         return Ok(None);
     }
+    let backup = backup_path(manifest, conv.from)?;
+    let fs: &dyn FileSystem = &fsys::Native;
+    let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
+    copy_dir(fs, &dir, &backup)?;
+    Ok(Some(backup))
+}
+
+/// Where the copy of the folder of `manifest` (a project folder or split project) of the
+/// format `from` goes: `<folder>.format<N>.bak` beside it, or `<folder>.format<N>.<k>.bak`
+/// when that is taken (an earlier copy stays). A folder at the root of a drive has no
+/// place beside it and is refused.
+pub fn backup_path(manifest: &Path, from: u32) -> Result<PathBuf, String> {
+    let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
     let Some(name) = dir.file_name() else {
         return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
     };
-    let mut name = name.to_owned();
-    name.push(format!(".format{}.bak", conv.from));
-    let backup = dir.with_file_name(name);
-    if !fs.exists(&backup) {
-        copy_dir(fs, &dir, &backup)?;
-    }
-    Ok(Some(backup))
+    let backup = (0..)
+        .map(|k| {
+            let mut name = name.to_owned();
+            name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
+            dir.with_file_name(name)
+        })
+        .find(|b| !fs.exists(b))
+        .expect("a free name");
+    Ok(backup)
 }
 
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {

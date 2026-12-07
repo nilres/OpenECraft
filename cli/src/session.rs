@@ -546,7 +546,7 @@ fn no_project() -> String {
 /// Keeps the original of a project of an older format before it is written over
 /// ([`openecraft_core::store::backup_original`]).
 pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
-    openecraft_core::store::backup_original(path, conv).map(|_| ())
+    openecraft_core::store::backup_original(path, conv, None).map(|_| ())
 }
 
 pub fn same_file(a: &Path, b: &Path) -> bool {
