@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::monitors::Monitor;
+use crate::pane_windows::{Geometry, WindowPlace};
 use crate::dock::LeftTab;
 
 fn app() -> App {

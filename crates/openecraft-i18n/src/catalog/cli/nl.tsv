@@ -165,6 +165,7 @@ Only the projects that match these search terms	Alleen de projecten die aan deze
 Only this block	Alleen dit blok
 Only this device	Alleen dit apparaat
 Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
+Only those whose file changed since it was read (default: false)	Alleen die waarvan het bestand is gewijzigd sinds het is ingelezen (standaard: false)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
 Opens a project file or archive (files of older versions are converted)	Opent een projectbestand of archief (bestanden van oudere versies worden geconverteerd)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Projectbestanden, gescheiden door ';'
 Properties to remove, separated by ','	Te verwijderen eigenschappen, gescheiden door ','
 Properties to rename (old name: new name)	Te hernoemen eigenschappen (oude naam: nieuwe naam)
 Property {} needs a text or a number	Eigenschap {} vereist een tekst of een getal
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Plaatst een DXF- of DWG-tekening van een ander vakgebied onder een pagina of een niveau als referentietekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op de oorsprong van de tekening op de schaal van de pagina
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Plaatst het project, een export, een connectorexport of een lokaal bestand in de vault; een bestand met dezelfde naam in de map krijgt een nieuwe versie (uit- en ingecheckt), anders wordt het bestand toegevoegd
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor of Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Leest een bestand van een ander systeem (CSV, JSON, een KiCad-netlijst of een FreeCAD-document) met een connector en toont de wijzigingen; met apply worden ze overgenomen (conflicten alleen met overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Leest de gekoppelde bestanden van referentietekeningen opnieuw in: hun tekening wordt vervangen, plaatsing en geschakelde lagen blijven behouden
 Reads the project files and archives of a folder (and its subfolders) into the project database	Leest de projectbestanden en archieven van een map (en de submappen) in de projectdatabase in
 Reads translations from CSV: first column the source line, one column per language code	Leest vertalingen uit CSV: eerste kolom de bronregel, één kolom per taalcode
 Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieuw uit
+Reference drawing: its id, or its name if no other has it (default: all)	Referentietekening: zijn id, of zijn naam als geen andere die heeft (standaard: alle)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Geschiedenisitems ouder dan zoveel dagen verwijderen; het nieuwste item van een artikel blijft (standaard: de instelling van de server)
 Remove the grants of the user or group (only of this role and scope, if given)	De toekenningen van de gebruiker of groep verwijderen (alleen van deze rol en dit bereik, indien opgegeven)
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen

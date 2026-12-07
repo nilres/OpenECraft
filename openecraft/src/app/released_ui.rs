@@ -1,21 +1,8 @@
-//! The prompt of an edit that would change released pages: the next revision keeps what they look like,
-//! unlocks them and takes the change, all as one undo step (`docs/features/revisions-and-review.md`).
-
 use super::App;
 use openecraft_core::engine::Origin;
 use openecraft_core::model::{released::Refusal, Project};
 use openecraft_i18n::{tr, tr_fmt};
-
-type Retry = Box<dyn Fn(&mut Project) -> Result<(), String>>;
-
-/// The edit that waits for the answer: what it is called in the history, the pages it would change and how to make it again
-/// once they are unlocked.
-pub(super) struct Prompt {
-    command: &'static str,
-    refusal: Refusal,
-    retry: Retry,
-    error: Option<String>,
-}
+pub(crate) use openecraft_panes::app::released_ui::*;
 
 impl App {
     /// Offers the next revision for an edit that would change the pages of `refusal`. Pages held by a subproject are never

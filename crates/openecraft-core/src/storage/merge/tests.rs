@@ -313,7 +313,8 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
     move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
-    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation.
+    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation,
+    // right before the first listed number (`manual_rank`).
     let t = terminals(&theirs, "-X1")[0].clone();
     let mut new = theirs.pages[t.page].symbols[t.sym].clone();
     new.id = theirs.new_id();
@@ -322,7 +323,7 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     theirs.pages[t.page].symbols.push(new);
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
     assert!(conflicts.is_empty(), "{conflicts:?}");
-    assert_eq!(labels(&merged, "-X1"), ["0", "PE", "1"]);
+    assert_eq!(labels(&merged, "-X1"), ["PE", "0", "1"]);
     assert_eq!(labels(&merged, "-X2"), ["3", "2"]);
 }
 

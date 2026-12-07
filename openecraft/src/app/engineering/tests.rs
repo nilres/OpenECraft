@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use openecraft_core::strips;
 
 #[test]
 fn a_number_left_typed_is_handed_over_after_the_selection_changed() {

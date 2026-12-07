@@ -45,6 +45,19 @@ openecraft-view = { path = "../crates/openecraft-view" }
 openecraft-shell = { path = "../crates/openecraft-shell" }
 openecraft-session = { path = "../crates/openecraft-session" }
 openecraft-canvas = { path = "../crates/openecraft-canvas" }
+openecraft-kicad = { path = "../crates/openecraft-kicad" }
+openecraft-aml = { path = "../crates/openecraft-aml" }
+openecraft-integration = { path = "../crates/openecraft-integration" }
+openecraft-pdf = { path = "../crates/openecraft-pdf" }
+openecraft-dwg = { path = "../crates/openecraft-dwg" }
+openecraft-remote = { path = "../crates/openecraft-remote" }
+openecraft-panes = { path = "../crates/openecraft-panes" }
+
+[dev-dependencies]
+# Their tests get a store of their own, never the user's (`stored::app_store`), and
+# `Remote::deliver_for_test`.
+openecraft-remote = { path = "../crates/openecraft-remote", features = ["test-support"] }
+openecraft-panes = { path = "../crates/openecraft-panes", features = ["test-support"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"

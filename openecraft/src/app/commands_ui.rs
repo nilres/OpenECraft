@@ -1,8 +1,4 @@
-//! Runs the commands of `crate::commands` for the ribbon, the backstage, the quick
-//! access row, the context menus, the command search and the shortcuts: whether a
-//! command can run now, whether a toggle is on, the entries of the menus that change
-//! with the project, and the global shortcuts.
-
+use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
 use openecraft_core::arrange::{self, Align};
@@ -10,6 +6,7 @@ use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
+pub(crate) use openecraft_panes::app::commands_ui::*;
 
 impl App {
     /// Whether a command can run now.
@@ -74,6 +71,8 @@ impl App {
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
             Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
+            Cmd::InsertRefDrawing => pages > 0,
+            Cmd::ReloadRefDrawings => !openecraft_core::ref_drawing::all(&self.session.prj).is_empty(),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NewProjectId => self.session.saves_per_operation(),
@@ -317,6 +316,8 @@ impl App {
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(ctx),
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
+            Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
+            Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),
             Cmd::ImportKicadBoard => self.io.open(ctx, Purpose::KicadBoard),
             Cmd::ImportSettings => self.io.open(ctx, Purpose::SettingsScheme),
             Cmd::ImportPlotStyles => self.io.open(ctx, Purpose::PlotStyles),
@@ -1201,13 +1202,6 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
-    }
-}
-
-fn close_command_menu(ui: &egui::Ui) {
-    // The same buttons appear in Settings, where close() would collapse the window.
-    if egui::containers::menu::is_in_menu(ui) {
-        ui.close();
     }
 }
 

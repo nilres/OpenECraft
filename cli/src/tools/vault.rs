@@ -9,7 +9,7 @@ use crate::vault::Origin;
 use openecraft_api::builtin::integration::connector;
 use openecraft_client::vault::{item_records, Entry, Target, Upload, ROOT};
 use openecraft_core::archive;
-use openecraft_core::integration;
+use openecraft_integration::integration;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;

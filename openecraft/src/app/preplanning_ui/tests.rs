@@ -1,4 +1,11 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_api::Plugins;
+use openecraft_core::macros::{MacroKind, MacroLibrary};
+use openecraft_core::model::Project;
+use openecraft_core::preplanning::{self as pp};
+use openecraft_i18n::tr;
 use openecraft_core::macros::from_page;
 use openecraft_core::preplanning::{PlannedDevice, Segment};
 

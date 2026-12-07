@@ -4,27 +4,11 @@
 
 use openecraft_i18n::{tr, tr_const};
 use crate::model::{PageKind, Project};
-use crate::ops::{self, Clip};
+use crate::ops::{self};
 use crate::structure::Dt;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 pub use crate::model::page_templates::PageTemplate;
-
-impl Default for PageTemplate {
-    fn default() -> Self {
-        PageTemplate {
-            name: String::new(),
-            kind: PageKind::Schematic,
-            frame: String::new(),
-            title_block: String::new(),
-            description: String::new(),
-            scale: 1.0,
-            structure: Dt::default(),
-            values: Default::default(),
-            content: Clip::default(),
-        }
-    }
-}
 
 const BUILTIN: [(&str, PageKind, &str, &str); 6] = [
     (tr_const!("Schematic"), PageKind::Schematic, "", tr_const!("Schematic")),

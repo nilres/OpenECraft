@@ -1,132 +1,14 @@
-//! Field wiring window: plant layout with the route network (drawn and edited on a
-//! canvas), places of enclosures and devices, the planned field cables with their
-//! route definitions, equipotential bonding, cable accessories and the rules.
-
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::field::{self, Accessory, AccessoryKind, Bond, BondKind, Node, Outline, Place, Segment, SegmentKind};
-use openecraft_core::geom::{p, P};
+use openecraft_core::geom::p;
 use openecraft_core::grips::polygon;
 use crate::handles::{Handle, Handles, Turn};
 use openecraft_core::model::ReportKind;
-use openecraft_core::routing3d::Class;
 use egui::{pos2, vec2, Color32, Pos2, RichText};
-
-#[derive(Default, Clone, Copy, PartialEq, Eq)]
-enum Tab {
-    #[default]
-    Plant,
-    Network,
-    Cables,
-    Bonding,
-    Accessories,
-    Rules,
-}
-
-#[derive(Default, Clone, Copy, PartialEq, Eq)]
-enum CanvasTool {
-    #[default]
-    Select,
-    Node,
-    Segment,
-    Outline,
-}
-
-/// Drawing units of the plant drawing per metre ([`field::draw::draw`]).
-const UNITS: f32 = 10.0;
-
-/// A gesture on the selected outline: its corners at the start and where the pointer
-/// started (metres).
-struct OutlineDrag {
-    id: u64,
-    from: Vec<P>,
-    start: P,
-    kind: OutlineGesture,
-}
-
-enum OutlineGesture {
-    Move,
-    Corner(usize),
-    /// Turned about the middle.
-    Turn(P, Turn),
-}
-
-fn outline_points(o: &Outline) -> Vec<P> {
-    o.points.iter().map(|q| p(q[0], q[1])).collect()
-}
-
-/// The outline whose edge is within `tol` of `q` (metres): the nearest.
-fn outline_at(outlines: &[Outline], q: P, tol: f32) -> Option<u64> {
-    let edge = |o: &Outline| {
-        let mut pts = outline_points(o);
-        pts.extend(pts.first().copied());
-        polygon::distance(&pts, false, q)
-    };
-    outlines.iter().map(|o| (o.id, edge(o))).filter(|(_, d)| *d <= tol).min_by(|a, b| a.1.total_cmp(&b.1)).map(|x| x.0)
-}
-
-pub struct FieldUi {
-    pub open: bool,
-    tab: Tab,
-    tool: CanvasTool,
-    kind: SegmentKind,
-    /// First node of a segment being drawn.
-    start: Option<u64>,
-    /// Points of an outline being drawn.
-    outline: Vec<[f32; 2]>,
-    node: Option<u64>,
-    dragging: Option<u64>,
-    /// Selected outline (its id).
-    outline_sel: Option<u64>,
-    outline_drag: Option<OutlineDrag>,
-    cable: Option<String>,
-    /// Screen pixels per drawing unit and offset of the plant origin.
-    zoom: f32,
-    pan: egui::Vec2,
-    fitted: bool,
-    tag: String,
-}
-
-impl Default for FieldUi {
-    fn default() -> Self {
-        FieldUi {
-            open: false,
-            tab: Tab::Plant,
-            tool: CanvasTool::Select,
-            kind: SegmentKind::Tray,
-            start: None,
-            outline: Vec::new(),
-            node: None,
-            dragging: None,
-            outline_sel: None,
-            outline_drag: None,
-            cable: None,
-            zoom: 2.0,
-            pan: vec2(40.0, 40.0),
-            fitted: false,
-            tag: String::new(),
-        }
-    }
-}
-
-/// Positions snap to 0.1 m.
-fn snap(v: f32) -> f32 {
-    (v * 10.0).round() / 10.0
-}
-
-fn classes_ui(ui: &mut egui::Ui, bits: &mut u8) {
-    for c in Class::ALL {
-        let mut on = *bits == 0 || *bits & c.bit() != 0;
-        if ui.checkbox(&mut on, c.title()).changed() {
-            let all = Class::ALL.iter().fold(0, |m, c| m | c.bit());
-            let cur = if *bits == 0 { all } else { *bits };
-            let next = if on { cur | c.bit() } else { cur & !c.bit() };
-            *bits = if next == all { 0 } else { next };
-        }
-    }
-}
+pub(crate) use openecraft_panes::app::field_ui::*;
 
 impl App {
     pub(super) fn field_pane(&mut self, ui: &mut egui::Ui) {

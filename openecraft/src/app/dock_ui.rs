@@ -1,242 +1,8 @@
-//! The docked panes (see `crate::dock`): every pane drawn by the app, its tab title,
-//! the pane menu (split, float, windows, close, help), the page tabs above the page and
-//! the panes floating as windows.
-
 use super::*;
 use crate::dock::{self, Pane, ToolPane};
 use crate::page_views::Place;
+pub(crate) use openecraft_panes::app::dock_ui::*;
 
-/// What the pane menu of a tab bar asked for.
-pub(super) enum PaneRequest {
-    Show(Pane),
-    Float(Pane),
-    Close(Pane),
-    Help(Pane),
-    /// A closed pane (the second) as a tab beside the pane.
-    AddNew(Pane, Pane),
-    /// Beside its tabs: on the right (`Horizontal`) or below.
-    Split(Pane, egui_tiles::LinearDir),
-    /// Into a window of its own.
-    NewWindow(Pane),
-    /// Into the window of panes with this id.
-    MoveTo(Pane, u32),
-    /// Out of its window into the main window.
-    Back(Pane),
-    /// To a tab on its edge of the dock.
-    Hide(Pane),
-}
-
-/// Draws the panes of the tile tree with the app.
-struct Docked<'a> {
-    app: &'a mut App,
-    idx: &'a Index,
-    request: Option<PaneRequest>,
-    documents: usize,
-    /// Tabs of bars too narrow for their titles: icons with tooltips instead.
-    compact: Vec<egui_tiles::TileId>,
-    /// The window of panes drawn (`None`: the main window).
-    host: Option<u32>,
-    /// The windows of panes there are.
-    windows: Vec<u32>,
-}
-
-/// Draws a tab the way egui_tiles does (the title, the close button, dragging) with
-/// the given margin beside the title.
-struct PlainTab(egui::WidgetText, f32);
-
-impl egui_tiles::Behavior<Pane> for PlainTab {
-    fn pane_ui(&mut self, _ui: &mut egui::Ui, _tile: egui_tiles::TileId, _pane: &mut Pane) -> egui_tiles::UiResponse {
-        egui_tiles::UiResponse::None
-    }
-
-    fn tab_title_for_pane(&mut self, _pane: &Pane) -> egui::WidgetText {
-        self.0.clone()
-    }
-
-    fn tab_title_for_tile(&mut self, _tiles: &egui_tiles::Tiles<Pane>, _tile: egui_tiles::TileId) -> egui::WidgetText {
-        self.0.clone()
-    }
-
-    fn tab_title_spacing(&self, _visuals: &egui::Visuals) -> f32 {
-        self.1
-    }
-}
-
-/// The icon of a pane (of the command that shows it).
-pub(super) fn pane_icon(pane: Pane) -> Icon {
-    crate::commands::for_pane(pane).map(|c| crate::commands::def(c).icon).unwrap_or(Icon::File)
-}
-
-impl egui_tiles::Behavior<Pane> for Docked<'_> {
-    fn pane_ui(&mut self, ui: &mut egui::Ui, _tile: egui_tiles::TileId, pane: &mut Pane) -> egui_tiles::UiResponse {
-        self.app.pane_ui(ui, *pane, self.idx);
-        egui_tiles::UiResponse::None
-    }
-
-    fn tab_title_for_pane(&mut self, pane: &Pane) -> egui::WidgetText {
-        self.app.pane_title(*pane)
-    }
-
-    /// A tab holding several panes (split inside a tab) is named after them.
-    fn tab_title_for_tile(&mut self, tiles: &egui_tiles::Tiles<Pane>, tile: egui_tiles::TileId) -> egui::WidgetText {
-        let mut panes = Vec::new();
-        let mut open = vec![tile];
-        while let Some(id) = open.pop() {
-            match tiles.get(id) {
-                Some(egui_tiles::Tile::Pane(p)) => panes.push(*p),
-                Some(egui_tiles::Tile::Container(c)) => open.extend(c.children_vec().into_iter().rev()),
-                None => {}
-            }
-        }
-        match panes.as_slice() {
-            [pane] => self.app.pane_title(*pane),
-            _ => panes.iter().map(|p| self.app.pane_title(*p).text().to_string()).collect::<Vec<_>>().join(" + ").into(),
-        }
-    }
-
-    fn is_tab_closable(&self, tiles: &egui_tiles::Tiles<Pane>, tile: egui_tiles::TileId) -> bool {
-        tiles.get_pane(&tile).is_some_and(|p| p.has_close_button() && (!p.is_document() || self.documents > 1))
-    }
-
-    /// Tabs of a bar too narrow for their titles show their icon (the title on hover).
-    fn tab_ui(&mut self, tiles: &mut egui_tiles::Tiles<Pane>, ui: &mut egui::Ui, id: egui::Id, tile: egui_tiles::TileId, state: &egui_tiles::TabState) -> egui::Response {
-        let title = self.tab_title_for_tile(tiles, tile);
-        let compact = self.compact.contains(&tile);
-        let pane = tiles.get_pane(&tile).copied();
-        match pane {
-            Some(pane) if compact => {
-                // Blanks as wide as the icon painted over them.
-                let mut plain = PlainTab("    ".into(), 2.0);
-                let compact_state = egui_tiles::TabState { closable: false, ..state.clone() };
-                let r = plain.tab_ui(tiles, ui, id, tile, &compact_state);
-                let color = if state.active { ui.visuals().strong_text_color() } else { ui.visuals().text_color() };
-                icons::paint(ui.painter(), egui::Rect::from_center_size(r.rect.center(), egui::Vec2::splat(13.0)), pane_icon(pane), color);
-                r.on_hover_text(title.text())
-            }
-            _ => PlainTab(title, 8.0).tab_ui(tiles, ui, id, tile, state),
-        }
-    }
-
-    fn top_bar_right_ui(&mut self, tiles: &egui_tiles::Tiles<Pane>, ui: &mut egui::Ui, _tile: egui_tiles::TileId, tabs: &egui_tiles::Tabs, _scroll: &mut f32) {
-        let Some(pane) = tabs.active.and_then(|id| tiles.get_pane(&id)).copied() else { return };
-        // Titles that do not fit: icons, and a list of all tabs of the bar.
-        let font = egui::TextStyle::Button.resolve(ui.style());
-        let needed: f32 = tabs
-            .children
-            .iter()
-            .map(|c| {
-                let title = self.tab_title_for_tile(tiles, *c).text().to_string();
-                let close = if self.is_tab_closable(tiles, *c) { 16.0 } else { 0.0 };
-                ui.painter().layout_no_wrap(title, font.clone(), egui::Color32::WHITE).size().x + 16.0 + close
-            })
-            .sum();
-        let compact = tabs.children.len() > 1 && needed > ui.available_width() - 34.0;
-        ui.add_space(4.0);
-        let r = icons::button(ui, Icon::Dots, tr("Pane menu"));
-        let closable = self.host.is_some() || (pane != Pane::Page && (!pane.is_document() || self.documents > 1));
-        let own_windows = self.app.own_windows;
-        egui::Popup::menu(&r).show(|ui| {
-            // Closed panes as tabs beside this one, in the sections of View › Panes.
-            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p) || self.app.floating.contains(&p) || self.app.shell.windows.find(p).is_some());
-            if !groups.is_empty() {
-                ui.menu_button(tr("Add pane"), |ui| {
-                    for (title, panes) in groups {
-                        ui.menu_button(tr(title), |ui| {
-                            for p in panes {
-                                if ui.button(self.app.pane_title(p)).clicked() {
-                                    self.request = Some(PaneRequest::AddNew(pane, p));
-                                    ui.close();
-                                }
-                            }
-                        });
-                    }
-                });
-                ui.separator();
-            }
-            if tabs.children.len() > 1 {
-                if icons::text_button(ui, Icon::SplitRight, tr("Split right")).on_hover_text(tr("Show the pane beside its tabs")).clicked() {
-                    self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Horizontal));
-                    ui.close();
-                }
-                if icons::text_button(ui, Icon::SplitDown, tr("Split down")).on_hover_text(tr("Show the pane below its tabs")).clicked() {
-                    self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Vertical));
-                    ui.close();
-                }
-                ui.separator();
-            }
-            if self.host.is_none() && icons::text_button(ui, Icon::Float, tr("Float")).on_hover_text(tr("Show the pane as a window inside the editor")).clicked() {
-                self.request = Some(PaneRequest::Float(pane));
-                ui.close();
-            }
-            let hide = crate::commands::def(Cmd::HidePane);
-            if self.host.is_none() && closable && pane.edge().is_some() && icons::text_button(ui, hide.icon, tr(hide.title)).on_hover_text(tr(hide.tip)).clicked() {
-                self.request = Some(PaneRequest::Hide(pane));
-                ui.close();
-            }
-            if own_windows && (closable || pane == Pane::Page) && !matches!(pane, Pane::Project(_)) {
-                let alone = self.host.is_some() && tabs.children.len() == 1 && self.documents_in_window(tiles) == 1;
-                if !alone && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
-                    self.request = Some(PaneRequest::NewWindow(pane));
-                    ui.close();
-                }
-                let others: Vec<u32> = self.windows.iter().copied().filter(|w| Some(*w) != self.host).collect();
-                if !others.is_empty() {
-                    ui.menu_button(tr("Move to window"), |ui| {
-                        for w in others {
-                            if ui.button(tr_fmt!("Window {}", w)).clicked() {
-                                self.request = Some(PaneRequest::MoveTo(pane, w));
-                                ui.close();
-                            }
-                        }
-                    });
-                }
-                if self.host.is_some() && icons::text_button(ui, Icon::Panes, tr("Back to main window")).on_hover_text(tr("Put the pane back into the main window")).clicked() {
-                    self.request = Some(PaneRequest::Back(pane));
-                    ui.close();
-                }
-            }
-            if closable && icons::text_button(ui, Icon::Close, tr("Close")).clicked() {
-                self.request = Some(PaneRequest::Close(pane));
-                ui.close();
-            }
-            if icons::text_button(ui, Icon::Help, tr("Help")).clicked() {
-                self.request = Some(PaneRequest::Help(pane));
-                ui.close();
-            }
-        });
-        if compact {
-            self.compact.extend(tabs.children.iter().copied());
-            let r = icons::button(ui, Icon::ChevronDown, tr("All tabs"));
-            egui::Popup::menu(&r).show(|ui| {
-                for c in &tabs.children {
-                    let Some(p) = tiles.get_pane(c).copied() else { continue };
-                    let title = self.tab_title_for_tile(tiles, *c);
-                    let picked = ui
-                        .horizontal(|ui| {
-                            icons::show(ui, pane_icon(p), 14.0);
-                            ui.selectable_label(Some(*c) == tabs.active, title).clicked()
-                        })
-                        .inner;
-                    if picked {
-                        self.request = Some(PaneRequest::Show(p));
-                        ui.close();
-                    }
-                }
-            });
-        }
-    }
-
-    fn simplification_options(&self) -> egui_tiles::SimplificationOptions {
-        egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() }
-    }
-}
-
-impl Docked<'_> {
-    /// The panes of the window drawn.
-    fn documents_in_window(&self, tiles: &egui_tiles::Tiles<Pane>) -> usize {
-        tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
-    }
-}
 
 impl App {
     /// The panes of the workspace as the user arranged them.
@@ -929,5 +695,191 @@ impl App {
                 self.cmd_button(ui, c);
             }
         }
+    }
+}
+
+
+/// Draws the panes of the tile tree with the app.
+pub struct Docked<'a> {
+    pub app: &'a mut App,
+    pub idx: &'a Index,
+    pub request: Option<PaneRequest>,
+    pub documents: usize,
+    /// Tabs of bars too narrow for their titles: icons with tooltips instead.
+    pub compact: Vec<egui_tiles::TileId>,
+    /// The window of panes drawn (`None`: the main window).
+    pub host: Option<u32>,
+    /// The windows of panes there are.
+    pub windows: Vec<u32>,
+}
+
+impl egui_tiles::Behavior<Pane> for Docked<'_> {
+    fn pane_ui(&mut self, ui: &mut egui::Ui, _tile: egui_tiles::TileId, pane: &mut Pane) -> egui_tiles::UiResponse {
+        self.app.pane_ui(ui, *pane, self.idx);
+        egui_tiles::UiResponse::None
+    }
+
+    fn tab_title_for_pane(&mut self, pane: &Pane) -> egui::WidgetText {
+        self.app.pane_title(*pane)
+    }
+
+    /// A tab holding several panes (split inside a tab) is named after them.
+    fn tab_title_for_tile(&mut self, tiles: &egui_tiles::Tiles<Pane>, tile: egui_tiles::TileId) -> egui::WidgetText {
+        let mut panes = Vec::new();
+        let mut open = vec![tile];
+        while let Some(id) = open.pop() {
+            match tiles.get(id) {
+                Some(egui_tiles::Tile::Pane(p)) => panes.push(*p),
+                Some(egui_tiles::Tile::Container(c)) => open.extend(c.children_vec().into_iter().rev()),
+                None => {}
+            }
+        }
+        match panes.as_slice() {
+            [pane] => self.app.pane_title(*pane),
+            _ => panes.iter().map(|p| self.app.pane_title(*p).text().to_string()).collect::<Vec<_>>().join(" + ").into(),
+        }
+    }
+
+    fn is_tab_closable(&self, tiles: &egui_tiles::Tiles<Pane>, tile: egui_tiles::TileId) -> bool {
+        tiles.get_pane(&tile).is_some_and(|p| p.has_close_button() && (!p.is_document() || self.documents > 1))
+    }
+
+    /// Tabs of a bar too narrow for their titles show their icon (the title on hover).
+    fn tab_ui(&mut self, tiles: &mut egui_tiles::Tiles<Pane>, ui: &mut egui::Ui, id: egui::Id, tile: egui_tiles::TileId, state: &egui_tiles::TabState) -> egui::Response {
+        let title = self.tab_title_for_tile(tiles, tile);
+        let compact = self.compact.contains(&tile);
+        let pane = tiles.get_pane(&tile).copied();
+        match pane {
+            Some(pane) if compact => {
+                // Blanks as wide as the icon painted over them.
+                let mut plain = PlainTab("    ".into(), 2.0);
+                let compact_state = egui_tiles::TabState { closable: false, ..state.clone() };
+                let r = plain.tab_ui(tiles, ui, id, tile, &compact_state);
+                let color = if state.active { ui.visuals().strong_text_color() } else { ui.visuals().text_color() };
+                icons::paint(ui.painter(), egui::Rect::from_center_size(r.rect.center(), egui::Vec2::splat(13.0)), pane_icon(pane), color);
+                r.on_hover_text(title.text())
+            }
+            _ => PlainTab(title, 8.0).tab_ui(tiles, ui, id, tile, state),
+        }
+    }
+
+    fn top_bar_right_ui(&mut self, tiles: &egui_tiles::Tiles<Pane>, ui: &mut egui::Ui, _tile: egui_tiles::TileId, tabs: &egui_tiles::Tabs, _scroll: &mut f32) {
+        let Some(pane) = tabs.active.and_then(|id| tiles.get_pane(&id)).copied() else { return };
+        // Titles that do not fit: icons, and a list of all tabs of the bar.
+        let font = egui::TextStyle::Button.resolve(ui.style());
+        let needed: f32 = tabs
+            .children
+            .iter()
+            .map(|c| {
+                let title = self.tab_title_for_tile(tiles, *c).text().to_string();
+                let close = if self.is_tab_closable(tiles, *c) { 16.0 } else { 0.0 };
+                ui.painter().layout_no_wrap(title, font.clone(), egui::Color32::WHITE).size().x + 16.0 + close
+            })
+            .sum();
+        let compact = tabs.children.len() > 1 && needed > ui.available_width() - 34.0;
+        ui.add_space(4.0);
+        let r = icons::button(ui, Icon::Dots, tr("Pane menu"));
+        let closable = self.host.is_some() || (pane != Pane::Page && (!pane.is_document() || self.documents > 1));
+        let own_windows = self.app.own_windows;
+        egui::Popup::menu(&r).show(|ui| {
+            // Closed panes as tabs beside this one, in the sections of View › Panes.
+            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p) || self.app.floating.contains(&p) || self.app.shell.windows.find(p).is_some());
+            if !groups.is_empty() {
+                ui.menu_button(tr("Add pane"), |ui| {
+                    for (title, panes) in groups {
+                        ui.menu_button(tr(title), |ui| {
+                            for p in panes {
+                                if ui.button(self.app.pane_title(p)).clicked() {
+                                    self.request = Some(PaneRequest::AddNew(pane, p));
+                                    ui.close();
+                                }
+                            }
+                        });
+                    }
+                });
+                ui.separator();
+            }
+            if tabs.children.len() > 1 {
+                if icons::text_button(ui, Icon::SplitRight, tr("Split right")).on_hover_text(tr("Show the pane beside its tabs")).clicked() {
+                    self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Horizontal));
+                    ui.close();
+                }
+                if icons::text_button(ui, Icon::SplitDown, tr("Split down")).on_hover_text(tr("Show the pane below its tabs")).clicked() {
+                    self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Vertical));
+                    ui.close();
+                }
+                ui.separator();
+            }
+            if self.host.is_none() && icons::text_button(ui, Icon::Float, tr("Float")).on_hover_text(tr("Show the pane as a window inside the editor")).clicked() {
+                self.request = Some(PaneRequest::Float(pane));
+                ui.close();
+            }
+            let hide = crate::commands::def(Cmd::HidePane);
+            if self.host.is_none() && closable && pane.edge().is_some() && icons::text_button(ui, hide.icon, tr(hide.title)).on_hover_text(tr(hide.tip)).clicked() {
+                self.request = Some(PaneRequest::Hide(pane));
+                ui.close();
+            }
+            if own_windows && (closable || pane == Pane::Page) && !matches!(pane, Pane::Project(_)) {
+                let alone = self.host.is_some() && tabs.children.len() == 1 && self.documents_in_window(tiles) == 1;
+                if !alone && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
+                    self.request = Some(PaneRequest::NewWindow(pane));
+                    ui.close();
+                }
+                let others: Vec<u32> = self.windows.iter().copied().filter(|w| Some(*w) != self.host).collect();
+                if !others.is_empty() {
+                    ui.menu_button(tr("Move to window"), |ui| {
+                        for w in others {
+                            if ui.button(tr_fmt!("Window {}", w)).clicked() {
+                                self.request = Some(PaneRequest::MoveTo(pane, w));
+                                ui.close();
+                            }
+                        }
+                    });
+                }
+                if self.host.is_some() && icons::text_button(ui, Icon::Panes, tr("Back to main window")).on_hover_text(tr("Put the pane back into the main window")).clicked() {
+                    self.request = Some(PaneRequest::Back(pane));
+                    ui.close();
+                }
+            }
+            if closable && icons::text_button(ui, Icon::Close, tr("Close")).clicked() {
+                self.request = Some(PaneRequest::Close(pane));
+                ui.close();
+            }
+            if icons::text_button(ui, Icon::Help, tr("Help")).clicked() {
+                self.request = Some(PaneRequest::Help(pane));
+                ui.close();
+            }
+        });
+        if compact {
+            self.compact.extend(tabs.children.iter().copied());
+            let r = icons::button(ui, Icon::ChevronDown, tr("All tabs"));
+            egui::Popup::menu(&r).show(|ui| {
+                for c in &tabs.children {
+                    let Some(p) = tiles.get_pane(c).copied() else { continue };
+                    let title = self.tab_title_for_tile(tiles, *c);
+                    let picked = ui
+                        .horizontal(|ui| {
+                            icons::show(ui, pane_icon(p), 14.0);
+                            ui.selectable_label(Some(*c) == tabs.active, title).clicked()
+                        })
+                        .inner;
+                    if picked {
+                        self.request = Some(PaneRequest::Show(p));
+                        ui.close();
+                    }
+                }
+            });
+        }
+    }
+
+    fn simplification_options(&self) -> egui_tiles::SimplificationOptions {
+        egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() }
+    }
+}
+
+impl Docked<'_> {
+    /// The panes of the window drawn.
+    pub fn documents_in_window(&self, tiles: &egui_tiles::Tiles<Pane>) -> usize {
+        tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
     }
 }

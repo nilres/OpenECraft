@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 /// The editor with the demo project open on its second page.
 fn app() -> (App, egui::Context) {
@@ -35,7 +36,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     };
     let all = run(&args);
     let pages: Vec<usize> = (0..app.session.prj.pages.len()).collect();
-    assert_eq!(layouts(&all), layouts(&openecraft_formats::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true).unwrap()));
+    assert_eq!(layouts(&all), layouts(&openecraft_dwg::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true).unwrap()));
     // With the page kept, that page alone, named in the file name.
     texts[field("page")] = current.clone();
     let (name, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();

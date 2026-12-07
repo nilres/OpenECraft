@@ -1,6 +1,12 @@
 //! Panel layout workspace: enclosure navigator, 2D mounting plate editor, 3D view
 //! and property editor.
 
+use openecraft_core::panel::fastening::FasteningExt;
+use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::production::SheetExt;
+use openecraft_core::panel::OpeningExt;
+use openecraft_core::panel::macros::PanelMacroExt;
+use openecraft_core::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;

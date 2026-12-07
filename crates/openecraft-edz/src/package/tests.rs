@@ -1,3 +1,4 @@
+use openecraft_core::panel::EnclosureExt;
 use super::*;
 use openecraft_core::zip::ZipWriter;
 

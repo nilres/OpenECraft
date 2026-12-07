@@ -2,6 +2,7 @@
 //! short circuit and selectivity, loads, EMC, safety functions, rule sets and the
 //! inspection and test report of the installation.
 
+use openecraft_core::electrical::ConditionsExt;
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};

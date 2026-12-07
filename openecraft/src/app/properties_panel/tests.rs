@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn device_tag_field_applies_a_complete_tag_once() {

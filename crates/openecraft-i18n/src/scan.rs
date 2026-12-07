@@ -14,17 +14,36 @@ use std::path::{Path, PathBuf};
 
 pub use crate::catalog::AREAS;
 
-/// The area of a workspace member (its path in `[workspace] members`).
+/// The crates of the editor apart from its binary: the shell, the session, the views and the panes.
+const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "remote", "panes"];
+
+/// The crates of the project model: core, the crates it is split into and those built on it
+/// that hold its checks, reports and formats.
+const CORE_CRATES: &[&str] = &[
+    "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "dxf", "dwg", "pdf", "kicad", "aml", "freecad", "harness-formats", "integration",
+];
+
+/// The crates of the parts database and its servers, and the small crates they and the
+/// project share (client, file readers, query and job engines, access control).
+const PARTS_CRATES: &[&str] = &["parts", "client", "step", "edz", "jt", "xt", "query", "jobs", "auth", "web", "fonts"];
+
+/// The area of a workspace member (its path in `[workspace] members`); a member no list
+/// names has none, which the tests report.
 pub fn area_of_member(member: &str) -> &'static str {
-    match member.trim_matches('/') {
-        "openecraft" | "crates/openecraft-session" | "crates/openecraft-shell" | "crates/openecraft-canvas" | "crates/openecraft-assistant" => "editor",
-        "crates/openecraft-core" | "crates/openecraft-analysis" | "crates/openecraft-base" | "crates/openecraft-formats" |"crates/openecraft-view" | "crates/openecraft-scan" => "core",
+    let member = member.trim_matches('/');
+    let library = member.strip_prefix("crates/openecraft-");
+    match member {
+        "openecraft" => "editor",
         "crates/openecraft-api" => "plugins",
         "cli" => "cli",
         "crates/openecraft-ui" => "ui",
         "crates/openecraft-i18n" => "common",
         "website" | "crates/openecraft-site" => "website",
-        _ => "parts",
+        "parts-server" | "parts-manager" | "project-server" => "parts",
+        _ if library.is_some_and(|l| EDITOR_CRATES.contains(&l)) => "editor",
+        _ if library.is_some_and(|l| CORE_CRATES.contains(&l)) => "core",
+        _ if library.is_some_and(|l| PARTS_CRATES.contains(&l)) => "parts",
+        _ => "",
     }
 }
 
