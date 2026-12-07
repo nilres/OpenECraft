@@ -66,7 +66,7 @@ fn a_leading_or_trailing_dot_or_space_is_escaped() {
 
 #[test]
 fn reserved_names_get_a_percent_before_them() {
-    for name in ["CON", "PRN", "AUX", "NUL", "COM0", "COM1", "COM9", "LPT0", "LPT1", "LPT9"] {
+    for name in ["CON", "PRN", "AUX", "NUL", "COM0", "COM1", "COM9", "LPT0", "LPT1", "LPT9", "CONIN$", "CONOUT$"] {
         assert_eq!(stem(&format!("{name}.{name}")), format!("%{name}/%{name}"));
         // With an extension too: Windows reserves `CON.txt` as well.
         assert_eq!(stem(&format!("X.{name}.1")), format!("X/%{name}.1"));

@@ -131,7 +131,7 @@ Plant A/
   to `%46` (the spread folders `a` to `f` of layout 5 are the same folders where case is ignored); a leading dot,
   a leading or trailing space and a trailing dot are written `%2E` or `%20` instead of getting a `%` before them
   (hidden files; Windows drops a trailing dot or space even after a `%`); the reserved names are matched by the text
-  before their first dot (`CON.1` is reserved too) and include `COM0`, `LPT0` and the superscript `COM¹` to `LPT³`;
+  before their first dot (`CON.1` is reserved too) and include `COM0`, `LPT0`, `CONIN$`, `CONOUT$` (git for Windows) and the superscript `COM¹` to `LPT³`;
   the prefix is cut to 16 characters and the name to 60 (the hash added when cut), not 100, so that a part path stays
   about as long as the record names before it (Windows' 260 characters, git for Windows without `core.longpaths`); an
   empty prefix or rest is written `%`. A part in its old file and in its new one (a merge across the layout change)
