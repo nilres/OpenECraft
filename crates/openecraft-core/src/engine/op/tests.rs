@@ -89,3 +89,17 @@ fn op_serde_round_trip() {
     let json = serde_json::to_string(&op).unwrap();
     assert_eq!(serde_json::from_str::<Op>(&json).unwrap(), op);
 }
+
+#[test]
+fn cables_with_a_length_that_is_not_a_number_are_no_change() {
+    let mut a = Project::default();
+    a.cables.push(Cable { id: 1, tag: "-W1".into(), length: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    // A real change of the cables is still one.
+    let mut c = a.clone();
+    c.cables[0].description = "Feed".into();
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["cables"]);
+}

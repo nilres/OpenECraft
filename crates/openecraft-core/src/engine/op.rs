@@ -110,7 +110,7 @@ macro_rules! project_fields {
         fn changed(a: &Project, b: &Project) -> Vec<Change> {
             let Project { $($f: _,)* id_floor: _, symbol_cache: _, stored_names: _ } = a;
             let mut out = Vec::new();
-            $(if a.$f != b.$f {
+            $(if a.$f != b.$f && !same_cables(stringify!($f), a, b) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -120,12 +120,18 @@ macro_rules! project_fields {
         /// their values are not cloned.
         pub(super) fn changed_beside_objects(a: &Project, b: &Project) -> Vec<Change> {
             let mut out = Vec::new();
-            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && a.$f != b.$f {
+            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && a.$f != b.$f && !same_cables(stringify!($f), a, b) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
         }
     };
+}
+
+/// Whether the field named `f` is the cables and `a` and `b` hold the same ones: a cable length that is not a number is
+/// never `==` to itself.
+fn same_cables(f: &str, a: &Project, b: &Project) -> bool {
+    f == "cables" && Cable::same_list(&a.cables, &b.cables)
 }
 
 project_fields!(

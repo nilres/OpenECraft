@@ -237,6 +237,9 @@ fn a_cable_length_that_is_not_a_number_does_not_stop_the_edits() {
     assert_eq!(session.history.rev, rev + 2);
     remove_numbers(&mut session, false).unwrap();
     assert_eq!(session.history.rev, rev + 3);
+    // Nothing left to remove: no step, the length that is not a number is no change.
+    assert_eq!(remove_numbers(&mut session, false).unwrap(), 0);
+    assert_eq!(session.history.rev, rev + 3);
     session.undo();
     session.undo();
     session.undo();
