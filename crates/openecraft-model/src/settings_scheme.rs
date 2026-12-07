@@ -109,11 +109,14 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         taken.push(tr_const!("Wire colours"));
     }
     if let Some(v) = s.wire_settings {
-        let warn_moved = v.warn_moved;
+        let (warn_moved, own) = (v.warn_moved, prj.wire_settings.warn_moved);
         prj.wire_settings = v;
-        // A file of an older version has the setting in this field alone, off as well as on.
+        // A file of an older version has the setting in this field alone, off as well as on;
+        // a file of this version has it in `settings`, and the project keeps its own field.
         if file_settings.is_none() {
             crate::settings::set(prj, crate::settings::WARN_MOVED, if warn_moved { "true" } else { "false" })?;
+        } else {
+            prj.wire_settings.warn_moved = own;
         }
         taken.push(tr_const!("Wire crossings and connections"));
     }

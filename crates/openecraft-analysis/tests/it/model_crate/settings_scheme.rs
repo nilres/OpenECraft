@@ -102,3 +102,15 @@ fn an_older_scheme_with_warn_moved_off_turns_it_off() {
     apply(&mut b, r#"{ "wire_settings": { "warn_moved": false } }"#).unwrap();
     assert!(!openecraft_core::settings::get_bool(&b, openecraft_core::settings::WARN_MOVED));
 }
+
+#[test]
+fn a_scheme_of_this_version_leaves_the_older_field_of_the_project_as_its_value() {
+    use openecraft_core::settings::{get_bool, project_values, WARN_MOVED};
+    // The exporter has no project value; the project took its value from an older version.
+    let json = export(&Project::default());
+    let mut b = Project::default();
+    b.wire_settings.warn_moved = true;
+    apply(&mut b, &json).unwrap();
+    assert_eq!(project_values(&b).get(WARN_MOVED).map(String::as_str), Some("true"));
+    assert!(get_bool(&b, WARN_MOVED));
+}
