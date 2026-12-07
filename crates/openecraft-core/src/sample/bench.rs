@@ -6,6 +6,8 @@ use super::*;
 
 /// Pages of the two benchmark projects.
 pub const BENCH_SIZES: [usize; 2] = [1_000, 5_000];
+/// The seed the benchmarks build their projects with, so that their numbers compare.
+pub const BENCH_SEED: u64 = 2026;
 
 /// Reports among the pages: one every this many pages.
 const REPORT_EVERY: usize = 50;

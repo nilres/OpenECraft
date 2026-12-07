@@ -22,14 +22,13 @@ use egui::epaint::{Primitive, Vertex};
 use egui::{pos2, vec2, Event, Pos2, RawInput, Rect, Vec2, ViewportId, ViewportInfo};
 use openecraft_api::Plugins;
 use openecraft_canvas::editor::Editor;
-use openecraft_core::sample::{bench_project, big_page_project, BENCH_SIZES};
+use openecraft_core::sample::{bench_project, big_page_project, BENCH_SEED, BENCH_SIZES};
 use openecraft_session::session::Session;
 use std::time::Instant;
 
-const SEED: u64 = 2026;
 const SCREEN: Vec2 = vec2(1920.0, 1080.0);
-/// The sizes, in the order of the limits: the two benchmark projects and the big page.
-const SIZES: [&str; 3] = ["1000", "5000", "big"];
+/// The scenarios a second word on the command line may name.
+const SCENARIOS: [&str; 4] = ["pan", "zoom", "scale", "drag"];
 
 /// `target`: the budget (60 fps: 16 ms per frame), only reported. `limit`: what CI enforces per
 /// size (1,000 pages, 5,000 pages, the big page): the first measurement on a desktop × 1.5 for
@@ -44,14 +43,16 @@ struct Budget {
 }
 
 /// The 95th percentile of the processor time of a frame of the canvas.
-const PAN: Budget = Budget { name: "pan, canvas p95", unit: "ms", target: Some(16.0), limit: [30.0, 30.0, 35_000.0] };
-const ZOOM: Budget = Budget { name: "zoom, canvas p95", unit: "ms", target: Some(16.0), limit: [50.0, 50.0, 35_000.0] };
-const DRAG: Budget = Budget { name: "drag, canvas p95", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 35_000.0] };
-const DRAG_SESSION: Budget = Budget { name: "drag, session p95", unit: "ms", target: None, limit: [60.0, 10_000.0, 100.0] };
-const SCALE: Budget = Budget { name: "scale 1/1.5, canvas p95", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 30_000.0] };
+const PAN: Budget = Budget { name: "pan, canvas", unit: "ms", target: Some(16.0), limit: [30.0, 30.0, 35_000.0] };
+const ZOOM: Budget = Budget { name: "zoom, canvas", unit: "ms", target: Some(16.0), limit: [50.0, 50.0, 35_000.0] };
+const DRAG: Budget = Budget { name: "drag, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 35_000.0] };
+/// The session's commit and refresh of a drag frame; on 5,000 pages its history and analysis
+/// grow with the project (plan question 1), so that limit stays wide until measured nightly.
+const DRAG_SESSION: Budget = Budget { name: "drag, session", unit: "ms", target: None, limit: [60.0, 10_000.0, 100.0] };
+const SCALE: Budget = Budget { name: "scale 1/1.5, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 30_000.0] };
 /// The median of the bytes a pan frame uploads: the target of the retained scene is none of geometry.
-const PAN_BYTES: Budget = Budget { name: "pan, upload per frame", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 90_000.0] };
-const PAN_CALLS: Budget = Budget { name: "pan, draw calls", unit: "", target: None, limit: [10.0, 10.0, 10.0] };
+const PAN_BYTES: Budget = Budget { name: "pan, upload per frame,", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 90_000.0] };
+const PAN_CALLS: Budget = Budget { name: "pan, draw calls,", unit: "", target: None, limit: [10.0, 10.0, 10.0] };
 
 /// What the frames of a scenario measured.
 #[derive(Default)]
@@ -74,6 +75,12 @@ fn median(v: &[f64]) -> f64 {
     percentile(v, 0.5)
 }
 
+/// The statistic a time budget is checked with and its name: the 95th percentile, or the median
+/// when there are too few frames for a percentile below the slowest one (the big page).
+fn stat(v: &[f64]) -> (f64, &'static str) {
+    if v.len() >= 20 { (percentile(v, 0.95), "p95") } else { (median(v), "median") }
+}
+
 /// The page editor in its own context, on one page of a session.
 struct Harness {
     ctx: egui::Context,
@@ -89,12 +96,7 @@ impl Harness {
     fn new(prj: openecraft_core::model::Project, page: usize) -> Harness {
         let plugins = Plugins::new(Vec::<String>::new());
         let mut session = Session::new(prj, None);
-        session.refresh(&plugins, false);
-        while session.opening().is_some() {
-            session.opening_shown();
-            std::thread::sleep(std::time::Duration::from_millis(10));
-            session.refresh(&plugins, false);
-        }
+        session.wait_opened(&plugins);
         let ctx = egui::Context::default();
         openecraft_ui::fonts::install(&ctx, &[]);
         let mut h = Harness { ctx, ed: Editor::default(), session, plugins, page, time: 0.0, first: true };
@@ -106,7 +108,8 @@ impl Harness {
     }
 
     /// One frame of the window: the canvas (UI pass and tessellation), then, with `editing`
-    /// given, the session's refresh as the app runs it after the panes.
+    /// given, the session's part as the app runs it around the panes (`project_windows_ui.rs`):
+    /// the commit of finished edits (none while the mouse is down) and the refresh.
     fn frame(&mut self, events: Vec<Event>, ppp: f32, editing: Option<bool>, f: Option<&mut Frames>) {
         self.time += 1.0 / 60.0;
         let viewports = std::iter::once((ViewportId::ROOT, ViewportInfo { native_pixels_per_point: Some(ppp), ..Default::default() })).collect();
@@ -122,6 +125,7 @@ impl Harness {
         self.session.index = idx;
         let at = Instant::now();
         if let Some(editing) = editing {
+            self.session.commit(!editing);
             self.session.refresh(&self.plugins, editing);
         }
         let session = at.elapsed().as_secs_f64() * 1000.0;
@@ -222,21 +226,25 @@ fn drag(h: &mut Harness, n: usize) -> Frames {
         h.frame(vec![Event::PointerMoved(from + vec2(x, 0.0))], 1.0, Some(true), Some(&mut f));
         moved |= h.session.prj.pages[h.page].symbols.iter().any(|s| s.id == sym.id && s.pos != sym.pos);
     }
-    h.frame(vec![button(from + vec2(x, 0.0), false)], 1.0, Some(false), None);
+    // The release commits the drag as one undo step and the analysis follows: part of the
+    // scenario's session time.
+    h.frame(vec![button(from + vec2(x, 0.0), false)], 1.0, Some(false), Some(&mut f));
     assert!(moved, "the drag did not move symbol {} at {:?} (zoom {}, grid {}, selection {:?})", sym.id, sym.pos, h.ed.zoom, h.ed.grid, h.ed.selection);
     f
 }
 
-/// Prints one result and returns whether it is within its CI limit.
-fn report(what: &str, size: usize, b: &Budget, value: f64, extra: &str) -> bool {
+/// Prints one result, `stat` naming its statistic, and returns whether it is within its CI limit.
+fn report(what: &str, size: usize, b: &Budget, (value, stat): (f64, &str), extra: &str) -> bool {
     let limit = b.limit[size];
     let target = b.target.map_or("-".to_string(), |t| format!("{t:.0}"));
     let note = if value > limit { "OVER LIMIT" } else if b.target.is_some_and(|t| value > t) { "over target" } else { "ok" };
-    println!("{what:<10} {:<26} {value:>10.1} {:<2}   target {target:>5}   CI limit {limit:>8.0}   {note}{extra}", b.name, b.unit);
+    let name = format!("{} {stat}", b.name);
+    println!("{what:<10} {name:<34} {value:>10.1} {:<2}   target {target:>5}   CI limit {limit:>8.0}   {note}{extra}", b.unit);
     value <= limit
 }
 
-/// The time line of a scenario: median and 95th percentile of the canvas, its uploads and draw calls.
+/// The extra text of a scenario's line: median canvas time, upload and draw calls per frame, and
+/// the atlas rebuilds.
 fn times(f: &Frames) -> String {
     format!("   (median {:.1} ms, upload {:.0} KB, {:.0} draw calls, {} atlas rebuilds)", median(&f.canvas), median(&f.bytes), median(&f.calls), f.atlas)
 }
@@ -247,38 +255,46 @@ fn main() {
     // An optional second word runs one scenario only: pan, zoom, scale or drag.
     let only = args.next();
     let run = |name: &str| only.as_deref().is_none_or(|o| o == name);
-    let sizes: Vec<usize> = (0..SIZES.len()).filter(|&i| arg == "all" || arg.is_empty() && i == 0 || arg == SIZES[i]).collect();
+    // The sizes in the order of the limits: the benchmark projects, then the big page.
+    let names: Vec<String> = BENCH_SIZES.iter().map(|n| n.to_string()).chain(["big".to_string()]).collect();
+    let sizes: Vec<usize> = (0..names.len()).filter(|&i| arg == "all" || arg.is_empty() && i == 0 || arg == names[i]).collect();
     if sizes.is_empty() {
-        eprintln!("unknown size '{arg}': all, {}", SIZES.join(", "));
+        eprintln!("unknown size '{arg}': all, {}", names.join(", "));
+        std::process::exit(2);
+    }
+    if let Some(o) = only.as_deref().filter(|o| !SCENARIOS.contains(o)) {
+        eprintln!("unknown scenario '{o}': {}", SCENARIOS.join(", "));
         std::process::exit(2);
     }
     let mut ok = true;
     for size in sizes {
-        let (prj, page, what) = match size {
-            2 => (big_page_project(SEED), 0, "big page".to_string()),
-            _ => (bench_project(BENCH_SIZES[size], SEED), BENCH_SIZES[size] / 2, format!("{} pages", BENCH_SIZES[size])),
+        let big = size == BENCH_SIZES.len();
+        let (prj, page, what) = if big {
+            (big_page_project(BENCH_SEED), 0, "big page".to_string())
+        } else {
+            (bench_project(BENCH_SIZES[size], BENCH_SEED), BENCH_SIZES[size] / 2, format!("{} pages", BENCH_SIZES[size]))
         };
         let mut h = Harness::new(prj, page);
         // A frame of the big page takes seconds with the painter: a twelfth of the frames.
-        let n = |frames: usize| if size == 2 { frames / 12 } else { frames };
+        let n = |frames: usize| if big { frames / 12 } else { frames };
         if run("pan") {
             let f = pan(&mut h, n(120));
-            ok &= report(&what, size, &PAN, percentile(&f.canvas, 0.95), &times(&f));
-            ok &= report(&what, size, &PAN_BYTES, median(&f.bytes), "");
-            ok &= report(&what, size, &PAN_CALLS, median(&f.calls), "");
+            ok &= report(&what, size, &PAN, stat(&f.canvas), &times(&f));
+            ok &= report(&what, size, &PAN_BYTES, (median(&f.bytes), "median"), "");
+            ok &= report(&what, size, &PAN_CALLS, (median(&f.calls), "median"), "");
         }
         if run("zoom") {
             let f = zoom(&mut h, n(60));
-            ok &= report(&what, size, &ZOOM, percentile(&f.canvas, 0.95), &times(&f));
+            ok &= report(&what, size, &ZOOM, stat(&f.canvas), &times(&f));
         }
         if run("scale") {
             let f = scale(&mut h, n(60));
-            ok &= report(&what, size, &SCALE, percentile(&f.canvas, 0.95), &times(&f));
+            ok &= report(&what, size, &SCALE, stat(&f.canvas), &times(&f));
         }
         if run("drag") {
             let f = drag(&mut h, n(120));
-            ok &= report(&what, size, &DRAG, percentile(&f.canvas, 0.95), &times(&f));
-            ok &= report(&what, size, &DRAG_SESSION, percentile(&f.session, 0.95), &format!("   (median {:.1} ms)", median(&f.session)));
+            ok &= report(&what, size, &DRAG, stat(&f.canvas), &times(&f));
+            ok &= report(&what, size, &DRAG_SESSION, stat(&f.session), &format!("   (median {:.1} ms)", median(&f.session)));
         }
     }
     if !ok {

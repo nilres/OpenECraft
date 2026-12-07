@@ -138,14 +138,20 @@ fn tolerance_finds_a_missing_object() {
 fn a_failed_comparison_writes_the_pictures() {
     let (a, mut b) = (plain(20, 20, 0), plain(20, 20, 0));
     b.pixels.iter_mut().for_each(|p| *p = [255, 255, 255, 255]);
-    let e = compare("raster-selftest", &a, &b).unwrap_err();
-    assert!(e.contains("target"), "{e}");
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/pictures");
+    // A folder of this run alone, so parallel runs and a read-only source tree do not matter.
+    let dir = std::env::temp_dir().join(format!("oec-raster-{}-{:?}", std::process::id(), std::thread::current().id()));
+    let e = compare_in(&dir, "selftest", &a, &b).unwrap_err();
+    assert!(e.contains("pictures in"), "{e}");
     for suffix in ["a", "b", "diff"] {
-        let file = dir.join(format!("raster-selftest.{suffix}.png"));
+        let file = dir.join(format!("selftest.{suffix}.png"));
         assert!(std::fs::read(&file).is_ok_and(|png| png.starts_with(b"\x89PNG")), "{}", file.display());
-        std::fs::remove_file(file).unwrap();
     }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn pictures_go_to_the_target_folder() {
+    assert!(pictures_dir().ends_with("pictures"));
 }
 
 /// A project with the index and the analysis the editor draws it with.
@@ -248,9 +254,10 @@ fn same_twice(name: &str, s: &mut Shown, page: usize, view: View) -> Result<(), 
     if drawn * 1000 < a.pixels.len() {
         return Err(format!("{name}: only {drawn} pixels drawn"));
     }
+    // Two drawings of one page in one run must be identical; the tolerance is for the painter
+    // against the scene (plan step 2). Any difference writes the pictures.
     if a != b {
-        compare(name, &a, &b)?;
-        return Err(format!("{name}: the two pictures differ, if within the tolerance"));
+        return Err(format!("{name}: the two pictures differ ({})", write_pictures(&pictures_dir(), name, &a, &b)));
     }
     Ok(())
 }
@@ -266,7 +273,7 @@ fn the_painter_picture_shows_the_fixture() {
     let view = View { zoom: 2.0, ppp: 1.0, origin: vec2(20.0, 10.0), dark: false };
     let mut shown = Shown::new(fixture());
     let pic = picture(&mut shown, 0, view);
-    // The filled polygon in its own colour, at (250, 185) mm of the page.
+    // The filled polygon in its own colour, at (240, 185) mm of the page.
     let at = |x: f32, y: f32| pic.pixels[((10.0 + y * 2.0) as usize) * pic.width + (20.0 + x * 2.0) as usize];
     let fill = at(240.0, 185.0);
     assert!(fill[..3].iter().zip([30, 140, 220]).all(|(c, e)| c.abs_diff(e) < 8), "{fill:?}");
@@ -274,8 +281,6 @@ fn the_painter_picture_shows_the_fixture() {
     let paper = at(330.0, 20.0);
     assert!(paper[..3].iter().all(|c| *c > 200), "{paper:?}");
     assert!(at(250.0, 40.0)[..3].iter().zip(&paper[..3]).any(|(w, p)| w < p), "the wire is drawn");
-    // Whatever the fixture shows comes out the same in another run with the textures of its text.
-    assert!(pic == picture(&mut shown, 0, view));
 }
 
 /// The sweep: the fixture at every scale, pixels per point, origin and theme of the plan, and

@@ -367,6 +367,18 @@ fn without_threads_the_opened_project_is_analysed_once_its_loading_screen_was_sh
 }
 
 #[test]
+fn waiting_for_the_opened_project_leaves_it_analysed() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for threaded in [true, false] {
+        let mut s = Session::new(demo_project(), None);
+        s.threaded = threaded;
+        s.wait_opened(&plugins);
+        assert!(s.opening().is_none());
+        assert!(!s.analysis.index.devices.is_empty());
+    }
+}
+
+#[test]
 fn a_routing_searched_elsewhere_is_awaited_and_taken() {
     let plugins = Plugins::new(Vec::<String>::new());
     let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "conveyor").unwrap().build)();

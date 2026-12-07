@@ -1,9 +1,10 @@
 //! Picture tests (roadmap 1.4, plan section 11): a small processor rasteriser of egui's
 //! tessellated output, textured and coloured triangles in screen pixels drawn the way
 //! egui_glow draws them (premultiplied alpha, colours multiplied in gamma space, scissor
-//! rectangles rounded to whole pixels), and the tolerance two pictures of one page are
-//! compared with. Test-only: no reference pictures are stored, both pictures of a
-//! comparison are drawn in the same run.
+//! rectangles rounded to whole pixels), and the tolerance the painter's picture of a page and
+//! the retained scene's are to be compared with (plan step 2); two drawings of one page by the
+//! same path must be identical. Test-only: no reference pictures are stored, both pictures of a
+//! comparison are drawn in the same run, and a failure writes them to [`pictures_dir`].
 
 use egui::epaint::textures::TextureFilter;
 use egui::epaint::{ClippedPrimitive, ImageData, Primitive, Vertex};
@@ -94,7 +95,7 @@ impl Picture {
             let Primitive::Mesh(mesh) = &p.primitive else { continue };
             let Some(texture) = textures.0.get(&mesh.texture_id) else { continue };
             let scissor = self.scissor(p.clip_rect, ppp);
-            for tri in mesh.indices.chunks_exact(3) {
+            for tri in mesh.indices.as_chunks::<3>().0 {
                 let v = [0, 1, 2].map(|k| &mesh.vertices[tri[k] as usize]);
                 self.triangle([v[0], v[1], v[2]], texture, ppp, scissor);
             }
@@ -195,25 +196,37 @@ pub(crate) fn within_tolerance(a: &Picture, b: &Picture) -> Result<(), String> {
     Ok(())
 }
 
-/// Compares two pictures of `name`; a failure writes both and their difference as PNG to
-/// `target/pictures/` and names them in the error.
-pub(crate) fn compare(name: &str, a: &Picture, b: &Picture) -> Result<(), String> {
-    within_tolerance(a, b).map_err(|e| {
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/pictures");
-        let diff = difference(a, b);
-        let pixels = diff.iter().map(|&d| [d.saturating_mul(4), d.saturating_mul(4), d.saturating_mul(4), 255]).collect();
-        let d = Picture { width: a.width, height: a.height, pixels };
-        let written = std::fs::create_dir_all(&dir).and_then(|_| {
-            for (suffix, p) in [("a", a), ("b", b), ("diff", &d)] {
-                std::fs::write(dir.join(format!("{name}.{suffix}.png")), p.png())?;
-            }
-            Ok(())
-        });
-        match written {
-            Ok(()) => format!("{name}: {e} (pictures in {})", dir.display()),
-            Err(w) => format!("{name}: {e} (pictures not written: {w})"),
+/// The folder failure pictures go to: `pictures/` in cargo's target folder (`CARGO_TARGET_DIR`
+/// when set, else the workspace's `target/`).
+pub(crate) fn pictures_dir() -> std::path::PathBuf {
+    let target = std::env::var_os("CARGO_TARGET_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target"));
+    target.join("pictures")
+}
+
+/// Writes both pictures of `name` and their difference as PNG to `dir` and returns where they
+/// are, or why they could not be written, for the error of a test.
+pub(crate) fn write_pictures(dir: &std::path::Path, name: &str, a: &Picture, b: &Picture) -> String {
+    let diff = difference(a, b);
+    let pixels = diff.iter().map(|&d| [d.saturating_mul(4), d.saturating_mul(4), d.saturating_mul(4), 255]).collect();
+    let d = Picture { width: a.width, height: a.height, pixels };
+    let written = std::fs::create_dir_all(dir).and_then(|_| {
+        for (suffix, p) in [("a", a), ("b", b), ("diff", &d)] {
+            std::fs::write(dir.join(format!("{name}.{suffix}.png")), p.png())?;
         }
-    })
+        Ok(())
+    });
+    match written {
+        Ok(()) => format!("pictures in {}", dir.display()),
+        Err(w) => format!("pictures not written: {w}"),
+    }
+}
+
+/// Compares two pictures of `name` within the tolerance; a failure writes both and their
+/// difference to `dir` and names them in the error.
+pub(crate) fn compare_in(dir: &std::path::Path, name: &str, a: &Picture, b: &Picture) -> Result<(), String> {
+    within_tolerance(a, b).map_err(|e| format!("{name}: {e} ({})", write_pictures(dir, name, a, b)))
 }
 
 #[cfg(test)]

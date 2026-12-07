@@ -59,6 +59,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.97.0
+      # The page editor (frame benchmark, picture sweep) builds the window crates.
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
       - run: cargo bench -p openecraft-analysis --bench speed --locked
       # A frame of the page editor on a page of the 1,000-page project (crates/openecraft-canvas/benches/frame.rs).
       - run: cargo bench -p openecraft-canvas --bench frame --locked

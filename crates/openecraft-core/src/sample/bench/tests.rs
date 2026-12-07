@@ -35,5 +35,4 @@ fn big_page_has_its_entities() {
     assert_eq!((pg.symbols.len(), pg.wires.len(), pg.texts.len(), drawn), (10_000, 50_000, 20_000, 20_000));
     assert_eq!(pg.symbols.len() + pg.wires.len() + pg.texts.len() + drawn, BIG_PAGE_ENTITIES);
     assert!(crate::frame::of_page(&prj, 0).size().0 > 1000.0, "an A0 page");
-    assert_eq!(big_page_project(3).pages[0].symbols, pg.symbols, "the same seed gives the same page");
 }

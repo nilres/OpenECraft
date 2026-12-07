@@ -506,8 +506,8 @@ takes minutes and many GB of memory (more than 12 GB at the time of writing, nev
 completion on a runner: the first dispatch run sets its limits, and a runner with less memory
 needs a larger one).
 
-Deliberate deviation from "CI fails a pull request over a budget": the limits are 2 to 40
-times the targets, because the editor is not at the targets yet (open and edit cost about as
+Deliberate deviation from "CI fails a pull request over a budget": the limits of `speed.rs` are 2
+to 40 times the targets, because the editor is not at the targets yet (open and edit cost about as
 much as a full analysis; the incremental queries of the architecture change that). A pull
 request that makes a measured step noticeably slower still fails once it crosses a limit, and
 each limit is lowered towards its target as the architecture lands. The 5,000-page project
@@ -517,23 +517,33 @@ is checked nightly and on request, not on every pull request. Switching to anoth
     cargo bench -p openecraft-canvas --bench frame             # a page of 1,000 pages
     cargo bench -p openecraft-canvas --bench frame -- big      # one size: 1000, 5000, big
     cargo bench -p openecraft-canvas --bench frame -- all      # all three
+    cargo bench -p openecraft-canvas --bench frame -- big drag # one scenario: pan, zoom, scale, drag
 
 `crates/openecraft-canvas/benches/frame.rs` measures a frame of the page editor (roadmap 1.4): `Editor::ui` in a
 headless `egui::Context` of 1920 × 1080 points on the middle page of the 1,000- or 5,000-page project or on a page of
 100,000 entities (`sample::big_page_project`: 10,000 symbols, 50,000 wires, 20,000 texts and a reference drawing of
 20,000 elements on an A0 page), then egui's tessellation. Its scenarios are 120 frames panning, 60 zooming, 120
 dragging a symbol one grid step each (the session's refresh after each frame, as the app runs it, reported apart) and
-60 alternating between 1.0 and 1.5 pixels per point. Per frame it takes the processor time of the canvas (median and
-95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
+60 alternating between 1.0 and 1.5 pixels per point; a frame of the big page takes seconds with today's painter, so
+there each scenario runs a twelfth of these frames and its times are checked by their median, not a 95th percentile
+of ten frames. The drag zooms in until a grid step is 16 points (as a user would on a page fitted to the window), and
+its session part is the commit of finished edits and the refresh, the release included. Per frame it takes the
+processor time of the canvas (median and 95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
 tessellated meshes) and the rebuilds of the font atlas. The target is 16 ms per frame (60 fps) and no geometry
-uploaded while panning; the limits are the first measurements × 1.5, rounded up for CI machines, and are lowered as
+uploaded while panning; the limits are the first measurements on a desktop about × 2 for the 1,000 pages, which CI enforces on every push on
+slower runners, and × 1.5 for the big page (seconds per frame: a thousand times the target until the retained scene
+lands); the 5,000 pages take the canvas limits of the 1,000 until the nightly run measures them. They are lowered as
 the retained scene lands. The time of the graphics card is not measured: runners have none; the frame statistics of
 the editor (`frame_stats`) are to show it, from timer queries, for a run by hand (a later step of 1.4). The `bench`
 job of CI runs the 1,000-page page, `bench.yml` all three nightly. The picture tests of the same plan draw pages
 through `Editor::ui` and egui's tessellation into a processor rasteriser (`crates/openecraft-canvas/src/raster.rs`,
-test-only) that blends as egui_glow does and compare two pictures with a tolerance (at most 0.5 % of the pixels off
-by more than 24 of 255, no 3 × 3 block off by more than 64); a failure writes both pictures and their difference as
-PNG under `target/pictures/`. The sweep over the demo and the example pages is slow (`.config/nextest.toml`).
+test-only) that blends as egui_glow does. Two drawings of a page by the same path must be identical; the painter and
+the retained scene are to be compared with a tolerance (at most 0.5 % of the pixels off by more than 24 of 255, no
+3 × 3 block off by more than 64). A failure writes both pictures and their difference as PNG under `pictures/` in
+cargo's target folder (`CARGO_TARGET_DIR` when set). The sweep over every scale, theme and page of the demo and the
+examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightly in release in `bench.yml`
+(`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
+as an artifact when it fails.
 
 `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`)
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks

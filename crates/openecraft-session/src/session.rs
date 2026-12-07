@@ -1288,6 +1288,17 @@ impl Session {
         self.shown = self.waiting.is_some();
     }
 
+    /// Refreshes until the project just opened is analysed, as the window does while it
+    /// shows the loading screen (benchmarks and tests that start from an open project).
+    pub fn wait_opened(&mut self, plugins: &Plugins) {
+        self.refresh(plugins, false);
+        while self.opening().is_some() {
+            self.opening_shown();
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            self.refresh(plugins, false);
+        }
+    }
+
     /// Starts building the analysis of the project on another thread, or (without
     /// threads) has the next `refresh` build it once the loading screen was shown
     /// ([`Session::opening_shown`]).
