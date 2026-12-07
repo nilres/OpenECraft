@@ -252,6 +252,24 @@ devices, plan 3.25 PR 5). The record files of layout 4 (`data/cables/<x>/<id>.js
 number of the ID) are read, and the first save or commit writes the group files and removes them; older builds
 refuse the result by its index layout, archives included, so the archive version stays.
 
+**Part files (built).** Since split layout 6 and folder layout 9 every part has a file named by its number
+(`storage::Rule::Part`, `storage::part_file`): `data/parts/SIE/3RT2015-1BB41.json`, in the folder of the prefix (the
+text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
+exactly as its second line; the name is only a safe form of it and readers never take the number from it. Characters
+no file system takes (`/ \ : * ? " < > |`), control characters, `%` and a trailing dot or space are written `%` and
+two hex digits, a reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT1` to `LPT9`, also with an
+extension) gets a `%` before it, and a number with a lower-case letter or a name over 100 characters gets `~` and 8
+hex digits of the BLAKE3 hash of the exact number, so two numbers that differ only in case never share a file on
+Windows or macOS. In a project folder the part is in its library file (3.4) of the same path below
+`library/general/part/`, which holds the part file as its `item`; the order of the parts stays in
+`data/parts/order.json` and `library/general/part.order.json`. The merge driver merges a part file and its library
+file field by field as a part and the order by name; a folder's `.gitattributes` written from now on gives the
+library files of the parts the driver (one written before merges them as text: different parts are different files,
+so they merge either way). Older part files (`data/parts/<x>/<name>~<hash>.json`, the library file without the
+folder) are read, and the first save or commit that writes the parts removes them; older builds refuse the result by
+its index layout, archives included, so the archive version stays. Not built yet: `check` reporting a file whose
+name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
+
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
 point per line, and length never changes the layout. Moving a symbol or renaming a device is a one-line diff and the merge

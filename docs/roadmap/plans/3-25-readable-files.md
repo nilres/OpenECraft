@@ -121,6 +121,18 @@ Plant A/
   built: the size stays 16 until the relayout command, and kind blocks come with the devices (PR 5), where the
   groups fill; until then a cable group file holds few cables. Details in
   [storage.md](../../architecture/storage.md) ("Group files").
+- **Result (PR 4):** `parts` is `Rule::Part` (split layout 6, folder layout 9), named by `storage::part_file`. Choices
+  against the text above: the prefix folder is written in upper case (`sie.x` and `SIE.y` share `SIE/` on every
+  system, as a file system that ignores case would merge them anyway; the file of `sie.x` has the hash), a trailing
+  dot or space is written `%2E` or `%20` instead of getting a `%` before it (Windows drops a trailing dot or space
+  even after a `%`, from a folder name such as a prefix ending in a space), the reserved names are matched by the text
+  before their first dot (`CON.1` is reserved too), and an empty prefix or rest is written `%`. In a project folder the
+  part's file is its library file of 3.4 (`library/general/part/SIE/3RT2015-1BB41.json`): the envelope (format, ID,
+  kind, standard, key, name) holds the part file as its `item`, byte for byte as `data/parts/` has it, so the exact
+  number is its `key` and the item's first line, not the file's second line; folding the envelope away is left to
+  3.10. The name function lives in `openecraft-core` (`storage::part_file`) with the `blake3` crate; the parts
+  library of 3.10 takes it from there, or it moves to `openecraft-base` when the parts server needs it. Details in
+  [storage.md](../../architecture/storage.md) ("Part files").
 - **Changing the size** is a relayout command, committed on its own: every record of the kind moves to its new file,
   so open branches should be merged first and the command says so. The editor suggests a change (smaller groups when
   a group file passes about 1 MB, groups when a size-1 project passes about 20,000 files) and never changes it alone.
