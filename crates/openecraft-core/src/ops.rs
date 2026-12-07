@@ -448,6 +448,62 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
     Ok(())
 }
 
+/// Draws placed symbol `id` of page `page` with symbol `key` instead of its own: its
+/// tag, designation (terminal number, PLC address …), function text, connection point
+/// designations, properties and so its parts stay. The wire ends and junctions at its
+/// connection points move to those of the new symbol, in their order; connection points
+/// the new symbol has in addition get its designations, those it lacks leave their
+/// wires open. A library symbol given without a scale factor is drawn at the scale of
+/// the old one. A function definition the new symbol does not fit is cleared (an unknown
+/// one is kept). Potentials, interruption points, junctions and graphics are only
+/// exchanged with symbols of their own kind (their designation names nets); device
+/// boxes are drawn to their size and are not exchanged.
+pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<(), String> {
+    let symbols = prj.symbol_table();
+    let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
+    let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    let key = match crate::symlib::scale_of(key) {
+        (base, _) if base != key => key.to_string(),
+        _ => crate::symlib::scaled_key(key, crate::symlib::scale_of(&s.sym).1),
+    };
+    if s.sym == key {
+        return Ok(());
+    }
+    let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
+    let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+    if crate::device_boxes::is_box(s) || key == crate::symbols::DEVICE_BOX {
+        return Err(tr("A device box is not exchanged for another symbol, nor a symbol for a device box").to_string());
+    }
+    if (!old.func.has_tag() || !new.func.has_tag()) && old.func != new.func {
+        return Err(tr("Potentials, interruption points, junctions and graphics are only exchanged with symbols of their own kind").to_string());
+    }
+    let moves: Vec<(P, P)> = (0..old.pins.len().min(new.pins.len()))
+        .map(|i| (old.pin_world(i, s.pos, s.rot, s.mirror), new.pin_world(i, s.pos, s.rot, s.mirror)))
+        .filter(|(a, b)| !a.same(*b))
+        .collect();
+    let pg = &mut prj.pages[page];
+    follow_points(pg, &moves);
+    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(()) };
+    s.sym = key;
+    s.pins.truncate(new.pins.len());
+    s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
+    s.pin_placements.truncate(new.pins.len());
+    s.plc_bindings.retain(|index, _| *index < new.plc_channels.len());
+    if new.func != Func::Terminal {
+        s.level = None;
+    }
+    // A known function definition the new symbol cannot take is dropped.
+    let misfit = prj.pages[page].symbols.iter().find(|s| s.id == id).is_some_and(|s| {
+        crate::functions::get(prj, &s.function_def).is_some() && !crate::functions::fitting(prj, s).iter().any(|d| d.key == s.function_def)
+    });
+    if misfit {
+        if let Some(s) = prj.pages[page].symbols.iter_mut().find(|s| s.id == id) {
+            s.function_def.clear();
+        }
+    }
+    Ok(())
+}
+
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);

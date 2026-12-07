@@ -53,6 +53,7 @@ pub mod index;
 pub mod installation;
 pub mod inspection;
 pub mod references;
+pub mod ref_drawing;
 pub mod integration;
 pub mod kbl;
 pub mod kicad;

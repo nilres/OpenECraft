@@ -511,6 +511,15 @@ impl SymbolDef {
         !self.plc_channels.is_empty() && !matches!(self.func,Func::Overview|Func::Graphic)
     }
 
+    /// The device tag is written by a field of the symbol: its tag block leaves it out.
+    pub fn has_tag_field(&self) -> bool {
+        self.prims.iter().any(|p| match p {
+            Prim::Field { kind: FieldKind::Tag, .. } => true,
+            Prim::PropertyBlock(block) => block.rows.iter().any(|row| matches!(row, BlockRow::Field(FieldKind::Tag)) || matches!(row, BlockRow::Property(key) if key == "device.tag")),
+            _ => false,
+        })
+    }
+
     pub fn has_function_text_field(&self) -> bool {
         self.prims.iter().any(|p| match p {
             Prim::Field { kind: FieldKind::FunctionText, .. } => true,
@@ -1369,21 +1378,18 @@ fn build_library() -> Vec<SymbolDef> {
     v.push(t.build(&mut b));
 
     // ---------------------------------------------------------------- PLC
+    // The card tag and the address are fields, the function text is in the tag block.
     b.l(0.0, -4.0, 0.0, 0.0).rect(-5.0, 0.0, 5.0, 6.0, false).poly(&[(-5.0, 0.0), (-3.5, 1.5), (-5.0, 3.0)], false, false);
     b.field(FieldKind::Label, 0.0, 3.2, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, 4.5, 1.8, Left);
     b.pin(0.0, -4.0, "");
-    let mut t = def("plc_in", "PLC digital input", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalInput).label("I0.0");
-    t.show_tag = false;
-    v.push(t.build(&mut b));
+    v.push(def("plc_in", "PLC digital input", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalInput).label("I0.0").build(&mut b));
 
     b.l(0.0, 0.0, 0.0, 4.0).rect(-5.0, -6.0, 5.0, 0.0, false).poly(&[(-3.5, -6.0), (-5.0, -4.5), (-3.5, -3.0)], false, false);
     b.field(FieldKind::Label, 0.0, -2.8, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, -4.5, 1.8, Left);
     b.pin(0.0, 4.0, "");
-    let mut t = def("plc_out", "PLC digital output", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalOutput).label("Q0.0");
-    t.show_tag = false;
-    v.push(t.build(&mut b));
+    v.push(def("plc_out", "PLC digital output", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalOutput).label("Q0.0").build(&mut b));
 
     // Analog points: the same boxes with a wave.
     let wave = |b: &mut B, y: f32| {
@@ -1394,18 +1400,14 @@ fn build_library() -> Vec<SymbolDef> {
     b.field(FieldKind::Label, 0.0, 3.2, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, 4.5, 1.8, Left);
     b.pin(0.0, -4.0, "");
-    let mut t = def("plc_ai", "PLC analog input", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogInput).label("IW64");
-    t.show_tag = false;
-    v.push(t.build(&mut b));
+    v.push(def("plc_ai", "PLC analog input", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogInput).label("IW64").build(&mut b));
 
     b.l(0.0, 0.0, 0.0, 4.0).rect(-5.0, -6.0, 5.0, 0.0, false);
     wave(&mut b, -4.8);
     b.field(FieldKind::Label, 0.0, -2.8, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, -4.5, 1.8, Left);
     b.pin(0.0, 4.0, "");
-    let mut t = def("plc_ao", "PLC analog output", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogOutput).label("QW64");
-    t.show_tag = false;
-    v.push(t.build(&mut b));
+    v.push(def("plc_ao", "PLC analog output", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogOutput).label("QW64").build(&mut b));
 
     // ---------------------------------------------------------------- potentials
     for (key, name, label) in [

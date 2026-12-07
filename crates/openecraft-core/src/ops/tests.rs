@@ -1012,6 +1012,123 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
 }
 
 #[test]
+fn a_replaced_symbol_keeps_its_data_and_its_wires_follow_the_new_connection_points() {
+    use crate::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:di".into(), func: Func::Plc, plc_point: Some(crate::symbols::PlcPoint::DigitalInput),
+        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], ..Default::default() });
+    let mut s = SymbolInst { id: 1, sym: "plc_in".into(), pos: p(60., 180.), tag: "-A1".into(), label: "I0.0".into(),
+        function_text: "Start button".into(), pins: vec!["DI0".into()], ..Default::default() };
+    s.values.insert("plc.symbolic".into(), "Start".into());
+    s.props.push(PlacedProp { key: "plc.symbolic".into(), offset: p(8., 0.), ..Default::default() });
+    prj.pages[0].symbols.push(s.clone());
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120., 100.), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    let coil = prj.symbol("coil").unwrap();
+    let (a1, a2) = (coil.pin_world(0, p(120., 100.), 0, false), coil.pin_world(1, p(120., 100.), 0, false));
+    prj.pages[0].wires = vec![Wire { id: 3, a: p(60., 120.), b: p(60., 176.), ..Default::default() },
+        Wire { id: 4, a: a1 - p(0., 20.), b: a1, ..Default::default() }, Wire { id: 5, a: a2, b: a2 + p(0., 20.), ..Default::default() }];
+    prj.devices.insert("-A1".into(), DeviceData { parts: vec![PartRef { number: "DI-CARD".into(), ..Default::default() }], ..Default::default() });
+    prj.fix_next_id();
+
+    replace_symbol(&mut prj, 0, 1, "user:di").unwrap();
+    let now = &prj.pages[0].symbols[0];
+    assert_eq!(now.sym, "user:di");
+    assert_eq!((&now.tag, &now.label, &now.function_text, &now.pins, &now.values, &now.props), (&s.tag, &s.label, &s.function_text, &s.pins, &s.values, &s.props));
+    assert_eq!(prj.pages[0].wires[0].b, p(60., 172.), "the wire end follows the connection point");
+    assert_eq!(prj.devices["-A1"].parts[0].number, "DI-CARD");
+    replace_symbol(&mut prj, 0, 1, "plc_in").unwrap();
+    assert_eq!(prj.pages[0].wires[0].b, p(60., 176.));
+    assert_eq!(prj.pages[0].symbols[0].pins, ["DI0"]);
+
+    // A symbol with fewer connection points: the wire of the one it lacks stays open.
+    replace_symbol(&mut prj, 0, 2, "plc_in").unwrap();
+    assert_eq!((prj.pages[0].wires[1].b, prj.pages[0].wires[2].a), (a1, a2));
+    assert_eq!(prj.pages[0].symbols[1].pins, ["A1"]);
+    // And one with more gets the designations of its new points.
+    prj.pages[0].symbols[1].pins[0] = "X1".into();
+    replace_symbol(&mut prj, 0, 2, "coil").unwrap();
+    assert_eq!(prj.pages[0].symbols[1].pins, ["X1", "A2"]);
+
+    assert!(replace_symbol(&mut prj, 0, 1, "nothing").is_err());
+    assert!(replace_symbol(&mut prj, 0, 1, crate::symbols::DEVICE_BOX).is_err());
+    assert_eq!(prj.pages[0].symbols[0].sym, "plc_in");
+}
+
+#[test]
+fn a_symbol_whose_own_definition_is_missing_is_not_replaced() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:gone".into(), pos: p(60., 180.), tag: "-A1".into(), pins: vec!["X".into()], ..Default::default() });
+    prj.fix_next_id();
+    let before = prj.pages[0].symbols.clone();
+    assert!(replace_symbol(&mut prj, 0, 1, "plc_in").is_err());
+    assert_eq!(prj.pages[0].symbols, before);
+}
+
+#[test]
+fn symbols_that_name_nets_or_have_no_tag_are_only_replaced_by_their_own_kind() {
+    let mut prj = Project::default();
+    for (id, sym, tag, label) in [(1, "plc_in", "-A1", "I0.0"), (2, "intr", "", "1"), (3, "pot_24", "", "+24V")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(60. * id as f32, 180.), tag: tag.into(), label: label.into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let before = prj.pages[0].symbols.clone();
+    // A PLC address would become the name of an interruption point or a potential.
+    assert!(replace_symbol(&mut prj, 0, 1, "intr").is_err());
+    assert!(replace_symbol(&mut prj, 0, 1, "pot").is_err());
+    // An interruption point or a potential would become a device without a tag.
+    assert!(replace_symbol(&mut prj, 0, 2, "plc_in").is_err());
+    assert!(replace_symbol(&mut prj, 0, 3, "intr").is_err());
+    assert_eq!(prj.pages[0].symbols, before);
+    // One potential for another keeps its name.
+    replace_symbol(&mut prj, 0, 3, "pot").unwrap();
+    assert_eq!((prj.pages[0].symbols[2].sym.as_str(), prj.pages[0].symbols[2].label.as_str()), ("pot", "+24V"));
+}
+
+#[test]
+fn a_replaced_library_symbol_keeps_its_scale() {
+    use crate::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    for key in ["user:di", "user:di2"] {
+        prj.symbols.push(UserSymbol { key: key.into(), func: Func::Plc, plc_point: Some(crate::symbols::PlcPoint::DigitalInput),
+            pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], ..Default::default() });
+    }
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:di@0.5".into(), pos: p(60., 180.), tag: "-A1".into(), ..Default::default() });
+    let pin = prj.symbol_table().get("user:di@0.5").unwrap().pin_world(0, p(60., 180.), 0, false);
+    prj.pages[0].wires = vec![Wire { id: 2, a: p(60., 120.), b: pin, ..Default::default() }];
+    prj.fix_next_id();
+
+    replace_symbol(&mut prj, 0, 1, "user:di2").unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:di2@0.5");
+    assert_eq!(prj.pages[0].wires[0].b, pin, "the connection point stays where the scaled one was");
+    // A factor given with the key is taken as it is; a built-in symbol has its own size.
+    replace_symbol(&mut prj, 0, 1, "user:di@2").unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:di@2");
+    replace_symbol(&mut prj, 0, 1, "plc_in").unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "plc_in");
+}
+
+#[test]
+fn a_replaced_symbol_drops_a_function_definition_it_does_not_fit() {
+    use crate::functions::{define, FunctionDef};
+    let mut prj = Project::default();
+    // A project definition for PLC inputs: it fits a PLC input without being its default.
+    define(&mut prj, FunctionDef { key: "user.input".into(), name: "Input".into(), kind: crate::parts::FnKind::PlcInput, ..Default::default() }).unwrap();
+    for (id, sym, def) in [(1, "plc_out", "user.input"), (2, "plc_in", "user.input"), (3, "plc_in", "user.gone")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(60. * id as f32, 180.), function_def: def.into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    // One that fits the new symbol is kept.
+    replace_symbol(&mut prj, 0, 1, "plc_in").unwrap();
+    assert_eq!(prj.pages[0].symbols[0].function_def, "user.input");
+    // One that does not is cleared.
+    replace_symbol(&mut prj, 0, 2, "coil").unwrap();
+    assert_eq!(prj.pages[0].symbols[1].function_def, "");
+    // An unknown key is not ours to drop.
+    replace_symbol(&mut prj, 0, 3, "coil").unwrap();
+    assert_eq!(prj.pages[0].symbols[2].function_def, "user.gone");
+}
+
+#[test]
 fn clips_turn_and_mirror_with_their_symbols_and_connection_objects() {
     let mut clip = Clip::new();
     clip.anchor = Some(p(0., 0.));

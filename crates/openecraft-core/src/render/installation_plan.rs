@@ -78,11 +78,13 @@ pub fn page_map(prj: &Project, an: &Analysis, page_i: usize) -> Option<Map> {
     let page = prj.pages.get(page_i)?;
     let PageKind::InstallationPlan(level) = page.kind else { return None };
     let frame = crate::frame::of_page(prj, page_i);
-    draw(&mut Unseen, prj, an, page, level, &frame)
+    draw(&mut Unseen, prj, an, page, level, &frame, None)
 }
 
-pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) {
-    draw(d, prj, an, page, level, frame);
+/// `refs`: the reference drawings of the level are drawn (only the printed layers with
+/// `Some(true)`).
+pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame, refs: Option<bool>) {
+    draw(d, prj, an, page, level, frame, refs);
 }
 
 /// A point of a room (x, z of the room) in the plant.
@@ -92,7 +94,7 @@ fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
 }
 
 /// Draws the page and says how it laid the floor plan out.
-fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) -> Option<Map> {
+fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame, refs: Option<bool>) -> Option<Map> {
     let a = frame.area();
     let layout = &prj.layout;
     let Some((building, lv)) = layout.buildings.iter().find_map(|b| b.levels.iter().find(|l| l.id == level).map(|l| (b, l))) else {
@@ -166,6 +168,12 @@ fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64,
     // What lies outside the drawing area (other rooms, a large scale) is cut off.
     let mut clip = Clip { d: &mut *d, lo: p(x0, y0), hi: p(x1, y1) };
     let d: &mut dyn Draw = &mut clip;
+    if let Some(print) = refs {
+        let to_page = super::ref_drawing::building_to_plant(prj, lv.id).then(&super::ref_drawing::Affine::scaled(1.0 / n, p(origin.x - lo[0] / n, origin.y - lo[1] / n)));
+        for r in &lv.ref_drawings {
+            super::ref_drawing::draw(d, r, &super::ref_drawing::Affine::of(r).then(&to_page), print);
+        }
+    }
     for &ri in &rooms {
         draw_room(d, prj, ri, &poses[ri], &map);
     }
@@ -532,6 +540,10 @@ impl Clip<'_> {
 }
 
 impl Draw for Clip<'_> {
+    fn view(&self) -> Option<(R, f32)> {
+        self.d.view()
+    }
+
     fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
         if let Some((a, b)) = self.segment(a, b) {
             self.d.line(a, b, width, ink, dashed);
