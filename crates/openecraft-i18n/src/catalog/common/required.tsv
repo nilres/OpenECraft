@@ -325,6 +325,7 @@ Jumper	Brücke	Pont	Puente
 Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
 Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Key	Schlüssel	Clé	Clave
+Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
 Language	Sprache	Langue	Idioma
 Languages	Sprachen	Langues	Idiomas
@@ -470,6 +471,7 @@ None	Keine	Aucun	Ninguno
 Not OK	Nicht OK	Non conforme	No conforme
 Not a language code: {}	Kein Sprachcode: {}	Pas un code de langue : {}	No es un código de idioma: {}
 Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}	No es un archivo de macros: {}
+Not a settings file: {}	Keine Einstellungsdatei: {}	Pas un fichier de réglages : {}	No es un archivo de ajustes: {}
 Not a symbol id: {}	Keine Symbol-ID: {}	Pas un identifiant de symbole : {}	No es un id de símbolo: {}
 Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de cartouches : {}	No es un archivo de cajetines: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
@@ -845,6 +847,7 @@ Unknown report scheme: {}	Unbekanntes Auswertungsschema: {}	Schéma de rapport i
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido
+Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
 Update	Aktualisieren	Mettre à jour	Actualizar

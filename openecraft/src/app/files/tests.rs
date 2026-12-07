@@ -79,3 +79,128 @@ fn opening_a_newer_project_keeps_the_open_one() {
         app.messages.clear();
     }
 }
+
+/// A project file of format 0.
+const OLD: &str = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+
+/// A folder of its own for the test with the project file `<stem>.oec` of format 0 in it.
+fn older_file(test: &str, stem: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("openecraft-upgrade-{test}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join(format!("{stem}.oec"));
+    std::fs::write(&file, OLD).unwrap();
+    (dir, file)
+}
+
+fn load(file: &std::path::Path, purpose: Purpose) -> Loaded {
+    Loaded { purpose, name: file.display().to_string(), bytes: std::fs::read(file).unwrap(), folder: None, handle: None }
+}
+
+#[test]
+fn an_older_project_opens_only_after_the_upgrade_is_agreed() {
+    let (dir, file) = older_file("agree", "old");
+    let backup = dir.join("old.oec.format0.bak");
+    let (mut app, ctx) = app();
+    app.session.file_name = Some("open.oec".into());
+    let name = app.session.prj.info.name.clone();
+    // Cancel: the open project, its file and the older file stay as they were, no copy is made.
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().expect("the question waits");
+    assert!(up.question.contains("old.oec.format0.bak"), "{}", up.question);
+    (up.decline)(&mut app);
+    assert_eq!((app.session.prj.info.name.as_str(), app.session.file_name.as_deref()), (name.as_str(), Some("open.oec")));
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    assert!(!backup.exists());
+    // Upgrade: the original as it was read is kept beside it, then the project opens, even
+    // when the file changed while the question waited.
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    std::fs::write(&file, "changed meanwhile").unwrap();
+    let up = app.upgrade.discard().unwrap();
+    app.messages.clear();
+    app.agree_upgrade(&ctx, up);
+    assert_eq!(app.messages.len(), 1, "one message: {:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    assert_eq!(app.session.prj.info.name, "Old");
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), OLD);
+    // A project of the current format opens without the question.
+    let current = dir.join("current.oec");
+    std::fs::write(&current, openecraft_core::sample::demo_project().to_json()).unwrap();
+    app.messages.clear();
+    app.open_loaded_project(&ctx, &mut load(&current, Purpose::Project), false);
+    assert!(app.upgrade.pending().is_none());
+    assert_eq!(app.messages.iter().map(|m| m.text.as_str()).collect::<Vec<_>>(), ["Opened current.oec"]);
+    assert_eq!(app.session.file_name.as_deref(), Some(current.display().to_string().as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_window_of_an_older_project_opens_after_the_upgrade() {
+    let (dir, file) = older_file("window", "old");
+    let (mut app, ctx) = app();
+    let windows = app.parked.len();
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::ProjectInWindow), true);
+    assert_eq!(app.parked.len(), windows);
+    let up = app.upgrade.discard().unwrap();
+    app.agree_upgrade(&ctx, up);
+    assert_eq!(app.parked.len(), windows + 1);
+    assert!(dir.join("old.oec.format0.bak").is_file());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_older_project_whose_original_cannot_be_kept_is_not_opened() {
+    // The name of the copy is longer than file systems allow (255 characters).
+    let (dir, file) = older_file("fail", &"x".repeat(243));
+    let (mut app, ctx) = app();
+    app.session.file_name = Some("open.oec".into());
+    let pages = app.session.prj.pages.len();
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().unwrap();
+    app.agree_upgrade(&ctx, up);
+    assert_eq!((app.session.prj.pages.len(), app.session.file_name.as_deref()), (pages, Some("open.oec")));
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error), "{:?}", app.messages.last().map(|m| &m.text));
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_picked_folder_of_an_older_format_asks_and_keeps_no_copy() {
+    let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&openecraft_core::sample::demo_project()).unwrap().into_iter()
+        .map(|(name, content)| {
+            if name != openecraft_core::storage::INDEX {
+                return (format!("plant/{name}"), content);
+            }
+            let mut index: serde_json::Value = serde_json::from_slice(&content).unwrap();
+            index["project"]["format"] = 2.into();
+            ("plant/plant.oecp".into(), serde_json::to_vec(&index).unwrap())
+        })
+        .collect();
+    let (mut app, ctx) = app();
+    app.session.file_name = Some("open.oec".into());
+    let mut loaded = Loaded { purpose: Purpose::Project, name: "plant.oecp".into(), bytes: Vec::new(), folder: Some(folder), handle: None };
+    app.open_loaded_project(&ctx, &mut loaded, false);
+    let up = app.upgrade.discard().expect("the question waits");
+    assert!(matches!(up.keep, Keep::Stays) && up.conv.from == 2);
+    assert_eq!(app.session.file_name.as_deref(), Some("open.oec"));
+    app.agree_upgrade(&ctx, up);
+    assert_eq!(app.session.file_name, None, "saving downloads a project file");
+}
+
+#[test]
+fn an_older_project_with_a_backup_of_another_original_keeps_its_own() {
+    let (dir, file) = older_file("other-backup", "old");
+    std::fs::write(dir.join("old.oec.format0.bak"), "the first original").unwrap();
+    let (mut app, ctx) = app();
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().unwrap();
+    assert!(up.question.contains("old.oec.format0.1.bak"), "{}", up.question);
+    app.agree_upgrade(&ctx, up);
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), "the first original");
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.1.bak")).unwrap(), OLD);
+    // The same original again: its backup is kept once.
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    let up = app.upgrade.discard().unwrap();
+    assert!(up.question.contains("old.oec.format0.1.bak"), "{}", up.question);
+    let _ = std::fs::remove_dir_all(&dir);
+}

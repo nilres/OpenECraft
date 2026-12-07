@@ -691,5 +691,53 @@ impl App {
     }
 }
 
+/// What a click in a [`App::setting_row`] asks for.
+enum SettingClick {
+    Set(bool),
+    Reset,
+    MyDefault(String),
+}
+
+impl App {
+    /// A yes / no setting of the project (`openecraft_core::settings`): its checkbox, the
+    /// level its value comes from, and buttons to fall back to the level above and to keep
+    /// the value as the user's default for every project. A change is a command of the
+    /// registry, one undo step.
+    pub(super) fn setting_row(&mut self, ui: &mut egui::Ui, key: &str, text: &str) {
+        use openecraft_core::settings::{self, SettingLevel};
+        let (value, level) = settings::resolve(&self.session.prj, key);
+        let mut on = value == "true";
+        let mut click = None;
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut on, text).changed() {
+                click = Some(SettingClick::Set(on));
+            }
+            ui.weak(origin_text(level));
+        });
+        ui.horizontal(|ui| {
+            if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                click = Some(SettingClick::Reset);
+            }
+            if openecraft_ui::io::has_file_system() && ui.button(tr("Use as my default")).on_hover_text(tr("Every project without a value of its own takes this one")).clicked() {
+                click = Some(SettingClick::MyDefault(if on { "true" } else { "false" }.into()));
+            }
+        });
+        let done = match click {
+            None => return,
+            Some(SettingClick::Set(v)) => super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": v.to_string() })).map(|_| ()),
+            Some(SettingClick::Reset) => super::plugins_ui::run_named(&mut self.session, &self.plugins, "reset_setting", serde_json::json!({ "key": key })).map(|_| ()),
+            Some(SettingClick::MyDefault(v)) => crate::io::set_user_setting(key, &v),
+        };
+        if let Err(e) = done {
+            self.notify_error(ui.ctx(), e);
+        }
+    }
+}
+
+/// The level a setting's value comes from, as a [`App::setting_row`] names it.
+pub(super) fn origin_text(level: openecraft_core::settings::SettingLevel) -> String {
+    tr_fmt!("From: {}", tr(level.title()))
+}
+
 #[cfg(test)]
 mod tests;

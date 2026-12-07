@@ -808,7 +808,7 @@ impl App {
                 ui.menu_button(tr("New page from template"), |ui| {
                     for t in openecraft_core::page_templates::all(&self.session.prj) {
                         if ui.button(openecraft_core::page_templates::display_name(&t.name)).on_hover_text(t.kind.label()).clicked() {
-                            self.insert_template(&t);
+                            self.insert_template(ui.ctx(), &t);
                             ui.close();
                         }
                     }

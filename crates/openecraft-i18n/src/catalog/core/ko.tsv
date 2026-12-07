@@ -1388,6 +1388,7 @@ Procurement order list (CSV)	구매 주문 목록(CSV)
 Production line 1	생산 라인 1
 Production of {}{} failed: {}	{}{}의 생산에 실패했습니다: {}
 Production wire list (CSV)	생산용 전선 목록(CSV)
+Program default	프로그램 기본값
 Project description	프로젝트 설명
 Project description on one line	한 줄 프로젝트 설명
 Project number	프로젝트 번호
@@ -1993,6 +1994,7 @@ Unknown macro box	알 수 없는 매크로 박스
 Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown object: {}	알 수 없는 개체: {}
 Unknown revision	알 수 없는 개정
+Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
 Unknown tool {}	알 수 없는 공구 {}
 Unknown type {}	알 수 없는 유형 {}
@@ -2034,6 +2036,7 @@ Wall {}	벽 {}
 Wall {} is not at a right angle	벽 {}이(가) 직각이 아닙니다
 Wall {} is shorter than {} mm	벽 {}이(가) {} mm보다 짧습니다
 Walls {} and {} cross	벽 {}과(와) {}이(가) 교차합니다
+Warn about lines left by a move	이동 후 남은 선 경고
 Warranty until	보증 기한
 Water	물
 Watt	와트
@@ -2087,6 +2090,7 @@ Within a suite, wall mounted	열 중간, 벽면 장착
 Within a suite, wall mounted, roof covered	열 중간, 벽면 장착, 지붕 덮음
 Word document	Word 문서
 Working line	작동 라인
+Workstation	워크스테이션
 Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도

@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Každý p�
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
+Earlier versions of OpenECraft cannot open the upgraded project.	Starší verze OpenECraft nemohou převedený projekt otevřít.
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
 Earth fault	Zemní spojení
@@ -854,6 +855,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
+Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
 Every request of the assistant is one undo step	Každý požadavek asistenta je jeden krok zpět
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
@@ -984,6 +986,7 @@ From the left end	Od levého konce
 From the part data	Z dat artiklu
 From the top left corner of the drawing area	Od levého horního rohu kreslicí plochy
 From – to	Od – do
+From: {}	Z: {}
 Full screen	Celá obrazovka
 Fullest stretch	Nejplnější úsek
 Function definitions	Definice funkcí
@@ -2094,6 +2097,7 @@ Reset all to the defaults	Obnovit vše na výchozí hodnoty
 Reset pane layout	Obnovit uspořádání panelů
 Reset the ribbon	Obnovit pás karet
 Reset to automatic placement	Obnovit automatické umístění
+Reset to level above	Obnovit z vyšší úrovně
 Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
 Restore	Obnovit
@@ -2615,6 +2619,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
+The plugin Check settings is switched off	Zásuvný modul Nastavení kontroly je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý
@@ -2739,12 +2744,17 @@ Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
 Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
+Upgrade	Převést
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Převést {} z formátu souboru {} na {}? Originál se uchová jako {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Převést {} z formátu souboru {} na {}? Originál zůstane beze změny.
 Upload	Nahrát
 Upload database ({})	Nahrát databázi ({})
 Upload selected part	Nahrát vybraný artikl
 Upload the current project as a new shared project:	Nahrát aktuální projekt jako nový sdílený projekt:
 Upload to {}	Nahrát do {}
 Upstream part	Předřazený artikl
+Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
@@ -3199,6 +3209,7 @@ x y	x y
 {} warnings	Varování: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} byl mezitím na projektovém serveru změněn. Vaše zadání zůstávají; vytvořte kopii znovu, aby se zkopíroval aktuálně uložený stav.
 {} was imported into the parts database; its page no longer exists	{} byl importován do databáze artiklů; jeho stránka už neexistuje
+{} was not opened: the original could not be kept.	{} nebyl otevřen: originál nebylo možné uchovat.
 {} windows	Okna: {}
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires are cores of the cable	Vodiče, které jsou žílami kabelu: {}

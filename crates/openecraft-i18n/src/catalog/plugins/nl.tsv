@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Geeft een lijs
 Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Geeft een lijst van de gerouteerde draden van de kastlay-out als bedradingschecklist met eindbehandeling, status en voortgang
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Toont de segmenten in boomvolgorde met structuur, gepland vermogen en de geplande apparaten met hun status in het schema
+Lists the settings with their value and the level it comes from	Toont de instellingen met hun waarde en het niveau waar die vandaan komt
 Lists the simulation scenarios of the project with their steps	Toont de simulatiescenario's van het project met hun stappen
 Lists the source and target languages of the project texts with the number of untranslated lines	Geeft een lijst van de bron- en doeltalen van de projectteksten met het aantal onvertaalde regels
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Geeft het structuurbeheer weer: aspecten van de pagina's, gedefinieerde en gebruikte aanduidingen, werkgebieden
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummert de klemmen van een strook 1 … n in strookvolgorde; niet-numerieke aanduidingen zoals PE blijven behouden
 Numbers the wires by the numbering scheme of the project	Nummert de draden volgens het nummeringsschema van het project
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=waarde, OPTION!=waarde, OPTION=a|b gekoppeld met & (leeg: altijd)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Objecten van het geopende project herhalen een ID: herstel ze eerst (Project controleren, check_project_data met repair)
 Offset from the symbol position in mm (default: below the symbol)	Afstand tot de symboolpositie in mm (standaard: onder het symbool)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Verschuiving van de kabelaanduiding bij de draad ten opzichte van de automatische plaats, één punt [dx, dy] in mm (geen punt = automatisch)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Verschuiving van de aderaanduiding ten opzichte van de automatische plaats, één punt [dx, dy] in mm (geen punt = automatisch)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, 
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Verwijdert de busverbinding van een poort
 Removes the bus system with its connections	Verwijdert het bussysteem met de verbindingen ervan
 Removes the definition of a structure identifier (pages and devices keep it)	Verwijdert de definitie van een structuuraanduiding (pagina's en apparaten behouden deze)
 Removes the machine from the project	Verwijdert de machine uit het project
+Removes the project's value, so the setting resolves from the level above	Verwijdert de waarde van het project, zodat de instelling uit het niveau erboven volgt
 Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden doo
 Selective up to this short-circuit current in kA (0: not given)	Selectief tot deze kortsluitstroom in kA (0: niet opgegeven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectiviteit en back-upbeveiliging van apparaatparen uit de tabellen van de fabrikanten, op artikelnummer; voegt een item toe, vervangt of verwijdert het
 Separator: semicolon, comma or tab	Scheidingsteken: semicolon, comma of tab
+Sets a setting for the project; the project level wins over user, workstation and company	Stelt een instelling voor het project in; het projectniveau gaat voor gebruiker, werkplek en bedrijf
 Sets how cross references are shown (only the given settings) and shows the settings	Stelt in hoe kruisverwijzingen worden weergegeven (alleen de opgegeven instellingen) en toont de instellingen
 Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een brug worden doorverbonden
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Bepaalt hoe draadeinden zonder gekozen afwerking worden afgewerkt: met adereindhulzen of blank, en met dubbele adereindhulzen waar twee draden een aansluitpunt delen
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Stelt de vertaling in van een regel van de projectteksten (leeg verwijdert deze)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Stelt draadkleur en doorsnede in van netten zonder gedefinieerde potentiaal (leeg = geen)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stelt in of een kabel die een kast verlaat en geen vrije wartel vindt, er een van zijn maat krijgt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast (standaard aan)
+Settings levels	Instellingenniveaus
+Settings of the project resolved through the program default, company, workstation, user and project levels	Instellingen van het project, bepaald via de niveaus programmastandaard, bedrijf, werkplek, gebruiker en project
 Share of the capacity kept free in percent	Deel van de capaciteit dat vrij blijft, in procent
 Shield connected at: both, first, second or none	Afscherming aangesloten aan: both, first, second of none
 Shift downwards in mm	Verschuiving naar beneden in mm
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Kortste rechte lengte naast een buiging
 Show as \"Name: value\"	Weergeven als \"Naam: waarde\"
 Show the content	Inhoud weergeven
 Shows a property as a text beside a symbol	Geeft een eigenschap weer als tekst naast een symbool
+Shows a setting, the level it resolves from and the value at each level	Toont een instelling, het niveau waaruit die volgt en de waarde op elk niveau
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Toont een klemmenstrook: klemmen in strookvolgorde met etage, brug en doelen, de blokken op de rail en de bruggen
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Toont hoe draden elkaar op de pagina's kruisen en verbinden en of het verplaatsen van elementen hun verbindingen opnieuw legt, en wijzigt de opgegeven waarden
 Shows or changes the machining strategy and which machine makes which face	Toont of wijzigt de bewerkingsstrategie en welke machine welk vlak maakt
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
 The time of a motion has to be between 0.01 and 3600 s	De tijd van een beweging moet tussen 0,01 en 3600 s liggen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	De twee armen van een hoek, verticaal en horizontaal, bv. down left (standaard: volgens de draden daar, anders down right)
 The value must be a number	De waarde moet een getal zijn
+The value; empty removes the project's value	De waarde; leeg verwijdert de waarde van het project
 The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 liggen
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Onbekende prompt: {}
 Unknown segment kind: {}	Onbekende segmentsoort: {}
 Unknown segment: {}	Onbekend segment: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
-Unknown setting: {}	Onbekende instelling: {}
 Unknown shield ends: {}	Onbekende afschermingsuiteinden: {}
 Unknown side of a rack: {} (front or rear)	Onbekende zijde van een rack: {} (front of rear)
 Unknown side {} (socket or pin)	Onbekende zijde {} (socket of pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
+{}: {} is too large	{}: {} is te groot

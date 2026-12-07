@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Beställningslista för inköp (CSV)
 Production line 1	Produktionslinje 1
 Production of {}{} failed: {}	Tillverkningen av {}{} misslyckades: {}
 Production wire list (CSV)	Tillverkningsledningslista (CSV)
+Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
@@ -2064,6 +2065,7 @@ Unknown macro box	Okänd makroruta
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
 Unknown revision	Okänd revision
+Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'
 Unknown tool {}	Okänt verktyg {}
 Unknown type {}	Okänd typ {}
@@ -2105,6 +2107,7 @@ Wall {}	Vägg {}
 Wall {} is not at a right angle	Vägg {} är inte i rät vinkel
 Wall {} is shorter than {} mm	Vägg {} är kortare än {} mm
 Walls {} and {} cross	Väggarna {} och {} korsar varandra
+Warn about lines left by a move	Varna för linjer som en flytt lämnar kvar
 Warranty until	Garanti till
 Water	Vatten
 Watt	Watt
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	Inom en skåprad, väggmonterad
 Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täckt tak
 Word document	Word-dokument
 Working line	Arbetsledning
+Workstation	Arbetsstation
 Wrong number of values for {}	Fel antal värden för {}
 XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår

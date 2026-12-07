@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Termini di ricerca, ad
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Cerca negli elementi del vault (numero, titolo, revisione, stato del ciclo di vita, codice articolo)
 Segment path (default: all segments)	Percorso del segmento (predefinito: tutti i segmenti)
 Server URL, e.g. http://127.0.0.1:8090	URL del server, ad es. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Imposta un'impostazione per ogni progetto su questo computer: nel file di impostazioni dell'utente, della postazione di lavoro o dell'azienda (OPENECRAFT_COMPANY_SETTINGS); un valore proprio del progetto prevale
 Sets the parts server (URL and access token, or user and password) and shows its state	Imposta il server articoli (URL e token di accesso, o utente e password) e ne mostra lo stato
 Settings scheme file (JSON)	File dello schema delle impostazioni (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Mostra un file di una cartella di progetto o di un progetto suddiviso con il nome dopo ogni ID di oggetto (sigla di dispositivo e di cavo, nome della pagina, numero del conduttore, identificativo di struttura)
@@ -292,6 +293,7 @@ The parts server has no form library yet	Il server articoli non ha ancora una li
 The project has no file yet: pass a path	Il progetto non ha ancora un file: indica un percorso
 The project has no title blocks, report schemes or plot frames of its own	Il progetto non ha cartigli, schemi di report o cornici propri
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Lo stato della simulazione in corso: dispositivi con tensione, corrente e potenza, potenziali e i cambi di stato avvenuti finora
+The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
 Title block of the project (list_title_blocks)	Cartiglio del progetto (list_title_blocks)
 Top edge in mm from the top of the title block area	Bordo superiore in mm dall'alto dell'area del cartiglio
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	sezione {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo e redo funzionano solo in una sessione MCP: la riga di comando riapre il progetto a ogni comando
 user or group	user o group
+user, workstation or company	user, workstation o company
 wire {} on page {}	conduttore {} nella pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} è un archivio e resta invariato: salva il progetto come file di progetto (save_project --path <file>.oec) o converti l'archivio (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} è un archivio: indica un percorso per salvare il progetto come file di progetto

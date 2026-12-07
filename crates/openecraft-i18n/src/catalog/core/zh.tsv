@@ -1380,6 +1380,7 @@ Procurement order list (CSV)	采购订货清单 (CSV)
 Production line 1	生产线 1
 Production of {}{} failed: {}	{}{} 的生产失败：{}
 Production wire list (CSV)	生产导线列表 (CSV)
+Program default	程序默认值
 Project description	项目描述
 Project description on one line	单行项目描述
 Project number	项目编号
@@ -1986,6 +1987,7 @@ Unknown macro box	未知宏边框
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
 Unknown revision	未知修订
+Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
 Unknown tool {}	未知刀具 {}
 Unknown type {}	未知类型 {}
@@ -2027,6 +2029,7 @@ Wall {}	墙 {}
 Wall {} is not at a right angle	墙 {} 不是直角
 Wall {} is shorter than {} mm	墙 {} 短于 {} mm
 Walls {} and {} cross	墙 {} 和 {} 交叉
+Warn about lines left by a move	对移动后留下的线条发出警告
 Warranty until	保修截止日期
 Water	水
 Watt-hour meter	有功电能表
@@ -2078,6 +2081,7 @@ Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
 Word document	Word 文档
 Working line	工作管路
+Workstation	工作站
 Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份

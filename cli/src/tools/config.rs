@@ -33,6 +33,17 @@ pub static TOOLS: &[Tool] = &[
         run: import_settings,
     },
     Tool {
+        name: "set_setting_level",
+        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins"),
+        params: &[
+            param("key", Kind::Str, tr_const!("Key of the setting, e.g. project.warn_moved or warn_moved")),
+            param("value", Kind::Str, tr_const!("The value; empty removes the value of the level")),
+            param("level", Kind::Str, tr_const!("user, workstation or company")),
+        ],
+        needs_project: false,
+        run: set_setting_level,
+    },
+    Tool {
         name: "import_plot_styles",
         help: tr_const!("Takes a plot style table (AutoCAD .ctb or .stb) for the PDF, SVG and HTML output of the project"),
         params: &[param("path", Kind::Str, tr_const!("Plot style table file (CTB or STB)"))],
@@ -131,6 +142,12 @@ fn export_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     std::fs::write(path, openecraft_core::settings_scheme::export(s.project()?)).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "path": path }))
+}
+
+fn set_setting_level(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let level = openecraft_core::settings::SettingLevel::parse(a.req("level"))?;
+    let path = openecraft_client::places::set_setting_level(level, a.req("key"), a.req("value"))?;
+    Ok(json!({ "level": level.key(), "path": path.display().to_string() }))
 }
 
 fn import_settings(s: &mut Session, a: &Args) -> Result<Value, String> {

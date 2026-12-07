@@ -39,6 +39,15 @@ pub struct Forms {
     pub stamp: Stamp,
 }
 
+impl Forms {
+    /// Whether `self` and `other` hold the same forms, plot frames with a measure that is not a number too (`==` never
+    /// finds such forms equal to themselves).
+    pub fn same(&self, other: &Forms) -> bool {
+        let rest = |f: &Forms| Forms { frames: Vec::new(), ..f.clone() };
+        self == other || (self.frames != other.frames && self.frames.len() == other.frames.len() && self.frames.iter().zip(&other.frames).all(|(a, b)| a.same(b)) && rest(self) == rest(other))
+    }
+}
+
 /// A large text across the pages that follows the revision workflow, e.g. "DRAFT"
 /// while a revision is being prepared; texts take placeholders, empty: no stamp.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

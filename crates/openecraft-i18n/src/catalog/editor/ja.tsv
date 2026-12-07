@@ -795,6 +795,7 @@ Each example builds on the one before and shows more of the features.	各サン�
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
+Earlier versions of OpenECraft cannot open the upgraded project.	以前のバージョンの OpenECraft では変換後のプロジェクトを開けません。
 Earth electrodes	接地極
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建物の接地極 (基礎接地極と環状接地極、配置図でクリックして置く接地棒) と、屋根の上にクリックして置く突針を含む雷保護
 Earth fault	地絡
@@ -842,6 +843,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
+Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
 Every request of the assistant is one undo step	アシスタントの各リクエストは 1 つの元に戻すステップです
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
@@ -969,6 +971,7 @@ From the left end	左端から
 From the part data	部品データから
 From the top left corner of the drawing area	図面領域の左上隅から
 From – to	から – まで
+From: {}	取得元: {}
 Full screen	全画面表示
 Fullest stretch	最大充填区間
 Function definitions	機能定義
@@ -2059,6 +2062,7 @@ Reset all to the defaults	すべて既定値にリセット
 Reset pane layout	パネル配置をリセット
 Reset the ribbon	リボンをリセット
 Reset to automatic placement	自動配置に戻す
+Reset to level above	上のレベルに戻す
 Reset to standard	標準にリセット
 Restart and update	再起動して更新
 Restore	復元
@@ -2695,12 +2699,17 @@ Update report blocks	レポートブロックを更新
 Update {} changed macros	変更された {} 個のマクロを更新
 Updates	更新
 Updates the project parts with the current database data	プロジェクト部品をデータベースの最新データで更新します
+Upgrade	変換
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
+Upgrade {} from file format {} to {}? The original is kept as {}.	{} をファイル形式 {} から {} に変換しますか? 元のファイルは {} として保持されます。
+Upgrade {} from file format {} to {}? The original stays as it is.	{} をファイル形式 {} から {} に変換しますか? 元のファイルはそのまま残ります。
 Upload	アップロード
 Upload database ({})	データベースをアップロード ({})
 Upload selected part	選択した部品をアップロード
 Upload the current project as a new shared project:	現在のプロジェクトを新しい共有プロジェクトとしてアップロード:
 Upload to {}	{} にアップロード
 Upstream part	上位部品
+Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
@@ -3146,6 +3155,7 @@ x y	x y
 {} warnings	{} 件の警告
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	その間に {} がプロジェクトサーバーで変更されました。入力した内容は保持されます。現在保存されている状態をコピーするには、もう一度コピーを作成してください。
 {} was imported into the parts database; its page no longer exists	{} を部品データベースにインポートしました。ページはもう存在しません
+{} was not opened: the original could not be kept.	{} は開かれませんでした: 元のファイルを保持できませんでした。
 {} windows	ウィンドウ {} 個
 {} wire pieces joined	{} 個の電線部分を結合しました
 {} wires are cores of the cable	{} 本の電線がケーブルの心線です

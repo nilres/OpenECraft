@@ -104,9 +104,9 @@ impl Section {
 
     fn same(self, a: &Project, b: &Project) -> bool {
         match self {
-            Section::Info => crate::properties::info_with_rows(a) == crate::properties::info_with_rows(b),
+            Section::Info => info_without_settings(a) == info_without_settings(b),
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
-            Section::Wires => (&a.wire_defaults, a.wire_colors, &a.wire_settings) == (&b.wire_defaults, b.wire_colors, &b.wire_settings),
+            Section::Wires => wires(a) == wires(b),
             Section::Layout => layout_settings(a) == layout_settings(b),
             Section::PlcHardware => a.plc == b.plc,
             Section::Symbols => a.symbols == b.symbols,
@@ -127,7 +127,11 @@ impl Section {
     fn take(self, to: &mut Project, from: &Project) {
         match self {
             Section::Info => {
+                // The settings belong to the wires section: `to` keeps its own.
+                let kept: Vec<(String, String)> = to.info.properties.iter().filter(|(k, _)| is_setting(k)).map(|(k, v)| (k.clone(), v.clone())).collect();
                 to.info = crate::properties::info_with_rows(from).into_owned();
+                to.info.properties.retain(|k, _| !is_setting(k));
+                to.info.properties.extend(kept);
                 to.property_rows.remove_where(|o| o == 0);
                 to.move_values_to_rows();
             }
@@ -136,6 +140,10 @@ impl Section {
                 to.wire_defaults = from.wire_defaults.clone();
                 to.wire_colors = from.wire_colors;
                 to.wire_settings = from.wire_settings.clone();
+                let values = crate::settings::project_values(from);
+                for d in crate::settings::defs() {
+                    let _ = crate::settings::set(to, &d.key, values.get(&d.key).map_or("", String::as_str));
+                }
             }
             Section::Layout => {
                 let enclosures = std::mem::take(&mut to.layout.enclosures);
@@ -176,6 +184,23 @@ impl Section {
             Section::Workflow => to.workflow = from.workflow.clone(),
         }
     }
+}
+
+fn is_setting(key: &str) -> bool {
+    crate::settings::defs().any(|d| d.key == key)
+}
+
+/// The project properties without the settings, which the wires section compares.
+fn info_without_settings(prj: &Project) -> crate::model::ProjectInfo {
+    let mut info = crate::properties::info_with_rows(prj).into_owned();
+    info.properties.retain(|k, _| !is_setting(k));
+    info
+}
+
+/// The wires section; the settings by their project values, which hold the field older
+/// versions kept `warn_moved` in.
+fn wires(prj: &Project) -> (&crate::model::potentials::WireDefaults, bool, crate::model::WireSettings, crate::model::properties::Values) {
+    (&prj.wire_defaults, prj.wire_colors, crate::model::WireSettings { warn_moved: false, ..prj.wire_settings.clone() }, crate::settings::project_values(prj))
 }
 
 fn layout_settings(prj: &Project) -> crate::panel::Layout {

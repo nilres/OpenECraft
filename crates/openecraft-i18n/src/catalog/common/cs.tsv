@@ -297,6 +297,7 @@ Jumper	Propojka
 Junction box with terminals	Odbočná krabice se svorkami
 Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Key	Klíč
+Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
 Language	Jazyk
 Languages	Jazyky
@@ -425,6 +426,7 @@ None	Žádné
 Not OK	Nevyhovuje
 Not a language code: {}	Nejde o kód jazyka: {}
 Not a macro file: {}	Nejde o soubor maker: {}
+Not a settings file: {}	Není soubor nastavení: {}
 Not a symbol id: {}	Není ID symbolu: {}
 Not a title block file: {}	Nejde o soubor rohových razítek: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
 Unknown segment	Neznámý segment
+Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
 Update	Aktualizovat

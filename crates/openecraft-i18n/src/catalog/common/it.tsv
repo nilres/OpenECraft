@@ -297,6 +297,7 @@ Jumper	Ponticello
 Junction box with terminals	Scatola di derivazione con morsetti
 Junction box with terminals three-phase	Scatola di derivazione con morsetti trifase
 Key	Chiave
+Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
 Language	Lingua
 Languages	Lingue
@@ -425,6 +426,7 @@ None	Nessuno
 Not OK	Non OK
 Not a language code: {}	Non è un codice lingua: {}
 Not a macro file: {}	Non è un file di macro: {}
+Not a settings file: {}	Non è un file di impostazioni: {}
 Not a symbol id: {}	Non è un ID di simbolo: {}
 Not a title block file: {}	Non è un file di cartigli: {}
 Not a valid rule set file: {}	Non è un file di set di regole valido: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
 Unknown segment	Segmento sconosciuto
+Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
 Update	Aggiorna

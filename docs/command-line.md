@@ -57,6 +57,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- **Settings levels**: a setting resolves through the program default, the company, the
+  workstation, the user and the project; the most specific level wins. `list_settings`
+  lists the settings with their value and the level it comes from (`--level user`),
+  `get_setting --key warn_moved` shows the value at each level, `set_setting --key
+  warn_moved --value true` sets the project's value and `reset_setting` removes it, so
+  the level above counts again. `set_setting_level --level user|workstation|company`
+  writes a file of this computer: `settings/user.json` in the data folder of the user,
+  `settings/workstation.json` in its local data folder, and for the company the file
+  `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
+  start, the project never stores them. The first setting is `project.warn_moved`
+  (a warning per line instead of reconnecting moved devices); the others of the
+  settings dialog follow. In the browser only the program default and the project count.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
   folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as

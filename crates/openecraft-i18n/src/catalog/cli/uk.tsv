@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Умови пошук�
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Шукає елементи сховища (номер, назва, ревізія, стан життєвого циклу, номер виробу)
 Segment path (default: all segments)	Шлях сегмента (за замовчуванням: усі сегменти)
 Server URL, e.g. http://127.0.0.1:8090	URL-адреса сервера, напр. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Задає налаштування для кожного проєкту на цьому комп'ютері: у файлі налаштувань користувача, робочого місця або компанії (OPENECRAFT_COMPANY_SETTINGS); власне значення проєкту має перевагу
 Sets the parts server (URL and access token, or user and password) and shows its state	Задає сервер виробів (URL і маркер доступу або користувача й пароль) і показує його стан
 Settings scheme file (JSON)	Файл схеми параметрів (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Показує файл папки проєкту або розділеного проєкту з назвою після кожного ID об'єкта (позначення пристрою й кабелю, назва сторінки, номер проводу, позначення структури)
@@ -292,6 +293,7 @@ The parts server has no form library yet	На сервері виробів ще
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
+The value; empty removes the value of the level	Значення; порожнє видаляє значення рівня
 This command needs a project: --project <file>	Ця команда потребує проєкту: --project <файл>
 Title block of the project (list_title_blocks)	Основний напис проєкту (list_title_blocks)
 Top edge in mm from the top of the title block area	Верхній край у мм від верхньої межі області основного напису
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	розділ {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo і redo працюють лише в сеансі MCP: командний рядок відкриває проєкт заново для кожної команди
 user or group	user або group
+user, workstation or company	user, workstation або company
 wire {} on page {}	провід {} на сторінці {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту

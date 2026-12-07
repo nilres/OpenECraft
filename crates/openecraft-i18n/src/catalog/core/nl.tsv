@@ -1443,6 +1443,7 @@ Procurement order list (CSV)	Bestellijst voor inkoop (CSV)
 Production line 1	Productielijn 1
 Production of {}{} failed: {}	Productie van {}{} mislukt: {}
 Production wire list (CSV)	Productiedraadlijst (CSV)
+Program default	Programmastandaard
 Project description	Projectbeschrijving
 Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
@@ -2065,6 +2066,7 @@ Unknown macro box	Onbekend macrokader
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
 Unknown revision	Onbekende revisie
+Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown symbol '{}'	Onbekend symbool '{}'
 Unknown tool {}	Onbekend gereedschap {}
 Unknown type {}	Onbekend type {}
@@ -2106,6 +2108,7 @@ Wall {}	Wand {}
 Wall {} is not at a right angle	Wand {} staat niet haaks
 Wall {} is shorter than {} mm	Wand {} is korter dan {} mm
 Walls {} and {} cross	Wanden {} en {} kruisen elkaar
+Warn about lines left by a move	Waarschuwen voor lijnen die een verplaatsing achterlaat
 Warranty until	Garantie tot
 Water	Water
 Watt	Watt
@@ -2159,6 +2162,7 @@ Within a suite, wall mounted	Binnen een rij, wandmontage
 Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afgedekt
 Word document	Word-document
 Working line	Werkleiding
+Workstation	Werkplek
 Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar

@@ -103,3 +103,19 @@ fn cables_with_a_length_that_is_not_a_number_are_no_change() {
     c.cables[0].description = "Feed".into();
     assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["cables"]);
 }
+
+#[test]
+fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
+    let mut a = Project::default();
+    a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    assert!(FieldValue::forms(b.forms.clone()).is_in(&a));
+    // A real change of the forms is still one.
+    let mut c = a.clone();
+    c.forms.frames[0].columns += 1;
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["forms"]);
+    assert!(!FieldValue::forms(c.forms.clone()).is_in(&a));
+}

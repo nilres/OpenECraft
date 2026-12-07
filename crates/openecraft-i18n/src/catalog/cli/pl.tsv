@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Terminy wyszukiwania, 
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Przeszukuje elementy magazynu Vault (numer, tytuł, rewizja, stan cyklu życia, numer artykułu)
 Segment path (default: all segments)	Ścieżka segmentu (domyślnie: wszystkie segmenty)
 Server URL, e.g. http://127.0.0.1:8090	Adres URL serwera, np. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Ustawia ustawienie dla każdego projektu na tym komputerze: w pliku ustawień użytkownika, stanowiska lub firmy (OPENECRAFT_COMPANY_SETTINGS); własna wartość projektu ma pierwszeństwo
 Sets the parts server (URL and access token, or user and password) and shows its state	Ustawia serwer artykułów (URL i token dostępu lub użytkownik i hasło) i wyświetla jego stan
 Settings scheme file (JSON)	Plik schematu ustawień (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Pokazuje plik folderu projektu lub projektu podzielonego z nazwą po każdym ID obiektu (oznaczenie urządzenia i kabla, nazwa strony, numer przewodu, oznaczenie struktury)
@@ -292,6 +293,7 @@ The parts server has no form library yet	Serwer części nie ma jeszcze bibliote
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stan działającej symulacji: urządzenia z napięciem, prądem i mocą, potencjały oraz dotychczasowe zmiany stanu
+The value; empty removes the value of the level	Wartość; pusta usuwa wartość poziomu
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 Title block of the project (list_title_blocks)	Tabliczka rysunkowa projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Górna krawędź w mm od góry obszaru tabliczki
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	sekcja {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo i redo działają tylko w sesji MCP: wiersz poleceń otwiera projekt od nowa dla każdego polecenia
 user or group	user lub group
+user, workstation or company	user, workstation lub company
 wire {} on page {}	przewód {} na stronie {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} jest archiwum i pozostaje bez zmian: zapisz projekt jako plik projektu (save_project --path <file>.oec) lub przekonwertuj archiwum (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} jest archiwum: podaj ścieżkę, aby zapisać projekt jako plik projektu

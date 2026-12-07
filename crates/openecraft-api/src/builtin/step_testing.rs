@@ -69,6 +69,20 @@ impl Chain {
         self.done.push(name.into());
     }
 
+    /// The commands of `specs` that only read ([`crate::builtin::effect`] `Read`) are those of `reads`, in
+    /// order, and each command of `reads` (also one of another table) runs on the project so far without a
+    /// step and without a change.
+    pub fn reads(&self, specs: &[crate::builtin::CtxSpec], reads: &[(&str, serde_json::Value)]) {
+        let read: Vec<&str> = specs.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
+        let listed: Vec<&str> = reads.iter().map(|(n, _)| *n).filter(|n| specs.iter().any(|s| s.name == *n)).collect();
+        assert_eq!(read, listed, "the reads of the area");
+        for (name, args) in reads {
+            let (r, work, steps) = attempt(&self.plugins, &self.prj, name, args.clone());
+            r.unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(steps == 0 && work == self.prj, "{name} made a step");
+        }
+    }
+
     /// Every command of `specs` is in `TYPED`, and each that changes the project made a typed step
     /// (the commands that only read, [`crate::builtin::effect`] `Read`, make none).
     pub fn covers(&self, specs: &[crate::builtin::CtxSpec]) {
@@ -79,6 +93,15 @@ impl Chain {
             }
         }
     }
+}
+
+/// Runs `name` on a copy of `prj` as a transaction: its result, the project after it and the steps it made.
+pub fn attempt(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Result<serde_json::Value, String>, Project, usize) {
+    let mut work = prj.clone();
+    let mut h = History::new(&work);
+    let r = plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).map(|(v, _)| v);
+    let steps = h.log().entries().len();
+    (r, work, steps)
 }
 
 /// The typed ops of the step of one command, and the project after it.

@@ -5,11 +5,11 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::grid;
 use openecraft_core::model::Project;
 use openecraft_core::project_wizard::{self as wizard, Wizard};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct GridOperator;
@@ -20,7 +20,6 @@ impl Plugin for GridOperator {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -31,8 +30,10 @@ const WIZARD: crate::params::Param = param(
     tr_const!("Answers of the wizard: country, operator, site {street, postcode, town}, network (TnS, TnCS, TnC, Tt), service_fuse, building (single_family, two_family, apartments, commercial), units, general, heat_pump and charging (none, household, own_meter), heat_pump_kw, charging_points, charging_kw, pv_kwp, pv_full_feed_in, commercial_kw, mounting (ehz, three_point), main_breaker, makers {cabinet, main_breaker, protection, surge}, rows, media, surge, circuits, reserve"),
 );
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project in one `Ctx::edit`, so each is one named step of typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "grid_operators",
         help: tr_const!("Lists the countries with national rules and the grid operators of a country; with a postcode or a town those that serve it"),
         params: &[
@@ -40,42 +41,38 @@ pub static COMMANDS: &[Spec] = &[
             optional("postcode", Kind::Str, tr_const!("Postcode of the site")),
             optional("town", Kind::Str, tr_const!("Town of the site")),
         ],
-        run: grid_operators,
+        run: |c, a| grid_operators(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "grid_requirements",
         help: tr_const!("Shows the rules in effect for the project: the national ones with those of the grid operator, their documents and notes"),
         params: &[],
-        run: grid_requirements,
+        run: |c, a| grid_requirements(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "export_grid_profiles",
         help: tr_const!("The grid operator profiles the project brings along as JSON, or all of them"),
         params: &[optional("all", Kind::Bool, tr_const!("Also the bundled profiles"))],
-        run: export_grid_profiles,
+        run: |c, a| export_grid_profiles(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "module_fill",
         help: tr_const!("Module spaces of the mounting rails of every enclosure: offered, taken and free"),
         params: &[],
-        run: module_fill,
+        run: |c, a| module_fill(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "plan_meter_cabinet",
         help: tr_const!("Plans a meter cabinet and its distribution from the answers of the wizard without changing the project: meters, parts of the chosen manufacturers, cabinets, panels, module spaces and notes"),
         params: &[WIZARD],
-        run: plan_meter_cabinet,
+        run: |c, a| plan_meter_cabinet(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "generate_meter_cabinet",
         help: tr_const!("Replaces the open project with the project the wizard generates from its answers: pages, devices, meter cabinets with panels and devices, site and grid operator"),
         params: &[WIZARD],
-        run: generate_meter_cabinet,
+        run: |c, a| c.edit(|prj| generate_meter_cabinet(prj, a)),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "grid_settings",
         help: tr_const!("Shows or changes the country, the grid operator and the site of the project and the module spaces of the distribution to keep free"),
@@ -168,7 +165,7 @@ fn grid_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn grid_operators(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn grid_operators(prj: &Project, a: &Args) -> Result<Value, String> {
     let lib = grid::library(prj);
     let country = a.str("country").map(|c| c.trim().to_uppercase()).unwrap_or_else(|| prj.grid.country.clone());
     let countries: Vec<Value> = grid::countries(&lib).into_iter().map(|(c, n)| json!({"country": c, "name": n})).collect();
@@ -181,7 +178,7 @@ fn grid_operators(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({"countries": countries, "country": country, "operators": operators, "suggested": found}))
 }
 
-fn grid_requirements(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn grid_requirements(prj: &Project, _: &Args) -> Result<Value, String> {
     let Some(r) = grid::rules(prj) else { return Err(tr_fmt!("The project has no country: set it with {}", "grid_settings")) };
     let mut notes = Vec::new();
     for p in r.national.iter().chain(&r.operator) {
@@ -206,12 +203,12 @@ fn import_grid_profiles(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn export_grid_profiles(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn export_grid_profiles(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = if a.flag("all") { grid::library(prj) } else { prj.grid.profiles.clone() };
     Ok(json!({"json": grid::export(&list)}))
 }
 
-fn module_fill(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn module_fill(prj: &Project, _: &Args) -> Result<Value, String> {
     let mut out = Vec::new();
     for e in &prj.layout.enclosures {
         let fill = openecraft_core::panel::modules::fill(prj, e);
@@ -229,7 +226,8 @@ fn module_fill(prj: &mut Project, _: &Args) -> Result<Value, String> {
 
 fn answers(a: &Args, prj: &Project) -> Result<Wizard, String> {
     let v = a.value("wizard").cloned().unwrap_or(Value::Null);
-    let mut w: Wizard = serde_json::from_value(v).map_err(|e| tr_fmt!("Not valid answers of the wizard: {}", e))?;
+    let mut w: Wizard = serde_json::from_value(v.clone()).map_err(|e| tr_fmt!("Not valid answers of the wizard: {}", e))?;
+    w.check().map_err(|name| super::common::too_large(name, v.get(name)))?;
     if w.profiles.is_empty() {
         w.profiles = prj.grid.profiles.clone();
     }
@@ -263,13 +261,18 @@ pub fn plan_json(plan: &wizard::Plan) -> Value {
     })
 }
 
-fn plan_meter_cabinet(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn plan_meter_cabinet(prj: &Project, a: &Args) -> Result<Value, String> {
     let w = answers(a, prj)?;
     Ok(plan_json(&wizard::plan(&w, &wizard::catalog())))
 }
 
 fn generate_meter_cabinet(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let w = answers(a, prj)?;
+    // The step that replaces the project cannot name objects whose ids repeat: they are repaired first.
+    let mut seen = std::collections::HashSet::new();
+    if !prj.object_ids().into_iter().all(|id| seen.insert(id)) {
+        return Err(tr("Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)").into());
+    }
     let parts = wizard::catalog();
     let plan = wizard::plan(&w, &parts);
     if plan.cabinets.is_empty() {

@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Elk voorbe
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
+Earlier versions of OpenECraft cannot open the upgraded project.	Eerdere versies van OpenECraft kunnen het geconverteerde project niet openen.
 Earth electrodes	Aardelektroden
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Aardelektroden van een gebouw (funderings- en ringaarde, aardpennen met een klik in de situatietekening) en zijn bliksembeveiliging met de opvangstaven die met een klik op de daken worden geplaatst
 Earth fault	Aardsluiting
@@ -854,6 +855,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
+Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every request of the assistant is one undo step	Elke aanvraag van de assistent is één stap ongedaan maken
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
@@ -984,6 +986,7 @@ From the left end	Vanaf het linkeruiteinde
 From the part data	Uit de artikelgegevens
 From the top left corner of the drawing area	Vanaf de linkerbovenhoek van het tekengebied
 From – to	Van – tot
+From: {}	Van: {}
 Full screen	Volledig scherm
 Fullest stretch	Volste gedeelte
 Function definitions	Functiedefinities
@@ -2094,6 +2097,7 @@ Reset all to the defaults	Alles terugzetten naar de standaardwaarden
 Reset pane layout	Indeling van de deelvensters herstellen
 Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing
+Reset to level above	Terugzetten naar het niveau erboven
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
 Restore	Herstellen
@@ -2615,6 +2619,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
+The plugin Check settings is switched off	De plugin Controle-instellingen is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
@@ -2739,12 +2744,17 @@ Update {} changed macros	{} gewijzigde macro's bijwerken
 Updates	Updates
 Updates the project parts with the current database data	Werkt de projectartikelen bij met de actuele gegevens uit de database
 Updating the 3D routing	3D-routering wordt bijgewerkt
+Upgrade	Converteren
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} converteren van bestandsformaat {} naar {}? Opslaan overschrijft het origineel: er wordt geen back-up bewaard.
+Upgrade {} from file format {} to {}? The original is kept as {}.	{} converteren van bestandsformaat {} naar {}? Het origineel wordt bewaard als {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	{} converteren van bestandsformaat {} naar {}? Het origineel blijft ongewijzigd.
 Upload	Uploaden
 Upload database ({})	Database uploaden ({})
 Upload selected part	Geselecteerd artikel uploaden
 Upload the current project as a new shared project:	Het huidige project uploaden als nieuw gedeeld project:
 Upload to {}	Uploaden naar {}
 Upstream part	Voorgeschakeld artikel
+Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
@@ -3199,6 +3209,7 @@ x y	x y
 {} warnings	{} waarschuwingen
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
+{} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
 {} windows	{} vensters
 {} wire pieces joined	{} draadstukken samengevoegd
 {} wires are cores of the cable	{} draden zijn aders van de kabel

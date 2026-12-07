@@ -129,3 +129,33 @@ fn taking_the_structures_drops_the_keys_of_the_rows_only_this_project_has() {
     assert_eq!(to.structures.segment(F, "X").map(|s| s.sort_key.as_str()), Some(""), "a key of the old order");
     assert!(!diff(&to, &from).iter().any(|d| d.item == Item::Section(Section::Structures)), "{:?}", diff(&to, &from));
 }
+
+#[test]
+fn the_settings_belong_to_the_wires_section_alone() {
+    use crate::settings::{project_values, set, WARN_MOVED};
+    let b = Project::default();
+    let mut a = b.clone();
+    set(&mut a, WARN_MOVED, "true").unwrap();
+    assert!(Section::Info.same(&a, &b), "a setting is no project property to compare");
+    assert!(!Section::Wires.same(&a, &b));
+    // Taking the project properties keeps the setting of the project they go to.
+    let mut to = b.clone();
+    Section::Info.take(&mut to, &a);
+    assert!(project_values(&to).is_empty());
+    let mut to = a.clone();
+    to.info.name = "other".into();
+    Section::Info.take(&mut to, &b);
+    assert_eq!(project_values(&to).get(WARN_MOVED).map(String::as_str), Some("true"));
+}
+
+#[test]
+fn the_wires_of_an_older_file_are_the_same_once_taken() {
+    let mut old = Project::default();
+    old.wire_settings.warn_moved = true;
+    let mut new = Project::default();
+    crate::settings::set(&mut new, crate::settings::WARN_MOVED, "true").unwrap();
+    assert!(Section::Wires.same(&old, &new), "the same setting, kept in the field or as a property");
+    let mut to = Project::default();
+    Section::Wires.take(&mut to, &old);
+    assert!(Section::Wires.same(&to, &old));
+}
