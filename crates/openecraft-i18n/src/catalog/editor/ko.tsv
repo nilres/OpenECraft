@@ -838,11 +838,11 @@ Enter a user name: other users see it on your locks.	사용자 이름을 입력�
 Entry	항목
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	장착 플레이트 앞의 추정 공기 온도(장치의 전력 손실, 기후)
+Every change of the assistant is an undo step of its own, named after its tool	어시스턴트의 각 변경은 도구 이름이 붙은 별도의 실행 취소 단계입니다
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
-Every request of the assistant is one undo step	어시스턴트의 각 요청은 실행 취소 한 단계입니다
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
 Everything	모두

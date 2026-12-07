@@ -1,0 +1,1 @@
+- **AI assistant:** every change the assistant makes is now an undo step of its own, named after its tool, instead of one step per request; *Restore* still goes back to before a request.

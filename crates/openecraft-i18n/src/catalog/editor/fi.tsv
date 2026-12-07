@@ -863,11 +863,11 @@ Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: m
 Entry	Merkintä
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Arvioitu ilman lämpötila asennuslevyn edessä (laitteiden tehohäviö, ilmasto)
+Every change of the assistant is an undo step of its own, named after its tool	Jokainen avustajan muutos on oma kumoamisvaiheensa, nimetty työkalunsa mukaan
 Every command of the editor and of the plugins by name	Editorin ja laajennusten kaikki komennot nimen mukaan
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
-Every request of the assistant is one undo step	Jokainen avustajan pyyntö on yksi kumoamisvaihe
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everything	Kaikki

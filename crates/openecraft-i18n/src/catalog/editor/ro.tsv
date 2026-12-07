@@ -852,11 +852,11 @@ Enter a user name: other users see it on your locks.	Introduceți un nume de uti
 Entry	Intrare
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura estimată a aerului în fața plăcii de montaj (puterea disipată a dispozitivelor, climat)
+Every change of the assistant is an undo step of its own, named after its tool	Fiecare modificare a asistentului este un pas de anulare separat, numit după instrumentul său
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
-Every request of the assistant is one undo step	Fiecare cerere a asistentului este un pas de anulare
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot

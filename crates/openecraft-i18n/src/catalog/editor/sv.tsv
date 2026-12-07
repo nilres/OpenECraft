@@ -852,11 +852,11 @@ Enter a user name: other users see it on your locks.	Ange ett användarnamn: and
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Uppskattad lufttemperatur framför monteringsplåten (apparaternas effektförlust, klimat)
+Every change of the assistant is an undo step of its own, named after its tool	Varje ändring från assistenten är ett eget ångringssteg, uppkallat efter dess verktyg
 Every command of the editor and of the plugins by name	Alla kommandon i redigeraren och i plugins efter namn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
-Every request of the assistant is one undo step	Varje förfrågan från assistenten är ett ångringssteg
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt

@@ -852,11 +852,11 @@ Enter a user name: other users see it on your locks.	Adjon meg egy felhasználó
 Entry	Bejegyzés
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Becsült léghőmérséklet a szerelőlap előtt (a készülékek veszteségi teljesítménye, klíma)
+Every change of the assistant is an undo step of its own, named after its tool	Az asszisztens minden módosítása külön visszavonási lépés, az eszköze után elnevezve
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
-Every request of the assistant is one undo step	Az asszisztens minden kérése egy visszavonási lépés
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden

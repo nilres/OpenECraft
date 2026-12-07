@@ -110,8 +110,9 @@ continúa la sesión del programa.
   informes y las exportaciones: las herramientas del servidor MCP.
 - Un cambio le espera: *Permitir*, *Permitir en este chat*, *Permitir siempre* u
   *Omitir*. Lo que solo lee se ejecuta enseguida.
-- Cada solicitud es un paso de deshacer; *Restaurar* en una solicitud vuelve al estado
-  anterior, con el proyecto y el chat.
+- Cada cambio de una herramienta es un paso de deshacer propio, con el nombre de la
+  herramienta; *Restaurar* en una solicitud vuelve al estado anterior, con el proyecto y
+  el chat.
 - Los botones sobre la entrada eligen lo que acompaña a una solicitud: la página
   mostrada, la selección y los mensajes de la comprobación. `#` nombra una página o un
   equipo, `/` inicia una instrucción de los plugins

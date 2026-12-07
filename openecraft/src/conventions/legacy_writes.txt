@@ -51,7 +51,6 @@ crates/openecraft-remote/src/remote.rs 2
 crates/openecraft-session/src/session.rs 9
 openecraft/src/app.rs 3
 openecraft/src/app/arrange_ui.rs 3
-openecraft/src/app/assistant_ui.rs 5
 openecraft/src/app/buildings_ui.rs 6
 openecraft/src/app/cable_rename.rs 1
 openecraft/src/app/command_search.rs 2
