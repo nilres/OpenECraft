@@ -160,6 +160,7 @@ Only the projects that match these search terms	これらの検索条件に一�
 Only this block	このブロックのみ
 Only this device	このデバイスのみ
 Only this further variant (default: the whole macro)	この追加バリアントのみ (既定: マクロ全体)
+Only those whose file changed since it was read (default: false)	読み込み後にファイルが変更されたものだけ（既定：false）
 Open (true) or close (false) the registration	登録の受け付けを開始 (true) または停止 (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
 Opens a project file or archive (files of older versions are converted)	プロジェクトファイルまたはアーカイブを開きます (旧バージョンのファイルは変換されます)
@@ -195,11 +196,14 @@ Project files, separated by ';'	プロジェクトファイル (';' 区切り)
 Properties to remove, separated by ','	削除するプロパティ (',' 区切り)
 Properties to rename (old name: new name)	名前を変更するプロパティ (旧名: 新名)
 Property {} needs a text or a number	プロパティ {} にはテキストまたは数値が必要です
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	他の工種の DXF または DWG 図面を、ページまたはレベルの下に参照図面として置きます：ファイルにリンクし、埋め込みコピーとして保存し、図面の原点でページの尺度で配置
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	プロジェクト、エクスポート、コネクターのエクスポート、またはローカルファイルを Vault に格納します。フォルダー内に同名のファイルがある場合は新しいバージョンになり (チェックアウトとチェックイン)、ない場合はファイルが追加されます
 Reader, Manufacturer, Editor or Admin	Reader、Manufacturer、Editor または Admin
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	参照図面のリンクされたファイルを再読み込みします：図面は置き換えられ、配置と切り替えたレイヤーは維持されます
 Reads the project files and archives of a folder (and its subfolders) into the project database	フォルダー (およびサブフォルダー) のプロジェクトファイルとアーカイブをプロジェクトデータベースに読み込みます
 Reads translations from CSV: first column the source line, one column per language code	CSV から翻訳を読み込みます: 最初の列はソース行、言語コードごとに 1 列
 Redoes the last undone change	最後に元に戻した変更をやり直します
+Reference drawing: its id, or its name if no other has it (default: all)	参照図面：その ID、または他に同じ名前がなければ名前（既定：すべて）
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	この日数より古い履歴を削除します。部品の最新の履歴は残ります (既定: サーバーの設定)
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除

@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use openecraft_panes::app::settings_ui::Section;
+use crate::gestures::MouseAction;
 use egui::{Context, Pos2, RawInput, Rect};
 use openecraft_i18n::Lang;
 

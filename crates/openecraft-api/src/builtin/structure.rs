@@ -439,13 +439,13 @@ fn rename_levels(ctx: &mut Ctx, aspect: Aspect, old: &str, new: &str) -> Result<
     if let Some(id) = row {
         if ctx.apply(TypedOp::RenameSegment { id, before: old.clone(), after: new.clone() }).is_ok() {
             ctx.edit(|prj| {
-                prj.rename_level_devices(aspect, &old, &new, &plan);
+                openecraft_core::ops::rename_level_devices(prj, aspect, &old, &new, &plan);
                 Ok(())
             })?;
             return Ok(plan.count());
         }
     }
-    ctx.edit(|prj| structure::rename(prj, aspect, &old, &new))
+    ctx.edit(|prj| openecraft_core::ops::rename_level(prj, aspect, &old, &new))
 }
 
 fn tidy_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

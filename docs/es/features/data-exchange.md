@@ -55,6 +55,29 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
 
+**Dibujos de referencia** (*Insertar › Dibujo de referencia…*; la sección *Dibujos de
+referencia* de las *Propiedades de la página* y, para un nivel, de la pestaña *Plano en
+papel* del panel *Edificios*): el DXF o DWG de otro oficio – el plano del arquitecto, el
+plano de ventilación – queda atenuado bajo una página o un nivel sin formar parte de
+él. Está vinculado a su archivo (relativo a la carpeta del proyecto cuando el archivo
+está dentro o al lado) y se guarda como copia incrustada, de modo que el proyecto se
+abre en cualquier lugar. Su origen está en un punto de la página y sus milímetros se
+dividen por la escala de la página: el primero en una página sin escala da a la página
+una escala normalizada en la que cabe, los siguientes toman la colocación del primero,
+de modo que todos comparten sus coordenadas. Bajo un nivel, el dibujo está en los
+milímetros del edificio desde su origen y se dibuja en los planos de instalación del
+nivel y en su plano de situación. El nombre, el origen, la escala, el ángulo y lo
+atenuado que se dibuja se cambian en la sección, y cada una de sus capas se muestra u
+oculta, se imprime o no. Cuando el archivo cambió, la sección lo dice: *Recargar* lo
+vuelve a leer (*Insertar › Recargar los dibujos de referencia* todos), la colocación y
+las capas cambiadas se mantienen; *Recargar desde…* lee una nueva revisión de otro
+archivo y vincula ese. La exportación DXF / DWG de una página con la opción `reference`
+escribe la página en las coordenadas de ese dibujo de referencia, sin marco, para que
+el otro oficio la incorpore como referencia externa; `with_reference` añade los propios
+dibujos de referencia en capas propias. La línea de comandos y el servidor MCP tienen
+`add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
+`set_reference_drawing` y `delete_reference_drawing`.
+
 ## Integración empresarial
 
 **Integración empresarial** (*Herramientas › Integración empresarial…*): una capa de

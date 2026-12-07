@@ -165,6 +165,7 @@ Only the projects that match these search terms	Только проекты, с�
 Only this block	Только этот блок
 Only this device	Только это устройство
 Only this further variant (default: the whole macro)	Только этот дополнительный вариант (по умолчанию: весь макрос)
+Only those whose file changed since it was read (default: false)	Только те, чей файл изменился с момента чтения (по умолчанию: false)
 Open (true) or close (false) the registration	Открыть (true) или закрыть (false) регистрацию
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Открыть сам шаблон, чтобы изменить его: заполнители, параметры и условия листов сохраняются (save_project_template сохраняет его)
 Opens a project file or archive (files of older versions are converted)	Открывает файл проекта или архив (файлы старых версий преобразуются)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Файлы проектов через ';'
 Properties to remove, separated by ','	Удаляемые свойства через ','
 Properties to rename (old name: new name)	Переименовываемые свойства (старое имя: новое имя)
 Property {} needs a text or a number	Свойству {} нужен текст или число
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Помещает чертёж DXF или DWG другой специальности под страницу или уровень как опорный чертёж: связан с файлом, хранится как встроенная копия, размещается по началу координат чертежа в масштабе страницы
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Помещает проект, экспорт, экспорт коннектора или локальный файл в хранилище; одноимённый файл в папке получает новую версию (извлекается и возвращается), иначе файл добавляется
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor или Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Считывает файл другой системы (CSV, JSON, список цепей KiCad или документ FreeCAD) с помощью коннектора и выводит изменения; с apply они принимаются (конфликты только с overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Заново читает связанные файлы опорных чертежей: их чертёж заменяется, размещение и переключённые слои сохраняются
 Reads the project files and archives of a folder (and its subfolders) into the project database	Считывает файлы проектов и архивы папки (и её вложенных папок) в базу данных проектов
 Reads translations from CSV: first column the source line, one column per language code	Считывает переводы из CSV: первый столбец – исходная строка, по одному столбцу на код языка
 Redoes the last undone change	Повторяет последнее отменённое изменение
+Reference drawing: its id, or its name if no other has it (default: all)	Опорный чертёж: его id или его имя, если его нет у другого (по умолчанию: все)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Удалить записи истории старше этого числа дней; последняя запись изделия остаётся (по умолчанию: настройка сервера)
 Remove the grants of the user or group (only of this role and scope, if given)	Удалить назначения пользователя или группы (только для этой роли и области, если указаны)
 Remove the parts assigned so far	Удалить ранее назначенные изделия

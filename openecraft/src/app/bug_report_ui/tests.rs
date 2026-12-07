@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 use crate::style::Level;
 
 fn facts() -> ProjectFacts {

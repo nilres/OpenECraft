@@ -11,12 +11,6 @@ use crate::production::{cross_section_mm2, EndTreatment, Ends, Twin};
 use std::fmt::Write;
 pub use crate::model::wiring::{Mark, WiringMark};
 
-impl WiringMark {
-    fn matches(&self, w: &RoutedWire) -> bool {
-        (self.from == w.from && self.to == w.to) || (self.from == w.to && self.to == w.from)
-    }
-}
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Status {
     Open,
@@ -279,6 +273,17 @@ pub fn csv(prj: &Project, ends: &Ends, wiring: &[RoutedWire], order: Order) -> S
         );
     }
     out
+}
+
+/// Behaviour of [`WiringMark`] that needs more than the model.
+pub trait WiringMarkExt {
+    fn matches(&self, w: &RoutedWire) -> bool;
+}
+
+impl WiringMarkExt for WiringMark {
+    fn matches(&self, w: &RoutedWire) -> bool {
+        (self.from == w.from && self.to == w.to) || (self.from == w.to && self.to == w.from)
+    }
 }
 
 #[cfg(test)]

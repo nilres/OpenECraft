@@ -167,3 +167,39 @@ fn adding_a_page_continues_imported_numeric_subpage_names() {
     assert_eq!(run(&mut s,"add_page",json!({"kind":"schematic"})).unwrap()["name"],"21");
     assert_eq!(run(&mut s,"list_pages",json!({})).unwrap()[0]["name"],"20a");
 }
+
+#[test]
+fn reference_drawings_are_linked_reloaded_and_exported_in_their_coordinates() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let dir = temp_dir("reference-drawings");
+    std::fs::create_dir_all(dir.join("architect")).unwrap();
+    let project = dir.join("hall.oec");
+    run(&mut s, "save_project", json!({ "path": project.to_str().unwrap() })).unwrap();
+    // The architect's plan: a DWG of a page of the demo stands in for it.
+    let plan = dir.join("architect").join("plan.dwg");
+    run(&mut s, "export", json!({ "format": "dwg", "page": "2", "path": plan.to_str().unwrap() })).unwrap();
+    let r = run(&mut s, "add_reference_drawing", json!({ "path": plan.to_str().unwrap(), "page": "1" })).unwrap();
+    assert_eq!((r["name"].as_str(), r["path"].as_str()), (Some("plan"), Some("architect/plan.dwg")));
+    assert!(r["elements"].as_u64().unwrap() > 10);
+    let id = r["id"].as_u64().unwrap();
+    assert_eq!(run(&mut s, "list_reference_drawings", json!({ "page": "1" })).unwrap()[0]["id"], id);
+    // Nothing changed: nothing is read again unless asked.
+    assert_eq!(run(&mut s, "reload_reference_drawings", json!({ "changed": true })).unwrap(), json!([]));
+    run(&mut s, "set_reference_drawing", json!({ "reference": "plan", "hide": "*" })).unwrap();
+    // A new revision: another page in its place.
+    run(&mut s, "export", json!({ "format": "dwg", "page": "3", "path": plan.to_str().unwrap() })).unwrap();
+    let reloaded = run(&mut s, "reload_reference_drawings", json!({ "reference": "plan" })).unwrap();
+    assert_eq!(reloaded[0]["id"], id, "{reloaded}");
+    assert_ne!(reloaded[0]["elements"], r["elements"]);
+    let layers = &s.project().unwrap().pages[0].ref_drawings[0].layers;
+    assert!(layers.iter().filter(|l| r["layers"].as_array().unwrap().iter().any(|o| o["name"] == l.name)).all(|l| !l.visible), "hidden layers stay hidden");
+    // The page in the plan's coordinates, for the architect to take in as an external reference.
+    let out = dir.join("electrical.dxf");
+    run(&mut s, "export", json!({ "format": "dxf", "options": "reference=plan", "path": out.to_str().unwrap() })).unwrap();
+    assert!(std::fs::read_to_string(&out).unwrap().contains("ENTITIES"));
+    assert!(run(&mut s, "export", json!({ "format": "dwg", "options": "reference=nothing", "path": out.to_str().unwrap() })).is_err());
+    // A file that is gone is reported, the others are read.
+    std::fs::remove_file(&plan).unwrap();
+    assert!(run(&mut s, "reload_reference_drawings", json!({})).unwrap()[0]["error"].is_string());
+}

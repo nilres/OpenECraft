@@ -160,6 +160,7 @@ Only the projects that match these search terms	仅限与这些搜索条件匹�
 Only this block	仅此块
 Only this device	仅此设备
 Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
+Only those whose file changed since it was read (default: false)	仅限文件自读取后已更改的（默认：false）
 Open (true) or close (false) the registration	开放 (true) 或关闭 (false) 注册
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
 Opens a project file or archive (files of older versions are converted)	打开项目文件或归档（旧版本的文件将被转换）
@@ -195,11 +196,14 @@ Project files, separated by ';'	项目文件，以 ';' 分隔
 Properties to remove, separated by ','	要删除的属性，以 ',' 分隔
 Properties to rename (old name: new name)	要重命名的属性（旧名称: 新名称）
 Property {} needs a text or a number	属性 {} 需要文本或数字
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	将其他专业的 DXF 或 DWG 图纸作为参考图纸放在页或楼层下方：与文件关联，保存为嵌入副本，按图纸原点以页的比例放置
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	将项目、导出、接口导出或本地文件放入 Vault；文件夹中的同名文件将获得新版本（签出后签入），否则添加该文件
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor 或 Admin
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	重新读取参考图纸的关联文件：其图纸被替换，放置和已切换的图层保持不变
 Reads the project files and archives of a folder (and its subfolders) into the project database	将文件夹（及其子文件夹）中的项目文件和归档读入项目数据库
 Reads translations from CSV: first column the source line, one column per language code	从 CSV 读取翻译：第一列为源行，每个语言代码一列
 Redoes the last undone change	恢复上次撤消的更改
+Reference drawing: its id, or its name if no other has it (default: all)	参考图纸：其 ID，若无其他同名则为其名称（默认：全部）
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	删除超过此天数的历史记录；部件的最新记录始终保留（默认：服务器的设置）
 Remove the grants of the user or group (only of this role and scope, if given)	删除用户或组的授权（如已指定，则仅删除该角色和范围的授权）
 Remove the parts assigned so far	移除迄今已分配的部件

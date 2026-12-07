@@ -1,13 +1,6 @@
-//! File › Start, the title screen of the editor: shown at every start (Settings › On
-//! startup) and while no project is open, also from Help › Start page. New projects, the
-//! recent projects beside the demo and the example projects, the projects of the
-//! project server, the tutorial chapters and what is new.
-
 use super::*;
 use crate::commands;
-
-/// Below this width the recent projects and the examples are one column.
-const TWO_COLUMNS: f32 = 720.0;
+pub(crate) use openecraft_panes::app::start_page::*;
 
 impl App {
     pub(super) fn start_page(&mut self, ui: &mut egui::Ui) {

@@ -456,8 +456,7 @@ fn by_text(list: &[Node]) -> Option<Entries<'_>> {
 /// Merges every file of two split projects that come from `base`, like git with the
 /// merge driver: files only one side changed are taken from it. Returns the files and
 /// the conflicts (`<file>: <place>`).
-#[cfg(test)]
-pub(crate) fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
+pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
     let mut out = super::Files::new();
     let mut conflicts = Vec::new();
     let names: BTreeSet<&String> = ours.keys().chain(theirs.keys()).collect();

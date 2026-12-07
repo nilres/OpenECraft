@@ -165,6 +165,7 @@ Only the projects that match these search terms	Numai proiectele care corespund 
 Only this block	Doar acest bloc
 Only this device	Doar acest dispozitiv
 Only this further variant (default: the whole macro)	Doar această variantă suplimentară (implicit: întregul macro)
+Only those whose file changed since it was read (default: false)	Doar cele al căror fișier s-a modificat de la citire (implicit: false)
 Open (true) or close (false) the registration	Deschideți (true) sau închideți (false) înregistrarea
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
 Opens a project file or archive (files of older versions are converted)	Deschide un fișier de proiect sau o arhivă (fișierele versiunilor mai vechi sunt convertite)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Fișiere de proiect, separate prin ';'
 Properties to remove, separated by ','	Proprietăți de eliminat, separate prin ','
 Properties to rename (old name: new name)	Proprietăți de redenumit (nume vechi: nume nou)
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Plasează un desen DXF sau DWG al altei specialități sub o pagină sau un nivel ca desen de referință: legat de fișier, păstrat ca o copie încorporată, plasat după originea desenului la scara paginii
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Plasează în vault proiectul, un export, un export de conector sau un fișier local; un fișier cu același nume din folder primește o versiune nouă (check-out și check-in), altfel fișierul este adăugat
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor sau Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Citește un fișier al altui sistem (CSV, JSON, o listă de conexiuni KiCad sau un document FreeCAD) cu un conector și listează modificările; cu apply sunt preluate (conflictele numai cu overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Citește din nou fișierele legate ale desenelor de referință: desenul lor este înlocuit, plasarea și straturile comutate rămân
 Reads the project files and archives of a folder (and its subfolders) into the project database	Citește fișierele de proiect și arhivele unui folder (și ale subfolderelor sale) în baza de date de proiecte
 Reads translations from CSV: first column the source line, one column per language code	Citește traduceri din CSV: prima coloană este rândul sursă, câte o coloană pentru fiecare cod de limbă
 Redoes the last undone change	Reface ultima modificare anulată
+Reference drawing: its id, or its name if no other has it (default: all)	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are (implicit: toate)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Elimină intrările de istoric mai vechi de atâtea zile; cea mai nouă intrare a unui articol rămâne (implicit: setarea serverului)
 Remove the grants of the user or group (only of this role and scope, if given)	Eliminarea atribuirilor utilizatorului sau grupului (numai pentru acest rol și domeniu, dacă sunt indicate)
 Remove the parts assigned so far	Eliminare articole atribuite până acum

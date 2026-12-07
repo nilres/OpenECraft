@@ -92,6 +92,18 @@ puede dibujar más grande o más pequeño: **Escala** en sus propiedades (o `upd
 con `scale`, de 0,1 a 10) escala sus gráficos y sus puntos de conexión, mientras que sus
 textos conservan su tamaño, para que los símbolos importados encajen en el dibujo; los
 hilos de sus puntos de conexión siguen.
+Un símbolo colocado se puede **sustituir** por otro símbolo de la biblioteca
+(`update_symbol` con `symbol`; en el editor desde el panel *Comandos de plugin*): su
+identificador del equipo, su designación (dirección de PLC, número de borne), su texto
+de función, las designaciones de sus puntos de conexión, las propiedades colocadas y los
+artículos se mantienen, y los hilos de sus puntos de conexión siguen a los del nuevo
+símbolo en su orden. Un símbolo de la biblioteca toma la escala del anterior, salvo que
+su clave indique otra (`user:x@0.5`). Los puntos de conexión que el nuevo símbolo no
+tiene dejan sus hilos abiertos; una definición de función que no encaja con el nuevo
+símbolo se elimina. Los potenciales, puntos de interrupción, nodos de conexión y
+gráficos solo se intercambian con símbolos de su propio tipo, ya que su designación
+nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de biblioteca
+falta no se intercambian.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña

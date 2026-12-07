@@ -165,6 +165,7 @@ Only the projects that match these search terms	Yalnızca bu arama terimleriyle 
 Only this block	Yalnızca bu blok
 Only this device	Yalnızca bu cihaz
 Only this further variant (default: the whole macro)	Yalnızca bu ek varyant (varsayılan: makronun tamamı)
+Only those whose file changed since it was read (default: false)	Yalnızca dosyası okunduktan sonra değişenler (varsayılan: false)
 Open (true) or close (false) the registration	Kaydı aç (true) veya kapat (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Değiştirmek için şablonun kendisini açın: yer tutucular, parametreler ve sayfa koşulları korunur (save_project_template onu kaydeder)
 Opens a project file or archive (files of older versions are converted)	Bir proje dosyasını veya arşivini açar (eski sürümlerin dosyaları dönüştürülür)
@@ -201,12 +202,15 @@ Project files, separated by ';'	';' ile ayrılmış proje dosyaları
 Properties to remove, separated by ','	Kaldırılacak özellikler, ',' ile ayrılmış
 Properties to rename (old name: new name)	Yeniden adlandırılacak özellikler (eski ad: yeni ad)
 Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektirir
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Başka bir disiplinin DXF veya DWG çizimini referans çizimi olarak bir sayfanın veya seviyenin altına koyar: dosyaya bağlı, gömülü kopya olarak saklanır, çizimin kökenine göre sayfanın ölçeğinde yerleştirilir
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Projeyi, bir dışa aktarımı, bir bağlayıcı dışa aktarımını veya yerel bir dosyayı kasaya koyar; klasörde aynı adlı bir dosya varsa yeni bir sürüm alır (kullanıma alınıp iade edilir), aksi halde dosya eklenir
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor veya Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Başka bir sistemin dosyasını (CSV, JSON, bir KiCad net listesi veya bir FreeCAD belgesi) bir bağlayıcıyla okur ve değişiklikleri listeler; apply ile devralınır (çakışmalar yalnızca overwrite ile)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Referans çizimlerinin ilişkilendirilmiş dosyalarını yeniden okur: çizimleri değiştirilir, yerleşim ve değiştirilen katmanlar kalır
 Reads the project files and archives of a folder (and its subfolders) into the project database	Bir klasörün (ve alt klasörlerinin) proje dosyalarını ve arşivlerini proje veritabanına okur
 Reads translations from CSV: first column the source line, one column per language code	Çevirileri CSV'den okur: ilk sütun kaynak satır, dil kodu başına bir sütun
 Redoes the last undone change	Son geri alınan değişikliği yineler
+Reference drawing: its id, or its name if no other has it (default: all)	Referans çizimi: kimliği veya başka hiçbirinde yoksa adı (varsayılan: tümü)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Bu kadar günden eski geçmiş kayıtlarını kaldır; bir parçanın en yeni kaydı kalır (varsayılan: sunucunun ayarı)
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
