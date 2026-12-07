@@ -14,7 +14,9 @@ openecraft-i18n ──┐
 openecraft-fonts ─┤
 openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / openecraft-edz / openecraft-scan
                   ├─► openecraft-base (foundations of the model; i18n, parts)
-                  └─► openecraft-core (re-exports openecraft-base) ─► openecraft-formats (PDF, DWG, 3D exports; + fonts, jt, xt)
+                  │     └─► openecraft-model (the data of a project) ─► openecraft-design (netlist, edits, electrical, PLC, fluid, harness, panel, routing)
+                  └─► openecraft-core (re-exports base, model and design) ─► openecraft-formats (3D exports; + jt, xt), openecraft-pdf, openecraft-dwg
+                           │                                  └─► openecraft-dxf, -epr, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
                            │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
@@ -25,6 +27,7 @@ openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
+openecraft-session ─► openecraft-remote (project server link, start-up projects) ─► openecraft-panes (panes, dialogs and tools outside App) ─► editor
 openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
@@ -77,9 +80,32 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   handlers of the directories live in `openecraft_auth::admin`.
 - Autodesk Vault is a server of another vendor: its requests, answer types and the
   operations of several requests (`Job`: uploads with checkout and check-in, the item
-  lookup) live in `openecraft_client::vault`. The editor (`openecraft/src/vault.rs`) runs
+  lookup) live in `openecraft_client::vault`. The editor (`crates/openecraft-panes/src/vault.rs`) runs
   the jobs in the background, the command line (`cli/src/vault.rs`) blocking; item
   links reach the project through the PLM connector of `openecraft_core::integration`.
+
+## Model and design below `openecraft-core`
+
+`openecraft-model` holds the data of a project: the project, its pages, symbols and symbol
+libraries, object ids, the operation engine and the undo history, structure, identity
+and names of devices, graphics, documents, properties with their schema, block formats,
+translation and the working copy. `openecraft-design` holds the design functions on it:
+netlist and device index, potentials and wire numbers, the edits (`ops`, macros, wire
+routing, the boxes), electrical sizing, protection and short circuit, PLC, fluid, plugs and
+terminal strips, harnesses, panel layout, production and manufacturing, 3D routing,
+climate and building installation. `openecraft-core` re-exports the modules of both, so
+`openecraft_core::panel` and `openecraft_core::model` keep their paths; inside each crate
+a root `use` of the crates below keeps the paths `crate::model`, so the layer table below
+pins the modules wherever they live (`CORE_FAMILY` in `openecraft/src/conventions.rs`).
+
+A data type, its `Default` and its integrity methods (identity, names, structure) live in
+`openecraft-model`. A method of a feature on a model type is an extension trait in the
+crate of the feature (`panel::LayoutExt`, `panel::EnclosureExt`), imported where it is
+called. Code that needs the analysis reaches it through a trait the analysis implements
+(`harness::Wired`) or a hook core installs (`properties::set_cross_reference_text`).
+Tests that need the sample projects or the analysis are integration tests of
+`openecraft-analysis` (`tests/it/model_crate`, `tests/it/design_crate`), named like the
+module they test.
 
 ## Analysis outside `openecraft-core`
 
@@ -249,6 +275,12 @@ refer to each other (the registry kinds take an `&Analysis`).
 
 ## The editor
 
+- The editor binary holds `App`, the `impl App` items of its panes and the composition of
+  the crates: `openecraft-panes` keeps each pane's state, drawing and helpers in
+  `app::<pane>` (beside the editor's `app/<pane>.rs`, which imports them), the file io
+  (`io`) and the windows and tools that need no `App`; `openecraft-remote` keeps the
+  link to a project server. A new pane is written in `openecraft-panes` against the
+  session and its own state (roadmap 2.46); only the joint to the window is `impl App`.
 - `crates/openecraft-session/src/session.rs` holds the document state: the open project, its undo
   history, the analysis (rebuilt after committed changes and language changes, with the
   reports and checks of the registry), the device index, the saved revision and the
@@ -272,7 +304,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   values and the pane *PLC program* edits the program of the project
   (`Project::simulation`, written by the command `set_plc_program`) and lists
   `Simulator::watch`.
-- `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
+- `crates/openecraft-panes/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up
   one; once the store works, it packs and writes on another thread.
@@ -309,7 +341,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   changes routes the session searches the 3D routing on another thread as well
   (`QueryDb::analyse_kept`, `routes_pending`). Without threads (the browser) the work
   is done at once.
-- `openecraft/src/updater.rs` updates the installed editor from the GitHub releases on a
+- `crates/openecraft-panes/src/updater.rs` updates the installed editor from the GitHub releases on a
   thread of its own (`openecraft_client::update`: the latest release, versions, the file
   of an installation, the check against `SHA256SUMS`); `App` only shows its state
   (`app/update_ui.rs`). Nothing in the window waits for the network.
@@ -322,7 +354,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   center, properties, panel layout and wiring panes, and every tool as a `ToolPane`)
   with the default arrangement of each workspace (`egui_tiles`, one tree per
   workspace); `crates/openecraft-shell/src/workspaces.rs` the built-in and saved workspaces.
-  `openecraft/src/insert_center.rs` holds the search, favorites and recently used
+  `crates/openecraft-panes/src/insert_center.rs` holds the search, favorites and recently used
   entries of the Insert center, `crates/openecraft-shell/src/shortcuts.rs` the keys of every command,
   `crates/openecraft-shell/src/gestures.rs` the mouse gestures and modifier keys of the views,
   `crates/openecraft-shell/src/style.rs` the state colours (light and dark, tested for contrast).
@@ -515,6 +547,12 @@ prints and has no limits, and CI does not run it. Results and what follows from 
   features). Roadmap 2.45 did split it: foundations (`openecraft-base`) and the formats
   with `acadrust`, the PDF fonts, `jt` and `xt` (`openecraft-formats`); clean
   `cargo check -p openecraft-core` fell from 21.7 s to the time in the pull request.
+  It then moved the data model (`openecraft-model`), the design functions
+  (`openecraft-design`) and each exchange format into crates of their own, and the
+  editor's panes into `openecraft-panes` and `openecraft-remote`. A debug build of the
+  editor after a one-line change takes 31 s instead of 38 s in the panel layout and
+  37 s instead of 38 s in the model or a pane; the link of the editor takes most of
+  the rest.
 - **Report names.** Since file format 2 pages, report blocks and forms name reports
   by their snake_case name (`ReportId`), so reports of plugins can be report pages.
   `ReportKind` stays the enum of the built-in kinds; files of format 1 are converted

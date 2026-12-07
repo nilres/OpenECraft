@@ -1,6 +1,3 @@
-//! View › Workspaces: the built-in workspaces in their default arrangement, and saving
-//! and restoring the arrangement of the editor (workspace, panes and ribbon).
-
 use super::*;
 use crate::workspaces::{self, Layout};
 

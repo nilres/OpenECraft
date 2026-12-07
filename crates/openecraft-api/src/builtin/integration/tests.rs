@@ -48,7 +48,7 @@ fn a_kicad_board_is_added_as_a_device() {
 
 #[test]
 fn the_status_lists_page_links_by_page_and_older_links_apart() {
-    use openecraft_core::integration::DocLink;
+    use openecraft_integration::integration::DocLink;
     let mut s = new_session();
     let prj = s.project_mut().unwrap();
     let id = prj.new_id();

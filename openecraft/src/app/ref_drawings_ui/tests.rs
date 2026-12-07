@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::Project;
 
 /// A floor plan of another trade: one wall on the layer WALLS, 10 m long.
 fn plan() -> String {

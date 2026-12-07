@@ -1,4 +1,6 @@
-use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_core::frame::{Paper, PlotFrame};
 use egui::{Context, Pos2, RawInput, Rect};
 
 #[test]

@@ -2,21 +2,22 @@
 name = "openecraft-formats"
 version.workspace = true
 edition = "2021"
-description = "Output and exchange formats of OpenECraft with heavy dependencies (PDF with its fonts, DWG, glTF / STEP / IGES / IFC / JT / Parasolid exports) and their registry entries, kept out of openecraft-core so that a server that draws nothing builds without them"
+description = "The 3D exchange exports of OpenECraft (glTF / STEP / IGES / IFC / JT / Parasolid) and the registry entries of all built-in exports and importers, the format crates among them; kept out of openecraft-core so that a server that draws nothing builds without them"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
 openecraft-core = { path = "../openecraft-core" }
 openecraft-i18n = { path = "../openecraft-i18n" }
-openecraft-fonts = { path = "../openecraft-fonts" }
 openecraft-jt = { path = "../openecraft-jt" }
 openecraft-xt = { path = "../openecraft-xt" }
-miniz_oxide = "0.8"
+openecraft-aml = { path = "../openecraft-aml" }
+openecraft-dwg = { path = "../openecraft-dwg" }
+openecraft-epr = { path = "../openecraft-epr" }
+openecraft-freecad = { path = "../openecraft-freecad" }
+openecraft-harness-formats = { path = "../openecraft-harness-formats" }
+openecraft-kicad = { path = "../openecraft-kicad" }
+openecraft-pdf = { path = "../openecraft-pdf" }
 serde_json = "1"
-png = "0.18"
-# The Ubuntu font of egui (bytes only), embedded in PDF files for text beyond WinAnsi.
-epaint_default_fonts = "0.37"
-acadrust = { version = "0.6.6", default-features = false }
 
 [dev-dependencies]
 openecraft-analysis = { path = "../openecraft-analysis" }

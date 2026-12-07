@@ -1,24 +1,7 @@
-//! Files of the editor: saving, exports through the registry, imports of the files the
-//! user opens (projects, parts, libraries, drawings, tables, …).
-
 use super::*;
 use crate::jobs::{Job, Outcome};
 use openecraft_ui::part_editor as pe;
-
-/// What an export or import on another thread brings back.
-pub(super) enum Done {
-    /// The file name, the file type (title and extension) and the content.
-    Export { name: String, title: String, extension: String, out: Result<Vec<u8>, String> },
-    /// A model file read for the part it was chosen for.
-    Model { name: String, model: Result<pe::Model, String> },
-    /// Parts read from a parts file; `merge`: EPLAN data (EDZ, parts XML, enclosure
-    /// package), merged into the parts already known.
-    Parts { list: Result<Vec<parts::Part>, String>, merge: bool, source: openecraft_edz::report::Source },
-    /// The sheets of a floor plan for a level (its id).
-    FloorPlan { level: u64, name: String, sheets: Result<Vec<openecraft_scan::Sheet>, String> },
-    /// Drawing files read for reference drawings.
-    RefDrawings(Vec<super::ref_drawings_ui::Reading>),
-}
+pub(crate) use openecraft_panes::app::files::*;
 
 impl App {
     pub(super) fn suggested_name(&self, ext: &str) -> String {
@@ -589,7 +572,7 @@ impl App {
                 }
             }
             Purpose::Macros => self.import_macros(ctx, &loaded.text()),
-            Purpose::Symbols if openecraft_core::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
+            Purpose::Symbols if openecraft_kicad::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
             Purpose::Symbols => match openecraft_core::symlib::SymbolLibrary::from_json(&loaded.text()) {
                 Ok(lib) => {
                     let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, lib);
@@ -653,7 +636,7 @@ impl App {
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match openecraft_core::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
+                match openecraft_pdf::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
@@ -914,8 +897,8 @@ impl App {
     pub(super) fn import_drawing(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let description = name.rsplit_once('.').map(|x| x.0).unwrap_or(name).to_string();
-        let is_dwg = openecraft_formats::dwg::is_dwg(&loaded.bytes);
-        match openecraft_formats::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
+        let is_dwg = openecraft_dwg::dwg::is_dwg(&loaded.bytes);
+        match openecraft_dwg::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
             Ok(r) => {
                 self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
@@ -936,7 +919,7 @@ impl App {
     /// in KiCad.
     fn import_kicad_symbols(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let file = io::short_name(&loaded.name);
-        match openecraft_core::kicad::sym::import(&loaded.text(), file.rsplit_once('.').map_or(file, |x| x.0)) {
+        match openecraft_kicad::kicad::sym::import(&loaded.text(), file.rsplit_once('.').map_or(file, |x| x.0)) {
             Ok(symbols) => {
                 let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, openecraft_core::symlib::SymbolLibrary { symbols });
                 self.symed.open = true;
@@ -948,8 +931,8 @@ impl App {
 
     /// The board of a KiCad netlist as a device on a new page after the current one.
     pub(super) fn import_kicad_board(&mut self, ctx: &egui::Context, loaded: &Loaded) {
-        let opts = openecraft_core::kicad::board::Options { after: self.session.page, ..Default::default() };
-        match openecraft_core::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_core::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
+        let opts = openecraft_kicad::kicad::board::Options { after: self.session.page, ..Default::default() };
+        match openecraft_kicad::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_kicad::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
             Ok(r) => {
                 self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
@@ -960,39 +943,5 @@ impl App {
     }
 }
 
-/// Runs the exporter `e` on the project with its texts in `lang` (and an analysis in
-/// that language).
-fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openecraft_api::Exporter, lang: &str, args: &Map<String, serde_json::Value>) -> Result<openecraft_api::Export, String> {
-    translation::with_language(prj, lang, |prj| {
-        let mut an = Analysis::build(prj);
-        an.set_reports(reports);
-        (e.run)(prj, &an, &Args(args))
-    })
-}
-
-/// The message for an opened project file. The original of a converted file stays as
-/// `<file>.format<N>.bak` (an archive is never overwritten, so it needs none); a
-/// backup that fails is told, because the next save replaces the only original.
-pub(super) fn opened_note(name: &str, bytes: &[u8], conv: &openecraft_core::archive::Conversion, is_archive: bool) -> String {
-    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(name)));
-    if is_archive {
-        return note;
-    }
-    let path = std::path::Path::new(name);
-    let backup = if openecraft_core::store::layout::is_manifest(path) { openecraft_core::store::layout::backup_original(path, conv) } else { openecraft_core::archive::backup_original(path, bytes, conv) };
-    match backup {
-        Ok(Some(b)) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
-        Ok(None) => note,
-        Err(e) => tr_fmt!("{} (the original could not be kept: {})", note, e),
-    }
-}
-
-/// The extension Save suggests: a project folder (`.oecproj`, saved per operation) on the
-/// desktop for a new project and for a project folder, the single file elsewhere (the web
-/// editor downloads one file) and for a project opened from a file.
-pub(super) fn save_ext(file_name: Option<&str>, in_place: bool) -> &'static str {
-    let folder = file_name.is_none_or(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)));
-    if folder && in_place { openecraft_core::store::layout::EXT } else { PROJECT_EXT }
-}
 #[cfg(test)]
 mod tests;

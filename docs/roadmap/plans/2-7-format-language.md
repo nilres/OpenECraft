@@ -134,7 +134,7 @@ Each PR is mergeable alone and keeps every existing test green.
   the renamed name in the formats that read it. API: `define_property` takes `format`; new command `eval_format`
   (object, text: value, steps, reads, errors) in `crates/openecraft-api/src/builtin/properties.rs`, so CLI and MCP get
   it. Definition level only.
-- Files: `crates/openecraft-core/src/block_format.rs` (+ `tests.rs`), `model/properties.rs`, `properties.rs`,
+- Files: `crates/openecraft-model/src/block_format.rs` (+ `tests.rs`), `model/properties.rs`, `properties.rs`,
   `schema.rs`, `builtin/properties.rs` (+ tests), `CORE_RULES` row.
 - Tests: the rename done-when test (custom property, rename, value and text, save and reload); cycle A reads B reads A
   gives an error on both, not a hang; over-budget through `properties::get` and through `Plugins`; unknown ID after

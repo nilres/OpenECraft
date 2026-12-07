@@ -1,7 +1,3 @@
-//! The Messages pane (the messages of the project check as a sortable table with
-//! filters, accepting, levels) and the check settings (checks switched off, changed
-//! levels, accepted messages).
-
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::model::natural_cmp;
@@ -12,44 +8,7 @@ use openecraft_core::checks;
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::checks::Level;
 use egui::RichText;
-
-pub struct CheckUi {
-    pub show_settings: bool,
-    errors: bool,
-    warnings: bool,
-    notes: bool,
-    accepted: bool,
-    current_page: bool,
-    filter: String,
-    /// Column sorted by and descending.
-    sort: (usize, bool),
-}
-
-impl Default for CheckUi {
-    fn default() -> Self {
-        CheckUi { show_settings: false, errors: true, warnings: true, notes: true, accepted: false, current_page: false, filter: String::new(), sort: (0, false) }
-    }
-}
-
-fn level_title(l: Level) -> &'static str {
-    match l {
-        Level::Error => tr("Error"),
-        Level::Warning => tr("Warning"),
-        Level::Info => tr("Note"),
-        Level::Off => tr("Off"),
-    }
-}
-
-enum Action {
-    Jump(usize, u64),
-    /// A message of the panel layout checks: the layout view comes to the front.
-    ShowLayout,
-    Accept(Issue, bool),
-    Level(String, Option<Level>),
-    Disable(String),
-    /// The AI assistant explains the message.
-    Ask(Issue),
-}
+pub(crate) use openecraft_panes::app::check_ui::*;
 
 impl App {
     /// The Messages pane: the messages of the project check as a table with filters;
