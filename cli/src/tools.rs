@@ -197,6 +197,13 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
             out.insert("warning".into(), warning.into());
             Ok(Value::Object(out))
         }
+        // A list or a plain value goes under `result`, so that the warning is not dropped.
+        (Ok(value), Some(warning)) => {
+            let mut out = Map::new();
+            out.insert("result".into(), value);
+            out.insert("warning".into(), warning.into());
+            Ok(Value::Object(out))
+        }
         (result, _) => result,
     }
 }

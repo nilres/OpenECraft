@@ -362,3 +362,22 @@ fn a_split_project_of_an_older_format_keeps_its_whole_folder_when_upgraded() {
     assert!(before.iter().any(|(p, _)| p.starts_with("pages")));
     assert_ne!(relative_bytes(&dir.join("plant")), before);
 }
+
+#[test]
+fn a_change_answered_by_a_list_still_says_that_it_is_not_written() {
+    let dir = temp_dir("project-older-list");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
+    drop(s);
+    make_older(&dir.join("plant").join("project.json"));
+    let before = relative_bytes(&dir.join("plant"));
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    // The command answers with a list: it goes under `result`, beside the warning.
+    let out = run(&mut s, "safety_functions", json!({ "set": { "name": "SF1", "required": "C" } })).unwrap();
+    assert!(out["warning"].as_str().unwrap().contains("upgrade"), "{out}");
+    assert_eq!(out["result"][0]["name"], "SF1", "{out}");
+    assert_eq!(relative_bytes(&dir.join("plant")), before);
+}

@@ -329,3 +329,25 @@ fn an_older_project_folder_is_converted_in_place_and_then_written() {
     assert_eq!(s.project().unwrap().info.company, "ACME");
     assert_eq!(openecraft_core::store::layout::project_key(&manifest), id);
 }
+
+#[test]
+fn an_older_archive_converted_in_place_is_kept_first() {
+    let dir = temp_dir("mgmt-convert-archive");
+    let mut zip = openecraft_core::zip::ZipWriter::new("2024-01-01");
+    zip.add("project.oec", OLD.as_bytes());
+    let old = zip.finish();
+    let file = dir.join("old.oecz");
+    std::fs::write(&file, &old).unwrap();
+    let mut s = session();
+    let out = run(&mut s, "convert_project", json!({ "path": file.display().to_string(), "format": "oecz" })).unwrap();
+    assert_eq!(out["from"].as_u64(), Some(0));
+    assert_eq!(std::fs::read(dir.join("old.oecz.format0.bak")).unwrap(), old);
+    assert_ne!(std::fs::read(&file).unwrap(), old);
+    // Converted into a project file beside it, the archive stays as it is and needs no backup.
+    let other = dir.join("other.oecz");
+    std::fs::write(&other, &old).unwrap();
+    run(&mut s, "convert_project", json!({ "path": other.display().to_string() })).unwrap();
+    assert_eq!(std::fs::read(&other).unwrap(), old);
+    assert!(dir.join("other.oec").is_file());
+    assert!(!dir.join("other.oecz.format0.bak").exists());
+}

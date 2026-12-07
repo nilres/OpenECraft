@@ -261,10 +261,6 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
     }
-    // The converted file may replace the original: keep that as a backup.
-    if !is_archive {
-        crate::session::backup_original(path, &conv)?;
-    }
     let output = match (a.str("output"), format) {
         (Some(o), _) => PathBuf::from(o),
         // A split project gets a folder of its own, named like the file.
@@ -285,6 +281,11 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, None) if is_archive => path.with_extension("oec"),
         (None, None) => path.to_path_buf(),
     };
+    // The converted file may replace the original: keep that as a backup (an archive
+    // only when it is written over in place).
+    if !is_archive || crate::session::same_file(&output, path) {
+        crate::session::backup_original(path, &conv)?;
+    }
     let by_extension = || output.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     match format.map(String::from).unwrap_or_else(by_extension).as_str() {
         INDEX_EXT => {
