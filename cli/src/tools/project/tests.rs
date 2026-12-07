@@ -381,3 +381,16 @@ fn a_change_answered_by_a_list_still_says_that_it_is_not_written() {
     assert_eq!(out["result"][0]["name"], "SF1", "{out}");
     assert_eq!(relative_bytes(&dir.join("plant")), before);
 }
+
+#[test]
+fn set_project_info_writes_a_setting_as_set_setting_does() {
+    use openecraft_core::settings::{project_values, WARN_MOVED};
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Old" })).unwrap();
+    assert!(run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "maybe" } })).is_err());
+    assert!(project_values(s.project().unwrap()).is_empty(), "a value the setting refuses is not stored");
+    // A project of an older file: the field goes with the value removed.
+    s.legacy_mut().unwrap().wire_settings.warn_moved = true;
+    run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "" } })).unwrap();
+    assert!(project_values(s.project().unwrap()).get(WARN_MOVED).is_none());
+}

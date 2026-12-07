@@ -81,3 +81,24 @@ fn the_warning_of_an_older_scheme_file_becomes_the_setting() {
     assert!(!b.wire_settings.warn_moved);
     assert_eq!(openecraft_core::settings::project_values(&b).get(openecraft_core::settings::WARN_MOVED).map(String::as_str), Some("true"));
 }
+
+#[test]
+fn a_scheme_with_an_unknown_or_refused_setting_is_taken_whole_or_not_at_all() {
+    use openecraft_core::settings::{get_bool, project_values, WARN_MOVED};
+    let mut b = Project::default();
+    // A newer version's further setting is left out; a JSON yes / no is read as level files read it.
+    let taken = apply(&mut b, r#"{ "wire_colors": true, "settings": { "project.newer": "x", "project.warn_moved": true } }"#).unwrap();
+    assert!(taken.contains(&"Settings") && b.wire_colors && get_bool(&b, WARN_MOVED));
+    let before = b.clone();
+    assert!(apply(&mut b, r#"{ "wire_colors": false, "settings": { "warn_moved": "maybe" } }"#).is_err());
+    assert_eq!(b, before, "nothing taken from a scheme with a refused value");
+    assert_eq!(project_values(&b).get(WARN_MOVED).map(String::as_str), Some("true"));
+}
+
+#[test]
+fn an_older_scheme_with_warn_moved_off_turns_it_off() {
+    let mut b = Project::default();
+    openecraft_core::settings::set(&mut b, openecraft_core::settings::WARN_MOVED, "true").unwrap();
+    apply(&mut b, r#"{ "wire_settings": { "warn_moved": false } }"#).unwrap();
+    assert!(!openecraft_core::settings::get_bool(&b, openecraft_core::settings::WARN_MOVED));
+}

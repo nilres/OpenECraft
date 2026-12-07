@@ -43,7 +43,7 @@ pub struct SettingsScheme {
     pub default_layers: Option<DefaultLayers>,
     /// The project's values of the settings (`crate::settings`), by key.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub settings: Option<BTreeMap<String, String>>,
+    pub settings: Option<BTreeMap<String, serde_json::Value>>,
 }
 
 /// The settings of the project as a scheme file (JSON).
@@ -62,7 +62,7 @@ pub fn export(prj: &Project) -> String {
         message_levels: Some(prj.check_settings.levels.clone()),
         layers: Some(prj.layers.clone()),
         default_layers: Some(prj.default_layers.clone()),
-        settings: Some(crate::settings::project_values(prj)),
+        settings: Some(crate::settings::project_values(prj).into_iter().map(|(k, v)| (k, v.into())).collect()),
     };
     serde_json::to_string_pretty(&s).unwrap_or_default()
 }
@@ -81,6 +81,16 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         return Err(tr_fmt!("Not a settings scheme: {}", "JSON object expected"));
     }
     let s: SettingsScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Not a settings scheme: {}", e))?;
+    // The settings are checked before anything is taken, so a value they refuse leaves the
+    // project as it was; keys that are no setting are left out (a newer program may have
+    // written them), as unknown parts of the file are.
+    let file_settings = s.settings;
+    let mut settings = Vec::new();
+    for (key, v) in file_settings.clone().unwrap_or_default() {
+        if let Some(d) = crate::settings::def(&key) {
+            settings.push((d.key.as_str(), d.check(&crate::settings::value_text(v))?));
+        }
+    }
     let mut taken = Vec::new();
     if let Some(v) = s.wire_numbering {
         prj.wire_numbering = v;
@@ -101,8 +111,9 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
     if let Some(v) = s.wire_settings {
         let warn_moved = v.warn_moved;
         prj.wire_settings = v;
-        if warn_moved {
-            crate::settings::set(prj, crate::settings::WARN_MOVED, "true")?;
+        // A file of an older version has the setting in this field alone, off as well as on.
+        if file_settings.is_none() {
+            crate::settings::set(prj, crate::settings::WARN_MOVED, if warn_moved { "true" } else { "false" })?;
         }
         taken.push(tr_const!("Wire crossings and connections"));
     }
@@ -141,9 +152,9 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         prj.default_layers = v;
     }
     // After the wire settings: a value of the file wins over the field of older versions.
-    if let Some(v) = s.settings.filter(|v| !v.is_empty()) {
-        for (key, value) in v {
-            crate::settings::set(prj, &key, &value)?;
+    if !settings.is_empty() {
+        for (key, value) in settings {
+            crate::settings::set(prj, key, &value)?;
         }
         taken.push(tr_const!("Settings"));
     }

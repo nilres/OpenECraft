@@ -297,7 +297,8 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let info = &mut s.legacy_mut()?.info;
+    let prj = s.legacy_mut()?;
+    let info = &mut prj.info;
     for (name, field) in [
         ("name", &mut info.name),
         ("description", &mut info.description),
@@ -320,9 +321,18 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
                 Value::Null => String::new(),
                 _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
             };
+            // A setting is checked as `set_setting` checks it, before a property is written.
+            if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
+                d.check(&text)?;
+            }
             values.push((k.clone(), text));
         }
         for (k, v) in values {
+            if openecraft_core::settings::defs().any(|d| d.key == k) {
+                openecraft_core::settings::set(prj, &k, &v)?;
+                continue;
+            }
+            let info = &mut prj.info;
             match v.trim() {
                 "" => info.properties.remove(&k),
                 _ => info.properties.insert(k, v),
