@@ -773,7 +773,7 @@ fn join_folder(files: &crate::storage::Files) -> Project {
 
 #[test]
 fn two_branches_that_change_different_parts_merge_cleanly() {
-    let base = crate::storage::with_odd_parts();
+    let base = crate::storage::with_odd_parts(demo_project());
     let n = base.parts.len();
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     ours.parts[n - 7].description = "Ours".into();

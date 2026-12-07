@@ -411,10 +411,9 @@ pub(crate) fn old_parts(files: &mut Files) {
     files.insert(order_file, canonical(&old).unwrap());
 }
 
-/// The demo with parts whose numbers need escaping and two that differ only in case.
+/// `prj` with parts whose numbers need escaping and two that differ only in case.
 #[cfg(test)]
-pub(crate) fn with_odd_parts() -> Project {
-    let mut prj = crate::sample::demo_project();
+pub(crate) fn with_odd_parts(mut prj: Project) -> Project {
     for number in ["SIE.3RT2015-1BB41", "SIE.3rt2015-1bb41", "PXC.A/B:C", "CON", "NUL.AUX.1", "X.trailing.", "NODOT"] {
         prj.parts.push(openecraft_parts::Part { number: number.into(), description: format!("Part {number}"), ..Default::default() });
     }

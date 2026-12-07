@@ -1655,7 +1655,7 @@ fn part_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
 #[test]
 fn old_part_files_of_layout_8_are_converted_on_load_and_written_by_number() {
     use crate::store::ProjectStore;
-    let prj = storage::with_odd_parts();
+    let prj = storage::with_odd_parts(demo_project());
     // A save writes the part files by their numbers and removes those of the older names.
     let dir = temp_dir("layout-8-save").join("plant");
     let (manifest, new) = layout_8_folder(&dir, &prj);

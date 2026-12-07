@@ -363,7 +363,7 @@ fn an_item_is_named_by_its_name_or_else_by_its_key() {
 
 #[test]
 fn the_library_file_of_a_part_has_the_name_of_its_part_file_and_holds_it() {
-    let prj = storage::with_odd_parts();
+    let prj = storage::with_odd_parts(demo_project());
     let files = storage::split(&prj).unwrap();
     let mut moved = files.clone();
     extract(&mut moved).unwrap();
@@ -383,7 +383,7 @@ fn the_library_file_of_a_part_has_the_name_of_its_part_file_and_holds_it() {
 #[test]
 fn library_files_of_parts_by_their_older_names_are_read() {
     // A folder of layout 8 named the library file of a part as its record file of split layout 5.
-    let prj = storage::with_odd_parts();
+    let prj = storage::with_odd_parts(demo_project());
     let old = layout_8_files(&prj);
     let part = &prj.parts[0].number;
     let name = storage::old_part_path(part).rsplit('/').next().unwrap().to_string();

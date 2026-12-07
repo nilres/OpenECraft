@@ -928,7 +928,7 @@ fn removing_the_last_cable_of_a_range_keeps_its_group_file_empty() {
 
 #[test]
 fn a_part_file_is_named_by_its_number_and_holds_it_exactly() {
-    let prj = with_odd_parts();
+    let prj = with_odd_parts(demo_project());
     let files = split(&prj).unwrap();
     for part in &prj.parts {
         let path = format!("data/parts/{}.json", part_file::stem(&part.number));
@@ -947,7 +947,7 @@ fn a_part_file_is_named_by_its_number_and_holds_it_exactly() {
 
 #[test]
 fn the_number_of_a_part_is_read_from_its_file_not_its_name() {
-    let prj = with_odd_parts();
+    let prj = with_odd_parts(demo_project());
     let mut files = split(&prj).unwrap();
     // A file renamed by hand and left out of the order is read with the number it holds.
     let content = files.remove("data/parts/SIE/3RT2015-1BB41.json").unwrap();
@@ -970,7 +970,7 @@ fn the_number_of_a_part_is_read_from_its_file_not_its_name() {
 #[test]
 fn old_part_files_of_layout_5_are_converted_on_load() {
     // Layout 5 named a part file by its number cut to safe characters and a hash, in 16 folders.
-    let prj = with_odd_parts();
+    let prj = with_odd_parts(demo_project());
     let old = layout_5_files(&prj);
     let part = &prj.parts.last().unwrap().number;
     assert!(old.contains_key(&old_part_path(part)) && !old.keys().any(|path| path.starts_with("data/parts/_/")));
