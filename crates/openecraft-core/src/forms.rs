@@ -4,7 +4,7 @@
 //! own title blocks and share them as files; report forms choose the columns, their
 //! order and the rows per report page.
 
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
 use crate::model::{PageKind, Project, ReportId, ReportKind};
 use crate::params::Text;
@@ -917,6 +917,21 @@ pub fn report_columns(form: Option<&ReportForm>, headers: &[Text]) -> Vec<usize>
     } else {
         chosen
     }
+}
+
+/// Moves the shown report column `column` before the shown column `before` (`None`: to the
+/// end of the shown ones); hidden columns stay hidden, as their order is not stored. The
+/// form keeps no list when all columns are shown in the order of the headers.
+pub fn move_report_column(form: &mut ReportForm, headers: &[Text], column: &str, before: Option<&str>) -> Result<(), String> {
+    let mut shown = report_columns(Some(form), headers);
+    let at = |name: &str| shown.iter().position(|&c| header_matches(&headers[c], name)).ok_or_else(|| tr_fmt!("{} is not a column of the report", name));
+    let i = at(column)?;
+    let before = before.map(at).transpose()?;
+    if crate::model::move_in_list(&mut shown, i, before) {
+        let all_in_order = shown.len() == headers.len() && shown.iter().enumerate().all(|(i, c)| i == *c);
+        form.columns = if all_in_order { Vec::new() } else { shown.iter().map(|&c| headers[c].to_string()).collect() };
+    }
+    Ok(())
 }
 
 /// The value a form stores for a header (by key or any of its translations).

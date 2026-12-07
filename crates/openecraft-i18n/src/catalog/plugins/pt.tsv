@@ -138,6 +138,8 @@ Colour as #RRGGBB	Cor como #RRGGBB
 Column and row strips	Faixas de colunas e linhas
 Column mapping {field code: column name}	Mapeamento de colunas {código do campo: nome da coluna}
 Column name, e.g. Description	Nome da coluna, por exemplo, Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coluna a mover: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Coluna antes da qual colocá-la; sem ela: no final
 Columns of the pattern	Colunas do padrão
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colunas, separadas por vírgula: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Estrutura condutora que precisa de equipotencialização
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Altura de mont
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plano de montagem: seu nome ou seu número no armário (1 é o primeiro)
 Mounting plate size as width and height; empty object restores the centred plate	Tamanho da placa de montagem como largura e altura; um objeto vazio restaura a placa centralizada
 Mounting size must contain a positive width and height	O tamanho de montagem deve conter largura e altura positivas
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Move uma coluna de um esquema de etiquetagem para antes de outra coluna; a marcação exportada segue esta ordem
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Move um ponto de passagem da rota de um fio, cabo ou tubo; o roteamento informa um erro onde a rota não pode passar por ele
 Moves a core of a cable before another core; wires keep their cores	Move uma veia de um cabo para antes de outra veia; os fios mantêm suas veias
 Moves a layer before another layer; the order is the one of the layer list	Move uma camada para antes de outra camada; a ordem é a da lista de camadas
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nom
 Name of the prompt	Nome do prompt
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
+Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)
 Name of the segment	Nome do segmento
 Name of the title block	Nome do selo
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)

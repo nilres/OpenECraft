@@ -2302,6 +2302,7 @@ yellow	keltainen
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a busbar machine	{} ei ole kiskontyöstökone
+{} is not a column of the report	{} ei ole raportin sarake
 {} is not a name	{} ei ole nimi
 {} is not a number	{} ei ole luku
 {} is not a property of {}	{} ei ole kohteen {} ominaisuus

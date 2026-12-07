@@ -138,6 +138,8 @@ Colour as #RRGGBB	Цвет в виде #RRGGBB
 Column and row strips	Полосы столбцов и строк
 Column mapping {field code: column name}	Сопоставление столбцов {код поля: имя столбца}
 Column name, e.g. Description	Имя столбца, например Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Перемещаемый столбец: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Столбец, перед которым его поставить; без него: в конец
 Columns of the pattern	Столбцы массива
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Высота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Перемещает столбец схемы маркировки перед другим столбцом; экспорт маркировки следует этому порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Перемещает опорную точку трассы провода, кабеля или трубки; прокладка сообщает об ошибке, если трассу нельзя провести через неё
 Moves a core of a cable before another core; wires keep their cores	Перемещает жилу кабеля перед другой жилой; провода сохраняют свои жилы
 Moves a layer before another layer; the order is the one of the layer list	Перемещает слой перед другим слоем; порядок — это порядок списка слоёв
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	И�
 Name of the prompt	Имя промпта
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
+Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)
 Name of the segment	Имя сегмента
 Name of the title block	Имя основной надписи
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)

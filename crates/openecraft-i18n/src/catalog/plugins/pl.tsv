@@ -138,6 +138,8 @@ Colour as #RRGGBB	Kolor jako #RRGGBB
 Column and row strips	Paski kolumn i wierszy
 Column mapping {field code: column name}	Mapowanie kolumn {field code: column name}
 Column name, e.g. Description	Nazwa kolumny, np. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolumna do przesunięcia: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Kolumna, przed którą ją umieścić; bez niej: na końcu
 Columns of the pattern	Kolumny wzoru
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolumny, rozdzielone przecinkami: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Rama przewodząca wymagająca połączeń wyrównawczych
@@ -568,6 +570,7 @@ Mounting height above the floor in mm (default: that of the part)	Wysokość mon
 Mounting plane: its name or its number in the cabinet (1 is the first)	Płaszczyzna montażowa: jej nazwa lub numer w szafie (1 to pierwsza)
 Mounting plate size as width and height; empty object restores the centred plate	Rozmiar płyty montażowej jako szerokość i wysokość; pusty obiekt przywraca wyśrodkowaną płytę
 Mounting size must contain a positive width and height	Rozmiar montażowy musi zawierać dodatnią szerokość i wysokość
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Przesuwa kolumnę schematu oznaczania przed inną kolumnę; eksportowane oznaczenia mają tę kolejność
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Przesuwa punkt pośredni trasy przewodu, kabla lub węża; prowadzenie zgłasza błąd, gdy trasa nie może przez niego przejść
 Moves a core of a cable before another core; wires keep their cores	Przenosi żyłę kabla przed inną żyłę; przewody zachowują swoje żyły
 Moves a layer before another layer; the order is the one of the layer list	Przenosi warstwę przed inną warstwę; kolejność jest kolejnością listy warstw
@@ -600,6 +603,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Naz
 Name of the prompt	Nazwa promptu
 Name of the safety function to remove	Nazwa funkcji bezpieczeństwa do usunięcia
 Name of the scenario	Nazwa scenariusza
+Name of the scheme (empty: the selected one)	Nazwa wzorca (puste: wybrany)
 Name of the segment	Nazwa segmentu
 Name of the title block	Nazwa tabliczki rysunkowej
 Name of the title block (with page_type: empty removes the choice)	Nazwa tabliczki (z page_type: pusta usuwa wybór)

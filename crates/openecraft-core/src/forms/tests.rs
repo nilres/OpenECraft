@@ -597,3 +597,55 @@ fn narrow_lettering_and_widths_of_the_drawn_font() {
     draw_at(&mut d, &Form { name: "x".into(), items: vec![text("A", 0.0, 0.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
     assert!(d.styled.is_empty());
 }
+
+fn three() -> Vec<Text> {
+    ["Tag", "Name", "Part"].map(Text::Borrowed).to_vec()
+}
+
+#[test]
+fn moving_a_report_column_keeps_the_hidden_ones_hidden() {
+    let mut f = ReportForm { columns: vec!["Tag".into(), "Part".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Part", Some("Tag")).unwrap();
+    assert_eq!(f.columns, vec!["Part", "Tag"]);
+    assert_eq!(report_columns(Some(&f), &three()), vec![2, 0]);
+    // A hidden column is no shown one to move or to move before.
+    assert!(move_report_column(&mut f, &three(), "Name", None).is_err());
+    assert!(move_report_column(&mut f, &three(), "Tag", Some("Name")).is_err());
+}
+
+#[test]
+fn moving_when_all_columns_are_shown_stores_an_explicit_order() {
+    let mut f = ReportForm::default();
+    move_report_column(&mut f, &three(), "Part", Some("Tag")).unwrap();
+    assert_eq!(f.columns, vec!["Part", "Tag", "Name"]);
+}
+
+#[test]
+fn moving_back_to_header_order_clears_the_columns() {
+    let mut f = ReportForm { columns: vec!["Name".into(), "Tag".into(), "Part".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Name", Some("Part")).unwrap();
+    assert!(f.columns.is_empty());
+    // A part of the columns in header order stays a list: it hides the others.
+    let mut f = ReportForm { columns: vec!["Part".into(), "Tag".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Part", None).unwrap();
+    assert_eq!(f.columns, vec!["Tag", "Part"]);
+}
+
+#[test]
+fn a_moved_report_column_survives_save_and_reload() {
+    let mut prj = Project::default();
+    let mut form = ReportForm::default();
+    move_report_column(&mut form, &three(), "Name", Some("Tag")).unwrap();
+    prj.forms.schemes.push(ReportScheme { name: "Workshop".into(), kind: ReportKind::DeviceList.into(), form });
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(report_columns(Some(&back.forms.schemes[0].form), &three()), vec![1, 0, 2]);
+}
+
+#[test]
+fn move_before_an_unknown_column_is_refused() {
+    let mut f = ReportForm::default();
+    let e = move_report_column(&mut f, &three(), "Tag", Some("Colour")).unwrap_err();
+    assert!(e.contains("Colour"), "{e}");
+    assert!(move_report_column(&mut f, &three(), "Colour", None).is_err());
+    assert!(f.columns.is_empty());
+}

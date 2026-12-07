@@ -297,7 +297,6 @@ Building {} at x {} m, z {} m	건물 {} 위치 x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	건물 {} 위치 x {} m, z {} m, {}° 회전
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	건물 {} 위치 x {} m, z {} m, {}° 회전: 부지 경계 밖에 있습니다
 Built-in frames cannot be changed; copy one to adapt it.	기본 제공 프레임은 변경할 수 없습니다. 수정하려면 복사하세요.
-Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Built-in title blocks are read only – use “Copy as new” to make your own.	기본 제공 표제란은 읽기 전용입니다. 고유 표제란을 만들려면 “새로 복사”를 사용하세요.
 Bundle Ø	번들 Ø
 Bus	버스
@@ -1380,6 +1379,7 @@ Move left	왼쪽으로 이동
 Move left in the 3D view (held)	3D 보기에서 왼쪽으로 이동(누른 채로)
 Move page down	페이지를 아래로 이동
 Move page up	페이지를 위로 이동
+Move right	오른쪽으로 이동
 Move right in the 3D view (held)	3D 보기에서 오른쪽으로 이동(누른 채로)
 Move selection by	선택 항목 이동 거리
 Move selection by…	선택 항목 이동…

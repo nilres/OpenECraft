@@ -297,7 +297,6 @@ Building {} at x {} m, z {} m	建筑物 {} 位于 x {} m，z {} m
 Building {} at x {} m, z {} m, turned {}°	建筑物 {} 位于 x {} m，z {} m，旋转 {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	建筑物 {} 位于 x {} m，z {} m，旋转 {}°：它位于场地边界之外
 Built-in frames cannot be changed; copy one to adapt it.	内置图框无法更改；请复制一个进行调整。
-Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Built-in title blocks are read only – use “Copy as new” to make your own.	内置标题栏为只读 – 使用“复制为新项”创建自己的标题栏。
 Bundle Ø	线束 Ø
 Bus	总线
@@ -1383,6 +1382,7 @@ Move left	左移
 Move left in the 3D view (held)	在 3D 视图中向左移动（按住）
 Move page down	下移页
 Move page up	上移页
+Move right	右移
 Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…

@@ -138,6 +138,8 @@ Colour as #RRGGBB	Barva jako #RRGGBB
 Column and row strips	Pruhy sloupců a řádků
 Column mapping {field code: column name}	Mapování sloupců {kód pole: název sloupce}
 Column name, e.g. Description	Název sloupce, např. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Sloupec k přesunutí: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Sloupec, před který ho umístit; bez něj: na konec
 Columns of the pattern	Sloupce vzoru
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sloupce oddělené čárkou: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Vodivý rám, který vyžaduje ochranné pospojování
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Montážní v�
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montážní rovina: její název nebo číslo v rozváděči (1 je první)
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Přesune sloupec schématu popisování před jiný sloupec; exportované popisy mají toto pořadí
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Přesune průchozí bod trasy vodiče, kabelu nebo trubky; vedení hlásí chybu, kde jím trasa nemůže vést
 Moves a core of a cable before another core; wires keep their cores	Přesune žílu kabelu před jinou žílu; vodiče si ponechají své žíly
 Moves a layer before another layer; the order is the one of the layer list	Přesune vrstvu před jinou vrstvu; pořadí je pořadí seznamu vrstev
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Ná
 Name of the prompt	Název promptu
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
 Name of the scenario	Název scénáře
+Name of the scheme (empty: the selected one)	Název schématu (prázdné: vybrané)
 Name of the segment	Název segmentu
 Name of the title block	Název rohového razítka
 Name of the title block (with page_type: empty removes the choice)	Název razítka (s page_type: prázdný odstraní volbu)

@@ -2300,6 +2300,7 @@ yellow	galben
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
+{} is not a column of the report	{} nu este o coloană a raportului
 {} is not a name	{} nu este un nume
 {} is not a number	{} nu este un număr
 {} is not a property of {}	{} nu este o proprietate a {}

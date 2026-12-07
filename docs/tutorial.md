@@ -79,6 +79,7 @@ panel layout. Most steps below can be tried on it.
   devices from parts and unplaced functions; `*` and `?` are placeholders. Click an
   entry, then click into the page to place it. Placing continues until Esc or a right
   click. The star keeps an entry among the favorites; the ones used last come first.
+  *Move up* and *Move down* in the context menu of a favorite change their order.
 - R rotates and M mirrors the symbol being placed (or the selection). Keys can be
   changed in *File › Settings › Keys and gestures*, like the mouse buttons and modifiers.
 - Device tags are assigned automatically from the identifying letter (`-K1`, `-S2`).

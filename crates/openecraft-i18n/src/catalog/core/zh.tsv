@@ -2217,6 +2217,7 @@ yellow	黄色
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
+{} is not a column of the report	{} 不是报表的列
 {} is not a name	{} 不是名称
 {} is not a number	{} 不是数字
 {} is not a property of {}	{} 不是 {} 的属性

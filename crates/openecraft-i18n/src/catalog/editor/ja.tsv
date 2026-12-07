@@ -297,7 +297,6 @@ Building {} at x {} m, z {} m	建物 {} の位置 x {} m、z {} m
 Building {} at x {} m, z {} m, turned {}°	建物 {} の位置 x {} m、z {} m、回転 {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	建物 {} の位置 x {} m、z {} m、回転 {}°：敷地境界の外にあります
 Built-in frames cannot be changed; copy one to adapt it.	組み込みの図枠は変更できません。調整するにはコピーしてください。
-Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Built-in title blocks are read only – use “Copy as new” to make your own.	組み込みの表題欄は読み取り専用です。独自の表題欄を作成するには「新規としてコピー」を使用してください。
 Bundle Ø	束径
 Bus	バス
@@ -1382,6 +1381,7 @@ Move left	左へ移動
 Move left in the 3D view (held)	3D ビューで左へ移動（押したまま）
 Move page down	ページを下へ移動
 Move page up	ページを上へ移動
+Move right	右へ移動
 Move right in the 3D view (held)	3D ビューで右へ移動（押したまま）
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…

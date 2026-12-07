@@ -138,6 +138,8 @@ Colour as #RRGGBB	Väri muodossa #RRGGBB
 Column and row strips	Sarake- ja rivinauhat
 Column mapping {field code: column name}	Sarakemääritys {kenttäkoodi: sarakkeen nimi}
 Column name, e.g. Description	Sarakkeen nimi, esim. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Sarake, jonka eteen se sijoitetaan; ilman: loppuun
 Columns of the pattern	Kuvion sarakkeet
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Johtava runko, joka on liitettävä potentiaalintasaukseen
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Asennuskorkeus
 Mounting plane: its name or its number in the cabinet (1 is the first)	Asennustaso: sen nimi tai numero kaapissa (1 on ensimmäinen)
 Mounting plate size as width and height; empty object restores the centred plate	Asennuslevyn koko leveytenä ja korkeutena; tyhjä objekti palauttaa keskitetyn levyn
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Siirtää merkintäskeeman sarakkeen toisen sarakkeen eteen; viety merkintä noudattaa tätä järjestystä
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Siirtää johdon, kaapelin tai putken reitin ohjauspistettä; reititys ilmoittaa virheestä, jos reittiä ei voi ohjata sen kautta
 Moves a core of a cable before another core; wires keep their cores	Siirtää kaapelin johtimen toisen johtimen eteen; johdot pitävät johtimensa
 Moves a layer before another layer; the order is the one of the layer list	Siirtää tason toisen tason eteen; järjestys on tasoluettelon järjestys
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Pai
 Name of the prompt	Kehotteen nimi
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
+Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (with page_type: empty removes the choice)	Nimiön nimi (page_type-arvon kanssa: tyhjä poistaa valinnan)

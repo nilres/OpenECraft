@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Edifício {} em x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edifício {} em x {} m, z {} m, girado {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Edifício {} em x {} m, z {} m, girado {}°: está fora do limite do terreno
 Built-in frames cannot be changed; copy one to adapt it.	As molduras integradas não podem ser alteradas; copie uma para adaptá-la.
-Built-in scheme: copy it to change it.	Esquema integrado: copie-o para alterá-lo.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Os selos integrados são somente leitura – use “Copiar como novo” para criar o seu próprio.
 Bundle Ø	Ø do feixe
 Bus	Barramento
@@ -1406,6 +1405,7 @@ Move left	Mover para a esquerda
 Move left in the 3D view (held)	Mover para a esquerda na vista 3D (manter pressionado)
 Move page down	Mover página para baixo
 Move page up	Mover página para cima
+Move right	Mover para a direita
 Move right in the 3D view (held)	Mover para a direita na vista 3D (manter pressionado)
 Move selection by	Mover seleção em
 Move selection by…	Mover seleção em…

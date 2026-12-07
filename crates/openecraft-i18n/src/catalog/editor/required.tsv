@@ -392,7 +392,6 @@ Building {} at x {} m, z {} m, turned {}°	Gebäude {} bei x {} m, z {} m, um {}
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebäude {} bei x {} m, z {} m, um {}° gedreht: es steht außerhalb der Grundstücksgrenze	Bâtiment {} à x {} m, z {} m, tourné de {}° : il se trouve hors de la limite de la parcelle	Edificio {} en x {} m, z {} m, girado {}°: está fuera del límite de la parcela
 Buildings of the plant: levels with their rooms, shafts through the levels, links between buildings and the site plan	Gebäude der Anlage: Ebenen mit ihren Räumen, Schächte durch die Ebenen, Verbindungen zwischen Gebäuden und der Lageplan	Bâtiments de l'installation : niveaux avec leurs pièces, gaines à travers les niveaux, liaisons entre bâtiments et plan de masse	Edificios de la instalación: niveles con sus salas, patinillos a través de los niveles, enlaces entre edificios y el plano de situación
 Built-in frames cannot be changed; copy one to adapt it.	Eingebaute Rahmen sind nicht änderbar; zum Anpassen kopieren.	Les cadres intégrés ne sont pas modifiables ; copiez-en un pour l'adapter.	Los marcos integrados no se pueden cambiar; copie uno para adaptarlo.
-Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopieren.	Schéma intégré : copiez-le pour le modifier.	Esquema integrado: cópielo para cambiarlo.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Eingebaute Schriftfelder sind schreibgeschützt – nutzen Sie „Als neu kopieren“, um ein eigenes zu erstellen.	Les cartouches intégrés sont en lecture seule – utilisez « Copier comme nouveau » pour créer le vôtre.	Los cajetines incorporados son de solo lectura: usa «Copiar como nuevo» para crear el tuyo.
 Bundle Ø	Bündel-Ø	Ø faisceau	Ø del haz
 Bus	Bus	Bus	Bus
@@ -1746,6 +1745,7 @@ Move left	Nach links	Déplacer à gauche	Mover a la izquierda
 Move left in the 3D view (held)	In der 3D-Ansicht nach links bewegen (gedrückt halten)	Aller à gauche dans la vue 3D (maintenir)	Moverse a la izquierda en la vista 3D (mantener pulsado)
 Move page down	Seite nach unten schieben	Déplacer la page vers le bas	Mover página hacia abajo
 Move page up	Seite nach oben schieben	Déplacer la page vers le haut	Mover página hacia arriba
+Move right	Nach rechts	Déplacer à droite	Mover a la derecha
 Move right in the 3D view (held)	In der 3D-Ansicht nach rechts bewegen (gedrückt halten)	Aller à droite dans la vue 3D (maintenir)	Moverse a la derecha en la vista 3D (mantener pulsado)
 Move selection by	Auswahl verschieben um	Déplacer la sélection de	Mover la selección
 Move selection by…	Auswahl verschieben um…	Déplacer la sélection de…	Mover la selección…

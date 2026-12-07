@@ -2226,6 +2226,7 @@ yellow	노랑
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
+{} is not a column of the report	{}은(는) 보고서의 열이 아닙니다
 {} is not a name	{}은(는) 이름이 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다

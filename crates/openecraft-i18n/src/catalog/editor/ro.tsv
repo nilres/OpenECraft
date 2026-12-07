@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Clădirea {} la x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Clădirea {} la x {} m, z {} m, rotită cu {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Clădirea {} la x {} m, z {} m, rotită cu {}°: se află în afara limitei terenului
 Built-in frames cannot be changed; copy one to adapt it.	Chenarele integrate nu pot fi modificate; copiați unul pentru a-l adapta.
-Built-in scheme: copy it to change it.	Schemă integrată: copiați-o pentru a o modifica.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Cartușele integrate sunt doar în citire – folosiți „Copiere ca nou” pentru a crea unul propriu.
 Bundle Ø	Ø mănunchi
 Bus	Magistrală
@@ -1406,6 +1405,7 @@ Move left	Mutare la stânga
 Move left in the 3D view (held)	Deplasare la stânga în vederea 3D (ținut apăsat)
 Move page down	Mutare pagină în jos
 Move page up	Mutare pagină în sus
+Move right	Mutare la dreapta
 Move right in the 3D view (held)	Deplasare la dreapta în vederea 3D (ținut apăsat)
 Move selection by	Mutare selecție cu
 Move selection by…	Mutare selecție cu…

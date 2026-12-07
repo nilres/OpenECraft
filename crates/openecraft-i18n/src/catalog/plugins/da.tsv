@@ -138,6 +138,8 @@ Colour as #RRGGBB	Farve som #RRGGBB
 Column and row strips	Kolonne- og rækkelister
 Column mapping {field code: column name}	Kolonnetilknytning {feltkode: kolonnenavn}
 Column name, e.g. Description	Kolonnenavn, f.eks. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolonne, der skal flyttes: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Kolonne, den skal placeres foran; uden: til sidst
 Columns of the pattern	Mønstrets kolonner
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Ledende ramme, der kræver potentialudligning
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Monteringshøj
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dets navn eller dets nummer i skabet (1 er det første)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringspladens størrelse som bredde og højde; et tomt objekt gendanner den centrerede plade
 Mounting size must contain a positive width and height	Monteringsstørrelsen skal indeholde en positiv bredde og højde
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Flytter en kolonne i et mærkningsskema foran en anden kolonne; den eksporterede mærkning følger denne rækkefølge
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flytter et støttepunkt i føringen af en ledning, et kabel eller et rør; føringen melder en fejl, hvor den ikke kan føres gennem det
 Moves a core of a cable before another core; wires keep their cores	Flytter en leder i et kabel foran en anden leder; ledningerne beholder deres ledere
 Moves a layer before another layer; the order is the one of the layer list	Flytter et lag foran et andet lag; rækkefølgen er lagslistens
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Pla
 Name of the prompt	Promptens navn
 Name of the safety function to remove	Navn på den sikkerhedsfunktion, der skal fjernes
 Name of the scenario	Scenariets navn
+Name of the scheme (empty: the selected one)	Skemaets navn (tomt: det valgte)
 Name of the segment	Segmentets navn
 Name of the title block	Tegningshovedets navn
 Name of the title block (with page_type: empty removes the choice)	Tegningshovedets navn (med page_type: tom fjerner valget)

@@ -138,6 +138,8 @@ Colour as #RRGGBB	Colore come #RRGGBB
 Column and row strips	Bande di colonne e righe
 Column mapping {field code: column name}	Mappatura delle colonne {codice campo: nome colonna}
 Column name, e.g. Description	Nome colonna, ad es. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Colonna da spostare: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Colonna prima della quale inserirla; senza: alla fine
 Columns of the pattern	Colonne della matrice
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colonne, separate da virgola: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Telaio conduttivo che deve essere incluso nel collegamento equipotenziale
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Altezza di mon
 Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di montaggio: il suo nome o il suo numero nell'armadio (1 è il primo)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Sposta una colonna di uno schema di marcatura prima di un'altra colonna; la marcatura esportata segue questo ordine
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Sposta un punto di passaggio del percorso di un conduttore, cavo o tubo; l'instradamento segnala un errore dove il percorso non può passarvi
 Moves a core of a cable before another core; wires keep their cores	Sposta un'anima di un cavo prima di un'altra anima; i fili mantengono le loro anime
 Moves a layer before another layer; the order is the one of the layer list	Sposta un livello prima di un altro livello; l'ordine è quello dell'elenco dei livelli
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nom
 Name of the prompt	Nome del prompt
 Name of the safety function to remove	Nome della funzione di sicurezza da rimuovere
 Name of the scenario	Nome dello scenario
+Name of the scheme (empty: the selected one)	Nome dello schema (vuoto: quello selezionato)
 Name of the segment	Nome del segmento
 Name of the title block	Nome del cartiglio
 Name of the title block (with page_type: empty removes the choice)	Nome del cartiglio (con page_type: vuoto rimuove la scelta)

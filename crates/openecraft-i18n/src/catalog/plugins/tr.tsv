@@ -138,6 +138,8 @@ Colour as #RRGGBB	#RRGGBB biçiminde renk
 Column and row strips	Sütun ve satır şeritleri
 Column mapping {field code: column name}	Sütun eşlemesi {alan kodu: sütun adı}
 Column name, e.g. Description	Sütun adı, ör. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Taşınacak sütun: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Önüne konacağı sütun; olmadan: sona
 Columns of the pattern	Desenin sütunları
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sütunlar, virgülle ayrılmış: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Eş potansiyel kuşaklama gerektiren iletken şasi
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Zeminden mm ci
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj düzlemi: adı veya panodaki numarası (1 ilkidir)
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Bir etiketleme şemasının bir sütununu başka bir sütunun önüne taşır; dışa aktarılan etiketleme bu sırayı izler
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı taşır; güzergâh ondan geçirilemiyorsa yönlendirme hata bildirir
 Moves a core of a cable before another core; wires keep their cores	Bir kablonun bir damarını başka bir damarın önüne taşır; teller damarlarını korur
 Moves a layer before another layer; the order is the one of the layer list	Bir katmanı başka bir katmanın önüne taşır; sıra, katman listesinin sırasıdır
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Yer
 Name of the prompt	İstemin adı
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
 Name of the scenario	Senaryonun adı
+Name of the scheme (empty: the selected one)	Düzenin adı (boş: seçili olan)
 Name of the segment	Segmentin adı
 Name of the title block	Antedin adı
 Name of the title block (with page_type: empty removes the choice)	Antedin adı (page_type ile: boş seçimi kaldırır)

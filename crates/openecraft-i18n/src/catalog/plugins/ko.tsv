@@ -135,6 +135,8 @@ Colour as #RRGGBB	색(#RRGGBB)
 Column and row strips	열 및 행 눈금
 Column mapping {field code: column name}	열 매핑 {필드 코드: 열 이름}
 Column name, e.g. Description	열 이름(예: Description)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	옮길 열: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	그 앞에 둘 열, 생략 시: 끝에
 Columns of the pattern	패턴의 열
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	열(쉼표로 구분): Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	등전위 본딩이 필요한 도전성 프레임
@@ -560,6 +562,7 @@ Mounting height above the floor in mm (default: that of the part)	바닥에서�
 Mounting plane: its name or its number in the cabinet (1 is the first)	장착면: 이름 또는 외함 내 번호(1이 첫 번째)
 Mounting plate size as width and height; empty object restores the centred plate	장착 플레이트 크기(너비와 높이). 빈 객체는 가운데 장착 플레이트로 되돌립니다
 Mounting size must contain a positive width and height	장착 크기에는 양수인 너비와 높이가 있어야 합니다
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	라벨링 스키마의 열을 다른 열 앞으로 옮깁니다. 내보낸 마킹은 이 순서를 따릅니다
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	전선, 케이블 또는 튜브 경로의 경유점을 이동: 경로가 그 점을 지날 수 없으면 배선에서 오류를 보고합니다
 Moves a core of a cable before another core; wires keep their cores	케이블의 심선을 다른 심선 앞으로 옮깁니다. 와이어는 심선을 유지합니다
 Moves a layer before another layer; the order is the one of the layer list	레이어를 다른 레이어 앞으로 옮깁니다. 순서는 레이어 목록의 순서입니다
@@ -592,6 +595,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자
 Name of the prompt	지시문 이름
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
+Name of the scheme (empty: the selected one)	스키마 이름(비우면: 선택된 스키마)
 Name of the segment	세그먼트 이름
 Name of the title block	표제란 이름
 Name of the title block (with page_type: empty removes the choice)	표제란 이름(page_type과 함께: 비어 있으면 선택 제거)

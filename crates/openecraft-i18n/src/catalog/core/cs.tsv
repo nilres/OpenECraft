@@ -2300,6 +2300,7 @@ yellow	žlutá
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
+{} is not a column of the report	{} není sloupec sestavy
 {} is not a name	{} není název
 {} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}

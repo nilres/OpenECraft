@@ -138,6 +138,8 @@ Colour as #RRGGBB	Szín #RRGGBB formában
 Column and row strips	Oszlop- és sorsávok
 Column mapping {field code: column name}	Oszlop-hozzárendelés {mezőkód: oszlopnév}
 Column name, e.g. Description	Oszlopnév, pl. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Az áthelyezendő oszlop: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Az az oszlop, amely elé kerül; nélküle: a végére
 Columns of the pattern	A minta oszlopai
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Oszlopok, vesszővel elválasztva: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Vezetőképes váz, amelyet be kell kötni a potenciálkiegyenlítésbe
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Szerelési mag
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Egy feliratozási séma oszlopát egy másik oszlop elé helyezi; az exportált feliratozás ezt a sorrendet követi
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Áthelyezi egy vezeték, kábel vagy cső nyomvonalának egy támpontját; a fektetés hibát jelez, ahol a nyomvonal nem vezethető át rajta
 Moves a core of a cable before another core; wires keep their cores	Egy kábel erét egy másik ér elé helyezi; a vezetékek megtartják az ereiket
 Moves a layer before another layer; the order is the one of the layer list	Egy réteget egy másik réteg elé helyez; a sorrend a rétegek listájának sorrendje
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	A h
 Name of the prompt	A prompt neve
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the scenario	A forgatókönyv neve
+Name of the scheme (empty: the selected one)	A séma neve (üres: a kiválasztott)
 Name of the segment	A szegmens neve
 Name of the title block	A szövegmező neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)

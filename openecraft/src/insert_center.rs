@@ -160,6 +160,14 @@ impl InsertCenter {
         }
     }
 
+    /// Moves the favorite `key` before the favorite `before` (`None`: to the end); whether
+    /// the order changed.
+    pub fn move_favorite(&mut self, key: &str, before: Option<&str>) -> bool {
+        let at = |k: &str| self.favorites.iter().position(|f| f == k);
+        let (Some(i), Some(before)) = (at(key), before.map(|b| at(b).ok_or(())).transpose().ok()) else { return false };
+        openecraft_core::model::move_in_list(&mut self.favorites, i, before)
+    }
+
     /// Whether the texts of an entry match the search (all words, `*` / `?` placeholders);
     /// the abbreviations and synonyms of the texts count too ("RCD", "MCB", "FI").
     pub fn matches(&self, texts: &[&str]) -> bool {

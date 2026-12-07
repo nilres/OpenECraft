@@ -138,6 +138,8 @@ Colour as #RRGGBB	Колір у вигляді #RRGGBB
 Column and row strips	Смуги стовпців і рядків
 Column mapping {field code: column name}	Зіставлення стовпців {код поля: назва стовпця}
 Column name, e.g. Description	Назва стовпця, напр. Description
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	Стовпець для переміщення: Material, Category, Text, Count, Enclosure, Group, No
+Column to put it before; without it: at the end	Стовпець, перед яким його поставити; без нього: в кінець
 Columns of the pattern	Стовпці масиву
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Стовпці через кому: Material, Category, Text, Count, Enclosure, Group, No
 Conductive frame that needs equipotential bonding	Струмопровідна рама, яку потрібно включити у вирівнювання потенціалів
@@ -567,6 +569,7 @@ Mounting height above the floor in mm (default: that of the part)	Висота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажна площина: її назва або номер у шафі (1 — перша)
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Переміщує стовпець схеми маркування перед іншим стовпцем; експорт маркування дотримується цього порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
 Moves a core of a cable before another core; wires keep their cores	Переміщує жилу кабелю перед іншою жилою; проводи зберігають свої жили
 Moves a layer before another layer; the order is the one of the layer list	Переміщує шар перед іншим шаром; порядок — це порядок списку шарів
@@ -599,6 +602,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Н�
 Name of the prompt	Назва промпту
 Name of the safety function to remove	Назва функції безпеки для вилучення
 Name of the scenario	Назва сценарію
+Name of the scheme (empty: the selected one)	Назва схеми (порожньо: вибрана)
 Name of the segment	Назва сегмента
 Name of the title block	Назва основного напису
 Name of the title block (with page_type: empty removes the choice)	Назва основного напису (з page_type: порожньо видаляє вибір)

@@ -2299,6 +2299,7 @@ yellow	gul
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
+{} is not a column of the report	{} er ikke en kolonne i rapporten
 {} is not a name	{} er ikke et navn
 {} is not a number	{} er ikke et tal
 {} is not a property of {}	{} er ikke en egenskab for {}

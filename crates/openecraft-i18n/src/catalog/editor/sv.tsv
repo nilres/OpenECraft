@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Byggnad {} vid x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Byggnad {} vid x {} m, z {} m, vriden {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Byggnad {} vid x {} m, z {} m, vriden {}°: den står utanför tomtgränsen
 Built-in frames cannot be changed; copy one to adapt it.	Inbyggda ramar kan inte ändras; kopiera en för att anpassa den.
-Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Inbyggda namnrutor är skrivskyddade – använd ”Kopiera som ny” för att skapa en egen.
 Bundle Ø	Knippe-Ø
 Bus	Buss
@@ -1406,6 +1405,7 @@ Move left	Flytta åt vänster
 Move left in the 3D view (held)	Flytta åt vänster i 3D-vyn (håll ned)
 Move page down	Flytta sidan nedåt
 Move page up	Flytta sidan uppåt
+Move right	Flytta åt höger
 Move right in the 3D view (held)	Flytta åt höger i 3D-vyn (håll ned)
 Move selection by	Flytta markeringen med
 Move selection by…	Flytta markeringen med…

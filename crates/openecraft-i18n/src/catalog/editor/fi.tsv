@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Rakennus {} kohdassa x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°: se on tontin rajan ulkopuolella
 Built-in frames cannot be changed; copy one to adapt it.	Sisäisiä kehyksiä ei voi muuttaa; kopioi kehys mukauttaaksesi sitä.
-Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Sisäiset nimiöt ovat vain luku -tilassa – tee oma käyttämällä toimintoa ”Kopioi uutena”.
 Bundle Ø	Nipun Ø
 Bus	Väylä
@@ -1419,6 +1418,7 @@ Move left	Siirrä vasemmalle
 Move left in the 3D view (held)	Liiku vasemmalle 3D-näkymässä (pidä painettuna)
 Move page down	Siirrä sivua alaspäin
 Move page up	Siirrä sivua ylöspäin
+Move right	Siirrä oikealle
 Move right in the 3D view (held)	Liiku oikealle 3D-näkymässä (pidä painettuna)
 Move selection by	Siirrä valintaa
 Move selection by…	Siirrä valintaa…

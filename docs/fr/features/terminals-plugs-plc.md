@@ -220,4 +220,5 @@ Excel ; tables d'import intégrées pour Phoenix Contact CLIP PROJECT, Weidmüll
 PRO, Brady, Murrplastik et Partex (points de départ – à copier et à adapter à la version
 du programme), les schémas personnels sont enregistrés dans le projet (commandes
 `marking_schemes`,
-`set_marking_scheme`, exporteurs `marking` / `marking_xlsx` avec `scheme`).
+`set_marking_scheme`, `move_marking_column`, exporteurs `marking` / `marking_xlsx` avec
+`scheme`).

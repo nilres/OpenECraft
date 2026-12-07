@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Будівля {} у x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Будівля {} у x {} м, z {} м, повернута на {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Будівля {} у x {} м, z {} м, повернута на {}°: вона стоїть за межею ділянки
 Built-in frames cannot be changed; copy one to adapt it.	Вбудовані рамки не можна змінити; скопіюйте рамку, щоб адаптувати її.
-Built-in scheme: copy it to change it.	Вбудована схема: скопіюйте її, щоб змінити.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Вбудовані основні написи доступні лише для читання – скористайтеся «Копіювати як новий», щоб створити власний.
 Bundle Ø	Ø пучка
 Bus	Шина
@@ -1405,6 +1404,7 @@ Move left	Перемістити ліворуч
 Move left in the 3D view (held)	Рухатися ліворуч у 3D-вигляді (утримувати)
 Move page down	Перемістити сторінку вниз
 Move page up	Перемістити сторінку вгору
+Move right	Перемістити праворуч
 Move right in the 3D view (held)	Рухатися праворуч у 3D-вигляді (утримувати)
 Move selection by	Перемістити вибране на
 Move selection by…	Перемістити вибране на…

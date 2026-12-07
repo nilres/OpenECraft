@@ -95,7 +95,8 @@ sich daran ausprobieren.
   Betriebsmittel aus Artikeln und nicht platzierte Funktionen; `*` und `?` sind
   Platzhalter. Einen Eintrag anklicken, dann in die Seite klicken, um ihn zu platzieren.
   Das Platzieren geht weiter bis Esc oder einem Rechtsklick. Der Stern hält einen
-  Eintrag unter den Favoriten; die zuletzt verwendeten stehen vorn.
+  Eintrag unter den Favoriten; die zuletzt verwendeten stehen vorn. *Nach oben* und
+  *Nach unten* im Kontextmenü eines Favoriten ändern ihre Reihenfolge.
 - R dreht und M spiegelt das Symbol, das gerade platziert wird (oder die Auswahl). Die
   Tasten lassen sich in *Datei › Einstellungen › Tasten und Gesten* ändern, ebenso die
   Maustasten und Zusatztasten.

@@ -1,5 +1,4 @@
 use super::*;
-use serde_json::json;
 
 /// Runs the commands of one frame of the Layers pane on a project with layers B and A.
 fn after_frame(rename: Option<(&str, &str)>, remove: Option<&str>, moved: Option<(usize, bool)>) -> Vec<String> {

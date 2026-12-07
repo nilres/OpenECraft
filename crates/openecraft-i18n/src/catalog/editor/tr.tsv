@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Bina {}: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bina {}: x {} m, z {} m, {}° döndürülmüş
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bina {}: x {} m, z {} m, {}° döndürülmüş: arsa sınırının dışında duruyor
 Built-in frames cannot be changed; copy one to adapt it.	Yerleşik çerçeveler değiştirilemez; uyarlamak için birini kopyalayın.
-Built-in scheme: copy it to change it.	Yerleşik şema: değiştirmek için kopyalayın.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Yerleşik antetler salt okunurdur – kendi antetinizi oluşturmak için “Yeni olarak kopyala” komutunu kullanın.
 Bundle Ø	Demet Ø
 Bus	Bus
@@ -1406,6 +1405,7 @@ Move left	Sola taşı
 Move left in the 3D view (held)	3B görünümde sola git (basılı tut)
 Move page down	Sayfayı aşağı taşı
 Move page up	Sayfayı yukarı taşı
+Move right	Sağa taşı
 Move right in the 3D view (held)	3B görünümde sağa git (basılı tut)
 Move selection by	Seçimi şu kadar taşı
 Move selection by…	Seçimi taşı…

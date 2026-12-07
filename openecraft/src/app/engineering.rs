@@ -695,6 +695,7 @@ impl App {
         choices.dedup_by(|a, b| a.0 == b.0);
         let mut export: Option<bool> = None;
         let mut picked = Vec::new();
+        let mut moved = None;
         let s = &mut self.session.prj.legacy_mut().marking;
         ui.scope(|ui| {
             ui.label(RichText::new(tr("Wire markers")).strong());
@@ -731,7 +732,7 @@ impl App {
             });
             ui.separator();
             ui.label(RichText::new(tr("Labeling scheme")).strong());
-            scheme_editor(ui, s);
+            moved = scheme_editor(ui, s);
             ui.separator();
             ui.horizontal(|ui| {
                 ui.label(tr_fmt!("{} markers", markers.iter().map(|m| m.count).sum::<u32>()));
@@ -745,6 +746,10 @@ impl App {
         });
         for number in picked {
             parts::ensure_in_project(self.session.prj.legacy_mut(), &self.parts_db, &number);
+        }
+        if let Some((column, before)) = moved {
+            let args = super::plugins_ui::move_args(serde_json::json!({ "name": marking::scheme(&self.session.prj.marking, None).unwrap_or_default().name, "column": column }), before);
+            self.named_step(ctx, "move_marking_column", args);
         }
         if let Some(excel) = export {
             let scheme = marking::scheme(&self.session.prj.marking, None).unwrap_or_default();
@@ -886,8 +891,9 @@ impl App {
     }
 }
 
-/// Choice of the labeling scheme and editing of the project's own schemes.
-fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) {
+/// Choice of the labeling scheme and editing of the project's own schemes; returns a column
+/// to move (by its code) and the one to put it before, for `move_marking_column`.
+fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) -> Option<(String, Option<String>)> {
     let all = marking::schemes(s);
     let current = marking::scheme(s, None).unwrap_or_default();
     ui.horizontal(|ui| {
@@ -916,8 +922,9 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) {
         let cols: Vec<&str> = current.columns.iter().map(|c| c.title()).collect();
         ui.weak(tr_fmt!("Columns: {}", cols.join(", ")));
         ui.weak(tr("Built-in scheme: copy it to change it."));
-        return;
+        return None;
     };
+    let mut moved = None;
     let old_name = x.name.clone();
     egui::Grid::new("marking_scheme_grid").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
         ui.label(tr("Name"));
@@ -962,21 +969,25 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) {
         ui.label(tr("Columns"));
         ui.horizontal_wrapped(|ui| {
             let mut remove = None;
-            let mut left = None;
+            let mut step = None;
+            let n = x.columns.len();
             for (i, c) in x.columns.iter().enumerate() {
                 ui.group(|ui| {
-                    ui.label(c.title());
-                    if i > 0 && ui.small_button("◀").on_hover_text(tr("Move left")).clicked() {
-                        left = Some(i);
+                    if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronLeft, tr("Move left"))).inner.clicked() {
+                        step = Some((i, true));
                     }
-                    if x.columns.len() > 1 && icons::button(ui, Icon::Close, tr("Remove")).clicked() {
+                    ui.label(c.title());
+                    if ui.add_enabled_ui(i + 1 < n, |ui| icons::button(ui, Icon::ChevronRight, tr("Move right"))).inner.clicked() {
+                        step = Some((i, false));
+                    }
+                    if n > 1 && icons::button(ui, Icon::Close, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
-            if let Some(i) = left {
-                x.columns.swap(i - 1, i);
-            }
+            // Moved by the command, so the step is typed.
+            let codes: Vec<String> = x.columns.iter().map(|c| c.code().to_string()).collect();
+            moved = step.and_then(|(i, up)| openecraft_core::model::list_step(&codes, i, up));
             if let Some(i) = remove {
                 x.columns.remove(i);
             }
@@ -999,6 +1010,7 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) {
             s.scheme = new_name;
         }
     }
+    moved
 }
 
 /// A field for the level of a terminal (1 to 9) that hands the new level over only when

@@ -135,6 +135,8 @@ Colour as #RRGGBB	色（#RRGGBB）
 Column and row strips	列と行の区域帯
 Column mapping {field code: column name}	列マッピング {フィールドコード: 列名}
 Column name, e.g. Description	列名 (例: Description)
+Column to move: Material, Category, Text, Count, Enclosure, Group, No	移動する列: Material、Category、Text、Count、Enclosure、Group、No
+Column to put it before; without it: at the end	その前に置く列。省略時: 末尾
 Columns of the pattern	パターンの列数
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
 Conductive frame that needs equipotential bonding	等電位ボンディングが必要な導電性フレーム
@@ -560,6 +562,7 @@ Mounting height above the floor in mm (default: that of the part)	床からの�
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
 Mounting size must contain a positive width and height	取付サイズには正の幅と高さが必要です
+Moves a column of a labeling scheme before another column; the order is the one of the exported marking	ラベリングスキームの列を別の列の前に移動します。エクスポートされるマーキングはこの順序になります
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	電線、ケーブル、チューブのルートの経由点を移動します: ルートがそこを通せない場合、配線はエラーを報告します
 Moves a core of a cable before another core; wires keep their cores	ケーブルの心線を別の心線の前に移動します。ワイヤーは心線を保持します
 Moves a layer before another layer; the order is the one of the layer list	レイヤーを別のレイヤーの前に移動します。順序はレイヤー一覧の順序です
@@ -592,6 +595,7 @@ Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	プ
 Name of the prompt	プロンプトの名前
 Name of the safety function to remove	削除する安全機能の名前
 Name of the scenario	シナリオの名前
+Name of the scheme (empty: the selected one)	スキームの名前 (空: 選択中のもの)
 Name of the segment	セグメントの名前
 Name of the title block	表題欄の名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）

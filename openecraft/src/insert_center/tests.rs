@@ -169,3 +169,41 @@ fn search_finds_abbreviations_and_synonyms() {
     let groups = symbol_groups(&Project::default(), &PartsDb { parts: vec![] }, &ic);
     assert!(groups.iter().flat_map(|g| &g.entries).any(|e| *e == Entry::Symbol("rcd4".into())));
 }
+
+fn three_favorites() -> InsertCenter {
+    InsertCenter { favorites: vec!["symbol:coil".into(), "macro:M1".into(), "part:P1".into()], ..Default::default() }
+}
+
+#[test]
+fn a_moved_favorite_keeps_its_place_in_the_storage_json() {
+    let mut ic = three_favorites();
+    assert!(ic.move_favorite("part:P1", Some("symbol:coil")));
+    let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
+    assert_eq!(stored.favorites, ["part:P1", "symbol:coil", "macro:M1"]);
+    assert!(ic.move_favorite("part:P1", None));
+    assert_eq!(ic.favorites, ["symbol:coil", "macro:M1", "part:P1"]);
+    assert!(!ic.move_favorite("part:P9", None), "not a favorite");
+    assert!(!ic.move_favorite("part:P1", Some("part:P9")), "before one that is no favorite");
+}
+
+#[test]
+fn moving_the_first_favorite_up_and_the_last_down_changes_nothing() {
+    let mut ic = three_favorites();
+    let keys = ic.favorites.clone();
+    assert_eq!(openecraft_core::model::list_step(&keys, 0, true), None);
+    assert_eq!(openecraft_core::model::list_step(&keys, 2, false), None);
+    // The step of the menu: the last one down is the end it is at already.
+    assert!(!ic.move_favorite("part:P1", None));
+    assert!(!ic.move_favorite("symbol:coil", Some("symbol:coil")));
+    assert_eq!(ic, three_favorites());
+}
+
+#[test]
+fn export_and_import_keep_the_order() {
+    let mut ic = three_favorites();
+    ic.move_favorite("macro:M1", Some("symbol:coil"));
+    let json = ic.favorites_json();
+    let mut other = InsertCenter::default();
+    assert_eq!(other.import_favorites(&json), Ok(3));
+    assert_eq!(other.favorites, ["macro:M1", "symbol:coil", "part:P1"]);
+}

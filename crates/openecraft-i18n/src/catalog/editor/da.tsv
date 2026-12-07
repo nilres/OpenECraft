@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bygning {} ved x {} m, z {} m, drejet {}°: den står uden for grundgrænsen
 Built-in frames cannot be changed; copy one to adapt it.	Indbyggede rammer kan ikke ændres; kopiér en for at tilpasse den.
-Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Built-in title blocks are read only – use “Copy as new” to make your own.	Indbyggede tegningshoveder er skrivebeskyttede – brug »Kopiér som ny« for at lave dit eget.
 Bundle Ø	Bundt-Ø
 Bus	Bus
@@ -1406,6 +1405,7 @@ Move left	Flyt til venstre
 Move left in the 3D view (held)	Flyt til venstre i 3D-visningen (hold nede)
 Move page down	Flyt side ned
 Move page up	Flyt side op
+Move right	Flyt til højre
 Move right in the 3D view (held)	Flyt til højre i 3D-visningen (hold nede)
 Move selection by	Flyt markeringen med
 Move selection by…	Flyt markeringen med…

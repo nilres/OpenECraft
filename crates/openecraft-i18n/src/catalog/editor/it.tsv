@@ -300,7 +300,6 @@ Building {} at x {} m, z {} m	Edificio {} a x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edificio {} a x {} m, z {} m, ruotato di {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Edificio {} a x {} m, z {} m, ruotato di {}°: si trova fuori dal confine del lotto
 Built-in frames cannot be changed; copy one to adapt it.	Le cornici integrate non possono essere modificate; copiane una per adattarla.
-Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Built-in title blocks are read only – use “Copy as new” to make your own.	I cartigli integrati sono di sola lettura: usa “Copia come nuovo” per crearne uno personalizzato.
 Bundle Ø	Ø fascio
 Bus	Bus
@@ -1406,6 +1405,7 @@ Move left	Sposta a sinistra
 Move left in the 3D view (held)	Spostarsi a sinistra nella vista 3D (tenere premuto)
 Move page down	Sposta pagina in basso
 Move page up	Sposta pagina in alto
+Move right	Sposta a destra
 Move right in the 3D view (held)	Spostarsi a destra nella vista 3D (tenere premuto)
 Move selection by	Sposta selezione di
 Move selection by…	Sposta selezione di…

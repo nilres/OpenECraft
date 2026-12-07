@@ -83,3 +83,17 @@ fn layers_and_cable_cores_are_moved_by_name() {
     assert!(s.history.rev > moved);
     assert_eq!(s.prj.cable("-W1").unwrap().cores, "GNYE BN BK GY");
 }
+
+#[test]
+fn move_marking_column_runs_as_a_step_in_the_session() {
+    use openecraft_core::marking::{Column, Scheme};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.marking.schemes.push(Scheme { name: "Mine".into(), columns: vec![Column::Material, Column::Text], ..Scheme::default() });
+    prj.marking.scheme = "Mine".into();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_marking_column", move_args(json!({ "name": "Mine", "column": "Text" }), Some("Material".into()))).unwrap();
+    assert!(s.history.rev > rev);
+    assert_eq!(s.prj.marking.schemes[0].columns, vec![Column::Text, Column::Material]);
+}

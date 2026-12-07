@@ -94,7 +94,8 @@ ci-dessous peuvent y être essayées.
   placées ; `*` et `?` sont des caractères génériques. Cliquez sur une entrée, puis
   cliquez dans la page pour la placer. Le placement continue jusqu'à Esc ou un clic
   droit. L'étoile garde une entrée parmi les favoris ; les dernières utilisées viennent
-  en premier.
+  en premier. *Monter* et *Descendre* dans le menu contextuel d'un favori changent leur
+  ordre.
 - R fait pivoter et M reflète le symbole en cours de placement (ou la sélection). Les
   touches se modifient dans *Fichier › Paramètres › Touches et gestes*, comme les boutons
   de la souris et les touches de modification.

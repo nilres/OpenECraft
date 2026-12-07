@@ -477,15 +477,16 @@ fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], ti
     let mut order: Vec<(usize, bool)> = shown.iter().map(|&c| (c, true)).collect();
     order.extend((0..headers.len()).filter(|c| !shown.contains(c)).map(|c| (c, false)));
     let mut changed = false;
-    let n = order.len();
-    let mut swap = None;
+    // Only the shown columns keep an order: the hidden ones do not move.
+    let n = shown.len();
+    let mut step = None;
     for (pos, (c, on)) in order.iter_mut().enumerate() {
         ui.horizontal(|ui| {
-            if ui.add_enabled_ui(pos > 0, |ui| icons::button(ui, Icon::Upload, tr("Move up"))).inner.clicked() {
-                swap = Some((pos, pos - 1));
+            if ui.add_enabled_ui(pos > 0 && pos < n, |ui| icons::button(ui, Icon::Upload, tr("Move up"))).inner.clicked() {
+                step = Some((pos, true));
             }
             if ui.add_enabled_ui(pos + 1 < n, |ui| icons::button(ui, Icon::Download, tr("Move down"))).inner.clicked() {
-                swap = Some((pos, pos + 1));
+                step = Some((pos, false));
             }
             let h = headers[*c];
             let mut w = form.widths.get(h).copied().unwrap_or(widths[*c]);
@@ -524,9 +525,11 @@ fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], ti
             changed |= ui.checkbox(on, titles[*c]).changed();
         });
     }
-    if let Some((a, b)) = swap {
-        order.swap(a, b);
-        changed = true;
+    if let Some((column, before)) = step.and_then(|(pos, up)| openecraft_core::model::list_step(&shown, pos, up)) {
+        let name = |c: usize| headers[c];
+        // The columns are the ones of the report: the move is not refused.
+        let _ = forms::move_report_column(form, &texts, name(column), before.map(name));
+        return;
     }
     if changed {
         let cols: Vec<usize> = order.iter().filter(|(_, on)| *on).map(|(c, _)| *c).collect();
