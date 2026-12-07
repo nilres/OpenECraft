@@ -101,7 +101,7 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
         })?,
         Step::Document { replace, after, name, bytes } => match replace.filter(|&i| session.prj.pages.get(i).is_some_and(|p| p.kind == PageKind::Document)) {
             Some(i) => edit_copy(session, "replace_document", |prj| {
-                prj.pages[i].document = Some(Document::new(&name, &bytes));
+                *prj.pages[i].graphics_mut().document_mut() = Some(Document::new(&name, &bytes));
                 Ok(())
             })?,
             None => edit_copy(session, "add_document_page", |prj| {
