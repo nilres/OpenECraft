@@ -44,7 +44,7 @@ impl Forms {
     /// finds such forms equal to themselves).
     pub fn same(&self, other: &Forms) -> bool {
         let rest = |f: &Forms| Forms { frames: Vec::new(), ..f.clone() };
-        self == other || (self.frames.len() == other.frames.len() && self.frames.iter().zip(&other.frames).all(|(a, b)| a.same(b)) && rest(self) == rest(other))
+        self == other || (self.frames != other.frames && self.frames.len() == other.frames.len() && self.frames.iter().zip(&other.frames).all(|(a, b)| a.same(b)) && rest(self) == rest(other))
     }
 }
 
