@@ -86,7 +86,7 @@ impl App {
             };
             if sort.1 { o.reverse() } else { o }
         });
-        let (user, date) = (self.user_name(), self.today());
+        let on = commands_on(&self.plugins);
         let mut action = None;
         let mut sort_by = None;
         egui::ScrollArea::both().id_salt("messages").auto_shrink([false, false]).show(ui, |ui| {
@@ -131,11 +131,11 @@ impl App {
                             ui.close();
                         }
                         let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
-                        if ui.button(label).clicked() {
-                            action = Some(Action::Edit(Step::Accept { issue: (*issue).clone(), on: !issue.accepted, user: user.clone(), date: date.clone() }));
+                        if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {
+                            action = Some(Action::Accept((*issue).clone(), !issue.accepted));
                             ui.close();
                         }
-                        ui.menu_button(tr("Level of this kind of message"), |ui| {
+                        ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Level of this kind of message"), |ui| {
                             for l in [Level::Error, Level::Warning, Level::Info, Level::Off] {
                                 if ui.button(level_title(l)).clicked() {
                                     action = Some(Action::Edit(Step::Level(issue.code(), Some(l))));
@@ -146,8 +146,10 @@ impl App {
                                 action = Some(Action::Edit(Step::Level(issue.code(), None)));
                                 ui.close();
                             }
-                        });
-                        if !issue.check.is_empty() && ui.button(tr_fmt!("Switch off the check \"{}\"", check)).clicked() {
+                        }))
+                        .response
+                        .on_disabled_hover_text(plugin_off());
+                        if !issue.check.is_empty() && ui.add_enabled(on, egui::Button::new(tr_fmt!("Switch off the check \"{}\"", check))).on_disabled_hover_text(plugin_off()).clicked() {
                             action = Some(Action::Edit(Step::Check(issue.check.clone(), false)));
                             ui.close();
                         }
@@ -171,6 +173,10 @@ impl App {
             Some(Action::Jump(pg, id)) => self.goto(pg, id),
             Some(Action::ShowLayout) => self.show_pane(crate::dock::Pane::LayoutView),
             Some(Action::Edit(step)) => self.check_edit(ui.ctx(), step),
+            Some(Action::Accept(issue, on)) => {
+                let step = Step::Accept { issue, on, user: self.user_name(), date: self.today() };
+                self.check_edit(ui.ctx(), step);
+            }
             Some(Action::Ask(issue)) => self.ask_about_issue(&issue),
             None => {}
         }
@@ -187,6 +193,7 @@ impl App {
         let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
         let stale: Vec<String> = checks::stale_accepted(&self.session.prj, &self.session.analysis.issues).into_iter().map(|a| a.id.clone()).collect();
         let (mut export, mut import) = (false, false);
+        let commands = commands_on(&self.plugins);
         // Typing a note edits the copy (an open edit, see `open_check_settings`), the clicks become steps.
         let mut settings = self.session.prj.check_settings.clone();
         let s = &mut settings;
@@ -200,7 +207,7 @@ impl App {
                 egui::ScrollArea::vertical().id_salt("checks").max_height(220.0).show(ui, |ui| {
                     for (name, title) in &checks {
                         let mut on = !s.disabled.contains(name);
-                        if ui.checkbox(&mut on, title).on_hover_text(name).changed() {
+                        if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(name).on_disabled_hover_text(plugin_off()).changed() {
                             step = Some(Step::Check(name.clone(), on));
                         }
                     }
@@ -218,7 +225,7 @@ impl App {
                     });
                 }
                 if let Some(c) = remove {
-                    step = Some(Step::Level(c, None));
+                    step = Some(Step::RemoveLevel(c));
                 }
                 if s.levels.is_empty() {
                     ui.weak(tr("Right click a message in the Messages pane to change its level."));

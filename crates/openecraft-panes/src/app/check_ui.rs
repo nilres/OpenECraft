@@ -42,6 +42,8 @@ pub enum Action {
     Jump(usize, u64),
     /// A message of the panel layout checks: the layout view comes to the front.
     ShowLayout,
+    /// Accepts the message (`true`) or takes the acceptance back: the user and the date come when it is handled.
+    Accept(Issue, bool),
     /// A change of the check settings: one undo step ([`check_step`]).
     Edit(Step),
     /// The AI assistant explains the message.
@@ -52,8 +54,10 @@ pub enum Action {
 pub enum Step {
     /// Accepts the message (`true`) or takes the acceptance back, by the user on the date.
     Accept { issue: Issue, on: bool, user: String, date: String },
-    /// Takes the acceptance of the message with the fingerprint back (the list of accepted messages).
+    /// Takes the acceptance with the stored id back (the list of accepted messages), whatever the id is.
     Unaccept(String),
+    /// Takes the changed level with the stored code back (the list of changed levels), whatever the code is.
+    RemoveLevel(String),
     /// The level of a kind of message (its code); `None`: as the check defines it.
     Level(String, Option<Level>),
     /// Switches the check of the name on or off.
@@ -75,25 +79,41 @@ pub fn open_check_settings(session: &mut Session, after: CheckSettings) -> Resul
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
+/// The commands of the check settings plugin are there (the plugin is switched on).
+pub fn commands_on(plugins: &Plugins) -> bool {
+    ["accept_message", "set_message_level", "set_check"].iter().all(|c| plugins.command(c).is_some())
+}
+
+/// Why the clicks that run its commands are unavailable.
+pub fn plugin_off() -> &'static str {
+    tr("The plugin Check settings is switched off")
+}
+
 /// Runs the click `step` as one undo step (an edit still open, a note typed, is committed first). Accepting, the
-/// message levels and switching a check on or off run the commands of the check settings plugin, which gives an
-/// error, and changes nothing, when the plugin is switched off; taking back what no check reports any more and
+/// message levels and switching a check on or off run the commands of the check settings plugin; with the plugin
+/// switched off they give [`plugin_off`] and change nothing (the pane disables them); taking back what no check reports any more and
 /// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
+    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..));
+    if command_step && !commands_on(plugins) {
+        return Err(plugin_off().to_string());
+    }
     match step {
         Step::Accept { issue, on, user, date } => {
             let args = json!({ "fingerprint": issue.fingerprint(), "accept": on, "message": issue.message(), "user": user, "date": date });
             plugins_ui::run_named(session, plugins, "accept_message", args).map(|_| ())
         }
-        Step::Unaccept(fingerprint) => plugins_ui::run_named(session, plugins, "accept_message", json!({ "fingerprint": fingerprint, "accept": false })).map(|_| ()),
+        // The stored key as it is: the commands trim and validate, and a scheme file may hold any key.
+        Step::Unaccept(id) => edit_copy(session, "remove_accepted_message", |prj| {
+            prj.check_settings.accepted.retain(|a| a.id != id);
+            Ok(())
+        }),
+        Step::RemoveLevel(code) => edit_copy(session, "remove_message_level", |prj| {
+            prj.check_settings.levels.remove(&code);
+            Ok(())
+        }),
         Step::Level(code, level) => {
-            let level = match level {
-                Some(Level::Error) => "error",
-                Some(Level::Warning) => "warning",
-                Some(Level::Info) => "info",
-                Some(Level::Off) => "off",
-                None => "default",
-            };
+            let level = level.map_or("default", Level::key);
             plugins_ui::run_named(session, plugins, "set_message_level", json!({ "code": code, "level": level })).map(|_| ())
         }
         Step::Check(name, enabled) => plugins_ui::run_named(session, plugins, "set_check", json!({ "name": name, "enabled": enabled })).map(|_| ()),

@@ -155,9 +155,9 @@ fn the_commands_with_the_check_settings_plugin_switched_off_are_refused_and_chan
     assert!(plugins.command("set_check").is_none());
     let mut session = session();
     let (before, rev) = (project(&session), session.history.rev);
-    let clicks = [accept(true), Step::Unaccept(issue().fingerprint()), Step::Level("devices".into(), Some(Level::Off)), Step::Level("devices".into(), None), Step::Check("devices".into(), false)];
+    let clicks = [accept(true), Step::Level("devices".into(), Some(Level::Off)), Step::Level("devices".into(), None), Step::Check("devices".into(), false)];
     for click in clicks {
-        assert!(check_step(&mut session, &plugins, click).is_err());
+        assert_eq!(check_step(&mut session, &plugins, click), Err(plugin_off().to_string()));
     }
     assert_eq!(project(&session), before);
     assert_eq!(session.history.rev, rev);
@@ -174,4 +174,21 @@ fn importing_a_check_scheme_is_one_step_and_a_bad_file_changes_nothing() {
     assert!(step(&mut session, Step::ApplyScheme("[1]".into())).is_err());
     assert_eq!(project(&session), before);
     assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn entries_a_scheme_holds_with_codes_the_commands_refuse_are_removed_by_their_stored_key() {
+    let mut session = session();
+    let scheme = r#"{ "levels": { "Wires.3F9A1C": "Off", " wires.3f9a1c": "Info", "my-check": "Off" } }"#;
+    step(&mut session, Step::ApplyScheme(scheme.into())).unwrap();
+    let mut settings = session.prj.check_settings.clone();
+    settings.accepted.push(Accepted { id: " odd id".into(), ..Default::default() });
+    open_check_settings(&mut session, settings).unwrap();
+    session.commit(true);
+    for code in ["Wires.3F9A1C", " wires.3f9a1c", "my-check"] {
+        one_step(&mut session, |s| step(s, Step::RemoveLevel(code.into()))).unwrap();
+    }
+    assert!(session.prj.check_settings.levels.is_empty());
+    one_step(&mut session, |s| step(s, Step::Unaccept(" odd id".into()))).unwrap();
+    assert!(session.prj.check_settings.accepted.is_empty());
 }

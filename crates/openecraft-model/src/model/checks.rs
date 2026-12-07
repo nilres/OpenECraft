@@ -15,6 +15,18 @@ pub enum Level {
     Off,
 }
 
+impl Level {
+    /// The word of the level in the commands of the check settings (`set_message_level`).
+    pub fn key(self) -> &'static str {
+        match self {
+            Level::Error => "error",
+            Level::Warning => "warning",
+            Level::Info => "info",
+            Level::Off => "off",
+        }
+    }
+}
+
 /// A message accepted as checked: hidden from the open messages as long as it stays
 /// the same (same check, message, arguments and item).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
