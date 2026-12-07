@@ -2617,6 +2617,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
+The plugin Buildings is switched off	Плагин «Здания» отключён
 The plugin Check settings is switched off	Плагин «Настройки проверки» отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён

@@ -105,6 +105,25 @@ fn cables_with_a_length_that_is_not_a_number_are_no_change() {
 }
 
 #[test]
+fn buildings_with_a_value_that_is_not_a_number_are_no_change() {
+    let mut a = Project::default();
+    a.layout.buildings.push(crate::model::panel::Building { id: 1, name: "+B1".into(), roofs: vec![crate::model::panel::Roof { id: 2, pitch: f32::NAN, ..Default::default() }], ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    assert!(FieldValue::layout(b.layout.clone()).is_in(&a));
+    // A real change of the buildings or of the rest of the layout is still one.
+    let mut c = a.clone();
+    c.layout.buildings[0].name = "+B2".into();
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["layout"]);
+    assert!(!FieldValue::layout(c.layout.clone()).is_in(&a));
+    let mut d = a.clone();
+    d.layout.wire_reserve += 1.0;
+    assert!(!d.layout.same(&a.layout));
+}
+
+#[test]
 fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
     let mut a = Project::default();
     a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, ..Default::default() });
