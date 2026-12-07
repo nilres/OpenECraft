@@ -599,7 +599,9 @@ fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
         assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
     }
     let before = s.project().unwrap().clone();
-    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).is_err());
+    // The error names the range of an offset, not the lower end of the f32 range.
+    let err = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).unwrap_err();
+    assert!(err.contains("dx must be between -1000000 and 1000000"), "{err}");
     assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());
     assert_eq!(s.project().unwrap(), &before);
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e6 })).unwrap();
