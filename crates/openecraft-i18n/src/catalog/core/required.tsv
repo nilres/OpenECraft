@@ -1344,6 +1344,7 @@ No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf de
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
 No plugs	Keine Stecker	Aucun connecteur	Sin conectores
 No profile of the grid operator {} is known	Kein Profil des Netzbetreibers {} ist bekannt	Aucun profil du gestionnaire de réseau {} n'est connu	No se conoce ningún perfil de la distribuidora {}
+No project folder: its .oecproj file is missing	Kein Projektordner: seine .oecproj-Datei fehlt	Pas de dossier de projet : son fichier .oecproj manque	No es una carpeta de proyecto: falta su archivo .oecproj
 No reference drawing {} on the page	Keine Referenzzeichnung {} auf der Seite	Aucun dessin de référence {} sur la page	Ningún dibujo de referencia {} en la página
 No replacement table {}	Keine Ersetzungstabelle {}	Aucune table de remplacement {}	Ninguna tabla de sustitución {}
 No rooms found in the floor plan	Keine Räume im Grundriss erkannt	Aucune pièce détectée dans le plan	No se detectaron salas en el plano

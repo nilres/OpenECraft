@@ -2223,3 +2223,20 @@ fn an_archive_of_a_folder_with_the_further_kinds_needs_archive_version_5() {
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let _ = std::fs::remove_dir_all(&base);
 }
+
+#[test]
+fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
+    let dir = temp_dir("read-files");
+    let prj = with_document();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let mut files = BTreeMap::new();
+    for path in walk(&*folder.fs, &dir) {
+        files.insert(rel_path(&dir, &path), std::fs::read(&path).unwrap());
+    }
+    let read = read_files(&files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
+    assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
+    files.retain(|rel, _| !rel.ends_with(".oecproj"));
+    assert!(read_files(&files).is_err(), "no manifest");
+    let _ = std::fs::remove_dir_all(&dir);
+}

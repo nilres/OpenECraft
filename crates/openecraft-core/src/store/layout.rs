@@ -334,6 +334,23 @@ fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// The project of a project folder whose files are given by their paths in the folder
+/// (`pages/0.3.json`), as a commit of git holds them: read as [`ProjectFolder::peek`] reads
+/// the folder on disk. For the other side of a pull or merge before it is merged
+/// ([`crate::working_copy::clash`]).
+pub fn read_files(files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> {
+    let manifest = files.keys().find(|rel| !rel.contains('/') && rel.ends_with(&format!(".{EXT}"))).ok_or_else(|| tr("No project folder: its .oecproj file is missing"))?;
+    let memory = fsys::MemoryFs::shared();
+    let root = Path::new("/folder");
+    for (rel, content) in files {
+        let path = root.join(rel);
+        let written = path.parent().map_or(Ok(()), |dir| memory.create_dir_all(dir)).and_then(|()| memory.write(&path, content));
+        written.map_err(|e| cannot_write(&path, &e))?;
+    }
+    let fs: Fs = memory;
+    ProjectFolder::open_in(&fs, &root.join(manifest))?.peek().map(|loaded| loaded.project)
+}
+
 /// An open project folder.
 #[derive(Clone, Debug)]
 pub struct ProjectFolder {
