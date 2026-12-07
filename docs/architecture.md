@@ -234,7 +234,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), each
    with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 10, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 4, versions 1 to 3 still read; the files of
+   folder as an `.oecz` archive of version 5, versions 1 to 4 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;
    there is no database store: the files are the project, ADR 0015),
    `share` (share links: the project in

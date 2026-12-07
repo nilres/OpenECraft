@@ -138,6 +138,15 @@ pub fn is_file(rel: &str) -> bool {
     }
 }
 
+/// Whether `path` (`/` or `\\` separated, relative or not) is the file of the item of a kind
+/// of one item (`library/general/dictionary/project~<hash>.json`).
+pub(crate) fn one_item_file(path: &str) -> bool {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    parts.iter().rposition(|part| *part == DIR).is_some_and(|at| {
+        parts.len() == at + 4 && parts[at + 3].ends_with(".json") && KINDS.iter().any(|k| matches!(k.source, Source::One { .. }) && k.name == parts[at + 2])
+    })
+}
+
 /// Whether `rel` is a library file of the parts: of a part, or their order.
 pub(crate) fn part_file(rel: &str) -> bool {
     rel.starts_with(&item_dir(&KINDS[0])) || rel == order_path(&KINDS[0])
@@ -283,6 +292,26 @@ fn ids_of(raw: Option<&RawValue>) -> Result<Ids, String> {
 
 fn to_raw<T: Serialize + ?Sized>(value: &T) -> Result<Box<RawValue>, String> {
     serde_json::value::to_raw_value(value).map_err(|e| e.to_string())
+}
+
+/// `value` with what `held` holds beyond it: the keys of an object one side has are taken, those of
+/// both merged; two other values that differ are a conflict, named by their path (`/Motor/de`).
+fn overlay(value: &mut Value, held: Value, at: &str) -> Result<(), String> {
+    match (value, held) {
+        (Value::Object(ours), Value::Object(theirs)) => {
+            for (key, held) in theirs {
+                match ours.get_mut(&key) {
+                    Some(value) => overlay(value, held, &format!("{at}/{key}"))?,
+                    None => {
+                        ours.insert(key, held);
+                    }
+                }
+            }
+            Ok(())
+        }
+        (value, held) if *value == held => Ok(()),
+        _ => Err(at.to_string()),
+    }
 }
 
 /// Whether the value is no item: null, an empty object or list.
@@ -500,8 +529,9 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 Source::Map { .. } => (envelope.key.clone(), *stem == stem_of(&envelope.key)),
                 Source::One { key, .. } => (key.to_string(), *stem == stem_of(key)),
             };
-            // A derived ID is that of an item without one; that of the key a file names, of a copied file.
-            if !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, &key) && envelope.id != derived_id(kind, &envelope.key) {
+            // A derived ID is that of an item without one; that of the key a file names, of a copied
+            // file; the one item of a kind has the derived ID only (`Project::ONE_ITEM_KINDS`).
+            if !matches!(kind.source, Source::One { .. }) && !envelope.id.is_empty() && !key.is_empty() && envelope.id != derived_id(kind, &key) && envelope.id != derived_id(kind, &envelope.key) {
                 claims.push((kind.name, key, envelope.id.clone(), own));
             }
         }
@@ -520,14 +550,24 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                     files.insert(format!("{folder}/order.json"), canonical(&stems)?);
                 }
             }
-            Source::Whole { file, field, .. } => {
+            Source::Whole { file, field, key } => {
                 if items.is_empty() {
                     continue;
                 }
                 let order = order.unwrap_or_default();
                 let rank = |stem: &str| order.iter().position(|s| s == stem).unwrap_or(usize::MAX);
                 items.sort_by_key(|(stem, _)| rank(stem));
-                let list: Vec<&RawValue> = items.iter().map(|(_, envelope)| &*envelope.item).collect();
+                let mut list: Vec<&RawValue> = items.iter().map(|(_, envelope)| &*envelope.item).collect();
+                // Items the record still holds (a merge with a branch of an older layout) whose key
+                // has no file stay, after those of the files; the next save moves them.
+                let held: Option<Vec<Box<RawValue>>> = if field.is_empty() {
+                    files.get(file).and_then(|content| serde_json::from_slice(content).ok())
+                } else {
+                    records.get(files, file)?.0.get(field).and_then(|raw| serde_json::from_str(raw.get()).ok())
+                };
+                let keys: BTreeSet<Option<String>> = list.iter().map(|item| Head::of(item).text(key)).collect();
+                let held = held.unwrap_or_default();
+                list.extend(held.iter().filter(|item| !keys.contains(&Head::of(item).text(key))).map(|item| &**item));
                 if field.is_empty() {
                     files.insert(file.into(), canonical(&list)?);
                     continue;
@@ -542,16 +582,31 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 }
                 // The file of its key last: it wins over a copy that names the same key.
                 items.sort_by_key(|(stem, envelope)| *stem == stem_of(&envelope.key));
-                let map: BTreeMap<&str, &RawValue> = items.iter().map(|(_, envelope)| (envelope.key.as_str(), &*envelope.item)).collect();
                 let (fields, changed) = records.get(files, file)?;
+                // Entries the record still holds (a merge with a branch of an older layout) whose
+                // key has no file stay; the next save moves them.
+                let mut map: BTreeMap<String, Box<RawValue>> = fields.get(field).and_then(|raw| serde_json::from_str(raw.get()).ok()).unwrap_or_default();
+                map.extend(items.iter().map(|(_, envelope)| (envelope.key.clone(), envelope.item.clone())));
                 fields.insert(field.into(), to_raw(&map)?);
                 *changed = true;
             }
             Source::One { file, field, key } => {
                 // The file of the key, else the first.
-                let Some((_, envelope)) = items.iter().find(|(stem, _)| *stem == stem_of(key)).or(items.first()) else { continue };
+                let Some((stem, envelope)) = items.iter().find(|(stem, _)| *stem == stem_of(key)).or(items.first()) else { continue };
                 let (fields, changed) = records.get(files, file)?;
-                fields.insert(field.into(), envelope.item.clone());
+                // A value the record still holds (a merge with a branch of an older layout): what it
+                // holds beyond the file is taken (the entries of a dictionary); a value both hold
+                // differently is a conflict the user resolves.
+                let item = match fields.get(field).filter(|raw| !empty(raw)) {
+                    Some(held) => {
+                        let mut value: Value = serde_json::from_str(envelope.item.get()).map_err(|e| e.to_string())?;
+                        let held: Value = serde_json::from_str(held.get()).map_err(|e| e.to_string())?;
+                        overlay(&mut value, held, "").map_err(|at| tr_fmt!("Not a valid project file: {}", format!("{file}: {field}{at} differs from {dir}{stem}.json")))?;
+                        to_raw(&value)?
+                    }
+                    None => envelope.item.clone(),
+                };
+                fields.insert(field.into(), item);
                 *changed = true;
             }
         }
@@ -577,7 +632,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
 #[cfg(test)]
 pub(crate) fn layout_8_files(prj: &Project) -> Files {
     let mut files = crate::storage::layout_5_files(prj);
-    extract(&mut files).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true).unwrap();
     let dir = item_dir(&KINDS[0]);
     let nested: Vec<String> = files.keys().filter(|p| p.strip_prefix(dir.as_str()).is_some_and(|rest| rest.contains('/'))).cloned().collect();
     for path in nested {

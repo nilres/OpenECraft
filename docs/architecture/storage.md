@@ -126,18 +126,28 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   kinds are a map (`Forms::reports`): an item per entry, keyed by its report (`parts_list`), which the item does
   not hold, so the envelope's key is read; no order file, the map is sorted by its keys. The plot style table
   (`Project::plot_table`) and the dictionary (`Languages::dictionary`) are one value each: one item keyed `project`
-  (`library/general/dictionary/project~<hash>.json`), none while the value is absent or empty. Rule sets are a list
-  keyed by name, like the other lists. A copy of a file of a map or single item that names the key of its original
+  (`library/general/dictionary/project~<hash>.json`), none while the value is absent or empty; its ID is always the
+  one derived from kind and key (`Project::ONE_ITEM_KINDS`), so two branches that each add it write the same file
+  head. Rule sets are a list keyed by name, like the other lists: a name repeated keeps the rule sets in
+  `data/electrical.json` and their IDs in `project.json` until the names differ again, and the IDs of the names typed
+  over stay meanwhile, so a rename that passes through another's name keeps its ID; the editor names a new rule set
+  with the first free `Rule set <n>`. A copy of a file of a map or single item that names the key of its original
   loses to the file of that key; a copy given a new key in its envelope cannot be told from an item of its own and
   keeps the ID only if its path comes first, the other item gets the ID derived from its key. The dictionary is one
   file for all its entries, so its library file gets the merge driver (`library/*/dictionary/*.json
   merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or commit); the files of
   the other new kinds merge as those of the first slice. Folders of layout 9 and before keep these items in
   `data/forms.json`, `data/electrical.json`, `data/languages.json` and `project.json`; they are read as before and
-  the first save or commit moves them, with the IDs derived from their keys. Older builds refuse a folder of
-  layout 10, archives included, so the archive version stays 4.
-- Not built yet, as the model has no such kind: report definitions (3.20), views (navigator, tree, list filter,
-  property overview) and stored scripts; the project template (`Project::template`) is not a library item yet
+  the first save or commit moves them, with the IDs derived from their keys. A merge with a branch of such a layout
+  can leave items in both places: reading takes the items of the record whose key has no file (a list's after
+  those of the files, an entry of a map, what a single value holds beyond its file, such as further entries of the
+  dictionary), and the next save moves them; the item of a file wins over a record item of the same key, and a
+  single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
+  both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
+- Not built yet: report definitions (3.20), views (navigator, tree, list filter, property overview) and stored
+  scripts, which the model has no kind for; the labeling schemes (`marking::Settings::schemes`, named lists held
+  inside the marking settings, a later slice); the project template (`Project::template`) is not a library item
   either.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash

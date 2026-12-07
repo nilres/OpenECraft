@@ -1920,13 +1920,22 @@ fn a_folder_of_layout_9_loads_and_its_first_save_or_commit_writes_the_library_fi
     }
     assert!(json_files(&new).iter().all(|(rel, _)| files.contains_key(*rel)));
     assert!(store.load().unwrap().project == edited);
-    // A rule set removed takes its file along; the files stay the same under the next commit.
+    // The last rule set removed takes its file and the order of the kind along.
     let mut fewer = edited.clone();
     fewer.electrical.rule_sets.clear();
     let set = store.changes(Some(&edited), &fewer, false).unwrap();
     store.commit(&set).unwrap();
-    assert!(!further_files(&disk(&dir)).iter().any(|rel| rel.contains("/rule_set/")));
+    assert!(further_files(&disk(&dir)).iter().all(|rel| !rel.starts_with("library/general/rule_set")), "{:?}", further_files(&disk(&dir)));
     assert!(store.load().unwrap().project == fewer);
+    // A commit of an edit elsewhere leaves the files of the items as they are.
+    let before = disk(&dir);
+    let mut later = fewer.clone();
+    later.pages[1].description = "Later".into();
+    let set = store.changes(Some(&fewer), &later, false).unwrap();
+    store.commit(&set).unwrap();
+    let after = disk(&dir);
+    let page = format!("pages/{}.json", later.pages[1].id);
+    assert!(json_files(&after).iter().filter(|(rel, _)| **rel != page).eq(json_files(&before).iter().filter(|(rel, _)| **rel != page)));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -1943,4 +1952,34 @@ fn the_gitattributes_of_a_folder_of_layout_9_gets_the_line_of_the_dictionary() {
     folder.save(&folder.load().unwrap().project).unwrap();
     assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), format!("{older}{dictionary}\n"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, as the editor and the command line make it.
+    use crate::store::ProjectStore;
+    let dir = temp_dir("layout-9-attributes-commit").join("plant");
+    let (manifest, _) = layout_9_folder(&dir, &prj);
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let changes = store.changes(Some(&base), &edited, store.pages_stale(&base).unwrap()).unwrap();
+    store.commit(&changes).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), format!("{older}{dictionary}\n"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_the_further_kinds_needs_archive_version_5() {
+    // Builds of folder layout 9 read archives up to version 4, and would read this one without the items.
+    const { assert!(archive::ARCHIVE_VERSION >= 5) };
+    let base = temp_dir("layout-10-oecz");
+    let prj = with_further_kinds();
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    for kind in ["report_form", "rule_set", "plot_style_table", "dictionary"] {
+        assert!(names.iter().any(|n| n.starts_with(&format!("library/general/{kind}/"))), "{kind}");
+    }
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
 }

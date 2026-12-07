@@ -865,3 +865,57 @@ fn a_part_removed_on_a_branch_of_layout_5_is_a_conflict_with_a_branch_of_part_fi
     assert!(merged("data/parts/order.json", base, r#"["SIE.Y~22222222","SIE/X"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
     assert!(merged("data/symbols/order.json", base, r#"["SIE/X","SIE/Y"]"#, r#"["SIE.X~11111111"]"#).1.is_empty());
 }
+
+#[test]
+fn a_branch_of_layout_9_that_added_items_merges_with_a_branch_of_their_library_files() {
+    use crate::model::{forms::ReportForm, rules::RuleSet, ReportId};
+    // The records exist in the base, without items of the further kinds.
+    let mut base = demo_project();
+    base.electrical.diversity = 0.8;
+    base.languages.targets = vec!["de".into()];
+    base.forms.default_title_block = "TB".into();
+    // Ours is of this version: its items are library files.
+    let mut ours = base.clone();
+    ours.forms.reports.insert(ReportId::new("parts_list"), ReportForm { title: "Parts".into(), ..Default::default() });
+    ours.electrical.rule_sets.push(RuleSet { name: "Ours".into(), ..Default::default() });
+    ours.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Motor".to_string())]));
+    // Theirs is still of layout 9: its items are in the records.
+    let mut theirs = base.clone();
+    theirs.forms.reports.insert(ReportId::new("cable_overview"), ReportForm { title: "Cables".into(), ..Default::default() });
+    theirs.electrical.rule_sets.push(RuleSet { name: "Theirs".into(), ..Default::default() });
+    theirs.languages.dictionary.insert("Pump".into(), BTreeMap::from([("de".to_string(), "Pumpe".to_string())]));
+    let old = crate::storage::library::layout_9_files;
+    for (o, t) in [(folder_files(&ours), old(&theirs)), (old(&theirs), folder_files(&ours))] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        // Read: the items of both, those of the records after those of the files.
+        let merged = join_folder(&out);
+        let forms: BTreeSet<&str> = merged.forms.reports.keys().map(|r| r.as_str()).collect();
+        assert_eq!(forms, BTreeSet::from(["cable_overview", "parts_list"]));
+        let sets: Vec<&str> = merged.electrical.rule_sets.iter().map(|r| r.name.as_str()).collect();
+        assert_eq!(sets, ["Ours", "Theirs"]);
+        assert_eq!(merged.languages.dictionary.keys().collect::<Vec<_>>(), ["Motor", "Pump"]);
+    }
+    // An item of the base that one side moved and the other changed in its record: a conflict, not a loss.
+    let mut base = base.clone();
+    base.forms.reports.insert(ReportId::new("parts_list"), ReportForm { title: "Parts".into(), ..Default::default() });
+    let mut changed = base.clone();
+    changed.forms.reports.get_mut(&ReportId::new("parts_list")).unwrap().rows = 20;
+    let (_, conflicts) = merge_files(&old(&base), &folder_files(&base), &old(&changed));
+    assert_eq!(conflicts, ["data/forms.json: reports"]);
+}
+
+#[test]
+fn a_dictionary_both_branches_add_merges_without_a_conflict() {
+    let base = demo_project();
+    assert!(base.languages.dictionary.is_empty());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Motor".to_string())]));
+    theirs.languages.dictionary.insert("Pump".into(), BTreeMap::from([("de".to_string(), "Pumpe".to_string())]));
+    for side in [&mut ours, &mut theirs] {
+        side.sync_library_ids(&base);
+    }
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(join_folder(&out).languages.dictionary.keys().collect::<Vec<_>>(), ["Motor", "Pump"]);
+}

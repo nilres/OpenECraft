@@ -101,6 +101,10 @@ impl Project {
         }
     }
 
+    /// The kinds of [`Project::library_keys`] that are one item, keyed `project`: their ID is
+    /// always the derived one, so that two branches that each add the item agree on it.
+    pub const ONE_ITEM_KINDS: [&'static str; 2] = ["plot_style_table", "dictionary"];
+
     /// The keys of the library items by kind, as the library files of a project folder
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
     /// its report; the plot style table and the dictionary are one item each, keyed `project`.
@@ -147,8 +151,11 @@ impl Project {
     /// of an item without its own, which [`Project::library_ids`] does not hold: the files
     /// of the other items stay as they are. When the keys of a kind lost one key and
     /// gained one, that is a rename and the ID goes along; the typed operations of 3.5 will
-    /// carry the ID instead. An ID two items share stays with the item it is derived
-    /// from, else with the first; the other gets a new one.
+    /// carry the ID instead. While two items of a kind share a key (a name typed over that of
+    /// another), the IDs of the keys gone are kept, so that the rename that follows takes its ID
+    /// along. An ID two items share stays with the item it is derived from, else with the first;
+    /// the other gets a new one. The item of a kind of [`Project::ONE_ITEM_KINDS`] keeps the
+    /// derived ID.
     pub fn sync_library_ids(&mut self, before: &Project) {
         let prior: BTreeMap<&str, BTreeSet<&str>> = before.library_keys().into_iter().map(|(kind, keys)| (kind, keys.into_iter().collect())).collect();
         let mut old = std::mem::take(&mut self.library_ids);
@@ -156,6 +163,7 @@ impl Project {
         let mut found: Vec<(&'static str, String, String, bool)> = Vec::new();
         for (kind, keys) in self.library_keys() {
             let stored = old.remove(kind).unwrap_or_default();
+            let count = keys.len();
             let keys: BTreeSet<&str> = keys.into_iter().collect();
             let known: BTreeSet<&str> = prior.get(kind).into_iter().flatten().copied().chain(stored.keys().map(String::as_str)).collect();
             let had = |key: &str| stored.get(key).cloned().unwrap_or_else(|| Project::derived_library_id(kind, key));
@@ -165,6 +173,9 @@ impl Project {
                 ([gone], [new]) => Some((*new, had(gone))),
                 _ => None,
             };
+            if count != keys.len() && renamed.is_none() {
+                found.extend(gone.iter().map(|gone| (kind, gone.to_string(), had(gone), false)));
+            }
             for key in keys {
                 let id = match &renamed {
                     Some((new, id)) if *new == key => id.clone(),
@@ -177,7 +188,7 @@ impl Project {
         }
         let mut used: BTreeSet<String> = found.iter().filter(|f| f.3).map(|f| f.2.clone()).collect();
         for (kind, key, id, own) in found {
-            if own {
+            if own || Project::ONE_ITEM_KINDS.contains(&kind) {
                 continue;
             }
             let id = if id.is_empty() || !used.insert(id.clone()) { crate::uuid::v7() } else { id };

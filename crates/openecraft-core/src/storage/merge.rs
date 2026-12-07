@@ -136,9 +136,10 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
-    // A group file new on both sides holds the records each side added to its range.
+    // A group file new on both sides holds the records each side added to its range; the file of a
+    // library item of which a project has one (the dictionary) is the same item on both sides.
     let group = group_file(path);
-    let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
+    let base_node = base_node.or_else(|| (group || super::library::one_item_file(path)).then(|| Node::Map(Vec::new())));
     let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
     // The order of a grouped kind of a side before layout 5 names the records by the number of
     // their id: in the form of this layout (`client.counter`) for the merge.
