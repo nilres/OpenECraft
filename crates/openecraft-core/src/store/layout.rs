@@ -966,13 +966,24 @@ fn write_order<'a>(files: impl Iterator<Item = (&'a String, &'a Vec<u8>)>) -> Ve
     files
 }
 
+/// A link whose target is gone: another program's, as in the split format; a write would make
+/// its target and folders again wherever it points (a share not mounted).
+fn gone_link(fs: &dyn FileSystem, path: &Path) -> bool {
+    fs.link_target(path).is_some() && fs.stat(path).is_err()
+}
+
 /// Writes one file of the split format into the folder unless it holds the content
-/// already; a file another program changed since it was read is kept and counted.
+/// already; a file another program changed since it was read is kept and counted, also a
+/// link whose target is gone.
 fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved) -> Result<(), String> {
     let rel = disk_name(name);
     let path = dir.join(&rel);
     if name.starts_with(EMBEDDED) {
         // Named by their content.
+        if gone_link(fs, &path) {
+            saved.foreign += 1;
+            return Ok(());
+        }
         if !fs.is_file(&path) {
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
@@ -982,6 +993,10 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
     }
     let hash = stamps::hash(content);
     let stamp = match fs.read(&path) {
+        Err(_) if gone_link(fs, &path) => {
+            saved.foreign += 1;
+            return Ok(());
+        }
         // Unchanged: the stamp it has, or one without a time (hashed at the next check).
         Ok(old) if old == content => match seen.stamps.get(&rel) {
             Some(kept) if kept.hash == hash => kept.clone(),

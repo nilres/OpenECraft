@@ -2043,6 +2043,27 @@ fn a_commit_writes_a_linked_page_into_its_target() {
 }
 
 #[test]
+fn a_commit_leaves_a_linked_page_whose_target_is_gone_and_makes_no_target() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/gone-link/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = demo_project();
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let loaded = store.load().unwrap().project;
+    // The target lies on a share that is not there now.
+    let path = dir.join(format!("pages/{}.json", prj.pages[0].id));
+    let target = PathBuf::from("/mem/gone-link/share/pages/page.json");
+    fs.remove_file(&path).unwrap();
+    memory.link(&path, &target).unwrap();
+    let mut edited = loaded.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    assert!(!fs.exists(Path::new("/mem/gone-link/share")), "no folder of the target is made");
+    assert!(fs.list(path.parent().unwrap()).unwrap().into_iter().any(|e| e.path == path && e.stat.is_link), "the link stays");
+}
+
+#[test]
 fn a_save_keeps_the_stamps_of_the_files_it_did_not_write() {
     let memory = fsys::MemoryFs::shared();
     let fs: Fs = memory.clone();
