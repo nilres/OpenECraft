@@ -330,50 +330,6 @@ fn replacing_the_project_clears_undo_and_logs_one_entry() {
 }
 
 #[test]
-fn a_group_of_changes_is_one_undo_step() {
-    let mut prj = Project::default();
-    let mut h = History::new(&prj);
-    prj.info.name = "A".into();
-    h.track(&prj, true);
-    h.begin_group();
-    assert!(!h.track(&prj, true) && h.in_group());
-    for name in ["B", "C", "D"] {
-        prj.info.name = name.into();
-        assert!(h.track(&prj, true));
-    }
-    h.end_group();
-    assert_eq!(h.undo_steps(), 2);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, "A");
-    h.redo(&mut prj);
-    assert_eq!(prj.info.name, "D");
-    // After the group every change is a step again.
-    prj.info.name = "E".into();
-    h.track(&prj, true);
-    assert_eq!(h.undo_steps(), 3);
-}
-
-#[test]
-fn undo_inside_a_group_starts_a_new_step() {
-    let mut prj = Project::default();
-    let mut h = History::new(&prj);
-    let initial = prj.info.name.clone();
-    h.begin_group();
-    prj.info.name = "A".into();
-    h.track(&prj, true);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, initial);
-    prj.info.name = "B".into();
-    h.track(&prj, true);
-    prj.info.name = "C".into();
-    h.track(&prj, true);
-    h.end_group();
-    assert_eq!(h.undo_steps(), 1);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, initial);
-}
-
-#[test]
 fn a_step_known_to_hold_its_ops_only_compares_the_pages_they_name() {
     use openecraft_core::engine::{stats, PropRef, TypedOp, Value};
     let mut prj = openecraft_core::sample::bench_project(80, 1);

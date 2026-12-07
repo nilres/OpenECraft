@@ -840,7 +840,7 @@ Enter a user name: other users see it on your locks.	ユーザー名を入力し
 Entry	エントリ
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	取付板前面の推定空気温度 (デバイスの損失電力、気候)
-Every change of the assistant is an undo step of its own, named after its tool	アシスタントの各変更はそれぞれ 1 つの元に戻すステップで、そのツールの名前が付きます
+Every change of the assistant is an undo step of its own	アシスタントの各変更はそれぞれ 1 つの元に戻すステップです
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
@@ -2584,6 +2584,7 @@ The pre-planning plugin is switched off	事前計画のプラグインがオフ�
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
+The project could not be restored to before this request: {}	プロジェクトをこのリクエストの前の状態に復元できませんでした: {}
 The project data is locked by {}: the properties cannot be changed now.	プロジェクトデータは {} によってロックされています: 現在プロパティは変更できません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました

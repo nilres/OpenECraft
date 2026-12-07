@@ -852,7 +852,7 @@ Enter a user name: other users see it on your locks.	Introduceți un nume de uti
 Entry	Intrare
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura estimată a aerului în fața plăcii de montaj (puterea disipată a dispozitivelor, climat)
-Every change of the assistant is an undo step of its own, named after its tool	Fiecare modificare a asistentului este un pas de anulare separat, numit după instrumentul său
+Every change of the assistant is an undo step of its own	Fiecare modificare a asistentului este un pas de anulare separat
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
@@ -2627,6 +2627,7 @@ The pre-planning plugin is switched off	Pluginul de preplanificare este dezactiv
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
+The project could not be restored to before this request: {}	Proiectul nu a putut fi restaurat la starea dinaintea acestei cereri: {}
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou

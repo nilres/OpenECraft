@@ -315,7 +315,7 @@ impl Host for ProjectHost<'_> {
         }
         let command = plugins.command(name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
-            return self.work.read(&mut |prj| plugins.run(command, prj, args));
+            return plugins.run_read(command, self.work.project(), args);
         }
         let result = self.work.run_command(plugins, command, args);
         self.changed |= result.is_ok();

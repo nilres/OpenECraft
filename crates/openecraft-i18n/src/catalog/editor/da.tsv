@@ -852,7 +852,7 @@ Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre 
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
-Every change of the assistant is an undo step of its own, named after its tool	Hver ændring fra assistenten er sit eget fortryd-trin, opkaldt efter dens værktøj
+Every change of the assistant is an undo step of its own	Hver ændring fra assistenten er sit eget fortryd-trin
 Every command of the editor and of the plugins by name	Alle kommandoer i editoren og i plugins efter navn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Hver forbindelse får ét nummer for alle sine ledninger; de to sider af en klemme er separate forbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
@@ -2628,6 +2628,7 @@ The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
+The project could not be restored to before this request: {}	Projektet kunne ikke gendannes til før denne anmodning: {}
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID

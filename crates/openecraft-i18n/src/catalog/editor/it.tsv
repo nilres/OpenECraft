@@ -852,7 +852,7 @@ Enter a user name: other users see it on your locks.	Immetti un nome utente: gli
 Entry	Voce
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura dell'aria stimata davanti alla piastra di montaggio (potenza dissipata dei dispositivi, clima)
-Every change of the assistant is an undo step of its own, named after its tool	Ogni modifica dell'assistente è un passaggio di annullamento a sé, con il nome del suo strumento
+Every change of the assistant is an undo step of its own	Ogni modifica dell'assistente è un passaggio di annullamento a sé
 Every command of the editor and of the plugins by name	Tutti i comandi dell'editor e dei plugin per nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
@@ -2628,6 +2628,7 @@ The pre-planning plugin is switched off	Il plugin di preprogettazione è disatti
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project changed since the search.	Il progetto è cambiato dopo la ricerca.
 The project check	La verifica del progetto
+The project could not be restored to before this request: {}	Non è stato possibile ripristinare il progetto a prima di questa richiesta: {}
 The project data is locked by {}: the properties cannot be changed now.	I dati del progetto sono bloccati da {}: le proprietà non possono essere modificate ora.
 The project database needs the desktop version: the browser cannot search folders.	Il database dei progetti richiede la versione desktop: il browser non può cercare nelle cartelle.
 The project folder has a new project ID	La cartella di progetto ha un nuovo ID progetto

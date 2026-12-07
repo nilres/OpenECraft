@@ -852,7 +852,7 @@ Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in:
 Entry	Item
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Geschatte luchttemperatuur voor de montageplaat (verliesvermogen van de apparaten, klimaat)
-Every change of the assistant is an undo step of its own, named after its tool	Elke wijziging van de assistent is een eigen stap ongedaan maken, genoemd naar zijn hulpmiddel
+Every change of the assistant is an undo step of its own	Elke wijziging van de assistent is een eigen stap ongedaan maken
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
@@ -2628,6 +2628,7 @@ The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
 The project check	De projectcontrole
+The project could not be restored to before this request: {}	Het project kon niet worden hersteld naar de toestand vóór deze aanvraag: {}
 The project data is locked by {}: the properties cannot be changed now.	De projectgegevens zijn vergrendeld door {}: de eigenschappen kunnen nu niet worden gewijzigd.
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
 The project folder has a new project ID	De projectmap heeft een nieuwe project-ID

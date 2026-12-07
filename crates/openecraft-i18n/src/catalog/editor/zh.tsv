@@ -841,7 +841,7 @@ Enter a user name: other users see it on your locks.	输入用户名：其他用
 Entry	条目
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	安装板前方的估算空气温度（设备功率损耗、温控）
-Every change of the assistant is an undo step of its own, named after its tool	助手的每次更改都是一个单独的撤销步骤，以其工具命名
+Every change of the assistant is an undo step of its own	助手的每次更改都是一个单独的撤销步骤
 Every command of the editor and of the plugins by name	按名称查找编辑器和插件的所有命令
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
@@ -2584,6 +2584,7 @@ The pre-planning plugin is switched off	预规划插件已关闭
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
+The project could not be restored to before this request: {}	无法将项目恢复到此请求之前的状态：{}
 The project data is locked by {}: the properties cannot be changed now.	项目数据已被 {} 锁定：现在无法更改属性。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID

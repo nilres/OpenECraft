@@ -1,5 +1,6 @@
 use super::*;
 // uses of the module
+use super::super::App;
 use openecraft_core::sample::demo_project;
 use serde_json::json;
 
@@ -48,7 +49,8 @@ fn one_named_step(session: &mut Session, plugins: &Plugins, name: &str, a: Value
     let after = project(session);
     assert_ne!(after, before, "{name} changed the project");
     assert_eq!((session.history.rev, session.history.undo_steps()), (rev + 1, steps + 1), "{name} is one undo step");
-    assert_eq!(session.history.log().entries().last().unwrap().txn.command, name);
+    let txn = &session.history.log().entries().last().unwrap().txn;
+    assert_eq!((txn.command.as_str(), txn.origin), (name, openecraft_core::engine::Origin::Mcp), "made by an agent");
     assert!(!session.commit(true), "nothing is left to compare");
     session.undo();
     assert_eq!(project(session), before);
@@ -85,4 +87,36 @@ fn a_tool_that_fails_changes_nothing() {
     }
     assert_eq!(marks(&session), marked);
     assert_eq!(project(&session), before);
+}
+
+/// The editor on the demo project with a symbol at a coordinate that is no number.
+fn app_with_nan() -> App {
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    prj.pages[page].symbols[0].pos.x = f32::NAN;
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = Session::new(prj, None);
+    app.closed = false;
+    app
+}
+
+#[test]
+fn a_change_and_a_restore_on_a_page_with_a_nan_lose_nothing() {
+    let mut app = app_with_nan();
+    let pages = app.session.prj.pages.len();
+    app.assistant.checkpoints.push((0, project(&app.session)));
+    app.assistant.agent.messages.push(openecraft_assistant::chat::Message::user("Add a page"));
+    let steps = app.session.history.undo_steps();
+    let (result, changed) = call(&mut app.session, &app.plugins, "add_page", json!({}));
+    match result {
+        Ok(_) => assert!(changed && app.session.prj.pages.len() == pages + 1 && app.session.history.undo_steps() == steps + 1),
+        Err(_) => assert!(!changed && app.session.prj.pages.len() == pages && app.session.history.undo_steps() == steps),
+    }
+    app.restore_checkpoint(0);
+    if app.assistant.agent.notice.is_none() {
+        assert_eq!(app.session.prj.pages.len(), pages);
+        assert!(app.assistant.agent.messages.is_empty() && app.assistant.checkpoints.is_empty(), "restored: the chat goes back too");
+    } else {
+        assert_eq!((app.assistant.agent.messages.len(), app.assistant.checkpoints.len()), (1, 1), "not restored: the chat stays");
+    }
 }

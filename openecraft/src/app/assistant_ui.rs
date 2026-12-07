@@ -15,8 +15,9 @@ use crate::session::Session;
 use serde_json::{Map, Value};
 pub(crate) use openecraft_panes::app::assistant_ui::*;
 
-/// The open project for the tools of the assistant: a tool that reads writes nothing, one
-/// that changes the project is one undo step named after it, one that fails changes nothing.
+/// The open project for the tools of the assistant and of agents: a tool that reads writes
+/// nothing, one that changes the project is one undo step named after it and made by an agent
+/// (`Origin::Mcp`), one that fails changes nothing.
 pub(super) struct Tools<'a>(pub &'a mut Session);
 
 impl Workspace for Tools<'_> {
@@ -29,12 +30,12 @@ impl Workspace for Tools<'_> {
     }
 
     fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
-        self.0.run_command(plugins, command, openecraft_core::engine::Origin::Editor, args)
+        self.0.run_command(plugins, command, openecraft_core::engine::Origin::Mcp, args)
     }
 
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         let mut value = Value::Null;
-        super::edit_copy(self.0, name, |prj| {
+        super::edit_copy_as(self.0, openecraft_core::engine::Origin::Mcp, name, |prj| {
             value = f(prj)?;
             Ok(())
         })?;
@@ -248,21 +249,23 @@ impl App {
         }
     }
 
-    /// Goes back to before the request `at`: the project and the chat.
-    fn restore_checkpoint(&mut self, at: usize) {
+    /// Goes back to before the request `at`: the project and the chat. When the project
+    /// cannot be restored, the chat and its checkpoints stay as they are.
+    pub(super) fn restore_checkpoint(&mut self, at: usize) {
         let Some(pos) = self.assistant.checkpoints.iter().position(|(i, _)| *i == at) else { return };
         let prj = self.assistant.checkpoints[pos].1.clone();
-        let text = self.assistant.agent.messages.get(at).map(|m| m.text()).unwrap_or_default();
         self.assistant.stop();
-        self.assistant.agent.truncate(at);
-        self.assistant.checkpoints.truncate(pos);
         // The restore is an undo step of its own.
         if let Err(e) = super::edit_copy(&mut self.session, "restore_checkpoint", |p| {
             *p = prj;
             Ok(())
         }) {
-            self.assistant.agent.notice = Some(e);
+            self.assistant.agent.notice = Some(tr_fmt!("The project could not be restored to before this request: {}", e));
+            return;
         }
+        let text = self.assistant.agent.messages.get(at).map(|m| m.text()).unwrap_or_default();
+        self.assistant.agent.truncate(at);
+        self.assistant.checkpoints.truncate(pos);
         self.assistant.running = false;
         self.find_ui.clear_results();
         self.unplaced_cache = Default::default();
@@ -566,7 +569,7 @@ impl App {
                 send |= ui.add_enabled_ui(!self.assistant.input.trim().is_empty(), |ui| icons::text_button(ui, Icon::Next, tr("Send"))).inner.clicked();
             }
             let undo = self.session.history.undo_steps();
-            ui.weak(tr_fmt!("{} undo steps", undo)).on_hover_text(tr("Every change of the assistant is an undo step of its own, named after its tool"));
+            ui.weak(tr_fmt!("{} undo steps", undo)).on_hover_text(tr("Every change of the assistant is an undo step of its own"));
         });
         if send {
             let text = std::mem::take(&mut self.assistant.input);

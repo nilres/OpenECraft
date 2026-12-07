@@ -863,7 +863,7 @@ Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: m
 Entry	Merkintä
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Arvioitu ilman lämpötila asennuslevyn edessä (laitteiden tehohäviö, ilmasto)
-Every change of the assistant is an undo step of its own, named after its tool	Jokainen avustajan muutos on oma kumoamisvaiheensa, nimetty työkalunsa mukaan
+Every change of the assistant is an undo step of its own	Jokainen avustajan muutos on oma kumoamisvaiheensa
 Every command of the editor and of the plugins by name	Editorin ja laajennusten kaikki komennot nimen mukaan
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
@@ -2657,6 +2657,7 @@ The pre-planning plugin is switched off	Esisuunnittelun laajennus on poistettu k
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
+The project could not be restored to before this request: {}	Projektia ei voitu palauttaa tätä pyyntöä edeltävään tilaan: {}
 The project data is locked by {}: the properties cannot be changed now.	Projektin tiedot on lukinnut {}: ominaisuuksia ei voi nyt muuttaa.
 The project database needs the desktop version: the browser cannot search folders.	Projektitietokanta vaatii työpöytäversion: selain ei voi hakea kansioista.
 The project folder has a new project ID	Projektikansiolla on uusi projektitunnus

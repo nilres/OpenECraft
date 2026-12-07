@@ -129,7 +129,7 @@ impl Engine {
     }
 
     /// Joins the newest undo step of `client` into the one before it, so that undo takes
-    /// both back at once (a group of changes, `History::begin_group`).
+    /// both back at once (a change that follows from the last one, `History::amend`).
     pub fn join_last(&mut self, client: ClientId) {
         if let Some(stack) = self.undo.get_mut(&client).filter(|s| s.len() > 1) {
             let last = stack.pop().expect("two steps");

@@ -838,7 +838,7 @@ Enter a user name: other users see it on your locks.	사용자 이름을 입력�
 Entry	항목
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	장착 플레이트 앞의 추정 공기 온도(장치의 전력 손실, 기후)
-Every change of the assistant is an undo step of its own, named after its tool	어시스턴트의 각 변경은 도구 이름이 붙은 별도의 실행 취소 단계입니다
+Every change of the assistant is an undo step of its own	어시스턴트의 각 변경은 별도의 실행 취소 단계입니다
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
@@ -2581,6 +2581,7 @@ The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사
+The project could not be restored to before this request: {}	프로젝트를 이 요청 이전 상태로 복원할 수 없습니다: {}
 The project data is locked by {}: the properties cannot be changed now.	프로젝트 데이터를 {}이(가) 잠갔습니다. 지금은 속성을 변경할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다

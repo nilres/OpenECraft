@@ -852,7 +852,7 @@ Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin:
 Entry	Giriş
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Montaj plakasının önündeki tahmini hava sıcaklığı (cihazların güç kaybı, iklim)
-Every change of the assistant is an undo step of its own, named after its tool	Asistanın her değişikliği, aracının adını taşıyan ayrı bir geri alma adımıdır
+Every change of the assistant is an undo step of its own	Asistanın her değişikliği ayrı bir geri alma adımıdır
 Every command of the editor and of the plugins by name	Düzenleyicinin ve eklentilerin her komutu adıyla
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
@@ -2628,6 +2628,7 @@ The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project changed since the search.	Proje aramadan bu yana değişti.
 The project check	Proje kontrolü
+The project could not be restored to before this request: {}	Proje bu istekten önceki duruma geri yüklenemedi: {}
 The project data is locked by {}: the properties cannot be changed now.	Proje verileri {} tarafından kilitlendi: özellikler şu anda değiştirilemez.
 The project database needs the desktop version: the browser cannot search folders.	Proje veritabanı için masaüstü sürümü gerekir: tarayıcı klasörlerde arama yapamaz.
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
