@@ -222,7 +222,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    them, solved like the circuit (`simulation::solve`)), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
-   (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
+   (the built-in checks as `Check` entries), `maintenance` (what the project no longer uses and accepted check messages no finding matches, listed and removed by `compress_project` and `remove_resolved_state`), `reports` (the built-in tables as `Report`
    entries), `exporters` (the built-in exports as `Exporter` entries), `importers` (the
    built-in importers of project files of other programs as `Importer` entries), `ext`
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout

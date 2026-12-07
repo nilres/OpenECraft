@@ -431,6 +431,17 @@ maintenance entry).
 
 Compress never touches what the checks or a released revision need; it refuses and lists the objects instead.
 
+**Built (3.23, #600).** `compress_project` and `remove_resolved_state` are undoable commands of the built-in plugin
+`management` (`openecraft_core::maintenance`); `compress_project` lists first (`dry_run`, default true) and removes
+parts nothing names, unused structure identifiers and page codes, dictionary entries, property arrangements and
+unknown property rows. What the pages of a revision show is kept and listed; baselines hold projects of their own.
+`remove_resolved_state` judges the built-in checks that ran: messages of checks switched off, of message levels
+switched off and of plugins stay. `reorganize_project` is a command line / MCP tool (it needs the folder): a copy of the
+folder beside it, then a full read and save (`store::layout::reorganize`) and the data check. Not built yet: the
+filter by structure and the planning data of compress, removing unused library items and synchronising (3.4),
+collecting referenced files, the journal fold and the history entry (3.26); the editor's window offers compress and
+resolved state, not reorganise.
+
 ## Backups and integrity
 
 **Can a project be damaged?** A half-finished write cannot damage it. Every operation is appended to the operation

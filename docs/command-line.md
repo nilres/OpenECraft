@@ -80,6 +80,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
   like any archive (`open_project`).
+- **Project maintenance:** `compress_project` lists what the project no longer uses:
+  parts nothing names, structure identifiers and page codes nothing uses, dictionary
+  entries of texts that are gone, property arrangements nothing takes and property values
+  no definition explains (also those of a newer version and of removed properties); `--dry_run false` removes them in one undo step, and `--parts`,
+  `--structure`, `--translations`, `--schemes` and `--unknown false` leave a kind out. What
+  the pages of a revision show stays and is listed (`kept_for_revisions`).
+  `remove_resolved_state` drops the accepted check messages that no finding of the
+  built-in checks matches any more (those of checks switched off or of plugins stay).
+  `reorganize_project` keeps a copy of a project folder beside it
+  (`<folder>.reorganized-<date>.bak`), writes every file again in the current layout and
+  format, removes the files of pages and records the project no longer has and runs the
+  data check of `check_project_data`. In the editor: Project data › Project maintenance.
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document

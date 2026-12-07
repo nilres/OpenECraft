@@ -83,6 +83,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
+- **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
+  artículos que nada nombra, identificadores de estructura y códigos de página que
+  nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
+  propiedades que nada usa y valores de propiedades que ninguna definición explica (también los de una versión más reciente y de propiedades eliminadas);
+  `--dry_run false` los elimina en un solo paso de deshacer, y `--parts`, `--structure`,
+  `--translations`, `--schemes` y `--unknown false` dejan fuera un tipo. Lo que muestran las
+  páginas de una revisión se queda y se lista (`kept_for_revisions`).
+  `remove_resolved_state` elimina los mensajes de comprobación aceptados a los que ya no
+  corresponde ningún hallazgo de las comprobaciones integradas (los de comprobaciones
+  desactivadas o de plugins se quedan). `reorganize_project` guarda una copia de la carpeta
+  de proyecto a su lado (`<folder>.reorganized-<date>.bak`), reescribe cada archivo con la
+  organización y el formato actuales, elimina los archivos de páginas y registros que el
+  proyecto ya no tiene y ejecuta la comprobación de datos de `check_project_data`. En el
+  editor: Datos de proyecto › Mantenimiento del proyecto.
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
