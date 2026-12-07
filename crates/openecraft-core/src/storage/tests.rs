@@ -1,6 +1,6 @@
 use super::*;
 use crate::model::forms::{Form, FormItem, Picture};
-use crate::model::{ImageItem, PageKind, Shape, TextItem};
+use crate::model::{Cable, ImageItem, PageKind, Shape, TextItem};
 use crate::sample::{demo_project, EXAMPLES};
 
 fn text(files: &Files, path: &str) -> String {
@@ -319,6 +319,13 @@ fn the_rules_belong_to_the_layout() {
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // Cables and harnesses in group files by id.
+        (
+            5,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -515,7 +522,8 @@ fn default_objects_write_only_their_keys() {
         assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(tag), true)), format!("{{\n  \"{tag}\": {{}}\n}}\n"));
     }
     for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
-        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &id.to_string(), true)), format!("{{\n  \"id\": {id},\n  \"tag\": \"{tag}\"\n}}\n"));
+        let key = id_key(id);
+        assert_eq!(text(&files, &group_path(&format!("data/{folder}"), id)), format!("{{\n  \"{key}\": {{\n    \"id\": {id},\n    \"tag\": \"{tag}\"\n  }}\n}}\n"));
     }
     // A baseline leaves them out too.
     let baseline = text(&files, &record_path("data/baselines", &file_stem("Default"), true));
@@ -691,4 +699,134 @@ fn a_graphics_file_stays_until_its_page_goes() {
     let set = Changeset::between(Some(&prj), &gone).unwrap();
     assert!(set.removed.contains(&page) && set.removed.contains(&path), "{:?}", set.removed);
     assert!(graphics::stay(on_disk.keys(), &split(&gone).unwrap()).is_empty());
+}
+
+/// The demo with the cables `ids` (client 0 counters), each named `-W<counter>`.
+fn with_cables(ids: &[u64]) -> Project {
+    let mut prj = demo_project();
+    prj.cables.clear();
+    for &counter in ids {
+        prj.cables.push(Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    prj
+}
+
+/// The file of `files` that holds the record `id` of the folder (none: in no file).
+fn file_of(files: &Files, folder: &str, id: u64) -> Option<String> {
+    let key = id_key(id);
+    let records = |content: &Vec<u8>| serde_json::from_slice::<Group<Raw>>(content).map(|group| group.0.into_iter().map(|(key, _)| key).collect::<Vec<_>>()).unwrap_or_default();
+    files.iter().filter(|(path, _)| path.starts_with(&format!("{folder}/")) && !path.ends_with("/order.json")).find(|(_, content)| records(content).contains(&key)).map(|(path, _)| path.clone())
+}
+
+#[test]
+fn the_file_of_a_record_follows_from_its_id() {
+    use crate::objectid::make;
+    assert_eq!(id_key(make(3, 17)), "3.17");
+    assert_eq!(parse_id_key("3.17"), Some(make(3, 17)));
+    for wrong in ["17", "3.017", "3.", ".17", "a.b", "3.17.1", "70000.1"] {
+        assert_eq!(parse_id_key(wrong), None, "{wrong}");
+    }
+    // Aligned ranges of 16 counters of the client of the id.
+    assert_eq!(group_path("data/cables", make(0, 0)), "data/cables/0.0-15.json");
+    assert_eq!(group_path("data/cables", make(0, 15)), "data/cables/0.0-15.json");
+    assert_eq!(group_path("data/cables", make(0, 17)), "data/cables/0.16-31.json");
+    assert_eq!(group_path("data/harnesses", make(3, 300)), "data/harnesses/3.288-303.json");
+    assert_eq!(alone_path("data/cables", make(0, 52)), "data/cables/0.52.json");
+    // The files of a project: a JSON object keyed by id, in the order of the ids, and the order of the list.
+    let prj = with_cables(&[17, 2, 16, 10]);
+    let files = split(&prj).unwrap();
+    let cables: Vec<&String> = files.keys().filter(|path| path.starts_with("data/cables")).collect();
+    assert_eq!(cables, ["data/cables/0.0-15.json", "data/cables/0.16-31.json", "data/cables/order.json"]);
+    let group = text(&files, "data/cables/0.0-15.json");
+    assert!(group.starts_with("{\n  \"0.2\": {\n    \"id\": 2,\n    \"tag\": \"-W2\"\n  },\n  \"0.10\": {"), "{group}");
+    let order: Vec<String> = serde_json::from_slice(&files["data/cables/order.json"]).unwrap();
+    assert_eq!(order, ["0.17", "0.2", "0.16", "0.10"]);
+    let (back, _) = join(&files).unwrap();
+    assert!(back == prj);
+    // Two records with one id stay in one file.
+    let mut twice = prj.clone();
+    twice.cables.push(twice.cables[0].clone());
+    let files = split(&twice).unwrap();
+    assert!(files.contains_key("data/cables.json") && !files.keys().any(|path| path.starts_with("data/cables/")));
+    assert!(join(&files).unwrap().0 == twice);
+}
+
+#[test]
+fn a_record_never_changes_its_file_when_others_are_added_or_removed() {
+    let prj = with_cables(&[1, 5, 17, 18, 40]);
+    let before = split(&prj).unwrap();
+    let mut changed = prj.clone();
+    changed.cables.retain(|c| c.tag != "-W5" && c.tag != "-W18");
+    for counter in [2, 19, 33, 64, 200] {
+        changed.cables.push(Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    let after = split(&changed).unwrap();
+    for cable in prj.cables.iter().filter(|c| changed.cables.contains(c)) {
+        let file = file_of(&before, "data/cables", cable.id);
+        assert!(file.is_some() && file == file_of(&after, "data/cables", cable.id), "{}", cable.tag);
+    }
+    // A range nothing was added to or removed from is the same file.
+    let mut third = prj.clone();
+    third.cables.push(Cable { id: crate::objectid::make(0, 70), tag: "-W70".into(), ..Default::default() });
+    let third = split(&third).unwrap();
+    for path in ["data/cables/0.0-15.json", "data/cables/0.16-31.json", "data/cables/0.32-47.json"] {
+        assert_eq!(before[path], third[path], "{path}");
+    }
+}
+
+#[test]
+fn a_large_record_moves_out_and_back_with_hysteresis() {
+    use crate::store::{MemoryStore, ProjectStore};
+    let sized = |kb: usize| {
+        let mut prj = with_cables(&[1, 2]);
+        prj.cables[0].description = "x".repeat(kb * 1024);
+        prj
+    };
+    let (id, group, alone) = (crate::objectid::make(0, 1), "data/cables/0.0-15.json", "data/cables/0.1.json");
+    // Above 64 KB: a file of its own; the other record stays in the group.
+    let large = split(&sized(70)).unwrap();
+    assert_eq!(file_of(&large, "data/cables", id).as_deref(), Some(alone));
+    assert_eq!(file_of(&large, "data/cables", crate::objectid::make(0, 2)).as_deref(), Some(group));
+    assert!(join(&large).unwrap().0 == sized(70));
+    // Between 48 and 64 KB the record stays where the store has it.
+    let had = |files: &Files| {
+        let files = files.clone();
+        move |path: &str| files.contains_key(path)
+    };
+    let small = split(&sized(10)).unwrap();
+    assert_eq!(file_of(&split_in(&sized(56), &had(&large)).unwrap(), "data/cables", id).as_deref(), Some(alone));
+    assert_eq!(file_of(&split_in(&sized(56), &had(&small)).unwrap(), "data/cables", id).as_deref(), Some(group));
+    // Below 48 KB it goes back.
+    assert_eq!(file_of(&split_in(&sized(40), &had(&large)).unwrap(), "data/cables", id).as_deref(), Some(group));
+    // Through a store: out, stays, back; the file of its own goes when it goes back.
+    let mut store = MemoryStore::new(&sized(10)).unwrap();
+    for (kb, file) in [(70, alone), (56, alone), (60, alone), (40, group), (56, group)] {
+        store.save(&sized(kb)).unwrap();
+        let present = |path: &str| store.read_file(path).unwrap().is_some();
+        assert_eq!(present(alone), file == alone, "{kb} KB");
+        assert!(store.load().unwrap().project == sized(kb), "{kb} KB");
+    }
+}
+
+#[test]
+fn old_files_of_layout_4_are_converted_on_load() {
+    // Layout 4 wrote a file per cable and harness, in 16 folders, the order naming them by the number of the id.
+    let prj = default_objects();
+    let old = layout_4_files(&prj);
+    let (cable, harness) = (prj.cables[0].id, prj.harnesses[0].id);
+    assert!(old.contains_key(&record_path("data/cables", &cable.to_string(), true)));
+    assert!(old.contains_key(&record_path("data/harnesses", &harness.to_string(), true)));
+    assert!(!old.contains_key(&group_path("data/cables", cable)));
+    assert!(pages_stale(old.get(INDEX).map(Vec::as_slice), old.get("data/structures.json").map(Vec::as_slice), &prj));
+    let (read, conv) = join(&old).unwrap();
+    assert!(read == prj && !conv.converted());
+    // Written again: the group files of this layout.
+    let files = split(&read).unwrap();
+    assert!(files == split(&prj).unwrap());
+    assert!(files.contains_key(&group_path("data/cables", cable)) && files.contains_key(&group_path("data/harnesses", harness)));
+    // The first commit of a store of layout 4 removes the files of the records.
+    let set = crate::store::Changeset::between_as(Some(&read), &read, true).unwrap();
+    assert!(set.removed.contains(&record_path("data/cables", &cable.to_string(), true)), "{:?}", set.removed);
+    assert!(set.removed.contains(&record_path("data/harnesses", &harness.to_string(), true)));
+    assert!(set.records.contains_key(&group_path("data/cables", cable)));
 }

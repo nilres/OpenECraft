@@ -78,12 +78,22 @@ impl Changeset {
     /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
     /// format, or with other rows (`storage::pages_stale`): every file is written.
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
-        let (mut changed, kept) = storage::split_since_as(new, old, upgrade)?;
+        Changeset::between_in(old, new, upgrade, &storage::nothing_present)
+    }
+
+    /// [`Changeset::between_as`] for a store whose files `present` names: a large record keeps
+    /// the file of its own it has there (`storage::split_in`). [`ProjectStore::changes`].
+    pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
+        let (mut changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
         // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
         let mut gone: BTreeSet<String> = match old {
-            Some(old) => storage::split(old)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
+            Some(old) => storage::split_in(old, present)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
             None => BTreeSet::new(),
         };
+        // Files of an older layout this one does not write: the record files of the grouped kinds.
+        if upgrade {
+            gone.extend(old.iter().flat_map(|old| storage::ungrouped_files(old)).filter(|name| !changed.contains_key(name)));
+        }
         // A page removed takes its graphics file along, also an empty one the split of `old` does not name.
         let ids: BTreeSet<u64> = new.pages.iter().map(|pg| pg.id).collect();
         gone.extend(old.iter().flat_map(|old| &old.pages).filter(|pg| !ids.contains(&pg.id)).map(|pg| storage::graphics::path(pg.id)));
@@ -136,7 +146,14 @@ pub trait ProjectStore {
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
         let Loaded { project: old, conversion, .. } = self.load()?;
         let stale = conversion.converted() || self.pages_stale(&old)?;
-        self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
+        let changes = self.changes(Some(&old), prj, stale)?;
+        self.commit(&changes)
+    }
+
+    /// [`Changeset::between_as`] for this store: a large record keeps the file of its own it has
+    /// in the store (`storage::split_in`).
+    fn changes(&self, old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
+        Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
     }
 
     /// Whether the files of the store are of an older layout or format, or name other rows than `base`

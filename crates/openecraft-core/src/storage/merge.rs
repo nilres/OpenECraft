@@ -5,7 +5,8 @@
 //! The JSON is merged record by record instead of line by line: fields of a record,
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
-//! of one, do not conflict. What both sides changed differently is a conflict: the
+//! of one, do not conflict; nor do two who changed different records of one group file
+//! (`data/cables/0.16-31.json`). What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
 //! Object ids are not coordinated between branches: two sides that each added an
@@ -15,6 +16,7 @@
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
+use super::Group;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use serde::de::DeserializeOwned;
@@ -46,9 +48,17 @@ fn through_of(path: &str) -> Option<Through> {
             _ => None,
         };
     }
-    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`).
+    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`); the records of a
+    // grouped kind in its group files (`data/<kind>/<range>.json`, [`group_file`]).
     if parts.len() < data + 3 {
         return None;
+    }
+    if parts.len() == data + 3 {
+        match parts[data + 1] {
+            "cables" => return Some(through::<Group<Cable>>),
+            "harnesses" => return Some(through::<Group<Harness>>),
+            _ => {}
+        }
     }
     Some(match parts[data + 1] {
         "baselines" => through::<Baseline>,
@@ -118,9 +128,12 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // A group file new on both sides holds the records each side added to its range.
+    let group = group_file(path);
+    let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
     let (base, ours, theirs) = (base_node, ours_node, theirs_node);
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
+    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
     // order is merged as a record: `m.index` stays off for it).
     if m.index || name == "project.json" {
@@ -166,6 +179,15 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // Written by the model type again: the defaults left out, the keys in the writer's order.
     let merged = through.filter(|_| typed).and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
     Ok(Merged { content: written(&merged), conflicts: m.conflicts })
+}
+
+/// The file is a group file of a grouped kind, or the file of a large record of one
+/// (`data/cables/0.16-31.json`, `data/cables/0.52.json`): records keyed by id.
+fn group_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
 }
 
 /// The layout an index names.
@@ -229,6 +251,8 @@ struct Merge {
     order: bool,
     /// The file is the index: its `pages` are the order of the pages.
     index: bool,
+    /// The file is a group file: its entries are records ([`group_file`]).
+    group: bool,
     /// Path to what is merged.
     at: Vec<String>,
     conflicts: Vec<String>,
@@ -260,7 +284,9 @@ impl Merge {
                     _ => Vec::new(),
                 };
                 let sep = if self.at.is_empty() { "" } else { "." };
-                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), false))
+                // The records of a group file: the same id added on both sides is two objects.
+                let records = self.group && self.at.is_empty();
+                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), records))
             }
             (Node::List(o), Node::List(t)) => {
                 let base_list = match base {

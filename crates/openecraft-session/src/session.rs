@@ -3,7 +3,7 @@
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
 use openecraft_core::store::split_folder::Tracked;
-use openecraft_core::store::{layout, Changeset, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
@@ -563,7 +563,8 @@ impl Session {
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
-            store.commit_counted(&Changeset::between_as(Some(base), &self.prj, stale)?)
+            let changes = store.changes(Some(base), &self.prj, stale)?;
+            store.commit_counted(&changes)
         };
         match folder.and_then(write) {
             Ok(saved) => {

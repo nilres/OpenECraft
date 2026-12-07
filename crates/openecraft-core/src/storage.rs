@@ -6,8 +6,11 @@
 //! project.oecp                  index: layout version, page order, small settings
 //! pages/<page id>.json          one file per page: what checks, reports and connections read
 //! pages/<page id>.graphics.json what is only drawn, if the page has any ([`graphics`])
-//! data/<field>/<x>/<key>.json   one file per record (devices, parts, cables, …),
+//! data/<field>/<x>/<key>.json   one file per record (devices, parts, …),
 //!                               in 16 folders (`x`) so that none grows too large
+//! data/<kind>/<c>.<a>-<b>.json  records keyed by id, 16 per file by the counter of their
+//!                               id (cables, harnesses: [`Rule::Group`]); a large record
+//!                               has a file of its own, `data/<kind>/<c>.<n>.json`
 //! data/<field>/order.json       order of the records of a list
 //! data/<field>.json             project-wide data kept in one file
 //! data/clients/<number>.json    one file per client number (`crate::working_copy`)
@@ -37,6 +40,7 @@ use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{Page, Project};
+use crate::objectid;
 use graphics::Graphics;
 use openecraft_i18n::tr_fmt;
 use openecraft_parts::Shared;
@@ -61,9 +65,20 @@ pub const INDEX: &str = "project.oecp";
 /// one-line files of layouts 1 and 2 are read as before.
 /// 4: the graphics of a page in a file of its own ([`graphics`]); a page file of layout 3
 /// holds the whole page and is read as before.
-pub const LAYOUT: u32 = 4;
+/// 5: cables and harnesses in group files by id ([`Rule::Group`]); their record files of
+/// layout 4 and before are read as before.
+pub const LAYOUT: u32 = 5;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
+/// The layout that put records in group files by id.
+const GROUP_LAYOUT: u32 = 5;
+/// Records of a kind per group file: an aligned range of the counter of their ids.
+pub const GROUP: u64 = 16;
+/// A record whose canonical file is larger than this leaves its group for a file of its own ...
+pub const ALONE_ABOVE: usize = 64 * 1024;
+/// ... and goes back below this: no file changes for a record that only grows and shrinks a
+/// little at the limit.
+pub const BACK_BELOW: usize = 48 * 1024;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -89,6 +104,11 @@ enum Rule {
     Whole,
     /// A list: one file per record named by this number of the record, sorted by it.
     Numbered(&'static str),
+    /// A list of records with an `id`: [`GROUP`] records per file, a JSON object keyed by
+    /// the id (`client.counter`), the file named by the range of the counter
+    /// (`data/cables/0.16-31.json`); a large record has a file of its own named by its id
+    /// (`data/cables/0.52.json`). The order of the list is a file of its own.
+    Group,
 }
 
 /// The rules are part of the layout: a version that does not know a rule reads the
@@ -97,14 +117,14 @@ enum Rule {
 /// a test holds the rules of each layout.
 const RULES: &[(&str, Rule)] = &[
     ("baselines", Rule::List("name")),
-    ("cables", Rule::List("id")),
+    ("cables", Rule::Group),
     ("clients", Rule::Numbered("number")),
     ("configuration", Rule::Whole),
     ("devices", Rule::Map),
     ("electrical", Rule::Whole),
     ("field", Rule::Whole),
     ("forms", Rule::Whole),
-    ("harnesses", Rule::List("id")),
+    ("harnesses", Rule::Group),
     ("import_sources", Rule::Map),
     ("languages", Rule::Whole),
     ("layout", Rule::Whole),
@@ -213,11 +233,21 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 }
 
 /// Whether the file `name`, as this version writes it of files of an older layout (`index`),
-/// holds what the file of that layout does ([`form_only`]). Not the page files and the index
-/// of a layout before 4: such a page file holds the graphics of the page too, and the builds
-/// of such an index read a graphics file as a page.
+/// holds what the file of that layout does ([`form_only`]). Not the page files of a layout
+/// before 4: such a page file holds the graphics of the page too. Not the index and the files
+/// of the grouped kinds of a layout before 5: the builds of such an index read a graphics
+/// file as a page and a group file as one record.
 pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
-    head(index).is_some_and(|(layout, _)| layout >= GRAPHICS_LAYOUT) || !(name == INDEX || name.starts_with("pages/"))
+    let layout = head(index).map_or(0, |(layout, _)| layout);
+    let pages = layout >= GRAPHICS_LAYOUT || !name.starts_with("pages/");
+    let grouped = layout >= GROUP_LAYOUT || !(name == INDEX || group_kind(name).is_some());
+    pages && grouped
+}
+
+/// The kind of a file in the folder of a grouped kind (`data/cables/…`).
+pub(crate) fn group_kind(name: &str) -> Option<&'static str> {
+    let rest = name.strip_prefix("data/")?;
+    RULES.iter().find(|(field, rule)| *rule == Rule::Group && rest.strip_prefix(field).is_some_and(|end| end.starts_with('/'))).map(|(field, _)| *field)
 }
 
 /// Whether the index is of an older layout or format than this version writes (or cannot be read).
@@ -253,6 +283,21 @@ pub fn split(prj: &Project) -> Result<Files, String> {
     split_since(prj, None).map(|(files, _)| files)
 }
 
+/// Whether a file of the split format is in the store written to: a record between
+/// [`BACK_BELOW`] and [`ALONE_ABOVE`] stays in the file of its own it has there.
+pub type Present<'a> = &'a dyn Fn(&str) -> bool;
+
+/// No file is there (a new store, an archive, a comparison): a record has a file of its
+/// own only above [`ALONE_ABOVE`].
+pub fn nothing_present(_: &str) -> bool {
+    false
+}
+
+/// [`split`] for the store whose files `present` names.
+pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
+    split_since_in(prj, None, false, present).map(|(files, _)| files)
+}
+
 /// The project cannot be written as files (nothing is written then: an empty set
 /// of files would take the place of the project).
 fn unwritable(e: impl std::fmt::Display) -> String {
@@ -270,8 +315,13 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
 /// files `last` was read from are of an older layout or format, or name the identifiers by rows
 /// that loading joined away ([`pages_stale`]).
 pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> Result<(Files, Kept), String> {
+    split_since_in(prj, last, upgrade, &nothing_present)
+}
+
+/// [`split_since_as`] for the store whose files `present` names.
+pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, present: Present) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
-    crate::model::split_form(|| split_files(prj, last)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+    crate::model::split_form(|| split_files(prj, last, present)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
 }
 
 /// The files of the project as layout 2 wrote them: one line each, the values at their
@@ -281,7 +331,8 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
         format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
     }
-    let (spelled, _) = split_files(prj, None).unwrap();
+    let (mut spelled, _) = split_files(prj, None, &nothing_present).unwrap();
+    ungroup(&mut spelled);
     let rows = Rows::of_project(&prj.complete());
     let mut old = Files::new();
     for (path, content) in &spelled {
@@ -303,10 +354,47 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     old
 }
 
+/// The record files of the grouped kinds as layouts before 5 wrote them: one file per
+/// record, in 16 folders by the last hex digit of the id, the order naming them by the id.
+#[cfg(test)]
+pub(crate) fn ungroup(files: &mut Files) {
+    for (field, _) in RULES.iter().filter(|(_, rule)| *rule == Rule::Group) {
+        let folder = format!("data/{field}");
+        let order_file = format!("{folder}/{ORDER}.json");
+        let grouped: Vec<String> = records(files, &folder).filter(|path| !path[folder.len() + 1..].contains('/')).cloned().collect();
+        for path in grouped {
+            let Group(records) = parse::<Group<Raw>>(files, &path).unwrap();
+            files.remove(&path);
+            for (key, record) in records {
+                files.insert(record_path(&folder, &parse_id_key(&key).unwrap().to_string(), true), canonical(&record).unwrap());
+            }
+        }
+        if let Some(order) = files.get(&order_file) {
+            let order: Vec<String> = serde_json::from_slice(order).unwrap();
+            let order: Vec<String> = order.iter().map(|key| parse_id_key(key).unwrap().to_string()).collect();
+            files.insert(order_file, canonical(&order).unwrap());
+        }
+    }
+}
+
+/// The files of the project as layout 4 wrote them: the records of the grouped kinds one per file.
+#[cfg(test)]
+pub(crate) fn layout_4_files(prj: &Project) -> Files {
+    let mut files = split(prj).unwrap();
+    ungroup(&mut files);
+    let mut index: canonical::Node = serde_json::from_slice(&files[INDEX]).unwrap();
+    if let canonical::Node::Map(fields) = &mut index {
+        fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(4.into()));
+    }
+    files.insert(INDEX.into(), canonical::written(&index));
+    files
+}
+
 /// The files of the project as layout 3 wrote them: each page whole in one file.
 #[cfg(test)]
 pub(crate) fn layout_3_files(prj: &Project) -> Files {
     let mut files = split(prj).unwrap();
+    ungroup(&mut files);
     files.retain(|path, _| !path.ends_with(graphics::EXT));
     let prj = prj.complete();
     let rows = Rows::of_project(&prj);
@@ -327,7 +415,7 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
     files
 }
 
-fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {
+fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
@@ -403,6 +491,15 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
                 None => None,
             },
             Rule::Numbered(key) => split_numbered(&raw, key, &folder),
+            Rule::Group => match split_group(&raw, &folder, present) {
+                Some((mut records, order)) => {
+                    if !order.is_empty() {
+                        records.insert(format!("{folder}/{ORDER}.json"), canonical(&order)?);
+                    }
+                    Some(records)
+                }
+                None => None,
+            },
             Rule::Whole => None,
         };
         match records {
@@ -629,6 +726,7 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
                     (!list.is_empty()).then(|| raw(&list))
                 }
                 Rule::Numbered(key) => join_numbered(files, &folder, key)?,
+                Rule::Group => join_group(files, &folder)?,
                 Rule::Whole => None,
             }
         };
@@ -903,6 +1001,138 @@ fn list_paths(files: &Files, folder: &str, order: &[String], spread: bool) -> Ve
     let listed: BTreeSet<&String> = ordered.iter().collect();
     let other: Vec<String> = records(files, folder).filter(|path| !listed.contains(path)).cloned().collect();
     ordered.into_iter().chain(other).collect()
+}
+
+/// The text of an id in the files: `client.counter` (`"3.17"`).
+pub fn id_key(id: u64) -> String {
+    format!("{}.{}", objectid::client_of(id), objectid::counter_of(id))
+}
+
+/// The id of a text of [`id_key`].
+pub(crate) fn parse_id_key(key: &str) -> Option<u64> {
+    let (client, counter) = key.split_once('.')?;
+    let (client, counter) = (client.parse::<u16>().ok()?, counter.parse::<u64>().ok()?);
+    (counter <= objectid::COUNTER_MAX && id_key(objectid::make(client, counter)) == key).then(|| objectid::make(client, counter))
+}
+
+/// The group file of the record `id` of the folder of a kind: the range of [`GROUP`]
+/// counters of its client that holds it (`data/cables/0.16-31.json`).
+pub fn group_path(folder: &str, id: u64) -> String {
+    let first = objectid::counter_of(id) / GROUP * GROUP;
+    format!("{folder}/{}.{first}-{}.json", objectid::client_of(id), first + GROUP - 1)
+}
+
+/// The file of the record `id` when it is too large for its group (`data/cables/0.52.json`).
+pub fn alone_path(folder: &str, id: u64) -> String {
+    format!("{folder}/{}.json", id_key(id))
+}
+
+/// The record files a layout before 5 had of the grouped kinds of `prj`
+/// (`data/cables/<x>/<id>.json`): the first commit of this layout removes them.
+pub fn ungrouped_files(prj: &Project) -> Vec<String> {
+    let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));
+    ids.map(|(kind, id)| record_path(&format!("data/{kind}"), &id.to_string(), true)).collect()
+}
+
+/// The `id` of a record (none: it has none).
+fn record_id(record: &RawValue) -> Option<u64> {
+    #[derive(Deserialize)]
+    struct Id {
+        id: u64,
+    }
+    serde_json::from_str::<Id>(record.get()).ok().map(|r| r.id)
+}
+
+/// The records of a group file keyed by id, in the order of their ids. Read, the order of
+/// the file is kept (the merge driver writes the records as the file has them).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(crate) struct Group<T>(pub Vec<(String, T)>);
+
+impl<T: Serialize> Serialize for Group<T> {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        let mut sorted: Vec<&(String, T)> = self.0.iter().collect();
+        sorted.sort_by_key(|(key, _)| (parse_id_key(key).unwrap_or(u64::MAX), key.clone()));
+        let mut map = s.serialize_map(Some(sorted.len()))?;
+        for (key, value) in sorted {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Group<T> {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        struct V<T>(std::marker::PhantomData<T>);
+        impl<'de, T: Deserialize<'de>> serde::de::Visitor<'de> for V<T> {
+            type Value = Group<T>;
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("records keyed by id")
+            }
+            fn visit_map<A: serde::de::MapAccess<'de>>(self, mut map: A) -> Result<Group<T>, A::Error> {
+                let mut entries = Vec::new();
+                while let Some(entry) = map.next_entry()? {
+                    entries.push(entry);
+                }
+                Ok(Group(entries))
+            }
+        }
+        d.deserialize_map(V(std::marker::PhantomData))
+    }
+}
+
+/// The group files of a list of records with an `id` and the ids in the order of the list;
+/// none if `raw` is not such a list or an id repeats. A record above [`ALONE_ABOVE`] has a
+/// file of its own, and keeps it down to [`BACK_BELOW`] where `present` has it.
+fn split_group(raw: &RawValue, folder: &str, present: Present) -> Option<(Files, Vec<String>)> {
+    let list: Vec<&RawValue> = serde_json::from_str(raw.get()).ok()?;
+    let mut groups: BTreeMap<String, Vec<(String, &RawValue)>> = BTreeMap::new();
+    let mut order = Vec::new();
+    let mut seen = BTreeSet::new();
+    for record in list {
+        let id = record_id(record)?;
+        if !seen.insert(id) {
+            return None;
+        }
+        let size = canonical(&record).ok()?.len();
+        let alone = alone_path(folder, id);
+        let path = if size > ALONE_ABOVE || (size >= BACK_BELOW && present(&alone)) { alone } else { group_path(folder, id) };
+        groups.entry(path).or_default().push((id_key(id), record));
+        order.push(id_key(id));
+    }
+    let mut files = Files::new();
+    for (path, records) in groups {
+        files.insert(path, canonical(&Group(records)).ok()?);
+    }
+    Some((files, order))
+}
+
+/// The records of [`split_group`]: those of the order, then the others by id. Reads the
+/// record files of a layout before 5 too (`data/cables/<x>/<id>.json`, the order naming
+/// them by the number of the id). A record in two files (a merge that moved it and
+/// changed it) is read twice: the verification of the project reports the id used twice.
+fn join_group(files: &Files, folder: &str) -> Result<Option<Raw>, String> {
+    let order_file = format!("{folder}/{ORDER}.json");
+    let order: Vec<String> = if files.contains_key(&order_file) { parse(files, &order_file)? } else { Vec::new() };
+    let mut by_id: BTreeMap<u64, Vec<Raw>> = BTreeMap::new();
+    for path in records(files, folder) {
+        if path[folder.len() + 1..].contains('/') {
+            let record: Raw = parse(files, path)?;
+            by_id.entry(record_id(&record).unwrap_or(u64::MAX)).or_default().push(record);
+        } else {
+            let Group(records) = parse::<Group<Raw>>(files, path)?;
+            for (key, record) in records {
+                let id = record_id(&record).or_else(|| parse_id_key(&key)).unwrap_or(u64::MAX);
+                by_id.entry(id).or_default().push(record);
+            }
+        }
+    }
+    let mut list = Vec::new();
+    for key in &order {
+        let id = parse_id_key(key).or_else(|| key.parse().ok());
+        list.extend(id.and_then(|id| by_id.remove(&id)).into_iter().flatten());
+    }
+    list.extend(by_id.into_values().flatten());
+    Ok((!list.is_empty()).then(|| raw(&list)))
 }
 
 /// The pages: each page file joined with its graphics file, if it has one.

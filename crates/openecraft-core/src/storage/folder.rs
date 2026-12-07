@@ -16,7 +16,7 @@
 //! - Files are found with the times and sizes the folder listing gives, and read
 //!   and written on all threads.
 
-use super::{graphics, join, sha256, split, split_since, Files, EMBEDDED, INDEX, INDEX_EXT};
+use super::{graphics, join, sha256, split, split_in, split_since_in, Files, EMBEDDED, INDEX, INDEX_EXT};
 use crate::archive::Conversion;
 use crate::fsys::{self, FileSystem};
 use crate::model::Project;
@@ -134,9 +134,9 @@ pub fn reformed(files: &Files) -> Files {
     }
     match join(files) {
         Ok((prj, _)) if super::form_only(index, structures, &prj) => {
-            let mut files = split(&prj).unwrap_or_default();
-            files.retain(|name, _| super::only_reformed(index, name));
-            files
+            let mut reformed = split_in(&prj, &|name| files.contains_key(name)).unwrap_or_default();
+            reformed.retain(|name, _| super::only_reformed(index, name));
+            reformed
         }
         _ => Files::new(),
     }
@@ -252,7 +252,7 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
     let (prj, conv) = join(&files)?;
     let index_file = files.get(INDEX).map(Vec::as_slice);
     let reformed = if super::form_only(index_file, files.get(STRUCTURES).map(Vec::as_slice), &prj) {
-        split(&prj)?.iter().filter(|(name, _)| super::only_reformed(index_file, name)).map(|(name, content)| (name.clone(), hash(name, content))).collect()
+        split_in(&prj, &|name| files.contains_key(name))?.iter().filter(|(name, _)| super::only_reformed(index_file, name)).map(|(name, content)| (name.clone(), hash(name, content))).collect()
     } else {
         BTreeMap::new()
     };
@@ -302,7 +302,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     recover(fs, index)?;
     super::refuse_newer_index(fs.read(index).ok().as_deref())?;
     let Some(base) = tracked.as_ref().filter(|t| t.index == index) else {
-        let files = split(prj)?;
+        let files = split_in(prj, &|name| fs.is_file(&folder(index).join(name)))?;
         let changed = write_in(fs, index, &files)?;
         let (listed, _) = list(fs, index)?;
         let stamps = listed.into_iter().filter_map(|file| Some((file.name.clone(), Stamp { len: file.len, modified: file.modified, hash: hash(&file.name, files.get(&file.name)?) }))).collect();
@@ -311,7 +311,8 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     };
     let dir = folder(index);
     // Only what differs from the project saved before is serialized.
-    let (new, kept) = split_since(prj, base.last.as_ref())?;
+    // A large record keeps the file of its own it has (`storage::split_in`).
+    let (new, kept) = split_since_in(prj, base.last.as_ref(), false, &|name| base.files.contains_key(name))?;
     let disk = on_disk(fs, index, Some(base))?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
     // The graphics file of a page that stays stays too ([`graphics::stay`]).

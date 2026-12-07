@@ -272,7 +272,8 @@ impl WebTarget {
             WebTarget::File { archive: true, .. } => Ok((Write::File(archive()), None)),
             WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
             WebTarget::Folder { dir, index, files, .. } => {
-                let new = openecraft_core::storage::split(prj)?;
+                // A large record keeps the file of its own it has (`storage::split_in`).
+                let new = openecraft_core::storage::split_in(prj, &|name| files.contains_key(name))?;
                 let (write, after) = folder_write(dir, index, files, new);
                 Ok((write, Some(after)))
             }

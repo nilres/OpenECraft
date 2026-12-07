@@ -1041,6 +1041,10 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     let canonical = disk(dir);
     let mut old = storage::layout_2_files(prj);
     library::extract(&mut old).unwrap();
+    // The records of the grouped kinds were one file each before layout 5.
+    for rel in canonical.keys().filter(|rel| storage::group_kind(rel).is_some()) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
     for (name, content) in old.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
         let content = if !library::is_file(name) {
             let value: serde_json::Value = serde_json::from_slice(content).unwrap();
@@ -1051,7 +1055,8 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
             serde_json::to_string_pretty(&serde_json::from_slice::<Envelope>(content).unwrap()).unwrap()
         };
         let rel = disk_name(name);
-        assert!(canonical.contains_key(&rel), "{rel}");
+        assert!(canonical.contains_key(&rel) || storage::group_kind(&rel).is_some(), "{rel}");
+        std::fs::create_dir_all(dir.join(&rel).parent().unwrap()).unwrap();
         std::fs::write(dir.join(rel), content + "\n").unwrap();
     }
     // The page files of layout 2 hold the whole page.
@@ -1482,4 +1487,67 @@ fn old_folders_without_a_record_open_without_a_notice() {
     assert_eq!(recognise_in(&mut record, &old), Place::Known);
     assert!(recognise_in(&mut record, &dir.join("missing/Missing.oecproj")) == Place::Known);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A folder of layout 7 (split layout 4) of `prj` in `dir`: a file per cable and harness, in
+/// 16 folders. Returns its manifest and the files this layout writes of `prj`.
+fn layout_4_folder(dir: &Path, prj: &Project) -> (PathBuf, BTreeMap<String, Vec<u8>>) {
+    let manifest = ProjectFolder::create(dir, prj).unwrap().manifest_path;
+    let new = disk(dir);
+    for rel in new.keys().filter(|rel| storage::group_kind(rel).is_some()) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    let mut old = storage::layout_4_files(prj);
+    library::extract(&mut old).unwrap();
+    for (name, content) in old.iter().filter(|(name, _)| storage::group_kind(name).is_some() || *name == storage::INDEX) {
+        let path = dir.join(disk_name(name));
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, content).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 7}"#).unwrap();
+    (manifest, new)
+}
+
+/// The record files of the grouped kinds of a layout before 5 in the folder.
+fn ungrouped(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| storage::group_kind(rel).is_some() && rel.matches('/').count() == 3).collect()
+}
+
+#[test]
+fn old_files_of_layout_4_are_converted_on_load_and_written_as_group_files() {
+    use crate::store::ProjectStore;
+    let prj = demo_project();
+    assert!(!prj.cables.is_empty());
+    // A save writes the group files and removes the files of the records.
+    let dir = temp_dir("layout-4-save").join("plant");
+    let (manifest, new) = layout_4_folder(&dir, &prj);
+    assert!(!ungrouped(&disk(&dir)).is_empty());
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 7);
+    assert!(folder.load().unwrap().project == prj);
+    folder.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(json_files(&disk(&dir)), json_files(&new));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, as the editor and the command line make it.
+    let dir = temp_dir("layout-4-commit").join("plant");
+    let (manifest, new) = layout_4_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "files of an older layout");
+    let mut edited = base.clone();
+    edited.cables[0].description = "Changed".into();
+    let set = store.changes(Some(&base), &edited, stale).unwrap();
+    store.commit(&set).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files = disk(&dir);
+    assert!(ungrouped(&files).is_empty(), "{:?}", ungrouped(&files));
+    let group = storage::group_path("data/cables", edited.cables[0].id);
+    for (rel, content) in json_files(&files) {
+        assert!(*rel == group || *rel == "data/cables/order.json" || new.get(rel) == Some(content), "{rel}");
+    }
+    assert!(store.load().unwrap().project == edited);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

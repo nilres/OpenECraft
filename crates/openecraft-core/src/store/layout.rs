@@ -526,11 +526,12 @@ impl ProjectFolder {
         let mut prj = prj.clone();
         prj.sync_device_ids();
         prj.format = prj.file_format();
-        let mut files = storage::split(&prj)?;
+        let (dir, fs) = (self.dir(), &*self.fs);
+        // A large record keeps the file of its own it has (`storage::split_in`).
+        let mut files = storage::split_in(&prj, &|name| fs.is_file(&dir.join(disk_name(name))))?;
         library::extract(&mut files)?;
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now());
-        let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
         // The graphics file of a page that stays stays too (`storage::graphics::stay`).
         let pages: Vec<String> = walk(fs, &dir.join("pages")).iter().map(|path| rel_path(dir, path)).collect();
@@ -689,7 +690,8 @@ impl ProjectFolder {
             prj.baselines.clear();
             prj.wiring_marks.clear();
         }
-        let mut split = storage::split(&prj)?;
+        // The files as the folder has them: a large record in the file of its own it has there.
+        let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
         let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
@@ -826,10 +828,11 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, files: &mut Files, seen: &mut Seen
 /// them; 3 is [`DB_LAYOUT`]; 4 the library files with the split layout 2 (roadmap 3.28);
 /// 5 the files of `storage::canonical` (split layout 3, plan 3.25), with or without
 /// library files; 6 the library files of the twelve kinds with their hidden IDs
-/// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4). A save
-/// or commit of an older folder raises it and writes every file: the versions before do
-/// not take the files of this one.
-const FOLDER_LAYOUT: u32 = 7;
+/// (roadmap 3.4); 7 the graphics of a page in a file of its own (split layout 4); 8 cables
+/// and harnesses in group files by id (split layout 5). A save or commit of an older
+/// folder raises it and writes every file: the versions before do not take the files of
+/// this one.
+const FOLDER_LAYOUT: u32 = 8;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

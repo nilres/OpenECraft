@@ -15,6 +15,7 @@ pub fn suite<S: ProjectStore>(demo: &Project, make: impl Fn(&Project) -> S, reop
     empty_project(&make, &reopen);
     large_project(demo, &make, &reopen);
     graphics_files(demo, &make, &reopen);
+    group_files(demo, &make, &reopen);
 }
 
 /// For stores that count changes made behind their back: `interfere` changes the
@@ -206,4 +207,30 @@ fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S
     let store = reopen(store);
     assert!(store.read_file(&path).unwrap().is_none(), "the page took its graphics file along");
     assert!(holds(store.load().unwrap().project, &gone));
+}
+
+/// Cables in group files by id (`data/cables/0.0-15.json`); one above 64 KB in a file of its own
+/// that it keeps down to 48 KB ([`ProjectStore::changes`]), then back in its group.
+fn group_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S, reopen: &impl Fn(S) -> S) {
+    let mut old = demo.clone();
+    let id = old.new_id();
+    old.cables.push(crate::model::Cable { id, tag: "-W900".into(), ..Default::default() });
+    let sized = |kb: usize| {
+        let mut prj = old.clone();
+        prj.cables.last_mut().unwrap().description = "x".repeat(kb * 1024);
+        prj
+    };
+    let (group, alone) = (storage::group_path("data/cables", id), storage::alone_path("data/cables", id));
+    let mut store = make(&old);
+    assert!(store.read_file(&group).unwrap().is_some());
+    let mut last = old.clone();
+    for (kb, own) in [(70, true), (56, true), (40, false), (56, false)] {
+        let next = sized(kb);
+        let set = store.changes(Some(&last), &next, false).unwrap();
+        store.commit(&set).unwrap();
+        store = reopen(store);
+        assert_eq!(store.read_file(&alone).unwrap().is_some(), own, "{kb} KB");
+        assert!(holds(store.load().unwrap().project, &next), "{kb} KB");
+        last = next;
+    }
 }

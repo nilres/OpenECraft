@@ -662,3 +662,60 @@ fn two_new_pages_with_the_same_id_conflict_in_both_their_files() {
     let (_, conflicts) = merge_projects(&base, &plain, &theirs);
     assert_eq!(conflicts, [format!("{page}: /")]);
 }
+
+/// The demo with the cables -W1 to -W3 of client 0, all in the group file `0.0-15`.
+fn with_three_cables() -> Project {
+    let mut prj = demo_project();
+    prj.cables.clear();
+    for counter in 1..=3 {
+        prj.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn two_branches_that_change_different_records_of_one_group_file_merge_cleanly() {
+    let base = with_three_cables();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.cables[0].description = "Ours".into();
+    theirs.cables[2].length = 12.0;
+    let group = "data/cables/0.0-15.json";
+    let (b, o, t) = (split(&base).unwrap(), split(&ours).unwrap(), split(&theirs).unwrap());
+    assert!(b[group] != o[group] && b[group] != t[group]);
+    let m = merge_file(group, &b[group], &o[group], &t[group]).unwrap();
+    assert!(m.conflicts.is_empty(), "{:?}", m.conflicts);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((merged.cables[0].description.as_str(), merged.cables[2].length), ("Ours", 12.0));
+    // As the writer writes the group file.
+    let mut both = ours.clone();
+    both.cables[2].length = 12.0;
+    assert!(m.content == split(&both).unwrap()[group]);
+    // The same record changed on both sides is a conflict that keeps ours.
+    theirs.cables[0].description = "Theirs".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, ["data/cables/0.0-15.json: 0.1.description"]);
+    assert_eq!(merged.cables[0].description, "Ours");
+}
+
+#[test]
+fn records_added_to_one_group_file_on_two_branches_merge() {
+    let base = with_three_cables();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    // Each side adds a cable to the range of the base and one to a range new on both sides.
+    for (side, counters) in [(&mut ours, [4, 20]), (&mut theirs, [5, 21])] {
+        for counter in counters {
+            side.cables.push(crate::model::Cable { id: crate::objectid::make(0, counter), tag: format!("-W{counter}"), ..Default::default() });
+        }
+    }
+    let (project, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let tags: Vec<&str> = project.cables.iter().map(|c| c.tag.as_str()).collect();
+    // Theirs behind the record they follow in their order, as for every list.
+    assert_eq!(tags, ["-W1", "-W2", "-W3", "-W5", "-W21", "-W4", "-W20"]);
+    // Two new cables with the same id are two objects: a conflict.
+    let new = r#"{"0.20":{"id":20,"tag":"-W20"}}"#;
+    let other = r#"{"0.20":{"id":20,"tag":"-W99"}}"#;
+    assert_eq!(merged("data/cables/0.16-31.json", "", new, other).1, ["0.20"]);
+    assert!(merged("data/cables/0.16-31.json", "", new, new).1.is_empty());
+}
