@@ -1084,20 +1084,128 @@ fn a_same_size_edit_in_the_step_of_a_split_save_is_found_when_the_stamps_are_sto
     assert!(save_tracked_in(&memory, &index, &more, &mut restored).unwrap_err().contains(&name));
 }
 
+/// A stamp as a version before BLAKE3 stored it.
+#[derive(Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+struct StampBefore {
+    len: u64,
+    modified: Option<SystemTime>,
+    hash: String,
+}
+
+/// A `Tracked` as a version before BLAKE3 stored and read it.
+#[derive(Debug, Default, Serialize, Deserialize)]
+#[serde(default)]
+struct TrackedBefore {
+    index: PathBuf,
+    files: BTreeMap<String, StampBefore>,
+    reformed: BTreeMap<String, String>,
+}
+
+/// The stamps a version before BLAKE3 stored for the files of the split project `index`.
+fn stored_before(memory: &fsys::MemoryFs, index: &Path) -> String {
+    let (listed, _) = list(memory, index).unwrap();
+    let files = listed.into_iter().map(|file| {
+        let hash = if embedded(&file.name) { String::new() } else { crate::storage::sha256(&memory.read(&file.path).unwrap()) };
+        (file.name, StampBefore { len: file.stat.len, modified: file.stat.modified, hash })
+    });
+    serde_json::to_string(&TrackedBefore { index: index.to_path_buf(), files: files.collect(), reformed: BTreeMap::new() }).unwrap()
+}
+
 #[test]
-fn stamps_stored_before_blake3_count_as_unknown() {
-    let index = PathBuf::from("/mem/old/p.oecp");
-    let stored = r#"{"index":"/mem/old/p.oecp","files":{"pages/1.json":{"len":3,"modified":{"secs_since_epoch":5,"nanos_since_epoch":0},"hash":"2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"}}}"#;
-    let old: Tracked = serde_json::from_str(stored).unwrap();
-    assert!(old == Tracked::unknown(&index));
-    // Stamps of this version are kept.
+fn a_split_project_restored_with_the_stamps_of_a_version_before_saves_its_edits() {
     let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/before/p.oecp");
+    let prj = with_document();
+    save_tracked_in(&memory, &index, &prj, &mut None).unwrap();
+    // The version before stored its stamps with the unsaved project; then the upgrade.
+    let mut restored: Option<Tracked> = Some(serde_json::from_str(&stored_before(&memory, &index)).unwrap());
+    assert!(restored.as_ref().unwrap().files.is_empty() && !restored.as_ref().unwrap().sha256.is_empty());
+    // Meanwhile another program changed another page.
+    let mut theirs = prj.clone();
+    theirs.pages[2].description = "Theirs".into();
+    let name = format!("pages/{}.json", prj.pages[2].id);
+    memory.write(&index.parent().unwrap().join(&name), &split(&theirs).unwrap()[&name]).unwrap();
+    // Our edit is saved; their page is kept as theirs, as with stamps of this version.
+    let mut ours = prj.clone();
+    ours.pages[1].description = "Ours".into();
+    assert_eq!(save_tracked_in(&memory, &index, &ours, &mut restored).unwrap(), Saved { changed: 1, foreign: 1 });
+    let saved = restored.unwrap();
+    assert!(saved.sha256.is_empty() && saved.files.values().all(|s| !s.hash.starts_with("sha256:")));
+    let (merged, _) = open_in(&memory, &index).unwrap();
+    assert_eq!((merged.pages[1].description.as_str(), merged.pages[2].description.as_str()), ("Ours", "Theirs"));
+}
+
+#[test]
+fn stamps_not_yet_saved_are_stored_again_as_the_version_before_has_them() {
+    let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/again/p.oecp");
+    save_tracked_in(&memory, &index, &demo_project(), &mut None).unwrap();
+    let before = stored_before(&memory, &index);
+    let restored: Tracked = serde_json::from_str(&before).unwrap();
+    let back: TrackedBefore = serde_json::from_str(&serde_json::to_string(&restored).unwrap()).unwrap();
+    assert_eq!(serde_json::to_string(&back).unwrap(), before);
+}
+
+#[test]
+fn a_version_before_blake3_finds_the_stamps_of_this_one_unknown() {
+    let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/older/p.oecp");
     let mut tracked = None;
     save_tracked_in(&memory, &index, &demo_project(), &mut tracked).unwrap();
     let json = serde_json::to_string(&tracked).unwrap();
-    assert!(json.contains("\"hashes\":\"blake3\""), "{json}");
+    assert!(json.contains("\"stamps\":{"), "{json}");
+    // It reads no stamps: the files are unknown to it, never taken for SHA-256 ones.
+    let older: TrackedBefore = serde_json::from_str(&json).unwrap();
+    assert!(older.index == index && older.files.is_empty() && older.reformed.is_empty());
     let back: Option<Tracked> = serde_json::from_str(&json).unwrap();
     assert!(back.unwrap().files == tracked.unwrap().files);
+}
+
+#[test]
+fn a_linked_page_whose_target_is_gone_counts_as_another_programs() {
+    let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/gone/p.oecp");
+    let prj = demo_project();
+    let mut tracked = None;
+    save_tracked_in(&memory, &index, &prj, &mut tracked).unwrap();
+    let path = index.parent().unwrap().join(format!("pages/{}.json", prj.pages[0].id));
+    memory.remove_file(&path).unwrap();
+    memory.link(&path, Path::new("/mem/nowhere/page.json")).unwrap();
+    assert_eq!(save_tracked_in(&memory, &index, &prj, &mut tracked).unwrap(), Saved { changed: 0, foreign: 1 });
+}
+
+#[test]
+fn a_save_writes_a_linked_page_into_its_target() {
+    let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/linked/p.oecp");
+    let prj = demo_project();
+    let mut tracked = None;
+    save_tracked_in(&memory, &index, &prj, &mut tracked).unwrap();
+    let name = format!("pages/{}.json", prj.pages[0].id);
+    let (path, target) = (index.parent().unwrap().join(&name), PathBuf::from("/mem/shared/page.json"));
+    memory.create_dir_all(target.parent().unwrap()).unwrap();
+    memory.write(&target, &memory.read(&path).unwrap()).unwrap();
+    memory.remove_file(&path).unwrap();
+    memory.link(&path, &target).unwrap();
+    let mut ours = prj.clone();
+    ours.pages[0].description = "Ours".into();
+    ours.pages[1].description = "Ours".into();
+    assert_eq!(save_tracked_in(&memory, &index, &ours, &mut tracked).unwrap(), Saved { changed: 2, foreign: 0 });
+    let listed = memory.list(path.parent().unwrap()).unwrap().into_iter().find(|e| e.path == path).unwrap();
+    assert!(listed.stat.is_link, "the link stays");
+    assert_eq!(memory.read(&target).unwrap(), split(&ours).unwrap()[&name]);
+}
+
+#[test]
+fn opening_a_split_project_writes_nothing() {
+    let memory = fsys::MemoryFs::new();
+    let index = PathBuf::from("/mem/read-only/p.oecp");
+    save_tracked_in(&memory, &index, &demo_project(), &mut None).unwrap();
+    let writes = memory.writes();
+    open_tracked_in(&memory, &index).unwrap();
+    track_in(&memory, &index).unwrap();
+    assert_eq!(memory.writes(), writes);
 }
 
 #[test]

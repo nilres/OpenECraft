@@ -251,3 +251,55 @@ fn memory_links_lead_to_their_target_and_are_listed_as_links() {
     fs.remove_file(&link).unwrap();
     assert!(fs.list(dir).unwrap().is_empty());
 }
+
+#[test]
+fn a_write_through_a_link_goes_to_its_target() {
+    let fs = MemoryFs::new();
+    let dir = Path::new("/mem/written");
+    fs.create_dir_all(&dir.join("shared")).unwrap();
+    fs.write(&dir.join("shared/item.json"), b"old").unwrap();
+    fs.link(&dir.join("item.json"), Path::new("/mem/written/shared/item.json")).unwrap();
+    assert_eq!(written_path(&fs, &dir.join("item.json")), dir.join("shared/item.json"));
+    assert_eq!(written_path(&fs, &dir.join("shared/item.json")), dir.join("shared/item.json"), "no link: the path itself");
+    assert_eq!(fs.link_target(&dir.join("item.json")), Some(dir.join("shared/item.json")));
+    assert_eq!(fs.link_target(&dir.join("shared/item.json")), None);
+}
+
+/// A link made on the disk, or none where the system refuses it (Windows without the
+/// right to make links).
+fn disk_link(target: &Path, link: &Path) -> bool {
+    #[cfg(unix)]
+    let made = std::os::unix::fs::symlink(target, link);
+    #[cfg(windows)]
+    let made = std::os::windows::fs::symlink_file(target, link);
+    #[cfg(not(any(unix, windows)))]
+    let made: io::Result<()> = Err(io::Error::from(ErrorKind::Unsupported));
+    made.is_ok()
+}
+
+#[test]
+fn native_lists_links_as_links_and_stats_through_them() {
+    let dir = disk_folder("native-links");
+    Native.create_dir_all(&dir).unwrap();
+    let (target, link) = (dir.join("target.json"), dir.join("link.json"));
+    Native.write(&target, b"target").unwrap();
+    let listed = |name: &str| Native.list(&dir).unwrap().into_iter().find(|e| e.name == name).unwrap().stat;
+    // A plain file: the listing and stat agree on everything, the inode included on Unix.
+    let plain = listed("target.json");
+    assert!(!plain.is_link);
+    assert_eq!(plain, Native.stat(&target).unwrap());
+    #[cfg(unix)]
+    assert!(plain.changed.is_some() && plain.inode.is_some());
+    if !disk_link(&target, &link) {
+        eprintln!("no right to make links here: the link part is skipped");
+        let _ = std::fs::remove_dir_all(&dir);
+        return;
+    }
+    let own = listed("link.json");
+    assert!(own.is_link && !own.is_dir, "the listing has the link itself");
+    let through = Native.stat(&link).unwrap();
+    assert!(!through.is_link && through.len == 6, "stat follows the link");
+    assert_eq!(Native.read(&link).unwrap(), b"target");
+    assert_eq!(written_path(&Native, &link), target);
+    let _ = std::fs::remove_dir_all(&dir);
+}

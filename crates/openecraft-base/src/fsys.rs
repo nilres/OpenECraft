@@ -80,6 +80,12 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
     /// absolute and resolves links.
     fn canonicalize(&self, path: &Path) -> io::Result<PathBuf>;
 
+    /// Where the link `path` leads, as the link names it (relative to its folder or
+    /// absolute); none when `path` is no link.
+    fn link_target(&self, _path: &Path) -> Option<PathBuf> {
+        None
+    }
+
     /// Tells file systems apart in the caches of a process: 0 for the disk, however many
     /// [`Native`] there are; every [`MemoryFs`] has its own.
     fn id(&self) -> u64 {
@@ -129,6 +135,21 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.write(&tmp, bytes)?;
         self.rename(&tmp, path)
     }
+}
+
+/// The file a write of `path` changes: the target of a link, followed through links, so
+/// that a save keeps a link a link (a write by a temporary file and a rename would replace
+/// the link).
+pub fn written_path(fs: &dyn FileSystem, path: &Path) -> PathBuf {
+    let mut at = path.to_path_buf();
+    for _ in 0..MAX_LINKS {
+        let Some(target) = fs.link_target(&at) else { break };
+        at = match at.parent() {
+            Some(dir) if target.is_relative() => dir.join(target),
+            _ => target,
+        };
+    }
+    at
 }
 
 /// Holds the lock file `path` until dropped: [`Lock::take`] fails with `AlreadyExists`
@@ -255,6 +276,10 @@ impl FileSystem for Native {
         std::fs::copy(from, to)
     }
 
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        std::fs::read_link(path).ok()
+    }
+
     fn hold(&self, path: &Path) -> io::Result<Box<dyn Send>> {
         let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
         file.lock()?;
@@ -290,13 +315,14 @@ pub struct MemoryFs {
     /// The step of the change times in microseconds.
     step: u64,
     reads: AtomicU64,
+    writes: AtomicU64,
 }
 
 static MEMORY_IDS: AtomicU64 = AtomicU64::new(1);
 
 impl Default for MemoryFs {
     fn default() -> MemoryFs {
-        MemoryFs { id: MEMORY_IDS.fetch_add(1, Ordering::Relaxed), nodes: Mutex::default(), step: 1, reads: AtomicU64::new(0) }
+        MemoryFs { id: MEMORY_IDS.fetch_add(1, Ordering::Relaxed), nodes: Mutex::default(), step: 1, reads: AtomicU64::new(0), writes: AtomicU64::new(0) }
     }
 }
 
@@ -358,6 +384,11 @@ impl MemoryFs {
     /// The number of files read so far (reads that failed left out).
     pub fn reads(&self) -> u64 {
         self.reads.load(Ordering::Relaxed)
+    }
+
+    /// The number of files and links written so far (also those removed again).
+    pub fn writes(&self) -> u64 {
+        self.writes.load(Ordering::Relaxed)
     }
 
     /// The paths of all files, sorted.
@@ -430,6 +461,7 @@ impl FileSystem for MemoryFs {
     }
 
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.writes.fetch_add(1, Ordering::Relaxed);
         self.with(|nodes, clock| put(nodes, clock, self.step, path, bytes))
     }
 
@@ -438,6 +470,7 @@ impl FileSystem for MemoryFs {
             if nodes.contains_key(path) {
                 return Err(io::Error::new(ErrorKind::AlreadyExists, format!("{}: exists", path.display())));
             }
+            self.writes.fetch_add(1, Ordering::Relaxed);
             put(nodes, clock, self.step, path, bytes)
         })
     }
@@ -553,6 +586,15 @@ impl FileSystem for MemoryFs {
 
     fn id(&self) -> u64 {
         self.id
+    }
+
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.with(|nodes, _| match nodes.get(path) {
+            Some(Node::Link { target, .. }) => Ok(Some(target.clone())),
+            _ => Ok(None),
+        })
+        .ok()
+        .flatten()
     }
 }
 

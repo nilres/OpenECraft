@@ -23,7 +23,7 @@ use crate::fsys::{self, FileSystem};
 use crate::model::Project;
 use crate::parallel::par_map;
 use openecraft_i18n::{io_error, tr, tr_fmt};
-use serde::{Deserialize, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
@@ -159,15 +159,19 @@ pub fn changes(old: &Files, new: &Files) -> (Vec<String>, Vec<String>) {
 ///
 /// It can be stored with a session that is restored later (the editor keeps the
 /// project between runs): the files may change while the program is closed, and
-/// only the stamps of the time the project was read tell that. One stored before the
-/// stamps had BLAKE3 hashes is read as [`Tracked::unknown`].
+/// only the stamps of the time the project was read tell that. The stamps are stored
+/// under `stamps`; those of a version before BLAKE3 (SHA-256, under `files`) are kept
+/// and compared once by SHA-256 at the next save ([`Tracked::migrated`]). A version
+/// before finds no `files` in the stored form of this one: to it the files are unknown.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default, from = "Stored")]
+#[serde(default)]
 pub struct Tracked {
     index: PathBuf,
+    #[serde(rename = "stamps")]
     files: Table,
-    /// Names the hash of the stamps.
-    hashes: Blake3,
+    /// The stamps of a version before, with SHA-256 hashes.
+    #[serde(rename = "files", skip_serializing_if = "BTreeMap::is_empty")]
+    sha256: Table,
     /// The project of the last save: what equals it needs no writing. None after
     /// reading, as a project that was read may differ from its files (conversions).
     #[serde(skip)]
@@ -179,38 +183,11 @@ pub struct Tracked {
     /// the hashes of the files this version writes of the project as it was read. A file the
     /// first save changes only in its form was not changed by the user. Stored with the
     /// stamps: the first save may come in a later run.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    #[serde(rename = "reformed_stamps", skip_serializing_if = "BTreeMap::is_empty")]
     reformed: BTreeMap<String, String>,
-}
-
-/// The hash of the stamps of a [`Tracked`] in its stored form: `"blake3"`.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-struct Blake3;
-
-impl Serialize for Blake3 {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(stamps::HASH)
-    }
-}
-
-/// A [`Tracked`] as it is stored.
-#[derive(Default, Deserialize)]
-#[serde(default)]
-struct Stored {
-    index: PathBuf,
-    files: Table,
-    hashes: String,
-    reformed: BTreeMap<String, String>,
-}
-
-impl From<Stored> for Tracked {
-    /// Stamps of another hash (SHA-256, before BLAKE3) tell nothing.
-    fn from(stored: Stored) -> Tracked {
-        if stored.hashes != stamps::HASH {
-            return Tracked::unknown(&stored.index);
-        }
-        Tracked { index: stored.index, files: stored.files, reformed: stored.reformed, ..Default::default() }
-    }
+    /// `reformed` of a version before, with SHA-256 hashes.
+    #[serde(rename = "reformed", skip_serializing_if = "BTreeMap::is_empty")]
+    reformed_sha256: BTreeMap<String, String>,
 }
 
 impl Tracked {
@@ -230,6 +207,35 @@ impl Tracked {
     /// what [`super::take_over`] takes from the project read again.
     pub fn foreign(&self) -> &BTreeSet<String> {
         &self.foreign
+    }
+
+    /// The stamps of a version before BLAKE3 as stamps of this one, against the files as
+    /// they are now and those of `prj`: a file whose SHA-256 hash is its stamp's gets the
+    /// BLAKE3 hash of that content; any other holds what another program wrote. The stamps
+    /// have no time, so the check hashes every file once.
+    fn migrated(&self, fs: &dyn FileSystem, prj: &Project) -> Result<Tracked, String> {
+        let dir = folder(&self.index);
+        let mut files = self.files.clone();
+        let mut ours: Option<Files> = None;
+        for (name, old) in &self.sha256 {
+            let disk = fs.read(&file_path(dir, &self.index, name)).ok().filter(|content| super::sha256(content) == old.hash);
+            let hash = if old.hash.is_empty() {
+                String::new()
+            } else if let Some(content) = disk {
+                stamps::hash(&content)
+            } else {
+                // The file was as the project has it: the content it saved, now changed by another program.
+                if ours.is_none() {
+                    ours = Some(split_in(prj, &|name| self.sha256.contains_key(name))?);
+                }
+                match ours.as_ref().and_then(|ours| ours.get(name)).filter(|content| super::sha256(content) == old.hash) {
+                    Some(content) => stamps::hash(content),
+                    None => format!("sha256:{}", old.hash),
+                }
+            };
+            files.insert(name.clone(), Stamp { hash, taken: None, ..old.clone() });
+        }
+        Ok(Tracked { index: self.index.clone(), files, sha256: Table::new(), last: self.last.clone(), foreign: self.foreign.clone(), reformed: self.reformed.clone(), reformed_sha256: self.reformed_sha256.clone() })
     }
 }
 
@@ -260,9 +266,9 @@ pub fn open_tracked(index: &Path) -> Result<(Project, Conversion, Tracked), Stri
 
 fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conversion, Tracked), String> {
     recover(fs, index)?;
-    let taken = stamps::now(fs, folder(index));
+    // A read writes nothing: the stamps have no time and are hashed at the first save.
     let (listed, _) = list(fs, index)?;
-    let read = par_map(&listed, |file| read_file(fs, &file.path).map(|content| (file.stamp(fs, hash(&file.name, &content), taken), content)));
+    let read = par_map(&listed, |file| read_file(fs, &file.path).map(|content| (file.stamp(fs, hash(&file.name, &content), None), content)));
     let (mut files, mut stamps) = (Files::new(), Table::new());
     for (file, read) in listed.into_iter().zip(read) {
         let (stamp, content) = read?;
@@ -317,7 +323,7 @@ pub fn track(index: &Path) -> Result<Tracked, String> {
 /// [`track`] on the file system `fs`.
 pub(crate) fn track_in(fs: &dyn FileSystem, index: &Path) -> Result<Tracked, String> {
     recover(fs, index)?;
-    Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None)?, ..Default::default() })
+    Ok(Tracked { index: index.to_path_buf(), files: on_disk(fs, index, None, None)?, ..Default::default() })
 }
 
 /// Writes the changes of the project into the folder of the index file: the files
@@ -344,8 +350,15 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
         *tracked = Some(Tracked { index: index.to_path_buf(), files: stamps, last: Some(prj.clone()), ..Default::default() });
         return Ok(Saved { changed, foreign: 0 });
     };
+    let migrated;
+    let base = if base.sha256.is_empty() {
+        base
+    } else {
+        migrated = base.migrated(fs, prj)?;
+        &migrated
+    };
     let dir = folder(index);
-    let disk = on_disk(fs, index, Some(base))?;
+    let disk = on_disk(fs, index, Some(base), stamps::now(fs, dir))?;
     // Only what differs from the project saved before is serialized. A large record keeps the
     // file of its own the folder has (`storage::split_in`), also one the stamps do not know.
     let present = |name: &str| base.files.contains_key(name) || disk.contains_key(name);
@@ -387,7 +400,8 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
             None => None,
         };
         // Written again in the form of this version only: another program's change is kept.
-        let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
+        let reformed_before = || content.is_some_and(|content| base.reformed_sha256.get(name) == Some(&super::sha256(content)));
+        let reformed = base.last.is_none() && wanted.is_some() && (base.reformed.get(name) == wanted.as_ref() || reformed_before());
         let kind_written = super::older_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
         let old_record = if content.is_none() && is.is_some() && is != was && kind_written { ungrouped(name) } else { None };
         match (wanted.as_ref() != was, is != was) {
@@ -524,6 +538,11 @@ fn file_path(dir: &Path, index: &Path, name: &str) -> PathBuf {
     }
 }
 
+/// The file a save writes for `name`: the target of a link, so that the link stays.
+fn placed(fs: &dyn FileSystem, dir: &Path, index: &Path, name: &str) -> PathBuf {
+    fsys::written_path(fs, &file_path(dir, index, name))
+}
+
 fn tmp_path(path: &Path) -> PathBuf {
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(TMP);
@@ -593,9 +612,8 @@ fn list(fs: &dyn FileSystem, index: &Path) -> Result<(Vec<Listed>, Vec<PathBuf>)
 }
 
 /// The files of the folder as they are now; those that look as `known` has them
-/// are not read ([`stamps::check`]).
-fn on_disk(fs: &dyn FileSystem, index: &Path, known: Option<&Tracked>) -> Result<Table, String> {
-    let taken = stamps::now(fs, folder(index));
+/// are not read ([`stamps::check`]). `taken`: [`stamps::now`] before, on a save.
+fn on_disk(fs: &dyn FileSystem, index: &Path, known: Option<&Tracked>, taken: Option<std::time::SystemTime>) -> Result<Table, String> {
     let (listed, left) = list(fs, index)?;
     for path in left {
         let _ = fs.remove_file(&path);
@@ -623,7 +641,7 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
     if writes.is_empty() && removes.is_empty() {
         return Ok(());
     }
-    let folders: BTreeSet<PathBuf> = writes.iter().filter_map(|(name, _)| file_path(dir, index, name).parent().map(Path::to_path_buf)).collect();
+    let folders: BTreeSet<PathBuf> = writes.iter().filter_map(|(name, _)| placed(fs, dir, index, name).parent().map(Path::to_path_buf)).collect();
     for folder in &folders {
         fs.create_dir_all(folder).map_err(|e| cannot_write(folder, &e))?;
     }
@@ -635,7 +653,7 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
         fs.write(&journal, &serde_json::to_vec(&started).unwrap_or_default()).map_err(|e| cannot_write(&journal, &e))?;
         let (last, first): (Vec<_>, Vec<_>) = writes.iter().partition(|(name, _)| *name == INDEX);
         let put = |(name, content): &&(&str, &[u8])| {
-            let path = file_path(dir, index, name);
+            let path = placed(fs, dir, index, name);
             fs.write(&path, content).map_err(|e| cannot_write(&path, &e))
         };
         par_map(&first, put).into_iter().collect::<Result<Vec<()>, String>>()?;
@@ -644,12 +662,12 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
     }
     // Next to their places first: the project stays as it was until all are written.
     let staged = par_map(writes, |(name, content)| {
-        let path = file_path(dir, index, name);
+        let path = placed(fs, dir, index, name);
         fs.write(&tmp_path(&path), content).map_err(|e| cannot_write(&path, &e))
     });
     if let Some(error) = staged.into_iter().find_map(Result::err) {
         for (name, _) in writes {
-            let _ = fs.remove_file(&tmp_path(&file_path(dir, index, name)));
+            let _ = fs.remove_file(&tmp_path(&placed(fs, dir, index, name)));
         }
         return Err(error);
     }
@@ -671,7 +689,7 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
 /// of a save; it may be repeated).
 fn apply(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[&str], removes: &[String]) -> Result<(), String> {
     let place = |name: &&str| {
-        let path = file_path(dir, index, name);
+        let path = placed(fs, dir, index, name);
         match fs.rename(&tmp_path(&path), &path) {
             // Moved before the crash.
             Err(e) if e.kind() == std::io::ErrorKind::NotFound && fs.exists(&path) => Ok(()),

@@ -254,7 +254,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
-   the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
+   the same form; `storage::merge` is the merge driver, record by record; `storage::stamps` is the one table of file
+   stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,

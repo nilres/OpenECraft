@@ -15,10 +15,12 @@
 //!   time. Each stamp carries its own time, so a table written later cannot make it look
 //!   clean.
 //! - The time a stamp is taken is a time of the file system, never the clock: the change
-//!   time of the file a save wrote, or of a file written for it before a folder is listed
-//!   ([`now`]).
-//! - A link is stat'ed through to its target; a link whose target cannot be stat'ed is
-//!   hashed at every check.
+//!   time of the file a save wrote, or of a file written for it before a save lists the
+//!   folder ([`now`]). Reading a folder writes nothing: its stamps have no time and are
+//!   hashed at the next check.
+//! - A link is stat'ed through to its target and hashed at every check: its target may lie
+//!   on another file system, with another clock and resolution. A link whose target is
+//!   gone gets the hash [`GONE`], so that a save counts it as changed by another program.
 //! - Left open: Windows lists no inode, so a file restored with the size and time of its
 //!   stamp (a copy tool that keeps times) is missed until its next change.
 
@@ -30,8 +32,12 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-/// The name of the hash of the stamps, in the stored forms that name it.
-pub const HASH: &str = "blake3";
+/// The hash of a link whose target cannot be read: no content hashes to it.
+pub const GONE: &str = "gone";
+
+/// The file [`now`] writes into a folder and removes again: one name, so that one a
+/// failed removal left is written over by the next.
+pub const CLOCK: &str = ".oecclock.tmp";
 
 /// The stamps of the files of a folder, by their names in the store.
 pub type Table = BTreeMap<String, Stamp>;
@@ -107,7 +113,7 @@ pub fn resolution<'a>(stats: impl IntoIterator<Item = &'a Stat>) -> Duration {
 /// the folder cannot be written (a share read only): stamps taken then are hashed at
 /// every check.
 pub fn now(fs: &dyn FileSystem, dir: &Path) -> Option<SystemTime> {
-    let path = dir.join(format!(".oecclock-{:016x}.tmp", fs.nonce()));
+    let path = dir.join(CLOCK);
     fs.write(&path, b"").ok()?;
     let time = fs.stat(&path).ok().and_then(|s| s.modified);
     let _ = fs.remove_file(&path);
@@ -146,9 +152,9 @@ pub fn through(fs: &dyn FileSystem, path: &Path, stat: &Stat) -> Option<Stat> {
 }
 
 /// The stamp of the file at `path`, listed as `stat`, with the hash `hash` of its
-/// content, taken at `taken`.
+/// content, taken at `taken`; that of a link has no time, so it is hashed at every check.
 pub fn stamp(fs: &dyn FileSystem, path: &Path, stat: &Stat, hash: String, taken: Option<SystemTime>) -> Stamp {
-    Stamp::new(&through(fs, path, stat).unwrap_or(*stat), hash, taken)
+    Stamp::new(&through(fs, path, stat).unwrap_or(*stat), hash, taken.filter(|_| !stat.is_link))
 }
 
 /// The stamps of the files `listed` now: a file `known` holds as it is keeps its stamp,
@@ -162,10 +168,13 @@ pub fn check(fs: &dyn FileSystem, listed: &[Listed], known: &Table, taken: Optio
             return Ok(stamp.clone());
         }
         if !hashed(&file.name) {
-            return Ok(Stamp::new(&stat.unwrap_or(file.stat), String::new(), taken));
+            return Ok(file.stamp(fs, String::new(), taken));
         }
-        let content = fs.read(&file.path).map_err(|e| tr_fmt!("Cannot read {}: {}", file.path.display(), io_error(&e)))?;
-        Ok(Stamp::new(&stat.unwrap_or(file.stat), hash(&content), taken))
+        match fs.read(&file.path) {
+            Ok(content) => Ok(file.stamp(fs, hash(&content), taken)),
+            Err(_) if file.stat.is_link && stat.is_none() => Ok(file.stamp(fs, GONE.into(), None)),
+            Err(e) => Err(tr_fmt!("Cannot read {}: {}", file.path.display(), io_error(&e))),
+        }
     });
     listed.iter().zip(stamps).map(|(file, stamp)| Ok((file.name.clone(), stamp?))).collect()
 }

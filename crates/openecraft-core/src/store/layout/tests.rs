@@ -1996,10 +1996,69 @@ fn a_project_folder_keeps_the_stamps_of_the_shared_table() {
         listed.extend(walk_listed(&*fs, &dir.join(top)).into_iter().map(|(path, stat)| stamps::Listed { name: rel_path(&dir, &path), path, stat }).filter(|f| !f.name.starts_with(LIBRARY) || library::is_file(&f.name)));
     }
     assert_eq!(listed.len(), seen.len() - seen.values().filter(|s| s.hash.is_empty()).count());
-    let reads = memory.reads();
+    // A read wrote nothing, so its stamps have no time: the first check hashes every file to
+    // the same hashes, the next reads none.
+    assert!(seen.values().all(|s| s.taken.is_none()));
     let checked = stamps::check(&*fs, &listed, &seen, stamps::now(&*fs, &dir), &|_| true).unwrap();
+    assert!(checked.iter().all(|(rel, stamp)| seen[rel].hash == stamp.hash && seen[rel].modified == stamp.modified));
+    let reads = memory.reads();
+    assert!(stamps::check(&*fs, &listed, &checked, stamps::now(&*fs, &dir), &|_| true).unwrap() == checked);
     assert_eq!(memory.reads(), reads, "nothing is read");
-    assert!(checked.iter().all(|(rel, stamp)| seen.get(rel) == Some(stamp)));
+}
+
+#[test]
+fn reading_a_project_folder_writes_nothing_into_it() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/read-only/plant/Plant.oecproj");
+    let store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let writes = memory.writes();
+    store.peek().unwrap();
+    store.load().unwrap();
+    hash_disk(&*fs, manifest.parent().unwrap());
+    assert_eq!(memory.writes(), writes);
+}
+
+#[test]
+fn a_commit_writes_a_linked_page_into_its_target() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/linked-page/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = demo_project();
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let path = dir.join(format!("pages/{}.json", prj.pages[0].id));
+    let target = PathBuf::from("/mem/linked-page/shared/page.json");
+    fs.create_dir_all(target.parent().unwrap()).unwrap();
+    fs.write(&target, &fs.read(&path).unwrap()).unwrap();
+    fs.remove_file(&path).unwrap();
+    memory.link(&path, &target).unwrap();
+    let loaded = store.load().unwrap().project;
+    let mut edited = loaded.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    assert!(fs.list(path.parent().unwrap()).unwrap().into_iter().any(|e| e.path == path && e.stat.is_link), "the link stays");
+    assert!(String::from_utf8(fs.read(&target).unwrap()).unwrap().contains("(edited)"));
+    assert!(store.load().unwrap().project == edited);
+}
+
+#[test]
+fn a_save_keeps_the_stamps_of_the_files_it_did_not_write() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/kept-stamps/plant/Plant.oecproj");
+    let prj = demo_project();
+    let store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let loaded = store.load().unwrap().project;
+    let key = (fs.id(), manifest.clone());
+    let before = SEEN.lock().unwrap()[&key].stamps.clone();
+    let mut edited = loaded.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.folder.save(&edited).unwrap();
+    let after = SEEN.lock().unwrap()[&key].stamps.clone();
+    let page = format!("pages/{}.json", prj.pages[0].id);
+    assert!(after[&page].taken.is_some() && after[&page].hash != before[&page].hash, "the file written is stamped as written");
+    assert!(after.iter().filter(|(rel, _)| **rel != page && before.contains_key(*rel)).all(|(rel, s)| before[rel] == *s), "the others keep theirs");
 }
 
 /// The demo with an item of each kind that a folder of layout 9 kept in its records.

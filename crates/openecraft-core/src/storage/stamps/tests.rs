@@ -124,3 +124,64 @@ fn the_resolution_follows_the_listed_times() {
     let taken = Stamp::new(&at(10, 0), hash(b""), Some(UNIX_EPOCH + Duration::from_secs(13)));
     assert!(taken.holds(&at(10, 0), Duration::from_secs(2)) && !taken.holds(&at(10, 0), Duration::from_secs(4)));
 }
+
+#[test]
+fn a_link_is_hashed_at_every_check() {
+    // Its target may lie on a file system with another clock and resolution.
+    let fs = folder();
+    let target = Path::new("/mem/elsewhere/item.json");
+    fs.create_dir_all(target.parent().unwrap()).unwrap();
+    fs.write(target, b"shared").unwrap();
+    fs.link(&Path::new(DIR).join("link.json"), target).unwrap();
+    fs.advance(Duration::from_secs(10));
+    let first = check_now(&fs, &Table::new());
+    assert!(first["link.json"].taken.is_none() && first["a.json"].taken.is_some());
+    let reads = fs.reads();
+    assert!(check_now(&fs, &first) == first);
+    assert_eq!(fs.reads(), reads + 1, "only the link is read again");
+}
+
+#[test]
+fn a_link_whose_target_is_gone_is_stamped_gone() {
+    let fs = folder();
+    fs.link(&Path::new(DIR).join("link.json"), Path::new("/mem/nowhere/item.json")).unwrap();
+    let stamps = check_now(&fs, &Table::new());
+    assert_eq!(stamps["link.json"].hash, GONE);
+    // A plain file that cannot be read is still an error.
+    let listed = vec![Listed { name: "x.json".into(), path: Path::new(DIR).join("x.json"), stat: Stat::default() }];
+    assert!(check(&fs, &listed, &Table::new(), None, &|_| true).is_err());
+}
+
+#[test]
+fn the_clock_file_has_one_name_and_goes_again() {
+    let fs = folder();
+    // One a failed removal left is written over, then removed.
+    fs.write(&Path::new(DIR).join(CLOCK), b"left").unwrap();
+    assert!(now(&fs, Path::new(DIR)).is_some());
+    assert!(!fs.exists(&Path::new(DIR).join(CLOCK)));
+    assert_eq!(listed(&fs).len(), 3);
+    // A folder that cannot be written gives no time.
+    assert!(now(&fs, Path::new("/mem/missing")).is_none());
+}
+
+#[test]
+fn an_unchanged_folder_on_the_disk_needs_no_read() {
+    let dir = std::env::temp_dir().join(format!("openecraft-stamps-{}-native", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let ago = SystemTime::now() - Duration::from_secs(60);
+    for (name, content) in [("a.json", "alpha"), ("b.json", "bravo")] {
+        std::fs::write(dir.join(name), content).unwrap();
+        std::fs::File::options().write(true).open(dir.join(name)).unwrap().set_modified(ago).unwrap();
+    }
+    let fs = crate::fsys::Native;
+    let list = || -> Vec<Listed> { fs.list(&dir).unwrap().into_iter().filter(|e| !e.stat.is_dir).map(|e| Listed { name: e.name, path: e.path, stat: e.stat }).collect() };
+    let first = check(&fs, &list(), &Table::new(), now(&fs, &dir), &|_| true).unwrap();
+    assert_eq!(first["a.json"].hash, hash(b"alpha"));
+    // Every stamp holds against a new listing: a check reads nothing.
+    let files = list();
+    let res = resolution(files.iter().map(|f| &f.stat));
+    assert!(files.iter().all(|f| first[&f.name].holds(&f.through(&fs).unwrap(), res)), "{first:?}");
+    assert!(check(&fs, &files, &first, now(&fs, &dir), &|_| true).unwrap() == first);
+    let _ = std::fs::remove_dir_all(&dir);
+}

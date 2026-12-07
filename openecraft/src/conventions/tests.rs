@@ -110,6 +110,7 @@ const STORE_MODULES: &[&str] = &[
     "crates/openecraft-core/src/store.rs",
     "crates/openecraft-core/src/store/",
     "crates/openecraft-core/src/storage/folder.rs",
+    "crates/openecraft-core/src/storage/stamps.rs",
     "crates/openecraft-core/src/working_copy.rs",
 ];
 

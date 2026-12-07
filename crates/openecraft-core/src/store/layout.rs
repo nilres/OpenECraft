@@ -27,7 +27,6 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
-use std::time::SystemTime;
 
 pub const EXT: &str = "oecproj";
 const DOCUMENTS: &str = "documents";
@@ -434,15 +433,14 @@ impl ProjectFolder {
     fn read(&self) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::default());
-        let taken = stamps::now(fs, dir);
         let recorded = integrity::read_hashes(fs, dir);
-        read_rows(fs, dir, (taken, recorded.as_ref()), &mut files, &mut seen)?;
+        read_rows(fs, dir, recorded.as_ref(), &mut files, &mut seen)?;
         let mut items = Files::new();
         for (path, stat) in walk_listed(fs, &dir.join(LIBRARY)) {
             let rel = rel_path(dir, &path);
             if library::is_file(&rel) {
                 let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded.as_ref());
+                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
                 items.insert(rel, content);
             }
         }
@@ -927,10 +925,11 @@ fn volatile(rel: &str) -> bool {
     rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
-/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their stamps,
-/// taken at `taken`; the SHA-256 hashes of the files the record `recorded` has unchanged are
-/// taken from it.
-fn read_rows(fs: &dyn FileSystem, dir: &Path, (taken, recorded): (Option<SystemTime>, Option<&Folded>), files: &mut Files, seen: &mut Seen) -> Result<(), String> {
+/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their stamps;
+/// the SHA-256 hashes of the files the record `recorded` has unchanged are taken from it.
+/// A read writes nothing into the folder, so the stamps have no time: they are hashed at
+/// the next check (`storage::stamps::now`).
+fn read_rows(fs: &dyn FileSystem, dir: &Path, recorded: Option<&Folded>, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
     let index = dir.join(INDEX_FILE);
     let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
     let mut rows = vec![(index, stat)];
@@ -940,7 +939,7 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, (taken, recorded): (Option<SystemT
     for (path, stat) in rows {
         let rel = rel_path(dir, &path);
         let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-        seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded);
+        seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded);
         files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, content);
     }
     Ok(())
@@ -981,8 +980,13 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
         seen.name(rel);
         return Ok(());
     }
-    match fs.read(&path) {
-        Ok(old) if old == content => {}
+    let hash = stamps::hash(content);
+    let stamp = match fs.read(&path) {
+        // Unchanged: the stamp it has, or one without a time (hashed at the next check).
+        Ok(old) if old == content => match seen.stamps.get(&rel) {
+            Some(kept) if kept.hash == hash => kept.clone(),
+            _ => Stamp { hash, ..Stamp::default() },
+        },
         Ok(old) if !seen.holds(&rel, &old) => {
             saved.foreign += 1;
             return Ok(());
@@ -990,10 +994,13 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
         _ => {
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
+            match fs.stat(&path) {
+                Ok(stat) => Stamp::written(&stat, hash),
+                Err(_) => Stamp { hash, ..Stamp::default() },
+            }
         }
-    }
-    let stat = fs.stat(&path).map_err(|e| cannot_read(&path, &e))?;
-    seen.insert(rel, Stamp::written(&stat, stamps::hash(content)), content, None);
+    };
+    seen.insert(rel, stamp, content, None);
     Ok(())
 }
 
@@ -1090,7 +1097,7 @@ fn remember(manifest: Key, seen: Seen) {
 /// open never writes over the file someone has to resolve).
 fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
     let mut seen = Seen::default();
-    let (taken, recorded) = (stamps::now(fs, dir), integrity::read_hashes(fs, dir));
+    let recorded = integrity::read_hashes(fs, dir);
     let sound = |rel: &str, content: &[u8]| !rel.ends_with(".json") || integrity::check_file(rel, content).is_ok();
     let mut files: Vec<(PathBuf, Stat)> = fs.stat(&dir.join(INDEX_FILE)).map(|stat| (dir.join(INDEX_FILE), stat)).into_iter().collect();
     for top in ["pages", "data", DOCUMENTS, LIBRARY] {
@@ -1104,7 +1111,7 @@ fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
         if rel.starts_with(&format!("{DOCUMENTS}/")) {
             seen.name(rel);
         } else if let Ok(content) = fs.read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
-            seen.insert(rel, stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded.as_ref());
+            seen.insert(rel, stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
         }
     }
     seen
@@ -1129,7 +1136,10 @@ fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
     found
 }
 
+/// Writes `path` through a temporary file and a rename; a link keeps its place, its target
+/// is written.
 fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
+    let path = &fsys::written_path(fs, path);
     if let Some(parent) = path.parent() {
         make_dir(fs, parent)?;
     }
