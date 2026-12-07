@@ -5,7 +5,9 @@
 //! The JSON is merged record by record instead of line by line: fields of a record,
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
-//! of one, do not conflict. What both sides changed differently is a conflict: the
+//! of one, do not conflict; nor do two who changed different records of one group file
+//! (`data/cables/0.16-31.json`). A part file (`data/parts/SIE/3RT2015-1BB41.json`, or its library
+//! file in a project folder) is merged field by field as a part. What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
 //! Object ids are not coordinated between branches: two sides that each added an
@@ -14,8 +16,12 @@
 //! (`crate::verify`, which also repairs it).
 
 use super::canonical::{written, Node};
+use super::graphics::{self, Graphics};
+use super::library::Envelope;
+use super::Group;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
+use openecraft_parts::Part;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value;
@@ -30,11 +36,15 @@ type Through = fn(&[u8], bool) -> Option<Node>;
 fn through_of(path: &str) -> Option<Through> {
     let parts: Vec<&str> = path.split(['/', '\\']).collect();
     let name = *parts.last()?;
-    if !name.ends_with(".json") || name == "order.json" {
+    if !name.ends_with(".json") || name == "order.json" || name.ends_with(".order.json") {
         return None;
     }
+    // A part in a project folder: the library file of the part (`library/<standard>/part/…`).
+    if parts.iter().rposition(|part| *part == super::library::DIR).is_some_and(|at| parts.get(at + 2) == Some(&"part") && parts.len() > at + 3) {
+        return Some(through::<Envelope<Part>>);
+    }
     if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
-        return Some(page);
+        return Some(if name.ends_with(graphics::EXT) { through::<Graphics<'static>> } else { page });
     }
     let data = parts.iter().rposition(|part| *part == "data")?;
     // A field in one file (`data/<field>.json`).
@@ -45,9 +55,17 @@ fn through_of(path: &str) -> Option<Through> {
             _ => None,
         };
     }
-    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`).
+    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`); the records of a
+    // grouped kind in its group files (`data/<kind>/<range>.json`, [`group_file`]).
     if parts.len() < data + 3 {
         return None;
+    }
+    if parts.len() == data + 3 {
+        match parts[data + 1] {
+            "cables" => return Some(through::<Group<Cable>>),
+            "harnesses" => return Some(through::<Group<Harness>>),
+            _ => {}
+        }
     }
     Some(match parts[data + 1] {
         "baselines" => through::<Baseline>,
@@ -57,6 +75,7 @@ fn through_of(path: &str) -> Option<Through> {
         "plc_cards" => through::<BTreeMap<String, PlcCard>>,
         "cables" => through::<Cable>,
         "harnesses" => through::<Harness>,
+        "parts" => through::<Part>,
         _ => return None,
     })
 }
@@ -96,9 +115,26 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
     let through = through_of(path);
     let typed = read_typed(through, base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect());
-    let (base, ours, theirs) = (base_node, ours_node, theirs_node);
+    // A group file new on both sides holds the records each side added to its range.
+    let group = group_file(path);
+    let base_node = base_node.or_else(|| group.then(|| Node::Map(Vec::new())));
+    let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
+    // The order of a grouped kind of a side before layout 5 names the records by the number of
+    // their id: in the form of this layout (`client.counter`) for the merge.
+    let older_orders = if group_order(path) {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let older: Vec<bool> = sides.iter().map(|side| numbered_order(side)).collect();
+        let mixed = older.iter().any(|o| *o) && sides.iter().any(|side| keyed_order(side));
+        if mixed {
+            sides.iter_mut().for_each(|side| to_keys(side));
+        }
+        mixed.then(|| (older[older.len() - 2], older[older.len() - 1]))
+    } else {
+        None
+    };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
+    // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
     // order is merged as a record: `m.index` stays off for it).
     if m.index || name == "project.json" {
@@ -135,6 +171,33 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         if let (Some(a), Some(b), Node::Map(fields)) = (layout_of(&ours), layout_of(&theirs), &mut merged) {
             if let Some((_, layout)) = fields.iter_mut().find(|(key, _)| key == "layout") {
                 *layout = Node::Value(a.min(b).into());
+            }
+        }
+    }
+    // A record a side before layout 5 removed is still in the group file of the side of this
+    // layout: a conflict, so that the removal is not lost without a word.
+    if let (Some((ours_older, theirs_older)), Some(Node::List(base_keys))) = (older_orders, &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        for key in base_keys {
+            let lost = |older: &Node, is_older: bool, newer: &Node, is_newer: bool| is_older && !is_newer && !has(older, key) && has(newer, key);
+            if lost(&ours, ours_older, &theirs, theirs_older) || lost(&theirs, theirs_older, &ours, ours_older) {
+                if let Node::Value(Value::String(key)) = key {
+                    m.conflicts.push(format!("[{key}]"));
+                }
+            }
+        }
+    }
+    // A part a side before layout 6 removed may still be in its part file on the side that wrote
+    // the part files, which names it otherwise (an old name is a hash of the number): every part
+    // the older side removed and the newer side no longer names is a conflict, so that the
+    // removal is not lost without a word.
+    if let (true, Some(Node::List(base_keys))) = (part_order(path), &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        let lost = |older: &Node, newer: &Node, key: &Node| !part_stems(older) && part_stems(newer) && !has(older, key) && !has(newer, key);
+        for key in base_keys {
+            let Node::Value(Value::String(stem)) = key else { continue };
+            if !stem.contains('/') && (lost(&ours, &theirs, key) || lost(&theirs, &ours, key)) {
+                m.conflicts.push(format!("[{stem}]"));
             }
         }
     }
@@ -193,6 +256,58 @@ fn read_typed(through: Option<Through>, mut sides: Vec<(&[u8], &mut Node)>) -> b
 fn rewritten(through: Option<Through>, typed: bool, node: Node) -> Vec<u8> {
     let node = through.filter(|_| typed).and_then(|through| through(&written(&node), true)).unwrap_or(node);
     written(&node)
+}
+
+/// The file is a group file of a grouped kind, or the file of a large record of one
+/// (`data/cables/0.16-31.json`, `data/cables/0.52.json`): records keyed by id.
+fn group_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is the order of a grouped kind (`data/cables/order.json`).
+fn group_order(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// The file is the order of the parts (`data/parts/order.json`, `library/<standard>/part.order.json`).
+fn part_order(path: &str) -> bool {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
+}
+
+/// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not
+/// only the files of the older names (`<name>~<hash>`).
+fn part_stems(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('/'))))
+}
+
+/// An order that names records by the number of their id (a grouped kind before layout 5).
+fn numbered_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if !key.contains('.') && key.parse::<u64>().is_ok())))
+}
+
+/// An order that names records by `client.counter`.
+fn keyed_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('.'))))
+}
+
+/// The order with every number of an id written as `client.counter`.
+fn to_keys(node: &mut Node) {
+    if let Node::List(list) = node {
+        for key in list.iter_mut() {
+            if let Node::Value(Value::String(text)) = key {
+                if let Ok(id) = text.parse::<u64>() {
+                    *text = super::id_key(id);
+                }
+            }
+        }
+    }
 }
 
 /// The layout an index names.
@@ -256,6 +371,8 @@ struct Merge {
     order: bool,
     /// The file is the index: its `pages` are the order of the pages.
     index: bool,
+    /// The file is a group file: its entries are records ([`group_file`]).
+    group: bool,
     /// Path to what is merged.
     at: Vec<String>,
     conflicts: Vec<String>,
@@ -287,7 +404,9 @@ impl Merge {
                     _ => Vec::new(),
                 };
                 let sep = if self.at.is_empty() { "" } else { "." };
-                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), false))
+                // The records of a group file: the same id added on both sides is two objects.
+                let records = self.group && self.at.is_empty();
+                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), records))
             }
             (Node::List(o), Node::List(t)) => {
                 let base_list = match base {
@@ -482,8 +601,11 @@ fn by_text(list: &[Node]) -> Option<Entries<'_>> {
 }
 
 /// Merges every file of two split projects that come from `base`, like git with the
-/// merge driver: files only one side changed are taken from it. Returns the files and
-/// the conflicts (`<file>: <place>`).
+/// merge driver: files only one side changed are taken from it, a file one side removed
+/// and the other changed is a conflict (the changed file is kept). The graphics file of a
+/// page of `base` that both sides drew on first is merged from an empty one (git cannot
+/// tell the driver, which takes such files for two objects). Returns the files and the
+/// conflicts (`<file>: <place>`).
 pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
     let mut out = super::Files::new();
     let mut conflicts = Vec::new();
@@ -494,11 +616,17 @@ pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Fil
             (Some(b), Some(o), Some(t)) if b == o => Some(t.clone()),
             (Some(b), Some(o), Some(t)) if b == t => Some(o.clone()),
             (b, Some(o), Some(t)) => {
-                let m = merge_file(name, b.map(Vec::as_slice).unwrap_or_default(), o, t).unwrap();
+                let drawn_first = b.is_none() && graphics::page_file(name).is_some_and(|page| base.contains_key(&page));
+                let b = if drawn_first { b"{}".as_slice() } else { b.map(Vec::as_slice).unwrap_or_default() };
+                let m = merge_file(name, b, o, t).unwrap();
                 conflicts.extend(m.conflicts.iter().map(|c| format!("{name}: {c}")));
                 Some(m.content)
             }
             (None, o, t) => o.or(t).cloned(),
+            (Some(b), Some(kept), None) | (Some(b), None, Some(kept)) if b != kept => {
+                conflicts.push(format!("{name}: modify/delete"));
+                Some(kept.clone())
+            }
             // Removed by one side.
             (Some(_), _, _) => None,
         };

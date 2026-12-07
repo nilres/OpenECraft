@@ -47,12 +47,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
-  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página y capa en `library/general/<kind>/`). Indique un
+  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página y capa en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un
   archivo `.oecproj` como `--project` o `path`: cada comando que cambia el proyecto escribe
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
-  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/` y `data/`. Límites: los archivos de un cambio se escriben
+  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`) y conserva sus demás líneas. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
@@ -72,9 +72,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
-  archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de
-  los datos de todo el proyecto; los archivos de una clase se reparten en 16 carpetas, para
-  que ninguna crezca demasiado) y `files` (los documentos e imágenes incrustados como
+  archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
+  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo por dispositivo, artículo … y por área de
+  los datos de todo el proyecto; los archivos de una clase, salvo los artículos, se reparten en 16 carpetas, para
+  que ninguna crezca demasiado; los cables y los mazos en archivos por rangos de 16 ID,
+  `data/cables/0.16-31.json`, que contienen pocos cables mientras cada clase toma sus ID de un solo contador, y uno de más de 64 KB en un archivo propio; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `data/parts/SIE/3RT2015-1BB41.json`: el archivo contiene el número exacto, el nombre es ASCII: todo carácter que no sea una letra, una cifra o uno de algunos signos se escribe, byte a byte, como `%` y dos dígitos hexadecimales, y un número con minúsculas recibe un hash corto en su nombre, de modo que dos números que solo difieren en mayúsculas y minúsculas tienen dos archivos) y `files` (los documentos e imágenes incrustados como
   archivos normales). Contiene el mismo proyecto que el archivo `.oec`:
   `convert_project --path plant.oec --format oecp` escribe `plant/plant.oecp`,
   `--format oec` o `--format oecz` lo convierten de vuelta, y `--project
@@ -101,7 +103,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   línea, lo que cambiaría todos los archivos y dañaría los incrustados; un `.gitignore`
   escrito con él deja fuera el diario y los archivos temporales de un guardado en curso. Y el controlador de fusión fusiona
   los archivos JSON registro a registro, de modo que los cambios en símbolos distintos de
-  una página, o en campos distintos de uno, no entran en conflicto; configúrelo una vez por
+  una página, en campos distintos de uno o en cables distintos de un archivo no entran en conflicto; configúrelo una vez por
   clon:
 
   ```bash
@@ -111,7 +113,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
-  proyecto, ponga lo que sea correcto y haga `git add` del archivo. Sin el controlador, git
+  proyecto, ponga lo que sea correcto y haga `git add` del archivo. Las primeras líneas
+  dibujadas en una misma página en dos ramas son un conflicto así: cada una añade el
+  `<id>.graphics.json` de la página. Sin el controlador, git
   fusiona los archivos como texto, línea a línea: los cambios en líneas separadas se
   fusionan sin aviso, también cuando juntos son incorrectos (dos objetos con el mismo
   identificador), y los cambios en la misma línea o en líneas vecinas dejan ambas

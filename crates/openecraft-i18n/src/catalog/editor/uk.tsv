@@ -2882,7 +2882,6 @@ Wrap width (mm)	Ширина перенесення (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записати файл для іншої системи; подальші імпорти виявлятимуть конфлікти щодо цього експорту
 Writes the program into the project; a running simulation starts at rest with it	Записує програму в проєкт; запущена симуляція починається з нею заново зі стану спокою
 Writing…	Пише…
-Written by a newer version (format {}): open read-only	Записано новішою версією (формат {}): відкрито лише для читання
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	РРРР-ММ-ДД
 You may only view this project.	Ви можете лише переглядати цей проєкт.

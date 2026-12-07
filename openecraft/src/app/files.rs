@@ -16,9 +16,6 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
-        if let Err(e) = self.session.refuse_write() {
-            return self.notify_warning(ctx, e);
-        }
         // The record of the counter before the files that hold the new ids: without it
         // the working copy is not written (a copy saved as a new file does not need it).
         if let (Err(e), false) = (self.session.keep_counter(), save_as) {
@@ -34,7 +31,7 @@ impl App {
         }
         // A project opened from the vault (and not saved locally since) goes back to it.
         if main && self.vault.origin.is_some() && self.vault.signed_in && self.session.file_name.is_none() && !save_as {
-            self.check_in_project(ctx);
+            self.check_in_project();
             return;
         }
         // Opened in the browser with a file or folder to write back to.
@@ -127,9 +124,6 @@ impl App {
     /// Saves the project as a split project: a folder of small files for version
     /// control (desktop only).
     pub(super) fn save_split(&mut self, ctx: &egui::Context) {
-        if let Err(e) = self.session.refuse_write() {
-            return self.notify_warning(ctx, e);
-        }
         let Some(path) = self.io.pick_save(&self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
         let result = self.write_project_as(std::path::Path::new(&path).with_extension(io::INDEX_EXT).display().to_string());
         self.saved(ctx, result.map(Some));

@@ -245,16 +245,22 @@ Layers, bottom up (a module may use its own layer and the layers below):
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
-   (split layout 3, plan 3.25; the first commit after reading files of an older layout writes
-   every file); `storage/library` writes the items of a project's library, one file each in
+   (split layout 6, plan 3.25; the first commit after reading files of an older layout writes
+   every file); cables and harnesses are `Rule::Group`: 16 records per file by the counter
+   of their ID, a record above 64 KB in a file of its own until it shrinks below 48 KB
+   (`storage::split_in`, `ProjectStore::changes`); a part is `Rule::Part`, one file per part
+   named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
+   file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
-   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
+   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
+   the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates and layers, each with its hidden UUIDv7
-   (`Project::library_ids`), `FOLDER_LAYOUT` 6, the files of `storage::canonical`, with or without library
+   (`Project::library_ids`), `FOLDER_LAYOUT` 9, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 4, versions 1 to 3 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;
