@@ -1,0 +1,1 @@
+- **Undo in the cables pane:** typing in a field of the cable table is one undo step when the typing ends instead of one per keystroke, and picking a cable part (its type, cores and cross-section, the wires moved to the new cores and the part brought into the project) is one undo step instead of several.
