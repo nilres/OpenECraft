@@ -315,7 +315,7 @@ impl App {
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(ctx),
+            Cmd::CheckInVault => self.check_in_project(),
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::ImportKicadBoard => self.io.open(ctx, Purpose::KicadBoard),
             Cmd::ImportSettings => self.io.open(ctx, Purpose::SettingsScheme),

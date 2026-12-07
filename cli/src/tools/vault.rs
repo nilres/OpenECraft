@@ -252,7 +252,6 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
         let text = integration::export(prj, &an, c, "");
         return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension)));
     }
-    s.refuse_write()?;
     let prj = s.project()?;
     let default = match &s.vault.origin {
         Some(o) => o.name.clone(),
