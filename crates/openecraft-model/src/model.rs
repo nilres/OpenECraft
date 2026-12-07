@@ -2289,6 +2289,30 @@ pub fn sort_manually<T>(items: &mut Vec<T>, order: &[String], label: impl Fn(&T)
     items.extend(ranked.into_iter().map(|(_, t)| t));
 }
 
+/// Moves item `i` of `v` before item `before` (`None`: to the end), both indexes before the
+/// move; whether the order changed.
+pub fn move_in_list<T>(v: &mut Vec<T>, i: usize, before: Option<usize>) -> bool {
+    let at = before.unwrap_or(v.len());
+    if i >= v.len() || at == i || at == i + 1 {
+        return false;
+    }
+    let item = v.remove(i);
+    v.insert(if at > i { at - 1 } else { at }, item);
+    true
+}
+
+/// Where the up and down buttons move item `i` of `items`: the item and the one to put it
+/// before (`None`: the end); `None` when it cannot move that way.
+pub fn list_step<T: Clone>(items: &[T], i: usize, up: bool) -> Option<(T, Option<T>)> {
+    let item = items.get(i)?.clone();
+    if up {
+        Some((item, Some(items.get(i.checked_sub(1)?)?.clone())))
+    } else {
+        items.get(i + 1)?;
+        Some((item, items.get(i + 2).cloned()))
+    }
+}
+
 /// How the terminals of a jumper are bridged.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum JumperKind {

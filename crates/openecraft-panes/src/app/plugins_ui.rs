@@ -62,13 +62,18 @@ pub fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String, Value
     Ok(out)
 }
 
-/// Runs the command `name` of `plugins` as one undo step of the editor after committing an
-/// edit still open; a command that is not there, as when its plugin is switched off, is an
-/// error.
+/// Runs the command `name` of `plugins` as one undo step of the editor (an edit still open is
+/// committed first, see `Session::run_command`); a command that is not there, as when its
+/// plugin is switched off, is an error.
 pub fn run_named(session: &mut crate::session::Session, plugins: &openecraft_api::Plugins, name: &str, args: Value) -> Result<Value, String> {
-    if session.has_open_ops() {
-        session.commit(true);
-    }
     let command = plugins.command(name).ok_or_else(|| tr_fmt!("Unknown command: {}", name))?;
     session.run_command(plugins, command, openecraft_core::engine::Origin::Editor, &args.as_object().cloned().unwrap_or_default())
+}
+
+/// The arguments `args` of a move command with the item to put it before; without one: the end.
+pub fn move_args(mut args: Value, before: Option<String>) -> Value {
+    if let Some(b) = before {
+        args["before"] = b.into();
+    }
+    args
 }

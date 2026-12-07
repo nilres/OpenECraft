@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra; a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
 Copper bar cutting list	Rézsínek szabási listája
+Core designation	Ér megnevezése
+Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Correction of the time estimate	Az időbecslés korrekciója
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Layer name	Réteg neve
+Layer to put it before; without it: at the end	Az a réteg, amely elé kerül; nélküle: a végére
 Layers not to print, separated by commas (* for all)	Nem nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
 Layers to hide, separated by commas (* for all)	Elrejtendő rétegek, vesszővel elválasztva (* az összeshez)
 Layers to print, separated by commas (* for all)	Nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelős
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Áthelyezi egy vezeték, kábel vagy cső nyomvonalának egy támpontját; a fektetés hibát jelez, ahol a nyomvonal nem vezethető át rajta
+Moves a core of a cable before another core; wires keep their cores	Egy kábel erét egy másik ér elé helyezi; a vezetékek megtartják az ereiket
+Moves a layer before another layer; the order is the one of the layer list	Egy réteget egy másik réteg elé helyez; a sorrend a rétegek listájának sorrendje
 Moves a pin of a plug before another pin; nothing is renumbered	Egy csatlakozódugó lábát egy másik láb elé helyezi; semmit sem számoz újra
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Áthelyez egy struktúraazonosítót a saját szintjének azonosítói között, vagy egy oldalaspektus kódját a kódok között; semmi sem számozódik át
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
@@ -638,7 +644,6 @@ No item {}	Nincs {} elem
 No motion named {}	Nincs {} nevű mozgás
 No page template named {}	Nincs {} nevű oldalsablon
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
-No planned device {}	Nincs ilyen tervezett készülék: {}
 No plot frame named {}	Nincs {} nevű rajzkeret
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Projektnyelvek, szótár és ford
 Project reports	Projektkimutatások
 Project statistics	Projektstatisztika
 Project templates	Projektsablonok
-Projects of other programs opened as a project: Elektroplanung (.epr)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr), EPLAN-projektexportok (.epj)
 Prompts	Promptok
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs
@@ -861,6 +866,7 @@ Remove the scheme from the project	A séma eltávolítása a projektből
 Remove unused definitions (default: false)	A nem használt definíciók eltávolítása (alapértelmezés: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Eltávolítja egy vezeték, kábel vagy cső nyomvonalának egy vagy összes támpontját
 Removes a copper bar	Eltávolít egy rézsínt
+Removes a layer; its items move to the default layer	Eltávolít egy réteget; elemei az alapértelmezett rétegre kerülnek
 Removes a mounting plane with everything mounted on it	Eltávolít egy szerelősíkot mindennel, ami rá van szerelve
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Eltávolít egy csomópontot (szakaszaival és elhelyezéseivel együtt), szakaszt, elhelyezést, körvonalat, potenciálkiegyenlítő vezetőt vagy tartozékot
 Removes a parameter or formula of the template	Eltávolítja a sablon egy paraméterét vagy képletét
@@ -880,6 +886,7 @@ Removes the machine from the project	Eltávolítja a gépet a projektből
 Removes the rule	Eltávolítja a szabályt
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
+Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása

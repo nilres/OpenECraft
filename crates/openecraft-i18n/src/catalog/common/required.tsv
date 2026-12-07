@@ -446,6 +446,7 @@ No page {}	Keine Seite {}	Aucune page {}	No hay página {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
 No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron artículos
+No planned device {}	Kein geplantes Gerät {}	Aucun appareil planifié {}	No hay ningún equipo planificado {}
 No plug {}	Kein Stecker {}	Aucun connecteur {}	No hay conector {}
 No project is open: use open_project or new_project first	Kein Projekt geöffnet: zuerst open_project oder new_project verwenden	Aucun projet ouvert : utilisez d'abord open_project ou new_project	No hay ningún proyecto abierto: use primero open_project o new_project
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
@@ -805,7 +806,6 @@ The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle 
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
 Thermal	Thermik	Thermique	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
-This project was written by a newer version (format {}) and cannot be saved: open it with that version	Dieses Projekt wurde von einer neueren Version geschrieben (Format {}) und kann nicht gespeichert werden: Öffnen Sie es mit dieser Version	Ce projet a été écrit par une version plus récente (format {}) et ne peut pas être enregistré : ouvrez-le avec cette version	Este proyecto fue escrito por una versión más reciente (formato {}) y no se puede guardar: ábralo con esa versión
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Zeit	Temps	Tiempo
 Title block	Schriftfeld	Cartouche	Cajetín
@@ -898,6 +898,7 @@ normal	normal	normale	normal
 not bonded	nicht angeschlossen	non relié	no conectado
 not connected	nicht angeschlossen	non raccordé	no conectado
 open	offen	ouvert	abierto
+page {}	Seite {}	page {}	página {}
 pcs	Stk.	pce	uds.
 portrait	hoch	portrait	vertical
 rejected	abgelehnt	refusé	rechazado

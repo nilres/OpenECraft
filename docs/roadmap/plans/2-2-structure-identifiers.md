@@ -54,8 +54,8 @@ Paths are in `crates/openecraft-core/src/` unless a crate is named.
 - **Stores:** in `RULES` of `storage.rs` `structures` is one file; `devices`, `strips`, `plugs`, `plc_cards` are
   `Rule::Map`, one record per tag. The SQLite store of 3.1 PR 10 holds the same records (`records(field, key, json)`)
   until 3.24 converts it back to files.
-- **Versions:** `FORMAT = 4`, steps in `archive::convert`. A newer format opens read-only in the editor; the command
-  line refuses to save it and the project server to open it (today; [2.10](../phase-2-object-model.md#2-10) refuses it everywhere, [D-R5](../decisions.md#d-r5)). Five open feature branches looked at also have 4.
+- **Versions:** `FORMAT = 4`, steps in `archive::convert`. A newer format opened read-only in the editor, the command
+  line refused to save it and the project server to open it, until [2.10](../phase-2-object-model.md#2-10) refused it everywhere ([D-R5](../decisions.md#d-r5)). Five open feature branches looked at also have 4.
 - **Plugins:** `openecraft-api/src/external.rs` sends the serde form of `Project` and reads a whole project back.
 
 **Upstream #352 (`f473e39d`) brought:** letter code schemes, the aspects `==` and `#`, levels as a tree computed from the

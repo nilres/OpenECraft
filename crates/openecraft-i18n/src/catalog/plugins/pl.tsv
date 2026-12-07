@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopiuje elementy kilka razy w stałej odległości; urządzenia otrzymują nowe oznaczenia, zaciski nowe numery
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopiuje elementy wraz z zamontowanymi na nich elementami do x / y na ścianie, także innej obudowy; urządzenia są pomijane (urządzenie umieszcza się tylko raz)
 Copper bar cutting list	Lista rozkroju szyn miedzianych
+Core designation	Oznaczenie żyły
+Core designation to put it before; without it: at the end	Oznaczenie żyły, przed którą ją umieścić; bez niego: na końcu
 Corner points in metres	Punkty narożne w metrach
 Corner points on the mounting plate in mm	Punkty narożne na płycie montażowej w mm
 Correction of the time estimate	Korekta szacowania czasu
@@ -445,6 +447,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Język, w którym są pisane teksty projektu, np. en
 Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
 Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
+Layer name	Nazwa warstwy
+Layer to put it before; without it: at the end	Warstwa, przed którą ją umieścić; bez niej: na końcu
 Layers not to print, separated by commas (* for all)	Warstwy, które nie są drukowane, rozdzielone przecinkami (* dla wszystkich)
 Layers to hide, separated by commas (* for all)	Warstwy do ukrycia, rozdzielone przecinkami (* dla wszystkich)
 Layers to print, separated by commas (* for all)	Warstwy do drukowania, rozdzielone przecinkami (* dla wszystkich)
@@ -574,6 +578,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Płaszczy
 Mounting plate size as width and height; empty object restores the centred plate	Rozmiar płyty montażowej jako szerokość i wysokość; pusty obiekt przywraca wyśrodkowaną płytę
 Mounting size must contain a positive width and height	Rozmiar montażowy musi zawierać dodatnią szerokość i wysokość
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Przesuwa punkt pośredni trasy przewodu, kabla lub węża; prowadzenie zgłasza błąd, gdy trasa nie może przez niego przejść
+Moves a core of a cable before another core; wires keep their cores	Przenosi żyłę kabla przed inną żyłę; przewody zachowują swoje żyły
+Moves a layer before another layer; the order is the one of the layer list	Przenosi warstwę przed inną warstwę; kolejność jest kolejnością listy warstw
 Moves a pin of a plug before another pin; nothing is renumbered	Przenosi pin wtyku przed inny pin; nic nie jest przenumerowywane
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Przesuwa identyfikator struktury wśród identyfikatorów jego poziomu lub kod aspektu strony wśród kodów; nic nie jest przenumerowywane
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Przenosi zacisk przed inny zacisk tej samej listwy; na listwie z piętrami na symbolach przenoszony jest cały blok; nic nie jest przenumerowywane
@@ -639,7 +645,6 @@ No item {}	Brak elementu {}
 No motion named {}	Brak ruchu o nazwie {}
 No page template named {}	Brak szablonu strony o nazwie {}
 No panel item with id {}	Brak elementu zabudowy o identyfikatorze {}
-No planned device {}	Brak zaplanowanego urządzenia {}
 No plot frame named {}	Brak ramki rysunku o nazwie {}
 No potential definition {}	Brak definicji potencjału {}
 No project function definition {}	Brak definicji funkcji projektu {}
@@ -831,7 +836,7 @@ Project languages, dictionary and translations	Języki projektu, słownik i tłu
 Project reports	Raporty projektu
 Project statistics	Statystyka projektu
 Project templates	Szablony projektów
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projekty innych programów otwierane jako projekt: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekty innych programów otwierane jako projekt: Elektroplanung (.epr), eksporty projektów EPLAN (.epj)
 Prompts	Prompty
 Property and function definitions, property values and placement schemes	Definicje właściwości i funkcji, wartości właściwości i schematy rozmieszczenia
 Property key	Klucz właściwości
@@ -862,6 +867,7 @@ Remove the scheme from the project	Usuń schemat z projektu
 Remove unused definitions (default: false)	Usuń nieużywane definicje (domyślnie: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Usuwa punkt pośredni trasy przewodu, kabla lub węża albo wszystkie
 Removes a copper bar	Usuwa szynę miedzianą
+Removes a layer; its items move to the default layer	Usuwa warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Removes a mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Usuwa węzeł (z jego odcinkami i umieszczeniami), odcinek, umieszczenie, obrys, przewód wyrównawczy lub akcesorium
 Removes a parameter or formula of the template	Usuwa parametr lub formułę szablonu
@@ -881,6 +887,7 @@ Removes the machine from the project	Usuwa maszynę z projektu
 Removes the rule	Usuwa regułę
 Removes the wiring marks of wires that no longer exist	Usuwa znaczniki okablowania przewodów, które już nie istnieją
 Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszystkimi jego funkcjami
+Renames a layer together with the layer of its items	Zmienia nazwę warstwy razem z warstwą jej elementów
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Zmienia nazwę identyfikatora struktury w całym projekcie: strony, urządzenia, kable, definicja i obszary robocze
 Renames the station	Zmienia nazwę stacji
 Repair the repairable findings	Napraw usterki, które można naprawić

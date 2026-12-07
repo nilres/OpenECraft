@@ -493,6 +493,46 @@ fn a_merge_with_a_side_of_an_older_layout_has_the_older_layout() {
 }
 
 #[test]
+fn a_file_edited_by_hand_is_written_canonical_with_the_same_meaning() {
+    let prj = demo_project();
+    let mut typed = 0;
+    for (path, content) in split(&prj).unwrap().into_iter().filter(|(path, _)| path.ends_with(".json") || path == INDEX) {
+        let canonical = canonical_file(&path, &content).unwrap();
+        assert!(canonical.content == content && !canonical.untyped, "{path}");
+        // On one line, keys sorted, values at their default written: the same file again.
+        let mut value: serde_json::Value = serde_json::from_slice(&content).unwrap();
+        if let Some(fields) = value.as_object_mut().filter(|_| path.starts_with("pages/") && !path.ends_with(crate::storage::graphics::EXT)) {
+            fields.insert("locked".into(), false.into());
+            fields.entry("texts").or_insert(serde_json::json!([]));
+        }
+        let edited = serde_json::to_vec(&value).unwrap();
+        let once = canonical_file(&path, &edited).unwrap().content;
+        // The key order is known for the files of a model type; others keep the order they have.
+        if through_of(&path).is_some() {
+            assert!(once == content, "{path}: {}", String::from_utf8_lossy(&once));
+            typed += 1;
+        } else {
+            assert_eq!(serde_json::from_slice::<serde_json::Value>(&once).unwrap(), serde_json::from_slice::<serde_json::Value>(&content).unwrap(), "{path}");
+        }
+        assert!(canonical_file(&path, &once).unwrap().content == once, "{path}");
+    }
+    assert!(typed > 10, "{typed}");
+    assert!(canonical_file("pages/1.json", b"{\"id\": 1,").is_err());
+}
+
+#[test]
+fn a_typed_file_that_does_not_read_as_its_type_is_marked_untyped() {
+    let prj = demo_project();
+    let files = split(&prj).unwrap();
+    let (path, content) = files.iter().find(|(path, _)| path.starts_with("pages/")).unwrap();
+    let mut value: serde_json::Value = serde_json::from_slice(content).unwrap();
+    value["locked"] = "no".into();
+    assert!(canonical_file(path, &serde_json::to_vec(&value).unwrap()).unwrap().untyped);
+    // A file of no model type is never untyped.
+    assert!(!canonical_file("data/order.json", b"[1, 2]").unwrap().untyped);
+}
+
+#[test]
 fn graphics_and_engineering_of_one_page_changed_on_two_branches_merge_cleanly() {
     use crate::model::Shape;
     let mut base = demo_project();

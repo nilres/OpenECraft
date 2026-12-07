@@ -20,7 +20,8 @@ avant l'import, la ligne de commande les prend comme `--options`. Un importateur
 aussi dire ce qu'il faut savoir d'un fichier avant de l'importer (`Registry::notes`) :
 l'éditeur affiche ces phrases au-dessus des paramètres, la ligne de commande avec
 `import_project --inspect`. Le plugin intégré `project_imports` lit les projets
-d'Elektroplanung (`.epr`) et nomme les feuilles qui ne tiennent pas sur leur page.
+d'Elektroplanung (`.epr`) et les exports de projet d'EPLAN (`.epj`) ; pour `.epr`, il nomme
+aussi les feuilles qui ne tiennent pas sur leur page.
 
 Une invite (`Registry::prompt`) est une tâche fréquente pour un assistant IA : son texte,
 destiné au modèle et en anglais, est rédigé à partir du projet et des paramètres donnés

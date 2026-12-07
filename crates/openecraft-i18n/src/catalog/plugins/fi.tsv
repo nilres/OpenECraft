@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopioi kohteita useita kertoja kiinteällä etäisyydellä; laitteet saavat uudet tunnukset, riviliittimet uudet numerot
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopioi kohteet niihin asennettuine kohteineen pinnan kohtaan x / y, myös toiseen koteloon; laitteet jätetään pois (laite sijoitetaan vain kerran)
 Copper bar cutting list	Kuparikiskojen leikkuuluettelo
+Core designation	Johtimen nimitys
+Core designation to put it before; without it: at the end	Sen johtimen nimitys, jonka eteen se sijoitetaan; ilman: loppuun
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
 Correction of the time estimate	Aika-arvion korjaus
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Kieli, jolla projektin tekstit on kirjoitettu, esim. en
 Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
 Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
+Layer name	Tason nimi
+Layer to put it before; without it: at the end	Taso, jonka eteen se sijoitetaan; ilman: loppuun
 Layers not to print, separated by commas (* for all)	Tasot, joita ei tulosteta, pilkuilla erotettuina (* kaikille)
 Layers to hide, separated by commas (* for all)	Piilotettavat tasot, pilkuilla erotettuina (* kaikille)
 Layers to print, separated by commas (* for all)	Tulostettavat tasot, pilkuilla erotettuina (* kaikille)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Asennusta
 Mounting plate size as width and height; empty object restores the centred plate	Asennuslevyn koko leveytenä ja korkeutena; tyhjä objekti palauttaa keskitetyn levyn
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Siirtää johdon, kaapelin tai putken reitin ohjauspistettä; reititys ilmoittaa virheestä, jos reittiä ei voi ohjata sen kautta
+Moves a core of a cable before another core; wires keep their cores	Siirtää kaapelin johtimen toisen johtimen eteen; johdot pitävät johtimensa
+Moves a layer before another layer; the order is the one of the layer list	Siirtää tason toisen tason eteen; järjestys on tasoluettelon järjestys
 Moves a pin of a plug before another pin; nothing is renumbered	Siirtää pistoliittimen nastan toisen nastan eteen; mitään ei numeroida uudelleen
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Siirtää rakennetunnusta oman tasonsa tunnusten kesken tai sivuaspektin koodia koodien kesken; mitään ei numeroida uudelleen
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Siirtää riviliittimen saman riman toisen riviliittimen eteen; rimassa, jonka symboleilla on kerroksia, koko lohko siirtyy; mitään ei numeroida uudelleen
@@ -638,7 +644,6 @@ No item {}	Ei kohdetta {}
 No motion named {}	Ei liikettä nimeltä {}
 No page template named {}	Ei sivumallia nimeltä {}
 No panel item with id {}	Asennusosaa tunnuksella {} ei ole
-No planned device {}	Suunniteltua laitetta {} ei ole
 No plot frame named {}	Ei piirustuskehystä nimeltä {}
 No potential definition {}	Ei potentiaalin määritystä {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Projektin kielet, sanasto ja kä�
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
-Projects of other programs opened as a project: Elektroplanung (.epr)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property key	Ominaisuusavain
@@ -861,6 +866,7 @@ Remove the scheme from the project	Poista skeema projektista
 Remove unused definitions (default: false)	Poista käyttämättömät määritykset (oletus: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Poistaa johdon, kaapelin tai putken reitin ohjauspisteen tai kaikki
 Removes a copper bar	Poistaa kuparikiskon
+Removes a layer; its items move to the default layer	Poistaa tason; sen kohteet siirtyvät oletustasolle
 Removes a mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Poistaa solmun (osuuksineen ja sijoituksineen), osuuden, sijoituksen, ääriviivan, potentiaalintasausjohtimen tai tarvikkeen
 Removes a parameter or formula of the template	Poistaa mallin parametrin tai kaavan
@@ -880,6 +886,7 @@ Removes the machine from the project	Poistaa koneen projektista
 Removes the rule	Poistaa säännön
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
+Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot

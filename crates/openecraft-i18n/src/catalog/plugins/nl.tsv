@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopieert elementen met de daarop gemonteerde elementen naar x / y op een vlak, ook van een andere behuizing; apparaten worden weggelaten (een apparaat wordt maar één keer geplaatst)
 Copper bar cutting list	Zaaglijst koperrails
+Core designation	Aanduiding van de ader
+Core designation to put it before; without it: at the end	Aanduiding van de ader waarvóór hij komt; zonder: aan het einde
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Correction of the time estimate	Correctie van de tijdschatting
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
 Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
+Layer name	Laagnaam
+Layer to put it before; without it: at the end	Laag waarvóór hij komt; zonder: aan het einde
 Layers not to print, separated by commas (* for all)	Lagen die niet worden afgedrukt, gescheiden door komma's (* voor alle)
 Layers to hide, separated by commas (* for all)	Lagen die worden verborgen, gescheiden door komma's (* voor alle)
 Layers to print, separated by commas (* for all)	Lagen die worden afgedrukt, gescheiden door komma's (* voor alle)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevl
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
 Mounting size must contain a positive width and height	De montagegrootte moet een positieve breedte en hoogte bevatten
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Verplaatst een steunpunt van de route van een draad, kabel of buis; de routering meldt een fout waar de route er niet doorheen kan
+Moves a core of a cable before another core; wires keep their cores	Verplaatst een ader van een kabel vóór een andere ader; draden behouden hun aders
+Moves a layer before another layer; the order is the one of the layer list	Verplaatst een laag vóór een andere laag; de volgorde is die van de lagenlijst
 Moves a pin of a plug before another pin; nothing is renumbered	Verplaatst een pin van een stekker vóór een andere pin; er wordt niets hernummerd
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Verplaatst een structuuraanduiding tussen de aanduidingen van zijn niveau, of een code van een pagina-aspect tussen de codes; er wordt niets hernummerd
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
@@ -638,7 +644,6 @@ No item {}	Geen element {}
 No motion named {}	Geen beweging met de naam {}
 No page template named {}	Geen paginasjabloon met de naam {}
 No panel item with id {}	Geen element met de ID {}
-No planned device {}	Geen gepland apparaat {}
 No plot frame named {}	Geen plotkader met de naam {}
 No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Projecttalen, woordenboek en vert
 Project reports	Projectrapporten
 Project statistics	Projectstatistieken
 Project templates	Projectsjablonen
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projecten van andere programma's geopend als project: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projecten van andere programma's geopend als project: Elektroplanung (.epr), EPLAN-projectexports (.epj)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
@@ -861,6 +866,7 @@ Remove the scheme from the project	Het schema uit het project verwijderen
 Remove unused definitions (default: false)	Ongebruikte definities verwijderen (standaard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Verwijdert een steunpunt van de route van een draad, kabel of buis, of alle
 Removes a copper bar	Verwijdert een koperrail
+Removes a layer; its items move to the default layer	Verwijdert een laag; de elementen ervan gaan naar de standaardlaag
 Removes a mounting plane with everything mounted on it	Verwijdert een montagevlak met alles wat erop gemonteerd is
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Verwijdert een knooppunt (met zijn segmenten en plaatsingen), segment, plaatsing, contour, vereffeningsleider of toebehoren
 Removes a parameter or formula of the template	Verwijdert een parameter of formule van de sjabloon
@@ -880,6 +886,7 @@ Removes the machine from the project	Verwijdert de machine uit het project
 Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
+Renames a layer together with the layer of its items	Hernoemt een laag samen met de laag van de elementen ervan
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Hernoemt een structuuraanduiding in het hele project: pagina's, apparaten, kabels, definitie en werkgebieden
 Renames the station	Hernoemt het station
 Repair the repairable findings	Herstelbare bevindingen herstellen

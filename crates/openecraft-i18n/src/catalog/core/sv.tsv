@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hörnet på sida {} passar inte sina ledare: det behöver en ledare i var och en av sina två riktningar och ingen anslutningspunkt där
@@ -1108,11 +1109,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralledare måste
 New own item of the visual inspection	Ny egen punkt i den okulära besiktningen
 Nibbling	Nibbling
 No connection {}	Ingen förbindelse {}
+No core {} on cable {}	Ingen ledare {} i kabeln {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
 No document embedded - choose a file in the page properties	Inget dokument inbäddat - välj en fil i sidegenskaperna
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
 No known column in the header row	Ingen känd kolumn i rubrikraden
+No layer {}	Inget lager {}
 No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
 No page with id {}	Ingen sida med ID {}
@@ -1923,6 +1926,7 @@ The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerh
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
 The project has no panel layout	Projektet har ingen skåplayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
+The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
@@ -2297,6 +2301,7 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is above the last step	{} ligger över det sista steget
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger

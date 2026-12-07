@@ -223,15 +223,19 @@ pub fn place(chosen: &Path) -> PathBuf {
 }
 
 /// Keeps the original of a folder that opening converted: a copy of the whole folder as
-/// `<folder>.format<N>.bak` beside it (an earlier backup stays). Returns the copy, or
-/// none when nothing was converted.
+/// `<folder>.format<N>.bak` beside it (an earlier backup stays; `.git` is left out, git
+/// keeps its own history). Returns the copy, or none when nothing was converted. A folder
+/// at the root of a drive has no place beside it and is refused.
 pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
     let fs: &dyn FileSystem = &fsys::Native;
     if !conv.converted() {
         return Ok(None);
     }
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
-    let mut name = dir.file_name().unwrap_or_default().to_owned();
+    let Some(name) = dir.file_name() else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let mut name = name.to_owned();
     name.push(format!(".format{}.bak", conv.from));
     let backup = dir.with_file_name(name);
     if !fs.exists(&backup) {
@@ -243,6 +247,10 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     make_dir(fs, to)?;
     for entry in fs.list(from).map_err(|e| cannot_read(from, &e))? {
+        // A target inside the source is not copied into itself; git keeps its own history.
+        if entry.path == to || entry.name == ".git" {
+            continue;
+        }
         let target = to.join(&entry.name);
         if entry.stat.is_dir {
             copy_dir(fs, &entry.path, &target)?;
@@ -365,6 +373,24 @@ impl ProjectFolder {
     /// The project of the folder; the files it was read from are remembered for
     /// [`ProjectFolder::save`]. Of `documents/` only the files the project names are read.
     pub fn load(&self) -> Result<Loaded, String> {
+        let (loaded, seen) = self.read()?;
+        remember(self.key(), seen);
+        Ok(loaded)
+    }
+
+    /// The project of the folder as [`ProjectFolder::load`] reads it, without remembering its
+    /// files: for tools that only read a folder a session of the process may have open.
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.read().map(|(loaded, _)| loaded)
+    }
+
+    /// Whether the folder is of the layout this version writes (an older one is upgraded by
+    /// its next save).
+    pub fn is_current(&self) -> bool {
+        self.manifest.layout >= FOLDER_LAYOUT
+    }
+
+    fn read(&self) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::new());
         read_rows(fs, dir, &mut files, &mut seen)?;
@@ -414,8 +440,7 @@ impl ProjectFolder {
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        remember(self.key(), seen);
-        Ok(Loaded { project, conversion, changed })
+        Ok((Loaded { project, conversion, changed }, seen))
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
@@ -1140,6 +1165,17 @@ impl ProjectFolderStore {
         } else {
             ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
         }
+    }
+
+    /// The project as [`ProjectStore::load`] reads it, without remembering its files for the
+    /// saves of the folder: for tools that only read ([`ProjectFolder::peek`]).
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.folder.peek()
+    }
+
+    /// Whether the folder is of the layout this version writes.
+    pub fn is_current(&self) -> bool {
+        self.folder.is_current()
     }
 
     /// A save or commit that kept files of another program is refused as the trait says:

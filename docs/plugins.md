@@ -19,7 +19,8 @@ editor asks for them before the import, the command line takes them as `--option
 importer can also say what to know about a file before it is imported
 (`Registry::notes`): the editor shows these sentences above the parameters, the command
 line with `import_project --inspect`. The built-in plugin `project_imports` reads the
-projects of Elektroplanung (`.epr`) and names the sheets that do not fit their page.
+projects of Elektroplanung (`.epr`) and the project exports of EPLAN (`.epj`); for `.epr` it
+also names the sheets that do not fit their page.
 
 A prompt (`Registry::prompt`) is a frequent task for an AI assistant: its text, for the
 model and in English, is written from the project and the parameters the user gives.

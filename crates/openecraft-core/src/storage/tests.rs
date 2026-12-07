@@ -592,6 +592,24 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
     assert!(split(&read).unwrap() == files);
 }
 
+#[test]
+fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
+    let files = split(&demo_project()).unwrap();
+    let with = |layout: u32, format: u32| {
+        let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+        index["layout"] = layout.into();
+        index["project"]["format"] = format.into();
+        serde_json::to_vec(&index).unwrap()
+    };
+    let format = crate::model::FORMAT;
+    assert_eq!(is_current(&files[INDEX]), Ok(true));
+    assert_eq!(is_current(&with(LAYOUT - 1, format)), Ok(false));
+    assert_eq!(is_current(&with(LAYOUT, format - 1)), Ok(false));
+    assert!(is_current(&with(LAYOUT + 1, format)).unwrap_err().contains("newer version"));
+    assert!(is_current(&with(LAYOUT, format + 1)).unwrap_err().contains("newer version"));
+    assert!(is_current(b"[]").is_err());
+}
+
 /// The demo with a line drawn on its first page.
 fn with_line() -> Project {
     let mut prj = demo_project();

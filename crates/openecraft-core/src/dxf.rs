@@ -133,23 +133,36 @@ fn user_layer_name(name: &str) -> String {
     format!("USER_{}", dxf_name(name))
 }
 
-/// DXF layers of the project layers, added to `layers`: names that become equal (DXF
-/// layer names know neither blanks nor case) get a number.
+/// DXF layers of the project layers, added to `layers` in the order of the list: names
+/// that become equal (DXF layer names know neither blanks nor case) get a number in the
+/// byte order of the project names, so that moving a layer changes no DXF name.
 fn user_layers(prj: &Project, layers: &mut Vec<(String, u8)>, attrs: &mut HashMap<String, String>) -> HashMap<String, String> {
+    let names: Vec<String> = crate::graphics::layer_names(prj).into_iter().filter(|n| !n.is_empty()).collect();
+    let mut sorted = names.clone();
+    sorted.sort();
+    sorted.dedup();
+    let mut taken: Vec<String> = layers.iter().map(|(n, _)| n.clone()).collect();
     let mut out = HashMap::new();
-    for name in crate::graphics::layer_names(prj).into_iter().filter(|n| !n.is_empty()) {
+    for name in sorted {
         let base = user_layer_name(&name);
         let mut dxf = base.clone();
         let mut k = 2;
-        while layers.iter().any(|(n, _)| n.eq_ignore_ascii_case(&dxf)) {
+        while taken.iter().any(|n| n.eq_ignore_ascii_case(&dxf)) {
             dxf = format!("{base}_{k}");
             k += 1;
         }
+        taken.push(dxf.clone());
+        out.insert(name, dxf);
+    }
+    for name in &names {
+        let dxf = &out[name];
+        if layers.iter().any(|(n, _)| n == dxf) {
+            continue;
+        }
         layers.push((dxf.clone(), 7));
-        if let Some(l) = crate::graphics::layer(prj, &name) {
+        if let Some(l) = crate::graphics::layer(prj, name) {
             attrs.insert(dxf.clone(), layer_attributes(l));
         }
-        out.insert(name, dxf);
     }
     out
 }

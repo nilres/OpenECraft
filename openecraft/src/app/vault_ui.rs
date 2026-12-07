@@ -339,7 +339,7 @@ impl App {
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
         match what {
-            What::Project => self.session.refuse_write().map(|()| self.session.prj.to_json().into_bytes()),
+            What::Project => Ok(self.session.prj.to_json().into_bytes()),
             What::Export(name) => {
                 let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
                 let mut extra = Map::new();
@@ -383,7 +383,7 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 }
             }
-            Action::CheckIn => self.check_in_project(ctx),
+            Action::CheckIn => self.check_in_project(),
             Action::SyncItems => {
                 let numbers = self.session.prj.parts.iter().map(|p| p.number.clone()).collect();
                 self.vault.lookup_items(numbers);
@@ -393,12 +393,9 @@ impl App {
 
     /// Checks the main project in as a new version of the file it was opened from,
     /// whichever window is in front.
-    pub(super) fn check_in_project(&mut self, ctx: &egui::Context) {
+    pub(super) fn check_in_project(&mut self) {
         self.with_main(|app| {
             let Some(o) = app.vault.origin.clone() else { return };
-            if let Err(e) = app.session.refuse_write() {
-                return app.notify_warning(ctx, e);
-            }
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
             app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);

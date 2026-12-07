@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopierar objekt flera gånger med ett fast avstånd; apparater får nya beteckningar, plintar nya nummer
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierar element med elementen som är monterade på dem till x / y på en yta, även i en annan kapsling; apparater utelämnas (en apparat placeras bara en gång)
 Copper bar cutting list	Kaplista för kopparskenor
+Core designation	Ledarens beteckning
+Core designation to put it before; without it: at the end	Beteckning på ledaren den ska placeras före; utan: sist
 Corner points in metres	Hörnpunkter i meter
 Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i mm
 Correction of the time estimate	Korrigering av tidsuppskattningen
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Språk som projekttexterna är skrivna på, t.ex. en
 Larger round holes are milled, mm	Större runda hål fräses, mm
 Largest difference between hole and tool, mm	Största skillnad mellan hål och verktyg, mm
+Layer name	Lagrets namn
+Layer to put it before; without it: at the end	Lager det ska placeras före; utan: sist
 Layers not to print, separated by commas (* for all)	Lager som inte ska skrivas ut, åtskilda med kommatecken (* för alla)
 Layers to hide, separated by commas (* for all)	Lager som ska döljas, åtskilda med kommatecken (* för alla)
 Layers to print, separated by commas (* for all)	Lager som ska skrivas ut, åtskilda med kommatecken (* för alla)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montering
 Mounting plate size as width and height; empty object restores the centred plate	Monteringsplåtens storlek som bredd och höjd; ett tomt objekt återställer den centrerade plåten
 Mounting size must contain a positive width and height	Monteringsstorleken måste innehålla en positiv bredd och höjd
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flyttar en stödpunkt i dragningen av en ledning, kabel eller ett rör; dragningen rapporterar ett fel där den inte kan dras genom den
+Moves a core of a cable before another core; wires keep their cores	Flyttar en ledare i en kabel före en annan ledare; ledningarna behåller sina ledare
+Moves a layer before another layer; the order is the one of the layer list	Flyttar ett lager före ett annat lager; ordningen är lagerlistans
 Moves a pin of a plug before another pin; nothing is renumbered	Flyttar ett stift i ett kontaktdon före ett annat stift; inget numreras om
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flyttar en strukturbeteckning bland beteckningarna på dess nivå eller en kod för en sidaspekt bland koderna; inget numreras om
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flyttar en plint före en annan plint på dess plintrad; på en plintrad med våningar på symbolerna flyttas hela blocket; inget numreras om
@@ -638,7 +644,6 @@ No item {}	Inget objekt {}
 No motion named {}	Ingen rörelse med namnet {}
 No page template named {}	Ingen sidmall med namnet {}
 No panel item with id {}	Inget layoutobjekt med ID {}
-No planned device {}	Ingen planerad apparat {}
 No plot frame named {}	Ingen ritningsram med namnet {}
 No potential definition {}	Ingen potentialdefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Projektspråk, ordlista och över
 Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
-Projects of other programs opened as a project: Elektroplanung (.epr)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj)
 Prompts	Prompter
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
@@ -861,6 +866,7 @@ Remove the scheme from the project	Ta bort schemat från projektet
 Remove unused definitions (default: false)	Ta bort oanvända definitioner (standard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Tar bort en stödpunkt i dragningen av en ledning, kabel eller ett rör, eller alla
 Removes a copper bar	Tar bort en kopparskena
+Removes a layer; its items move to the default layer	Tar bort ett lager; dess objekt flyttas till standardlagret
 Removes a mounting plane with everything mounted on it	Tar bort ett monteringsplan med allt som är monterat på det
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Tar bort en nod (med dess avsnitt och placeringar), ett avsnitt, en placering, en kontur, en potentialutjämningsledare eller ett tillbehör
 Removes a parameter or formula of the template	Tar bort en parameter eller formel i mallen
@@ -880,6 +886,7 @@ Removes the machine from the project	Tar bort maskinen från projektet
 Removes the rule	Tar bort regeln
 Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarkeringarna för ledningar som inte längre finns
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
+Renames a layer together with the layer of its items	Byter namn på ett lager tillsammans med lagret för dess objekt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
 Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna

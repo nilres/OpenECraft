@@ -34,6 +34,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   opens the project anew for every command. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
+- **Older file formats:** a project of an older file format opens and is read like any
+  other, converted in memory; nothing is written. It is written over only with consent:
+  `open_project --upgrade`, or `save_project --upgrade`, which keeps the changes made
+  since opening it. Before that the answer of `open_project` says so (`not_written`) and
+  a change of a project folder that is not written says so too (`warning`). The first
+  write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
+  the whole folder without `.git`, for a project folder or split project) and then writes
+  the current format. `--project` reads it but refuses to write it: upgrade it with
+  `convert_project`, which keeps the original the same way and converts a project folder
+  in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
+  an older format, and keeps it the same way. `batch_project_properties` does not rewrite
+  such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses
@@ -113,6 +125,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
+- **File tools** for files edited by hand or by an agent, on the command line and over
+  MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
+  `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
+  form the editor writes them without changing what they hold: one property per line and,
+  in the files the merge driver reads by their type (pages, devices, cables, ...), the keys
+  in the writer's order and the values at their default left out; other files keep the
+  order of their keys. Running it again changes nothing; `--check` writes nothing, lists
+  the files that are not in this form and fails if there are any. A typed file that does
+  not read as its type (a value of another kind, for example) is listed
+  (`not_typed`) and left as it is, and `--check` fails on it. `fmt` takes only the files
+  of a project of this version: open a project of an older version with the editor or the
+  command line and save it once first. `show_file` prints a file of a project with the
+  name after every object ID (device and cable tag, page name, wire number, structure
+  identifier), `find_device` the file, the line and the record of a device by its full
+  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). A `check` of the files
+  (schemas, IDs, references) and a pre-commit hook come later.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects
   on their branches do not give them the same ids. The number is picked at random among

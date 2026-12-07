@@ -47,7 +47,7 @@ pub mod templates;
 pub mod terminals;
 pub mod wiring;
 mod lifecycle;
-mod preplanning;
+pub mod preplanning;
 #[cfg(test)]
 pub mod testing;
 #[cfg(test)]
@@ -173,7 +173,7 @@ impl Plugin for ProjectImports {
             id: "project_imports".into(),
             name: Text::Borrowed(tr_const!("Project imports")),
             version: env!("CARGO_PKG_VERSION").into(),
-            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr)")),
+            description: Text::Borrowed(tr_const!("Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)")),
         }
     }
 
@@ -301,7 +301,7 @@ pub const TYPED: &[&str] = &[
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
+    "add_text", "update_text", "move_layer", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
@@ -328,7 +328,7 @@ pub const TYPED: &[&str] = &[
     "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "set_panel_item", "arrange_panel_items",
     "copy_panel_items", "group_panel_items", "save_panel_macro", "insert_panel_macro",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "add_routing_reservation", "remove_routing_object",
-    "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable",
+    "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable", "move_cable_core",
     // process, rooms, harnesses, sheets, plc
     "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates", "list_reference_drawings",
     "set_fluid_port_role", "set_fluid_defaults", "configure_hose", "set_fluid_group", "delete_fluid_group", "link_fluid_device", "sync_electro_fluid",

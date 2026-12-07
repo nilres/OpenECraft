@@ -3837,6 +3837,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-epj"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+]
+
+[[package]]
 name = "openecraft-epr"
 version = "0.1.5"
 dependencies = [
@@ -3858,6 +3867,7 @@ dependencies = [
  "openecraft-analysis",
  "openecraft-core",
  "openecraft-dwg",
+ "openecraft-epj",
  "openecraft-epr",
  "openecraft-freecad",
  "openecraft-harness-formats",

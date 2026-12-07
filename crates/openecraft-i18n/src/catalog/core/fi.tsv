@@ -348,6 +348,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kuparikisko {}: {
 Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu koneelle {}
 Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {} taivutusta
 Copper-bonded steel	Kuparipinnoitettu teräs
+Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
@@ -1108,11 +1109,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nollajohtimien on ol
 New own item of the visual inspection	Uusi oma silmämääräisen tarkastuksen kohta
 Nibbling	Nakerrus
 No connection {}	Ei yhteyttä {}
+No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
 No document embedded - choose a file in the page properties	Dokumenttia ei ole upotettu - valitse tiedosto sivun ominaisuuksissa
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Pinnoilla, joiden kautta kaapeli voi lähteä, ei ole vapaata paikkaa läpiviennille: tee tilaa tai lisää kaapelinsisäänvientilaippa
 No identifying letter for the device tag.	Laitetunnukselle ei ole tunnuskirjainta.
 No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
+No layer {}	Ei tasoa {}
 No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No page with id {}	Sivua tunnuksella {} ei ole
@@ -1925,6 +1928,7 @@ The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio p�
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekti on tiedostomuodossa {}, jonka on kirjoittanut OpenECraftin uudempi versio; tämä versio ({}) avaa tiedostomuodot {} asti. Päivitä OpenECraft avataksesi sen.
+The project is in the older file format {}: upgrade it first	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
@@ -2299,6 +2303,7 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is above the last step	{} on viimeisen portaan yläpuolella
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti

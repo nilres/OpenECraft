@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Copia elementi più volte a una distanza fissa; i dispositivi ricevono nuove sigle, i morsetti nuovi numeri
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Copia elementi con gli elementi montati su di essi in x / y su una faccia, anche di un altro armadio; i dispositivi sono esclusi (un dispositivo si posiziona una sola volta)
 Copper bar cutting list	Lista di taglio delle barre di rame
+Core designation	Designazione dell'anima
+Core designation to put it before; without it: at the end	Designazione dell'anima prima della quale inserirla; senza: alla fine
 Corner points in metres	Vertici in metri
 Corner points on the mounting plate in mm	Punti d'angolo sulla piastra di montaggio in mm
 Correction of the time estimate	Correzione della stima dei tempi
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Lingua in cui sono scritti i testi del progetto, ad es. en
 Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
 Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
+Layer name	Nome del livello
+Layer to put it before; without it: at the end	Livello prima del quale inserirlo; senza: alla fine
 Layers not to print, separated by commas (* for all)	Livelli da non stampare, separati da virgole (* per tutti)
 Layers to hide, separated by commas (* for all)	Livelli da nascondere, separati da virgole (* per tutti)
 Layers to print, separated by commas (* for all)	Livelli da stampare, separati da virgole (* per tutti)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di 
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Sposta un punto di passaggio del percorso di un conduttore, cavo o tubo; l'instradamento segnala un errore dove il percorso non può passarvi
+Moves a core of a cable before another core; wires keep their cores	Sposta un'anima di un cavo prima di un'altra anima; i fili mantengono le loro anime
+Moves a layer before another layer; the order is the one of the layer list	Sposta un livello prima di un altro livello; l'ordine è quello dell'elenco dei livelli
 Moves a pin of a plug before another pin; nothing is renumbered	Sposta un pin di un connettore prima di un altro pin; non viene rinumerato nulla
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Sposta un identificatore di struttura tra gli identificatori del suo livello, o un codice di un aspetto di pagina tra i codici; nulla viene rinumerato
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Sposta un morsetto prima di un altro morsetto della sua morsettiera; in una morsettiera con livelli sui simboli si sposta l'intero blocco; non viene rinumerato nulla
@@ -638,7 +644,6 @@ No item {}	Nessun elemento {}
 No motion named {}	Nessun movimento denominato {}
 No page template named {}	Nessun modello di pagina denominato {}
 No panel item with id {}	Nessun elemento del layout con ID {}
-No planned device {}	Nessun dispositivo pianificato {}
 No plot frame named {}	Nessuna cornice di stampa denominata {}
 No potential definition {}	Nessuna definizione di potenziale {}
 No project function definition {}	Nessuna definizione di funzione di progetto {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Lingue del progetto, dizionario e
 Project reports	Report del progetto
 Project statistics	Statistiche del progetto
 Project templates	Modelli di progetto
-Projects of other programs opened as a project: Elektroplanung (.epr)	Progetti di altri programmi aperti come progetto: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Progetti di altri programmi aperti come progetto: Elektroplanung (.epr), esportazioni di progetto EPLAN (.epj)
 Prompts	Prompt
 Property and function definitions, property values and placement schemes	Definizioni delle proprietà e di funzione, valori delle proprietà e schemi di posizionamento
 Property key	Chiave di proprietà
@@ -861,6 +866,7 @@ Remove the scheme from the project	Rimuovi lo schema dal progetto
 Remove unused definitions (default: false)	Rimuovi le definizioni non utilizzate (predefinito: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Rimuove un punto di passaggio del percorso di un conduttore, cavo o tubo, o tutti
 Removes a copper bar	Rimuove una barra di rame
+Removes a layer; its items move to the default layer	Rimuove un livello; i suoi elementi passano al livello predefinito
 Removes a mounting plane with everything mounted on it	Rimuove un piano di montaggio con tutto ciò che vi è montato
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Rimuove un nodo (con i suoi tratti e posizionamenti), un tratto, un posizionamento, un contorno, un conduttore equipotenziale o un accessorio
 Removes a parameter or formula of the template	Rimuove un parametro o una formula del modello
@@ -880,6 +886,7 @@ Removes the machine from the project	Rimuove la macchina dal progetto
 Removes the rule	Rimuove la regola
 Removes the wiring marks of wires that no longer exist	Rimuove i contrassegni di cablatura dei conduttori che non esistono più
 Renames a device with all its functions	Rinomina un dispositivo con tutte le sue funzioni
+Renames a layer together with the layer of its items	Rinomina un livello insieme al livello dei suoi elementi
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
 Renames the station	Rinomina la stazione
 Repair the repairable findings	Ripara i risultati riparabili

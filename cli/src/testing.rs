@@ -286,6 +286,42 @@ pub fn temp_dir(name: &str) -> PathBuf {
     dir
 }
 
+/// The files under `dir`, recursively.
+pub fn walk_files(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
+    let mut found = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        if entry.path().is_dir() {
+            found.extend(walk_files(&entry.path()));
+        } else {
+            found.push(entry.path());
+        }
+    }
+    found
+}
+
+/// The files under `dir` with their bytes, sorted.
+pub fn folder_bytes(dir: &std::path::Path) -> Vec<(std::path::PathBuf, Vec<u8>)> {
+    let mut all: Vec<_> = walk_files(dir).into_iter().map(|p| (p.clone(), std::fs::read(&p).unwrap())).collect();
+    all.sort();
+    all
+}
+
+/// The files under `dir` by their path in it, with their bytes, sorted.
+pub fn relative_bytes(dir: &std::path::Path) -> Vec<(PathBuf, Vec<u8>)> {
+    folder_bytes(dir).into_iter().map(|(p, b)| (p.strip_prefix(dir).unwrap().to_path_buf(), b)).collect()
+}
+
+/// Makes the project data of a project folder or split project (`file`: `project.json` or the
+/// index) look like the format before this one.
+pub fn make_older(file: &std::path::Path) {
+    let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    v["project"]["format"] = (openecraft_core::model::FORMAT - 1).into();
+    std::fs::write(file, serde_json::to_string_pretty(&v).unwrap()).unwrap();
+}
+
+/// A project file of format 0.
+pub const OLD: &str = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+
 /// Runs a tool or a command of a plugin with JSON arguments.
 pub fn run(s: &mut Session, tool: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
     let entry = crate::tools::lookup(s, tool).unwrap_or_else(|| panic!("no tool or command {tool}"));

@@ -179,6 +179,82 @@ fn ways_along_a_duct_lie_inside_it() {
 }
 
 #[test]
+fn many_ways_along_a_duct_stay_inside_it_apart_and_inside_when_it_is_over_full() {
+    // Wires into a duct (x 0 .. 420, inside 40 wide (y) and 30 deep (z) on a plate at
+    // z 0) across its wall, along its middle line and out across the other wall.
+    let line = vec![[10.0, -50.0, 15.0], [10.0, 20.0, 15.0], [410.0, 20.0, 15.0], [410.0, 90.0, 15.0]];
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [420.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let ways = |n: usize, diameter: f32| -> Vec<Way> { (0..n).map(|_| Way { points: &line, radii: &[], diameter, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect() };
+    let inside = |q: V3, r: f32| q[1] >= r - 0.05 && q[1] <= 40.0 - r + 0.05 && q[2] >= r - 0.05 && q[2] <= 30.0 - r + 0.05;
+    // Where a way is half way along the duct.
+    let middle = |p: &[V3]| -> V3 {
+        let s = p.windows(2).find(|s| (s[0][0] - 210.0) * (s[1][0] - 210.0) <= 0.0 && (s[1][0] - s[0][0]).abs() > 1e-3).unwrap();
+        let t = (210.0 - s[0][0]) / (s[1][0] - s[0][0]);
+        [0, 1, 2].map(|k| s[0][k] + (s[1][k] - s[0][k]) * t)
+    };
+    // Wires 4 mm thick: as many as fill it (9 a row, 7 rows) lie inside it and apart;
+    // half as many again (over-full, as its fill says) still lie inside it.
+    for (n, full) in [(63, false), (95, true)] {
+        let laid = spread_ways(&ways(n, 4.0), 8.0, &[], &[duct], &[]);
+        let middles: Vec<V3> = laid.iter().map(|(p, _)| middle(p)).collect();
+        assert!(middles.iter().all(|q| inside(*q, 2.0)), "{n}: {middles:?}");
+        if !full {
+            for (i, a) in middles.iter().enumerate() {
+                assert!(middles[i + 1..].iter().all(|b| crate::parts::vec3::dist(*a, *b) >= 4.0), "{n}: {middles:?}");
+            }
+        }
+        assert_eq!(crate::panel::duct_lanes(40.0, 30.0, &vec![4.0; n]).1, !full);
+    }
+    // As the 3D view draws them, pushed apart: wires 8 mm thick, as many as fit (4 a row,
+    // 3 rows) and an over-full duct of 20, stay inside it along its length.
+    for n in [12, 20] {
+        let drawn = lay_out(&ways(n, 8.0), 8.0, &[], &[duct], &[], &|_, _| true).unwrap();
+        let along = |p: &[V3]| -> Vec<V3> { p.iter().copied().filter(|q| q[0] > 150.0 && q[0] < 270.0).collect() };
+        assert!(drawn.iter().all(|p| along(p).into_iter().all(|q| inside(q, 4.0))), "{n}: drawn out of the duct");
+        assert!(drawn.iter().all(|p| inside(middle(p), 4.0)), "{n}");
+    }
+}
+
+#[test]
+fn ways_of_different_thickness_that_fit_a_duct_lie_apart_in_it() {
+    // A duct along x, 12 wide (y) and 14 deep (z): a wire of 10 mm with one of 1.5 beside
+    // it and another one of 1.5 in the row above fit, so their rows are not drawn
+    // together: none lies in another, all inside the duct.
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [100.0, 12.0, 14.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let ways: [(V3, f32); 3] = [([50.0, 6.0, 7.0], 10.0), ([50.0, 6.0, 7.0], 1.5), ([50.0, 6.0, 7.0], 1.5)];
+    assert!(crate::panel::duct_lanes_in_order(12.0, 14.0, &[10.0, 1.5, 1.5], &[0, 1, 2]).1);
+    let laid: Vec<(V3, f32)> = ways.iter().zip(packed(&duct, 0, &ways, &[0, 1, 2])).map(|(&(at, d), to)| (add(at, to), d)).collect();
+    for (i, &(a, da)) in laid.iter().enumerate() {
+        let r = da / 2.0;
+        assert!(a[1] >= r - 0.01 && a[1] <= 12.0 - r + 0.01 && a[2] >= r - 0.01 && a[2] <= 14.0 - r + 0.01, "{laid:?}");
+        assert!(laid[i + 1..].iter().all(|&(b, db)| dist(a, b) >= (da + db) / 2.0 - 0.01), "{laid:?}");
+    }
+}
+
+#[test]
+fn a_stretch_lifted_onto_its_lane_takes_the_one_coming_down_from_it_into_no_obstacle() {
+    // Six wires from connection points beside a cable duct: out of their openings, along
+    // the plate at their height to just before the duct, down to its middle and into it.
+    // Over the duct its cover and what is above it (x up to 905, from z 97.5) is in the
+    // way. On their lanes some run higher along the plate and some come down nearer to
+    // the duct: none comes down where the one lifted along the plate would reach the
+    // cover.
+    let line = vec![[955.8, 579.0, 87.5], [955.8, 579.0, 95.5], [908.2, 579.0, 95.5], [908.2, 579.0, 50.0], [865.0, 579.0, 50.0], [865.0, 745.0, 50.0]];
+    let lid = ([825.0, 105.0, 97.5], [905.0, 1895.0, 600.0]);
+    let duct = Channel { inside: ([827.0, 105.0, 2.0], [903.0, 1895.0, 97.5]), floor: [0.0, 0.0, 1.0], rim: 23.0, wall: 2.0 };
+    let ways: Vec<Way> = (0..6).map(|_| Way { points: &line, radii: &[], diameter: 2.4, rest: [0.0, 0.0, 1.0], below: 40.0, steps: 2, held: false, tied: false, leave: [[0.0, 0.0, 1.0], [0.0; 3]], straight: [14.0, 0.0] }).collect();
+    let grown = (lid.0.map(|v| v - 1.2), lid.1.map(|v| v + 1.2));
+    let clear = |p: &[V3]| p.windows(2).all(|s| segment_in_box(s[0], s[1], grown).is_none());
+    assert!(clear(&line));
+    for (p, _) in spread_ways(&ways, 8.0, &[lid], &[duct], &[]) {
+        assert!(clear(&p), "{p:?}");
+    }
+    for p in lay_out(&ways, 8.0, &[lid], &[duct], &[], &|_, _| true).unwrap() {
+        assert!(clear(&p), "{p:?}");
+    }
+}
+
+#[test]
 fn a_moved_stretch_meets_a_slanting_one_where_their_lines_cross() {
     // The first stretch (along x) moved down by 20 meets the second one, slanting up at
     // 45 degrees, 20 earlier along x: no step back and forth at the corner.

@@ -403,6 +403,7 @@ No page {}	Ingen sida {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen artikel {} i projektet
 No parts found	Inga artiklar hittades
+No planned device {}	Ingen planerad apparat {}
 No plug {}	Inget kontaktdon {}
 No project is open: use open_project or new_project first	Inget projekt är öppet: använd först open_project eller new_project
 No protective measure of its own	Ingen egen skyddsåtgärd
@@ -743,7 +744,6 @@ The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
-This project was written by a newer version (format {}) and cannot be saved: open it with that version	Det här projektet skrevs av en nyare version (format {}) och kan inte sparas: öppna det med den versionen
 Thyristor, triac, transistor	Tyristor, triac, transistor
 Time	Tid
 Title block	Namnruta
@@ -827,6 +827,7 @@ normal	normal
 not bonded	inte ansluten
 not connected	inte ansluten
 open	öppen
+page {}	sida {}
 pcs	st.
 portrait	stående
 rejected	avvisad

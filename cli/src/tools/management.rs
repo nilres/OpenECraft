@@ -220,7 +220,15 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
         }
         match b.apply_on_disk(&name, &date, !dry, Some((openecraft_pdf::pdf::document_with, openecraft_analysis::reports::builtin()))) {
             Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written.is_some() })),
-            Err(e) => out.push(json!({ "file": name, "error": e })),
+            Err(e) => {
+                let mut item = json!({ "file": name, "error": e });
+                // A file of an older format is not rewritten: say how to upgrade it here.
+                let entry = Entry::load(&name, None);
+                if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
+                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                }
+                out.push(item);
+            }
         }
     }
     Ok(json!(out))
@@ -246,18 +254,12 @@ fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(serde_json::to_value(m).unwrap_or_default())
 }
 
-fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
+fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
     let (prj, conv, is_archive) = crate::session::read_project(path)?;
     let format = a.str("format");
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
-    }
-    // The converted file may replace the original: keep that as a backup.
-    if layout::is_manifest(path) {
-        layout::backup_original(path, &conv)?;
-    } else if !is_archive {
-        archive::backup_original(path, &std::fs::read(path).unwrap_or_default(), &conv)?;
     }
     let output = match (a.str("output"), format) {
         (Some(o), _) => PathBuf::from(o),
@@ -279,10 +281,19 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         (None, None) if is_archive => path.with_extension("oec"),
         (None, None) => path.to_path_buf(),
     };
+    // The converted file may replace the original: keep that as a backup (an archive
+    // only when it is written over in place).
+    if !is_archive || crate::session::same_file(&output, path) {
+        crate::session::backup_original(path, &conv)?;
+    }
     let by_extension = || output.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     match format.map(String::from).unwrap_or_else(by_extension).as_str() {
         INDEX_EXT => {
             FolderStore::create(&output, &prj)?;
+        }
+        // A project folder converted in place is saved over, keeping its project ID.
+        layout::EXT if layout::is_manifest(path) && output == path => {
+            ProjectFolderStore::save_to(&output, &prj)?;
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
@@ -294,6 +305,8 @@ fn convert_project(_: &mut Session, a: &Args) -> Result<Value, String> {
         }
         _ => write(&output, prj.to_json().as_bytes())?,
     }
+    // The open project read from that file no longer writes over an older format.
+    s.converted_on_disk(&output);
     Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
 }
 

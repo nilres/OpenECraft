@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Copiază elementele de mai multe ori la o distanță fixă; dispozitivele primesc identificatori noi, bornele numere noi
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Copiază elemente împreună cu elementele montate pe ele la x / y pe o față, și a altei carcase; dispozitivele sunt omise (un dispozitiv se plasează o singură dată)
 Copper bar cutting list	Listă de debitare a barelor de cupru
+Core designation	Denumirea firului
+Core designation to put it before; without it: at the end	Denumirea firului înaintea căruia să fie plasat; fără: la sfârșit
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Correction of the time estimate	Corecția estimării de timp
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
 Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
+Layer name	Numele stratului
+Layer to put it before; without it: at the end	Stratul înaintea căruia să fie plasat; fără: la sfârșit
 Layers not to print, separated by commas (* for all)	Straturi care nu se tipăresc, separate prin virgule (* pentru toate)
 Layers to hide, separated by commas (* for all)	Straturi de ascuns, separate prin virgule (* pentru toate)
 Layers to print, separated by commas (* for all)	Straturi de tipărit, separate prin virgule (* pentru toate)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de m
 Mounting plate size as width and height; empty object restores the centred plate	Dimensiunea plăcii de montaj ca lățime și înălțime; un obiect gol restabilește placa centrată
 Mounting size must contain a positive width and height	Dimensiunea de montaj trebuie să conțină o lățime și o înălțime pozitive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Mută un punct de trecere al traseului unui conductor, cablu sau tub; pozarea raportează o eroare acolo unde traseul nu poate trece prin el
+Moves a core of a cable before another core; wires keep their cores	Mută un fir al unui cablu înaintea altui fir; conductoarele își păstrează firele
+Moves a layer before another layer; the order is the one of the layer list	Mută un strat înaintea altui strat; ordinea este cea a listei de straturi
 Moves a pin of a plug before another pin; nothing is renumbered	Mută un pin al unui conector înaintea altui pin; nu se renumerotează nimic
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Mută un identificator de structură printre identificatorii nivelului său sau un cod al unui aspect de pagină printre coduri; nimic nu este renumerotat
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Mută o bornă înaintea altei borne din șirul ei; într-un șir cu niveluri pe simboluri se mută tot blocul; nu se renumerotează nimic
@@ -638,7 +644,6 @@ No item {}	Niciun element {}
 No motion named {}	Nicio mișcare cu numele {}
 No page template named {}	Niciun șablon de pagină cu numele {}
 No panel item with id {}	Niciun element de tablou cu ID-ul {}
-No planned device {}	Nu există dispozitivul planificat {}
 No plot frame named {}	Niciun chenar cu numele {}
 No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Limbile proiectului, dicționar �
 Project reports	Rapoarte de proiect
 Project statistics	Statistici proiect
 Project templates	Șabloane de proiect
-Projects of other programs opened as a project: Elektroplanung (.epr)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr), exporturi de proiect EPLAN (.epj)
 Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
@@ -861,6 +866,7 @@ Remove the scheme from the project	Eliminarea schemei din proiect
 Remove unused definitions (default: false)	Eliminare definiții neutilizate (implicit: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Elimină un punct de trecere al traseului unui conductor, cablu sau tub, sau pe toate
 Removes a copper bar	Elimină o bară de cupru
+Removes a layer; its items move to the default layer	Elimină un strat; elementele sale se mută pe stratul implicit
 Removes a mounting plane with everything mounted on it	Elimină un plan de montaj cu tot ce este montat pe el
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Elimină un nod (cu segmentele și plasările sale), un segment, o plasare, un contur, un conductor de legătură echipotențială sau un accesoriu
 Removes a parameter or formula of the template	Elimină un parametru sau o formulă a șablonului
@@ -880,6 +886,7 @@ Removes the machine from the project	Elimină mașina din proiect
 Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
+Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile

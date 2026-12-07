@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню; пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
 Copper bar cutting list	Карта розкрою мідних шин
+Core designation	Позначення жили
+Core designation to put it before; without it: at the end	Позначення жили, перед якою її поставити; без нього: в кінець
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Correction of the time estimate	Корекція оцінки часу
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
 Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
 Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
+Layer name	Назва шару
+Layer to put it before; without it: at the end	Шар, перед яким його поставити; без нього: в кінець
 Layers not to print, separated by commas (* for all)	Шари, які не друкувати, через кому (* для всіх)
 Layers to hide, separated by commas (* for all)	Шари, які приховати, через кому (* для всіх)
 Layers to print, separated by commas (* for all)	Шари для друку, через кому (* для всіх)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Монт�
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
+Moves a core of a cable before another core; wires keep their cores	Переміщує жилу кабелю перед іншою жилою; проводи зберігають свої жили
+Moves a layer before another layer; the order is the one of the layer list	Переміщує шар перед іншим шаром; порядок — це порядок списку шарів
 Moves a pin of a plug before another pin; nothing is renumbered	Переміщує контакт штекера перед іншим контактом; нічого не перенумеровується
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Переміщує структурне позначення серед позначень його рівня або код аспекту сторінки серед кодів; нічого не перенумеровується
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Переміщує клему перед іншою клемою її колодки; у колодці з ярусами на символах переміщується весь блок; нічого не перенумеровується
@@ -638,7 +644,6 @@ No item {}	Немає елемента {}
 No motion named {}	Немає руху з назвою {}
 No page template named {}	Немає шаблону сторінки з назвою {}
 No panel item with id {}	Немає елемента компонування з ідентифікатором {}
-No planned device {}	Немає запланованого пристрою {}
 No plot frame named {}	Немає рамки аркуша з назвою {}
 No potential definition {}	Немає визначення потенціалу {}
 No project function definition {}	Немає визначення функції проєкту {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Мови проєкту, слов
 Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
-Projects of other programs opened as a project: Elektroplanung (.epr)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr), експорти проєктів EPLAN (.epj)
 Prompts	Промпти
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
@@ -861,6 +866,7 @@ Remove the scheme from the project	Вилучити схему з проєкту
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
 Removes a copper bar	Вилучає мідну шину
+Removes a layer; its items move to the default layer	Видаляє шар; його об’єкти переміщуються на стандартний шар
 Removes a mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Вилучає вузол (з його ділянками та розміщеннями), ділянку, розміщення, контур, провідник вирівнювання потенціалів або аксесуар
 Removes a parameter or formula of the template	Вилучає параметр або формулу шаблону
@@ -880,6 +886,7 @@ Removes the machine from the project	Вилучає верстат із проє
 Removes the rule	Вилучає правило
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
+Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати

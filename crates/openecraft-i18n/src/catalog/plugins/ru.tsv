@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом; устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
 Copper bar cutting list	Карта раскроя медных шин
+Core designation	Обозначение жилы
+Core designation to put it before; without it: at the end	Обозначение жилы, перед которой её поставить; без него: в конец
 Corner points in metres	Угловые точки в метрах
 Corner points on the mounting plate in mm	Угловые точки на монтажной панели в мм
 Correction of the time estimate	Поправка оценки времени
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Язык, на котором написаны тексты проекта, например en
 Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
 Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
+Layer name	Имя слоя
+Layer to put it before; without it: at the end	Слой, перед которым его поставить; без него: в конец
 Layers not to print, separated by commas (* for all)	Слои, которые не печатать, через запятую (* для всех)
 Layers to hide, separated by commas (* for all)	Слои, которые скрыть, через запятую (* для всех)
 Layers to print, separated by commas (* for all)	Слои для печати, через запятую (* для всех)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Монт�
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Перемещает опорную точку трассы провода, кабеля или трубки; прокладка сообщает об ошибке, если трассу нельзя провести через неё
+Moves a core of a cable before another core; wires keep their cores	Перемещает жилу кабеля перед другой жилой; провода сохраняют свои жилы
+Moves a layer before another layer; the order is the one of the layer list	Перемещает слой перед другим слоем; порядок — это порядок списка слоёв
 Moves a pin of a plug before another pin; nothing is renumbered	Перемещает контакт штекера перед другим контактом; ничего не перенумеровывается
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Перемещает идентификатор структуры среди идентификаторов его уровня или код аспекта листа среди кодов; ничего не перенумеровывается
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Перемещает клемму перед другой клеммой её колодки; в колодке с ярусами на символах перемещается весь блок; ничего не перенумеровывается
@@ -638,7 +644,6 @@ No item {}	Нет элемента {}
 No motion named {}	Нет движения с именем {}
 No page template named {}	Нет шаблона листа с именем {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
-No planned device {}	Нет запланированного устройства {}
 No plot frame named {}	Нет рамки листа с именем {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Языки проекта, сло
 Project reports	Отчёты проекта
 Project statistics	Статистика проекта
 Project templates	Шаблоны проектов
-Projects of other programs opened as a project: Elektroplanung (.epr)	Проекты других программ, открываемые как проект: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проекты других программ, открываемые как проект: Elektroplanung (.epr), экспорты проектов EPLAN (.epj)
 Prompts	Промпты
 Property and function definitions, property values and placement schemes	Определения свойств и функций, значения свойств и схемы размещения
 Property key	Ключ свойства
@@ -861,6 +866,7 @@ Remove the scheme from the project	Удалить схему из проекта
 Remove unused definitions (default: false)	Удалить неиспользуемые определения (по умолчанию: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Удаляет опорную точку трассы провода, кабеля или трубки или все
 Removes a copper bar	Удаляет медную шину
+Removes a layer; its items move to the default layer	Удаляет слой; его объекты переносятся на слой по умолчанию
 Removes a mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Удаляет узел (с его участками и размещениями), участок, размещение, контур, проводник уравнивания потенциалов или принадлежность
 Removes a parameter or formula of the template	Удаляет параметр или формулу шаблона
@@ -880,6 +886,7 @@ Removes the machine from the project	Удаляет станок из проек
 Removes the rule	Удаляет правило
 Removes the wiring marks of wires that no longer exist	Удаляет отметки монтажа проводов, которых больше нет
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
+Renames a layer together with the layer of its items	Переименовывает слой вместе со слоем его объектов
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
 Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания

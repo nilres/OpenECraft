@@ -333,6 +333,7 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	铜排 {}：{} mm
 Copper bar {}: {} mm are too thick for {}	铜排 {}：{} mm 对于 {} 来说太厚
 Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折弯
 Copper-bonded steel	铜包钢
+Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
@@ -1059,11 +1060,13 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须�
 New own item of the visual inspection	目视检查的新自定义项目
 Nibbling	步冲
 No connection {}	没有连接 {}
+No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No identifying letter for the device tag.	设备标识符没有标识字母。
 No known column in the header row	标题行中没有已知列
+No layer {}	没有图层 {}
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
 No page with id {}	不存在 ID 为 {} 的页
@@ -1847,6 +1850,7 @@ The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份�
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
+The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
@@ -2214,6 +2218,7 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is above the last step	{} 超出最后一级
+{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次

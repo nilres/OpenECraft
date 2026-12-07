@@ -1475,23 +1475,31 @@ fn outline_gap(pts: &[[f32; 2]], q: [f32; 2]) -> f32 {
 /// ducts, the walls, plate and door of a cabinet (but where they go out through a
 /// gland or a passage), and the walls, floor and ceiling of a room; a line per clip.
 fn clipping_in_3d(prj: &Project) -> Vec<String> {
+    clipping_in_3d_of(prj, &Analysis::build(prj), None)
+}
+
+/// [`clipping_in_3d`] with the analysis `an`, in the scene of the line-up or room `only`
+/// (none: in all of them).
+fn clipping_in_3d_of(prj: &Project, an: &Analysis, only: Option<usize>) -> Vec<String> {
     use openecraft_core::panel::{self, Face, ItemKind, Role, PLATE_Z};
     use openecraft_core::parts::vec3::V3;
-    let an = Analysis::build(prj);
     let pos = panel::positions(&prj.layout);
     let tol = 0.3;
     let mut out = Vec::new();
-    let scenes: Vec<usize> = (0..prj.layout.enclosures.len()).filter(|&k| prj.layout.enclosures[k].is_room() || panel::lineup_of(&prj.layout, k).first() == Some(&k)).collect();
+    let scenes: Vec<usize> = (0..prj.layout.enclosures.len())
+        .filter(|&k| prj.layout.enclosures[k].is_room() || panel::lineup_of(&prj.layout, k).first() == Some(&k))
+        .filter(|&k| only.is_none_or(|o| o == k))
+        .collect();
     for ei in scenes {
         let mut ui = PanelUi { enclosure: ei, show_wires: true, ..Default::default() };
         let shown = ui.shown_3d(prj, ei);
         // The tubes are laid out on another thread: the scene with them laid out.
         let ctx = egui::Context::default();
-        let mut s = ui.scene_3d(&ctx, prj, &an, ei, &shown);
+        let mut s = ui.scene_3d(&ctx, prj, an, ei, &shown);
         let started = std::time::Instant::now();
         while s.waiting.is_some() && started.elapsed().as_secs() < 600 {
             std::thread::sleep(std::time::Duration::from_millis(20));
-            s = ui.scene_3d(&ctx, prj, &an, ei, &shown);
+            s = ui.scene_3d(&ctx, prj, an, ei, &shown);
         }
         assert!(s.waiting.is_none(), "the layout of {} was not done", prj.layout.enclosures[ei].name);
         let view = prj.layout.enclosures[ei].name.clone();
@@ -1792,6 +1800,38 @@ fn nothing_drawn_in_3d_clips_anything() {
         let clips = clipping_in_3d(&prj);
         assert!(clips.is_empty(), "{name}: {} clips:\n{}", clips.len(), clips.join("\n"));
     }
+}
+
+#[test]
+fn twice_the_wires_in_the_ducts_of_a_cabinet_clip_nothing() {
+    // Every wire the ducts of +CC2 of the building carry drawn twice: half as many wires
+    // again in the ducts of its line-up, and a second wire on each connection point (two
+    // wires on one terminal), the terminals of the bus coupler just beside a duct among
+    // them. No wire leaves its duct (through a wall or the cover), passes through
+    // another one or anything else.
+    // Not doubled: the 21 wires of 16 mm² that feed the fuse switches of the line-up (incoming
+    // phases, N and PE, and the links from switch to switch). A thick wire and its twin
+    // stacked off the plate as they come into a duct pass the rows inside it, which
+    // ignore them, 1.6 to 2.7 mm too close; master draws the same, so that is left to
+    // the lanes inside a duct, not to how wires come down into it.
+    let prj = openecraft_core::sample::example("building_services").unwrap();
+    let cc2 = prj.layout.enclosures.iter().position(|e| e.name == "+CC2").unwrap();
+    let mut an = Analysis::build(&prj);
+    let twins: Vec<_> = an
+        .wiring
+        .iter()
+        .filter(|w| w.in_enclosure(cc2) && w.route.via_ducts && !openecraft_core::routing3d::wire_in_3d(&prj.layout, w))
+        .map(|w| openecraft_core::panel::RoutedWire { from: format!("{} (2)", w.from), ..w.clone() })
+        .collect();
+    let (thick, twins): (Vec<_>, Vec<_>) = twins.into_iter().partition(|w| w.cross_section == "16 mm²");
+    assert_eq!(thick.len(), 21, "{:?}", thick.iter().map(|w| format!("{} - {}", w.from, w.to)).collect::<Vec<_>>());
+    assert!(twins.len() > 50 && twins.iter().any(|w| w.to.ends_with("-A10:Us") || w.from.starts_with("=CTL+CC2-A10:Up")), "{}", twins.len());
+    an.wiring.extend(twins);
+    let lineup = openecraft_core::panel::lineup_of(&prj.layout, cc2)[0];
+    let clips = clipping_in_3d_of(&prj, &an, Some(lineup));
+    assert!(clips.is_empty(), "{} clips:
+{}", clips.len(), clips.join("
+"));
 }
 
 /// The tubes drawn in the 3D views of a project and those of them that bend tighter

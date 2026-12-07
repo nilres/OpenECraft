@@ -403,6 +403,7 @@ No page {}	Geen pagina {}
 No part {}	Geen artikel {}
 No part {} in the project	Geen artikel {} in het project
 No parts found	Geen artikelen gevonden
+No planned device {}	Geen gepland apparaat {}
 No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
 No protective measure of its own	Geen eigen beschermingsmaatregel
@@ -743,7 +744,6 @@ The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
-This project was written by a newer version (format {}) and cannot be saved: open it with that version	Dit project is geschreven door een nieuwere versie (formaat {}) en kan niet worden opgeslagen: open het met die versie
 Time	Tijd
 Title block	Titelblok
 To	Naar
@@ -826,6 +826,7 @@ normal	normaal
 not bonded	niet aangesloten
 not connected	niet aangesloten
 open	open
+page {}	pagina {}
 pcs	st.
 portrait	staand
 rejected	afgewezen

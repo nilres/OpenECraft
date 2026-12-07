@@ -154,6 +154,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	以固定距离多次复制元素；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
 Copper bar cutting list	铜排下料清单
+Core designation	芯线标识
+Core designation to put it before; without it: at the end	要放在其前面的芯线标识；省略：放在末尾
 Corner points in metres	角点，单位为米
 Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Correction of the time estimate	时间估算修正
@@ -438,6 +440,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
 Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Layer name	图层名称
+Layer to put it before; without it: at the end	要放在其前面的图层；省略：放在末尾
 Layers not to print, separated by commas (* for all)	不打印的图层，以逗号分隔（* 表示全部）
 Layers to hide, separated by commas (* for all)	要隐藏的图层，以逗号分隔（* 表示全部）
 Layers to print, separated by commas (* for all)	要打印的图层，以逗号分隔（* 表示全部）
@@ -566,6 +570,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	安装平
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	移动导线、电缆或管子布线的一个控制点；布线无法经过该点时会报告错误
+Moves a core of a cable before another core; wires keep their cores	将电缆的一根芯线移到另一根芯线之前；导线保留其芯线
+Moves a layer before another layer; the order is the one of the layer list	将图层移到另一个图层之前；顺序即图层列表的顺序
 Moves a pin of a plug before another pin; nothing is renumbered	将插头的一个引脚移到另一个引脚之前；不重新编号
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	将端子移到其端子排中另一个端子之前；在符号上带有层的端子排中整个块一起移动；不重新编号
@@ -631,7 +637,6 @@ No item {}	没有元素 {}
 No motion named {}	没有名为 {} 的运动
 No page template named {}	没有名为 {} 的页模板
 No panel item with id {}	不存在 ID 为 {} 的布局元件
-No planned device {}	已规划设备 {} 不存在
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
@@ -822,7 +827,7 @@ Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
 Project templates	项目模板
-Projects of other programs opened as a project: Elektroplanung (.epr)	作为项目打开的其他程序的项目：Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	作为项目打开的其他程序的项目：Elektroplanung (.epr)，EPLAN 项目导出文件 (.epj)
 Prompts	提示词
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
@@ -853,6 +858,7 @@ Remove the scheme from the project	从项目中删除该方案
 Remove unused definitions (default: false)	移除未使用的定义（默认：false）
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
 Removes a copper bar	删除铜排
+Removes a layer; its items move to the default layer	移除图层；其元素将移到默认图层
 Removes a mounting plane with everything mounted on it	删除安装平面及其上安装的所有内容
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	删除节点（连同其布线段和放置）、布线段、放置、轮廓、等电位联结导体或附件
 Removes a parameter or formula of the template	删除模板的参数或公式
@@ -872,6 +878,7 @@ Removes the machine from the project	从项目中删除该机器
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
 Renames a device with all its functions	重命名设备及其所有功能
+Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题

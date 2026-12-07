@@ -157,6 +157,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Öğeleri sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Öğeleri üzerlerine monte edilmiş öğelerle birlikte bir yüzeyde x / y konumuna, başka bir panoya da kopyalar; cihazlar atlanır (bir cihaz yalnızca bir kez yerleştirilir)
 Copper bar cutting list	Bakır bara kesim listesi
+Core designation	Damar tanımı
+Core designation to put it before; without it: at the end	Önüne konacağı damarın tanımı; olmadan: sona
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
 Correction of the time estimate	Süre tahmini düzeltmesi
@@ -444,6 +446,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Proje metinlerinin yazıldığı dil, ör. en
 Larger round holes are milled, mm	Daha büyük yuvarlak delikler frezelenir, mm
 Largest difference between hole and tool, mm	Delik ile takım arasındaki en büyük fark, mm
+Layer name	Katman adı
+Layer to put it before; without it: at the end	Önüne konacağı katman; olmadan: sona
 Layers not to print, separated by commas (* for all)	Yazdırılmayacak katmanlar, virgülle ayrılmış (* tümü için)
 Layers to hide, separated by commas (* for all)	Gizlenecek katmanlar, virgülle ayrılmış (* tümü için)
 Layers to print, separated by commas (* for all)	Yazdırılacak katmanlar, virgülle ayrılmış (* tümü için)
@@ -573,6 +577,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj d�
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı taşır; güzergâh ondan geçirilemiyorsa yönlendirme hata bildirir
+Moves a core of a cable before another core; wires keep their cores	Bir kablonun bir damarını başka bir damarın önüne taşır; teller damarlarını korur
+Moves a layer before another layer; the order is the one of the layer list	Bir katmanı başka bir katmanın önüne taşır; sıra, katman listesinin sırasıdır
 Moves a pin of a plug before another pin; nothing is renumbered	Bir fişin bir pinini başka bir pinin önüne taşır; hiçbir şey yeniden numaralandırılmaz
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Bir yapı tanımlayıcısını kendi seviyesindeki tanımlayıcılar arasında veya bir sayfa yönünün kodunu kodlar arasında taşır; hiçbir şey yeniden numaralandırılmaz
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Bir klemensi şeridindeki başka bir klemensin önüne taşır; sembollerinde katları olan bir şeritte bloğun tamamı taşınır; hiçbir şey yeniden numaralandırılmaz
@@ -638,7 +644,6 @@ No item {}	{} öğesi yok
 No motion named {}	{} adlı hareket yok
 No page template named {}	{} adlı sayfa şablonu yok
 No panel item with id {}	{} kimlikli pano öğesi yok
-No planned device {}	{} planlanmış cihazı yok
 No plot frame named {}	{} adlı çizim çerçevesi yok
 No potential definition {}	{} potansiyel tanımı yok
 No project function definition {}	{} proje fonksiyon tanımı yok
@@ -830,7 +835,7 @@ Project languages, dictionary and translations	Proje dilleri, sözlük ve çevir
 Project reports	Proje raporları
 Project statistics	Proje istatistikleri
 Project templates	Proje şablonları
-Projects of other programs opened as a project: Elektroplanung (.epr)	Proje olarak açılan başka programların projeleri: Elektroplanung (.epr)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Proje olarak açılan başka programların projeleri: Elektroplanung (.epr), EPLAN proje dışa aktarımları (.epj)
 Prompts	İstemler
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
@@ -861,6 +866,7 @@ Remove the scheme from the project	Şemayı projeden kaldır
 Remove unused definitions (default: false)	Kullanılmayan tanımları kaldır (varsayılan: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı ya da tümünü kaldırır
 Removes a copper bar	Bir bakır barayı kaldırır
+Removes a layer; its items move to the default layer	Bir katmanı kaldırır; öğeleri varsayılan katmana taşınır
 Removes a mounting plane with everything mounted on it	Bir montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Bir düğümü (segmentleri ve yerleşimleriyle birlikte), segmenti, yerleşimi, dış hattı, kuşaklama iletkenini veya aksesuarı kaldırır
 Removes a parameter or formula of the template	Şablonun bir parametresini veya formülünü kaldırır
@@ -880,6 +886,7 @@ Removes the machine from the project	Makineyi projeden kaldırır
 Removes the rule	Kuralı kaldırır
 Removes the wiring marks of wires that no longer exist	Artık var olmayan tellerin kablolama işaretlerini kaldırır
 Renames a device with all its functions	Bir cihazı tüm fonksiyonlarıyla birlikte yeniden adlandırır
+Renames a layer together with the layer of its items	Bir katmanı, öğelerinin katmanıyla birlikte yeniden adlandırır
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Bir yapı tanımlayıcısını tüm projede yeniden adlandırır: sayfalar, cihazlar, kablolar, tanım ve çalışma alanları
 Renames the station	İstasyonu yeniden adlandırır
 Repair the repairable findings	Onarılabilir bulguları onar

@@ -34,6 +34,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
+- **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
+  lit comme les autres, converti en mémoire ; rien n'est écrit. Il n'est écrasé qu'avec
+  accord : `open_project --upgrade`, ou `save_project --upgrade`, qui garde les
+  modifications faites depuis l'ouverture. D'ici là, la réponse de `open_project` le dit
+  (`not_written`), et une modification non écrite d'un dossier de projet le dit aussi
+  (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
+  (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
+  projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
+  refuse de l'écrire : convertissez-le avec `convert_project`, qui conserve l'original de
+  la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
+  `upgrade` quand le projet local à `path` est d'un ancien format, et le conserve de la
+  même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
+  le convertir (`upgrade` ; une simulation liste ses modifications).
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur
@@ -125,6 +138,31 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
+- **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
+  commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
+  fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
+  `--files` (séparés par `;`), sous la forme que leur donne l'éditeur sans changer leur
+  contenu : une propriété par ligne et, dans les fichiers que le pilote de fusion lit selon
+  leur type (pages, appareils, câbles, ...), les clés dans l'ordre de l'écriture et les
+  valeurs par défaut omises ; les autres fichiers gardent l'ordre de leurs clés. Le
+  relancer ne change rien ; `--check` n'écrit rien, liste les fichiers qui ne sont pas sous
+  cette forme et échoue s'il y en a. Un fichier d'un type qui ne se lit pas comme ce type
+  (par exemple une valeur d'une autre sorte) est listé (`not_typed`) et
+  laissé tel quel, et `--check` échoue sur lui. `fmt` ne prend que les fichiers d'un
+  projet de cette version : ouvrez d'abord un projet d'une version plus ancienne avec
+  l'éditeur ou la ligne de commande et enregistrez-le une fois. `show_file` affiche un
+  fichier d'un projet avec le nom après chaque ID d'objet (repère d'appareil et de câble,
+  nom de page, numéro de fil, identifiant de structure), `find_device` le fichier, la
+  ligne et l'enregistrement d'un appareil par son repère complet (`=PLANT+CAB1-K1`) ou de
+  tous les appareils d'un nom (`-K1`). Une vérification des fichiers par `check`
+  (schémas, ID, références) et un hook de pré-commit viendront plus tard.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
   sorte que deux personnes qui ajoutent des objets sur leurs branches ne leur donnent pas

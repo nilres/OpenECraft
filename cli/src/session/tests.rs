@@ -290,3 +290,21 @@ fn analysis_after_edits_equals_a_fresh_one() {
     run(&mut s, "undo", serde_json::json!({})).unwrap();
     assert_eq!(s.checked().unwrap().connections.len(), Analysis::build(s.project().unwrap()).connections.len());
 }
+
+#[test]
+fn the_project_option_reads_an_older_format_but_does_not_write_it() {
+    let dir = temp_dir("session-older");
+    let file = dir.join("old.oec");
+    let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+    std::fs::write(&file, old).unwrap();
+    let mut s = session();
+    assert_eq!(s.open(file.to_str().unwrap()).unwrap().from, 0);
+    assert_eq!(s.project().unwrap().info.name, "Old");
+    // A command that only reads writes nothing back.
+    s.write_back().unwrap();
+    s.legacy_mut().unwrap().info.company = "ACME".into();
+    let e = s.write_back().unwrap_err();
+    assert!(e.contains("convert_project") && !e.contains("with upgrade"), "{e}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
+    assert!(!dir.join("old.oec.format0.bak").exists());
+}
