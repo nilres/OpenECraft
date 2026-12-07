@@ -96,6 +96,7 @@ const READ: &[&str] = &[
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
     "integration_status", "preplanning", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "fitting_places", "make_macro", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
+    "eval_format", "check_format", "query_property",
 ];
 
 /// What the built-in command or tool `name` does: `list_…`, `get_…` and the commands of

@@ -1,7 +1,7 @@
 //! The settings of a placed property (its property arrangement): text, format, text
 //! box, alignment box, value and unit, position (`docs/architecture/properties.md`).
 
-use crate::builtin::common::{int_in, num_in};
+use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use openecraft_core::geom::p;
 use openecraft_core::model::*;
@@ -50,14 +50,6 @@ pub const PARAMS: &[Param] = &[
     optional("x_from_column", Kind::Bool, tr_const!("X is the middle of the column of the page path")),
     optional("y_from_row", Kind::Bool, tr_const!("Y is the middle of the row of the page path")),
 ];
-
-/// An offset in mm: any number a text can lie at, not one too large for it (infinite).
-fn offset(a: &Args, name: &str) -> Result<Option<f32>, String> {
-    match a.num(name) {
-        Some(v) if !v.is_finite() => Err(tr_fmt!("{}: {} is not a number", name, a.value(name).map(Value::to_string).unwrap_or_default())),
-        v => Ok(v),
-    }
-}
 
 fn unknown(name: &str, value: &str) -> String {
     tr_fmt!("Unknown value {} for {}", value, name)
@@ -115,10 +107,10 @@ pub fn apply_arranged(at: &mut ArrangedText, a: &Args) -> Result<(), String> {
     if let Some(angle) = num_in(a, "angle", -360.0, 360.0)? {
         at.angle = angle;
     }
-    if let Some(dx) = offset(a, "dx")? {
+    if let Some(dx) = num_in(a, "dx", f32::MIN, NO_MAX)? {
         at.offset.x = dx;
     }
-    if let Some(dy) = offset(a, "dy")? {
+    if let Some(dy) = num_in(a, "dy", f32::MIN, NO_MAX)? {
         at.offset.y = dy;
     }
     Ok(())
@@ -126,10 +118,10 @@ pub fn apply_arranged(at: &mut ArrangedText, a: &Args) -> Result<(), String> {
 
 /// Sets the settings the arguments name; the others stay.
 pub fn apply(pp: &mut PlacedProp, a: &Args) -> Result<(), String> {
-    if let Some(dx) = offset(a, "dx")? {
+    if let Some(dx) = num_in(a, "dx", f32::MIN, NO_MAX)? {
         pp.offset.x = dx;
     }
-    if let Some(dy) = offset(a, "dy")? {
+    if let Some(dy) = num_in(a, "dy", f32::MIN, NO_MAX)? {
         pp.offset.y = dy;
     }
     if let Some(size) = num_in(a, "size", 1.0, 10.0)? {

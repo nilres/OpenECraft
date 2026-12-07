@@ -2513,6 +2513,7 @@ yellow	keltainen
 {}: {} is inside the ventilation clearance of {}	{}: {} on kohteen {} tuuletusetäisyyden sisällä
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} on tarkoitettu asennuskiskoon, mutta se on suoraan levyllä
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} on tehty kiskojärjestelmiin, joiden keskiöväli on {} mm, kiskot, joilla se on, ovat {} mm:n päässä toisistaan
+{}: {} is not a number	{}: {} ei ole luku
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} ei ole tarkoitettu seinäasennukseen, asenna se kiskoon
 {}: {} is not one of its choices	{}: {} ei ole sen valinnoissa
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm

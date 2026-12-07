@@ -2511,6 +2511,7 @@ yellow	giallo
 {}: {} is inside the ventilation clearance of {}	{}: {} si trova nella distanza di ventilazione di {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} è previsto per una guida di montaggio ma è montato direttamente sulla piastra
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} è fatto per sistemi di sbarre con interasse di {} mm, le barre su cui è montato distano {} mm
+{}: {} is not a number	{}: {} non è un numero
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} non è previsto per il montaggio a parete, montarlo su una guida
 {}: {} is not one of its choices	{}: {} non è una delle sue scelte
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} è a {} … {} mm dal pavimento, consentiti {} … {} mm
