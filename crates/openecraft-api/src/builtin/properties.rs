@@ -483,6 +483,9 @@ fn origin_key(o: Origin) -> &'static str {
         Origin::Part => "part",
         Origin::Page => "page",
         Origin::Project => "project",
+        Origin::User => "user",
+        Origin::Workstation => "workstation",
+        Origin::Company => "company",
         Origin::Default => "default",
     }
 }

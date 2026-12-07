@@ -507,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Viser rapports
 Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Viser de førte ledninger i tavlelayoutet som en tjekliste til ledningsføring med endebehandling, tilstand og fremdrift
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Viser segmenterne i trærækkefølge med struktur, planlagt effekt og de planlagte enheder med deres status i diagrammet
+Lists the settings with their value and the level it comes from	Viser indstillingerne med deres værdi og det niveau, den kommer fra
 Lists the simulation scenarios of the project with their steps	Viser projektets simuleringsscenarier med deres trin
 Lists the source and target languages of the project texts with the number of untranslated lines	Viser projektteksternes kilde- og målsprog med antallet af ikke-oversatte linjer
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Viser strukturstyringen: sidernes aspekter, definerede og brugte betegnelser, arbejdsområder
@@ -687,6 +688,7 @@ Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the pages of this work area (list_structure)	Kun siderne i dette arbejdsområde (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Kun indstillingerne, der kommer fra dette niveau: default, company, workstation, user eller project
 Only these identifying letters (separated by commas, e.g. K,Q)	Kun disse kendebogstaver (adskilt af kommaer, f.eks. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Kun disse typer, adskilt af kommaer: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Kun disse typer, adskilt af kommaer: page, function_text, text, description
@@ -863,6 +865,7 @@ Removes the bus connection of a port	Fjerner busforbindelsen for en port
 Removes the bus system with its connections	Fjerner bussystemet med dets forbindelser
 Removes the definition of a structure identifier (pages and devices keep it)	Fjerner definitionen af en strukturbetegnelse (sider og enheder beholder den)
 Removes the machine from the project	Fjerner maskinen fra projektet
+Removes the project's value, so the setting resolves from the level above	Fjerner projektets værdi, så indstillingen kommer fra niveauet ovenover
 Removes the rule	Fjerner reglen
 Removes the wiring marks of wires that no longer exist	Fjerner ledningsføringsmarkeringer for ledninger, der ikke længere findes
 Renames a device with all its functions	Omdøber en enhed med alle dens funktioner
@@ -911,6 +914,7 @@ Segments not to use, comma separated	Afsnit, der ikke må bruges, kommasepareret
 Selective up to this short-circuit current in kA (0: not given)	Selektiv op til denne kortslutningsstrøm i kA (0: ikke angivet)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet og backupbeskyttelse af enhedspar fra producenternes tabeller efter artikelnummer; tilføjer, erstatter eller fjerner en post
 Separator: semicolon, comma or tab	Separator: semicolon, comma eller tab
+Sets a setting for the project; the project level wins over user, workstation and company	Angiver en indstilling for projektet; projektniveauet går forud for bruger, arbejdsstation og firma
 Sets how cross references are shown (only the given settings) and shows the settings	Angiver, hvordan krydsreferencer vises (kun de angivne indstillinger), og viser indstillingerne
 Sets how the terminals of a jumper are bridged	Angiver, hvordan klemmerne i en bro brokobles
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Angiver hvordan ledningsender uden valgt afslutning afsluttes: med terminalrør eller afisolerede, og med dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
@@ -936,6 +940,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Angiver oversættelsen af en linje i projektteksterne (tom fjerner den)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Angiver ledningsfarve og tværsnit for net uden defineret potentiale (tom = ingen)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Angiver, om et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen (slået til som standard)
+Settings levels	Indstillingsniveauer
+Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets indstillinger, bestemt via niveauerne programmets standard, firma, arbejdsstation, bruger og projekt
 Share of the capacity kept free in percent	Andel af kapaciteten, der holdes fri, i procent
 Shield connected at: both, first, second or none	Skærm tilsluttet ved: both, first, second eller none
 Shift downwards in mm	Forskydning nedad i mm
@@ -950,6 +956,7 @@ Shortest straight length next to a bend	Korteste lige længde ved siden af en bu
 Show as \"Name: value\"	Vis som \"Navn: værdi\"
 Show the content	Vis indholdet
 Shows a property as a text beside a symbol	Viser en egenskab som tekst ved siden af et symbol
+Shows a setting, the level it resolves from and the value at each level	Viser en indstilling, det niveau, den kommer fra, og værdien på hvert niveau
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Viser en klemrække: klemmer i rækkefølge med etage, bro og mål, blokkene på skinnen og broerne
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Viser, hvordan ledninger krydser og forbindes på siderne, og om flyttede elementer får deres forbindelser trukket på ny, og ændrer de angivne værdier
 Shows or changes the machining strategy and which machine makes which face	Viser eller ændrer bearbejdningsstrategien, og hvilken maskine der fremstiller hvilken flade
@@ -1084,6 +1091,7 @@ The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Tiden for en bevægelse skal være mellem 0,01 og 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Et hjørnes to arme, lodret og vandret, f.eks. down left (standard: efter lederne der, ellers down right)
 The value must be a number	Værdien skal være et tal
+The value; empty removes the project's value	Værdien; tom fjerner projektets værdi
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
@@ -1162,7 +1170,6 @@ Unknown prompt: {}	Ukendt prompt: {}
 Unknown segment kind: {}	Ukendt type afsnit: {}
 Unknown segment: {}	Ukendt afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
-Unknown setting: {}	Ukendt indstilling: {}
 Unknown shield ends: {}	Ukendte skærmender: {}
 Unknown side of a rack: {} (front or rear)	Ukendt side af et rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Ukendt side {} (socket eller pin)

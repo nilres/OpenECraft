@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
+Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
 Every request of the assistant is one undo step	Fiecare cerere a asistentului este un pas de anulare
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
@@ -981,8 +982,10 @@ From the 3D routing	Din traseul 3D
 From the function definition	Din definiția de funcție
 From the left end	De la capătul stâng
 From the part data	Din datele articolului
+From the settings of this computer	Din setările acestui computer
 From the top left corner of the drawing area	De la colțul stânga sus al zonei de desen
 From – to	De la – până la
+From: {}	Din: {}
 Full screen	Ecran complet
 Fullest stretch	Porțiunea cea mai plină
 Function definitions	Definiții de funcție
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Resetare totală la valorile implicite
 Reset pane layout	Resetare aranjare panouri
 Reset the ribbon	Resetarea panglicii
 Reset to automatic placement	Revenire la plasarea automată
+Reset to level above	Resetează la nivelul de deasupra
 Reset to standard	Resetare la standard
 Restart and update	Repornește și actualizează
 Restore	Restaurare
@@ -2711,6 +2715,7 @@ Upload selected part	Încărcare articol selectat
 Upload the current project as a new shared project:	Încărcați proiectul curent ca proiect partajat nou:
 Upload to {}	Încărcare în {}
 Upstream part	Articol din amonte
+Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia

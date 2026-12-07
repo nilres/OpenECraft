@@ -853,6 +853,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Любая команда редактора и плагинов по имени
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
+Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every request of the assistant is one undo step	Каждый запрос помощника – один шаг отмены
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
@@ -980,8 +981,10 @@ From the 3D routing	Из 3D-трассировки
 From the function definition	Из определения функции
 From the left end	От левого конца
 From the part data	Из данных изделия
+From the settings of this computer	Из настроек этого компьютера
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
 From – to	От – до
+From: {}	Из: {}
 Full screen	Полноэкранный режим
 Fullest stretch	Наиболее заполненный участок
 Function definitions	Определения функций
@@ -2070,6 +2073,7 @@ Reset all to the defaults	Сбросить все к значениям по у�
 Reset pane layout	Сбросить расположение панелей
 Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
+Reset to level above	Сбросить к уровню выше
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
 Restore	Восстановить
@@ -2710,6 +2714,7 @@ Upload selected part	Выгрузить выбранное изделие
 Upload the current project as a new shared project:	Выгрузить текущий проект как новый общий проект:
 Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
+Use as my default	Использовать как моё значение по умолчанию
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ

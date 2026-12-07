@@ -112,7 +112,7 @@ impl Section {
         match self {
             Section::Info => crate::properties::info_with_rows(a) == crate::properties::info_with_rows(b),
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
-            Section::Wires => (&a.wire_defaults, a.wire_colors, &a.wire_settings) == (&b.wire_defaults, b.wire_colors, &b.wire_settings),
+            Section::Wires => (&a.wire_defaults, a.wire_colors, &a.wire_settings, crate::settings::project_values(a)) == (&b.wire_defaults, b.wire_colors, &b.wire_settings, crate::settings::project_values(b)),
             Section::Layout => layout_settings(a) == layout_settings(b),
             Section::PlcHardware => a.plc == b.plc,
             Section::Symbols => a.symbols == b.symbols,
@@ -142,6 +142,10 @@ impl Section {
                 to.wire_defaults = from.wire_defaults.clone();
                 to.wire_colors = from.wire_colors;
                 to.wire_settings = from.wire_settings.clone();
+                let values = crate::settings::project_values(from);
+                for d in crate::settings::defs() {
+                    let _ = crate::settings::set(to, &d.key, values.get(&d.key).map_or("", String::as_str));
+                }
             }
             Section::Layout => {
                 let enclosures = std::mem::take(&mut to.layout.enclosures);

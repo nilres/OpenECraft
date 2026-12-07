@@ -402,7 +402,7 @@ impl Moving {
     pub fn keeping(prj: &Project, page: usize, sel: &BTreeSet<u64>, keep: bool) -> Moving {
         let pg = &prj.pages[page];
         let (mut attached, mut held, mut branches) = (Vec::new(), Vec::new(), Vec::new());
-        let warn = keep && prj.wire_settings.warn_moved;
+        let warn = keep && crate::settings::get_bool(prj, crate::settings::WARN_MOVED);
         let mut warned = Vec::new();
         if warn {
             let symbols = prj.symbol_table();

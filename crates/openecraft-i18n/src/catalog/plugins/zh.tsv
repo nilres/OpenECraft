@@ -500,6 +500,7 @@ Lists the report schemes (named report forms) with their settings	列出报表�
 Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	以接线检查清单的形式列出安装板布局中已布线的导线，包括线端处理、状态和进度
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	按树形顺序列出规划段及其结构、规划功率，以及已规划设备及其在原理图中的状态
+Lists the settings with their value and the level it comes from	列出设置及其值和值所来自的级别
 Lists the simulation scenarios of the project with their steps	列出项目的仿真场景及其步骤
 Lists the source and target languages of the project texts with the number of untranslated lines	列出项目文本的源语言和目标语言以及未翻译的行数
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
@@ -680,6 +681,7 @@ Only list the new tags, change nothing	仅列出新标识符，不做任何更�
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
 Only the pages of this work area (list_structure)	仅限此工作区的页 (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
@@ -855,6 +857,7 @@ Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
 Removes the definition of a structure identifier (pages and devices keep it)	移除结构标识符的定义（页和设备保留该标识符）
 Removes the machine from the project	从项目中删除该机器
+Removes the project's value, so the setting resolves from the level above	删除项目的值，使设置来自上一级别
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
 Renames a device with all its functions	重命名设备及其所有功能
@@ -903,6 +906,7 @@ Segments not to use, comma separated	不得使用的布线段，以逗号分隔
 Selective up to this short-circuit current in kA (0: not given)	在此短路电流（kA）以下具有选择性（0：未给定）
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	按部件编号查询制造商表中设备对的选择性和后备保护；添加、替换或删除条目
 Separator: semicolon, comma or tab	分隔符：semicolon, comma 或 tab
+Sets a setting for the project; the project level wins over user, workstation and company	为项目设置一项设置；项目级别优先于用户、工作站和公司级别
 Sets how cross references are shown (only the given settings) and shows the settings	设置交叉引用的显示方式（仅设置给定的项）并显示设置
 Sets how the terminals of a jumper are bridged	设置跳线的端子桥接方式
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	设置未选择端接方式的导线端如何处理：使用冷压端子或剥线，两根导线共用一个连接点时使用双线管型端子
@@ -928,6 +932,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	设置项目文本某一行的翻译（空则将其移除）
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	设置没有定义电位的网络的导线颜色和截面积（空 = 无）
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	设置离开机柜且找不到空闲密封接头的电缆是否获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部（默认开启）
+Settings levels	设置级别
+Settings of the project resolved through the program default, company, workstation, user and project levels	通过程序默认值、公司、工作站、用户和项目级别确定的项目设置
 Share of the capacity kept free in percent	保留的容量比例（百分比）
 Shield connected at: both, first, second or none	屏蔽连接位置：both、first、second 或 none
 Shift downwards in mm	向下偏移 (mm)
@@ -942,6 +948,7 @@ Shortest straight length next to a bend	折弯旁的最短直线长度
 Show as \"Name: value\"	以 \"名称：值\" 形式显示
 Show the content	显示内容
 Shows a property as a text beside a symbol	将属性以文本形式显示在符号旁
+Shows a setting, the level it resolves from and the value at each level	显示一项设置、其来源级别以及各级别的值
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	显示端子排：按端子排顺序列出端子（含层、跳线和目标）、导轨上的端子块和跳线
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	显示页面上导线如何交叉和连接，以及移动项目时是否重新布线其连接，并更改给定的值
 Shows or changes the machining strategy and which machine makes which face	显示或更改加工策略以及哪台机器加工哪个面
@@ -1076,6 +1083,7 @@ The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
 The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	拐角的两个分支，垂直和水平，例如 down left（默认：按该处的连接线，否则 down right）
 The value must be a number	值必须是数字
+The value; empty removes the project's value	值；留空则删除项目的值
 The width factor must be from 0.1 to 10	宽度系数必须在 0.1 到 10 之间
 The wire has no length	连接没有长度
 The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horizontal
@@ -1154,7 +1162,6 @@ Unknown prompt: {}	未知提示词：{}
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown segment: {}	未知布线段：{}
 Unknown separator: {}	未知分隔符：{}
-Unknown setting: {}	未知设置：{}
 Unknown shield ends: {}	未知屏蔽端：{}
 Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）
 Unknown side {} (socket or pin)	未知的侧 {}（socket 或 pin）

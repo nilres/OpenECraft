@@ -507,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Listar rapport
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listar skåplayoutens dragna ledningar som en inkopplingschecklista med ändbehandling, status och förlopp
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Listar segmenten i trädordning med struktur, planerad effekt och de planerade apparaterna med deras status i kretsschemat
+Lists the settings with their value and the level it comes from	Listar inställningarna med deras värde och nivån det kommer från
 Lists the simulation scenarios of the project with their steps	Listar projektets simuleringsscenarier med deras steg
 Lists the source and target languages of the project texts with the number of untranslated lines	Listar käll- och målspråken för projekttexterna med antalet oöversatta rader
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listar strukturhanteringen: sidornas aspekter, definierade och använda beteckningar, arbetsområden
@@ -687,6 +688,7 @@ Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändr
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
 Only the pages of this work area (list_structure)	Endast sidorna i det här arbetsområdet (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Bara inställningarna som kommer från denna nivå: default, company, workstation, user eller project
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
@@ -863,6 +865,7 @@ Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar
 Removes the definition of a structure identifier (pages and devices keep it)	Tar bort definitionen av en strukturbeteckning (sidor och apparater behåller den)
 Removes the machine from the project	Tar bort maskinen från projektet
+Removes the project's value, so the setting resolves from the level above	Tar bort projektets värde, så att inställningen kommer från nivån ovanför
 Removes the rule	Tar bort regeln
 Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarkeringarna för ledningar som inte längre finns
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
@@ -911,6 +914,7 @@ Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgrä
 Selective up to this short-circuit current in kA (0: not given)	Selektiv upp till den här kortslutningsströmmen i kA (0: inte angiven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet och back-up-skydd för apparatpar från tillverkarnas tabeller, efter artikelnummer; lägger till, ersätter eller tar bort en post
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
+Sets a setting for the project; the project level wins over user, workstation and company	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
 Sets how the terminals of a jumper are bridged	Anger hur plintarna i en bygel byglas
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Anger hur ledningsändar utan vald avslutning avslutas: med ändhylsor eller avskalade, och med dubbla ändhylsor där två ledare delar en anslutningspunkt
@@ -936,6 +940,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Anger översättningen av en rad i projekttexterna (tom tar bort den)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Anger ledarfärg och tvärsnitt för nät utan definierad potential (tomt = ingen)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Anger om en kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen (på som standard)
+Settings levels	Inställningsnivåer
+Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets inställningar, bestämda via nivåerna programmets standard, företag, arbetsstation, användare och projekt
 Share of the capacity kept free in percent	Andel av kapaciteten som hålls ledig, i procent
 Shield connected at: both, first, second or none	Skärm ansluten vid: both, first, second eller none
 Shift downwards in mm	Förskjutning nedåt i mm
@@ -950,6 +956,7 @@ Shortest straight length next to a bend	Kortaste raka längd intill en bockning
 Show as \"Name: value\"	Visa som \"Namn: värde\"
 Show the content	Visa innehållet
 Shows a property as a text beside a symbol	Visar en egenskap som text bredvid en symbol
+Shows a setting, the level it resolves from and the value at each level	Visar en inställning, nivån den kommer från och värdet på varje nivå
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Visar en plintrad: plintar i plintradsordning med våning, bygel och mål, blocken på skenan och byglarna
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Visar hur ledningar korsar och förbinds på sidorna och om flyttade objekt får sina förbindelser dragna på nytt, och ändrar de angivna värdena
 Shows or changes the machining strategy and which machine makes which face	Visar eller ändrar bearbetningsstrategin och vilken maskin som tillverkar vilken yta
@@ -1084,6 +1091,7 @@ The text height must be at least 0.5 mm	Texthöjden måste vara minst 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Tiden för en rörelse måste ligga mellan 0,01 och 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Ett hörns två armar, lodrät och vågrät, t.ex. down left (standard: efter ledarna där, annars down right)
 The value must be a number	Värdet måste vara ett tal
+The value; empty removes the project's value	Värdet; tomt tar bort projektets värde
 The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 10
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal
@@ -1162,7 +1170,6 @@ Unknown prompt: {}	Okänd prompt: {}
 Unknown segment kind: {}	Okänd avsnittstyp: {}
 Unknown segment: {}	Okänt avsnitt: {}
 Unknown separator: {}	Okänd avgränsare: {}
-Unknown setting: {}	Okänd inställning: {}
 Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Okänd sida {} (socket eller pin)

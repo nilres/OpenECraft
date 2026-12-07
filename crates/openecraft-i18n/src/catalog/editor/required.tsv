@@ -1082,6 +1082,7 @@ Every command of the editor and of the plugins by name	Jeder Befehl des Editors 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jede Verbindung erhält eine Nummer für alle ihre Leitungen; die beiden Seiten einer Klemme sind getrennte Verbindungen.	Chaque liaison reçoit un numéro pour tous ses fils ; les deux côtés d'une borne sont des liaisons distinctes.	Cada conexión recibe un número para todos sus hilos; los dos lados de un borne son conexiones distintas.
 Every group on pages of its own	Jede Gruppe auf eigenen Seiten	Chaque groupe sur ses propres pages	Cada grupo en sus propias páginas
 Every item of the scope that meets the conditions must meet the requirement.	Jedes Element des Bereichs, das die Bedingungen erfüllt, muss die Anforderung erfüllen.	Chaque élément de la portée qui remplit les conditions doit remplir l'exigence.	Cada elemento del ámbito que cumple las condiciones debe cumplir el requisito.
+Every project without a value of its own takes this one	Jedes Projekt ohne eigenen Wert übernimmt diesen	Chaque projet sans valeur propre prend celle-ci	Cada proyecto sin valor propio toma este
 Every request of the assistant is one undo step	Jede Anfrage des Assistenten ist ein Rückgängig-Schritt	Chaque requête de l'assistant est une étape d'annulation	Cada solicitud del asistente es un paso de deshacer
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jedes Werkzeug ist ein Fenster: seine Registerkarte neben die Seite, zu den Navigatoren oder als eigenes Fenster ziehen.	Chaque outil est un panneau : faites glisser son onglet à côté de la page, dans les navigateurs ou hors de la fenêtre.	Cada herramienta es un panel: arrastre su pestaña junto a la página, a los navegadores o fuera como ventana.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jede Leitung zwischen zwei Anschlüssen erhält eine eigene Nummer, z. B. für vorkonfektionierte Leitungen: Eine Verbindung von A über B nach C erhält zwei.	Chaque fil entre deux points de raccordement reçoit son propre numéro, p. ex. pour des fils précoupés : une liaison bouclée de A par B vers C en reçoit deux.	Cada hilo entre dos puntos de conexión recibe su propio número, p. ej. para hilos precortados: una conexión puenteada de A por B a C recibe dos.
@@ -1246,9 +1247,11 @@ From the left end	Vom linken Ende	Depuis l'extrémité gauche	Desde el extremo i
 From the lowest level up to the next one; move it to its place in the building's floor plan	Von der untersten Ebene hinauf zur nächsten; an ihren Platz im Grundriss des Gebäudes verschieben	Du niveau le plus bas au suivant ; déplacez-le à sa place dans le plan du bâtiment	Desde el nivel más bajo hasta el siguiente; muévala a su lugar en la planta del edificio
 From the part data	Aus den Artikeldaten	Des données de l'article	De los datos del artículo
 From the schematic: the devices behind each protective device, their connections and cables; the lengths of the 3D routes.	Aus dem Schaltplan: die Betriebsmittel hinter jedem Schutzorgan, ihre Verbindungen und Kabel; die Längen der 3D-Wege.	Du schéma : les appareils derrière chaque appareil de protection, leurs connexions et câbles ; les longueurs des tracés 3D.	Del esquema: los dispositivos detrás de cada dispositivo de protección, sus conexiones y cables; las longitudes de los recorridos 3D.
+From the settings of this computer	Aus den Einstellungen dieses Computers	Des paramètres de cet ordinateur	De la configuración de este equipo
 From the supply	Ab Einspeisung	Depuis l'alimentation	Desde la alimentación
 From the top left corner of the drawing area	Von der linken oberen Ecke des Zeichenbereichs	Depuis le coin supérieur gauche de la zone de dessin	Desde la esquina superior izquierda del área de dibujo
 From – to	Von – bis	De – à	De – a
+From: {}	Aus: {}	Provenance : {}	Procede de: {}
 Full feed-in over a meter of its own	Volleinspeisung über einen eigenen Zähler	Injection totale par un compteur propre	Inyección total por un contador propio
 Full screen	Vollbild	Plein écran	Pantalla completa
 Fullest stretch	Vollster Abschnitt	Tronçon le plus rempli	Tramo más lleno
@@ -2547,6 +2550,7 @@ Reset pane layout	Anordnung der Fenster zurücksetzen	Réinitialiser la disposit
 Reset the ribbon	Menüband zurücksetzen	Réinitialiser le ruban	Restablecer la cinta de opciones
 Reset to automatic placement	Auf automatische Platzierung zurücksetzen	Revenir au placement automatique	Volver a la colocación automática
 Reset to inherited	Auf geerbten Wert zurücksetzen	Rétablir la valeur héritée	Restablecer al valor heredado
+Reset to level above	Auf die Ebene darüber zurücksetzen	Revenir au niveau supérieur	Volver al nivel superior
 Reset to standard	Auf Standard zurücksetzen	Rétablir la valeur standard	Restablecer al estándar
 Restart and update	Neu starten und aktualisieren	Redémarrer et mettre à jour	Reiniciar y actualizar
 Restore	Wiederherstellen	Restaurer	Restaurar
@@ -3342,6 +3346,7 @@ Upload selected part	Gewählten Artikel hochladen	Envoyer l'article sélectionn�
 Upload the current project as a new shared project:	Aktuelles Projekt als neues gemeinsames Projekt hochladen:	Envoyer le projet actuel comme nouveau projet partagé :	Subir el proyecto actual como nuevo proyecto compartido:
 Upload to {}	Hochladen nach {}	Envoyer vers {}	Subir a {}
 Upstream part	Vorgeschalteter Artikel	Article amont	Artículo aguas arriba
+Use as my default	Als meine Vorgabe verwenden	Utiliser comme ma valeur par défaut	Usar como mi valor predeterminado
 Use as project default	Als Projektstandard verwenden	Utiliser par défaut dans le projet	Usar como predeterminado del proyecto
 Use for all pages	Für alle Seiten verwenden	Utiliser pour toutes les pages	Usar para todas las páginas
 Use key	Schlüssel verwenden	Utiliser la clé	Usar la clave

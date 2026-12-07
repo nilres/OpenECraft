@@ -53,3 +53,12 @@ fn the_project_settings_wait_for_a_project() {
     ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
     assert_eq!(app.settings.node, Node::Appearance);
 }
+
+#[test]
+fn setting_row_names_the_origin() {
+    use openecraft_core::settings::SettingLevel;
+    openecraft_i18n::with_lang(Lang::En, || {
+        assert_eq!(origin_text(SettingLevel::User), "From: User");
+        assert_eq!(origin_text(SettingLevel::Default), "From: Program default");
+    });
+}

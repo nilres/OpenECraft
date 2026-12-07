@@ -507,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Felsorolja a k
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Felsorolja a szekrényelrendezés fektetett vezetékeit huzalozási ellenőrzőlistaként végkezeléssel, állapottal és előrehaladással
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Felsorolja a szegmenseket fa sorrendben a struktúrával, a tervezett teljesítménnyel és a tervezett készülékekkel, azok kapcsolási rajzbeli állapotával együtt
+Lists the settings with their value and the level it comes from	Felsorolja a beállításokat az értékükkel és a szinttel, ahonnan az érték származik
 Lists the simulation scenarios of the project with their steps	Felsorolja a projekt szimulációs forgatókönyveit a lépéseikkel
 Lists the source and target languages of the project texts with the number of untranslated lines	Felsorolja a projektszövegek forrás- és célnyelveit a le nem fordított sorok számával
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Felsorolja a struktúrakezelés adatait: az oldalak aspektusai, definiált és használt azonosítók, munkaterületek
@@ -687,6 +688,7 @@ Only list the new tags, change nothing	Csak az új azonosítók listázása, sem
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Csak ezek a típusok, vesszővel elválasztva: page, function_text, text, description
@@ -863,6 +865,7 @@ Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt
 Removes the definition of a structure identifier (pages and devices keep it)	Eltávolítja egy struktúraazonosító definícióját (az oldalak és a készülékek megtartják)
 Removes the machine from the project	Eltávolítja a gépet a projektből
+Removes the project's value, so the setting resolves from the level above	Eltávolítja a projekt értékét, így a beállítás a fölötte lévő szintről származik
 Removes the rule	Eltávolítja a szabályt
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
@@ -911,6 +914,7 @@ Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasz
 Selective up to this short-circuit current in kA (0: not given)	Szelektív eddig a zárlati áramig, kA-ban (0: nincs megadva)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Készülékpárok szelektivitása és tartalékvédelme a gyártói táblázatokból, cikkszám szerint; bejegyzést ad hozzá, cserél le vagy távolít el
 Separator: semicolon, comma or tab	Elválasztó: semicolon, comma vagy tab
+Sets a setting for the project; the project level wins over user, workstation and company	Beállítást ad meg a projekthez; a projekt szintje erősebb a felhasználó, a munkaállomás és a vállalat szintjénél
 Sets how cross references are shown (only the given settings) and shows the settings	Beállítja a kereszthivatkozások megjelenítését (csak a megadott beállításokat), és megjeleníti a beállításokat
 Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áthidalva egy áthidalás sorkapcsai
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton
@@ -936,6 +940,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Beállítja a projektszövegek egy sorának fordítását (üres érték eltávolítja)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Beállítja a definiált potenciál nélküli hálózatok érszínét és keresztmetszetét (üres = nincs)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Beállítja, hogy a szekrényből kilépő kábel, amely nem talál szabad tömszelencét, kapjon-e a méretének megfelelőt: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél (alapértelmezetten be)
+Settings levels	Beállítási szintek
+Settings of the project resolved through the program default, company, workstation, user and project levels	A projekt beállításai a program alapértéke, vállalat, munkaállomás, felhasználó és projekt szinteken át
 Share of the capacity kept free in percent	A kapacitás szabadon tartott része százalékban
 Shield connected at: both, first, second or none	Árnyékolás bekötve: both, first, second vagy none
 Shift downwards in mm	Eltolás lefelé mm-ben
@@ -950,6 +956,7 @@ Shortest straight length next to a bend	Legrövidebb egyenes hossz egy hajlítá
 Show as \"Name: value\"	Megjelenítés \"Név: érték\" formában
 Show the content	Tartalom megjelenítése
 Shows a property as a text beside a symbol	Egy tulajdonságot szövegként jelenít meg egy szimbólum mellett
+Shows a setting, the level it resolves from and the value at each level	Megmutat egy beállítást, a szintet, ahonnan ered, és az értéket minden szinten
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Megjelenít egy sorkapocslécet: a sorkapcsok lécsorrendben szinttel, áthidalással és célokkal, a sínen lévő blokkok és az áthidalások
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Megmutatja, hogyan keresztezik és kapcsolódnak a vezetékek az oldalakon, és hogy az elemek áthelyezése újravezeti-e a kapcsolataikat, és módosítja a megadott értékeket
 Shows or changes the machining strategy and which machine makes which face	Megjeleníti vagy módosítja a megmunkálási stratégiát és azt, hogy melyik gép melyik felületet gyártja
@@ -1084,6 +1091,7 @@ The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-n
 The time of a motion has to be between 0.01 and 3600 s	A mozgás ideje 0,01 és 3600 s között legyen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	A sarok két karja, függőleges és vízszintes, pl. down left (alapértelmezés: az ottani vezetékek szerint, különben down right)
 The value must be a number	Az értéknek számnak kell lennie
+The value; empty removes the project's value	Az érték; üresen a projekt értékét eltávolítja
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
@@ -1162,7 +1170,6 @@ Unknown prompt: {}	Ismeretlen prompt: {}
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
-Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown shield ends: {}	Ismeretlen árnyékolásvégek: {}
 Unknown side of a rack: {} (front or rear)	Ismeretlen rackoldal: {} (front vagy rear)
 Unknown side {} (socket or pin)	Ismeretlen oldal: {} (socket vagy pin)

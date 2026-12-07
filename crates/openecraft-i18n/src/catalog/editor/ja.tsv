@@ -842,6 +842,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
+Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
 Every request of the assistant is one undo step	アシスタントの各リクエストは 1 つの元に戻すステップです
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
@@ -966,8 +967,10 @@ From row to row; 0: free of shade in winter	列から列まで。0：冬に影�
 From the function definition	機能定義から
 From the left end	左端から
 From the part data	部品データから
+From the settings of this computer	このコンピューターの設定から
 From the top left corner of the drawing area	図面領域の左上隅から
 From – to	から – まで
+From: {}	取得元: {}
 Full screen	全画面表示
 Fullest stretch	最大充填区間
 Function definitions	機能定義
@@ -2036,6 +2039,7 @@ Reset all to the defaults	すべて既定値にリセット
 Reset pane layout	パネル配置をリセット
 Reset the ribbon	リボンをリセット
 Reset to automatic placement	自動配置に戻す
+Reset to level above	上のレベルに戻す
 Reset to standard	標準にリセット
 Restart and update	再起動して更新
 Restore	復元
@@ -2667,6 +2671,7 @@ Upload selected part	選択した部品をアップロード
 Upload the current project as a new shared project:	現在のプロジェクトを新しい共有プロジェクトとしてアップロード:
 Upload to {}	{} にアップロード
 Upstream part	上位部品
+Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用

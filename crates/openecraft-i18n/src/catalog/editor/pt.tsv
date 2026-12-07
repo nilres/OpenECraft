@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
+Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every request of the assistant is one undo step	Cada solicitação do assistente é um passo de desfazer
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
@@ -981,8 +982,10 @@ From the 3D routing	Do roteamento 3D
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
 From the part data	Dos dados da peça
+From the settings of this computer	Das configurações deste computador
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
 From – to	De – até
+From: {}	De: {}
 Full screen	Ecrã inteiro
 Fullest stretch	Trecho mais cheio
 Function definitions	Definições de função
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Redefinir tudo para os padrões
 Reset pane layout	Redefinir disposição dos painéis
 Reset the ribbon	Redefinir a faixa de opções
 Reset to automatic placement	Voltar ao posicionamento automático
+Reset to level above	Voltar ao nível acima
 Reset to standard	Redefinir para o padrão
 Restart and update	Reiniciar e atualizar
 Restore	Restaurar
@@ -2711,6 +2715,7 @@ Upload selected part	Enviar peça selecionada
 Upload the current project as a new shared project:	Enviar o projeto atual como um novo projeto compartilhado:
 Upload to {}	Enviar para {}
 Upstream part	Peça a montante
+Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave

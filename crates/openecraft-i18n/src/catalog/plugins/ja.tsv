@@ -500,6 +500,7 @@ Lists the report schemes (named report forms) with their settings	レポート�
 Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	盤レイアウトの配線ルートが設定された電線を、端末処理、状態、進捗付きの配線チェックリストとして一覧表示します
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	セグメントをツリー順に、構造、計画電力、および回路図での状態付きの計画済みデバイスとともに一覧表示します
+Lists the settings with their value and the level it comes from	設定とその値、値の取得元のレベルを一覧表示します
 Lists the simulation scenarios of the project with their steps	プロジェクトのシミュレーションシナリオをステップとともに一覧表示します
 Lists the source and target languages of the project texts with the number of untranslated lines	プロジェクトテキストのソース言語とターゲット言語を、未翻訳の行数と共に一覧表示します
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
@@ -680,6 +681,7 @@ Only list the new tags, change nothing	新しいタグを一覧表示するだ�
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description、property
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
@@ -855,6 +857,7 @@ Removes the bus connection of a port	ポートのバス接続を削除します
 Removes the bus system with its connections	バスシステムをその接続と共に削除します
 Removes the definition of a structure identifier (pages and devices keep it)	構造識別子の定義を削除します (ページとデバイスは識別子を保持します)
 Removes the machine from the project	機械をプロジェクトから削除します
+Removes the project's value, so the setting resolves from the level above	プロジェクトの値を削除し、設定が上のレベルから決まるようにします
 Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
@@ -903,6 +906,7 @@ Segments not to use, comma separated	使用しない区間 (カンマ区切り)
 Selective up to this short-circuit current in kA (0: not given)	この短絡電流 (kA) まで選択遮断 (0: 指定なし)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	メーカーの表に基づくデバイスペアの選択遮断とバックアップ保護 (部品番号ごと)。エントリを追加、置換、または削除します
 Separator: semicolon, comma or tab	区切り文字: semicolon、comma または tab
+Sets a setting for the project; the project level wins over user, workstation and company	プロジェクトの設定を指定します。プロジェクトのレベルはユーザー、ワークステーション、会社より優先されます
 Sets how cross references are shown (only the given settings) and shows the settings	相互参照の表示方法を設定 (指定した設定のみ) し、設定を表示します
 Sets how the terminals of a jumper are bridged	ジャンパーの端子の橋絡方法を設定します
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	端末処理が選ばれていない電線端の処理を設定します: フェルール付きか剥き出しか、2本の電線が接続ポイントを共有する場合はツインフェルール
@@ -928,6 +932,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	プロジェクトテキストの行の翻訳を設定します (空の場合は削除)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	電位が定義されていないネットの電線色と断面積を設定します (空 = なし)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	盤から出て空いているグランドが見つからないケーブルが、そのサイズのグランドを得るかどうかを設定します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面（既定でオン）
+Settings levels	設定レベル
+Settings of the project resolved through the program default, company, workstation, user and project levels	プログラムの既定値、会社、ワークステーション、ユーザー、プロジェクトの各レベルで決まるプロジェクトの設定
 Share of the capacity kept free in percent	空けておく容量の割合 (%)
 Shield connected at: both, first, second or none	シールドの接続先: both、first、second、または none
 Shift downwards in mm	下へのずれ (mm)
@@ -942,6 +948,7 @@ Shortest straight length next to a bend	曲げ部に隣接する最短直線長
 Show as \"Name: value\"	「名前: 値」として表示
 Show the content	内容を表示
 Shows a property as a text beside a symbol	プロパティをシンボルの横にテキストとして表示します
+Shows a setting, the level it resolves from and the value at each level	設定、その取得元のレベル、各レベルの値を表示します
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	端子台を表示します: 端子台の順序の端子 (段、ジャンパー、接続先を含む)、レール上のブロック、ジャンパー
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	ページ上で配線がどのように交差・接続するか、および移動した項目の接続を再配線するかを表示し、指定した値を変更します
 Shows or changes the machining strategy and which machine makes which face	加工方針と、どの面をどの機械で加工するかを表示または変更します
@@ -1076,6 +1083,7 @@ The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上であ�
 The time of a motion has to be between 0.01 and 3600 s	モーションの時間は 0.01 から 3600 s の範囲である必要があります
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	コーナーの2つの側、縦と横（例：down left。既定：その位置の接続線から、なければ down right）
 The value must be a number	値は数値である必要があります
+The value; empty removes the project's value	値。空にするとプロジェクトの値を削除します
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal
@@ -1154,7 +1162,6 @@ Unknown prompt: {}	不明なプロンプト: {}
 Unknown segment kind: {}	不明な区間の種類: {}
 Unknown segment: {}	不明な区間: {}
 Unknown separator: {}	不明な区切り文字: {}
-Unknown setting: {}	不明な設定: {}
 Unknown shield ends: {}	不明なシールド端: {}
 Unknown side of a rack: {} (front or rear)	不明なラックの側: {} (front または rear)
 Unknown side {} (socket or pin)	不明な側 {} (socket または pin)

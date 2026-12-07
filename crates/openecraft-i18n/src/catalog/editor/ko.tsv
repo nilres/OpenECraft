@@ -840,6 +840,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
+Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
 Every request of the assistant is one undo step	어시스턴트의 각 요청은 실행 취소 한 단계입니다
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
@@ -964,8 +965,10 @@ From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 �
 From the function definition	기능 정의에서
 From the left end	왼쪽 끝에서
 From the part data	부품 데이터에서
+From the settings of this computer	이 컴퓨터의 설정에서
 From the top left corner of the drawing area	도면 영역의 왼쪽 위 모서리부터
 From – to	시작 – 끝
+From: {}	출처: {}
 Full screen	전체 화면
 Fullest stretch	가장 많이 찬 구간
 Function definitions	기능 정의
@@ -2033,6 +2036,7 @@ Reset all to the defaults	모두 기본값으로 재설정
 Reset pane layout	창 배치 재설정
 Reset the ribbon	리본 초기화
 Reset to automatic placement	자동 배치로 되돌리기
+Reset to level above	위 수준으로 재설정
 Reset to standard	표준으로 재설정
 Restart and update	다시 시작하여 업데이트
 Restore	복원
@@ -2663,6 +2667,7 @@ Upload selected part	선택한 부품 업로드
 Upload the current project as a new shared project:	현재 프로젝트를 새 공유 프로젝트로 업로드:
 Upload to {}	{}에 업로드
 Upstream part	상위 부품
+Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용

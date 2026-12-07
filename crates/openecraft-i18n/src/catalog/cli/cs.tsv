@@ -236,6 +236,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hledané výrazy, nap�
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Prohledá položky trezoru (číslo, název, revize, stav životního cyklu, číslo artiklu)
 Segment path (default: all segments)	Cesta segmentu (výchozí: všechny segmenty)
 Server URL, e.g. http://127.0.0.1:8090	Adresa URL serveru, např. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Nastaví nastavení pro každý projekt na tomto počítači: v souboru nastavení uživatele, pracovní stanice nebo firmy (OPENECRAFT_COMPANY_SETTINGS); vlastní hodnota projektu má přednost
 Sets the parts server (URL and access token, or user and password) and shows its state	Nastaví server artiklů (URL a přístupový token nebo uživatele a heslo) a zobrazí jeho stav
 Settings scheme file (JSON)	Soubor schématu nastavení (JSON)
 Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it	Zobrazí tabulku (přístroje, spojení, svorky, kabely, konektory, PLC, stránky nebo artikly) s jejími řádky; řádek se mění pomocí jeho klíče
@@ -274,6 +275,7 @@ The parts server has no form library yet	Server dílů zatím nemá knihovnu for
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
+The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
@@ -315,6 +317,7 @@ openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to t
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nZobrazí verzi příkazového řádku (také --version nebo -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo a redo fungují jen v relaci MCP: příkazový řádek otevírá projekt pro každý příkaz znovu
 user or group	user nebo group
+user, workstation or company	user, workstation nebo company
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
 {} is not a device of the circuit	{} není přístrojem obvodu

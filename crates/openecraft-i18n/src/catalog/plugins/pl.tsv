@@ -508,6 +508,7 @@ Lists the report schemes (named report forms) with their settings	Wyświetla lis
 Lists the reports (built-in and of plugins): name for report and title	Wyświetla listę raportów (wbudowanych i z wtyczek): nazwa dla report i tytuł
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Wyświetla poprowadzone przewody zabudowy szafy jako listę kontrolną okablowania z obróbką końców, stanem i postępem
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Wyświetla listę segmentów w kolejności drzewa ze strukturą, zaplanowaną mocą i zaplanowanymi urządzeniami wraz z ich stanem na schemacie
+Lists the settings with their value and the level it comes from	Wyświetla ustawienia z ich wartością i poziomem, z którego pochodzi
 Lists the simulation scenarios of the project with their steps	Wyświetla listę scenariuszy symulacji projektu z ich krokami
 Lists the source and target languages of the project texts with the number of untranslated lines	Wyświetla języki źródłowy i docelowe tekstów projektu z liczbą nieprzetłumaczonych wierszy
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Wyświetla zarządzanie strukturą: aspekty stron, zdefiniowane i używane identyfikatory, obszary robocze
@@ -688,6 +689,7 @@ Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego 
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
 Only shows what would change	Tylko pokazuje, co zostałoby zmienione
 Only the pages of this work area (list_structure)	Tylko strony tego obszaru roboczego (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Tylko ustawienia pochodzące z tego poziomu: default, company, workstation, user lub project
 Only these identifying letters (separated by commas, e.g. K,Q)	Tylko te litery kodu (rozdzielone przecinkami, np. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Tylko te rodzaje, rozdzielone przecinkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Tylko te rodzaje, rozdzielone przecinkami: page, function_text, text, description
@@ -864,6 +866,7 @@ Removes the bus connection of a port	Usuwa połączenie magistrali portu
 Removes the bus system with its connections	Usuwa system magistrali wraz z jego połączeniami
 Removes the definition of a structure identifier (pages and devices keep it)	Usuwa definicję identyfikatora struktury (strony i urządzenia go zachowują)
 Removes the machine from the project	Usuwa maszynę z projektu
+Removes the project's value, so the setting resolves from the level above	Usuwa wartość projektu, więc ustawienie pochodzi z poziomu wyżej
 Removes the rule	Usuwa regułę
 Removes the wiring marks of wires that no longer exist	Usuwa znaczniki okablowania przewodów, które już nie istnieją
 Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszystkimi jego funkcjami
@@ -912,6 +915,7 @@ Segments not to use, comma separated	Odcinki, których nie należy używać, roz
 Selective up to this short-circuit current in kA (0: not given)	Selektywny do tego prądu zwarciowego w kA (0: nie podano)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektywność i ochrona wsteczna par urządzeń z tabel producentów, według numeru artykułu; dodaje, zastępuje lub usuwa wpis
 Separator: semicolon, comma or tab	Separator: semicolon, comma lub tab
+Sets a setting for the project; the project level wins over user, workstation and company	Ustawia ustawienie dla projektu; poziom projektu ma pierwszeństwo przed użytkownikiem, stanowiskiem i firmą
 Sets how cross references are shown (only the given settings) and shows the settings	Ustawia sposób wyświetlania odsyłaczy (tylko podane ustawienia) i wyświetla ustawienia
 Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zacisków mostka
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Określa zakończenie końców przewodów bez wybranego zakończenia: z tulejkami lub gołe, oraz z tulejkami podwójnymi tam, gdzie dwa przewody dzielą punkt połączenia
@@ -937,6 +941,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Ustawia tłumaczenie wiersza tekstów projektu (puste je usuwa)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Ustawia kolor i przekrój przewodów sieci bez zdefiniowanego potencjału (pusty = brak)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Ustawia, czy kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie (domyślnie włączone)
+Settings levels	Poziomy ustawień
+Settings of the project resolved through the program default, company, workstation, user and project levels	Ustawienia projektu ustalane przez poziomy: domyślne programu, firma, stanowisko, użytkownik i projekt
 Share of the capacity kept free in percent	Część pojemności pozostawiona wolna w procentach
 Shield connected at: both, first, second or none	Ekran podłączony na: both, first, second lub none
 Shift downwards in mm	Przesunięcie w dół w mm
@@ -951,6 +957,7 @@ Shortest straight length next to a bend	Najkrótsza prosta długość obok gięc
 Show as \"Name: value\"	Pokaż jako \"Nazwa: wartość\"
 Show the content	Pokaż zawartość
 Shows a property as a text beside a symbol	Wyświetla właściwość jako tekst obok symbolu
+Shows a setting, the level it resolves from and the value at each level	Pokazuje ustawienie, poziom, z którego wynika, i wartość na każdym poziomie
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Wyświetla listwę zaciskową: zaciski w kolejności listwy z piętrem, mostkiem i celami, bloki na szynie oraz mostki
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Pokazuje, jak przewody krzyżują się i łączą na stronach oraz czy przesuwanie elementów prowadzi ich połączenia na nowo, i zmienia podane wartości
 Shows or changes the machining strategy and which machine makes which face	Wyświetla lub zmienia strategię obróbki oraz przypisanie maszyn do powierzchni
@@ -1085,6 +1092,7 @@ The text height must be at least 0.5 mm	Wysokość tekstu musi wynosić co najmn
 The time of a motion has to be between 0.01 and 3600 s	Czas ruchu musi mieścić się w zakresie od 0,01 do 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Dwa ramiona narożnika, pionowe i poziome, np. down left (domyślnie: według przewodów w tym miejscu, inaczej down right)
 The value must be a number	Wartość musi być liczbą
+The value; empty removes the project's value	Wartość; pusta usuwa wartość projektu
 The width factor must be from 0.1 to 10	Współczynnik szerokości musi wynosić od 0,1 do 10
 The wire has no length	Połączenie nie ma długości
 The wire that jumps: vertical or horizontal	Przewód, który przeskakuje: vertical lub horizontal
@@ -1165,7 +1173,6 @@ Unknown prompt: {}	Nieznany prompt: {}
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
 Unknown segment: {}	Nieznany odcinek: {}
 Unknown separator: {}	Nieznany separator: {}
-Unknown setting: {}	Nieznane ustawienie: {}
 Unknown shield ends: {}	Nieznane końce ekranu: {}
 Unknown side of a rack: {} (front or rear)	Nieznana strona szafy rack: {} (front lub rear)
 Unknown side {} (socket or pin)	Nieznana strona {} (socket lub pin)

@@ -315,6 +315,7 @@ No grants: users have the rights of their role	付与なし: ユーザーには�
 No groups	グループがありません
 No open sessions	開いているセッションはありません
 No projects found	プロジェクトが見つかりません
+No settings file for the level {}	レベル {} の設定ファイルがありません
 No users	ユーザーがいません
 Nobody works on a project	プロジェクトで作業しているユーザーはいません
 Non-return valves	チェック弁

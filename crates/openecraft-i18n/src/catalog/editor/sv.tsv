@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Alla kommandon i redigeraren och i plugins efter namn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
+Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every request of the assistant is one undo step	Varje förfrågan från assistenten är ett ångringssteg
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
@@ -981,8 +982,10 @@ From the 3D routing	Från 3D-dragningen
 From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
 From the part data	Från artikeldata
+From the settings of this computer	Från den här datorns inställningar
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
 From – to	Från – till
+From: {}	Från: {}
 Full screen	Helskärm
 Fullest stretch	Fullaste sträcka
 Function definitions	Funktionsdefinitioner
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Återställ alla till standardvärdena
 Reset pane layout	Återställ panellayout
 Reset the ribbon	Återställ menyfliksområdet
 Reset to automatic placement	Återställ automatisk placering
+Reset to level above	Återställ till nivån ovanför
 Reset to standard	Återställ till standard
 Restart and update	Starta om och uppdatera
 Restore	Återställ
@@ -2711,6 +2715,7 @@ Upload selected part	Ladda upp markerad artikel
 Upload the current project as a new shared project:	Ladda upp det aktuella projektet som ett nytt delat projekt:
 Upload to {}	Ladda upp till {}
 Upstream part	Överordnad artikel
+Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel

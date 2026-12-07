@@ -41,6 +41,9 @@ pub struct SettingsScheme {
     /// The default layer of each kind of object.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub default_layers: Option<DefaultLayers>,
+    /// The project's values of the settings (`crate::settings`), by key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub settings: Option<BTreeMap<String, String>>,
 }
 
 /// The settings of the project as a scheme file (JSON).
@@ -50,7 +53,8 @@ pub fn export(prj: &Project) -> String {
         potentials: Some(prj.potentials.clone()),
         wire_defaults: Some(prj.wire_defaults.clone()),
         wire_colors: Some(prj.wire_colors),
-        wire_settings: Some(prj.wire_settings.clone()),
+        // The settings of older versions are in `settings`.
+        wire_settings: Some(WireSettings { warn_moved: false, ..prj.wire_settings.clone() }),
         marking: Some(prj.marking.clone()),
         fluid: Some(prj.fluid.clone()),
         cross_references: Some(prj.xref.clone()),
@@ -58,6 +62,7 @@ pub fn export(prj: &Project) -> String {
         message_levels: Some(prj.check_settings.levels.clone()),
         layers: Some(prj.layers.clone()),
         default_layers: Some(prj.default_layers.clone()),
+        settings: Some(crate::settings::project_values(prj)),
     };
     serde_json::to_string_pretty(&s).unwrap_or_default()
 }
@@ -94,7 +99,11 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         taken.push(tr_const!("Wire colours"));
     }
     if let Some(v) = s.wire_settings {
+        let warn_moved = v.warn_moved;
         prj.wire_settings = v;
+        if warn_moved {
+            crate::settings::set(prj, crate::settings::WARN_MOVED, "true")?;
+        }
         taken.push(tr_const!("Wire crossings and connections"));
     }
     if let Some(v) = s.marking {
@@ -130,6 +139,13 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
     }
     if let Some(v) = s.default_layers {
         prj.default_layers = v;
+    }
+    // After the wire settings: a value of the file wins over the field of older versions.
+    if let Some(v) = s.settings.filter(|v| !v.is_empty()) {
+        for (key, value) in v {
+            crate::settings::set(prj, &key, &value)?;
+        }
+        taken.push(tr_const!("Settings"));
     }
     Ok(taken)
 }

@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Każde polecenie edytora i wtyczek według nazwy
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
+Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
 Every request of the assistant is one undo step	Każde żądanie asystenta to jeden krok cofania
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Każdy przewód między dwoma punktami połączenia otrzymuje własny numer, np. dla przewodów przyciętych wstępnie: połączenie z A przez B do C otrzymuje dwa.
@@ -981,8 +982,10 @@ From the 3D routing	Z trasowania 3D
 From the function definition	Z definicji funkcji
 From the left end	Od lewego końca
 From the part data	Z danych artykułu
+From the settings of this computer	Z ustawień tego komputera
 From the top left corner of the drawing area	Od lewego górnego rogu obszaru rysunku
 From – to	Od – do
+From: {}	Z: {}
 Full screen	Pełny ekran
 Fullest stretch	Najbardziej wypełniony odcinek
 Function definitions	Definicje funkcji
@@ -2072,6 +2075,7 @@ Reset all to the defaults	Przywróć wszystkie ustawienia domyślne
 Reset pane layout	Resetuj układ paneli
 Reset the ribbon	Przywróć wstążkę
 Reset to automatic placement	Przywróć automatyczne rozmieszczenie
+Reset to level above	Przywróć z poziomu wyżej
 Reset to standard	Przywróć standard
 Restart and update	Uruchom ponownie i zaktualizuj
 Restore	Przywróć
@@ -2713,6 +2717,7 @@ Upload selected part	Prześlij wybrany artykuł
 Upload the current project as a new shared project:	Prześlij bieżący projekt jako nowy projekt współdzielony:
 Upload to {}	Przekaż do {}
 Upstream part	Artykuł nadrzędny
+Use as my default	Użyj jako mojego domyślnego
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza

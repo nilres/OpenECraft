@@ -853,6 +853,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Будь-яка команда редактора та плагінів за назвою
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Кожне з’єднання отримує один номер для всіх своїх проводів; дві сторони клеми – окремі з’єднання.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
+Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every request of the assistant is one undo step	Кожен запит помічника – один крок скасування
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
@@ -980,8 +981,10 @@ From the 3D routing	З 3D-трасування
 From the function definition	З визначення функції
 From the left end	Від лівого кінця
 From the part data	З даних виробу
+From the settings of this computer	З налаштувань цього комп'ютера
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
 From – to	Від – до
+From: {}	З: {}
 Full screen	Повноекранний режим
 Fullest stretch	Найбільш заповнена ділянка
 Function definitions	Визначення функцій
@@ -2070,6 +2073,7 @@ Reset all to the defaults	Скинути все до стандартних зн
 Reset pane layout	Скинути розташування панелей
 Reset the ribbon	Скинути стрічку
 Reset to automatic placement	Повернути автоматичне розміщення
+Reset to level above	Скинути до рівня вище
 Reset to standard	Скинути до стандартних
 Restart and update	Перезапустити й оновити
 Restore	Відновити
@@ -2710,6 +2714,7 @@ Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:
 Upload to {}	Передати в {}
 Upstream part	Попередній виріб
+Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ

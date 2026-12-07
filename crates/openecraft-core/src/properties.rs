@@ -374,6 +374,7 @@ pub fn builtin() -> &'static [PropDef] {
                 read_only: r.read_only,
                 field: r.field,
                 fallback: r.fallback.into(),
+                setting: r.setting,
                 ..Default::default()
             })
             .collect()
@@ -1137,6 +1138,8 @@ enum Level {
     Page,
     /// Value set for the whole project.
     Project,
+    /// A setting's value of the user, the workstation or the company (`crate::settings`).
+    Outer,
     /// Default of the property definition.
     Default,
 }
@@ -1144,17 +1147,19 @@ enum Level {
 /// The order in which the levels are asked; fixed here, data cannot change it. The slot
 /// of the region (2.37) is added when regions exist. The symbol stays before the part,
 /// as the function definition's defaults always were. No built-in property reads the
-/// device or the page level yet.
-const CHAIN: [Level; 7] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Default];
+/// device or the page level yet. Only a setting is asked at the outer levels.
+const CHAIN: [Level; 8] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
 
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
+        Level::Own if d.setting => stored(prj, obj, key).map(|v| v.into_owned()).or_else(|| crate::settings::legacy(prj, key)),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
+        Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
-        Level::Model | Level::Device | Level::Page | Level::Part => None,
+        Level::Model | Level::Device | Level::Page | Level::Part | Level::Outer => None,
     }
 }
 
@@ -1259,6 +1264,10 @@ pub enum Origin {
     Page,
     /// From the value set for the project.
     Project,
+    /// A setting from the levels of this computer (`crate::settings`).
+    User,
+    Workstation,
+    Company,
     /// From the definition's default.
     Default,
 }
@@ -1276,6 +1285,11 @@ pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
         Level::Part => Origin::Part,
         Level::Page => Origin::Page,
         Level::Project => Origin::Project,
+        Level::Outer => match crate::settings::outer(key).map(|(_, l)| l) {
+            Some(crate::settings::SettingLevel::Workstation) => Origin::Workstation,
+            Some(crate::settings::SettingLevel::Company) => Origin::Company,
+            _ => Origin::User,
+        },
         Level::Default => Origin::Default,
     }
 }
@@ -1312,6 +1326,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     }
     if d.field {
         return set_field(prj, obj, key, &v);
+    }
+    if d.setting {
+        crate::settings::clear_legacy(prj, key);
     }
     let missing = tr_fmt!("No such object: {}", obj.title(prj));
     if rows_backed(&d) {

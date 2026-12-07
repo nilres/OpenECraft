@@ -78,6 +78,7 @@ pub mod parts;
 pub mod nailboard;
 pub mod page_select;
 pub mod preplanning;
+pub mod settings;
 pub mod settings_scheme;
 pub mod pdf_comments;
 pub mod pinout;

@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
+Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every request of the assistant is one undo step	Elke aanvraag van de assistent is één stap ongedaan maken
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
@@ -981,8 +982,10 @@ From the 3D routing	Uit de 3D-routering
 From the function definition	Uit de functiedefinitie
 From the left end	Vanaf het linkeruiteinde
 From the part data	Uit de artikelgegevens
+From the settings of this computer	Uit de instellingen van deze computer
 From the top left corner of the drawing area	Vanaf de linkerbovenhoek van het tekengebied
 From – to	Van – tot
+From: {}	Van: {}
 Full screen	Volledig scherm
 Fullest stretch	Volste gedeelte
 Function definitions	Functiedefinities
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Alles terugzetten naar de standaardwaarden
 Reset pane layout	Indeling van de deelvensters herstellen
 Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing
+Reset to level above	Terugzetten naar het niveau erboven
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
 Restore	Herstellen
@@ -2711,6 +2715,7 @@ Upload selected part	Geselecteerd artikel uploaden
 Upload the current project as a new shared project:	Het huidige project uploaden als nieuw gedeeld project:
 Upload to {}	Uploaden naar {}
 Upstream part	Voorgeschakeld artikel
+Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken

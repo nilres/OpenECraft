@@ -23,10 +23,12 @@ pub(super) struct Row {
     pub field: bool,
     /// Property of the same object used while no value is set (e.g. part data).
     pub fallback: &'static str,
+    /// A setting (`crate::settings`): also resolved through the company, workstation and user levels.
+    pub setting: bool,
 }
 
 const fn r(key: &'static str, name: &'static str, class: ObjectClass, group: Group, ty: DataType, unit: &'static str) -> Row {
-    Row { key, name, class, group, ty, unit, choices: &[], indices: 0, read_only: false, field: false, fallback: "" }
+    Row { key, name, class, group, ty, unit, choices: &[], indices: 0, read_only: false, field: false, fallback: "", setting: false }
 }
 
 impl Row {
@@ -48,6 +50,10 @@ impl Row {
     }
     const fn or(mut self, fallback: &'static str) -> Row {
         self.fallback = fallback;
+        self
+    }
+    const fn setting(mut self) -> Row {
+        self.setting = true;
         self
     }
 }
@@ -564,4 +570,5 @@ pub(super) const ROWS: &[Row] = &[
     r("device.board_overview", tr_const!("Distribution board overview"), Device, General, Choice, "").of(&["Show", "Hide"]),
     r("device.bounce_time", tr_const!("Bounce time"), Device, Contacts, Real, "ms"),
     r("device.runup_time", tr_const!("Run-up time"), Device, Motor, Real, "s"),
+    r("project.warn_moved", tr_const!("Warn about lines left by a move"), Project, General, Bool, "").setting(),
 ];

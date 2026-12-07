@@ -45,6 +45,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Niveaux de paramètres** : un paramètre provient de la valeur par défaut du programme,
+  de l'entreprise, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
+  précis l'emporte. `list_settings` liste les paramètres avec leur valeur et le niveau dont
+  elle provient (`--level user`), `get_setting --key warn_moved` montre la valeur à chaque
+  niveau, `set_setting --key warn_moved --value true` définit la valeur du projet et
+  `reset_setting` la supprime, le niveau supérieur compte alors de nouveau.
+  `set_setting_level --level user|workstation|company` écrit un fichier de cet ordinateur :
+  `settings/user.json` dans le dossier de données de l'utilisateur,
+  `settings/workstation.json` dans son dossier de données local, et pour l'entreprise le
+  fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
+  lisent au démarrage, le projet ne les enregistre jamais. Le premier paramètre est
+  `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
+  déplacés) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  seuls la valeur par défaut du programme et le projet comptent.
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
   le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`
   et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page et calque dans `library/general/<kind>/`). Indiquez un

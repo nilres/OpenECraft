@@ -27,7 +27,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // server, Autodesk Vault, undo, the registry of the plugins); everything else is a
     // plugin command.
     // 106: `new_project_id` writes the manifest of the project folder.
-    assert!(all().count() <= 106, "the project commands are plugin commands: {}", all().count());
+    // 107: `set_setting_level` writes a settings file of this computer.
+    assert!(all().count() <= 107, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

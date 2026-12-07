@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Tutti i comandi dell'editor e dei plugin per nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
+Every project without a value of its own takes this one	Ogni progetto senza un valore proprio usa questo
 Every request of the assistant is one undo step	Ogni richiesta dell'assistente è un passaggio di annullamento
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
@@ -981,8 +982,10 @@ From the 3D routing	Dal percorso 3D
 From the function definition	Dalla definizione di funzione
 From the left end	Dall'estremità sinistra
 From the part data	Dai dati articolo
+From the settings of this computer	Dalle impostazioni di questo computer
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
 From – to	Da – a
+From: {}	Da: {}
 Full screen	Schermo intero
 Fullest stretch	Tratto più pieno
 Function definitions	Definizioni di funzione
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Ripristina tutto ai valori predefiniti
 Reset pane layout	Reimposta disposizione dei riquadri
 Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
+Reset to level above	Ripristina dal livello superiore
 Reset to standard	Ripristina standard
 Restart and update	Riavvia e aggiorna
 Restore	Ripristina
@@ -2711,6 +2715,7 @@ Upload selected part	Carica articolo selezionato
 Upload the current project as a new shared project:	Carica il progetto corrente come nuovo progetto condiviso:
 Upload to {}	Carica in {}
 Upstream part	Articolo a monte
+Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave

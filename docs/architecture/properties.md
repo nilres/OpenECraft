@@ -63,7 +63,8 @@ Rules:
   | 5 | Part | The part's value |
   | 6 | Page | The page's value |
   | 7 | Project | The project's value |
-  | 8 | Default | The definition's default |
+  | 8 | Outer | Settings only ([storage.md](storage.md#settings-and-maintenance)): the user's, the workstation's, then the company's value |
+  | 9 | Default | The definition's default: the program default of a setting |
 
 - **Short names.** A short name such as `rated_voltage` is found among the properties of the object's kind; the full
   name is needed only where two namespaces use the same short name.

@@ -290,6 +290,18 @@ record**, stored with the project and shared in a session; the other levels are 
 and the workstation's profile, the master library), never part of it. A setting shows the level it comes from and
 can be reset to the level above ([E-01-010](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/01-project.md)).
 
+**Built (3.23, part 1).** `openecraft_core::settings`: a setting is a built-in property of the project marked as one
+(`PropDef::setting`); the project level is its own value (`info.properties`), the levels of this computer are JSON
+files of key and value (user: `settings/user.json` in the data folder, workstation: `settings/workstation.json` in the
+local data folder, company: the file `OPENECRAFT_COMPANY_SETTINGS` names, until master libraries bring the
+`schemes/settings` item), read by the editor and the command line at start and never saved in the project. They
+take the slot `Outer` of the resolution order ([properties.md](properties.md#property-definitions)); the browser has only
+the program default and the project. Commands `list_settings`, `get_setting`, `set_setting`, `reset_setting`, the tool
+`set_setting_level`. The first setting is `project.warn_moved` (1.25); its old field `wire_settings.warn_moved`
+is read while the project has no value and cleared when the setting is written, nothing is written when a project
+is opened. The other settings move by the same recipe: a row of `properties/builtin.rs` marked `.setting()`, a line
+in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`.
+
 - **Schemes.** A settings scheme is a `schemes/settings` item holding values for a set of settings; applying one is a
   batch that sets those properties. Comparison schemes for settings ([queries.md](queries.md#comparison)) read the
   same properties.

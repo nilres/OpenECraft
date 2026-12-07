@@ -854,6 +854,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Alle kommandoer i editoren og i plugins efter navn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Hver forbindelse får ét nummer for alle sine ledninger; de to sider af en klemme er separate forbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
+Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every request of the assistant is one undo step	Hver anmodning fra assistenten er ét fortryd-trin
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Hver ledning mellem to tilslutningspunkter får sit eget nummer, f.eks. til forafkortede ledninger: en forbindelse fra A over B til C får to.
@@ -981,8 +982,10 @@ From the 3D routing	Fra 3D-føringen
 From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
 From the part data	Fra artikeldata
+From the settings of this computer	Fra denne computers indstillinger
 From the top left corner of the drawing area	Fra tegneområdets øverste venstre hjørne
 From – to	Fra – til
+From: {}	Fra: {}
 Full screen	Fuld skærm
 Fullest stretch	Fyldeste strækning
 Function definitions	Funktionsdefinitioner
@@ -2071,6 +2074,7 @@ Reset all to the defaults	Nulstil alle til standarderne
 Reset pane layout	Nulstil panelarrangement
 Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering
+Reset to level above	Nulstil til niveauet ovenover
 Reset to standard	Nulstil til standard
 Restart and update	Genstart og opdater
 Restore	Gendan
@@ -2711,6 +2715,7 @@ Upload selected part	Upload valgt artikel
 Upload the current project as a new shared project:	Upload det aktuelle projekt som et nyt delt projekt:
 Upload to {}	Upload til {}
 Upstream part	Forankoblet artikel
+Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle

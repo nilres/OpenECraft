@@ -9,10 +9,13 @@ fn settings_go_from_one_project_to_another() {
     a.wire_settings.reroute = true;
     a.marking.wire_material = "SHOP.WIRE".into();
     a.check_settings.disabled.push("cables".into());
+    crate::settings::set(&mut a, crate::settings::WARN_MOVED, "true").unwrap();
     let json = export(&a);
     let mut b = crate::model::Project::default();
     let taken = apply(&mut b, &json).unwrap();
-    assert_eq!(taken.len(), 11);
+    assert_eq!(taken.len(), 12);
+    assert_eq!(crate::settings::project_values(&b), crate::settings::project_values(&a));
+    assert!(crate::settings::get_bool(&b, crate::settings::WARN_MOVED));
     assert_eq!(b.potentials, a.potentials);
     assert_eq!(b.wire_numbering, a.wire_numbering);
     assert!(b.wire_colors);
@@ -60,4 +63,12 @@ fn layers_go_to_another_project_with_their_settings() {
     let mut c = Project::default();
     apply(&mut c, &export(&a)).unwrap();
     assert_eq!(c.layers, a.layers);
+}
+
+#[test]
+fn the_warning_of_an_older_scheme_file_becomes_the_setting() {
+    let mut b = demo_project();
+    apply(&mut b, r#"{ "wire_settings": { "warn_moved": true } }"#).unwrap();
+    assert!(!b.wire_settings.warn_moved);
+    assert_eq!(crate::settings::project_values(&b).get(crate::settings::WARN_MOVED).map(String::as_str), Some("true"));
 }

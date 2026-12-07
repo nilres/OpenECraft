@@ -934,6 +934,7 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
                     Origin::FunctionDefinition => r.on_hover_text(tr("From the function definition")),
                     Origin::Part => r.on_hover_text(tr("From the part data")),
                     Origin::Project => r.on_hover_text(tr("Set for the project")),
+                    Origin::User | Origin::Workstation | Origin::Company => r.on_hover_text(tr("From the settings of this computer")),
                     Origin::Default => r.on_hover_text(tr("Default of the definition")),
                     _ => r,
                 };
