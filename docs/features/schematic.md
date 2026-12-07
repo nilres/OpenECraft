@@ -162,6 +162,10 @@ name of another page (a top-level page `19` beside `1.4.19`). *Default for new
 projects* below the page setting is a user setting: the page naming of the projects
 created with *New project* (a project template carries its own).
 
+PLC inputs and outputs refer to the main function of their card, the PLC box or black
+box with the same tag (`/2.1`), and that main function lists them, as a main function
+lists its contacts; points without such a box refer to nothing.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with
@@ -300,7 +304,9 @@ polygons (width, colour, dashed, filled), dimensions (aligned / horizontal / ver
 scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
 (navigator › Layers): visible, locked, printed, colour, line type, line weight, text height,
 bold / italic, transparency and plot style name; new items land on the default layer of their kind;
-DXF / DWG export per layer.
+DXF / DWG export per layer. *Move up* and *Move down* change the order of the list (command
+`move_layer`; renaming and deleting are `rename_layer` and `remove_layer`); the order is for
+display only and does not change what draws on top.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 
@@ -367,6 +373,10 @@ arresters drawn pole by pole) is shown once, at the first of them, like the stri
 of a row of terminals and the plug tag of a row of plug pins and sockets. A tag block
 placed by hand stays where it is.
 
+PLC inputs and outputs write their card tag and their address in fields of their own;
+their tag block holds their function text and is placed, dragged and set in *Property
+placement* (*Display* in the properties) like that of the other symbols.
+
 ## Find
 
 **Find** (*Home › Find…*, `Ctrl+F`): searches the whole project (page names and
@@ -380,7 +390,7 @@ to the hits and replaces text in free texts, function texts and descriptions
 Pages (optionally grouped by structure with the descriptions of the
 structure management), devices (select on page, place further functions, rename),
 connections (filter, show, select, add a connection definition), cables (cores in
-use and free, cable definitions, draw a cable definition), layers and the check.
+their order with their wires, *Move up* / *Move down*, cable definitions, draw a cable definition), layers and the check.
 The *Unplaced* tab lists what the project data has but the schematic does not: the
 channels of PLC cards with a device description that have no input / output symbol
 (with their address), and the functions of the assigned parts that no symbol uses

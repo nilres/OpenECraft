@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::style::Level;
+use openecraft_edz::report::{PartFacts, Report};
 use openecraft_edz::report::{Item, Kind, Problem, Source};
 
 fn source(name: &str) -> Source {

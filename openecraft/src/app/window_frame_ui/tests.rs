@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use egui::{Rect, ResizeDirection};
 
 #[test]
 fn the_edges_resize_the_window_all_around() {

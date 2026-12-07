@@ -260,3 +260,94 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
         assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
     }
 }
+
+#[test]
+fn a_batch_writes_no_project_of_an_older_format() {
+    let dir = temp_dir("mgmt-batch-older");
+    let mut s = session();
+    let file = dir.join("old.oec");
+    std::fs::write(&file, OLD).unwrap();
+    let folder = dir.display().to_string();
+    // A dry run writes nothing: it lists the changes.
+    let dry = run(&mut s, "batch_project_properties", json!({ "folder": folder, "set": { "creator": "NS" }, "dry_run": true })).unwrap();
+    assert!(dry[0].get("error").is_none() && dry[0]["changes"].as_array().unwrap().len() == 1, "{dry}");
+    let out = run(&mut s, "batch_project_properties", json!({ "folder": folder, "set": { "creator": "NS" } })).unwrap();
+    assert_eq!(out.as_array().unwrap().len(), 1);
+    assert!(out[0]["error"].as_str().unwrap().contains("older file format 0"), "{out}");
+    // The answer names what upgrades it on the command line.
+    assert!(out[0]["upgrade"].as_str().unwrap().contains("convert_project"), "{out}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), OLD);
+    assert!(!dir.join("old.oec.format0.bak").exists());
+    // Following it, the batch writes.
+    run(&mut s, "convert_project", json!({ "path": file.display().to_string() })).unwrap();
+    let out = run(&mut s, "batch_project_properties", json!({ "folder": folder, "set": { "creator": "NS" } })).unwrap();
+    assert!(out.as_array().unwrap().iter().any(|o| o["written"] == true), "{out}");
+}
+
+#[test]
+fn converting_a_split_project_keeps_its_whole_folder() {
+    let dir = temp_dir("mgmt-convert-split");
+    let mut s = session();
+    let index = dir.join("plant").join("plant.oecp");
+    run(&mut s, "new_project", json!({ "demo": true, "path": index.display().to_string() })).unwrap();
+    make_older(&index);
+    let before = relative_bytes(&dir.join("plant"));
+    run(&mut s, "convert_project", json!({ "path": index.display().to_string() })).unwrap();
+    let backup = dir.join(format!("plant.format{}.bak", openecraft_core::model::FORMAT - 1));
+    assert_eq!(relative_bytes(&backup), before);
+    assert!(before.iter().any(|(p, _)| p.starts_with("pages")));
+}
+
+#[test]
+fn an_older_project_folder_is_converted_in_place_and_then_written() {
+    let dir = temp_dir("mgmt-convert-folder");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.display().to_string();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": path })).unwrap();
+    let id = openecraft_core::store::layout::project_key(&manifest);
+    drop(s);
+    make_older(&dir.join("plant").join("project.json"));
+    // `--project` with a change: refused, the folder stays as it is.
+    let edit = |expect_ok: bool| {
+        let mut s = session();
+        s.open(&path).unwrap();
+        run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+        assert_eq!(s.write_back().is_ok(), expect_ok);
+    };
+    let before = relative_bytes(&dir.join("plant"));
+    edit(false);
+    assert_eq!(relative_bytes(&dir.join("plant")), before);
+    // convert_project upgrades the folder in place, keeping its project ID.
+    let mut s = session();
+    let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
+    assert_eq!(c["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert!(dir.join(format!("plant.format{}.bak", openecraft_core::model::FORMAT - 1)).join("project.json").is_file());
+    edit(true);
+    let mut s = session();
+    s.open(&path).unwrap();
+    assert_eq!(s.project().unwrap().info.company, "ACME");
+    assert_eq!(openecraft_core::store::layout::project_key(&manifest), id);
+}
+
+#[test]
+fn an_older_archive_converted_in_place_is_kept_first() {
+    let dir = temp_dir("mgmt-convert-archive");
+    let mut zip = openecraft_core::zip::ZipWriter::new("2024-01-01");
+    zip.add("project.oec", OLD.as_bytes());
+    let old = zip.finish();
+    let file = dir.join("old.oecz");
+    std::fs::write(&file, &old).unwrap();
+    let mut s = session();
+    let out = run(&mut s, "convert_project", json!({ "path": file.display().to_string(), "format": "oecz" })).unwrap();
+    assert_eq!(out["from"].as_u64(), Some(0));
+    assert_eq!(std::fs::read(dir.join("old.oecz.format0.bak")).unwrap(), old);
+    assert_ne!(std::fs::read(&file).unwrap(), old);
+    // Converted into a project file beside it, the archive stays as it is and needs no backup.
+    let other = dir.join("other.oecz");
+    std::fs::write(&other, &old).unwrap();
+    run(&mut s, "convert_project", json!({ "path": other.display().to_string() })).unwrap();
+    assert_eq!(std::fs::read(&other).unwrap(), old);
+    assert!(dir.join("other.oec").is_file());
+    assert!(!dir.join("other.oecz.format0.bak").exists());
+}

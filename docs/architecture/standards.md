@@ -149,17 +149,17 @@ Public descriptions only; the exact content of each is **not confirmed**.
 
 ### What exists in the code on this branch
 
-- **Page document kind (IEC 61355).** `PageAspect` in `crates/openecraft-core/src/model/structure.rs` is a page aspect
+- **Page document kind (IEC 61355).** `PageAspect` in `crates/openecraft-model/src/model/structure.rs` is a page aspect
   (`document`, written after `&`) with the name of its classification (for example `IEC 61355-1 (DCC)`) and its codes;
   the order of the codes is the order of the pages. Forms and cross references name the kind.
 - **Configurable page tree.** `Structures::page_tree` (same file) is the project's ordered list of levels (for
   example `=`, `location`, `document`); `crates/openecraft-core/src/page_tree.rs` builds the tree and sorts pages from
   it, the command `set_page_tree` in `crates/openecraft-api/src/builtin/structure.rs` sets it, and PDF bookmarks follow
   it (`pdf.rs`).
-- **Symbol sets.** `crates/openecraft-core/src/symbols.rs` holds IEC, NFPA, GB / GOST / JIS, fluid power, P&ID and
+- **Symbol sets.** `crates/openecraft-model/src/symbols.rs` holds IEC, NFPA, GB / GOST / JIS, fluid power, P&ID and
   single-line sets as built-in libraries. The ordered list of standards and its resolving, described above, is the
   target and is not built.
-- **Rules.** `crates/openecraft-core/src/rules.rs` has the rule set `iec60204-1`; the user documentation also names
+- **Rules.** `crates/openecraft-design/src/rules.rs` has the rule set `iec60204-1`; the user documentation also names
   IEC 61439-1 and UL 508A / NFPA 79 rule sets (`docs/features/calculations.md`; not verified in code).
 
 ### Open points

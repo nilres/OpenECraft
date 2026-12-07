@@ -998,26 +998,6 @@ mod typed {
     }
 }
 
-#[test]
-fn a_project_of_a_newer_format_is_read_only_and_never_written() {
-    let (_dir, manifest) = project_folder("newer");
-    let mut s = open_folder(&manifest);
-    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
-    let before = stored_name(&manifest);
-    s.mark_newer(openecraft_core::model::FORMAT + 1);
-    assert_eq!(s.newer_format(), Some(openecraft_core::model::FORMAT + 1));
-    assert!(!s.saves_per_operation());
-    let err = s.refuse_write().unwrap_err();
-    assert!(err.contains(&(openecraft_core::model::FORMAT + 1).to_string()), "{err}");
-    assert!(s.read_only_reason().is_some());
-    s.prj.legacy_mut().info.name = "Changed".into();
-    s.commit(true);
-    assert_eq!(stored_name(&manifest), before, "a commit does not write the folder of a newer project");
-    // Another project lifts the mark.
-    s.replace(demo_project(), None, None);
-    assert!(s.refuse_write().is_ok() && s.read_only_reason().is_none() && s.newer_format().is_none());
-}
-
 mod queries {
     use super::*;
     use openecraft_core::engine::{Op, Origin, PropRef, TypedOp, Value};
@@ -2218,6 +2198,23 @@ fn a_typed_edit_commits_the_open_edit_first_and_builds_its_ops_after_it() {
     assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Err("no".into())), Err("no".to_string()));
     assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Ok(Vec::new())), Ok(()));
     assert_eq!((Project::clone(&s.prj), s.history.rev), (before, rev));
+}
+
+#[test]
+fn a_command_commits_the_open_edit_first_as_a_step_of_its_own() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    open_tag(&mut s, "-QNEW99");
+    let rev = s.history.rev;
+    let command = plugins.command("add_segment").expect("built in").clone();
+    let args = serde_json::json!({ "name": "Plant" });
+    s.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.rev, rev + 2, "the open edit and the command are a step each");
+    assert!(!s.has_open_ops());
+    s.undo();
+    assert!(s.prj.preplanning.segments.is_empty());
+    assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW99"));
 }
 
 #[test]

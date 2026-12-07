@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_core::model::Project;
+use openecraft_core::revision::{self, Status};
+use openecraft_i18n::tr_fmt;
 
 #[test]
 fn the_pane_fills_the_new_revision_form_without_writing() {

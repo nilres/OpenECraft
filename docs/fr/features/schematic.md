@@ -184,6 +184,11 @@ Il en va de même d'un renvoi dont le nom court est aussi le nom complet d'une a
 sous le réglage de la page est un réglage utilisateur : le nom de page des projets créés
 avec *Nouveau projet* (un modèle de projet apporte le sien).
 
+Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
+API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
+liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
+ne renvoient à rien.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
@@ -339,7 +344,9 @@ polygones (épaisseur, couleur, pointillé, rempli), cotations (alignées / hori
 verticales, échelle, unité), images PNG / JPEG (aussi dans l'export PDF et SVG).
 **Calques** (navigateur › Calques) : visible, verrouillé, imprimé, couleur, type de trait, épaisseur, hauteur de texte,
 gras / italique, transparence et nom du style de tracé ; les nouveaux éléments vont sur le calque par
-défaut de leur type ; export DXF / DWG par calque. *Exporter…* et *Importer…* du volet Calques transmettent les calques avec
+défaut de leur type ; export DXF / DWG par calque. *Monter* et *Descendre* changent l'ordre de la liste (commande
+`move_layer` ; renommer et supprimer sont `rename_layer` et `remove_layer`) ; l'ordre ne sert qu'à
+l'affichage et ne change pas ce qui est dessiné au-dessus. *Exporter…* et *Importer…* du volet Calques transmettent les calques avec
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
 
@@ -412,6 +419,11 @@ pôle par pôle) est montré une seule fois, à la première d'entre elles, comm
 bornier d'une rangée de bornes et le repère de connecteur d'une rangée de broches et de
 douilles. Un bloc de repère placé à la main reste où il est.
 
+Les entrées et sorties API écrivent leur repère de carte et leur adresse dans des champs
+à elles ; leur bloc de repère contient leur texte de fonction et se place, se déplace et
+se règle dans *Placement des propriétés* (*Affichage* dans les propriétés) comme celui
+des autres symboles.
+
 ## Rechercher
 
 **Rechercher** (*Accueil › Rechercher…*, `Ctrl+F`) : cherche dans tout le projet (noms et
@@ -426,7 +438,7 @@ quelles). Commandes : `find`, `replace_text`.
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
 d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
-définition de liaison), câbles (conducteurs utilisés et libres, définitions de câble,
+définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
 les canaux des cartes API ayant une description d'appareil qui n'ont pas de symbole

@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::model::{Project, SymbolInst};
 
 /// One frame of the pane on a session and its own state: no `App`, no window.

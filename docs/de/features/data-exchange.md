@@ -54,6 +54,30 @@ werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) g
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
 
+**Referenzzeichnungen** (*Einfügen › Referenzzeichnung…*; der Abschnitt
+*Referenzzeichnungen* der *Seiteneigenschaften* und, für eine Etage, der Registerkarte
+*Grundriss auf Papier* des Bereichs *Gebäude*): die DXF oder DWG eines anderen Gewerks –
+der Grundriss des Architekten, der Plan der Lüftung – liegt blass unter einer Seite oder
+einer Etage, ohne Teil davon zu werden. Sie ist mit ihrer Datei verknüpft (relativ zum
+Projektordner, wenn die Datei darin oder daneben liegt) und als eingebettete Kopie
+gespeichert, sodass sich das Projekt überall öffnen lässt. Ihr Ursprung liegt an einem
+Punkt der Seite, und ihre Millimeter werden durch den Maßstab der Seite geteilt: die
+erste auf einer Seite ohne Maßstab gibt der Seite einen Normmaßstab, in den sie passt,
+die nächsten übernehmen die Platzierung der ersten, sodass alle dieselben Koordinaten
+haben. Unter einer Etage liegt die Zeichnung in den Millimetern des Gebäudes ab seinem
+Ursprung und wird auf den Installationsplänen der Etage und in ihrem Lageplan
+gezeichnet. Name, Ursprung, Maßstab, Winkel und wie blass sie gezeichnet wird, werden im
+Abschnitt geändert, und jeder ihrer Layer wird angezeigt oder ausgeblendet, gedruckt
+oder nicht. Hat sich die Datei geändert, sagt es der Abschnitt: *Neu laden* liest sie
+erneut (*Einfügen › Referenzzeichnungen neu laden* alle), Platzierung und geschaltete
+Layer bleiben; *Neu laden aus…* liest einen neuen Stand aus einer anderen Datei und
+verknüpft diese. Der DXF- / DWG-Export einer Seite mit der Option `reference` schreibt
+die Seite in den Koordinaten dieser Referenzzeichnung, ohne Rahmen, damit das andere
+Gewerk sie als externe Referenz übernimmt; `with_reference` fügt die Referenzzeichnungen
+selbst auf eigenen Layern hinzu. Die Kommandozeile und der MCP-Server haben
+`add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
+`set_reference_drawing` und `delete_reference_drawing`.
+
 ## Unternehmensintegration
 
 **Unternehmensintegration** (*Werkzeuge › Unternehmensintegration…*): eine
@@ -210,6 +234,38 @@ Räumen zeichnet (Legenden, Hinweise), wird nicht importiert. Eine Tür oder Wan
 zu einem Millimeter neben ihrer Wand gezeichnet ist, wird auf sie gesetzt. Der Dialog des
 Imports sagt, wie viele Blätter Grundrisse sind und wie viele Räume, Türen und Geräte
 jedes enthält.
+
+## Projekte aus einem EPLAN-Export
+
+Ein Projektexport von EPLAN (`.epj`, das PXF-Format, Wurzeltyp `Project`) wird mit denselben
+Befehlen wie oben als eigenes Projekt geöffnet (*Datei › Import › Projekt eines anderen
+Programms importieren…*, im Editor auch *Datei › Öffnen*, und `import_project` auf der Kommandozeile). Die Datei wird nicht als Baum geladen: die Seiten
+und die Symboldefinitionen, die sie brauchen, werden aus ihrem Text gelesen; Exporte von
+mehreren hundert Megabyte sind daher möglich. Dieser erste Schritt bringt die Seiten der
+Zeichnung; nur in einer Richtung.
+
+| Im Export | Im Projekt |
+| --- | --- |
+| Stromlaufplanseite (mehrzeilig) | Stromlaufplanseite in der Reihenfolge des Exports, mit Nummer (`3`, Unterseite `3.a`) und Beschreibung; eine Nummer, die eine andere Seite schon hat, erhält `_2`, `_3` … |
+| Formular und Zeichnungsmaßstab einer Seite | das Blatt der Seite: die Größe ihres Formulars mal ihr Maßstab, als eingebauter oder eigener Plotrahmen; eine Seite ohne Formular erhält das kleinste Standardblatt ab A3, das ihren Inhalt aufnimmt |
+| Funktionsplatzierung | ein eigenes Symbol, mit dem Symbol gezeichnet, das der Export definiert, und mit der Bezeichnung seines Geräts (`-K11`) als Kennzeichen, davor die `=`- und `+`-Texte des Strukturkastens, in dem sein Platz liegt (`=A+B-K11`); dieselbe Bezeichnung auf zwei Seiten ist ein Gerät, seine erste Funktion die Hauptfunktion, die anderen Hilfsfunktionen; eine Funktion ohne nummerierte Bezeichnung hat kein Kennzeichen |
+| Auf der Seite gezeichnete Linien, Polygone, Kreise und Texte | Linien, Polygone, Kreise und Texte der Seite |
+| Übersichts-, Kabelübersichts-, Aufbau- und Modellansichtsseiten | ausgelassen: der Export enthält keine Zeichnung der Übersichtsseiten, sie werden aus dem Projekt erzeugt; der Aufbau folgt in einem späteren Schritt |
+
+Die Leitungen einer Seite sind die automatischen Verbindungen zwischen Anschlusspunkten, die
+sich treffen; die Leitungen des Exports werden nicht gelesen. Der Import nennt, was er
+ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen konnte (eine fehlerhafte
+Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen kann,
+Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht verstanden hat.
+Artikel, Klemmen, Kabel und Potenziale werden noch nicht importiert.
+
+Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
+Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:
+Seiten behalten ihre Nummern, Geräte ihre einfachen Kennzeichen. Nur ein Gerät in einem
+Strukturkasten der Seite erhält dessen `=`- und `+`-Texte. Ein Kennzeichen unter zwei verschiedenen
+Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
+Kennzeichen, und der Import zählt sie. Über einen Unterbrechungspunkt der automatischen Verbindung
+des Exports werden keine Leitungen gezogen.
 
 ## Autodesk Vault
 

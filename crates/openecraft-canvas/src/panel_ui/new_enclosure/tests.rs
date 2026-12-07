@@ -1,3 +1,4 @@
+use openecraft_core::panel::EnclosureExt;
 use super::*;
 
 /// The Striebel & John wall cabinet of 3 field widths and 7 rows (shipped catalog).

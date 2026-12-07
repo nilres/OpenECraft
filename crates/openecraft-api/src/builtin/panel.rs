@@ -2,6 +2,10 @@
 //! plate, the door and the walls, fastening, parametric placement (anchors, patterns,
 //! aligning, rails), assemblies and 3D macros.
 
+use openecraft_core::panel::EnclosureExt;
+use openecraft_core::panel::fastening::FasteningExt;
+use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};

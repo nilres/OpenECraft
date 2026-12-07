@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_api::params::Kind;
+use openecraft_i18n::tr_fmt;
+use serde_json::Value;
 use openecraft_api::{optional, param};
 use serde_json::json;
 
@@ -66,4 +71,20 @@ fn a_command_run_by_name_is_one_step_and_a_missing_one_says_so() {
     let err = run_named(&mut s, &plugins, "move_terminal", json!({ "strip": "-X1", "terminal": "1" })).unwrap_err();
     assert_eq!(err, tr_fmt!("Unknown command: {}", "move_terminal"));
     assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
+}
+
+#[test]
+fn layers_and_cable_cores_are_moved_by_name() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layers = ["A", "B"].map(openecraft_core::graphics::Layer::new).to_vec();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_layer", json!({ "layer": "B", "before": "A" })).unwrap();
+    let moved = s.history.rev;
+    assert!(moved > rev);
+    assert_eq!(s.prj.layers[0].name, "B");
+    run_named(&mut s, &plugins, "move_cable_core", json!({ "cable": "-W1", "core": "GNYE", "before": "BN" })).unwrap();
+    assert!(s.history.rev > moved);
+    assert_eq!(s.prj.cable("-W1").unwrap().cores, "GNYE BN BK GY");
 }

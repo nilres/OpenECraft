@@ -12,9 +12,10 @@ Plant A/
   Plant A.oecproj            the file people open: name, format version, state, the project's ID and the master
                              libraries it uses, in order
   project.json               the index: layout version, page order, small project-wide fields
-  pages/                     per page its engineering file (`17.json`: symbols, wires, definition points, one
-                             object per line) and, when the page has drawn content, its graphics file
-                             (`17.graphics.json`: lines, shapes, free texts, dimensions, pictures)
+  pages/                     per page its engineering file (`17.json`: symbols, wires, definition points, texts,
+                             one object per line) and, when the page has drawn content, its graphics file
+                             (`17.graphics.json`: lines and shapes, dimensions, pictures, reference
+                             drawings, the document of a document page)
   data/                      records (devices, cables, terminal strips, …) grouped 16 of a kind per file by a key
                              that follows from the ID; one file per part, in a folder per manufacturer;
                              `clients/<n>.json`, one file per client number; one file per area of the project-wide
@@ -184,13 +185,103 @@ are generated, and their user data sits on definition points of the page ([domai
 
 | Part | Design |
 | --- | --- |
-| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines, shapes, free texts, dimensions, pictures |
+| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, texts, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines and shapes, dimensions, pictures, reference drawings, the document of a document page, see "Engineering and graphics of a page" below |
 | Records | Grouped 16 of a kind per file by default (a project setting per kind: 1, 16, 64 or 256), by kind blocks: aligned blocks of IDs reserved for the kind from the client's counter ([plan 3.25](../roadmap/plans/3-25-readable-files.md#grouping-key-open)); a file is named by its range (`data/devices/0.0-15.json`) and is a JSON object keyed by ID, one property per line. A record changes file only by the size rule (one above 64 KB gets a file of its own, named by its ID, and goes back below 48 KB) or a relayout of its kind. Parts have one file each, `data/parts/<prefix>/<rest of the number>.json`, the same file as in the parts library: the part number is written exactly in the file, and the file name is only a safe form of it |
 | Project-wide data | One file per area (`data/<area>.json`): settings, numbering, forms in use |
 | Properties | A JSON object per object, keyed by property ID, in a fixed order; empty means not set, so inherited values still apply |
 | Multilingual values | A small JSON object per value, one entry per language |
 | Large values | Long texts and notes as values of their own lines; embedded files in `documents/` by hash |
 | Order | Lists keep their order in an `order.json` beside the records, so adding a record does not rewrite the others |
+
+**Engineering and graphics of a page.** The rule of plan [3.25](../roadmap/plans/3-25-readable-files.md#2-engineering-and-graphics-apart):
+what any check, report, connection or cross-reference reads is engineering, what is only drawn is graphics. The
+readers of each `Page` field in `netlist`, `analysis`, the checks, the reports, `references`, `functions` and
+`device_boxes` (directly or through the helpers they call: `text::function_text`, `frame::of_page`, `conndef`,
+`cabledef`, `structure_boxes`, `properties`, `translation`):
+
+| Field | Read by | Side |
+| --- | --- | --- |
+| `id`, `name`, `kind` | netlist, analysis, checks, reports, references, device boxes | Engineering |
+| `description`, `designation`, structure (`assignment` to `product`), `section`, `values` | reports, properties, checks (translations), netlist (`values`) | Engineering |
+| `frame` | references, checks and reports (`frame::of_page`: the columns of cross-references) | Engineering |
+| `title_block`, `scale`, `locked`, `generated`, `condition`, `plan`, `model`, `report` | none; page properties, kept with them | Engineering |
+| `symbols`, `wires`, `junctions`, `conn_defs`, `cable_defs`, `structure_boxes`, `macro_boxes`, `moved_lines` | netlist, checks, reports, references, functions, device boxes | Engineering |
+| `texts` | reports (path function texts, `text::function_text`), checks (the translations check counts every text) | Engineering, against the plan's table |
+| `extra` (fields of a newer version) | unknown | Engineering |
+| `shapes`, `dimensions`, `images`, `ref_drawings`, `document` | none | Graphics |
+
+Free texts stay in the page file: the check of the translations reads the text of every one, and a path function
+text gives the functions of its column their function text. The revision marks (`revision::pending`, a query of the
+analysis) compare whole pages with the released revision, drawing included: they are a comparison, not a reader of
+fields, and read both files (the open of 3.3 has to load the graphics files for them). A test lists every field
+with its side and does not compile for a new one (`storage::graphics`). The graphics files came with split layout 4
+and folder layout 7: older builds refuse them, and the first save or commit of an older folder or split project writes
+every page file in full, with the graphics files beside it. A page keeps its graphics file, empty once its drawing is
+erased, until the page goes: git stops at a file one branch removed and the other changed. A page file that still holds
+graphics (layout 3, or a git merge of one with a file of layout 4) is joined with the graphics file by id; a document
+that differs between the two is reported and the project is not opened.
+
+**Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
+split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
+are counters 16 to 31 of client 0, a JSON object keyed by `"client.counter"` in the order of the IDs, each record
+with its ID as its first line; `data/cables/order.json` keeps the order of the cable list. The path follows from
+the ID alone, so a record never changes file when others are added or removed. A record above 64 KB in the
+canonical form is in `data/cables/0.52.json`; it keeps that file down to 48 KB and goes back to its group below
+(`storage::split_in`: the store says which files it has, `ProjectStore::changes`, and a folder or split project
+saved without its stamps looks at the files on disk; the archive of a folder keeps the files the folder has; only
+a split without any files, such as `storage::split` of a new archive, decides by the 64 KB alone). The merge
+driver merges a group file record by record, and a group file new on both branches holds the records both added;
+the same ID added on both is a conflict. A group file whose last record goes stays as `{}` while its kind has
+records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left.
+
+Stale files go by what the store holds, not by the project before: a commit that writes a kind removes every file
+of the kind's records the new files do not hold (a record file of layout 4 a merge brought in, the second copy of a
+record a merge left in a group and an own file). A group file another program changed (another editor, the
+command line) is merged record by record into the commit (`ProjectFolder::commit`, `storage::save_tracked`); the
+editor takes the result over when it reads the project again, and one record changed on both sides keeps their file
+and counts it as foreign, as for every file. A whole save without the project saved before (`ProjectFolder::save`)
+does not merge: it keeps the changed file and counts it. A record file of layout 4 another program changed holds
+its kind back: the commit writes nothing of the kind (counted as foreign), so its records are neither lost nor read
+twice; the first commit after the project was read again writes the kind. A record a branch of layout 4 removed is a
+conflict of the order when merged with a branch of layout 5 (`[0.20]`): git cannot tell the merge driver that the
+record file went, so the record stays in the group file and has to be deleted again. Not built yet:
+the group size is fixed at 16 (the project setting of 1, 16, 64 or 256 comes with the relayout command), and the
+ranges are plain aligned ranges of the client's counter, not kind blocks: every kind takes its IDs from one
+counter, so a group file of cables holds few cables until `Project::new_id` reserves blocks per kind (with the
+devices, plan 3.25 PR 5). The record files of layout 4 (`data/cables/<x>/<id>.json`, the order naming them by the
+number of the ID) are read, and the first save or commit writes the group files and removes them; older builds
+refuse the result by its index layout, archives included, so the archive version stays.
+
+**Part files (built).** Since split layout 6 and folder layout 9 every part has a file named by its number
+(`storage::Rule::Part`, `storage::part_file`): `data/parts/SIE/3RT2015-1BB41.json`, in the folder of the prefix (the
+text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
+exactly as its second line; the name is only a safe form of it and readers never take the number from it. The name
+is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()[]{},;'!@$&^`` is written `%` and two
+hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
+and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
+written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
+`COM0` to `COM9`, `LPT0` to `LPT9`, and `CONIN$`, `CONOUT$`, which git for Windows refuses, also with an extension)
+gets a `%` before it. A prefix of one letter `A` to `F` is
+written `%41` to `%46`, as the folders `a` to `f` of the part files before layout 6 are the same folders where case
+is ignored. The prefix folder is cut to 16 characters and the file name to 60; a number with a lower-case letter,
+or a name that was cut, gets `~` and 8 hex digits of the BLAKE3 hash of the exact number (within the 60), so two
+numbers that differ only in case never share a file on Windows or macOS and a part path stays about as long as the
+record names before it (`library/general/part/` and at most 82 characters). In a project folder the part is in its library file (3.4) of the same path below
+`library/general/part/`, which holds the part file as its `item`; the order of the parts stays in
+`data/parts/order.json` and `library/general/part.order.json`. The merge driver merges a part file and its library
+file field by field as a part and the order by name; the first save or commit of a folder before layout 9 adds the
+two lines that give the library files of the parts the driver (`library/*/part/**/*.json merge=openecraft`,
+`library/*/part.order.json merge=openecraft`) to its `.gitattributes`, keeping the user's lines. Older part files
+(`data/parts/<x>/<name>~<hash>.json`, the library file without the folder) are read, and the first save or commit
+that writes the parts removes them; older builds refuse the result by its index layout, archives included, so the
+archive version stays. A part in an old file and in its file of this layout (a merge of a branch of each layout,
+which git sees as two files) is read once, from the file of this layout, and the next save of the parts removes the
+old one. A part a branch of the older layout removed is a conflict of the merged order of the parts when the other
+branch wrote the part files (the old name, a hash, does not say which part file is the same part), so that the
+removal is not lost without a word, as for the cables of layout 4. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
+a project folder writes no part file in that commit (the parts stay in their old files until they are read again,
+counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. Not built yet: `check` reporting a file whose
+name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

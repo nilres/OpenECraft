@@ -3,6 +3,7 @@
 //! the wall when their part is made for it, or standing on the floor
 //! ([`openecraft_core::panel::rooms`]).
 
+use openecraft_core::panel::OpeningExt;
 use crate::builtin::common::{enclosure_index, int_in, NO_LIMIT};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};

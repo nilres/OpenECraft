@@ -59,6 +59,30 @@ lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/a
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
 
+**Dessins de référence** (*Insertion › Dessin de référence…* ; la section *Dessins de
+référence* des *Propriétés de la page* et, pour un niveau, de l'onglet *Plan sur papier*
+du volet *Bâtiments*) : le DXF ou DWG d'un autre corps de métier – le plan de
+l'architecte, le plan de ventilation – se trouve atténué sous une page ou un niveau sans
+en faire partie. Il est lié à son fichier (relatif au dossier du projet lorsque le
+fichier s'y trouve ou à côté) et conservé en copie incorporée, de sorte que le projet
+s'ouvre partout. Son origine se trouve en un point de la page et ses millimètres sont
+divisés par l'échelle de la page : le premier sur une page sans échelle donne à la page
+une échelle normalisée dans laquelle il tient, les suivants reprennent le placement du
+premier, de sorte que tous partagent leurs coordonnées. Sous un niveau, le dessin se
+trouve dans les millimètres du bâtiment à partir de son origine et est dessiné sur les
+plans d'installation du niveau et dans son plan de masse. Le nom, l'origine, l'échelle,
+l'angle et l'atténuation se modifient dans la section, et chacun de ses calques est
+affiché ou masqué, imprimé ou non. Lorsque le fichier a changé, la section l'indique :
+*Recharger* le relit (*Insertion › Recharger les dessins de référence* pour tous), le
+placement et les calques basculés restent ; *Recharger depuis…* lit une nouvelle
+révision depuis un autre fichier et lie celui-ci. L'export DXF / DWG d'une page avec
+l'option `reference` écrit la page dans les coordonnées de ce dessin de référence, sans
+cadre, pour que l'autre corps de métier la reprenne en référence externe ;
+`with_reference` ajoute les dessins de référence eux-mêmes sur des calques à eux. La
+ligne de commande et le serveur MCP ont `add_reference_drawing`,
+`reload_reference_drawings`, `list_reference_drawings`, `set_reference_drawing` et
+`delete_reference_drawing`.
+
 ## Intégration d'entreprise
 
 **Intégration d'entreprise** (*Outils › Intégration d'entreprise…*) : une couche
@@ -219,6 +243,38 @@ la feuille dessine à côté de ses salles (légendes, remarques) n'est pas impo
 porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé sur celui-ci. La
 boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
 salles, de portes et d'appareils chacune contient.
+
+## Projets d'un export EPLAN
+
+Un export de projet d'EPLAN (`.epj`, le format PXF, racine de type `Project`) s'ouvre comme
+projet à part avec les mêmes commandes que ci-dessus (*Fichier › Importer › Importer le projet
+d'un autre programme…*, dans l'éditeur aussi *Fichier › Ouvrir*, et `import_project` en ligne de commande). Le fichier n'est pas chargé comme arbre : les pages
+et les définitions de symboles dont elles ont besoin sont lues dans son texte ; des exports de
+plusieurs centaines de mégaoctets sont donc possibles. Cette première étape apporte les pages
+du dessin ; dans un seul sens.
+
+| Dans l'export | Dans le projet |
+| --- | --- |
+| Page de schéma (multifilaire) | page de schéma dans l'ordre de l'export, avec son numéro (`3`, sous-page `3.a`) et sa description ; un numéro qu'une autre page a déjà reçoit `_2`, `_3` … |
+| Formulaire et échelle de dessin d'une page | la feuille de la page : la taille de son formulaire multipliée par son échelle, comme cadre de tracé intégré ou propre ; une page sans formulaire reçoit la plus petite feuille standard à partir de A3 qui contient son contenu |
+| Placement de fonction | un symbole à part, dessiné avec le symbole que l'export définit, avec la désignation de son appareil (`-K11`) comme repère, précédée des textes `=` et `+` du cadre de structure où se trouve son emplacement (`=A+B-K11`) ; la même désignation sur deux pages est un seul appareil, sa première fonction la fonction principale, les autres des fonctions auxiliaires ; une fonction sans désignation numérotée n'a pas de repère |
+| Lignes, polygones, cercles et textes dessinés sur la page | lignes, polygones, cercles et textes de la page |
+| Pages de vue d'ensemble, de vue d'ensemble des câbles, d'implantation et de vue du modèle | omises : l'export ne contient aucun dessin des pages de vue d'ensemble, elles sont générées à partir du projet ; l'implantation viendra à une étape ultérieure |
+
+Les fils d'une page sont les connexions automatiques entre les points de connexion qui se
+rejoignent ; les fils de l'export ne sont pas lus. L'import indique ce qu'il a omis : les pages
+de chaque sorte et celles qu'il n'a pas pu lire (une page défectueuse n'arrête pas l'import), les
+placements dont il ne peut pas dessiner le symbole, les repères de connexion, espaces réservés et
+reports et les enregistrements qu'il n'a pas compris. Les articles, bornes, câbles et
+potentiels ne sont pas encore importés.
+
+Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
+structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas
+importée : les pages gardent leurs numéros et les appareils leurs repères simples. Seul un appareil
+dans un cadre de structure de la page prend les textes `=` et `+` du cadre. Un repère sous deux
+numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
+restent sans repère, et l'import les compte. Aucun fil n'est tracé à travers un point
+d'interruption de connexion automatique de l'export.
 
 ## Autodesk Vault
 

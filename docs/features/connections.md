@@ -21,7 +21,9 @@ wires such as GNYE are drawn dashed in their second colour.
 
 Cable definitions (tag, type, cores, cross-section, length, part from the
 product group *Cables*). Wires are assigned to cores (several wires at once get the free
-cores in order, the wires of one connection share a core); cores and the cable tag are
+cores in order, the wires of one connection share a core; *Move up* and *Move down* of the cable
+navigator, or `move_cable_core`, change the order of the cores, and so which free core the
+next wire gets, while the wires keep theirs); cores and the cable tag are
 shown on the schematic, with a stroke across the wire where a cable definition line of
 the cable crosses it (else at 30 % of the wire). The core designation and the cable tag
 of a selected wire can be dragged into place and keep their offset from there; *Reset*

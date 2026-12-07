@@ -186,6 +186,11 @@ junto a `1.4.19`). *Predeterminado para proyectos nuevos* bajo el ajuste de la p
 un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo proyecto*
 (una plantilla de proyecto trae el suyo).
 
+Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
+o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
+como una función principal enumera sus contactos; los puntos sin una caja así no
+remiten a nada.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
@@ -340,7 +345,9 @@ polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontale
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
 **Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
-predeterminada de su tipo; exportación DXF / DWG por capa. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* cambian el orden de la lista (comando
+`move_layer`; renombrar y eliminar son `rename_layer` y `remove_layer`); el orden solo sirve para
+mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
@@ -412,6 +419,11 @@ primera de ellas, como el identificador de regleta de una fila de bornes y el
 identificador de conector de una fila de clavijas y casquillos. Un bloque de
 identificador colocado a mano se queda donde está.
 
+Las entradas y salidas del PLC escriben el identificador de su tarjeta y su dirección en
+campos propios; su bloque de identificador contiene su texto de función y se coloca, se
+arrastra y se ajusta en *Colocación de propiedades* (*Presentación* en las propiedades)
+como el de los demás símbolos.
+
 ## Buscar
 
 **Buscar** (*Inicio › Buscar…*, `Ctrl+F`): busca en todo el proyecto (nombres y
@@ -426,7 +438,7 @@ liberadas se quedan como están). Comandos: `find`, `replace_text`.
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la
 gestión de identificadores de estructura), dispositivos (seleccionar en la página,
 colocar más funciones, renombrar), conexiones (filtrar, mostrar, seleccionar, añadir una
-definición de conexión), cables (conductores en uso y libres, definiciones de cable,
+definición de conexión), cables (conductores en su orden con sus hilos, *Subir* / *Bajar*, definiciones de cable,
 dibujar una definición de cable), capas y la comprobación.
 La pestaña *No colocados* lista lo que los datos del proyecto tienen y el esquema no:
 los canales de las tarjetas de PLC con descripción de dispositivo que no tienen símbolo
