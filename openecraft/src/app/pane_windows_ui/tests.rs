@@ -578,3 +578,29 @@ fn a_window_in_use_keeps_the_open_edit_uncommitted() {
     assert!(app.session.commit(!app.input_busy(&egui::Context::default())));
     assert!(app.session.can_undo());
 }
+
+#[test]
+fn a_field_left_focused_in_a_window_without_the_system_focus_lets_edits_commit() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    // A field of the window has the focus; the window has (or has lost) the system's focus.
+    let focused_frame = |app: &mut App, window_focused: bool| {
+        let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+        input.viewports.insert(egui::ViewportId::ROOT, egui::ViewportInfo { focused: Some(window_focused), ..Default::default() });
+        ctx.run_ui(input, |ui| {
+            ui.ctx().memory_mut(|m| m.request_focus(egui::Id::unique("field in the window")));
+            let idx = std::mem::take(&mut app.session.index);
+            app.pane_windows(ui.ctx(), &idx);
+            app.session.index = idx;
+        })
+        .drop_without_applying_deltas();
+    };
+    focused_frame(&mut app, true);
+    assert!(app.windows_busy, "typing in the window holds the commit");
+
+    // The user went on in the main window: the field still has egui's focus.
+    focused_frame(&mut app, false);
+    assert!(!app.windows_busy);
+    app.session.prj.legacy_mut().info.name = "Moved".into();
+    assert!(app.session.commit(!app.input_busy(&egui::Context::default())));
+}

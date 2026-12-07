@@ -1430,6 +1430,8 @@ impl eframe::App for App {
         openecraft_ui::nav::set(&ctx, self.editor.gestures.nav(self.shell.nav));
         crate::shortcuts::set(&ctx, &self.editor.shortcuts);
         crate::gestures::set(&ctx, &self.editor.gestures);
+        // Only the windows drawn this frame count; they are drawn after the refresh.
+        let windows_were_busy = std::mem::take(&mut self.windows_busy);
         // Ask about unsaved changes, then keep the window until recovery is ready.
         if ctx.input(|i| i.viewport().close_requested()) && !self.closing {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
@@ -1459,7 +1461,7 @@ impl eframe::App for App {
 
         // The device index follows every committed change; while an edit may be in
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
-        let editing = self.input_busy(&ctx);
+        let editing = self.input_busy(&ctx) || windows_were_busy;
         self.route_elsewhere();
         self.checks_beside(&ctx);
         self.session.refresh(&self.plugins, editing);
