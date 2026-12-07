@@ -217,7 +217,7 @@ Deletes a page template of the project	Удаляет шаблон листа п
 Deletes a plot frame of the project that no page uses	Удаляет рамку листа проекта, которая не используется ни одним листом
 Deletes a potential definition	Удаляет определение потенциала
 Deletes a simulation scenario	Удаляет сценарий симуляции
-Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Удаляет основную надпись проекта; листы, шаблоны листов, рамки печати и типы листов, выбравшие её, получают надпись по умолчанию
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Удаляет основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
 Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
 Depth in mm	Глубина в мм
@@ -868,7 +868,7 @@ Removes the rule	Удаляет правило
 Removes the wiring marks of wires that no longer exist	Удаляет отметки монтажа проводов, которых больше нет
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
-Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки печати и типы листов, выбравшие её, следуют за ней
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, следуют за ней
 Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания
 Replacement	Замена

@@ -217,7 +217,7 @@ Deletes a page template of the project	Tar bort en sidmall i projektet
 Deletes a plot frame of the project that no page uses	Tar bort en ritningsram i projektet som ingen sida använder
 Deletes a potential definition	Tar bort en potentialdefinition
 Deletes a simulation scenario	Tar bort ett simuleringsscenario
-Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Tar bort en namnruta i projektet; sidor, sidmallar, plotramar och sidtyper som valde den får standarden
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Tar bort en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
 Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Depth in mm	Djup i mm
@@ -868,7 +868,7 @@ Removes the rule	Tar bort regeln
 Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarkeringarna för ledningar som inte längre finns
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
-Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, plotramar och sidtyper som valde den följer med
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den följer med
 Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning

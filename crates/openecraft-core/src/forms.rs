@@ -258,6 +258,18 @@ pub fn report_form<'a>(prj: &'a Project, kind: impl Into<ReportId>, scheme: &str
     named.map(|s| &s.form).or_else(|| prj.forms.reports.get(&kind))
 }
 
+/// The places that choose a scheme of the report `kind` by name: its report blocks and report pages (also those
+/// parked in model options).
+fn scheme_refs(prj: &mut Project, kind: ReportId) -> impl Iterator<Item = &mut String> {
+    use crate::model::options::Item;
+    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
+        Item::Page(pg) => Some(&mut **pg),
+        _ => None,
+    });
+    let pages = prj.pages.iter_mut().chain(parked).filter(move |p| p.kind == PageKind::Report(kind)).filter_map(|p| p.report.as_mut().map(|r| &mut r.scheme));
+    prj.report_blocks.iter_mut().filter(move |b| b.kind == kind).map(|b| &mut b.scheme).chain(pages)
+}
+
 /// Renames a scheme together with the report blocks and pages that use it. Fails for
 /// empty names and names the report already has.
 pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, new: &str) -> bool {
@@ -268,14 +280,20 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     }
     let Some(s) = prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == old) else { return false };
     s.name = new.to_string();
-    for b in prj.report_blocks.iter_mut().filter(|b| b.kind == kind && b.scheme == old) {
-        b.scheme = new.to_string();
+    scheme_refs(prj, kind).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    true
+}
+
+/// Deletes the scheme `name` of the report `kind`; the report blocks and pages that chose it take the report's
+/// form. Fails when the report has no scheme of that name.
+pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -> bool {
+    let kind = kind.into();
+    let n = prj.forms.schemes.len();
+    prj.forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
+    if prj.forms.schemes.len() == n {
+        return false;
     }
-    for pg in prj.pages.iter_mut().filter(|p| p.kind == PageKind::Report(kind)) {
-        if let Some(r) = pg.report.as_mut().filter(|r| r.scheme == old) {
-            r.scheme = new.to_string();
-        }
-    }
+    scheme_refs(prj, kind).filter(|r| *r == name).for_each(String::clear);
     true
 }
 

@@ -52,26 +52,41 @@ pub struct FormsUi {
     picture: Option<Picture>,
     /// The text typed into a name field, as typed.
     typed_name: Option<TypedName>,
+    /// The field of `typed_name` had the focus in this frame.
+    typed_seen: bool,
 }
 
-/// The text typed into the name field `field` of the project `project` (its window): the name is renamed with every
-/// key while the text is a name it may take, so the field shows the text as typed (blanks around it, a name refused).
-#[derive(Clone, Debug)]
-struct TypedName {
+/// The text typed into the name field `field` of the project `project` (its window) over the stored name `old`: the
+/// project keeps the name while the field has the focus, the rename runs once it is left (`App::forms_typed_left`).
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct TypedName {
     project: u32,
     field: egui::Id,
+    old: Named,
     typed: String,
-    /// Why the project keeps its name: said when the field is left.
-    refused: Option<String>,
 }
 
-/// A rename typed into a name field.
+impl TypedName {
+    /// The text to show in the field `field` of the project `project` over the stored name `old`: the typed one while
+    /// it is still for them.
+    fn text(&self, project: u32, field: egui::Id, old: &Named) -> Option<&str> {
+        (self.project == project && self.field == field && self.old == *old).then_some(self.typed.as_str())
+    }
+}
+
+/// A title block of the project or a scheme of a report, by its name as stored.
 #[derive(Clone, Debug, PartialEq)]
-pub(super) enum Rename {
-    /// The project's title block `old` (the first of that name) to `new`, trimmed.
-    TitleBlock { old: String, new: String },
-    /// The scheme `old` of the report to `new`, trimmed.
-    Scheme(ReportId, String, String),
+pub(super) enum Named {
+    TitleBlock(String),
+    Scheme(ReportId, String),
+}
+
+impl Named {
+    fn name(&self) -> &str {
+        match self {
+            Named::TitleBlock(n) | Named::Scheme(_, n) => n,
+        }
+    }
 }
 
 /// How the controls of a frame changed what they show: a value control keeps the edit open while the user types or
@@ -172,6 +187,11 @@ impl FormsUi {
 
     pub(super) fn selected(&self) -> Option<usize> {
         self.item
+    }
+
+    /// Drops the name typed in the project `project`: its window closed, or another project replaced it.
+    pub(super) fn forget_typed(&mut self, project: u32) {
+        self.typed_name.take_if(|t| t.project == project);
     }
 
     pub fn busy(&self) -> bool {
@@ -278,11 +298,7 @@ impl App {
                 self.forms_ui.scheme = name;
             }
             Step::DeleteScheme(kind, name) => {
-                edit(self, "delete_report_scheme", &mut |prj| {
-                    let n = prj.forms.schemes.len();
-                    prj.forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
-                    if prj.forms.schemes.len() == n { Err(tr_fmt!("Unknown scheme: {}", name)) } else { Ok(()) }
-                })?;
+                edit(self, "delete_report_scheme", &mut |prj| if forms::delete_scheme(prj, kind, &name) { Ok(()) } else { Err(tr_fmt!("Unknown scheme: {}", name)) })?;
                 self.forms_ui.scheme.clear();
             }
             Step::Put(command, p) => edit(self, command, &mut |prj| put(&mut prj.forms, (*p).clone()))?,
@@ -290,25 +306,25 @@ impl App {
         Ok(())
     }
 
-    /// Renames as typed: an open edit, one undo step with the rest of the typing; the pane follows the new name. A
-    /// refused name changes nothing and says why.
-    pub(super) fn forms_rename(&mut self, rename: Rename) -> Result<(), String> {
-        match rename {
-            Rename::TitleBlock { old, new } => {
-                if new.trim() == old {
+    /// Renames `old` to the name `typed` as one undo step; the pane follows the new name. A refused name changes
+    /// nothing and says why; a name the project no longer has (undone, deleted, changed by another writer) is left.
+    pub(super) fn forms_rename(&mut self, old: Named, typed: &str) -> Result<(), String> {
+        let trimmed = typed.trim();
+        match old {
+            Named::TitleBlock(old) => {
+                if typed == old || trimmed == old || !self.session.prj.forms.title_blocks.iter().any(|f| f.name == old) {
                     return Ok(());
                 }
-                super::open_copy(&mut self.session, |prj| forms::rename_title_block(prj, &old, &new))?;
+                super::edit_copy(&mut self.session, "name_title_block", |prj| forms::rename_title_block(prj, &old, typed))?;
                 if self.forms_ui.form == old {
-                    self.forms_ui.form = new.trim().to_string();
+                    self.forms_ui.form = trimmed.to_string();
                 }
             }
-            Rename::Scheme(kind, old, new) => {
-                let trimmed = new.trim();
-                if trimmed == old {
+            Named::Scheme(kind, old) => {
+                if typed == old || trimmed == old || !forms::scheme_names(&self.session.prj, kind).contains(&old) {
                     return Ok(());
                 }
-                super::open_copy(&mut self.session, |prj| {
+                super::edit_copy(&mut self.session, "name_report_scheme", |prj| {
                     if trimmed.is_empty() {
                         Err(tr("The scheme needs a name").to_string())
                     } else if forms::scheme_names(prj, kind).iter().any(|n| n == trimmed) {
@@ -327,18 +343,45 @@ impl App {
         Ok(())
     }
 
-    /// Renames by the text typed into a name field (`typed`, when it changed), keeping why a name was refused, and says
-    /// it once the field `left` the focus.
-    fn typed_name(&mut self, ctx: &egui::Context, typed: Option<(TypedName, Rename)>, left: Option<egui::Id>) {
-        if let Some((mut name, rename)) = typed {
-            name.refused = self.forms_rename(rename).err();
-            self.forms_ui.typed_name = Some(name);
+    /// Renames by the name typed into a name field, in the project it was typed for whichever is in front, and says
+    /// why when the name is refused.
+    pub(super) fn forms_rename_typed(&mut self, ctx: &egui::Context) {
+        let Some(t) = self.forms_ui.typed_name.take() else { return };
+        if self.session_of(t.project).is_none() {
+            return;
         }
-        if let Some(field) = left {
-            if let Some(why) = self.forms_ui.typed_name.take_if(|t| t.field == field).and_then(|t| t.refused) {
-                self.notify_error(ctx, why);
+        let (front, shown) = (self.current, (self.forms_ui.form.clone(), self.forms_ui.scheme.clone()));
+        self.activate(t.project);
+        let renamed = self.forms_rename(t.old, &t.typed);
+        self.activate(front);
+        // The pane shows the project in front.
+        if t.project != front {
+            (self.forms_ui.form, self.forms_ui.scheme) = shown;
+        }
+        if let Err(e) = renamed {
+            self.notify_error(ctx, e);
+        }
+    }
+
+    /// Renames by the typed name once its field lost the focus (left, its tab or pane not shown, its window closed);
+    /// called every frame after the panes are drawn. The field tells it had the focus where it is drawn (`typed_seen`):
+    /// egui keeps the focus per viewport, so the main window does not see a field focused in a pane window.
+    pub(super) fn forms_typed_left(&mut self, ctx: &egui::Context) {
+        if !std::mem::take(&mut self.forms_ui.typed_seen) {
+            self.forms_rename_typed(ctx);
+        }
+    }
+
+    /// Keeps the text typed into a name field (`typed`, when it changed); a name typed before for another field or
+    /// form is renamed first. `focused`: the field of the text has the focus.
+    fn typed_into(&mut self, ctx: &egui::Context, typed: Option<TypedName>, focused: bool) {
+        if let Some(t) = typed {
+            if self.forms_ui.typed_name.as_ref().is_some_and(|b| (b.project, b.field, &b.old) != (t.project, t.field, &t.old)) {
+                self.forms_rename_typed(ctx);
             }
+            self.forms_ui.typed_name = Some(t);
         }
+        self.forms_ui.typed_seen |= focused;
     }
 
     /// Writes the edits and then the steps of the pane, saying why one was refused.
@@ -395,7 +438,7 @@ impl App {
     fn title_block_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let (mut edits, mut steps) = (Vec::new(), Vec::new());
-        let mut name = (None, None);
+        let mut name = (None, false);
         let names = forms::names(&self.session.prj);
         let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
         let current = self.current;
@@ -427,7 +470,7 @@ impl App {
             if ui.add_enabled(!is_default, egui::Button::new(tr("Use for all pages"))).on_hover_text(tr("Project default; pages can choose their own in the page properties")).clicked() {
                 steps.push(Step::DefaultTitleBlock(fu.form.clone()));
             }
-            if custom.is_some() && icons::text_button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("Pages using it get the project default")).clicked() {
+            if custom.is_some() && icons::text_button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("The pages, page templates, plot frames and page types that chose it get the default")).clicked() {
                 steps.push(Step::DeleteTitleBlock(fu.form.clone()));
             }
             ui.separator();
@@ -491,8 +534,7 @@ impl App {
                 let mut edit = Edit::None;
                 ui.horizontal(|ui| {
                     ui.label(tr("Name"));
-                    let (typed, left) = name_field(ui, "tbname", current, fu.typed_name.as_ref(), &form.name);
-                    name = (typed.map(|t| (t.clone(), Rename::TitleBlock { old: form.name.clone(), new: t.typed })), left);
+                    name = name_field(ui, "tbname", current, fu.typed_name.as_ref(), Named::TitleBlock(form.name.clone()));
                 });
                 edit.changed(preview(ui, fu, prj, page, &mut form, true));
                 ui.separator();
@@ -536,7 +578,7 @@ impl App {
         }
         let ctx = ui.ctx().clone();
         self.forms_write(&ctx, edits, steps);
-        self.typed_name(&ctx, name.0, name.1);
+        self.typed_into(&ctx, name.0, name.1);
         action
     }
 
@@ -544,7 +586,7 @@ impl App {
     fn report_form_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let mut steps = Vec::new();
-        let mut name = (None, None);
+        let mut name = (None, false);
         let reports = self.report_list("");
         let current = self.current;
         let fu = &mut self.forms_ui;
@@ -596,14 +638,15 @@ impl App {
         let headers: Vec<&str> = table.header_keys();
         let titles: Vec<&str> = table.header_texts();
         let stored = if fu.scheme.is_empty() { prj.forms.reports.get(&kind) } else { prj.forms.schemes.iter().find(|s| s.kind == kind && s.name == fu.scheme).map(|s| &s.form) };
+        let exists = stored.is_some();
         let mut form = stored.cloned().unwrap_or_default();
         let mut edit = Edit::None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             egui::Grid::new("rform").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 if !fu.scheme.is_empty() {
                     ui.label(tr("Scheme name"));
-                    let (typed, left) = name_field(ui, "rfschemename", current, fu.typed_name.as_ref(), &fu.scheme);
-                    name = (typed.map(|t| (t.clone(), Rename::Scheme(kind, fu.scheme.clone(), t.typed))), left);
+                    // The text typed for a scheme undone or deleted meanwhile is not shown over the next.
+                    name = name_field(ui, "rfschemename", current, fu.typed_name.as_ref().filter(|_| exists), Named::Scheme(kind, fu.scheme.clone()));
                     ui.end_row();
                 }
                 ui.label(tr("Page heading"));
@@ -674,19 +717,20 @@ impl App {
         let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), form))];
         let ctx = ui.ctx().clone();
         self.forms_write(&ctx, edits, steps);
-        self.typed_name(&ctx, name.0, name.1);
+        self.typed_into(&ctx, name.0, name.1);
         action
     }
 }
 
-/// A single-line field over the name `name` of the project `project`, showing the text as typed (`typed`) while it has
-/// the focus. Gives the text when it changed, and the field when it lost the focus.
-fn name_field(ui: &mut egui::Ui, salt: &str, project: u32, typed: Option<&TypedName>, name: &str) -> (Option<TypedName>, Option<egui::Id>) {
-    let field = ui.make_persistent_id(salt);
-    let focused = ui.memory(|m| m.has_focus(field));
-    let mut text = typed.filter(|t| focused && t.project == project && t.field == field).map_or_else(|| name.to_string(), |t| t.typed.clone());
+/// A single-line field over the stored name `old` of the project `project`, showing the text typed for it (`typed`).
+/// Gives the text when it changed, and whether the field of the text has the focus.
+fn name_field(ui: &mut egui::Ui, salt: &str, project: u32, typed: Option<&TypedName>, old: Named) -> (Option<TypedName>, bool) {
+    let field = egui::Id::NULL.with(("forms_name", salt));
+    let shown = typed.and_then(|t| t.text(project, field, &old));
+    let mut text = shown.unwrap_or(old.name()).to_string();
     let r = ui.add(egui::TextEdit::singleline(&mut text).id(field).desired_width(320.0));
-    (r.changed().then_some(TypedName { project, field, typed: text, refused: None }), r.lost_focus().then_some(field))
+    let focused = r.has_focus() && (shown.is_some() || r.changed());
+    (r.changed().then_some(TypedName { project, field, old, typed: text }), focused)
 }
 
 /// The rows per page of a report form: the default of the form being edited, as a

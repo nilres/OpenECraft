@@ -217,7 +217,7 @@ Deletes a page template of the project	Töröl egy oldalsablont a projektből
 Deletes a plot frame of the project that no page uses	Töröl a projektből egy olyan rajzkeretet, amelyet egyetlen oldal sem használ
 Deletes a potential definition	Töröl egy potenciáldefiníciót
 Deletes a simulation scenario	Töröl egy szimulációs forgatókönyvet
-Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Törli a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, nyomtatási keretek és oldaltípusok az alapértelmezést kapják
+Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Törli a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
 Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
 Depth in mm	Mélység mm-ben
@@ -868,7 +868,7 @@ Removes the rule	Eltávolítja a szabályt
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
-Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, nyomtatási keretek és oldaltípusok követik
+Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték

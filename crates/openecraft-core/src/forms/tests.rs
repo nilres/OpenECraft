@@ -635,3 +635,31 @@ fn narrow_lettering_and_widths_of_the_drawn_font() {
     draw_at(&mut d, &Form { name: "x".into(), items: vec![text("A", 0.0, 0.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
     assert!(d.styled.is_empty());
 }
+
+#[test]
+fn renaming_and_deleting_a_scheme_follow_its_blocks_and_report_pages_parked_ones_too() {
+    use crate::model::options::{Item, ModelOption, Parked};
+    use crate::model::report_blocks::{ReportBlock, ReportPart};
+    let kind = ReportId::from(ReportKind::DeviceList);
+    let mut prj = demo_project();
+    for name in ["S1", "S2"] {
+        prj.forms.schemes.push(ReportScheme { name: name.into(), kind, form: ReportForm::default() });
+    }
+    prj.report_blocks.push(ReportBlock { name: "B".into(), kind, scheme: "S1".into(), ..Default::default() });
+    let mut page = prj.pages[2].clone();
+    (page.kind, page.report) = (PageKind::Report(kind), Some(ReportPart { scheme: "S1".into(), ..Default::default() }));
+    prj.pages.push(page.clone());
+    prj.model_options.options.push(ModelOption { parked: vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    let chosen = |prj: &Project| {
+        let Item::Page(parked) = &prj.model_options.options.last().unwrap().parked[0].item else { panic!("a parked page") };
+        [&prj.report_blocks.last().unwrap().scheme, &prj.pages.last().unwrap().report.as_ref().unwrap().scheme, &parked.report.as_ref().unwrap().scheme].map(String::clone)
+    };
+    assert!(rename_scheme(&mut prj, kind, "S1", "Workshop"));
+    assert_eq!(chosen(&prj), ["Workshop"; 3].map(String::from));
+    assert!(!delete_scheme(&mut prj, ReportKind::TerminalDiagram, "Workshop"), "a scheme of another report");
+    assert!(delete_scheme(&mut prj, kind, "Workshop"));
+    assert_eq!(chosen(&prj), [""; 3].map(String::from));
+    // A name a deleted scheme left behind is not taken over by a rename through it.
+    assert!(rename_scheme(&mut prj, kind, "S2", "Workshop"));
+    assert_eq!(chosen(&prj), [""; 3].map(String::from));
+}

@@ -31,6 +31,8 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
+        // A name being typed is saved too.
+        self.forms_rename_typed(ctx);
         if let Err(e) = self.session.refuse_write() {
             return self.notify_warning(ctx, e);
         }

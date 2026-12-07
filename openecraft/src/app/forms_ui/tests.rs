@@ -74,28 +74,53 @@ fn one_step(app: &mut App, step: Step) {
     assert_eq!(project(app), after, "{name} redone");
 }
 
-/// Renames as typed over several keys `typed`, then the field is left: one undo step that takes the project back
-/// exactly.
-fn renamed(app: &mut App, typed: &[Rename]) {
+/// The name field of the title blocks.
+fn field() -> egui::Id {
+    egui::Id::NULL.with(("forms_name", "tbname"))
+}
+
+/// `typed` was typed over the name `old` of the project in front and the field left (a frame without it).
+fn leave(app: &mut App, ctx: &Context, old: Named, typed: &str) {
+    app.forms_ui.typed_name = Some(TypedName { project: app.current, field: field(), old, typed: typed.into() });
+    app.forms_typed_left(ctx);
+}
+
+/// Renames `old` as typed: one undo step once the field is left, that takes the project back exactly.
+fn renamed(app: &mut App, ctx: &Context, old: Named, typed: &str) {
     let before = project(app);
     let rev = app.session.history.rev;
-    for r in typed {
-        assert_eq!(app.forms_rename(r.clone()), Ok(()), "{r:?}");
-    }
-    assert_eq!(app.session.history.rev, rev, "open while typing");
-    app.session.commit(true);
+    let told = app.messages.len();
+    leave(app, ctx, old, typed);
+    assert_eq!(app.messages.len(), told, "{typed} refused");
     let after = project(app);
-    assert_eq!(app.session.history.rev, rev + 1, "{typed:?} is one undo step");
+    assert_eq!(app.session.history.rev, rev + 1, "{typed} is one undo step");
     app.session.undo();
-    assert_eq!(project(app), before, "{typed:?} undone");
+    assert_eq!(project(app), before, "{typed} undone");
     app.session.redo();
-    assert_eq!(project(app), after, "{typed:?} redone");
+    assert_eq!(project(app), after, "{typed} redone");
+}
+
+/// The project of `app` analysed, so that the pane shows it.
+fn opened(app: &mut App) {
+    app.session.refresh(&app.plugins, false);
+    while app.session.opening().is_some() {
+        app.session.opening_shown();
+        app.session.refresh(&app.plugins, false);
+    }
+    app.session.commit(true);
+}
+
+/// Draws the pane for a frame, as `App` does.
+fn frame(app: &mut App, ctx: &Context, n: u32) {
+    let input = egui::RawInput { time: Some(f64::from(n) * 0.1), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 1000.))), ..Default::default() };
+    ctx.run_ui(input, |ui| app.forms_pane(ui)).drop_without_applying_deltas();
+    app.forms_typed_left(ctx);
 }
 
 #[test]
 fn every_control_of_the_pane_is_one_undo_step() {
     for prj in projects() {
-        let (_, mut app) = app(prj);
+        let (ctx, mut app) = app(prj);
         let kind: ReportId = ReportKind::DeviceList.into();
         // The name as stored, blanks and all; the copy is named as trimmed.
         one_step(&mut app, Step::CopyTitleBlock(" Mine ".into()));
@@ -105,8 +130,7 @@ fn every_control_of_the_pane_is_one_undo_step() {
         one_step(&mut app, Step::PageTypeTitleBlock("schematic".into(), " Mine ".into()));
         assert_eq!(app.session.prj.forms.page_type_title_blocks["schematic"], " Mine ");
         app.forms_ui.form = " Mine ".into();
-        let typing = |old: &str, new: &[&str]| new.iter().scan(old.to_string(), |old, n| Some(Rename::TitleBlock { old: std::mem::replace(old, n.trim().to_string()), new: n.to_string() })).collect::<Vec<_>>();
-        renamed(&mut app, &typing(" Mine ", &["O", "Ou", "Ours "]));
+        renamed(&mut app, &ctx, Named::TitleBlock(" Mine ".into()), "Ours ");
         assert_eq!((app.forms_ui.form.as_str(), app.session.prj.forms.default_title_block.as_str()), ("Ours", "Ours"));
         assert_eq!(app.session.prj.forms.page_type_title_blocks["schematic"], "Ours");
         let mut form = forms::find(&app.session.prj, "Ours").into_owned();
@@ -115,7 +139,7 @@ fn every_control_of_the_pane_is_one_undo_step() {
         one_step(&mut app, Step::NewTitleBlock);
         assert_eq!(app.forms_ui.form, "My title block");
         // The renamed title block chosen by the page too: deleting it gives the page the default.
-        renamed(&mut app, &typing("My title block", &["Page"]));
+        renamed(&mut app, &ctx, Named::TitleBlock("My title block".into()), "Page");
         super::super::edit_copy(&mut app.session, "page_title_block", |prj| {
             prj.pages[1].title_block = "Page".into();
             Ok(())
@@ -131,7 +155,7 @@ fn every_control_of_the_pane_is_one_undo_step() {
         one_step(&mut app, Step::NewScheme(kind, String::new()));
         let scheme = tr_fmt!("Scheme {}", 1);
         assert_eq!(app.forms_ui.scheme, scheme);
-        renamed(&mut app, &[Rename::Scheme(kind, scheme, " Workshop".into())]);
+        renamed(&mut app, &ctx, Named::Scheme(kind, scheme), " Workshop");
         assert_eq!(app.forms_ui.scheme, "Workshop");
         let form = ReportForm { title: "Parts".into(), ..Default::default() };
         one_step(&mut app, Step::Put("reset_report_form", Box::new(Put::Report(kind, "Workshop".into(), form.clone()))));
@@ -169,29 +193,121 @@ fn refused_names_change_nothing_and_are_told_when_the_field_is_left() {
     let (copy, one, two) = (format!("{} (copy)", forms::STANDARD), tr_fmt!("Scheme {}", 1), tr_fmt!("Scheme {}", 2));
     let (before, rev) = (project(&app), app.session.history.rev);
     let refused = [
-        (Rename::TitleBlock { old: copy.clone(), new: " ".into() }, tr("A title block needs a name").to_string()),
-        (Rename::TitleBlock { old: copy.clone(), new: forms::COMPACT.into() }, tr_fmt!("{} exists already", forms::COMPACT)),
-        (Rename::Scheme(kind, one.clone(), String::new()), tr("The scheme needs a name").to_string()),
-        (Rename::Scheme(kind, one, format!(" {two}")), tr_fmt!("{} exists already", two)),
+        (Named::TitleBlock(copy.clone()), " ".to_string(), tr("A title block needs a name").to_string()),
+        (Named::TitleBlock(copy), forms::COMPACT.to_string(), tr_fmt!("{} exists already", forms::COMPACT)),
+        (Named::Scheme(kind, one.clone()), String::new(), tr("The scheme needs a name").to_string()),
+        (Named::Scheme(kind, one), format!(" {two}"), tr_fmt!("{} exists already", two)),
     ];
-    for (rename, why) in refused {
-        assert_eq!(app.forms_rename(rename), Err(why));
+    for (old, typed, why) in refused {
+        let told = app.messages.len();
+        leave(&mut app, &ctx, old, &typed);
+        assert!(app.forms_ui.typed_name.is_none());
+        assert_eq!(app.messages.len(), told + 1, "{typed}");
+        assert_eq!(app.messages.last().map(|m| m.text.as_str()), Some(why.as_str()));
     }
     assert_eq!(app.forms_step(Step::DeleteTitleBlock(forms::COMPACT.into())), Err(tr_fmt!("No title block of the project named {}", forms::COMPACT)));
     app.session.commit(true);
-    assert_eq!((project(&app), app.session.history.rev), (before.clone(), rev));
-    // Typed into the name field: kept as typed while the field has the focus, told once it is left.
-    let field = egui::Id::NULL.with("tbname");
-    let typed = TypedName { project: app.current, field, typed: String::new(), refused: None };
-    app.typed_name(&ctx, Some((typed, Rename::TitleBlock { old: copy, new: String::new() })), None);
-    assert!(app.forms_ui.typed_name.as_ref().is_some_and(|t| t.refused.is_some()));
-    let told = app.messages.len();
-    app.typed_name(&ctx, None, Some(field));
-    assert!(app.forms_ui.typed_name.is_none());
-    assert_eq!(app.messages.len(), told + 1);
-    assert_eq!(app.messages.last().map(|m| m.text.as_str()), Some(tr("A title block needs a name")));
-    app.session.commit(true);
     assert_eq!((project(&app), app.session.history.rev), (before, rev));
+}
+
+#[test]
+fn a_typed_name_is_renamed_once_its_field_is_left_also_by_another_tab() {
+    let [prj, _] = projects();
+    let (ctx, mut app) = app(prj);
+    opened(&mut app);
+    (app.forms_ui.open, app.forms_ui.tab, app.forms_ui.form) = (true, Tab::TitleBlocks, " Mine ".into());
+    let (before, rev) = (project(&app), app.session.history.rev);
+    for (typed, why) in [(forms::STANDARD, Some(tr_fmt!("{} exists already", forms::STANDARD))), ("Ours", None)] {
+        app.forms_ui.tab = Tab::TitleBlocks;
+        frame(&mut app, &ctx, 0);
+        ctx.memory_mut(|m| m.request_focus(field()));
+        app.forms_ui.typed_name = Some(TypedName { project: app.current, field: field(), old: Named::TitleBlock(" Mine ".into()), typed: typed.into() });
+        // While the field has the focus the project keeps its name.
+        for n in 1..4 {
+            frame(&mut app, &ctx, n);
+            assert!(app.forms_ui.typed_name.is_some(), "{typed}, frame {n}");
+        }
+        app.session.commit(true);
+        assert_eq!((project(&app), app.session.history.rev), (before.clone(), rev));
+        let told = app.messages.len();
+        app.forms_ui.tab = Tab::Reports;
+        frame(&mut app, &ctx, 4);
+        assert!(app.forms_ui.typed_name.is_none());
+        assert_eq!(app.messages.len(), told + usize::from(why.is_some()), "{typed}");
+        if let Some(why) = why {
+            assert_eq!(app.messages.last().map(|m| m.text.clone()), Some(why));
+        }
+    }
+    app.session.commit(true);
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!((app.forms_ui.form.as_str(), app.session.prj.forms.title_blocks.last().unwrap().name.as_str()), ("Ours", "Ours"));
+}
+
+#[test]
+fn an_undo_while_typing_shows_the_stored_name_and_renames_nothing() {
+    let [prj, _] = projects();
+    let (ctx, mut app) = app(prj);
+    leave(&mut app, &ctx, Named::TitleBlock(" Mine ".into()), "Ours");
+    let ours = Named::TitleBlock("Ours".into());
+    let t = TypedName { project: app.current, field: field(), old: ours.clone(), typed: "Ours 2".into() };
+    assert_eq!(t.text(app.current, field(), &ours), Some("Ours 2"));
+    assert_eq!(t.text(app.current + 1, field(), &ours), None, "another project");
+    app.forms_ui.typed_name = Some(t);
+    app.session.undo();
+    let stored = Named::TitleBlock(" Mine ".into());
+    assert_eq!(app.forms_ui.typed_name.as_ref().unwrap().text(app.current, field(), &stored), None);
+    let (before, rev, told) = (project(&app), app.session.history.rev, app.messages.len());
+    app.forms_typed_left(&ctx);
+    assert!(app.forms_ui.typed_name.is_none());
+    assert_eq!((project(&app), app.session.history.rev, app.messages.len()), (before, rev, told));
+}
+
+#[test]
+fn saving_while_typing_saves_the_typed_name() {
+    let path = std::env::temp_dir().join(format!("openecraft-forms-typed-{}.oec", std::process::id()));
+    let [prj, _] = projects();
+    let (ctx, mut app) = app(prj);
+    app.session.file_name = Some(path.display().to_string());
+    app.forms_ui.typed_name = Some(TypedName { project: app.current, field: field(), old: Named::TitleBlock(" Mine ".into()), typed: "Ours".into() });
+    app.save(&ctx, false);
+    let bytes = std::fs::read(&path).unwrap();
+    let _ = std::fs::remove_file(&path);
+    let (saved, ..) = crate::io::read_project(&path.display().to_string(), &bytes).unwrap();
+    assert!(saved.forms.title_blocks.iter().any(|f| f.name == "Ours"));
+}
+
+#[test]
+fn renaming_a_scheme_through_the_name_of_a_deleted_one_takes_none_of_its_blocks() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let kind: ReportId = ReportKind::DeviceList.into();
+    app.forms_step(Step::NewScheme(kind, String::new())).unwrap();
+    app.forms_step(Step::NewScheme(kind, String::new())).unwrap();
+    let (one, two, ten) = (tr_fmt!("Scheme {}", 1), tr_fmt!("Scheme {}", 2), tr_fmt!("Scheme {}", 10));
+    let block = openecraft_core::model::report_blocks::ReportBlock { name: "B".into(), kind, scheme: one.clone(), ..Default::default() };
+    super::super::edit_copy(&mut app.session, "add_report_block", |prj| {
+        prj.report_blocks.push(block);
+        Ok(())
+    })
+    .unwrap();
+    one_step(&mut app, Step::DeleteScheme(kind, one.clone()));
+    assert_eq!(app.session.prj.report_blocks.last().unwrap().scheme, "", "the block takes the report's form");
+    // A block naming a scheme there is not, as older versions left them.
+    super::super::edit_copy(&mut app.session, "report_block_scheme", |prj| {
+        prj.report_blocks.last_mut().unwrap().scheme = one.clone();
+        Ok(())
+    })
+    .unwrap();
+    let (before, rev) = (project(&app), app.session.history.rev);
+    // Typed key by key through the name of the deleted scheme while the field has the focus: nothing is renamed.
+    for typed in ["Scheme ".to_string(), one.clone(), ten.clone()] {
+        app.typed_into(&ctx, Some(TypedName { project: app.current, field: field(), old: Named::Scheme(kind, two.clone()), typed }), true);
+        app.forms_typed_left(&ctx);
+    }
+    assert_eq!(project(&app), before);
+    app.forms_typed_left(&ctx);
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(app.session.prj.report_blocks.last().unwrap().scheme, one, "the block is not taken over");
+    assert!(forms::scheme_names(&app.session.prj, kind).contains(&ten));
 }
 
 #[test]
@@ -202,12 +318,11 @@ fn renamed_and_new_forms_keep_their_ids_in_the_project_folder() {
     prj.forms.title_blocks.push(Form { name: "TB".into(), items: Vec::new() });
     openecraft_core::store::ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
     let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap();
-    let (_, mut app) = app(openecraft_core::sample::demo_project());
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
     let loaded = openecraft_core::store::ProjectFolder::open(&manifest).unwrap().load().unwrap();
     app.session.replace(loaded.project, Some(manifest.display().to_string()), None);
     app.forms_ui.form = "TB".into();
-    app.forms_rename(Rename::TitleBlock { old: "TB".into(), new: "TB new".into() }).unwrap();
-    app.session.commit(true);
+    leave(&mut app, &ctx, Named::TitleBlock("TB".into()), "TB new");
     app.forms_step(Step::NewScheme(ReportKind::DeviceList.into(), String::new())).unwrap();
     let stored = openecraft_core::store::ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!(stored.library_ids["title_block"]["TB new"], Project::derived_library_id("title_block", "TB"));
@@ -226,14 +341,8 @@ fn showing_the_pane_over_odd_values_writes_nothing() {
     prj.forms.reports.insert(kind, form.clone());
     prj.forms.schemes.push(forms::ReportScheme { name: " Mine ".into(), kind, form });
     let (ctx, mut app) = app(prj);
-    app.session.refresh(&app.plugins, false);
-    while app.session.opening().is_some() {
-        app.session.opening_shown();
-        app.session.refresh(&app.plugins, false);
-    }
+    opened(&mut app);
     assert!(app.session.report(kind).is_some(), "the report form is shown");
-    // What opening wrote, committed.
-    app.session.commit(true);
     app.forms_ui.open = true;
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
     for (tab, scheme) in [(Tab::TitleBlocks, ""), (Tab::Reports, ""), (Tab::Reports, " Mine ")] {
