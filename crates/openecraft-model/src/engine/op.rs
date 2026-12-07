@@ -93,6 +93,16 @@ macro_rules! project_fields {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 
+            /// Whether `self` and `other` hold the same value, a cable length or a frame measure that is not a number
+            /// too (`==` never finds such a value equal to itself).
+            pub fn same(&self, other: &FieldValue) -> bool {
+                match (self, other) {
+                    (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
+                    (FieldValue::forms(a), FieldValue::forms(b)) => a.same(b),
+                    _ => self == other,
+                }
+            }
+
             pub(super) fn is_in(&self, p: &Project) -> bool {
                 // A cable length or a frame measure that is not a number is never `==` to itself.
                 if let FieldValue::cables(v) = self {

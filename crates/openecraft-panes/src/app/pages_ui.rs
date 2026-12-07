@@ -29,9 +29,11 @@ pub enum TemplateAction {
 }
 
 /// A click of the plot frames or page templates tab, or a file for a document page, run by [`pages_step`] as one
-/// undo step named by its command. The steps share the functions of the sheets plugin's commands but not its steps,
-/// as the forms pane does: the tabs work with the plugin switched off, and on the pages of old files, whose ids
-/// repeat, where a command's step is refused.
+/// undo step named by its command. None runs a command's step, as in the forms pane: the tabs work with the sheets
+/// plugin switched off, and on the pages of old files, whose ids repeat, where a command's step is refused. Saving and
+/// deleting a template use the core functions of the sheets commands (`page_templates::save` / `remove`); the
+/// default frame and the frame delete do what those commands do; copy, rename, template insert and the documents
+/// exist only in the pane.
 #[derive(Clone, Debug)]
 pub enum Step {
     /// An editable copy of the frame `from` named `name`.
@@ -117,7 +119,7 @@ fn frame_row(prj: &openecraft_core::model::Project, i: usize, name: &str) -> Opt
 }
 
 /// The project's frame of the row `i` as the controls leave it `after`, as an edit that stays open while the user
-/// types or drags: one undo step at the commit after the gesture.
+/// types or drags; the editor commits it when its main window sees no gesture.
 pub fn open_frame(session: &mut Session, i: usize, after: PlotFrame) -> Result<(), String> {
     let forms = &session.prj.forms;
     if forms.frames.get(i).is_none_or(|f| f.same(&after)) {

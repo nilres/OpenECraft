@@ -171,7 +171,7 @@ impl App {
         // The values first: a rename is a step of its own after them.
         if let Some(i) = custom {
             if let Err(e) = open_frame(&mut self.session, i, f) {
-                self.notify(ui.ctx(), e);
+                self.notify_error(ui.ctx(), e);
             }
         }
         self.frame_step(ui.ctx(), step);
@@ -192,7 +192,7 @@ impl App {
                     self.pages_ui.rename = name;
                 }
             }
-            Err(e) => self.notify(ctx, e),
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 
@@ -249,7 +249,7 @@ impl App {
         }
         if let Some(name) = remove {
             if let Err(e) = pages_step(&mut self.session, Step::DeleteTemplate(name)) {
-                self.notify(&ctx, e);
+                self.notify_error(&ctx, e);
             }
         }
         action
