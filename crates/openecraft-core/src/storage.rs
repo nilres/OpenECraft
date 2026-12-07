@@ -1155,6 +1155,25 @@ pub fn emptied_groups<'a>(held: impl IntoIterator<Item = &'a String>, files: &Fi
         .collect()
 }
 
+/// The group files the store has (`held`) of a kind whose order a commit removes (`removed`)
+/// and does not write (`written`), beside those `removed` names: the kind has no records left
+/// in group files, so the group files kept empty ([`emptied_groups`]), which no split names,
+/// go too.
+pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, removed: &BTreeSet<String>, written: &Files) -> BTreeSet<String> {
+    held.into_iter()
+        .filter(|name| {
+            range_file(name)
+                && !removed.contains(*name)
+                && !written.contains_key(*name)
+                && group_kind(name).is_some_and(|kind| {
+                    let order = format!("data/{kind}/{ORDER}.json");
+                    removed.contains(&order) && !written.contains_key(&order)
+                })
+        })
+        .cloned()
+        .collect()
+}
+
 /// The files of the grouped kinds a store may hold for the records of `projects` that `files`
 /// does not write while it writes their kind (it is not `kept`): the group file and the file of
 /// its own of each id, and the record file of a layout before 5. A commit removes those the store

@@ -1597,6 +1597,42 @@ fn two_programs_changing_different_cables_of_one_group_file_both_keep_their_edit
 }
 
 #[test]
+fn the_empty_group_files_go_with_the_last_cable() {
+    use crate::store::ProjectStore;
+    let dir = temp_dir("group-emptied").join("plant");
+    let mut prj = demo_project();
+    prj.cables.clear();
+    // Two cables in two ranges of 16.
+    let (first, mut id) = (prj.new_id(), prj.new_id());
+    while storage::group_path("data/cables", first) == storage::group_path("data/cables", id) {
+        id = prj.new_id();
+    }
+    for (n, id) in [first, id].into_iter().enumerate() {
+        prj.cables.push(crate::model::Cable { id, tag: format!("-W{}", n + 1), ..Default::default() });
+    }
+    let (kept, emptied) = (storage::group_path("data/cables", first), storage::group_path("data/cables", id));
+    let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    // The second cable goes: its group file stays, empty.
+    let mut fewer = base.clone();
+    fewer.cables.truncate(1);
+    let changes = store.changes(Some(&base), &fewer, false).unwrap();
+    store.commit(&changes).unwrap();
+    assert_eq!(std::fs::read(dir.join(&emptied)).unwrap(), b"{}\n");
+    // The last cable goes: every file of the kind goes.
+    let mut none = fewer.clone();
+    none.cables.clear();
+    let changes = store.changes(Some(&fewer), &none, false).unwrap();
+    store.commit(&changes).unwrap();
+    for path in [kept.as_str(), emptied.as_str(), "data/cables/order.json"] {
+        assert!(!dir.join(path).exists(), "{path}");
+    }
+    assert!(ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project.cables.is_empty());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
 fn a_record_file_of_layout_4_another_program_changed_holds_its_kind_back() {
     use crate::store::ProjectStore;
     let dir = temp_dir("layout-4-theirs").join("plant");

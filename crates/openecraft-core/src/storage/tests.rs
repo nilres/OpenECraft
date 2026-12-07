@@ -917,4 +917,12 @@ fn removing_the_last_cable_of_a_range_keeps_its_group_file_empty() {
     assert!(!set.removed.contains("data/cables/0.16-31.json"));
     store.commit(&set).unwrap();
     assert!(store.load().unwrap().project == fewer);
+    // With the last cable of the kind, the empty group file goes too.
+    let none = with_cables(&[]);
+    let set = store.changes(Some(&fewer), &none, false).unwrap();
+    store.commit(&set).unwrap();
+    for path in ["data/cables/0.0-15.json", "data/cables/0.16-31.json", "data/cables/order.json"] {
+        assert!(store.read_file(path).unwrap().is_none(), "{path}");
+    }
+    assert!(store.load().unwrap().project == none);
 }
