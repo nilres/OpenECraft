@@ -2883,7 +2883,6 @@ Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
 Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writing…	Írás…
-Written by a newer version (format {}): open read-only	Újabb verzió írta (formátum: {}): csak olvasásra megnyitva
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 You may only view this project.	Ezt a projektet csak megtekintheti.

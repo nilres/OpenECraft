@@ -144,18 +144,3 @@ fn a_closed_notice_stays_closed_for_the_folder_and_a_project_file_tells_none() {
     assert_eq!(s.copy_of(), None);
     let _ = std::fs::remove_dir_all(&dir);
 }
-
-#[test]
-fn a_read_only_copy_is_not_offered_a_new_id() {
-    install();
-    let dir = temp_dir("read-only");
-    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
-    open(&manifest_in(&dir.join("plant")));
-    copy_dir(&dir.join("plant"), &dir.join("copy"));
-    let mut s = open(&manifest_in(&dir.join("copy")));
-    assert!(s.copy_of().is_some());
-    s.mark_newer(999);
-    assert_eq!(s.copy_of(), None);
-    assert!(s.new_project_id().is_err());
-    let _ = std::fs::remove_dir_all(&dir);
-}
