@@ -1135,6 +1135,14 @@ fn code_of(line: &str) -> String {
                 }
                 _ => {}
             }
+        } else if c == '\'' && (chars.clone().take(2).eq(['"', '\'']) || chars.clone().take(3).eq(['\\', '"', '\''])) {
+            // A quote as a char literal (`'"'`, `'\"'`) opens no string.
+            for c in chars.by_ref() {
+                if c == '\'' {
+                    break;
+                }
+            }
+            out.push_str("''");
         } else if c == '"' {
             in_string = true;
             out.push('"');
@@ -1263,6 +1271,7 @@ fn the_drawn_fields_guard_skips_comments_strings_and_other_holders() {
     assert_eq!(graphics_field_uses("let n = pg.graphics().shapes().len(); // was pg.shapes.len()"), 0);
     assert_eq!(graphics_field_uses("r(\"page.document\", \"x // y\"); let u = \"http://a.images\";"), 0);
     assert_eq!(graphics_field_uses("let s = \"a\\\" .shapes\"; pg.images.len();"), 1, "an escaped quote stays in the string");
+    assert_eq!(graphics_field_uses("if c == '\"' || c == '\\\"' { pg.shapes.clear(); }"), 1, "a quote as a char literal opens no string");
     let others = "for s in &clip.shapes {}\nm.clip.shapes = v;\nt.content.shapes.len();\nlevel.ref_drawings.push(r);\nlv.ref_drawings.iter();\nm.dimensions.clear();\nself.images.push(i);\nr.shapes";
     assert_eq!(graphics_field_uses(others), 0);
     assert_eq!(graphics_field_uses("prj.pages[page_i].shapes.push(s);\nold.shapes.iter();\n    .shapes\n"), 3);
@@ -1492,7 +1501,7 @@ fn navigator(
 fn start_page(&mut self, ui: &mut egui::Ui) {}
 fn navigator_header(&mut self, ui: &mut egui::Ui) {}";
     assert_eq!(app_panes(text), 3);
-    let listed = listed_writes("a.rs 2\nb.rs 1\n", "legacy_writes.txt");
+    let listed = listed_writes("a.rs 2\nb.rs 1\n", "panes_on_app.txt");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("new.rs".to_string(), 1)]);
     assert_eq!(pane_problems(&found, &listed).len(), 3);
     assert!(pane_problems(&BTreeMap::from([("a.rs".to_string(), 1), ("b.rs".to_string(), 1)]), &listed)[0].contains("lower the count"));
