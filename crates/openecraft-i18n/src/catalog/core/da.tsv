@@ -2517,6 +2517,7 @@ yellow	gul
 {}: {} is inside the ventilation clearance of {}	{}: {} ligger inden for ventilationsafstanden for {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} er beregnet til en monteringsskinne, men sidder direkte på pladen
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} er lavet til skinnesystemer med {} mm centerafstand, skinnerne den sidder på ligger {} mm fra hinanden
+{}: {} is not a number	{}: {} er ikke et tal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} er ikke beregnet til vægmontage, monter den på en skinne
 {}: {} is not one of its choices	{}: {} er ikke en af dens valgmuligheder
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} er {} … {} mm over gulvet, tilladt {} … {} mm

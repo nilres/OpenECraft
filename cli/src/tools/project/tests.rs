@@ -151,6 +151,17 @@ fn new_project_from_the_wizard() {
     assert!(run(&mut s, "new_project", json!({ "wizard": { "units": "many" }, "discard": true })).unwrap_err().contains("wizard"));
 }
 
+/// Answers of the wizard too large for the project are refused as by generate_meter_cabinet; the open project stays.
+#[test]
+fn new_project_refuses_wizard_numbers_that_are_too_large() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let before = s.project().unwrap().clone();
+    let e = run(&mut s, "new_project", json!({ "wizard": { "building": "single_family", "operator": "de-bs-netz", "pv_kwp": 1e39 }, "discard": true })).unwrap_err();
+    assert_eq!(e, "pv_kwp: 1e+39 is too large");
+    assert_eq!(s.project().unwrap(), &before);
+}
+
 #[test]
 fn opening_a_merged_project_folder_checks_the_project_data() {
     let dir = temp_dir("project-merged");

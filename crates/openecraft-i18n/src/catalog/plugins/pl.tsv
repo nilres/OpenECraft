@@ -684,6 +684,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeruje zaciski listwy 1 … n w kolejności listwy; oznaczenia nienumeryczne, takie jak PE, pozostają
 Numbers the wires by the numbering scheme of the project	Numeruje przewody według schematu numeracji projektu
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=wartość, OPTION!=wartość, OPTION=a|b połączone przez & (puste: zawsze)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Obiekty otwartego projektu powtarzają identyfikator: najpierw je napraw (Weryfikuj projekt, check_project_data z repair)
 Offset from the symbol position in mm (default: below the symbol)	Przesunięcie względem pozycji symbolu w mm (domyślnie: pod symbolem)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Przesunięcie oznaczenia kabla przy przewodzie względem jego automatycznego położenia, jeden punkt [dx, dy] w mm (brak punktu = automatycznie)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Przesunięcie oznaczenia żyły względem jego automatycznego położenia, jeden punkt [dx, dy] w mm (brak punktu = automatycznie)
@@ -1330,3 +1331,4 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+{}: {} is too large	{}: {} jest za duże

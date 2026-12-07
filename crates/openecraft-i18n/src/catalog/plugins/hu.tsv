@@ -683,6 +683,7 @@ Numbers the pages with a start value and step; released pages keep their name	Sz
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Lécsorrendben 1 … n számozza egy léc sorkapcsait; a nem numerikus megnevezések, például PE, megmaradnak
 Numbers the wires by the numbering scheme of the project	A projekt számozási sémája szerint számozza a vezetékeket
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=érték, OPTION!=érték, OPTION=a|b, & jellel összekapcsolva (üres: mindig)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	A megnyitott projekt objektumai ismétlik az azonosítót: előbb javítsa ki őket (Projekt ellenőrzése, check_project_data a repair beállítással)
 Offset from the symbol position in mm (default: below the symbol)	Eltolás a szimbólum helyzetétől mm-ben (alapértelmezés: a szimbólum alatt)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	A vezetéknél megjelenített kábelazonosító eltolása az automatikus helyétől, egy pont [dx, dy] mm-ben (nincs pont = automatikus)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Az érjelölés eltolása az automatikus helyétől, egy pont [dx, dy] mm-ben (nincs pont = automatikus)
@@ -1327,3 +1328,4 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+{}: {} is too large	{}: a(z) {} túl nagy

@@ -683,6 +683,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numrerar plintarna i en plintrad 1 … n i plintradsordning; icke-numeriska beteckningar som PE behålls
 Numbers the wires by the numbering scheme of the project	Numrerar ledningarna enligt projektets numreringsschema
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=värde, OPTION!=värde, OPTION=a|b sammanfogade med & (tomt: alltid)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Objekt i det öppna projektet upprepar ett id: reparera dem först (Verifiera projekt, check_project_data med repair)
 Offset from the symbol position in mm (default: below the symbol)	Förskjutning från symbolpositionen i mm (standard: under symbolen)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av kabelbeteckningen vid ledningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av ledarbeteckningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
@@ -1327,3 +1328,4 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
+{}: {} is too large	{}: {} är för stort

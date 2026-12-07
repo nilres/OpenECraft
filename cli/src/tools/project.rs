@@ -142,6 +142,7 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         sample::example(key).ok_or_else(|| tr_fmt!("Unknown example {}: see list_examples", key))?
     } else if let Some(answers) = a.value("wizard") {
         let w: openecraft_core::project_wizard::Wizard = serde_json::from_value(answers.clone()).map_err(|e| tr_fmt!("Not valid answers of the wizard: {}", e))?;
+        w.check().map_err(|name| openecraft_api::builtin::common::too_large(name, answers.get(name)))?;
         openecraft_core::project_wizard::build(&w, &openecraft_core::project_wizard::catalog())?
     } else if let Some(t) = a.str("template") {
         let template = super::templates::find(s, t)?;

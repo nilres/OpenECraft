@@ -683,6 +683,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeroi riman riviliittimet 1 … n riman järjestyksessä; muut kuin numeeriset nimitykset, kuten PE, säilyvät
 Numbers the wires by the numbering scheme of the project	Numeroi johdot projektin numerointimallin mukaan
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=arvo, OPTION!=arvo, OPTION=a|b yhdistettynä merkillä & (tyhjä: aina)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Avoimen projektin objektit toistavat tunnusta: korjaa ne ensin (Validoi projekti, check_project_data ja repair)
 Offset from the symbol position in mm (default: below the symbol)	Siirtymä symbolin sijainnista mm:nä (oletus: symbolin alapuolella)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Johtimen kohdalla näytetyn kaapelin tunnuksen siirtymä automaattisesta paikasta, yksi piste [dx, dy] mm (ei pistettä = automaattinen)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Johdinmerkinnän siirtymä automaattisesta paikasta, yksi piste [dx, dy] mm (ei pistettä = automaattinen)
@@ -1327,3 +1328,4 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued	{}: osa {} on poistunut valikoimasta
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
+{}: {} is too large	{}: {} on liian suuri

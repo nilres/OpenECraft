@@ -2437,6 +2437,7 @@ yellow	노랑
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {}이(가) {}의 EMC 이격 거리({} mm) 안에 있습니다
 {}: {} is inside the ventilation clearance of {}	{}: {}이(가) {}의 환기 이격 거리 안에 있습니다
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {}은(는) 장착 레일용이지만 플레이트에 직접 장착되어 있습니다
+{}: {} is not a number	{}: {}은(는) 숫자가 아닙니다
 {}: {} is not one of its choices	{}: {}은(는) 선택 항목에 없습니다
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {}이(가) 바닥에서 {} … {} mm 높이에 있습니다. 허용 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg이(가) {}의 허용 하중 {} kg을 초과합니다

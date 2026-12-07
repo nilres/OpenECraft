@@ -404,18 +404,15 @@ fn the_simulation_commands_make_typed_steps_that_undo() {
     c.step("set_simulation_options", json!({ "contact_bounce": true }));
     c.step("set_simulation_motion", json!({ "name": "Slide", "forward": "-MB2", "time": 2, "switches": "-BG2 95-100" }));
     c.step("delete_simulation_motion", json!({ "name": "Slide" }));
-    // The commands that read make no step.
-    let reads = [("list_simulation_scenarios", json!({})), ("get_plc_program", json!({})), ("list_simulation_motions", json!({}))];
-    let read: Vec<&str> = CTX_COMMANDS.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
-    assert_eq!(read, reads.iter().map(|(n, _)| *n).collect::<Vec<_>>());
-    // `simulate` and `list_simulation_devices` read the models of the host and keep their own body.
-    for (name, args) in reads.into_iter().chain([("simulate", json!({ "steps": "set -S2 on; wait 0.5" })), ("list_simulation_devices", json!({}))]) {
-        let mut work = c.prj.clone();
-        let mut h = openecraft_core::history::History::new(&work);
-        let command = c.plugins.command(name).unwrap();
-        c.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
-        assert!(h.log().entries().is_empty() && work == c.prj, "{name} made a step");
-    }
+    // The commands that read make no step; `simulate` and `list_simulation_devices` read the models of the host and keep their own body.
+    let reads = [
+        ("list_simulation_scenarios", json!({})),
+        ("get_plc_program", json!({})),
+        ("list_simulation_motions", json!({})),
+        ("simulate", json!({ "steps": "set -S2 on; wait 0.5" })),
+        ("list_simulation_devices", json!({})),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
 }
 

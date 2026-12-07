@@ -157,10 +157,7 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
     c.step("import_enclosure_configuration", json!({ "text": cfg }));
     c.step("configure_enclosure", json!({ "enclosure": "+CAB1", "system": "compact" }));
     c.step("manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }));
-    c.step("production_feedback", json!({ "text": "job;program;status;time
-CAB1-1;CAB1_plate.nc;done;600
-CAB1-1;CAB1_door.nc;failed;
-" }));
+    c.step("production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;600\nCAB1-1;CAB1_door.nc;failed;\n" }));
     c.step("calibrate_machines", json!({ "apply": true }));
     // The commands that read make no step.
     let reads = [
@@ -172,15 +169,7 @@ CAB1-1;CAB1_door.nc;failed;
         ("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })),
         ("production_status", json!({})),
     ];
-    let read: Vec<&str> = CTX_COMMANDS.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
-    assert_eq!(read, reads.iter().map(|(n, _)| *n).collect::<Vec<_>>());
-    for (name, args) in reads {
-        let mut work = c.prj.clone();
-        let mut h = openecraft_core::history::History::new(&work);
-        let command = c.plugins.command(name).unwrap();
-        c.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
-        assert!(h.log().entries().is_empty() && work == c.prj, "{name} made a step");
-    }
+    c.reads(CTX_COMMANDS, &reads);
     c.step("remove_copper_bar", json!({ "id": id }));
     c.covers(CTX_COMMANDS);
 }
@@ -193,8 +182,8 @@ fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let mut prj = demo_project();
     let id = run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100" })).unwrap()["id"].clone();
     let before = prj.clone();
-    for bad in [json!({ "id": id, "x": 1e39, "y": 1 }), json!({ "id": id, "x": 1, "y": -1e39 })] {
-        assert!(run(&p, &mut prj, "place_copper_bar", bad.clone()).unwrap_err().contains("must be"), "{bad}");
+    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large")] {
+        assert_eq!(run(&p, &mut prj, "place_copper_bar", bad).unwrap_err(), message);
     }
     for bad in ["D4.2 T1; Dinf T2", "DNaN T1"] {
         assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "my_mill", "tools": bad })).is_err(), "{bad}");
@@ -209,15 +198,31 @@ fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let mut cfg = run(&p, &mut prj, "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap();
     let size = cfg["size"].clone();
     cfg["size"] = json!([1e39, 600, 300]);
-    cfg["width"] = json!("inf");
     cfg.as_object_mut().unwrap().remove("system");
     run(&p, &mut prj, "import_enclosure_configuration", json!({ "text": cfg.to_string() })).unwrap();
     assert_eq!(run(&p, &mut prj, "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap()["size"], size);
+    // So are the width, height and depth given one by one, and the plinth.
+    let plinth = |prj: &Project| prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().build.plinth;
+    let before_plinth = plinth(&prj);
+    cfg.as_object_mut().unwrap().remove("size");
+    for (width, extra) in [(json!("inf"), json!(null)), (json!(1e39), json!(null)), (json!(600), json!("inf"))] {
+        cfg["width"] = width;
+        cfg["height"] = json!(600);
+        cfg["depth"] = json!(300);
+        cfg["plinth"] = extra.clone();
+        if extra.is_null() {
+            cfg.as_object_mut().unwrap().remove("plinth");
+        }
+        run(&p, &mut prj, "import_enclosure_configuration", json!({ "text": cfg.to_string() })).unwrap();
+        let now = run(&p, &mut prj, "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap()["size"].clone();
+        if extra.is_null() {
+            assert_eq!(now, size, "{cfg}");
+        }
+        assert_eq!(plinth(&prj), before_plinth, "{cfg}");
+    }
     // Feedback times that are no number count as none.
     run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" })).unwrap();
-    run(&p, &mut prj, "production_feedback", json!({ "text": "job;program;status;time
-CAB1-1;CAB1_plate.nc;done;NaN
-" })).unwrap();
+    run(&p, &mut prj, "production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;NaN\n" })).unwrap();
     assert!(prj.layout.manufacturing.feedback.iter().all(|f| f.time.is_finite()));
 }
 

@@ -9,7 +9,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::grid;
 use openecraft_core::model::Project;
 use openecraft_core::project_wizard::{self as wizard, Wizard};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct GridOperator;
@@ -227,11 +227,7 @@ fn module_fill(prj: &Project, _: &Args) -> Result<Value, String> {
 fn answers(a: &Args, prj: &Project) -> Result<Wizard, String> {
     let v = a.value("wizard").cloned().unwrap_or(Value::Null);
     let mut w: Wizard = serde_json::from_value(v.clone()).map_err(|e| tr_fmt!("Not valid answers of the wizard: {}", e))?;
-    // A number too large for the answer is no number.
-    let numbers = [("service_fuse", w.service_fuse), ("heat_pump_kw", w.heat_pump_kw), ("charging_kw", w.charging_kw), ("pv_kwp", w.pv_kwp), ("commercial_kw", w.commercial_kw), ("main_breaker", w.main_breaker), ("reserve", w.reserve)];
-    if let Some((name, _)) = numbers.iter().find(|(_, x)| !x.is_finite()) {
-        return Err(tr_fmt!("{}: {} is not a number", name, v[name]));
-    }
+    w.check().map_err(|name| super::common::too_large(name, v.get(name)))?;
     if w.profiles.is_empty() {
         w.profiles = prj.grid.profiles.clone();
     }
@@ -272,6 +268,11 @@ fn plan_meter_cabinet(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn generate_meter_cabinet(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let w = answers(a, prj)?;
+    // The step that replaces the project cannot name objects whose ids repeat: they are repaired first.
+    let mut seen = std::collections::HashSet::new();
+    if !prj.object_ids().into_iter().all(|id| seen.insert(id)) {
+        return Err(tr("Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)").into());
+    }
     let parts = wizard::catalog();
     let plan = wizard::plan(&w, &parts);
     if plan.cabinets.is_empty() {
