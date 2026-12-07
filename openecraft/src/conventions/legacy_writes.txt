@@ -84,7 +84,6 @@ openecraft/src/app/report_blocks_ui.rs 2
 openecraft/src/app/review_ui.rs 4
 openecraft/src/app/sections_ui.rs 3
 openecraft/src/app/settings_ui.rs 1
-openecraft/src/app/structure_ui.rs 10
 openecraft/src/app/symbol_editor.rs 5
 openecraft/src/app/tables_ui.rs 1
 openecraft/src/app/vault_ui.rs 2
