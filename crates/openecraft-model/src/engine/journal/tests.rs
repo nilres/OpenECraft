@@ -104,3 +104,13 @@ fn a_complete_last_line_that_is_no_json_is_torn() {
     let read = lines((a.to_json() + "{\"v\":1,\"se\n").as_bytes());
     assert_eq!((read.lines, read.error, read.max_seq), (vec![a], None, 3));
 }
+
+#[test]
+fn the_highest_number_is_read_without_the_ops() {
+    let a = Line::of(4, 0, "s", &txn(vec![device_id()])).to_json();
+    let newer = r#"{"v":2,"seq":9}"#.to_string() + "\n";
+    let torn = r#"{"v":1,"seq":99,"#;
+    let text = a + &newer + torn;
+    assert_eq!(max_seq(text.as_bytes()), 9);
+    assert_eq!(lines(text.as_bytes()).max_seq, 9, "both count alike");
+}

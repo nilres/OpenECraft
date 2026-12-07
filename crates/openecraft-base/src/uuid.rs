@@ -28,6 +28,19 @@ fn system_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64)
 }
 
+/// Milliseconds since 1970 by the clock of [`set_source`], else the system's.
+pub fn now_ms() -> u64 {
+    SOURCE.get().map_or_else(system_ms, |s| (s.now_ms)())
+}
+
+/// A random number of [`set_source`], else from the hash seeds of std and a counter (never
+/// the same twice in a run).
+pub fn random() -> u64 {
+    let count = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let extra = SOURCE.get().map_or(0, |s| (s.random)());
+    hashed(count, now_ms(), extra) ^ extra
+}
+
 fn hashed(count: u64, ms: u64, salt: u64) -> u64 {
     let mut h = std::collections::hash_map::RandomState::new().build_hasher();
     h.write_u64(count);
@@ -39,7 +52,7 @@ fn hashed(count: u64, ms: u64, salt: u64) -> u64 {
 /// A new UUID of version 7.
 pub fn v7() -> String {
     let source = SOURCE.get().copied();
-    let ms = source.map_or_else(system_ms, |s| (s.now_ms)());
+    let ms = now_ms();
     let count = COUNTER.fetch_add(1, Ordering::Relaxed);
     let extra = source.map_or(0, |s| (s.random)() ^ (s.random)().rotate_left(29));
     // The counter in the first random bits keeps IDs of one run apart even with fixed hash seeds.

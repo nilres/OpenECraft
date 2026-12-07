@@ -28,3 +28,10 @@ fn the_fields_are_where_rfc_9562_puts_them() {
         assert!(!is_v7(no), "{no}");
     }
 }
+
+#[test]
+fn the_clock_and_random_numbers_of_the_platform_are_shared() {
+    let before = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64;
+    assert!(now_ms() >= before.saturating_sub(1000));
+    assert_ne!(random(), random(), "never the same twice in a run");
+}

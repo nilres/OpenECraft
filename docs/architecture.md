@@ -271,8 +271,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    there is no database store: the files are the project, ADR 0015; `store/journal` is the
    writer of the operation journal, roadmap 3.26: a thread appends every transaction as a
    line of `engine::journal` to `journal/<client>-<date>-<session>.jsonl`, with its own
-   sequence number continued on open, and keeps the lines it cannot write in memory; no
-   session feeds it yet),
+   sequence number continued on open (after the segments and `journal/seq.json`; a
+   journal whose files cannot all be read is not opened), and keeps the lines it cannot
+   write in memory; one writer per folder, no session feeds it yet),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page

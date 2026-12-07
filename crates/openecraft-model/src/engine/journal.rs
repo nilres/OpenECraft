@@ -4,6 +4,7 @@
 //! [`TypedOp::is_whole_objects`]) are written as the names of the fields they changed only.
 //! The writer that appends them is `openecraft_core::store::journal`.
 
+use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
 
 use super::object::TypedOp;
@@ -113,42 +114,65 @@ pub struct Read {
 /// The lines of a segment. Only a last line without its newline, or one that is not JSON,
 /// is from a crash and is left out without an error; any other line that cannot be read
 /// (not JSON before the end, a newer format, an unknown op) is the error. Empty lines are
-/// skipped.
+/// skipped. A line is parsed once; only one that cannot be read is looked at again for its
+/// number and version.
 pub fn lines(bytes: &[u8]) -> Read {
-    #[derive(Deserialize)]
-    struct Seq {
-        seq: u64,
-    }
     let mut read = Read::default();
-    let ends_complete = bytes.ends_with(b"\n");
-    let parts: Vec<&[u8]> = bytes.split(|b| *b == b'\n').collect();
-    // `split` gives an empty piece after the last newline.
-    let count = if ends_complete { parts.len() - 1 } else { parts.len() };
-    let last = parts.iter().take(count).rposition(|p| !p.iter().all(u8::is_ascii_whitespace));
-    for (i, part) in parts.iter().take(count).enumerate() {
-        let part = part.strip_suffix(b"\r").unwrap_or(part);
-        if part.iter().all(u8::is_ascii_whitespace) {
-            continue;
-        }
-        let is_last = Some(i) == last;
-        if is_last && i + 1 == count && !ends_complete {
-            break;
-        }
-        let json = serde_json::from_slice::<serde_json::Value>(part);
-        if is_last && json.is_err() {
-            break;
-        }
-        if let Some(seq) = json.ok().and_then(|v| serde_json::from_value::<Seq>(v).ok()) {
-            read.max_seq = read.max_seq.max(seq.seq);
-        }
-        match parse(part) {
-            Ok(line) => read.lines.push(line),
-            Err(message) => {
-                read.error.get_or_insert(LineError { line: i + 1, message });
+    for (n, text, is_last) in complete(bytes) {
+        let message = match serde_json::from_slice::<Line>(text) {
+            Ok(line) => {
+                read.max_seq = read.max_seq.max(line.seq);
+                if line.v <= VERSION {
+                    read.lines.push(line);
+                    continue;
+                }
+                newer(line.v)
             }
-        }
+            Err(e) => match serde_json::from_slice::<Head>(text) {
+                Ok(head) => {
+                    read.max_seq = read.max_seq.max(head.seq.unwrap_or(0));
+                    head.v.filter(|v| *v > VERSION).map_or_else(|| e.to_string(), newer)
+                }
+                Err(_) if is_last && serde_json::from_slice::<IgnoredAny>(text).is_err() => break,
+                Err(_) => e.to_string(),
+            },
+        };
+        read.error.get_or_insert(LineError { line: n, message });
     }
     read
+}
+
+/// The highest sequence number of a segment as [`lines`] counts it, without reading the ops.
+pub fn max_seq(bytes: &[u8]) -> u64 {
+    complete(bytes).filter_map(|(_, text, _)| serde_json::from_slice::<Head>(text).ok()?.seq).max().unwrap_or(0)
+}
+
+/// The number and version of a line, whatever else it holds.
+#[derive(Deserialize)]
+struct Head {
+    #[serde(default)]
+    seq: Option<u64>,
+    #[serde(default)]
+    v: Option<u32>,
+}
+
+fn newer(v: u32) -> String {
+    format!("line format {v} is newer than {VERSION}")
+}
+
+/// The lines of a segment that are not empty and have their newline: number (from 1), text
+/// without the line end, and whether it is the last of them.
+fn complete(bytes: &[u8]) -> impl Iterator<Item = (usize, &[u8], bool)> {
+    // A last piece without its newline was not finished: torn.
+    let done = bytes.iter().rposition(|b| *b == b'\n').map_or(0, |n| n + 1);
+    let parts: Vec<(usize, &[u8])> = bytes[..done]
+        .split(|b| *b == b'\n')
+        .enumerate()
+        .map(|(i, p)| (i + 1, p.strip_suffix(b"\r").unwrap_or(p)))
+        .filter(|(_, p)| !p.iter().all(u8::is_ascii_whitespace))
+        .collect();
+    let count = parts.len();
+    parts.into_iter().enumerate().map(move |(i, (n, p))| (n, p, i + 1 == count))
 }
 
 /// The lines of a segment ([`lines`]), or the first line that cannot be read.
@@ -158,19 +182,6 @@ pub fn read_segment(bytes: &[u8]) -> Result<Vec<Line>, LineError> {
         Some(e) => Err(e),
         None => Ok(read.lines),
     }
-}
-
-fn parse(text: &[u8]) -> Result<Line, String> {
-    #[derive(Deserialize)]
-    struct Version {
-        v: u32,
-    }
-    if let Ok(Version { v }) = serde_json::from_slice::<Version>(text) {
-        if v > VERSION {
-            return Err(format!("line format {v} is newer than {VERSION}"));
-        }
-    }
-    serde_json::from_slice(text).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]

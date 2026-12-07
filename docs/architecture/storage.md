@@ -531,12 +531,18 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   Windows), is retried with backoff. Nothing confirmed is dropped.
   Built (3.26 PR 1): the writer `store::journal` appends each transaction as a line (`engine::journal`) to
   `journal/<client>-<date>-<session>.jsonl` on a thread of its own, flushes to the disk at least once a second,
-  keeps lines it cannot write in memory and reports read-only until they are written; a failed append goes on in a
-  new segment, so its half line stays a torn last line (lines it wrote whole are written again there, and reading
-  keeps the first line of each number). The order of the lines is that of their numbers; the sequence goes on after
-  the highest number of every line that is not torn and the `seq` of `journal/folded.json`, which every save keeps,
-  and a journal whose segments cannot all be read is not opened. No session feeds it yet, so the files are still
-  written by saves alone.
+  keeps lines it cannot write in memory and reports read-only until they are written and flushed to the disk; a
+  failed append goes on in the next part of the segment, so a part of a line it left stays a torn last line (lines
+  it wrote whole are written again there, and reading keeps the first line of each number of a session). A writer
+  never continues a segment it did not start. The order of the lines is that of their numbers; the sequence goes on
+  after the highest number of every line that is not torn (lines that cannot be parsed, a newer format or an
+  unknown op, count too) and the folded number in `journal/seq.json`. That file is the journal's own, unlike the
+  plan, which puts the number into `journal/folded.json`: builds before the journal rewrite the integrity record
+  on every save and would drop it. A journal with a segment or a number file that cannot be read from the disk (a
+  file held by another program) or a number file that does not parse is not opened. Limit: one writer per folder;
+  two programs on one folder (the editor and the command line) count from the same number, and reading keeps the
+  lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first). No
+  session feeds it yet, so the files are still written by saves alone.
 
 ## Speed of the storage layer
 

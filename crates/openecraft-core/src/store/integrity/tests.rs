@@ -25,7 +25,7 @@ fn map(entries: &[(&str, &str)]) -> BTreeMap<String, String> {
 /// Hashes of both kinds; the SHA-256 ones in upper case, to tell them apart.
 fn folded(entries: &[(&str, &str)]) -> Folded {
     let sha = entries.iter().map(|(p, h)| (*p, h.to_uppercase())).collect::<Vec<_>>();
-    Folded { hashes: map(&sha.iter().map(|(p, h)| (*p, h.as_str())).collect::<Vec<_>>()), blake3: map(entries), seq: 0 }
+    Folded { hashes: map(&sha.iter().map(|(p, h)| (*p, h.as_str())).collect::<Vec<_>>()), blake3: map(entries) }
 }
 
 #[test]

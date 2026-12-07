@@ -5,23 +5,34 @@
 //! caller never waits for the disk: lines that arrive within a few milliseconds are handed
 //! to the operating system together, and flushed to the disk at least once a second
 //! ([`Timing`]). The sequence number is the writer's own: it goes on after the highest one
-//! in `journal/` and `journal/folded.json`, and a replacement of the project starts a new
-//! segment ([`Journal::new_segment`]) with the counter going on. The order of the lines is
-//! that of their numbers, never that of the segments' names or times. Lines that cannot be
-//! written (a full disk, a lost share) stay in memory, in order, and are tried again in the
-//! next part of the segment; until then the journal reports an error
-//! ([`Journal::is_read_only`]). An append that failed may have written some of its lines
-//! whole before it failed: they are written again in the next part, so a number can occur
-//! twice, and [`segments`] keeps only its first line. [`Journal::inline`] writes on the
-//! caller's thread, for platforms without threads.
+//! in `journal/` and the folded number of `journal/seq.json` ([`write_seq`]), and a
+//! replacement of the project starts a new segment ([`Journal::new_segment`]) with the
+//! counter going on. The order of the lines is that of their numbers, never that of the
+//! segments' names or times. A writer never continues a segment it did not start: one that
+//! exists already is skipped for the next part.
+//!
+//! Lines that cannot be written (a full disk, a lost share) stay in memory, in order, and
+//! are tried again; until they are written and flushed to the disk the journal reports an
+//! error ([`Journal::is_read_only`]). An append that failed may have written some of its
+//! lines whole before it failed: the lines go on in the next part, where those are written
+//! again, so a number can occur twice in one session, and [`segments`] keeps its first line.
+//! [`Journal::inline`] writes on the caller's thread, for platforms without threads. The
+//! clock and the random number of a session come from `uuid::now_ms` and `uuid::random`,
+//! which a platform without them in std (the browser) installs once with `uuid::set_source`.
+//!
+//! Limit: one writer per folder is assumed. Two programs that open one folder at once (the
+//! editor and the command line, two editors) each count from the same number; [`segments`]
+//! keeps the lines of both and lists the numbers of more than one session
+//! ([`Segments::shared`]). Local clients that join the first program are plan 3.26 PR 5.
 //! shortcut: standalone, no session or store feeds it yet; folding, replay and history are plan 3.26 PR 2 to 4
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
 use crate::fsys::{FileSystem, Fs};
-use super::integrity;
+use crate::uuid;
 use openecraft_i18n::{io_error, tr, tr_fmt};
-use std::collections::{BTreeSet, HashSet, VecDeque};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
@@ -33,10 +44,15 @@ use std::time::{Duration, Instant};
 pub const DIR: &str = "journal";
 /// The extension of a segment.
 pub const SEGMENT_EXT: &str = "jsonl";
+/// The last folded sequence number, in the folder of the journal. A file of its own: the
+/// integrity record `journal/folded.json` is rewritten by builds that know no number.
+pub const SEQ_FILE: &str = "seq.json";
 
 /// Where the segments go.
 pub trait Sink: Send + 'static {
-    /// Adds `bytes`, whole lines, to the end of `segment` (made if missing).
+    /// Adds `bytes`, whole lines, to the end of `segment`. The first append of a sink to a
+    /// segment makes it and fails with `AlreadyExists` when it exists: a writer never
+    /// continues a segment it did not start (it goes on in the next part).
     fn append(&mut self, segment: &str, bytes: &[u8]) -> io::Result<()>;
     /// Hands what was appended to `segment` to the disk.
     fn sync(&mut self, segment: &str) -> io::Result<()>;
@@ -45,27 +61,44 @@ pub trait Sink: Send + 'static {
 /// The folder `journal/` of a project folder, through the file system layer.
 pub struct FolderSink {
     fs: Fs,
+    project: PathBuf,
     dir: PathBuf,
     /// The folder was made (or found); forgotten after a failure, since it may be gone (`git clean`).
     made: bool,
-    /// The segments this sink appended to.
+    /// The folder was made since its entry in the project folder was last flushed.
+    dir_fresh: bool,
+    /// The segments this sink made, since the folder was made.
     known: HashSet<String>,
-    /// Segments new to this sink whose entry in the folder is not flushed yet.
+    /// Segments made whose entry in the folder is not flushed yet.
     fresh: BTreeSet<String>,
 }
 
 impl FolderSink {
     /// The journal of the project folder `project_dir` (the folder of `Name.oecproj`).
     pub fn new(fs: Fs, project_dir: &Path) -> FolderSink {
-        FolderSink { fs, dir: project_dir.join(DIR), made: false, known: HashSet::new(), fresh: BTreeSet::new() }
+        FolderSink { fs, project: project_dir.to_path_buf(), dir: project_dir.join(DIR), made: false, dir_fresh: false, known: HashSet::new(), fresh: BTreeSet::new() }
+    }
+
+    fn make_dir(&mut self) -> io::Result<()> {
+        if !self.made {
+            self.fs.create_dir_all(&self.dir)?;
+            // Made again: what this sink made may be gone with it.
+            (self.made, self.dir_fresh) = (true, true);
+            self.known.clear();
+        }
+        Ok(())
     }
 
     fn try_append(&mut self, segment: &str, bytes: &[u8]) -> io::Result<()> {
-        if !self.made {
-            self.fs.create_dir_all(&self.dir)?;
-            self.made = true;
+        self.make_dir()?;
+        let path = self.dir.join(segment);
+        if self.known.contains(segment) {
+            return self.fs.append(&path, bytes);
         }
-        self.fs.append(&self.dir.join(segment), bytes)
+        self.fs.create_new(&path, bytes)?;
+        self.known.insert(segment.to_string());
+        self.fresh.insert(segment.to_string());
+        Ok(())
     }
 }
 
@@ -77,20 +110,22 @@ impl Sink for FolderSink {
             self.made = false;
             done = self.try_append(segment, bytes);
         }
-        if done.is_err() {
+        if done.as_ref().is_err_and(|e| e.kind() != io::ErrorKind::AlreadyExists) {
             self.made = false;
-        }
-        if self.known.insert(segment.to_string()) {
-            self.fresh.insert(segment.to_string());
         }
         done
     }
 
-    /// Flushes the segment and, for a segment new to this sink, the folder that names it.
+    /// Flushes the segment and, for a segment this sink made, the folder that names it (and
+    /// the project folder when the journal folder was made).
     fn sync(&mut self, segment: &str) -> io::Result<()> {
         self.fs.flush(&self.dir.join(segment))?;
         if self.fresh.contains(segment) {
             self.fs.flush(&self.dir)?;
+            if self.dir_fresh {
+                self.fs.flush(&self.project)?;
+                self.dir_fresh = false;
+            }
             self.fresh.remove(segment);
         }
         Ok(())
@@ -139,7 +174,7 @@ impl WriteError {
 /// What the writer has done so far.
 #[derive(Clone, Debug, Default)]
 pub struct Status {
-    /// The last error while lines wait to be written again; none once all are written.
+    /// The last error while lines wait to be written or flushed again; none once all are.
     pub error: Option<WriteError>,
     /// Lines handed to the writer and not yet appended.
     pub unwritten: usize,
@@ -166,35 +201,49 @@ pub struct Segments {
     pub segments: Vec<Segment>,
     /// Segments that could not be read (a file held by another program, a link that leads nowhere), by name.
     pub unreadable: Vec<(String, io::Error)>,
+    /// Numbers that lines of more than one session have (two programs wrote the folder at
+    /// once), with the segments that hold them; all their lines are kept.
+    pub shared: Vec<(u64, Vec<String>)>,
 }
 
 /// The segments of the journal of the project folder `project_dir`; none without a journal.
-/// A line whose number an earlier one has (an append that failed after writing it whole, then
-/// written again in the next part) is left out. A segment that cannot be read is listed apart;
-/// an error only when the folder cannot be listed.
+/// A line whose number an earlier line of the same client and session has (an append that
+/// failed after writing it whole, then written again in the next part) is left out; lines
+/// of different sessions are all kept and their numbers listed in [`Segments::shared`]. A
+/// segment that cannot be read is listed apart; an error only when the folder cannot be listed.
 pub fn segments(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Segments> {
-    let dir = project_dir.join(DIR);
-    let entries = match fs.list(&dir) {
-        Ok(entries) => entries,
-        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Segments::default()),
-        Err(e) => return Err(e),
-    };
     let mut out = Segments::default();
-    for entry in entries.into_iter().filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == SEGMENT_EXT)) {
-        match fs.read(&entry.path) {
+    for (name, bytes) in segment_files(fs, project_dir)? {
+        match bytes {
             Ok(bytes) => {
                 let read = lines::lines(&bytes);
-                out.segments.push(Segment { name: entry.name, lines: read.lines, error: read.error, max_seq: read.max_seq });
+                out.segments.push(Segment { name, lines: read.lines, error: read.error, max_seq: read.max_seq });
             }
-            Err(e) => out.unreadable.push((entry.name, e)),
+            Err(e) => out.unreadable.push((name, e)),
         }
     }
     out.segments.sort_by_cached_key(|s| segment_key(&s.name));
     let mut seen = HashSet::new();
+    let mut holders: BTreeMap<u64, BTreeMap<(String, String), String>> = BTreeMap::new();
     for segment in &mut out.segments {
-        segment.lines.retain(|l| seen.insert(l.seq));
+        segment.lines.retain(|l| seen.insert((l.client.clone(), l.session.clone(), l.seq)));
+        for l in &segment.lines {
+            holders.entry(l.seq).or_default().entry((l.client.clone(), l.session.clone())).or_insert_with(|| segment.name.clone());
+        }
     }
+    out.shared = holders.into_iter().filter(|(_, h)| h.len() > 1).map(|(seq, h)| (seq, h.into_values().collect())).collect();
     Ok(out)
+}
+
+/// The segment files of the journal by name, each with its bytes or the error of reading it.
+fn segment_files(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Vec<(String, io::Result<Vec<u8>>)>> {
+    let entries = match fs.list(&project_dir.join(DIR)) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(e),
+    };
+    let segments = entries.into_iter().filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == SEGMENT_EXT));
+    Ok(segments.map(|e| (e.name, fs.read(&e.path))).collect())
 }
 
 /// The order of segment names: client, day, session and part, client and part as numbers;
@@ -213,28 +262,44 @@ pub fn segment_key(name: &str) -> (bool, u16, String, String, u32, String) {
     parsed().unwrap_or_else(|| (true, 0, String::new(), String::new(), 0, name.to_string()))
 }
 
-/// The highest sequence number of the journal of `project_dir`: of its segments (every line
-/// but a torn last one, lines that cannot be read in full included) and of
-/// `journal/folded.json`; 0 without either. An error when a segment or the folder cannot be
-/// read: the number is not known then, and a writer must not start (it would give numbers twice).
-pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
-    let folded = integrity::read_hashes(fs, project_dir).map_or(0, |f| f.seq);
-    let mut found = segments(fs, project_dir)?;
-    if let Some((name, e)) = found.unreadable.pop() {
-        return Err(io::Error::new(e.kind(), format!("{name}: {e}")));
-    }
-    Ok(found.segments.iter().map(|s| s.max_seq).fold(folded, u64::max))
+/// The content of [`SEQ_FILE`].
+#[derive(Serialize, Deserialize)]
+struct FoldedSeq {
+    seq: u64,
 }
 
-/// A new name of an editing session: 8 hexadecimal digits of `random`. The caller draws the
-/// number: std has no entropy in the browser, where every page would draw the same.
+/// Records `seq` as the last folded sequence number of the journal of `project_dir` (the
+/// fold, plan 3.26 PR 2, writes it before it drops the folded segments).
+pub fn write_seq(fs: &dyn FileSystem, project_dir: &Path, seq: u64) -> io::Result<()> {
+    let dir = project_dir.join(DIR);
+    fs.create_dir_all(&dir)?;
+    let json = serde_json::to_string(&FoldedSeq { seq }).map_err(io::Error::other)? + "\n";
+    fs.write_atomic(&dir.join(SEQ_FILE), json.as_bytes())
+}
+
+/// The highest sequence number of the journal of `project_dir`: of its segments (every line
+/// but a torn last one, lines that cannot be read in full included; the ops are not read)
+/// and of [`SEQ_FILE`]; 0 without either. An error when a segment, the folder or the number
+/// file cannot be read or the number file does not parse: the number is not known then, and
+/// a writer must not start (it would give numbers twice).
+pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
+    let path = project_dir.join(DIR).join(SEQ_FILE);
+    let folded = match fs.read(&path) {
+        Ok(bytes) => serde_json::from_slice::<FoldedSeq>(&bytes).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{SEQ_FILE}: {e}")))?.seq,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => 0,
+        Err(e) => return Err(io::Error::new(e.kind(), format!("{SEQ_FILE}: {e}"))),
+    };
+    let mut max = folded;
+    for (name, bytes) in segment_files(fs, project_dir)? {
+        let bytes = bytes.map_err(|e| io::Error::new(e.kind(), format!("{name}: {e}")))?;
+        max = max.max(lines::max_seq(&bytes));
+    }
+    Ok(max)
+}
+
+/// A new name of an editing session: 8 hexadecimal digits of `random`.
 pub fn new_session(random: u64) -> String {
     format!("{:08x}", random as u32)
-}
-
-/// Milliseconds since 1970 by the clock of the computer (not in the browser, whose std has no clock).
-pub fn system_time_ms() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64)
 }
 
 /// The name of segment `part` of `session` of `client` on `date`.
@@ -266,6 +331,8 @@ struct Writer {
     day: String,
     /// Lines not yet appended, oldest first.
     queue: VecDeque<Queued>,
+    /// Segments this writer appended to: a failed append to one of them may have left a part of a line.
+    started: HashSet<String>,
     /// Segments appended to since their last flush.
     unsynced: BTreeSet<String>,
     /// The highest sequence number appended.
@@ -292,9 +359,18 @@ impl Writer {
         segment_name(self.client, &q.date, &self.session, q.part)
     }
 
+    /// Moves the waiting lines and the lines to come to the next part each, so that the
+    /// boundaries between parts (replacements) stay.
+    fn shift(&mut self) {
+        self.queue.iter_mut().for_each(|q| q.part += 1);
+        self.part += 1;
+    }
+
     /// Appends the waiting lines in order, the lines of one segment at once. Stops at the
-    /// first failure: those lines stay and go to the next part, as the failed segment may
-    /// end in a part of a line (left as a torn last line). Returns whether all were written.
+    /// first failure; the lines stay. A failed append to a segment this writer appended to
+    /// may have left a part of a line there (a torn last line): the lines go on in the next
+    /// part. A segment that exists though this writer did not start it is skipped the same
+    /// way. Returns whether all were written.
     fn write(&mut self) -> bool {
         while let Some(first) = self.queue.front() {
             let segment = self.segment(first);
@@ -304,17 +380,19 @@ impl Writer {
                 Ok(()) => {
                     let last = self.queue.drain(..run).next_back().map_or(0, |q| q.seq);
                     self.appended = self.appended.max(last);
-                    self.unsynced.insert(segment);
+                    self.unsynced.insert(segment.clone());
+                    self.started.insert(segment);
                     let written = self.appended;
                     self.report(|s| {
                         s.unwritten = s.unwritten.saturating_sub(run);
                         s.written = written;
                     });
                 }
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists && !self.started.contains(&segment) => self.shift(),
                 Err(e) => {
-                    self.part += 1;
-                    let part = self.part;
-                    self.queue.iter_mut().for_each(|q| q.part = part);
+                    if self.started.contains(&segment) {
+                        self.shift();
+                    }
                     self.write_error = Some(WriteError::of(segment, e));
                     self.publish();
                     return false;
@@ -385,32 +463,31 @@ pub struct Journal {
 
 impl Journal {
     /// The journal of the project folder `project_dir` for `client`: a new session named by
-    /// `random` ([`new_session`]) whose sequence numbers go on after those of the folder
-    /// ([`last_seq`]), written by a thread. Refused when the numbers of the folder cannot be
-    /// read in full (a segment held by another program): it would give numbers twice.
-    pub fn open(fs: Fs, project_dir: &Path, client: u16, random: u64) -> io::Result<Journal> {
+    /// `uuid::random` ([`new_session`]) whose sequence numbers go on after those of the
+    /// folder ([`last_seq`]), written by a thread. Refused when the numbers of the folder
+    /// cannot be read in full (a segment or the number file held by another program): it
+    /// would give numbers twice.
+    pub fn open(fs: Fs, project_dir: &Path, client: u16) -> io::Result<Journal> {
         let after = last_seq(&*fs, project_dir)?;
-        Ok(Journal::start(FolderSink::new(fs, project_dir), client, &new_session(random), after, Timing::default()))
+        Ok(Journal::start(FolderSink::new(fs, project_dir), client, &new_session(uuid::random()), after, Timing::default()))
     }
 
-    /// A journal written by a thread of its own to `sink`; its first line has the number
-    /// `after + 1`. A transaction without a time gets the time of the computer ([`Journal::with_clock`]).
+    /// A journal written by a thread of its own to `sink`; its first line has the number `after + 1`.
     pub fn start(sink: impl Sink, client: u16, session: &str, after: u64, timing: Timing) -> Journal {
         let (writer, status) = Journal::writer(Box::new(sink), client, session, after);
         let (tx, rx) = mpsc::channel();
         let handle = std::thread::Builder::new().name("journal".into()).spawn(move || run(writer, &rx, timing)).expect("the journal thread starts");
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(system_time_ms), status, mode: Mode::Thread { tx, handle: Some(handle) } }
+        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, mode: Mode::Thread { tx, handle: Some(handle) } }
     }
 
-    /// A journal written on the caller's thread, each line at once and flushed (no threads, as
-    /// in the browser). `clock` gives the time of a transaction that carries none (the
-    /// browser's clock: std has none there).
-    pub fn inline(sink: impl Sink, client: u16, session: &str, after: u64, clock: impl Fn() -> u64 + Send + 'static) -> Journal {
+    /// A journal written on the caller's thread, each line at once and flushed (no threads, as in the browser).
+    pub fn inline(sink: impl Sink, client: u16, session: &str, after: u64) -> Journal {
         let (writer, status) = Journal::writer(Box::new(sink), client, session, after);
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(clock), status, mode: Mode::Inline(Box::new(writer)) }
+        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, mode: Mode::Inline(Box::new(writer)) }
     }
 
-    /// Takes the time of a transaction that carries none (`Txn::time_ms` 0) from `clock`.
+    /// Takes the time of a transaction that carries none (`Txn::time_ms` 0) from `clock`
+    /// instead of `uuid::now_ms` (tests; a platform installs its clock with `uuid::set_source`).
     pub fn with_clock(mut self, clock: impl Fn() -> u64 + Send + 'static) -> Journal {
         self.clock = Box::new(clock);
         self
@@ -425,6 +502,7 @@ impl Journal {
             part: 0,
             day: String::new(),
             queue: VecDeque::new(),
+            started: HashSet::new(),
             unsynced: BTreeSet::new(),
             appended: after,
             write_error: None,
@@ -436,6 +514,9 @@ impl Journal {
 
     /// Hands `txn` to the writer as the next line and returns its sequence number. Never
     /// waits for the disk. A transaction without a time is written at the time of the clock.
+    /// The line keeps the command of `txn`: an undo or redo is told apart by the caller,
+    /// which records it with the command `undo` or `redo` (the session that feeds the
+    /// journal, a later pull request).
     pub fn record(&mut self, txn: &Txn) -> u64 {
         self.seq += 1;
         let time = if txn.time_ms == 0 { (self.clock)() } else { txn.time_ms };

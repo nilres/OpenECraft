@@ -2223,21 +2223,3 @@ fn an_archive_of_a_folder_with_the_further_kinds_needs_archive_version_5() {
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let _ = std::fs::remove_dir_all(&base);
 }
-
-#[test]
-fn a_save_keeps_the_folded_number_of_the_operation_journal() {
-    let dir = temp_dir("folded-seq").join("plant");
-    let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
-    let path = dir.join(integrity::HASHES);
-    let mut record = integrity::read_hashes(&fsys::Native, &dir).unwrap();
-    record.seq = 40;
-    std::fs::write(&path, integrity::hashes_json(&record)).unwrap();
-    let mut prj = folder.load().unwrap().project;
-    prj.info.name.push_str(" (changed)");
-    folder.save(&prj).unwrap();
-    let after = integrity::read_hashes(&fsys::Native, &dir).unwrap();
-    assert_eq!(after.seq, 40, "the save rewrote the record and kept the number");
-    assert_ne!(after.blake3, record.blake3, "the hashes are those of the save");
-    assert_eq!(super::super::journal::last_seq(&fsys::Native, &dir).unwrap(), 40);
-    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
-}

@@ -32,14 +32,6 @@ pub struct Folded {
     /// BLAKE3 (`storage::stamps::hash`); none in a record of a build before.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub blake3: BTreeMap<String, String>,
-    /// The last sequence number of the operation journal folded into the files (`store::journal`);
-    /// kept by every rewrite of the record.
-    #[serde(skip_serializing_if = "is_zero")]
-    pub seq: u64,
-}
-
-fn is_zero(n: &u64) -> bool {
-    *n == 0
 }
 
 /// The hashes recorded in the folder, if any.
@@ -52,7 +44,7 @@ pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<Folded> {
 /// left out).
 pub fn hashes_json(seen: &Folded) -> String {
     let known = |hashes: &BTreeMap<String, String>| hashes.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
-    serde_json::to_string_pretty(&Folded { hashes: known(&seen.hashes), blake3: known(&seen.blake3), seq: seen.seq }).unwrap_or_default() + "\n"
+    serde_json::to_string_pretty(&Folded { hashes: known(&seen.hashes), blake3: known(&seen.blake3) }).unwrap_or_default() + "\n"
 }
 
 /// The files of `read` whose hash is not the recorded one, and recorded files that are

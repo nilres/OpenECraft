@@ -2,6 +2,7 @@ use super::*;
 use crate::engine::{ClientId, FieldValue, Op, Origin, TypedOp};
 use crate::fsys::MemoryFs;
 use crate::model::Page;
+use std::collections::HashSet;
 
 /// 2026-12-03T14:05:09.120Z
 const TIME: u64 = 1_796_306_709_120;
@@ -36,8 +37,9 @@ fn names(fs: &dyn FileSystem, dir: &Path) -> Vec<String> {
     list(fs, dir).into_iter().map(|s| s.name).collect()
 }
 
-/// The journal of a folder in memory that can be made slow or failing: a failing append
-/// writes its first line whole and a part of the next before it fails; a failing flush fails.
+/// The journal of a folder in memory that can be made slow or failing: a failing append to
+/// a segment it appended to writes its first line whole and a part of the next before it
+/// fails; a failing flush fails.
 #[derive(Clone)]
 struct Disk {
     fs: Fs,
@@ -48,13 +50,16 @@ struct Disk {
     delay: Duration,
     appends: Arc<Mutex<usize>>,
     syncs: Arc<Mutex<usize>>,
+    /// The segments appended to: a failed append leaves a part of a line only there (a new
+    /// segment is made whole or not at all, as `create_new` does).
+    written: Arc<Mutex<HashSet<String>>>,
 }
 
 impl Disk {
     fn new() -> Disk {
         let (fs, dir) = folder();
         let sink = Arc::new(Mutex::new(FolderSink::new(fs.clone(), &dir)));
-        Disk { fs, dir, sink, full: Arc::default(), sync_fails: Arc::default(), delay: Duration::ZERO, appends: Arc::default(), syncs: Arc::default() }
+        Disk { fs, dir, sink, full: Arc::default(), sync_fails: Arc::default(), delay: Duration::ZERO, appends: Arc::default(), syncs: Arc::default(), written: Arc::default() }
     }
 
     fn seqs(&self) -> Vec<u64> {
@@ -69,13 +74,18 @@ impl Sink for Disk {
         std::thread::sleep(self.delay);
         *self.appends.lock().unwrap() += 1;
         let mut sink = self.sink.lock().unwrap();
+        let started = self.written.lock().unwrap().contains(segment);
         if *self.full.lock().unwrap() {
-            let first = bytes.iter().position(|b| *b == b'\n').map_or(0, |n| n + 1);
-            let part = if first < bytes.len() { first + 10.min(bytes.len() - first) } else { 10.min(bytes.len()) };
-            sink.append(segment, &bytes[..part])?;
+            if started {
+                let first = bytes.iter().position(|b| *b == b'\n').map_or(0, |n| n + 1);
+                let part = if first < bytes.len() { first + 10.min(bytes.len() - first) } else { 10.min(bytes.len()) };
+                sink.append(segment, &bytes[..part])?;
+            }
             return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
         }
-        sink.append(segment, bytes)
+        sink.append(segment, bytes)?;
+        self.written.lock().unwrap().insert(segment.to_string());
+        Ok(())
     }
 
     fn sync(&mut self, segment: &str) -> io::Result<()> {
@@ -104,34 +114,32 @@ fn lines_go_to_the_segment_of_client_day_and_session() {
 #[test]
 fn the_sequence_goes_on_after_a_reopen() {
     let (fs, dir) = folder();
-    let mut first = Journal::open(fs.clone(), &dir, 3, 1).unwrap();
+    let mut first = Journal::open(fs.clone(), &dir, 3).unwrap();
     first.record(&txn("one"));
     first.record(&txn("two"));
     drop(first);
     assert_eq!(last_seq(&*fs, &dir).unwrap(), 2);
-    let mut second = Journal::open(fs.clone(), &dir, 3, 2).unwrap();
+    let mut second = Journal::open(fs.clone(), &dir, 3).unwrap();
     assert_eq!(second.record(&txn("three")), 3);
     drop(second);
     assert_eq!(commands(&*fs, &dir).len(), 3);
-    assert_eq!(names(&*fs, &dir), vec!["3-2026-12-03-00000001.jsonl", "3-2026-12-03-00000002.jsonl"]);
+    assert_eq!(names(&*fs, &dir).len(), 2, "every opening is a session of its own");
 }
 
 #[test]
-fn the_session_is_named_by_the_random_number_of_the_caller() {
+fn the_session_is_named_by_a_random_number() {
     assert_eq!(new_session(0xdead_beef_0000_00ab), "000000ab");
     let (fs, dir) = folder();
-    assert_ne!(Journal::open(fs.clone(), &dir, 1, 5).unwrap().session(), Journal::open(fs, &dir, 1, 6).unwrap().session());
+    assert_ne!(Journal::open(fs.clone(), &dir, 1).unwrap().session(), Journal::open(fs, &dir, 1).unwrap().session(), "uuid::random draws them");
 }
 
 #[test]
 fn the_sequence_goes_on_after_the_folded_number() {
     let (fs, dir) = folder();
-    fs.create_dir_all(&dir.join(DIR)).unwrap();
-    let record = integrity::Folded { seq: 40, ..integrity::Folded::default() };
-    fs.write(&dir.join(integrity::HASHES), integrity::hashes_json(&record).as_bytes()).unwrap();
-    assert_eq!(Journal::open(fs.clone(), &dir, 1, 1).unwrap().record(&txn("x")), 41);
-    fs.write(&dir.join(integrity::HASHES), br#"{"hashes": {}}"#).unwrap();
-    assert_eq!(last_seq(&*fs, &dir).unwrap(), 41, "a record without a number: the lines decide");
+    write_seq(&*fs, &dir, 40).unwrap();
+    assert_eq!(Journal::open(fs.clone(), &dir, 1).unwrap().record(&txn("x")), 41);
+    fs.write(&dir.join(DIR).join("folded.json"), br#"{"hashes": {}, "seq": 900}"#).unwrap();
+    assert_eq!(last_seq(&*fs, &dir).unwrap(), 41, "the integrity record holds no number of the journal");
 }
 
 #[test]
@@ -143,7 +151,7 @@ fn lines_of_a_newer_build_count_for_the_sequence() {
     let unknown_op = r#"{"v":1,"seq":60,"client":"1","session":"s","time":"2026-12-03T14:05:09.120Z","front_end":"editor","command":"x","ops":[{"typed":{"weld":{}}}]}"#.to_string() + "\n";
     fs.write(&dir.join(DIR).join("1-2026-12-03-s.jsonl"), (known + &newer + &unknown_op).as_bytes()).unwrap();
     assert_eq!(last_seq(&*fs, &dir).unwrap(), 60);
-    assert_eq!(Journal::open(fs, &dir, 1, 1).unwrap().record(&txn("y")), 61);
+    assert_eq!(Journal::open(fs, &dir, 1).unwrap().record(&txn("y")), 61);
 }
 
 #[test]
@@ -157,7 +165,7 @@ fn an_unreadable_segment_refuses_the_journal() {
     assert_eq!((found.segments.len(), found.unreadable.len()), (1, 1), "the readable segment is still listed");
     assert!(last_seq(&*memory, &dir).is_err(), "the number is not known");
     let fs: Fs = memory;
-    assert!(Journal::open(fs, &dir, 1, 1).is_err(), "no journal that could give numbers twice");
+    assert!(Journal::open(fs, &dir, 1).is_err(), "no journal that could give numbers twice");
 }
 
 #[test]
@@ -200,13 +208,12 @@ fn a_transaction_without_a_time_gets_the_time_of_the_clock() {
     journal.flush().unwrap();
     let segment = &list(&*disk.fs, &disk.dir)[0];
     assert_eq!((segment.name.as_str(), segment.lines[0].time.as_str()), ("1-2026-12-04-s.jsonl", "2026-12-04T14:05:09.120Z"));
-    assert_ne!(system_time_ms(), 0, "the computer's clock is the default");
 }
 
 #[test]
 fn a_clock_set_back_keeps_the_day_of_the_segment() {
     let disk = Disk::new();
-    let mut journal = Journal::inline(disk.clone(), 1, "s", 0, || TIME);
+    let mut journal = Journal::inline(disk.clone(), 1, "s", 0);
     journal.record(&txn_at("today", TIME));
     journal.record(&txn_at("tomorrow", TIME + DAY));
     journal.record(&txn_at("back", TIME));
@@ -243,11 +250,12 @@ fn lines_that_arrive_together_are_appended_and_flushed_together() {
 #[test]
 fn appended_lines_reach_the_disk_within_the_sync_time() {
     let disk = Disk::new();
-    let mut journal = Journal::start(disk.clone(), 1, "s", 0, Timing { sync: Duration::from_millis(50), ..Timing::default() });
+    let timing = Timing { sync: Duration::from_millis(50), retry: Duration::from_secs(3600), ..Timing::default() };
+    let mut journal = Journal::start(disk.clone(), 1, "s", 0, timing);
     journal.record(&txn("one"));
     let started = Instant::now();
     while journal.status().synced < 1 {
-        assert!(started.elapsed() < Duration::from_secs(5), "never flushed");
+        assert!(started.elapsed() < Duration::from_millis(500), "not flushed within the sync time");
         std::thread::sleep(Duration::from_millis(5));
     }
 }
@@ -312,17 +320,23 @@ fn the_writer_tries_failed_lines_again_by_itself() {
 }
 
 #[test]
-fn a_journal_folder_removed_meanwhile_is_made_again() {
-    let (fs, dir) = folder();
-    let mut journal = Journal::inline(FolderSink::new(fs.clone(), &dir), 1, "s", 0, || TIME);
+fn a_journal_folder_removed_meanwhile_is_made_again_and_flushed() {
+    let flushed = Arc::new(Mutex::new(Vec::new()));
+    let fs: Fs = Arc::new(Flushes(MemoryFs::new(), Arc::clone(&flushed)));
+    let dir = PathBuf::from("/Plant A");
+    fs.create_dir_all(&dir).unwrap();
+    let mut journal = Journal::inline(FolderSink::new(fs.clone(), &dir), 1, "s", 0);
     journal.record(&txn("one"));
     for file in fs.list(&dir.join(DIR)).unwrap() {
         fs.remove_file(&file.path).unwrap();
     }
     fs.remove_dir(&dir.join(DIR)).unwrap();
+    flushed.lock().unwrap().clear();
     journal.record(&txn("two"));
     assert!(!journal.is_read_only(), "{:?}", journal.error().map(|e| e.message()));
     assert_eq!(commands(&*fs, &dir), vec![(2, "two".into())]);
+    let segment = dir.join(DIR).join("1-2026-12-03-s.jsonl");
+    assert_eq!(*flushed.lock().unwrap(), vec![segment, dir.join(DIR), dir.clone()], "the segment made again and its folders");
 }
 
 /// A file system in memory that lists what it flushes.
@@ -372,11 +386,11 @@ fn a_new_segment_flushes_its_folder() {
     let fs: Fs = Arc::new(Flushes(MemoryFs::new(), Arc::clone(&flushed)));
     let dir = PathBuf::from("/Plant A");
     fs.create_dir_all(&dir).unwrap();
-    let mut journal = Journal::inline(FolderSink::new(fs, &dir), 1, "s", 0, || TIME);
+    let mut journal = Journal::inline(FolderSink::new(fs, &dir), 1, "s", 0);
     journal.record(&txn("one"));
     journal.record(&txn("two"));
     let segment = dir.join(DIR).join("1-2026-12-03-s.jsonl");
-    assert_eq!(*flushed.lock().unwrap(), vec![segment.clone(), dir.join(DIR), segment], "the folder once, when the segment is new");
+    assert_eq!(*flushed.lock().unwrap(), vec![segment.clone(), dir.join(DIR), dir.clone(), segment], "the folders once, when they are new");
 }
 
 #[test]
@@ -388,7 +402,7 @@ fn a_stopped_writer_has_a_message_of_its_own() {
 #[test]
 fn an_inline_journal_writes_at_once() {
     let disk = Disk::new();
-    let mut journal = Journal::inline(disk.clone(), 1, "s", 9, || TIME);
+    let mut journal = Journal::inline(disk.clone(), 1, "s", 9);
     assert_eq!(journal.record(&txn("one")), 10);
     assert_eq!(disk.seqs(), vec![10]);
     *disk.full.lock().unwrap() = true;
@@ -411,4 +425,70 @@ fn a_bad_line_before_the_end_of_a_segment_is_reported() {
     assert_eq!(found.len(), 1, "only segments");
     assert_eq!(found[0].error.as_ref().map(|e| e.line), Some(2));
     assert_eq!(last_seq(&*fs, &dir).unwrap(), 5, "the lines around it still count");
+}
+
+#[test]
+fn an_unreadable_or_damaged_number_file_refuses_the_journal() {
+    let (fs, dir) = folder();
+    fs.create_dir_all(&dir.join(DIR)).unwrap();
+    fs.write(&dir.join(DIR).join(SEQ_FILE), b"{\"seq\": \"forty\"}").unwrap();
+    assert_eq!(last_seq(&*fs, &dir).unwrap_err().kind(), io::ErrorKind::InvalidData);
+    assert!(Journal::open(fs.clone(), &dir, 1).is_err(), "a damaged number");
+    let held = MemoryFs::shared();
+    held.create_dir_all(&dir.join(DIR).join(SEQ_FILE)).unwrap();
+    assert!(last_seq(&*held, &dir).is_err(), "a number file that cannot be read");
+    let missing = MemoryFs::shared();
+    assert_eq!(last_seq(&*missing, &dir).unwrap(), 0, "no journal: 0");
+}
+
+#[test]
+fn two_sessions_with_the_same_numbers_keep_all_their_lines() {
+    let (fs, dir) = folder();
+    let mut a = Journal::inline(FolderSink::new(fs.clone(), &dir), 1, "aaaa1111", 40);
+    let mut b = Journal::inline(FolderSink::new(fs.clone(), &dir), 1, "bbbb2222", 40);
+    for i in 0..3 {
+        a.record(&txn(&format!("a{i}")));
+        b.record(&txn(&format!("b{i}")));
+    }
+    a.record(&txn("a3"));
+    let found = segments(&*fs, &dir).unwrap();
+    assert_eq!(found.segments.iter().map(|s| s.lines.len()).collect::<Vec<_>>(), vec![4, 3], "no line of either is dropped");
+    let names = vec!["1-2026-12-03-aaaa1111.jsonl".to_string(), "1-2026-12-03-bbbb2222.jsonl".to_string()];
+    assert_eq!(found.shared, vec![(41, names.clone()), (42, names.clone()), (43, names)], "the numbers both took are reported");
+}
+
+#[test]
+fn a_writer_never_continues_a_segment_it_did_not_start() {
+    let (fs, dir) = folder();
+    fs.create_dir_all(&dir.join(DIR)).unwrap();
+    let torn = lines::Line::of(10, 1, "s", &txn("old")).to_json() + "{\"v\":1,\"se";
+    fs.write(&dir.join(DIR).join("1-2026-12-03-s.jsonl"), torn.as_bytes()).unwrap();
+    let mut journal = Journal::inline(FolderSink::new(fs.clone(), &dir), 1, "s", 10);
+    journal.record(&txn("new"));
+    assert!(!journal.is_read_only());
+    let found = list(&*fs, &dir);
+    assert_eq!(found.iter().map(|s| (s.name.as_str(), s.lines.len(), s.error.is_some())).collect::<Vec<_>>(), vec![("1-2026-12-03-s.jsonl", 1, false), ("1-2026-12-03-s-1.jsonl", 1, false)]);
+}
+
+#[test]
+fn a_failed_append_keeps_the_boundary_of_a_replacement_and_adds_one_part() {
+    let disk = Disk::new();
+    let mut journal = Journal::inline(disk.clone(), 1, "s", 0);
+    journal.record(&txn("one"));
+    *disk.full.lock().unwrap() = true;
+    journal.record(&txn("before"));
+    journal.new_segment();
+    journal.record(&txn("after"));
+    journal.retry();
+    journal.retry();
+    assert!(journal.is_read_only());
+    *disk.full.lock().unwrap() = false;
+    journal.retry();
+    assert!(!journal.is_read_only());
+    let found: Vec<(String, Vec<u64>)> = list(&*disk.fs, &disk.dir).into_iter().map(|s| (s.name, s.lines.iter().map(|l| l.seq).collect())).collect();
+    assert_eq!(
+        found,
+        vec![("1-2026-12-03-s.jsonl".to_string(), vec![1]), ("1-2026-12-03-s-1.jsonl".to_string(), vec![2]), ("1-2026-12-03-s-2.jsonl".to_string(), vec![3])],
+        "the line before the replacement and the one after stay apart; the retries add no parts"
+    );
 }

@@ -1,7 +1,8 @@
 //! The file system layer (roadmap 3.30): the project folder store, the split folder
-//! store and the working copy record read and write files through [`FileSystem`],
-//! never through `std::fs` (a convention test); the operation journal (roadmap 3.26),
-//! the open cache (3.27) and the browser's private file system are to come. [`Native`]
+//! store, the working copy record and the writer of the operation journal (roadmap 3.26,
+//! `store::journal`) read and write files through [`FileSystem`], never through
+//! `std::fs` (a convention test); the open cache (3.27) and the browser's private file
+//! system are to come. [`Native`]
 //! is the file system of the desktop; [`MemoryFs`] keeps the files in memory (tests,
 //! stores kept in memory).
 
