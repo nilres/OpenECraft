@@ -66,7 +66,7 @@ fn the_company_file_must_be_absolute_and_present() {
 }
 
 #[test]
-fn set_setting_level_puts_the_values_of_the_level_in_place() {
+fn with_level_replaces_one_level_and_outer_reads_it() {
     let values: Values = [(settings::WARN_MOVED.to_string(), "true".to_string())].into();
     let levels = with_level(Levels::default(), SettingLevel::Workstation, values.clone());
     assert_eq!(levels.workstation, values);
