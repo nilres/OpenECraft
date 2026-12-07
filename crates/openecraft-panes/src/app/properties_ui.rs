@@ -816,7 +816,13 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
         });
         return;
     }
-    let own = if d.field { properties::get(prj, obj, k) } else { properties::stored(prj, obj, k).unwrap_or_default().to_string() };
+    let own = if d.field {
+        properties::get(prj, obj, k)
+    } else if d.setting {
+        openecraft_core::settings::project_value(prj, k).unwrap_or_default()
+    } else {
+        properties::stored(prj, obj, k).unwrap_or_default().to_string()
+    };
     let inherited = if own.is_empty() && !d.field { properties::display(prj, obj, k) } else { String::new() };
     // A block property that may be overridden shows the failure of its format as the hint.
     let failure = if d.format.is_empty() || !own.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
@@ -843,12 +849,15 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
                 };
                 let shown = if v.is_empty() { inherited } else { options.iter().find(|o| o.0 == v).map_or_else(|| d.format(&v), |o| o.1.clone()) };
                 let shown = if v.is_empty() && !shown.is_empty() { RichText::new(shown).weak() } else { RichText::new(shown) };
-                egui::ComboBox::from_id_salt(("pval", k)).selected_text(shown).width(150.0).show_ui(ui, |ui| {
+                let combo = egui::ComboBox::from_id_salt(("pval", k)).selected_text(shown).width(150.0).show_ui(ui, |ui| {
                     ui.selectable_value(&mut v, String::new(), "–");
                     for (value, title) in &options {
                         ui.selectable_value(&mut v, value.clone(), title);
                     }
                 });
+                if let Some(hint) = origin_hint(origin) {
+                    combo.response.on_hover_text(hint);
+                }
                 if v != own {
                     commit = Some(v);
                 }
@@ -869,12 +878,9 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
                     egui::TextEdit::singleline(&mut text)
                 };
                 let r = ui.add(edit.hint_text(hint).desired_width(150.0));
-                let r = match origin {
-                    Origin::FunctionDefinition => r.on_hover_text(tr("From the function definition")),
-                    Origin::Part => r.on_hover_text(tr("From the part data")),
-                    Origin::Project => r.on_hover_text(tr("Set for the project")),
-                    Origin::Default => r.on_hover_text(tr("Default of the definition")),
-                    _ => r,
+                let r = match origin_hint(origin) {
+                    Some(hint) => r.on_hover_text(hint),
+                    None => r,
                 };
                 let r = match &failure {
                     Some(message) => r.on_hover_text(message.as_str()),
@@ -925,6 +931,22 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
     if let Some(v) = commit {
         st.error = openecraft_core::tables::set_property(prj, obj, k, &v).err();
     }
+}
+
+/// Where an inherited value comes from, as the hover text of its field.
+fn origin_hint(origin: Origin) -> Option<String> {
+    use openecraft_core::settings::SettingLevel;
+    let level = |l: SettingLevel| tr_fmt!("From: {}", tr(l.title()));
+    Some(match origin {
+        Origin::FunctionDefinition => tr("From the function definition").into(),
+        Origin::Part => tr("From the part data").into(),
+        Origin::Project => tr("Set for the project").into(),
+        Origin::User => level(SettingLevel::User),
+        Origin::Workstation => level(SettingLevel::Workstation),
+        Origin::Company => level(SettingLevel::Company),
+        Origin::Default => tr("Default of the definition").into(),
+        _ => return None,
+    })
 }
 
 /// Menu that offers the property keys of some object classes; returns the chosen key.

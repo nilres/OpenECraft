@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Listează sche
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listează conductoarele pozate din amplasarea în tablou ca listă de verificare a cablării, cu tratarea capetelor, starea și progresul
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Listează segmentele în ordinea arborelui, cu structura, puterea planificată și dispozitivele planificate cu starea lor în schemă
+Lists the settings with their value and the level it comes from	Listează setările cu valoarea lor și nivelul de la care provine
 Lists the simulation scenarios of the project with their steps	Listează scenariile de simulare ale proiectului cu pașii lor
 Lists the source and target languages of the project texts with the number of untranslated lines	Listează limbile sursă și țintă ale textelor proiectului cu numărul de rânduri netraduse
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listează gestionarea structurii: aspectele paginilor, identificatorii definiți și utilizați, zonele de lucru
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numerotează bornele unui șir 1 … n în ordinea din șir; denumirile nenumerice, precum PE, rămân
 Numbers the wires by the numbering scheme of the project	Numerotează conductoarele după schema de numerotare a proiectului
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=valoare, OPTION!=valoare, OPTION=a|b legate prin & (gol: întotdeauna)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Obiecte ale proiectului deschis repetă un ID: reparați-le mai întâi (Validare proiect, check_project_data cu repair)
 Offset from the symbol position in mm (default: below the symbol)	Decalaj față de poziția simbolului în mm (implicit: sub simbol)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Decalajul identificatorului cablului afișat la fir față de poziția automată, un punct [dx, dy] în mm (fără punct = automat)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Decalajul denumirii firului față de poziția automată, un punct [dx, dy] în mm (fără punct = automat)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Numai listează noii identificatori, nu m
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
 Only shows what would change	Afișează numai ce s-ar modifica
 Only the pages of this work area (list_structure)	Doar paginile acestei zone de lucru (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Doar setările care provin de la acest nivel: default, company, workstation, user sau project
 Only these identifying letters (separated by commas, e.g. K,Q)	Numai aceste litere de identificare (separate prin virgule, de ex. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Numai aceste tipuri, separate prin virgule: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Numai aceste tipuri, separate prin virgule: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Elimină conexiunea de magistrală a unui p
 Removes the bus system with its connections	Elimină sistemul de magistrală cu conexiunile sale
 Removes the definition of a structure identifier (pages and devices keep it)	Elimină definiția unui identificator de structură (paginile și dispozitivele îl păstrează)
 Removes the machine from the project	Elimină mașina din proiect
+Removes the project's value, so the setting resolves from the level above	Elimină valoarea proiectului, astfel încât setarea provine de la nivelul de deasupra
 Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Segmente care nu trebuie folosite, separate
 Selective up to this short-circuit current in kA (0: not given)	Selectiv până la acest curent de scurtcircuit în kA (0: neindicat)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectivitatea și protecția de rezervă a perechilor de dispozitive din tabelele producătorilor, după numărul de articol; adaugă, înlocuiește sau elimină o intrare
 Separator: semicolon, comma or tab	Separator: semicolon, comma sau tab
+Sets a setting for the project; the project level wins over user, workstation and company	Stabilește o setare pentru proiect; nivelul proiectului are prioritate față de utilizator, stație de lucru și companie
 Sets how cross references are shown (only the given settings) and shows the settings	Setează modul de afișare a referințelor încrucișate (numai setările indicate) și afișează setările
 Sets how the terminals of a jumper are bridged	Setează modul în care sunt puntate bornele unei punți
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Stabilește cum se termină capetele de conductor fără terminație aleasă: cu manșoane de capăt sau dezizolate, și cu manșoane duble unde două conductoare împart un punct de conexiune
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Setează traducerea unui rând al textelor proiectului (gol o elimină)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Setează culoarea și secțiunea conductoarelor pentru rețelele fără potențial definit (gol = niciuna)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stabilește dacă un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete (activat implicit)
+Settings levels	Niveluri de setări
+Settings of the project resolved through the program default, company, workstation, user and project levels	Setările proiectului, stabilite prin nivelurile implicit al programului, companie, stație de lucru, utilizator și proiect
 Share of the capacity kept free in percent	Cota din capacitate păstrată liberă, în procente
 Shield connected at: both, first, second or none	Ecran conectat la: both, first, second sau none
 Shift downwards in mm	Deplasare în jos în mm
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Cea mai scurtă lungime dreaptă lângă
 Show as \"Name: value\"	Afișare ca \"Nume: valoare\"
 Show the content	Afișare conținut
 Shows a property as a text beside a symbol	Afișează o proprietate ca text lângă un simbol
+Shows a setting, the level it resolves from and the value at each level	Arată o setare, nivelul din care rezultă și valoarea la fiecare nivel
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Afișează un șir de borne: bornele în ordinea din șir, cu nivel, punte și destinații, blocurile de pe șină și punțile
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Arată cum se încrucișează și se unesc firele pe pagini și dacă mutarea elementelor le retrasează conexiunile și modifică valorile date
 Shows or changes the machining strategy and which machine makes which face	Afișează sau modifică strategia de prelucrare și ce mașină prelucrează fiecare față
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de
 The time of a motion has to be between 0.01 and 3600 s	Timpul unei mișcări trebuie să fie între 0,01 și 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Cele două brațe ale unui colț, vertical și orizontal, de ex. down left (implicit: după firele de acolo, altfel down right)
 The value must be a number	Valoarea trebuie să fie un număr
+The value; empty removes the project's value	Valoarea; goală elimină valoarea proiectului
 The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie între 0,1 și 10
 The wire has no length	Conexiunea nu are lungime
 The wire that jumps: vertical or horizontal	Firul care sare: vertical sau horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Prompt necunoscut: {}
 Unknown segment kind: {}	Tip de segment necunoscut: {}
 Unknown segment: {}	Segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}
-Unknown setting: {}	Setare necunoscută: {}
 Unknown shield ends: {}	Capete de ecran necunoscute: {}
 Unknown side of a rack: {} (front or rear)	Parte necunoscută a unui rack: {} (front sau rear)
 Unknown side {} (socket or pin)	Parte necunoscută {} (socket sau pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+{}: {} is too large	{}: {} este prea mare

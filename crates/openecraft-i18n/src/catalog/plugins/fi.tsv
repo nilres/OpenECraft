@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Luettelee rapo
 Lists the reports (built-in and of plugins): name for report and title	Luettelee raportit (sisäiset ja laajennusten): nimi komennolle report ja otsikko
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Luettelee kaappiasennuksen reititetyt johdot johdotuksen tarkistuslistana pään käsittelyineen, tiloineen ja edistymisineen
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Luettelee segmentit puujärjestyksessä rakenteen, suunnitellun tehon ja suunniteltujen laitteiden kanssa sekä niiden tilan piirikaaviossa
+Lists the settings with their value and the level it comes from	Luettelee asetukset arvoineen ja tason, josta arvo tulee
 Lists the simulation scenarios of the project with their steps	Luettelee projektin simulaatioskenaariot askelineen
 Lists the source and target languages of the project texts with the number of untranslated lines	Luettelee projektin tekstien lähde- ja kohdekielet sekä kääntämättömien rivien määrän
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Luettelee rakennetunnusten hallinnan: sivujen aspektit, määritetyt ja käytetyt tunnukset, työalueet
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeroi riman riviliittimet 1 … n riman järjestyksessä; muut kuin numeeriset nimitykset, kuten PE, säilyvät
 Numbers the wires by the numbering scheme of the project	Numeroi johdot projektin numerointimallin mukaan
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=arvo, OPTION!=arvo, OPTION=a|b yhdistettynä merkillä & (tyhjä: aina)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Avoimen projektin objektit toistavat tunnusta: korjaa ne ensin (Validoi projekti, check_project_data ja repair)
 Offset from the symbol position in mm (default: below the symbol)	Siirtymä symbolin sijainnista mm:nä (oletus: symbolin alapuolella)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Johtimen kohdalla näytetyn kaapelin tunnuksen siirtymä automaattisesta paikasta, yksi piste [dx, dy] mm (ei pistettä = automaattinen)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Johdinmerkinnän siirtymä automaattisesta paikasta, yksi piste [dx, dy] mm (ei pistettä = automaattinen)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muut
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Vain tältä tasolta tulevat asetukset: default, company, workstation, user tai project
 Only these identifying letters (separated by commas, e.g. K,Q)	Vain nämä tunnuskirjaimet (pilkuilla erotettuina, esim. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Vain nämä lajit pilkuilla erotettuina: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Poistaa portin väyläyhteyden
 Removes the bus system with its connections	Poistaa väyläjärjestelmän yhteyksineen
 Removes the definition of a structure identifier (pages and devices keep it)	Poistaa rakennetunnuksen määrityksen (sivut ja laitteet säilyttävät sen)
 Removes the machine from the project	Poistaa koneen projektista
+Removes the project's value, so the setting resolves from the level above	Poistaa projektin arvon, jolloin asetus määräytyy yläpuolisesta tasosta
 Removes the rule	Poistaa säännön
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilku
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän
 Separator: semicolon, comma or tab	Erotin: semicolon, comma tai tab
+Sets a setting for the project; the project level wins over user, workstation and company	Asettaa asetuksen projektille; projektitaso ohittaa käyttäjän, työaseman ja yrityksen
 Sets how cross references are shown (only the given settings) and shows the settings	Määrittää, miten ristiviittaukset näytetään (vain annetut asetukset), ja näyttää asetukset
 Sets how the terminals of a jumper are bridged	Määrittää, miten sillan riviliittimet silloitetaan
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Määrittää, miten johtojen päät ilman valittua päätettä päätetään: pääteholkeilla tai kuorittuina, ja kaksoispääteholkeilla, kun kaksi johdinta jakaa liitäntäpisteen
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Asettaa projektin tekstien rivin käännöksen (tyhjä poistaa sen)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Asettaa johtovärin ja poikkipinta-alan verkoille, joilla ei ole määritettyä potentiaalia (tyhjä = ei mitään)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Asettaa, saako kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle (oletuksena päällä)
+Settings levels	Asetustasot
+Settings of the project resolved through the program default, company, workstation, user and project levels	Projektin asetukset, jotka määräytyvät tasoista ohjelman oletus, yritys, työasema, käyttäjä ja projekti
 Share of the capacity kept free in percent	Vapaaksi jätettävä kapasiteetin osuus prosentteina
 Shield connected at: both, first, second or none	Suojavaippa kytketty: both, first, second tai none
 Shift downwards in mm	Siirto alas (mm)
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Lyhyin suora pituus taivutuksen vieress�
 Show as \"Name: value\"	Näytä muodossa \"Nimi: arvo\"
 Show the content	Näytä sisältö
 Shows a property as a text beside a symbol	Näyttää ominaisuuden tekstinä symbolin vieressä
+Shows a setting, the level it resolves from and the value at each level	Näyttää asetuksen, tason, josta se määräytyy, ja arvon jokaisella tasolla
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Näyttää riviliitinriman: riviliittimet riman järjestyksessä kerroksineen, siltoineen ja kohteineen, lohkot kiskolla ja sillat
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Näyttää, miten johtimet risteävät ja liittyvät sivuilla ja reititetäänkö siirrettyjen kohteiden yhteydet uudelleen, ja muuttaa annetut arvot
 Shows or changes the machining strategy and which machine makes which face	Näyttää tai muuttaa työstöstrategian ja sen, mikä kone valmistaa minkin pinnan
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään
 The time of a motion has to be between 0.01 and 3600 s	Liikkeen ajan on oltava välillä 0,01–3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Kulman kaksi haaraa, pysty ja vaaka, esim. down left (oletus: paikan johtimien mukaan, muuten down right)
 The value must be a number	Arvon on oltava luku
+The value; empty removes the project's value	Arvo; tyhjä poistaa projektin arvon
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
 The wire that jumps: vertical or horizontal	Hyppäävä johdin: vertical tai horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Tuntematon kehote: {}
 Unknown segment kind: {}	Tuntematon osuuden laji: {}
 Unknown segment: {}	Tuntematon osuus: {}
 Unknown separator: {}	Tuntematon erotin: {}
-Unknown setting: {}	Tuntematon asetus: {}
 Unknown shield ends: {}	Tuntemattomat suojavaipan päät: {}
 Unknown side of a rack: {} (front or rear)	Tuntematon räkin puoli: {} (front tai rear)
 Unknown side {} (socket or pin)	Tuntematon puoli {} (socket tai pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued	{}: osa {} on poistunut valikoimasta
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
+{}: {} is too large	{}: {} on liian suuri

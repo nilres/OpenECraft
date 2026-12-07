@@ -187,6 +187,20 @@ pub fn install_computer() {
     working_copy::install(computer, store);
 }
 
+/// Puts the settings levels of this computer in place (`openecraft_core::settings`): the
+/// files of the user, the workstation and the company the command line reads too. The
+/// browser has none: there a setting comes from the project or the program default.
+pub fn install_settings() {
+    for note in openecraft_client::places::install_settings() {
+        log::warn!("{note}");
+    }
+}
+
+/// Keeps a setting as the user's default for every project: the user's settings file.
+pub fn set_user_setting(key: &str, value: &str) -> Result<(), String> {
+    openecraft_client::places::set_setting_level(openecraft_core::settings::SettingLevel::User, key, value).map(|_| ())
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))

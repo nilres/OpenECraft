@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Zoektermen, bijv. comp
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Doorzoekt de items van de vault (nummer, titel, revisie, levenscyclusstatus, artikelnummer)
 Segment path (default: all segments)	Segmentpad (standaard: alle segmenten)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, bijv. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Stelt een instelling in voor elk project op deze computer: in het instellingenbestand van de gebruiker, de werkplek of het bedrijf (OPENECRAFT_COMPANY_SETTINGS); een eigen waarde van het project gaat voor
 Sets the parts server (URL and access token, or user and password) and shows its state	Stelt de artikelserver in (URL en toegangstoken, of gebruiker en wachtwoord) en toont de status ervan
 Settings scheme file (JSON)	Instellingenschemabestand (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Toont een bestand van een projectmap of gesplitst project met de naam achter elke object-ID (apparaat- en kabelaanduiding, paginanaam, draadnummer, structuuraanduiding)
@@ -292,6 +293,7 @@ The parts server has no form library yet	De onderdelenserver heeft nog geen form
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
+The value; empty removes the value of the level	De waarde; leeg verwijdert de waarde van het niveau
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 Title block of the project (list_title_blocks)	Titelblok van het project (list_title_blocks)
 Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bovenkant van het titelblokgebied
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	sectie {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo en redo werken alleen in een MCP-sessie: de opdrachtregel opent het project voor elke opdracht opnieuw
 user or group	user of group
+user, workstation or company	user, workstation of company
 wire {} on page {}	draad {} op pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} is een archief en blijft ongewijzigd: sla het project op als projectbestand (save_project --path <file>.oec) of converteer het archief (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan

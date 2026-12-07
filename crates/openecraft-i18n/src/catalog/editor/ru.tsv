@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Кажды
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
+Earlier versions of OpenECraft cannot open the upgraded project.	Более ранние версии OpenECraft не могут открыть преобразованный проект.
 Earth electrodes	Заземлители
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлители здания (фундаментный и кольцевой, вертикальные заземлители щелчком на ситуационном плане) и его молниезащита с молниеприёмными стержнями, установленными щелчком на крышах
 Earth fault	Замыкание на землю
@@ -854,6 +855,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Любая команда редактора и плагинов по имени
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
+Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every request of the assistant is one undo step	Каждый запрос помощника – один шаг отмены
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
@@ -984,6 +986,7 @@ From the left end	От левого конца
 From the part data	Из данных изделия
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
 From – to	От – до
+From: {}	Из: {}
 Full screen	Полноэкранный режим
 Fullest stretch	Наиболее заполненный участок
 Function definitions	Определения функций
@@ -2094,6 +2097,7 @@ Reset all to the defaults	Сбросить все к значениям по у�
 Reset pane layout	Сбросить расположение панелей
 Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
+Reset to level above	Сбросить к уровню выше
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
 Restore	Восстановить
@@ -2615,6 +2619,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
 The plugin of integration is switched off	Плагин интеграции отключён
+The plugin Check settings is switched off	Плагин «Настройки проверки» отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён
@@ -2740,12 +2745,17 @@ Update {} changed macros	Обновить изменённые макросы ({
 Updates	Обновления
 Updates the project parts with the current database data	Обновляет изделия проекта текущими данными из базы данных
 Updating the 3D routing	Обновление 3D-прокладки
+Upgrade	Преобразовать
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Преобразовать {} из формата файла {} в {}? Сохранение перезапишет оригинал: резервная копия не создаётся.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Преобразовать {} из формата файла {} в {}? Оригинал сохраняется как {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Преобразовать {} из формата файла {} в {}? Оригинал остаётся без изменений.
 Upload	Выгрузить
 Upload database ({})	Выгрузить базу данных ({})
 Upload selected part	Выгрузить выбранное изделие
 Upload the current project as a new shared project:	Выгрузить текущий проект как новый общий проект:
 Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
+Use as my default	Использовать как моё значение по умолчанию
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
@@ -3200,6 +3210,7 @@ x y	x y
 {} warnings	Предупреждений: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тем временем {} был изменён на сервере проектов. Введённое вами сохранено; создайте копию ещё раз, чтобы скопировать текущее сохранённое состояние.
 {} was imported into the parts database; its page no longer exists	{} импортировано в базу данных изделий; его страница больше не существует
+{} was not opened: the original could not be kept.	{} не открыт: не удалось сохранить оригинал.
 {} windows	Окон: {}
 {} wire pieces joined	Объединено отрезков проводов: {}
 {} wires are cores of the cable	Проводов, являющихся жилами кабеля: {}

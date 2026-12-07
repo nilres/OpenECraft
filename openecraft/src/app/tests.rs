@@ -185,19 +185,6 @@ fn demo_app() -> (App, egui::Context) {
 }
 
 #[test]
-fn the_messages_of_an_opened_project_wait_for_the_unsaved_changes_question() {
-    let (mut app, ctx) = demo_app();
-    app.session.mark_unsaved();
-    let note = Message { text: "merged".into(), detail: String::new(), level: crate::style::Level::Warning };
-    app.request_replace(&ctx, Replace::Project(Box::new(openecraft_core::sample::demo_project()), None, vec![note]));
-    assert!(app.discard.pending().is_some());
-    assert!(!app.messages.iter().any(|m| m.text == "merged"));
-    let r = app.discard.discard().unwrap();
-    app.perform(&ctx, r);
-    assert!(app.messages.iter().any(|m| m.text == "merged" && m.level == crate::style::Level::Warning));
-}
-
-#[test]
 fn a_folder_that_fails_to_open_at_the_start_is_detached() {
     let dir = std::env::temp_dir().join(format!("openecraft-app-{}-reopen", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
@@ -318,4 +305,163 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_stay_after_the_start_up() {
     let mut app = App::new(&cc).start(false, false, None);
     eframe::App::save(&mut app, &mut storage);
     assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed), Some(file_name)));
+}
+
+#[test]
+fn a_folder_of_an_older_format_reopened_at_the_start_asks_first() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-older-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    openecraft_core::store::layout::ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap().display().to_string();
+    let index = dir.join("plant/project.json");
+    let mut json: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    json["project"]["format"] = 2.into();
+    let old = serde_json::to_string_pretty(&json).unwrap();
+    std::fs::write(&index, &old).unwrap();
+    let backup = dir.join("plant.format2.bak");
+    // A folder of the current format is read again without a question or a message.
+    let current = dir.join("current");
+    openecraft_core::store::layout::ProjectFolder::create(&current, &openecraft_core::sample::demo_project()).unwrap();
+    let current = std::fs::read_dir(&current).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap().display().to_string();
+    let (mut app, ctx) = demo_app();
+    app.session.file_name = Some(current.clone());
+    app.reopen_folder(&ctx, current.clone(), false);
+    assert!(app.upgrade.pending().is_none() && app.messages.is_empty(), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    assert_eq!(app.session.file_name.as_deref(), Some(current.as_str()));
+    for unsaved in [false, true] {
+        // Cancel: the recovered project stays, unsaved and detached from the folder.
+        let (mut app, ctx) = demo_app();
+        app.session.file_name = Some(manifest.clone());
+        app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        let up = app.upgrade.discard().expect("the question waits");
+        (up.decline)(&mut app);
+        assert_eq!(app.session.file_name, None, "Save asks for a new place");
+        assert!(app.session.dirty());
+        assert_eq!(std::fs::read_to_string(&index).unwrap(), old);
+        assert!(!backup.exists());
+        // Upgrade: the folder is kept beside it first.
+        app.session.file_name = Some(manifest.clone());
+        app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        let up = app.upgrade.discard().unwrap();
+        app.agree_upgrade(&ctx, up);
+        assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));
+        assert!(backup.join("project.json").is_file());
+        std::fs::remove_dir_all(&backup).unwrap();
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_recovery_copy_of_an_older_project_file_asks_at_the_start() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-older-file", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("old.oec");
+    let old = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+    std::fs::write(&file, old).unwrap();
+    let backup = dir.join("old.oec.format0.bak");
+    let mut storage = Memory::default();
+    // The recovery copy itself is of the current format: it is the app's own.
+    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    storage.set_string("file_name", serde_json::to_string(&Some(file.display().to_string())).unwrap());
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    // Cancel: the copy stays, unsaved and detached from the file.
+    let mut app = App::new(&cc);
+    let up = app.upgrade.discard().expect("the question waits");
+    (up.decline)(&mut app);
+    assert_eq!(app.session.file_name, None);
+    assert!(app.session.dirty());
+    assert!(!backup.exists());
+    // Upgrade: the original is kept, the copy stays attached to the file.
+    let mut app = App::new(&cc);
+    let up = app.upgrade.discard().unwrap();
+    app.agree_upgrade(&cc.egui_ctx, up);
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), old);
+    // A start-up that opens no project of the last session drops the question.
+    let app = App::new(&cc).start(false, false, None);
+    assert!(app.upgrade.pending().is_none());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The storage of a start-up whose last session restores `file` (`unsaved`: with changes).
+fn restored(file: &std::path::Path, unsaved: bool) -> Memory {
+    let mut storage = Memory::default();
+    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    storage.set_string("file_name", serde_json::to_string(&Some(file.display().to_string())).unwrap());
+    storage.set_string(UI_KEY, serde_json::to_string(&ShellState { dirty: unsaved, ..Default::default() }).unwrap());
+    storage
+}
+
+#[test]
+fn a_file_given_at_the_start_drops_the_question_about_the_restored_one() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-start-file", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let old = dir.join("old.oec");
+    std::fs::write(&old, r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#).unwrap();
+    let other = dir.join("plant.oec");
+    std::fs::write(&other, openecraft_core::sample::demo_project().to_json()).unwrap();
+    let storage = restored(&old, false);
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    let app = App::new(&cc);
+    assert!(app.upgrade.pending().is_some());
+    // The question is about a project the user does not open: dropped, not answered.
+    let app = app.start(false, false, Some(other.display().to_string()));
+    assert!(app.upgrade.pending().is_none());
+    assert_eq!(app.session.file_name.as_deref(), Some(old.display().to_string().as_str()), "not detached");
+    assert!(!dir.join("old.oec.format0.bak").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_restored_split_project_of_an_older_format_with_changes_asks_at_the_start() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-older-split", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("plant.oecp");
+    openecraft_core::store::FolderStore::create(&index, &Project::default()).unwrap();
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = 2.into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    for unsaved in [false, true] {
+        let storage = restored(&index, unsaved);
+        let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+        cc.storage = Some(&storage);
+        let mut app = App::new(&cc);
+        let up = app.upgrade.discard().unwrap_or_else(|| panic!("the question waits (unsaved: {unsaved})"));
+        assert!(up.question.contains("plant.format2.bak"), "{}", up.question);
+        (up.decline)(&mut app);
+        assert_eq!(app.session.file_name, None);
+        assert!(app.session.dirty());
+    }
+    assert!(!dir.join("plant.format2.bak").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_restored_file_that_cannot_be_read_is_detached_at_the_start() {
+    // A folder in place of the file: it is there but cannot be read as a file.
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-unreadable", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("old.oec");
+    std::fs::create_dir_all(&file).unwrap();
+    let storage = restored(&file, false);
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    let app = App::new(&cc);
+    assert!(app.upgrade.pending().is_none());
+    assert_eq!(app.session.file_name, None, "Save asks for a new place");
+    assert!(app.messages.iter().any(|m| m.level == crate::style::Level::Error));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_project_file_that_cannot_be_read_is_told() {
+    let (mut app, ctx) = demo_app();
+    let missing = std::env::temp_dir().join(format!("openecraft-app-{}-missing.oec", std::process::id()));
+    app.request_replace(&ctx, Replace::Path(missing.display().to_string()));
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
 }

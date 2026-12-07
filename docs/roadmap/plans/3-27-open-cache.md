@@ -96,12 +96,15 @@ Plant A/
   highest ID of each client in it.
 - **Check:** a file whose size and times equal its stamp is unchanged; any other is read and hashed. Equal hash (a
   checkout that touched it): only its stamp changes. A link is stat'ed through to its target (`Stat` learns
-  `is_link`); a link whose target cannot be stat'ed is hashed at every check.
+  `is_link`) and hashed at every check, since its target may lie on another file system with another clock and
+  resolution; a link whose target is gone gets the hash `gone` (a save counts it as changed by another program).
+  Saves write into the target of a link (`fsys::written_path`), so a link stays a link.
 - **Racily clean, per stamp:** a file whose change time is not older than its stamp's capture time minus the file
   system's resolution is hashed at every check until a later stamp of it is older. The capture time is a time of the
-  file system (the change time of a file the same step wrote: the save's files, a touched `.cache/clock` at open),
-  never the clock. The resolution is 2 s when every listed time of the folder is a whole second (FAT, some shares),
-  otherwise the finest step seen, at least 1 ms. Each stamp carries its own time, so writing the table later (the
+  file system (the change time of a file the same step wrote: the save's files, or `.oecclock.tmp`, written and
+  removed by a save before it lists the folder), never the clock. Reading a project writes nothing: the stamps of a
+  read have no time, so the next check hashes their files. The resolution is 2 s when every listed time of the folder
+  is a whole second (FAT, some shares), otherwise the coarsest of 100, 10 and 1 ms the listed times show. Each stamp carries its own time, so writing the table later (the
   cache a minute after a save) cannot make a racy stamp look clean.
 - **Left open:** on Windows the listing gives no file ID or `ctime`, so a file restored with the same size and the
   time of its stamp (a copy tool that keeps times) is missed until its next change; Unix catches it by `ctime`.
@@ -109,7 +112,10 @@ Plant A/
   `"blake3"` beside its SHA-256 `"hashes"`, which stay for the files written, so a build before this one keeps
   finding only the files really changed; they are dropped later ([question 8](#open-questions-for-the-maintainer)).
   No layout is raised: the hashes are not in the project files, and embedded files keep their SHA-256 names. A
-  `Tracked` stored with a session before this (SHA-256 stamps) counts as `Tracked::unknown`.
+  `Tracked` keeps its BLAKE3 stamps under the new key `stamps`; one stored before (SHA-256 stamps under `files`) is
+  compared once by SHA-256 at the next save, and a build before this one finds no `files` in the new form, so the
+  files are unknown to it and never falsely its own. The project folder records the stamps in PR 1 but still reads
+  every file at open; skipping unchanged files comes with the cache (PR 2).
 
 ### 2. The cache file (3.27)
 
@@ -243,12 +249,14 @@ accessors with everything loaded, but no open cache and no graphics on demand: t
 ## Steps (each a pull request: buildable, tested, editor, CLI/MCP and website work as before)
 
 **PR 1 (M). One table of stamps.** `storage::stamps` from `Stamp` and `on_disk`, used by `Tracked` and in place of
-`Seen`; BLAKE3, `ctime` and inode on Unix, links, the capture time per stamp; `"blake3"` in `folded.json` beside
+`Seen`; BLAKE3, `ctime` and inode on Unix, links (hashed at every check, written through), the capture time per
+stamp (none for reads, which write nothing); `"blake3"` in `folded.json` beside
 the SHA-256 hashes; `MemoryFs` gets a coarse clock (2 s steps) and links. Tests: an unchanged folder hashes nothing
 (reads counted on `MemoryFs`), a touched file with the same content changes only its stamp, a same-size edit in the
 time step of a stamp's capture is found when the table is written a minute later, a linked library file whose target
 changes is found, a `.oecp` folder gets the same rules, a build before this one reading the new `folded.json` sees
-only the files really changed, an old stored `Tracked` counts as unknown.
+only the files really changed, an old stored `Tracked` is migrated by SHA-256 at its first save and a build before
+this one finds the new one unknown, reads write nothing, a save writes a linked file into its target.
 
 **PR 2 (M). The cache file.** Section 2: header, stamps, sections in the store form, the keyed hash, named
 MessagePack measured against JSON, the build ID with `OPENECRAFT_BUILD_ID` in CI and the Docker builds; a full hit

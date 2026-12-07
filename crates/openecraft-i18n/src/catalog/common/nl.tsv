@@ -297,6 +297,7 @@ Jumper	Brug
 Junction box with terminals	Aftakdoos met klemmen
 Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Key	Sleutel
+Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Language	Taal
 Languages	Talen
@@ -425,6 +426,7 @@ None	Geen
 Not OK	Niet OK
 Not a language code: {}	Geen taalcode: {}
 Not a macro file: {}	Geen macrobestand: {}
+Not a settings file: {}	Geen instellingenbestand: {}
 Not a symbol id: {}	Geen symbool-ID: {}
 Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
@@ -779,6 +781,7 @@ Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment
+Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}
 Update	Bijwerken

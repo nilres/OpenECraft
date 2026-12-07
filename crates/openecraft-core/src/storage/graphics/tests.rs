@@ -57,10 +57,14 @@ fn every_page_field_has_a_side() {
     );
     let mut drawn: Vec<&str> = sides.iter().filter(|(_, side)| *side == "graphics").map(|(field, _)| *field).collect();
     drawn.sort();
+    // Every drawn field has its accessor: `PageGraphics` names the same fields.
+    let mut accessed = PageGraphics::FIELDS.to_vec();
+    accessed.sort();
+    assert_eq!(accessed, drawn, "a graphics field without an accessor of `PageGraphics` (openecraft-model, model/page_graphics.rs)");
     // The files of a page with every graphics field hold each field on its side.
     let pg = drawn_page();
     let own: serde_json::Value = serde_json::from_slice(&engineering_file(&pg).unwrap()).unwrap();
-    let gfx: serde_json::Value = serde_json::from_slice(&canonical(&Graphics::of(&pg)).unwrap()).unwrap();
+    let gfx: serde_json::Value = serde_json::from_slice(&canonical(&Graphics::of(&pg).unwrap()).unwrap()).unwrap();
     let keys = |v: &serde_json::Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
     assert_eq!(keys(&gfx), drawn);
     assert!(keys(&own).iter().all(|key| !drawn.contains(&key.as_str())), "{own}");
@@ -96,4 +100,42 @@ fn a_page_comes_back_whole_from_both_files() {
     other.shapes.clear();
     let pg = combined(&other, &drawn_page());
     assert_eq!((pg.description.as_str(), pg.shapes.len(), pg.texts.len()), ("Other", 1, 1));
+}
+
+/// The drawn fields read through `Page::graphics` and written back through `graphics_mut`
+/// give the same project file and split files, byte for byte, for the demo and every example
+/// (plan 3.27, PR 7: the accessors keep the file forms).
+#[test]
+fn every_example_writes_the_same_files_through_the_accessors() {
+    let projects = std::iter::once(demo_project()).chain(crate::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        let mut copy = prj.clone();
+        for (pg, from) in copy.pages.iter_mut().zip(&prj.pages) {
+            *pg = combined(pg, &Page::default());
+            assert!(!pg.has_graphics());
+            pg.graphics_mut().assign(from.graphics());
+            assert_eq!(from.with_graphics(|g| g.is_empty()), !from.has_graphics());
+            assert_eq!(Graphics::of(from).map(|g| canonical(&g).unwrap()), Some(canonical(&Graphics::from(pg.graphics())).unwrap()));
+        }
+        assert!(copy.to_json() == prj.to_json(), "{}", prj.info.name);
+        assert!(split(&copy).unwrap() == split(&prj).unwrap(), "{}", prj.info.name);
+    }
+}
+
+/// A save never loads the graphics of a page (plan 3.27, section 6): the save of the split
+/// files takes them through `Graphics::of`, which reads loaded graphics only.
+#[test]
+fn the_save_reads_graphics_without_loading_them() {
+    let code = |text: &'static str, from: &str| {
+        let body = &text[text.find(from).unwrap()..];
+        let end = ["fn ", "pub fn ", "pub(crate) fn ", "impl"].iter().filter_map(|item| body[1..].find(&format!("\n{item}"))).min().map_or(body.len(), |i| i + 1);
+        body[..end].lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n")
+    };
+    let save = code(include_str!("../../storage.rs"), "fn split_files(");
+    assert!(save.contains("Graphics::of("));
+    let of = code(include_str!("../graphics.rs"), "pub(crate) fn of(");
+    assert!(of.contains("graphics_if_loaded()"), "{of}");
+    for loading in [".graphics()", ".graphics_mut()", ".with_graphics(", ".graphics_ready("] {
+        assert!(!save.contains(loading) && !of.contains(loading), "{loading} in the save");
+    }
 }

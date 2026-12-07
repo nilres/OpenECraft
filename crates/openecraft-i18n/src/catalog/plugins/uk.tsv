@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Переліч
 Lists the reports (built-in and of plugins): name for report and title	Перелічує звіти (вбудовані та з плагінів): назва для report і заголовок
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Перелічує прокладені проводи компонування шафи як контрольний список монтажу з обробкою кінців, станом і ходом виконання
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Перелічує сегменти в порядку дерева зі структурою, запланованою потужністю та запланованими пристроями з їхнім станом на схемі
+Lists the settings with their value and the level it comes from	Перелічує налаштування з їхнім значенням і рівнем, з якого воно походить
 Lists the simulation scenarios of the project with their steps	Перелічує сценарії симуляції проєкту з їхніми кроками
 Lists the source and target languages of the project texts with the number of untranslated lines	Перелічує мову оригіналу та цільові мови текстів проєкту з кількістю неперекладених рядків
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Показує керування структурою: аспекти сторінок, визначені та використані позначення, робочі області
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	Н
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Нумерує клеми колодки 1 … n у порядку колодки; нечислові позначення, як-от PE, зберігаються
 Numbers the wires by the numbering scheme of the project	Нумерує проводи за схемою нумерації проєкту
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=значення, OPTION!=значення, OPTION=a|b, об’єднані через & (порожньо: завжди)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Об’єкти відкритого проєкту повторюють ідентифікатор: спершу виправте їх (Перевірити проєкт, check_project_data з repair)
 Offset from the symbol position in mm (default: below the symbol)	Зміщення від позиції символу в мм (за замовчуванням: під символом)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення кабелю біля проводу від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення жили від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Лише перелічити нові п
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Вилучає шинне з’єднанн
 Removes the bus system with its connections	Вилучає шинну систему з її з’єднаннями
 Removes the definition of a structure identifier (pages and devices keep it)	Вилучає визначення структурного позначення (сторінки та пристрої зберігають його)
 Removes the machine from the project	Вилучає верстат із проєкту
+Removes the project's value, so the setting resolves from the level above	Видаляє значення проєкту, і налаштування береться з рівня вище
 Removes the rule	Вилучає правило
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Ділянки, яких слід уник�
 Selective up to this short-circuit current in kA (0: not given)	Селективний до цього струму короткого замикання в kA (0: не задано)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективність і резервний захист пар пристроїв із таблиць виробників за номером виробу; додає, замінює або вилучає запис
 Separator: semicolon, comma or tab	Роздільник: semicolon, comma або tab
+Sets a setting for the project; the project level wins over user, workstation and company	Задає налаштування для проєкту; рівень проєкту має перевагу над користувачем, робочим місцем і компанією
 Sets how cross references are shown (only the given settings) and shows the settings	Задає спосіб показу перехресних посилань (лише задані параметри) і показує параметри
 Sets how the terminals of a jumper are bridged	Задає спосіб з’єднання клем перемички
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задає оконцювання кінців проводів без вибраного оконцювання: з наконечниками або без них, і з подвійними наконечниками там, де два проводи підключені до однієї точки
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Задає переклад рядка текстів проєкту (порожнє значення вилучає його)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задає колір проводу й переріз для мереж без визначеного потенціалу (порожньо = немає)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задає, чи отримує кабель, що виходить із шафи й не знаходить вільного вводу, ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні (типово увімкнено)
+Settings levels	Рівні налаштувань
+Settings of the project resolved through the program default, company, workstation, user and project levels	Налаштування проєкту, що визначаються рівнями: типове значення програми, компанія, робоче місце, користувач і проєкт
 Share of the capacity kept free in percent	Частка місткості, що залишається вільною, у відсотках
 Shield connected at: both, first, second or none	Екран підключено на: both, first, second або none
 Shift downwards in mm	Зсув донизу у мм
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Найкоротша пряма довж
 Show as \"Name: value\"	Показувати як «Назва: значення»
 Show the content	Показати вміст
 Shows a property as a text beside a symbol	Показує властивість як текст поруч із символом
+Shows a setting, the level it resolves from and the value at each level	Показує налаштування, рівень, з якого воно береться, і значення на кожному рівні
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Показує клемну колодку: клеми в порядку колодки з ярусом, перемичкою й цілями, блоки на рейці та перемички
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Показує, як проводи перетинаються та з'єднуються на сторінках і чи прокладаються з'єднання переміщених елементів заново, та змінює задані значення
 Shows or changes the machining strategy and which machine makes which face	Показує або змінює стратегію обробки та те, який верстат обробляє яку грань
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	Висота тексту має бут�
 The time of a motion has to be between 0.01 and 3600 s	Час руху має бути від 0,01 до 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Два плечі кута, вертикальне й горизонтальне, наприклад down left (типово: за проводами в цій точці, інакше down right)
 The value must be a number	Значення має бути числом
+The value; empty removes the project's value	Значення; порожнє видаляє значення проєкту
 The width factor must be from 0.1 to 10	Коефіцієнт ширини має бути від 0,1 до 10
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Невідомий промпт: {}
 Unknown segment kind: {}	Невідомий тип ділянки: {}
 Unknown segment: {}	Невідома ділянка: {}
 Unknown separator: {}	Невідомий роздільник: {}
-Unknown setting: {}	Невідомий параметр: {}
 Unknown shield ends: {}	Невідомі кінці екрана: {}
 Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)
 Unknown side {} (socket or pin)	Невідомий бік {} (socket або pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued	{}: виріб {} знято з виробництва
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
+{}: {} is too large	{}: {} завелике

@@ -303,9 +303,8 @@ pub enum Deferred {
 pub enum Replace {
     /// A command that replaces the project (New, Open, demo, example, template file).
     Cmd(Cmd),
-    /// A project at hand (built-in template, project database), with the messages about
-    /// it, shown once it is open.
-    Project(Box<Project>, Option<String>, Vec<Message>),
+    /// A project at hand (built-in template, wizard, link) and its file.
+    Project(Box<Project>, Option<String>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project of the project server.

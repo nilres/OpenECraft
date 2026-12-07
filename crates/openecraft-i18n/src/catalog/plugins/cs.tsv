@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Vypíše sché
 Lists the reports (built-in and of plugins): name for report and title	Vypíše výkazy (vestavěné a z pluginů): název pro report a titulek
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Vypíše vedené vodiče rozvržení rozváděče jako kontrolní seznam zapojení s úpravou konců, stavem a postupem
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Vypíše segmenty ve stromovém pořadí se strukturou, plánovaným výkonem a plánovanými přístroji s jejich stavem ve schématu
+Lists the settings with their value and the level it comes from	Vypíše nastavení s jejich hodnotou a úrovní, ze které pochází
 Lists the simulation scenarios of the project with their steps	Vypíše scénáře simulace projektu s jejich kroky
 Lists the source and target languages of the project texts with the number of untranslated lines	Vypíše zdrojový a cílové jazyky textů projektu s počtem nepřeložených řádků
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Vypíše správu struktury: aspekty stránek, definované a použité identifikátory, pracovní oblasti
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	O�
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Očísluje svorky svorkovnice 1 … n v pořadí svorkovnice; nečíselná označení jako PE zůstanou
 Numbers the wires by the numbering scheme of the project	Očísluje vodiče podle schématu číslování projektu
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=hodnota, OPTION!=hodnota, OPTION=a|b spojené pomocí & (prázdné: vždy)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Objekty otevřeného projektu opakují ID: nejprve je opravte (Ověřit projekt, check_project_data s repair)
 Offset from the symbol position in mm (default: below the symbol)	Odsazení od polohy symbolu v mm (výchozí: pod symbolem)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Posun označení kabelu u vodiče od jeho automatického místa, jeden bod [dx, dy] v mm (žádný bod = automaticky)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Posun označení žíly od jeho automatického místa, jeden bod [dx, dy] v mm (žádný bod = automaticky)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměn
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Pouze tyto druhy, oddělené čárkami: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Odebere sběrnicové spojení portu
 Removes the bus system with its connections	Odebere sběrnicový systém s jeho spojeními
 Removes the definition of a structure identifier (pages and devices keep it)	Odebere definici identifikátoru struktury (stránky a přístroje si jej ponechají)
 Removes the machine from the project	Odebere stroj z projektu
+Removes the project's value, so the setting resolves from the level above	Odstraní hodnotu projektu, takže nastavení vyplývá z úrovně nad ním
 Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Úseky, které se nemají použít, odděle
 Selective up to this short-circuit current in kA (0: not given)	Selektivní až do tohoto zkratového proudu v kA (0: neuvedeno)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku
 Separator: semicolon, comma or tab	Oddělovač: semicolon, comma nebo tab
+Sets a setting for the project; the project level wins over user, workstation and company	Nastaví nastavení pro projekt; úroveň projektu má přednost před uživatelem, pracovní stanicí a firmou
 Sets how cross references are shown (only the given settings) and shows the settings	Nastaví, jak se zobrazují křížové odkazy (pouze zadaná nastavení), a zobrazí nastavení
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Nastaví překlad řádku textů projektu (prázdný jej odebere)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Nastaví barvu a průřez vodičů pro sítě bez definovaného potenciálu (prázdné = žádné)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Nastaví, zda kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně (výchozí zapnuto)
+Settings levels	Úrovně nastavení
+Settings of the project resolved through the program default, company, workstation, user and project levels	Nastavení projektu určená úrovněmi výchozí hodnota programu, firma, pracovní stanice, uživatel a projekt
 Share of the capacity kept free in percent	Podíl kapacity ponechaný volný v procentech
 Shield connected at: both, first, second or none	Stínění připojeno na: both, first, second nebo none
 Shift downwards in mm	Posun dolů v mm
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Nejkratší rovná délka vedle ohybu
 Show as \"Name: value\"	Zobrazit jako \"Název: hodnota\"
 Show the content	Zobrazit obsah
 Shows a property as a text beside a symbol	Zobrazí vlastnost jako text vedle symbolu
+Shows a setting, the level it resolves from and the value at each level	Zobrazí nastavení, úroveň, ze které vyplývá, a hodnotu na každé úrovni
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Zobrazí svorkovnici: svorky v pořadí svorkovnice s patrem, propojkou a cíli, bloky na liště a propojky
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Zobrazí, jak se vodiče na stránkách kříží a spojují a zda přesunutí prvků vede jejich spojení znovu, a změní zadané hodnoty
 Shows or changes the machining strategy and which machine makes which face	Zobrazí nebo změní strategii obrábění a který stroj vyrábí kterou plochu
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Doba pohybu musí být mezi 0,01 a 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Dvě ramena rohu, svislé a vodorovné, např. down left (výchozí: podle vodičů v místě, jinak down right)
 The value must be a number	Hodnota musí být číslo
+The value; empty removes the project's value	Hodnota; prázdná odstraní hodnotu projektu
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Neznámý prompt: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown segment: {}	Neznámý úsek: {}
 Unknown separator: {}	Neznámý oddělovač: {}
-Unknown setting: {}	Neznámé nastavení: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}
 Unknown side of a rack: {} (front or rear)	Neznámá strana racku: {} (front nebo rear)
 Unknown side {} (socket or pin)	Neznámá strana {} (socket nebo pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
+{}: {} is too large	{}: {} je příliš velké

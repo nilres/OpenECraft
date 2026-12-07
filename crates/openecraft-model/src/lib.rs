@@ -25,6 +25,7 @@ pub mod properties;
 pub mod props;
 pub mod schema;
 pub mod sections;
+pub mod settings;
 pub mod settings_scheme;
 pub mod snap_lines;
 pub mod solidcraft;

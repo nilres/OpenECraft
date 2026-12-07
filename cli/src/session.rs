@@ -543,16 +543,10 @@ fn no_project() -> String {
     tr("No project is open: use open_project or new_project first").to_string()
 }
 
-/// Keeps the original of a project of an older format before it is written over: a
-/// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
-/// project file or archive as `<file>.format<N>.bak`.
+/// Keeps the original of a project of an older format before it is written over
+/// ([`openecraft_core::store::backup_original`]).
 pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
-    if layout::is_manifest(path) || folder::is_index(path) {
-        layout::backup_original(path, conv)?;
-    } else if let Ok(bytes) = std::fs::read(path) {
-        archive::backup_original(path, &bytes, conv)?;
-    }
-    Ok(())
+    openecraft_core::store::backup_original(path, conv, None).map(|_| ())
 }
 
 pub fn same_file(a: &Path, b: &Path) -> bool {

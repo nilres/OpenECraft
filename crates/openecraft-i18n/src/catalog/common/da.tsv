@@ -297,6 +297,7 @@ Jumper	Bro
 Junction box with terminals	Samledåse med klemmer
 Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Key	Nøgle
+Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
 Language	Sprog
 Languages	Sprog
@@ -425,6 +426,7 @@ None	Ingen
 Not OK	Ikke OK
 Not a language code: {}	Ikke en sprogkode: {}
 Not a macro file: {}	Ikke en makrofil: {}
+Not a settings file: {}	Ikke en indstillingsfil: {}
 Not a symbol id: {}	Ikke et symbol-id: {}
 Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
@@ -779,6 +781,7 @@ Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
 Unknown segment	Ukendt segment
+Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
 Update	Opdater

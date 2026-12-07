@@ -807,6 +807,7 @@ Each example builds on the one before and shows more of the features.	Кожен
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
 Each request can still be taken back with one undo or Restore	Кожен запит і надалі можна скасувати одним скасуванням або кнопкою «Відновити»
 Earlier in the order of the pages	Раніше в порядку сторінок
+Earlier versions of OpenECraft cannot open the upgraded project.	Попередні версії OpenECraft не можуть відкрити перетворений проєкт.
 Earth electrodes	Заземлювачі
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлювачі будівлі (фундаментний і кільцевий, вертикальні заземлювачі клацанням на ситуаційному плані) та її блискавкозахист із блискавкоприймальними стрижнями, встановленими клацанням на дахах
 Earth fault	Замикання на землю
@@ -854,6 +855,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Будь-яка команда редактора та плагінів за назвою
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Кожне з’єднання отримує один номер для всіх своїх проводів; дві сторони клеми – окремі з’єднання.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
+Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every request of the assistant is one undo step	Кожен запит помічника – один крок скасування
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
@@ -984,6 +986,7 @@ From the left end	Від лівого кінця
 From the part data	З даних виробу
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
 From – to	Від – до
+From: {}	З: {}
 Full screen	Повноекранний режим
 Fullest stretch	Найбільш заповнена ділянка
 Function definitions	Визначення функцій
@@ -2094,6 +2097,7 @@ Reset all to the defaults	Скинути все до стандартних зн
 Reset pane layout	Скинути розташування панелей
 Reset the ribbon	Скинути стрічку
 Reset to automatic placement	Повернути автоматичне розміщення
+Reset to level above	Скинути до рівня вище
 Reset to standard	Скинути до стандартних
 Restart and update	Перезапустити й оновити
 Restore	Відновити
@@ -2615,6 +2619,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
 The plugin of integration is switched off	Плагін інтеграції вимкнено
+The plugin Check settings is switched off	Плагін «Налаштування перевірки» вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The plugin of wiring is switched off	Плагін монтажу проводів вимкнено
@@ -2740,12 +2745,17 @@ Update {} changed macros	Оновити змінені макроси ({})
 Updates	Оновлення
 Updates the project parts with the current database data	Оновлює вироби проєкту поточними даними бази даних
 Updating the 3D routing	Оновлення 3D-прокладання
+Upgrade	Перетворити
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Перетворити {} з формату файлу {} на {}? Оригінал зберігається як {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Перетворити {} з формату файлу {} на {}? Оригінал залишається без змін.
 Upload	Вивантажити
 Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:
 Upload to {}	Передати в {}
 Upstream part	Попередній виріб
+Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
@@ -3200,6 +3210,7 @@ x y	x y
 {} warnings	Попереджень: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тим часом {} було змінено на сервері проєктів. Введене вами збережено; створіть копію ще раз, щоб скопіювати поточний збережений стан.
 {} was imported into the parts database; its page no longer exists	{} імпортовано до бази даних виробів; його сторінки більше немає
+{} was not opened: the original could not be kept.	{} не відкрито: не вдалося зберегти оригінал.
 {} windows	Вікон: {}
 {} wire pieces joined	Об’єднано відрізків проводів: {}
 {} wires are cores of the cable	Проводів, які є жилами кабелю: {}

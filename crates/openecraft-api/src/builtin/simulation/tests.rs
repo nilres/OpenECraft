@@ -392,3 +392,40 @@ fn the_stamp_of_the_models_is_their_generation_and_does_not_depend_on_addresses(
     models.write().unwrap().set(models::builtin());
     assert_ne!(set, models_stamp(&models));
 }
+
+#[test]
+fn the_simulation_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(sample::example("pneumatic_press").unwrap());
+    c.step("set_simulation_scenario", json!({ "name": "Start", "steps": "set -S2 on; wait 0.5; expect -MM1 forward" }));
+    c.step("set_simulation_scenario", json!({ "name": "Start", "new_name": "Press", "description": "Presses once" }));
+    c.step("delete_simulation_scenario", json!({ "name": "Press" }));
+    c.step("set_plc_program", json!({ "program": "Fault := FALSE;", "cycle_ms": 20 }));
+    c.step("set_simulation_options", json!({ "contact_bounce": true }));
+    c.step("set_simulation_motion", json!({ "name": "Slide", "forward": "-MB2", "time": 2, "switches": "-BG2 95-100" }));
+    c.step("delete_simulation_motion", json!({ "name": "Slide" }));
+    // The commands that read make no step; `simulate` and `list_simulation_devices` read the models of the host and keep their own body.
+    let reads = [
+        ("list_simulation_scenarios", json!({})),
+        ("get_plc_program", json!({})),
+        ("list_simulation_motions", json!({})),
+        ("simulate", json!({ "steps": "set -S2 on; wait 0.5" })),
+        ("list_simulation_devices", json!({})),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
+    c.covers(CTX_COMMANDS);
+}
+
+#[test]
+fn simulation_numbers_that_are_no_finite_number_are_refused() {
+    let mut s = relay();
+    let before = s.project().unwrap().clone();
+    for bad in [json!({ "name": "Slide", "time": 1e300 }), json!({ "name": "Slide", "switches": "-BG1 0-inf" }), json!({ "name": "Slide", "switches": "-BG1 NaN-5" })] {
+        assert!(run(&mut s, "set_simulation_motion", bad.clone()).is_err(), "{bad}");
+    }
+    assert!(run(&mut s, "set_plc_program", json!({ "cycle_ms": 1e39 })).is_err());
+    for bad in ["wait inf", "wait NaN", "expect -K1 current > inf"] {
+        assert!(run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": bad })).is_err(), "{bad}");
+    }
+    assert_eq!(s.project().unwrap(), &before);
+}

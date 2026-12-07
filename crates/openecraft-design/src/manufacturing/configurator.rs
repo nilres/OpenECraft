@@ -117,7 +117,7 @@ fn get<'a>(o: &'a Map<String, Value>, keys: &[&str]) -> Option<&'a Value> {
 }
 
 fn number(o: &Map<String, Value>, keys: &[&str]) -> Option<f32> {
-    get(o, keys).and_then(|v| v.as_f64().map(|f| f as f32).or_else(|| v.as_str().and_then(|s| s.trim().replace(',', ".").parse().ok())))
+    get(o, keys).and_then(|v| v.as_f64().map(|f| f as f32).or_else(|| v.as_str().and_then(|s| s.trim().replace(',', ".").parse().ok()))).filter(|v: &f32| v.is_finite())
 }
 
 fn text<'a>(o: &'a Map<String, Value>, keys: &[&str]) -> Option<&'a str> {
@@ -147,7 +147,7 @@ pub fn import(prj: &mut Project, text_in: &str) -> Result<Imported, String> {
     };
     let size = match get(o, &["size"]).and_then(Value::as_array) {
         Some(a) if a.len() == 3 => {
-            let n: Vec<f32> = a.iter().filter_map(|x| x.as_f64().map(|f| f as f32)).collect();
+            let n: Vec<f32> = a.iter().filter_map(|x| x.as_f64().map(|f| f as f32)).filter(|v| v.is_finite()).collect();
             (n.len() == 3).then(|| (n[0], n[1], n[2]))
         }
         _ => match (number(o, &["width"]), number(o, &["height"]), number(o, &["depth"])) {

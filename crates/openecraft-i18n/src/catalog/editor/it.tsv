@@ -808,6 +808,7 @@ Each example builds on the one before and shows more of the features.	Ogni esemp
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
+Earlier versions of OpenECraft cannot open the upgraded project.	Le versioni precedenti di OpenECraft non possono aprire il progetto convertito.
 Earth electrodes	Dispersori
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Dispersori di un edificio (di fondazione e ad anello, picchetti posizionati con un clic nella planimetria) e la sua protezione contro i fulmini con le aste di captazione posizionate con un clic sui tetti
 Earth fault	Guasto a terra
@@ -855,6 +856,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Tutti i comandi dell'editor e dei plugin per nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
+Every project without a value of its own takes this one	Ogni progetto senza un valore proprio usa questo
 Every request of the assistant is one undo step	Ogni richiesta dell'assistente è un passaggio di annullamento
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
@@ -985,6 +987,7 @@ From the left end	Dall'estremità sinistra
 From the part data	Dai dati articolo
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
 From – to	Da – a
+From: {}	Da: {}
 Full screen	Schermo intero
 Fullest stretch	Tratto più pieno
 Function definitions	Definizioni di funzione
@@ -2095,6 +2098,7 @@ Reset all to the defaults	Ripristina tutto ai valori predefiniti
 Reset pane layout	Reimposta disposizione dei riquadri
 Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
+Reset to level above	Ripristina dal livello superiore
 Reset to standard	Ripristina standard
 Restart and update	Riavvia e aggiorna
 Restore	Ripristina
@@ -2616,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
 The plugin of integration is switched off	Il plugin dell'integrazione è disattivato
+The plugin Check settings is switched off	Il plugin Impostazioni di controllo è disattivato
 The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
 The plugin of wiring is switched off	Il plugin della cablatura è disattivato
@@ -2741,12 +2746,17 @@ Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
 Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
+Upgrade	Converti
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertire {} dal formato di file {} al {}? Il salvataggio sovrascrive l'originale: non viene conservata alcuna copia di sicurezza.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Convertire {} dal formato di file {} al {}? L'originale viene conservato come {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Convertire {} dal formato di file {} al {}? L'originale resta invariato.
 Upload	Carica
 Upload database ({})	Carica database ({})
 Upload selected part	Carica articolo selezionato
 Upload the current project as a new shared project:	Carica il progetto corrente come nuovo progetto condiviso:
 Upload to {}	Carica in {}
 Upstream part	Articolo a monte
+Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
@@ -3201,6 +3211,7 @@ x y	x y
 {} warnings	{} avvisi
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Nel frattempo {} è stato modificato sul server di progetto. I tuoi inserimenti sono conservati; crea di nuovo la copia per copiare lo stato salvato attuale.
 {} was imported into the parts database; its page no longer exists	{} è stato importato nel database articoli; la sua pagina non esiste più
+{} was not opened: the original could not be kept.	{} non è stato aperto: non è stato possibile conservare l'originale.
 {} windows	{} finestre
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires are cores of the cable	{} conduttori sono anime del cavo

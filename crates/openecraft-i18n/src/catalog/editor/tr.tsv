@@ -808,6 +808,7 @@ Each example builds on the one before and shows more of the features.	Her örnek
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
 Each request can still be taken back with one undo or Restore	Her istek yine de tek bir geri alma veya Geri yükle ile geri alınabilir
 Earlier in the order of the pages	Sayfa sırasında daha önce
+Earlier versions of OpenECraft cannot open the upgraded project.	OpenECraft'ın önceki sürümleri dönüştürülen projeyi açamaz.
 Earth electrodes	Topraklama elektrotları
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Bir binanın topraklama elektrotları (temel ve halka topraklama, vaziyet planına tıklanan kazıklar) ve çatılarına tıklanarak yerleştirilen paratoner çubuklarıyla yıldırımdan korunması
 Earth fault	Toprak arızası
@@ -855,6 +856,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Düzenleyicinin ve eklentilerin her komutu adıyla
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
+Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
 Every request of the assistant is one undo step	Asistanın her isteği bir geri alma adımıdır
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
@@ -985,6 +987,7 @@ From the left end	Sol uçtan
 From the part data	Parça verilerinden
 From the top left corner of the drawing area	Çizim alanının sol üst köşesinden
 From – to	Başlangıç – bitiş
+From: {}	Kaynak: {}
 Full screen	Tam ekran
 Fullest stretch	En dolu bölüm
 Function definitions	Fonksiyon tanımları
@@ -2095,6 +2098,7 @@ Reset all to the defaults	Tümünü varsayılanlara sıfırla
 Reset pane layout	Panel düzenini sıfırla
 Reset the ribbon	Şeridi sıfırla
 Reset to automatic placement	Otomatik yerleşime dön
+Reset to level above	Üst düzeye sıfırla
 Reset to standard	Standarda sıfırla
 Restart and update	Yeniden başlat ve güncelle
 Restore	Geri yükle
@@ -2616,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
 The plugin of integration is switched off	Entegrasyon eklentisi kapalı
+The plugin Check settings is switched off	Kontrol ayarları eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı
@@ -2741,12 +2746,17 @@ Update {} changed macros	Değişen {} makroyu güncelle
 Updates	Güncellemeler
 Updates the project parts with the current database data	Proje parçalarını geçerli veritabanı verileriyle günceller
 Updating the 3D routing	3D yönlendirme güncelleniyor
+Upgrade	Dönüştür
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Kaydetmek orijinalin üzerine yazar: yedek saklanmaz.
+Upgrade {} from file format {} to {}? The original is kept as {}.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal {} olarak saklanır.
+Upgrade {} from file format {} to {}? The original stays as it is.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal olduğu gibi kalır.
 Upload	Karşıya yükle
 Upload database ({})	Veritabanını karşıya yükle ({})
 Upload selected part	Seçili parçayı karşıya yükle
 Upload the current project as a new shared project:	Geçerli projeyi yeni bir paylaşılan proje olarak karşıya yükle:
 Upload to {}	{} konumuna yükle
 Upstream part	Üst taraftaki parça
+Use as my default	Varsayılanım olarak kullan
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
@@ -3201,6 +3211,7 @@ x y	x y
 {} warnings	{} uyarı
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} bu arada proje sunucusunda değiştirildi. Girdikleriniz korunur; geçerli kayıtlı durumu kopyalamak için kopyayı yeniden oluşturun.
 {} was imported into the parts database; its page no longer exists	{} parça veritabanına aktarıldı; sayfası artık yok
+{} was not opened: the original could not be kept.	{} açılmadı: orijinal saklanamadı.
 {} windows	{} pencere
 {} wire pieces joined	{} tel parçası birleştirildi
 {} wires are cores of the cable	{} tel kablonun damarıdır

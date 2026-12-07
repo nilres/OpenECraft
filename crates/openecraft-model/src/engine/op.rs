@@ -93,10 +93,23 @@ macro_rules! project_fields {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 
+            /// Whether `self` and `other` hold the same value, a cable length or a frame measure that is not a number
+            /// too (`==` never finds such a value equal to itself).
+            pub fn same(&self, other: &FieldValue) -> bool {
+                match (self, other) {
+                    (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
+                    (FieldValue::forms(a), FieldValue::forms(b)) => a.same(b),
+                    _ => self == other,
+                }
+            }
+
             pub(super) fn is_in(&self, p: &Project) -> bool {
-                // A cable length that is not a number is never `==` to itself.
+                // A cable length or a frame measure that is not a number is never `==` to itself.
                 if let FieldValue::cables(v) = self {
                     return Cable::same_list(&p.cables, v);
+                }
+                if let FieldValue::forms(v) = self {
+                    return p.forms.same(v);
                 }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
@@ -110,7 +123,7 @@ macro_rules! project_fields {
         fn changed(a: &Project, b: &Project) -> Vec<Change> {
             let Project { $($f: _,)* id_floor: _, symbol_cache: _, stored_names: _ } = a;
             let mut out = Vec::new();
-            $(if a.$f != b.$f && !same_cables(stringify!($f), a, b) {
+            $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -120,7 +133,7 @@ macro_rules! project_fields {
         /// their values are not cloned.
         pub fn changed_beside_objects(a: &Project, b: &Project) -> Vec<Change> {
             let mut out = Vec::new();
-            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && a.$f != b.$f && !same_cables(stringify!($f), a, b) {
+            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && a.$f != b.$f && !same_floats(stringify!($f), a, b) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -128,10 +141,14 @@ macro_rules! project_fields {
     };
 }
 
-/// Whether the field named `f` is the cables and `a` and `b` hold the same ones: a cable length that is not a number is
-/// never `==` to itself.
-fn same_cables(f: &str, a: &Project, b: &Project) -> bool {
-    f == "cables" && Cable::same_list(&a.cables, &b.cables)
+/// Whether the field named `f` is the cables or the forms and `a` and `b` hold the same ones: a cable length or a
+/// measure of a plot frame that is not a number is never `==` to itself.
+fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
+    match f {
+        "cables" => Cable::same_list(&a.cables, &b.cables),
+        "forms" => a.forms.same(&b.forms),
+        _ => false,
+    }
 }
 
 project_fields!(

@@ -1144,21 +1144,21 @@ impl<'a> Converter<'a> {
         let id = self.prj.new_id();
         let shape = |kind, a: P, b: P, pts: Vec<P>, fill| Shape { id, kind, a, b, pts, dashed, width, color, fill, ..Default::default() };
         match r.kind {
-            kind::LINE => page.shapes.push(shape(ShapeKind::Line, at(0), at(1), Vec::new(), false)),
-            kind::CURVE => page.shapes.push(shape(ShapeKind::Polyline, at(0), at(3), symbol::curve(&r.pts).into_iter().map(|q| view.of(q)).collect(), false)),
+            kind::LINE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Line, at(0), at(1), Vec::new(), false)),
+            kind::CURVE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Polyline, at(0), at(3), symbol::curve(&r.pts).into_iter().map(|q| view.of(q)).collect(), false)),
             kind::QUAD => {
                 let straight = r.pts[0].1 == r.pts[1].1 && r.pts[1].0 == r.pts[2].0 && r.pts[2].1 == r.pts[3].1 && r.pts[3].0 == r.pts[0].0;
-                page.shapes.push(if straight {
+                page.graphics_mut().shapes_mut().push(if straight {
                     shape(ShapeKind::Rect, at(0), at(2), Vec::new(), r.filled)
                 } else {
                     shape(ShapeKind::Polygon, at(0), at(2), (0..4).map(at).collect(), r.filled)
                 });
             }
-            kind::TRIANGLE => page.shapes.push(shape(ShapeKind::Polygon, at(0), at(2), (0..3).map(at).collect(), r.filled)),
-            kind::ELLIPSE => page.shapes.push(shape(ShapeKind::Ellipse, at(0), at(1), Vec::new(), r.filled)),
+            kind::TRIANGLE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Polygon, at(0), at(2), (0..3).map(at).collect(), r.filled)),
+            kind::ELLIPSE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Ellipse, at(0), at(1), Vec::new(), r.filled)),
             kind::TEXT => self.text(d, page),
             kind::PICTURE => match self.file.pictures.iter().find(|q| q.number == r.columns && !q.jpeg.is_empty()) {
-                Some(pic) => page.images.push(ImageItem {
+                Some(pic) => page.graphics_mut().images_mut().push(ImageItem {
                     id,
                     a: at(0),
                     b: at(1),
@@ -1215,14 +1215,14 @@ impl<'a> Converter<'a> {
         let (a, b) = (self.view.at(r.pts[0]), self.view.at(r.pts[1]));
         let (columns, rows) = (r.columns.clamp(1, 100) as usize, r.rows.clamp(1, 1000) as usize);
         let (w, h) = ((b.x - a.x) / columns as f32, (b.y - a.y) / rows as f32);
-        page.shapes.push(Shape { id: self.prj.new_id(), kind: ShapeKind::Rect, a, b, ..Default::default() });
+        page.graphics_mut().shapes_mut().push(Shape { id: self.prj.new_id(), kind: ShapeKind::Rect, a, b, ..Default::default() });
         for i in 1..columns {
             let x = a.x + w * i as f32;
-            page.shapes.push(Shape { id: self.prj.new_id(), kind: ShapeKind::Line, a: p(x, a.y), b: p(x, b.y), ..Default::default() });
+            page.graphics_mut().shapes_mut().push(Shape { id: self.prj.new_id(), kind: ShapeKind::Line, a: p(x, a.y), b: p(x, b.y), ..Default::default() });
         }
         for j in 1..rows {
             let y = a.y + h * j as f32;
-            page.shapes.push(Shape { id: self.prj.new_id(), kind: ShapeKind::Line, a: p(a.x, y), b: p(b.x, y), ..Default::default() });
+            page.graphics_mut().shapes_mut().push(Shape { id: self.prj.new_id(), kind: ShapeKind::Line, a: p(a.x, y), b: p(b.x, y), ..Default::default() });
         }
         for (n, cell) in d.cells.iter().enumerate().filter(|(n, c)| *n < columns * rows && !c.trim().is_empty()) {
             let pos = p(a.x + w * (n % columns) as f32 + 1.0, a.y + h * (n / columns) as f32 + h / 2.0);

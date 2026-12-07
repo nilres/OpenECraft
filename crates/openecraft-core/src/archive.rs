@@ -90,8 +90,8 @@ impl Conversion {
 }
 
 /// Keeps the original of a file that opening converted, as `<file>.format<N>.bak`
-/// beside it (an earlier backup stays: it is the older original). Returns the
-/// backup, or none when nothing was converted or the original is no file.
+/// beside it ([`backup_path`]). Returns the backup, or none when nothing was converted
+/// or the original is no file.
 pub fn backup_original(path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
     backup_original_in(&crate::fsys::Native, path, bytes, conv)
 }
@@ -101,13 +101,39 @@ pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::p
     if !conv.converted() || !fs.is_file(path) {
         return Ok(None);
     }
-    let mut name = path.as_os_str().to_owned();
-    name.push(format!(".format{}.bak", conv.from));
-    let backup = std::path::PathBuf::from(name);
+    keep_bytes_in(fs, path, bytes, conv.from).map(Some)
+}
+
+/// Keeps `bytes`, the original of the file `path` of the format `from` as it was read,
+/// beside it ([`backup_path`]), whether or not the file is still there. Returns the backup.
+pub fn keep_bytes(path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    keep_bytes_in(&crate::fsys::Native, path, bytes, from)
+}
+
+fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    let backup = backup_path_in(fs, path, from, bytes);
     if !fs.exists(&backup) {
         fs.write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
     }
-    Ok(Some(backup))
+    Ok(backup)
+}
+
+/// Where the original `bytes` of the file `path` of the format `from` are kept:
+/// `<file>.format<N>.bak`, or `<file>.format<N>.<k>.bak` when that holds another file.
+pub fn backup_path(path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    backup_path_in(&crate::fsys::Native, path, from, bytes)
+}
+
+fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    (0..)
+        .map(|k| {
+            let mut name = path.as_os_str().to_owned();
+            name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
+            std::path::PathBuf::from(name)
+        })
+        // A backup of the same original is kept once.
+        .find(|b| !fs.exists(b) || fs.read(b).is_ok_and(|kept| kept == bytes))
+        .expect("a free name")
 }
 
 /// D-R5: a project of a newer format is never opened.

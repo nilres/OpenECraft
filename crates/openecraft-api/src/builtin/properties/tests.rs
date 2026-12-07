@@ -535,3 +535,112 @@ fn regular_expressions_run_in_formats_through_the_registry() {
     let runaway = eval(&mut s, "regex_match(repeat(\"a\", 40) & \"c\", \"^(a|aa)+\\\\1$\")");
     assert!(runaway["errors"][0].as_str().unwrap().contains("10000 steps"), "{runaway}");
 }
+
+#[test]
+fn the_property_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(new_session().project().unwrap().clone());
+    let id = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 100, "y": 100 }))["id"].clone();
+    c.prj.cables.push(openecraft_core::model::Cable { id: 900_000, tag: "-W1".into(), ..Default::default() });
+    c.step("rename_cable", json!({ "cable": "-W1", "tag": "-W2" }));
+    c.step("define_property", json!({ "key": "user.code", "name": "Code", "class": "device" }));
+    c.step("set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4", "device.speed": "1450" } }));
+    c.step("rename_property", json!({ "property": "user.code", "key": "user.customer_code" }));
+    c.step("set_project_defaults", json!({ "values": { "user.customer_code": "Z1" } }));
+    c.step("reset_property", json!({ "object": "device:-M1", "keys": "user.customer_code" }));
+    c.step("define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "format": "\"K:\" & user.customer_code" }));
+    c.step("freeze_property", json!({ "object": "device:-M1", "keys": "user.label" }));
+    c.step("remove_property_definition", json!({ "key": "user.customer_code" }));
+    c.step("define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
+    c.step("remove_replacement_table", json!({ "name": "colours" }));
+    c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5" } }));
+    c.step("assign_function_definition", json!({ "id": id, "function": "user.pump_motor" }));
+    c.step("remove_function_definition", json!({ "key": "user.pump_motor" }));
+    c.step("place_property", json!({ "id": id, "key": "device.rated_power", "name": true }));
+    c.step("arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "bold": true, "dx": 1.5 } }));
+    c.step("save_property_scheme", json!({ "name": "Plate", "id": id }));
+    let m2 = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 }))["id"].clone();
+    c.step("apply_property_scheme", json!({ "name": "Plate", "ids": [m2] }));
+    c.step("edit_property_schemes", json!({ "schemes": "Plate", "settings": { "italic": true } }));
+    c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
+    c.covers(CTX_COMMANDS);
+    // The commands that read make no step.
+    let reads = [
+        ("list_function_parts", json!({})),
+        ("list_property_definitions", json!({ "filter": "label" })),
+        ("eval_format", json!({ "object": "device:-M1", "text": "user.label & \"!\"" })),
+        ("check_format", json!({ "text": "user.label" })),
+        ("query_property", json!({ "path": "device.rated_power" })),
+        ("get_properties", json!({ "object": "device:-M1" })),
+        ("list_function_definitions", json!({ "filter": "motor" })),
+        ("list_property_schemes", json!({})),
+        ("list_unused_property_schemes", json!({})),
+    ];
+    let read: Vec<&str> = CTX_COMMANDS.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
+    assert_eq!(read, reads.iter().map(|(n, _)| *n).collect::<Vec<_>>());
+    for (name, args) in reads {
+        let mut work = c.prj.clone();
+        let mut h = openecraft_core::history::History::new(&work);
+        let command = c.plugins.command(name).unwrap();
+        c.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(h.log().entries().is_empty() && work == c.prj, "{name} made a step");
+    }
+}
+
+#[test]
+fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number" })).unwrap();
+    for bad in ["NaN", "inf", "-Infinity", "1e999"] {
+        assert!(run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "user.factor": bad } })).is_err(), "{bad}");
+        assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": bad } })).is_err(), "{bad}");
+    }
+    for bad in ["nan..1", "0..inf"] {
+        assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
+    }
+    let before = s.project().unwrap().clone();
+    // The error names the range of an offset, not the lower end of the f32 range.
+    let err = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).unwrap_err();
+    assert!(err.contains("dx must be between -1000000 and 1000000"), "{err}");
+    assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e6 })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "edit_property_schemes", json!({ "schemes": "Plate", "settings": { "dx": 1e39 } })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+}
+
+/// An old project whose pages or symbols repeat an id: a property command whose change reaches the objects refuses it as
+/// every typed command does (`Ctx::edit`), changes nothing and makes no step; once `verify::repair` (the editor's Verify
+/// project, `check_project_data` with `repair`) gave new ids, it works.
+#[test]
+fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap();
+    let p = &s.plugins;
+    let txn = |prj: &Project, name: &str, args: Value| {
+        let mut work = prj.clone();
+        let mut h = openecraft_core::history::History::new(&work);
+        let r = p.run_txn(p.command(name).unwrap(), &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap());
+        (r.map(|_| ()), work == *prj, h.log().entries().len())
+    };
+    let refused = |(r, same, steps): (Result<(), String>, bool, usize)| r.is_err_and(|e| e.contains("ids that repeat")) && same && steps == 0;
+    // Two pages of one id: a device row changes, the pages are compared.
+    let mut pages = s.project().unwrap().clone();
+    let mut second = pages.pages[0].clone();
+    second.name = "2".into();
+    second.symbols.clear();
+    pages.pages.push(second);
+    assert!(refused(txn(&pages, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "5.5" } }))));
+    assert!(refused(txn(&pages, "place_property", json!({ "id": id, "key": "device.rated_power" }))));
+    // Two symbols of id 0 on a page.
+    let mut symbols = s.project().unwrap().clone();
+    symbols.pages[0].symbols.iter_mut().for_each(|x| x.id = 0);
+    assert!(refused(txn(&symbols, "place_property", json!({ "id": 0, "key": "device.rated_power" }))));
+    for mut prj in [pages, symbols] {
+        assert!(!openecraft_core::verify::repair(&mut prj).is_empty());
+        let id = prj.pages[0].symbols[0].id;
+        assert!(matches!(txn(&prj, "place_property", json!({ "id": id, "key": "device.rated_power" })), (Ok(()), false, 1)));
+    }
+}

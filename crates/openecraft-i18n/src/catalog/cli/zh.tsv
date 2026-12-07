@@ -246,6 +246,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	搜索条件，例如 
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	搜索 Vault 中的项（编号、标题、修订、生命周期状态、部件编号）
 Segment path (default: all segments)	规划段路径（默认：所有规划段）
 Server URL, e.g. http://127.0.0.1:8090	服务器 URL，例如 http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	为此计算机上的每个项目设置一项设置：写入用户、工作站或公司的设置文件（OPENECRAFT_COMPANY_SETTINGS）；项目自己的值优先
 Sets the parts server (URL and access token, or user and password) and shows its state	设置部件服务器（URL 和访问令牌，或用户和密码）并显示其状态
 Settings scheme file (JSON)	设置方案文件 (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	显示项目文件夹或拆分项目的文件，并在每个对象 ID 后显示其名称（设备和电缆标识符、页名称、导线编号、结构标识符）
@@ -285,6 +286,7 @@ The parts server has no form library yet	零件服务器上还没有表单库
 The project has no file yet: pass a path	项目尚无文件：请传递路径
 The project has no title blocks, report schemes or plot frames of its own	项目没有自有的标题栏、报表方案或图框
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	正在运行的仿真的状态：设备及其电压、电流和功率，电位以及到目前为止的状态变化
+The value; empty removes the value of the level	值；留空则删除该级别的值
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
 Top edge in mm from the top of the title block area	上边缘，从标题栏区域顶部起（毫米）
@@ -331,6 +333,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	分节 {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo 和 redo 仅在 MCP 会话中有效：命令行会为每个命令重新打开项目
 user or group	user 或 group
+user, workstation or company	user、workstation 或 company
 wire {} on page {}	页 {1} 上的导线 {0}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} 是归档文件，保持不变：请将项目另存为项目文件 (save_project --path <file>.oec) 或转换归档 (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} 是归档文件：请指定路径以将项目另存为项目文件

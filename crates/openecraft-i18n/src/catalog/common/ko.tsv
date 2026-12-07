@@ -291,6 +291,7 @@ Jumper	점퍼
 Junction box with terminals	단자가 있는 정션 박스
 Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Key	키
+Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
 Language	언어
 Languages	언어
@@ -419,6 +420,7 @@ None	없음
 Not OK	OK 아님
 Not a language code: {}	언어 코드가 아님: {}
 Not a macro file: {}	매크로 파일이 아님: {}
+Not a settings file: {}	설정 파일이 아님: {}
 Not a symbol id: {}	심볼 ID가 아닙니다: {}
 Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
@@ -773,6 +775,7 @@ Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown report: {}	알 수 없는 보고서: {}
 Unknown scheme: {}	알 수 없는 스키마: {}
 Unknown segment	알 수 없는 세그먼트
+Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
 Update	업데이트

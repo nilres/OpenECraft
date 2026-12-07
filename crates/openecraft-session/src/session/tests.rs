@@ -2239,3 +2239,23 @@ fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     assert!(stored.library_ids["layer"].contains_key("Hidden"));
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_is_not_a_number() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = demo_project();
+    prj.forms.frames.push(openecraft_core::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, columns: 10, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    s.mark_saved();
+    let rev = s.history.rev;
+    for columns in [11, 10] {
+        let mut next = s.prj.forms.clone();
+        next.frames[0].columns = columns;
+        let op = TypedOp::set_field(FieldValue::forms(s.prj.forms.clone()), FieldValue::forms(next));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    }
+    assert!(!s.has_open_ops());
+    s.commit(true);
+    assert_eq!(s.history.rev, rev);
+    assert!(!s.dirty());
+}

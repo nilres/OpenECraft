@@ -234,9 +234,17 @@ fn range_error(name: &str, min: f64, max: f64, unbounded: bool) -> String {
 /// of range is an error instead of a silent correction.
 pub fn num_in(a: &Args, name: &str, min: f32, max: f32) -> Result<Option<f32>, String> {
     match a.num(name) {
+        // A number of the JSON that no `f32` holds: `Args::num` made it infinite.
+        Some(v) if v.is_infinite() => Err(too_large(name, a.value(name))),
         Some(v) if !(v.is_finite() && v >= min && v <= max) => Err(range_error(name, min.into(), max.into(), max == NO_MAX)),
         v => Ok(v),
     }
+}
+
+/// The refusal of a number `value` of parameter `name` that is finite as JSON but too large to be kept (an
+/// infinite `f32`).
+pub fn too_large(name: &str, value: Option<&Value>) -> String {
+    tr_fmt!("{}: {} is too large", name, value.map(Value::to_string).unwrap_or_default())
 }
 
 /// An integer parameter from `min` to `max` ([`NO_LIMIT`] or the largest `u32`: no

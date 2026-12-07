@@ -808,6 +808,7 @@ Each example builds on the one before and shows more of the features.	Varje exem
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
+Earlier versions of OpenECraft cannot open the upgraded project.	Tidigare versioner av OpenECraft kan inte öppna det konverterade projektet.
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
 Earth fault	Jordfel
@@ -855,6 +856,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Alla kommandon i redigeraren och i plugins efter namn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
+Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every request of the assistant is one undo step	Varje förfrågan från assistenten är ett ångringssteg
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
@@ -985,6 +987,7 @@ From the left end	Från vänster ände
 From the part data	Från artikeldata
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
 From – to	Från – till
+From: {}	Från: {}
 Full screen	Helskärm
 Fullest stretch	Fullaste sträcka
 Function definitions	Funktionsdefinitioner
@@ -2095,6 +2098,7 @@ Reset all to the defaults	Återställ alla till standardvärdena
 Reset pane layout	Återställ panellayout
 Reset the ribbon	Återställ menyfliksområdet
 Reset to automatic placement	Återställ automatisk placering
+Reset to level above	Återställ till nivån ovanför
 Reset to standard	Återställ till standard
 Restart and update	Starta om och uppdatera
 Restore	Återställ
@@ -2616,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
 The plugin of integration is switched off	Integrationens plugin är avstängt
+The plugin Check settings is switched off	Tillägget Kontrollinställningar är avstängt
 The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The plugin of wiring is switched off	Inkopplingens plugin är avstängt
@@ -2741,12 +2746,17 @@ Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
 Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
+Upgrade	Konvertera
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertera {} från filformat {} till {}? Originalet sparas som {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Konvertera {} från filformat {} till {}? Originalet förblir oförändrat.
 Upload	Ladda upp
 Upload database ({})	Ladda upp databas ({})
 Upload selected part	Ladda upp markerad artikel
 Upload the current project as a new shared project:	Ladda upp det aktuella projektet som ett nytt delat projekt:
 Upload to {}	Ladda upp till {}
 Upstream part	Överordnad artikel
+Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
@@ -3201,6 +3211,7 @@ x y	x y
 {} warnings	{} varningar
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} har under tiden ändrats på projektservern. Dina inmatningar behålls; skapa kopian igen för att kopiera det nu sparade läget.
 {} was imported into the parts database; its page no longer exists	{} importerades till artikeldatabasen; dess sida finns inte längre
+{} was not opened: the original could not be kept.	{} öppnades inte: originalet kunde inte sparas.
 {} windows	{} fönster
 {} wire pieces joined	{} ledningsdelar sammanslagna
 {} wires are cores of the cable	{} ledningar är ledare i kabeln

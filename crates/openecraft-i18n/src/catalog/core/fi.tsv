@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Hankinnan tilausluettelo (CSV)
 Production line 1	Tuotantolinja 1
 Production of {}{} failed: {}	Kohteen {}{} valmistus epäonnistui: {}
 Production wire list (CSV)	Tuotannon johtoluettelo (CSV)
+Program default	Ohjelman oletus
 Project description	Projektin kuvaus
 Project description on one line	Projektin kuvaus yhdellä rivillä
 Project number	Projektinumero
@@ -2066,6 +2067,7 @@ Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
 Unknown revision	Tuntematon revisio
+Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol '{}'	Tuntematon symboli '{}'
 Unknown tool {}	Tuntematon työkalu {}
 Unknown type {}	Tuntematon tyyppi {}
@@ -2107,6 +2109,7 @@ Wall {}	Seinä {}
 Wall {} is not at a right angle	Seinä {} ei ole suorassa kulmassa
 Wall {} is shorter than {} mm	Seinä {} on lyhyempi kuin {} mm
 Walls {} and {} cross	Seinät {} ja {} risteävät
+Warn about lines left by a move	Varoita siirron jättämistä viivoista
 Warranty until	Takuu päättyy
 Water	Vesi
 Watt	Watti
@@ -2160,6 +2163,7 @@ Within a suite, wall mounted	Rivin sisällä, seinäasennus
 Within a suite, wall mounted, roof covered	Rivin sisällä, seinäasennus, katto peitetty
 Word document	Word-asiakirja
 Working line	Työlinja
+Workstation	Työasema
 Wrong number of values for {}	Väärä määrä arvoja kohteelle {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
