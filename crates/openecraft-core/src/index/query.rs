@@ -72,7 +72,12 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
             Func::Main { .. } if s.box_role != DeviceBoxRole::Device => idx.devices.entry(s.tag.clone()).or_default().boxes.push(loc),
             Func::Main { .. } => idx.devices.entry(s.tag.clone()).or_default().mains.push(loc),
             Func::Aux(_) | Func::Auxiliary => idx.devices.entry(s.tag.clone()).or_default().auxs.push(loc),
-            Func::Terminal | Func::Plc | Func::Plug(_) | Func::Connection => idx.devices.entry(s.tag.clone()).or_default().others.push(loc),
+            Func::Plc => {
+                let dev = idx.devices.entry(s.tag.clone()).or_default();
+                dev.others.push(loc);
+                dev.plc_points.push(loc);
+            }
+            Func::Terminal | Func::Plug(_) | Func::Connection => idx.devices.entry(s.tag.clone()).or_default().others.push(loc),
             Func::Overview => idx.devices.entry(s.tag.clone()).or_default().overviews.push(loc),
         }
     }
@@ -96,13 +101,14 @@ fn project_index(db: &Db, _: ()) -> Result<Index, Error> {
             e.mains.extend(d.mains.iter().map(at));
             e.auxs.extend(d.auxs.iter().map(at));
             e.others.extend(d.others.iter().map(at));
+            e.plc_points.extend(d.plc_points.iter().map(at));
             e.overviews.extend(d.overviews.iter().map(at));
             e.boxes.extend(d.boxes.iter().map(at));
         }
     }
-    // Same stable contact image as `Index::build`.
+    // Same order as `Index::build`.
     for dev in idx.devices.values_mut() {
-        dev.auxs.sort_by(|a, b| a.page.cmp(&b.page).then(a.pos.x.total_cmp(&b.pos.x)).then(a.pos.y.total_cmp(&b.pos.y)));
+        dev.sort_by_place();
     }
     Ok(idx)
 }

@@ -73,6 +73,7 @@ pub fn item_ids(pg: &Page) -> Vec<u64> {
     ids.extend(pg.shapes.iter().map(|x| x.id));
     ids.extend(pg.dimensions.iter().map(|x| x.id));
     ids.extend(pg.images.iter().map(|x| x.id));
+    ids.extend(pg.ref_drawings.iter().map(|x| x.id));
     ids.extend(pg.conn_defs.iter().map(|x| x.id));
     ids.extend(pg.cable_defs.iter().map(|x| x.id));
     ids.extend(pg.junctions.iter().map(|x| x.id));

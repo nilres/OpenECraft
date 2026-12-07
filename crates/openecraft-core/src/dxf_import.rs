@@ -14,7 +14,7 @@ pub mod title_block;
 
 /// Drawing elements in DXF coordinates (y up).
 #[derive(Clone, Debug, PartialEq)]
-enum Geo {
+pub(crate) enum Geo {
     Line(P, P, bool),
     /// Straight segments through the points, closed back to the first.
     Poly(Vec<P>, bool, bool),
@@ -27,12 +27,12 @@ enum Geo {
 }
 
 /// A layer of the drawing's layer table.
-struct DxfLayer {
-    name: String,
-    visible: bool,
+pub(crate) struct DxfLayer {
+    pub(crate) name: String,
+    pub(crate) visible: bool,
     locked: bool,
-    print: bool,
-    color: Option<[u8; 3]>,
+    pub(crate) print: bool,
+    pub(crate) color: Option<[u8; 3]>,
     /// Line weight in mm (370 in 1/100 mm); `None`: the default.
     weight: Option<f32>,
 }
@@ -301,7 +301,7 @@ fn bulge_arc(a: P, b: P, bulge: f32, dash: bool) -> Option<Geo> {
     Some(Geo::Arc(c, r, (from.y - c.y).atan2(from.x - c.x).to_degrees(), angle.abs().to_degrees(), dash))
 }
 
-fn arc_points(c: P, r: f32, a0: f32, a1: f32) -> Vec<P> {
+pub(crate) fn arc_points(c: P, r: f32, a0: f32, a1: f32) -> Vec<P> {
     let mut sweep = a1 - a0;
     while sweep <= 0.0 {
         sweep += 360.0;
@@ -312,7 +312,7 @@ fn arc_points(c: P, r: f32, a0: f32, a1: f32) -> Vec<P> {
 
 /// Points of an ellipse (centre, end of the major axis, ratio) from the parameter `t0`
 /// over `sweep` (radians), every 5°.
-fn ellipse_points(c: P, m: P, ratio: f32, t0: f32, sweep: f32) -> Vec<P> {
+pub(crate) fn ellipse_points(c: P, m: P, ratio: f32, t0: f32, sweep: f32) -> Vec<P> {
     let minor = p(-m.y * ratio, m.x * ratio);
     let n = ((sweep.to_degrees() / 5.0).ceil() as usize).max(4);
     (0..=n)
@@ -608,6 +608,20 @@ pub struct DxfImport {
     pub skipped: Vec<String>,
 }
 
+
+/// The elements of a drawing with their layer, its layers and what is not read.
+pub(crate) type Decoded = (Vec<(String, Geo)>, Vec<DxfLayer>, Vec<String>);
+
+/// The drawing of a reference (`crate::ref_drawing`): its elements in drawing millimetres (y
+/// up) with their layers, block references resolved, its layer table and the entity
+/// types it leaves out.
+pub(crate) fn geometry(text: &str) -> Result<Decoded, String> {
+    let d = parse(text)?;
+    let (mut geo, mut skipped) = (Vec::new(), BTreeSet::new());
+    let unit = Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0));
+    entities(&d, &d.entities, unit, 0, "0", &mut geo, &mut skipped);
+    Ok((geo, d.layers, skipped.into_iter().collect()))
+}
 
 /// Inserts a DXF drawing as a new schematic page after `after`.
 pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usize, opts: DxfOptions) -> Result<DxfImport, String> {

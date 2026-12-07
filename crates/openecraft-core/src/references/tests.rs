@@ -117,3 +117,88 @@ fn the_text_of_interruption_points_is_saved_only_when_it_differs() {
     assert_eq!(back.xref.interruption_text, "{device.short}:{pin} {ref}");
     assert_eq!(Project::from_json(&interrupted().to_json()).unwrap().xref.interruption_text, crate::model::DEFAULT_INTERRUPTION_TEXT);
 }
+
+/// A PLC card `-A1` drawn as a box on page 1 and its inputs and outputs on page 2.
+fn plc_card() -> Project {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", crate::model::PageKind::Schematic));
+    prj.pages[0].symbols.push(SymbolInst { id: 10, sym: "plcbox_di8".into(), tag: "-A1".into(), pos: p(60., 80.), ..Default::default() });
+    for (id, sym, x, label) in [(11, "plc_out", 200., "Q0.0"), (12, "plc_in", 60., "I0.0")] {
+        prj.pages[1].symbols.push(SymbolInst { id, sym: sym.into(), tag: "-A1".into(), label: label.into(), pos: p(x, 180.), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn plc_points_and_the_main_function_of_their_card_refer_to_each_other() {
+    let prj = plc_card();
+    let idx = Index::build(&prj);
+    let refs = |page: usize, i: usize| {
+        let s = &prj.pages[page].symbols[i];
+        of_symbol(&prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s)
+    };
+    let card = idx.devices["-A1"].mains[0].reference_from(&prj, 1);
+    assert_eq!(refs(1, 0), [Reference { text: card.clone(), page: Some(0) }]);
+    assert_eq!(refs(1, 1), [Reference { text: card, page: Some(0) }]);
+    // The card lists its points in schematic order, like the contacts of a coil.
+    let points: Vec<String> = [12, 11].map(|id| {
+        let loc = idx.devices["-A1"].plc_points.iter().find(|l| l.sym_id == id).unwrap();
+        loc.reference_from(&prj, 0)
+    }).into();
+    assert_eq!(refs(0, 0).iter().map(|r| r.text.clone()).collect::<Vec<_>>(), points);
+    assert!(refs(0, 0).iter().all(|r| r.page == Some(1)));
+    // Without a main function the points refer to nothing (and ask for nothing).
+    let mut alone = plc_card();
+    alone.pages[0].symbols.clear();
+    let idx = Index::build(&alone);
+    let s = &alone.pages[1].symbols[0];
+    assert!(of_symbol(&alone, &idx, 1, &alone.symbol(&s.sym).unwrap(), s).is_empty());
+}
+
+#[test]
+fn the_card_shows_its_plc_points_in_its_tag_block() {
+    let prj = plc_card();
+    let idx = Index::build(&prj);
+    let s = &prj.pages[0].symbols[0];
+    let links = crate::render::symbol_links(&prj, &idx, 0, &prj.symbol(&s.sym).unwrap(), s);
+    assert_eq!(links.iter().map(|(_, page)| *page).collect::<Vec<_>>(), [1, 1]);
+}
+
+#[test]
+fn a_card_with_a_contact_image_draws_the_plc_points_it_lists() {
+    let mut prj = plc_card();
+    prj.symbols.push(UserSymbol { key: "user:card".into(), func: Func::Main { mirror: true }, ..Default::default() });
+    prj.pages[0].symbols[0].sym = "user:card".into();
+    let idx = Index::build(&prj);
+    let s = &prj.pages[0].symbols[0];
+    let def = prj.symbol(&s.sym).unwrap();
+    assert_eq!(of_symbol(&prj, &idx, 0, &def, s).iter().map(|r| r.page).collect::<Vec<_>>(), [Some(1), Some(1)]);
+    let links = crate::render::symbol_links(&prj, &idx, 0, &def, s);
+    assert_eq!(links.iter().map(|(_, page)| *page).collect::<Vec<_>>(), [1, 1]);
+}
+
+#[test]
+fn a_plc_point_draws_its_reference_to_the_page_of_the_card() {
+    let prj = plc_card();
+    let idx = Index::build(&prj);
+    for s in &prj.pages[1].symbols {
+        let links = crate::render::symbol_links(&prj, &idx, 1, &prj.symbol(&s.sym).unwrap(), s);
+        assert_eq!(links.iter().map(|(_, page)| *page).collect::<Vec<_>>(), [0], "{}", s.sym);
+    }
+    // The text drawn is the reference of the card, once per point.
+    struct Texts(Vec<String>);
+    impl crate::render::Draw for Texts {
+        fn line(&mut self, _: crate::geom::P, _: crate::geom::P, _: f32, _: crate::render::Ink, _: bool) {}
+        fn poly(&mut self, _: &[crate::geom::P], _: bool, _: f32, _: crate::render::Ink, _: bool) {}
+        fn circle(&mut self, _: crate::geom::P, _: f32, _: f32, _: crate::render::Ink, _: bool) {}
+        fn text(&mut self, _: crate::geom::P, text: &str, _: f32, _: Anchor, _: crate::model::VAnchor, _: crate::render::Ink) {
+            self.0.push(text.to_string());
+        }
+    }
+    let an = crate::analysis::Analysis::build(&prj);
+    let mut drawn = Texts(Vec::new());
+    crate::render::draw_page(&mut drawn, &prj, &an.index, &an, 1, &crate::render::Opts::default());
+    let card = idx.devices["-A1"].mains[0].reference_from(&prj, 1);
+    assert_eq!(drawn.0.iter().filter(|t| **t == card).count(), 2, "{:?}", drawn.0);
+}

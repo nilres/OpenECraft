@@ -572,6 +572,7 @@ impl App {
 
     /// Page properties of the current page, as a tab beside the properties at the right:
     /// choosing another page shows its properties.
+    #[allow(clippy::too_many_lines)]
     pub(super) fn page_properties_pane(&mut self, ui: &mut egui::Ui) {
     let ctx = &ui.ctx().clone();
     {
@@ -580,6 +581,8 @@ impl App {
         let mut apply_code = None;
         let mut document_action = None;
         let mut move_to = None;
+        let mut ref_action = None;
+        let ref_folder = self.ref_folder();
         let (report_info, mut report_action) = (report_page_ui::report_info(&self.session.prj, &self.session.analysis, pi), None);
         if pi < self.session.prj.pages.len() {
             let tb_names = openecraft_core::forms::names(&self.session.prj);
@@ -698,7 +701,12 @@ impl App {
                 ui.separator();
                 apply_structure = page_structure_ui(ui, pg, pi, &page_aspects, &structure_entries);
                 apply_code = page_aspects_ui(ui, pg, pi, &structures);
+                ui.separator();
+                ref_action = ref_drawings_ui::section(ui, prj, openecraft_core::ref_drawing::Owner::Page(pi), ref_folder.as_deref());
             });
+        }
+        if let Some(a) = ref_action {
+            self.ref_drawing_action(ctx, a);
         }
         match document_action {
             Some(true) => {

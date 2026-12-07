@@ -202,6 +202,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic).
 7. Output and exchange formats: `render`, `svg`, `dxf`, `dxf_import`,
+   `ref_drawing` (reference drawings: a DXF of another trade under a page or a level,
+   its embedded copy, its decoded geometry cached per copy, its placement; drawn by
+   `render::ref_drawing`, the DXF / DWG export in its coordinates by `dxf`),
    `export3d` (the 3D scene of the panel layout; its files are in `openecraft-formats`),
    `solidcraft` (designs of the CAD SolidCraft: read, the meshes of `export3d` written),
    `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),

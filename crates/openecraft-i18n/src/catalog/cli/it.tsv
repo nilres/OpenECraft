@@ -165,6 +165,7 @@ Only the projects that match these search terms	Solo i progetti che corrispondon
 Only this block	Solo questo blocco
 Only this device	Solo questo dispositivo
 Only this further variant (default: the whole macro)	Solo questa altra variante (predefinito: l'intera macro)
+Only those whose file changed since it was read (default: false)	Solo quelli il cui file è cambiato dopo la lettura (predefinito: false)
 Open (true) or close (false) the registration	Apri (true) o chiudi (false) la registrazione
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
 Opens a project file or archive (files of older versions are converted)	Apre un file di progetto o un archivio (i file di versioni precedenti vengono convertiti)
@@ -201,12 +202,15 @@ Project files, separated by ';'	File di progetto, separati da ';'
 Properties to remove, separated by ','	Proprietà da rimuovere, separate da ','
 Properties to rename (old name: new name)	Proprietà da rinominare (vecchio nome: nuovo nome)
 Property {} needs a text or a number	La proprietà {} richiede un testo o un numero
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Posiziona un disegno DXF o DWG di un altro settore sotto una pagina o un piano come disegno di riferimento: collegato al file, conservato come copia incorporata, posizionato dall'origine del disegno nella scala della pagina
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Inserisce nel vault il progetto, un'esportazione, un'esportazione tramite connettore o un file locale; un file con lo stesso nome nella cartella riceve una nuova versione (check-out e check-in), altrimenti il file viene aggiunto
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor o Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Legge un file di un altro sistema (CSV, JSON, una netlist KiCad o un documento FreeCAD) con un connettore ed elenca le modifiche; con apply vengono applicate (i conflitti solo con overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Rilegge i file collegati dei disegni di riferimento: il loro disegno viene sostituito, posizionamento e livelli commutati restano
 Reads the project files and archives of a folder (and its subfolders) into the project database	Legge i file di progetto e gli archivi di una cartella (e delle sue sottocartelle) nel database dei progetti
 Reads translations from CSV: first column the source line, one column per language code	Legge le traduzioni da CSV: prima colonna la riga di origine, una colonna per codice lingua
 Redoes the last undone change	Ripete l'ultima modifica annullata
+Reference drawing: its id, or its name if no other has it (default: all)	Disegno di riferimento: il suo id, o il suo nome se nessun altro lo ha (predefinito: tutti)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Rimuovi le voci di cronologia più vecchie di questo numero di giorni; la voce più recente di un articolo resta (predefinito: l'impostazione del server)
 Remove the grants of the user or group (only of this role and scope, if given)	Rimuovi le assegnazioni dell'utente o del gruppo (solo di questo ruolo e ambito, se indicati)
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora

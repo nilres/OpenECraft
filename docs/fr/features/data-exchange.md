@@ -59,6 +59,30 @@ lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/a
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
 
+**Dessins de référence** (*Insertion › Dessin de référence…* ; la section *Dessins de
+référence* des *Propriétés de la page* et, pour un niveau, de l'onglet *Plan sur papier*
+du volet *Bâtiments*) : le DXF ou DWG d'un autre corps de métier – le plan de
+l'architecte, le plan de ventilation – se trouve atténué sous une page ou un niveau sans
+en faire partie. Il est lié à son fichier (relatif au dossier du projet lorsque le
+fichier s'y trouve ou à côté) et conservé en copie incorporée, de sorte que le projet
+s'ouvre partout. Son origine se trouve en un point de la page et ses millimètres sont
+divisés par l'échelle de la page : le premier sur une page sans échelle donne à la page
+une échelle normalisée dans laquelle il tient, les suivants reprennent le placement du
+premier, de sorte que tous partagent leurs coordonnées. Sous un niveau, le dessin se
+trouve dans les millimètres du bâtiment à partir de son origine et est dessiné sur les
+plans d'installation du niveau et dans son plan de masse. Le nom, l'origine, l'échelle,
+l'angle et l'atténuation se modifient dans la section, et chacun de ses calques est
+affiché ou masqué, imprimé ou non. Lorsque le fichier a changé, la section l'indique :
+*Recharger* le relit (*Insertion › Recharger les dessins de référence* pour tous), le
+placement et les calques basculés restent ; *Recharger depuis…* lit une nouvelle
+révision depuis un autre fichier et lie celui-ci. L'export DXF / DWG d'une page avec
+l'option `reference` écrit la page dans les coordonnées de ce dessin de référence, sans
+cadre, pour que l'autre corps de métier la reprenne en référence externe ;
+`with_reference` ajoute les dessins de référence eux-mêmes sur des calques à eux. La
+ligne de commande et le serveur MCP ont `add_reference_drawing`,
+`reload_reference_drawings`, `list_reference_drawings`, `set_reference_drawing` et
+`delete_reference_drawing`.
+
 ## Intégration d'entreprise
 
 **Intégration d'entreprise** (*Outils › Intégration d'entreprise…*) : une couche

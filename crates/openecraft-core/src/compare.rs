@@ -380,6 +380,7 @@ fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
     page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
     page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
     page.shapes.iter_mut().for_each(|s| fresh(&mut s.id));
+    page.ref_drawings.iter_mut().for_each(|s| fresh(&mut s.id));
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {

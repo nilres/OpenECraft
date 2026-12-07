@@ -237,6 +237,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   antwortet mit dem, was die Erwartungen ergeben haben, und dem Zustand der
   Betriebsmittel; `simulation_step` macht dort weiter, wo der Aufruf davor endete
   ([Schaltungssimulation](features/simulation.md)).
+- **Referenzzeichnungen**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
+  legt eine DXF oder DWG eines anderen Gewerks unter eine Seite (`--building`, `--level`:
+  unter eine Etage), mit der Datei verknüpft und als eingebettete Kopie gespeichert;
+  `reload_reference_drawings` (`--changed`: nur die, deren Datei sich geändert hat) liest
+  die verknüpften Dateien erneut, `set_reference_drawing` verschiebt, skaliert und dreht
+  eine und schaltet ihre Layer. `export --format dxf --options "reference=ground"`
+  schreibt die Seite in den Koordinaten dieser Zeichnung
+  ([Referenzzeichnungen](features/data-exchange.md#ausgabe--datenaustausch)).
 
 Der MCP-Server ist `openecraft-cli` der Pakete: unter Windows die Setup-Komponente
 *Kommandozeile und MCP-Server* (Installationsart *Vollständige Installation*, nicht Teil

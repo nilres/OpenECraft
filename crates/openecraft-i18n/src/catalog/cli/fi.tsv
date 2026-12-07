@@ -165,6 +165,7 @@ Only the projects that match these search terms	Vain näitä hakuehtoja vastaava
 Only this block	Vain tämä lohko
 Only this device	Vain tämä laite
 Only this further variant (default: the whole macro)	Vain tämä lisämuunnelma (oletus: koko makro)
+Only those whose file changed since it was read (default: false)	Vain ne, joiden tiedosto on muuttunut lukemisen jälkeen (oletus: false)
 Open (true) or close (false) the registration	Avaa (true) tai sulje (false) rekisteröityminen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Avaa itse malli muuttaaksesi sitä: paikkamerkit, parametrit ja sivuehdot säilyvät (save_project_template tallentaa sen)
 Opens a project file or archive (files of older versions are converted)	Avaa projektitiedoston tai arkiston (vanhempien versioiden tiedostot muunnetaan)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Projektitiedostot merkillä ';' erotettuina
 Properties to remove, separated by ','	Poistettavat ominaisuudet merkillä ',' erotettuina
 Properties to rename (old name: new name)	Uudelleennimettävät ominaisuudet (vanha nimi: uusi nimi)
 Property {} needs a text or a number	Ominaisuus {} vaatii tekstin tai luvun
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Sijoittaa toisen alan DXF- tai DWG-piirustuksen sivun tai kerroksen alle viitepiirustuksena: linkitetty tiedostoon, tallennettu upotettuna kopiona, sijoitettu piirustuksen origon mukaan sivun mittakaavassa
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Tallentaa projektin, viennin, konnektoriviennin tai paikallisen tiedoston Vaultiin; kansiossa oleva samanniminen tiedosto saa uuden version (kirjataan ulos ja sisään), muuten tiedosto lisätään
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor tai Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Lukee toisen järjestelmän tiedoston (CSV, JSON, KiCad-netlista tai FreeCAD-dokumentti) konnektorilla ja luettelee muutokset; valinnalla apply ne otetaan käyttöön (ristiriidat vain valinnalla overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Lukee viitepiirustusten linkitetyt tiedostot uudelleen: niiden piirustus korvataan, sijoitus ja vaihdetut tasot säilyvät
 Reads the project files and archives of a folder (and its subfolders) into the project database	Lukee kansion (ja sen alikansioiden) projektitiedostot ja arkistot projektitietokantaan
 Reads translations from CSV: first column the source line, one column per language code	Lukee käännökset CSV:stä: ensimmäinen sarake on lähderivi, yksi sarake kielikoodia kohden
 Redoes the last undone change	Tekee uudelleen viimeksi kumotun muutoksen
+Reference drawing: its id, or its name if no other has it (default: all)	Viitepiirustus: sen id tai sen nimi, jos millään toisella ei ole sitä (oletus: kaikki)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Poista näin monta päivää vanhemmat historiamerkinnät; osan uusin merkintä säilyy (oletus: palvelimen asetus)
 Remove the grants of the user or group (only of this role and scope, if given)	Poista käyttäjän tai ryhmän myönnöt (vain tämän roolin ja laajuuden, jos annettu)
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
