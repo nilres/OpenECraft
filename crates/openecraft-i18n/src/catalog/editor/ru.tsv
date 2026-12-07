@@ -48,6 +48,7 @@
 3D view in new window	3D-вид в новом окне
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = пока нет на схеме
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF или DWG другой специальности под чертежом: связан со своим файлом, хранится как встроенная копия, размещается по своему началу координат
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Базовая версия хранит весь проект (листы, устройства, изделия, настройки). При выпуске ревизии она создаётся автоматически.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, разработанная в KiCad, как блок устройства с точкой подключения для каждого контакта её разъёмов, по её списку цепей
 A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
@@ -895,6 +896,7 @@ Extend guides to canvas edges	Продлить направляющие до к�
 Extras	Дополнительно
 FOR APPROVAL	НА УТВЕРЖДЕНИЕ
 Facing	Ориентация
+Faded	Блёклость
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Вентиляторы, фильтры, кабельные вводы, светильники, ручки: выберите один, затем щёлкните место установки
 Fastening hardware in the bill of materials	Крепёж в спецификации
 Fault	Неисправность
@@ -1236,6 +1238,7 @@ Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
 Layer {}	Слой {}
 Layer: {}	Слой: {}
+Layers ({})	Слои ({})
 Layers of graphics, texts, dimensions and images	Слои графики, текстов, размеров и изображений
 Laying in rooms	Прокладка в помещениях
 Laying out the wires, cables and tubes…	Раскладка проводов, кабелей и трубок…
@@ -1283,6 +1286,7 @@ Line width	Толщина линии
 Line-up	Установка в ряд
 Line-up and cable passages	Установка в ряд и кабельные проходы
 Linked data	Связанные данные
+Linked file	Связанный файл
 Linked to this request	Связано с этим запросом
 Links between buildings	Связи между зданиями
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций
@@ -1370,6 +1374,7 @@ Middle	Посередине
 Middle button	Средняя кнопка
 Middle of the PV array in the floor plan of the building	Середина фотоэлектрического поля на плане здания
 Middle of the PV array in the plant	Середина фотоэлектрического поля в установке
+Millimetres of the drawing per millimetre of the page	Миллиметры чертежа на миллиметр страницы
 Min. bend radius	Мин. радиус изгиба
 Minimize	Свернуть
 Minimize the ribbon	Свернуть ленту
@@ -1700,6 +1705,9 @@ Ordinary cable	Обычный кабель
 Orientation	Ориентация
 Origin	Источник
 Origin of the plant	Начало координат установки
+Origin x	Начало координат x
+Origin y	Начало координат y
+Origin z	Начало координат z
 Other service (OpenAI compatible)	Другая служба (совместимая с OpenAI)
 Other values ({})	Другие значения ({})
 Otherwise from the plant layout, or next to the other line-ups	Иначе по плану установки или рядом с другими рядами корпусов
@@ -1900,6 +1908,7 @@ Previous wire	Предыдущий провод
 Print	Печать
 Print all pages…	Печать всех листов…
 Print current page…	Печать текущего листа…
+Printed	Печатается
 Printing and export	Печать и экспорт
 Printing failed: {}	Сбой печати: {}
 Priority	Приоритет
@@ -1946,6 +1955,7 @@ Put the pane back into the main window	Вернуть панель в главн
 Put the pane back into the workspace	Вернуть панель в рабочее пространство
 Puts a pane hidden to an edge back into the workspace	Возвращает скрытую к краю панель в рабочее пространство
 Puts every device of the simulation back to rest and its time to zero	Возвращает все устройства симуляции в состояние покоя и обнуляет её время
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Помещает чертёж DXF / DWG другой специальности под страницу, связанным со своим файлом и размещённым по своему началу координат в масштабе страницы; его элементы нельзя редактировать
 Puts the page back into the main window	Возвращает лист в главное окно
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Quick guide	Краткое руководство
@@ -1959,7 +1969,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Прочи�
 Readdress card	Переадресовать плату
 Reading the folder…	Чтение папки…
 Reading the parts file	Чтение файла изделий
+Reading the reference drawing failed: {}	Не удалось прочитать опорный чертёж: {}
+Reading the reference drawings	Чтение опорных чертежей
 Reading {}	Чтение {}
+Reads a new revision from another file and links that file	Читает новую ревизию из другого файла и связывает этот файл
+Reads the linked file again: placement and the layers switched stay	Заново читает связанный файл: размещение и переключённые слои сохраняются
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Заново читает связанные файлы опорных чертежей; размещение и переключённые слои сохраняются
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Реальная длина на миллиметр листа, например 10 для чертежа 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Реальная длина на миллиметр листа: в ней показываются размеры фигур и измеряют новые размерные линии
 Real time	Реальное время
@@ -1972,11 +1987,18 @@ Record	Записать
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Записать: выполните жест в появившемся поле, при желании удерживая модификатор (Esc отменяет). «Добавить» сохраняет имеющиеся жесты. Правый щелчок в инструменте выбора открывает контекстное меню.
 Recorded values (CSV)	Записанные значения (CSV)
 Redline: to be changed · Greenline: changed as built	Красная правка: требуется изменить · Зелёная правка: изменено по факту монтажа
+Reference drawing {} placed: {} drawing elements	Опорный чертёж {} размещён: элементов чертежа: {}
+Reference drawing {} placed: {} drawing elements (not shown: {})	Опорный чертёж {} размещён: элементов чертежа: {} (не показано: {})
+Reference drawing {} read again: {} drawing elements	Опорный чертёж {} прочитан заново: элементов чертежа: {}
+Reference drawing {} read again: {} drawing elements (not shown: {})	Опорный чертёж {} прочитан заново: элементов чертежа: {} (не показано: {})
+Reference drawings	Опорные чертежи
+Reference drawing…	Опорный чертёж…
 Reference point	Опорная точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорная точка размещена в x {} м, z {} м; введите её координаты на панели Здания
 Refresh example catalog parts (GEN.*)	Обновить изделия примера каталога (GEN.*)
 Rejected and closed ones too	Также отклонённые и закрытые
 Relative column width	Относительная ширина столбца
+Relative to the project folder where the file lies in it or beside it	Относительно папки проекта, если файл лежит в ней или рядом
 Release	Выпустить
 Release all	Освободить все
 Release page	Страница выпуска
@@ -1990,6 +2012,8 @@ Released pages keep their name.	Выпущенные листы сохраняю
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Выпущенные ревизии, базовые версии, комментарии, пометки, согласования и запросы на изменение оригинала. Без них копия начинается как новый проект.
 Releases all locks; the project stays open as a local copy	Снимает все блокировки; проект остаётся открытым как локальная копия
 Releasing…	Снятие блокировки…
+Reload from…	Загрузить заново из…
+Reload reference drawings	Перезагрузить опорные чертежи
 Remove all control points	Удалить все опорные точки
 Remove control point	Удалить опорную точку
 Remove from cable	Удалить из кабеля
@@ -2209,6 +2233,7 @@ Saving failed: {}	Ошибка сохранения: {}
 Saving the project access…	Сохранение доступа к проекту…
 Saving the properties of {}…	Сохранение свойств {}…
 Saving to the project server…	Сохранение на сервере проектов…
+Scale 1 :	Масштаб 1 :
 Schematic crosshair	Перекрестие курсора схемы
 Scheme	Схема
 Scheme name	Имя схемы
@@ -2557,6 +2582,8 @@ The items selected on the page go along with the request	Выделенные н
 The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
+The linked file changed since it was read	Связанный файл изменился с момента чтения
+The linked file is not found; the embedded copy is drawn	Связанный файл не найден; рисуется встроенная копия
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
 The lock was refused	Блокировка отклонена
 The logo is fitted into this area keeping its aspect ratio	Логотип вписывается в эту область с сохранением пропорций
@@ -2595,6 +2622,7 @@ The project check	Проверка проекта
 The project data is locked by {}: the properties cannot be changed now.	Данные проекта заблокированы пользователем {}: свойства сейчас изменить нельзя.
 The project database needs the desktop version: the browser cannot search folders.	Для базы данных проектов требуется настольная версия: браузер не может просматривать папки.
 The project folder has a new project ID	У папки проекта новый ID проекта
+The project has no reference drawings	В проекте нет опорных чертежей
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
@@ -2785,6 +2813,7 @@ When it differs from the page	Если отличается от листа
 Where	Положение
 Where it is on its way; drag to put it there by hand	Положение на пути; перетащите, чтобы задать его вручную
 Where neither wire has a termination chosen for it	Если ни для одного из проводов не выбрано оконцевание
+Where the drawing's origin lies	Где находится начало координат чертежа
 Where the point is in the plant; y: its height above the ground level of the plant	Где точка находится в установке; y: её высота над уровнем земли установки
 Where the roof was clicked in the 3D view	Где в 3D-виде щёлкнули по крыше
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Откуда берётся структура устройства: аспекты, равные структуре вокруг символа, наследуются и меняются при перемещении в рамку структуры или из неё; остальные аспекты принадлежат устройству и сохраняются.

@@ -165,6 +165,7 @@ Only the projects that match these search terms	Endast de projekt som matchar de
 Only this block	Endast det här blocket
 Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
+Only those whose file changed since it was read (default: false)	Bara de vars fil har ändrats sedan den lästes (standard: false)
 Open (true) or close (false) the registration	Öppna (true) eller stäng (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
 Opens a project file or archive (files of older versions are converted)	Öppnar en projektfil eller ett arkiv (filer från äldre versioner konverteras)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Projektfiler, åtskilda med ';'
 Properties to remove, separated by ','	Egenskaper som ska tas bort, åtskilda med ','
 Properties to rename (old name: new name)	Egenskaper som ska byta namn (gammalt namn: nytt namn)
 Property {} needs a text or a number	Egenskapen {} kräver en text eller ett tal
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Lägger en DXF- eller DWG-ritning från en annan disciplin under en sida eller en våning som referensritning: länkad till filen, sparad som en inbäddad kopia, placerad efter ritningens ursprung i sidans skala
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Lägger projektet, en export, en anslutningsexport eller en lokal fil i valvet; en fil med samma namn i mappen får en ny version (utcheckad och incheckad), annars läggs filen till
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor eller Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Läser en fil från ett annat system (CSV, JSON, en KiCad-nätlista eller ett FreeCAD-dokument) med en anslutning och listar ändringarna; med apply överförs de (konflikter endast med overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Läser referensritningarnas länkade filer igen: deras ritning ersätts, placeringen och de växlade lagren finns kvar
 Reads the project files and archives of a folder (and its subfolders) into the project database	Läser in projektfilerna och arkiven i en mapp (och dess undermappar) i projektdatabasen
 Reads translations from CSV: first column the source line, one column per language code	Läser översättningar från CSV: första kolumnen är källraden, en kolumn per språkkod
 Redoes the last undone change	Gör om den senast ångrade ändringen
+Reference drawing: its id, or its name if no other has it (default: all)	Referensritning: dess id, eller dess namn om ingen annan har det (standard: alla)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Ta bort historikposter som är äldre än så många dagar; den senaste posten för en artikel finns kvar (standard: serverns inställning)
 Remove the grants of the user or group (only of this role and scope, if given)	Ta bort användarens eller gruppens tilldelningar (endast för den här rollen och det här omfånget, om de anges)
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills

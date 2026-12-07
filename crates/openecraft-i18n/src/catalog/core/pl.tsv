@@ -1129,10 +1129,13 @@ No page or page item with id {}	Brak strony lub elementu strony o identyfikatorz
 No page with id {}	Brak strony o identyfikatorze {}
 No pin {} on plug {}	Brak pinu {} we wtyku {}
 No plugs	Brak złączy
+No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
 No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No segment template named {}	Brak szablonu segmentu o nazwie {}
 No subproject {}	Brak podprojektu {}
 No such object: {}	Brak obiektu: {}
+No such page or level	Brak takiej strony lub takiego poziomu
+No such reference drawing on the page	Brak takiego rysunku referencyjnego na stronie
 No surge protective device at the supply (IEC 60364-4-44)	Brak ogranicznika przepięć na zasilaniu (IEC 60364-4-44)
 No template of the user is named {}	Żaden szablon użytkownika nie nazywa się {}
 No terminal {}	Brak zacisku {}
@@ -1529,6 +1532,7 @@ Rectifier	Prostownik
 Rectifier / inverter AC/DC, bidirectional	Prostownik / falownik AC/DC, dwukierunkowy
 Redline	Redline
 Redundancy	Redundancja
+Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Rysunek referencyjny (nazwa lub id): strona, która go zawiera, w jego współrzędnych, aby inna branża przejęła go jako odwołanie zewnętrzne
 Reference to another page	Odsyłacz do innej strony
 Relay / contactor coil	Cewka przekaźnika / stycznika
 Relay coil (NFPA)	Cewka przekaźnika (NFPA)
@@ -1900,6 +1904,7 @@ The coordinates of the reference point {} are not valid	Współrzędne punktu od
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Rysunek jest większy niż obszar rysunku strony (arkusze: {}): opcja dopasowania go zmniejsza
+The embedded copy of the reference drawing is damaged	Osadzona kopia rysunku referencyjnego jest uszkodzona
 The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
 The file is empty	Plik jest pusty
@@ -1939,6 +1944,7 @@ The project was written by a newer version (file layout {})	Projekt został zapi
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Przepompownia zabudowana w dwóch szeregowanych szafach stojących: system szyn zbiorczych, szyny i korytka, urządzenia na drzwiach i uchwyty, wentylator z filtrem, oświetlenie, szyna PE, dławnice kablowe, przepust kablowy, obliczenia klimatyzacji, zapełnienie korytek i trasowanie 3D.
+The reference drawing has no scale	Rysunek referencyjny nie ma skali
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Układ przekaźnikowy z poziomu 2 zabudowany w szafie na dwóch poziomach montażowych: wyłącznik nadprądowy i listwa zaciskowa na płycie montażowej, przekaźnik na płycie na kołkach dystansowych przed nią z własną szyną montażową i korytkiem kablowym, przyciski i lampki w drzwiach; przewody między dwoma poziomami są prowadzone w 3D wokół płyty i podają swoje długości, płyta ma własny plan wierceń, a jej kołki dystansowe są wiercone w płycie montażowej.
 The result of a format needs at least one part	Wynik formatu wymaga co najmniej jednej części
 The revision is already released	Rewizja jest już wydana
@@ -2160,6 +2166,7 @@ Wiring machine	Automat do obróbki przewodów
 Wiring machine job list (CSV)	Lista zleceń dla automatu do obróbki przewodów (CSV)
 Wiring marks	Znaczniki okablowania
 Wiring problem {} – {}: {}	Problem z okablowaniem {} – {}: {}
+With the reference drawings themselves (with reference)	Z samymi rysunkami referencyjnymi (z odwołaniem)
 Within a suite, free-standing	Wewnątrz szeregu, wolnostojąca
 Within a suite, wall mounted	Wewnątrz szeregu, montaż naścienny
 Within a suite, wall mounted, roof covered	Wewnątrz szeregu, montaż naścienny, dach zakryty

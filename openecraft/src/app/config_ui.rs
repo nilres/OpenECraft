@@ -1,17 +1,10 @@
-//! Configurator window: options with their choices, rules that insert page macros
-//! (variant, placeholder values, condition) and generating the pages.
-
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::config::{self, ConfigOption, Rule};
 use openecraft_core::macros::MacroKind;
 use egui::RichText;
-
-#[derive(Default)]
-pub struct ConfigUi {
-    pub open: bool,
-}
+pub(crate) use openecraft_panes::app::config_ui::*;
 
 impl App {
     pub(super) fn config_pane(&mut self, ui: &mut egui::Ui) {

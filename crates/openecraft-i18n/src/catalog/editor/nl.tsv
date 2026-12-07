@@ -48,6 +48,7 @@
 3D view in new window	3D-weergave in nieuw venster
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = nog niet in het schema
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Een baseline slaat het hele project op (pagina's, apparaten, artikelen, instellingen). Bij het vrijgeven van een revisie wordt er een opgeslagen.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Een in KiCad ontworpen printplaat als apparaatbox met een aansluitpunt voor elke pen van de connectoren, op basis van de netlijst
 A bug report takes along what the import knows about the file; the file itself is not sent.	Een foutmelding neemt mee wat de import over het bestand weet; het bestand zelf wordt niet verzonden.
@@ -896,6 +897,7 @@ Extend guides to canvas edges	Verleng de hulplijnen tot de randen van het tekeng
 Extras	Extra
 FOR APPROVAL	TER GOEDKEURING
 Facing	Oriëntatie
+Faded	Vervaagd
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Ventilatoren, filters, kabelwartels, lampen, handgrepen: kies er een en klik waar het moet komen
 Fastening hardware in the bill of materials	Bevestigingsmateriaal in de stuklijst
 Fault	Fout
@@ -1237,6 +1239,7 @@ Later in the order of the pages	Later in de volgorde van de pagina's
 Latitude, longitude	Breedtegraad, lengtegraad
 Layer {}	Laag {}
 Layer: {}	Laag: {}
+Layers ({})	Lagen ({})
 Layers of graphics, texts, dimensions and images	Lagen van grafiek, teksten, maatvoering en afbeeldingen
 Laying in rooms	Leggen in ruimtes
 Laying out the wires, cables and tubes…	Draden, kabels en slangen worden gelegd…
@@ -1284,6 +1287,7 @@ Line width	Lijndikte
 Line-up	Koppeling
 Line-up and cable passages	Koppeling en kabeldoorvoeren
 Linked data	Gekoppelde gegevens
+Linked file	Gekoppeld bestand
 Linked to this request	Gekoppeld aan dit verzoek
 Links between buildings	Verbindingen tussen gebouwen
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten
@@ -1371,6 +1375,7 @@ Middle	Midden
 Middle button	Middelste knop
 Middle of the PV array in the floor plan of the building	Midden van het PV-veld in de plattegrond van het gebouw
 Middle of the PV array in the plant	Midden van het PV-veld in de installatie
+Millimetres of the drawing per millimetre of the page	Millimeter van de tekening per millimeter van de pagina
 Min. bend radius	Min. buigradius
 Minimize	Minimaliseren
 Minimize the ribbon	Het lint minimaliseren
@@ -1701,6 +1706,9 @@ Ordinary cable	Gewone kabel
 Orientation	Oriëntatie
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
+Origin x	Oorsprong x
+Origin y	Oorsprong y
+Origin z	Oorsprong z
 Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
@@ -1901,6 +1909,7 @@ Previous wire	Vorige draad
 Print	Afdrukken
 Print all pages…	Alle pagina's afdrukken…
 Print current page…	Huidige pagina afdrukken…
+Printed	Afgedrukt
 Printing and export	Afdrukken en exporteren
 Printing failed: {}	Afdrukken mislukt: {}
 Priority	Prioriteit
@@ -1947,6 +1956,7 @@ Put the pane back into the main window	Het deelvenster terugzetten in het hoofdv
 Put the pane back into the workspace	Het paneel terugzetten in de werkruimte
 Puts a pane hidden to an edge back into the workspace	Zet een naar een rand verborgen paneel terug in de werkruimte
 Puts every device of the simulation back to rest and its time to zero	Zet elk apparaat van de simulatie terug in rust en de tijd ervan op nul
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Plaatst de DXF- / DWG-tekening van een ander vakgebied onder de pagina, gekoppeld aan het bestand en geplaatst op de oorsprong op de schaal van de pagina; de elementen ervan kunnen niet worden bewerkt
 Puts the page back into the main window	Zet de pagina terug in het hoofdvenster
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Quick guide	Snelgids
@@ -1960,7 +1970,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Een bestand
 Readdress card	Kaart opnieuw adresseren
 Reading the folder…	Map lezen…
 Reading the parts file	Onderdelenbestand lezen
+Reading the reference drawing failed: {}	Het inlezen van de referentietekening is mislukt: {}
+Reading the reference drawings	Referentietekeningen worden ingelezen
 Reading {}	{} lezen
+Reads a new revision from another file and links that file	Leest een nieuwe revisie uit een ander bestand en koppelt dat bestand
+Reads the linked file again: placement and the layers switched stay	Leest het gekoppelde bestand opnieuw in: plaatsing en geschakelde lagen blijven behouden
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Leest de gekoppelde bestanden van de referentietekeningen opnieuw in; plaatsing en geschakelde lagen blijven behouden
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Werkelijke lengte per millimeter op de pagina, bijv. 10 voor een tekening op 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Werkelijke lengte per millimeter op de pagina: de afmetingen van vormen worden erin getoond, nieuwe maatvoeringen meten erin
 Real time	Realtime
@@ -1973,11 +1988,18 @@ Record	Opnemen
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Opnemen: maak het gebaar in het veld dat verschijnt, desgewenst met een combinatietoets ingedrukt (Esc annuleert). Toevoegen houdt de bestaande gebaren. Rechtsklikken in het selectiegereedschap opent het contextmenu.
 Recorded values (CSV)	Geregistreerde waarden (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: te wijzigen · Greenline: gewijzigd zoals gebouwd
+Reference drawing {} placed: {} drawing elements	Referentietekening {} geplaatst: {} tekenelementen
+Reference drawing {} placed: {} drawing elements (not shown: {})	Referentietekening {} geplaatst: {} tekenelementen (niet getoond: {})
+Reference drawing {} read again: {} drawing elements	Referentietekening {} opnieuw ingelezen: {} tekenelementen
+Reference drawing {} read again: {} drawing elements (not shown: {})	Referentietekening {} opnieuw ingelezen: {} tekenelementen (niet getoond: {})
+Reference drawings	Referentietekeningen
+Reference drawing…	Referentietekening…
 Reference point	Referentiepunt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referentiepunt geplaatst op x {} m, z {} m; voer de coördinaten in het venster Gebouwen in
 Refresh example catalog parts (GEN.*)	Artikelen van de voorbeeldcatalogus (GEN.*) vernieuwen
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
+Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat
 Release	Vrijgeven
 Release all	Alles vrijgeven
 Release page	Pagina van de versie
@@ -1991,6 +2013,8 @@ Released pages keep their name.	Vrijgegeven pagina's behouden hun naam.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Vrijgegeven revisies, baselines, opmerkingen, markeringen, goedkeuringen en wijzigingsverzoeken van het origineel. Zonder deze begint de kopie als een nieuw project.
 Releases all locks; the project stays open as a local copy	Geeft alle vergrendelingen vrij; het project blijft geopend als lokale kopie
 Releasing…	Vrijgeven…
+Reload from…	Opnieuw laden uit…
+Reload reference drawings	Referentietekeningen opnieuw laden
 Remove all control points	Alle steunpunten verwijderen
 Remove control point	Steunpunt verwijderen
 Remove from cable	Uit kabel verwijderen
@@ -2210,6 +2234,7 @@ Saving failed: {}	Opslaan mislukt: {}
 Saving the project access…	Projecttoegang opslaan…
 Saving the properties of {}…	Eigenschappen van {} opslaan…
 Saving to the project server…	Opslaan op de projectserver…
+Scale 1 :	Schaal 1 :
 Schematic crosshair	Kruisdraad van het schema
 Scheme	Schema
 Scheme name	Naam van het schema
@@ -2558,6 +2583,8 @@ The items selected on the page go along with the request	De op de pagina geselec
 The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling worden geschreven.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
+The linked file changed since it was read	Het gekoppelde bestand is gewijzigd sinds het is ingelezen
+The linked file is not found; the embedded copy is drawn	Het gekoppelde bestand is niet gevonden; de ingesloten kopie wordt getekend
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
@@ -2596,6 +2623,7 @@ The project check	De projectcontrole
 The project data is locked by {}: the properties cannot be changed now.	De projectgegevens zijn vergrendeld door {}: de eigenschappen kunnen nu niet worden gewijzigd.
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
 The project folder has a new project ID	De projectmap heeft een nieuwe project-ID
+The project has no reference drawings	Het project heeft geen referentietekeningen
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
@@ -2786,6 +2814,7 @@ When it differs from the page	Wanneer deze afwijkt van de pagina
 Where	Plaats
 Where it is on its way; drag to put it there by hand	De plaats op de weg; sleep om deze handmatig in te stellen
 Where neither wire has a termination chosen for it	Waar voor geen van beide draden een afwerking is gekozen
+Where the drawing's origin lies	Waar de oorsprong van de tekening ligt
 Where the point is in the plant; y: its height above the ground level of the plant	Waar het punt in de installatie ligt; y: de hoogte boven het maaiveld van de installatie
 Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is geklikt
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.

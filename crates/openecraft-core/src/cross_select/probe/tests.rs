@@ -1,5 +1,4 @@
 use super::*;
-use crate::integration;
 use crate::sample;
 
 struct Views {
@@ -12,7 +11,7 @@ struct Views {
 fn views() -> Views {
     let prj = sample::demo_project();
     let an = Analysis::build(&prj);
-    let bom = integration::bom(&prj, &an);
+    let bom = crate::cross_select::bom(&prj, &an);
     let points = plc::points(&prj, &an.netlist);
     Views { prj, an, bom, points }
 }

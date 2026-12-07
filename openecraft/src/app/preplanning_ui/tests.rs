@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_core::macros::MacroLibrary;
+use openecraft_core::preplanning::{self as pp};
 
 fn frame(session: &mut Session, st: &mut PreplanningUi, macros: &MacroLibrary) -> PreplanningOut {
     let mut out = PreplanningOut::default();

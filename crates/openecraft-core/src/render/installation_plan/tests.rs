@@ -266,7 +266,7 @@ fn a_large_scale_is_kept_and_cut_off_at_the_edge() {
     let an = Analysis::build(&prj);
     let frame = crate::frame::of_page(&prj, last);
     let mut pts = Pts::default();
-    super::draw_page(&mut pts, &prj, &an, &prj.pages[last], level, &frame);
+    super::draw_page(&mut pts, &prj, &an, &prj.pages[last], level, &frame, Some(false));
     let a = frame.area();
     assert!(!pts.0.is_empty());
     for q in &pts.0 {
@@ -547,7 +547,7 @@ fn only_circuits_of_the_legend_are_coloured() {
         let an = Analysis::build(&prj);
         let frame = crate::frame::of_page(&prj, last);
         let mut c = Colours::default();
-        super::draw_page(&mut c, &prj, &an, &prj.pages[last], level, &frame);
+        super::draw_page(&mut c, &prj, &an, &prj.pages[last], level, &frame, Some(false));
         for col in &c.plan {
             assert!(c.listed.contains(col), "{col:?} on the plan of {} but not in its legend", prj.layout.enclosures[ri].name);
         }

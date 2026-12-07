@@ -1117,10 +1117,13 @@ No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No page with id {}	Geen pagina met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
+No reference drawing {} on the page	Geen referentietekening {} op de pagina
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
 No such object: {}	Object bestaat niet: {}
+No such page or level	Geen zodanige pagina of dergelijk niveau
+No such reference drawing on the page	Geen zodanige referentietekening op de pagina
 No surge protective device at the supply (IEC 60364-4-44)	Geen overspanningsbeveiliging bij de voeding (IEC 60364-4-44)
 No template of the user is named {}	Geen sjabloon van de gebruiker heet {}
 No terminal {}	Geen klem {}
@@ -1518,6 +1521,7 @@ Rectifier	Gelijkrichter
 Rectifier / inverter AC/DC, bidirectional	Gelijkrichter / omvormer AC/DC, bidirectioneel
 Redline	Redline
 Redundancy	Redundantie
+Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referentietekening (naam of id): de pagina die hem in haar coördinaten heeft, zodat het andere vakgebied hem als externe referentie overneemt
 Reference to another page	Verwijzing naar een andere pagina
 Relay / contactor coil	Relais- / magneetschakelaarspoel
 Relay coil (NFPA)	Relaisspoel (NFPA)
@@ -1884,6 +1888,7 @@ The coordinates of the reference point {} are not valid	De coördinaten van het 
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	De tekening van {} bladen is groter dan het tekengebied van de pagina: de optie om in te passen verkleint ze
+The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
@@ -1923,6 +1928,7 @@ The project was written by a newer version (file layout {})	Het project is gesch
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Het pompstation ingebouwd in twee aaneengeschakelde vloerkasten: railsysteem, montagerails en kabelgoten, deurapparaten en grepen, filterventilator, verlichting, aardrail, kabelwartels, een kabeldoorvoer, klimaatberekening, gootvulling en 3D-routing.
+The reference drawing has no scale	De referentietekening heeft geen schaal
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
 The result of a format needs at least one part	Het resultaat van een indeling heeft minstens één deel nodig
 The revision is already released	De revisie is al vrijgegeven
@@ -2143,6 +2149,7 @@ Wiring machine	Draadbewerkingsmachine
 Wiring machine job list (CSV)	Opdrachtenlijst voor draadbewerkingsmachines (CSV)
 Wiring marks	Bedradingsmarkeringen
 Wiring problem {} – {}: {}	Bedradingsprobleem {} – {}: {}
+With the reference drawings themselves (with reference)	Met de referentietekeningen zelf (met referentie)
 Within a suite, free-standing	Binnen een rij, vrijstaand
 Within a suite, wall mounted	Binnen een rij, wandmontage
 Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afgedekt

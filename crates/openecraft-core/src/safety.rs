@@ -15,65 +15,6 @@ use crate::model::*;
 use crate::issue::{Issue, Severity};
 pub use crate::model::safety::{Category, Pl, SafetyFunction, Subsystem};
 
-impl Pl {
-    pub const ALL: [Pl; 5] = [Pl::A, Pl::B, Pl::C, Pl::D, Pl::E];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Pl::A => "a",
-            Pl::B => "b",
-            Pl::C => "c",
-            Pl::D => "d",
-            Pl::E => "e",
-        }
-    }
-
-    pub fn parse(text: &str) -> Option<Pl> {
-        let t = text.trim().trim_start_matches("PL").trim().to_ascii_lowercase();
-        Pl::ALL.into_iter().find(|p| t.starts_with(p.title()))
-    }
-
-    /// Safety integrity level of IEC 62061 with the same PFHd range.
-    pub fn sil(self) -> Option<u8> {
-        match self {
-            Pl::A => None,
-            Pl::B | Pl::C => Some(1),
-            Pl::D => Some(2),
-            Pl::E => Some(3),
-        }
-    }
-
-    /// PL of a probability of a dangerous failure per hour (table 2).
-    pub fn of_pfh(pfh: f32) -> Option<Pl> {
-        Some(match pfh {
-            p if p < 1e-7 => Pl::E,
-            p if p < 1e-6 => Pl::D,
-            p if p < 3e-6 => Pl::C,
-            p if p < 1e-5 => Pl::B,
-            p if p < 1e-4 => Pl::A,
-            _ => return None,
-        })
-    }
-
-    fn lower(self) -> Option<Pl> {
-        Pl::ALL.into_iter().rev().find(|p| *p < self)
-    }
-}
-
-impl Category {
-    pub const ALL: [Category; 5] = [Category::B, Category::One, Category::Two, Category::Three, Category::Four];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Category::B => "B",
-            Category::One => "1",
-            Category::Two => "2",
-            Category::Three => "3",
-            Category::Four => "4",
-        }
-    }
-}
-
 /// Band of a value: 0 none / too low, 1 low, 2 medium, 3 high.
 fn band(v: f32, limits: [f32; 3]) -> usize {
     limits.iter().filter(|l| v >= **l - 1e-6).count()

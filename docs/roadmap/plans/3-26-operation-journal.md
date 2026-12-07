@@ -21,7 +21,7 @@ costs what changed, not what the project holds.
 
 ## Current state (`arch/next`)
 
-- **Engine** `crates/openecraft-core/src/engine.rs`: `Engine::apply(Txn)` applies all ops of a transaction or none and
+- **Engine** `crates/openecraft-model/src/engine.rs`: `Engine::apply(Txn)` applies all ops of a transaction or none and
   returns its sequence number; `Log` and `Entry` (`engine/log.rs`) keep applied transactions in memory for undo and
   are `Serialize`. Nothing of the log is written to disk. The log's sequence number is the last entry's plus one and
   `Engine::replace` clears the log, so it restarts at 1 on every open and replacement: the journal needs its own.

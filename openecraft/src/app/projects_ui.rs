@@ -1,100 +1,15 @@
-//! Project management window: project database (folders, search, batch changes of
-//! project properties, verification of many projects), subprojects, options that
-//! show or hide model content, archives and the verification of the open project.
-
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::archive::{self, ArchiveOptions};
 use crate::io::{self, Purpose};
 use openecraft_core::model::*;
-use openecraft_core::projects::{self, Batch, Database, Entry};
+use openecraft_core::projects::{self, Batch, Entry};
 use openecraft_core::issue::Severity;
 use openecraft_core::{options, subproject, verify};
-use egui::{Color32, RichText};
+use egui::RichText;
 use openecraft_ui::io as fs;
-use std::collections::BTreeSet;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
-enum Tab {
-    #[default]
-    Database,
-    Subprojects,
-    Options,
-    Archive,
-    Verification,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
-enum BatchOp {
-    #[default]
-    Set,
-    Remove,
-    Replace,
-    Rename,
-}
-
-impl BatchOp {
-    fn title(self) -> &'static str {
-        match self {
-            BatchOp::Set => tr("Set value"),
-            BatchOp::Remove => tr("Remove property"),
-            BatchOp::Replace => tr("Replace text"),
-            BatchOp::Rename => tr("Rename property"),
-        }
-    }
-}
-
-#[derive(Default)]
-pub struct ProjectsUi {
-    pub open: bool,
-    tab: Tab,
-    /// Stored by the app.
-    pub db: Database,
-    query: String,
-    /// Files of the selected entries.
-    selected: BTreeSet<String>,
-    verify_scan: bool,
-    op: BatchOp,
-    key: String,
-    /// Value to set, text to find or new property name.
-    value: String,
-    with: String,
-    log: Vec<String>,
-    sub_name: String,
-    sub_description: String,
-    sub_structure: String,
-    sub_pages: BTreeSet<u64>,
-    new_option: String,
-    comment: String,
-    pdf: bool,
-    compact: bool,
-    result: Option<verify::Verification>,
-    repaired: Vec<String>,
-}
-
-enum Action {
-    Open(String),
-    Goto(usize, u64),
-    Notify(String),
-    Extract,
-    Insert,
-    OpenArchive,
-    Archive,
-    Batch(Vec<String>),
-}
-
-fn scan(folder: &str, verify: bool) -> Vec<Entry> {
-    fs::files_in(folder, projects::is_project_file).into_iter().map(|p| Entry::load(&p, verify.then_some(openecraft_analysis::checked_analysis as verify::Analyse))).collect()
-}
-
-fn severity_icon(ui: &egui::Ui, s: Severity) -> RichText {
-    match s {
-        Severity::Error => RichText::new("⛔").color(crate::style::error()),
-        Severity::Warning => RichText::new("⚠").color(Color32::from_rgb(220, 160, 0)),
-        Severity::Info => RichText::new("ℹ").color(ui.visuals().weak_text_color()),
-    }
-}
+pub(crate) use openecraft_panes::app::projects_ui::*;
 
 impl App {
     pub(super) fn projects_pane(&mut self, ui: &mut egui::Ui) {
@@ -139,7 +54,7 @@ impl App {
             Some(Action::OpenArchive) => self.io.open(ctx, Purpose::Project),
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
-                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_formats::pdf::document_with), compact: st.compact };
+                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact };
                 let reports: Vec<_> = self.plugins.reports().cloned().collect();
                 let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
                 let packed = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok()).map(|f| f.archive_with(&self.session.prj, &opts, reports.clone()));
@@ -342,7 +257,7 @@ impl App {
                 }
                 continue;
             }
-            match b.apply_on_disk(&path, &date, true, Some((openecraft_formats::pdf::document_with, openecraft_analysis::reports::builtin()))) {
+            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, openecraft_analysis::reports::builtin()))) {
                 Ok((c, Some(entry))) => {
                     log.push(tr_fmt!("{}: {} changes saved", name, c.len()));
                     self.projects_ui.db.upsert(entry);

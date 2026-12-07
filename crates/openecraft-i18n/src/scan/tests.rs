@@ -10,8 +10,12 @@ fn members_map_to_areas() {
     assert_eq!(area_of_member("crates/openecraft-ui"), "ui");
     assert_eq!(area_of_member("parts-server"), "parts");
     assert_eq!(area_of_member("parts-manager"), "parts");
+    assert_eq!(area_of_member("crates/openecraft-design"), "core");
+    assert_eq!(area_of_member("crates/openecraft-panes"), "editor");
+    assert_eq!(area_of_member("crates/openecraft-unknown"), "");
+    // Every member has an area of its own: a new crate is added to a list of `scan.rs`.
     for member in members(&workspace_root()) {
-        assert!(AREAS.contains(&area_of_member(&member)), "{member}");
+        assert!(AREAS.contains(&area_of_member(&member)), "{member} has no catalog area (add it to a list in scan.rs)");
     }
 }
 
@@ -40,9 +44,9 @@ fn symbol_names_are_found_in_symbol_files() {
     let src = r#"lib.push(def("coil", "Relay coil", C::Coils, "K", MAIN)); ("pot_l1", "L1", "L1")"#;
     assert_eq!(texts_in_source(src, true), ["Relay coil", "L1"]);
     assert!(texts_in_source(src, false).is_empty());
-    assert!(is_symbol_file(Path::new("crates/openecraft-core/src/symbols.rs")));
-    assert!(is_symbol_file(Path::new("crates/openecraft-core/src/symbols/iec.rs")));
-    assert!(!is_symbol_file(Path::new("crates/openecraft-core/src/model.rs")));
+    assert!(is_symbol_file(Path::new("crates/openecraft-model/src/symbols.rs")));
+    assert!(is_symbol_file(Path::new("crates/openecraft-model/src/symbols/iec.rs")));
+    assert!(!is_symbol_file(Path::new("crates/openecraft-model/src/model.rs")));
 }
 
 #[test]

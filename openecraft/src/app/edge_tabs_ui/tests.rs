@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use crate::dock::PeekInput;
 use eframe::Storage as _;
 
 fn app() -> (App, egui::Context) {

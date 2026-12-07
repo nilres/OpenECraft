@@ -2,6 +2,10 @@
 //! programs, drilling / milling / punching strategies, copper bars, the enclosure
 //! configurator, the hand-off of jobs to the machines and the production feedback.
 
+use openecraft_core::manufacturing::machines::ToolExt;
+use openecraft_core::manufacturing::bars::CopperBarExt;
+use openecraft_core::panel::EnclosureExt;
+use openecraft_core::production::SheetExt;
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Registry, Table};

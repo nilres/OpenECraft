@@ -23,6 +23,11 @@ openecraft-edz = { path = "../crates/openecraft-edz" }
 openecraft-scan = { path = "../crates/openecraft-scan" }
 openecraft-parts = { path = "../crates/openecraft-parts" }
 openecraft-i18n = { path = "../crates/openecraft-i18n" }
+openecraft-kicad = { path = "../crates/openecraft-kicad" }
+openecraft-dxf = { path = "../crates/openecraft-dxf" }
+openecraft-integration = { path = "../crates/openecraft-integration" }
+openecraft-pdf = { path = "../crates/openecraft-pdf" }
+openecraft-dwg = { path = "../crates/openecraft-dwg" }
 
 [dev-dependencies]
 sevenz-rust2 = { version = "0.24", default-features = false, features = ["compress"] }

@@ -92,6 +92,18 @@ peut être dessiné plus grand ou plus petit : **Échelle** dans ses propriété
 `update_symbol` avec `scale`, 0,1 à 10) met à l'échelle ses graphiques et ses points de
 connexion, tandis que ses textes gardent leur taille, afin que les symboles importés
 s'accordent au dessin ; les fils à ses points de connexion suivent.
+Un symbole placé peut être **remplacé** par un autre symbole de la bibliothèque
+(`update_symbol` avec `symbol` ; dans l'éditeur depuis le volet *Commandes de plugin*) :
+son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
+fonction, les désignations de ses points de connexion, les propriétés placées et les
+articles restent, et les fils à ses points de connexion suivent ceux du nouveau symbole
+dans leur ordre. Un symbole de la bibliothèque prend l'échelle de l'ancien, sauf si sa
+clé en donne une autre (`user:x@0.5`). Les points de connexion que le nouveau symbole
+n'a pas laissent leurs fils ouverts ; une définition de fonction qui ne convient pas au
+nouveau symbole est supprimée. Les potentiels, points d'interruption, jonctions et
+graphiques ne sont échangés qu'avec des symboles de leur propre type, car leur
+désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le propre
+symbole de bibliothèque manque ne sont pas échangés.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,

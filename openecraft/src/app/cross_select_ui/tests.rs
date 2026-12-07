@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use crate::panel_ui::View;
+use openecraft_core::cross_select::LayoutPick;
+use std::collections::BTreeSet;
 use openecraft_core::panel;
 
 /// The editor with the demo project open and analysed.
@@ -221,7 +225,7 @@ fn a_bom_line_selects_its_device_in_the_page_and_the_layout() {
     let (mut app, _ctx) = app();
     let (page, sym, item) = placed_main(&app);
     let tag = tag_of(&app, page, sym);
-    let bom = openecraft_core::integration::bom(&app.session.prj, &app.session.analysis);
+    let bom = openecraft_integration::integration::bom(&app.session.prj, &app.session.analysis);
     let line = bom.iter().position(|l| l.devices.first() == Some(&tag)).expect("a line of the device");
     app.session.page = page;
     app.probe_bom_line(line);

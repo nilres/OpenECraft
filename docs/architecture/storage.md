@@ -14,8 +14,8 @@ Plant A/
   project.json               the index: layout version, page order, small project-wide fields
   pages/                     per page its engineering file (`17.json`: symbols, wires, definition points, texts,
                              one object per line) and, when the page has drawn content, its graphics file
-                             (`17.graphics.json`: lines and shapes, dimensions, pictures, the document of a
-                             document page)
+                             (`17.graphics.json`: lines and shapes, dimensions, pictures, reference
+                             drawings, the document of a document page)
   data/                      records (devices, cables, terminal strips, …) grouped 16 of a kind per file by a key
                              that follows from the ID; one file per part, in a folder per manufacturer;
                              `clients/<n>.json`, one file per client number; one file per area of the project-wide
@@ -185,7 +185,7 @@ are generated, and their user data sits on definition points of the page ([domai
 
 | Part | Design |
 | --- | --- |
-| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, texts, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines and shapes, dimensions, pictures, the document of a document page, see "Engineering and graphics of a page" below |
+| Pages | Engineering file `pages/<id>.json` (`pages/0.17.json`): the page's own properties, then its symbols, wires, texts, definition points, structure and macro boxes, one property per line; everything a check, report or connection reads. Graphics file `pages/<id>.graphics.json`, only when the page has any: lines and shapes, dimensions, pictures, reference drawings, the document of a document page, see "Engineering and graphics of a page" below |
 | Records | Grouped 16 of a kind per file by default (a project setting per kind: 1, 16, 64 or 256), by kind blocks: aligned blocks of IDs reserved for the kind from the client's counter ([plan 3.25](../roadmap/plans/3-25-readable-files.md#grouping-key-open)); a file is named by its range (`data/devices/0.0-15.json`) and is a JSON object keyed by ID, one property per line. A record changes file only by the size rule (one above 64 KB gets a file of its own, named by its ID, and goes back below 48 KB) or a relayout of its kind. Parts have one file each, `data/parts/<prefix>/<rest of the number>.json`, the same file as in the parts library: the part number is written exactly in the file, and the file name is only a safe form of it |
 | Project-wide data | One file per area (`data/<area>.json`): settings, numbering, forms in use |
 | Properties | A JSON object per object, keyed by property ID, in a fixed order; empty means not set, so inherited values still apply |
@@ -208,7 +208,7 @@ readers of each `Page` field in `netlist`, `analysis`, the checks, the reports, 
 | `symbols`, `wires`, `junctions`, `conn_defs`, `cable_defs`, `structure_boxes`, `macro_boxes`, `moved_lines` | netlist, checks, reports, references, functions, device boxes | Engineering |
 | `texts` | reports (path function texts, `text::function_text`), checks (the translations check counts every text) | Engineering, against the plan's table |
 | `extra` (fields of a newer version) | unknown | Engineering |
-| `shapes`, `dimensions`, `images`, `document` | none | Graphics |
+| `shapes`, `dimensions`, `images`, `ref_drawings`, `document` | none | Graphics |
 
 Free texts stay in the page file: the check of the translations reads the text of every one, and a path function
 text gives the functions of its column their function text. The revision marks (`revision::pending`, a query of the
