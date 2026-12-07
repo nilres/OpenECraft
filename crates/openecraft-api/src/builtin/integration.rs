@@ -6,8 +6,8 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
-use openecraft_core::integration::{self, Profile, Unplaced};
-use openecraft_core::kicad;
+use openecraft_integration::integration::{self, Profile, Unplaced};
+use openecraft_kicad::kicad;
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};

@@ -2,6 +2,8 @@
 //! entries. The derived data they read is [`openecraft_core::analysis::Analysis`], the project
 //! checks are in [`crate::checks`].
 
+use openecraft_core::production::SheetExt;
+use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::ext::{ReadsFn, Report};
 use openecraft_core::report_queries::{Area, Reader};

@@ -6,7 +6,7 @@
 
 use super::{in_layout, in_schematic, LayoutPick};
 use crate::analysis::Analysis;
-use crate::integration::BomLine;
+use crate::cross_select::BomLine;
 use crate::model::Project;
 use crate::plc;
 use std::collections::BTreeSet;

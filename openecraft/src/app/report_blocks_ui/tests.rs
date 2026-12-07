@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use crate::session::Session;
+use openecraft_core::engine::Origin;
+use openecraft_core::report_blocks::{self, ReportBlock};
 
 #[test]
 fn the_pane_lists_blocks_without_writing() {

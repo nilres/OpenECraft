@@ -1,21 +1,8 @@
-//! Numbering dialogs: device tags (format, start, scope, preview) and pages.
-
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering, DEVICE_FORMATS};
+use openecraft_core::numbering::{self, DEVICE_FORMATS};
 use egui::RichText;
-
-#[derive(Default)]
-pub struct NumberingUi {
-    pub show_devices: bool,
-    pub show_pages: bool,
-    devices: DeviceNumbering,
-    pages: PageNumbering,
-    /// Only the current page instead of the whole project.
-    current_page: bool,
-    /// Letters filter as typed (`K, Q`).
-    letters: String,
-}
+pub(crate) use openecraft_panes::app::numbering_ui::*;
 
 impl App {
     pub(super) fn numbering_windows(&mut self, ctx: &egui::Context) {

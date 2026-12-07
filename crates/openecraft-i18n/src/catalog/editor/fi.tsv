@@ -48,6 +48,7 @@
 3D view in new window	3D-näkymä uudessa ikkunassa
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
+A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Toisen alan DXF- tai DWG-tiedosto piirustuksen alla: linkitetty tiedostoonsa, tallennettu upotettuna kopiona, sijoitettu origonsa mukaan
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Lähtötaso tallentaa koko projektin (sivut, laitteet, osat, asetukset). Revision vapauttaminen tallentaa lähtötason.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadissa suunniteltu piirilevy laitelaatikkona, jossa on liitäntäpiste jokaiselle sen liittimien nastalle, sen netlistan perusteella
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
@@ -907,6 +908,7 @@ Extend guides to canvas edges	Jatka apuviivat piirtoalueen reunoihin
 Extras	Lisätoiminnot
 FOR APPROVAL	HYVÄKSYTTÄVÄNÄ
 Facing	Suunta
+Faded	Vaalennus
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Tuulettimet, suodattimet, kaapeliläpiviennit, valaisimet, kahvat: valitse yksi ja napsauta sitten sen paikkaa
 Fastening hardware in the bill of materials	Kiinnitystarvikkeet osaluettelossa
 Fault	Vika
@@ -1250,6 +1252,7 @@ Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
 Layer {}	Taso {}
 Layer: {}	Taso: {}
+Layers ({})	Tasot ({})
 Layers of graphics, texts, dimensions and images	Grafiikan, tekstien, mitoitusten ja kuvien tasot
 Laying in rooms	Asennus tiloissa
 Laying out the wires, cables and tubes…	Johtoja, kaapeleita ja putkia asetellaan…
@@ -1297,6 +1300,7 @@ Line width	Viivan paksuus
 Line-up	Rivitys
 Line-up and cable passages	Rivitys ja kaapelin läpivientiaukot
 Linked data	Linkitetyt tiedot
+Linked file	Linkitetty tiedosto
 Linked to this request	Linkitetty tähän pyyntöön
 Links between buildings	Rakennusten väliset yhteydet
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit
@@ -1384,6 +1388,7 @@ Middle	Keskellä
 Middle button	Keskipainike
 Middle of the PV array in the floor plan of the building	Aurinkopaneelikentän keskikohta rakennuksen pohjapiirroksessa
 Middle of the PV array in the plant	Aurinkopaneelikentän keskikohta laitoksessa
+Millimetres of the drawing per millimetre of the page	Piirustuksen millimetrit sivun millimetriä kohti
 Min. bend radius	Pienin taivutussäde
 Minimize	Pienennä
 Minimize the ribbon	Pienennä valintanauha
@@ -1720,6 +1725,9 @@ Ordinary cable	Tavallinen kaapeli
 Orientation	Suunta
 Origin	Alkuperä
 Origin of the plant	Laitoksen origo
+Origin x	Origo x
+Origin y	Origo y
+Origin z	Origo z
 Other service (OpenAI compatible)	Muu palvelu (OpenAI-yhteensopiva)
 Other values ({})	Muut arvot ({})
 Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen sijoituskuvasta tai muiden kaappirivien viereen
@@ -1922,6 +1930,7 @@ Previous wire	Edellinen johto
 Print	Tulosta
 Print all pages…	Tulosta kaikki sivut…
 Print current page…	Tulosta nykyinen sivu…
+Printed	Tulostetaan
 Printing and export	Tulostus ja vienti
 Printing failed: {}	Tulostus epäonnistui: {}
 Priority	Prioriteetti
@@ -1968,6 +1977,7 @@ Put the pane back into the main window	Palauta ruutu pääikkunaan
 Put the pane back into the workspace	Palauta ruutu työtilaan
 Puts a pane hidden to an edge back into the workspace	Palauttaa reunaan piilotetun ruudun työtilaan
 Puts every device of the simulation back to rest and its time to zero	Palauttaa simulaation jokaisen laitteen lepotilaan ja sen ajan nollaan
+Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Sijoittaa toisen alan DXF- / DWG-piirustuksen sivun alle, linkitettynä tiedostoonsa ja sijoitettuna origonsa mukaan sivun mittakaavassa; sen elementtejä ei voi muokata
 Puts the page back into the main window	Palauttaa sivun pääikkunaan
 Puts the project into the folder it was opened from	Tallentaa projektin kansioon, josta se avattiin
 Quick guide	Pikaopas
@@ -1981,7 +1991,12 @@ Read a file of the other system (CSV or JSON) and review the changes	Lue toisen 
 Readdress card	Osoita kortti uudelleen
 Reading the folder…	Luetaan kansiota…
 Reading the parts file	Luetaan osatiedostoa
+Reading the reference drawing failed: {}	Viitepiirustuksen lukeminen epäonnistui: {}
+Reading the reference drawings	Luetaan viitepiirustuksia
 Reading {}	Luetaan {}
+Reads a new revision from another file and links that file	Lukee uuden version toisesta tiedostosta ja linkittää sen tiedoston
+Reads the linked file again: placement and the layers switched stay	Lukee linkitetyn tiedoston uudelleen: sijoitus ja vaihdetut tasot säilyvät
+Reads the linked files of the reference drawings again; placement and the layers switched stay	Lukee viitepiirustusten linkitetyt tiedostot uudelleen; sijoitus ja vaihdetut tasot säilyvät
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Todellinen pituus sivun millimetriä kohden, esim. 10 piirustukselle 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Todellinen pituus sivun millimetriä kohden: muotojen koot näytetään siinä, uudet mitoitukset mittaavat siinä
 Real time	Reaaliaika
@@ -1994,11 +2009,18 @@ Record	Tallenna näppäin
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Tallenna: tee ele näkyviin tulevassa kentässä, halutessasi muokkausnäppäin painettuna (Esc peruuttaa). Lisää säilyttää nykyiset eleet. Hiiren oikea painike valintatyökalussa avaa pikavalikon.
 Recorded values (CSV)	Tallennetut arvot (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: muutettava · Greenline: muutettu toteutuksen mukaan
+Reference drawing {} placed: {} drawing elements	Viitepiirustus {} sijoitettu: {} piirustuselementtiä
+Reference drawing {} placed: {} drawing elements (not shown: {})	Viitepiirustus {} sijoitettu: {} piirustuselementtiä (ei näytetä: {})
+Reference drawing {} read again: {} drawing elements	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä
+Reference drawing {} read again: {} drawing elements (not shown: {})	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä (ei näytetä: {})
+Reference drawings	Viitepiirustukset
+Reference drawing…	Viitepiirustus…
 Reference point	Vertailupiste
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Vertailupiste sijoitettu kohtaan x {} m, z {} m; anna sen koordinaatit Rakennukset-paneelissa
 Refresh example catalog parts (GEN.*)	Päivitä esimerkkiluettelon osat (GEN.*)
 Rejected and closed ones too	Myös hylätyt ja suljetut
 Relative column width	Suhteellinen sarakeleveys
+Relative to the project folder where the file lies in it or beside it	Suhteessa projektikansioon, kun tiedosto on siinä tai sen vieressä
 Release	Vapauta
 Release all	Vapauta kaikki
 Release page	Julkaisun sivu
@@ -2013,6 +2035,8 @@ Released revisions, baselines, comments, markup, approvals and change requests o
 Releases all locks; the project stays open as a local copy	Vapauttaa kaikki lukitukset; projekti pysyy avoinna paikallisena kopiona
 Releasing…	Vapautetaan…
 Reload	Lataa uudelleen
+Reload from…	Lataa uudelleen kohteesta…
+Reload reference drawings	Lataa viitepiirustukset uudelleen
 Remove all control points	Poista kaikki ohjauspisteet
 Remove control point	Poista ohjauspiste
 Remove from cable	Poista kaapelista
@@ -2234,6 +2258,7 @@ Saving the project access…	Tallennetaan projektin käyttöoikeuksia…
 Saving the properties of {}…	Tallennetaan projektin {} ominaisuuksia…
 Saving the sign-in on this device…	Tallennetaan kirjautumista tälle laitteelle…
 Saving to the project server…	Tallennetaan projektipalvelimelle…
+Scale 1 :	Mittakaava 1 :
 Schematic crosshair	Kaavion ristikkokohdistin
 Scheme	Malli
 Scheme name	Mallin nimi
@@ -2588,6 +2613,8 @@ The items selected on the page go along with the request	Sivulla valitut kohteet
 The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
+The linked file changed since it was read	Linkitetty tiedosto on muuttunut lukemisen jälkeen
+The linked file is not found; the embedded copy is drawn	Linkitettyä tiedostoa ei löydy; upotettu kopio piirretään
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
 The lock was refused	Lukitus evättiin
 The logo is fitted into this area keeping its aspect ratio	Logo sovitetaan tälle alueelle kuvasuhde säilyttäen
@@ -2626,6 +2653,7 @@ The project check	Projektin tarkistus
 The project data is locked by {}: the properties cannot be changed now.	Projektin tiedot on lukinnut {}: ominaisuuksia ei voi nyt muuttaa.
 The project database needs the desktop version: the browser cannot search folders.	Projektitietokanta vaatii työpöytäversion: selain ei voi hakea kansioista.
 The project folder has a new project ID	Projektikansiolla on uusi projektitunnus
+The project has no reference drawings	Projektissa ei ole viitepiirustuksia
 The project is being saved.	Projektia tallennetaan.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Projekti on taas auki projektipalvelimella (uusi istunto). Muutoksesi säilyvät ja lukitaan tarvittaessa uudelleen.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Projekti on taas auki projektipalvelimella. Toinen käyttäjä muutti sillä välin: {}. Oma versiosi säilyy Projektipalvelin-paneelissa.
@@ -2829,6 +2857,7 @@ When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
 Where it is on its way; drag to put it there by hand	Missä kohdassa matkaa se on; aseta se käsin vetämällä
 Where neither wire has a termination chosen for it	Kun kummallekaan johtimelle ei ole valittu päätettä
+Where the drawing's origin lies	Missä piirustuksen origo sijaitsee
 Where the point is in the plant; y: its height above the ground level of the plant	Missä piste on laitoksessa; y: sen korkeus laitoksen maanpinnan yläpuolella
 Where the roof was clicked in the 3D view	Kohta, jossa kattoa napsautettiin 3D-näkymässä
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Mistä laitteen rakenne tulee: symbolia ympäröivää rakennetta vastaavat aspektit peritään ja ne muuttuvat, kun symboli siirretään rakennelaatikkoon tai siitä pois; muut aspektit ovat laitteen omia ja säilyvät.

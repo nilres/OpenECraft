@@ -74,7 +74,7 @@ fn protections_fixings_ends_and_parts() {
     let h = &s.project().unwrap().harnesses[0];
     assert_eq!((h.protections.len(), h.fixings.len(), h.ends.len(), h.parts.len()), (1, 1, 1, 1));
     // The KBL export carries them.
-    let kbl = openecraft_core::kbl::export(s.project().unwrap(), &openecraft_analysis::checked_analysis(s.project().unwrap()), None).unwrap();
+    let kbl = openecraft_harness_formats::kbl::export(s.project().unwrap(), &openecraft_analysis::checked_analysis(s.project().unwrap()), None).unwrap();
     assert!(kbl.contains("<Part_number>NW10</Part_number>") && kbl.contains("<Part_number>RING-M4</Part_number>") && kbl.contains("<Co_pack_occurrence "));
     for (cmd, args) in [
         ("set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "remove": true })),

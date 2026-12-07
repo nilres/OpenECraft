@@ -108,6 +108,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	표의 셀을 변경합니다: 장치 태그, 기능 텍스트, 설명, 부품, 전선 번호, 색상, 단면적, 케이블, 심선, 단자대, 단자
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	실의 문 또는 창을 변경합니다: 열림 방식(왼쪽 또는 오른쪽 경첩, 안쪽 또는 바깥쪽으로 열림, 또는 미닫이), 벽을 따른 위치, 크기와 창대
 Changes a placed symbol; when it moves, connected wire ends follow	배치된 심볼을 변경합니다. 심볼을 이동하면 연결된 전선 끝이 따라갑니다
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	참조 도면을 변경합니다: 이름, 연결된 파일, 배치(원점, 배율, 각도), 흐리게 그리는 정도, 표시 및 인쇄할 레이어
 Changes a text (only the given properties)	텍스트를 변경합니다(지정한 속성만)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	건물의 접지극을 변경합니다: 위치, 길이, 벽과의 거리, 깊이, 메시, 부품 또는 부스바; 이름을 바꾸거나 삭제합니다
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	단종 예정 또는 단종된 부품을 사용하는 장치를 후속 부품으로 전환합니다(후속 부품은 프로젝트 부품이어야 함)
@@ -356,6 +357,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	페이지의 단선 심볼에 대해 그 다음의 새 페이지에 복선 회로도(전력 심볼, 도체, 접촉기 코일)를 생성합니다
 Generates the program of the busbar machine: cuts, punched holes and bends	부스바 가공기 프로그램(절단, 펀칭 구멍 및 굽힘)을 생성합니다
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
+Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
@@ -436,6 +438,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
 Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
+Layers not to print, separated by commas (* for all)	인쇄하지 않을 레이어, 쉼표로 구분(* 는 모두)
+Layers to hide, separated by commas (* for all)	숨길 레이어, 쉼표로 구분(* 는 모두)
+Layers to print, separated by commas (* for all)	인쇄할 레이어, 쉼표로 구분(* 는 모두)
+Layers to show, separated by commas (* for all)	표시할 레이어, 쉼표로 구분(* 는 모두)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	양문형 도어의 날개: 왼쪽부터의 폭(예: 275 + 525, 폭 뒤에 left 또는 right로 경첩 지정) 또는 같은 폭 날개의 개수. 비우거나 1이면 한 날개
 Left edge from the left end of the wall (seen from inside) in mm	벽 왼쪽 끝에서 왼쪽 가장자리까지(안쪽에서 볼 때), mm
 Left edge in mm	왼쪽 가장자리(mm)
@@ -455,6 +461,7 @@ Library id or customer rule set name to no longer verify against	더 이상 검�
 Library id or customer rule set name to verify against	검증 기준으로 사용할 라이브러리 ID 또는 고객 규칙 세트 이름
 Line in the source language	원본 언어의 줄
 Line-to-line voltage in V	선간 전압(V)
+Linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	유체 장치를 이를 작동하거나 감시하는 전기 장치와 연결합니다(연결을 교체)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 연결된 장치 간에 기능 텍스트를 복사합니다
 List the busbar systems in the duct and rail totals too	덕트 및 레일 합계에 부스바 시스템도 나열
@@ -495,6 +502,7 @@ Lists the project options that show or hide model content	모델 내용을 표�
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	플러그인의 지시문 목록: 매개변수가 있는 AI 어시스턴트용 작업
 Lists the properties of an object with their values and where they come from	개체의 속성을 값 및 출처와 함께 나열합니다
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	속성 정의(기본 제공 및 사용자 정의)를 개체 클래스, 그룹, 유형 및 단위와 함께 나열합니다
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	페이지와 층의 참조 도면(다른 공종의 DXF / DWG)을 배치 및 레이어와 함께 나열합니다
 Lists the report blocks with their report, scheme, groups and generated pages	보고서, 스키마, 그룹 및 생성된 페이지와 함께 보고서 블록을 나열합니다
 Lists the report schemes (named report forms) with their settings	설정과 함께 보고서 스키마(이름이 지정된 보고서 양식)를 나열합니다
 Lists the reports (built-in and of plugins): name for report and title	보고서(기본 제공 및 플러그인)를 나열합니다: report에 사용할 이름과 제목
@@ -551,6 +559,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	건물 평면도에서 태양광 어레이의 중심 (지상형: 설비 안), z (mm)
 Milling feed, mm/min	밀링 이송(mm/min)
 Mirror the symbol	심볼 대칭
+Modification time of the linked file, seconds since 1970	연결된 파일의 수정 시간, 1970년부터의 초
 Motions of the simulation	시뮬레이션의 모션
 Mounting height above the floor in mm (default: that of the part)	바닥에서의 설치 높이 mm(기본값: 부품의 높이)
 Mounting plane: its name or its number in the cabinet (1 is the first)	장착면: 이름 또는 외함 내 번호(1이 첫 번째)
@@ -626,6 +635,7 @@ No planned device {}	계획된 장치 {}이(가) 없습니다
 No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
+No reference drawing {}	참조 도면 {}이(가) 없습니다
 No routed item {}	배선 경로가 지정된 항목 {} 없음
 No routed wire {} – {}	배선 경로가 지정된 전선 {} – {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
@@ -685,6 +695,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
 Only this part number	이 부품 번호만
+Only those of this page	이 페이지의 것만
 Only wire, cable or tube	wire, cable 또는 tube만
 Only wires with this state: open, wired, changed or problem	이 상태의 전선만: open, wired, changed 또는 problem
 Opaque background in the paper colour	용지 색상의 불투명 배경
@@ -818,6 +829,7 @@ Property key	속성 키
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5\"})
 Put in front of the numbers, e.g. W	번호 앞에 붙는 문자(예: W)
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	회로도의 장치를 외함에 넣습니다(취부판, 그 위의 레일 또는 문): 크기는 부품에서 가져오고 맞는 레일에 장착합니다. 이전에 다른 곳에 배치된 경우 이동합니다
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	다른 공종의 도면을 DXF 텍스트로 주어 페이지 또는 층 아래에 참조 도면으로 놓습니다(add_reference_drawing 도구는 DXF 또는 DWG 파일에서 읽습니다)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	보호 장치용 콘센트, 스위치, 조명, 발열체, 정션 박스 또는 기기 연결 박스를 설비의 한 지점에서 방에 배치하고(천장 조명은 그곳 천장에, 나머지는 설치 높이에서 가장 가까운 벽에, 방 밖에서는 가장 가까운 벽의 바깥쪽에) 회로도에도 추가합니다: 회로의 설비 페이지에 앞의 장치 또는 지정한 장치에서 오는 케이블과 함께 새 장치를 만듭니다. 보호 장치 없이는 방에만 배치합니다(데이터 및 안테나 콘센트, 연기 감지기)
 Quantity per end (default 1)	끝당 수량(기본값 1)
 R/X ratio of the supply impedance	전원 임피던스의 R/X 비
@@ -828,6 +840,7 @@ Rated current of the supply in A (0: not limited)	전원 공급의 정격 전류
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	전원을 공급하는 변압기의 정격 용량(kVA, 0: 없음, 단락 전류가 지정됨)
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
 Rear left corner of the line-up in mm, towards the front	열 배치의 왼쪽 뒤 모서리(mm), 앞쪽 방향
+Reference drawing: its id, or its name if no other has it	참조 도면: 해당 ID, 같은 이름이 다른 곳에 없으면 이름
 Relative humidity of the ambient air in % (0: no condensation check)	주위 공기의 상대 습도(%, 0: 결로 검사 안 함)
 Release instead of freeze	고정 대신 고정 해제
 Released pages keep their names: {}	릴리스된 페이지는 이름을 유지합니다: {}
@@ -846,6 +859,7 @@ Removes a parameter or formula of the template	템플릿의 매개 변수 또는
 Removes a planned device from a segment	세그먼트에서 계획된 장치를 제거합니다
 Removes a project function definition; its symbols go back to their built-in one	프로젝트 기능 정의를 제거합니다. 해당 심볼은 기본 제공 정의로 되돌아갑니다
 Removes a project option; its content stays in the project	프로젝트 옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
+Removes a reference drawing from its page or level	참조 도면을 해당 페이지 또는 층에서 제거합니다
 Removes a report block; the pages it generated stay	보고서 블록을 제거합니다. 생성된 페이지는 유지됩니다
 Removes a routing path or reservation	배선 경로 또는 예약을 제거합니다
 Removes a segment with everything below it	세그먼트와 그 아래의 모든 항목을 제거합니다
@@ -863,6 +877,7 @@ Renames the station	스테이션 이름을 바꿉니다
 Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	프로젝트 전체의 자유 텍스트, 기능 텍스트, 페이지, 장치 및 케이블 설명에서 텍스트를 바꿉니다. 릴리스된 페이지는 그대로 유지됩니다
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	참조 도면의 도면을 DXF 텍스트로 주어진 새 판으로 교체합니다: 배치와 전환한 레이어는 유지됩니다(reload_reference_drawings 도구는 연결된 파일을 읽습니다)
 Report blocks and report schemes	보고서 블록 및 보고서 스키마
 Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
@@ -895,6 +910,7 @@ Saves items of an enclosure as a 3D macro of the project	외함의 항목을 프
 Saves the planned devices of a segment as a template	세그먼트의 계획된 장치를 템플릿으로 저장합니다
 Saves the properties placed at a symbol as a placement scheme	심볼에 배치된 속성을 배치 스키마로 저장합니다
 Saw cut	톱 절단폭
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	배율 1 : n: 페이지 1밀리미터당 도면의 밀리미터 수(층 아래에서는 1)
 Second port as station:port	station:port 형식의 두 번째 포트
 Seconds for the whole way (default: 1)	전체 이동 경로에 걸리는 시간(초, 기본값: 1)
 Segment path, e.g. Plant/Area 1	세그먼트 경로(예: Plant/Area 1)
@@ -974,6 +990,7 @@ Simulation: voltages and currents	시뮬레이션: 전압 및 전류
 Single-line diagrams	단선도
 Single-line pages and their multi-line counterparts	단선 페이지 및 해당 복선 페이지
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	기호 라이브러리 기호의 크기 배율 (1 = 그린 대로). 텍스트 크기는 유지되고 연결된 전선 끝이 따라갑니다
+Size of the linked file in bytes	연결된 파일의 크기(바이트)
 Slot number	슬롯 번호
 Smallest bend radius in mm	최소 굽힘 반경(mm)
 Smallest distance in mm	최소 거리(mm)
@@ -1052,13 +1069,16 @@ The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cycle time has to be between 1 and 10000 ms	사이클 타임은 1에서 10000 ms 사이여야 합니다
 The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
+The drawing as DXF text	DXF 텍스트로서의 도면
 The end: from or to	끝: from 또는 to
 The feedback (CSV with header or JSON)	피드백(머리글이 있는 CSV 또는 JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	새 판을 읽은 파일, 대신 연결할 파일(기본값: 연결된 파일 유지)
 The first page number must not be negative	첫 페이지 번호는 음수일 수 없습니다
 The format xlsx needs a path	xlsx 형식에는 경로가 필요합니다
 The items would leave the page	항목이 페이지 밖으로 나갑니다
 The length must not be negative	길이는 음수일 수 없습니다
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
+The linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
 The message text, kept for the list of accepted messages	승인된 메시지 목록에 보관되는 메시지 텍스트
 The name must not be empty	이름은 비워 둘 수 없습니다
 The number of copies must be between 1 and 100	복사본 수는 1에서 100 사이여야 합니다
@@ -1070,6 +1090,7 @@ The plugin program did not answer within {} s and was stopped	플러그인 프�
 The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {}
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
+The reference drawing {} has no layer {}	참조 도면 {}에 레이어 {}이(가) 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어야 합니다
@@ -1095,6 +1116,7 @@ Top edge in the coordinates of the face it is parallel to, mm	평행한 면의 �
 Top edge on the face in mm	면에서의 위쪽 가장자리(mm)
 Top edge on the mounting plate in mm	장착 플레이트 위의 위쪽 가장자리(mm)
 Translated line	번역된 줄
+Turn about the origin in degrees, counter-clockwise	원점을 중심으로 한 회전 각도(도), 시계 반대 방향
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	수직축 기준 회전 각도(도), 위에서 볼 때 시계 반대 방향(90: 전면이 오른쪽을 향함)
 Two wires at a connection point share a twin ferrule	연결 지점의 두 전선이 이중 페룰 하나를 공유합니다
 Unit, e.g. A	단위(예: A)
@@ -1182,6 +1204,8 @@ Voltage, e.g. 400 V AC	전압(예: 400 V AC)
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
 What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	접점 이미지를 그리는 위치: symbol(심볼 아래, 기본값) 또는 bottom(페이지 아래쪽)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	도면의 원점이 있는 위치: x, 페이지(층 아래에서는 건물)의 mm 단위
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	도면의 원점이 있는 위치: y, 페이지의 mm 단위, 아래쪽(층 아래에서는 건물의 z)
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
@@ -1286,6 +1310,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is the source language	{}은(는) 원본 언어입니다
 {} must be at least {}	{}은(는) {} 이상이어야 합니다
 {} must be between {} and {}	{}은(는) {}에서 {} 사이여야 합니다
+{} names several reference drawings; give its id	{}은(는) 여러 참조 도면을 가리킵니다. ID를 지정하세요
 {} of job {} changed since the hand-off	작업 {1}의 {0}이(가) 인계 이후 변경되었습니다
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
 {} would stand outside the room {}	{}이(가) 방 {} 밖에 놓이게 됩니다

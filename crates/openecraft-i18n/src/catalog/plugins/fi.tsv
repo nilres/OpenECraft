@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Muuttaa taulukon solua: laitetunnus, toimintoteksti, kuvaus, osa; johtonumero, väri, poikkipinta-ala, kaapeli, johdin; rima, riviliitin
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Muuttaa huoneen ovea tai ikkunaa: miten se avautuu (saranat vasemmalla tai oikealla, sisään- tai ulospäin, tai liukuva), sen paikan seinällä, koon ja kaiteen korkeuden
 Changes a placed symbol; when it moves, connected wire ends follow	Muuttaa sijoitettua symbolia; kun se siirtyy, liitettyjen johtojen päät seuraavat
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Muuttaa viitepiirustusta: nimeä, linkitettyä tiedostoa, sijoitusta (origo, mittakaava, kulma), kuinka vaaleana se piirretään ja mitkä sen tasoista näytetään ja tulostetaan
 Changes a text (only the given properties)	Muuttaa tekstiä (vain annetut ominaisuudet)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Muuttaa rakennuksen maadoituselektrodia: paikka, pituus, etäisyys seinistä, syvyys, silmä, osa tai kisko; nimeää sen uudelleen tai poistaa sen
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Vaihtaa poistumassa olevia tai valikoimasta poistuneita osia käyttävät laitteet seuraajaosiin (seuraajien on oltava projektin osia)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Luo moninapaisen piirikaavion (tehopiirin symbolit, johtimet, kontaktorien kelat) sivun yksinapaisille symboleille uudelle sivulle sen jälkeen
 Generates the program of the busbar machine: cuts, punched holes and bends	Luo kiskontyöstökoneen ohjelman: leikkaukset, lävistetyt reiät ja taivutukset
 Give a device tag or a part number	Anna laitetunnus tai osanumero
+Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerros
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Antaa rakennukselle ukkossuojauksen tai muuttaa sitä: luokka, alastulojohtimien määrä ja johtimien osa; sieppausjohtimet harjoilla ja taitteilla (silmukka tasakatoilla), alastulojohtimet mittausliitoksin maadoituselektrodeille; tai poistaa sen
 Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden suurin väli, mm (oletus 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Kieli, jolla projektin tekstit on kirjoitettu, esim. en
 Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
 Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
+Layers not to print, separated by commas (* for all)	Tasot, joita ei tulosteta, pilkuilla erotettuina (* kaikille)
+Layers to hide, separated by commas (* for all)	Piilotettavat tasot, pilkuilla erotettuina (* kaikille)
+Layers to print, separated by commas (* for all)	Tulostettavat tasot, pilkuilla erotettuina (* kaikille)
+Layers to show, separated by commas (* for all)	Näytettävät tasot, pilkuilla erotettuina (* kaikille)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Pariovien lehdet: niiden leveydet vasemmalta, esim. 275 + 525 (leveyden perässä left tai right saranaa varten), tai niiden määrä samanlevyisille lehdille; tyhjä tai 1 yhdelle lehdelle
 Left edge from the left end of the wall (seen from inside) in mm	Vasen reuna seinän vasemmasta päästä (sisältä katsottuna), mm
 Left edge in mm	Vasen reuna millimetreinä
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	Kirjaston tunniste tai as
 Library the symbols are listed under (default: KiCad)	Kirjasto, jonka alla symbolit luetellaan (oletus: KiCad)
 Line in the source language	Rivi lähdekielellä
 Line-to-line voltage in V	Pääjännite volteissa
+Linked file, relative to the project folder or absolute	Linkitetty tiedosto, suhteessa projektikansioon tai absoluuttinen
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Linkittää fluidilaitteen sähkölaitteisiin, jotka ohjaavat tai valvovat sitä (korvaa linkit)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit linkitettyjen laitteiden välillä
 List the busbar systems in the duct and rail totals too	Luettele myös kokoojakiskojärjestelmät kourujen ja kiskojen summissa
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Luettelee projektivaih
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Luettelee laajennusten kehotteet: tehtäviä tekoälyavustajalle parametreineen
 Lists the properties of an object with their values and where they come from	Luettelee objektin ominaisuudet sekä niiden arvot ja alkuperän
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Luettelee ominaisuusmäärittelyt (sisäiset ja käyttäjän määrittämät) sekä niiden objektiluokan, ryhmän, tyypin ja yksikön
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Luettelee sivujen ja kerrosten viitepiirustukset (muiden alojen DXF / DWG) sijoituksineen ja tasoineen
 Lists the report blocks with their report, scheme, groups and generated pages	Luettelee raporttilohkot raportteineen, malleineen, ryhmineen ja luotuine sivuineen
 Lists the report schemes (named report forms) with their settings	Luettelee raporttimallit (nimetyt raporttilomakkeet) asetuksineen
 Lists the reports (built-in and of plugins): name for report and title	Luettelee raportit (sisäiset ja laajennusten): nimi komennolle report ja otsikko
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Aurinkopaneelikentän keskikohta rakennuksen pohjapiirroksessa (maa-asennus: laitoksessa), z mm
 Milling feed, mm/min	Jyrsintäsyöttö, mm/min
 Mirror the symbol	Peilaa symboli
+Modification time of the linked file, seconds since 1970	Linkitetyn tiedoston muokkausaika, sekunteja vuodesta 1970
 Motions of the simulation	Simulaation liikkeet
 Mounting height above the floor in mm (default: that of the part)	Asennuskorkeus lattiasta mm (oletus: osan oma)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Asennustaso: sen nimi tai numero kaapissa (1 on ensimmäinen)
@@ -633,6 +642,7 @@ No planned device {}	Suunniteltua laitetta {} ei ole
 No plot frame named {}	Ei piirustuskehystä nimeltä {}
 No potential definition {}	Ei potentiaalin määritystä {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
+No reference drawing {}	Ei viitepiirustusta {}
 No routed item {}	Ei reititettyä kohdetta {}
 No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
 Only these pages (names separated by commas)	Vain nämä sivut (nimet pilkuilla erotettuina)
 Only this part number	Vain tämä osanumero
+Only those of this page	Vain tämän sivun
 Only wire, cable or tube	Vain wire, cable tai tube
 Only wires with this state: open, wired, changed or problem	Vain johdot, joilla on tämä tila: open, wired, changed tai problem
 Opaque background in the paper colour	Peittävä tausta paperin värillä
@@ -826,6 +837,7 @@ Property key	Ominaisuusavain
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ominaisuusavaimet ja arvot, esim. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	Lisätään numeroiden eteen, esim. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sijoittaa kaavion laitteen koteloon (asennuslevylle, sen kiskolle tai oveen): koko sen osasta, napsautettuna kiskolle, johon se mahtuu; aiemmin muualle sijoitettu siirretään
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Sijoittaa toisen alan piirustuksen, annettuna DXF-tekstinä, sivun tai kerroksen alle viitepiirustuksena (työkalu add_reference_drawing lukee sen DXF- tai DWG-tiedostosta)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sijoittaa suojalaitteelle pistorasian, kytkimen, valaisimen, lämmitysvastuksen, jakorasian tai laitteen liitäntärasian tilaan laitoksen pisteeseen (kattovalaisin siellä kattoon, kaikki muu lähimpään seinään asennuskorkeudelleen; tilan ulkopuolella lähimmän seinän ulkopintaan) ja kaavioon: uusi laite ryhmän asennussivulle kaapelilla edellisestä laitteesta tai annetusta laitteesta; ilman suojalaitetta vain tilaan (data- ja antennirasiat, palovaroittimet)
 Quantity per end (default 1)	Määrä päätä kohden (oletus 1)
 R/X ratio of the supply impedance	Syöttöimpedanssin R/X-suhde
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	Syötön mitoitusvirta ampeere
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Syöttävän muuntajan mitoitusteho kVA (0: ei muuntajaa, oikosulkuvirrat on annettu)
 Rear left corner of the line-up in mm, to the right	Kaappirivin vasen takakulma mm, oikealle
 Rear left corner of the line-up in mm, towards the front	Kaappirivin vasen takakulma mm, eteenpäin
+Reference drawing: its id, or its name if no other has it	Viitepiirustus: sen id tai sen nimi, jos millään toisella ei ole sitä
 Relative humidity of the ambient air in % (0: no condensation check)	Ympäröivän ilman suhteellinen kosteus % (0: ei kondensaatiotarkistusta)
 Release instead of freeze	Vapauta lukitsemisen sijaan
 Released pages keep their names: {}	Vapautetut sivut säilyttävät nimensä: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Poistaa mallin parametrin tai kaa
 Removes a planned device from a segment	Poistaa suunnitellun laitteen segmentistä
 Removes a project function definition; its symbols go back to their built-in one	Poistaa projektin toimintomäärittelyn; sen symbolit palaavat sisäiseen määrittelyynsä
 Removes a project option; its content stays in the project	Poistaa projektivaihtoehdon; sen sisältö jää projektiin
+Removes a reference drawing from its page or level	Poistaa viitepiirustuksen sen sivulta tai kerroksesta
 Removes a report block; the pages it generated stay	Poistaa raporttilohkon; sen luomat sivut jäävät
 Removes a routing path or reservation	Poistaa reitityspolun tai varauksen
 Removes a segment with everything below it	Poistaa segmentin ja kaiken sen alla olevan
@@ -871,6 +885,7 @@ Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replacement	Korvaava teksti
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Korvaa tekstiä koko projektin vapaissa teksteissä, toimintoteksteissä sekä sivujen, laitteiden ja kaapelien kuvauksissa; vapautetut sivut säilyvät ennallaan
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Korvaa viitepiirustuksen piirustuksen uudella versiolla, joka annetaan DXF-tekstinä: sijoitus ja vaihdetut tasot säilyvät (työkalu reload_reference_drawings lukee linkitetyt tiedostot)
 Report blocks and report schemes	Raporttilohkot ja raporttimallit
 Report name as shown by list_reports	Raportin nimi sellaisena kuin list_reports sen näyttää
 Report scheme: its filter, sort order and columns	Raporttimalli: sen suodatin, lajittelujärjestys ja sarakkeet
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Tallentaa kotelon kohte
 Saves the planned devices of a segment as a template	Tallentaa segmentin suunnitellut laitteet mallina
 Saves the properties placed at a symbol as a placement scheme	Tallentaa symboliin sijoitetut ominaisuudet sijoitteluskeemaksi
 Saw cut	Sahausrako
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Mittakaava 1 : n: piirustuksen millimetrit sivun millimetriä kohti (1 kerroksen alla)
 Second port as station:port	Toinen portti muodossa asema:portti
 Seconds for the whole way (default: 1)	Koko matkan kesto sekunteina (oletus: 1)
 Segment path, e.g. Plant/Area 1	Segmentin polku, esim. Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Simulaatio: jännitteet ja virrat
 Single-line diagrams	Yksinapaiset kaaviot
 Single-line pages and their multi-line counterparts	Yksinapaiset sivut ja niiden moninapaiset vastineet
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Symbolikirjaston symbolin koko kertoimena (1 = piirretyn kokoinen); sen tekstit säilyttävät kokonsa ja liitettyjen johtojen päät seuraavat
+Size of the linked file in bytes	Linkitetyn tiedoston koko tavuina
 Slot number	Korttipaikan numero
 Smallest bend radius in mm	Pienin taivutussäde millimetreinä
 Smallest distance in mm	Pienin etäisyys mm
@@ -1060,13 +1077,16 @@ The copies would leave the page	Kopiot joutuisivat sivun ulkopuolelle
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
+The drawing as DXF text	Piirustus DXF-tekstinä
 The end: from or to	Pää: from tai to
 The feedback (CSV with header or JSON)	Palaute (CSV otsikkorivillä tai JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	Tiedosto, josta uusi versio luettiin, linkitettäväksi sen sijaan (oletus: linkitetty tiedosto säilyy)
 The first page number must not be negative	Ensimmäinen sivunumero ei saa olla negatiivinen
 The format xlsx needs a path	Muoto xlsx vaatii polun
 The items would leave the page	Kohteet joutuisivat sivun ulkopuolelle
 The length must not be negative	Pituus ei saa olla negatiivinen
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
+The linked file, relative to the project folder or absolute	Linkitetty tiedosto, suhteessa projektikansioon tai absoluuttinen
 The message text, kept for the list of accepted messages	Ilmoituksen teksti, säilytetään hyväksyttyjen ilmoitusten luetteloa varten
 The name must not be empty	Nimi ei saa olla tyhjä
 The number of copies must be between 1 and 100	Kopioiden määrän on oltava välillä 1 ja 100
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	Laajennusohjelma e
 The plugin program failed: {}	Laajennusohjelma epäonnistui: {}
 The program as Structured Text	Ohjelma rakenteisena tekstinä
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
+The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}
 The rotation must be 0, 90, 180 or 270	Kierron on oltava 0, 90, 180 tai 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Risteyksen suora linja: vertical tai horizontal (oletus vertical)
 The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään 0,5 mm
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Yläreuna sen pinn
 Top edge on the face in mm	Yläreuna pinnalla millimetreinä
 Top edge on the mounting plate in mm	Yläreuna asennuslevyllä millimetreinä
 Translated line	Käännetty rivi
+Turn about the origin in degrees, counter-clockwise	Kierto origon ympäri asteina, vastapäivään
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Kierto pystyakselin ympäri asteina, ylhäältä katsottuna vastapäivään (90: etupuolet osoittavat oikealle)
 Two wires at a connection point share a twin ferrule	Liitäntäpisteen kaksi johdinta jakavat kaksoispääteholkin
 Unit, e.g. A	Yksikkö, esim. A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Jännite, esim. 400 V AC
 What it is: motor, valve, sensor, …	Mikä se on: moottori, venttiili, anturi, …
 What the circuit is to do, e.g. a motor starter with overload relay	Mitä virtapiirin pitää tehdä, esim. moottorikäynnistin ylikuormitusreleellä
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Mihin kosketinkuviot piirretään: symbol (symbolin alle, oletus) tai bottom (sivun alareunaan)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Missä piirustuksen origo sijaitsee: x sivun mm:nä (kerroksen alla rakennuksen)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Missä piirustuksen origo sijaitsee: y sivun mm:nä, alaspäin (kerroksen alla rakennuksen z)
 Which line the position is on: top (first), middle or bottom (last)	Millä rivillä sijainti on: top (ensimmäinen), middle tai bottom (viimeinen)
 Who accepted it	Kuka sen hyväksyi
 Whole words only	Vain kokonaiset sanat
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is the source language	{} on lähdekieli
 {} must be at least {}	{} on oltava vähintään {}
 {} must be between {} and {}	{} on oltava välillä {} ja {}
+{} names several reference drawings; give its id	{} nimeää useita viitepiirustuksia; anna sen id
 {} of job {} changed since the hand-off	Työn {1} {0} on muuttunut luovutuksen jälkeen
 {} segments need {} bends	{} osuutta tarvitsee {} taivutusta
 {} would stand outside the room {}	{} jäisi tilan {} ulkopuolelle

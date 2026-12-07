@@ -1,44 +1,13 @@
-//! Plot frames and page templates (tabs of the forms window), the "save page as
-//! template" dialog and the files of document pages.
-
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::document;
-use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
+use openecraft_core::frame::{self, Labels, Paper};
 use crate::io::{Loaded, Purpose};
 use openecraft_core::model::PageKind;
 use openecraft_core::page_templates::{self, Library};
-use egui::{vec2, Color32, RichText, Sense};
-
-#[derive(Default)]
-pub struct PagesUi {
-    /// Name of the frame shown in the plot frame tab.
-    frame: String,
-    /// New name of the edited frame.
-    rename: String,
-    /// Name entered in the "save page as template" dialog (open while set).
-    template_name: Option<String>,
-    /// Document page that gets the next loaded file; `None`: a new page.
-    pub replace_document: Option<usize>,
-}
-
-pub(super) enum TemplateAction {
-    Import,
-    Export,
-}
-
-/// The selected frame, including authored artwork and live page fields.
-fn frame_preview(ui: &mut egui::Ui, f: &PlotFrame, prj: &openecraft_core::model::Project, page_i: usize) {
-    let (w, h) = f.size();
-    let k = (220.0 / w).min(160.0 / h);
-    let (resp, painter) = ui.allocate_painter(vec2(w * k + 4.0, h * k + 4.0), Sense::hover());
-    let o = resp.rect.min + vec2(2.0, 2.0);
-    painter.rect_filled(egui::Rect::from_min_size(o, vec2(w*k,h*k)), 0.0, Color32::WHITE);
-    let pal = crate::editor::Palette::new(false);
-    let mut draw = crate::editor::EguiDraw { painter: &painter, origin: o, zoom: k, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
-    openecraft_core::render::draw_plot_frame(&mut draw, prj, page_i, f);
-}
+use egui::RichText;
+pub(crate) use openecraft_panes::app::pages_ui::*;
 
 impl App {
     #[allow(clippy::too_many_lines)]
@@ -335,7 +304,7 @@ impl App {
                 self.session.prj.legacy_mut().pages[i].document = Some(document::Document::new(&name, &loaded.bytes));
             }
             _ => {
-                let i = document::add_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
+                let i = openecraft_core::ops::add_document_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
                 self.goto_page(i, 0);
             }
         }

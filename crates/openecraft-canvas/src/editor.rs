@@ -1,6 +1,7 @@
 //! Interactive schematic canvas: pan/zoom, selection, moving, placing symbols,
 //! drawing wires, texts, graphics, dimensions and connection / cable definitions.
 
+use openecraft_core::ops::ClipExt;
 use crate::commands::Cmd;
 use crate::gestures::{MouseAction, Role};
 use crate::shortcuts::Action;
@@ -345,6 +346,14 @@ impl EguiDraw<'_> {
 }
 
 impl Draw for EguiDraw<'_> {
+    fn view(&self) -> Option<(R, f32)> {
+        let clip = self.painter.clip_rect();
+        let page = |s: Pos2| {
+            let x = (s.x - self.origin.x) / self.zoom;
+            p(self.mirror.map_or(x, |m| m - x), (s.y - self.origin.y) / self.zoom)
+        };
+        (self.zoom > 0.0).then(|| (R::from_points(page(clip.min), page(clip.max)), self.zoom * self.painter.ctx().pixels_per_point()))
+    }
     fn link(&mut self, min: P, max: P, page: usize) {
         self.links.push((R::from_points(min, max), page));
     }
