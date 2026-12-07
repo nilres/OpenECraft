@@ -1,6 +1,7 @@
 name: Bench
 
-# The 1,000- and 5,000-page benchmark projects (docs/architecture.md, "Benchmarks"). The
+# The 1,000- and 5,000-page benchmark projects and the page of 100,000 entities (docs/architecture.md,
+# "Benchmarks"). The
 # 5,000-page project takes minutes and many GB of memory, so it runs nightly, by hand and when
 # a pull request gets the label `bench-5000`; ci.yml runs the 1,000-page one on every push.
 on:
@@ -18,3 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.97.0
       - run: cargo bench -p openecraft-analysis --bench speed --locked -- all
+      # Frames of the page editor: the 1,000- and 5,000-page projects and the page of 100,000 entities.
+      - run: cargo bench -p openecraft-canvas --bench frame --locked -- all
+      # The picture sweep of every page (raster tests), too slow for every push.
+      - run: cargo test -p openecraft-canvas --release --locked -- --ignored every_page_draws_the_same_twice
