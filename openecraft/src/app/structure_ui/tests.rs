@@ -225,9 +225,52 @@ fn the_commands_with_the_structure_plugin_switched_off_are_refused_and_change_no
     assert!(plugins.command("tidy_structure").is_none());
     let mut session = session();
     let (before, rev) = (project(&session), session.history.rev);
-    for click in [Step::DefineUsed, Step::RemoveUnused, Step::Move(Aspect::Function, "A2".into(), None), Step::LetterCode("relay".into(), "KF".into())] {
+    let kind = document();
+    let clicks = [
+        Step::DefineUsed,
+        Step::RemoveUnused,
+        Step::Move(Aspect::Function, "A2".into(), None),
+        Step::LetterCode("relay".into(), "KF".into()),
+        Step::Define(Aspect::Function, "Z9".into(), String::new()),
+        Step::Remove(Aspect::Function, "A1".into()),
+        Step::DefineCode(kind, "EFS".into(), String::new()),
+        Step::RemoveCode(kind, "EFS".into()),
+        Step::MoveCode(kind, "EMA".into(), Some("EFS".into())),
+        Step::Aspects(vec![Aspect::Function]),
+        Step::PageAspect(kind, true),
+        Step::PageTree(vec![Level::Aspect(Aspect::Function)]),
+        Step::PageNumbers(PageNumbers::PerDesignation),
+        Step::AddWorkArea,
+    ];
+    for click in clicks {
         assert!(structure_step(&mut session, &plugins, click).is_err());
     }
     assert_eq!(project(&session), before);
     assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn a_loaded_template_is_one_step() {
+    let mut session = session();
+    let mut file = openecraft_core::structure::Structures::default();
+    file.define(Aspect::Function, "T1", "From the file");
+    file.work_areas.push(WorkArea { name: "Loaded".into(), filter: Dt::default() });
+    let text = one_step(&mut session, |s| step(s, Step::MergeTemplate(Box::new(file)))).unwrap();
+    assert!(text.is_some());
+    assert_eq!(session.prj.structures.entry(Aspect::Function, "T1").unwrap().description, "From the file");
+    assert!(session.prj.structures.work_area("Loaded").is_some());
+}
+
+#[test]
+fn switching_a_page_aspect_keeps_the_aspects_and_switching_aspects_keeps_the_page_aspects() {
+    let mut session = session();
+    let kind = document();
+    one_step(&mut session, |s| step(s, Step::PageAspect(kind, true))).unwrap();
+    assert!(session.prj.structures.aspects.is_empty(), "no aspects stored: still function and location");
+    one_step(&mut session, |s| step(s, Step::Aspects(vec![Aspect::Function, Aspect::Product]))).unwrap();
+    assert!(session.prj.structures.page_aspect("document").is_some());
+    assert_eq!(session.prj.structures.aspects, [Aspect::Function, Aspect::Product]);
+    one_step(&mut session, |s| step(s, Step::PageAspect(kind, false))).unwrap();
+    assert!(session.prj.structures.page_aspect("document").is_none());
+    assert_eq!(session.prj.structures.aspects, [Aspect::Function, Aspect::Product]);
 }

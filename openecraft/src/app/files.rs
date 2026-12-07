@@ -605,10 +605,10 @@ impl App {
             Purpose::OutputTarget => self.output_reports(ctx, &loaded),
             Purpose::Aml | Purpose::DeviceDescription => self.plc_file_loaded(ctx, loaded.purpose, &loaded.name, &loaded.text()),
             Purpose::StructureTemplate => match structure::Structures::from_json(&loaded.text()) {
-                Ok(file) => {
-                    let n = self.session.prj.legacy_mut().structures.merge(&file);
-                    self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
-                }
+                Ok(file) => match super::structure_ui::structure_step(&mut self.session, &self.plugins, super::structure_ui::Step::MergeTemplate(Box::new(file))) {
+                    Ok(text) => self.notify(ctx, text.unwrap_or_default()),
+                    Err(e) => self.notify_error(ctx, e),
+                },
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::Document => self.load_document(ctx, &loaded),

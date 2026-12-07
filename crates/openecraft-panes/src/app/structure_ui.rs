@@ -11,7 +11,7 @@ use openecraft_api::Plugins;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, Aspect, Dt, PageAspectKind, PageNumbers, Structures, WorkArea, TEMPLATES};
+use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
 use serde_json::json;
 use std::collections::BTreeSet;
@@ -106,6 +106,14 @@ pub enum Step {
     AddWorkArea,
     /// Deletes the work area of the row and the name.
     DeleteWorkArea(usize, String),
+    /// Adds the aspects, identifiers and work areas of a template file.
+    MergeTemplate(Box<Structures>),
+}
+
+/// Sets the aspects and page aspects of `keys` by the command `set_structure_aspects`.
+fn set_aspects(session: &mut Session, plugins: &Plugins, keys: Vec<&str>) -> Result<Option<String>, String> {
+    let keys = keys.join(",");
+    plugins_ui::run_named(session, plugins, "set_structure_aspects", json!({ "aspects": keys })).map(|_| None)
 }
 
 /// The structures `after` (the project's, edited) instead of the project's, as an edit that stays open while the
@@ -120,8 +128,9 @@ pub fn open_structures(session: &mut Session, after: Structures) -> Result<(), S
 }
 
 /// Runs the click `step` as one undo step; gives the message to show, if any. A step refused (a rename onto
-/// released pages, a code that is not valid) gives the reason and changes nothing. Moving an identifier, tidying the
-/// identifiers and setting the code of a class run the commands of the structure plugin.
+/// released pages, a code that is not valid) gives the reason and changes nothing. A click that a command of the
+/// structure plugin covers runs that command; renames (the released-pages prompt), templates, the choice of the
+/// letter codes and deleting the work area of a row are steps of the pane.
 pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Option<String>, String> {
     let mut n = 0;
     match step {
@@ -141,30 +150,21 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             let answer = plugins_ui::run_named(session, plugins, "tidy_structure", json!({ "define_used": false, "remove_unused": true }))?;
             Ok(Some(tr_fmt!("{} unused structure identifiers removed", answer["removed"].as_u64().unwrap_or(0))))
         }
-        Step::Aspects(aspects) => edit_copy(session, "set_structure_aspects", |prj| {
-            prj.structures.aspects = aspects;
-            Ok(())
-        })
-        .map(|_| None),
-        Step::PageAspect(kind, on) => edit_copy(session, "set_structure_aspects", |prj| {
-            if on {
-                prj.structures.page_aspect_mut(kind.key);
-            } else {
-                prj.structures.page_aspects.retain(|p| p.key != kind.key);
-            }
-            Ok(())
-        })
-        .map(|_| None),
-        Step::Define(aspect, id, description) => edit_copy(session, "define_structure", |prj| {
-            prj.structures.define(aspect, &id, &description);
-            Ok(())
-        })
-        .map(|_| None),
-        Step::Remove(aspect, id) => edit_copy(session, "remove_structure", |prj| {
-            prj.structures.remove(aspect, &id);
-            Ok(())
-        })
-        .map(|_| None),
+        Step::Aspects(aspects) => {
+            // The page aspects stay as they are: the command sets both.
+            let s = &session.prj.structures;
+            let keys: Vec<&str> = aspects.iter().map(|a| a.key()).chain(PAGE_ASPECTS.iter().filter(|k| s.page_aspect(k.key).is_some()).map(|k| k.key)).collect();
+            set_aspects(session, plugins, keys)
+        }
+        Step::PageAspect(kind, on) => {
+            // The aspects as stored (none: function and location) and the page aspects with `kind` switched.
+            let s = &session.prj.structures;
+            let pages = PAGE_ASPECTS.iter().filter(|k| if k.key == kind.key { on } else { s.page_aspect(k.key).is_some() });
+            let keys: Vec<&str> = s.aspects.iter().map(|a| a.key()).chain(pages.map(|k| k.key)).collect();
+            set_aspects(session, plugins, keys)
+        }
+        Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
+        Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
         Step::Move(aspect, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": aspect.key(), "id": id }), before)).map(|_| None),
         Step::Rename(aspect, old, new) => {
             edit_copy(session, "rename_structure", |prj| {
@@ -186,21 +186,9 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             Ok(Some(tr_fmt!("{} devices renamed", n)))
         }
         Step::LetterCode(class, code) => plugins_ui::run_named(session, plugins, "set_letter_code", json!({ "class": class, "code": code })).map(|_| None),
-        Step::DefineCode(kind, id, description) => edit_copy(session, "define_structure", |prj| {
-            prj.structures.define_code(kind.key, &id, &description, None);
-            Ok(())
-        })
-        .map(|_| None),
-        Step::RemoveCode(kind, id) => edit_copy(session, "remove_structure", |prj| {
-            prj.structures.remove_code(kind.key, &id);
-            Ok(())
-        })
-        .map(|_| None),
-        Step::MoveCode(kind, id, before) => edit_copy(session, "move_structure", |prj| {
-            prj.structures.move_code(kind.key, &id, before.as_deref());
-            Ok(())
-        })
-        .map(|_| None),
+        Step::DefineCode(kind, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": kind.key, "id": id, "description": description })).map(|_| None),
+        Step::RemoveCode(kind, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": kind.key, "id": id })).map(|_| None),
+        Step::MoveCode(kind, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": kind.key, "id": id }), before)).map(|_| None),
         Step::RenameCode(kind, old, new) => {
             let new = structure::check_code(kind, &new)?;
             edit_copy(session, "rename_structure", |prj| {
@@ -209,25 +197,32 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             })?;
             Ok(Some(tr_fmt!("{} renamed: {} pages and devices", kind.format(&old), n)))
         }
-        Step::PageTree(levels) => edit_copy(session, "set_page_tree", |prj| {
-            prj.structures.page_tree = levels.into_iter().map(|l| l.key().to_string()).collect();
-            Ok(())
-        })
-        .map(|_| None),
-        Step::PageNumbers(numbers) => edit_copy(session, "set_page_tree", |prj| {
-            prj.structures.page_numbers = numbers;
-            Ok(())
-        })
-        .map(|_| None),
-        Step::AddWorkArea => edit_copy(session, "set_work_area", |prj| {
-            let s = &mut prj.structures;
+        Step::PageTree(levels) => {
+            let levels: Vec<&str> = levels.iter().map(|l| l.key()).collect();
+            plugins_ui::run_named(session, plugins, "set_page_tree", json!({ "levels": levels.join(",") })).map(|_| None)
+        }
+        Step::PageNumbers(numbers) => {
+            let numbers = match numbers {
+                PageNumbers::PerSection => "per_section",
+                PageNumbers::PerDesignation => "per_designation",
+            };
+            plugins_ui::run_named(session, plugins, "set_page_tree", json!({ "numbers": numbers })).map(|_| None)
+        }
+        Step::AddWorkArea => {
+            let s = &session.prj.structures;
             let name = (1..).map(|n| tr_fmt!("Work area {}", n)).find(|n| s.work_area(n).is_none()).unwrap_or_default();
-            s.work_areas.push(WorkArea { name, filter: Dt::default() });
-            Ok(())
-        })
-        .map(|_| None),
+            plugins_ui::run_named(session, plugins, "set_work_area", json!({ "name": name })).map(|_| None)
+        }
+        Step::MergeTemplate(file) => {
+            edit_copy(session, "apply_structure_template", |prj| {
+                n = prj.structures.merge(&file);
+                Ok(())
+            })?;
+            Ok(Some(tr_fmt!("{} structure identifiers added", n)))
+        }
+        // Not the command delete_work_area: it deletes every work area of the name, and old files may repeat names.
         Step::DeleteWorkArea(i, name) => edit_copy(session, "delete_work_area", |prj| {
-            // The row clicked, unless the work areas changed since: then the first of the name. Old files may repeat names.
+            // The row clicked, unless the work areas changed since: then the first of the name.
             let areas = &mut prj.structures.work_areas;
             if let Some(i) = areas.get(i).is_some_and(|w| w.name == name).then_some(i).or_else(|| areas.iter().position(|w| w.name == name)) {
                 areas.remove(i);
