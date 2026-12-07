@@ -32,6 +32,21 @@ pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
 }
 
+/// Keeps the original of a project of an older format before it is written over: a
+/// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
+/// project file or archive as `<file>.format<N>.bak`. Returns the copy, or none when
+/// nothing was converted or there is no file.
+pub fn backup_original(path: &Path, conv: &Conversion) -> Result<Option<PathBuf>, String> {
+    use fsys::FileSystem as _;
+    if layout::is_manifest(path) || is_split_index(path) {
+        layout::backup_original(path, conv)
+    } else if let Ok(bytes) = fsys::Native.read(path) {
+        crate::archive::backup_original(path, &bytes, conv)
+    } else {
+        Ok(None)
+    }
+}
+
 /// Counts the commits of a store; a store opened from storage starts at 0.
 pub type Revision = u64;
 
