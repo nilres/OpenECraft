@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adres van de Vault-server, bijv. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Voegt een afbeelding (bijv. het bedrijfslogo) toe aan een titelblok van het project; zonder bestand toont het het projectlogo
 Adds the definitions and schemes of a property library file to the project	Voegt de definities en schema's van een eigenschappenbibliotheekbestand toe aan het project
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat in het huidige wordt overschreven; het origineel blijft ernaast bewaard
+Agree to write over a project of an older file format at path; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat op path wordt overschreven; het origineel blijft ernaast bewaard
 All project files of a folder	Alle projectbestanden van een map
 Also list the code of every object class	Ook de code van elke objectklasse weergeven
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Ook de facetten retourneren: waarden van groepen, fabrikanten, catalogi, levenscyclus en technische gegevens met hun aantallen
@@ -37,6 +39,7 @@ Comment stored in the archive	In het archief opgeslagen opmerking
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergelijkt de projectartikelen met de artikelserver: nieuwere versies, uitlopende, niet meer leverbare en verwijderde artikelen
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	In plaats daarvan een connectorexport: erp, pdm, plm, ecad, mcad, procurement, wiring_machine of exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Maakt verbinding met Autodesk Vault (Vault Data API, Vault Professional 2025.2 of nieuwer): meldt zich aan met een Vault-account of gebruikt een toegangstoken, en toont de verbinding
+Convert the archive with convert_project first	Converteer het archief eerst met convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converteert een project naar de huidige bestandsindeling of naar een andere opslagvorm: projectbestand, gesplitst project (een map voor versiebeheer) of archief
 Creates a new project (optionally the demo project) and saves it if a path is given	Maakt een nieuw project (optioneel het demoproject) en slaat het op als een pad is opgegeven
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Maakt een catalogus op de artikelserver of wijzigt deze (ID, naam, fabrikant, versie, beschrijving)
@@ -166,6 +169,7 @@ Only this block	Alleen dit blok
 Only this device	Alleen dit apparaat
 Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
+Open it with upgrade and save it, or convert it with convert_project	Open het met upgrade en sla het op, of converteer het met convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Opent een projectbestand of archief (een van een ouder bestandsformaat wordt alleen met upgrade opgeslagen)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Opent een projectbestand of archief uit de vault; vault_upload zonder doel checkt er een nieuwe versie van in
@@ -319,11 +323,7 @@ user or group	user of group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} is een archief en blijft ongewijzigd: sla het project op als projectbestand (save_project --path <file>.oec) of converteer het archief (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} heeft het oudere bestandsformaat {} en wordt niet geschreven: converteer het eerst met convert_project naar formaat {} (het origineel blijft ernaast bewaard)
-{} is not a device of the circuit	{} is geen apparaat van de schakeling
-{}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} heeft het oudere bestandsformaat {} en wordt niet geschreven: open of sla het op met upgrade om het in formaat {} te schrijven (het origineel blijft ernaast bewaard)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} heeft het oudere bestandsformaat {}: geef upgrade op om het in formaat {} te overschrijven (het origineel blijft ernaast bewaard)
-Agree to write over a project of an older file format at path; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat op path wordt overschreven; het origineel blijft ernaast bewaard
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Ermee instemmen dat een project van een ouder bestandsformaat in het huidige wordt overschreven; het origineel blijft ernaast bewaard
-Open it with upgrade and save it, or convert it with convert_project	Open het met upgrade en sla het op, of converteer het met convert_project
-Convert the archive with convert_project first	Converteer het archief eerst met convert_project
+{} is not a device of the circuit	{} is geen apparaat van de schakeling
+{}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

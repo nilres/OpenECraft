@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault-serverns adress, t.ex. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lägger till en bild (t.ex. företagets logotyp) i en namnruta i projektet; utan fil visas projektets logotyp
 Adds the definitions and schemes of a property library file to the project	Lägger till definitionerna och schemana från en egenskapsbiblioteksfil i projektet
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat skrivs över i det aktuella; originalet behålls bredvid
+Agree to write over a project of an older file format at path; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat på path skrivs över; originalet behålls bredvid
 All project files of a folder	Alla projektfiler i en mapp
 Also list the code of every object class	Lista även koden för varje objektklass
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnera även fasetterna: värden för grupper, tillverkare, kataloger, livscykel och tekniska data med deras antal
@@ -37,6 +39,7 @@ Comment stored in the archive	Kommentar som sparas i arkivet
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Jämför projektartiklarna med artikelservern: nyare versioner, artiklar som fasas ut, har utgått eller har tagits bort
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Anslutningsexport i stället: erp, pdm, plm, ecad, mcad, procurement, wiring_machine eller exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Ansluter till Autodesk Vault (Vault Data API, Vault Professional 2025.2 eller senare): loggar in med ett Vault-konto eller använder en åtkomsttoken och visar anslutningen
+Convert the archive with convert_project first	Konvertera arkivet med convert_project först
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konverterar ett projekt till det aktuella filformatet eller till en annan lagringsform: projektfil, delat projekt (en mapp för versionshantering) eller arkiv
 Creates a new project (optionally the demo project) and saves it if a path is given	Skapar ett nytt projekt (valfritt demoprojektet) och sparar det om en sökväg anges
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Skapar eller ändrar en katalog på artikelservern (ID, namn, tillverkare, version, beskrivning)
@@ -166,6 +169,7 @@ Only this block	Endast det här blocket
 Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Open (true) or close (false) the registration	Öppna (true) eller stäng (false) registreringen
+Open it with upgrade and save it, or convert it with convert_project	Öppna det med upgrade och spara det, eller konvertera det med convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Öppnar en projektfil eller ett arkiv (ett i ett äldre filformat sparas bara med upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Öppnar en projektfil eller ett arkiv från valvet; vault_upload utan mål checkar in en ny version av den
@@ -319,11 +323,7 @@ user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} har det äldre filformatet {} och skrivs inte: konvertera det först till format {} med convert_project (originalet behålls bredvid)
-{} is not a device of the circuit	{} är ingen apparat i kretsen
-{}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} har det äldre filformatet {} och skrivs inte: öppna eller spara det med upgrade för att skriva det i format {} (originalet behålls bredvid)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} har det äldre filformatet {}: ange upgrade för att skriva över det i format {} (originalet behålls bredvid)
-Agree to write over a project of an older file format at path; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat på path skrivs över; originalet behålls bredvid
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat skrivs över i det aktuella; originalet behålls bredvid
-Open it with upgrade and save it, or convert it with convert_project	Öppna det med upgrade och spara det, eller konvertera det med convert_project
-Convert the archive with convert_project first	Konvertera arkivet med convert_project först
+{} is not a device of the circuit	{} är ingen apparat i kretsen
+{}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}

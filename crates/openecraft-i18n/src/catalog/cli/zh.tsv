@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault 服务器地址，例如 https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	向项目的标题栏添加图像（例如公司标志）；没有文件时显示项目标志
 Adds the definitions and schemes of a property library file to the project	将属性库文件的定义和方案添加到项目中
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	同意以当前格式覆盖较旧文件格式的项目；原文件会保留在旁边
+Agree to write over a project of an older file format at path; the original is kept beside it	同意覆盖 path 处较旧文件格式的项目；原文件会保留在旁边
 All project files of a folder	文件夹中的所有项目文件
 Also list the code of every object class	同时列出每个对象类别的代码
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	同时返回分面：组、制造商、目录、生命周期和技术数据的值及其数量
@@ -36,6 +38,7 @@ Comment stored in the archive	存储在归档中的注释
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	将项目部件与部件服务器进行比较：更新版本、即将停产、已停产和已删除的部件
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	改为接口导出：erp, pdm, plm, ecad, mcad, procurement, wiring_machine 或 exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	连接到 Autodesk Vault（Vault Data API，Vault Professional 2025.2 或更高版本）：使用 Vault 帐户登录或使用访问令牌，并显示连接
+Convert the archive with convert_project first	请先使用 convert_project 转换归档
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	将项目转换为当前文件格式，或转换为另一种存储方式：项目文件、拆分项目（用于版本控制的文件夹）或归档
 Creates a new project (optionally the demo project) and saves it if a path is given	新建项目（也可以是演示项目），如果指定了路径则保存
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	在部件服务器上创建或更改目录（ID、名称、制造商、版本、描述）
@@ -161,6 +164,7 @@ Only this block	仅此块
 Only this device	仅此设备
 Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
 Open (true) or close (false) the registration	开放 (true) 或关闭 (false) 注册
+Open it with upgrade and save it, or convert it with convert_project	请使用 upgrade 打开并保存，或使用 convert_project 转换
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
 Opens a project file or archive (one of an older file format is saved only with upgrade)	打开项目文件或归档（较旧文件格式的仅在使用 upgrade 时保存）
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	从 Vault 打开项目文件或归档；不带目标的 vault_upload 会签入其新版本
@@ -312,10 +316,6 @@ user or group	user 或 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} 是归档文件，保持不变：请将项目另存为项目文件 (save_project --path <file>.oec) 或转换归档 (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} 是归档文件：请指定路径以将项目另存为项目文件
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} 为较旧的文件格式 {}，不会被写入：请先使用 convert_project 将其转换为格式 {}（原文件会保留在旁边）
-{} is not a device of the circuit	{} 不是电路中的设备
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} 为较旧的文件格式 {}，不会被写入：请使用 upgrade 打开或保存，以将其写入为格式 {}（原文件会保留在旁边）
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} 为较旧的文件格式 {}：请指定 upgrade 以将其覆盖为格式 {}（原文件会保留在旁边）
-Agree to write over a project of an older file format at path; the original is kept beside it	同意覆盖 path 处较旧文件格式的项目；原文件会保留在旁边
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	同意以当前格式覆盖较旧文件格式的项目；原文件会保留在旁边
-Open it with upgrade and save it, or convert it with convert_project	请使用 upgrade 打开并保存，或使用 convert_project 转换
-Convert the archive with convert_project first	请先使用 convert_project 转换归档
+{} is not a device of the circuit	{} 不是电路中的设备

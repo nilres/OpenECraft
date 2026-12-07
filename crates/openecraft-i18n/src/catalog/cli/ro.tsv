@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adresa serverului Vault, de ex. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
 Adds the definitions and schemes of a property library file to the project	Adaugă în proiect definițiile și schemele unui fișier de bibliotecă de proprietăți
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptați ca un proiect cu un format de fișier mai vechi să fie suprascris în cel actual; originalul se păstrează alături
+Agree to write over a project of an older file format at path; the original is kept beside it	Acceptați suprascrierea unui proiect cu un format de fișier mai vechi la path; originalul se păstrează alături
 All project files of a folder	Toate fișierele de proiect ale unui folder
 Also list the code of every object class	Listează și codul fiecărei clase de obiecte
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnează și fațetele: valorile grupelor, producătorilor, cataloagelor, ciclului de viață și datelor tehnice cu numărul lor
@@ -37,6 +39,7 @@ Comment stored in the archive	Comentariu stocat în arhivă
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Compară articolele proiectului cu serverul de articole: versiuni mai noi, articole în curs de retragere, scoase din fabricație și eliminate
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Export de conector în schimb: erp, pdm, plm, ecad, mcad, procurement, wiring_machine sau exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Se conectează la Autodesk Vault (Vault Data API, Vault Professional 2025.2 sau mai nou): se autentifică cu un cont Vault sau folosește un token de acces și afișează conexiunea
+Convert the archive with convert_project first	Convertiți mai întâi arhiva cu convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Convertește un proiect în formatul de fișier curent sau în altă formă de stocare: fișier de proiect, proiect divizat (un dosar pentru controlul versiunilor) sau arhivă
 Creates a new project (optionally the demo project) and saves it if a path is given	Creează un proiect nou (opțional proiectul demonstrativ) și îl salvează dacă se indică o cale
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Creează sau modifică un catalog pe serverul de articole (ID, nume, producător, versiune, descriere)
@@ -166,6 +169,7 @@ Only this block	Doar acest bloc
 Only this device	Doar acest dispozitiv
 Only this further variant (default: the whole macro)	Doar această variantă suplimentară (implicit: întregul macro)
 Open (true) or close (false) the registration	Deschideți (true) sau închideți (false) înregistrarea
+Open it with upgrade and save it, or convert it with convert_project	Deschideți-l cu upgrade și salvați-l sau convertiți-l cu convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Deschide un fișier de proiect sau o arhivă (unul într-un format de fișier mai vechi se salvează doar cu upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
@@ -319,11 +323,7 @@ user or group	user sau group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)
-{} is not a device of the circuit	{} nu este un dispozitiv al circuitului
-{}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: deschideți-l sau salvați-l cu upgrade pentru a-l scrie în formatul {} (originalul se păstrează alături)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} are formatul de fișier mai vechi {}: indicați upgrade pentru a-l suprascrie în formatul {} (originalul se păstrează alături)
-Agree to write over a project of an older file format at path; the original is kept beside it	Acceptați suprascrierea unui proiect cu un format de fișier mai vechi la path; originalul se păstrează alături
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptați ca un proiect cu un format de fișier mai vechi să fie suprascris în cel actual; originalul se păstrează alături
-Open it with upgrade and save it, or convert it with convert_project	Deschideți-l cu upgrade și salvați-l sau convertiți-l cu convert_project
-Convert the archive with convert_project first	Convertiți mai întâi arhiva cu convert_project
+{} is not a device of the circuit	{} nu este un dispozitiv al circuitului
+{}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}

@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Адреса сервера Vault, напр. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Додає зображення (наприклад, логотип компанії) до основного напису проєкту; без файлу показується логотип проєкту
 Adds the definitions and schemes of a property library file to the project	Додає до проєкту визначення та схеми з файлу бібліотеки властивостей
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в поточному форматі; оригінал зберігається поруч
+Agree to write over a project of an older file format at path; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в path; оригінал зберігається поруч
 All project files of a folder	Усі файли проєктів із папки
 Also list the code of every object class	Також показати код кожного класу об’єктів
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Також повертати фасети: значення груп, виробників, каталогів, життєвого циклу й технічних даних з їхньою кількістю
@@ -37,6 +39,7 @@ Comment stored in the archive	Коментар, що зберігається в
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Порівнює вироби проєкту із сервером виробів: новіші версії, вироби, що знімаються, зняті з виробництва та вилучені
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Натомість експорт конектора: erp, pdm, plm, ecad, mcad, procurement, wiring_machine або exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Підключається до Autodesk Vault (Vault Data API, Vault Professional 2025.2 або новіший): входить з обліковим записом Vault або використовує маркер доступу й показує підключення
+Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів
 Creates a new project (optionally the demo project) and saves it if a path is given	Створює новий проєкт (за бажанням демонстраційний проєкт) і зберігає його, якщо вказано шлях
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Створює або змінює каталог на сервері виробів (ідентифікатор, назва, виробник, версія, опис)
@@ -166,6 +169,7 @@ Only this block	Лише цей блок
 Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
+Open it with upgrade and save it, or convert it with convert_project	Відкрийте його з upgrade і збережіть або перетворіть за допомогою convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Відкриває файл або архів проєкту (файл застарілого формату зберігається лише з upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Відкриває файл або архів проєкту зі сховища; vault_upload без цілі повертає його нову версію
@@ -319,11 +323,7 @@ user or group	user або group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} має застарілий формат файлу {} і не записується: спочатку перетворіть його на формат {} за допомогою convert_project (оригінал зберігається поруч)
-{} is not a device of the circuit	{} не є пристроєм схеми
-{}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} має застарілий формат файлу {} і не записується: відкрийте або збережіть його з upgrade, щоб записати у форматі {} (оригінал зберігається поруч)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} має застарілий формат файлу {}: вкажіть upgrade, щоб перезаписати його у форматі {} (оригінал зберігається поруч)
-Agree to write over a project of an older file format at path; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в path; оригінал зберігається поруч
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в поточному форматі; оригінал зберігається поруч
-Open it with upgrade and save it, or convert it with convert_project	Відкрийте його з upgrade і збережіть або перетворіть за допомогою convert_project
-Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
+{} is not a device of the circuit	{} не є пристроєм схеми
+{}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}

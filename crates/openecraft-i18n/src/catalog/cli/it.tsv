@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Indirizzo del server Vault, ad es. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds the definitions and schemes of a property library file to the project	Aggiunge al progetto le definizioni e gli schemi di un file di libreria di proprietà
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Accettare che un progetto di un vecchio formato di file venga sovrascritto in quello attuale; l'originale viene conservato accanto
+Agree to write over a project of an older file format at path; the original is kept beside it	Accettare che un progetto di un vecchio formato di file in path venga sovrascritto; l'originale viene conservato accanto
 All project files of a folder	Tutti i file di progetto di una cartella
 Also list the code of every object class	Elenca anche il codice di ogni classe di oggetti
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Restituisci anche i facet: valori di gruppi, produttori, cataloghi, ciclo di vita e dati tecnici con il relativo conteggio
@@ -37,6 +39,7 @@ Comment stored in the archive	Commento salvato nell'archivio
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Confronta gli articoli del progetto con il server articoli: versioni più recenti, articoli in dismissione, fuori produzione e rimossi
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Esportazione tramite connettore invece: erp, pdm, plm, ecad, mcad, procurement, wiring_machine o exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Si connette ad Autodesk Vault (Vault Data API, Vault Professional 2025.2 o successivo): accede con un account Vault o usa un token di accesso e mostra la connessione
+Convert the archive with convert_project first	Converti prima l'archivio con convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converte un progetto nel formato di file attuale o in un'altra forma di archiviazione: file di progetto, progetto suddiviso (una cartella per il controllo di versione) o archivio
 Creates a new project (optionally the demo project) and saves it if a path is given	Crea un nuovo progetto (facoltativamente il progetto demo) e lo salva se viene indicato un percorso
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Crea o modifica un catalogo sul server articoli (ID, nome, produttore, versione, descrizione)
@@ -166,6 +169,7 @@ Only this block	Solo questo blocco
 Only this device	Solo questo dispositivo
 Only this further variant (default: the whole macro)	Solo questa altra variante (predefinito: l'intera macro)
 Open (true) or close (false) the registration	Apri (true) o chiudi (false) la registrazione
+Open it with upgrade and save it, or convert it with convert_project	Aprilo con upgrade e salvalo, oppure convertilo con convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Apre un file di progetto o un archivio (uno di un vecchio formato di file viene salvato solo con upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Apre un file di progetto o un archivio dal vault; vault_upload senza destinazione ne esegue il check-in di una nuova versione
@@ -319,11 +323,7 @@ user or group	user o group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} è un archivio e resta invariato: salva il progetto come file di progetto (save_project --path <file>.oec) o converti l'archivio (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} è un archivio: indica un percorso per salvare il progetto come file di progetto
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: convertilo prima nel formato {} con convert_project (l'originale viene conservato accanto)
-{} is not a device of the circuit	{} non è un dispositivo del circuito
-{}: {} conflicts, the values of this side were kept: {}	{}: {} conflitti, sono stati mantenuti i valori di questo lato: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: aprilo o salvalo con upgrade per scriverlo nel formato {} (l'originale viene conservato accanto)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} è nel vecchio formato di file {}: indica upgrade per sovrascriverlo nel formato {} (l'originale viene conservato accanto)
-Agree to write over a project of an older file format at path; the original is kept beside it	Accettare che un progetto di un vecchio formato di file in path venga sovrascritto; l'originale viene conservato accanto
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Accettare che un progetto di un vecchio formato di file venga sovrascritto in quello attuale; l'originale viene conservato accanto
-Open it with upgrade and save it, or convert it with convert_project	Aprilo con upgrade e salvalo, oppure convertilo con convert_project
-Convert the archive with convert_project first	Converti prima l'archivio con convert_project
+{} is not a device of the circuit	{} non è un dispositivo del circuito
+{}: {} conflicts, the values of this side were kept: {}	{}: {} conflitti, sono stati mantenuti i valori di questo lato: {}

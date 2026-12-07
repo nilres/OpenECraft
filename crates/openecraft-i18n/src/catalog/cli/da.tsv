@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adressen på Vault-serveren, f.eks. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds the definitions and schemes of a property library file to the project	Føjer definitionerne og skemaerne fra en egenskabsbiblioteksfil til projektet
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptér at et projekt i et ældre filformat overskrives i det aktuelle; originalen bevares ved siden af
+Agree to write over a project of an older file format at path; the original is kept beside it	Acceptér at et projekt i et ældre filformat på path overskrives; originalen bevares ved siden af
 All project files of a folder	Alle projektfiler i en mappe
 Also list the code of every object class	Vis også koden for hver objektklasse
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnér også facetterne: værdier for grupper, producenter, kataloger, livscyklus og tekniske data med deres antal
@@ -37,6 +39,7 @@ Comment stored in the archive	Kommentar, der gemmes i arkivet
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Sammenligner projektartiklerne med artikelserveren: nyere versioner, udfasede, udgåede og fjernede artikler
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	I stedet connector-eksport: erp, pdm, plm, ecad, mcad, procurement, wiring_machine eller exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Opretter forbindelse til Autodesk Vault (Vault Data API, Vault Professional 2025.2 eller nyere): logger på med en Vault-konto eller bruger et adgangstoken og viser forbindelsen
+Convert the archive with convert_project first	Konvertér først arkivet med convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konverterer et projekt til det aktuelle filformat eller til en anden lagringsform: projektfil, opdelt projekt (en mappe til versionsstyring) eller arkiv
 Creates a new project (optionally the demo project) and saves it if a path is given	Opretter et nyt projekt (eventuelt demoprojektet) og gemmer det, hvis der er angivet en sti
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Opretter eller ændrer et katalog på artikelserveren (id, navn, producent, version, beskrivelse)
@@ -166,6 +169,7 @@ Only this block	Kun denne blok
 Only this device	Kun denne enhed
 Only this further variant (default: the whole macro)	Kun denne yderligere variant (standard: hele makroen)
 Open (true) or close (false) the registration	Åbn (true) eller luk (false) registreringen
+Open it with upgrade and save it, or convert it with convert_project	Åbn det med upgrade og gem det, eller konvertér det med convert_project
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Åbn selve skabelonen for at ændre den: pladsholdere, parametre og sidebetingelser bevares (save_project_template gemmer den)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Åbner en projektfil eller et arkiv (et i et ældre filformat gemmes kun med upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Åbner en projektfil eller et arkiv fra vaulten; vault_upload uden mål tjekker en ny version af den ind
@@ -319,11 +323,7 @@ user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} er et arkiv og forbliver uændret: gem projektet som projektfil (save_project --path <file>.oec), eller konvertér arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} er et arkiv: angiv en sti for at gemme projektet som projektfil
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} har det ældre filformat {} og skrives ikke: konvertér det først til format {} med convert_project (originalen bevares ved siden af)
-{} is not a device of the circuit	{} er ikke en enhed i kredsløbet
-{}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} har det ældre filformat {} og skrives ikke: åbn eller gem det med upgrade for at skrive det i format {} (originalen bevares ved siden af)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} har det ældre filformat {}: angiv upgrade for at overskrive det i format {} (originalen bevares ved siden af)
-Agree to write over a project of an older file format at path; the original is kept beside it	Acceptér at et projekt i et ældre filformat på path overskrives; originalen bevares ved siden af
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Acceptér at et projekt i et ældre filformat overskrives i det aktuelle; originalen bevares ved siden af
-Open it with upgrade and save it, or convert it with convert_project	Åbn det med upgrade og gem det, eller konvertér det med convert_project
-Convert the archive with convert_project first	Konvertér først arkivet med convert_project
+{} is not a device of the circuit	{} er ikke en enhed i kredsløbet
+{}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}

@@ -6,6 +6,8 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault 서버 주소(예: https://vault.example.com)
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	프로젝트의 표제란에 이미지(예: 회사 로고)를 추가합니다. 파일이 없으면 프로젝트 로고를 표시합니다
 Adds the definitions and schemes of a property library file to the project	속성 라이브러리 파일의 정의와 스키마를 프로젝트에 추가합니다
+Agree that a project of an older file format is written over in the current one; the original is kept beside it	이전 파일 형식의 프로젝트를 현재 형식으로 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
+Agree to write over a project of an older file format at path; the original is kept beside it	path에 있는 이전 파일 형식의 프로젝트를 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
 All project files of a folder	폴더의 모든 프로젝트 파일
 Also list the code of every object class	모든 객체 클래스의 코드도 나열
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	패싯도 반환: 그룹, 제조업체, 카탈로그, 수명 주기 및 기술 데이터의 값과 개수
@@ -36,6 +38,7 @@ Comment stored in the archive	아카이브에 저장되는 설명
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	프로젝트 부품을 부품 서버와 비교합니다: 최신 버전, 단종 예정, 단종 및 제거된 부품
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	대신 커넥터 내보내기: erp, pdm, plm, ecad, mcad, procurement, wiring_machine 또는 exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault(Vault Data API, Vault Professional 2025.2 이상)에 연결합니다. Vault 계정으로 로그인하거나 액세스 토큰을 사용하고 연결을 표시합니다
+Convert the archive with convert_project first	먼저 convert_project로 아카이브를 변환하세요
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	프로젝트를 현재 파일 형식 또는 다른 저장 방식으로 변환합니다: 프로젝트 파일, 분할 프로젝트(버전 관리용 폴더) 또는 아카이브
 Creates a new project (optionally the demo project) and saves it if a path is given	새 프로젝트(선택적으로 데모 프로젝트)를 만들고 경로가 지정되면 저장합니다
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	부품 서버에서 카탈로그(ID, 이름, 제조업체, 버전, 설명)를 만들거나 변경합니다
@@ -161,6 +164,7 @@ Only this block	이 블록만
 Only this device	이 장치만
 Only this further variant (default: the whole macro)	이 추가 변형만(기본값: 매크로 전체)
 Open (true) or close (false) the registration	가입 열기(true) 또는 닫기(false)
+Open it with upgrade and save it, or convert it with convert_project	upgrade로 열어 저장하거나 convert_project로 변환하세요
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	템플릿 자체를 열어 변경합니다: 자리 표시자, 매개 변수 및 페이지 조건이 유지됩니다(save_project_template로 저장)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	프로젝트 파일 또는 아카이브를 엽니다(이전 파일 형식은 upgrade를 지정한 경우에만 저장)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault에서 프로젝트 파일 또는 아카이브를 엽니다. 대상 없이 vault_upload를 실행하면 해당 파일의 새 버전을 체크 인합니다
@@ -312,10 +316,6 @@ user or group	user 또는 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{}은(는) 아카이브이므로 변경되지 않습니다: 프로젝트를 프로젝트 파일로 저장(save_project --path <file>.oec)하거나 아카이브를 변환(convert_project)하십시오
 {} is an archive: pass a path to save the project as a project file	{}은(는) 아카이브입니다: 프로젝트를 프로젝트 파일로 저장하려면 경로를 지정하십시오
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{}은(는) 이전 파일 형식 {}이므로 쓰지 않습니다: 먼저 convert_project로 형식 {}(으)로 변환하세요(원본은 옆에 유지됩니다)
-{} is not a device of the circuit	{}은(는) 회로의 장치가 아닙니다
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{}은(는) 이전 파일 형식 {}이므로 쓰지 않습니다: 형식 {}(으)로 쓰려면 upgrade로 열거나 저장하세요(원본은 옆에 유지됩니다)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{}은(는) 이전 파일 형식 {}입니다: 형식 {}(으)로 덮어쓰려면 upgrade를 지정하세요(원본은 옆에 유지됩니다)
-Agree to write over a project of an older file format at path; the original is kept beside it	path에 있는 이전 파일 형식의 프로젝트를 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	이전 파일 형식의 프로젝트를 현재 형식으로 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
-Open it with upgrade and save it, or convert it with convert_project	upgrade로 열어 저장하거나 convert_project로 변환하세요
-Convert the archive with convert_project first	먼저 convert_project로 아카이브를 변환하세요
+{} is not a device of the circuit	{}은(는) 회로의 장치가 아닙니다
