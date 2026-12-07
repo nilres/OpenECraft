@@ -62,7 +62,7 @@ openecraft/src/app/dock_ui.rs 3
 openecraft/src/app/drawing_ui.rs 24
 openecraft/src/app/engineering.rs 16
 openecraft/src/app/field_ui.rs 24
-openecraft/src/app/files.rs 20
+openecraft/src/app/files.rs 19
 openecraft/src/app/harness_ui.rs 1
 openecraft/src/app/insert_center_ui.rs 5
 openecraft/src/app/integration_ui.rs 5
