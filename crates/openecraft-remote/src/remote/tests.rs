@@ -463,10 +463,15 @@ fn a_refused_lock_keeps_the_change() {
     server.lock(&anna, &[Target::Page(1)]).unwrap();
     edit(&mut b, 0, "Ben");
     assert!(server.lock(&ben, &[Target::Page(1)]).is_err());
-    let kept = ben.revert(b.prj.legacy_mut(), &[Target::Page(1)], KeptReason::Refused, "now".into());
+    let legacy = b.prj.legacy_writes();
+    let kept = ben.revert(&mut b, &[Target::Page(1)], KeptReason::Refused, "now".into());
     assert_eq!(kept.len(), 1);
     assert_eq!(b.prj.pages[0].description, "Supply");
     assert_eq!(ben.kept[0].project.pages[0].description, "Ben");
+    // Taken out of the undo steps too: undo does not make the refused change again.
+    assert_eq!(b.prj.legacy_writes(), legacy);
+    b.undo();
+    assert_eq!(b.prj.pages[0].description, "Supply");
 }
 
 #[test]

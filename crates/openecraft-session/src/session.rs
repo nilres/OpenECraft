@@ -473,6 +473,15 @@ impl Session {
         self.mark_saved();
     }
 
+    /// Changes the project by `f` as a change the user did not make (the server of a shared project refused
+    /// edits, or gave the id counter): into the project and its undo and redo steps (`History::rebase`,
+    /// logged as one `Op::Rebase`), the route the server's newer states take. It is no undo step of its
+    /// own, so undo never brings back an edit the server refused. An edit still open stays open.
+    pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
+        self.history.rebase(&mut self.prj.project, f);
+        self.clamp_page();
+    }
+
     /// The project was just read from, or saved to, its folder (`.oecproj`): from now on
     /// every committed change is written to it ([`Session::commit`]). Without a folder
     /// the project is saved only by Save.

@@ -87,6 +87,18 @@ fn merge_keeps_my_next_id() {
 }
 
 #[test]
+fn a_measure_that_is_not_a_number_is_no_change() {
+    let mut a = project();
+    a.cables.push(crate::model::Cable { tag: "-W1".into(), length: f32::NAN, ..Default::default() });
+    a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), title_height: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    // Not a lock to ask for, not a kept change to take over again.
+    assert!(changes(&a, &b).is_empty());
+    let kept = Kept { targets: vec![Target::Project], project: b, ..Default::default() };
+    assert!(kept.differing(&a).is_empty());
+}
+
+#[test]
 fn changes_by_target() {
     let a = project();
     let (p1, p2) = ids(&a);
