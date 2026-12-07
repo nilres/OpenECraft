@@ -2,6 +2,7 @@
 //! the menu that shows their sides and adds them (Layout space › View › Mounting
 //! planes) and their properties among those of the enclosure.
 
+use openecraft_core::panel::EnclosureExt;
 use super::gpu3d::Camera;
 use super::routing_ui::PICK;
 use super::{PanelUi, Tool, View};

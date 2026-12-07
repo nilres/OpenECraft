@@ -1,4 +1,8 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_core::symbols::{self};
+use egui::vec2;
 
 #[test]
 fn a_symbol_made_from_a_picture_is_shown_whole() {

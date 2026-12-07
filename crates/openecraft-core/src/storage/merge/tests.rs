@@ -314,7 +314,7 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
     move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
     // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation,
-    // right before 1, the first listed terminal of its kind.
+    // right before the first listed number (`manual_rank`).
     let t = terminals(&theirs, "-X1")[0].clone();
     let mut new = theirs.pages[t.page].symbols[t.sym].clone();
     new.id = theirs.new_id();

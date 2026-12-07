@@ -1,36 +1,12 @@
-//! Review: comments with status and replies, redline / greenline markup (the
-//! "Review" tab of the navigator and the review tools of the toolbar).
-
 use openecraft_ui::icons::{self, Icon};
 use super::{App, LeftTab};
 use crate::editor::{ReviewInput, Tool};
 use openecraft_core::geom::P;
-use openecraft_core::review::{self, Hit, MarkupKind, Pen, Record, Reply, Status};
+use openecraft_core::review::{self, Hit, MarkupKind, Record, Reply, Status};
 use openecraft_core::structure;
-use egui::{Color32, RichText};
+use egui::RichText;
 use openecraft_i18n::{tr, tr_fmt};
-
-#[derive(Default)]
-pub struct ReviewUi {
-    pub selected: Option<Hit>,
-    /// List the comments of all pages, not only of the current one.
-    all_pages: bool,
-    /// Also list resolved and rejected comments.
-    show_done: bool,
-    pub pen: Pen,
-    reply: String,
-    /// Text of the next text markup.
-    markup_text: String,
-}
-
-pub fn status_color(s: Status) -> Color32 {
-    match s {
-        Status::Open => crate::style::lock(),
-        Status::InProgress => Color32::from_rgb(70, 130, 220),
-        Status::Resolved => crate::style::ok(),
-        Status::Rejected => Color32::GRAY,
-    }
-}
+pub(crate) use openecraft_panes::app::review_ui::*;
 
 impl App {
     /// Name for comments, markup and approvals: the project server user, otherwise
@@ -222,12 +198,5 @@ impl App {
                 *old = edited;
             }
         }
-    }
-}
-
-pub(super) fn pen_color(pen: Pen) -> Color32 {
-    match pen {
-        Pen::Red => Color32::from_rgb(220, 40, 40),
-        Pen::Green => Color32::from_rgb(30, 160, 70),
     }
 }

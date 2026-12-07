@@ -29,6 +29,8 @@ pub enum Cmd {
     CheckInVault,
     ImportProject,
     ImportDrawing,
+    InsertRefDrawing,
+    ReloadRefDrawings,
     ImportKicadBoard,
     ImportSettings,
     ImportPlotStyles,
@@ -556,6 +558,10 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Opens the project file of another program, such as Elektroplanung (.epr), as a new project")),
     d(C::ImportDrawing, "import_drawing", tr_const!("Import DXF / DWG as page…"), I::Download)
         .tip(tr_const!("An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)")),
+    d(C::InsertRefDrawing, "insert_ref_drawing", tr_const!("Reference drawing…"), I::Layer)
+        .tip(tr_const!("Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited")),
+    d(C::ReloadRefDrawings, "reload_ref_drawings", tr_const!("Reload reference drawings"), I::Download)
+        .tip(tr_const!("Reads the linked files of the reference drawings again; placement and the layers switched stay")),
     d(C::ImportKicadBoard, "import_kicad_board", tr_const!("Import KiCad board as device…"), I::Download)
         .tip(tr_const!("A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist")),
     d(C::ImportSettings, "import_settings", tr_const!("Import settings…"), I::Download),

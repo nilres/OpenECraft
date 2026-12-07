@@ -165,6 +165,7 @@ Only the projects that match these search terms	Лише проєкти, що в
 Only this block	Лише цей блок
 Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
+Only those whose file changed since it was read (default: false)	Лише ті, чий файл змінився від часу читання (типово: false)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
 Opens a project file or archive (files of older versions are converted)	Відкриває файл або архів проєкту (файли старіших версій перетворюються)
@@ -201,12 +202,15 @@ Project files, separated by ';'	Файли проєктів через ';'
 Properties to remove, separated by ','	Властивості для вилучення через ','
 Properties to rename (old name: new name)	Властивості для перейменування (стара назва: нова назва)
 Property {} needs a text or a number	Властивості {} потрібен текст або число
+Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Розміщує креслення DXF або DWG іншого фаху під сторінкою або поверхом як опорне креслення: пов’язане з файлом, зберігається як вбудована копія, розміщується за початковою точкою креслення в масштабі сторінки
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Поміщає проєкт, експорт, експорт конектора або локальний файл у сховище; однойменний файл у папці отримує нову версію (отримання для редагування й повернення), інакше файл додається
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor або Admin
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Зчитує файл іншої системи (CSV, JSON, список з’єднань KiCad або документ FreeCAD) за допомогою конектора та перелічує зміни; з apply їх буде перенесено (конфлікти лише з overwrite)
+Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Знову читає пов’язані файли опорних креслень: їхнє креслення замінюється, розміщення та перемкнені шари зберігаються
 Reads the project files and archives of a folder (and its subfolders) into the project database	Зчитує файли й архіви проєктів із папки (та її вкладених папок) у базу даних проєктів
 Reads translations from CSV: first column the source line, one column per language code	Зчитує переклади з CSV: перший стовпець – рядок оригіналу, по одному стовпцю на код мови
 Redoes the last undone change	Повторює останню скасовану зміну
+Reference drawing: its id, or its name if no other has it (default: all)	Опорне креслення: його id або його назва, якщо її немає в іншого (типово: усі)
 Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Видалити записи журналу, старші за цю кількість днів; останній запис виробу залишається (типово: налаштування сервера)
 Remove the grants of the user or group (only of this role and scope, if given)	Вилучити призначення користувача або групи (лише для цієї ролі та області, якщо їх задано)
 Remove the parts assigned so far	Вилучити досі призначені вироби

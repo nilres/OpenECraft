@@ -1,48 +1,9 @@
-//! Editing aids: typed coordinates, grid size, align and distribute, move the
-//! selection by a distance, multiple copy.
-
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::arrange::{self, Align};
+use openecraft_core::arrange::{self};
 use openecraft_core::geom::p;
 use openecraft_core::routing;
-
-/// Grid sizes offered (mm).
-pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
-
-pub struct ArrangeUi {
-    coord: String,
-    core_labels: Option<(u64, u64, bool, f32)>,
-    pub show_move: bool,
-    pub show_copy: bool,
-    /// Distance of Move selection by (mm): nothing moves until one is typed.
-    move_by: (f32, f32),
-    /// Distance between the copies of Multiple copy (mm).
-    copy_by: (f32, f32),
-    count: usize,
-}
-
-impl Default for ArrangeUi {
-    fn default() -> Self {
-        ArrangeUi { core_labels: None, coord: String::new(), show_move: false, show_copy: false, move_by: (0.0, 0.0), copy_by: (0.0, 40.0), count: 3 }
-    }
-}
-
-/// Move selection by and Multiple copy act only for a distance other than zero.
-pub(super) fn moves((dx, dy): (f32, f32)) -> bool {
-    dx != 0.0 || dy != 0.0
-}
-
-pub(super) fn align_title(a: Align) -> &'static str {
-    match a {
-        Align::Left => tr("Left edges"),
-        Align::Center => tr("Horizontal centres"),
-        Align::Right => tr("Right edges"),
-        Align::Top => tr("Top edges"),
-        Align::Middle => tr("Vertical centres"),
-        Align::Bottom => tr("Bottom edges"),
-    }
-}
+pub(crate) use openecraft_panes::app::arrange_ui::*;
 
 impl App {
     /// Field for a typed point (tool bar): Enter places it like a click.

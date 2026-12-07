@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use openecraft_core::properties::{ObjectClass, PropDef};
 
 fn def(class: ObjectClass, kinds: Vec<ObjectClass>) -> PropDef {
     PropDef { key: "user.x".into(), class, kinds, ..Default::default() }

@@ -1,4 +1,5 @@
 use super::*;
+// uses of the module
 
 #[test]
 fn property_fields_fill_the_row_and_keep_their_least_width() {

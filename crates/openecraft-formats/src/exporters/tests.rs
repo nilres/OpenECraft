@@ -87,3 +87,40 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     assert_eq!(&names[at("marking_xlsx") + 1..at("marking_xlsx") + 7], ["gltf", "step", "iges", "ifc", "jt", "parasolid"]);
     assert_eq!(&names[at("parasolid") + 1..at("parasolid") + 3], ["solidcraft", "kicad_netlist"]);
 }
+
+/// The page with -K1 of the demo project.
+fn k1_page(prj: &Project) -> usize {
+    prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap()
+}
+
+#[test]
+fn the_exports_write_sheets_on_request() {
+    let demo = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&demo);
+    let export = |name: &str, sheets: bool| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let args = serde_json::json!({ "sheets": sheets });
+        (e.run)(&demo, &an, &openecraft_core::params::Args(args.as_object().unwrap())).unwrap()
+    };
+    let (openecraft_core::ext::Export::Text(sheets), openecraft_core::ext::Export::Text(side_by_side)) = (export("dxf", true), export("dxf", false)) else { panic!() };
+    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1018"));
+    assert!(matches!(export("dwg", true), openecraft_core::ext::Export::Binary(b) if b.starts_with(b"AC1018")));
+}
+
+#[test]
+fn the_exports_explode_symbols_on_request() {
+    let demo = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&demo);
+    let page = demo.pages[k1_page(&demo)].name.clone();
+    let dxf = |options: serde_json::Value| {
+        let e = builtin().into_iter().find(|e| e.name == "dxf").unwrap();
+        let mut args = options.as_object().unwrap().clone();
+        args.insert("page".into(), page.clone().into());
+        let openecraft_core::ext::Export::Text(t) = (e.run)(&demo, &an, &openecraft_core::params::Args(&args)).unwrap() else { panic!() };
+        t
+    };
+    for sheets in [false, true] {
+        assert!(dxf(serde_json::json!({ "sheets": sheets })).contains("\nINSERT\n"));
+        assert!(!dxf(serde_json::json!({ "sheets": sheets, "explode": true })).contains("\nINSERT\n"));
+    }
+}

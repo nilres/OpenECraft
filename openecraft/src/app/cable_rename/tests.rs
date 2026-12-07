@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use crate::remote::Remote;
+use openecraft_core::{collab::{self, ProjectRight, Target}, model::*};
+use std::collections::BTreeSet;
 use openecraft_core::{collab::{Lock, Opened, Shared, Snapshot}, geom::p};
 
 fn live_frame(app: &mut App, ctx: &egui::Context, enter: bool) {

@@ -199,6 +199,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             FUNCTION_TEXT,
             PINS,
             optional("scale", Kind::Num, tr_const!("Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow")),
+            optional("symbol", Kind::Str, tr_const!("Another symbol for it (key from list_symbols): tag, label, function text, connection point designations, properties and parts stay, connected wire ends follow its connection points in their order")),
         ],
         run: |c, a| c.edit(|p| update_symbol(p, a)),
     },
@@ -1023,6 +1024,9 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         ops::check_tag(tag)?;
     }
     let rot = rotation(a)?;
+    if let Some(key) = a.str("symbol") {
+        ops::replace_symbol(prj, i, id, key)?;
+    }
     // A terminal whose key is refused is left as it was; one with a level of its own moves
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;

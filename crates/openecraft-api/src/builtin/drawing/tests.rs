@@ -1224,6 +1224,25 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
     assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
 }
 
+#[test]
+fn update_symbol_draws_another_symbol_with_the_data_and_wires_of_the_placed_one() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"pb_no","x":60,"y":120})).unwrap();
+    let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"plc_in","x":60,"y":180,"tag":"-A1","label":"I0.0","function_text":"Start button"})).unwrap();
+    run(&mut s, "connect", json!({"page":"1","from":"-S1:14","to":format!("#{}:1", placed["id"])})).unwrap();
+    let out = run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"symbol":"plc_ai"})).unwrap();
+    assert_eq!((out["symbol"].as_str(), out["tag"].as_str(), out["label"].as_str(), out["function_text"].as_str()),
+        (Some("plc_ai"), Some("-A1"), Some("I0.0"), Some("Start button")));
+    let project = s.project().unwrap();
+    let net = openecraft_core::netlist::Netlist::build(project, false);
+    let symbols = &project.pages[0].symbols;
+    assert_eq!(net.pin_net[&(symbols[0].id, 1)], net.pin_net[&(symbols[1].id, 0)], "still wired to the push button");
+    // An unknown symbol changes nothing.
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"symbol":"nothing","x":100})).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+}
+
 /// The remaining writing drawing commands, each one step on the empty project: only typed
 /// ops that never set the pages whole, undo and redo exact with the ids kept, the key of the
 /// page in the change set.

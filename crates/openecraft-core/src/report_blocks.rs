@@ -16,22 +16,6 @@ pub const ROWS_PER_PAGE: usize = 40;
 /// Rows per page of the terminal line-up (the drawing of the strip takes space).
 pub const LINEUP_ROWS_PER_PAGE: usize = 24;
 
-impl Default for ReportBlock {
-    fn default() -> Self {
-        ReportBlock {
-            name: String::new(),
-            kind: ReportKind::TerminalDiagram.into(),
-            scheme: String::new(),
-            per_group: true,
-            groups: String::new(),
-            function: String::new(),
-            location: String::new(),
-            view: Default::default(),
-            auto: false,
-        }
-    }
-}
-
 pub fn column(table: &Table, name: &str) -> Option<usize> {
     table.column(name)
 }

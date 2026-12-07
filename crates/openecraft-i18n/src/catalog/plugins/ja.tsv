@@ -108,6 +108,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	表のセルを変更します: デバイスタグ、機能テキスト、説明、部品。電線番号、色、断面積、ケーブル、心線。端子台、端子
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	部屋のドアまたは窓を変更します：開き方（左または右吊り元、内開きまたは外開き、または引き戸）、壁に沿った位置、寸法、窓台
 Changes a placed symbol; when it moves, connected wire ends follow	配置済みのシンボルを変更します。移動すると、接続された電線端が追従します
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	参照図面を変更します：名前、リンクされたファイル、配置（原点、尺度、角度）、描画の薄さ、表示および印刷するレイヤー
 Changes a text (only the given properties)	テキストを変更します (指定したプロパティのみ)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	建物の接地極を変更します。位置、長さ、壁からの距離、深さ、網目、部品、ブスバー。名前の変更や削除もできます
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	生産終了予定または生産終了の部品を使用しているデバイスを後継部品に切り替えます (後継品はプロジェクト部品である必要があります)
@@ -356,6 +357,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	ページの単線シンボルに対する複線回路図 (動力シンボル、導体、電磁接触器コイル) をその後の新しいページに生成します
 Generates the program of the busbar machine: cuts, punched holes and bends	ブスバー加工機のプログラム (切断、パンチ穴、曲げ) を生成します
 Give a device tag or a part number	機器記号または部品番号を指定してください
+Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
@@ -436,6 +438,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
 Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
 Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
+Layers not to print, separated by commas (* for all)	印刷しないレイヤー、カンマ区切り（* ですべて）
+Layers to hide, separated by commas (* for all)	非表示にするレイヤー、カンマ区切り（* ですべて）
+Layers to print, separated by commas (* for all)	印刷するレイヤー、カンマ区切り（* ですべて）
+Layers to show, separated by commas (* for all)	表示するレイヤー、カンマ区切り（* ですべて）
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	両開き扉の扉板：左からの幅（例：275 + 525、幅の後に left または right でヒンジ）、または同じ幅の扉板の枚数。空または 1 で片開き
 Left edge from the left end of the wall (seen from inside) in mm	壁の左端からの左端位置（内側から見て）、mm
 Left edge in mm	左端（mm）
@@ -455,6 +461,7 @@ Library id or customer rule set name to no longer verify against	検証に使用
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Line in the source language	ソース言語の行
 Line-to-line voltage in V	線間電圧 (V)
+Linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	流体デバイスを、それを操作または監視する電気デバイスとリンクします (リンクを置き換えます)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	電磁弁を同じ番号のコイル (-QM3 › -MB3) とリンクし、リンクされたデバイス間で機能テキストをコピーします
 List the busbar systems in the duct and rail totals too	ダクトとレールの合計にブスバーシステムも記載する
@@ -495,6 +502,7 @@ Lists the project options that show or hide model content	モデルの内容を�
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	プラグインのプロンプトを一覧表示: AI アシスタント向けのタスクとそのパラメーター
 Lists the properties of an object with their values and where they come from	オブジェクトのプロパティを値とその由来とともに一覧表示します
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	プロパティ定義 (組み込みおよびユーザー定義) をオブジェクトクラス、グループ、型、単位とともに一覧表示します
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	ページとレベルの参照図面（他の工種の DXF / DWG）を、配置とレイヤーとともに一覧表示します
 Lists the report blocks with their report, scheme, groups and generated pages	レポートブロックを、レポート、スキーム、グループ、生成されたページと共に一覧表示します
 Lists the report schemes (named report forms) with their settings	レポートスキーム (名前付きレポートフォーム) をその設定と共に一覧表示します
 Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
@@ -551,6 +559,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	建物の平面図におけるPVアレイの中心 (野立て：施設内)、z (mm)
 Milling feed, mm/min	フライス送り速度 (mm/min)
 Mirror the symbol	シンボルを反転
+Modification time of the linked file, seconds since 1970	リンクされたファイルの更新日時、1970 年からの秒数
 Motions of the simulation	シミュレーションのモーション
 Mounting height above the floor in mm (default: that of the part)	床からの取付高さ mm（既定：部品の値）
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
@@ -626,6 +635,7 @@ No planned device {}	計画済みデバイス {} がありません
 No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
+No reference drawing {}	参照図面 {} はありません
 No routed item {}	配線済みのアイテム {} はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
 No routing path or reservation {}	配線経路または予約領域 {} はありません
@@ -685,6 +695,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
 Only these pages (names separated by commas)	これらのページのみ (名前をカンマ区切りで指定)
 Only this part number	この部品番号のみ
+Only those of this page	このページのものだけ
 Only wire, cable or tube	wire、cable、または tube のみ
 Only wires with this state: open, wired, changed or problem	この状態の電線のみ: open、wired、changed、または problem
 Opaque background in the paper colour	用紙色の不透明な背景
@@ -818,6 +829,7 @@ Property key	プロパティキー
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5\"})
 Put in front of the numbers, e.g. W	番号の前に付ける文字 (例: W)
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	回路図の機器を盤に入れます（取付板、その上のレール、または扉）：サイズは部品から取り、合うレールにはめ込みます。以前に別の場所に配置されていた場合は移動します
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	他の工種の図面を DXF テキストで渡し、ページまたはレベルの下に参照図面として置きます（ツール add_reference_drawing は DXF または DWG ファイルから読み込みます）
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	保護機器用のコンセント、スイッチ、照明、ヒーター素子、ジャンクションボックスまたは機器接続ボックスを設備の一点で部屋に配置し（天井灯はその天井に、その他は取付高さで最も近い壁に。部屋の外では最も近い壁の外側に）、回路図にも追加します：回路の設備ページに新しい機器を作り、前の機器または指定した機器からケーブルを引きます。保護機器なしでは部屋にのみ配置します（情報・アンテナコンセント、煙感知器）
 Quantity per end (default 1)	端ごとの数量 (既定 1)
 R/X ratio of the supply impedance	電源インピーダンスの R/X 比
@@ -828,6 +840,7 @@ Rated current of the supply in A (0: not limited)	電源供給の定格電流 (A
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	電源を供給する変圧器の定格容量 (kVA) (0: なし、短絡電流を指定)
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
 Rear left corner of the line-up in mm, towards the front	列盤の左後隅 (mm、前方向)
+Reference drawing: its id, or its name if no other has it	参照図面：その ID、または他に同じ名前がなければ名前
 Relative humidity of the ambient air in % (0: no condensation check)	周囲空気の相対湿度 (%) (0: 結露チェックなし)
 Release instead of freeze	固定ではなく解除する
 Released pages keep their names: {}	リリース済みのページは名前を保持します: {}
@@ -846,6 +859,7 @@ Removes a parameter or formula of the template	テンプレートのパラメー
 Removes a planned device from a segment	計画済みデバイスをセグメントから削除します
 Removes a project function definition; its symbols go back to their built-in one	プロジェクト機能定義を削除します。そのシンボルは組み込みの定義に戻ります
 Removes a project option; its content stays in the project	プロジェクトオプションを削除します。その内容はプロジェクトに残ります
+Removes a reference drawing from its page or level	参照図面をそのページまたはレベルから削除します
 Removes a report block; the pages it generated stay	レポートブロックを削除します。生成されたページは残ります
 Removes a routing path or reservation	配線経路または予約領域を削除します
 Removes a segment with everything below it	セグメントをその下位のすべてとともに削除します
@@ -863,6 +877,7 @@ Renames the station	ステーションの名前を変更します
 Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	プロジェクト全体のフリーテキスト、機能テキスト、ページ・デバイス・ケーブルの説明でテキストを置換します。リリース済みのページは変更されません
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	参照図面の図面を、DXF テキストで渡した新しい版に置き換えます：配置と切り替えたレイヤーは維持されます（ツール reload_reference_drawings はリンクされたファイルを読み込みます）
 Report blocks and report schemes	レポートブロックとレポートスキーム
 Report name as shown by list_reports	list_reports で表示されるレポート名
 Report scheme: its filter, sort order and columns	レポートスキーム: そのフィルター、並べ替え順、列
@@ -895,6 +910,7 @@ Saves items of an enclosure as a 3D macro of the project	エンクロージャ�
 Saves the planned devices of a segment as a template	セグメントの計画済みデバイスをテンプレートとして保存します
 Saves the properties placed at a symbol as a placement scheme	シンボルに配置されたプロパティを配置スキームとして保存します
 Saw cut	鋸の切り代
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	尺度 1 : n：ページの 1 ミリメートルあたりの図面のミリメートル数（レベルの下では 1）
 Second port as station:port	2 つ目のポート (ステーション:ポート)
 Seconds for the whole way (default: 1)	全行程にかかる秒数 (既定: 1)
 Segment path, e.g. Plant/Area 1	セグメントパス (例: Plant/Area 1)
@@ -974,6 +990,7 @@ Simulation: voltages and currents	シミュレーション: 電圧と電流
 Single-line diagrams	単線結線図
 Single-line pages and their multi-line counterparts	単線ページと対応する複線ページ
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	シンボルライブラリのシンボルのサイズ（倍率、1 = 作図どおり）。テキストのサイズは変わらず、接続された電線の端が追従します
+Size of the linked file in bytes	リンクされたファイルのサイズ（バイト）
 Slot number	スロット番号
 Smallest bend radius in mm	最小曲げ半径 (mm)
 Smallest distance in mm	最小距離 (mm)
@@ -1052,13 +1069,16 @@ The copies would leave the page	コピーがページの外に出てしまいま
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
+The drawing as DXF text	DXF テキストとしての図面
 The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	新しい版の読み込み元のファイル、代わりにリンクする場合（既定：リンクされたファイルのまま）
 The first page number must not be negative	最初のページ番号に負の値は指定できません
 The format xlsx needs a path	形式 xlsx にはパスが必要です
 The items would leave the page	要素がページの外に出てしまいます
 The length must not be negative	長さに負の値は指定できません
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
+The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
 The name must not be empty	名前は空にできません
 The number of copies must be between 1 and 100	コピー数は 1 から 100 の範囲である必要があります
@@ -1070,6 +1090,7 @@ The plugin program did not answer within {} s and was stopped	プラグインプ
 The plugin program failed: {}	プラグインプログラムが失敗しました: {}
 The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
+The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
@@ -1095,6 +1116,7 @@ Top edge in the coordinates of the face it is parallel to, mm	平行になる面
 Top edge on the face in mm	面上の上端の位置 (mm)
 Top edge on the mounting plate in mm	取付板上の上端の位置 (mm)
 Translated line	翻訳された行
+Turn about the origin in degrees, counter-clockwise	原点を中心とした回転角（度）、反時計回り
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	鉛直軸まわりの回転角度 (度、上から見て反時計回り、90: 正面が右向き)
 Two wires at a connection point share a twin ferrule	接続ポイントの2本の電線がツインフェルールを共有する
 Unit, e.g. A	単位 (例: A)
@@ -1182,6 +1204,8 @@ Voltage, e.g. 400 V AC	電圧 (例: 400 V AC)
 What it is: motor, valve, sensor, …	種類: モーター、バルブ、センサー、…
 What the circuit is to do, e.g. a motor starter with overload relay	回路の動作。例: 過負荷リレー付きモータースターター
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	接点イメージの描画位置: symbol (シンボルの下、既定) または bottom (ページの下部)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	図面の原点の位置：x、ページ（レベルの下では建物）の mm 単位
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	図面の原点の位置：y、ページの mm 単位、下向き（レベルの下では建物の z）
 Which line the position is on: top (first), middle or bottom (last)	位置に合わせる行: top (先頭行)、middle または bottom (最終行)
 Who accepted it	承認者
 Whole words only	単語単位のみ
@@ -1286,6 +1310,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is the source language	{} はソース言語です
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
+{} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください
 {} of job {} changed since the hand-off	ジョブ {1} の {0} は引き渡し後に変更されました
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
 {} would stand outside the room {}	{} は部屋 {} の外に置かれてしまいます

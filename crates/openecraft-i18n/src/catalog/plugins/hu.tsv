@@ -111,6 +111,7 @@ Changes a T-junction (direction, variant, representation), a corner (arms), a cr
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Módosítja egy táblázat egy celláját: készülékazonosító, funkciószöveg, leírás, alkatrész; vezetékszám, szín, keresztmetszet, kábel, ér; sorkapocsléc, sorkapocs
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Módosítja egy helyiség ajtaját vagy ablakát: hogyan nyílik (zsanér balra vagy jobbra, befelé vagy kifelé, vagy toló), helyét a fal mentén, méretét és parapetjét
 Changes a placed symbol; when it moves, connected wire ends follow	Módosít egy elhelyezett szimbólumot; ha elmozdul, a csatlakozó vezetékvégek követik
+Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Módosít egy referenciarajzot: nevét, kapcsolt fájlját, elhelyezését (eredet, lépték, szög), mennyire halvány a rajzolása, és hogy mely rétegei jelennek meg és nyomtatódnak
 Changes a text (only the given properties)	Módosít egy szöveget (csak a megadott tulajdonságokat)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Módosítja egy épület földelőjét: hely, hossz, falaktól mért távolság, mélység, háló, alkatrész vagy sín; átnevezi vagy eltávolítja
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	A kifutó vagy megszűnt alkatrészeket használó készülékeket átállítja az utódalkatrészekre (az utódoknak projektalkatrészeknek kell lenniük)
@@ -359,6 +360,7 @@ Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, pun
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generálja a többvonalas kapcsolási rajzot (erősáramú szimbólumok, vezetők, mágneskapcsoló-tekercsek) egy oldal egyvonalas szimbólumaihoz, egy utána következő új oldalon
 Generates the program of the busbar machine: cuts, punched holes and bends	Generálja a sínmegmunkáló gép programját: vágások, lyukasztott furatok és hajlítások
 Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
+Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Villámvédelmet ad egy épületnek vagy módosítja: osztály, a levezetők száma és a vezetők alkatrésze; felfogó vezetők a gerinceken és élgerinceken (háló a lapostetőkön), levezetők mérési csatlakozókkal a földelőkig; vagy eltávolítja
 Greatest distance of the conductor holders, mm (default 1000)	A vezetőtartók legnagyobb távolsága, mm (alapértelmezés 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	A tetőkampók legnagyobb távolsága egy sín mentén (szabadföldi: az oszlopoké egy asztal mentén) mm-ben
@@ -442,6 +444,10 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Layers not to print, separated by commas (* for all)	Nem nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
+Layers to hide, separated by commas (* for all)	Elrejtendő rétegek, vesszővel elválasztva (* az összeshez)
+Layers to print, separated by commas (* for all)	Nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
+Layers to show, separated by commas (* for all)	Megjelenítendő rétegek, vesszővel elválasztva (* az összeshez)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Kétszárnyú ajtó szárnyai: szélességük balról, pl. 275 + 525 (egy szélesség után left vagy right a zsanérjához), vagy számuk egyforma széles szárnyakhoz; üres vagy 1 egy szárnyhoz
 Left edge from the left end of the wall (seen from inside) in mm	Bal él a fal bal végétől (belülről nézve), mm
 Left edge in mm	Bal szél mm-ben
@@ -462,6 +468,7 @@ Library id or customer rule set name to verify against	A könyvtár azonosítój
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
 Line in the source language	Sor a forrásnyelven
 Line-to-line voltage in V	Vonali feszültség V-ban
+Linked file, relative to the project folder or absolute	Kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Fluidkészüléket kapcsol össze az azt működtető vagy felügyelő villamos készülékekkel (lecseréli a kapcsolatokat)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket a kapcsolt készülékek között
 List the busbar systems in the duct and rail totals too	A gyűjtősínrendszerek is szerepeljenek a csatornák és sínek összesítőjében
@@ -502,6 +509,7 @@ Lists the project options that show or hide model content	Felsorolja a modelltar
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Felsorolja a bővítmények promptjait: feladatok MI-asszisztensnek a paramétereikkel
 Lists the properties of an object with their values and where they come from	Felsorolja egy objektum tulajdonságait az értékeikkel és azok eredetével
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Felsorolja a tulajdonságdefiníciókat (beépített és felhasználó által definiált) objektumosztállyal, csoporttal, típussal és mértékegységgel
+Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Felsorolja az oldalak és a szintek referenciarajzait (más szakágak DXF / DWG fájljai) az elhelyezésükkel és rétegeikkel
 Lists the report blocks with their report, scheme, groups and generated pages	Felsorolja a kimutatásblokkokat a kimutatásukkal, sémájukkal, csoportjaikkal és generált oldalaikkal
 Lists the report schemes (named report forms) with their settings	Felsorolja a kimutatássémákat (elnevezett kimutatás-űrlapok) a beállításaikkal
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
@@ -558,6 +566,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	A PV-mező közepe az épület alaprajzán (szabadföldi: a létesítményben), z mm-ben
 Milling feed, mm/min	Marási előtolás, mm/min
 Mirror the symbol	Szimbólum tükrözése
+Modification time of the linked file, seconds since 1970	A kapcsolt fájl módosítási ideje, másodpercek 1970 óta
 Motions of the simulation	A szimuláció mozgásai
 Mounting height above the floor in mm (default: that of the part)	Szerelési magasság a padló felett mm-ben (alapértelmezett: a cikké)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
@@ -633,6 +642,7 @@ No planned device {}	Nincs ilyen tervezett készülék: {}
 No plot frame named {}	Nincs {} nevű rajzkeret
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
+No reference drawing {}	Nincs {} referenciarajz
 No routed item {}	Nincs {} fektetett elem
 No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
@@ -692,6 +702,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Csak ezek a típusok, vesszővel elválasztva: page, function_text, text, description
 Only these pages (names separated by commas)	Csak ezek az oldalak (nevek vesszővel elválasztva)
 Only this part number	Csak ez a cikkszám
+Only those of this page	Csak az ehhez az oldalhoz tartozók
 Only wire, cable or tube	Csak wire, cable vagy tube
 Only wires with this state: open, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, wired, changed vagy problem
 Opaque background in the paper colour	Fedő háttér papírszínben
@@ -826,6 +837,7 @@ Property key	Tulajdonságkulcs
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Tulajdonságkulcsok és értékek, pl. {\"device.rated_power\": \"5.5\"}
 Put in front of the numbers, e.g. W	A számok elé kerül, pl. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	A kapcsolási rajz egy készülékét egy szekrénybe helyezi (a szerelőlapra, az ott lévő sínre vagy az ajtóra): mérete a cikkéből, egy illeszkedő sínre pattintva; ha korábban máshol volt, áthelyeződik
+Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Egy más szakág DXF-szövegként megadott rajzát referenciarajzként egy oldal vagy szint alá helyezi (az add_reference_drawing eszköz DXF- vagy DWG-fájlból olvassa be)
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Egy védőkészülékhez csatlakozóaljzatot, kapcsolót, lámpát, fűtőelemet, kötődobozt vagy készülékcsatlakozó dobozt helyez el egy helyiségben a létesítmény egy pontján (mennyezeti lámpát ott a mennyezetre, minden mást a legközelebbi falra a szerelési magasságában; a helyiségen kívül a legközelebbi fal külső oldalára) és a kapcsolási rajzon: új készülék az áramkör szerelési oldalán, kábellel az előző készüléktől vagy a megadott készüléktől; védőkészülék nélkül csak a helyiségben (adat- és antennaaljzatok, füstérzékelők)
 Quantity per end (default 1)	Mennyiség végenként (alapértelmezés: 1)
 R/X ratio of the supply impedance	A betáplálás impedanciájának R/X aránya
@@ -836,6 +848,7 @@ Rated current of the supply in A (0: not limited)	A betáplálás névleges ára
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	A betáplálást tápláló transzformátor névleges teljesítménye kVA-ban (0: nincs, a zárlati áramok meg vannak adva)
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
 Rear left corner of the line-up in mm, towards the front	A szekrénysor hátsó bal sarka mm-ben, előre
+Reference drawing: its id, or its name if no other has it	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen
 Relative humidity of the ambient air in % (0: no condensation check)	A környezeti levegő relatív páratartalma %-ban (0: nincs páralecsapódás-ellenőrzés)
 Release instead of freeze	Feloldás rögzítés helyett
 Released pages keep their names: {}	A kiadott oldalak megtartják a nevüket: {}
@@ -854,6 +867,7 @@ Removes a parameter or formula of the template	Eltávolítja a sablon egy param�
 Removes a planned device from a segment	Eltávolít egy tervezett készüléket egy szegmensből
 Removes a project function definition; its symbols go back to their built-in one	Eltávolít egy projektfunkció-definíciót; szimbólumai visszakapják a beépített definíciót
 Removes a project option; its content stays in the project	Eltávolít egy projektopciót; a tartalma a projektben marad
+Removes a reference drawing from its page or level	Eltávolít egy referenciarajzot az oldaláról vagy szintjéről
 Removes a report block; the pages it generated stay	Eltávolít egy kimutatásblokkot; az általa generált oldalak megmaradnak
 Removes a routing path or reservation	Eltávolít egy fektetési utat vagy foglalást
 Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal együtt, ami alatta van
@@ -871,6 +885,7 @@ Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Szöveget cserél a teljes projekt szabad szövegeiben, funkciószövegeiben, valamint oldal-, készülék- és kábelleírásaiban; a kiadott oldalak változatlanok maradnak
+Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Egy referenciarajz rajzát lecseréli egy DXF-szövegként megadott új változatra: az elhelyezés és az átkapcsolt rétegek megmaradnak (a reload_reference_drawings eszköz a kapcsolt fájlokat olvassa be)
 Report blocks and report schemes	Kimutatásblokkok és kimutatássémák
 Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
 Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
@@ -903,6 +918,7 @@ Saves items of an enclosure as a 3D macro of the project	Egy szekrény elemeit a
 Saves the planned devices of a segment as a template	Sablonként menti egy szegmens tervezett készülékeit
 Saves the properties placed at a symbol as a placement scheme	Elmenti egy szimbólumon elhelyezett tulajdonságokat elhelyezési sémaként
 Saw cut	Fűrészvágás
+Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Lépték 1 : n: a rajz milliméterei az oldal egy milliméterére (1 egy szint alatt)
 Second port as station:port	Második port állomás:port alakban
 Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
@@ -982,6 +998,7 @@ Simulation: voltages and currents	Szimuláció: feszültségek és áramok
 Single-line diagrams	Egyvonalas rajzok
 Single-line pages and their multi-line counterparts	Egyvonalas oldalak és többvonalas megfelelőik
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	A szimbólumtár egy szimbólumának mérete szorzóként (1 = ahogy meg van rajzolva); szövegei megtartják méretüket, a csatlakozó vezetékvégek követik
+Size of the linked file in bytes	A kapcsolt fájl mérete bájtban
 Slot number	Slot száma
 Smallest bend radius in mm	Legkisebb hajlítási sugár mm-ben
 Smallest distance in mm	Legkisebb távolság mm-ben
@@ -1060,13 +1077,16 @@ The copies would leave the page	A másolatok kikerülnének az oldalról
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
 The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms között legyen
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
+The drawing as DXF text	A rajz DXF-szövegként
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
+The file the new revision was read from, to link instead (default: the linked file stays)	A fájl, amelyből az új változatot beolvasták, hogy ezt kapcsolja helyette (alapértelmezés: a kapcsolt fájl marad)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The items would leave the page	Az elemek kikerülnének az oldalról
 The length must not be negative	A hossz nem lehet negatív
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
+The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 The message text, kept for the list of accepted messages	Az üzenet szövege, az elfogadott üzenetek listájához megőrizve
 The name must not be empty	A név nem lehet üres
 The number of copies must be between 1 and 100	A másolatok száma 1 és 100 között legyen
@@ -1078,6 +1098,7 @@ The plugin program did not answer within {} s and was stopped	A bővítményprog
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The program as Structured Text	A program strukturált szövegként
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
+The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
@@ -1103,6 +1124,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Felső él annak a
 Top edge on the face in mm	Felső él a felületen, mm-ben
 Top edge on the mounting plate in mm	Felső él a szerelőlapon mm-ben
 Translated line	Lefordított sor
+Turn about the origin in degrees, counter-clockwise	Elforgatás az eredet körül fokban, az óramutató járásával ellentétesen
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Elforgatás a függőleges tengely körül fokban, felülről nézve az óramutató járásával ellentétesen (90: az előlapok jobbra néznek)
 Two wires at a connection point share a twin ferrule	Egy csatlakozási pont két vezetéke egy iker érvéghüvelyen osztozik
 Unit, e.g. A	Mértékegység, pl. A
@@ -1190,6 +1212,8 @@ Voltage, e.g. 400 V AC	Feszültség, pl. 400 V AC
 What it is: motor, valve, sensor, …	Mi ez: motor, szelep, érzékelő, …
 What the circuit is to do, e.g. a motor starter with overload relay	Mit kell tennie az áramkörnek, pl. motorindító túlterhelésrelével
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hová kerülnek az érintkezőtükrök: symbol (a szimbólum alá, alapértelmezés) vagy bottom (az oldal aljára)
+Where the drawing's origin lies: x in mm of the page (of the building under a level)	Hol van a rajz eredete: x az oldal mm-ében (az épületéében egy szint alatt)
+Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Hol van a rajz eredete: y az oldal mm-ében, lefelé (az épület z értéke egy szint alatt)
 Which line the position is on: top (first), middle or bottom (last)	Melyik sor van a pozíción: top (első), middle vagy bottom (utolsó)
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
@@ -1294,6 +1318,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is the source language	{} a forrásnyelv
 {} must be at least {}	A(z) {} legalább {} legyen
 {} must be between {} and {}	A(z) {} értéke {} és {} között legyen
+{} names several reference drawings; give its id	{} több referenciarajzot jelöl; adja meg az azonosítóját
 {} of job {} changed since the hand-off	A(z) {1} megbízás {0} eleme módosult az átadás óta
 {} segments need {} bends	{} szakaszhoz {} hajlítás szükséges
 {} would stand outside the room {}	A(z) {} a(z) {} helyiségen kívül állna
