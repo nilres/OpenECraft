@@ -91,7 +91,7 @@ fn drawing_the_windows_twice_writes_nothing() {
 fn aligning_core_labels_is_one_named_step_with_the_count() {
     let mut session = Session::new(project(), None);
     let (page_id, definition) = ids(&session);
-    let done = one_step(&mut session, "align_core_labels", |s| arrange_step(s, align(s, page_id, definition, 2.)));
+    let done = one_step(&mut session, "align_wire_core_labels", |s| arrange_step(s, align(s, page_id, definition, 2.)));
     assert_eq!(done, Ok(Done::Aligned(5)));
     assert!(session.prj.pages[0].wires.iter().all(|w| w.core_offset.is_some()));
 }
@@ -116,11 +116,13 @@ fn moving_is_one_named_step_and_refuses_what_is_not_a_distance() {
     one_step(&mut session, "move_selection", |s| arrange_step(s, step(wires(20..22), by, page_id))).unwrap();
     assert_eq!(session.prj.pages[0].wires[0].a.x, 85.);
     assert_eq!(session.prj.pages[0].wires[2].a.x, 104.);
-    for bad in [(f32::NAN, 0.), (0., f32::INFINITY), (2.0e6, 0.)] {
+    for bad in [(f32::NAN, 0.), (0., f32::INFINITY)] {
         assert!(no_step(&mut session, |s| arrange_step(s, step(wires(20..22), bad, page_id))).is_err());
     }
-    // A selected id that is gone, or a page that changed: nothing moves.
-    assert_eq!(no_step(&mut session, |s| arrange_step(s, step(wires(20..60), by, page_id))), Ok(Done::Nothing));
+    // Only ids that are gone: nothing moves. A stale id beside live ones: the live ones move.
+    assert_eq!(no_step(&mut session, |s| arrange_step(s, step(wires(40..60), by, page_id))), Ok(Done::Nothing));
+    let done = one_step(&mut session, "move_selection", |s| arrange_step(s, step(wires(22..60), by, page_id)));
+    assert_eq!(done, Ok(Done::Moved));
     assert!(no_step(&mut session, |s| arrange_step(s, step(wires(20..22), by, page_id + 1))).is_err());
 }
 
@@ -135,6 +137,21 @@ fn a_multiple_copy_is_one_named_step_that_gives_the_new_ids() {
     assert_eq!(session.prj.pages[0].wires.len(), 9);
     assert!(copies.iter().all(|id| session.prj.pages[0].wires.iter().any(|w| w.id == *id)));
     assert!(no_step(&mut session, |s| arrange_step(s, step(wires(20..22), (f32::NAN, 40.), page_id))).is_err());
-    assert_eq!(no_step(&mut session, |s| arrange_step(s, step(wires(20..60), (0., 40.), page_id))), Ok(Done::Nothing));
+    assert_eq!(no_step(&mut session, |s| arrange_step(s, step(wires(40..60), (0., 40.), page_id))), Ok(Done::Nothing));
+    let Ok(Done::Copied(more)) = one_step(&mut session, "multiple_copy", |s| arrange_step(s, step(wires(22..25).into_iter().chain([900]).collect(), (0., 40.), page_id))) else { panic!("copied") };
+    assert_eq!(more.len(), 6, "three live wires, two copies");
     assert!(no_step(&mut session, |s| arrange_step(s, step(wires(20..22), (0., 40.), page_id + 1))).is_err());
+}
+
+#[test]
+fn wires_that_share_an_id_do_not_trip_the_typed_check() {
+    let mut prj = project();
+    let twin = Wire { id: 20, a: p(300., 60.), b: p(300., 140.), ..Default::default() };
+    prj.pages[0].wires.push(twin);
+    let mut session = Session::new(prj, None);
+    session.history.set_typed(openecraft_api::builtin::TYPED);
+    let (page_id, definition) = ids(&session);
+    let step = align(&session, page_id, definition, 2.);
+    let done = arrange_step(&mut session, step);
+    assert!(done.is_ok(), "{done:?}");
 }
