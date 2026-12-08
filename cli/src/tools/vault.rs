@@ -3,7 +3,7 @@
 //! and files into the vault (new files or new versions) and taking the item numbers,
 //! revisions and lifecycle states of the vault's items over into the project parts.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use crate::vault::Origin;
 use openecraft_api::builtin::integration::connector;
@@ -257,12 +257,11 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
     }
     if a.str("connector").is_some() {
         let an = s.analysis()?;
-        let prj = s.legacy_mut()?;
         if a.req("connector") == "exchange" {
-            return Ok((integration::exchange(prj, &an).into_bytes(), format!("{stem}_exchange.json")));
+            return Ok((integration::exchange(s.project()?, &an).into_bytes(), format!("{stem}_exchange.json")));
         }
         let c = connector(a)?;
-        let text = integration::export(prj, &an, c, "");
+        let text = edit_copy(s, "vault_upload", |prj| Ok(integration::export(prj, &an, c, "")))?;
         return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension)));
     }
     let prj = s.project()?;
@@ -319,9 +318,15 @@ fn sync_items(s: &mut Session, a: &Args) -> Result<Value, String> {
     let text = item_records(&found);
     let c = integration::connector("plm").ok_or_else(|| tr_fmt!("Unknown connector: {}", "plm"))?;
     let an = s.analysis()?;
-    let prj = s.legacy_mut()?;
-    let preview = integration::import(prj, &an, c, &text, &BTreeMap::new())?;
-    let applied = if a.flag("apply") { Some(integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default())) } else { None };
+    let (preview, applied) = if a.flag("apply") {
+        edit_copy(s, "vault_sync_items", |prj| {
+            let preview = integration::import(prj, &an, c, &text, &BTreeMap::new())?;
+            let applied = integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default());
+            Ok((preview, Some(applied)))
+        })?
+    } else {
+        (integration::import(s.project()?, &an, c, &text, &BTreeMap::new())?, None)
+    };
     Ok(json!({
         "items": found.len(),
         "changes": preview.changes.iter().map(super::integration::change_json).collect::<Vec<_>>(),

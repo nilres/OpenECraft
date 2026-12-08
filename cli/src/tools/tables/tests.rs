@@ -52,3 +52,29 @@ fn table_shows_a_defined_quantity_in_the_unit_asked_and_sets_it() {
     let t = run(&mut s, "table_get", json!({ "table": "devices", "filter": "-M1" })).unwrap();
     assert_eq!(motor(&t), "2 kW");
 }
+
+#[test]
+fn a_table_import_is_one_named_step() {
+    let mut s = demo();
+    run(&mut s, "table_set", json!({ "table": "devices", "key": "-K1", "column": "description", "value": "Main contactor" })).unwrap();
+    let file = temp_dir("table-step").join("devices.csv");
+    run(&mut s, "table_get", json!({ "table": "devices", "path": file.to_str().unwrap() })).unwrap();
+    let csv = std::fs::read_to_string(&file).unwrap();
+    std::fs::write(&file, csv.replace("Main contactor", "Spare contactor")).unwrap();
+    let r = one_step(&mut s, "table_import", json!({ "table": "devices", "path": file.to_str().unwrap() }), "table_import");
+    assert!(r["changed"].as_u64().unwrap() >= 1);
+    refused(&mut s, "table_import", json!({ "table": "rockets", "path": file.to_str().unwrap() }));
+    refused(&mut s, "table_import", json!({ "table": "devices", "path": file.with_extension("none").to_str().unwrap() }));
+    // The same file again changes nothing and makes no step.
+    let steps = s.steps();
+    assert_eq!(run(&mut s, "table_import", json!({ "table": "devices", "path": file.to_str().unwrap() })).unwrap()["changed"], 0);
+    assert_eq!(s.steps(), steps);
+}
+
+#[test]
+fn the_table_tools_write_no_legacy_write() {
+    let source = include_str!("../tables.rs");
+    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
+        assert!(!source.contains(site), "tables.rs writes the project past an operation: {site}");
+    }
+}
