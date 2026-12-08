@@ -322,7 +322,9 @@ Charging point {}	Ladepunkt {}	Point de charge {}	Punto de carga {}
 Check valve	Rückschlagventil	Clapet anti-retour	Válvula antirretorno
 Checked	Geprüft	Vérifiés	Comprobados
 Checked by	Geprüft von	Vérifié par	Revisado por
+Choose the objects to copy	Wählen Sie die zu kopierenden Objekte	Choisissez les objets à copier	Elija los objetos que desea copiar
 Choose the pages of the subproject	Wählen Sie die Seiten des Teilprojekts	Choisissez les pages du sous-projet	Elija las páginas del subproyecto
+Choose the pages to copy	Wählen Sie die zu kopierenden Seiten	Choisissez les pages à copier	Elija las páginas que desea copiar
 Circuit breaker (single-line)	Leistungsschalter (einpolig dargestellt)	Disjoncteur (unifilaire)	Interruptor automático (unifilar)
 Circuit breaker 1-pole	Leitungsschutzschalter 1-polig	Disjoncteur 1 pôle	Interruptor automático 1 polo
 Circuit breaker 1-pole (NFPA)	Leitungsschutzschalter 1-polig (NFPA)	Disjoncteur unipolaire (NFPA)	Interruptor automático unipolar (NFPA)
@@ -1557,11 +1559,13 @@ Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
+Page {} is released: it cannot be changed	Seite {} ist freigegeben: sie kann nicht geändert werden	La page {} est validée : elle ne peut pas être modifiée	La página {} está liberada: no se puede modificar
 Page {} is released: unlock it to rename its devices	Seite {} ist freigegeben: Entsperren Sie sie, um ihre Betriebsmittel umzubenennen	La page {} est validée : déverrouillez-la pour renommer ses appareils	La página {} está liberada: desbloquéela para renombrar sus dispositivos
 Page {} shows an enclosure that no longer exists	Seite {} zeigt ein Gehäuse, das nicht mehr existiert	La page {} montre une armoire qui n'existe plus	La página {} muestra un armario que ya no existe
 Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again	Seite {}: Ein Strukturkennzeichen der Seite oder einer Strukturbox nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Page {} : un identifiant de structure de la page ou d'un cadre de structure désigne la ligne {}, absente du fichier : à redéfinir	Página {}: un identificador de estructura de la página o de un cuadro de estructura nombra la fila {}, que falta en el archivo: vuelva a definirlo
 Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht mehr	Page {} : son armoire n'existe plus	Página {}: su envolvente ya no existe
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
+Page {}: pages of the panel layout and of buildings stay in their project	Seite {}: Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Page {} : les pages d'implantation et des bâtiments restent dans leur projet	Página {}: las páginas de montaje y de edificios permanecen en su proyecto
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
 Pages of subproject {} cannot be taken out again	Seiten des Teilprojekts {} können nicht erneut ausgelagert werden	Les pages du sous-projet {} ne peuvent pas être extraites à nouveau	Las páginas del subproyecto {} no se pueden extraer de nuevo
