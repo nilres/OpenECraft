@@ -128,9 +128,6 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
         ReportKind::DeviceConnections => Some((vec![Pages, Rest, Index, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::device_connections(&rd.view(&project), rd.index(), rd.connections()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
-        ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
-        ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
-        ReportKind::CableConnections => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::cable_connections_report(&rd.view(&project), rd.connections()))))),
         _ => None,
     }
 }

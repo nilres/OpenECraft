@@ -1,1 +1,0 @@
-- **Faster analysis after an edit in large projects:** the cable overview, the cable diagram, the cable connections and the check of open wire ends are no longer made again after a change of the project that they do not read (project info, revisions, report blocks) or after an analysis of an unchanged project.
