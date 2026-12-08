@@ -216,8 +216,7 @@ des laufenden Hosts bekannt gibt (`PROJECT_FEATURES` in `openecraft-api`); jedes
 ist mit den Daten beschrieben, die es betrifft, zum Beispiel `directional_pin_contacts`,
 `explicit_wire_junctions`, `directed_junction_paths`, `fluid_port_roles`,
 `wire_hide_labels` und `scoped_connections`; mit `simulation_scenarios` hält das Projekt die Szenarien der
-Simulation (`simulation.scenarios`); mit `item_numbers` nummeriert der Host die mitgelieferten
-Bibliothekselemente nach den Nummernschemata ihrer Art (`list_numbering_schemes`, `library_items`). Importer können Merkmale verlangen, bevor
+Simulation (`simulation.scenarios`). Importer können Merkmale verlangen, bevor
 sie ein geändertes Projekt zurückgeben; die Verwendung einer getrennten aktualisierten
 CLI gibt einem älteren Editor diese Merkmale nicht.
 

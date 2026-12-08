@@ -314,7 +314,6 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "title_block_images",
     "form_customization",
     "simulation_scenarios",
-    "item_numbers",
 ];
 
 /// Sends a request; `{"error": …}` becomes an error. Every request names the

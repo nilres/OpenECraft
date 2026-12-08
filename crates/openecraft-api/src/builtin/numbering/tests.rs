@@ -24,3 +24,23 @@ fn numbering_commands_run_through_plugins() {
     assert!(run(&mut s, "library_items", json!({ "kind": "rocket" })).is_err());
     assert!(run(&mut s, "library_items", json!({ "kind": "symbol", "prefix": "1..2" })).is_err());
 }
+
+#[test]
+fn part_numbers_with_dots_are_found_by_their_prefix() {
+    let mut s = new_session();
+    let all = run(&mut s, "library_items", json!({ "kind": "part" })).unwrap();
+    let part = all["items"].as_array().unwrap().iter().find(|v| v["key"].as_str().unwrap().contains('.')).unwrap().clone();
+    let (key, number) = (part["key"].as_str().unwrap(), part["number"].as_str().unwrap());
+    // The number printed for a part finds it again.
+    let found = run(&mut s, "library_items", json!({ "kind": "part", "prefix": number })).unwrap();
+    assert!(found["items"].as_array().unwrap().iter().any(|v| v["key"] == key), "{number}");
+    // Product groups and the manufacturer prefix of the part number.
+    let manufacturer = key.split('.').next().unwrap();
+    let groups = number.strip_suffix(key).unwrap();
+    let found = run(&mut s, "library_items", json!({ "kind": "part", "prefix": format!("{groups}{manufacturer}") })).unwrap();
+    let items = found["items"].as_array().unwrap();
+    assert!(items.iter().any(|v| v["key"] == key) && items.iter().all(|v| v["key"].as_str().unwrap().starts_with(&format!("{manufacturer}."))));
+    // A prefix ends at a dot: `1.1` is not the start of `1.10`.
+    let one = run(&mut s, "library_items", json!({ "kind": "function_definition", "prefix": "1.1" })).unwrap();
+    assert_eq!(one["count"], 0);
+}

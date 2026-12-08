@@ -57,13 +57,16 @@ fn items(a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("Unknown kind of library item: {}", kind));
     }
     let prefix = match a.str("prefix").map(str::trim).filter(|p| !p.is_empty()) {
-        Some(p) => Some(ItemNumber::parse(p).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?),
+        Some(p) => Some(ItemNumber::parse(p).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?.to_string()),
         None => None,
     };
+    // By the text at a dot: the last segment of a part number (and a macro name) holds dots of
+    // its own, so a number printed here and the start of a part number find their items.
     let items: Vec<Value> = item_numbers::shipped(kind)
         .into_iter()
-        .filter(|(_, n)| prefix.as_ref().is_none_or(|p| n.starts_with(p)))
-        .map(|(key, n)| json!({ "key": key, "number": n.to_string() }))
+        .map(|(key, n)| (key, n.to_string()))
+        .filter(|(_, n)| prefix.as_ref().is_none_or(|p| n == p || n.strip_prefix(p.as_str()).is_some_and(|rest| rest.starts_with('.'))))
+        .map(|(key, n)| json!({ "key": key, "number": n }))
         .collect();
     Ok(json!({ "kind": kind, "count": items.len(), "items": items }))
 }

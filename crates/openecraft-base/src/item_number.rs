@@ -1,7 +1,8 @@
 //! Structured item numbers of library items (roadmap 3.7, `docs/architecture/ids-and-names.md`):
 //! segments joined by dots, such as `1.10.20.10.2.0.1.A`. Numbers sort segment by segment,
 //! as numbers where both segments are digits, and digits before text, so `1.20.9` comes
-//! before `1.20.10` and `1.n` after `1.2`.
+//! before `1.20.10` and `1.n` after `1.2`; text segments in natural order, like the macro
+//! library (`Motor 2 kW` before `Motor 10 kW`).
 
 use std::cmp::Ordering;
 use std::fmt;
@@ -82,7 +83,8 @@ impl fmt::Display for ItemNumber {
     }
 }
 
-/// Two segments: as numbers when both are digits, digits before text, text by its characters.
+/// Two segments: as numbers when both are digits, digits before text, text in natural order
+/// (the numbers in it by value, `openecraft_parts::natural_cmp`), then by its characters.
 pub fn compare_segments(a: &str, b: &str) -> Ordering {
     let digits = |s: &str| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit());
     match (digits(a), digits(b)) {
@@ -92,7 +94,7 @@ pub fn compare_segments(a: &str, b: &str) -> Ordering {
         }
         (true, false) => Ordering::Less,
         (false, true) => Ordering::Greater,
-        (false, false) => a.cmp(b),
+        (false, false) => openecraft_parts::natural_cmp(a, b).then_with(|| a.cmp(b)),
     }
 }
 

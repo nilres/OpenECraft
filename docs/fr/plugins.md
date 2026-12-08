@@ -218,8 +218,7 @@ chaque entrée y est décrite avec les données qu'elle concerne, par exemple
 `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` et
 `scoped_connections` ; avec `simulation_scenarios`, le projet conserve les scénarios de la
-simulation (`simulation.scenarios`) ; avec `item_numbers`, l'hôte numérote les éléments de
-bibliothèque livrés selon les schémas de numérotation de leur type (`list_numbering_schemes`, `library_items`). Les importateurs peuvent exiger des fonctionnalités avant de renvoyer
+simulation (`simulation.scenarios`). Les importateurs peuvent exiger des fonctionnalités avant de renvoyer
 un projet modifié ; utiliser une CLI séparée et plus récente ne donne pas ces
 fonctionnalités à un éditeur plus ancien.
 

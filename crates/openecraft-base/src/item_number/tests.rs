@@ -25,6 +25,15 @@ fn digits_before_text() {
 }
 
 #[test]
+fn text_segments_in_natural_order() {
+    // Like the macro library (`natural_cmp`): the numbers in a name by value.
+    assert!(n("Motors.Motor 2 kW") < n("Motors.Motor 10 kW"));
+    assert!(n("DOL 2.2 kW") < n("DOL 11 kW"), "{:?}", n("DOL 2.2 kW").segments());
+    assert!(n("Level 2") < n("Level 10"));
+    assert_ne!(n("Level 02").cmp(&n("Level 2")), Ordering::Equal, "the order agrees with ==");
+}
+
+#[test]
 fn rest_segment_keeps_dots() {
     let p = ItemNumber::parse_with_rest("10.20.SIE.3RT2016.1AP01", 2).unwrap();
     assert_eq!(p.segments(), ["10", "20", "SIE.3RT2016.1AP01"]);
