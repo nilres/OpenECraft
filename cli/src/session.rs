@@ -136,38 +136,40 @@ impl Session {
         self.project.as_mut().ok_or_else(no_project)
     }
 
+    /// Whether the project is a project folder (its path is a manifest).
+    fn is_folder(&self) -> bool {
+        self.path.as_deref().is_some_and(layout::is_manifest)
+    }
+
     /// Changes the project by `f` and commits it at once as one undo step named `command`.
     pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
-        let origin = self.origin;
+        let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
         let r = f(prj);
+        fixups(prj, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
-            let before = std::mem::replace(&mut h.origin, origin);
-            h.track_as(prj, true, command);
-            h.origin = before;
+            with_origin(h, origin, |h| h.track_as(prj, true, command));
         }
         Ok(r)
     }
 
     /// Makes the copy of the open project `build` returns one undo step named `command`, made of the typed ops of what it
-    /// changed (`engine::diff`) with the ids of new devices (project folders) and of the library items added, removed or
-    /// renamed. When `build` fails nothing changes and the error is given; no change makes no step.
+    /// changed (`engine::diff`) with the fixups of [`Session::commit`]. No change makes no step. When `build` fails or the
+    /// step is refused nothing changes and the error is given. `build` only reads the project, so no write bypasses an op.
     pub fn edit_typed<R>(&mut self, command: &str, build: impl FnOnce(&Project) -> Result<(Project, R), String>) -> Result<R, String> {
-        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
-        let origin = self.origin;
+        let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
         let (mut next, r) = build(prj)?;
-        if folder {
-            next.sync_device_ids();
-        }
+        fixups(&mut next, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
-            next.follow_library_ids(h.committed());
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
-            // Ops found on the committed project fit it.
-            if !ops.is_empty() {
-                let own = std::mem::replace(&mut h.origin, origin);
-                h.track_ops(&next, ops, command);
-                h.origin = own;
+            // The ops are all that differs from the committed project.
+            let done = ops.is_empty() || with_origin(h, origin, |h| {
+                h.set_known(true);
+                h.track_ops(&next, ops, command)
+            });
+            if !done {
+                return Err(tr("The change could not be made an undo step and was not made").to_string());
             }
         }
         *prj = next;
@@ -513,16 +515,9 @@ impl Session {
 
     /// Makes the changes of a tool one undo step.
     pub fn commit(&mut self) {
-        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        let folder = self.is_folder();
         if let Some(prj) = &mut self.project {
-            // Devices placed in any way get their hidden id now, so it stays the same in every write.
-            if folder {
-                prj.sync_device_ids();
-            }
-            // Library items added, removed or renamed get and keep their ids, as in the editor.
-            if let Some(h) = &self.history {
-                prj.follow_library_ids(h.committed());
-            }
+            fixups(prj, folder, self.history.as_ref());
         }
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
             h.track(prj, true);
@@ -569,6 +564,25 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
     let (prj, conv) = archive::read_project(&bytes)?;
     Ok((prj, conv, archive::is_archive(&bytes)))
+}
+
+/// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it
+/// stays the same in every write; library items added, removed or renamed get and keep their ids, as in the editor.
+fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
+    if folder {
+        prj.sync_device_ids();
+    }
+    if let Some(h) = history {
+        prj.follow_library_ids(h.committed());
+    }
+}
+
+/// Runs `f` with the steps it makes coming from `origin`.
+fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut History) -> T) -> T {
+    let own = std::mem::replace(&mut h.origin, origin);
+    let r = f(h);
+    h.origin = own;
+    r
 }
 
 fn no_project() -> String {

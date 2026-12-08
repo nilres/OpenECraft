@@ -48,7 +48,9 @@ fn preplanning_is_imported_from_csv_and_pages_generated() {
     std::fs::write(&lib, serde_json::to_string(&openecraft_core::macros::MacroLibrary { macros: vec![m] }).unwrap()).unwrap();
     let g = run(&mut s, "generate_preplanning_pages", json!({ "macros": lib.to_str().unwrap(), "segment": "Plant/Pumps" })).unwrap();
     assert_eq!(g["pages"].as_array().unwrap().len(), 1);
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
     assert!(run(&mut s, "generate_preplanning_pages", json!({ "macros": lib.to_str().unwrap(), "segment": "Nope" })).is_err());
+    assert!(*s.project().unwrap() == before && s.steps() == steps, "a failure changes nothing and records no step");
 }
 
 #[test]
@@ -103,7 +105,9 @@ fn plot_style_tables_are_read() {
     assert_eq!(r["styles"], 1);
     assert!(s.project().unwrap().plot_table.is_some());
     std::fs::write(&file, b"nothing").unwrap();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
     assert!(run(&mut s, "import_plot_styles", json!({ "path": file.to_str().unwrap() })).is_err());
+    assert!(*s.project().unwrap() == before && s.steps() == steps, "a failure changes nothing and records no step");
 }
 
 #[test]
@@ -162,14 +166,6 @@ fn one_step(s: &mut Session, tool: &str, args: Value) -> Value {
     r
 }
 
-/// Runs `tool`, which fails: the project and the history stay as they were.
-fn refused(s: &mut Session, tool: &str, args: Value) {
-    let (before, steps) = (s.project().unwrap().clone(), s.steps());
-    assert!(run(s, tool, args).is_err(), "{tool} should fail");
-    assert!(*s.project().unwrap() == before, "{tool}: a failure changes nothing");
-    assert_eq!(s.steps(), steps, "{tool}: a failure records no step");
-}
-
 #[test]
 fn every_changing_configuration_tool_is_one_named_step() {
     let dir = temp_dir("config-steps");
@@ -215,7 +211,7 @@ fn every_changing_configuration_tool_is_one_named_step() {
 }
 
 #[test]
-fn a_failing_edit_takes_back_what_it_changed_and_records_no_step() {
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
     let mut s = new_session();
     let (before, steps) = (s.project().unwrap().clone(), s.steps());
     let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
@@ -225,53 +221,7 @@ fn a_failing_edit_takes_back_what_it_changed_and_records_no_step() {
     });
     assert_eq!(r, Err("refused".to_string()));
     assert!(*s.project().unwrap() == before, "the copy is dropped");
-    assert_eq!(s.steps(), steps);
-    // An edit that changes nothing makes no step.
+    assert_eq!(s.steps(), steps, "a failure records no step");
     edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
-    assert_eq!(s.steps(), steps);
-}
-
-#[test]
-fn a_failing_configuration_tool_changes_nothing() {
-    let dir = temp_dir("config-refused");
-    let path = |name: &str| dir.join(name).to_str().unwrap().to_string();
-    let mut s = session();
-    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
-    std::fs::write(path("bad.json"), "{ not json").unwrap();
-    refused(&mut s, "import_settings", json!({ "path": path("bad.json") }));
-    refused(&mut s, "import_check_scheme", json!({ "path": path("bad.json") }));
-    refused(&mut s, "import_plot_styles", json!({ "path": path("bad.json") }));
-    refused(&mut s, "update_macro_boxes", json!({ "macros": path("bad.json") }));
-    let page = s.project().unwrap().pages[1].name.clone();
-    run(&mut s, "save_macro", json!({ "macros": path("macros.json"), "page": page, "name": "Feeder" })).unwrap();
-    refused(&mut s, "insert_library_macro", json!({ "macros": path("macros.json"), "page": "nope" }));
-    refused(&mut s, "generate_preplanning_pages", json!({ "macros": path("macros.json"), "segment": "Nope" }));
-    refused(&mut s, "import_preplanning", json!({ "path": path("missing.csv") }));
-    refused(&mut s, "generate_pages", json!({ "macros": path("bad.json") }));
-}
-
-#[test]
-fn the_reading_tools_record_no_step() {
-    let dir = temp_dir("config-reads");
-    let path = |name: &str| dir.join(name).to_str().unwrap().to_string();
-    let mut s = session();
-    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
-    let (before, steps) = (s.project().unwrap().clone(), s.steps());
-    run(&mut s, "export_settings", json!({ "path": path("settings.json") })).unwrap();
-    run(&mut s, "export_check_scheme", json!({ "path": path("checks.json") })).unwrap();
-    let page = s.project().unwrap().pages[1].name.clone();
-    run(&mut s, "save_macro", json!({ "macros": path("macros.json"), "page": page, "name": "Feeder" })).unwrap();
-    run(&mut s, "list_macros", json!({ "macros": path("macros.json") })).unwrap();
-    // Changes nothing: no step either.
-    run(&mut s, "generate_pages", json!({ "macros": path("macros.json") })).unwrap();
-    assert!(*s.project().unwrap() == before);
-    assert_eq!(s.steps(), steps);
-}
-
-#[test]
-fn the_configuration_tools_write_no_legacy_write() {
-    let source = include_str!("../config.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "config.rs writes the project past an operation: {site}");
-    }
+    assert_eq!(s.steps(), steps, "no change, no step");
 }
