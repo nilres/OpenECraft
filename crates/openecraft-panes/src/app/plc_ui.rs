@@ -2,8 +2,9 @@
 //! connections and a topology view, device descriptions, automatic configuration and
 //! the exchange with PLC programming systems (AutomationML, IEC 61131-3).
 
-use openecraft_core::engine::{FieldValue, TypedOp};
-use openecraft_core::model::PlcCard;
+use crate::session::Session;
+use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
+use openecraft_core::model::{PlcCard, Project};
 use openecraft_core::plc_hw::{Hardware, PortRef, Scheme};
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -58,4 +59,19 @@ pub fn combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, valu
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
 pub fn plc_op(before: &Hardware, after: Hardware) -> TypedOp {
     TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after))
+}
+
+/// The settings `data` of the card `card` instead of the project's (`plc::set_card`: a new start byte, or a new slot
+/// for Rockwell addresses, readdresses the card), as an edit that stays open while the user drags or types in a field
+/// of the row: one undo step at the commit after the gesture. The command `set_plc_card` is not used for it: it
+/// would make one step per frame of a drag.
+pub fn open_card(session: &mut Session, card: &str, data: PlcCard) -> Result<(), String> {
+    let prj: &Project = &session.prj;
+    let mut next = prj.clone();
+    openecraft_core::plc::set_card(&mut next, card, data);
+    let ops = engine::diff(prj, &next);
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
 }

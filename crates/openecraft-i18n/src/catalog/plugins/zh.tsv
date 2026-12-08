@@ -657,7 +657,6 @@ No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则
 No rule library or rule set {}	没有规则库或规则集 {}
-No rule {}	没有规则 {}
 No safety function {}	没有安全功能 {}
 No source {}	没有电源 {}
 No standard size of {} holds the layout of {}	{} 的任何标准尺寸都无法容纳 {} 的布局

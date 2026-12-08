@@ -149,3 +149,80 @@ fn the_pane_edits_the_hardware_with_the_plugin_switched_off() {
     app.session.undo();
     assert_eq!(app.session.prj.plc, hw);
 }
+
+fn project(session: &crate::session::Session) -> openecraft_core::model::Project {
+    openecraft_core::model::Project::clone(&session.prj)
+}
+
+/// A project with a PLC configured: the cards of the stations and their settings.
+fn with_cards() -> (egui::Context, App, String) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.plc_action(&ctx, Action::Auto);
+    let card = app.session.prj.plc_cards.iter().find(|(_, c)| !c.station.is_empty()).map(|(tag, _)| tag.clone()).expect("a card in a station");
+    (ctx, app, card)
+}
+
+#[test]
+fn the_settings_of_a_card_are_one_step_when_the_dragging_ends() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    let (before, rev) = (project(&app.session), app.session.history.rev);
+    for start in [20, 24, 28] {
+        let mut data = app.session.prj.plc_cards[&card].clone();
+        data.start_byte = start;
+        app.plc_action(&ctx, Action::Card(card.clone(), data));
+    }
+    assert_eq!(app.session.history.rev, rev, "still open");
+    app.session.commit(true);
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(app.session.prj.plc_cards[&card].start_byte, 28);
+    let after = project(&app.session);
+    app.session.undo();
+    assert_eq!(project(&app.session), before);
+    app.session.redo();
+    assert_eq!(project(&app.session), after);
+}
+
+#[test]
+fn a_new_start_byte_readdresses_the_points_of_the_card_in_the_same_step() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    let labels = |app: &App| app.session.prj.pages.iter().flat_map(|p| p.symbols.iter().filter(|s| s.tag == card).map(|s| s.label.clone())).collect::<Vec<_>>();
+    let before = labels(&app);
+    let mut data = app.session.prj.plc_cards[&card].clone();
+    data.start_byte += 40;
+    app.plc_action(&ctx, Action::Card(card.clone(), data));
+    app.session.commit(true);
+    assert_ne!(labels(&app), before);
+    app.session.undo();
+    assert_eq!(labels(&app), before);
+}
+
+#[test]
+fn the_same_settings_again_are_no_edit() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    let rev = app.session.history.rev;
+    let data = app.session.prj.plc_cards[&card].clone();
+    app.plc_action(&ctx, Action::Card(card.clone(), data));
+    assert!(!app.session.has_open_ops());
+    assert_eq!(app.session.history.rev, rev);
+}
+
+#[test]
+fn a_card_taken_out_of_its_station_is_one_step_and_keeps_its_other_settings() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    let before = app.session.prj.plc_cards[&card].clone();
+    let mut data = before.clone();
+    data.station.clear();
+    app.plc_action(&ctx, Action::Card(card.clone(), data));
+    app.session.commit(true);
+    let after = &app.session.prj.plc_cards[&card];
+    assert!(after.station.is_empty());
+    assert_eq!((after.start_byte, after.rack.as_str(), after.slot.as_str()), (before.start_byte, before.rack.as_str(), before.slot.as_str()));
+    app.session.undo();
+    assert_eq!(app.session.prj.plc_cards[&card], before);
+}
