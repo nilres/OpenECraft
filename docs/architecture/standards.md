@@ -22,6 +22,14 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
 - **The same for every kind:** symbols, macros, plot frames, forms, title blocks, report definitions, tables,
   schemes, property arrangements and parts all resolve the same way. A kind can have a list of its own, for example
   the client's plot frames with IEC symbols; otherwise it uses the project's list.
+- **Built (3.6):** `Project::standards` holds the list (`order`), the lists of single kinds (`kinds`), the pins
+  and the items of the standards other than General; General's items are the project's own fields. Every lookup
+  of a library item goes through `Project::resolve_with` (`openecraft_model::model::standards`): the pinned
+  standard while it has the key, else the first of the kind's list that has it, General last; a project
+  without a list resolves everything from General as before. The commands of the built-in plugin `standards`
+  (`list_standards`, `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item`,
+  `resolve_library_item`) read and change them, and the check `standards` lists what comes from further down.
+  A pin holds for every use of its key, not yet per placed object.
 - **Macros work like symbols.** A macro belongs to a standard and is found by its name, a path such as
   `motors/direct_on_line/3_kw`. Where a standard needs a different circuit, its library has a macro of the same name;
   a macro in General is drawn with whatever symbols the project's standards give it.

@@ -1034,6 +1034,7 @@ Isometric	Isometrisch	Isométrique	Isométrica
 Item	Element	Élément	Elemento
 Item ID	Teile-ID	ID d'article	ID de artículo
 Items	Elemente	Éléments	Elementos
+Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule	Joule	Julio
 Jumper kind	Brückenart	Type de pont	Tipo de puente
@@ -1091,6 +1092,7 @@ Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -
 Level not found - choose another one in the page properties	Ebene nicht gefunden – in den Seiteneigenschaften eine andere wählen	Niveau introuvable - choisissez-en un autre dans les propriétés de la page	Nivel no encontrado: elija otro en las propiedades de la página
 Level sensor	Füllstandssensor	Capteur de niveau	Sensor de nivel
 Level switch	Füllstandsschalter	Détecteur de niveau	Interruptor de nivel
+Library item {} ({}) comes from standard {}, further down the list than {}	Bibliothekselement {} ({}) kommt aus der Norm {}, weiter unten in der Liste als {}	L'élément de bibliothèque {} ({}) vient de la norme {}, plus bas dans la liste que {}	El elemento de biblioteca {} ({}) viene de la norma {}, más abajo en la lista que {}
 Lifecycle state	Lebenszyklusstatus	État du cycle de vie	Estado del ciclo de vida
 Light source	Leuchtmittel	Source lumineuse	Fuente de luz
 Lighting	Beleuchtung	Éclairage	Iluminación

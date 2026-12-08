@@ -96,6 +96,7 @@ pub fn builtin() -> Vec<Check> {
         entry("open_wire_ends", tr_const!("Open wire ends"), |prj, _| check_open_wire_ends(prj)),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
+        entry("standards", tr_const!("Items from standards further down the list"), |prj, _| check_standards(prj)),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
     ]
 }
@@ -112,6 +113,15 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
     let mut issues = openecraft_core::checks::apply_settings(prj, found.collect());
     issues.sort_by_key(|i| i.severity);
     issues
+}
+
+/// Library items taken from a standard further down the list than the first that has
+/// their kind (roadmap 3.6): an IEC symbol in an NFPA project.
+fn check_standards(prj: &Project) -> Vec<Issue> {
+    prj.lower_standard_items()
+        .into_iter()
+        .map(|l| openecraft_core::issue!(Severity::Warning, None, "Library item {} ({}) comes from standard {}, further down the list than {}", l.key, l.kind, l.standard, l.first))
+        .collect()
 }
 
 /// Problems of the 3D routing and frozen routes whose length changed.

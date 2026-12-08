@@ -72,6 +72,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
   ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
+- **Normas**: un proyecto lista sus normas en un orden, y cada elemento de biblioteca se
+  busca por su clave en la primera norma que lo tiene, hasta General. `set_standards
+  --order "acme, nfpa"` establece la lista (`--kind plot_frame` una lista propia de un
+  tipo), `list_standards` la muestra con los elementos fijados y cuántos elementos tiene
+  cada norma, `copy_library_item --kind symbol --key user:k --standard acme` copia un
+  elemento en una norma y `remove_library_item` lo quita, `pin_library_item` mantiene un
+  elemento con una norma sea lo que sea lo que esté delante y `resolve_library_item` dice
+  de dónde viene una clave. La comprobación `standards` lista los elementos tomados de una
+  norma más abajo en la lista que la primera que tiene su tipo. Un proyecto sin lista solo
+  tiene General.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
   `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un

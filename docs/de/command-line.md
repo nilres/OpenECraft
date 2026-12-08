@@ -73,6 +73,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
   neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
+- **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und jedes
+  Bibliothekselement wird über seinen Schlüssel in der ersten Norm gesucht, die es hat, bis
+  hinunter zu General. `set_standards --order "acme, nfpa"` legt die Liste fest (`--kind
+  plot_frame` eine eigene Liste einer Art), `list_standards` zeigt sie mit den angehefteten
+  Elementen und der Zahl der Elemente jeder Norm, `copy_library_item --kind symbol --key
+  user:k --standard acme` kopiert ein Element in eine Norm und `remove_library_item` nimmt
+  es wieder heraus, `pin_library_item` hält ein Element bei einer Norm, egal was davor
+  steht, und `resolve_library_item` sagt, woher ein Schlüssel kommt. Die Prüfung
+  `standards` listet Elemente aus einer Norm weiter unten in der Liste als der ersten, die
+  ihre Art hat. Ein Projekt ohne Liste hat nur General.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
   `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular und Regelwerk sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
