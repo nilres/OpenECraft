@@ -20,8 +20,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// they are on disk. The newest version this one reads. 3 was the first; 4 has the
 /// library files of the twelve kinds (roadmap 3.4), which the versions before miss; 5 those
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
-/// (folder layout 10), which version 4 would read without them.
-pub const ARCHIVE_VERSION: u32 = 5;
+/// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
+/// (folder layout 11), which version 5 would read without them.
+pub const ARCHIVE_VERSION: u32 = 6;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

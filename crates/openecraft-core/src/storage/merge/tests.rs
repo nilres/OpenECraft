@@ -960,3 +960,62 @@ fn a_dictionary_both_branches_add_merges_without_a_conflict() {
     assert!(conflicts.is_empty(), "{conflicts:?}");
     assert_eq!(join_folder(&out).languages.dictionary.keys().collect::<Vec<_>>(), ["Motor", "Pump"]);
 }
+
+/// A labeling scheme named `name`.
+fn labeling_scheme(name: &str) -> crate::model::marking::Scheme {
+    crate::model::marking::Scheme { name: name.into(), ..Default::default() }
+}
+
+#[test]
+fn two_branches_that_change_different_labeling_schemes_merge_cleanly() {
+    let mut base = demo_project();
+    base.marking.schemes = vec![labeling_scheme("A"), labeling_scheme("B")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.marking.schemes[0].separator = ",".into();
+    theirs.marking.schemes[1].header = false;
+    // A scheme each side adds is a file of its own.
+    ours.marking.schemes.push(labeling_scheme("Ours"));
+    ours.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut both = ours.clone();
+    both.marking.schemes[1].header = false;
+    assert_eq!(merged.marking, both.marking);
+    assert_eq!(merged.library_ids["labeling_scheme"], both.library_ids["labeling_scheme"]);
+    // The same scheme changed on both sides is a conflict of its file.
+    theirs.marking.schemes[0].separator = "|".into();
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/labeling_scheme/"), "{conflicts:?}");
+}
+
+#[test]
+fn a_branch_of_layout_10_that_added_labeling_schemes_merges_with_a_branch_of_their_library_files() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.device_material = "OWN.MARK".into();
+    // Ours is of this version: its schemes are library files; theirs keeps them in the marking settings.
+    let mut ours = base.clone();
+    ours.marking.schemes.push(labeling_scheme("Ours"));
+    let mut theirs = base.clone();
+    theirs.marking.schemes.push(labeling_scheme("Theirs"));
+    for (o, t) in [(folder_files(&ours), old(&theirs)), (old(&theirs), folder_files(&ours))] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        // Read: the schemes of both, those of the marking settings after those of the files.
+        let merged = join_folder(&out);
+        let names: Vec<&str> = merged.marking.schemes.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(names, ["Ours", "Theirs"]);
+        assert_eq!(merged.marking.device_material, "OWN.MARK");
+    }
+    // A scheme of the base that one side moved and the other changed in the marking settings: a conflict, not a loss.
+    let mut base = base.clone();
+    base.marking.schemes.push(labeling_scheme("Shared"));
+    let mut changed = base.clone();
+    changed.marking.schemes[0].bom = false;
+    let (_, conflicts) = merge_files(&old(&base), &folder_files(&base), &old(&changed));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].ends_with("marking.schemes"), "{conflicts:?}");
+}

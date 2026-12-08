@@ -987,9 +987,10 @@ fn read_rows(fs: &dyn FileSystem, dir: &Path, recorded: Option<&Folded>, files: 
 /// and harnesses in group files by id (split layout 5); 9 one file per part named by its
 /// number, `library/general/part/<prefix>/<rest>.json` (split layout 6); 10 the library files
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
-/// (roadmap 3.4). A save or commit of an older folder raises it and writes every file: the
-/// versions before do not take the files of this one.
-const FOLDER_LAYOUT: u32 = 10;
+/// (roadmap 3.4); 11 the library files of the labeling schemes (roadmap 3.4). A save or commit
+/// of an older folder raises it and writes every file: the versions before do not take the
+/// files of this one.
+const FOLDER_LAYOUT: u32 = 11;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
