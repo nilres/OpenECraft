@@ -248,17 +248,19 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
 }
 
 fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let to = Path::new(a.req("folder"));
-    let scope = project_copy::Scope::parse(a.str("scope").unwrap_or("full"))?;
-    let name = a.str("name");
-    if let Some(name) = name {
-        projects::check_name(name)?;
+    let folder = a.req("folder").trim();
+    if folder.is_empty() {
+        return Err(tr("Give the folder the copies go into").into());
     }
+    let to = Path::new(folder);
+    // Empty values, as MCP clients send for those not given, are none.
+    let given = |key: &str| a.str(key).filter(|v| !v.trim().is_empty());
+    let scope = project_copy::Scope::parse(given("scope").unwrap_or("full"))?;
+    let name = given("name");
     let files: Vec<PathBuf> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|f| !f.is_empty()).map(PathBuf::from).collect();
     if files.len() > 1 && name.is_some() {
         return Err(tr("A name is given to the copy of one project only").into());
     }
-    std::fs::create_dir_all(to).map_err(|e| tr_fmt!("Cannot write {}: {}", to.display(), openecraft_i18n::io_error(&e)))?;
     // The copy of an archive with a PDF gets a PDF again.
     let opts = ArchiveOptions { date: today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
     let reports: Vec<_> = s.plugins.reports().cloned().collect();
@@ -267,10 +269,9 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         // named after the project.
         let prj = s.project()?;
         let src = s.path.clone().unwrap_or_else(|| PathBuf::from(format!("{}.{}", projects::file_stem(&prj.info.name), layout::EXT)));
-        let opts = ArchiveOptions { pdf: None, ..opts };
         let copy = project_copy::copy(prj, scope);
         let pages = copy.pages.len();
-        let path = project_copy::write_copy(copy, &src, to, name, &opts, &reports)?;
+        let path = project_copy::write_copy(copy, &src, to, name, &project_copy::archive_of(&src, &opts), &reports)?;
         return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": pages }]));
     }
     let mut out = Vec::new();

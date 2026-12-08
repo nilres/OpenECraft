@@ -62,27 +62,30 @@ impl App {
         }
     }
 
-    /// Asks for the name, creator and date of a project started from `t` (today; by the
-    /// template's creator, without one by the user).
+    /// Asks for the name, creator and date of a project started from `t`: today where the
+    /// user is, by the template's creator, without one by the user (of the project server,
+    /// otherwise of the computer; never the creator of the project open).
     pub(super) fn ask_start(&mut self, t: Project) {
         let values = t.template.parameters.iter().map(|p| (p.name.clone(), p.default.clone())).collect();
-        let creator = if t.info.creator.trim().is_empty() { self.user_name() } else { t.info.creator.clone() };
-        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::today() });
+        let creator = if t.info.creator.trim().is_empty() { self.remote.user.trim().to_string() } else { t.info.creator.clone() };
+        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::local_today() });
     }
 
     /// Starts the project of `s`; the template goes to the top of those used lately once
-    /// the project is replaced. Left blank, the name is the one the template computes
-    /// (New project for a template without parameters); the creator left as the template
-    /// has it is filled as the template fills it.
+    /// the project is replaced. A field left blank is not given: the name is the one the
+    /// template computes (New project for a template without parameters), the creator the
+    /// template's own (filled as the template fills it), the date today.
     pub(super) fn start_from_template(&mut self, ctx: &egui::Context, s: &Start) {
         let name = if s.name.trim().is_empty() && s.template.template.parameters.is_empty() { tr("New project") } else { s.name.trim() };
-        match templates::instantiate(&s.template, name, s.date.trim(), &s.values) {
+        let date = if s.date.trim().is_empty() { openecraft_ui::io::local_today() } else { s.date.trim().to_string() };
+        match templates::instantiate(&s.template, name, &date, &s.values) {
             Ok(mut prj) => {
                 if prj.info.name.trim().is_empty() {
                     prj.info.name = tr("New project").into();
                 }
-                if s.creator.trim() != s.template.info.creator.trim() {
-                    prj.info.creator = s.creator.trim().to_string();
+                let creator = s.creator.trim();
+                if !creator.is_empty() && creator != s.template.info.creator.trim() {
+                    prj.info.creator = creator.to_string();
                 }
                 self.request_replace(ctx, Replace::Template(Box::new(prj), templates::name(&s.template)));
             }

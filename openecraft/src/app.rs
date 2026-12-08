@@ -329,11 +329,12 @@ pub struct App {
     backstage: Option<crate::ribbon::Page>,
     /// Project files opened or saved lately (desktop), pinned ones first.
     recent: Vec<crate::recent::Recent>,
-    /// File › Copy project: the dialog asking for the name and scope of the copy.
     /// File › Copy project: the number of the project it copies and the dialog.
     copy_project: Option<(u32, files::CopyProject)>,
     /// Files dropped onto a window of panes, opened after the frame (`App::open_dropped`).
     window_drops: Vec<(u32, Vec<egui::DroppedFileHandle>)>,
+    /// The project a dropped file that is being read replaces (`Replace::Dropped`).
+    drop_into: Option<u32>,
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
@@ -667,6 +668,7 @@ impl App {
             recent,
             copy_project: None,
             window_drops: Vec::new(),
+            drop_into: None,
             settings: Default::default(),
             search: Default::default(),
             insert_center,
@@ -992,8 +994,11 @@ impl App {
                 self.open_path(ctx, &path);
                 self.backstage = None;
             }
-            Replace::Dropped(path, file) => {
+            Replace::Dropped(project, path, file) => {
+                // The project of the window it was dropped onto, whichever is in front now.
+                self.drop_into = self.session_of(project).is_some().then_some(project);
                 if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::Project) {
+                    self.drop_into = None;
                     self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
                 self.backstage = None;
@@ -1120,7 +1125,7 @@ impl App {
 
     /// Puts a project file at the top of the recent files, dated today.
     fn remember_recent(&mut self, path: &str) {
-        crate::recent::remember(&mut self.recent, path, &openecraft_ui::io::today());
+        crate::recent::remember(&mut self.recent, path, &openecraft_ui::io::local_today());
     }
 
     /// Shows item `id` (0: the page only) of page `page`, reached by a reference: in the

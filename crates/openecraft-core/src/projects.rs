@@ -213,15 +213,8 @@ fn is_folder_backup(path: &std::path::Path) -> bool {
 
 // ------------------------------------------------------------------ names
 
-/// Characters a project name must not hold: the file systems refuse them in the name of
-/// the project file or folder made from it.
-pub const FORBIDDEN: &str = "\\/:*?\"<>|";
-
-/// Names the file systems keep for devices (Windows): no project file can be named so.
-const RESERVED: [&str; 32] = [
-    "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2",
-    "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u{b9}", "LPT\u{b2}", "LPT\u{b3}",
-];
+pub use crate::store::layout::{file_stem, FORBIDDEN};
+use crate::store::layout::is_reserved;
 
 /// The forbidden characters of a project name ([`FORBIDDEN`] and control characters),
 /// each once, in the order they first appear.
@@ -257,23 +250,6 @@ pub fn check_name(name: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn is_reserved(stem: &str) -> bool {
-    RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem))
-}
-
-/// A file name made from the project name `name` (a display name may hold any
-/// character): the characters [`check_name`] refuses become `_`, so it passes it.
-pub fn file_stem(name: &str) -> String {
-    let stem: String = name.chars().map(|c| if c.is_control() || FORBIDDEN.contains(c) { '_' } else { c }).collect();
-    let stem = stem.trim().trim_end_matches(['.', ' ']);
-    let stem = if stem.is_empty() { "project".to_string() } else { stem.to_string() };
-    if is_reserved(stem.split('.').next().unwrap_or_default().trim()) {
-        format!("_{stem}")
-    } else {
-        stem
-    }
-}
-
 /// Whether a new project can be written at `path` without writing over anything: no file
 /// there and, for a project folder or split project, no folder holding files.
 pub fn check_free(path: &std::path::Path) -> Result<(), String> {
@@ -289,14 +265,27 @@ pub fn check_free(path: &std::path::Path) -> Result<(), String> {
 
 /// Reads the project of a file on disk: a project file or archive, a project folder (its
 /// manifest) or the index of a split project. Returns the project, how it was converted
-/// and whether it was an archive.
+/// and whether it was an archive. A project folder read so is the one the caller saves
+/// next: its files count as read ([`peek_path`] reads one without that).
 pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
+    read(path, true)
+}
+
+/// Like [`read_path`] for a tool that only reads: a project folder a session of the
+/// process may have open keeps the files that session read (`ProjectFolderStore::peek`),
+/// so its next save still tells the changes of other programs from its own.
+pub fn peek_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
+    read(path, false)
+}
+
+fn read(path: &std::path::Path, remember: bool) -> Result<(Project, archive::Conversion, bool), String> {
     if is_split_index(path) {
         let Loaded { project, conversion, .. } = FolderStore::open(path)?.load()?;
         return Ok((project, conversion, false));
     }
     if crate::store::layout::is_manifest(path) {
-        let Loaded { project, conversion, .. } = ProjectFolderStore::open(path)?.load()?;
+        let store = ProjectFolderStore::open(path)?;
+        let Loaded { project, conversion, .. } = if remember { store.load()? } else { store.peek()? };
         return Ok((project, conversion, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
@@ -329,7 +318,9 @@ pub fn write_new(path: &std::path::Path, prj: &Project, opts: &archive::ArchiveO
 /// anything else.
 pub fn dropped_project(path: &std::path::Path, accept: impl Fn(&str) -> bool) -> Option<std::path::PathBuf> {
     if path.is_dir() {
-        let mut inside: Vec<std::path::PathBuf> = std::fs::read_dir(path).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+        // Hidden files (also the `._` companions macOS writes on other volumes) are no project.
+        let hidden = |p: &std::path::Path| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.'));
+        let mut inside: Vec<std::path::PathBuf> = std::fs::read_dir(path).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_file() && !hidden(p)).collect();
         inside.sort();
         let manifest = inside.iter().find(|p| crate::store::layout::is_manifest(p));
         return manifest.or_else(|| inside.iter().find(|p| is_split_index(p))).cloned();

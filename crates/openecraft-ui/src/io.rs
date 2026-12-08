@@ -588,6 +588,12 @@ pub fn today() -> String {
     openecraft_parts::date_from_unix(unix_now())
 }
 
+/// Today's date `YYYY-MM-DD` where the user is (the time zone of the computer or the
+/// browser): for the days the user reads, such as the date of a new project.
+pub fn local_today() -> String {
+    chrono::Local::now().format("%Y-%m-%d").to_string()
+}
+
 /// Date and time now, `YYYY-MM-DD HH:MM UTC`.
 pub fn now_text() -> String {
     let secs = unix_now();

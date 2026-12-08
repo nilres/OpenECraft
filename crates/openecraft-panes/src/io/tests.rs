@@ -333,3 +333,9 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     // No graphics file beside an index of layout 3.
     assert!(after[INDEX] == new[INDEX]);
 }
+
+#[test]
+fn a_name_typed_without_extension_gets_the_one_of_the_filter() {
+    assert_eq!(with_ext("/home/u/Plant B", "oecproj"), std::path::Path::new("/home/u/Plant B.oecproj").display().to_string());
+    assert_eq!(with_ext("/home/u/Plant.oecp", "oecproj"), "/home/u/Plant.oecp");
+}

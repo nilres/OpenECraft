@@ -523,13 +523,11 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `remove_template_parameter` et `set_page --condition`.
 
 **Créer, ouvrir et copier des projets :** un projet créé à partir d'un modèle demande
-son nom, son créateur et sa date (laissés vides, ceux du modèle) ; les modèles utilisés
+son nom, son créateur et sa date, préremplis avec le créateur du modèle (sinon le nom de l'utilisateur) et la date du jour ; laissés vides, le nom et le créateur sont ceux du modèle et la date celle du jour ; les modèles utilisés
 récemment viennent en premier. Un fichier ou un dossier de projet déposé sur une fenêtre
 remplace le projet de cette fenêtre. Dans le navigateur, seuls des fichiers peuvent être
 déposés (un dossier s'ouvre avec *Fichier › Ouvrir*), et *Enregistrer* télécharge de
-nouveau un projet déposé au lieu de réécrire le fichier. Sous Linux, le dépôt demande X11
-(ou XWayland, par exemple `WINIT_UNIX_BACKEND=x11`) tant que la bibliothèque des fenêtres
-ne le gère pas sous Wayland ; *Fichier › Ouvrir* fonctionne partout. Les projets récents
+nouveau un projet déposé au lieu de réécrire le fichier. Sous Linux, le dépôt demande X11 ou XWayland tant que la bibliothèque des fenêtres ne le gère pas sous Wayland : lancez le programme sans `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`) ; *Fichier › Ouvrir* fonctionne partout. Les projets récents
 de *Fichier › Ouvrir* et de la page d'accueil montrent le jour où chacun a été ouvert pour
 la dernière fois et comment il est enregistré (dossier de projet, fichier de projet,
 projet fractionné, archive) ; l'étoile en épingle un en haut de la liste. *Fichier ›

@@ -201,6 +201,13 @@ pub fn set_user_setting(key: &str, value: &str) -> Result<(), String> {
     openecraft_client::places::set_setting_level(openecraft_core::settings::SettingLevel::User, key, value).map(|_| ())
 }
 
+/// `path` with the extension `ext` if it has none: the save dialogs of Linux leave out
+/// the one of the filter when the user types a name without it.
+pub fn with_ext(path: &str, ext: &str) -> String {
+    let p = Path::new(path);
+    if p.extension().is_some() { path.to_string() } else { p.with_extension(ext).display().to_string() }
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))

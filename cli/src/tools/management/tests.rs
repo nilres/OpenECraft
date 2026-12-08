@@ -382,6 +382,10 @@ fn projects_are_copied_by_scope_into_a_folder() {
     let bad = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "A|B?" })).unwrap_err();
     assert!(bad.contains("| ?"), "{bad}");
     assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "scope": "most" })).unwrap_err().contains("most"));
+    // An empty folder is refused; an empty name or scope is none.
+    assert!(run(&mut s, "copy_project", json!({ "folder": " " })).is_err());
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "files": b, "name": "", "scope": "" }));
+    assert!(out.unwrap()[0]["error"].as_str().unwrap_or_default().contains("b.oec"), "b.oec was copied before: refused by its own name");
 
     // A project folder is copied by the folder it is in.
     let folder = dir.join("Plant");
@@ -402,4 +406,18 @@ fn projects_are_copied_by_scope_into_a_folder() {
     std::fs::create_dir_all(to.join("Line E")).unwrap();
     std::fs::write(to.join("Line E").join("notes.txt"), "x").unwrap();
     assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "Line E" })).unwrap_err().contains("Line E"));
+}
+
+#[test]
+fn the_copy_of_the_open_archive_keeps_its_comment_and_date() {
+    let dir = temp_dir("mgmt-copy-archive");
+    let file = dir.join("plant.oecz");
+    let opts = ArchiveOptions { comment: "As built".into(), date: "2026-03-01".into(), ..Default::default() };
+    std::fs::write(&file, archive::archive_with(&Project::new_default(), &opts, Vec::new())).unwrap();
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": file.display().to_string(), "discard": true })).unwrap();
+    let out = run(&mut s, "copy_project", json!({ "folder": dir.join("copies").display().to_string() })).unwrap();
+    let copy = std::fs::read(out[0]["file"].as_str().unwrap()).unwrap();
+    let manifest = archive::manifest(&copy).unwrap();
+    assert_eq!((manifest.comment.as_str(), manifest.archived.as_str()), ("As built", "2026-03-01"));
 }

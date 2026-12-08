@@ -50,6 +50,11 @@ fn a_name_and_creator_left_as_they_are_come_from_the_template() {
     assert_eq!(s.creator, "ACME Engineering");
     app.start_from_template(&ctx, &s);
     assert_eq!((app.session.prj.info.name.as_str(), app.session.prj.info.creator.as_str()), (tr("New project"), "ACME Engineering"));
+    // Fields left blank are not given: the template's creator, today.
+    let mut s = { app.ask_start(t.clone()); app.templates_ui.start.take().unwrap() };
+    (s.creator, s.date) = (String::new(), " ".into());
+    app.start_from_template(&ctx, &s);
+    assert_eq!((app.session.prj.info.creator.as_str(), app.session.prj.info.date.clone()), ("ACME Engineering", openecraft_ui::io::local_today()));
     // A display name may hold any character.
     app.ask_start(t);
     let mut s = app.templates_ui.start.take().unwrap();
@@ -76,4 +81,35 @@ fn a_template_counts_as_used_only_once_its_project_is_started() {
     app.templates_ui.recent = vec![gone.clone(), "Machine".into()];
     app.delete_template(&ctx, &gone);
     assert_eq!(app.templates_ui.recent, vec!["Machine".to_string()]);
+}
+
+#[test]
+fn a_template_without_creator_offers_the_user_and_not_the_creator_of_the_open_project() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session.prj.legacy_mut().info.creator = "M. Weber".into();
+    app.remote.user = "ns".into();
+    let mut t = templates::builtin("Machine").unwrap();
+    t.info.creator.clear();
+    app.ask_start(t.clone());
+    let s = app.templates_ui.start.take().unwrap();
+    assert_eq!((s.creator.as_str(), s.date.clone()), ("ns", openecraft_ui::io::local_today()));
+    // Without a user the field stays empty.
+    app.remote.user.clear();
+    app.ask_start(t);
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, "");
+}
+
+#[test]
+fn a_template_file_is_started_through_the_same_questions() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let t = templates::builtin("Motor starter direct on line").unwrap();
+    let file = std::env::temp_dir().join(format!("openecraft-template-file-{}.oec", std::process::id()));
+    std::fs::write(&file, t.to_json()).unwrap();
+    app.io.open_path(&file.display().to_string(), crate::io::Purpose::ProjectTemplate).unwrap();
+    app.poll_loaded(&ctx);
+    let _ = std::fs::remove_file(&file);
+    let s = app.templates_ui.start.take().expect("the name, creator, date and parameters are asked for");
+    assert!(s.values.contains_key("MOTOR"));
 }

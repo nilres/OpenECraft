@@ -103,7 +103,7 @@ fn copies_go_into_a_folder_stored_as_the_original() {
     let twice = copy_into(&manifest, &to, Scope::Full, Some("Line 3"), &opts(), &[]);
     assert!(twice.is_err());
 
-    // A name with forbidden characters is refused before anything is read or written.
+    // A name with forbidden characters is refused, nothing is written.
     let bad = copy_into(&file, &to, Scope::Full, Some("A/B:C"), &opts(), &[]).unwrap_err();
     assert!(bad.contains("/ :"), "{bad}");
     let _ = std::fs::remove_dir_all(&dir);
@@ -153,4 +153,55 @@ fn a_copy_made_in_memory_is_written_beside_the_others_without_writing_over_one()
     assert!(err.contains("Line 3"), "{err}");
     assert!(write_copy(copy(&prj, Scope::Full), &src, &dir, Some("Line 1/3"), &opts(), &[]).unwrap_err().contains('/'));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_archive_without_a_manifest_is_copied_too() {
+    let dir = temp_dir("no-manifest");
+    let file = dir.join("hand.oecz");
+    let mut zip = crate::zip::ZipWriter::new("2026-12-08");
+    zip.add("project.oec", project().to_json().as_bytes());
+    std::fs::write(&file, zip.finish()).unwrap();
+    let copied = copy_into(&file, &dir.join("copies"), Scope::Full, None, &opts(), &[]).unwrap();
+    assert_eq!(projects::read_path(&copied).unwrap().0.info.name, project().info.name);
+    assert_eq!(archive::manifest(&std::fs::read(&copied).unwrap()).unwrap().archived, "2026-12-08");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn copying_a_project_folder_leaves_what_a_session_read_of_it() {
+    let dir = temp_dir("peek").join("plant");
+    let folder = crate::store::layout::ProjectFolder::create(&dir, &project()).unwrap();
+    let mut mine = folder.load().unwrap().project;
+    let mut pages: Vec<PathBuf> = std::fs::read_dir(dir.join("pages")).unwrap().flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+    pages.sort();
+    // Another program changes a page; the project is copied meanwhile.
+    let changed = std::fs::read_to_string(&pages[0]).unwrap().replacen("\"name\"", "\"name\": \"x\", \"name_was\"", 1);
+    std::fs::write(&pages[0], &changed).unwrap();
+    let manifest = dir.join(format!("{}.oecproj", projects::file_stem(&mine.info.name)));
+    copy_into(&manifest, &dir.parent().unwrap().join("copies"), Scope::Full, None, &opts(), &[]).unwrap();
+    // The save of the session still keeps the change of the other program.
+    mine.info.name.push_str(" (mine)");
+    assert_eq!(folder.save(&mine).unwrap().foreign, 1);
+    assert_eq!(std::fs::read_to_string(&pages[0]).unwrap(), changed);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_copy_keeps_no_link_of_the_original_to_pdm_or_erp() {
+    use crate::model::integration::{DocLink, ItemLink};
+    let mut prj = project();
+    let link = |n: &str| DocLink { number: n.into(), ..Default::default() };
+    prj.integration.project = link("DOC-100");
+    let report = prj.pages.iter().find(|p| p.name == "90").unwrap().id;
+    prj.integration.page_links.insert(prj.pages[0].id, link("DOC-101"));
+    prj.integration.page_links.insert(report, link("DOC-102"));
+    prj.integration.documents.insert("1".into(), link("DOC-103"));
+    prj.integration.baseline.entry("pdm".into()).or_default().insert("a|b|c".into(), "v".into());
+    prj.integration.items.insert("GEN.1".into(), ItemLink { erp_number: "4711".into(), ..Default::default() });
+    for scope in Scope::ALL {
+        let c = copy(&prj, scope).integration;
+        assert!(c.project.is_default() && c.page_links.is_empty() && c.documents.is_empty() && c.baseline.is_empty() && c.log.is_empty(), "{scope:?}");
+        assert_eq!(c.items, prj.integration.items, "{scope:?}: the links of the parts are master data");
+    }
 }

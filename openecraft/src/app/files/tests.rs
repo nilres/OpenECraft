@@ -306,12 +306,83 @@ fn a_dropped_project_replaces_the_project_of_the_window_it_lands_on() {
     assert_eq!(app.current, n);
     assert_eq!(app.session.prj.info.name, "Dropped again");
     assert_eq!(app.project_label(MAIN), "Dropped first");
-    // A window that shows no single project is named, nothing is replaced.
-    app.open_dropped(&ctx, vec![dropped(first.clone())], Some(window + 100));
+    // A window of panes of the project in front replaces that one.
+    let nav = Pane::Navigator(crate::dock::LeftTab::Devices);
+    let panes = app.shell.windows.open(&mut app.dock, nav).unwrap();
+    app.bring_to_front(MAIN);
+    app.open_dropped(&ctx, vec![dropped(again.clone())], Some(panes));
     app.poll_loaded(&ctx);
-    assert_eq!(app.session.prj.info.name, "Dropped again");
+    assert_eq!((app.current, app.session.prj.info.name.as_str()), (MAIN, "Dropped again"));
+    // A window of panes of two projects (the page shows the main one, the navigator the one
+    // in front) is named, nothing is replaced.
+    assert!(app.shell.windows.move_to(&mut app.dock, Pane::Page, panes));
+    app.bring_to_front(n);
+    let messages = app.messages.len();
+    app.open_dropped(&ctx, vec![dropped(first.clone())], Some(panes));
+    app.poll_loaded(&ctx);
+    assert_eq!(app.project_label(n), "Dropped again");
+    assert_eq!(app.project_label(MAIN), "Dropped again");
     assert!(app.messages.last().unwrap().text.contains("several projects"));
+    // A window that is gone takes what was dropped onto it along.
+    app.open_dropped(&ctx, vec![dropped(first.clone())], Some(panes + 100));
+    assert_eq!(app.messages.len(), messages + 1);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_question_about_a_drop_onto_a_window_is_about_the_project_of_that_window() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-question-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("b.oec");
+    let mut prj = Project::new_default();
+    prj.info.name = "Dropped B".into();
+    std::fs::write(&file, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    let window = app.shell.windows.of_project(n).unwrap();
+    app.bring_to_front(n);
+    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.commit(true);
+    app.open_dropped(&ctx, vec![dropped(file.clone())], Some(window));
+    assert!(matches!(app.discard.pending(), Some(Replace::Dropped(p, ..)) if *p == n));
+    // The question is answered in the main window: the main project comes to the front.
+    app.bring_to_front(MAIN);
+    let main_before = app.session.prj.clone();
+    // A drop meanwhile leaves the question as it is.
+    app.open_dropped(&ctx, vec![dropped(file.clone())], None);
+    assert!(app.messages.last().unwrap().text.contains("Answer the open question first"));
+    assert!(matches!(app.discard.pending(), Some(Replace::Dropped(p, ..)) if *p == n));
+    assert_eq!(app.current, MAIN);
+    // Discard: the project of the window is replaced, the main one stays.
+    let r = app.discard.discard().unwrap();
+    app.perform(&ctx, r);
+    app.poll_loaded(&ctx);
+    assert_eq!(app.project_label(n), "Dropped B");
+    app.bring_to_front(MAIN);
+    assert_eq!(app.session.prj, main_before);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_drop_never_replaces_an_action_waiting_for_its_answer() {
+    let (mut app, ctx) = app();
+    let file = std::env::temp_dir().join(format!("openecraft-drop-close-{}.oec", std::process::id()));
+    std::fs::write(&file, Project::new_default().to_json()).unwrap();
+    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.commit(true);
+    app.request_replace(&ctx, Replace::Close { restart: false });
+    let (current, front) = (app.current, app.projects.front);
+    app.open_dropped(&ctx, vec![dropped(file.clone())], None);
+    assert!(matches!(app.discard.pending(), Some(Replace::Close { .. })));
+    assert_eq!((app.current, app.projects.front), (current, front));
+    let _ = std::fs::remove_file(&file);
 }
 
 #[test]
@@ -394,6 +465,16 @@ fn the_copy_dialog_copies_the_project_it_was_opened_for_and_closes_with_it() {
     ctx.run_ui(egui::RawInput::default(), |ui| app.copy_project_window(ui.ctx())).drop_without_applying_deltas();
     let (project, c) = app.copy_project.clone().expect("still open");
     assert_eq!((project, c.name.as_str()), (crate::projects::MAIN, "Demo conveyor copy"));
+    // Copied with the other project in front, the copy is of the first.
+    let dir = std::env::temp_dir().join(format!("openecraft-copy-bound-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("bound.oec");
+    app.copy_with(&ctx, project, &c, Some(path.display().to_string()));
+    assert_eq!(app.current, n, "the project in front stays");
+    let (copy, _, _) = openecraft_core::projects::read_path(&path).unwrap();
+    assert_eq!((copy.info.name.as_str(), copy.pages.len()), ("Demo conveyor copy", openecraft_core::sample::demo_project().pages.len()));
+    let _ = std::fs::remove_dir_all(&dir);
     // Its project is replaced: the dialog closes.
     app.activate(crate::projects::MAIN);
     app.replace_project(Project::new_default(), None);

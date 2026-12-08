@@ -90,6 +90,7 @@ pub fn copy(prj: &Project, scope: Scope) -> Project {
     if scope != Scope::Full {
         out.subprojects.parent = None;
     }
+    unlink(&mut out);
     if out.pages.is_empty() {
         out.normalize();
     }
@@ -150,8 +151,18 @@ fn header(prj: &Project) -> Project {
     };
     // Messages accepted for objects that are not copied.
     out.check_settings.accepted.clear();
+    unlink(&mut out);
     out.normalize();
     out
+}
+
+/// A copy is another project: it keeps the PDM / ERP profiles and the links of the parts
+/// (master data), but not the links of the project and its pages, the values of the last
+/// export or the sync log, with which two projects would write the same records.
+fn unlink(out: &mut Project) {
+    let all = std::mem::take(&mut out.integration);
+    out.integration.profiles = all.profiles;
+    out.integration.items = all.items;
 }
 
 /// Where [`copy_into`] writes the copy of `src` named `base` in the folder `to`: a project
@@ -167,27 +178,30 @@ pub fn target(src: &Path, to: &Path, base: &str) -> PathBuf {
 }
 
 /// Copies the project of the file, folder or archive `src` with `scope` into the folder
-/// `to`, stored as the original is ([`write_copy`]). The copy of an archive keeps its
-/// comment and archive date, and its PDF when `archive` has a PDF writer (drawn again with
-/// `reports`); `archive` dates the copy otherwise.
+/// `to`, stored as the original is ([`write_copy`]). The project is only read: a session
+/// of the process that has it open keeps the files it read ([`projects::peek_path`]).
 pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
-    if let Some(name) = name {
-        projects::check_name(name)?;
-    }
-    let (prj, _, is_archive) = projects::read_path(src)?;
+    let (prj, _, _) = projects::peek_path(src)?;
+    write_copy(copy(&prj, scope), src, to, name, &archive_of(src, archive), reports)
+}
+
+/// How the copy of the project stored at `src` is written if it is an archive: with the
+/// comment and archive date of the original, and its PDF if the original has one and
+/// `archive` a PDF writer (drawn again); an archive without a manifest is dated by
+/// `archive`. Other files: `archive` as it is.
+pub fn archive_of(src: &Path, archive: &archive::ArchiveOptions) -> archive::ArchiveOptions {
     let mut opts = archive.clone();
-    if is_archive {
-        let bytes = std::fs::read(src).map_err(|e| tr_fmt!("Cannot read {}: {}", src.display(), openecraft_i18n::io_error(&e)))?;
-        let manifest = archive::manifest(&bytes)?;
-        opts.comment = manifest.comment;
-        if !manifest.archived.is_empty() {
-            opts.date = manifest.archived;
-        }
-        if !manifest.files.iter().any(|f| f == archive::PDF_FILE) {
-            opts.pdf = None;
-        }
+    let is_archive = src.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(archive::ARCHIVE_EXT));
+    let Some(bytes) = is_archive.then(|| std::fs::read(src).ok()).flatten().filter(|b| archive::is_archive(b)) else { return opts };
+    let manifest = archive::manifest(&bytes).unwrap_or_default();
+    opts.comment = manifest.comment;
+    if !manifest.archived.is_empty() {
+        opts.date = manifest.archived;
     }
-    write_copy(copy(&prj, scope), src, to, name, &opts, reports)
+    if !manifest.files.iter().any(|f| f == archive::PDF_FILE) {
+        opts.pdf = None;
+    }
+    opts
 }
 
 /// Writes `copy`, a copy of the project stored at `src`, into the folder `to`, stored as

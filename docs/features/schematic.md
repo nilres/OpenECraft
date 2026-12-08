@@ -467,12 +467,11 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `remove_template_parameter` and `set_page --condition`.
 
 **Creating, opening and copying projects:** a project started from a template asks for
-its name, creator and date (left blank, the template's own); the templates used lately
+its name, creator and date, filled with the template's creator (otherwise the user's name) and today; left blank, the name and creator are the template's own and the date is today; the templates used lately
 come first. A project file or folder dropped onto a window replaces the project of that
 window. In the browser only files can be dropped (a folder opens with *File › Open*), and
 *Save* downloads a dropped project again instead of writing the file back. On Linux
-dropping needs X11 (or XWayland, for example `WINIT_UNIX_BACKEND=x11`) until the window
-library supports it under Wayland; *File › Open* works everywhere. The recent projects of
+dropping needs X11 or XWayland until the window library supports it under Wayland: start the program with `WAYLAND_DISPLAY` unset (`env -u WAYLAND_DISPLAY openecraft`); *File › Open* works everywhere. The recent projects of
 *File › Open* and the start page show the day each was last opened and how it is stored
 (project folder, project file, split project, archive); the star pins one to the top of
 the list. *File › Copy project…* saves a copy under another name with what it is to hold:

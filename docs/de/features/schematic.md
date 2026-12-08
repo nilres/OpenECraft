@@ -525,13 +525,12 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `remove_template_parameter` und `set_page --condition`.
 
 **Projekte anlegen, öffnen und kopieren:** Ein Projekt aus einer Vorlage fragt nach
-Name, Ersteller und Datum (leer gelassen die der Vorlage); die zuletzt benutzten
+Name, Ersteller und Datum, vorbelegt mit dem Ersteller der Vorlage (sonst dem Namen des Benutzers) und heute; leer gelassen gelten Name und Ersteller der Vorlage und das heutige Datum; die zuletzt benutzten
 Vorlagen stehen vorn. Eine Projektdatei oder ein Projektordner, die auf ein Fenster
 gezogen werden, ersetzen das Projekt dieses Fensters. Im Browser lassen sich nur Dateien
 hineinziehen (einen Ordner öffnet *Datei › Öffnen*), und *Speichern* lädt ein
 hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unter Linux
-braucht das Hineinziehen X11 (oder XWayland, etwa `WINIT_UNIX_BACKEND=x11`), bis die
-Fensterbibliothek es unter Wayland kann; *Datei › Öffnen* geht überall. Die zuletzt
+braucht das Hineinziehen X11 oder XWayland, bis die Fensterbibliothek es unter Wayland kann: Starten Sie das Programm ohne `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`); *Datei › Öffnen* geht überall. Die zuletzt
 verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
 jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
 geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt

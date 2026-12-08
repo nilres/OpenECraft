@@ -186,6 +186,9 @@ fn a_dropped_file_or_folder_names_the_project_to_open() {
     std::fs::write(dir.join("folder/Plant.oecproj"), "{}").unwrap();
     std::fs::write(dir.join("folder/project.json"), "{}").unwrap();
     std::fs::write(dir.join("split/plant.oecp"), "{}").unwrap();
+    // The companions macOS writes on other volumes sort first, but are no project.
+    std::fs::write(dir.join("folder/._Plant.oecproj"), "x").unwrap();
+    std::fs::write(dir.join("split/._plant.oecp"), "x").unwrap();
     let none = |_: &str| false;
     assert_eq!(dropped_project(&file, none), Some(file.clone()));
     assert_eq!(dropped_project(&dir.join("folder"), none), Some(dir.join("folder/Plant.oecproj")));
