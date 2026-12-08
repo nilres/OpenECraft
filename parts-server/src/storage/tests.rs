@@ -544,3 +544,46 @@ fn trimming_removes_the_files_only_old_versions_used() {
         assert_eq!(store.history("A").unwrap().len(), 1);
     }
 }
+
+/// Searches and lists over the in-memory index give what the whole parts give.
+#[test]
+fn the_search_index_answers_like_the_whole_parts() {
+    let parts = || {
+        vec![
+            Part { manufacturer: "Acme".into(), description: "Relay 24 V".into(), group: "Relays".into(), voltage: "24 V".into(), tech_data: "Poles: 2\nWidth: 6 mm".into(), price: 3.0, ..part("B-10") },
+            Part { manufacturer: "Beta".into(), description: "Contactor".into(), group: "Contactors".into(), voltage: "230 V".into(), tech_data: "Poles: 3".into(), price: 1.0, ..part("B-9") },
+            Part { manufacturer: "acme".into(), description: "relay 230 V".into(), group: "Relays".into(), voltage: "230 V".into(), lifecycle: Lifecycle::PhaseOut, ..part("A-1") },
+            Part { manufacturer: "Gamma".into(), description: "Fuse".into(), note: "only in the note: relay".into(), ..part("C-1") },
+        ]
+    };
+    let queries = |revision: u64| {
+        vec![
+            PartQuery::default(),
+            PartQuery { q: Some("relay".into()), ..Default::default() },
+            PartQuery { q: Some("ACME relay".into()), brief: true, ..Default::default() },
+            PartQuery { manufacturer: Some("ACME".into()), sort: openecraft_parts::portal::Sort::Description, descending: true, ..Default::default() },
+            PartQuery { attributes: vec![("voltage".into(), "230 v".into())], ..Default::default() },
+            PartQuery { attributes: vec![("Poles".into(), "2".into())], group: Some("relays".into()), ..Default::default() },
+            PartQuery { lifecycle: Some(Lifecycle::PhaseOut), ..Default::default() },
+            PartQuery { sort: openecraft_parts::portal::Sort::Price, offset: Some(1), limit: Some(2), brief: true, ..Default::default() },
+            PartQuery { changed_since: Some(revision.saturating_sub(1)), ..Default::default() },
+            PartQuery { numbers: vec!["B-9".into(), "nope".into()], ..Default::default() },
+        ]
+    };
+    for mut store in stores() {
+        let check = |store: &Store| {
+            let all = store.all_parts().unwrap();
+            for q in queries(store.revision) {
+                assert_eq!(store.search(&q).unwrap(), q.search(&all, store.revision), "{q:?}");
+                assert_eq!(store.list(&q).unwrap(), q.apply(&all), "{q:?}");
+            }
+        };
+        store.warm_up().unwrap();
+        store.put_parts("u", parts()).unwrap();
+        check(&store);
+        store.put_parts("u", vec![Part { manufacturer: "Delta".into(), description: "Relay socket".into(), ..part("B-9") }]).unwrap();
+        assert!(store.delete("u", "A-1").unwrap());
+        check(&store);
+        assert_eq!(store.search(&PartQuery { manufacturer: Some("delta".into()), ..Default::default() }).unwrap().total, 1);
+    }
+}

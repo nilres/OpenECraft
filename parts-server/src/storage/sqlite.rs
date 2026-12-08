@@ -304,6 +304,15 @@ impl Backend for SqliteBackend {
         Ok(())
     }
 
+    fn each_brief(&self, f: &mut dyn FnMut(Part)) -> io::Result<()> {
+        let mut stmt = self.conn.prepare("SELECT data, NULL FROM parts").map_err(err)?;
+        let mut rows = stmt.query([]).map_err(err)?;
+        while let Some(r) = rows.next().map_err(err)? {
+            f(read_part(r)?);
+        }
+        Ok(())
+    }
+
     fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
         // SQLite's lower() folds ASCII letters only: other numbers keep the full search.
         if !number.is_ascii() {

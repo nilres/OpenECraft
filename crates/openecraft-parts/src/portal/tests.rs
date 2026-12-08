@@ -219,3 +219,86 @@ fn roles_and_file_kinds_are_read_in_either_case() {
     assert_eq!(serde_json::from_str::<AttachmentKind>(r#""model3d""#).unwrap(), AttachmentKind::Model3d);
     assert_eq!(serde_json::to_string(&Role::Admin).unwrap(), r#""Admin""#);
 }
+
+/// The search as it was written before it read text and attributes once per part:
+/// every facet filters all parts again. Must give the same result.
+fn search_by_reference(q: &PartQuery, parts: &[Part], revision: u64) -> SearchResult {
+    let mut hits: Vec<&Part> = parts.iter().filter(|p| q.matches(p)).collect();
+    q.sort(&mut hits);
+    let total = hits.len();
+    let facets = FACETS
+        .iter()
+        .map(|name| Facet { name: name.to_string(), values: count(parts.iter().filter(|p| q.matches_except(p, Skip::Facet(name))).map(|p| facet_value(p, name))) })
+        .collect();
+    let mut frequency: BTreeMap<String, (String, usize)> = BTreeMap::new();
+    for p in &hits {
+        for (k, _) in attributes(p) {
+            tally(&mut frequency, &k, 1);
+        }
+    }
+    for (k, _) in &q.attributes {
+        frequency.entry(k.to_lowercase()).or_insert((k.clone(), usize::MAX));
+    }
+    let mut names: Vec<(String, usize)> = frequency.into_values().collect();
+    names.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    let attributes = names
+        .into_iter()
+        .take(MAX_ATTRIBUTE_FACETS)
+        .map(|(name, _)| {
+            let values = count(parts.iter().filter(|p| q.matches_except(p, Skip::Attribute(&name))).filter_map(|p| {
+                attributes(p).into_iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v)
+            }));
+            Facet { name, values }
+        })
+        .collect();
+    SearchResult { revision, total, offset: q.offset.unwrap_or(0), parts: q.page(hits), facets, attributes }
+}
+
+#[test]
+fn search_counts_like_the_reference() {
+    let queries = [
+        PartQuery::default(),
+        PartQuery { q: Some("abb".into()), ..Default::default() },
+        PartQuery { q: Some("relays 24".into()), ..Default::default() },
+        PartQuery { manufacturer: Some("siemens".into()), ..Default::default() },
+        PartQuery { group: Some("Relays, contactors".into()), attributes: vec![("Poles".into(), "3".into())], ..Default::default() },
+        PartQuery { attributes: vec![("Voltage".into(), "24 V DC".into()), ("Poles".into(), "3".into())], ..Default::default() },
+        PartQuery { lifecycle: Some(Lifecycle::Discontinued), ..Default::default() },
+        PartQuery { numbers: vec!["ABB.K2".into(), "SIE.Q1".into()], ..Default::default() },
+        PartQuery { changed_since: Some(0), sort: Sort::Manufacturer, descending: true, offset: Some(1), limit: Some(2), ..Default::default() },
+        PartQuery { catalog: Some("ABB_2026".into()), brief: true, ..Default::default() },
+    ];
+    let parts: Vec<Part> = parts().into_iter().enumerate().map(|(i, p)| Part { revision: i as u64, ..p }).collect();
+    for q in queries {
+        assert_eq!(q.search(&parts, 3), search_by_reference(&q, &parts, 3), "{q:?}");
+    }
+}
+
+#[test]
+fn sorting_by_keys_orders_like_the_comparison() {
+    let numbers = ["A-10", "A-9", "A-01", "A-1", "a-1", "B", "", "10", "9x", "x9", "-K2", "-K10", "A-1-2", "A-1-10", "\u{c4}-1", "18446744073709551616"];
+    let mut parts: Vec<Part> = Vec::new();
+    for (i, n) in numbers.iter().enumerate() {
+        let price = [1.0, -0.0, 0.0, -2.5, f32::NAN, 1.0][i % 6];
+        parts.push(Part { number: n.to_string(), manufacturer: ["Acme", "acme", "Beta"][i % 3].into(), description: ["relay", "Fuse", ""][i % 3].into(), price, modified: (i % 4) as u64, ..Default::default() });
+    }
+    for sort in [Sort::Number, Sort::Manufacturer, Sort::Description, Sort::Price, Sort::Modified] {
+        for descending in [false, true] {
+            let q = PartQuery { sort, descending, ..Default::default() };
+            let mut by_keys: Vec<&Part> = parts.iter().collect();
+            q.sort(&mut by_keys);
+            let mut by_cmp: Vec<&Part> = parts.iter().collect();
+            by_cmp.sort_by(|a, b| q.compare(a, b).then_with(|| a.number.cmp(&b.number)));
+            if descending {
+                by_cmp.reverse();
+            }
+            let n = |v: &[&Part]| v.iter().map(|p| p.number.clone()).collect::<Vec<_>>();
+            assert_eq!(n(&by_keys), n(&by_cmp), "{sort:?} {descending}");
+        }
+    }
+    for a in numbers {
+        for b in numbers {
+            assert_eq!(crate::text::NaturalKey::new(a).cmp(&crate::text::NaturalKey::new(b)), crate::text::natural_cmp(a, b), "{a} {b}");
+        }
+    }
+}

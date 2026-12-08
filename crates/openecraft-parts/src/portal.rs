@@ -510,14 +510,74 @@ impl PartQuery {
         true
     }
 
-    fn sort(&self, hits: &mut [&Part]) {
-        match self.sort {
-            Sort::Number => hits.sort_by(|a, b| natural_cmp(&a.number, &b.number)),
-            Sort::Manufacturer => hits.sort_by(|a, b| a.manufacturer.to_lowercase().cmp(&b.manufacturer.to_lowercase()).then(natural_cmp(&a.number, &b.number))),
-            Sort::Description => hits.sort_by(|a, b| a.description.to_lowercase().cmp(&b.description.to_lowercase()).then(natural_cmp(&a.number, &b.number))),
-            Sort::Price => hits.sort_by(|a, b| a.price.total_cmp(&b.price).then(natural_cmp(&a.number, &b.number))),
-            Sort::Modified => hits.sort_by(|a, b| a.modified.cmp(&b.modified).then(natural_cmp(&a.number, &b.number))),
+    /// The filters that do not belong to a facet: text, numbers, revision.
+    fn matches_base(&self, p: &Part) -> bool {
+        let text = self.q.as_deref().unwrap_or("");
+        text.split_whitespace().all(|w| p.matches_text(w))
+            && (self.numbers.is_empty() || self.numbers.contains(&p.number))
+            && self.changed_since.is_none_or(|r| p.revision > r)
+    }
+
+    /// The facet and attribute filters, with the attributes of the part already read:
+    /// together with [`Self::matches_base`] the same as [`Self::matches_except`].
+    fn matches_facets(&self, p: &Part, attrs: &[(String, String)], skip: Skip) -> bool {
+        let facet = |name: &str, value: &str, filter: &Option<String>| skip == Skip::Facet(name) || eq(value, filter);
+        if !(facet("group", &p.group, &self.group)
+            && facet("subgroup", &p.subgroup, &self.subgroup)
+            && facet("manufacturer", &p.manufacturer, &self.manufacturer)
+            && facet("catalog", &p.catalog, &self.catalog))
+        {
+            return false;
         }
+        if skip != Skip::Facet("top_group") && self.top_group.is_some_and(|t| t != p.top_group) {
+            return false;
+        }
+        if skip != Skip::Facet("lifecycle") && self.lifecycle.is_some_and(|l| l != p.lifecycle) {
+            return false;
+        }
+        self.attributes
+            .iter()
+            .filter(|(k, _)| skip != Skip::Attribute(k))
+            .all(|(k, v)| attrs.iter().any(|(n, x)| n.eq_ignore_ascii_case(k) && x.eq_ignore_ascii_case(v.trim())))
+    }
+
+    #[cfg(test)]
+    fn compare(&self, a: &Part, b: &Part) -> std::cmp::Ordering {
+        match self.sort {
+            Sort::Number => natural_cmp(&a.number, &b.number),
+            Sort::Manufacturer => a.manufacturer.to_lowercase().cmp(&b.manufacturer.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
+            Sort::Description => a.description.to_lowercase().cmp(&b.description.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
+            Sort::Price => a.price.total_cmp(&b.price).then(natural_cmp(&a.number, &b.number)),
+            Sort::Modified => a.modified.cmp(&b.modified).then(natural_cmp(&a.number, &b.number)),
+        }
+    }
+
+    fn sort(&self, hits: &mut [&Part]) {
+        // The keys of every part once (a large database sorts many parts); equal keys
+        // (natural order holds A-01 and A-1 equal) in the order of their numbers,
+        // whatever the order of the parts. The same order as `compare`.
+        #[derive(PartialEq, Eq, PartialOrd, Ord)]
+        enum First {
+            None,
+            Text(String),
+            Price(i32),
+            Time(u64),
+        }
+        // `f32::total_cmp` as an integer order.
+        let price = |x: f32| {
+            let b = x.to_bits() as i32;
+            b ^ (((b >> 31) as u32) >> 1) as i32
+        };
+        hits.sort_by_cached_key(|p| {
+            let first = match self.sort {
+                Sort::Number => First::None,
+                Sort::Manufacturer => First::Text(p.manufacturer.to_lowercase()),
+                Sort::Description => First::Text(p.description.to_lowercase()),
+                Sort::Price => First::Price(price(p.price)),
+                Sort::Modified => First::Time(p.modified),
+            };
+            (first, crate::text::NaturalKey::new(&p.number), p.number.clone())
+        });
         if self.descending {
             hits.reverse();
         }
@@ -542,21 +602,28 @@ impl PartQuery {
     /// Search with facets. A facet counts the parts that match all other filters, so
     /// its values stay selectable while one of them is chosen.
     pub fn search(&self, parts: &[Part], revision: u64) -> SearchResult {
-        let mut hits: Vec<&Part> = parts.iter().filter(|p| self.matches(p)).collect();
+        // Text, numbers and attributes once per part: every facet below counts all parts
+        // again with one filter left out, and a large database has many parts.
+        let base: Vec<bool> = parts.iter().map(|p| self.matches_base(p)).collect();
+        let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).map(|(p, &b)| if b { attributes(p) } else { Vec::new() }).collect();
+        let (base, attrs) = (&base, &attrs);
+        let matching = |skip: Skip| -> Vec<usize> { (0..parts.len()).filter(|&i| base[i] && self.matches_facets(&parts[i], &attrs[i], skip)).collect() };
+        let hit_index = matching(Skip::None);
+        let mut hits: Vec<&Part> = hit_index.iter().map(|&i| &parts[i]).collect();
         self.sort(&mut hits);
         let total = hits.len();
         let facets = FACETS
             .iter()
             .map(|name| {
-                let values = parts.iter().filter(|p| self.matches_except(p, Skip::Facet(name))).map(|p| facet_value(p, name));
+                let values = matching(Skip::Facet(name)).into_iter().map(|i| facet_value(&parts[i], name));
                 Facet { name: name.to_string(), values: count(values) }
             })
             .collect();
         // Attributes of the hits, most frequent first.
         let mut frequency: BTreeMap<String, (String, usize)> = BTreeMap::new();
-        for p in &hits {
-            for (k, _) in attributes(p) {
-                frequency.entry(k.to_lowercase()).or_insert((k, 0)).1 += 1;
+        for &i in &hit_index {
+            for (k, _) in &attrs[i] {
+                tally(&mut frequency, k, 1);
             }
         }
         for (k, _) in &self.attributes {
@@ -568,9 +635,9 @@ impl PartQuery {
             .into_iter()
             .take(MAX_ATTRIBUTE_FACETS)
             .map(|(name, _)| {
-                let values = count(parts.iter().filter(|p| self.matches_except(p, Skip::Attribute(&name))).filter_map(|p| {
-                    attributes(p).into_iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v)
-                }));
+                let values = count(
+                    matching(Skip::Attribute(&name)).into_iter().filter_map(|i| attrs[i].iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v.clone())),
+                );
                 Facet { name, values }
             })
             .collect();
@@ -578,11 +645,21 @@ impl PartQuery {
     }
 }
 
+/// Counts a value under its lower case form; of the ways it is written, the first in
+/// sort order is shown, whatever the order of the parts.
+fn tally(map: &mut BTreeMap<String, (String, usize)>, value: &str, by: usize) {
+    let e = map.entry(value.to_lowercase()).or_insert_with(|| (value.to_string(), 0));
+    if value < e.0.as_str() {
+        e.0 = value.to_string();
+    }
+    e.1 = e.1.saturating_add(by);
+}
+
 /// Distinct non-empty values with their counts, in natural order.
 fn count(values: impl Iterator<Item = String>) -> Vec<FacetValue> {
     let mut map: BTreeMap<String, (String, usize)> = BTreeMap::new();
     for v in values.filter(|v| !v.trim().is_empty()) {
-        map.entry(v.trim().to_lowercase()).or_insert((v.trim().to_string(), 0)).1 += 1;
+        tally(&mut map, v.trim(), 1);
     }
     let mut out: Vec<FacetValue> = map.into_values().map(|(value, count)| FacetValue { value, count }).collect();
     out.sort_by(|a, b| natural_cmp(&a.value, &b.value));

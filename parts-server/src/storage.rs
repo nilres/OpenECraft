@@ -123,6 +123,12 @@ pub trait Backend: Send {
     /// Calls `f` with every part (with its models), one at a time, without holding
     /// all of them in memory.
     fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()>;
+    /// Calls `f` with every part, without its models, one at a time. The default
+    /// loads them all first; a backend that can stream overrides it.
+    fn each_brief(&self, f: &mut dyn FnMut(Part)) -> io::Result<()> {
+        self.candidates(&[], &[], true)?.into_iter().for_each(f);
+        Ok(())
+    }
     /// Numbers of the parts whose number is `number` in other letter case (and maybe
     /// `number` itself). The default searches; a backend with an index overrides it.
     fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
@@ -202,6 +208,65 @@ pub struct Store {
     accounts: Vec<Account>,
     /// History kept per part.
     retention: HistoryRetention,
+    /// What searches filter, sort and count, kept in memory ([`SlimIndex`]).
+    slim: std::sync::Mutex<Option<SlimIndex>>,
+}
+
+/// The parts reduced to the fields a search reads (see [`slim`]), so that a search or
+/// a list neither reads the database nor holds whole parts: only the parts of the
+/// requested page are read in full. Kept up to date by [`Store::commit`]; built again
+/// when the revision of the database differs (changed by another program).
+#[derive(Default)]
+struct SlimIndex {
+    revision: u64,
+    parts: Vec<Part>,
+    at: HashMap<String, usize>,
+}
+
+impl SlimIndex {
+    fn put(&mut self, part: Part) {
+        match self.at.get(&part.number) {
+            Some(&i) => self.parts[i] = part,
+            None => {
+                self.at.insert(part.number.clone(), self.parts.len());
+                self.parts.push(part);
+            }
+        }
+    }
+
+    fn remove(&mut self, number: &str) {
+        if let Some(i) = self.at.remove(number) {
+            self.parts.swap_remove(i);
+            if let Some(moved) = self.parts.get(i) {
+                self.at.insert(moved.number.clone(), i);
+            }
+        }
+    }
+}
+
+/// The fields of a part that [`PartQuery`] matches, sorts and counts.
+fn slim(p: &Part) -> Part {
+    Part {
+        number: p.number.clone(),
+        type_number: p.type_number.clone(),
+        order_number: p.order_number.clone(),
+        manufacturer: p.manufacturer.clone(),
+        description: p.description.clone(),
+        top_group: p.top_group,
+        group: p.group.clone(),
+        subgroup: p.subgroup.clone(),
+        catalog: p.catalog.clone(),
+        lifecycle: p.lifecycle,
+        revision: p.revision,
+        modified: p.modified,
+        price: p.price,
+        voltage: p.voltage.clone(),
+        current: p.current.clone(),
+        power: p.power.clone(),
+        tech_data: p.tech_data.clone(),
+        mounting_data: p.mounting_data.clone(),
+        ..Default::default()
+    }
 }
 
 impl Store {
@@ -221,7 +286,7 @@ impl Store {
 
     /// Opens a backend; seeds it with `seed` if it is new.
     pub fn with_backend(backend: Box<dyn Backend>, seed: Vec<Part>) -> io::Result<Store> {
-        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default() };
+        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default() };
         if store.revision == 0 {
             let time = now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
@@ -304,11 +369,57 @@ impl Store {
     }
 
     pub fn list(&self, q: &PartQuery) -> io::Result<(usize, Vec<Part>)> {
-        Ok(q.apply(&self.candidates(q)?))
+        if !q.numbers.is_empty() {
+            return Ok(q.apply(&self.candidates(q)?));
+        }
+        let (total, page) = self.with_slim(|parts| q.apply(parts))?;
+        Ok((total, self.full(page, q.brief)?))
     }
 
     pub fn search(&self, q: &PartQuery) -> io::Result<SearchResult> {
-        Ok(q.search(&self.candidates(q)?, self.revision))
+        if !q.numbers.is_empty() {
+            return Ok(q.search(&self.candidates(q)?, self.revision));
+        }
+        let mut result = self.with_slim(|parts| q.search(parts, self.revision))?;
+        result.parts = self.full(std::mem::take(&mut result.parts), q.brief)?;
+        Ok(result)
+    }
+
+    /// Builds the search index now (at startup) rather than at the first search;
+    /// returns the number of parts in it.
+    pub fn warm_up(&self) -> io::Result<usize> {
+        self.with_slim(|parts| parts.len())
+    }
+
+    /// Calls `f` with the parts of the search index, built first if needed.
+    fn with_slim<R>(&self, f: impl FnOnce(&[Part]) -> R) -> io::Result<R> {
+        let mut slot = self.slim.lock().unwrap_or_else(|e| e.into_inner());
+        if slot.as_ref().is_none_or(|s| s.revision != self.revision) {
+            *slot = None;
+            let mut index = SlimIndex { revision: self.revision, ..Default::default() };
+            self.backend.each_brief(&mut |p| index.put(slim(&p)))?;
+            *slot = Some(index);
+        }
+        Ok(f(slot.as_ref().map(|s| s.parts.as_slice()).unwrap_or_default()))
+    }
+
+    /// The stored parts of a page of the search index, in its order.
+    fn full(&self, page: Vec<Part>, brief_only: bool) -> io::Result<Vec<Part>> {
+        page.into_iter()
+            .map(|s| {
+                Ok(match self.backend.part(&s.number)? {
+                    Some(p) if brief_only => brief(&p),
+                    Some(p) => p,
+                    None => s,
+                })
+            })
+            .collect()
+    }
+
+    /// All parts (tests).
+    #[cfg(test)]
+    pub fn all_parts(&self) -> io::Result<Vec<Part>> {
+        self.candidates(&PartQuery::default())
     }
 
     /// The dashboard of all parts, read one at a time (the models of all parts
@@ -335,8 +446,29 @@ impl Store {
         let accounts = change.accounts.clone();
         let deleted = change.deleted_accounts.clone();
         let revision = change.revision;
-        self.backend.commit(change)?;
+        let slim_parts: Vec<Part> = change.parts.iter().map(slim).collect();
+        let removed = change.deleted.clone();
+        let before = self.revision;
+        if let Err(e) = self.backend.commit(change) {
+            *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+            return Err(e);
+        }
         self.revision = revision;
+        {
+            let mut slot = self.slim.lock().unwrap_or_else(|e| e.into_inner());
+            match slot.as_mut() {
+                Some(index) if index.revision == before => {
+                    for n in &removed {
+                        index.remove(n);
+                    }
+                    for p in slim_parts {
+                        index.put(p);
+                    }
+                    index.revision = revision;
+                }
+                _ => *slot = None,
+            }
+        }
         for a in accounts {
             match self.accounts.iter_mut().find(|x| x.user.name == a.user.name) {
                 Some(x) => *x = a,

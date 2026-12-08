@@ -122,6 +122,11 @@ async fn main() {
         Ok(n) => log::info!("removed {n} unused files"),
         Err(e) => log::warn!("unused files not removed: {e}"),
     }
+    let started = std::time::Instant::now();
+    match store.warm_up() {
+        Ok(n) => log::info!("search index of {n} parts built in {:.1} s", started.elapsed().as_secs_f64()),
+        Err(e) => log::warn!("search index not built: {e}"),
+    }
     log::info!(
         "{} parts loaded from {} ({}, revision {})",
         store.count().unwrap_or(0),
