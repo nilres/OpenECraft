@@ -79,7 +79,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   écrit aussitôt les fichiers modifiés, il n'y a donc rien à enregistrer.
   `convert_project --format oecproj` en écrit un, `--format oecz` l'emballe avec ses
   fichiers `library`, `--format oec` l'exporte. Un `new_project` avec un chemin sans
-  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/`, `data/` et aux fichiers d'articles et au dictionnaire dans `library/` ; le premier enregistrement d'un dossier d'une version antérieure ajoute à son `.gitattributes` les lignes des fichiers d'articles et du dictionnaire (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) et garde ses autres lignes. Limites : les fichiers d'une modification sont
+  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/`, `data/` et aux fichiers d'articles et au dictionnaire dans `library/` ; le premier enregistrement d'un dossier d'une version antérieure ajoute à son `.gitattributes` les lignes des fichiers d'articles et du dictionnaire (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) et garde ses autres lignes. Un `.gitignore` déjà présent dans le dossier reçoit celles de `/journal/`, `/.cache/` et `/backup.oecz` qui lui manquent et garde ses autres lignes ; `.cache/` contient son propre `.gitignore`, qui laisse de côté tout ce qu'il contient. Limites : les fichiers d'une modification sont
   écrits l'un après l'autre et pas encore journalisés d'un fichier à l'autre (un plantage
   entre deux peut laisser un mélange, contrairement à un projet fractionné).
 - **Intégrité et sauvegardes d'un dossier de projet :** chaque écriture note les hachages
@@ -273,14 +273,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (p. ex. `core,panel*,parts_*`).
 - Chaque outil du serveur MCP a un titre (son nom en mots) et des annotations, d'après
   lesquelles un client décide de demander ou non à son utilisateur avant un appel :
-  `readOnlyHint` pour un outil qui ne modifie rien (`list_…`, `get_…`, `check`,
+  `readOnlyHint` pour un outil qui ne modifie rien du projet (`list_…`, `get_…`, `check`,
   `parts_search` et d'autres), `destructiveHint` pour un outil qui peut modifier,
   remplacer ou supprimer ce qui existe (un outil qui peut écrire un fichier en fait
   partie), `openWorldHint` pour un outil qui atteint le serveur d'articles, Autodesk
   Vault ou le programme d'un plugin externe.
 - Sans serveur d'articles, `parts_search` et `parts_get` utilisent les articles du projet et
   le catalogue intégré (`parts_search --local` toujours), et `assign_part` nomme des
-  articles semblables pour un numéro qu'il ne connaît pas.
+  articles semblables pour un numéro qu'il ne connaît pas. Une recherche avec des mots dans
+  un dossier de projet passe par le cache de recherche `.cache/parts-index.json`, qu'elle
+  crée ou met à jour (avec un `.cache/.gitignore`) : les seuls fichiers qu'elle écrit, qui
+  ne font pas partie du projet et sont reconstruits à partir des fichiers d'articles
+  lorsqu'ils manquent.
 - `new_project --path` ne remplace pas un fichier existant, sauf si `overwrite` est donné.
   `search_projects` cherche dans le dossier courant, sauf si une base de données ou un
   dossier est donné.

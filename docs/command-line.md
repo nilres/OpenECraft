@@ -75,7 +75,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--project` or `path`: every command that changes the project writes the changed files
   at once, so there is nothing to save. `convert_project --format oecproj` writes one,
   `--format oecz` packs it with its `library` files, `--format oec` exports it. A
-  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/`, `data/` and the part files and the dictionary in `library/`; the first save of a folder of an earlier version adds the lines of the part files and the dictionary (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) to the `.gitattributes` it has and keeps its other lines. Limits: the files
+  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/`, `data/` and the part files and the dictionary in `library/`; the first save of a folder of an earlier version adds the lines of the part files and the dictionary (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) to the `.gitattributes` it has and keeps its other lines. A `.gitignore` already in the folder gains those of `/journal/`, `/.cache/` and `/backup.oecz` it lacks and keeps its other lines; `.cache/` holds a `.gitignore` of its own that leaves out everything in it. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
 - **Integrity and backups of a project folder:** every write records the hashes of the
@@ -245,13 +245,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   starting with `parts_`, `*` all of them (e.g. `core,panel*,parts_*`).
 - Every tool of the MCP server has a title (its name as words) and annotations, by which
   a client decides whether to ask its user before a call: `readOnlyHint` for a tool that
-  changes nothing (`list_…`, `get_…`, `check`, `parts_search` and others),
+  changes nothing of the project (`list_…`, `get_…`, `check`, `parts_search` and others),
   `destructiveHint` for one that may change, replace or remove what is there (a tool
   that can write a file is one of them), `openWorldHint` for one that reaches the parts
   server, Autodesk Vault or the program of an external plugin.
 - Without a parts server `parts_search` and `parts_get` use the parts of the project and
   the built-in catalog (`parts_search --local` always), and `assign_part` names similar
-  parts for a number it does not know.
+  parts for a number it does not know. A search with words in a project folder goes
+  through the search cache `.cache/parts-index.json`, which it makes or brings up to date
+  (with a `.cache/.gitignore`): the only files it writes, no part of the project and
+  rebuilt from the part files when missing.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
 - **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)

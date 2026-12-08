@@ -79,7 +79,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
-  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos y al diccionario en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos y del diccionario (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) y conserva sus demás líneas. Límites: los archivos de un cambio se escriben
+  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos y al diccionario en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos y del diccionario (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) y conserva sus demás líneas. Un `.gitignore` que ya esté en la carpeta recibe las de `/journal/`, `/.cache/` y `/backup.oecz` que le falten y conserva sus demás líneas; `.cache/` contiene un `.gitignore` propio que deja fuera todo lo que hay en ella. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
@@ -268,14 +268,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (p. ej. `core,panel*,parts_*`).
 - Cada herramienta del servidor MCP tiene un título (su nombre en palabras) y anotaciones,
   según las cuales un cliente decide si pregunta a su usuario antes de una llamada:
-  `readOnlyHint` para una herramienta que no cambia nada (`list_…`, `get_…`, `check`,
+  `readOnlyHint` para una herramienta que no cambia nada del proyecto (`list_…`, `get_…`, `check`,
   `parts_search` y otras), `destructiveHint` para una que puede cambiar, sustituir o
   quitar lo que hay (una herramienta que puede escribir un archivo es una de ellas),
   `openWorldHint` para una que llega al servidor de artículos, a Autodesk Vault o al programa de
   un plugin externo.
 - Sin servidor de artículos, `parts_search` y `parts_get` usan los artículos del proyecto y
   el catálogo integrado (`parts_search --local` siempre), y `assign_part` nombra artículos
-  parecidos para un número que no conoce.
+  parecidos para un número que no conoce. Una búsqueda con palabras en una carpeta de
+  proyecto pasa por la caché de búsqueda `.cache/parts-index.json`, que crea o actualiza
+  (con un `.cache/.gitignore`): los únicos archivos que escribe, que no forman parte del
+  proyecto y se reconstruyen a partir de los archivos de artículos cuando faltan.
 - `new_project --path` no sustituye un archivo existente salvo que se indique `overwrite`.
   `search_projects` busca en la carpeta actual salvo que se indique una base de datos o una
   carpeta.

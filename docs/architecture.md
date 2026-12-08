@@ -257,7 +257,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the same form; `storage::merge` is the merge driver, record by record; `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
-   suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
+   suite every backend runs; `store/parts_index` is the search index of the part files of a project folder in
+   `.cache/parts-index.json`, a cache rebuilt from them (with a `.cache/.gitignore` of `*`), opened by
+   `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
+   parts ([storage.md](architecture/storage.md)); `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)

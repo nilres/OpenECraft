@@ -349,17 +349,19 @@ about part numbers of a project that differ only in case (3.10). Not built yet: 
 name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files.
 
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
-library file of a part, its stamp (`storage::stamps`), the number written in it, the hash of the part and the
+library file of a part, its stamp (`storage::stamps`), the number written in it and the
 searched text (`Part::text_fields` in lower case, one per line), under a header with format, version, the names
-of the searched fields and a fingerprint of the build (Unicode version, hash of an empty part). Opening it (`ProjectFolderStore::parts_index`) reads only the files whose stamps no longer
+of the searched fields and a fingerprint of the build (the Unicode version); a time before 1970 is left out of a stamp, so that file is
+read again at every refresh. Opening it (`ProjectFolderStore::parts_index`) reads only the files whose stamps no longer
 hold, each once, and writes the index back when it changed; a missing, damaged or other-version index is rebuilt
 from the part files, and nothing about it is ever an error. A folder whose `.cache/` cannot be written, or whose
 `.cache/` or index is a link, gets none; `.cache/` gets a `.gitignore` of `*` before anything else, and the index
 is written through a new temporary file of a random name, then renamed. A search through it (`PartsIndex::narrowing` against the parts in memory at that
-moment, by position, then `Narrowing::search` or `filter_text`) leaves out only the parts in memory that hash as their indexed file and whose text lacks a word of
+moment, by position, then `Narrowing::search` or `filter_text`) leaves out only the parts in memory whose searched text is that of their indexed file and lacks a word of
 the query, and runs the query on the rest, so its hits equal those without it; a part edited in memory, or whose
-file another program changed, is always searched, and parts that share a number are each judged by their own hash. The editor keeps the
-index read from disk per history state and builds the narrowing on every use. The command line and MCP (`parts_search` without a server) and
+file another program changed, is always searched, and parts that share a number are each judged by their own text; only the searched fields
+are compared, never a model or picture. The editor keeps the index read from disk per history state, and the
+narrowing too until an edit not committed yet changes the searched text of a part (`Narrowing::fits`). The command line and MCP (`parts_search` without a server) and
 the text filter of the project's parts in the editor's parts pane use it.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
