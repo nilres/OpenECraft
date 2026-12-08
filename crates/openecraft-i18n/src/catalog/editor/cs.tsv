@@ -2602,7 +2602,7 @@ The model declined the request.	Model požadavek odmítl.
 The model gave no answer.	Model neodpověděl.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikační klávesy, se kterými kolečko posouvá do strany nebo přibližuje, se nastavují v části Modifikační klávesy.
 The modules no string takes yet in series, on the first inverter	Moduly, které ještě žádný string nebere, v sérii, na prvním střídači
-The name is empty or used by another report block	Název je prázdný nebo ho používá jiný blok výkazu
+The name is empty or used by another report block	Název je prázdný nebo ho používá jiný blok výkazů
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
 The names of its pages follow	Názvy jeho stránek se změní s ním
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
@@ -2649,7 +2649,7 @@ The recalculation keeps frozen routes as long as they are still possible	Přepo�
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Obnovovací kopii poslední relace nelze otevřít; zůstane zachována, dokud se otevřený projekt nezmění.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Výkaz Součty kanálů a lišt (tyče) uvádí i lišty přípojnicových systémů
 The report as tables and report pages	Zpráva jako tabulky a stránky výkazů
-The report block has changed	Blok výkazu se změnil
+The report block has changed	Blok výkazů se změnil
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Pás karet s kartou Soubor nahrazuje nabídky; Ctrl+Shift+P najde libovolný příkaz.
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi

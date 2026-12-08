@@ -168,3 +168,42 @@ fn a_comment_at_a_position_that_is_not_a_number_does_not_stop_the_edits() {
     assert_eq!(session.history.rev, rev + 3);
     assert!(session.prj.review.comment(comment).unwrap().pos.x.is_nan());
 }
+
+#[test]
+fn requests_sharing_an_id_are_told_apart_by_the_deleted_flag() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.edit(Origin::Editor, "test", |prj| {
+        let a = review::ChangeRequest { id: 7, rev: 1, deleted: true, title: "A".into(), ..Default::default() };
+        let b = review::ChangeRequest { id: 7, rev: 1, title: "B".into(), ..Default::default() };
+        prj.review.requests = vec![a, b];
+    });
+    let mut r = session.prj.review.request(7).unwrap().clone();
+    assert_eq!(r.title, "B");
+    r.title = "B edited".into();
+    r.bump();
+    open_request(&mut session, r).unwrap();
+    session.commit(true);
+    assert_eq!(session.prj.review.requests.len(), 2);
+    assert!(session.prj.review.requests[0].deleted);
+    assert_eq!(session.prj.review.requests[0].title, "A");
+    assert_eq!(session.prj.review.requests[1].title, "B edited");
+}
+
+#[test]
+fn the_devices_text_follows_the_stored_list_after_an_undo() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let id = requests_step(&mut session, Step::Add("tester".into(), "2026-01-01".into())).unwrap();
+    let mut st = RequestsUi { selected: Some(id), ..Default::default() };
+    frame(&mut session, &mut st);
+    let mut r = session.prj.review.request(id).unwrap().clone();
+    r.devices = vec!["-K1".into(), "-K2".into()];
+    r.bump();
+    open_request(&mut session, r).unwrap();
+    session.commit(true);
+    frame(&mut session, &mut st);
+    assert_eq!(st.devices, "-K1, -K2");
+    session.undo();
+    frame(&mut session, &mut st);
+    assert_eq!(st.devices, "");
+    assert!(st.devices_from.is_empty());
+}

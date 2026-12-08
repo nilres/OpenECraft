@@ -20,6 +20,8 @@ pub struct RequestsUi {
     /// Devices as edited (comma separated).
     pub devices: String,
     pub devices_for: u64,
+    /// The list of devices the text was made from, to refill it when the request's list changes under it.
+    pub devices_from: Vec<String>,
 }
 
 pub fn status_color(s: RequestStatus) -> Color32 {
@@ -153,7 +155,7 @@ pub fn requests_pane(session: &mut Session, st: &mut RequestsUi, user: &str, ui:
 /// one undo step at the commit after the gesture. A request that is gone is refused.
 pub fn open_request(session: &mut Session, after: ChangeRequest) -> Result<(), String> {
     let review = &session.prj.review;
-    let Some(i) = review.requests.iter().position(|r| r.id == after.id) else { return Err(tr("The change request is gone").to_string()) };
+    let Some(i) = review.requests.iter().position(|r| r.id == after.id && !r.deleted) else { return Err(tr("The change request is gone").to_string()) };
     if review.requests[i] == after {
         return Ok(());
     }
@@ -249,12 +251,16 @@ pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: 
             });
             ui.end_row();
             ui.label(tr("Devices"));
-            if st.devices_for != r.id {
+            let devices_id = ui.make_persistent_id(("request_devices", r.id));
+            // Refilled when another request is shown, or the list changed (undo, import) while the field is not being typed in.
+            if st.devices_for != r.id || (st.devices_from != r.devices && !ui.memory(|m| m.has_focus(devices_id))) {
                 st.devices = r.devices.join(", ");
+                st.devices_from = r.devices.clone();
                 st.devices_for = r.id;
             }
-            if ui.add(egui::TextEdit::singleline(&mut st.devices).hint_text(tr("Device tags, separated by commas")).desired_width(f32::INFINITY)).changed() {
+            if ui.add(egui::TextEdit::singleline(&mut st.devices).id(devices_id).hint_text(tr("Device tags, separated by commas")).desired_width(f32::INFINITY)).changed() {
                 e.devices = st.devices.split(',').map(|d| d.trim().to_string()).filter(|d| !d.is_empty()).collect();
+                st.devices_from = e.devices.clone();
             }
             ui.end_row();
         });

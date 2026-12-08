@@ -18,6 +18,8 @@ pub struct ReportBlocksUi {
     pub selected: Option<usize>,
     /// Name being edited (applied when it is unique).
     pub name: String,
+    /// The stored name `name` was made from, to refill it when the block's name changes under it (undo, import).
+    pub name_from: String,
     /// Output only the pages of the selected block, otherwise all report pages.
     pub output_block: bool,
     /// Pages to output, until the target project is loaded.
@@ -97,15 +99,17 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                     return;
                 };
                 let schemes = forms::scheme_names(prj, blocks[i].kind);
-                if ru.name.is_empty() {
-                    ru.name = blocks[i].name.clone();
-                }
                 let ui = &mut cols[1];
+                let name_id = ui.make_persistent_id("rbname");
+                if ru.name.is_empty() || (ru.name_from != blocks[i].name && !ui.memory(|m| m.has_focus(name_id))) {
+                    ru.name = blocks[i].name.clone();
+                    ru.name_from = blocks[i].name.clone();
+                }
                 let mut rename = false;
                 egui::Grid::new("rblock").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                     let b = &mut blocks[i];
                     ui.label(tr("Name"));
-                    rename = ui.add(egui::TextEdit::singleline(&mut ru.name).desired_width(240.0)).lost_focus();
+                    rename = ui.add(egui::TextEdit::singleline(&mut ru.name).id(name_id).desired_width(240.0)).lost_focus();
                     ui.end_row();
                     ui.label(tr("Report"));
                     let kind = b.kind;
@@ -144,8 +148,13 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                     ui.add(egui::TextEdit::singleline(&mut b.location).desired_width(120.0).prefix("+"));
                     ui.end_row();
                 });
-                if rename && ru.name != blocks[i].name {
-                    new_name = Some((blocks[i].name.clone(), ru.name.clone()));
+                if rename {
+                    if ru.name.trim() == blocks[i].name {
+                        // Only spaces typed: nothing to rename.
+                        ru.name = blocks[i].name.clone();
+                    } else {
+                        new_name = Some((i, blocks[i].name.clone(), ru.name.clone()));
+                    }
                 }
                 // The table comes from the worker where there is one (nothing is shown until it is ready).
                 if let Some(table) = session.report(blocks[i].kind) {
@@ -185,9 +194,8 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
         if let Err(error) = open_report_blocks(session, blocks.clone()) {
             refuse(&mut out, error);
         }
-        if let Some((old, new)) = new_name {
-            let row = blocks.iter().position(|b| b.name == old);
-            steps.push(Step::Rename(row.unwrap_or(usize::MAX), old, new));
+        if let Some((row, old, new)) = new_name {
+            steps.push(Step::Rename(row, old, new));
         }
         match action {
             // The app generates them from the analysis of the project as it is now ([`App::generate_report_block`]).
@@ -208,6 +216,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
         }
         for step in steps {
             let (added, deleted) = (matches!(step, Step::Add(..)), matches!(step, Step::Delete(..)));
+            let renamed = if let Step::Rename(row, ..) = &step { Some(*row) } else { None };
             match report_blocks_step(session, step) {
                 Ok(()) if deleted => st.selected = None,
                 Ok(()) if added => {
@@ -215,8 +224,13 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                     st.name.clear();
                 }
                 Ok(()) => {}
-                // A refused rename leaves the name typed for another try.
-                Err(error) => refuse(&mut out, error),
+                Err(error) => {
+                    // A refused rename shows the name the block has.
+                    if let Some(name) = renamed.and_then(|row| session.prj.report_blocks.get(row)).map(|b| b.name.clone()) {
+                        st.name = name;
+                    }
+                    refuse(&mut out, error);
+                }
             }
         }
         session.page = session.page.min(session.prj.pages.len() - 1);
@@ -236,7 +250,7 @@ pub fn open_report_blocks(session: &mut Session, after: Vec<ReportBlock>) -> Res
 }
 
 /// Runs the click `step` as one undo step. A block that is not at its row with its name any more, or a name that is
-/// empty or taken, is refused and changes nothing.
+/// empty or taken, is refused and changes nothing; a rename to the same name (spaces aside) is no step.
 pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), String> {
     let gone = || tr("The report block has changed").to_string();
     match step {
@@ -251,7 +265,19 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             if prj.report_blocks.get(row).is_none_or(|b| b.name != old) {
                 return Err(gone());
             }
-            if report_blocks::rename_block(prj, &old, &new) { Ok(()) } else { Err(tr("The name is empty or used by another report block").to_string()) }
+            let new = new.trim();
+            if new == old {
+                return Ok(());
+            }
+            if new.is_empty() || prj.report_blocks.iter().any(|b| b.name == new) {
+                return Err(tr("The name is empty or used by another report block").to_string());
+            }
+            // The block of the row, not the first one of the name; the pages generated by blocks of that name follow.
+            prj.report_blocks[row].name = new.to_string();
+            for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.frozen.is_none() && r.block == old) {
+                r.block = new.to_string();
+            }
+            Ok(())
         }),
         Step::Delete(row, name) => edit_copy(session, "delete_report_block", |prj| {
             if prj.report_blocks.get(row).is_none_or(|b| b.name != name) {

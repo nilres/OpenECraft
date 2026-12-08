@@ -168,9 +168,23 @@ pub enum RequestStatus {
 
 impl Review {
     /// Whether `self` and `other` hold the same review, a comment or markup at a position that is not a number too
-    /// (`==` never finds such a review equal to itself; the files write such a number as null).
+    /// (`==` never finds such a review equal to itself). Positions compare by their bits, so NaN, +inf and -inf differ.
     pub fn same(&self, other: &Review) -> bool {
-        self == other || serde_json::to_value(self).ok().is_some_and(|a| serde_json::to_value(other).ok() == Some(a))
+        if self == other {
+            return true;
+        }
+        let bits = |p: &P, q: &P| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits();
+        let positions = self.comments.len() == other.comments.len()
+            && self.markups.len() == other.markups.len()
+            && self.comments.iter().zip(&other.comments).all(|(a, b)| bits(&a.pos, &b.pos))
+            && self.markups.iter().zip(&other.markups).all(|(a, b)| bits(&a.a, &b.a) && bits(&a.b, &b.b));
+        let rest = |r: &Review| {
+            let mut r = r.clone();
+            r.comments.iter_mut().for_each(|c| c.pos = P::default());
+            r.markups.iter_mut().for_each(|m| (m.a, m.b) = (P::default(), P::default()));
+            r
+        };
+        positions && rest(self) == rest(other)
     }
 
     pub fn is_empty(&self) -> bool {

@@ -174,3 +174,67 @@ fn a_rename_after_typing_commits_the_typing_first() {
     assert_eq!(session.history.rev, rev + 2);
     assert_eq!((names(&session), session.prj.report_blocks[0].groups.as_str()), (vec!["Terminals"], "-X*"));
 }
+
+fn frame(session: &mut Session, st: &mut ReportBlocksUi) {
+    let ctx = egui::Context::default();
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
+        report_blocks_pane(session, st, &[], ui);
+    })
+    .drop_without_applying_deltas();
+}
+
+#[test]
+fn a_rename_acts_on_the_row_chosen_also_where_blocks_share_a_name() {
+    let mut session = with_blocks(&["Terminals", "Terminals"]);
+    one_step(&mut session, "rename_report_block", |s| report_blocks_step(s, Step::Rename(1, "Terminals".into(), "Plugs".into()))).unwrap();
+    assert_eq!(names(&session), ["Terminals", "Plugs"]);
+}
+
+#[test]
+fn a_rename_that_differs_only_by_spaces_is_no_step_and_no_error() {
+    let mut session = with_blocks(&["Strips"]);
+    let (before, rev) = (project(&session), session.history.rev);
+    report_blocks_step(&mut session, Step::Rename(0, "Strips".into(), "Strips ".into())).unwrap();
+    assert_eq!(project(&session), before);
+    assert_eq!(session.history.rev, rev);
+    // A name with spaces round it is stored trimmed.
+    one_step(&mut session, "rename_report_block", |s| report_blocks_step(s, Step::Rename(0, "Strips".into(), " Plugs ".into()))).unwrap();
+    assert_eq!(names(&session), ["Plugs"]);
+}
+
+#[test]
+fn the_name_field_shows_the_stored_name_after_an_undo() {
+    let mut session = with_blocks(&["Strips"]);
+    let mut st = ReportBlocksUi { selected: Some(0), ..Default::default() };
+    frame(&mut session, &mut st);
+    assert_eq!(st.name, "Strips");
+    report_blocks_step(&mut session, Step::Rename(0, "Strips".into(), "Plugs".into())).unwrap();
+    frame(&mut session, &mut st);
+    assert_eq!(st.name, "Plugs");
+    session.undo();
+    frame(&mut session, &mut st);
+    assert_eq!(st.name, "Strips");
+}
+
+#[test]
+fn generating_after_typing_keeps_the_typing_as_a_step_of_its_own() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = Session::new(openecraft_core::sample::demo_project(), None);
+    app.closed = false;
+    app.session.analysis = openecraft_analysis::checked_analysis(&app.session.prj);
+    app.session.index = openecraft_core::index::Index::build(&app.session.prj);
+    app.session.set_runner(Some(crate::jobs::runner(&ctx)));
+    app.session.edit(Origin::Editor, "edit_report_blocks", |prj| {
+        prj.report_blocks.push(ReportBlock { name: "Devices".into(), kind: openecraft_core::model::ReportKind::DeviceList.into(), per_group: true, ..Default::default() });
+    });
+    let mut blocks = app.session.prj.report_blocks.clone();
+    blocks[0].groups = "-K*".into();
+    open_report_blocks(&mut app.session, blocks).unwrap();
+    let rev = app.session.history.rev;
+    app.generate_report_block(0).expect("generated");
+    assert_eq!(app.session.history.rev, rev + 2, "the typing and the generation");
+    app.session.undo();
+    assert_eq!(app.session.prj.report_blocks[0].groups, "-K*");
+    assert!(report_blocks::report_pages(&app.session.prj, Some("Devices")).is_empty());
+}
