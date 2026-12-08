@@ -122,9 +122,25 @@ fn page_files_not_named_after_their_page_or_pages_in_the_index_are_told() {
     inline.remove(&page);
     assert!(!fit(&inline, &prj));
     // A page file of no page.
-    let mut extra = files;
+    let mut extra = files.clone();
     extra.insert(page_section(u64::MAX), b"{}".to_vec());
     assert!(!fit(&extra, &prj));
+    // Two page files that hold each other's page: each would take the graphics file of the
+    // other.
+    let mut swapped = files;
+    let other = page_section(prj.pages[1].id);
+    let (first, second) = (swapped[&page].clone(), swapped[&other].clone());
+    swapped.insert(page, second);
+    swapped.insert(other, first);
+    assert!(!fit(&swapped, &prj));
+}
+
+#[test]
+fn a_page_section_names_its_page() {
+    assert_eq!(page_id(&page_section(42)), Some(42));
+    for name in ["pages/042.json", "pages/42.graphics.json", "pages/a/42.json", "pages/42", "data/42.json", "pages/+42.json"] {
+        assert_eq!(page_id(name), None, "{name}");
+    }
 }
 
 /// The measurement of plan 3.27 PR 2 (question 1): the sections of the benchmark plant in

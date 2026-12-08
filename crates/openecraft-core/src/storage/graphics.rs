@@ -80,6 +80,18 @@ pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
     Ok(())
 }
 
+/// The id of the page of the page file `content` when the file holds its engineering only:
+/// none for one that is no page or still holds a field of the graphics
+/// ([`PageGraphics::FIELDS`]: a page file of layout 3, or the merge of one, whose reading
+/// joins it with the graphics file, [`join_into`]).
+pub(crate) fn engineering_only(content: &[u8]) -> Option<u64> {
+    let fields: Fields = serde_json::from_slice(content).ok()?;
+    if PageGraphics::FIELDS.iter().any(|field| fields.contains_key(*field)) {
+        return None;
+    }
+    serde_json::from_str(fields.get("id")?.get()).ok()
+}
+
 /// The graphics file of a page without drawn content.
 pub(crate) fn empty_file() -> Vec<u8> {
     crate::model::split_form(|| super::canonical(&Graphics::default())).unwrap_or_default()

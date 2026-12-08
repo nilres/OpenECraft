@@ -78,6 +78,12 @@ pub fn page_section(id: u64) -> String {
     format!("{PAGES}/{id}.json")
 }
 
+/// The id of the page whose section (and file) is `section`: the inverse of [`page_section`].
+pub fn page_id(section: &str) -> Option<u64> {
+    let id = section.strip_prefix(PAGES)?.strip_prefix('/')?.strip_suffix(".json")?.parse().ok()?;
+    (page_section(id) == section).then_some(id)
+}
+
 /// The sections of `prj`, the project its files gave (a working copy's counter left out, as
 /// `storage::split` does); none for a project whose pages share an id (they stay in the
 /// index, not in files of their own). `prj` is as it was afterwards.
@@ -135,8 +141,7 @@ fn stored_path(doc: &Document) -> Option<String> {
     Some(embedded_path(&doc.extension(), &bytes).1)
 }
 
-/// A section decoded: the project of [`REST`] or a page, with the number of identifiers
-/// that wait for their rows.
+/// A section decoded: the project of [`REST`] or a page.
 enum Part {
     Rest(Box<Project>),
     Page(Box<Page>),
@@ -197,34 +202,17 @@ pub fn decode(sections: &[(&str, &[u8])], codec: Codec, drawn: &BTreeMap<String,
 }
 
 /// Whether the sections of `prj`, the project of `files`, give it as the files do: every page
-/// has a page file of its own named after its id (`pages/<id>.json`; a page held in the
-/// index, or a file named otherwise, would not find its graphics file by its section), and
-/// the page files hold the engineering of their pages only (one of an earlier layout, or
-/// the merge of one, may hold graphics too, which reading the files joins with those of the
-/// graphics file, `graphics::join_into`, and a section would not).
+/// has a page file of its own named after its id (`pages/<id>.json`) that holds that id (a
+/// page held in the index, or a file named otherwise, would not find its graphics file by
+/// its section), and the page files hold the engineering of their pages only (one of an
+/// earlier layout, or the merge of one, may hold graphics too, which reading the files joins
+/// with those of the graphics file, `graphics::join_into`, and a section would not).
 pub fn fit(files: &super::Files, prj: &Project) -> bool {
-    let page_file = |name: &str| name.strip_prefix(PAGES).and_then(|n| n.strip_prefix('/')).is_some_and(|n| n.ends_with(".json") && !n.ends_with(graphics::EXT) && !n.contains('/'));
-    let named: BTreeSet<&str> = files.keys().map(String::as_str).filter(|name| page_file(name)).collect();
-    let sections: BTreeSet<String> = prj.pages.iter().map(|pg| page_section(pg.id)).collect();
-    sections.len() == prj.pages.len() && named.len() == sections.len() && sections.iter().all(|s| named.contains(s.as_str())) && engineering_only(files)
-}
-
-fn engineering_only(files: &super::Files) -> bool {
-    #[derive(Deserialize)]
-    struct Drawn {
-        document: Option<serde::de::IgnoredAny>,
-        shapes: Option<serde::de::IgnoredAny>,
-        dimensions: Option<serde::de::IgnoredAny>,
-        images: Option<serde::de::IgnoredAny>,
-        ref_drawings: Option<serde::de::IgnoredAny>,
-    }
-    let page_file = |name: &str| name.strip_prefix(PAGES).and_then(|n| n.strip_prefix('/')).is_some_and(|n| n.ends_with(".json") && !n.ends_with(graphics::EXT) && !n.contains('/'));
-    let pages: Vec<&Vec<u8>> = files.iter().filter(|(name, _)| page_file(name)).map(|(_, c)| c).collect();
-    par_map(&pages, |content| {
-        serde_json::from_slice::<Drawn>(content).is_ok_and(|d| d.document.is_none() && d.shapes.is_none() && d.dimensions.is_none() && d.images.is_none() && d.ref_drawings.is_none())
-    })
-    .into_iter()
-    .all(|apart| apart)
+    let ids: BTreeSet<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+    let pages: Vec<(u64, &Vec<u8>)> = files.iter().filter_map(|(name, content)| Some((page_id(name)?, content))).collect();
+    ids.len() == prj.pages.len()
+        && pages.len() == ids.len()
+        && par_map(&pages, |(id, content)| ids.contains(id) && graphics::engineering_only(content) == Some(*id)).into_iter().all(|apart| apart)
 }
 
 #[cfg(test)]
