@@ -284,8 +284,23 @@ impl Computer {
         let content = self.merged(stored.as_deref());
         // A temporary file of this process: another one writing at the same time has its own.
         let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
-        Native.write(&tmp, &content).and_then(|()| Native.rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
+        write_private(&tmp, &content).and_then(|()| Native.rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
     }
+}
+
+/// Writes the file `path` readable by the user alone on Unix: the ID of the record keys what
+/// the apps keep beside a project for this user ([`Installed::secret`]).
+#[cfg(unix)]
+fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let _ = std::fs::remove_file(path);
+    std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(path)?.write_all(content)
+}
+
+#[cfg(not(unix))]
+fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
+    Native.write(path, content)
 }
 
 fn cannot_write(path: &Path, e: &std::io::Error) -> String {
