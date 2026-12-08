@@ -30,6 +30,8 @@ pub(super) struct SimulationUi {
     pub sim: Simulator,
     /// To be started when the analysis of the project just opened is there.
     wanted: bool,
+    /// Started in this session: the workspace restored at startup does not start it.
+    started: bool,
     /// Where the beads that mark the currents are on their way; stands still while
     /// the simulation is paused.
     phase: f32,
@@ -131,6 +133,7 @@ impl App {
     /// Starts the simulation of the project at rest; of a project just opened as
     /// soon as its analysis is there, the circuit is built from it.
     pub(super) fn simulation_start(&mut self) {
+        self.simulation.started = true;
         self.simulation.wanted = self.session.opening().is_some();
         if self.simulation.wanted {
             return;
@@ -171,12 +174,13 @@ impl App {
     }
 
     /// Another project: the simulation of the one before ends, and in the workspace
-    /// of the simulation the new one is simulated from rest.
+    /// of the simulation the new one is simulated from rest, once the simulation was
+    /// started in this session.
     pub(super) fn simulation_follows_project(&mut self) {
         self.simulation.sim.stop();
         self.simulation.edit = None;
         self.simulation.motion = None;
-        self.simulation.wanted = self.workspace == Workspace::Simulation;
+        self.simulation.wanted = self.workspace == Workspace::Simulation && self.simulation.started;
     }
 
     /// What the page shows of the running simulation; while it runs the page cannot
