@@ -549,12 +549,24 @@ fn the_files_of_layout_9_hold_the_further_kinds_in_their_records() {
 
 /// The files of `prj` as a project folder holds them, read back with the record files changed by `edit`.
 fn read_with_records(prj: &Project, edit: impl FnOnce(&mut Files)) -> Result<Project, String> {
+    read_with_library(prj, |files, _| edit(files))
+}
+
+/// [`read_with_records`] with the library files given to `edit` too.
+fn read_with_library(prj: &Project, edit: impl FnOnce(&mut Files, &Files)) -> Result<Project, String> {
     let mut files = storage::split(prj).unwrap();
     extract(&mut files).unwrap();
     let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
-    edit(&mut back);
-    restore(&mut back, &library_of(&files))?;
+    let library = library_of(&files);
+    edit(&mut back, &library);
+    restore(&mut back, &library)?;
     Ok(storage::join(&back).unwrap().0)
+}
+
+/// The item of the library file of `key` of `kind` in `library`, as JSON.
+fn filed(library: &Files, kind: &str, key: &str) -> String {
+    let envelope: Envelope = serde_json::from_slice(&library[&item_path(kind, key)]).unwrap();
+    envelope.item.get().to_string()
 }
 
 /// Sets the field `field` of the record `file` to the JSON `value`.
@@ -568,13 +580,15 @@ fn set_field(files: &mut Files, file: &str, field: &str, value: &str) {
 fn items_a_record_still_holds_without_a_file_are_kept() {
     // A merge with a branch of layout 9 that added a report form, a rule set and a translation to the records.
     let prj = with_every_kind();
-    let read = read_with_records(&prj, |files| {
-        set_field(files, "data/forms.json", "reports", r#"{"cable_overview": {"title": "Cables"}, "parts_list": {"title": "Old"}}"#);
-        set_field(files, "data/electrical.json", "rule_sets", r#"[{"name": "Old rules"}, {"name": "Plant rules", "description": "Old"}]"#);
+    // The items of the files are in the records too (a save that stopped after the library files).
+    let read = read_with_library(&prj, |files, library| {
+        let (form, rules) = (filed(library, "report_form", "parts_list"), filed(library, "rule_set", "Plant rules"));
+        set_field(files, "data/forms.json", "reports", &format!(r#"{{"cable_overview": {{"title": "Cables"}}, "parts_list": {form}}}"#));
+        set_field(files, "data/electrical.json", "rule_sets", &format!(r#"[{{"name": "Old rules"}}, {rules}]"#));
         set_field(files, "data/languages.json", "dictionary", r#"{"Pump": {"de": "Pumpe"}, "Motor": {"fr": "Moteur"}}"#);
     })
     .unwrap();
-    // The items of the files win over those of the same key; the others stay, after them.
+    // The items of the files are taken once; the others stay, after them.
     let mut expected = prj.clone();
     expected.forms.reports.insert(crate::model::ReportId::new("cable_overview"), crate::model::forms::ReportForm { title: "Cables".into(), ..Default::default() });
     expected.electrical.rule_sets.push(crate::model::rules::RuleSet { name: "Old rules".into(), ..Default::default() });
@@ -605,6 +619,26 @@ fn a_single_item_the_record_holds_otherwise_than_its_file_is_a_conflict() {
     })
     .unwrap_err();
     assert!(err.contains("plot_table/styles differs from library/general/plot_style_table/"), "{err}");
+}
+
+#[test]
+fn an_item_of_a_list_or_a_map_the_record_holds_otherwise_than_its_file_is_a_conflict() {
+    let prj = with_every_kind();
+    let index_schemes = |files: &mut Files, schemes: serde_json::Value| {
+        let mut index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+        index["project"]["marking"]["schemes"] = schemes;
+        files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+    };
+    // A labeling scheme, a rule set and a report form of the same key that differ from their files.
+    let err = read_with_records(&prj, |files| index_schemes(files, serde_json::json!([{"name": "Printer A", "separator": "|"}]))).unwrap_err();
+    assert!(err.contains(&format!("{}: marking/schemes[Printer A] differs from library/general/labeling_scheme/", storage::INDEX)), "{err}");
+    let err = read_with_records(&prj, |files| set_field(files, "data/electrical.json", "rule_sets", r#"[{"name": "Plant rules", "description": "Old"}]"#)).unwrap_err();
+    assert!(err.contains("data/electrical.json: rule_sets[Plant rules] differs from library/general/rule_set/"), "{err}");
+    let err = read_with_records(&prj, |files| set_field(files, "data/forms.json", "reports", r#"{"parts_list": {"title": "Old"}}"#)).unwrap_err();
+    assert!(err.contains("data/forms.json: reports/parts_list differs from library/general/report_form/"), "{err}");
+    // The same item in both is no conflict.
+    let same = read_with_library(&prj, |files, library| index_schemes(files, serde_json::from_str(&format!("[{}]", filed(library, "labeling_scheme", "Printer A"))).unwrap())).unwrap();
+    assert_eq!(same.marking.schemes, prj.marking.schemes);
 }
 
 #[test]
@@ -783,15 +817,17 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
 
 #[test]
 fn labeling_schemes_the_marking_settings_still_hold_without_a_file_are_kept() {
-    // A merge with a branch of layout 10 that added a scheme to the marking settings and changed one.
+    // A merge with a branch of layout 10 that added a scheme to the marking settings; one of the files
+    // is there too, as its file holds it.
     let prj = with_every_kind();
-    let read = read_with_records(&prj, |files| {
+    let read = read_with_library(&prj, |files, library| {
         let mut index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
-        index["project"]["marking"]["schemes"] = serde_json::json!([{"name": "Old printer"}, {"name": "Printer A", "separator": "|"}]);
+        let printer: serde_json::Value = serde_json::from_str(&filed(library, "labeling_scheme", "Printer A")).unwrap();
+        index["project"]["marking"]["schemes"] = serde_json::json!([{"name": "Old printer"}, printer]);
         files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
     })
     .unwrap();
-    // The schemes of the files win over those of the same name; the others stay, after them.
+    // The schemes of the files are taken once; the others stay, after them.
     let names: Vec<&str> = read.marking.schemes.iter().map(|s| s.name.as_str()).collect();
     assert_eq!(names, ["Printer A", "Printer B", "Old printer"]);
     assert_eq!(read.marking.schemes[0], prj.marking.schemes[0]);

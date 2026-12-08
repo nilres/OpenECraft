@@ -49,6 +49,11 @@ pub const STANDARD: &str = "general";
 /// Version of the envelope.
 pub const VERSION: u32 = 1;
 
+/// The version of the library files the index of a project folder names (its field `library`): 1
+/// from folder layout 11, whose labeling schemes are files; none before. The merge driver tells by
+/// it a side that moved the schemes out of the index from one that removed them.
+pub const INDEX_LIBRARY: u32 = 1;
+
 /// The field of the index that holds the IDs of the items (`Project::library_ids`).
 const IDS: &str = "library_ids";
 
@@ -328,6 +333,13 @@ fn empty(raw: &RawValue) -> bool {
     matches!(start.as_str(), "null" | "{}" | "[]")
 }
 
+/// Whether two items hold the same values, whatever the order of their keys and the form of their
+/// whole numbers.
+fn same_item(a: &RawValue, b: &RawValue) -> Result<bool, String> {
+    let value = |raw: &RawValue| -> Result<Value, String> { serde_json::from_slice(&canonical(raw)?).map_err(|e| e.to_string()) };
+    Ok(value(a)? == value(b)?)
+}
+
 fn node_of(raw: &RawValue) -> Result<Node, String> {
     serde_json::from_str(raw.get()).map_err(|e| e.to_string())
 }
@@ -389,7 +401,11 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
 /// holds library files of a kind (by its folder) whose record `files` lack, so that the
 /// IDs of a kind whose items stay in their record stay in the index.
 pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
-    extract_kinds(files, &KINDS, on_disk)
+    let moved = extract_kinds(files, &KINDS, on_disk)?;
+    if let Some(marked) = files.get(INDEX).map(|index| crate::storage::index_with_library(index, INDEX_LIBRARY)).transpose()?.flatten() {
+        files.insert(INDEX.into(), marked);
+    }
+    Ok(moved)
 }
 
 /// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped.
@@ -616,15 +632,26 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 items.sort_by_key(|(stem, _)| rank(stem));
                 let mut list: Vec<&RawValue> = items.iter().map(|(_, envelope)| &*envelope.item).collect();
                 // Items the record still holds (a merge with a branch of an older layout) whose key
-                // has no file stay, after those of the files; the next save moves them.
+                // has no file stay, after those of the files; the next save moves them. One the
+                // record holds otherwise than the file of its key is a conflict the user resolves.
                 let held: Option<Vec<Box<RawValue>>> = if field.is_empty() {
                     files.get(file).and_then(|content| serde_json::from_slice(content).ok())
                 } else {
                     field_of(&records.get(files, file)?.0, field)?.and_then(|raw| serde_json::from_str(raw.get()).ok())
                 };
-                let keys: BTreeSet<Option<String>> = list.iter().map(|item| Head::of(item).text(key)).collect();
+                let own: BTreeMap<Option<String>, (&str, &RawValue)> = items.iter().map(|(stem, envelope)| (Head::of(&envelope.item).text(key), (stem.as_str(), &*envelope.item))).collect();
                 let held = held.unwrap_or_default();
-                list.extend(held.iter().filter(|item| !keys.contains(&Head::of(item).text(key))).map(|item| &**item));
+                for item in &held {
+                    let at = Head::of(item).text(key);
+                    match own.get(&at) {
+                        None => list.push(item),
+                        Some((_, filed)) if same_item(filed, item)? => {}
+                        Some((stem, _)) => {
+                            let at = at.unwrap_or_default();
+                            return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}[{at}] differs from {dir}{stem}.json")));
+                        }
+                    }
+                }
                 if field.is_empty() {
                     files.insert(file.into(), canonical(&list)?);
                     continue;
@@ -641,8 +668,17 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 items.sort_by_key(|(stem, envelope)| *stem == stem_of(&envelope.key));
                 let (fields, changed) = records.get(files, file)?;
                 // Entries the record still holds (a merge with a branch of an older layout) whose
-                // key has no file stay; the next save moves them.
+                // key has no file stay; the next save moves them. One the record holds otherwise
+                // than the file of its key is a conflict the user resolves.
                 let mut map: BTreeMap<String, Box<RawValue>> = fields.get(field).and_then(|raw| serde_json::from_str(raw.get()).ok()).unwrap_or_default();
+                let own: BTreeMap<&str, (&str, &RawValue)> = items.iter().map(|(stem, envelope)| (envelope.key.as_str(), (stem.as_str(), &*envelope.item))).collect();
+                for (at, item) in &map {
+                    if let Some((stem, filed)) = own.get(at.as_str()) {
+                        if !same_item(filed, item)? {
+                            return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}/{at} differs from {dir}{stem}.json")));
+                        }
+                    }
+                }
                 map.extend(items.iter().map(|(_, envelope)| (envelope.key.clone(), envelope.item.clone())));
                 fields.insert(field.into(), to_raw(&map)?);
                 *changed = true;
