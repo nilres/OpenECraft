@@ -662,36 +662,50 @@ and converting its files:
   named), the rest of the project and one section per page in the store form (`storage::sections`: the engineering of
   the page; the drawing stays in its graphics file and is read with the sections, as are the embedded files). One file
   per user, named by a hash of the key, so users of a folder on a share keep a cache each; another build of the same
-  user writes over it (a file per build would need its old files pruned).
+  user writes over it. A write removes the cache files of other keys (other users, other computers, records made
+  anew) and the temporary files of writes that failed, when they were not written for 30 days by the time of the file
+  system (the change time of the cache just written), so the caches of co-workers who open the folder stay.
 - An open lists the folder and checks every file against its stamp (`storage::stamps`); when all match and the header
   is that of this build, user and folder, the sections are decoded on all threads and the project is resolved and
   normalised as an open of the files does. Anything else, a cut or changed byte included, is a miss: the files are
-  read as before and the cache is written anew. A miss is never an error. A file hashed again with its hash unchanged
-  gets its new stamp in the cache, so the next open need not hash it.
-- Written after an open of the files and after a save, synchronously, through the file system layer (temporary file
-  and rename); errors are ignored (`OPENECRAFT_CACHE_LOG` prints them). A save stamps the files it wrote again with a
+  read as before and the cache is written anew, with the listing and the time the check took (the folder is listed
+  once). A miss is never an error. A file hashed again with its hash unchanged gets its new stamp in the cache when
+  that spares the next open the hash: its size or times changed, or it holds now and did not before. A stamp that
+  differs only in its time (a file dated after the time taken, or without a time, hashed at every open) does not
+  write the cache again.
+- Written after an open of the files to edit and after a full save (`save`: the command line's `save_project`, a
+  conversion in place), synchronously, through the file system layer (a temporary file of its own and a rename);
+  errors are ignored (`OPENECRAFT_CACHE_LOG` prints them). Not after a commit, the editor's write of every change:
+  the first open after a change in the editor is a miss and writes the cache again (PR 4). A save stamps the files it wrote again with a
   time of the file system taken after the writes (a racily clean file is hashed again first: another program may
   have written it in the time step of the save), and writes no cache when a file of another program stayed or a file
-  of the project could not be removed. A read-only open (`peek`: the project management, an export, the command
-  line's `insert_subproject`) reads a cache but never writes one, nor does a folder of an older layout, one whose page
+  of the project could not be removed. A read-only open (`peek`: the project management, `ProjectFolder::export`, the
+  command line's `show_file`, `find_device`, `insert_subproject`, its templates and `convert_project` into another
+  file, the editor's comparison, project template and subproject) reads a cache but never writes one, nor does a read
+  for a save that follows at once (`load_to_save`: `convert_project` in place, `vault_open`; the save writes it), a
+  folder of an older layout, one whose page
   files still hold their graphics (the merge of an older layout), whose pages are held in the index, whose page
   files are not named after their pages, or that holds an embedded file under another name than its content gives.
   `.cache/` is made only for a cache that is written (an open that writes none removes it again), and nothing is
-  written through a link: `.cache` itself a link means no cache, and its temporary files and the clock are made anew
-  (`create_new`) after what is at their name was removed.
+  written through a link: `.cache` itself a link means no cache, its temporary files have a name of their own made
+  anew (`create_new`), so another program writing the same cache has its own, and the clock is made anew after what
+  is at its name was removed (under a name of its own while another program holds that one).
 - An embedded file is read by the open of the files under any name of one plain component
   (`storage::is_document_name`), by the open of the cache only under a name `storage::embedded_path` gives
   (`storage::is_embedded_name`: a SHA-256 hash and an extension): a text that looks like a reference to another path
   is never read.
 - The key is derived from the computer id of the user's working copy record (`computer.json`, readable by the user
-  alone on Unix), so a cache copied with the folder from another user is a miss; a computer without such a record
+  alone on Unix, also a record an older version wrote, when it is read), so a cache copied with the folder from
+  another user is a miss; a computer without such a record
   writes no cache. The build ID is `OPENECRAFT_BUILD_ID`
-  at compile time (the build jobs of CI, the Docker images and the installer scripts set the commit, with the hash of
-  the changes of a changed work tree); a build without one, the tests of CI included, has no cache,
+  at compile time (the build jobs of CI, the Docker images and the installer scripts set the commit, with a hash of
+  the changes and the untracked files of a changed work tree, `installer/build-id.sh`); a build without one, the
+  tests of CI and the speed benchmark included, has no cache (tests of other crates give one with
+  `layout::with_open_cache`),
   so a rebuilt model never reads a cache of the code before. The context is looked up when the project is read, not
   when the folder is opened (`recognise` opens folders while it holds the record).
-- `.cache/` holds a `.gitignore` of its own that ignores all of it, so an open changes no file git tracks (a save still
-  adds `/.cache/` to the folder's `.gitignore`), and it never goes into an archive or a backup.
+- `.cache/` holds a `.gitignore` of its own that ignores all of it, so neither an open nor a save changes a file git
+  tracks for it (only a new folder's `.gitignore` lists `/.cache/`), and it never goes into an archive or a backup.
 
 The codec was measured on the benchmark plant at 5,000 pages (`sections::tests::codecs_measured`, release, 24 threads,
 Windows, 2026-12-07; 68,765 files, 43 MB): converting the files read into memory took 1.91 s.
