@@ -677,13 +677,13 @@ fn the_hash_of_an_item_does_not_change_with_key_order_or_blanks() {
 
 /// The hash of the item `key` of `kind` among the items of `prj`.
 fn hash_of(prj: &Project, kind: &str, key: &str) -> String {
-    items(prj).unwrap().into_iter().find(|i| i.kind == kind && i.key == key).unwrap_or_else(|| panic!("no {kind} {key}")).hash
+    items(prj).unwrap().items.into_iter().find(|i| i.kind == kind && i.key == key).unwrap_or_else(|| panic!("no {kind} {key}")).hash
 }
 
 #[test]
 fn every_kind_is_listed_with_the_id_and_hash_of_its_file() {
     let prj = with_every_kind();
-    let listed = items(&prj).unwrap();
+    let listed = items(&prj).unwrap().items;
     let kinds: BTreeSet<&str> = listed.iter().map(|i| i.kind.as_str()).collect();
     assert_eq!(kinds, KINDS.iter().map(|k| k.name).collect());
     let mut files = storage::split(&prj).unwrap();
@@ -703,7 +703,7 @@ fn the_hash_does_not_change_with_the_id_and_changes_with_the_content_and_a_renam
     // Another ID: the same hash.
     let mut other = prj.clone();
     other.library_ids.entry("symbol".into()).or_default().insert("user:x".into(), "0193a4c2-0000-7000-8000-000000000001".into());
-    let item = items(&other).unwrap().into_iter().find(|i| i.key == "user:x").unwrap();
+    let item = items(&other).unwrap().items.into_iter().find(|i| i.key == "user:x").unwrap();
     assert_eq!((item.id.as_str(), item.hash), ("0193a4c2-0000-7000-8000-000000000001", symbol.clone()));
     // A field of the content.
     let mut edited = prj.clone();
@@ -721,4 +721,56 @@ fn the_hash_does_not_change_with_the_id_and_changes_with_the_content_and_a_renam
     assert_eq!(renamed.library_id("symbol", "user:y"), prj.library_id("symbol", "user:x"));
     // Other items keep their hash.
     assert_eq!(hash_of(&renamed, "rule_set", "Plant rules"), hash_of(&prj, "rule_set", "Plant rules"));
+}
+
+#[test]
+fn a_repeated_key_leaves_out_only_its_entries_and_the_others_keep_the_hash_of_their_own_file() {
+    let mut prj = with_every_kind();
+    prj.forms.title_blocks.push(crate::model::forms::Form { name: "Other".into(), ..Default::default() });
+    prj.sync_library_ids(&Project::default());
+    let before = items(&prj).unwrap();
+    assert!(before.skipped.is_empty(), "{:?}", before.skipped);
+    let mut repeated = prj.clone();
+    repeated.forms.title_blocks.push(crate::model::forms::Form { name: "TB".into(), ..Default::default() });
+    let part = repeated.parts[0].clone();
+    repeated.parts.push(part.clone());
+    // Both kinds stay in their records.
+    let mut files = storage::split(&repeated).unwrap();
+    extract(&mut files).unwrap();
+    assert!(files.contains_key("data/parts.json") && !files.keys().any(|p| p.starts_with("library/general/part/") || p.starts_with("library/general/title_block/")));
+    let after = items(&repeated).unwrap();
+    let skipped: BTreeSet<(&str, &str, &str)> = after.skipped.iter().map(|s| (s.kind.as_str(), s.key.as_str(), s.reason)).collect();
+    assert_eq!(skipped, BTreeSet::from([("part", part.number.as_str(), "repeated_key"), ("title_block", "TB", "repeated_key")]));
+    assert_eq!(after.skipped.len(), 4);
+    // The other entries of both kinds are listed with the ID and the hash they had in their own file.
+    let others = |listed: &Items| -> Vec<Item> { listed.items.iter().filter(|i| (i.kind == "part" && i.key != part.number) || (i.kind == "title_block" && i.key != "TB")).cloned().collect() };
+    let (was, now) = (others(&before), others(&after));
+    assert!(was.iter().any(|i| i.kind == "part") && was.iter().any(|i| i.key == "Other"), "{was:?}");
+    let sorted = |mut list: Vec<Item>| {
+        list.sort_by(|a, b| (&a.kind, &a.key).cmp(&(&b.kind, &b.key)));
+        list
+    };
+    assert_eq!(sorted(now), sorted(was));
+    // The other kinds are as before.
+    assert_eq!(after.items.iter().filter(|i| i.kind != "part" && i.kind != "title_block").collect::<Vec<_>>(), before.items.iter().filter(|i| i.kind != "part" && i.kind != "title_block").collect::<Vec<_>>());
+}
+
+#[test]
+fn the_normal_form_writes_whole_floats_as_integers_keeps_utf_8_and_sorts_keys_by_bytes() {
+    let normal = |text: &str| {
+        let mut out = String::new();
+        normal_form(&serde_json::from_str(text).unwrap(), &mut out);
+        out
+    };
+    assert_eq!(normal(r#"{"w": 60.0, "h": -2.0}"#), normal(r#"{"w": 60, "h": -2}"#));
+    assert_eq!(normal(r#"{"w": 60.0, "h": -2.0}"#), r#"{"h":-2,"w":60}"#);
+    assert_eq!(item_hash(&serde_json::from_str(r#"{"w": 60.0}"#).unwrap()), item_hash(&serde_json::from_str(r#"{"w": 60}"#).unwrap()));
+    assert_eq!(normal(r#"{"name": "Größe ✓ \"x\"\n"}"#), "{\"name\":\"Größe ✓ \\\"x\\\"\\n\"}");
+    // Small and large floats in their shortest form, as serde_json writes them.
+    assert_eq!(normal(r#"[0.1, 2.5, -0.25]"#), "[0.1,2.5,-0.25]");
+    let small: Value = serde_json::from_str("[1e-7, 1.5e300]").unwrap();
+    assert_eq!(normal("[1e-7, 1.5e300]"), serde_json::to_string(&small).unwrap());
+    assert!(!normal("[1e-7]").contains("0000"), "{}", normal("[1e-7]"));
+    // By UTF-8 bytes: upper case before lower case, "é" after "z".
+    assert_eq!(normal(r#"{"é": 1, "z": 2, "Z": 3, "a": 4}"#), "{\"Z\":3,\"a\":4,\"z\":2,\"é\":1}");
 }

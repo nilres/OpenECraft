@@ -627,7 +627,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
     records.write(files)
 }
 
-/// A library item of the project as its file holds it.
+/// A library item of the project with the hash it has in its file.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Item {
     pub kind: String,
@@ -637,9 +637,29 @@ pub struct Item {
     pub hash: String,
 }
 
-/// The content hash of an item: the `item` of its file with the keys of every object sorted
-/// and no blanks, hashed with BLAKE3 (64 hex digits). The envelope (ID, kind, key, name) is
-/// not hashed, the naming field of the item is: a rename changes the hash.
+/// An entry of a library kind that has no file of its own and so is not listed: its key is
+/// empty (`empty_key`), another entry of its kind has the same key (`repeated_key`), or
+/// another entry's key gives the same file name (`same_file`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Skipped {
+    pub kind: String,
+    pub key: String,
+    pub reason: &'static str,
+}
+
+/// The library items of a project and the entries left out.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+pub struct Items {
+    pub items: Vec<Item>,
+    pub skipped: Vec<Skipped>,
+}
+
+/// The content hash of an item: BLAKE3 (64 hex digits) of the `item` of its file in normal
+/// form: no blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
+/// `serde_json` writes them (only `"`, `\` and control characters; other characters as
+/// UTF-8), numbers in their shortest round-trip form and a whole float within 2^53 as an
+/// integer (`60.0` as `60`, as `storage::canonical` writes it). The envelope (ID, kind, key,
+/// name) is not hashed, the naming field of the item is: a rename changes the hash.
 pub fn item_hash(item: &Value) -> String {
     let mut normal = String::new();
     normal_form(item, &mut normal);
@@ -650,7 +670,7 @@ fn normal_form(value: &Value, out: &mut String) {
     match value {
         Value::Object(map) => {
             let mut fields: Vec<(&String, &Value)> = map.iter().collect();
-            fields.sort_by_key(|(key, _)| *key);
+            fields.sort_by(|a, b| a.0.as_bytes().cmp(b.0.as_bytes()));
             out.push('{');
             for (i, (key, value)) in fields.into_iter().enumerate() {
                 if i > 0 {
@@ -672,27 +692,94 @@ fn normal_form(value: &Value, out: &mut String) {
             }
             out.push(']');
         }
+        Value::Number(n) => match n.as_f64().filter(|_| n.is_f64()).and_then(crate::storage::canonical::whole) {
+            Some(whole) => out.push_str(&whole.to_string()),
+            None => out.push_str(&n.to_string()),
+        },
         other => out.push_str(&other.to_string()),
     }
 }
 
 /// The library items of the project with their hashes, from the files a project folder
-/// writes for it ([`extract`]), so that a hash equals that of the item in its file. An item
-/// without a file of its own (an empty or a repeated key) is not listed.
-pub fn items(prj: &Project) -> Result<Vec<Item>, String> {
+/// writes for it ([`extract`]), so that a hash equals that of the item in its file. The
+/// entries of a kind that stay in their record (a kind with an empty or a repeated key) are
+/// hashed alike, as their own file would hold them; only those whose key is empty or
+/// repeated are left out, in [`Items::skipped`].
+pub fn items(prj: &Project) -> Result<Items, String> {
     let mut files = crate::storage::split(prj)?;
     extract(&mut files)?;
     items_of(&files)
 }
 
-/// The items of the library files among `files`, by kind (in the order of the kinds) and path.
-pub fn items_of(files: &Files) -> Result<Vec<Item>, String> {
-    let mut out = Vec::new();
+/// The items of the library files among `files` and of the entries of the library kinds that
+/// stay in their records, by kind (in the order of the kinds), then by path and record order.
+pub fn items_of(files: &Files) -> Result<Items, String> {
+    let invalid = |path: &str, e: serde_json::Error| tr_fmt!("Not a valid project file: {}", format!("{path}: {e}"));
+    let mut records = Records::default();
+    let ids = ids_of(records.get(files, INDEX)?.0.get(IDS).map(|raw| &**raw))?;
+    let mut out = Items::default();
     for kind in &KINDS {
         let dir = item_dir(kind);
         for (path, content) in files.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
-            let envelope: Envelope<Value> = serde_json::from_slice(content).map_err(|e| tr_fmt!("Not a valid project file: {}", format!("{path}: {e}")))?;
-            out.push(Item { kind: kind.name.into(), hash: item_hash(&envelope.item), key: envelope.key, id: envelope.id });
+            let envelope: Envelope<Value> = serde_json::from_slice(content).map_err(|e| invalid(path, e))?;
+            out.items.push(Item { kind: kind.name.into(), hash: item_hash(&envelope.item), key: envelope.key, id: envelope.id });
+        }
+        let keyed = |list: Vec<Value>, key: &str| -> Vec<(String, Value)> { list.into_iter().map(|item| (item.get(key).and_then(Value::as_str).unwrap_or_default().to_string(), item)).collect() };
+        // The entries the record holds, with their keys (none: empty).
+        let held: Vec<(String, Value)> = match kind.source {
+            Source::List { folder, key, .. } => {
+                let whole = format!("data/{folder}.json");
+                let mut list: Vec<Value> = match files.get(&whole) {
+                    Some(content) => serde_json::from_slice(content).map_err(|e| invalid(&whole, e))?,
+                    None => Vec::new(),
+                };
+                // A record [`extract`] left in its folder: one without a key.
+                let prefix = format!("data/{folder}/");
+                for (path, content) in files.range(prefix.clone()..).take_while(|(p, _)| p.starts_with(&prefix)) {
+                    if path.ends_with(".json") && *path != format!("{prefix}order.json") {
+                        list.push(serde_json::from_slice(content).map_err(|e| invalid(path, e))?);
+                    }
+                }
+                keyed(list, key)
+            }
+            Source::Whole { file, field, key } => {
+                let list = if field.is_empty() {
+                    files.get(file).map(|content| serde_json::from_slice::<Value>(content)).transpose().map_err(|e| invalid(file, e))?
+                } else {
+                    records.get(files, file)?.0.get(field).map(|raw| serde_json::from_str::<Value>(raw.get())).transpose().map_err(|e| invalid(file, e))?
+                };
+                match list {
+                    Some(Value::Array(list)) => keyed(list, key),
+                    _ => Vec::new(),
+                }
+            }
+            Source::Map { file, field } => match records.get(files, file)?.0.get(field).map(|raw| serde_json::from_str::<Value>(raw.get())).transpose().map_err(|e| invalid(file, e))? {
+                Some(Value::Object(map)) => map.into_iter().collect(),
+                _ => Vec::new(),
+            },
+            Source::One { .. } => Vec::new(),
+        };
+        let stem = |key: &str| match kind.source {
+            Source::List { nested: true, .. } => part_file::stem(key),
+            _ => stem_of(key),
+        };
+        for (key, item) in &held {
+            let reason = if key.is_empty() {
+                Some("empty_key")
+            } else if held.iter().filter(|(other, _)| other == key).count() > 1 {
+                Some("repeated_key")
+            } else if held.iter().filter(|(other, _)| stem(other) == stem(key)).count() > 1 {
+                Some("same_file")
+            } else {
+                None
+            };
+            match reason {
+                Some(reason) => out.skipped.push(Skipped { kind: kind.name.into(), key: key.clone(), reason }),
+                None => {
+                    let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
+                    out.items.push(Item { kind: kind.name.into(), key: key.clone(), id, hash: item_hash(item) });
+                }
+            }
         }
     }
     Ok(out)

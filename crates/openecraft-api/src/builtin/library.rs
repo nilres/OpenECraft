@@ -33,8 +33,10 @@ fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     if let Some(kind) = kind.filter(|k| !prj.library_keys().iter().any(|(name, _)| name == k)) {
         return Err(tr_fmt!("Unknown kind of library item: {}", kind));
     }
-    let items: Vec<Value> = library::items(prj)?.into_iter().filter(|i| kind.is_none_or(|k| i.kind == k)).map(|i| json!(i)).collect();
-    Ok(json!({ "items": items }))
+    let listed = library::items(prj)?;
+    let items: Vec<Value> = listed.items.into_iter().filter(|i| kind.is_none_or(|k| i.kind == k)).map(|i| json!(i)).collect();
+    let skipped: Vec<Value> = listed.skipped.into_iter().filter(|s| kind.is_none_or(|k| s.kind == k)).map(|s| json!(s)).collect();
+    Ok(json!({ "items": items, "skipped": skipped }))
 }
 
 #[cfg(test)]

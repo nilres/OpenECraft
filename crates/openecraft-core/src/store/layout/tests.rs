@@ -2249,7 +2249,9 @@ fn the_hash_of_every_item_of_every_example_is_that_of_the_item_of_its_file_and_a
         let folder = ProjectFolder::create_in(&mem, &dir, &prj).unwrap();
         let loaded = folder.load().unwrap().project;
         let written = item_hashes(&mem, &memory.files(), &dir);
-        let listed: BTreeMap<(String, String), (String, String)> = library::items(&loaded).unwrap().into_iter().map(|i| ((i.kind, i.key), (i.id, i.hash))).collect();
+        let all = library::items(&loaded).unwrap();
+        assert!(all.skipped.is_empty(), "{}: {:?}", example.key, all.skipped);
+        let listed: BTreeMap<(String, String), (String, String)> = all.items.into_iter().map(|i| ((i.kind, i.key), (i.id, i.hash))).collect();
         assert!(!listed.is_empty(), "{}", example.key);
         assert_eq!(listed, written, "{}", example.key);
         // Saved again, no file and no hash changes.
