@@ -195,7 +195,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
-   `report_blocks`, `revision`, `review`, `compare`, `simulation` (the circuits of the
+   `report_blocks`, `revision`, `review`, `compare`, `transfer` (pages and objects copied
+   into another project with new ids, drawn in the target's standard: its library items
+   of the same key are used, only those it lacks are copied), `simulation` (the circuits of the
    project simulated: `Circuit` with the nets as nodes and the paths through the symbols
    as branches, `Run` with the states of the devices, the time, and the voltages and
    currents of the present switching state; `simulation::models` are the device models
