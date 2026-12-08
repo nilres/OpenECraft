@@ -478,6 +478,7 @@ Packaging quantity	Ilość w opakowaniu
 Page	Strona
 Page description	Opis strony
 Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list_pages
+Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
 Page names, separated by ','	Nazwy stron, rozdzielone znakiem ','
 Page properties	Właściwości strony
 Page templates	Szablony stron

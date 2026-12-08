@@ -1282,7 +1282,6 @@ Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
 Page name	Sayfa adı
 Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
-Page name {} is used more than once: cross references are ambiguous	{} sayfa adı birden fazla kez kullanılıyor: çapraz referanslar belirsiz
 Page number	Sayfa numarası
 Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)

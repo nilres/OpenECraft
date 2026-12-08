@@ -1282,7 +1282,6 @@ Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
 Page name	Назва сторінки
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
-Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
 Page number	Номер сторінки
 Page order	Порядок сторінок
 Page property of the property database (by key)	Властивість сторінки з бази даних властивостей (за ключем)

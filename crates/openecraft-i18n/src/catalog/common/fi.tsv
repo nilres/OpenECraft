@@ -474,6 +474,7 @@ Packaging quantity	Pakkauskoko
 Page	Sivu
 Page description	Sivun kuvaus
 Page name as shown by list_pages	Sivun nimi list_pages-komennon näyttämässä muodossa
+Page name {} is used more than once: cross references are ambiguous	Sivun nimeä {} käytetään useammin kuin kerran: ristiviittaukset ovat moniselitteisiä
 Page names, separated by ','	Sivujen nimet merkillä ',' erotettuina
 Page properties	Sivun ominaisuudet
 Page templates	Sivumallit

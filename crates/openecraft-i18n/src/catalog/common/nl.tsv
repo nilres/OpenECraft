@@ -474,6 +474,7 @@ Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
+Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
 Page names, separated by ','	Paginanamen, gescheiden door ','
 Page properties	Pagina-eigenschappen
 Page templates	Paginasjablonen

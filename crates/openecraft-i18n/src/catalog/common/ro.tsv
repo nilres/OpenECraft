@@ -474,6 +474,7 @@ Packaging quantity	Unitate de ambalare
 Page	Pagină
 Page description	Descrierea paginii
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
+Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
 Page names, separated by ','	Nume de pagini, separate prin ','
 Page properties	Proprietăți pagină
 Page templates	Șabloane de pagină

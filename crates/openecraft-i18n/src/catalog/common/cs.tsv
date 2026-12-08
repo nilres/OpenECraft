@@ -474,6 +474,7 @@ Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
+Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page names, separated by ','	Názvy stránek oddělené ','
 Page properties	Vlastnosti stránky
 Page templates	Šablony stránek

@@ -1225,7 +1225,6 @@ Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
-Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page number	页码
 Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）

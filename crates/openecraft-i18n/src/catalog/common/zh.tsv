@@ -468,6 +468,7 @@ Packaging quantity	包装数量
 Page	页
 Page description	页描述
 Page name as shown by list_pages	list_pages 显示的页名
+Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page names, separated by ','	页名，以 ',' 分隔
 Page properties	页属性
 Page templates	页模板
