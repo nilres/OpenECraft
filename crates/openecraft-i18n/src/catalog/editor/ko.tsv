@@ -3007,8 +3007,8 @@ x y	x y
 {} addresses changed	주소 {}개 변경됨
 {} air-termination rods	피뢰침 {}개
 {} already exists on the project server.	{}이(가) 프로젝트 서버에 이미 있습니다.
-{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}은(는) 프로젝트 파일이 아닙니다: 열려면 프로젝트 파일(.oec, .oecz)을 놓으세요. 폴더는 파일 › 열기로 엽니다
-{} are not projects: drop a project file or folder to open one	{}은(는) 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}은(는) 모두 프로젝트 파일이 아닙니다: 열려면 프로젝트 파일(.oec, .oecz)을 놓으세요. 폴더는 파일 › 열기로 엽니다
+{} are not projects: drop a project file or folder to open one	{}은(는) 모두 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
 {} attached to {}	{}을(를) {}에 연결했습니다
 {} bundles, {} branch points	번들 {}개, 분기점 {}개
 {} bundles, {} branch points, {} cable ties	번들 {}개, 분기점 {}개, 케이블 타이 {}개

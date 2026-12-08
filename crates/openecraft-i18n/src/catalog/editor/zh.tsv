@@ -3010,8 +3010,8 @@ x y	x y
 {} addresses changed	已更改 {} 个地址
 {} air-termination rods	{} 根接闪杆
 {} already exists on the project server.	{} 已存在于项目服务器上。
-{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} 不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
-{} are not projects: drop a project file or folder to open one	{} 不是项目：拖放项目文件或文件夹即可打开
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} 都不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
+{} are not projects: drop a project file or folder to open one	{} 都不是项目：拖放项目文件或文件夹即可打开
 {} attached to {}	已将 {} 并接到 {}
 {} bundles, {} branch points	{} 个线缆束，{} 个分支点
 {} bundles, {} branch points, {} cable ties	{} 个线缆束，{} 个分支点，{} 条扎带

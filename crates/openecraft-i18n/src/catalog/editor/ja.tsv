@@ -3011,8 +3011,8 @@ x y	x y
 {} addresses changed	{} 個のアドレスを変更しました
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
-{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
-{} are not projects: drop a project file or folder to open one	{} はプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はいずれもプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
+{} are not projects: drop a project file or folder to open one	{} はいずれもプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} attached to {}	{} を {} に連結しました
 {} bundles, {} branch points	束 {} 個、分岐点 {} 個
 {} bundles, {} branch points, {} cable ties	束 {} 個、分岐点 {} 個、結束バンド {} 本

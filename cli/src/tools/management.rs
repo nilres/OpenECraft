@@ -265,10 +265,10 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let opts = ArchiveOptions { date: today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
     let reports: Vec<_> = s.plugins.reports().cloned().collect();
     if files.is_empty() {
-        // The open project as it is now, unsaved changes included; without a file it is
-        // named after the project.
+        // The open project as it is now, unsaved changes included; an open archive is
+        // copied as an archive; without a file it is named after the project.
         let prj = s.project()?;
-        let src = s.path.clone().unwrap_or_else(|| PathBuf::from(format!("{}.{}", projects::file_stem(&prj.info.name), layout::EXT)));
+        let src = s.path.clone().or_else(|| s.archive.clone()).unwrap_or_else(|| PathBuf::from(format!("{}.{}", projects::file_stem(&prj.info.name), layout::EXT)));
         let copy = project_copy::copy(prj, scope);
         let pages = copy.pages.len();
         let path = project_copy::write_copy(copy, &src, to, name, &project_copy::archive_of(&src, &opts), &reports)?;
