@@ -2118,70 +2118,149 @@ fn build_library() -> Vec<SymbolDef> {
     b.pin(0.0, 4.0, "1").pin(16.0, 4.0, "2");
     v.push(def("fl_cylinder", "Cylinder, double-acting", C::Fluid, "MM", MAIN).build(&mut b));
 
-    // 4/2 directional valve, solenoid operated, spring return; right box = rest position.
-    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
-    b.l(4.0, 4.0, 4.0, -3.0);
-    head(&mut b, 4.0, -4.0, 0.0, -1.0);
-    b.l(8.0, -4.0, 8.0, 3.0);
-    head(&mut b, 8.0, 4.0, 0.0, 1.0);
-    b.l(-8.0, 4.0, -4.6, -3.2);
-    head(&mut b, -4.0, -4.0, 0.5, -1.0);
-    b.l(-4.0, 4.0, -7.4, -3.2);
-    head(&mut b, -8.0, -4.0, -0.5, -1.0);
-    b.rect(-16.0, -2.0, -12.0, 2.0, false).l(-16.0, 2.0, -12.0, -2.0);
-    b.poly(&[(12.0, 0.0), (12.8, -1.5), (13.6, 1.5), (14.4, -1.5), (15.2, 1.5), (16.0, 0.0)], false, false);
-    b.l(4.0, -8.0, 4.0, -4.0).l(8.0, -8.0, 8.0, -4.0).l(4.0, 4.0, 4.0, 8.0).l(8.0, 4.0, 8.0, 8.0);
-    b.pin(4.0, -8.0, "A").pin(8.0, -8.0, "B").pin(4.0, 8.0, "P").pin(8.0, 8.0, "T");
-    v.push(def("fl_valve42", "4/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
-
-    b.l(0.0, -4.0, 0.0, -3.0).poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(0.0, 3.0, 0.0, 4.0);
-    b.dl(-3.0, 0.0, 3.0, 0.0);
-    b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
+    // Filter
+    b.l(-4.0, 0.0, -3.0, 0.0).poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(3.0, 0.0, 4.0, 0.0);
+    b.dl(0.0, -3.0, 0.0, 3.0);
+    b.pin(-4.0, 0.0, "1").pin(4.0, 0.0, "2");
     v.push(def("fl_filter", "Filter", C::Fluid, "HQ", MAIN).build(&mut b));
 
+    // Lubrificator
+    b.l(-4.0, 0.0, -3.0, 0.0).poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(3.0, 0.0, 4.0, 0.0);
+    b.l(0.0, -3.0, 0.0, -2.0);
+    b.pin(-4.0, 0.0, "1").pin(4.0, 0.0, "2");
+    v.push(def("fl_lubrificator", "Lubrificator", C::Fluid, "HQ", MAIN).build(&mut b));
+
+    // Measuring instruments and indicators
+    // Optical indicator:
+    b.rect(-4.0, -2.0, 4.0, 2.0, false);
+    b.circle(1.5, 0.0, 1.5, false);
+    b.l(0.44, 1.06, 2.56, -1.06).l(0.44, -1.06, 2.56, 1.06);
+    b.l(-0.5, 1.5, -3.0, -1.5).poly(&[(-3.0, -1.5), (-1.93, -0.83), (-2.54, -0.32)], true, true);
+    v.push(def("fl_optical_indicator", "Optical indicator", C::Fluid, "HL", MAIN).build(&mut b));
+
+    // Indicatior with digital display
+    b.rect(-4.0, -2.0, 4.0, 2.0, false);
+    b.l(0.5, -0.8, 3.1, -0.8);
+    b.l(0.5, 0.8, 3.1, 0.8);
+    b.l(1.0, -1.3, 1.0, 1.3);
+    b.l(2.6, -1.3, 2.6, 1.3);
+    b.l(-0.5, 1.5, -3.0, -1.5).poly(&[(-3.0, -1.5), (-1.93, -0.83), (-2.54, -0.32)], true, true);
+    v.push(def("fl_digital_display", "Digital display", C::Fluid, "HL", MAIN).build(&mut b));
+
+    // Acoustic indicator
+    b.rect(-4.0, -2.0, 4.0, 2.0, false);
+    b.rect(1.0, -1.0, 1.6, 1.0, false);
+    b.poly(&[(1.6, -0.6), (3.0, -1.3), (3.0, 1.3), (1.6, 0.6)], true, false);
+    b.l(-0.5, 1.5, -3.0, -1.5).poly(&[(-3.0, -1.5), (-1.93, -0.83), (-2.54, -0.32)], true, true);
+    v.push(def("fl_acoustic_indicator", "Acoustic indicator", C::Fluid, "HA", MAIN).build(&mut b));
+
+    // Pressure gauge
     b.circle(0.0, 0.0, 2.5, false).l(0.0, 2.5, 0.0, 4.0).l(-1.4, 1.4, 1.2, -1.2);
     head(&mut b, 1.7, -1.7, 0.7, -0.7);
     b.pin(0.0, 4.0, "1");
     v.push(def("fl_gauge", "Pressure gauge", C::Fluid, "BP", MAIN).build(&mut b));
 
+    // Differential-pressure gauge
+    b.circle(0.0, 0.0, 2.5, false).l(-1.0, 2.29, -1.0, 4.0).l(1.0, 2.29, 1.0, 4.0).l(-1.4, 1.4, 1.2, -1.2);
+    head(&mut b, 1.7, -1.7, 0.7, -0.7);
+    b.pin(-1.0, 4.0, "1").pin(1.0, 4.0, "2");
+    v.push(def("fl_gauge_diff", "Differential-pressure gauge", C::Fluid, "BP", MAIN).build(&mut b));
+
+    // Thermometer
+    b.circle(0.0, 0.0, 2.5, false).l(0.0, 2.5, 0.0, 4.0);
+    b.circle(0.0, 1.0, 0.7, true).l(0.0, 0.3, 0.0, -1.6);
+    b.pin(0.0, 4.0, "1");
+    v.push(def("fl_thermometer", "Thermometer", C::Fluid, "BT", MAIN).build(&mut b));
+
+    // Level indicator
+    b.circle(0.0, 0.0, 2.5, false).l(0.0, 2.5, 0.0, 4.0);
+    b.l(-2.5, 0.0, 2.5, 0.0);
+    b.arc(0.0, 0.128, 1.028, 214.2, 325.8);
+    b.arc(0.0, -1.028, 1.028, 34.2, 145.8);
+    b.l(0.0, -0.9, 0.0, -1.7);
+    b.pin(0.0, 4.0, "1");
+    v.push(def("fl_level_indicator", "Level indicator", C::Fluid, "BL", MAIN).build(&mut b));
+
+    // Flow indicator
+    b.circle(0.0, 0.0, 2.5, false).l(0.0, 2.5, 0.0, 4.0);
+    b.arc(2.68, 0.0, 1.78, 115.4, 244.6);
+    b.arc(-2.68, 0.0, 1.78, 295.4, 424.6);
+    b.pin(0.0, 4.0, "1");
+    v.push(def("fl_flow_indicator", "Flow indicator", C::Fluid, "BF", MAIN).build(&mut b));
+
+    // Flow meter
+    b.circle(0.0, 0.0, 2.5, false).l(0.0, 2.5, 0.0, 4.0).l(0.0, -2.5, 0.0, -4.0);
+    b.arc(2.68, 0.0, 1.78, 115.4, 244.6);
+    b.arc(-2.68, 0.0, 1.78, 295.4, 424.6);
+    b.pin(0.0, 4.0, "1").pin(0.0, -4.0, "2");
+    v.push(def("fl_flow_meter", "Flow meter", C::Fluid, "BF", MAIN).build(&mut b));
+
+    // Tachometer
+    b.circle(0.0, 0.0, 2.5, false);
+    b.l(-4.0, -0.8, -2.37, -0.8).l(-4.0, 0.8, -2.37, 0.8);
+    b.circle(0.0, 0.0, 1.6, false);
+    b.poly(&[(0.7, -1.6), (-0.5, -2.05), (-0.5, -1.15)], true, true);
+    b.pin(-4.0, -0.8, "1").pin(-4.0, 0.8, "2");
+    v.push(def("fl_tachometer", "Tachometer", C::Fluid, "BS", MAIN).build(&mut b));
+
+    // Torque meter
+    b.circle(0.0, 0.0, 2.5, false);
+    b.l(-4.0, -0.8, -2.37, -0.8).l(-4.0, 0.8, -2.37, 0.8);
+    b.l(4.0, -0.8, 2.37, -0.8).l(4.0, 0.8, 2.37, 0.8);
+    b.poly(&[(1.2, -1.6), (-0.3, -1.6), (-0.3, 1.6), (-1.5, 1.6)], false, false);
+    b.poly(&[(1.2, -1.6), (0.3, -1.1), (0.3, -2.1)], true, true);
+    b.poly(&[(-1.5, 1.6), (-0.6, 1.1), (-0.6, 2.1)], true, true);
+    b.pin(-4.0, -0.8, "1").pin(-4.0, 0.8, "2").pin(4.0, -0.8, "3").pin(4.0, 0.8, "4");
+    v.push(def("fl_torque_meter", "Torque meter", C::Fluid, "BM", MAIN).build(&mut b));
+
+    // Particle counter
+    b.rect(-4.0, -2.0, 4.0, 2.0, false);
+    b.circle(0.0, 0.0, 1.6, false);
+    b.l(-8.0, 0.0, -4.0, 0.0).poly(&[(-4.0, 0.0), (-5.0, -0.4), (-5.0, 0.4)], true, true);
+    b.l(4.0, -0.8, 8.0, -0.8).poly(&[(6.5, -0.8), (5.5, -1.2), (5.5, -0.4)], true, true);
+    b.dl(4.0, 1.2, 6.0, 1.2);
+    b.pin(-8.0, 0.0, "1").pin(8.0, -0.8, "2").pin(6.0, 1.2, "3");
+    v.push(def("fl_particle_counter", "Particle counter", C::Fluid, "BQ", MAIN).build(&mut b));
+
     b.poly(&[(-3.0, 0.0), (-3.0, 4.0), (3.0, 4.0), (3.0, 0.0)], false, false).l(0.0, -4.0, 0.0, 3.0);
     b.pin(0.0, -4.0, "1");
     v.push(def("fl_tank", "Tank", C::Fluid, "CM", MAIN).build(&mut b));
 
-    // Pressure source (compressed air supply).
+    // Pneumatic pressure source
+    b.circle(0.0, 0.0, 2.5, false).circle(0.0, 0.0, 0.8, false).l(0.0, 2.5, 0.0, 4.0);
+    b.pin(0.0, 4.0, "1");
+    v.push(def("fl_pneumatic_source", "Compressed pneumatic supply", C::Fluid, "GQ", MAIN).build(&mut b));
+
+    // Hydaulic pressure source
     b.circle(0.0, 0.0, 2.5, false).circle(0.0, 0.0, 0.8, true).l(0.0, 2.5, 0.0, 4.0);
     b.pin(0.0, 4.0, "1");
-    v.push(def("fl_source", "Compressed air supply", C::Fluid, "GQ", MAIN).build(&mut b));
+    v.push(def("fl_hydraulic_source", "Compressed hydraulic supply", C::Fluid, "GQ", MAIN).build(&mut b));
 
-    b.l(0.0, -4.0, 0.0, -1.0).rect(-2.0, -1.0, 2.0, 3.0, false).dl(-2.0, 0.0, 2.0, 0.0).dl(-2.0, 1.0, 2.0, 1.0).dl(-2.0, 2.0, 2.0, 2.0);
-    b.pin(0.0, -4.0, "3");
+    // Other
+    // Silencer
+    b.l(-4.0, 0.0, -1.0, 0.0).rect(-1.0, -1.5, 5.2, 1.5, false);
+    b.l(0.6, -1.5, 0.6, 0.3).l(3.6, -1.5, 3.6, 0.3);
+    b.l(2.1, 1.5, 2.1, -0.3);
+    b.poly(&[(6.4, 0.0), (5.2, -0.6), (5.2, 0.6)], true, false);
+    b.pin(-4.0, 0.0, "1");
     v.push(def("fl_silencer", "Silencer", C::Fluid, "RN", MAIN).build(&mut b));
 
-    // One-way flow control valve: throttle with a check valve in parallel.
+    // Clogged opening
+    b.l(0.0, 0.0, 0.0, -1.0);
+    b.l(-0.5, -1.0, 0.5, -1.0);
+    b.pin(0.0, 0.0, "1");
+    v.push(def("fl_Clogged_opening", "Clogged opening", C::Fluid, "RN", MAIN).build(&mut b));
+
+    // One-way flow control valve, adjustable
     b.l(0.0, -8.0, 0.0, 8.0).arc(-2.6, 0.0, 2.4, -50.0, 50.0).arc(2.6, 0.0, 2.4, 130.0, 230.0);
-    b.l(0.0, -5.0, 6.0, -5.0).l(6.0, -5.0, 6.0, -1.6).circle(6.0, 0.0, 1.2, false).l(4.6, -1.6, 6.0, 0.6).l(7.4, -1.6, 6.0, 0.6);
-    b.l(6.0, 1.2, 6.0, 5.0).l(6.0, 5.0, 0.0, 5.0);
+    b.l(-2.6, 2.6, 2.6, -2.6);
+    head(&mut b, 3.1, -3.1, 0.7, -0.7);
+    b.l(0.0, -5.0, 6.0, -5.0).l(6.0, -5.0, 6.0, -1.5);
+    b.circle(6.0, -0.5, 1.0, false);
+    b.l(4.2, -0.5, 6.0, 1.8).l(7.8, -0.5, 6.0, 1.8);
+    b.l(6.0, 1.8, 6.0, 5.0).l(6.0, 5.0, 0.0, 5.0);
     b.pin(0.0, -8.0, "1").pin(0.0, 8.0, "2");
     v.push(def("fl_throttle", "One-way flow control valve", C::Fluid, "RN", MAIN).build(&mut b));
-
-    // 5/2 directional valve, solenoid operated, spring return; right box = rest
-    // position: 1 to 2 and 4 to 5, actuated 1 to 4 and 2 to 3.
-    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
-    b.l(4.0, 4.0, 7.4, -3.2);
-    head(&mut b, 8.0, -4.0, 0.5, -1.0);
-    b.l(4.0, -4.0, 0.6, 3.2);
-    head(&mut b, 0.2, 4.0, -0.5, 1.0);
-    b.l(8.0, 4.0, 8.0, 2.6).l(7.0, 2.6, 9.0, 2.6);
-    b.l(-8.0, 4.0, -8.0, -3.0);
-    head(&mut b, -8.0, -4.0, 0.0, -1.0);
-    b.l(-4.0, -4.0, -4.0, 3.0);
-    head(&mut b, -4.0, 4.0, 0.0, 1.0);
-    b.l(-11.0, 4.0, -11.0, 2.6).l(-11.8, 2.6, -10.2, 2.6);
-    b.rect(-16.0, -2.0, -12.0, 2.0, false).l(-16.0, 2.0, -12.0, -2.0);
-    b.poly(&[(12.0, 0.0), (12.8, -1.5), (13.6, 1.5), (14.4, -1.5), (15.2, 1.5), (16.0, 0.0)], false, false);
-    b.l(4.0, -8.0, 4.0, -4.0).l(8.0, -8.0, 8.0, -4.0).l(0.0, 4.0, 0.0, 8.0).l(4.0, 4.0, 4.0, 8.0).l(8.0, 4.0, 8.0, 8.0);
-    b.pin(4.0, -8.0, "4").pin(8.0, -8.0, "2").pin(0.0, 8.0, "5").pin(4.0, 8.0, "1").pin(8.0, 8.0, "3");
-    v.push(def("fl_valve52", "5/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
 
     b.rect(-4.0, -6.0, 20.0, 0.0, false).l(4.0, -6.0, 4.0, 0.0).l(4.0, -3.0, 28.0, -3.0);
     b.poly(&[(6.0, -3.0), (7.0, -5.0), (8.0, -1.0), (9.0, -5.0), (10.0, -1.0), (11.0, -5.0), (12.0, -3.0)], false, false);
@@ -2189,23 +2268,53 @@ fn build_library() -> Vec<SymbolDef> {
     b.pin(0.0, 4.0, "1");
     v.push(def("fl_cylinder_sa", "Cylinder, single-acting", C::Fluid, "MM", MAIN).build(&mut b));
 
-    // 3/2 directional valve, solenoid operated, spring return, normally closed.
-    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
-    b.l(8.0, 4.0, 4.6, -3.2);
-    head(&mut b, 4.0, -4.0, -0.5, -1.0);
-    b.l(4.0, 4.0, 4.0, 2.6).l(3.0, 2.6, 5.0, 2.6);
-    b.l(-8.0, 4.0, -8.0, -3.0);
-    head(&mut b, -8.0, -4.0, 0.0, -1.0);
-    b.l(-4.0, 4.0, -4.0, 2.6).l(-5.0, 2.6, -3.0, 2.6);
-    b.rect(-16.0, -2.0, -12.0, 2.0, false).l(-16.0, 2.0, -12.0, -2.0);
-    b.poly(&[(12.0, 0.0), (12.8, -1.5), (13.6, 1.5), (14.4, -1.5), (15.2, 1.5), (16.0, 0.0)], false, false);
-    b.l(4.0, -8.0, 4.0, -4.0).l(4.0, 4.0, 4.0, 8.0).l(8.0, 4.0, 8.0, 8.0);
-    b.pin(4.0, -8.0, "2").pin(4.0, 8.0, "1").pin(8.0, 8.0, "3");
-    v.push(def("fl_valve32", "3/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
-
+    // Non-return (check) valves and shuttle valves
+    // Non-return valve
     b.l(0.0, -4.0, 0.0, -1.7).circle(0.0, -0.5, 1.2, false).l(-1.8, -0.5, 0.0, 1.8).l(1.8, -0.5, 0.0, 1.8).l(0.0, 1.8, 0.0, 4.0);
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
     v.push(def("fl_check", "Non-return valve", C::Fluid, "RM", MAIN).build(&mut b));
+
+    // Spring-loaded non-return valve
+    b.l(0.0, -4.0, 0.0, -0.2);
+    b.poly(&[(0.0, -3.4), (-1.0, -3.0), (1.0, -2.6), (-1.0, -2.2), (1.0, -1.8), (-1.0, -1.4), (1.0, -1.0), (0.0, -0.6)], false, false);
+    b.circle(0.0, 0.5, 1.2, false).l(-1.8, 0.5, 0.0, 2.8).l(1.8, 0.5, 0.0, 2.8).l(0.0, 2.8, 0.0, 4.0);
+    b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
+    v.push(def("fl_check_spring", "Spring-loaded non-return valve", C::Fluid, "RM", MAIN).build(&mut b));
+
+    // Pilot-operated non-return valve
+    b.rect(-5.5, -3.5, 5.5, 3.5, false);
+    b.l(-3.0, -5.0, -3.0, -2.7).circle(-3.0, -1.5, 1.2, false).l(-4.8, -1.5, -3.0, 0.8).l(-1.2, -1.5, -3.0, 0.8).l(-3.0, 0.8, -3.0, 5.0);
+    b.l(3.0, -5.0, 3.0, -2.7).circle(3.0, -1.5, 1.2, false).l(1.2, -1.5, 3.0, 0.8).l(4.8, -1.5, 3.0, 0.8).l(3.0, 0.8, 3.0, 5.0);
+    b.circle(-3.0, 2.4, 0.25, true).circle(3.0, 2.4, 0.25, true);
+    b.dl(-3.0, 2.4, -1.5, 2.4).dl(-1.5, 2.4, 1.5, 0.2);
+    b.dl(3.0, 2.4, 1.5, 2.4).dl(1.5, 2.4, -1.5, 0.2);
+    b.pin(-3.0, -5.0, "1").pin(-3.0, 5.0, "2").pin(3.0, -5.0, "3").pin(3.0, 5.0, "4");
+    v.push(def("fl_check_pilot", "Pilot-operated non-return valve", C::Fluid, "RM", MAIN).build(&mut b));
+
+    // Shuttle valve
+    b.rect(-5.0, -2.0, 5.0, 2.0, false);
+    b.l(-8.0, 0.0, -3.4, 0.0).l(2.2, 0.0, 8.0, 0.0);
+    b.l(-2.0, -1.4, -3.6, 0.0).l(-2.0, 1.4, -3.6, 0.0);
+    b.circle(-2.3, 0.0, 0.8, false);
+    b.l(2.0, -1.2, 3.6, 0.0).l(2.0, 1.2, 3.6, 0.0);
+    b.l(0.0, -5.0, 0.0, 0.0).circle(0.0, 0.0, 0.25, true);
+    b.l(-1.5, 0.0, 0.0, 0.0).l(0.0, 0.0, 2.2, 0.0);
+    b.pin(-8.0, 0.0, "1").pin(8.0, 0.0, "1");
+    b.pin(0.0, -5.0, "2");
+    v.push(def("fl_shuttle", "Shuttle valve (OR)", C::Fluid, "RM", MAIN).build(&mut b));
+
+    // Quick-exhaust valve
+    b.rect(-5.0, -2.0, 5.0, 2.0, false);
+    b.l(-8.0, 0.0, -3.4, 0.0).l(2.2, 0.0, 8.0, 0.0);
+    b.l(-2.0, -1.4, -3.6, 0.0).l(-2.0, 1.4, -3.6, 0.0);
+    b.circle(-2.3, 0.0, 0.8, false);
+    b.l(2.0, -1.2, 3.6, 0.0).l(2.0, 1.2, 3.6, 0.0);
+    b.l(0.0, -8.0, 0.0, 0.0).circle(0.0, 0.0, 0.25, true);
+    b.l(-1.5, 0.0, 0.0, 0.0).l(0.0, 0.0, 2.2, 0.0);
+    b.dl(0.0, -3.0, 2.4, -5.0).dl(2.4, -5.0, 6.2, -5.0).dl(6.2, -5.0, 6.2, 0.0);
+    b.pin(-8.0, 0.0, "2").pin(8.0, 0.0, "1");
+    b.pin(0.0, -8.0, "3");
+    v.push(def("fl_quick_exhaust", "Quick-exhaust valve", C::Fluid, "RM", MAIN).build(&mut b));
 
     // Pressure relief valve: pilot from P against the spring, opens to T.
     b.rect(-3.0, -3.0, 3.0, 3.0, false).l(0.0, 3.0, 0.0, 4.0).l(3.0, 0.0, 4.0, 0.0);
@@ -2222,25 +2331,46 @@ fn build_library() -> Vec<SymbolDef> {
     v.push(def("fl_shutoff", "Ball valve", C::Fluid, "QM", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, 4.0).arc(-2.6, 0.0, 2.4, -50.0, 50.0).arc(2.6, 0.0, 2.4, 130.0, 230.0);
+    b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
+    v.push(def("fl_flow_valve", "Flow control valve", C::Fluid, "RN", MAIN).build(&mut b));
+    b.l(0.0, -4.0, 0.0, 4.0).arc(-2.6, 0.0, 2.4, -50.0, 50.0).arc(2.6, 0.0, 2.4, 130.0, 230.0);
     b.l(-2.6, 2.6, 2.6, -2.6);
     head(&mut b, 3.1, -3.1, 0.7, -0.7);
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
-    v.push(def("fl_flow_valve", "Flow control valve, adjustable", C::Fluid, "RN", MAIN).build(&mut b));
+    v.push(def("fl_flow_valve_adjustable", "Flow control valve, adjustable", C::Fluid, "RN", MAIN).build(&mut b));
 
-    b.rect(-3.0, -3.0, 3.0, 3.0, false).l(0.0, -4.0, 0.0, -3.0).l(0.0, 3.0, 0.0, 4.0).l(0.0, 2.0, 0.0, -1.6);
-    head(&mut b, 0.0, -2.4, 0.0, -1.0);
-    b.poly(&[(3.0, 1.5), (3.6, 0.6), (4.2, 2.4), (4.8, 0.6), (5.4, 2.4), (6.0, 1.5)], false, false);
-    b.dl(0.0, -3.6, 4.5, -3.6).dl(4.5, -3.6, 4.5, -1.0);
-    b.pin(0.0, 4.0, "1").pin(0.0, -4.0, "2");
-    v.push(def("fl_regulator", "Pressure regulator", C::Fluid, "RP", MAIN).build(&mut b));
+    // Pressure regulator
+    b.rect(-3.0, -3.0, 3.0, 3.0, false).l(-8.0, 0.0, -3.0, 0.0).l(3.0, 0.0, 8.0, 0.0);
+    b.l(-3.0, 0.0, 3.0, 0.0).poly(&[(3.0, 0.0), (1.2, -0.7), (1.2, 0.7)], true, true);
+    b.poly(&[(0.0, -3.0), (1.5, -3.8), (-1.5, -4.6), (1.5, -5.4), (-1.5, -6.2), (0.0, -7.0)], false, false);
+    b.l(-3.5, -5.0, 3.5, -7.5).poly(&[(3.5, -7.5), (2.2, -6.4), (1.8, -7.5)], true, true);
+    b.dl(3.0, 0.0, 4.5, 1.5).dl(4.5, 1.5, 4.5, 6.0).dl(4.5, 6.0, -1.5, 6.0).dl(-1.5, 6.0, -1.5, 3.0);
+    b.pin(-8.0, 0.0, "1").pin(8.0, 0.0, "2");
+    v.push(def("fl_regulator", "Pressure regulator", C::Fluid, "AZ", MAIN).build(&mut b));
 
-    // Service unit: filter, regulator and lubricator in one housing.
-    b.rect(-8.0, -3.0, 8.0, 3.0, false).l(-12.0, 0.0, -8.0, 0.0).l(8.0, 0.0, 12.0, 0.0);
-    b.poly(&[(-7.0, 0.0), (-5.0, -2.0), (-3.0, 0.0), (-5.0, 2.0)], true, false).dl(-7.0, 0.0, -3.0, 0.0);
-    b.l(-1.2, 1.6, 0.8, -1.2);
-    head(&mut b, 1.2, -1.8, 0.6, -0.8);
-    b.poly(&[(3.0, 0.0), (5.0, -2.0), (7.0, 0.0), (5.0, 2.0)], true, false).circle(5.0, 0.0, 0.5, true);
-    b.pin(-12.0, 0.0, "1").pin(12.0, 0.0, "2");
+    // Service unit, simplified
+    b.rect(-5.0, -3.0, 5.0, 3.0, false).l(-8.0, 0.0, -5.0, 0.0).l(5.0, 0.0, 8.0, 0.0);
+    b.circle(0.0, 0.0, 2.2, false).l(-1.2, 1.2, 1.2, -1.2).poly(&[(1.2, -1.2), (0.7, 0.0), (0.0, -0.7)], true, true);
+    b.dl(-3.0, -3.0, -3.0, 3.0).l(-3.0, 3.0, -3.0, 5.0);
+    b.l(3.0, -3.0, 3.0, -1.5);
+    b.pin(-8.0, 0.0, "1").pin(8.0, 0.0, "2").pin(-3.0, 5.5, "3");
+    v.push(def("fl_frl_simple", "Service unit, simplified", C::Fluid, "AZ", MAIN).build(&mut b));
+
+    // Service unit, detailed: filter, regulator, gauge and lubricator.
+    b.dl(-17.0, -9.0, 18.0, -9.0).dl(18.0, -9.0, 18.0, 7.0).dl(18.0, 7.0, -17.0, 7.0).dl(-17.0, 7.0, -17.0, -9.0);
+    b.l(-20.0, 0.0, -15.0, 0.0).l(-9.0, 0.0, -4.0, 0.0).l(2.0, 0.0, 10.0, 0.0).l(16.0, 0.0, 20.0, 0.0);
+    b.poly(&[(-18.0, 0.0), (-19.5, -0.8), (-19.5, 0.8)], true, false);
+    b.poly(&[(-12.0, -3.0), (-9.0, 0.0), (-12.0, 3.0), (-15.0, 0.0)], true, false).dl(-12.0, 3.0, -12.0, -3.0);
+    b.l(-12.0, 3.0, -12.0, 8.5).poly(&[(-12.0, 9.0), (-12.5, 7.8), (-11.5, 7.8)], true, true);
+    b.rect(-4.0, -3.0, 2.0, 3.0, false);
+    b.l(-4.0, 0.0, 2.0, 0.0).poly(&[(2.0, 0.0), (0.2, -0.7), (0.2, 0.7)], true, true);
+    b.poly(&[(-1.0, -3.0), (0.5, -3.8), (-2.5, -4.6), (0.5, -5.4), (-2.5, -6.2), (-1.0, -7.0)], false, false);
+    b.l(-4.5, -5.0, 2.5, -7.5).poly(&[(2.5, -7.5), (1.2, -6.4), (0.8, -7.5)], true, true);
+    b.dl(2.0, 0.0, 3.5, 1.5).dl(3.5, 1.5, 3.5, 6.0).dl(3.5, 6.0, -2.5, 6.0).dl(-2.5, 6.0, -2.5, 3.0);
+    b.circle(8.0, -5.0, 2.5, false).l(8.0, -2.5, 8.0, 0.0).circle(8.0, 0.0, 0.25, true);
+    b.l(7.0, -4.0, 9.0, -6.0).poly(&[(9.0, -6.0), (8.5, -4.8), (7.8, -5.5)], true, true);
+    b.poly(&[(13.0, -3.0), (16.0, 0.0), (13.0, 3.0), (10.0, 0.0)], true, false).l(13.0, -3.0, 13.0, -2.0);
+    b.pin(-20.0, 0.0, "1").pin(20.0, 0.0, "2").pin(-12.0, 9.0, "3");
     v.push(def("fl_frl", "Service unit (filter, regulator, lubricator)", C::Fluid, "AZ", MAIN).build(&mut b));
 
     b.l(-2.5, -1.0, -2.5, 2.0).l(2.5, -1.0, 2.5, 2.0).arc(0.0, -1.0, 2.5, 180.0, 360.0).arc(0.0, 2.0, 2.5, 0.0, 180.0).l(-2.5, 0.5, 2.5, 0.5);
@@ -2258,32 +2388,187 @@ fn build_library() -> Vec<SymbolDef> {
     b.pin(0.0, -8.0, "P").pin(0.0, 8.0, "S");
     v.push(def("fl_compressor", "Compressor", C::Fluid, "GQ", MAIN).build(&mut b));
 
-    // Compressed air treatment and distribution (ISO 1219-1).
-    // Air receiver: a pressure vessel with rounded ends.
+    // Control mechanisms
+    // Electric control by stepper motor
+    b.circle(0.0, 0.0, 4.0, false);
+    b.l(4.0,1.0, 12.0, 1.0).l(4.0,-1.0, 12.0,-1.0);
+    b.text(0.0, -1.0, "M", 3.0, Center);
+    b.poly(&[(-1.0, 3.0), (-1.0, 2.0), (1.0, 2.0), (1.0, 1.0),], false, false);
+    v.push(def("fl_ctrl_stepper", "Stepper motor control", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Solenoid, one winding, acting towards the component
+    b.l(5.0, 0.0, 3.0, 4.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    v.push(def("fl_ctrl_sol_to", "Solenoid coil , 1 winding, acting towards the component", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Solenoid coil, one winding, acting from the component
+    b.l(3.0, 0.0, 5.0, 4.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    v.push(def("fl_ctrl_sol_from", "Solenoid coil , 1 winding, acting from the component", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Electric control coil, two windings, acting towards and from the component
+    b.poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.l(1.0, 4.0, 3.0, 0.0).l(7.0, 4.0, 5.0, 0.0);
+    v.push(def("fl_ctrl_sol_both", "Electric control, 2 windings, towards and from the component", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Solenoid, one winding, towards the component, continuously adjustable
+    b.l(5.0, 0.0, 3.0, 4.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.l(5.0, 5.0, 3.0, -1.0).poly(&[(3.0, -1.0), (4.23, 0.49), (2.91, 0.93)], true, true);
+    v.push(def("fl_ctrl_sol_to_prop", "Solenoid, 1 winding, towards the component, adjustable", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Solenoid, one winding, from the component, continuously adjustable
+    b.l(3.0, 0.0, 5.0, 4.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.l(3.0, 5.0, 5.0, -1.0).poly(&[(5.0, -1.0), (5.09, 0.93), (3.77, 0.49)], true, true);
+    v.push(def("fl_ctrl_sol_from_prop", "Solenoid, 1 winding, from the component, adjustable", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Solenoid, two windings, towards and from the component, continuously adjustable
+    b.poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.l(1.0, 4.0, 3.0, 0.0).l(7.0, 4.0, 5.0, 0.0);
+    b.l(5.0, 5.0, 3.0, -1.0).poly(&[(3.0, -1.0), (4.23, 0.49), (2.91, 0.93)], true, true);
+    v.push(def("fl_ctrl_sol_both_prop", "Solenoid, 2 windings, towards and from the component, adjustable", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Electro-pneumatic pilot control
+    b.l(1.0, 4.0, 3.0, 0.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.poly(&[(4.0, 0.0), (4.0, 4.0), (6.0, 2.0)], true, false);
+    v.push(def("fl_ctrl_ep_pilot", "Electro-pneumatic pilot control", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Electro-hydraulic pilot control with external pilot supply
+    b.l(1.0, 4.0, 3.0, 0.0).poly(&[(0.0, 0.0), (8.0, 0.0), (8.0, 4.0), (0.0, 4.0)], true, false);
+    b.poly(&[(4.0, 0.0), (4.0, 4.0), (6.0, 2.0)], true, true);
+    v.push(def("fl_ctrl_eh_pilot_ext", "Electro-hydraulic pilot control, external pilot supply", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Mechanical feedback
+    b.l(0.0, 0.0, 0.0, -8.0);
+    b.l(0.0, -8.0, -4.0, -8.0).l(0.0, -7.0, -4.0, -7.0);
+    b.l(-4.0, -8.0, -4.0, -4.0);
+    b.poly(&[(-5.0, -4.0), (-3.0, -4.0), (-4.0, -2.0)], true, true);
+    v.push(def("fl_ctrl_feedback_mech", "Mechanical feedback", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Spring for valves
+    b.poly(&[(0.0, -2.0), (0.67, -3.5), (2.0, 0.5), (3.33, -3.5), (4.67, 0.5), (6.0, -3.5), (7.33, 0.5), (8.0, -2.0)], false, false);
+    v.push(def("fl_ctrl_spring", "Spring", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Manual
+    b.l(0.0, 0.0, 0.0, 4.0);
+    b.l(0.0, 0.0, 1.0, 0.0).l(0.0, 4.0, 1.0, 4.0);
+    b.l(0.0, 1.5, 4.0, 1.5).l(0.0, 2.5, 4.0, 2.5);
+    v.push(def("fl_ctrl_manual", "Manual", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // Venturi
+    b.rect(0.0, 0.0, 16.0, 8.0, false);
+    b.l(0.0, 0.0, 6.0, 3.0).l(6.0, 3.0, 16.0, 0.0);
+    b.l(0.0, 8.0, 6.0, 5.0).l(6.0, 5.0, 16.0, 8.0);
+    b.l(-4.0, 4.0, 0.0, 4.0).l(16.0, 4.0, 20.0, 4.0).l(8.0, 8.0, 8.0, 12.0);
+    b.pin(-4.0, 4.0, "1").pin(20.0, 4.0, "2").pin(8.0, 12.0, "3");
+    v.push(def("fl_venturi", "Venturi", C::Fluid, "AZ", MAIN).build(&mut b));
+
+    // Suction cup
+    b.l(0.0, -4.0, 0.0, 0.0);
+    b.poly(&[(-3.0, 2.2), (-2.2, 2.0), (-3.0, 1.4), (0.0, 0.0)], false, false);
+    b.poly(&[(3.0, 2.2), (2.2, 2.0), (3.0, 1.4), (0.0, 0.0)], false, false);
+    b.pin(0.0, -4.0, "1");
+    v.push(def("fl_suction_cup", "Suction cup", C::Fluid, "AZ", MAIN).build(&mut b));
+
+    // Distributor
+    // 2/2 (two-port, two-position) directional control valve, two ports, two shift positions for two directions of flow
+    b.rect(0.0, 0.0, 16.0, 8.0, false);
+    b.l(8.0, 0.0, 8.0, 8.0);
+    b.l(12.0, 0.0, 12.0, -4.0);
+    b.l(12.0, 8.0, 12.0, 12.0);
+    b.pin(12.0, -4.0, "2").pin(12.0, 12.0, "1");
+    b.l(4.0, 0.0, 4.0, 8.0);
+    head(&mut b, 4.0, 0.0, 0.0, -1.0);
+    head(&mut b, 4.0, 8.0, 0.0, 1.0);
+    b.l(12.0, 0.0, 12.0, 1.50).l(12.0, 8.0, 12.0, 6.5);
+    b.l(11.0, 1.5, 13.0, 1.5).l(11.0, 6.5, 13.0, 6.5);
+    v.push(def("fl_dist_2_2", "2/2 distributor directional control valve, two ports, two shift positions for two directions of flow", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // 2/2 (two-port, two-position) directional control valve, two ports, two shift positions for two directions of flow
+    b.poly(&[(0.0, 0.0), (0.0, 8.0), (16.0, 8.0), (16.0, 0.0)], true, false);
+    b.l(8.0, 0.0, 8.0, 8.0);
+    b.l(12.0, 0.0, 12.0, -4.0);
+    b.l(12.0, 8.0, 12.0, 12.0);
+    b.pin(12.0, -4.0, "2").pin(12.0, 12.0, "1");
+    b.l(12.0, 0.0, 12.0, 8.0);
+    head(&mut b, 12.0, 0.0, 0.0, -1.0);
+    head(&mut b, 12.0, 8.0, 0.0, 1.0);
+    b.l(4.0, 0.0, 4.0, 1.5).l(4.0, 8.0, 4.0, 6.5);
+    b.l(3.0, 1.5, 5.0, 1.5).l(3.0, 6.5, 5.0, 6.5);
+    v.push(def("fl_dist_2_2_2", "2/2 distributor directional control valve, two ports, two shift positions", C::Fluid, "YA", MAIN).build(&mut b));
+
+    // 3/2 directional valve, solenoid operated, spring return, normally closed
+    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
+    b.l(8.0, 4.0, 4.6, -3.2);
+    head(&mut b, 4.0, -4.0, -0.5, -1.0);
+    b.l(4.0, 4.0, 4.0, 2.6).l(3.0, 2.6, 5.0, 2.6);
+    b.l(-8.0, 4.0, -8.0, -3.0);
+    head(&mut b, -8.0, -4.0, 0.0, -1.0);
+    b.l(-4.0, 4.0, -4.0, 2.6).l(-5.0, 2.6, -3.0, 2.6);
+    b.l(4.0, -8.0, 4.0, -4.0).l(4.0, 4.0, 4.0, 8.0).l(8.0, 4.0, 8.0, 8.0);
+    b.pin(4.0, -8.0, "2").pin(4.0, 8.0, "1").pin(8.0, 8.0, "3");
+    v.push(def("fl_dist_valve_3_2", "3/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
+
+    // 4/2 directional valve
+    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
+    b.l(4.0, 4.0, 4.0, -3.0);
+    head(&mut b, 4.0, -4.0, 0.0, -1.0);
+    b.l(8.0, -4.0, 8.0, 3.0);
+    head(&mut b, 8.0, 4.0, 0.0, 1.0);
+    b.l(-8.0, 4.0, -4.6, -3.2);
+    head(&mut b, -4.0, -4.0, 0.5, -1.0);
+    b.l(-4.0, 4.0, -7.4, -3.2);
+    head(&mut b, -8.0, -4.0, -0.5, -1.0);
+    b.l(4.0, -8.0, 4.0, -4.0).l(8.0, -8.0, 8.0, -4.0).l(4.0, 4.0, 4.0, 8.0).l(8.0, 4.0, 8.0, 8.0);
+    b.pin(4.0, -8.0, "2").pin(8.0, -8.0, "4").pin(4.0, 8.0, "1").pin(8.0, 8.0, "3");
+    v.push(def("fl_valve_4_2", "4/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
+
+    // 5/2 directional valve
+    b.rect(-12.0, -4.0, 0.0, 4.0, false).rect(0.0, -4.0, 12.0, 4.0, false);
+    b.l(2.0, -8.0, 2.0, -4.0).l(10.0, -8.0, 10.0, -4.0);
+    b.l(2.0, 4.0, 2.0, 8.0).l(6.0, 4.0, 6.0, 8.0).l(10.0, 4.0, 10.0, 8.0);
+    b.l(2.0, -4.0, 2.0, 4.0);
+    head(&mut b, 2.0, 4.0, 0.0, 1.0);
+    b.l(6.0, 4.0, 10.0, -4.0);
+    head(&mut b, 10.0, -4.0, 0.447, -0.894);
+    b.l(10.0, 4.0, 10.0, 2.5).l(9.0, 2.5, 11.0, 2.5);
+    b.l(-6.0, 4.0, -10.0, -4.0);
+    head(&mut b, -10.0, -4.0, -0.447, -0.894);
+    b.l(-2.0, -4.0, -2.0, 4.0);
+    head(&mut b, -2.0, 4.0, 0.0, 1.0);
+    b.l(-10.0, 4.0, -10.0, 2.5).l(-11.0, 2.5, -9.0, 2.5);
+    b.pin(2.0, -8.0, "4").pin(10.0, -8.0, "2");
+    b.pin(2.0, 8.0, "5").pin(6.0, 8.0, "1").pin(10.0, 8.0, "3");
+    v.push(def("fl_valve_5_2", "5/2 directional valve", C::Fluid, "QM", MAIN).build(&mut b));
+
+    // Air receiver
     b.l(0.0, -8.0, 0.0, -6.0).arc(0.0, -3.0, 3.0, 180.0, 360.0).l(-3.0, -3.0, -3.0, 3.0).l(3.0, -3.0, 3.0, 3.0).arc(0.0, 3.0, 3.0, 0.0, 180.0).l(0.0, 6.0, 0.0, 8.0);
     b.pin(0.0, -8.0, "1").pin(0.0, 8.0, "2");
     v.push(def("fl_receiver", "Air receiver", C::Fluid, "CM", MAIN).build(&mut b));
-    // Dryer: the diamond of the conditioning devices with the drying agent below.
+
+    // Dryer
     b.l(0.0, -4.0, 0.0, -3.0).poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(0.0, 3.0, 0.0, 4.0);
-    b.l(-3.0, 0.0, 3.0, 0.0).poly(&[(-1.5, 1.5), (1.5, 1.5), (0.0, 3.0)], true, true);
+    b.l(-1.5, -1.5, -1.5, 1.5).l(1.5, -1.5, 1.5, 1.5);
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
     v.push(def("fl_dryer", "Air dryer", C::Fluid, "HQ", MAIN).build(&mut b));
-    // Lubricator (oiler): the diamond with the oil drop feed.
-    b.l(0.0, -4.0, 0.0, -3.0).poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(0.0, 3.0, 0.0, 4.0);
-    b.l(0.0, -3.0, 0.0, 1.0).circle(0.0, 1.6, 0.6, true);
-    b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
-    v.push(def("fl_lubricator", "Lubricator (oiler)", C::Fluid, "HQ", MAIN).build(&mut b));
-    // Self-sealing quick coupling: the outlet of a compressed air line.
+
+    // Self-sealing quick coupling
     b.l(0.0, -4.0, 0.0, -2.0).l(-2.0, -2.0, 2.0, -2.0).arc(0.0, 0.0, 1.4, 180.0, 360.0).l(-2.0, 2.0, 2.0, 2.0).l(-1.4, 0.0, -1.4, 2.0).l(1.4, 0.0, 1.4, 2.0);
     b.pin(0.0, -4.0, "1");
     v.push(def("fl_coupling", "Quick coupling (outlet)", C::Fluid, "XM", MAIN).build(&mut b));
 
+    // Cooler
     b.poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(0.0, -4.0, 0.0, -3.0).l(0.0, 3.0, 0.0, 4.0);
     b.l(-2.0, 0.0, 2.0, 0.0);
     head(&mut b, 2.8, 0.0, 1.0, 0.0);
     head(&mut b, -2.8, 0.0, -1.0, 0.0);
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
     v.push(def("fl_cooler", "Cooler", C::Fluid, "EP", MAIN).build(&mut b));
+
+    // Heater
+    b.poly(&[(0.0, -3.0), (3.0, 0.0), (0.0, 3.0), (-3.0, 0.0)], true, false).l(0.0, -4.0, 0.0, -3.0).l(0.0, 3.0, 0.0, 4.0);
+    b.l(-3.0, 0.0, 3.0, 0.0);
+    head(&mut b, 0.0, 0.0, -1.0, 0.0);
+    head(&mut b, 0.0, 0.0, 1.0, 0.0);
+    b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
+    v.push(def("fl_heater", "Heater", C::Fluid, "EP", MAIN).build(&mut b));
 
     // ---------------------------------------------------------------- P&ID
     // Process equipment has ports (pipes); instruments are overview functions of the
