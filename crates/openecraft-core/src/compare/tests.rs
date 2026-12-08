@@ -89,20 +89,56 @@ fn the_items_of_a_page_from_another_project_repeat_no_id() {
 }
 
 #[test]
-fn a_dimension_or_image_taken_back_from_a_baseline_keeps_its_id() {
+fn items_taken_back_from_a_baseline_keep_their_ids() {
+    use crate::model::{Dimension, ImageItem, RefDrawing, Shape, TextItem};
     let mut cur = demo_project();
-    let [dim, img] = std::array::from_fn(|_| cur.new_id());
-    cur.pages[1].graphics_mut().dimensions_mut().push(crate::model::Dimension { id: dim, ..Default::default() });
-    cur.pages[1].graphics_mut().images_mut().push(crate::model::ImageItem { id: img, ..Default::default() });
+    let [text, shape, xref, dim, img] = std::array::from_fn(|_| cur.new_id());
+    let pg = &mut cur.pages[1];
+    pg.texts.push(TextItem { id: text, text: "t".into(), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: shape, ..Default::default() });
+    pg.graphics_mut().ref_drawings_mut().push(RefDrawing { id: xref, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: dim, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: img, ..Default::default() });
     let base = cur.clone();
-    cur.pages[1].graphics_mut().dimensions_mut().retain(|d| d.id != dim);
-    cur.pages[1].graphics_mut().images_mut().retain(|i| i.id != img);
+    let pg = &mut cur.pages[1];
+    pg.texts.retain(|t| t.id != text);
+    pg.graphics_mut().shapes_mut().retain(|s| s.id != shape);
+    pg.graphics_mut().ref_drawings_mut().retain(|r| r.id != xref);
+    pg.graphics_mut().dimensions_mut().retain(|d| d.id != dim);
+    pg.graphics_mut().images_mut().retain(|i| i.id != img);
     assert!(!diff(&cur, &base).is_empty());
     let page = cur.pages[1].id;
     take(&mut cur, &base, &Item::Page(page));
     assert!(diff(&cur, &base).is_empty(), "{:?}", diff(&cur, &base));
-    let g = cur.pages[1].graphics();
-    assert_eq!((g.dimensions().last().map(|d| d.id), g.images().last().map(|i| i.id)), (Some(dim), Some(img)));
+    let ids = crate::options::item_ids(&cur.pages[1]);
+    assert!([text, shape, xref, dim, img].iter().all(|id| ids.contains(id)), "{ids:?}");
+}
+
+#[test]
+fn a_free_id_the_taken_page_repeats_is_kept_once() {
+    use crate::model::{Shape, TextItem};
+    let repeated = |cur: &mut Project| {
+        let free = cur.new_id();
+        let mut page = Page::new(cur.pages[0].id, "1", "", crate::model::PageKind::Schematic);
+        page.texts.push(TextItem { id: free, text: "t".into(), ..Default::default() });
+        page.graphics_mut().shapes_mut().push(Shape { id: free, ..Default::default() });
+        (free, page)
+    };
+    // The page replaces one of the same id, or comes new.
+    for replace in [true, false] {
+        let mut cur = Project::default();
+        let (free, mut page) = repeated(&mut cur);
+        if !replace {
+            page.id = cur.pages[0].id + 500;
+        }
+        let id = page.id;
+        let other = Project { pages: vec![page], ..Default::default() };
+        take(&mut cur, &other, &Item::Page(id));
+        let ids = cur.object_ids();
+        let unique: BTreeSet<u64> = ids.iter().copied().collect();
+        assert_eq!(ids.len(), unique.len(), "replace {replace}: {ids:?}");
+        assert_eq!(ids.iter().filter(|i| **i == free).count(), 1, "replace {replace}");
+    }
 }
 
 #[test]

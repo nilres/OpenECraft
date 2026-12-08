@@ -234,7 +234,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     let mut done = Vec::new();
     // Duplicate ids get new ones.
     prj.fix_next_id();
-    let mut seen: BTreeSet<u64> = ids(prj).into_iter().filter(|(_, pi)| pi.is_none()).map(|(id, _)| id).collect();
+    let mut seen: BTreeSet<u64> = prj.ids_off_pages().into_iter().collect();
     let mut renumbered = 0;
     let client = prj.client;
     for pi in 0..prj.pages.len() {

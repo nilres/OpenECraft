@@ -378,10 +378,10 @@ fn used_ids(prj: &Project) -> BTreeSet<u64> {
 }
 
 /// Gives the objects of a page taken from another project new ids where they
-/// are not to be kept (`keep`).
-fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
+/// are not to be kept (`keep`); each kept id is taken once.
+fn renumber_page(prj: &mut Project, page: &mut Page, keep: &mut BTreeSet<u64>) {
     let mut fresh = |id: &mut u64| {
-        if !keep.contains(id) {
+        if !keep.remove(id) {
             *id = prj.new_id();
         }
     };
@@ -437,7 +437,7 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
                     }
-                    renumber_page(to, &mut page, &keep);
+                    renumber_page(to, &mut page, &mut keep);
                     match at {
                         Some(i) => to.pages[i] = page,
                         None => {
