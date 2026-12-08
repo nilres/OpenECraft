@@ -771,6 +771,40 @@ fn the_normal_form_writes_whole_floats_as_integers_keeps_utf_8_and_sorts_keys_by
     let small: Value = serde_json::from_str("[1e-7, 1.5e300]").unwrap();
     assert_eq!(normal("[1e-7, 1.5e300]"), serde_json::to_string(&small).unwrap());
     assert!(!normal("[1e-7]").contains("0000"), "{}", normal("[1e-7]"));
+    // Control characters: the short escapes, else lower-case \u00xx; DEL and "/" stay as they are.
+    assert_eq!(normal(r#"["a\u0008\u000C\n\u0001\u001F\u007f/"]"#), "[\"a\\b\\f\\n\\u0001\\u001f\u{7f}/\"]");
     // By UTF-8 bytes: upper case before lower case, "é" after "z".
     assert_eq!(normal(r#"{"é": 1, "z": 2, "Z": 3, "a": 4}"#), "{\"Z\":3,\"a\":4,\"z\":2,\"é\":1}");
+}
+
+#[test]
+fn the_items_of_the_library_records_alone_are_those_of_the_whole_project() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    assert_eq!(items(&prj).unwrap(), items_of(&files).unwrap());
+    let only = storage::split_only(&prj, &record_fields()).unwrap();
+    assert!(!only.keys().any(|p| p.starts_with("pages/")), "{:?}", only.keys().collect::<Vec<_>>());
+}
+
+#[test]
+fn thousands_of_parts_with_one_repeated_number_are_listed_but_for_that_number() {
+    let mut prj = with_every_kind();
+    let part = prj.parts[0].clone();
+    prj.parts = (0..4000).map(|i| crate::model::Part { number: format!("P-{i:05}"), ..part.clone() }).collect();
+    prj.parts.push(crate::model::Part { number: "P-00007".into(), ..part });
+    let listed = items(&prj).unwrap();
+    assert_eq!(listed.items.iter().filter(|i| i.kind == "part").count(), 3999);
+    assert_eq!(listed.skipped.iter().map(|s| (s.key.as_str(), s.reason)).collect::<Vec<_>>(), [("P-00007", "repeated_key"), ("P-00007", "repeated_key")]);
+}
+
+#[test]
+fn a_symbol_with_an_empty_key_is_skipped() {
+    let mut prj = with_every_kind();
+    prj.symbols.push(crate::model::symlib::UserSymbol { key: String::new(), name: "Nameless".into(), ..Default::default() });
+    let listed = items(&prj).unwrap();
+    assert!(!listed.items.iter().any(|i| i.key.is_empty()), "{:?}", listed.items.iter().filter(|i| i.key.is_empty()).collect::<Vec<_>>());
+    assert_eq!(listed.skipped, [Skipped { kind: "symbol".into(), key: String::new(), reason: "empty_key" }]);
+    // The other symbol is still listed.
+    assert!(listed.items.iter().any(|i| i.kind == "symbol" && i.key == "user:x"));
 }

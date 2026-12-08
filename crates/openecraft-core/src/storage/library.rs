@@ -37,7 +37,7 @@ use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// The folder of the library files in a project folder.
 pub const DIR: &str = "library";
@@ -656,10 +656,11 @@ pub struct Items {
 
 /// The content hash of an item: BLAKE3 (64 hex digits) of the `item` of its file in normal
 /// form: no blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
-/// `serde_json` writes them (only `"`, `\` and control characters; other characters as
-/// UTF-8), numbers in their shortest round-trip form and a whole float within 2^53 as an
-/// integer (`60.0` as `60`, as `storage::canonical` writes it). The envelope (ID, kind, key,
-/// name) is not hashed, the naming field of the item is: a rename changes the hash.
+/// `serde_json` writes them (`\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`, the other control
+/// characters as lower-case `\u00xx`, every other character as UTF-8), a whole float within
+/// 2^53 as an integer (`60.0` as `60`, as `storage::canonical` writes it) and every other
+/// number in its shortest round-trip form as `ryu` writes it (`1e-7`). The envelope (ID, kind,
+/// key, name) is not hashed; where the item holds its name, a rename changes the hash.
 pub fn item_hash(item: &Value) -> String {
     let mut normal = String::new();
     normal_form(item, &mut normal);
@@ -703,12 +704,27 @@ fn normal_form(value: &Value, out: &mut String) {
 /// The library items of the project with their hashes, from the files a project folder
 /// writes for it ([`extract`]), so that a hash equals that of the item in its file. The
 /// entries of a kind that stay in their record (a kind with an empty or a repeated key) are
-/// hashed alike, as their own file would hold them; only those whose key is empty or
-/// repeated are left out, in [`Items::skipped`].
+/// hashed alike, as their own file would hold them; only those whose key is empty, repeated
+/// or gives the file name of another entry are left out, in [`Items::skipped`].
 pub fn items(prj: &Project) -> Result<Items, String> {
-    let mut files = crate::storage::split(prj)?;
+    let mut files = crate::storage::split_only(prj, &record_fields())?;
     extract(&mut files)?;
     items_of(&files)
+}
+
+/// The fields of the project whose records hold the library kinds (beside the index, which
+/// holds the layers and the plot style table).
+pub(crate) fn record_fields() -> Vec<&'static str> {
+    let mut fields: Vec<&'static str> = KINDS
+        .iter()
+        .filter_map(|k| match k.source {
+            Source::List { folder, .. } => Some(folder),
+            Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => file.strip_prefix("data/").and_then(|f| f.strip_suffix(".json")),
+        })
+        .collect();
+    fields.sort_unstable();
+    fields.dedup();
+    fields
 }
 
 /// The items of the library files among `files` and of the entries of the library kinds that
@@ -722,6 +738,11 @@ pub fn items_of(files: &Files) -> Result<Items, String> {
         let dir = item_dir(kind);
         for (path, content) in files.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
             let envelope: Envelope<Value> = serde_json::from_slice(content).map_err(|e| invalid(path, e))?;
+            // A list kind writes an entry whose key is empty to a file of its own.
+            if envelope.key.is_empty() {
+                out.skipped.push(Skipped { kind: kind.name.into(), key: envelope.key, reason: "empty_key" });
+                continue;
+            }
             out.items.push(Item { kind: kind.name.into(), hash: item_hash(&envelope.item), key: envelope.key, id: envelope.id });
         }
         let keyed = |list: Vec<Value>, key: &str| -> Vec<(String, Value)> { list.into_iter().map(|item| (item.get(key).and_then(Value::as_str).unwrap_or_default().to_string(), item)).collect() };
@@ -763,12 +784,20 @@ pub fn items_of(files: &Files) -> Result<Items, String> {
             Source::List { nested: true, .. } => part_file::stem(key),
             _ => stem_of(key),
         };
-        for (key, item) in &held {
+        // Each key and file name counted once, so that a long list stays linear.
+        let stems: Vec<String> = held.iter().map(|(key, _)| stem(key)).collect();
+        let mut keys: HashMap<&str, usize> = HashMap::new();
+        let mut files_of: HashMap<&str, usize> = HashMap::new();
+        for ((key, _), stem) in held.iter().zip(&stems) {
+            *keys.entry(key.as_str()).or_default() += 1;
+            *files_of.entry(stem.as_str()).or_default() += 1;
+        }
+        for ((key, item), stem) in held.iter().zip(&stems) {
             let reason = if key.is_empty() {
                 Some("empty_key")
-            } else if held.iter().filter(|(other, _)| other == key).count() > 1 {
+            } else if keys[key.as_str()] > 1 {
                 Some("repeated_key")
-            } else if held.iter().filter(|(other, _)| stem(other) == stem(key)).count() > 1 {
+            } else if files_of[stem.as_str()] > 1 {
                 Some("same_file")
             } else {
                 None

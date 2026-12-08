@@ -323,6 +323,12 @@ pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
     split_since_in(prj, None, false, present).map(|(files, _)| files)
 }
 
+/// The files of the fields `only` of the project and of the index, without the pages and the
+/// other records: what [`split`] writes for them (`storage::library::items`).
+pub fn split_only(prj: &Project, only: &[&str]) -> Result<Files, String> {
+    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only))).map(|(files, _)| files)
+}
+
 /// The project cannot be written as files (nothing is written then: an empty set
 /// of files would take the place of the project).
 fn unwritable(e: impl std::fmt::Display) -> String {
@@ -346,7 +352,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
 /// [`split_since_as`] for the store whose files `present` names.
 pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, present: Present) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
-    crate::model::split_form(|| split_files(prj, last, present)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+    crate::model::split_form(|| split_files(prj, last, present, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
 }
 
 /// The files of the project as layout 2 wrote them: one line each, the values at their
@@ -356,7 +362,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
         format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
     }
-    let (mut spelled, _) = split_files(prj, None, &nothing_present).unwrap();
+    let (mut spelled, _) = split_files(prj, None, &nothing_present, None).unwrap();
     ungroup(&mut spelled);
     let rows = Rows::of_project(&prj.complete());
     let mut old = Files::new();
@@ -481,10 +487,14 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
     files
 }
 
-fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Result<(Files, Kept), String> {
+/// With `only` the pages and the records of the fields not in `only` are left out.
+fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
+    if let Some(only) = only {
+        kept.fields.extend(RULES.iter().map(|(field, _)| *field).filter(|field| !only.contains(field)));
+    }
     if let Some(last) = last.filter(|last| last.library_ids != prj.library_ids) {
         let other = library::fields_with_other_ids(&last.library_ids, &prj.library_ids);
         kept.fields.retain(|field| !other.contains(field));
@@ -507,7 +517,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
     let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
-            if own_pages {
+            if own_pages && only.is_none() {
                 for pg in &prj.pages {
                     let (name, drawn) = (format!("{PAGES}/{}.json", pg.id), graphics::path(pg.id));
                     let was = before.get(&pg.id);
@@ -539,7 +549,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
                     index.pages.push(pg.id.to_string());
                 }
             }
-            let skip = |field: &str| (own_pages && field == PAGES) || kept.fields.contains(&field);
+            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field);
             prj.serialize(Capture { skip: &skip }).map_err(unwritable)
         })
     })?;

@@ -23,7 +23,7 @@ impl Plugin for Library {
 
 pub static CTX_COMMANDS: &[CtxSpec] = &[CtxSpec {
     name: "list_library_items",
-    help: tr_const!("Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included"),
+    help: tr_const!("Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name"),
     params: &[optional("kind", Kind::Str, tr_const!("Only the items of this kind, e.g. part, symbol or title_block"))],
     run: |c, a| list(c.project(), a),
 }];
