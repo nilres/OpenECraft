@@ -287,6 +287,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Korvattava teksti
 Text to search for	Haettava teksti
 The catalog needs a name	Luettelo tarvitsee nimen
+The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
 The part number must not be empty	Osanumero ei saa olla tyhjä
 The parts server has no form library yet	Osapalvelimella ei ole vielä lomakekirjastoa

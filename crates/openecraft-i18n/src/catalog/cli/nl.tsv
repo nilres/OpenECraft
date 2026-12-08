@@ -287,6 +287,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Te vervangen tekst
 Text to search for	Te zoeken tekst
 The catalog needs a name	De catalogus heeft een naam nodig
+The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The open project has unsaved changes: save it first or pass discard	Het geopende project heeft niet-opgeslagen wijzigingen: sla het eerst op of geef discard op
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The parts server has no form library yet	De onderdelenserver heeft nog geen formulierbibliotheek
