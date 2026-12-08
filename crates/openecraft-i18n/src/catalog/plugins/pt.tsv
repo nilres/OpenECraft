@@ -1189,7 +1189,7 @@ Unknown insulation: {}	Isolação desconhecida: {}
 Unknown jump style: {}	Estilo de salto desconhecido: {}
 Unknown jumper kind: {}	Tipo de ponte desconhecido: {}
 Unknown jumping wire: {}	Fio que salta desconhecido: {}
-Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
+Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown kind of mounting plane: {}	Tipo de plano de montagem desconhecido: {}
 Unknown kind: {}	Tipo desconhecido: {}
 Unknown labels: {}	Rótulos desconhecidos: {}

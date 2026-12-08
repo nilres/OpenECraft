@@ -808,3 +808,35 @@ fn a_symbol_with_an_empty_key_is_skipped() {
     // The other symbol is still listed.
     assert!(listed.items.iter().any(|i| i.kind == "symbol" && i.key == "user:x"));
 }
+
+/// The numbers of the normal form as serde_json 1.0.154 (zmij) writes them: pinned, so that a
+/// change of the formatter shows here and in the documented form (docs/plugins.md).
+#[test]
+fn the_normal_form_writes_numbers_in_the_documented_form() {
+    let normal = |text: &str| {
+        let mut out = String::new();
+        normal_form(&serde_json::from_str(text).unwrap(), &mut out);
+        out
+    };
+    for (text, written) in [
+        ("1e21", "1e+21"),
+        ("1e-7", "1e-7"),
+        ("1.5e300", "1.5e+300"),
+        ("-2.5e-10", "-2.5e-10"),
+        ("0.00001", "0.00001"),
+        ("0.1", "0.1"),
+        ("123.456", "123.456"),
+        ("1e16", "1e+16"),
+        ("9007199254740994.0", "9007199254740994.0"),
+        ("60.0", "60"),
+        ("-0.0", "-0.0"),
+        ("0.0", "0"),
+        ("12345678901234567890", "12345678901234567890"),
+        ("-9223372036854775808", "-9223372036854775808"),
+        ("9007199254740993", "9007199254740993"),
+    ] {
+        assert_eq!(normal(&format!("[{text}]")), format!("[{written}]"), "{text}");
+    }
+    // -0.0 keeps its sign, so its hash is not that of 0.
+    assert_ne!(item_hash(&serde_json::from_str("[-0.0]").unwrap()), item_hash(&serde_json::from_str("[0]").unwrap()));
+}

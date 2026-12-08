@@ -637,9 +637,9 @@ pub struct Item {
     pub hash: String,
 }
 
-/// An entry of a library kind that has no file of its own and so is not listed: its key is
-/// empty (`empty_key`), another entry of its kind has the same key (`repeated_key`), or
-/// another entry's key gives the same file name (`same_file`).
+/// An entry of a library kind that is not listed: its key is empty (`empty_key`), another
+/// entry of its kind has the same key (`repeated_key`), or another entry's key gives the same
+/// file name (`same_file`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Skipped {
     pub kind: String,
@@ -657,10 +657,13 @@ pub struct Items {
 /// The content hash of an item: BLAKE3 (64 hex digits) of the `item` of its file in normal
 /// form: no blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
 /// `serde_json` writes them (`\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`, the other control
-/// characters as lower-case `\u00xx`, every other character as UTF-8), a whole float within
-/// 2^53 as an integer (`60.0` as `60`, as `storage::canonical` writes it) and every other
-/// number in its shortest round-trip form as `ryu` writes it (`1e-7`). The envelope (ID, kind,
-/// key, name) is not hashed; where the item holds its name, a rename changes the hash.
+/// characters as lower-case `\u00xx`, every other character as UTF-8). Numbers: an integer of
+/// 64 bits as its digits, exactly; a whole float within 2^53 as an integer (`60.0` as `60`, as
+/// `storage::canonical` writes it), but -0.0 as `-0.0`; every other float in its shortest
+/// round-trip form as serde_json 1.0.154 writes it (zmij): with a decimal point for a leading
+/// digit from 10^-5 to 10^15 (`0.00001`, `0.1`), else with an exponent that has its sign and
+/// no leading zeros (`1e-7`, `1e+21`, `1.5e+300`). The envelope (ID, kind, key, name) is not
+/// hashed; where the item holds its name, a rename changes the hash.
 pub fn item_hash(item: &Value) -> String {
     let mut normal = String::new();
     normal_form(item, &mut normal);
@@ -702,14 +705,21 @@ fn normal_form(value: &Value, out: &mut String) {
 }
 
 /// The library items of the project with their hashes, from the files a project folder
-/// writes for it ([`extract`]), so that a hash equals that of the item in its file. The
-/// entries of a kind that stay in their record (a kind with an empty or a repeated key) are
-/// hashed alike, as their own file would hold them; only those whose key is empty, repeated
-/// or gives the file name of another entry are left out, in [`Items::skipped`].
+/// writes for it ([`extract`]), so that a hash equals that of the item in its file. A repeated
+/// key or a shared file name keeps the whole kind in its record, and so does an empty key in
+/// the kinds kept in one record (all but parts and symbols, which write an entry with an empty
+/// key to a file of its own); the entries of such a record are hashed alike, as their own file
+/// would hold them. The entries whose key is empty, repeated or gives the file name of another
+/// entry are not listed but named in [`Items::skipped`].
 pub fn items(prj: &Project) -> Result<Items, String> {
     let mut files = crate::storage::split_only(prj, &record_fields())?;
     extract(&mut files)?;
     items_of(&files)
+}
+
+/// The names of the library kinds.
+pub fn kinds() -> Vec<&'static str> {
+    KINDS.iter().map(|k| k.name).collect()
 }
 
 /// The fields of the project whose records hold the library kinds (beside the index, which

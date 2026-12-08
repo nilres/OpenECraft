@@ -933,29 +933,40 @@ Cada resultado tiene `object` (como lo lee `get_properties`), `title` y `value`.
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`; `kind` (`symbol`, `title_block`, …) lista solo los elementos de un
-tipo. El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en
-una forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
-ordenadas por sus bytes UTF-8; en las cadenas solo se escapan `"` y `\` (`\"`, `\\`) y los
-caracteres de control U+0000 a U+001F, como `\b`, `\f`, `\n`, `\r`, `\t` o si no `\u00xx`
-con dígitos hexadecimales en minúscula, cualquier otro carácter queda en UTF-8; un número de
-coma flotante entero dentro de 2^53 se escribe como entero (`60.0` como `60`), cualquier otro
-número en la forma más corta que se vuelve a leer como el mismo valor, como la escribe `ryu`
-de Rust (`0.1`, `1e-7`, `1.5e300`: un exponente sin `+` y sin ceros a la izquierda). El ID,
-la clave y el nombre del sobre no se incluyen en el hash. Donde el elemento contiene su nombre
-(`key` de un símbolo, `number` de un artículo, `name` de un cajetín), un cambio de nombre
-cambia ese campo y con ello el hash; el formulario de un tipo de informe (`report_form`) no
-contiene el informe al que sirve, así que al renombrarlo conserva el hash. El ID indica que
-dos elementos son el mismo. El hash es el del elemento en su archivo, y un guardado que no
-cambia nada lo conserva.
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; otro
+nombre es un error que los enumera.
 
-Cuando una entrada de un tipo tiene una clave vacía, comparte su clave con otra entrada o
-tiene una clave que da el nombre de archivo de otra entrada, la carpeta de proyecto guarda
-todo el tipo en su archivo de datos en lugar de un archivo por elemento. Las demás entradas
-de ese tipo se listan igualmente, con el hash que tendría su propio archivo; solo se omiten
-esas entradas, bajo `skipped` con `kind`, `key` y `reason` (`empty_key`, `repeated_key`,
-`same_file`). La ampliación es compatible con versiones anteriores; `API_VERSION` no cambia.
+El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
+forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
+ordenadas por sus bytes UTF-8. En las cadenas solo se escapan `"` y `\` (`\"`, `\\`) y los
+caracteres de control U+0000 a U+001F, como `\b`, `\f`, `\n`, `\r`, `\t` o si no `\u00xx`
+con dígitos hexadecimales en minúscula; cualquier otro carácter queda en UTF-8. Un entero de
+64 bits (un número escrito sin `.` ni exponente, de -2^63 a 2^64-1) se escribe exactamente con
+sus dígitos, también por encima de 2^53. Un número de coma flotante entero dentro de 2^53 se
+escribe como entero (`60.0` como `60`), salvo -0.0, que conserva su signo y se escribe
+`-0.0`. Cualquier otro número de coma flotante se escribe en la forma más corta que se vuelve
+a leer como el mismo valor, como la escribe serde_json 1.0.154 (con zmij): con punto decimal
+cuando su primer dígito está entre 10^-5 y 10^15 (`0.00001`, `123.456`), si no con un
+exponente con su signo y sin ceros a la izquierda (`1e-7`, `1e+21`, `1.5e+300`).
+
+El ID, la clave y el nombre del sobre no se incluyen en el hash. Donde el elemento contiene su
+nombre (`key` de un símbolo, `number` de un artículo, `name` de un cajetín), un cambio de
+nombre cambia ese campo y con ello el hash; el formulario de un tipo de informe
+(`report_form`) no contiene el informe al que sirve, así que al renombrarlo conserva el hash.
+El ID indica que dos elementos son el mismo. El hash es el del elemento en su archivo, y un
+guardado que no cambia nada lo conserva.
+
+Una entrada no se lista cuando su clave está vacía, cuando otra entrada de su tipo tiene la
+misma clave o cuando su clave da el nombre de archivo de otra entrada; cada una de esas
+entradas figura bajo `skipped` con `kind`, `key` y `reason` (`empty_key`, `repeated_key`,
+`same_file`), así que una clave repetida da una entrada por cada entrada que la comparte. Una
+clave repetida o un nombre de archivo compartido guarda todo el tipo en su archivo de datos en
+lugar de un archivo por elemento, igual que una clave vacía en los tipos guardados en un
+archivo de datos; los artículos y los símbolos escriben una entrada con clave vacía en un
+archivo propio. Las demás entradas de un tipo guardado en su archivo de datos se listan
+igualmente, con el hash que tendría su propio archivo. La ampliación es compatible con
+versiones anteriores; `API_VERSION` no cambia.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```

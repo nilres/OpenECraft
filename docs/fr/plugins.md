@@ -925,29 +925,40 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
-`id` et `hash` ; `kind` (`symbol`, `title_block`, …) ne liste que les éléments d'un type.
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary` ; un autre
+nom est une erreur qui les énumère.
+
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
-triées selon leurs octets UTF-8 ; dans les chaînes, seuls `"` et `\` sont échappés (`\"`,
+triées selon leurs octets UTF-8. Dans les chaînes, seuls `"` et `\` sont échappés (`\"`,
 `\\`) ainsi que les caractères de contrôle U+0000 à U+001F, en `\b`, `\f`, `\n`, `\r`,
-`\t` ou sinon `\u00xx` avec des chiffres hexadécimaux minuscules, tout autre caractère reste
-en UTF-8 ; un flottant entier de valeur absolue inférieure à 2^53 est écrit comme un entier
-(`60.0` comme `60`), tout autre nombre sous la forme la plus courte qui se relit comme la même
-valeur, comme l'écrit `ryu` de Rust (`0.1`, `1e-7`, `1.5e300` : un exposant sans `+` et sans
-zéros en tête). L'identifiant, la clé et le nom de l'enveloppe ne sont pas hachés. Là où
-l'élément contient son nom (`key` d'un symbole, `number` d'un article, `name` d'un cartouche),
-un renommage change ce champ et donc l'empreinte ; le formulaire d'un type de rapport
-(`report_form`) ne contient pas le rapport auquel il sert, son renommage garde donc
-l'empreinte. L'identifiant dit que deux éléments sont le même. L'empreinte est celle de
-l'élément dans son fichier, et une sauvegarde qui ne change rien la garde.
+`\t` ou sinon `\u00xx` avec des chiffres hexadécimaux minuscules ; tout autre caractère reste
+en UTF-8. Un entier de 64 bits (un nombre écrit sans `.` ni exposant, de -2^63 à 2^64-1) est
+écrit exactement avec ses chiffres, aussi au-delà de 2^53. Un flottant entier de valeur
+absolue inférieure à 2^53 est écrit comme un entier (`60.0` comme `60`), sauf -0.0, qui garde
+son signe et s'écrit `-0.0`. Tout autre flottant est écrit sous la forme la plus courte qui se
+relit comme la même valeur, comme l'écrit serde_json 1.0.154 (avec zmij) : avec un point
+décimal quand son premier chiffre est entre 10^-5 et 10^15 (`0.00001`, `123.456`), sinon avec
+un exposant qui a son signe et pas de zéros en tête (`1e-7`, `1e+21`, `1.5e+300`).
 
-Quand une entrée d'un type a une clé vide, partage sa clé avec une autre entrée ou a une clé
-qui donne le nom de fichier d'une autre entrée, le dossier de projet garde tout le type dans
-son fichier de données au lieu d'un fichier par élément. Les autres entrées de ce type sont
-quand même listées, avec l'empreinte qu'aurait leur propre fichier ; seules ces entrées sont
-omises, sous `skipped` avec `kind`, `key` et `reason` (`empty_key`, `repeated_key`,
-`same_file`). L'ajout est rétrocompatible ; `API_VERSION` ne change pas.
+L'identifiant, la clé et le nom de l'enveloppe ne sont pas hachés. Là où l'élément contient
+son nom (`key` d'un symbole, `number` d'un article, `name` d'un cartouche), un renommage
+change ce champ et donc l'empreinte ; le formulaire d'un type de rapport (`report_form`) ne
+contient pas le rapport auquel il sert, son renommage garde donc l'empreinte. L'identifiant
+dit que deux éléments sont le même. L'empreinte est celle de l'élément dans son fichier, et
+une sauvegarde qui ne change rien la garde.
+
+Une entrée n'est pas listée quand sa clé est vide, quand une autre entrée de son type a la
+même clé ou quand sa clé donne le nom de fichier d'une autre entrée ; chacune de ces entrées
+figure sous `skipped` avec `kind`, `key` et `reason` (`empty_key`, `repeated_key`,
+`same_file`), une clé répétée donne donc une entrée pour chaque entrée qui la partage. Une clé
+répétée ou un nom de fichier partagé garde tout le type dans son fichier de données au lieu
+d'un fichier par élément, de même qu'une clé vide pour les types gardés dans un fichier de
+données ; les articles et les symboles écrivent une entrée à clé vide dans un fichier propre.
+Les autres entrées d'un type gardé dans son fichier de données sont quand même listées, avec
+l'empreinte qu'aurait leur propre fichier. L'ajout est rétrocompatible ; `API_VERSION` ne
+change pas.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```

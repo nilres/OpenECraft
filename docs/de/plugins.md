@@ -917,30 +917,41 @@ Jedes Ergebnis hat `object` (wie `get_properties` es liest), `title` und `value`
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
-`key`, `id` und `hash`; `kind` (`symbol`, `title_block`, …) listet nur die Elemente einer Art.
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; ein
+anderer Name ist ein Fehler, der diese aufzählt.
+
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
 Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach
-ihren UTF-8-Bytes sortiert; in Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
+ihren UTF-8-Bytes sortiert. In Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
 und die Steuerzeichen U+0000 bis U+001F als `\b`, `\f`, `\n`, `\r`, `\t` oder sonst
-`\u00xx` mit kleinen Hexadezimalziffern, jedes andere Zeichen bleibt UTF-8; eine ganze
-Gleitkommazahl innerhalb von 2^53 wird als ganze Zahl geschrieben (`60.0` als `60`), jede
-andere Zahl in der kürzesten Form, die als derselbe Wert zurückgelesen wird, wie Rusts `ryu`
-sie schreibt (`0.1`, `1e-7`, `1.5e300`: ein Exponent ohne `+` und ohne führende Nullen). ID,
-Schlüssel und Name der Hülle werden nicht gehasht. Wo das Element seinen Namen enthält (`key`
-eines Symbols, `number` eines Artikels, `name` eines Schriftfelds), ändert ein Umbenennen
-dieses Feld und damit den Hash; das Formular einer Auswertungsart (`report_form`) enthält die
-Auswertung nicht, für die es gilt, daher behält es beim Umbenennen seinen Hash. Die ID sagt,
-dass zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei, und ein
-Speichern, das nichts ändert, behält ihn.
+`\u00xx` mit kleinen Hexadezimalziffern; jedes andere Zeichen bleibt UTF-8. Eine ganze Zahl
+von 64 Bit (eine Zahl ohne `.` und Exponent, von -2^63 bis 2^64-1) wird genau mit ihren
+Ziffern geschrieben, auch über 2^53. Eine ganze Gleitkommazahl innerhalb von 2^53 wird als
+ganze Zahl geschrieben (`60.0` als `60`), außer -0.0, die ihr Vorzeichen behält und als
+`-0.0` geschrieben wird. Jede andere Gleitkommazahl wird in der kürzesten Form geschrieben,
+die als derselbe Wert zurückgelesen wird, wie serde_json 1.0.154 sie schreibt (mit zmij):
+mit Dezimalpunkt, wenn ihre erste Ziffer zwischen 10^-5 und 10^15 liegt (`0.00001`,
+`123.456`), sonst mit einem Exponenten mit Vorzeichen und ohne führende Nullen (`1e-7`,
+`1e+21`, `1.5e+300`).
 
-Hat ein Eintrag einer Art einen leeren Schlüssel, teilt er seinen Schlüssel mit einem anderen
-Eintrag oder ergibt sein Schlüssel den Dateinamen eines anderen Eintrags, behält der
-Projektordner die ganze Art in ihrer Datendatei statt einer Datei je Element. Die übrigen
-Einträge dieser Art werden trotzdem gelistet, mit dem Hash, den ihre eigene Datei hätte; nur
-diese Einträge fehlen und stehen unter `skipped` mit `kind`, `key` und `reason` (`empty_key`,
-`repeated_key`, `same_file`). Die Erweiterung ist abwärtskompatibel; `API_VERSION` bleibt
-unverändert.
+ID, Schlüssel und Name der Hülle werden nicht gehasht. Wo das Element seinen Namen enthält
+(`key` eines Symbols, `number` eines Artikels, `name` eines Schriftfelds), ändert ein
+Umbenennen dieses Feld und damit den Hash; das Formular einer Auswertungsart (`report_form`)
+enthält die Auswertung nicht, für die es gilt, daher behält es beim Umbenennen seinen Hash.
+Die ID sagt, dass zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei,
+und ein Speichern, das nichts ändert, behält ihn.
+
+Ein Eintrag wird nicht gelistet, wenn sein Schlüssel leer ist, wenn ein anderer Eintrag seiner
+Art denselben Schlüssel hat oder wenn sein Schlüssel den Dateinamen eines anderen Eintrags
+ergibt; jeder solche Eintrag steht unter `skipped` mit `kind`, `key` und `reason`
+(`empty_key`, `repeated_key`, `same_file`), ein wiederholter Schlüssel also einmal für jeden
+Eintrag, der ihn teilt. Ein wiederholter Schlüssel oder ein geteilter Dateiname behält die
+ganze Art in ihrer Datendatei statt einer Datei je Element, ebenso ein leerer Schlüssel bei
+den Arten, die in einer Datendatei stehen; Artikel und Symbole schreiben einen Eintrag mit
+leerem Schlüssel in eine eigene Datei. Die übrigen Einträge einer Art in ihrer Datendatei
+werden trotzdem gelistet, mit dem Hash, den ihre eigene Datei hätte. Die Erweiterung ist
+abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```

@@ -22,7 +22,8 @@ fn list_library_items_gives_kind_key_id_and_hash_through_the_plugins() {
     let after = edited["items"].as_array().unwrap().iter().find(|i| i["key"] == "user:x").unwrap().clone();
     assert_ne!(after["hash"], symbol["hash"]);
     assert_eq!(after["id"], symbol["id"]);
-    assert!(run(&mut s, "list_library_items", json!({ "kind": "nothing" })).is_err());
+    let unknown = run(&mut s, "list_library_items", json!({ "kind": "nothing" })).unwrap_err();
+    assert!(unknown.contains("nothing") && unknown.contains("title_block, plot_frame") && unknown.contains("dictionary"), "{unknown}");
     // A repeated symbol key: both entries are skipped, the others are still listed.
     let twin = s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().clone();
     s.project_mut().unwrap().symbols.push(twin);
