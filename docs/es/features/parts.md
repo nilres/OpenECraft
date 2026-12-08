@@ -140,6 +140,10 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+- **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
+  `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos. En una carpeta de
+  proyecto, los artículos se buscan mediante un índice en `.cache/parts-index.json`, que
+  se reconstruye a partir de los archivos de artículos cuando falta.
 
 ## Importación y exportación
 

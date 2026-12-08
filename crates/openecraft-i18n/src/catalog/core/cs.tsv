@@ -1314,7 +1314,7 @@ Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
-Part numbers that differ only in case	Čísla dílů lišící se jen velikostí písmen
+Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
 Partition {}	Přepážka {}
@@ -1920,7 +1920,7 @@ The option needs a name	Volba potřebuje název
 The page needs a number	Stránka potřebuje číslo
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Stránka {} je plná: další přepínač jeho střídavého zapojení musí být nakreslen na stejné stránce
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
-The part numbers {} differ only in case	Čísla dílů {} se liší jen velikostí písmen
+The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy

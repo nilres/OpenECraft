@@ -349,15 +349,16 @@ about part numbers of a project that differ only in case (3.10). Not built yet: 
 name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files.
 
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
-library file of a part, its stamp (`storage::stamps`), the number written in it and the searched text
-(`Part::text_fields` in lower case, one per line), under a header with format and version. Opening it
-(`ProjectFolderStore::parts_index`) checks the files against their stamps, reads only new and changed ones and
-writes the index back when it changed; a missing, damaged or other-version index is rebuilt from the part files,
-and nothing about it is ever an error. A search through it (`PartsIndex::search`, `filter_text`) leaves out only
-the parts of the project whose indexed text lacks a word of the query and runs the query on the rest, so its
-hits equal those without it; a part the index does not know is always searched. The command line and MCP
-(`parts_search` without a server) and the editor's parts pane use it while the parts in memory are those of
-the folder.
+library file of a part, its stamp (`storage::stamps`), the number written in it, the hash of the part and the
+searched text (`Part::text_fields` in lower case, one per line), under a header with format, version and the names
+of the searched fields. Opening it (`ProjectFolderStore::parts_index`) reads only the files whose stamps no longer
+hold, each once, and writes the index back when it changed; a missing, damaged or other-version index is rebuilt
+from the part files, and nothing about it is ever an error. A folder whose `.cache/` cannot be written, or whose
+`.cache/` or index is a link, gets none. A search through it (`PartsIndex::narrowing`, then `Narrowing::search` or
+`filter_text`) leaves out only the parts in memory that hash as their indexed file and whose text lacks a word of
+the query, and runs the query on the rest, so its hits equal those without it; a part edited in memory, or whose
+file another program changed, is always searched. The command line and MCP (`parts_search` without a server) and
+the text filter of the project's parts in the editor's parts pane use it.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

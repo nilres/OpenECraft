@@ -135,6 +135,10 @@ dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden ein
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+- **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
+  (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen. In
+  einem Projektordner werden die Artikel über einen Index in `.cache/parts-index.json`
+  gesucht, der aus den Artikeldateien neu aufgebaut wird, wenn er fehlt.
 
 ## Import und Export
 
