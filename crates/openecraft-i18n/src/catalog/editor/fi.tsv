@@ -1054,6 +1054,7 @@ Groups shown	Näytettävät ryhmät
 HEATER=yes	LÄMMITIN=kyllä
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness {} cannot be told from another one by its tag: rename it	Johtosarjaa {} ei voi erottaa toisesta tunnuksen perusteella: nimeä se uudelleen
+Harness {} has blanks around its tag: remove them	Johtosarjan {} tunnuksen ympärillä on välilyöntejä: poista ne
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header row	Otsikkorivi
 Heat map	Lämpökartta

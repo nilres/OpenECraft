@@ -399,6 +399,7 @@ No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No device {}	Brak urządzenia {}
 No enclosure {}	Brak obudowy {}
+No fixing {}	Brak mocowania {}
 No item with id {}	Brak elementu o identyfikatorze {}
 No items to save in {}	Brak elementów do zapisania w {}
 No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
@@ -412,6 +413,7 @@ No parts found	Nie znaleziono artykułów
 No planned device {}	Brak zaplanowanego urządzenia {}
 No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
+No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}

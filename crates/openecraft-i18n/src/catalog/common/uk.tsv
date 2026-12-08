@@ -395,6 +395,7 @@ No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
+No fixing {}	Немає кріплення {}
 No item with id {}	Немає елемента з ідентифікатором {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
@@ -408,6 +409,7 @@ No parts found	Виробів не знайдено
 No planned device {}	Немає запланованого пристрою {}
 No plug {}	Немає штекера {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
+No protection {}	Немає захисту {}
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
 No report block {}	Немає блоку звітів {}

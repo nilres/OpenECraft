@@ -395,6 +395,7 @@ No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
+No fixing {}	Ei kiinnitystä {}
 No item with id {}	Ei kohdetta tunnisteella {}
 No items to save in {}	Ei tallennettavia kohteita kohteessa {}
 No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
@@ -408,6 +409,7 @@ No parts found	Osia ei löytynyt
 No planned device {}	Suunniteltua laitetta {} ei ole
 No plug {}	Ei pistoliitintä {}
 No project is open: use open_project or new_project first	Projektia ei ole avattu: käytä ensin komentoa open_project tai new_project
+No protection {}	Ei suojausta {}
 No protective measure of its own	Ei omaa suojausta
 No report block named {}	Ei raporttilohkoa nimeltä {}
 No report block {}	Ei raporttilohkoa {}

@@ -395,6 +395,7 @@ No circuits found	Geen stroomkringen gevonden
 No connection point {}	Geen aansluitpunt {}
 No device {}	Geen apparaat {}
 No enclosure {}	Geen behuizing {}
+No fixing {}	Geen bevestiging {}
 No item with id {}	Geen element met id {}
 No items to save in {}	Geen elementen om op te slaan in {}
 No labeling scheme named {}	Geen markeringsschema met de naam {}
@@ -408,6 +409,7 @@ No parts found	Geen artikelen gevonden
 No planned device {}	Geen gepland apparaat {}
 No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
+No protection {}	Geen beveiliging {}
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
 No report block {}	Geen rapportblok {}

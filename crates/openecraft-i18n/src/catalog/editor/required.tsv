@@ -1321,7 +1321,8 @@ Groups shown (none ticked: all)	Angezeigte Gruppen (keine angehakt: alle)	Groupe
 HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Halfway up the front or right slope; move it to its place	Auf halber Höhe der vorderen oder rechten Dachfläche; an seinen Platz verschieben	À mi-hauteur du versant avant ou droit ; déplacez-la à sa place	A media altura del faldón delantero o derecho; muévala a su lugar
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
-Harness {} cannot be told from another one by its tag: rename it	Kabelbaum {} lässt sich an seinem Kürzel nicht von einem anderen unterscheiden: benennen Sie ihn um	Le faisceau {} ne se distingue pas d'un autre par son repère : renommez-le	El mazo {} no se distingue de otro por su designación: cámbiele el nombre
+Harness {} cannot be told from another one by its tag: rename it	Kabelbaum {} lässt sich an seinem Kennzeichen nicht von einem anderen unterscheiden: benennen Sie ihn um	Le faisceau {} ne se distingue pas d'un autre par son repère : renommez-le	El mazo {} no se distingue de otro por su designación: cámbiele el nombre
+Harness {} has blanks around its tag: remove them	Der Kabelbaum {} hat Leerzeichen um sein Kennzeichen: entfernen Sie sie	Le faisceau {} a des espaces autour de son repère : supprimez-les	El mazo {} tiene espacios alrededor de su designación: quítelos
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
 Heat map	Wärmebild	Carte thermique	Mapa térmico

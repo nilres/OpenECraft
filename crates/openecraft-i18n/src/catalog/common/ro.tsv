@@ -395,6 +395,7 @@ No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
 No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
+No fixing {}	Nicio fixare {}
 No item with id {}	Niciun element cu ID-ul {}
 No items to save in {}	Niciun element de salvat în {}
 No labeling scheme named {}	Nicio schemă de marcare cu numele {}
@@ -408,6 +409,7 @@ No parts found	Nu s-au găsit articole
 No planned device {}	Nu există dispozitivul planificat {}
 No plug {}	Niciun conector {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
+No protection {}	Nicio protecție {}
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
 No report block {}	Niciun bloc de raport {}

@@ -1043,6 +1043,7 @@ Groups shown	Getoonde groepen
 HEATER=yes	VERWARMING=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
 Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem
+Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties rond zijn tag: verwijder ze
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header row	Koprij
 Heat map	Warmtekaart

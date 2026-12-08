@@ -234,8 +234,15 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
 }
 
 /// The harnesses `after` instead of the project's ([`open_harnesses`]); the selection follows a harness whose tag was
-/// typed. When the edit is refused the selection stays.
-pub fn edit_harnesses(session: &mut Session, st: &mut HarnessUi, after: Vec<Harness>) -> Result<(), String> {
+/// typed, without blanks around it. When the edit is refused the selection stays.
+pub fn edit_harnesses(session: &mut Session, st: &mut HarnessUi, mut after: Vec<Harness>) -> Result<(), String> {
+    // The commands find a harness by its trimmed tag: the pane keeps no blanks around a tag it commits.
+    for (old, now) in session.prj.harnesses.iter().zip(after.iter_mut()) {
+        if now.tag != old.tag && now.tag != now.tag.trim() {
+            let tag = now.tag.trim().to_string();
+            *now = Harness { tag, ..std::mem::take(now) };
+        }
+    }
     let renamed: Vec<(String, String)> = session.prj.harnesses.iter().zip(&after).filter(|(old, now)| old.tag != now.tag).map(|(old, now)| (old.tag.clone(), now.tag.clone())).collect();
     open_harnesses(session, after)?;
     for (old, new) in renamed {
@@ -277,7 +284,10 @@ fn at_mut(prj: &mut Project, row: usize, id: u64) -> Result<&mut Harness, String
 /// find the first harness of the trimmed tag).
 fn command_tag(prj: &Project, row: usize, id: u64) -> Result<String, String> {
     let h = at_ref(prj, row, id)?;
-    if h.tag != h.tag.trim() || prj.harnesses.iter().filter(|x| x.tag == h.tag).count() != 1 {
+    if h.tag != h.tag.trim() {
+        return Err(tr_fmt!("Harness {} has blanks around its tag: remove them", h.tag));
+    }
+    if prj.harnesses.iter().filter(|x| x.tag == h.tag).count() != 1 {
         return Err(tr_fmt!("Harness {} cannot be told from another one by its tag: rename it", h.tag));
     }
     Ok(h.tag.clone())
@@ -287,8 +297,7 @@ fn command_tag(prj: &Project, row: usize, id: u64) -> Result<String, String> {
 /// the topology and adding a protection or a fixing run the commands of the harness plugin; with the plugin switched
 /// off they give [`plugin_off`] and change nothing (the pane disables them); so does removing a protection or a fixing
 /// ([`by_command`]). The rest has no command that acts on a row (the commands find a harness by its tag, a protection by
-/// its id) and is a step of the pane. Gives the tag of
-/// the harness a step added.
+/// its id) and is a step of the pane. Gives the tag of the harness a step added.
 pub fn harness_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Option<String>, String> {
     // Removing an entry runs a command only where the command does the same (`by_command`).
     let command_step = match &step {

@@ -395,6 +395,7 @@ No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
 No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
+No fixing {}	Ingen fastgørelse {}
 No item with id {}	Intet element med id {}
 No items to save in {}	Ingen elementer at gemme i {}
 No labeling scheme named {}	Intet mærkningsskema med navnet {}
@@ -408,6 +409,7 @@ No parts found	Ingen artikler fundet
 No planned device {}	Ingen planlagt enhed {}
 No plug {}	Intet stik {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
+No protection {}	Ingen beskyttelse {}
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No report block {}	Ingen rapportblok {}

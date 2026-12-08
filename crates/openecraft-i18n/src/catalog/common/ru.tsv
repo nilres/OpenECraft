@@ -395,6 +395,7 @@ No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
 No device {}	Нет устройства {}
 No enclosure {}	Нет корпуса {}
+No fixing {}	Нет крепления {}
 No item with id {}	Нет элемента с ID {}
 No items to save in {}	Нет элементов для сохранения в {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
@@ -408,6 +409,7 @@ No parts found	Изделия не найдены
 No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
+No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No report block {}	Нет блока отчёта {}

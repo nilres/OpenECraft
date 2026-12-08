@@ -1043,6 +1043,7 @@ Groups shown	Grupuri afișate
 HEATER=yes	ÎNCĂLZIRE=da
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness {} cannot be told from another one by its tag: rename it	Cablajul {} nu se deosebește de altul după etichetă: redenumiți-l
+Harness {} has blanks around its tag: remove them	Cablajul {} are spații în jurul etichetei: eliminați-le
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header row	Rând de antet
 Heat map	Hartă termică

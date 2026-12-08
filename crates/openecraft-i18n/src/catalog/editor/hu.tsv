@@ -1043,6 +1043,7 @@ Groups shown	Megjelenített csoportok
 HEATER=yes	FUTES=igen
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
+Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölése körül szóközök vannak: távolítsa el őket
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header row	Fejlécsor
 Heat map	Hőtérkép

@@ -93,8 +93,8 @@ macro_rules! project_fields {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 
-            /// Whether `self` and `other` hold the same value, a cable length or a frame measure that is not a number
-            /// too (`==` never finds such a value equal to itself).
+            /// Whether `self` and `other` hold the same value, a cable length, a number of a harness or a
+            /// frame measure that is not a number too (`==` never finds such a value equal to itself).
             pub fn same(&self, other: &FieldValue) -> bool {
                 match (self, other) {
                     (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
@@ -105,7 +105,7 @@ macro_rules! project_fields {
             }
 
             pub(super) fn is_in(&self, p: &Project) -> bool {
-                // A cable length or a frame measure that is not a number is never `==` to itself.
+                // A cable length, a number of a harness or a frame measure that is not a number is never `==` to itself.
                 if let FieldValue::cables(v) = self {
                     return Cable::same_list(&p.cables, v);
                 }
@@ -145,8 +145,9 @@ macro_rules! project_fields {
     };
 }
 
-/// Whether the field named `f` is the cables or the forms and `a` and `b` hold the same ones: a cable length or a
-/// measure of a plot frame that is not a number is never `==` to itself.
+/// Whether the field named `f` is the cables, the harnesses or the forms and `a` and `b` hold the same ones: a cable
+/// length, a harness length or topology position or a measure of a plot
+/// frame that is not a number is never `==` to itself.
 fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
     match f {
         "cables" => Cable::same_list(&a.cables, &b.cables),

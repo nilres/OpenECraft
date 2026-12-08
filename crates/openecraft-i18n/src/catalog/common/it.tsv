@@ -395,6 +395,7 @@ No circuits found	Nessun circuito trovato
 No connection point {}	Nessun punto di connessione {}
 No device {}	Nessun dispositivo {}
 No enclosure {}	Nessun armadio {}
+No fixing {}	Nessun fissaggio {}
 No item with id {}	Nessun elemento con ID {}
 No items to save in {}	Nessun elemento da salvare in {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
@@ -408,6 +409,7 @@ No parts found	Nessun articolo trovato
 No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
+No protection {}	Nessuna protezione {}
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
 No report block {}	Nessun blocco di report {}

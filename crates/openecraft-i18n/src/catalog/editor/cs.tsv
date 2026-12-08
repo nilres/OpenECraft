@@ -1043,6 +1043,7 @@ Groups shown	Zobrazené skupiny
 HEATER=yes	TOPENI=ano
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
+Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky mezery: odstraňte je
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header row	Řádek záhlaví
 Heat map	Tepelná mapa

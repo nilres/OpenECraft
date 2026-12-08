@@ -395,6 +395,7 @@ No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
 No device {}	{} cihazı yok
 No enclosure {}	{} panosu yok
+No fixing {}	Sabitleme {} yok
 No item with id {}	{} kimlikli öğe yok
 No items to save in {}	{} içinde kaydedilecek öğe yok
 No labeling scheme named {}	{} adlı etiketleme şeması yok
@@ -408,6 +409,7 @@ No parts found	Parça bulunamadı
 No planned device {}	{} planlanmış cihazı yok
 No plug {}	{} fişi yok
 No project is open: use open_project or new_project first	Açık proje yok: önce open_project veya new_project kullanın
+No protection {}	Koruma {} yok
 No protective measure of its own	Kendi koruma önlemi yok
 No report block named {}	{} adlı rapor bloğu yok
 No report block {}	{} rapor bloğu yok

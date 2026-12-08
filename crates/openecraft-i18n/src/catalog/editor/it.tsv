@@ -1043,6 +1043,7 @@ Groups shown	Gruppi mostrati
 HEATER=yes	RISCALDAMENTO=sì
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
 Harness {} cannot be told from another one by its tag: rename it	Il cablaggio {} non si distingue da un altro per la sua sigla: rinominalo
+Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intorno alla sigla: rimuoverli
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header row	Riga di intestazione
 Heat map	Mappa termica

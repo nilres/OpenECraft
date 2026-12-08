@@ -395,6 +395,7 @@ No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
+No fixing {}	Nincs rögzítés: {}
 No item with id {}	Nincs {} azonosítójú elem
 No items to save in {}	Nincs menthető elem itt: {}
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
@@ -408,6 +409,7 @@ No parts found	Nem található alkatrész
 No planned device {}	Nincs ilyen tervezett készülék: {}
 No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
+No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk

@@ -1043,6 +1043,7 @@ Groups shown	Grupos exibidos
 HEATER=yes	AQUECEDOR=sim
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o
+Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em volta da etiqueta: remova-os
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header row	Linha de cabeçalho
 Heat map	Mapa de calor

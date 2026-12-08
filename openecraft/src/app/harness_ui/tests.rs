@@ -342,3 +342,20 @@ fn an_entry_whose_id_the_commands_would_not_find_alone_is_removed_by_its_place()
     assert_eq!(session.prj.harnesses[i].protections.len(), 1);
     assert_eq!(last_step(&session), "remove_harness_protection");
 }
+
+#[test]
+fn a_tag_is_committed_without_blanks_and_a_blank_one_of_a_file_gets_its_own_message() {
+    let mut session = session();
+    let mut st = HarnessUi { sel: Some("-WH1".into()), ..Default::default() };
+    let mut after = session.prj.harnesses.clone();
+    after[0].tag = "-WH2 ".into();
+    edit_harnesses(&mut session, &mut st, after).unwrap();
+    assert_eq!(session.prj.harnesses[0].tag, "-WH2");
+    assert_eq!(st.sel.as_deref(), Some("-WH2"));
+    session.commit(true);
+    session.prj.legacy_mut().harnesses[0].tag = "-WH2 ".into();
+    session.commit(true);
+    let (i, id) = row(&session, "-WH2 ");
+    let err = step(&mut session, Step::Store(i, id)).unwrap_err();
+    assert!(err.contains("blanks"), "{err}");
+}

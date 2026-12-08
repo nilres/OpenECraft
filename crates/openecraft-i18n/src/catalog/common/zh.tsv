@@ -389,6 +389,7 @@ No circuits found	未找到回路
 No connection point {}	没有连接点 {}
 No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
+No fixing {}	没有固定件 {}
 No item with id {}	没有 ID 为 {} 的元素
 No items to save in {}	{} 中没有要保存的元素
 No labeling scheme named {}	没有名为 {} 的标记方案
@@ -402,6 +403,7 @@ No parts found	未找到部件
 No planned device {}	已规划设备 {} 不存在
 No plug {}	没有插头 {}
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
+No protection {}	没有保护 {}
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
 No report block {}	没有报表块 {}
