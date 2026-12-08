@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
 The linked file changed since it was read	O arquivo vinculado mudou desde que foi lido
 The linked file is not found; the embedded copy is drawn	O arquivo vinculado não foi encontrado; a cópia incorporada é desenhada
+The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
 The lock was refused	O bloqueio foi recusado
 The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustado a esta área mantendo a proporção
@@ -2620,6 +2621,7 @@ The plastic covers of all panels of the field grid of this enclosure	As tampas p
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
+The plugin of properties is switched off	O plug-in das propriedades está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
 The point's coordinates in the coordinate reference system	As coordenadas do ponto no sistema de referência de coordenadas

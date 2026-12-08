@@ -119,3 +119,21 @@ fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
     assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["forms"]);
     assert!(!FieldValue::forms(c.forms.clone()).is_in(&a));
 }
+
+#[test]
+fn a_placement_that_is_not_a_number_is_no_change_of_the_property_library() {
+    use crate::model::props::Scheme;
+    let mut a = Project::default();
+    let entry = PlacedProp { key: "device.tag".into(), offset: crate::geom::p(f32::NAN, 0.0), ..Default::default() };
+    a.property_db.schemes.push(Scheme { name: "Odd".into(), entries: vec![entry], ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    assert!(FieldValue::property_db(b.property_db.clone()).is_in(&a));
+    // A real change of the library is still one.
+    let mut c = a.clone();
+    c.property_db.schemes[0].description = "Odd one".into();
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["property_db"]);
+    assert!(!FieldValue::property_db(c.property_db.clone()).is_in(&a));
+}

@@ -382,6 +382,12 @@ pub fn builtin() -> &'static [PropDef] {
 }
 
 impl Library {
+    /// Whether `self` and `other` hold the same library, a placement or a bound that is not a number too (`==` never
+    /// finds such a library equal to itself): compared as the files hold them, where such a number is `null`.
+    pub fn same(&self, other: &Library) -> bool {
+        self == other || serde_json::to_value(self).ok().is_some_and(|a| serde_json::to_value(other).ok() == Some(a))
+    }
+
     pub fn is_empty(&self) -> bool {
         self.properties.is_empty() && self.functions.is_empty() && self.schemes.is_empty() && self.symbol_schemes.is_empty() && self.project_defaults.is_empty() && self.replacements.is_empty() && self.project_replacements.is_empty()
     }

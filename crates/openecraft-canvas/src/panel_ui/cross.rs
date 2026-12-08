@@ -93,14 +93,27 @@ impl PanelUi {
     /// device with its functions on all pages, its places and its device data
     /// (`cross_select::delete_completely`).
     pub fn delete_selection_completely(&mut self, prj: &mut Project) -> Deleted {
+        let Some(items) = self.completely_selected(prj) else { return Deleted::default() };
+        let items: Vec<(usize, u64)> = items.into_iter().map(|(ei, _, id)| (ei, id)).collect();
+        let done = cross_select::delete_completely(prj, &items, &[]);
+        self.deleted_completely(done);
+        done
+    }
+
+    /// What Delete completely deletes: the selected items as (row of the current enclosure, its id, id of the item);
+    /// `None` without an enclosure.
+    pub fn completely_selected(&mut self, prj: &Project) -> Option<Vec<(usize, u64, u64)>> {
         // Taken first: finding the current enclosure may switch the face and clear it.
         let ids: Vec<u64> = self.selection.iter().copied().collect();
-        let Some(ei) = self.enclosure_index(prj) else { return Deleted::default() };
-        let items: Vec<(usize, u64)> = ids.into_iter().map(|id| (ei, id)).collect();
-        let done = cross_select::delete_completely(prj, &items, &[]);
+        let ei = self.enclosure_index(prj)?;
+        let enclosure = prj.layout.enclosures[ei].id;
+        Some(ids.into_iter().map(|id| (ei, enclosure, id)).collect())
+    }
+
+    /// After Delete completely deleted `done`: nothing is selected, and the status line says what was deleted.
+    pub fn deleted_completely(&mut self, done: Deleted) {
         self.selection.clear();
         self.status = Self::deleted_text(done);
-        done
     }
 
     /// What Delete completely did, for the status line.

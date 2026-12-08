@@ -2588,6 +2588,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
 The linked file changed since it was read	Связанный файл изменился с момента чтения
 The linked file is not found; the embedded copy is drawn	Связанный файл не найден; рисуется встроенная копия
+The list changed since it was shown. Try again.	Список изменился с момента показа. Повторите попытку.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
 The lock was refused	Блокировка отклонена
 The logo is fitted into this area keeping its aspect ratio	Логотип вписывается в эту область с сохранением пропорций
@@ -2619,6 +2620,7 @@ The plastic covers of all panels of the field grid of this enclosure	Пласт�
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
 The plugin Check settings is switched off	Плагин «Настройки проверки» отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
+The plugin of properties is switched off	Плагин свойств отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
