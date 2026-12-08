@@ -673,7 +673,7 @@ and converting its files:
   time of the file system taken after the writes (a racily clean file is hashed again first: another program may
   have written it in the time step of the save), and writes no cache when a file of another program stayed or a file
   of the project could not be removed. A read-only open (`peek`: the project management, an export, the command
-  line's `convert_project`) reads a cache but never writes one, nor does a folder of an older layout, one whose page
+  line's `insert_subproject`) reads a cache but never writes one, nor does a folder of an older layout, one whose page
   files still hold their graphics (the merge of an older layout), whose pages are held in the index, whose page
   files are not named after their pages, or that holds an embedded file under another name than its content gives.
   `.cache/` is made only for a cache that is written (an open that writes none removes it again), and nothing is

@@ -525,15 +525,26 @@ impl Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`).
+/// Reads a project file, the index of a split project or an archive (`true`), only to read
+/// it: a project folder gets no open cache and is not remembered for a save.
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, false)
+}
+
+/// [`read_project`] of a project the session may write over next (`vault_open`, `convert_project`): a project
+/// folder is loaded for the save that follows (`ProjectStore::load`).
+pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, true)
+}
+
+fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, bool), String> {
     if folder::is_index(path) {
         let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     if layout::is_manifest(path) {
-        // Read only: no open cache is written (`ProjectFolder::peek`).
-        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.peek()?;
+        let store = ProjectFolderStore::open(path)?;
+        let Loaded { project: prj, conversion: conv, .. } = if write { store.load()? } else { store.peek()? };
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
