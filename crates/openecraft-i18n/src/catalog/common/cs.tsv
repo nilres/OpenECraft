@@ -764,6 +764,7 @@ Underline	Podtržené
 Undo	Zpět
 Unexpected argument: {}	Neočekávaný argument: {}
 Unit	Jednotka
+Unknown cable: {}	Neznámý kabel: {}
 Unknown column: {}	Neznámý sloupec: {}
 Unknown command: {}	Neznámý příkaz: {}
 Unknown connector: {}	Neznámý konektor: {}
@@ -774,6 +775,7 @@ Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
 Unknown language: {}	Neznámý jazyk: {}
+Unknown node: {}	Neznámý uzel: {}
 Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}

@@ -1167,7 +1167,6 @@ Unknown base: {}	Base desconhecida: {}
 Unknown bonding kind: {}	Tipo de equipotencialização desconhecido: {}
 Unknown bonding point: {}	Ponto de equipotencialização desconhecido: {}
 Unknown bus system: {}	Sistema de barramento desconhecido: {}
-Unknown cable: {}	Cabo desconhecido: {}
 Unknown check: {}	Verificação desconhecida: {}
 Unknown class: {}	Classe desconhecida: {}
 Unknown data type: {}	Tipo de dado desconhecido: {}
@@ -1195,7 +1194,6 @@ Unknown marker category: {}	Categoria de marcador desconhecida: {}
 Unknown material: {}	Material desconhecido: {}
 Unknown medium: {}	Meio desconhecido: {}
 Unknown method {}	Método desconhecido {}
-Unknown node: {}	Nó desconhecido: {}
 Unknown numbering scheme: {}	Esquema de numeração desconhecido: {}
 Unknown object class: {}	Classe de objeto desconhecida: {}
 Unknown order: {}	Ordem desconhecida: {}

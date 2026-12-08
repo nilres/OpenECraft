@@ -1784,7 +1784,6 @@ Unknown base: {}	Unbekannter Sockel: {}	Socle inconnu : {}	Base desconocida: {}
 Unknown bonding kind: {}	Unbekannte Art des Potentialausgleichs: {}	Type d'équipotentialité inconnu : {}	Tipo de conexión equipotencial desconocido: {}
 Unknown bonding point: {}	Unbekannter Anschlusspunkt des Potentialausgleichs: {}	Point d'équipotentialité inconnu : {}	Punto equipotencial desconocido: {}
 Unknown bus system: {}	Unbekanntes Bussystem: {}	Système de bus inconnu : {}	Sistema de bus desconocido: {}
-Unknown cable: {}	Unbekanntes Kabel: {}	Câble inconnu : {}	Cable desconocido: {}
 Unknown check: {}	Unbekannte Prüfung: {}	Contrôle inconnu : {}	Comprobación desconocida: {}
 Unknown class: {}	Unbekannte Klasse: {}	Classe inconnue : {}	Clase desconocida: {}
 Unknown colour code: {} (din, french, special)	Unbekannter Farbcode: {} (din, french, special)	Code couleur inconnu : {} (din, french, special)	Código de colores desconocido: {} (din, french, special)
@@ -1826,7 +1825,6 @@ Unknown material: {}	Unbekanntes Material: {}	Matériau inconnu : {}	Material de
 Unknown medium: {}	Unbekanntes Medium: {}	Fluide inconnu : {}	Medio desconocido: {}
 Unknown method {}	Unbekannte Methode {}	Méthode inconnue {}	Método desconocido {}
 Unknown mounting: {}	Unbekannte Montage: {}	Montage inconnu : {}	Montaje desconocido: {}
-Unknown node: {}	Unbekannter Knoten: {}	Nœud inconnu : {}	Nodo desconocido: {}
 Unknown numbering scheme: {}	Unbekanntes Nummerierungsschema: {}	Schéma de numérotation inconnu : {}	Esquema de numeración desconocido: {}
 Unknown object class: {}	Unbekannte Objektklasse: {}	Classe d'objet inconnue : {}	Clase de objeto desconocida: {}
 Unknown order: {}	Unbekannte Reihenfolge: {}	Ordre inconnu : {}	Orden desconocido: {}

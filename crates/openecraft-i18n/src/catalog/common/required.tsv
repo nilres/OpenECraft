@@ -827,6 +827,7 @@ Undo	Rückgängig	Annuler	Deshacer
 Unexpected argument: {}	Unerwartetes Argument: {}	Argument inattendu : {}	Argumento inesperado: {}
 Unit	Einheit	Unité	Unidad
 Unknown	Unbekannt	Inconnu	Desconocido
+Unknown cable: {}	Unbekanntes Kabel: {}	Câble inconnu : {}	Cable desconocido: {}
 Unknown column: {}	Unbekannte Spalte: {}	Colonne inconnue : {}	Columna desconocida: {}
 Unknown command: {}	Unbekannter Befehl: {}	Commande inconnue : {}	Comando desconocido: {}
 Unknown connector: {}	Unbekannter Konnektor: {}	Connecteur inconnu : {}	Conector desconocido: {}
@@ -838,6 +839,7 @@ Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
+Unknown node: {}	Unbekannter Knoten: {}	Nœud inconnu : {}	Nodo desconocido: {}
 Unknown option {}	Unbekannte Option {}	Option inconnue {}	Opción desconocida {}
 Unknown page: {}	Unbekannte Seite: {}	Page inconnue : {}	Página desconocida: {}
 Unknown parameter: {}	Unbekannter Parameter: {}	Paramètre inconnu : {}	Parámetro desconocido: {}

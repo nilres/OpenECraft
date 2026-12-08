@@ -2590,6 +2590,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
 The linked file changed since it was read	Powiązany plik zmienił się od wczytania
 The linked file is not found; the embedded copy is drawn	Nie znaleziono powiązanego pliku; rysowana jest osadzona kopia
+The list changed since it was shown	Lista zmieniła się od czasu jej wyświetlenia
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -2603,6 +2604,7 @@ The model gave no answer.	Model nie udzielił odpowiedzi.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Klawisze modyfikujące, które sprawiają, że kółko przesuwa w bok lub powiększa, ustawia się w sekcji Klawisze modyfikujące.
 The modules no string takes yet in series, on the first inverter	Moduły, których żaden łańcuch jeszcze nie bierze, szeregowo, na pierwszym falowniku
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nazwa na serwerze składa się z liter, cyfr, spacji, - _ . (do 64 znaków).
+The name {} is used twice: rename one of them	Nazwa {} jest użyta dwa razy: zmień nazwę jednej z nich
 The names of its pages follow	Nazwy jej stron zmieniają się wraz z nią
 The new features of every version of OpenECraft, one page per version	Nowe funkcje każdej wersji OpenECraft, jedna strona na wersję
 The open project already has your version	Otwarty projekt ma już Twoją wersję
@@ -2620,6 +2622,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
 The plugin Check settings is switched off	Wtyczka Ustawienia kontroli jest wyłączona
+The plugin Field wiring is switched off	Wtyczka Okablowanie obiektowe jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona

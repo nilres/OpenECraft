@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The linked file changed since it was read	Het gekoppelde bestand is gewijzigd sinds het is ingelezen
 The linked file is not found; the embedded copy is drawn	Het gekoppelde bestand is niet gevonden; de ingesloten kopie wordt getekend
+The list changed since it was shown	De lijst is gewijzigd sinds hij werd getoond
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
@@ -2602,6 +2603,7 @@ The model gave no answer.	Het model gaf geen antwoord.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	De combinatietoetsen waarmee het wiel zijwaarts verschuift of zoomt, stelt u in onder Combinatietoetsen.
 The modules no string takes yet in series, on the first inverter	De modules die nog geen string neemt, in serie, op de eerste omvormer
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	De naam op de server bestaat uit letters, cijfers, spaties, - _ . (maximaal 64 tekens).
+The name {} is used twice: rename one of them	De naam {} wordt twee keer gebruikt: hernoem een van beide
 The names of its pages follow	De namen van de pagina's veranderen mee
 The new features of every version of OpenECraft, one page per version	De nieuwe functies van elke versie van OpenECraft, één pagina per versie
 The open project already has your version	Het geopende project heeft je versie al
@@ -2619,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
 The plugin Check settings is switched off	De plugin Controle-instellingen is uitgeschakeld
+The plugin Field wiring is switched off	De plugin Veldbedrading is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld

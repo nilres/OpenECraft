@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
 The linked file changed since it was read	İlişkilendirilmiş dosya okunduktan sonra değişti
 The linked file is not found; the embedded copy is drawn	İlişkilendirilmiş dosya bulunamadı; gömülü kopya çizilir
+The list changed since it was shown	Liste gösterildiğinden beri değişti
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
 The lock was refused	Kilit reddedildi
 The logo is fitted into this area keeping its aspect ratio	Logo, en boy oranı korunarak bu alana sığdırılır
@@ -2602,6 +2603,7 @@ The model gave no answer.	Model yanıt vermedi.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Tekerleğin yana kaydırmasını veya yakınlaştırmasını sağlayan değiştiriciler Değiştirici tuşlar altında ayarlanır.
 The modules no string takes yet in series, on the first inverter	Henüz hiçbir dizinin almadığı modüller, seri olarak, ilk invertörde
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Sunucudaki ad harf, rakam, boşluk, - _ . içerebilir (en çok 64 karakter).
+The name {} is used twice: rename one of them	{} adı iki kez kullanılıyor: birini yeniden adlandırın
 The names of its pages follow	Sayfalarının adları da değişir
 The new features of every version of OpenECraft, one page per version	OpenECraft'ın her sürümünün yeni özellikleri, sürüm başına bir sayfa
 The open project already has your version	Açık projede zaten sizin sürümünüz var
@@ -2619,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
 The plugin Check settings is switched off	Kontrol ayarları eklentisi kapalı
+The plugin Field wiring is switched off	Saha kablolaması eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı

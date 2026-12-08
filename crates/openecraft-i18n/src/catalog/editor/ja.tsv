@@ -2546,6 +2546,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The linked file changed since it was read	リンクされたファイルは読み込み後に変更されました
 The linked file is not found; the embedded copy is drawn	リンクされたファイルが見つかりません。埋め込みコピーを描画します
+The list changed since it was shown	一覧は表示後に変更されました
 The local recovery copy is of {}: your latest changes are not in it yet	ローカル復元コピーは {} のものです: 最新の変更はまだ含まれていません
 The lock was refused	ロックが拒否されました
 The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を保ってこの領域に収まります
@@ -2559,6 +2560,7 @@ The model gave no answer.	モデルから回答がありませんでした。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	ホイールで横にパンまたはズームするモディファイアキーは「モディファイアキー」で設定します。
 The modules no string takes yet in series, on the first inverter	まだどのストリングにも属さないモジュールを直列に、最初のインバーターへ
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	サーバー上の名前には、文字、数字、スペース、- _ . を使用します (最大 64 文字)。
+The name {} is used twice: rename one of them	名前 {} が重複しています。どちらかの名前を変更してください
 The names of its pages follow	そのページの名前も変わります
 The new features of every version of OpenECraft, one page per version	OpenECraft の各バージョンの新機能（バージョンごとに 1 ページ）
 The open project already has your version	開いているプロジェクトには既にあなたの版があります
@@ -2575,6 +2577,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
+The plugin Field wiring is switched off	フィールド配線のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています

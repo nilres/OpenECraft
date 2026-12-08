@@ -764,6 +764,7 @@ Underline	Aláhúzott
 Undo	Visszavonás
 Unexpected argument: {}	Váratlan argumentum: {}
 Unit	Egység
+Unknown cable: {}	Ismeretlen kábel: {}
 Unknown column: {}	Ismeretlen oszlop: {}
 Unknown command: {}	Ismeretlen parancs: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
@@ -774,6 +775,7 @@ Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown node: {}	Ismeretlen csomópont: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}

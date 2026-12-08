@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
 The linked file changed since it was read	Il file collegato è cambiato dopo la lettura
 The linked file is not found; the embedded copy is drawn	Il file collegato non è stato trovato; viene disegnata la copia incorporata
+The list changed since it was shown	L'elenco è cambiato da quando è stato mostrato
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
 The lock was refused	Il blocco è stato rifiutato
 The logo is fitted into this area keeping its aspect ratio	Il logo viene adattato a quest'area mantenendo le proporzioni
@@ -2602,6 +2603,7 @@ The model gave no answer.	Il modello non ha risposto.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	I modificatori che fanno spostare la rotella di lato o eseguire lo zoom si impostano in Tasti modificatori.
 The modules no string takes yet in series, on the first inverter	I moduli che nessuna stringa prende ancora, in serie, sul primo inverter
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Il nome sul server richiede lettere, cifre, spazi, - _ . (fino a 64 caratteri).
+The name {} is used twice: rename one of them	Il nome {} è usato due volte: rinominarne uno
 The names of its pages follow	I nomi delle sue pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
 The open project already has your version	Il progetto aperto ha già la tua versione
@@ -2619,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
 The plugin Check settings is switched off	Il plugin Impostazioni di controllo è disattivato
+The plugin Field wiring is switched off	Il plugin Cablatura di campo è disattivato
 The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
 The plugin of wiring is switched off	Il plugin della cablatura è disattivato

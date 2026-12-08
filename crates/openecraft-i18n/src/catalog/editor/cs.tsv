@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The linked file changed since it was read	Propojený soubor se změnil od načtení
 The linked file is not found; the embedded copy is drawn	Propojený soubor nebyl nalezen; kreslí se vložená kopie
+The list changed since it was shown	Seznam se změnil od jeho zobrazení
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
 The lock was refused	Zámek byl odmítnut
 The logo is fitted into this area keeping its aspect ratio	Logo se vepíše do této oblasti se zachováním poměru stran
@@ -2602,6 +2603,7 @@ The model gave no answer.	Model neodpověděl.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikační klávesy, se kterými kolečko posouvá do strany nebo přibližuje, se nastavují v části Modifikační klávesy.
 The modules no string takes yet in series, on the first inverter	Moduly, které ještě žádný string nebere, v sérii, na prvním střídači
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
+The name {} is used twice: rename one of them	Název {} se používá dvakrát: jeden z nich přejmenujte
 The names of its pages follow	Názvy jeho stránek se změní s ním
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
 The open project already has your version	Otevřený projekt již obsahuje vaši verzi
@@ -2619,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
 The plugin Check settings is switched off	Zásuvný modul Nastavení kontroly je vypnutý
+The plugin Field wiring is switched off	Plugin Polní kabeláž je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý

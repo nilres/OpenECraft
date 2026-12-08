@@ -764,6 +764,7 @@ Underline	Altı çizili
 Undo	Geri al
 Unexpected argument: {}	Beklenmeyen bağımsız değişken: {}
 Unit	Birim
+Unknown cable: {}	Bilinmeyen kablo: {}
 Unknown column: {}	Bilinmeyen sütun: {}
 Unknown command: {}	Bilinmeyen komut: {}
 Unknown connector: {}	Bilinmeyen bağlayıcı: {}
@@ -774,6 +775,7 @@ Unknown field: {}	Bilinmeyen alan: {}
 Unknown format: {}	Bilinmeyen biçim: {}
 Unknown function definition: {}	Bilinmeyen fonksiyon tanımı: {}
 Unknown language: {}	Bilinmeyen dil: {}
+Unknown node: {}	Bilinmeyen düğüm: {}
 Unknown option {}	Bilinmeyen seçenek {}
 Unknown parameter: {}	Bilinmeyen parametre: {}
 Unknown part: {}	Bilinmeyen parça: {}

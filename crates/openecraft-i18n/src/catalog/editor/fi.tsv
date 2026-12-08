@@ -2619,6 +2619,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The linked file changed since it was read	Linkitetty tiedosto on muuttunut lukemisen jälkeen
 The linked file is not found; the embedded copy is drawn	Linkitettyä tiedostoa ei löydy; upotettu kopio piirretään
+The list changed since it was shown	Luettelo on muuttunut sen näyttämisen jälkeen
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
 The lock was refused	Lukitus evättiin
 The logo is fitted into this area keeping its aspect ratio	Logo sovitetaan tälle alueelle kuvasuhde säilyttäen
@@ -2632,6 +2633,7 @@ The model gave no answer.	Malli ei vastannut.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Muokkausnäppäimet, joilla rulla panoroi sivuttain tai zoomaa, asetetaan kohdassa Muokkausnäppäimet.
 The modules no string takes yet in series, on the first inverter	Moduulit, joita mikään merkkijono ei vielä ota, sarjassa, ensimmäiseen vaihtosuuntaajaan
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nimessä palvelimella saa olla kirjaimia, numeroita, välilyöntejä, - _ . (enintään 64 merkkiä).
+The name {} is used twice: rename one of them	Nimi {} on käytössä kahdesti: nimeä toinen uudelleen
 The names of its pages follow	Sen sivujen nimet muuttuvat mukana
 The new features of every version of OpenECraft, one page per version	OpenECraftin kunkin version uudet ominaisuudet, yksi sivu versiota kohti
 The open project already has your version	Avoimessa projektissa on jo versiosi
@@ -2648,6 +2650,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin Field wiring is switched off	Kenttäjohdotus-laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä

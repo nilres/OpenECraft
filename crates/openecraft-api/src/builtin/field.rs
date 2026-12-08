@@ -149,7 +149,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 const NODE: &str = tr_const!("Node name or id");
 
 /// Node by name, `N<id>` or id.
-fn node_id(f: &Field, key: &str) -> Result<u64, String> {
+pub fn node_id(f: &Field, key: &str) -> Result<u64, String> {
     let key = key.trim();
     f.nodes
         .iter()
@@ -159,7 +159,7 @@ fn node_id(f: &Field, key: &str) -> Result<u64, String> {
 }
 
 /// Segment by name, `S<id>` or id.
-fn segment_id(f: &Field, key: &str) -> Result<u64, String> {
+pub fn segment_id(f: &Field, key: &str) -> Result<u64, String> {
     let key = key.trim();
     f.segments
         .iter()

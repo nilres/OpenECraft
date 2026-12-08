@@ -1167,7 +1167,6 @@ Unknown base: {}	Tuntematon jalka: {}
 Unknown bonding kind: {}	Tuntematon potentiaalintasauksen laji: {}
 Unknown bonding point: {}	Tuntematon potentiaalintasauksen liitäntäpiste: {}
 Unknown bus system: {}	Tuntematon väyläjärjestelmä: {}
-Unknown cable: {}	Tuntematon kaapeli: {}
 Unknown check: {}	Tuntematon tarkistus: {}
 Unknown class: {}	Tuntematon luokka: {}
 Unknown data type: {}	Tuntematon tietotyyppi: {}
@@ -1195,7 +1194,6 @@ Unknown marker category: {}	Tuntematon merkintäluokka: {}
 Unknown material: {}	Tuntematon materiaali: {}
 Unknown medium: {}	Tuntematon väliaine: {}
 Unknown method {}	Tuntematon menetelmä {}
-Unknown node: {}	Tuntematon solmu: {}
 Unknown numbering scheme: {}	Tuntematon numerointiskeema: {}
 Unknown object class: {}	Tuntematon objektiluokka: {}
 Unknown order: {}	Tuntematon järjestys: {}

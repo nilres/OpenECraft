@@ -757,6 +757,7 @@ Underline	下划线
 Undo	撤销
 Unexpected argument: {}	意外的参数：{}
 Unit	单位
+Unknown cable: {}	未知电缆：{}
 Unknown column: {}	未知列：{}
 Unknown command: {}	未知命令：{}
 Unknown connector: {}	未知接口：{}
@@ -767,6 +768,7 @@ Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
 Unknown language: {}	未知语言：{}
+Unknown node: {}	未知节点：{}
 Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
 Unknown part: {}	未知部件：{}

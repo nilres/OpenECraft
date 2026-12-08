@@ -1159,7 +1159,6 @@ Unknown base: {}	不明な台座: {}
 Unknown bonding kind: {}	不明なボンディングの種類: {}
 Unknown bonding point: {}	不明なボンディング点: {}
 Unknown bus system: {}	不明なバスシステム: {}
-Unknown cable: {}	不明なケーブル: {}
 Unknown check: {}	不明なチェック: {}
 Unknown class: {}	不明なクラス: {}
 Unknown data type: {}	不明なデータ型: {}
@@ -1187,7 +1186,6 @@ Unknown marker category: {}	不明なマーカーの種類: {}
 Unknown material: {}	不明な材質: {}
 Unknown medium: {}	不明な媒体: {}
 Unknown method {}	不明な方法 {}
-Unknown node: {}	不明なノード: {}
 Unknown numbering scheme: {}	不明な番号付けスキーム: {}
 Unknown object class: {}	不明なオブジェクトクラス: {}
 Unknown order: {}	不明な順序: {}

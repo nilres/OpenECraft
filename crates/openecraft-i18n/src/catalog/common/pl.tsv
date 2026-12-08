@@ -768,6 +768,7 @@ Underline	Podkreślenie
 Undo	Cofnij
 Unexpected argument: {}	Nieoczekiwany argument: {}
 Unit	Jednostka
+Unknown cable: {}	Nieznany kabel: {}
 Unknown column: {}	Nieznana kolumna: {}
 Unknown command: {}	Nieznane polecenie: {}
 Unknown connector: {}	Nieznany konektor: {}
@@ -778,6 +779,7 @@ Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown language: {}	Nieznany język: {}
+Unknown node: {}	Nieznany węzeł: {}
 Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}

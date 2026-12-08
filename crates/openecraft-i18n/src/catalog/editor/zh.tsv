@@ -2546,6 +2546,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
 The linked file changed since it was read	关联文件自读取后已更改
 The linked file is not found; the embedded copy is drawn	找不到关联文件；绘制嵌入副本
+The list changed since it was shown	列表在显示后已更改
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -2559,6 +2560,7 @@ The model gave no answer.	模型没有回答。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	使滚轮横向平移或缩放的组合键在“组合键”中设置。
 The modules no string takes yet in series, on the first inverter	尚未分配到组串的组件串联，接到第一台逆变器
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	服务器上的名称由字母、数字、空格、- _ . 组成（最多 64 个字符）。
+The name {} is used twice: rename one of them	名称 {} 被使用了两次：请重命名其中一个
 The names of its pages follow	其页的名称随之改变
 The new features of every version of OpenECraft, one page per version	OpenECraft 每个版本的新功能，每个版本一页
 The open project already has your version	打开的项目已包含你的版本
@@ -2575,6 +2577,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
 The plastic covers of all panels of the field grids of every enclosure	每个机柜区域网格中所有面板的塑料盖板
+The plugin Field wiring is switched off	现场接线插件已关闭
 The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
 The plugin of wiring is switched off	接线插件已关闭

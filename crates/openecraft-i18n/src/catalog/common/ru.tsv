@@ -764,6 +764,7 @@ Underline	Подчеркнутый
 Undo	Отменить
 Unexpected argument: {}	Непредвиденный аргумент: {}
 Unit	Единица
+Unknown cable: {}	Неизвестный кабель: {}
 Unknown column: {}	Неизвестный столбец: {}
 Unknown command: {}	Неизвестная команда: {}
 Unknown connector: {}	Неизвестный коннектор: {}
@@ -774,6 +775,7 @@ Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
 Unknown language: {}	Неизвестный язык: {}
+Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}

@@ -763,6 +763,7 @@ Underline	Onderstrepen
 Undo	Ongedaan maken
 Unexpected argument: {}	Onverwacht argument: {}
 Unit	Eenheid
+Unknown cable: {}	Onbekende kabel: {}
 Unknown column: {}	Onbekende kolom: {}
 Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
@@ -773,6 +774,7 @@ Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
 Unknown language: {}	Onbekende taal: {}
+Unknown node: {}	Onbekend knooppunt: {}
 Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}

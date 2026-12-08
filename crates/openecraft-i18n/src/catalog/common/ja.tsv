@@ -757,6 +757,7 @@ Underline	下線
 Undo	元に戻す
 Unexpected argument: {}	予期しない引数: {}
 Unit	単位
+Unknown cable: {}	不明なケーブル: {}
 Unknown column: {}	不明な列: {}
 Unknown command: {}	不明なコマンド：{}
 Unknown connector: {}	不明なコネクター: {}
@@ -767,6 +768,7 @@ Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
 Unknown language: {}	不明な言語: {}
+Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}

@@ -763,6 +763,7 @@ Underline	Understreget
 Undo	Fortryd
 Unexpected argument: {}	Uventet argument: {}
 Unit	Enhed
+Unknown cable: {}	Ukendt kabel: {}
 Unknown column: {}	Ukendt kolonne: {}
 Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
@@ -773,6 +774,7 @@ Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
 Unknown language: {}	Ukendt sprog: {}
+Unknown node: {}	Ukendt knude: {}
 Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
