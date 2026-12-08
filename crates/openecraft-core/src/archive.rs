@@ -28,7 +28,8 @@ pub const FOLDER_ARCHIVE: u32 = 3;
 const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.
 const PROJECT_FILE: &str = "project.oec";
-const PDF_FILE: &str = "project.pdf";
+/// The PDF of all pages an archive may hold.
+pub const PDF_FILE: &str = "project.pdf";
 const MANIFEST_FILE: &str = "manifest.json";
 
 /// Writes the PDF of a project, drawn with the host's analysis (its reports).

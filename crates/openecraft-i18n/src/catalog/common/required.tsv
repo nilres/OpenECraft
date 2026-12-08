@@ -802,6 +802,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugin Feuilles est désactivé	El plugin Hojas está desactivado
 The project changed: the simulation starts at rest again	Das Projekt wurde geändert: Die Simulation beginnt wieder im Ruhezustand	Le projet a changé : la simulation reprend au repos	El proyecto ha cambiado: la simulación vuelve a empezar en reposo
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
+The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
 The reference drawing {} has no linked file	Die Referenzzeichnung {} hat keine verknüpfte Datei	Le dessin de référence {} n'a pas de fichier lié	El dibujo de referencia {} no tiene archivo vinculado
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
@@ -921,7 +922,6 @@ yes	ja	oui	sí
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
-{} exists already: nothing was written over	{} existiert bereits: nichts wurde überschrieben	{} existe déjà : rien n'a été écrasé	{} ya existe: no se sobrescribió nada
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
 {} is no 19-inch rack	{} ist kein 19-Zoll-Rack	{} n'est pas une baie 19 pouces	{} no es un rack de 19 pulgadas
 {} is not a PNG or JPEG image	{} ist kein PNG- oder JPEG-Bild	{} n'est pas une image PNG ou JPEG	{} no es una imagen PNG o JPEG

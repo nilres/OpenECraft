@@ -305,6 +305,9 @@ pub enum Replace {
     Cmd(Cmd),
     /// A project at hand (built-in template, wizard, link) and its file.
     Project(Box<Project>, Option<String>),
+    /// A project started from a template and the name of the template, which counts as
+    /// used lately once the project is replaced.
+    Template(Box<Project>, String),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project file or folder dropped onto the window: the file to open (on the desktop

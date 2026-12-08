@@ -60,7 +60,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied"),
         params: &[
             param("folder", Kind::Str, tr_const!("Folder the copies go into")),
-            optional("files", Kind::Str, tr_const!("Project files, folders (.oecproj), split projects (.oecp) or archives to copy, separated by ';'")),
+            optional("files", Kind::Str, tr_const!("Project files, project folders, split projects or archives to copy, separated by ';'")),
             optional("scope", Kind::Str, tr_const!("What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)")),
             optional("name", Kind::Str, tr_const!("Name of the copy and its file (one project only), without the characters file systems refuse")),
         ],
@@ -259,29 +259,25 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr("A name is given to the copy of one project only").into());
     }
     std::fs::create_dir_all(to).map_err(|e| tr_fmt!("Cannot write {}: {}", to.display(), openecraft_i18n::io_error(&e)))?;
+    // The copy of an archive with a PDF gets a PDF again.
+    let opts = ArchiveOptions { date: today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
+    let reports: Vec<_> = s.plugins.reports().cloned().collect();
     if files.is_empty() {
-        // The open project as it is now, unsaved changes included.
+        // The open project as it is now, unsaved changes included; without a file it is
+        // named after the project.
         let prj = s.project()?;
-        let base = name.map(str::trim).map(String::from).or_else(|| s.path.as_deref().and_then(Path::file_stem).map(|f| f.to_string_lossy().to_string())).unwrap_or_else(|| prj.info.name.clone());
-        projects::check_name(&base)?;
-        let src = s.path.clone().unwrap_or_else(|| PathBuf::from(format!("{base}.{}", layout::EXT)));
-        let path = project_copy::target(&src, to, &base);
-        if path.exists() {
-            return Err(tr_fmt!("{} exists already: nothing was written over", path.display()));
-        }
-        let mut copy = project_copy::copy(prj, scope);
-        if let Some(name) = name {
-            copy.info.name = name.trim().to_string();
-        }
-        if let Some(dir) = path.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
-        }
-        projects::write_new(&path, &copy, &today(), s.plugins.reports().cloned().collect())?;
-        return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": copy.pages.len() }]));
+        let src = s.path.clone().unwrap_or_else(|| PathBuf::from(format!("{}.{}", projects::file_stem(&prj.info.name), layout::EXT)));
+        let opts = ArchiveOptions { pdf: None, ..opts };
+        let copy = project_copy::copy(prj, scope);
+        let pages = copy.pages.len();
+        let path = project_copy::write_copy(copy, &src, to, name, &opts, &reports)?;
+        return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": pages }]));
     }
     let mut out = Vec::new();
     for file in files {
-        let item = match project_copy::copy_into(&file, to, scope, name, &today(), s.plugins.reports().cloned().collect()) {
+        // A project folder or split project by the folder it is in.
+        let file = if file.is_dir() { projects::dropped_project(&file, |_| false).unwrap_or(file) } else { file };
+        let item = match project_copy::copy_into(&file, to, scope, name, &opts, &reports) {
             Ok(path) => json!({ "from": file.display().to_string(), "file": path.display().to_string(), "scope": scope.key() }),
             Err(e) => json!({ "from": file.display().to_string(), "error": e }),
         };

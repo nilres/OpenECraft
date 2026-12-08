@@ -236,20 +236,26 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
     let manifest = dir.join("folder").join("Dropped.oecproj");
     openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
     std::fs::write(dir.join("notes.txt"), "x").unwrap();
+    std::fs::write(dir.join("photo.png"), "x").unwrap();
 
     let (mut app, ctx) = app();
     // Other files are named, the project stays.
-    app.open_dropped(&ctx, vec![dropped(dir.join("notes.txt"))]);
+    let (before, file_before) = (app.session.prj.clone(), app.session.file_name.clone());
+    app.open_dropped(&ctx, vec![dropped(dir.join("notes.txt"))], None);
     app.poll_loaded(&ctx);
-    assert_ne!(app.session.prj.info.name, "Dropped file");
-    assert!(app.messages.last().unwrap().text.contains("notes.txt"));
+    assert_eq!(app.session.prj, before);
+    assert_eq!(app.session.file_name, file_before);
+    assert!(app.messages.last().unwrap().text.starts_with("notes.txt is not a project"));
+    app.open_dropped(&ctx, vec![dropped(dir.join("notes.txt")), dropped(dir.join("photo.png"))], None);
+    assert!(app.messages.last().unwrap().text.starts_with("notes.txt, photo.png are not projects"), "{}", app.messages.last().unwrap().text);
+    assert_eq!(app.session.prj, before);
     // The first project among the dropped files opens.
-    app.open_dropped(&ctx, vec![dropped(dir.join("notes.txt")), dropped(file.clone())]);
+    app.open_dropped(&ctx, vec![dropped(dir.join("notes.txt")), dropped(file.clone())], None);
     app.poll_loaded(&ctx);
     assert_eq!(app.session.prj.info.name, "Dropped file");
     assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
     // A dropped folder opens the project folder in it.
-    app.open_dropped(&ctx, vec![dropped(dir.join("folder"))]);
+    app.open_dropped(&ctx, vec![dropped(dir.join("folder"))], None);
     app.poll_loaded(&ctx);
     assert_eq!(app.session.prj.info.name, "Dropped folder");
     assert_eq!(app.session.file_name.as_deref(), Some(manifest.display().to_string().as_str()));
@@ -259,25 +265,71 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
     app.session.prj.legacy_mut().info.company = "Changed".into();
     app.session.commit(true);
     assert!(app.session.dirty());
-    app.open_dropped(&ctx, vec![dropped(file.clone())]);
+    app.open_dropped(&ctx, vec![dropped(file.clone())], None);
     assert!(matches!(app.discard.pending(), Some(Replace::Dropped(..))));
     assert_eq!(app.session.prj.info.company, "Changed");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
-fn the_copy_dialog_offers_four_scopes_and_refuses_forbidden_names() {
+fn a_dropped_project_replaces_the_project_of_the_window_it_lands_on() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-window-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut prj = Project::new_default();
+    let (first, again) = (dir.join("first.oec"), dir.join("again.oec"));
+    prj.info.name = "Dropped first".into();
+    std::fs::write(&first, prj.to_json()).unwrap();
+    prj.info.name = "Dropped again".into();
+    std::fs::write(&again, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    let window = app.shell.windows.of_project(n).unwrap();
+    // The window of the second project is in front; dropped onto the main window, the
+    // main project is replaced.
+    app.projects.focus(&app.shell.windows, Some(window));
+    app.activate(n);
+    app.open_dropped(&ctx, vec![dropped(first.clone())], None);
+    app.poll_loaded(&ctx);
+    assert_eq!((app.current, app.projects.front), (MAIN, MAIN));
+    assert_eq!(app.session.prj.info.name, "Dropped first");
+    assert_eq!(app.project_label(n), "Second");
+    // Dropped onto the window of the second project, that one is replaced.
+    app.open_dropped(&ctx, vec![dropped(again.clone())], Some(window));
+    app.poll_loaded(&ctx);
+    assert_eq!(app.current, n);
+    assert_eq!(app.session.prj.info.name, "Dropped again");
+    assert_eq!(app.project_label(MAIN), "Dropped first");
+    // A window that shows no single project is named, nothing is replaced.
+    app.open_dropped(&ctx, vec![dropped(first.clone())], Some(window + 100));
+    app.poll_loaded(&ctx);
+    assert_eq!(app.session.prj.info.name, "Dropped again");
+    assert!(app.messages.last().unwrap().text.contains("several projects"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn copy_project_names_the_file_after_the_copy_and_holds_what_the_scope_takes() {
     use openecraft_core::project_copy::Scope;
     let (mut app, ctx) = app();
     app.run(&ctx, Cmd::CopyProject);
-    let mut c = app.copy_project.clone().expect("the dialog opens");
+    let (project, mut c) = app.copy_project.clone().expect("the dialog opens");
+    assert_eq!(project, app.current);
     assert_eq!((c.name.as_str(), c.scope), ("Demo conveyor copy", Scope::Full));
-    assert_eq!(Scope::ALL.len(), 4);
     assert!(c.problem().is_none());
-    c.name = "Line <4>".into();
-    let problem = c.problem().expect("refused");
-    assert!(problem.ends_with("< >"), "{problem}");
-    assert!(c.copy(&app.session.prj).is_err());
+    // Any name will do; the file is named without the characters file systems refuse.
+    c.name = "Line <4>: A/B".into();
+    assert!(c.problem().is_none());
+    assert_eq!(c.file_name("oec"), "Line _4__ A_B.oec");
+    assert_eq!(c.copy(&app.session.prj).unwrap().info.name, "Line <4>: A/B");
+    c.name = "  ".into();
+    assert!(c.problem().is_some() && c.copy(&app.session.prj).is_err());
 
     // The copy holds only what the scope takes; the open project stays.
     let dir = std::env::temp_dir().join(format!("openecraft-copy-dialog-{}", std::process::id()));
@@ -295,10 +347,55 @@ fn the_copy_dialog_offers_four_scopes_and_refuses_forbidden_names() {
         assert_eq!(copy.pages.len(), expected, "{scope:?}");
     }
     assert!(app.messages.last().unwrap().text.contains("Copy interactive.oec"));
-    // A project folder goes into a folder of its own.
+    // A project folder goes into a folder of its own: the folder chosen holds files.
     c.name = "Folder copy".into();
     app.write_copy(&ctx, &c, Some(dir.join("Folder copy.oecproj").display().to_string()));
-    assert!(dir.join("Folder copy.oecproj").is_file() || dir.join("Folder copy").join("Folder copy.oecproj").is_file());
+    assert!(dir.join("Folder copy").join("Folder copy.oecproj").is_file());
+    assert!(!dir.join("Folder copy.oecproj").exists());
     assert_eq!(app.session.prj, before);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_copy_never_writes_over_the_open_project_or_another_file() {
+    let (mut app, ctx) = app();
+    let dir = std::env::temp_dir().join(format!("openecraft-copy-over-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let own = dir.join("Plant.oec");
+    let saved = app.session.prj.to_json();
+    std::fs::write(&own, &saved).unwrap();
+    app.session.file_name = Some(own.display().to_string());
+    let c = CopyProject { name: "Plant".into(), scope: openecraft_core::project_copy::Scope::HeaderOnly };
+    app.write_copy(&ctx, &c, Some(own.display().to_string()));
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), saved, "the open project's file is unchanged");
+    assert!(app.messages.last().unwrap().text.contains("nothing was written over"));
+    // Nor the index of a split project.
+    let index = dir.join("split").join("Plant.oecp");
+    openecraft_core::store::FolderStore::create(&index, &app.session.prj).unwrap();
+    let files = std::fs::read_dir(index.parent().unwrap()).unwrap().count();
+    app.write_copy(&ctx, &c, Some(index.display().to_string()));
+    assert_eq!(std::fs::read_dir(index.parent().unwrap()).unwrap().count(), files);
+    assert!(openecraft_core::projects::read_path(&index).unwrap().0.pages.len() > 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_copy_dialog_copies_the_project_it_was_opened_for_and_closes_with_it() {
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.run(&ctx, Cmd::CopyProject);
+    let mut other = Project::new_default();
+    other.info.name = "Other".into();
+    app.open_project_window(other, None);
+    let n = *app.projects.ids().last().unwrap();
+    app.activate(n);
+    // The dialog is drawn while the other project is in front: it stays the dialog of the first.
+    ctx.run_ui(egui::RawInput::default(), |ui| app.copy_project_window(ui.ctx())).drop_without_applying_deltas();
+    let (project, c) = app.copy_project.clone().expect("still open");
+    assert_eq!((project, c.name.as_str()), (crate::projects::MAIN, "Demo conveyor copy"));
+    // Its project is replaced: the dialog closes.
+    app.activate(crate::projects::MAIN);
+    app.replace_project(Project::new_default(), None);
+    assert!(app.copy_project.is_none());
 }

@@ -1,8 +1,9 @@
 //! Copies of a project (roadmap F01.5, in the spirit of EPLAN's Copy project): the whole
 //! project, the project without its report pages, its header data only (properties,
-//! settings and master data, no pages) or its header data with the pages drawn by hand
-//! ([`Scope`]). [`copy`] makes the copy in memory, [`copy_into`] copies a project file,
-//! folder or archive on disk into a folder, also several in a row.
+//! settings and master data, one empty page) or its header data with the pages drawn by
+//! hand ([`Scope`]). [`copy`] makes the copy in memory, [`copy_into`] copies a project
+//! file, folder or archive on disk into a folder, also several in a row, [`write_copy`]
+//! writes a copy made in memory there.
 
 use crate::archive;
 use crate::model::{PageKind, Project};
@@ -18,7 +19,7 @@ pub enum Scope {
     Full,
     /// Everything but the report pages.
     WithoutReports,
-    /// Project properties, settings and master data: no pages and nothing placed on them.
+    /// Project properties, settings and master data: one empty page, nothing placed.
     HeaderOnly,
     /// The header data and the interactive pages: no report pages, drilling patterns or
     /// model views, the pages the program draws.
@@ -55,7 +56,7 @@ impl Scope {
         match self {
             Scope::Full => tr("Every page and all data of the project"),
             Scope::WithoutReports => tr("Every page but the report pages; the report blocks stay to generate them again"),
-            Scope::HeaderOnly => tr("Project properties, settings, forms, symbols and parts; no pages, devices or cables"),
+            Scope::HeaderOnly => tr("Project properties, settings, forms, symbols and parts; one empty page, no devices or cables"),
             Scope::InteractivePages => tr("The pages drawn by hand with their devices; no report pages, drilling patterns or model views"),
         }
     }
@@ -78,13 +79,17 @@ pub fn is_interactive(kind: PageKind) -> bool {
 }
 
 /// A copy of `prj` holding what `scope` takes. Every project has a page: a copy of the
-/// header data has one empty page.
+/// header data has one empty page. A copy that leaves pages out is no subproject any
+/// more: inserting it would remove the pages it left out from the main project.
 pub fn copy(prj: &Project, scope: Scope) -> Project {
     if scope == Scope::HeaderOnly {
         return header(prj);
     }
     let mut out = prj.clone();
     out.pages.retain(|pg| scope.keeps(pg.kind));
+    if scope != Scope::Full {
+        out.subprojects.parent = None;
+    }
     if out.pages.is_empty() {
         out.normalize();
     }
@@ -145,7 +150,6 @@ fn header(prj: &Project) -> Project {
     };
     // Messages accepted for objects that are not copied.
     out.check_settings.accepted.clear();
-    out.pages.clear();
     out.normalize();
     out
 }
@@ -163,30 +167,49 @@ pub fn target(src: &Path, to: &Path, base: &str) -> PathBuf {
 }
 
 /// Copies the project of the file, folder or archive `src` with `scope` into the folder
-/// `to`, stored as the original is. `name` renames the copy (its file too; checked with
-/// [`projects::check_name`]); without one it keeps the name and the file name of the
-/// original. An archive is dated `date`. Nothing is written over. Returns where the copy went.
-pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, date: &str, reports: archive::Reports) -> Result<PathBuf, String> {
+/// `to`, stored as the original is ([`write_copy`]). The copy of an archive keeps its
+/// comment and archive date, and its PDF when `archive` has a PDF writer (drawn again with
+/// `reports`); `archive` dates the copy otherwise.
+pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<PathBuf, String> {
     if let Some(name) = name {
         projects::check_name(name)?;
     }
-    let (prj, _, _) = projects::read_path(src)?;
-    let mut out = copy(&prj, scope);
+    let (prj, _, is_archive) = projects::read_path(src)?;
+    let mut opts = archive.clone();
+    if is_archive {
+        let bytes = std::fs::read(src).map_err(|e| tr_fmt!("Cannot read {}: {}", src.display(), openecraft_i18n::io_error(&e)))?;
+        let manifest = archive::manifest(&bytes)?;
+        opts.comment = manifest.comment;
+        if !manifest.archived.is_empty() {
+            opts.date = manifest.archived;
+        }
+        if !manifest.files.iter().any(|f| f == archive::PDF_FILE) {
+            opts.pdf = None;
+        }
+    }
+    write_copy(copy(&prj, scope), src, to, name, &opts, reports)
+}
+
+/// Writes `copy`, a copy of the project stored at `src`, into the folder `to`, stored as
+/// the original is ([`target`]). `name` renames the copy and its file (checked with
+/// [`projects::check_name`]); without one it keeps the name of the project and the file
+/// name of the original. An archive is written with `archive`. Nothing is written over
+/// ([`projects::check_free`]). Returns where the copy went.
+pub fn write_copy(mut copy: Project, src: &Path, to: &Path, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<PathBuf, String> {
     let base = match name {
         Some(name) => {
-            out.info.name = name.trim().to_string();
+            projects::check_name(name)?;
+            copy.info.name = name.trim().to_string();
             name.trim().to_string()
         }
-        None => src.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(),
+        None => projects::file_stem(&src.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
     };
     let path = target(src, to, &base);
-    if path.exists() || (path.parent() != Some(to) && path.parent().is_some_and(Path::exists)) {
-        return Err(tr_fmt!("{} exists already: nothing was written over", path.display()));
-    }
+    projects::check_free(&path)?;
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
     }
-    projects::write_new(&path, &out, date, reports)?;
+    projects::write_new(&path, &copy, archive, reports)?;
     Ok(path)
 }
 

@@ -522,8 +522,13 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `remove_template_parameter` y `set_page --condition`.
 
 **Crear, abrir y copiar proyectos:** un proyecto creado a partir de una plantilla pide su
-nombre, su creador y su fecha; las plantillas usadas últimamente van primero. Un archivo o
-una carpeta de proyecto que se suelta sobre la ventana se abre. Los proyectos recientes de
+nombre, su creador y su fecha (en blanco, los de la plantilla); las plantillas usadas
+últimamente van primero. Un archivo o una carpeta de proyecto que se suelta sobre una
+ventana sustituye el proyecto de esa ventana. En el navegador solo se pueden soltar
+archivos (una carpeta se abre con *Archivo › Abrir*), y *Guardar* vuelve a descargar un
+proyecto soltado en lugar de escribir el archivo. En Linux, soltar requiere X11 (o
+XWayland, por ejemplo `WINIT_UNIX_BACKEND=x11`) hasta que la biblioteca de ventanas lo
+admita en Wayland; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
 *Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
 última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
 dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
@@ -531,10 +536,12 @@ Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: e
 completo, el proyecto completo sin informes, solo los datos de cabecera (propiedades,
 ajustes, formularios, símbolos y artículos, una página vacía) o los datos de cabecera y
 páginas interactivas (sin páginas de informe, patrones de taladrado ni vistas del modelo).
-La base de datos de proyectos copia del mismo modo los proyectos seleccionados en una
-carpeta; línea de comandos: `copy_project`. Un nombre de proyecto con un carácter que
-rechazan los sistemas de archivos (`\ / : * ? " < > |`) se rechaza con la lista de esos
-caracteres.
+Una copia que deja fuera páginas de un subproyecto ya no es un subproyecto. La base de
+datos de proyectos copia del mismo modo los proyectos seleccionados en una carpeta; línea
+de comandos: `copy_project`. Un nombre de proyecto puede contener cualquier carácter; el
+archivo de una copia se nombra sin los que rechazan los sistemas de archivos
+(`\ / : * ? " < > |`), y la línea de comandos rechaza un nombre dado al archivo de una
+copia que contenga alguno, con la lista de esos caracteres. No se sobrescribe nada.
 
 ## Almacenamiento
 

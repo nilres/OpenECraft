@@ -47,12 +47,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
 - **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
-  several projects into a folder, each stored as its original; without `--files` it copies
-  the open project. `--scope` chooses what the copy holds: `full` (default),
+  several projects (project files, project folders, split projects or archives) into a
+  folder, each stored as its original; without `--files` it copies the open project, its
+  file named after the project. `--scope` chooses what the copy holds: `full` (default),
   `without_reports`, `header` (header data only) or `interactive` (header data and
-  interactive pages); `--name` renames the copy of one project. A name with a character
-  file systems refuse is refused with a list of them, here and in `new_project` and
-  `set_project_info`, which also take `--creator` and `--date`. Nothing is written over.
+  interactive pages); `--name` renames the copy of one project and its file, so a name
+  with a character file systems refuse is refused with a list of them. The copy of an
+  archive keeps its comment, date and PDF. Nothing is written over.
+- **Creator and date of a new project**: `new_project` now also takes `--creator` and
+  `--date`. The name of a project (`new_project`, `set_project_info`) may hold any
+  character; only a file named after it is checked.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses

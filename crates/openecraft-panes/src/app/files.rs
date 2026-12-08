@@ -89,21 +89,25 @@ impl CopyProject {
         CopyProject { name: tr_fmt!("{} copy", prj.info.name), scope: Default::default() }
     }
 
-    /// Why the copy cannot be made: a name with forbidden characters (listed) or none.
+    /// Why the copy cannot be made: it has no name. Any other name will do; its file is
+    /// named without the characters file systems refuse ([`CopyProject::file_name`]).
     pub fn problem(&self) -> Option<String> {
-        openecraft_core::projects::check_name(&self.name).err()
+        self.name.trim().is_empty().then(|| tr("The project name is empty").to_string())
     }
 
     /// The copy of `prj` as the dialog asks for it.
     pub fn copy(&self, prj: &Project) -> Result<Project, String> {
-        openecraft_core::projects::check_name(&self.name)?;
+        if let Some(problem) = self.problem() {
+            return Err(problem);
+        }
         let mut copy = openecraft_core::project_copy::copy(prj, self.scope);
         copy.info.name = self.name.trim().to_string();
         Ok(copy)
     }
 
-    /// The file the copy is saved as, by the extension `ext`.
+    /// The file the copy is saved as, by the extension `ext`: its name without the
+    /// characters file systems refuse ([`openecraft_core::projects::file_stem`]).
     pub fn file_name(&self, ext: &str) -> String {
-        format!("{}.{ext}", self.name.trim())
+        format!("{}.{ext}", openecraft_core::projects::file_stem(&self.name))
     }
 }

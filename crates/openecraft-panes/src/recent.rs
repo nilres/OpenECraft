@@ -101,6 +101,28 @@ pub fn read(mut list: Vec<Recent>) -> Vec<Recent> {
     list
 }
 
+/// Storage key of the list with days and pins. The plain paths stay under the key of
+/// older versions (`RECENT_KEY`, [`plain_paths`]): an older version reads them and keeps
+/// its own list.
+pub const KEY: &str = "recent_projects_v2";
+
+/// The list as stored: the one of [`KEY`] (`list`), then the projects an older version
+/// added to its own list (`older`) since; without the first the older one.
+pub fn load(list: Option<Vec<Recent>>, older: Option<Vec<Recent>>) -> Vec<Recent> {
+    let mut list = list.unwrap_or_default();
+    for r in older.unwrap_or_default() {
+        if !list.iter().any(|l| l.path == r.path) {
+            list.push(r);
+        }
+    }
+    read(list)
+}
+
+/// The paths of the list, for older versions.
+pub fn plain_paths(list: &[Recent]) -> Vec<String> {
+    list.iter().map(|r| r.path.clone()).collect()
+}
+
 // ------------------------------------------------------------------ basic projects
 
 /// Storage key of the names of the project templates (basic projects) used lately.

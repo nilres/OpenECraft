@@ -382,11 +382,24 @@ fn projects_are_copied_by_scope_into_a_folder() {
     let bad = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "A|B?" })).unwrap_err();
     assert!(bad.contains("| ?"), "{bad}");
     assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "scope": "most" })).unwrap_err().contains("most"));
-    assert!(run(&mut s, "set_project_info", json!({ "name": "A:B" })).unwrap_err().contains(':'));
-    assert!(run(&mut s, "new_project", json!({ "name": "A*B", "discard": true })).is_err());
 
-    // Creator and date chosen at creation.
-    run(&mut s, "new_project", json!({ "name": "Line D", "creator": "NS", "date": "2026-12-08", "discard": true })).unwrap();
+    // A project folder is copied by the folder it is in.
+    let folder = dir.join("Plant");
+    openecraft_core::store::ProjectFolderStore::create(&folder.join("Plant.oecproj"), s.project().unwrap()).unwrap();
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "files": folder.display().to_string() })).unwrap();
+    assert!(out[0]["file"].as_str().unwrap_or_default().ends_with("Plant.oecproj"), "{out}");
+
+    // Creator and date chosen at creation; a display name may hold any character, only a
+    // file named after it is not.
+    run(&mut s, "new_project", json!({ "name": "Line 1/2", "creator": "NS", "date": "2026-12-08", "discard": true })).unwrap();
     let info = &s.project().unwrap().info;
-    assert_eq!((info.creator.as_str(), info.date.as_str()), ("NS", "2026-12-08"));
+    assert_eq!((info.name.as_str(), info.creator.as_str(), info.date.as_str()), ("Line 1/2", "NS", "2026-12-08"));
+    run(&mut s, "set_project_info", json!({ "name": "Plant: Hall <A>" })).unwrap();
+    assert_eq!(s.project().unwrap().info.name, "Plant: Hall <A>");
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string() })).unwrap();
+    assert!(out[0]["file"].as_str().unwrap().ends_with("Plant_ Hall _A_.oecproj"), "{out}");
+    // The folder of a project folder holding files already is not written into.
+    std::fs::create_dir_all(to.join("Line E")).unwrap();
+    std::fs::write(to.join("Line E").join("notes.txt"), "x").unwrap();
+    assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "Line E" })).unwrap_err().contains("Line E"));
 }

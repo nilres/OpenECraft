@@ -136,9 +136,6 @@ fn summary(s: &mut Session) -> Result<Value, String> {
 
 fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
-    if let Some(name) = a.str("name") {
-        openecraft_core::projects::check_name(name)?;
-    }
     if let Some(path) = a.str("path").filter(|p| std::path::Path::new(p).exists() && !a.flag("overwrite")) {
         return Err(tr_fmt!("{} exists already: pass overwrite to replace it", path));
     }
@@ -309,9 +306,6 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
-    if let Some(name) = a.str("name") {
-        openecraft_core::projects::check_name(name)?;
-    }
     let prj = s.legacy_mut()?;
     let info = &mut prj.info;
     for (name, field) in [

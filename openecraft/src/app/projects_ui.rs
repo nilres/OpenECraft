@@ -176,9 +176,9 @@ impl App {
                     }
                 }
             }
-            egui::ComboBox::from_id_salt("copy_scope").selected_text(tr(st.copy_scope.title())).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("copy_scope").selected_text(st.copy_scope.title()).show_ui(ui, |ui| {
                 for scope in openecraft_core::project_copy::Scope::ALL {
-                    ui.selectable_value(&mut st.copy_scope, scope, tr(scope.title())).on_hover_text(tr(scope.tip()));
+                    ui.selectable_value(&mut st.copy_scope, scope, scope.title()).on_hover_text(scope.tip());
                 }
             });
             if ui.add_enabled(!selected.is_empty(), egui::Button::new(tr("Copy selected…"))).on_hover_text(tr("Copies the selected projects into a folder, each stored as its original")).clicked() {
@@ -238,14 +238,16 @@ impl App {
     /// Copies the projects of `paths` with the scope chosen into `folder`; the log says
     /// where each went or why it was not copied.
     pub(super) fn copy_projects(&mut self, paths: &[String], folder: &str) {
-        let (scope, date) = (self.projects_ui.copy_scope, fs::today());
+        let scope = self.projects_ui.copy_scope;
+        // The copy of an archive with a PDF gets a PDF again.
+        let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
         let reports: Vec<_> = self.plugins.reports().cloned().collect();
         let mut log = Vec::new();
         for path in paths {
-            let name = io::short_name(path).to_string();
-            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &date, reports.clone()) {
-                Ok(to) => log.push(tr_fmt!("{}: copied to {}", name, to.display())),
-                Err(e) => log.push(format!("{name}: {e}")),
+            // The whole path: projects of the same name in different folders are told apart.
+            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &reports) {
+                Ok(to) => log.push(tr_fmt!("{}: copied to {}", path, to.display())),
+                Err(e) => log.push(format!("{path}: {e}")),
             }
         }
         self.projects_ui.log = log;

@@ -330,7 +330,10 @@ pub struct App {
     /// Project files opened or saved lately (desktop), pinned ones first.
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the dialog asking for the name and scope of the copy.
-    copy_project: Option<files::CopyProject>,
+    /// File › Copy project: the number of the project it copies and the dialog.
+    copy_project: Option<(u32, files::CopyProject)>,
+    /// Files dropped onto a window of panes, opened after the frame (`App::open_dropped`).
+    window_drops: Vec<(u32, Vec<egui::DroppedFileHandle>)>,
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
@@ -456,7 +459,7 @@ impl App {
             }
             layouts = stored::get(storage, crate::workspaces::STORAGE_KEY).unwrap_or_default();
             dock = storage.get_string(crate::dock::STORAGE_KEY).and_then(|s| crate::dock::from_json(&s));
-            recent = crate::recent::read(stored::get(storage, RECENT_KEY).unwrap_or_default());
+            recent = crate::recent::load(stored::get(storage, crate::recent::KEY), stored::get(storage, RECENT_KEY));
             shell = stored::get(storage, UI_KEY).unwrap_or_default();
             if let Some(c) = storage.get_string(crate::ribbon::STORAGE_KEY).and_then(|s| crate::ribbon::Custom::from_json(&s).ok()) {
                 ribbon.custom = c;
@@ -663,6 +666,7 @@ impl App {
             backstage: None,
             recent,
             copy_project: None,
+            window_drops: Vec::new(),
             settings: Default::default(),
             search: Default::default(),
             insert_center,
@@ -980,6 +984,10 @@ impl App {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
             Replace::Project(prj, file) => self.replace_project(*prj, file),
+            Replace::Template(prj, template) => {
+                crate::recent::remember_template(&mut self.templates_ui.recent, &template);
+                self.replace_project(*prj, None);
+            }
             Replace::Path(path) => {
                 self.open_path(ctx, &path);
                 self.backstage = None;
@@ -1049,6 +1057,10 @@ impl App {
         let tracked = self.opened.take();
         self.web_target = None;
         self.web_saving = None;
+        // The copy dialog of the project replaced copies no other.
+        if self.copy_project.as_ref().is_some_and(|(n, _)| *n == self.current) {
+            self.copy_project = None;
+        }
         self.session.replace(prj, file_name, tracked);
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
@@ -1501,7 +1513,10 @@ impl eframe::App for App {
         self.follow_focused_window(&ctx);
         self.follow_front_window(&ctx);
         let dropped = ctx.input(|i| i.raw.dropped_files.clone());
-        self.open_dropped(&ctx, dropped);
+        self.open_dropped(&ctx, dropped, None);
+        for (window, dropped) in std::mem::take(&mut self.window_drops) {
+            self.open_dropped(&ctx, dropped, Some(window));
+        }
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);
         self.poll_jobs(&ctx);
@@ -1691,7 +1706,8 @@ impl eframe::App for App {
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
-        stored::set(storage, RECENT_KEY, &self.recent);
+        stored::set(storage, crate::recent::KEY, &self.recent);
+        stored::set(storage, RECENT_KEY, &crate::recent::plain_paths(&self.recent));
         stored::set(storage, crate::recent::TEMPLATES_KEY, &self.templates_ui.recent);
         let mut shell = self.shell.clone();
         shell.update_check = shell.updates.looks_at_start();

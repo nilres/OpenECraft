@@ -1733,7 +1733,7 @@ Program default	Programmvorgabe	Valeur par défaut du programme	Valor predetermi
 Project description	Projektbeschreibung	Description du projet	Descripción del proyecto
 Project description on one line	Projektbeschreibung in einer Zeile	Description du projet sur une ligne	Descripción del proyecto en una línea
 Project number	Projektnummer	Numéro de projet	Número de proyecto
-Project properties, settings, forms, symbols and parts; no pages, devices or cables	Projekteigenschaften, Einstellungen, Formulare, Symbole und Artikel; keine Seiten, Betriebsmittel oder Kabel	Propriétés du projet, paramètres, formulaires, symboles et articles ; ni pages, ni appareils, ni câbles	Propiedades del proyecto, ajustes, formularios, símbolos y artículos; sin páginas, dispositivos ni cables
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projekteigenschaften, Einstellungen, Formulare, Symbole und Artikel; eine leere Seite, keine Betriebsmittel oder Kabel	Propriétés du projet, paramètres, formulaires, symboles et articles ; une page vide, ni appareils, ni câbles	Propiedades del proyecto, ajustes, formularios, símbolos y artículos; una página vacía, sin dispositivos ni cables
 Project property of the property database (by key)	Projekteigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de projet de la base de propriétés (par clé)	Propiedad de proyecto de la base de propiedades (por clave)
 Project revision	Projektrevision	Révision du projet	Revisión del proyecto
 Project symbols	Projektsymbole	Symboles du projet	Símbolos del proyecto
@@ -2328,7 +2328,6 @@ The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le pr
 The project has several harnesses: {}	Das Projekt hat mehrere Kabelbäume: {}	Le projet a plusieurs faisceaux : {}	El proyecto tiene varios mazos: {}
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Das Projekt liegt im Dateiformat {} vor, geschrieben von einer neueren Version von OpenECraft; diese Version ({}) öffnet Dateiformate bis {}. Aktualisieren Sie OpenECraft, um es zu öffnen.	Le projet est au format de fichier {}, écrit par une version plus récente d'OpenECraft ; cette version ({}) ouvre les formats de fichier jusqu'à {}. Mettez OpenECraft à jour pour l'ouvrir.	El proyecto está en el formato de archivo {}, escrito por una versión más reciente de OpenECraft; esta versión ({}) abre formatos de archivo hasta el {}. Actualice OpenECraft para abrirlo.
 The project is in the older file format {}: upgrade it first	Das Projekt liegt im älteren Dateiformat {} vor: konvertieren Sie es zuerst	Le projet est dans l'ancien format de fichier {} : convertissez-le d'abord	El proyecto está en el formato de archivo anterior {}: conviértalo primero
-The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
 The project name must not contain these characters: {}	Der Projektname darf diese Zeichen nicht enthalten: {}	Le nom du projet ne doit pas contenir ces caractères : {}	El nombre del proyecto no debe contener estos caracteres: {}
 The project name must not end in a dot or a space	Der Projektname darf nicht auf einen Punkt oder ein Leerzeichen enden	Le nom du projet ne doit pas se terminer par un point ou une espace	El nombre del proyecto no debe terminar en un punto o un espacio
 The project was written by a newer version (file layout {})	Das Projekt wurde von einer neueren Version geschrieben (Dateilayout {})	Le projet a été écrit par une version plus récente (structure de fichiers {})	El proyecto fue escrito por una versión más reciente (estructura de archivos {})
@@ -2773,6 +2772,7 @@ yellow	gelb	jaune	amarillo
 {} does not take these values	{} nimmt diese Werte nicht an	{} n'accepte pas ces valeurs	{} no admite estos valores
 {} does not take {} and {}	{} nimmt {} und {} nicht an	{} n'accepte pas {} et {}	{} no admite {} y {}
 {} duplicate ids renumbered	{} doppelte IDs neu nummeriert	{} ID en double renumérotés	{} ID duplicados renumerados
+{} exists already: nothing was written over	{} existiert bereits: nichts wurde überschrieben	{} existe déjà : rien n'a été écrasé	{} ya existe: no se sobrescribió nada
 {} expected at the end of the program	Am Ende des Programms wird {} erwartet	{} est attendu à la fin du programme	Se espera {} al final del programa
 {} expected instead of {}	{} wird statt {} erwartet	{} est attendu à la place de {}	Se espera {} en lugar de {}
 {} files were changed by another program and kept as they are	{} Dateien wurden von einem anderen Programm geändert und bleiben unverändert	{} fichiers ont été modifiés par un autre programme et restent tels quels	{} archivos fueron modificados por otro programa y se conservan como están

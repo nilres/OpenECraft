@@ -59,3 +59,18 @@ fn the_templates_used_lately_come_first() {
     let lib = vec!["Empty", "Machine", "Motor", "B", "Z"];
     assert_eq!(recent_first(lib, |n| n.to_string(), &recent), vec!["B", "Motor", "Empty", "Machine", "Z"]);
 }
+
+#[test]
+fn an_older_version_keeps_its_list_of_paths() {
+    let list = read(serde_json::from_str(r#"[{"path": "b.oecproj", "date": "2026-12-01", "pinned": true}, {"path": "a.oec", "date": "2026-12-02"}]"#).unwrap());
+    // What an older version reads: plain paths.
+    let old = serde_json::to_string(&plain_paths(&list)).unwrap();
+    assert_eq!(serde_json::from_str::<Vec<String>>(&old).unwrap(), vec!["b.oecproj", "a.oec"]);
+    // The days and pins come back from the new key; what the older version opened since is added.
+    let older: Vec<Recent> = serde_json::from_str(r#"["c.oec", "a.oec"]"#).unwrap();
+    let back = load(Some(list.clone()), Some(older.clone()));
+    assert_eq!(paths(&back), vec!["b.oecproj", "a.oec", "c.oec"]);
+    assert!(back[0].pinned && back[1].date == "2026-12-02");
+    // A list of an older version alone.
+    assert_eq!(paths(&load(None, Some(older))), vec!["c.oec", "a.oec"]);
+}

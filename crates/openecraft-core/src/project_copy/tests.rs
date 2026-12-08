@@ -13,6 +13,10 @@ fn project() -> Project {
     prj
 }
 
+fn opts() -> archive::ArchiveOptions {
+    archive::ArchiveOptions { date: "2026-12-08".into(), ..Default::default() }
+}
+
 fn kinds(prj: &Project) -> Vec<PageKind> {
     prj.pages.iter().map(|p| p.kind).collect()
 }
@@ -77,13 +81,13 @@ fn copies_go_into_a_folder_stored_as_the_original() {
     let file = dir.join("plant.oec");
     std::fs::write(&file, prj.to_json()).unwrap();
 
-    let same = copy_into(&file, &to, Scope::Full, None, "2026-12-08", Vec::new()).unwrap();
+    let same = copy_into(&file, &to, Scope::Full, None, &opts(), &[]).unwrap();
     assert_eq!(same, to.join("plant.oec"));
     assert_eq!(projects::read_path(&same).unwrap().0.info.name, prj.info.name);
-    let again = copy_into(&file, &to, Scope::Full, None, "2026-12-08", Vec::new()).unwrap_err();
+    let again = copy_into(&file, &to, Scope::Full, None, &opts(), &[]).unwrap_err();
     assert!(again.contains("plant.oec"), "{again}");
 
-    let header = copy_into(&file, &to, Scope::HeaderOnly, Some("Line 2"), "2026-12-08", Vec::new()).unwrap();
+    let header = copy_into(&file, &to, Scope::HeaderOnly, Some("Line 2"), &opts(), &[]).unwrap();
     assert_eq!(header, to.join("Line 2.oec"));
     let read = projects::read_path(&header).unwrap().0;
     assert_eq!((read.info.name.as_str(), read.pages.len(), read.devices.len()), ("Line 2", 1, 0));
@@ -91,16 +95,62 @@ fn copies_go_into_a_folder_stored_as_the_original() {
     // A project folder becomes a folder of its own.
     let manifest = dir.join("Folder").join("Folder.oecproj");
     crate::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
-    let folder = copy_into(&manifest, &to, Scope::WithoutReports, Some("Line 3"), "2026-12-08", Vec::new()).unwrap();
+    let folder = copy_into(&manifest, &to, Scope::WithoutReports, Some("Line 3"), &opts(), &[]).unwrap();
     assert_eq!(folder, to.join("Line 3").join("Line 3.oecproj"));
     let read = projects::read_path(&folder).unwrap().0;
     assert_eq!(read.info.name, "Line 3");
     assert!(!kinds(&read).iter().any(|k| matches!(k, PageKind::Report(_))));
-    let twice = copy_into(&manifest, &to, Scope::Full, Some("Line 3"), "2026-12-08", Vec::new());
+    let twice = copy_into(&manifest, &to, Scope::Full, Some("Line 3"), &opts(), &[]);
     assert!(twice.is_err());
 
     // A name with forbidden characters is refused before anything is read or written.
-    let bad = copy_into(&file, &to, Scope::Full, Some("A/B:C"), "2026-12-08", Vec::new()).unwrap_err();
+    let bad = copy_into(&file, &to, Scope::Full, Some("A/B:C"), &opts(), &[]).unwrap_err();
     assert!(bad.contains("/ :"), "{bad}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_copy_that_leaves_pages_out_of_a_subproject_cannot_be_inserted() {
+    let mut main = project();
+    let (first, report) = (main.pages[0].id, main.pages.iter().find(|p| p.name == "90").unwrap().id);
+    let sub = crate::subproject::extract(&mut main, "Cabinet A", "", &[first, report], "2026-12-08").unwrap();
+    assert!(copy(&sub, Scope::Full).subprojects.parent.is_some());
+    for scope in [Scope::WithoutReports, Scope::InteractivePages, Scope::HeaderOnly] {
+        let reduced = copy(&sub, scope);
+        assert!(reduced.subprojects.parent.is_none(), "{scope:?}");
+        let mut into = main.clone();
+        assert!(crate::subproject::insert(&mut into, &reduced, "2026-12-09").is_err(), "{scope:?}");
+        assert!(into.pages.iter().any(|p| p.id == first) && into.pages.iter().any(|p| p.id == report), "{scope:?}: the pages taken out stay");
+    }
+}
+
+#[test]
+fn the_copy_of_an_archive_keeps_its_comment_and_date() {
+    let dir = temp_dir("archive");
+    let file = dir.join("plant.oecz");
+    let original = archive::ArchiveOptions { comment: "As built".into(), date: "2026-03-01".into(), ..Default::default() };
+    std::fs::write(&file, archive::archive_with(&project(), &original, Vec::new())).unwrap();
+    let copied = copy_into(&file, &dir.join("copies"), Scope::WithoutReports, None, &opts(), &[]).unwrap();
+    let manifest = archive::manifest(&std::fs::read(&copied).unwrap()).unwrap();
+    assert_eq!((manifest.comment.as_str(), manifest.archived.as_str()), ("As built", "2026-03-01"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_copy_made_in_memory_is_written_beside_the_others_without_writing_over_one() {
+    let dir = temp_dir("memory");
+    let mut prj = project();
+    prj.info.name = "Line 1/2".into();
+    // Without a name the file is named after the original; its name may hold any character.
+    let src = dir.join(format!("{}.oecproj", projects::file_stem(&prj.info.name)));
+    let first = write_copy(copy(&prj, Scope::InteractivePages), &src, &dir, None, &opts(), &[]).unwrap();
+    assert_eq!(first, dir.join("Line 1_2").join("Line 1_2.oecproj"));
+    assert_eq!(projects::read_path(&first).unwrap().0.info.name, "Line 1/2");
+    // A folder holding files already is not written into, though no copy is in it.
+    std::fs::create_dir_all(dir.join("Line 3")).unwrap();
+    std::fs::write(dir.join("Line 3").join("notes.txt"), "x").unwrap();
+    let err = write_copy(copy(&prj, Scope::Full), &src, &dir, Some("Line 3"), &opts(), &[]).unwrap_err();
+    assert!(err.contains("Line 3"), "{err}");
+    assert!(write_copy(copy(&prj, Scope::Full), &src, &dir, Some("Line 1/3"), &opts(), &[]).unwrap_err().contains('/'));
     let _ = std::fs::remove_dir_all(&dir);
 }

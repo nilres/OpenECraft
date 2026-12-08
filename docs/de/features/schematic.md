@@ -525,8 +525,13 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `remove_template_parameter` und `set_page --condition`.
 
 **Projekte anlegen, öffnen und kopieren:** Ein Projekt aus einer Vorlage fragt nach
-Name, Ersteller und Datum; die zuletzt benutzten Vorlagen stehen vorn. Eine Projektdatei
-oder ein Projektordner, die auf das Fenster gezogen werden, öffnen sich. Die zuletzt
+Name, Ersteller und Datum (leer gelassen die der Vorlage); die zuletzt benutzten
+Vorlagen stehen vorn. Eine Projektdatei oder ein Projektordner, die auf ein Fenster
+gezogen werden, ersetzen das Projekt dieses Fensters. Im Browser lassen sich nur Dateien
+hineinziehen (einen Ordner öffnet *Datei › Öffnen*), und *Speichern* lädt ein
+hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unter Linux
+braucht das Hineinziehen X11 (oder XWayland, etwa `WINIT_UNIX_BACKEND=x11`), bis die
+Fensterbibliothek es unter Wayland kann; *Datei › Öffnen* geht überall. Die zuletzt
 verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
 jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
 geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
@@ -534,9 +539,12 @@ kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie ent
 das gesamte Projekt, das gesamte Projekt ohne Auswertungen, nur die Kopfdaten
 (Eigenschaften, Einstellungen, Formulare, Symbole und Artikel, eine leere Seite) oder die
 Kopfdaten und interaktiven Seiten (keine Auswertungsseiten, Bohrbilder oder
-Modellansichten). Die Projektdatenbank kopiert die ausgewählten Projekte ebenso in einen
-Ordner; Kommandozeile: `copy_project`. Ein Projektname mit einem Zeichen, das
-Dateisysteme ablehnen (`\ / : * ? " < > |`), wird mit einer Liste dieser Zeichen abgelehnt.
+Modellansichten). Eine Kopie, die Seiten eines Unterprojekts weglässt, ist kein
+Unterprojekt mehr. Die Projektdatenbank kopiert die ausgewählten Projekte ebenso in einen
+Ordner; Kommandozeile: `copy_project`. Ein Projektname darf jedes Zeichen enthalten; die
+Datei einer Kopie wird ohne die Zeichen benannt, die Dateisysteme ablehnen
+(`\ / : * ? " < > |`), und die Kommandozeile lehnt einen Namen für die Datei einer Kopie,
+der eines enthält, mit einer Liste dieser Zeichen ab. Nichts wird überschrieben.
 
 ## Speicherung
 

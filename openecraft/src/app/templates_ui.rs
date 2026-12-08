@@ -62,20 +62,29 @@ impl App {
         }
     }
 
-    /// Asks for the name, creator and date of a project started from `t` (today, by the user).
+    /// Asks for the name, creator and date of a project started from `t` (today; by the
+    /// template's creator, without one by the user).
     pub(super) fn ask_start(&mut self, t: Project) {
         let values = t.template.parameters.iter().map(|p| (p.name.clone(), p.default.clone())).collect();
-        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator: self.user_name(), date: openecraft_ui::io::today() });
+        let creator = if t.info.creator.trim().is_empty() { self.user_name() } else { t.info.creator.clone() };
+        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::today() });
     }
 
-    /// Starts the project of `s`; the template goes to the top of those used lately.
+    /// Starts the project of `s`; the template goes to the top of those used lately once
+    /// the project is replaced. Left blank, the name is the one the template computes
+    /// (New project for a template without parameters); the creator left as the template
+    /// has it is filled as the template fills it.
     pub(super) fn start_from_template(&mut self, ctx: &egui::Context, s: &Start) {
-        let name = if s.name.trim().is_empty() { tr("New project") } else { s.name.trim() };
+        let name = if s.name.trim().is_empty() && s.template.template.parameters.is_empty() { tr("New project") } else { s.name.trim() };
         match templates::instantiate(&s.template, name, s.date.trim(), &s.values) {
             Ok(mut prj) => {
-                prj.info.creator = s.creator.trim().to_string();
-                crate::recent::remember_template(&mut self.templates_ui.recent, &templates::name(&s.template));
-                self.request_replace(ctx, Replace::Project(Box::new(prj), None));
+                if prj.info.name.trim().is_empty() {
+                    prj.info.name = tr("New project").into();
+                }
+                if s.creator.trim() != s.template.info.creator.trim() {
+                    prj.info.creator = s.creator.trim().to_string();
+                }
+                self.request_replace(ctx, Replace::Template(Box::new(prj), templates::name(&s.template)));
             }
             Err(e) => self.notify_error(ctx, e),
         }
@@ -90,6 +99,7 @@ impl App {
             }
         };
         self.templates_ui.library = None;
+        self.templates_ui.recent.retain(|n| n != name);
         match result {
             Ok(()) => self.notify(ctx, tr_fmt!("Template {} deleted", name)),
             Err(e) => self.notify_error(ctx, e),
@@ -114,12 +124,12 @@ impl App {
         let mut open = !esc;
         let (mut create, mut cancel) = (false, false);
         let computed = templates::values(&s.template.template, &s.values);
-        // An empty name starts a project named New project.
-        let name_problem = (!s.name.trim().is_empty()).then(|| openecraft_core::projects::check_name(&s.name).err()).flatten();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("template_values").num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Project name"));
-                ui.add(egui::TextEdit::singleline(&mut s.name).hint_text(tr("New project")).desired_width(200.0));
+                // Left blank, a template with parameters computes the name itself.
+                let hint = if s.template.template.parameters.is_empty() { tr("New project") } else { "" };
+                ui.add(egui::TextEdit::singleline(&mut s.name).hint_text(hint).desired_width(200.0));
                 ui.end_row();
                 ui.label(tr("Created by"));
                 ui.add(egui::TextEdit::singleline(&mut s.creator).desired_width(200.0));
@@ -160,12 +170,9 @@ impl App {
                     ui.colored_label(crate::style::lock(), e);
                 }
             }
-            if let Some(problem) = &name_problem {
-                ui.colored_label(crate::style::lock(), problem);
-            }
             ui.separator();
             ui.horizontal(|ui| {
-                create = ui.add_enabled(computed.is_ok() && name_problem.is_none(), egui::Button::new(tr("Create"))).clicked();
+                create = ui.add_enabled(computed.is_ok(), egui::Button::new(tr("Create"))).clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });

@@ -142,6 +142,36 @@ fn names_with_forbidden_characters_are_refused_with_a_list() {
     assert!(check_name("  ").is_err());
     assert!(check_name("Plant.").is_err() && check_name("Plant ").is_err());
     assert!(check_name("nul").is_err() && check_name("COM1.old").is_err() && check_name("Console").is_ok());
+    for reserved in ["COM0", "lpt0", "COM\u{b9}", "LPT\u{b3}.oec", "CONIN$", "conout$"] {
+        assert!(check_name(reserved).is_err(), "{reserved}");
+    }
+}
+
+#[test]
+fn a_file_name_is_made_from_any_project_name() {
+    assert_eq!(file_stem("Line 1/2"), "Line 1_2");
+    assert_eq!(file_stem("Plant: Hall A <new>."), "Plant_ Hall A _new_");
+    assert_eq!(file_stem("Linie 4 (neu)"), "Linie 4 (neu)");
+    assert_eq!(file_stem("  "), "project");
+    assert_eq!(file_stem("nul"), "_nul");
+    for name in ["Line 1/2", "a\tb?", "CON.x", "...", "COM\u{b9}"] {
+        assert!(check_name(&file_stem(name)).is_ok(), "{name}");
+    }
+}
+
+#[test]
+fn nothing_is_written_over_or_into_a_folder_holding_files() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-free-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    std::fs::create_dir_all(dir.join("used")).unwrap();
+    std::fs::write(dir.join("used/notes.txt"), "x").unwrap();
+    std::fs::write(dir.join("plant.oec"), "{}").unwrap();
+    assert!(check_free(&dir.join("plant.oec")).unwrap_err().contains("plant.oec"));
+    assert!(check_free(&dir.join("other.oec")).is_ok());
+    assert!(check_free(&dir.join("empty/plant.oecproj")).is_ok() && check_free(&dir.join("missing/plant.oecp")).is_ok());
+    assert!(check_free(&dir.join("used/plant.oecproj")).is_err() && check_free(&dir.join("used/plant.oecp")).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -178,7 +208,7 @@ fn projects_are_read_from_and_written_to_every_kind_of_file() {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent).unwrap();
         }
-        write_new(&path, &prj, "2026-12-08", Vec::new()).unwrap();
+        write_new(&path, &prj, &archive::ArchiveOptions { date: "2026-12-08".into(), ..Default::default() }, &[]).unwrap();
         let (read, _, is_archive) = read_path(&path).unwrap();
         assert_eq!((read.info.name.as_str(), is_archive), ("Rw", archived), "{}", path.display());
     }

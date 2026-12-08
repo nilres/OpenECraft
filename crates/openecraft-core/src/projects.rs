@@ -218,7 +218,10 @@ fn is_folder_backup(path: &std::path::Path) -> bool {
 pub const FORBIDDEN: &str = "\\/:*?\"<>|";
 
 /// Names the file systems keep for devices (Windows): no project file can be named so.
-const RESERVED: [&str; 22] = ["CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"];
+const RESERVED: [&str; 32] = [
+    "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2",
+    "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u{b9}", "LPT\u{b2}", "LPT\u{b3}",
+];
 
 /// The forbidden characters of a project name ([`FORBIDDEN`] and control characters),
 /// each once, in the order they first appear.
@@ -232,7 +235,7 @@ pub fn forbidden_chars(name: &str) -> Vec<char> {
     found
 }
 
-/// Whether `name` may name a project (and the file or folder made from it): not empty,
+/// Whether `name` may name the file or folder of a project: not empty,
 /// none of the [`forbidden_chars`] (the error lists them), not ending in a dot or a space
 /// and no name the file systems keep for devices.
 pub fn check_name(name: &str) -> Result<(), String> {
@@ -248,8 +251,36 @@ pub fn check_name(name: &str) -> Result<(), String> {
         return Err(tr("The project name must not end in a dot or a space").into());
     }
     let stem = name.split('.').next().unwrap_or_default().trim();
-    if RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem)) {
+    if is_reserved(stem) {
         return Err(tr_fmt!("{} is a name the file system keeps for a device", stem));
+    }
+    Ok(())
+}
+
+fn is_reserved(stem: &str) -> bool {
+    RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem))
+}
+
+/// A file name made from the project name `name` (a display name may hold any
+/// character): the characters [`check_name`] refuses become `_`, so it passes it.
+pub fn file_stem(name: &str) -> String {
+    let stem: String = name.chars().map(|c| if c.is_control() || FORBIDDEN.contains(c) { '_' } else { c }).collect();
+    let stem = stem.trim().trim_end_matches(['.', ' ']);
+    let stem = if stem.is_empty() { "project".to_string() } else { stem.to_string() };
+    if is_reserved(stem.split('.').next().unwrap_or_default().trim()) {
+        format!("_{stem}")
+    } else {
+        stem
+    }
+}
+
+/// Whether a new project can be written at `path` without writing over anything: no file
+/// there and, for a project folder or split project, no folder holding files.
+pub fn check_free(path: &std::path::Path) -> Result<(), String> {
+    let own_folder = is_split_index(path) || crate::store::layout::is_manifest(path);
+    let used = |dir: &std::path::Path| std::fs::read_dir(dir).is_ok_and(|mut entries| entries.next().is_some());
+    if path.exists() || (own_folder && path.parent().is_some_and(used)) {
+        return Err(tr_fmt!("{} exists already: nothing was written over", path.display()));
     }
     Ok(())
 }
@@ -274,8 +305,9 @@ pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion
 }
 
 /// Writes `prj` as a new project at `path`, stored as its extension says: a project
-/// folder (manifest), a split project (index), an archive (dated `date`) or a project file.
-pub fn write_new(path: &std::path::Path, prj: &Project, date: &str, reports: archive::Reports) -> Result<(), String> {
+/// folder (manifest), a split project (index), an archive (written with `opts`, its PDF
+/// drawn with `reports`) or a project file.
+pub fn write_new(path: &std::path::Path, prj: &Project, opts: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<(), String> {
     if is_split_index(path) {
         return FolderStore::create(path, prj).map(|_| ());
     }
@@ -284,7 +316,7 @@ pub fn write_new(path: &std::path::Path, prj: &Project, date: &str, reports: arc
     }
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or_default();
     let bytes = if ext.eq_ignore_ascii_case(archive::ARCHIVE_EXT) {
-        archive::archive_with(prj, &archive::ArchiveOptions { date: date.into(), ..Default::default() }, reports)
+        archive::archive_with(prj, opts, if opts.pdf.is_some() { reports.to_vec() } else { Vec::new() })
     } else {
         prj.to_json().into_bytes()
     };

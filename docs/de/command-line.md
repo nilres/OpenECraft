@@ -49,14 +49,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
-- **Projekte kopieren**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` kopiert
-  mehrere Projekte in einen Ordner, jedes so gespeichert wie das Original; ohne `--files`
-  kopiert es das offene Projekt. `--scope` wählt, was die Kopie enthält: `full`
-  (Vorgabe), `without_reports`, `header` (nur Kopfdaten) oder `interactive` (Kopfdaten und
-  interaktive Seiten); `--name` benennt die Kopie eines Projekts um. Ein Name mit einem
-  Zeichen, das Dateisysteme ablehnen, wird mit einer Liste dieser Zeichen abgelehnt, hier
-  und in `new_project` und `set_project_info`, das auch `--creator` und `--date` nimmt.
-  Nichts wird überschrieben.
+- **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
+  kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
+  Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
+  es das offene Projekt, seine Datei nach dem Projekt benannt. `--scope` wählt, was die
+  Kopie enthält: `full` (Vorgabe), `without_reports`, `header` (nur Kopfdaten) oder
+  `interactive` (Kopfdaten und interaktive Seiten); `--name` benennt die Kopie eines
+  Projekts und ihre Datei um, daher wird ein Name mit einem Zeichen, das Dateisysteme
+  ablehnen, mit einer Liste dieser Zeichen abgelehnt. Die Kopie eines Archivs behält
+  dessen Kommentar, Datum und PDF. Nichts wird überschrieben.
+- **Ersteller und Datum eines neuen Projekts**: `new_project` nimmt jetzt auch
+  `--creator` und `--date`. Der Name eines Projekts (`new_project`, `set_project_info`)
+  darf jedes Zeichen enthalten; geprüft wird nur eine Datei, die nach ihm benannt wird.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).
