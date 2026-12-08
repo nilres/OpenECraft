@@ -61,6 +61,26 @@ fn pages_from_another_project_get_free_ids() {
 }
 
 #[test]
+fn dimensions_and_images_of_a_page_from_another_project_repeat_no_id() {
+    let mut cur = Project::default();
+    let (dim, img) = (cur.new_id(), cur.new_id());
+    cur.pages[0].graphics_mut().dimensions_mut().push(crate::model::Dimension { id: dim, ..Default::default() });
+    cur.pages[0].graphics_mut().images_mut().push(crate::model::ImageItem { id: img, ..Default::default() });
+    let mut other = Project::default();
+    // A page of a fork whose drawn objects take the ids of those of the current project.
+    let page_id = cur.pages[0].id + 500;
+    let mut page = Page::new(page_id, "2", "", crate::model::PageKind::Schematic);
+    page.graphics_mut().shapes_mut().push(crate::model::Shape { id: dim, ..Default::default() });
+    page.graphics_mut().dimensions_mut().push(crate::model::Dimension { id: img, ..Default::default() });
+    page.graphics_mut().images_mut().push(crate::model::ImageItem { id: dim, ..Default::default() });
+    other.pages.push(page);
+    take(&mut cur, &other, &Item::Page(page_id));
+    let ids: Vec<u64> = cur.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
+    let unique: BTreeSet<u64> = ids.iter().copied().collect();
+    assert_eq!(ids.len(), unique.len(), "{ids:?}");
+}
+
+#[test]
 fn page_order() {
     let base = demo_project();
     let mut cur = base.clone();

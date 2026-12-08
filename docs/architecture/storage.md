@@ -261,27 +261,27 @@ fails for a drawn field that `PageGraphics::FIELDS` lacks. Until the last part o
 loaded and the accessors borrow them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt`
 counts the direct uses per file and only lets them fall: `.document`, `.shapes`, `.dimensions`, `.images` and
 `.ref_drawings` that are not a method call, outside comments and strings, and the five names passed to a macro of the
-same file (`renumber!` of `verify` and `subproject`, `take_list!` of `options`, `page_objects!` of the engine, which
-expand to `pg.shapes`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
+same file (`take_list!` of `options`, `page_objects!` of the engine, which expand to `pg.shapes`; `verify` and
+`subproject` renumber the drawn IDs through `graphics_mut()`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
 of copy, macros and page templates, the reference drawings of levels, `ModelView::dimensions`, import results, the PDF
 writer's images, `self`). The uses of a page's fields when the accessors came:
 
 | Crate | Uses | Kind: files |
 | --- | --- | --- |
-| `openecraft-core` | 0 | Moved to the accessors (49 uses): `graphics()` for reading, `graphics_mut()` for edits and fresh IDs (`verify` and `subproject` outside `renumber!`, in its order); drawing still reads through `graphics()`, `graphics_ready()` comes with the canvas. Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions and images, `renumber!`), `subproject` (inserted pages renumbered, `renumber!`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-core` | 49 | Moved to the accessors in #666: `graphics()` for reading, `graphics_mut()` for edits and fresh IDs, `with_graphics` for the whole-project readers `revision::compare` and `compare::used_ids`. Left for later: drawing (`render`, `spatial`) reads through `graphics()` until the canvas takes `graphics_ready()` (PR 8), and `ref_drawing::all` (references to the drawings of every page) through `graphics()` until the last part of PR 7. Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs from `options::item_ids`). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions, images and reference drawings through `graphics_mut()`), `subproject` (inserted pages renumbered through `graphics_mut()`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
 | `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
 | `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
 | `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
 | `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
 | `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
-| `openecraft-api` | 0 | Moved to `graphics()` (2 uses). Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
+| `openecraft-api` | 2 | Moved to the accessors in #666 (`graphics()`). Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
 | `openecraft-pdf` | 1 | Export: the document of a document page attached |
 | `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
 | `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
 | `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
 
 No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)
-reaches them, and the repair of `verify` renumbers the IDs of drawn objects directly (`renumber!`); its check of
+reaches them, and the repair of `verify` renumbers the IDs of drawn objects through `graphics_mut()`; its check of
 duplicate IDs reads them through `options::item_ids`. Both have to load the graphics of every page once they are on
 disk. Tests read the fields directly and are not counted.
 

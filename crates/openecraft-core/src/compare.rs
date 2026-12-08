@@ -372,10 +372,8 @@ fn used_ids(prj: &Project) -> BTreeSet<u64> {
     let mut ids = BTreeSet::new();
     for pg in &prj.pages {
         ids.insert(pg.id);
-        ids.extend(pg.symbols.iter().map(|s| s.id));
-        ids.extend(pg.wires.iter().map(|s| s.id));
-        ids.extend(pg.texts.iter().map(|s| s.id));
-        ids.extend(pg.graphics().shapes().iter().map(|s| s.id));
+        // The drawn IDs too, through `with_graphics`: a reader of the whole project.
+        ids.extend(pg.with_graphics(|_| crate::options::item_ids(pg)));
     }
     for e in &prj.layout.enclosures {
         ids.insert(e.id);
@@ -399,6 +397,8 @@ fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
     page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
     page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
     page.graphics_mut().shapes_mut().iter_mut().for_each(|s| fresh(&mut s.id));
+    page.graphics_mut().dimensions_mut().iter_mut().for_each(|s| fresh(&mut s.id));
+    page.graphics_mut().images_mut().iter_mut().for_each(|s| fresh(&mut s.id));
     page.graphics_mut().ref_drawings_mut().iter_mut().for_each(|s| fresh(&mut s.id));
 }
 
@@ -444,24 +444,15 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     let keep: BTreeSet<u64> = match at {
                         Some(i) => {
                             let old = &to.pages[i];
-                            let mut k: BTreeSet<u64> = [old.id].into();
-                            k.extend(old.symbols.iter().map(|s| s.id));
-                            k.extend(old.wires.iter().map(|s| s.id));
-                            k.extend(old.texts.iter().map(|s| s.id));
-                            k.extend(old.graphics().shapes().iter().map(|s| s.id));
-                            k
+                            std::iter::once(old.id).chain(crate::options::item_ids(old)).collect()
                         }
                         // A new page keeps the ids that are free and that `to` will not give
                         // later: of another client, or below the counter of its own.
                         None => {
                             let used = used_ids(to);
-                            let mut k: BTreeSet<u64> = [page.id].into();
-                            k.extend(page.symbols.iter().map(|s| s.id));
-                            k.extend(page.wires.iter().map(|s| s.id));
-                            k.extend(page.texts.iter().map(|s| s.id));
-                            k.extend(page.graphics().shapes().iter().map(|s| s.id));
+                            let k = std::iter::once(page.id).chain(crate::options::item_ids(&page));
                             let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
-                            k.into_iter().filter(|id| !used.contains(id) && given(*id)).collect()
+                            k.filter(|id| !used.contains(id) && given(*id)).collect()
                         }
                     };
                     renumber_page(to, &mut page, &keep);

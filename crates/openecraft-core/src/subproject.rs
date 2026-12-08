@@ -192,6 +192,9 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
         for x in pg.graphics_mut().images_mut() {
             fresh(&mut x.id, prj);
         }
+        for x in pg.graphics_mut().ref_drawings_mut() {
+            fresh(&mut x.id, prj);
+        }
         renumber!(conn_defs, cable_defs, junctions, structure_boxes);
     }
     let pages_inserted = pages.len();

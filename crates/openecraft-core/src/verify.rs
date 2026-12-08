@@ -265,6 +265,9 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         for x in pg.graphics_mut().images_mut() {
             fresh(&mut x.id, &mut next);
         }
+        for x in pg.graphics_mut().ref_drawings_mut() {
+            fresh(&mut x.id, &mut next);
+        }
         renumber!(conn_defs, cable_defs, junctions, structure_boxes);
         prj.next_id = next;
     }
