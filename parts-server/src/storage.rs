@@ -10,7 +10,7 @@ use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
 use openecraft_parts::accessory::{accessories_of, mains_of};
 use openecraft_parts::api::{Accessories, ExportInfo, HistoryRetention, Installed, PartQuery};
-use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
+use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Has, Catalog, ChangeKind, HistoryEntry, SearchResult};
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
 use std::collections::{HashMap, HashSet};
 use std::io;
@@ -369,6 +369,14 @@ struct Extra {
     file_size: u64,
     datasheet: bool,
     links: bool,
+    eplan_macro: bool,
+}
+
+impl Extra {
+    /// What the search offers as yes/no filters ([`Has`]).
+    fn has(&self) -> Has {
+        Has { model_3d: self.models & HAS_3D != 0, model_2d: self.models & HAS_2D != 0, datasheet: self.datasheet, eplan_macro: self.eplan_macro }
+    }
 }
 
 fn extra(p: &Part, models: u8) -> Extra {
@@ -379,6 +387,7 @@ fn extra(p: &Part, models: u8) -> Extra {
         // As the dashboard counts them: a datasheet field, link or file.
         datasheet: !p.datasheet_url().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
         links: !p.links.is_empty(),
+        eplan_macro: !p.eplan_macro.trim().is_empty(),
     }
 }
 
@@ -545,7 +554,7 @@ impl Store {
         if !q.numbers.is_empty() {
             return Ok(q.search(&self.candidates(q)?, self.revision));
         }
-        let mut result = self.with_slim(|parts| q.search(parts, self.revision))?;
+        let mut result = self.with_index(|index| q.search_with(&index.parts, self.revision, |i| index.extras[i].has()))?;
         result.parts = self.full(std::mem::take(&mut result.parts), q.brief)?;
         Ok(result)
     }

@@ -400,30 +400,135 @@ impl SearchResult {
 }
 
 const MAX_ATTRIBUTE_FACETS: usize = 12;
-const MAX_FACET_VALUES: usize = 50;
+const MAX_FACET_VALUES: usize = 150;
 
 /// Technical attributes of a part: voltage, current, power and the `Name: value`
 /// lines of the technical data.
 pub fn attributes(part: &Part) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = [("Voltage", &part.voltage), ("Current", &part.current), ("Power", &part.power)]
         .into_iter()
-        .filter(|(_, v)| !v.trim().is_empty())
-        .map(|(k, v)| (k.to_string(), v.trim().to_string()))
+        .filter_map(|(k, v)| clean_value(v).map(|v| (k.to_string(), v)))
         .collect();
     for line in part.tech_data.lines() {
         if let Some((k, v)) = line.split_once(':') {
-            let (k, v) = (k.trim(), v.trim());
-            if !k.is_empty() && !v.is_empty() && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(k)) {
-                out.push((k.to_string(), v.to_string()));
+            let k = k.trim();
+            if let Some(v) = clean_value(v).filter(|_| !k.is_empty() && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(k))) {
+                out.push((k.to_string(), v));
             }
         }
     }
     for key in crate::MOUNTING_KEYS {
         if let Some(v) = part.mounting_data.get(key).filter(|_| !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(key))) {
-            out.push((key.to_string(), with_unit(key, v)));
+            if let Some(v) = clean_value(&with_unit(key, v)) {
+                out.push((key.to_string(), v));
+            }
         }
     }
     out
+}
+
+/// A technical value as a filter shows it, or `None` for one that says nothing: empty,
+/// a placeholder (`-`, `0`) or a file path that an import put in the wrong field
+/// (`$(MD_MACROS)\…`). HTML entities of imported texts (`&le;`) are decoded.
+fn clean_value(value: &str) -> Option<String> {
+    let v = value.trim().trim_start_matches(':').trim();
+    if v.is_empty() || matches!(v, "-" | "--" | "0" | "?") || v.starts_with("$(") || v.contains('\\') || v.to_ascii_lowercase().ends_with(".ema") {
+        return None;
+    }
+    let mut v = v.to_string();
+    for (entity, c) in [("&le;", "≤"), ("&ge;", "≥"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&nbsp;", " "), ("&deg;", "°"), ("&plusmn;", "±"), ("&amp;", "&")] {
+        if v.contains(entity) {
+            v = v.replace(entity, c);
+        }
+    }
+    Some(v)
+}
+
+/// What a part has that a slim copy of it (without models and files) cannot tell:
+/// the search offers these as yes/no filters ([`search_attributes`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Has {
+    pub model_3d: bool,
+    pub model_2d: bool,
+    pub datasheet: bool,
+    pub eplan_macro: bool,
+}
+
+impl Has {
+    /// What the whole part `p` has.
+    pub fn of(p: &Part) -> Has {
+        Has {
+            model_3d: p.model_3d.as_ref().is_some_and(|m| !m.triangles.is_empty()),
+            model_2d: p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty()),
+            datasheet: !p.datasheet_url().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
+            eplan_macro: !p.eplan_macro.trim().is_empty(),
+        }
+    }
+}
+
+/// Names of the filters the search adds to the technical data.
+pub const SERIES: &str = "Series";
+pub const HAS_3D: &str = "3D model";
+pub const HAS_2D: &str = "2D view";
+pub const HAS_DATASHEET: &str = "Datasheet";
+pub const HAS_MACRO: &str = "EPLAN macro";
+
+/// Value of the yes filters ([`HAS_3D`] …).
+pub const YES: &str = "yes";
+
+/// The technical data the search filters by: [`attributes`] after the product series
+/// ([`series`]) and, as `has` says, [`YES`] for a 3D model, a 2D view, a datasheet and
+/// an EPLAN macro the part has (a filter only for parts that have it: "no" for most
+/// parts of a large catalog would only take up room).
+pub fn search_attributes(part: &Part, has: Has) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = series(&part.type_number).map(|s| (SERIES.to_string(), s)).into_iter().collect();
+    for (name, yes) in [(HAS_3D, has.model_3d), (HAS_2D, has.model_2d), (HAS_DATASHEET, has.datasheet), (HAS_MACRO, has.eplan_macro)] {
+        if yes {
+            out.push((name.to_string(), YES.to_string()));
+        }
+    }
+    // Technical data of the same name (a few parts have a "Datasheet" line) would mix
+    // with these filters: the filters win, whether the part has the thing or not.
+    let ours = [SERIES, HAS_3D, HAS_2D, HAS_DATASHEET, HAS_MACRO];
+    for (k, v) in attributes(part) {
+        if !ours.iter().any(|n| n.eq_ignore_ascii_case(&k)) {
+            out.push((k, v));
+        }
+    }
+    out
+}
+
+/// The product series of a type number, in upper case: its first word (up to a space,
+/// `-`, `/`, `.` or a bracket), of a Siemens order number (`3RT2015-1BB41`) the first
+/// five characters (`3RT20`), of a longer code its first letters and number
+/// (`CL09D400MWJ` → `CL09`) or first number and letters (`140DAI35300` → `140DAI`).
+pub fn series(type_number: &str) -> Option<String> {
+    let word: String = type_number
+        .trim()
+        .chars()
+        .take_while(|c| !c.is_whitespace() && !matches!(c, '-' | '/' | '.' | '(' | '（' | ',' | '_'))
+        .filter(|c| !matches!(c, '®' | '™'))
+        .collect::<String>()
+        .to_uppercase();
+    let chars: Vec<char> = word.chars().collect();
+    if chars.is_empty() {
+        return None;
+    }
+    let siemens = chars.len() >= 7 && chars[0].is_ascii_digit() && chars[1].is_ascii_alphabetic() && chars[2].is_ascii_alphabetic() && chars[3..7].iter().all(char::is_ascii_digit);
+    if siemens {
+        return Some(chars[..5].iter().collect());
+    }
+    if chars.len() <= 6 {
+        return Some(word);
+    }
+    // Letters and the number after them (`CL09`), or a number and the letters after it
+    // (`140DAI35300` → `140DAI`).
+    let digits = chars.iter().take_while(|c| c.is_ascii_digit()).count();
+    let mut end = digits + chars[digits..].iter().take_while(|c| c.is_alphabetic()).count();
+    if digits == 0 {
+        end += chars[end..].iter().take_while(|c| c.is_ascii_digit()).count();
+    }
+    Some(chars[..end.max(1)].iter().collect())
 }
 
 /// A number of the mounting data with its unit, as the other technical data shows it.
@@ -497,7 +602,7 @@ impl PartQuery {
             return false;
         }
         if self.attributes.iter().any(|(k, _)| skip != Skip::Attribute(k)) {
-            let attrs = attributes(p);
+            let attrs = search_attributes(p, Has::of(p));
             for (k, v) in &self.attributes {
                 if skip == Skip::Attribute(k) {
                     continue;
@@ -602,10 +707,16 @@ impl PartQuery {
     /// Search with facets. A facet counts the parts that match all other filters, so
     /// its values stay selectable while one of them is chosen.
     pub fn search(&self, parts: &[Part], revision: u64) -> SearchResult {
+        self.search_with(parts, revision, |i| Has::of(&parts[i]))
+    }
+
+    /// [`Self::search`] where `has(i)` tells what `parts[i]` has ([`Has`]): for parts
+    /// without their models and files, as the parts server keeps them in memory.
+    pub fn search_with(&self, parts: &[Part], revision: u64, has: impl Fn(usize) -> Has) -> SearchResult {
         // Text, numbers and attributes once per part: every facet below counts all parts
         // again with one filter left out, and a large database has many parts.
         let base: Vec<bool> = parts.iter().map(|p| self.matches_base(p)).collect();
-        let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).map(|(p, &b)| if b { attributes(p) } else { Vec::new() }).collect();
+        let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).enumerate().map(|(i, (p, &b))| if b { search_attributes(p, has(i)) } else { Vec::new() }).collect();
         let (base, attrs) = (&base, &attrs);
         let matching = |skip: Skip| -> Vec<usize> { (0..parts.len()).filter(|&i| base[i] && self.matches_facets(&parts[i], &attrs[i], skip)).collect() };
         let hit_index = matching(Skip::None);
