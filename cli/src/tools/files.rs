@@ -1,6 +1,7 @@
 //! File tools: the files of a project folder or split project read as files (plan 3.25,
 //! PR 7), for people and agents who edit them by hand. `fmt` writes them in the canonical
-//! form, `show_file` names the ids of a file, `find_device` finds the records of a tag.
+//! form, `check_files` names the problems of the files with their lines, `show_file` names
+//! the ids of a file, `find_device` finds the records of a tag.
 
 use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
@@ -8,7 +9,7 @@ use crate::session::Session;
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
-use openecraft_core::storage::{self, library, merge};
+use openecraft_core::storage::{self, file_check, library, merge};
 use openecraft_core::store::{is_split_index, layout, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -29,6 +30,13 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: fmt,
+    },
+    Tool {
+        name: "check_files",
+        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any"),
+        params: &[param("path", Kind::Str, PROJECT)],
+        needs_project: false,
+        run: check_files,
     },
     Tool {
         name: "show_file",
@@ -130,12 +138,16 @@ impl OnDisk {
         }
     }
 
+    /// Whether the files are in the form of this version (an error for a newer one).
+    fn is_current(&self) -> Result<bool, String> {
+        let index = storage::is_current(&read(&self.dir.join(&self.index))?)?;
+        Ok(index && (!layout::is_manifest(&self.opener) || ProjectFolderStore::open(&self.opener)?.is_current()))
+    }
+
     /// The files are in the form of this version: `fmt` neither writes a project of a newer
     /// version by the rules of this one nor upgrades half of an older one.
     fn check_current(&self) -> Result<(), String> {
-        let index = storage::is_current(&read(&self.dir.join(&self.index))?)?;
-        let manifest = !layout::is_manifest(&self.opener) || ProjectFolderStore::open(&self.opener)?.is_current();
-        if index && manifest {
+        if self.is_current()? {
             return Ok(());
         }
         Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then run fmt", fsys::display_path(&self.opener)))
@@ -201,6 +213,27 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
         fsys::Native.write_atomic(file, content).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(file), openecraft_i18n::io_error(&e)))?;
     }
     Ok(json!({ "files": files.len(), "changed": names, "not_typed": untyped }))
+}
+
+/// Checks the files of a project as `storage::file_check` does, each problem with its file and line.
+fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let on = OnDisk::named(Path::new(a.req("path")))?;
+    // The files of an older layout are named and grouped otherwise.
+    if !on.is_current()? {
+        return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
+    }
+    let mut files = storage::Files::new();
+    for file in on.files() {
+        let name = on.name_of(&file);
+        files.insert(if name == on.index { storage::INDEX.to_string() } else { name }, read(&file)?);
+    }
+    let found = file_check::check(&files, || on.open());
+    if found.is_empty() {
+        return Ok(json!({ "files": files.len(), "findings": [] }));
+    }
+    let shown = |file: &str| if file == storage::INDEX { on.index.clone() } else { file.to_string() };
+    let lines: Vec<String> = found.iter().map(|f| format!("{}:{}: {} ({})", shown(&f.file), f.line, f.message, f.problem.name())).collect();
+    Err(tr_fmt!("Problems in the files of the project ({}):\n{}", found.len(), lines.join("\n")))
 }
 
 /// The name of every object of the project by its id.

@@ -165,13 +165,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   nombre detrás de cada ID de objeto (designación de dispositivo y de cable, nombre de
   página, número de hilo, identificador de estructura), `find_device` el archivo, la
   línea y el registro de un dispositivo por su designación completa (`=PLANT+CAB1-K1`) o
-  de todos los dispositivos de un nombre (`-K1`). Una comprobación de los archivos con
-  `check` (esquemas, ID, referencias) y un hook de pre-commit vendrán más adelante.
+  de todos los dispositivos de un nombre (`-K1`). `check_files` comprueba los archivos
+  de un proyecto (`--path`) y nombra cada problema con su archivo y su línea
+  (`archivo:línea: mensaje (tipo)`): archivos que no son JSON válido o contienen ambos
+  lados de un conflicto de fusión (`parse`), ID que no son un número entero formado por
+  un cliente y un contador y claves de un archivo de grupo que no nombran su registro
+  (`malformed_id`), ID usados más de una vez (`duplicate_id`), referencias a secciones,
+  armarios, elementos de armario, plantas, filas de los identificadores de estructura,
+  páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
+  cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
+  archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno y, como
+  `fmt`, solo toma los archivos de un proyecto de esta versión. La comprobación de los
+  archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido

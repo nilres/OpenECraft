@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
 Check-in comment	Sisäänkirjauksen kommentti
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Tarkistaa projektikansion tai jaetun projektin tiedostot ja nimeää jokaisen ongelman tiedostoineen ja riveineen: tiedostot, jotka eivät ole kelvollista JSONia, virheelliset tai kahdesti käytetyt tunnukset, viittaukset objekteihin, joita tiedostoissa ei ole, asiakasnumeron tunnukset ilman sen tiedostoa kansiossa data/clients/ sekä tietueet muussa tiedostossa kuin niiden avaimen tai tunnuksen osoittamassa. Epäonnistuu, jos niitä on
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access on vain OpenECraft-osapalvelimen edessä
 Column mapping {field code: column name} (added to the profile's)	Sarakemääritys {kenttäkoodi: sarakkeen nimi} (lisätään profiilin määritykseen)
 Comment stored in the archive	Arkistoon tallennettava kommentti
@@ -202,6 +203,7 @@ Password of the Vault user	Vault-käyttäjän salasana
 Password of the user	Käyttäjän salasana
 Path of the file in the project (%P of git): its name says how it is merged	Tiedoston polku projektissa (gitin %P): sen nimi määrää, miten se yhdistetään
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Toistaa askelia avoimen projektin simulaatiossa ja palauttaa niiden tulokset ja tilan niiden jälkeen. Ensimmäinen kutsu käynnistää simulaation lepotilasta, jokainen seuraava jatkaa siitä, mihin edellinen päättyi; projektin muutokset näkyvät, kun simulaatio käynnistyy uudelleen
+Problems in the files of the project ({}):\n{}	Ongelmia projektin tiedostoissa ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Tuotteen pääryhmä: Electrical, Fluid, Mechanics tai Process
 Profile whose column mapping is used	Profiili, jonka sarakemääritystä käytetään
 Project database file (JSON)	Projektitietokantatiedosto (JSON)
@@ -352,5 +354,6 @@ wire {} on page {}	johto {} sivulla {}
 {} is no project folder or split project	{} ei ole projektikansio eikä jaettu projekti
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} on page {}	{} sivulla {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}

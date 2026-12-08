@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
 Check scheme file (JSON)	Kontrolskemafil (JSON)
 Check-in comment	Kommentar til indtjekning
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Kontrollerer filerne i en projektmappe eller et opdelt projekt og nævner hvert problem med fil og linje: filer, der ikke er gyldig JSON, ID'er, der er forkerte eller bruges to gange, henvisninger til objekter, som filerne ikke har, ID'er for et klientnummer uden dets fil i data/clients/ og poster i en anden fil end den, som deres nøgle eller ID angiver. Fejler, hvis der er nogen
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står kun foran en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolonnetilknytning {feltkode: kolonnenavn} (føjes til profilens)
 Comment stored in the archive	Kommentar, der gemmes i arkivet
@@ -202,6 +203,7 @@ Password of the Vault user	Vault-brugerens adgangskode
 Password of the user	Brugerens adgangskode
 Path of the file in the project (%P of git): its name says how it is merged	Filens sti i projektet (%P i git): navnet afgør, hvordan den flettes
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Afspiller trin i simuleringen af det åbne projekt og returnerer, hvad de fandt, og tilstanden bagefter. Det første kald starter simuleringen i hvile, hvert følgende fortsætter, hvor det forrige sluttede; ændringer i projektet viser sig, når den starter forfra
+Problems in the files of the project ({}):\n{}	Problemer i projektets filer ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthovedgruppe: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil, hvis kolonnetilknytning bruges
 Project database file (JSON)	Projektdatabasefil (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	ledning {} på side {}
 {} is no project folder or split project	{} er hverken en projektmappe eller et opdelt projekt
 {} is not a device of the circuit	{} er ikke en enhed i kredsløbet
 {} on page {}	{} på side {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen, gem det én gang og kontroller derefter dets filer
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen og gem det én gang, kør derefter fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}

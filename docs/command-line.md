@@ -151,13 +151,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   command line and save it once first. `show_file` prints a file of a project with the
   name after every object ID (device and cable tag, page name, wire number, structure
   identifier), `find_device` the file, the line and the record of a device by its full
-  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). A `check` of the files
-  (schemas, IDs, references) and a pre-commit hook come later.
+  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). `check_files` checks the
+  files of a project (`--path`) and names each problem with its file and line
+  (`file:line: message (kind)`): files that do not parse or hold both sides of a merge
+  conflict (`parse`), IDs that are no whole number of a client and a counter and keys of
+  a group file that do not name their record (`malformed_id`), IDs used more than once
+  (`duplicate_id`), references to sections, enclosures, panel items, building levels,
+  structure identifier rows, pages and records the files do not have
+  (`missing_object`), IDs of a client number without its file in `data/clients/`
+  (`client_without_file`) and records in another file than the one their key or ID
+  names (`wrong_file`). It fails if there are any and, like `fmt`, takes the files of a
+  project of this version. Checking the files against their schemas and a pre-commit
+  hook come later.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **Ids of new objects.** Every computer that edits a split project or project folder

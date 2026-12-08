@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Kontroluje soubory složky projektu nebo rozděleného projektu a uvádí každý problém s jeho souborem a řádkem: soubory, které nejsou platný JSON, chybná nebo dvakrát použitá ID, odkazy na objekty, které soubory nemají, ID čísla klienta bez jeho souboru v data/clients/ a záznamy v jiném souboru, než jaký určuje jejich klíč nebo ID. Selže, pokud nějaké jsou
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu
@@ -202,6 +203,7 @@ Password of the Vault user	Heslo uživatele Vault
 Password of the user	Heslo uživatele
 Path of the file in the project (%P of git): its name says how it is merged	Cesta k souboru v projektu (%P v gitu): jeho název určuje, jak se slučuje
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Přehraje kroky v simulaci otevřeného projektu a vrátí, co zjistily, a stav po nich. První volání spustí simulaci v klidu, každé další pokračuje tam, kde předchozí skončilo; změny projektu se projeví, až se simulace spustí znovu
+Problems in the files of the project ({}):\n{}	Problémy v souborech projektu ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Hlavní skupina produktů: Electrical, Fluid, Mechanics nebo Process
 Profile whose column mapping is used	Profil, jehož mapování sloupců se použije
 Project database file (JSON)	Soubor databáze projektů (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	vodič {} na stránce {}
 {} is no project folder or split project	{} není složka projektu ani rozdělený projekt
 {} is not a device of the circuit	{} není přístrojem obvodu
 {} on page {}	{} na stránce {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak zkontrolujte jeho soubory
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak spusťte fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}

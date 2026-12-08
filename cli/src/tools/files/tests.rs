@@ -340,3 +340,48 @@ fn fmt_takes_a_file_given_twice_once() {
     assert_eq!(out["changed"], json!(["pages/3.json"]), "{out}");
     assert_eq!(std::fs::read(&page).unwrap(), original);
 }
+
+#[test]
+fn check_files_names_each_problem_with_its_file_and_line() {
+    let mut s = session();
+    for (name, file) in [("files-check-folder", "demo.oecproj"), ("files-check-split", "demo.oecp")] {
+        let dir = demo_as(name, file);
+        let path = dir.to_str().unwrap();
+        let out = run(&mut s, "check_files", json!({ "path": path })).unwrap();
+        assert_eq!(out["findings"], json!([]), "{out}");
+        assert!(out["files"].as_u64().unwrap() > 10, "{out}");
+
+        // A page the index names without its file, and a page file that does not parse.
+        let on = OnDisk::named(&dir).unwrap();
+        let index = dir.join(&on.index);
+        let original = std::fs::read(&index).unwrap();
+        let mut v: Value = serde_json::from_slice(&original).unwrap();
+        v["pages"].as_array_mut().unwrap().push(json!("9301"));
+        std::fs::write(&index, storage::canonical(&v).unwrap()).unwrap();
+        let line = String::from_utf8(std::fs::read(&index).unwrap()).unwrap().lines().position(|l| l.contains("9301")).unwrap() + 1;
+        let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+        assert!(err.contains(&format!("{}:{line}: ", on.index)) && err.contains("pages/9301.json") && err.contains("(missing_object)"), "{err}");
+
+        let page = dir.join("pages").join("3.json");
+        let page_original = std::fs::read(&page).unwrap();
+        std::fs::write(&page, b"{\n  \"id\": 3,\n  \"name\"\n}\n").unwrap();
+        let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+        assert!(err.contains("(2)") && err.contains("pages/3.json:3: ") && err.contains("(parse)"), "{err}");
+
+        // Repaired, the files pass again.
+        std::fs::write(&page, page_original).unwrap();
+        std::fs::write(&index, &original).unwrap();
+        run(&mut s, "check_files", json!({ "path": path })).unwrap();
+    }
+}
+
+#[test]
+fn check_files_refuses_a_project_of_an_older_version() {
+    let dir = demo_as("files-check-older", "demo.oecp");
+    let index = dir.join("demo.oecp");
+    let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    v["layout"] = (storage::LAYOUT - 1).into();
+    std::fs::write(&index, serde_json::to_vec(&v).unwrap()).unwrap();
+    let err = run(&mut session(), "check_files", json!({ "path": dir.to_str().unwrap() })).unwrap_err();
+    assert!(err.contains("older version") && err.contains("check its files"), "{err}");
+}

@@ -479,6 +479,7 @@ Document number	Dokumentnummer
 Document reference	Dokumentreferens
 Documentation language	Dokumentationsspråk
 Does not match	Matchar inte
+Does not parse as JSON: {}	Är inte giltig JSON: {}
 Door (front view)	Dörr (frontvy)
 Door and walls	Dörr och väggar
 Door handle and document holder	Dörrhandtag och ritningsficka
@@ -748,6 +749,7 @@ Hinged right, opens outwards	Gångjärn till höger, öppnas utåt
 Hip roof	Valmat tak
 Hold-up time	Hålltid vid nätbortfall
 Holding power	Hålleffekt
+Holds both sides of a merge conflict of git	Innehåller båda sidorna av en sammanslagningskonflikt i git
 Horizontal, above the floor	Horisontell, över golvet
 Horizontal, below the ceiling	Horisontell, under taket
 Horn (NFPA)	Signalhorn (NFPA)
@@ -1103,6 +1105,12 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
+Names enclosure {}, which the files do not have	Nämner skåpet {}, som filerna inte har
+Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
+Names section {}, which the files do not have	Nämner avsnittet {}, som filerna inte har
+Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
+Names {}, which the files do not have	Nämner {}, som filerna inte har
 Network (m)	Nät (m)
 Neutral (N)	Neutralledare (N)
 Neutral and protective conductors identified	Neutral- och skyddsledare märkta
@@ -1865,6 +1873,7 @@ Text file	Textfil
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The DXF file contains nothing that can be imported	DXF-filen innehåller inget som kan importeras
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
 The PLC has no input or output {}	PLC:n har ingen ingång eller utgång {}
@@ -1905,6 +1914,7 @@ The formula ends too early	Formeln slutar för tidigt
 The function definition needs a key and a name	Funktionsdefinitionen behöver en nyckel och ett namn
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
+The key {} is no ID of the form client.counter	Nyckeln {} är inget ID av formen client.counter
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen av de apparater som ritats som {} i planritningar: de står i sina rum som apparatanslutningsdosor
 The last page cannot be deleted	Den sista sidan kan inte tas bort
 The letter code scheme needs a name	Schemat för bokstavskoder behöver ett namn
@@ -1916,13 +1926,17 @@ The netlist has no component {} with connected pins	Nätlistan har ingen kompone
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
 The option needs a name	Alternativet behöver ett namn
+The page has no ID	Sidan har inget ID
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
+The page {} belongs in {}	Sidan {} hör hemma i {}
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
+The part {} belongs in {}	Artikeln {} hör hemma i {}
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
+The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
@@ -1933,6 +1947,8 @@ The project was written by a newer version (file layout {})	Projektet har skrivi
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpstationen inbyggd i två sammanbyggda golvskåp: skensystem, skenor och kabelkanaler, dörrapparater och handtag, filterfläkt, belysning, PE-skena, kabelförskruvningar, en kabelgenomföring, klimatberäkning, kanalfyllnad och 3D-dragning.
+The record of the key {} has the ID {}	Posten för nyckeln {} har ID {}
+The record {} belongs in {}	Posten {} hör hemma i {}
 The reference drawing has no scale	Referensritningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
@@ -2310,6 +2326,7 @@ yellow	gul
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
+{} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -2335,6 +2352,7 @@ yellow	gul
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
+{} objects have IDs of client {}, which has no file {}	{} objekt har ID för klient {}, som saknar filen {}
 {} objects of a kind that is not known	{} objekt av okänt slag
 {} of {} passed	{} av {} godkända
 {} of {} sheets do not fit the drawing area of their page	{} av {} blad får inte plats i sin sidas ritområde

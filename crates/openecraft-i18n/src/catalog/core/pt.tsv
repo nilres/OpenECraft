@@ -479,6 +479,7 @@ Document number	Número do documento
 Document reference	Referência do documento
 Documentation language	Idioma da documentação
 Does not match	Não corresponde
+Does not parse as JSON: {}	Não é JSON válido: {}
 Door (front view)	Porta (vista frontal)
 Door and walls	Porta e paredes
 Door handle and document holder	Manopla da porta e porta-documentos
@@ -748,6 +749,7 @@ Hinged right, opens outwards	Dobradiças à direita, abre para fora
 Hip roof	Telhado de quatro águas
 Hold-up time	Tempo de retenção
 Holding power	Potência de retenção
+Holds both sides of a merge conflict of git	Contém os dois lados de um conflito de mesclagem do git
 Horizontal, above the floor	Horizontal, acima do piso
 Horizontal, below the ceiling	Horizontal, abaixo do teto
 Horn (NFPA)	Buzina (NFPA)
@@ -1103,6 +1105,12 @@ NO contact, on-delay KT (GOST)	Contato NA, retardo na energização KT (GOST)
 NO contact, on-delay TLR (JIS)	Contato NA, retardo na energização TLR (JIS)
 NO contact, timed closing (NFPA)	Contato NA, fechamento temporizado (NFPA)
 Nailboard {}	Gabarito de montagem {}
+Names building level {}, which the files do not have	Nomeia o pavimento {}, que os arquivos não têm
+Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
+Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
+Names section {}, which the files do not have	Nomeia a seção {}, que os arquivos não têm
+Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
+Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Network (m)	Rede (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Condutores neutro e de proteção identificados
@@ -1865,6 +1873,7 @@ Text file	Arquivo de texto
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
+The ID {} ({}) is used more than once	O ID {} ({}) é usado mais de uma vez
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
 The PDF has no pages that can be read	O PDF não tem páginas que possam ser lidas
 The PLC has no input or output {}	O CLP não tem nenhuma entrada ou saída {}
@@ -1905,6 +1914,7 @@ The formula ends too early	A fórmula termina cedo demais
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
 The item is no frame in an opening of a side wall	O item não é um quadro numa abertura de uma parede lateral
+The key {} is no ID of the form client.counter	A chave {} não é um ID da forma client.counter
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	O tipo dos aparelhos desenhados como {} nas plantas baixas: ficam nas suas salas como caixas de ligação de aparelho
 The last page cannot be deleted	A última página não pode ser excluída
 The letter code scheme needs a name	O esquema de códigos de letras precisa de um nome
@@ -1916,13 +1926,17 @@ The netlist has no component {} with connected pins	A netlist não tem nenhum co
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
 The option needs a name	A opção precisa de um nome
+The page has no ID	A página não tem ID
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
+The page {} belongs in {}	A página {} pertence a {}
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
+The part {} belongs in {}	A peça {} pertence a {}
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
+The project does not open: {}	O projeto não abre: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
 The project folder is too large for the daily backup (more than {} MB)	A pasta do projeto é grande demais para o backup diário (mais de {} MB)
@@ -1933,6 +1947,8 @@ The project was written by a newer version (file layout {})	O projeto foi gravad
 The property needs a name	A propriedade precisa de um nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A estação de bombeamento montada em dois painéis de piso em linha: sistema de barramentos, trilhos e canaletas, dispositivos de porta e puxadores, ventilador com filtro, luminária, barra de terra, prensa-cabos, uma passagem de cabos, cálculo de climatização, ocupação das canaletas e roteamento 3D.
+The record of the key {} has the ID {}	O registro da chave {} tem o ID {}
+The record {} belongs in {}	O registro {} pertence a {}
 The reference drawing has no scale	O desenho de referência não tem escala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
 The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
@@ -2310,6 +2326,7 @@ yellow	amarelo
 {} is declared twice	{} está declarado duas vezes
 {} is defined twice	{} está definido duas vezes
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
+{} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
@@ -2335,6 +2352,7 @@ yellow	amarelo
 {} lies outside page {}	{} está fora da página {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais
+{} objects have IDs of client {}, which has no file {}	{} objetos têm IDs do cliente {}, que não tem arquivo {}
 {} objects of a kind that is not known	{} objetos de um tipo desconhecido
 {} of {} passed	{} de {} aprovados
 {} of {} sheets do not fit the drawing area of their page	{} de {} folhas não cabem na área de desenho da sua página

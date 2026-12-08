@@ -462,6 +462,7 @@ Document number	文档编号
 Document reference	文档引用
 Documentation language	文档语言
 Does not match	不匹配
+Does not parse as JSON: {}	不是有效的 JSON：{}
 Door (front view)	柜门（正视图）
 Door and walls	柜门和柜壁
 Door handle and document holder	门把手和图纸袋
@@ -723,6 +724,7 @@ Hinged right, opens outwards	右侧铰链，向外开
 Hip roof	四坡屋顶
 Hold-up time	掉电保持时间
 Holding power	保持功率
+Holds both sides of a merge conflict of git	包含 git 合并冲突的两侧内容
 Horizontal, above the floor	水平，地面以上
 Horizontal, below the ceiling	水平，顶棚以下
 Horn (NFPA)	报警喇叭 (NFPA)
@@ -1054,6 +1056,12 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
+Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
+Names panel item {}, which the files do not have	引用了文件中不存在的机柜部件 {}
+Names section {}, which the files do not have	引用了文件中不存在的分区 {}
+Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
+Names {}, which the files do not have	引用了文件中不存在的 {}
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
@@ -1800,6 +1808,7 @@ Termination (to)	端接（终点）
 Text file	文本文件
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
+The ID {} ({}) is used more than once	ID {}（{}）被多次使用
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -1833,6 +1842,7 @@ The format ended with an error	格式以错误结束
 The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
+The key {} is no ID of the form client.counter	键 {} 不是 client.counter 形式的 ID
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面图中绘制为 {} 的设备的类型：它们在房间中作为设备接线盒
 The last page cannot be deleted	无法删除最后一页
 The letter code scheme needs a name	字母代码方案需要名称
@@ -1842,12 +1852,16 @@ The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
+The page has no ID	页面没有 ID
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
+The page {} belongs in {}	页面 {} 应位于 {}
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
+The part {} belongs in {}	部件 {} 应位于 {}
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
+The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局
@@ -1856,6 +1870,8 @@ The project is in the older file format {}: upgrade it first	该项目为较旧�
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
+The record of the key {} has the ID {}	键 {} 的记录的 ID 为 {}
+The record {} belongs in {}	记录 {} 应位于 {}
 The reference drawing has no scale	参考图纸没有比例
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
 The result of a format needs at least one part	格式的结果至少需要一个部分
@@ -2227,6 +2243,7 @@ yellow	黄色
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
+{} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
@@ -2252,6 +2269,7 @@ yellow	黄色
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
+{} objects have IDs of client {}, which has no file {}	{} 个对象使用客户端 {} 的 ID，但该客户端没有文件 {}
 {} objects of a kind that is not known	{} 个未知类型的对象
 {} of {} passed	{} / {} 通过
 {} of {} sheets do not fit the drawing area of their page	{} / {} 页的图超出页的绘图区域

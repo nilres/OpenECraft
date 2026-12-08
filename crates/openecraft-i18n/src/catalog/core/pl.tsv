@@ -486,6 +486,7 @@ Document number	Numer dokumentu
 Document reference	Odwołanie do dokumentu
 Documentation language	Język dokumentacji
 Does not match	Nie pasuje
+Does not parse as JSON: {}	To nie jest poprawny JSON: {}
 Door (front view)	Drzwi (widok z przodu)
 Door and walls	Drzwi i ściany
 Door handle and document holder	Uchwyt drzwi i kieszeń na dokumentację
@@ -756,6 +757,7 @@ Hinged right, opens outwards	Zawiasy z prawej, otwiera się na zewnątrz
 Hip roof	Dach czterospadowy
 Hold-up time	Czas podtrzymania
 Holding power	Moc trzymania
+Holds both sides of a merge conflict of git	Zawiera obie strony konfliktu scalania git
 Holes	Otwory
 Holes and cutouts {}	Otwory i wycięcia {}
 Horizontal, above the floor	Poziomo, nad podłogą
@@ -1113,6 +1115,12 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
+Names enclosure {}, which the files do not have	Wskazuje szafę {}, której nie ma w plikach
+Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
+Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
+Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
+Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Network (m)	Sieć (m)
 Neutral (N)	Przewód neutralny (N)
 Neutral and protective conductors identified	Przewody neutralne i ochronne oznaczone
@@ -1880,6 +1888,7 @@ Text file	Plik tekstowy
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego, co można zaimportować
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) jest użyte więcej niż raz
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
 The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
@@ -1922,6 +1931,7 @@ The formula ends too early	Formuła kończy się zbyt wcześnie
 The function definition needs a key and a name	Definicja funkcji wymaga klucza i nazwy
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
 The item is no frame in an opening of a side wall	Element nie jest ramką w otworze ściany bocznej
+The key {} is no ID of the form client.counter	Klucz {} nie jest ID w postaci client.counter
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Rodzaj urządzeń narysowanych na rzutach jako {}: stoją w swoich pomieszczeniach jako puszki przyłączeniowe urządzeń
 The last page cannot be deleted	Nie można usunąć ostatniej strony
 The letter code scheme needs a name	System kodów literowych musi mieć nazwę
@@ -1933,13 +1943,17 @@ The netlist has no component {} with connected pins	Lista połączeń nie zawier
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
 The option needs a name	Opcja wymaga nazwy
+The page has no ID	Strona nie ma ID
 The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie
+The page {} belongs in {}	Strona {} należy do {}
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
+The part {} belongs in {}	Część {} należy do {}
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
+The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
@@ -1950,6 +1964,8 @@ The project was written by a newer version (file layout {})	Projekt został zapi
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Przepompownia zabudowana w dwóch szeregowanych szafach stojących: system szyn zbiorczych, szyny i korytka, urządzenia na drzwiach i uchwyty, wentylator z filtrem, oświetlenie, szyna PE, dławnice kablowe, przepust kablowy, obliczenia klimatyzacji, zapełnienie korytek i trasowanie 3D.
+The record of the key {} has the ID {}	Rekord klucza {} ma ID {}
+The record {} belongs in {}	Rekord {} należy do {}
 The reference drawing has no scale	Rysunek referencyjny nie ma skali
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Układ przekaźnikowy z poziomu 2 zabudowany w szafie na dwóch poziomach montażowych: wyłącznik nadprądowy i listwa zaciskowa na płycie montażowej, przekaźnik na płycie na kołkach dystansowych przed nią z własną szyną montażową i korytkiem kablowym, przyciski i lampki w drzwiach; przewody między dwoma poziomami są prowadzone w 3D wokół płyty i podają swoje długości, płyta ma własny plan wierceń, a jej kołki dystansowe są wiercone w płycie montażowej.
 The result of a format needs at least one part	Wynik formatu wymaga co najmniej jednej części
@@ -2328,6 +2344,7 @@ yellow	żółty
 {} is declared twice	{} zadeklarowano dwukrotnie
 {} is defined twice	{} zdefiniowano dwukrotnie
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
+{} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
@@ -2353,6 +2370,7 @@ yellow	żółty
 {} lies outside page {}	{} leży poza stroną {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}
+{} objects have IDs of client {}, which has no file {}	{} obiektów ma ID klienta {}, który nie ma pliku {}
 {} objects of a kind that is not known	Obiekty nieznanego rodzaju: {}
 {} of {} passed	{} z {} pozytywnie
 {} of {} sheets do not fit the drawing area of their page	Arkusze, które nie mieszczą się w obszarze rysunku swojej strony: {} z {}

@@ -29,6 +29,7 @@
 //! project saved before.
 
 pub mod canonical;
+pub mod file_check;
 pub mod folder;
 pub mod graphics;
 pub mod library;

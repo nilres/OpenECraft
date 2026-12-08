@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
 Check scheme file (JSON)	Fișier de schemă de verificare (JSON)
 Check-in comment	Comentariu de check-in
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Verifică fișierele unui dosar de proiect sau ale unui proiect împărțit și numește fiecare problemă cu fișierul și rândul ei: fișiere care nu sunt JSON valid, ID-uri greșite sau folosite de două ori, referințe la obiecte pe care fișierele nu le au, ID-uri ale unui număr de client fără fișierul său în data/clients/ și înregistrări în alt fișier decât cel indicat de cheia sau ID-ul lor. Eșuează dacă există
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stă doar în fața unui server de piese OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Maparea coloanelor {cod câmp: nume coloană} (adăugată la cea a profilului)
 Comment stored in the archive	Comentariu stocat în arhivă
@@ -202,6 +203,7 @@ Password of the Vault user	Parola utilizatorului Vault
 Password of the user	Parola utilizatorului
 Path of the file in the project (%P of git): its name says how it is merged	Calea fișierului în proiect (%P din git): numele lui arată cum este îmbinat
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Redă pași pe simularea proiectului deschis și returnează rezultatul lor și starea de după ei. Primul apel pornește simularea din repaus, fiecare apel următor continuă de unde s-a încheiat ultimul; modificările proiectului apar când simularea pornește din nou
+Problems in the files of the project ({}):\n{}	Probleme în fișierele proiectului ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Grupă principală de produse: Electrical, Fluid, Mechanics sau Process
 Profile whose column mapping is used	Profilul a cărui mapare a coloanelor este folosită
 Project database file (JSON)	Fișierul bazei de date de proiecte (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	conductorul {} pe pagina {}
 {} is no project folder or split project	{} nu este un dosar de proiect și nici un proiect divizat
 {} is not a device of the circuit	{} nu este un dispozitiv al circuitului
 {} on page {}	{} pe pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} a fost scris de o versiune mai veche: deschideți-l cu editorul sau cu linia de comandă, salvați-l o dată, apoi verificați-i fișierele
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} a fost scris de o versiune mai veche: deschideți-l cu editorul sau cu linia de comandă și salvați-l o dată, apoi rulați fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}

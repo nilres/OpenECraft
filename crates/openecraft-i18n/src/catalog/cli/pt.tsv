@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Altera o número de uma peça no servidor de peças
 Check scheme file (JSON)	Arquivo de esquema de verificação (JSON)
 Check-in comment	Comentário de check-in
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Verifica os arquivos de uma pasta de projeto ou de um projeto dividido e nomeia cada problema com seu arquivo e linha: arquivos que não são JSON válido, IDs malformados ou usados duas vezes, referências a objetos que os arquivos não têm, IDs de um número de cliente sem seu arquivo em data/clients/ e registros em outro arquivo que não o nomeado por sua chave ou ID. Falha se houver algum
 Cloudflare Access is only in front of an OpenECraft parts server	O Cloudflare Access só fica na frente de um servidor de peças do OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapeamento de colunas {código do campo: nome da coluna} (acrescentado ao do perfil)
 Comment stored in the archive	Comentário armazenado no arquivo compactado
@@ -202,6 +203,7 @@ Password of the Vault user	Senha do usuário do Vault
 Password of the user	Senha do usuário
 Path of the file in the project (%P of git): its name says how it is merged	Caminho do arquivo no projeto (%P do git): seu nome indica como ele é mesclado
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Executa passos na simulação do projeto aberto e retorna o resultado deles e o estado posterior. A primeira chamada inicia a simulação em repouso, cada chamada seguinte continua de onde a anterior terminou; as alterações do projeto aparecem quando ela é reiniciada
+Problems in the files of the project ({}):\n{}	Problemas nos arquivos do projeto ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Grupo principal de produtos: Electrical, Fluid, Mechanics ou Process
 Profile whose column mapping is used	Perfil cujo mapeamento de colunas é usado
 Project database file (JSON)	Arquivo do banco de dados de projetos (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	fio {} na página {}
 {} is no project folder or split project	{} não é uma pasta de projeto nem um projeto dividido
 {} is not a device of the circuit	{} não é um dispositivo do circuito
 {} on page {}	{} na página {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} foi gravado por uma versão mais antiga: abra-o com o editor ou a linha de comando, salve-o uma vez e depois verifique seus arquivos
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} foi gravado por uma versão mais antiga: abra-o com o editor ou a linha de comando e salve-o uma vez, depois execute fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}

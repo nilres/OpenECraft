@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON, неверные или дважды использованные ID, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоит только перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
 Comment stored in the archive	Комментарий, сохраняемый в архиве
@@ -202,6 +203,7 @@ Password of the Vault user	Пароль пользователя Vault
 Password of the user	Пароль пользователя
 Path of the file in the project (%P of git): its name says how it is merged	Путь к файлу в проекте (%P в git): его имя определяет способ слияния
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Выполняет шаги в симуляции открытого проекта и возвращает их результаты и состояние после них. Первый вызов запускает симуляцию из состояния покоя, каждый следующий продолжает с того места, где закончился предыдущий; изменения проекта учитываются при новом запуске
+Problems in the files of the project ({}):\n{}	Проблемы в файлах проекта ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Основная группа продуктов: Electrical, Fluid, Mechanics или Process
 Profile whose column mapping is used	Профиль, сопоставление столбцов которого используется
 Project database file (JSON)	Файл базы данных проектов (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	провод {} на листе {}
 {} is no project folder or split project	{} не является папкой проекта или разделённым проектом
 {} is not a device of the circuit	{} не является устройством схемы
 {} on page {}	{} на листе {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записан более старой версией: откройте его в редакторе или командной строке, сохраните один раз, затем проверьте его файлы
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записан более старой версией: откройте его в редакторе или в командной строке и сохраните один раз, затем запустите fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}

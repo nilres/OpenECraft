@@ -33,6 +33,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Wijzigt het nummer van een artikel op de artikelserver
 Check scheme file (JSON)	Controleschemabestand (JSON)
 Check-in comment	Opmerking bij inchecken
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	Controleert de bestanden van een projectmap of gesplitst project en noemt elk probleem met zijn bestand en regel: bestanden die geen geldige JSON zijn, ID's die misvormd zijn of twee keer gebruikt worden, verwijzingen naar objecten die de bestanden niet hebben, ID's van een clientnummer zonder zijn bestand in data/clients/ en records in een ander bestand dan het bestand dat hun sleutel of ID noemt. Mislukt als die er zijn
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access staat alleen voor een OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolomtoewijzing {veldcode: kolomnaam} (aanvulling op die van het profiel)
 Comment stored in the archive	In het archief opgeslagen opmerking
@@ -202,6 +203,7 @@ Password of the Vault user	Wachtwoord van de Vault-gebruiker
 Password of the user	Wachtwoord van de gebruiker
 Path of the file in the project (%P of git): its name says how it is merged	Pad van het bestand in het project (%P van git): de naam bepaalt hoe het wordt samengevoegd
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Speelt stappen af op de simulatie van het geopende project en retourneert wat ze opleverden en de toestand daarna. De eerste aanroep start de simulatie in rust, elke volgende gaat verder waar de vorige eindigde; wijzigingen van het project worden zichtbaar wanneer de simulatie opnieuw start
+Problems in the files of the project ({}):\n{}	Problemen in de bestanden van het project ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: Electrical, Fluid, Mechanics of Process
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
@@ -351,5 +353,6 @@ wire {} on page {}	draad {} op pagina {}
 {} is no project folder or split project	{} is geen projectmap en geen gesplitst project
 {} is not a device of the circuit	{} is geen apparaat van de schakeling
 {} on page {}	{} op pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel, sla het één keer op en controleer daarna de bestanden
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel en sla het eenmaal op, voer daarna fmt uit
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

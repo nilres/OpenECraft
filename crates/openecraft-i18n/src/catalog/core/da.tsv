@@ -479,6 +479,7 @@ Document number	Dokumentnummer
 Document reference	Dokumenthenvisning
 Documentation language	Dokumentationssprog
 Does not match	Passer ikke
+Does not parse as JSON: {}	Er ikke gyldig JSON: {}
 Door (front view)	Dør (frontvisning)
 Door and walls	Dør og vægge
 Door handle and document holder	Dørgreb og tegningslomme
@@ -748,6 +749,7 @@ Hinged right, opens outwards	Hængsler til højre, åbner udad
 Hip roof	Valmtag
 Hold-up time	Netudfaldsbrokobling
 Holding power	Holdeeffekt
+Holds both sides of a merge conflict of git	Indeholder begge sider af en flettekonflikt i git
 Horizontal, above the floor	Vandret, over gulvet
 Horizontal, below the ceiling	Vandret, under loftet
 Horn (NFPA)	Horn (NFPA)
@@ -1103,6 +1105,12 @@ NO contact, on-delay KT (GOST)	Sluttekontakt, tiltrækningsforsinket KT (GOST)
 NO contact, on-delay TLR (JIS)	Sluttekontakt, tiltrækningsforsinket TLR (JIS)
 NO contact, timed closing (NFPA)	Sluttekontakt, forsinket lukning (NFPA)
 Nailboard {}	Sømbræt {}
+Names building level {}, which the files do not have	Nævner etagen {}, som filerne ikke har
+Names enclosure {}, which the files do not have	Nævner skabet {}, som filerne ikke har
+Names panel item {}, which the files do not have	Nævner skabsdelen {}, som filerne ikke har
+Names section {}, which the files do not have	Nævner afsnittet {}, som filerne ikke har
+Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
+Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Network (m)	Net (m)
 Neutral (N)	Nulleder (N)
 Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
@@ -1865,6 +1873,7 @@ Text file	Tekstfil
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) bruges mere end én gang
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
 The PLC has no input or output {}	PLC'en har ingen indgang eller udgang {}
@@ -1905,6 +1914,7 @@ The formula ends too early	Formlen slutter for tidligt
 The function definition needs a key and a name	Funktionsdefinitionen skal have en nøgle og et navn
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
 The item is no frame in an opening of a side wall	Elementet er ingen ramme i en åbning i en sidevæg
+The key {} is no ID of the form client.counter	Nøglen {} er intet ID af formen client.counter
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen af de apparater, der er tegnet som {} i plantegninger: de står i deres rum som apparattilslutningsdåser
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
@@ -1916,13 +1926,17 @@ The netlist has no component {} with connected pins	Netlisten har ingen komponen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
 The option needs a name	Optionen skal have et navn
+The page has no ID	Siden har intet ID
 The page needs a number	Siden skal have et nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Siden for {} er fuld: den næste afbryder i dens korrespondanceafbrydning skal tegnes på samme side
+The page {} belongs in {}	Siden {} hører til i {}
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
+The part {} belongs in {}	Varen {} hører til i {}
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
+The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
@@ -1933,6 +1947,8 @@ The project was written by a newer version (file layout {})	Projektet er skrevet
 The property needs a name	Egenskaben skal have et navn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpestationen bygget ind i to sammenbyggede gulvskabe: skinnesystem, skinner og kabelkanaler, dørkomponenter og greb, filterventilator, lys, PE-skinne, kabelforskruninger, en kabelgennemføring, klimaberegning, kanalfyldning og 3D-føring.
+The record of the key {} has the ID {}	Posten for nøglen {} har ID {}
+The record {} belongs in {}	Posten {} hører til i {}
 The reference drawing has no scale	Referencetegningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Relækredsløbet fra niveau 2 indbygget i et skab med to monteringsniveauer: automatsikring og klemrække på monteringspladen, relæet på en plade på afstandsbolte foran den med egen monteringsskinne og kabelkanal, trykknapper og lamper i døren; ledningerne mellem de to niveauer føres i 3D rundt om pladen og giver deres længder, pladen har sit eget boremønster, og dens afstandsbolte bores i monteringspladen.
 The result of a format needs at least one part	Resultatet af et format skal have mindst én del
@@ -2309,6 +2325,7 @@ yellow	gul
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
+{} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
@@ -2334,6 +2351,7 @@ yellow	gul
 {} lies outside page {}	{} ligger uden for side {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringer tilhører elementer, der ikke længere findes
+{} objects have IDs of client {}, which has no file {}	{} objekter har ID'er for klient {}, som ikke har filen {}
 {} objects of a kind that is not known	{} objekter af en ukendt slags
 {} of {} passed	{} af {} godkendt
 {} of {} sheets do not fit the drawing area of their page	{} af {} ark passer ikke i deres sides tegneområde

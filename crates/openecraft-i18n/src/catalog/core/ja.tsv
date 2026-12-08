@@ -467,6 +467,7 @@ Document number	ドキュメント番号
 Document reference	ドキュメント参照
 Documentation language	ドキュメントの言語
 Does not match	一致しません
+Does not parse as JSON: {}	有効な JSON ではありません: {}
 Door (front view)	扉 (正面図)
 Door and walls	扉と壁面
 Door handle and document holder	扉ハンドルと図面ポケット
@@ -729,6 +730,7 @@ Hinged right, opens outwards	右吊り元、外開き
 Hip roof	寄棟屋根
 Hold-up time	停電保持時間
 Holding power	保持電力
+Holds both sides of a merge conflict of git	git のマージ競合の両側を含んでいます
 Horizontal, above the floor	水平、床上
 Horizontal, below the ceiling	水平、天井下
 Horn (NFPA)	ホーン (NFPA)
@@ -1076,6 +1078,12 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
+Names enclosure {}, which the files do not have	ファイルにない盤 {} を参照しています
+Names panel item {}, which the files do not have	ファイルにない盤内部品 {} を参照しています
+Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
+Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
+Names {}, which the files do not have	ファイルにない {} を参照しています
 Network (m)	ネットワーク (m)
 Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
@@ -1826,6 +1834,7 @@ Termination (to)	端末処理（終点）
 Text file	テキストファイル
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
+The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -1859,6 +1868,7 @@ The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
+The key {} is no ID of the form client.counter	キー {} は client.counter 形式の ID ではありません
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The last page cannot be deleted	最後のページは削除できません
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
@@ -1868,12 +1878,16 @@ The loop does not end within a cycle	ループが 1 サイクル内に終了し�
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
 The option needs a name	オプションには名前が必要です
+The page has no ID	ページに ID がありません
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
+The page {} belongs in {}	ページ {} は {} に属します
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
+The part {} belongs in {}	部品 {} は {} に属します
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
+The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
@@ -1882,6 +1896,8 @@ The project is in the older file format {}: upgrade it first	プロジェクト�
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
+The record of the key {} has the ID {}	キー {} のレコードの ID は {} です
+The record {} belongs in {}	レコード {} は {} に属します
 The reference drawing has no scale	参照図面に尺度がありません
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
 The result of a format needs at least one part	書式の結果には少なくとも 1 つの部分が必要です
@@ -2256,6 +2272,7 @@ yellow	黄
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
+{} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
@@ -2281,6 +2298,7 @@ yellow	黄
 {} lies outside page {}	{} はページ {} の外にあります
 {} min {} s	{} 分 {} 秒
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
+{} objects have IDs of client {}, which has no file {}	{} 個のオブジェクトがクライアント {} の ID を持ちますが、ファイル {} がありません
 {} objects of a kind that is not known	不明な種類のオブジェクト {} 個
 {} of {} passed	{} / {} 合格
 {} of {} sheets do not fit the drawing area of their page	{} / {} 枚のシートがページの作図領域に収まりません
