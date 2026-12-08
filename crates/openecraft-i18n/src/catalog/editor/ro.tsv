@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Gruparea disp
 Groups shown	Grupuri afișate
 HEATER=yes	ÎNCĂLZIRE=da
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
+Harness {} cannot be told from another one by its tag: rename it	Cablajul {} nu se deosebește de altul după etichetă: redenumiți-l
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header row	Rând de antet
 Heat map	Hartă termică
@@ -2618,6 +2619,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
 The plastic covers of all panels of the field grids of every enclosure	Capacele din plastic ale tuturor câmpurilor grilelor fiecărei carcase
+The plugin Harnesses is switched off	Pluginul Cablaje este dezactivat
 The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The plugin of wiring is switched off	Pluginul cablării este dezactivat
@@ -2732,6 +2734,8 @@ Undo list	Listă de anulare
 Undo {} steps	Anulare pași: {}
 Unexpected answer of the service: {}	Răspuns neașteptat al serviciului: {}
 Ungroup	Anulare grupare
+Unknown connection	Conexiune necunoscută
+Unknown harness	Cablaj necunoscut
 Unlock all	Deblocare toate
 Unplaced	Neplasate
 Unplaced ({})	Neplasate ({})

@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Seskupit př�
 Groups shown	Zobrazené skupiny
 HEATER=yes	TOPENI=ano
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
+Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header row	Řádek záhlaví
 Heat map	Tepelná mapa
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
 The plugin Check settings is switched off	Zásuvný modul Nastavení kontroly je vypnutý
+The plugin Harnesses is switched off	Zásuvný modul Kabelové svazky je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý
@@ -2733,6 +2735,8 @@ Undo list	Seznam zpět
 Undo {} steps	Vrátit kroky: {}
 Unexpected answer of the service: {}	Neočekávaná odpověď služby: {}
 Ungroup	Zrušit seskupení
+Unknown connection	Neznámé spojení
+Unknown harness	Neznámý svazek
 Unlock all	Odemknout vše
 Unplaced	Neumístěné
 Unplaced ({})	Neumístěné ({})

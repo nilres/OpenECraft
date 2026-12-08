@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Agrupar os di
 Groups shown	Grupos exibidos
 HEATER=yes	AQUECEDOR=sim
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
+Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header row	Linha de cabeçalho
 Heat map	Mapa de calor
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
+The plugin Harnesses is switched off	O plug-in Chicotes está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
@@ -2733,6 +2735,8 @@ Undo list	Lista de desfazer
 Undo {} steps	Desfazer {} passos
 Unexpected answer of the service: {}	Resposta inesperada do serviço: {}
 Ungroup	Desagrupar
+Unknown connection	Conexão desconhecida
+Unknown harness	Chicote desconhecido
 Unlock all	Desbloquear tudo
 Unplaced	Não posicionados
 Unplaced ({})	Não posicionados ({})

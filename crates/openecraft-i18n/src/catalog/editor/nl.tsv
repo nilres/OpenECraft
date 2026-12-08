@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	De apparaten 
 Groups shown	Getoonde groepen
 HEATER=yes	VERWARMING=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
+Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header row	Koprij
 Heat map	Warmtekaart
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
 The plugin Check settings is switched off	De plugin Controle-instellingen is uitgeschakeld
+The plugin Harnesses is switched off	De plugin Kabelbomen is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
@@ -2733,6 +2735,8 @@ Undo list	Ongedaan-maken-lijst
 Undo {} steps	{} stappen ongedaan maken
 Unexpected answer of the service: {}	Onverwacht antwoord van de dienst: {}
 Ungroup	Groepering opheffen
+Unknown connection	Onbekende verbinding
+Unknown harness	Onbekende kabelboom
 Unlock all	Alles ontgrendelen
 Unplaced	Niet geplaatst
 Unplaced ({})	Niet geplaatst ({})

@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Cihazları ti
 Groups shown	Gösterilen gruplar
 HEATER=yes	ISITICI=evet
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
+Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header row	Başlık satırı
 Heat map	Isı haritası
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
 The plugin Check settings is switched off	Kontrol ayarları eklentisi kapalı
+The plugin Harnesses is switched off	Kablo demetleri eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı
@@ -2733,6 +2735,8 @@ Undo list	Geri alma listesi
 Undo {} steps	{} adımı geri al
 Unexpected answer of the service: {}	Hizmetten beklenmeyen yanıt: {}
 Ungroup	Gruplamayı kaldır
+Unknown connection	Bilinmeyen bağlantı
+Unknown harness	Bilinmeyen kablo demeti
 Unlock all	Tümünün kilidini aç
 Unplaced	Yerleştirilmemiş
 Unplaced ({})	Yerleştirilmemiş ({})

@@ -1027,6 +1027,7 @@ Group the devices by their type (%, the type number of their part)	デバイス�
 Groups shown	表示するグループ
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
+Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header row	ヘッダー行
 Heat map	ヒートマップ
@@ -2575,6 +2576,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
+The plugin Harnesses is switched off	ハーネスのプラグインはオフです
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています
@@ -2689,6 +2691,8 @@ Undo list	元に戻す一覧
 Undo {} steps	{} ステップ元に戻す
 Unexpected answer of the service: {}	サービスからの予期しない回答: {}
 Ungroup	グループ解除
+Unknown connection	不明な接続
+Unknown harness	不明なハーネス
 Unlock all	すべてロック解除
 Unplaced	未配置
 Unplaced ({})	未配置 ({})

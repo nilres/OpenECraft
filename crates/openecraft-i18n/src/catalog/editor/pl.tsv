@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Grupuj urząd
 Groups shown	Wyświetlane grupy
 HEATER=yes	GRZALKA=tak
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
+Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie można odróżnić od innej po oznaczeniu: zmień jej nazwę
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header row	Wiersz nagłówka
 Heat map	Mapa cieplna
@@ -2620,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
 The plugin Check settings is switched off	Wtyczka Ustawienia kontroli jest wyłączona
+The plugin Harnesses is switched off	Wtyczka Wiązki przewodów jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona
@@ -2735,6 +2737,8 @@ Undo list	Lista cofania
 Undo {} steps	Cofnij kroki: {}
 Unexpected answer of the service: {}	Nieoczekiwana odpowiedź usługi: {}
 Ungroup	Rozgrupuj
+Unknown connection	Nieznane połączenie
+Unknown harness	Nieznana wiązka
 Unlock all	Odblokuj wszystko
 Unplaced	Nieumieszczone
 Unplaced ({})	Nieumieszczone ({})

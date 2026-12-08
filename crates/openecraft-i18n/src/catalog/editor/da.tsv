@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Gruppér enhe
 Groups shown	Viste grupper
 HEATER=yes	VARMER=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
+Harness {} cannot be told from another one by its tag: rename it	Ledningsnettet {} kan ikke kendes fra et andet på sin mærkning: omdøb det
 Head (CPU / coupler)	Hoved (CPU / kobler)
 Header row	Overskriftsrække
 Heat map	Varmekort
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
 The plugin Check settings is switched off	Pluginet Kontrolindstillinger er slået fra
+The plugin Harnesses is switched off	Pluginet Ledningsnet er slået fra
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The plugin of wiring is switched off	Ledningsføringens plugin er slået fra
@@ -2733,6 +2735,8 @@ Undo list	Fortryd-liste
 Undo {} steps	Fortryd {} trin
 Unexpected answer of the service: {}	Uventet svar fra tjenesten: {}
 Ungroup	Opdel gruppe
+Unknown connection	Ukendt forbindelse
+Unknown harness	Ukendt ledningsnet
 Unlock all	Lås alle op
 Unplaced	Ikke placeret
 Unplaced ({})	Ikke placeret ({})

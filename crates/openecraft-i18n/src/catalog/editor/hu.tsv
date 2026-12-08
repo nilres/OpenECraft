@@ -1042,6 +1042,7 @@ Group the devices by their type (%, the type number of their part)	Készülékek
 Groups shown	Megjelenített csoportok
 HEATER=yes	FUTES=igen
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
+Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header row	Fejlécsor
 Heat map	Hőtérkép
@@ -2618,6 +2619,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
+The plugin Harnesses is switched off	A Kábelkötegek bővítmény ki van kapcsolva
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
@@ -2732,6 +2734,8 @@ Undo list	Visszavonási lista
 Undo {} steps	Visszavonandó lépések: {}
 Unexpected answer of the service: {}	A szolgáltatás váratlan válasza: {}
 Ungroup	Csoportosítás megszüntetése
+Unknown connection	Ismeretlen kapcsolat
+Unknown harness	Ismeretlen kábelköteg
 Unlock all	Összes zárolásának feloldása
 Unplaced	Nincs elhelyezve
 Unplaced ({})	Nincs elhelyezve ({})

@@ -37,7 +37,6 @@ crates/openecraft-api/src/host.rs 2
 crates/openecraft-model/src/history.rs 1
 crates/openecraft-panes/src/app/compare_ui.rs 3
 crates/openecraft-panes/src/app/find_ui.rs 1
-crates/openecraft-panes/src/app/harness_ui.rs 7
 crates/openecraft-panes/src/app/inspection_ui.rs 1
 crates/openecraft-panes/src/app/languages_ui.rs 3
 crates/openecraft-panes/src/app/potentials_ui.rs 1
@@ -63,7 +62,6 @@ openecraft/src/app/drawing_ui.rs 24
 openecraft/src/app/engineering.rs 16
 openecraft/src/app/field_ui.rs 24
 openecraft/src/app/files.rs 19
-openecraft/src/app/harness_ui.rs 1
 openecraft/src/app/insert_center_ui.rs 5
 openecraft/src/app/integration_ui.rs 5
 openecraft/src/app/layout_panes.rs 8

@@ -1,0 +1,2 @@
+- **Harness commands in the pane:** *Store for editing*, *Derive again*, adding a protection or a fixing and removing one run the harness plugin's commands and are greyed out, saying why, when that plugin is switched off; a harness that shares its tag with another one, or whose tag has blanks around it, cannot be stored or dropped from the pane any more (the commands find a harness by its tag) and the pane says why and changes nothing.
+- A harness length or a topology position that is not a number no longer stops the edits of the harness pane.

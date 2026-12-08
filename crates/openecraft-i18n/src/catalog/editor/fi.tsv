@@ -1053,6 +1053,7 @@ Group the devices by their type (%, the type number of their part)	Ryhmittele la
 Groups shown	Näytettävät ryhmät
 HEATER=yes	LÄMMITIN=kyllä
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
+Harness {} cannot be told from another one by its tag: rename it	Johtosarjaa {} ei voi erottaa toisesta tunnuksen perusteella: nimeä se uudelleen
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header row	Otsikkorivi
 Heat map	Lämpökartta
@@ -2648,6 +2649,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin Harnesses is switched off	Johtosarjat-liitännäinen on poissa käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä
@@ -2774,6 +2776,8 @@ Undo list	Kumoamisluettelo
 Undo {} steps	Kumoa vaiheita: {}
 Unexpected answer of the service: {}	Palvelun odottamaton vastaus: {}
 Ungroup	Pura ryhmittely
+Unknown connection	Tuntematon liitäntä
+Unknown harness	Tuntematon johtosarja
 Unlock all	Avaa kaikkien lukitus
 Unplaced	Sijoittamattomat
 Unplaced ({})	Sijoittamattomat ({})

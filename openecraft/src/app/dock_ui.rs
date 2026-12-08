@@ -279,8 +279,11 @@ impl App {
             T::PlcHardware => self.plc_hw_pane(ui),
             T::Macros => self.macros_pane(ui),
             T::Harnesses => {
-                let mut out = super::harness_ui::harness_pane(&mut self.session, &mut self.harness_ui, ui);
+                let mut out = super::harness_ui::harness_pane(&mut self.session, &self.plugins, &mut self.harness_ui, ui);
                 let ctx = ui.ctx().clone();
+                for e in out.errors.drain(..) {
+                    self.notify_error(&ctx, e);
+                }
                 if out.report {
                     self.report_kind = openecraft_core::model::ReportKind::HarnessData.into();
                     self.show_reports = true;

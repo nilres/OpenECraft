@@ -1025,6 +1025,7 @@ Group the devices by their type (%, the type number of their part)	유형별로 
 Groups shown	표시되는 그룹
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
+Harness {} cannot be told from another one by its tag: rename it	하네스 {}은(는) 태그로 다른 하네스와 구별할 수 없습니다. 이름을 바꾸세요
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header row	머리글 행
 Heat map	열 지도
@@ -2572,6 +2573,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
 The plastic covers of all panels of the field grids of every enclosure	모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
+The plugin Harnesses is switched off	하네스 플러그인이 꺼져 있습니다
 The plugin of process engineering is switched off	프로세스 엔지니어링 플러그인이 꺼져 있습니다
 The plugin of the simulation is switched off	시뮬레이션 플러그인이 꺼져 있습니다
 The plugin of wiring is switched off	배선 작업 플러그인이 꺼져 있습니다
@@ -2685,6 +2687,8 @@ Undo list	실행 취소 목록
 Undo {} steps	{}단계 실행 취소
 Unexpected answer of the service: {}	서비스의 예기치 않은 응답: {}
 Ungroup	그룹 해제
+Unknown connection	알 수 없는 연결
+Unknown harness	알 수 없는 하네스
 Unlock all	모두 잠금 해제
 Unplaced	배치되지 않음
 Unplaced ({})	배치되지 않음 ({})

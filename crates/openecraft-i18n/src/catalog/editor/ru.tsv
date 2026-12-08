@@ -1041,6 +1041,7 @@ Group the devices by their type (%, the type number of their part)	Группи�
 Groups shown	Показанные группы
 HEATER=yes	НАГРЕВАТЕЛЬ=да
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
+Harness {} cannot be told from another one by its tag: rename it	Жгут {} нельзя отличить от другого по обозначению: переименуйте его
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header row	Строка заголовка
 Heat map	Тепловая карта
@@ -2618,6 +2619,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
 The plugin Check settings is switched off	Плагин «Настройки проверки» отключён
+The plugin Harnesses is switched off	Плагин «Жгуты» отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён
@@ -2732,6 +2734,8 @@ Undo list	Список отмены
 Undo {} steps	Отменить шагов: {}
 Unexpected answer of the service: {}	Неожиданный ответ службы: {}
 Ungroup	Разгруппировать
+Unknown connection	Неизвестное соединение
+Unknown harness	Неизвестный жгут
 Unlock all	Разблокировать все
 Unplaced	Неразмещённые
 Unplaced ({})	Неразмещённые ({})

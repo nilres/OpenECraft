@@ -98,6 +98,7 @@ macro_rules! project_fields {
             pub fn same(&self, other: &FieldValue) -> bool {
                 match (self, other) {
                     (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
+                    (FieldValue::harnesses(a), FieldValue::harnesses(b)) => harness::Harness::same_list(a, b),
                     (FieldValue::forms(a), FieldValue::forms(b)) => a.same(b),
                     _ => self == other,
                 }
@@ -107,6 +108,9 @@ macro_rules! project_fields {
                 // A cable length or a frame measure that is not a number is never `==` to itself.
                 if let FieldValue::cables(v) = self {
                     return Cable::same_list(&p.cables, v);
+                }
+                if let FieldValue::harnesses(v) = self {
+                    return harness::Harness::same_list(&p.harnesses, v);
                 }
                 if let FieldValue::forms(v) = self {
                     return p.forms.same(v);
@@ -146,6 +150,7 @@ macro_rules! project_fields {
 fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
     match f {
         "cables" => Cable::same_list(&a.cables, &b.cables),
+        "harnesses" => harness::Harness::same_list(&a.harnesses, &b.harnesses),
         "forms" => a.forms.same(&b.forms),
         _ => false,
     }
