@@ -1,6 +1,7 @@
 use super::*;
 // uses of the module
 use crate::session::Session;
+use openecraft_panes::app::keep_refusal;
 use openecraft_core::project_templates::{TemplateFormula, TemplateParameter};
 
 #[test]
@@ -145,4 +146,34 @@ fn a_click_commits_the_typing_before_it_as_a_step_of_its_own() {
     assert_eq!(session.history.rev, rev + 2);
     session.undo();
     assert_eq!(session.prj.template.description, "typed");
+}
+
+#[test]
+fn a_refusal_stays_on_top_of_the_pane_through_idle_frames_until_the_user_acts() {
+    let mut session = parametric();
+    let ctx = egui::Context::default();
+    let shown = |ctx: &egui::Context| ctx.data(|d| d.get_temp::<String>(egui::Id::unique(ERROR_KEY)));
+    let refusal = template_step(&mut session, Step::DeleteParameter(0, "CURRENT".into())).unwrap_err();
+    keep_refusal(&ctx, ERROR_KEY, Some(refusal.clone()), true);
+    for n in 0..3 {
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 900.))), time: Some(f64::from(n) * 0.1), ..Default::default() }, |ui| {
+            template_pane(&mut session, ui);
+        })
+        .drop_without_applying_deltas();
+        assert_eq!(shown(&ctx), Some(refusal.clone()), "frame {n}");
+    }
+    keep_refusal(&ctx, ERROR_KEY, None, true);
+    assert_eq!(shown(&ctx), None);
+}
+
+#[test]
+fn typing_in_the_template_sets_the_template_field_and_not_the_pages() {
+    let mut session = parametric();
+    let mut d = draft(&session);
+    d.template.name = "Only the name".into();
+    open_template(&mut session, d).unwrap();
+    session.commit(true);
+    let entry = session.history.log().entries().last().unwrap();
+    assert!(entry.txn.ops.iter().all(|op| matches!(op, openecraft_core::engine::Op::Typed(openecraft_core::engine::TypedOp::SetField { .. }))));
+    assert_eq!(entry.txn.ops.len(), 1);
 }

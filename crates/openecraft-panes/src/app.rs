@@ -349,6 +349,33 @@ pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Proje
     })
 }
 
+/// Why a click on a row that no longer holds what the pane showed does nothing.
+pub fn stale_list() -> &'static str {
+    tr("The list changed since it was shown; nothing was changed.")
+}
+
+/// Shows the refusal kept under `key` (see [`keep_refusal`]) on top of a pane.
+pub fn show_refusal(ui: &mut egui::Ui, key: &str) {
+    if let Some(error) = ui.data(|d| d.get_temp::<String>(egui::Id::unique(key))) {
+        ui.colored_label(crate::style::error(), error);
+    }
+}
+
+/// Keeps the refusal `error` of this frame under `key` for the next frames. It stays until the user does something
+/// new (`acted`: a click ran or typing was applied), so an idle repaint does not erase it.
+pub fn keep_refusal(ctx: &egui::Context, key: &str, error: Option<String>, acted: bool) {
+    let id = egui::Id::unique(key);
+    match error {
+        Some(e) => {
+            ctx.data_mut(|d| d.insert_temp(id, e));
+        }
+        None if acted => {
+            ctx.data_mut(|d| d.remove_temp::<String>(id));
+        }
+        None => {}
+    }
+}
+
 /// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)
 /// otherwise.
 pub fn counted(n: usize, one: &str, many: String) -> String {

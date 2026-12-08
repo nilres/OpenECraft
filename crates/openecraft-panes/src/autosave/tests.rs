@@ -282,3 +282,16 @@ fn nothing_to_link_writes_nothing_and_leaves_an_open_edit_open() {
     assert!(session.has_open_ops());
     assert_eq!(session.history.rev, rev);
 }
+
+#[test]
+fn a_cable_length_that_is_not_a_number_does_not_count_as_a_change_of_the_link() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = named("nan");
+    prj.cables.push(openecraft_core::model::Cable { tag: "-W1".into(), length: f32::NAN, ..Default::default() });
+    let mut session = Session::new(prj, None);
+    let rev = session.history.rev;
+    session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::wire_colors(session.prj.wire_colors), FieldValue::wire_colors(!session.prj.wire_colors)))]).unwrap();
+    assert!(!arrived("nan-open").poll(&mut session, &mut PartsDb::default()));
+    assert!(session.has_open_ops(), "the typing is not cut into two steps");
+    assert_eq!(session.history.rev, rev);
+}

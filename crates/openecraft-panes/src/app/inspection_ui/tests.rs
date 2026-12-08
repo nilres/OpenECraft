@@ -97,14 +97,6 @@ fn a_change_that_is_refused_changes_nothing_and_records_no_step() {
 }
 
 #[test]
-fn a_circuit_or_source_the_report_does_not_show_is_refused() {
-    let (mut session, report) = demo();
-    refused(&mut session, |s| inspection_step(s, &report, "Ann", Change::Circuit("-NOPE".into(), Field::Continuity, "0,2".into())));
-    refused(&mut session, |s| inspection_step(s, &report, "Ann", Change::Source("-NOPE".into(), SourceField::Measure, "SELV".into())));
-    assert!(session.prj.inspection.results.iter().all(|r| r.circuit != "-NOPE"));
-}
-
-#[test]
 fn a_refused_change_shows_its_reason_and_the_others_are_taken_over() {
     let (mut session, report) = demo();
     let mut st = InspectionUi::default();

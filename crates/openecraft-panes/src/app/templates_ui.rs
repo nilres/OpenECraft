@@ -4,10 +4,10 @@
 //! saving the project as a template and the Template pane (name, parameters, formulas
 //! and the conditions of the pages).
 
-use super::edit_copy;
+use super::{edit_copy, keep_refusal, show_refusal, stale_list};
 use crate::session::Session;
 use egui::RichText;
-use openecraft_core::engine::{self, Op};
+use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates, TemplateFormula, TemplateParameter};
 use openecraft_i18n::tr;
@@ -60,6 +60,9 @@ pub fn folder() -> Option<PathBuf> {
     openecraft_client::places::templates_dir()
 }
 
+/// Where the pane keeps the reason of a refused click.
+pub const ERROR_KEY: &str = "template_error";
+
 /// A click of the pane that adds or removes a row: one undo step each.
 pub enum Step {
     /// A new parameter, named after the number of the parameters.
@@ -82,10 +85,7 @@ pub struct Draft {
 /// edit a copy that becomes an edit of the session while it is typed (one undo step when the typing ends); the
 /// clicks that add or remove a row are steps of their own, a refused one shows its reason on top of the pane.
 pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
-    let error_id = ui.make_persistent_id("template_error");
-    if let Some(error) = ui.data(|d| d.get_temp::<String>(error_id)) {
-        ui.colored_label(crate::style::error(), error);
-    }
+    show_refusal(ui, ERROR_KEY);
     let defaults: BTreeMap<String, String> = templates::values(&session.prj.template, &BTreeMap::new()).unwrap_or_default().into_iter().collect();
     let problems = templates::problems(&session.prj);
     let (name_hint, mut steps) = (session.prj.info.name.clone(), Vec::new());
@@ -167,20 +167,15 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
         ui.colored_label(crate::style::lock(), p);
     }
     let save = icons::text_button(ui, Icon::Template, tr("Save as project template…")).clicked();
+    let writes = session.prj.writes();
     let mut error = open_template(session, prj).err();
+    let acted = !steps.is_empty() || session.prj.writes() != writes;
     for step in steps {
         if let Err(e) = template_step(session, step) {
             error = Some(e);
         }
     }
-    match error {
-        Some(e) => {
-            ui.data_mut(|d| d.insert_temp(error_id, e));
-        }
-        None => {
-            ui.data_mut(|d| d.remove_temp::<String>(error_id));
-        }
-    }
+    keep_refusal(ui.ctx(), ERROR_KEY, error, acted);
     save
 }
 
@@ -189,23 +184,27 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
 pub fn open_template(session: &mut Session, after: Draft) -> Result<(), String> {
     let prj: &Project = &session.prj;
     let conditions_changed = prj.pages.len() != after.conditions.len() || prj.pages.iter().zip(&after.conditions).any(|(p, c)| p.condition != *c);
-    if after.template == prj.template && !conditions_changed {
-        return Ok(());
+    let mut ops = Vec::new();
+    if after.template != prj.template {
+        ops.push(TypedOp::set_field(FieldValue::template(prj.template.clone()), FieldValue::template(after.template)));
     }
-    // Made from the project's own fields; the pages are set by their ids (old files may repeat them).
-    let mut next = prj.clone();
-    next.template = after.template;
     if conditions_changed {
+        // Only here the project is copied: the conditions are page fields, set by the pages' ids (old files may repeat them).
+        let mut next = prj.clone();
         for (pg, c) in next.pages.iter_mut().zip(after.conditions) {
             pg.condition = c;
         }
+        ops.extend(engine::diff(prj, &next));
     }
-    session.apply_ops(engine::diff(prj, &next).into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
 }
 
 /// Runs the click `step` as one undo step (an edit still open is committed first); a refused one changes nothing.
 pub fn template_step(session: &mut Session, step: Step) -> Result<(), String> {
-    let stale = || Err(tr("The list changed since it was shown; nothing was changed.").to_string());
+    let stale = || Err(stale_list().to_string());
     match step {
         Step::AddParameter => edit_copy(session, "add_template_parameter", |prj| {
             let n = prj.template.parameters.len() + 1;

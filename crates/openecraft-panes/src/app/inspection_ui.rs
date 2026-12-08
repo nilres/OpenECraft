@@ -127,15 +127,10 @@ pub fn apply_inspection(session: &mut Session, st: &mut InspectionUi, user: &str
     st.error = result.err();
 }
 
-/// Runs one change as one undo step (an edit still open is committed first). A circuit or source the report
-/// does not show (the list changed since it was drawn), a refused value or a signature without an inspector
-/// (`who`) gives the reason and changes nothing.
+/// Runs one change as one undo step (an edit still open is committed first). A refused value or a signature
+/// without an inspector (`who`) gives the reason and changes nothing. The circuits and sources are those of the
+/// report drawn in the same frame, nothing writes in between, so no row can be stale here.
 pub fn inspection_step(session: &mut Session, report: &Report, who: &str, change: Change) -> Result<(), String> {
-    match &change {
-        Change::Circuit(circuit, ..) if !report.circuits.iter().any(|c| c.circuit == *circuit) => return Err(tr("The list changed since it was shown; nothing was changed.").to_string()),
-        Change::Source(device, ..) if !report.sources.iter().any(|s| s.device == *device) => return Err(tr("The list changed since it was shown; nothing was changed.").to_string()),
-        _ => {}
-    }
     edit_copy(session, "edit_inspection", |prj| {
         match change {
             Change::Header(key, value) => insp::set_header(prj, &key, &value).map(|_| ()),

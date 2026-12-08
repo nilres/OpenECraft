@@ -5,7 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::tr;
 use crate::session::Session;
-use super::edit_copy;
+use super::{edit_copy, keep_refusal, show_refusal, stale_list};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::potentials::{self, PotentialDef, PotentialKind, Preset, Source, WireProps};
 use egui::{Color32, RichText};
@@ -86,6 +86,9 @@ pub struct Draft {
     pub wire_defaults: potentials::WireDefaults,
 }
 
+/// Where the pane keeps the reason of a refused click.
+pub const ERROR_KEY: &str = "potentials_error";
+
 /// A click of the pane that changes the list: one undo step each.
 pub enum Step {
     /// A new potential, named after the number of the potentials.
@@ -100,10 +103,7 @@ pub enum Step {
 /// becomes an edit of the session while it is typed (one undo step when the typing ends); the clicks that
 /// change the list are steps of their own, a refused one shows its reason on top of the pane.
 pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
-    let error_id = ui.make_persistent_id("potentials_error");
-    if let Some(error) = ui.data(|d| d.get_temp::<String>(error_id)) {
-        ui.colored_label(crate::style::error(), error);
-    }
+    show_refusal(ui, ERROR_KEY);
     let mut wires: HashMap<&str, usize> = HashMap::new();
     for net in session.analysis.netlist.nets.iter().filter(|n| n.named) {
         *wires.entry(net.name.as_str()).or_default() += net.wires.len();
@@ -167,20 +167,15 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
         });
     });
+    let writes = session.prj.writes();
     let mut error = open_potentials(session, prj).err();
+    let acted = !steps.is_empty() || session.prj.writes() != writes;
     for step in steps {
         if let Err(e) = potentials_step(session, step) {
             error = Some(e);
         }
     }
-    match error {
-        Some(e) => {
-            ui.data_mut(|d| d.insert_temp(error_id, e));
-        }
-        None => {
-            ui.data_mut(|d| d.remove_temp::<String>(error_id));
-        }
-    }
+    keep_refusal(ui.ctx(), ERROR_KEY, error, acted);
     overview
 }
 
@@ -214,7 +209,7 @@ pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> 
             }
             Step::Remove(i, name) => {
                 if prj.potentials.get(i).is_none_or(|d| d.name != name) {
-                    return Err(tr("The list changed since it was shown; nothing was changed.").to_string());
+                    return Err(stale_list().to_string());
                 }
                 prj.potentials.remove(i);
             }
