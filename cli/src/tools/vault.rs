@@ -9,6 +9,7 @@ use crate::vault::Origin;
 use openecraft_api::builtin::integration::connector;
 use openecraft_client::vault::{item_records, Entry, Target, Upload, ROOT};
 use openecraft_core::archive;
+use openecraft_core::model::Project;
 use openecraft_integration::integration;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -243,40 +244,42 @@ fn project_stem(s: &Session) -> String {
 }
 
 /// Content and default file name of what `vault_upload` puts into the vault.
-fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<u8>, String), String> {
+fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<u8>, String, Option<Project>), String> {
     if let Some(path) = a.str("path") {
         let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-        return Ok((bytes, path.rsplit(['/', '\\']).next().unwrap_or(path).to_string()));
+        return Ok((bytes, path.rsplit(['/', '\\']).next().unwrap_or(path).to_string(), None));
     }
     let stem = project_stem(s);
     if let Some(format) = a.str("format") {
         let ext = s.plugins.exporter(format).map(|e| e.extension.clone()).ok_or_else(|| tr_fmt!("Unknown format: {}", format))?;
         let default = format!("{stem}.{ext}");
         let out = super::output::export_content(s, a, Some(name.unwrap_or(&default)))?;
-        return Ok((out.into_bytes(), default));
+        return Ok((out.into_bytes(), default, None));
     }
     if a.str("connector").is_some() {
         let an = s.analysis()?;
         if a.req("connector") == "exchange" {
-            return Ok((integration::exchange(s.project()?, &an).into_bytes(), format!("{stem}_exchange.json")));
+            return Ok((integration::exchange(s.project()?, &an).into_bytes(), format!("{stem}_exchange.json"), None));
         }
         let c = connector(a)?;
-        let text = edit_copy(s, "vault_upload", |prj| Ok(integration::export(prj, &an, c, "")))?;
-        return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension)));
+        // The baseline the export notes is part of the project only once the file is in the vault.
+        let mut exported = s.project()?.clone();
+        let text = integration::export(&mut exported, &an, c, "");
+        return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension), Some(exported)));
     }
     let prj = s.project()?;
     let default = match &s.vault.origin {
         Some(o) => o.name.clone(),
         None => format!("{stem}.oec"),
     };
-    Ok((prj.to_json().into_bytes(), default))
+    Ok((prj.to_json().into_bytes(), default, None))
 }
 
 fn upload(s: &mut Session, a: &Args) -> Result<Value, String> {
     s.vault.connected()?;
     let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
     let project = a.str("path").is_none() && a.str("format").is_none() && a.str("connector").is_none();
-    let (data, default) = upload_content(s, a, name)?;
+    let (data, default, exported) = upload_content(s, a, name)?;
     let target = match (a.str("file"), a.str("folder")) {
         (Some(file), _) => Target::File(file.trim().to_string()),
         (None, Some(folder)) => Target::Folder(folder.trim().to_string()),
@@ -294,6 +297,12 @@ fn upload(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut job = Upload::new(s.vault.endpoint.clone(), target.clone(), &name, data, a.str("comment").unwrap_or_default());
     job.keep_checked_out = a.flag("keep_checked_out");
     let done = s.vault.upload(job)?;
+    if let Some(exported) = exported {
+        edit_copy(s, "vault_upload", |prj| {
+            *prj = exported;
+            Ok(())
+        })?;
+    }
     let v = &done.version;
     if project {
         let folder = match target {

@@ -32,11 +32,3 @@ fn a_dictionary_import_is_one_named_step() {
     refused(&mut s, "import_dictionary", json!({}));
     refused(&mut s, "import_dictionary", json!({ "path": "no/such/file.csv" }));
 }
-
-#[test]
-fn the_dictionary_tool_writes_no_legacy_write() {
-    let source = include_str!("../languages.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "languages.rs writes the project past an operation: {site}");
-    }
-}

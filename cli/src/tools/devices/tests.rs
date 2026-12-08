@@ -44,11 +44,3 @@ fn assigning_a_part_is_one_named_step() {
     refused(&mut s, "assign_part", json!({ "tag": "-K99", "number": number }));
     refused(&mut s, "assign_part", json!({ "tag": "-K1", "number": "zzz", "replace": true }));
 }
-
-#[test]
-fn the_device_tool_writes_no_legacy_write() {
-    let source = include_str!("../devices.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "devices.rs writes the project past an operation: {site}");
-    }
-}

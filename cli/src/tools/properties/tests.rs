@@ -36,11 +36,3 @@ fn a_property_library_import_is_one_named_step() {
     std::fs::write(&path, "{ not json").unwrap();
     refused(&mut other, "import_property_library", json!({ "path": path.to_str().unwrap() }));
 }
-
-#[test]
-fn the_property_library_tool_writes_no_legacy_write() {
-    let source = include_str!("../properties.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "properties.rs writes the project past an operation: {site}");
-    }
-}

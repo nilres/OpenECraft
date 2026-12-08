@@ -101,8 +101,18 @@ fn export(s: &mut Session, a: &Args) -> Result<Value, String> {
         return write_or_return(a, integration::exchange(s.project()?, &an));
     }
     let c = connector(a)?;
-    // The export notes what it exported as the baseline of later imports; a file that cannot be written takes it back.
-    edit_copy(s, "integration_export", |prj| write_or_return(a, integration::export(prj, &an, c, a.str("date").unwrap_or_default())))
+    // The export notes what it exported as the baseline of later imports. A file that cannot be written takes the step back
+    // (nothing is recorded); a step that is refused after the file was written takes the new file back.
+    let written = std::cell::Cell::new(false);
+    let done = edit_copy(s, "integration_export", |prj| {
+        let out = write_or_return(a, integration::export(prj, &an, c, a.str("date").unwrap_or_default()))?;
+        written.set(a.str("path").is_some());
+        Ok(out)
+    });
+    if let (Err(_), true, Some(path)) = (&done, written.get(), a.str("path")) {
+        _ = std::fs::remove_file(path);
+    }
+    done
 }
 
 pub(super) fn change_json(c: &Change) -> Value {

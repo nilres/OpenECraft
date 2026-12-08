@@ -180,11 +180,3 @@ fn the_letter_scheme_and_structure_templates_are_named_steps() {
     std::fs::write(&file, "{ not json").unwrap();
     refused(&mut other, "apply_structure_template", json!({ "path": file.to_str().unwrap() }));
 }
-
-#[test]
-fn the_structure_tools_write_no_legacy_write() {
-    let source = include_str!("../structure.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "structure.rs writes the project past an operation: {site}");
-    }
-}

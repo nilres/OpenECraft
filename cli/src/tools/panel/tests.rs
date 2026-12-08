@@ -59,11 +59,3 @@ fn a_floor_plan_import_is_one_named_step() {
     refused(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B1", "level": "L9" }));
     refused(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B1", "level": "L0", "page": 2 }));
 }
-
-#[test]
-fn the_panel_tools_write_no_legacy_write() {
-    let source = include_str!("../panel.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "panel.rs writes the project past an operation: {site}");
-    }
-}

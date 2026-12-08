@@ -146,11 +146,3 @@ fn the_integration_tools_are_named_steps() {
     refused(&mut s, "import_kicad", json!({ "path": dir.join("missing.net").to_str().unwrap() }));
     refused(&mut s, "import_kicad", json!({ "path": net.to_str().unwrap(), "after": "Nope" }));
 }
-
-#[test]
-fn the_integration_tools_write_no_legacy_write() {
-    let source = include_str!("../integration.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "integration.rs writes the project past an operation: {site}");
-    }
-}

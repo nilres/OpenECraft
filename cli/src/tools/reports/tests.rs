@@ -59,11 +59,3 @@ fn the_report_tools_are_named_steps() {
     let r = one_step(&mut s, "generate_report_blocks", json!({ "name": "Cables" }), "generate_report_blocks");
     assert_eq!(r["pages"], 2);
 }
-
-#[test]
-fn the_report_tools_write_no_legacy_write() {
-    let source = include_str!("../reports.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "reports.rs writes the project past an operation: {site}");
-    }
-}

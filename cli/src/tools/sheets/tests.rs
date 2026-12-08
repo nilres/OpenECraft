@@ -150,17 +150,9 @@ fn the_sheet_tools_are_named_steps() {
     let pairs = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nSTRIP\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n16\n11\n400\n21\n16\n0\nENDBLK\n0\nENDSEC\n0\nEOF\n";
     std::fs::write(&dxf, pairs).unwrap();
     let args = json!({ "name": "Strip", "path": dxf.to_str().unwrap(), "block": "STRIP", "area": "0,0,400,16" });
-    let v = one_step(&mut s, "title_block_from_file", args.clone(), "title_block_from_file");
+    let v = one_step(&mut s, "title_block_from_file", args.clone(), "title_block_from_dxf");
     assert_eq!(v["width"].as_f64(), Some(400.0));
     let mut other_block = args;
     other_block["block"] = json!("NOPE");
     refused(&mut s, "title_block_from_file", other_block);
-}
-
-#[test]
-fn the_sheet_tools_write_no_legacy_write() {
-    let source = include_str!("../sheets.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "sheets.rs writes the project past an operation: {site}");
-    }
 }

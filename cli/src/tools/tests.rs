@@ -142,3 +142,19 @@ fn tools_that_only_read_are_tools_and_leave_the_project_as_it_is() {
     }
     assert!(ran > 40, "{ran}");
 }
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = crate::testing::new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
+}

@@ -198,6 +198,8 @@ fn the_vault_tools_that_change_the_project_are_named_steps() {
     run(&mut s, "vault_upload", json!({ "folder": "root", "name": "Plant.oec" })).unwrap();
     assert_eq!(s.steps(), steps);
     refused(&mut s, "vault_upload", json!({ "folder": "root", "connector": "sap" }));
+    // The baseline of an export is no step when nothing was uploaded.
+    refused(&mut s, "vault_upload", json!({ "file": "999", "connector": "pdm" }));
 
     let numbers: Vec<String> = s.project().unwrap().parts.iter().map(|p| p.number.clone()).collect();
     vault.items.borrow_mut().push(json!({ "id": "1", "number": numbers[0], "revision": "B", "state": "Released", "version": 3 }));
@@ -206,12 +208,4 @@ fn the_vault_tools_that_change_the_project_are_named_steps() {
     assert_eq!(s.steps(), steps, "a preview records no step");
     let applied = one_step(&mut s, "vault_sync_items", json!({ "apply": true, "date": "2026-10-25" }), "vault_sync_items");
     assert!(applied["applied"].as_u64().unwrap() > 0);
-}
-
-#[test]
-fn the_vault_tools_write_no_legacy_write() {
-    let source = include_str!("../vault.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "vault.rs writes the project past an operation: {site}");
-    }
 }

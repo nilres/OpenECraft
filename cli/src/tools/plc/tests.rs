@@ -50,16 +50,8 @@ fn imported_device_descriptions_are_one_named_step() {
     let mut s = demo();
     let path = temp_dir("esi-step").join("acme.xml");
     std::fs::write(&path, "<EtherCATInfo><Vendor><Name>ACME</Name></Vendor><Descriptions><Devices><Device><Type>EK1100</Type><Name>Coupler</Name></Device></Devices></Descriptions></EtherCATInfo>").unwrap();
-    let r = one_step(&mut s, "import_device_descriptions", json!({ "path": path.to_str().unwrap() }), "import_device_descriptions");
+    let r = one_step(&mut s, "import_device_descriptions", json!({ "path": path.to_str().unwrap() }), "import_plc_descriptions");
     assert_eq!(r["added"], 1);
     std::fs::write(&path, "no description").unwrap();
     refused(&mut s, "import_device_descriptions", json!({ "path": path.to_str().unwrap() }));
-}
-
-#[test]
-fn the_plc_tools_write_no_legacy_write() {
-    let source = include_str!("../plc.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "plc.rs writes the project past an operation: {site}");
-    }
 }

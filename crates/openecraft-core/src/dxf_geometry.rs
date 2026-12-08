@@ -128,7 +128,12 @@ pub fn get(e: &Entity, code: i32) -> Option<&str> {
 }
 
 pub fn num(e: &Entity, code: i32, default: f32) -> f32 {
-    get(e, code).and_then(|v| v.parse().ok()).unwrap_or(default)
+    get(e, code).and_then(finite).unwrap_or(default)
+}
+
+/// A number of the file; "nan" and "inf" are no numbers of a drawing.
+fn finite(v: &str) -> Option<f32> {
+    v.parse::<f32>().ok().filter(|v| v.is_finite())
 }
 
 pub fn point(e: &Entity, code: i32) -> P {
@@ -140,8 +145,8 @@ pub fn points(e: &Entity, code: i32) -> Vec<P> {
     let mut v = Vec::new();
     for (k, (c, x)) in e.iter().enumerate() {
         if *c == code {
-            let y = e[k + 1..].iter().find(|(c2, _)| *c2 == code + 10).map(|(_, y)| y.parse().unwrap_or(0.0)).unwrap_or(0.0);
-            v.push(p(x.parse().unwrap_or(0.0), y));
+            let y = e[k + 1..].iter().find(|(c2, _)| *c2 == code + 10).map(|(_, y)| finite(y).unwrap_or(0.0)).unwrap_or(0.0);
+            v.push(p(finite(x).unwrap_or(0.0), y));
         }
     }
     v

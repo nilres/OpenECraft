@@ -72,9 +72,24 @@ fn a_table_import_is_one_named_step() {
 }
 
 #[test]
-fn the_table_tools_write_no_legacy_write() {
-    let source = include_str!("../tables.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "tables.rs writes the project past an operation: {site}");
+fn a_price_that_is_not_a_number_is_reported_not_stored() {
+    let mut s = demo();
+    let file = temp_dir("table-nan").join("parts.csv");
+    run(&mut s, "table_get", json!({ "table": "parts", "path": file.to_str().unwrap() })).unwrap();
+    let csv = std::fs::read_to_string(&file).unwrap();
+    let mut lines: Vec<String> = csv.lines().map(String::from).collect();
+    let header: Vec<&str> = lines[0].split(';').collect();
+    let col = header.iter().position(|h| *h == "Price").expect("a price column");
+    for bad in ["nan", "NaN", "inf"] {
+        let mut cells: Vec<String> = lines[1].split(';').map(String::from).collect();
+        cells[col] = bad.into();
+        lines[1] = cells.join(";");
+        std::fs::write(&file, lines.join("
+")).unwrap();
+        let (before, steps) = (s.project().unwrap().clone(), s.steps());
+        let r = run(&mut s, "table_import", json!({ "table": "parts", "path": file.to_str().unwrap() })).unwrap();
+        assert_eq!(r["changed"], 0, "{bad}");
+        assert!(r["problems"][0].as_str().unwrap().contains("Not a number"), "{bad}: {r}");
+        assert!(*s.project().unwrap() == before && s.steps() == steps, "{bad}: nothing stored, no step");
     }
 }

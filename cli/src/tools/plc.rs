@@ -31,7 +31,7 @@ fn import_device_descriptions(s: &mut Session, a: &Args) -> Result<Value, String
     let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let list = devdesc::import(&text, file)?;
     let out: Vec<Value> = list.iter().map(description_json).collect();
-    let added = edit_copy(s, "import_device_descriptions", |prj| Ok(prj.plc.add_descriptions(list)))?;
+    let added = edit_copy(s, "import_plc_descriptions", |prj| Ok(prj.plc.add_descriptions(list)))?;
     Ok(json!({ "added": added, "descriptions": out }))
 }
 

@@ -92,7 +92,7 @@ fn title_block_from_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("path");
     args.insert("content".into(), json!(text));
-    edit_copy(s, "title_block_from_file", |prj| openecraft_api::builtin::sheets::title_block_from_dxf(prj, &Args(&args)))
+    edit_copy(s, "title_block_from_dxf", |prj| openecraft_api::builtin::sheets::title_block_from_dxf(prj, &Args(&args)))
 }
 
 fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {

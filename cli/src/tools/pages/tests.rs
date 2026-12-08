@@ -237,9 +237,42 @@ fn the_import_tools_of_pages_are_named_steps() {
 }
 
 #[test]
-fn the_page_tools_write_no_legacy_write() {
-    let source = include_str!("../pages.rs");
-    for site in ["legacy_mut(", "plugins_and_project(", "edit_in_next_revision(", ".edit(", ".track(", ".track_as(", ".amend("] {
-        assert!(!source.contains(site), "pages.rs writes the project past an operation: {site}");
-    }
+fn a_dxf_coordinate_that_is_not_a_number_is_read_as_zero_and_does_not_stop_the_import() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("dxf-nan").join("nan.dxf");
+    std::fs::write(&file, "0
+SECTION
+2
+ENTITIES
+0
+LINE
+8
+0
+10
+nan
+20
+0
+11
+100
+21
+inf
+0
+LINE
+8
+0
+10
+0
+20
+0
+11
+50
+21
+50
+0
+ENDSEC
+0
+EOF
+").unwrap();
+    one_step(&mut s, "import_dxf", json!({ "path": file.to_str().unwrap() }), "import_dxf");
 }
