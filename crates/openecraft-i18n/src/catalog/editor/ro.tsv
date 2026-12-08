@@ -49,7 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = încă nu este în schemă
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF sau DWG al altei specialități sub desen: legat de fișierul său, păstrat ca o copie încorporată, plasat după originea sa
-A baseline needs a name	O linie de bază are nevoie de un nume
+A baseline needs a name	O versiune de referință are nevoie de un nume
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	O versiune de referință stochează întregul proiect (pagini, dispozitive, articole, setări). Aprobarea unei revizii stochează una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	O placă proiectată în KiCad ca o casetă de dispozitiv cu un punct de conexiune pentru fiecare pin al conectorilor săi, pe baza listei sale de conexiuni
 A bug report takes along what the import knows about the file; the file itself is not sent.	Un raport de eroare include ceea ce importul știe despre fișier; fișierul în sine nu este trimis.
@@ -2557,7 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Asistentul cite�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistentul trimite cererile dvs., ceea ce le însoțește (pagina, selecția, mesajele verificării) și rezultatele instrumentelor sale către serviciul IA ales. Condițiile acestuia decid ce se întâmplă cu ele.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
-The baselines changed meanwhile	Liniile de bază s-au schimbat între timp
+The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare

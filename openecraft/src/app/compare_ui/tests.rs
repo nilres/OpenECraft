@@ -35,13 +35,20 @@ fn project(session: &Session) -> Project {
     Project::clone(&session.prj)
 }
 
-/// Runs `f`, checks that it wrote one undo step that takes the project back exactly, and redoes it.
+/// Runs `f`, checks that it wrote one undo step that takes the project back exactly through operations, and redoes it.
 fn one_step<R>(session: &mut Session, f: impl FnOnce(&mut Session) -> R) -> R {
+    one_step_with(session, 0, f)
+}
+
+/// [`one_step`] with `legacy` writes allowed: the take-over still counts one (its ops change fields beside the pages),
+/// so its test passes 1; every other step has none.
+fn one_step_with<R>(session: &mut Session, legacy: u64, f: impl FnOnce(&mut Session) -> R) -> R {
     let (before, rev) = (project(session), session.history.rev);
     let r = f(session);
     let after = project(session);
     assert_ne!(after, before, "the step changed the project");
     assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.prj.legacy_writes(), legacy, "written through operations");
     session.undo();
     assert_eq!(project(session), before);
     session.redo();
@@ -61,7 +68,8 @@ fn drawing_twice_writes_nothing() {
     let (rev, before) = (session.history.rev, project(&session));
     let mut st = CompareUi::default();
     st.set_source("other".into(), other);
-    st.checked.insert(0);
+    frame(&mut session, &mut st);
+    st.checked.insert(st.diffs[0].item.clone());
     frame(&mut session, &mut st);
     frame(&mut session, &mut st);
     assert_eq!((session.history.rev, session.prj.writes()), (rev, 0));
@@ -107,10 +115,10 @@ fn taking_differences_over_is_one_step_with_the_message_of_the_take_over() {
     frame(&mut session, &mut st);
     let items: Vec<Item> = st.diffs.iter().map(|d| d.item.clone()).collect();
     assert!(items.contains(&Item::Page(page.id)));
-    st.checked.insert(0);
+    st.checked.insert(items[0].clone());
     let n = items.len();
     let rev = st.diff_rev;
-    let notice = one_step(&mut session, |s| compare_step(s, &mut st, Step::TakeOver(rev, items))).unwrap();
+    let notice = one_step_with(&mut session, 1, |s| compare_step(s, &mut st, Step::TakeOver(rev, items))).unwrap();
     assert_eq!(notice, Some(tr_fmt!("{} differences taken over", n)));
     assert!(st.checked.is_empty());
     assert!(session.prj.pages.iter().all(|p| p.id != page.id));
@@ -124,14 +132,46 @@ fn a_take_over_of_differences_found_before_another_change_is_refused() {
     let mut st = CompareUi::default();
     st.set_source("other".into(), other);
     frame(&mut session, &mut st);
-    st.checked.insert(0);
-    let (rev, items) = (st.diff_rev, st.diffs.iter().map(|d| d.item.clone()).collect::<Vec<_>>());
+    let item = st.diffs[0].item.clone();
+    st.checked.insert(item.clone());
+    let (rev, items) = (st.diff_rev, vec![item]);
     compare_step(&mut session, &mut st, add("B1")).unwrap();
     let (before, now) = (project(&session), session.history.rev);
     assert!(compare_step(&mut session, &mut st, Step::TakeOver(rev, items.clone())).is_err());
     assert_eq!((project(&session), session.history.rev), (before, now));
-    assert!(st.checked.contains(&0), "the ticks stay");
+    assert!(st.checked.contains(&items[0]), "the ticks stay");
     st.source = None;
     let rev = st.diff_rev;
     assert!(compare_step(&mut session, &mut st, Step::TakeOver(rev, items)).is_err());
+}
+
+#[test]
+fn a_tick_follows_its_difference_and_goes_when_the_difference_does() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut other = session.prj.clone();
+    other.pages.pop();
+    other.pages.pop();
+    let mut st = CompareUi::default();
+    st.set_source("other".into(), other);
+    frame(&mut session, &mut st);
+    let items: Vec<Item> = st.diffs.iter().map(|d| d.item.clone()).filter(|i| matches!(i, Item::Page(_))).collect();
+    assert!(items.len() >= 2, "two pages only here");
+    // Two rows ticked; then the project changes so that the first difference is gone and the others move up.
+    let (gone, kept) = (items[0].clone(), items[1].clone());
+    st.checked.insert(gone.clone());
+    st.checked.insert(kept.clone());
+    let Item::Page(id) = gone else { panic!("a page") };
+    openecraft_panes::app::edit_copy(&mut session, "remove_page", |prj| {
+        prj.pages.retain(|p| p.id != id);
+        Ok(())
+    })
+    .unwrap();
+    frame(&mut session, &mut st);
+    assert!(!st.diffs.iter().any(|d| d.item == gone));
+    assert_eq!(st.checked.iter().collect::<Vec<_>>(), [&kept], "the tick of the gone difference is dropped, the other stays on its own");
+    // A take-over built before the change still names the gone one: refused, nothing taken over.
+    let (before, rev) = (project(&session), session.history.rev);
+    let rev_now = st.diff_rev;
+    assert!(compare_step(&mut session, &mut st, Step::TakeOver(rev_now, vec![gone])).is_err());
+    assert_eq!((project(&session), session.history.rev), (before, rev));
 }

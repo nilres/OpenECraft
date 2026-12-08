@@ -20,7 +20,8 @@ pub struct CompareUi {
     pub diffs: Vec<Difference>,
     /// History revision the differences were computed for.
     pub diff_rev: u64,
-    pub checked: BTreeSet<usize>,
+    /// The differences ticked, by the element: a tick follows its difference when the differences are found again.
+    pub checked: BTreeSet<Item>,
     pub baseline_name: String,
     pub baseline_description: String,
 }
@@ -93,8 +94,8 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
         if st.diff_rev != session.history.rev {
             st.diffs = compare::diff(&session.prj, other);
             st.diff_rev = session.history.rev;
-            let n = st.diffs.len();
-            st.checked.retain(|i| *i < n);
+            let items: BTreeSet<&Item> = st.diffs.iter().map(|d| &d.item).collect();
+            st.checked.retain(|i| items.contains(i));
         }
     }
     let mut source = None;
@@ -157,7 +158,7 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr_fmt!("{} differences to {}", diffs.len(), name)).strong());
             if ui.small_button(tr("All")).clicked() {
-                st.checked = (0..diffs.len()).collect();
+                st.checked = diffs.iter().map(|d| d.item.clone()).collect();
             }
             if ui.small_button(tr("None")).clicked() {
                 st.checked.clear();
@@ -168,19 +169,19 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                 .on_hover_text(tr("Make the selected elements of this project equal to the compared ones"))
                 .clicked();
             if take {
-                let items = st.checked.iter().filter_map(|i| diffs.get(*i)).map(|d| d.item.clone()).collect();
+                let items = diffs.iter().map(|d| d.item.clone()).filter(|i| st.checked.contains(i)).collect();
                 steps.push(Step::TakeOver(st.diff_rev, items));
             }
         });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for (i, d) in diffs.iter().enumerate() {
                 ui.horizontal(|ui| {
-                    let mut on = st.checked.contains(&i);
+                    let mut on = st.checked.contains(&d.item);
                     if ui.checkbox(&mut on, "").on_hover_text(take_text(d.kind)).changed() {
                         if on {
-                            st.checked.insert(i);
+                            st.checked.insert(d.item.clone());
                         } else {
-                            st.checked.remove(&i);
+                            st.checked.remove(&d.item);
                         }
                     }
                     ui.label(RichText::new(d.kind.title()).color(kind_color(d.kind)));
@@ -255,7 +256,7 @@ pub fn compare_step(session: &mut Session, st: &mut CompareUi, step: Step) -> Re
         .map(|()| None),
         Step::TakeOver(rev, items) => {
             let Some((_, other)) = &st.source else { return Err(tr("The differences changed meanwhile").to_string()) };
-            if rev != st.diff_rev || st.diff_rev != session.history.rev {
+            if rev != st.diff_rev || st.diff_rev != session.history.rev || !items.iter().all(|i| st.diffs.iter().any(|d| d.item == *i)) {
                 return Err(tr("The differences changed meanwhile").to_string());
             }
             let mut msg = String::new();

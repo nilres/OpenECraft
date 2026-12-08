@@ -1,1 +1,1 @@
-- **Languages and compare panes:** adding or removing a target language, collecting texts, removing unused entries, creating or deleting a baseline and taking differences over are each one undo step of their own; a refused click shows the reason and keeps the fields and ticks. Typing in the dictionary is one undo step when the typing ends.
+- **Languages pane:** typing in the dictionary is one undo step when the typing ends instead of one step per keystroke. **Compare pane:** the ticks of the differences follow the difference, not its row, when the project changes.
