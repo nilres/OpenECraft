@@ -255,7 +255,17 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         macro_rules! renumber {
             ($($list:ident),*) => { $(for x in &mut pg.$list { fresh(&mut x.id, &mut next); })* };
         }
-        renumber!(symbols, wires, texts, shapes, dimensions, images, conn_defs, cable_defs, junctions, structure_boxes);
+        renumber!(symbols, wires, texts);
+        for x in pg.graphics_mut().shapes_mut() {
+            fresh(&mut x.id, &mut next);
+        }
+        for x in pg.graphics_mut().dimensions_mut() {
+            fresh(&mut x.id, &mut next);
+        }
+        for x in pg.graphics_mut().images_mut() {
+            fresh(&mut x.id, &mut next);
+        }
+        renumber!(conn_defs, cable_defs, junctions, structure_boxes);
         prj.next_id = next;
     }
     if renumbered > 0 {

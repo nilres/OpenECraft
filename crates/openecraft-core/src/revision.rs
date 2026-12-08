@@ -215,7 +215,7 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 // Page data without a value to show: named only.
                 for (field, differs) in [
                     (tr_const!("Section"), o.section != n.section),
-                    (tr_const!("Document"), o.document != n.document),
+                    (tr_const!("Document"), o.graphics().document() != n.graphics().document()),
                     (tr_const!("Page properties"), o.values != n.values),
                     (tr_const!("Macro"), o.macro_boxes != n.macro_boxes),
                     (tr_const!("Report"), o.report != n.report),
@@ -234,11 +234,11 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 let text = Kind { what: "Text", id: &|t: &TextItem| t.id, describe: &|t: &TextItem| (t.text.lines().next().unwrap_or("").to_string(), t.pos), details: &text_details };
                 diff(&o.texts, &n.texts, &text, &mut changes);
                 let shape = Kind { what: "Graphic", id: &|s: &Shape| s.id, describe: &|s: &Shape| (String::new(), mid(s.a, s.b)), details: &no_details };
-                diff(&o.shapes, &n.shapes, &shape, &mut changes);
+                diff(o.graphics().shapes(), n.graphics().shapes(), &shape, &mut changes);
                 let dim = Kind { what: "Dimension", id: &|d: &Dimension| d.id, describe: &|d: &Dimension| (d.text.clone(), mid(d.a, d.b)), details: &no_details };
-                diff(&o.dimensions, &n.dimensions, &dim, &mut changes);
+                diff(o.graphics().dimensions(), n.graphics().dimensions(), &dim, &mut changes);
                 let image = Kind { what: "Image", id: &|i: &ImageItem| i.id, describe: &|i: &ImageItem| (i.file.name.clone(), mid(i.a, i.b)), details: &no_details };
-                diff(&o.images, &n.images, &image, &mut changes);
+                diff(o.graphics().images(), n.graphics().images(), &image, &mut changes);
                 let conn = Kind { what: "Connection definition point", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (String::new(), c.pos), details: &no_details };
                 diff(&o.conn_defs, &n.conn_defs, &conn, &mut changes);
                 let cable = Kind { what: "Cable definition", id: &|c: &CableDef| c.id, describe: &|c: &CableDef| (c.cable.clone(), mid(c.a, c.b)), details: &no_details };

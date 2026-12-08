@@ -375,7 +375,7 @@ fn used_ids(prj: &Project) -> BTreeSet<u64> {
         ids.extend(pg.symbols.iter().map(|s| s.id));
         ids.extend(pg.wires.iter().map(|s| s.id));
         ids.extend(pg.texts.iter().map(|s| s.id));
-        ids.extend(pg.shapes.iter().map(|s| s.id));
+        ids.extend(pg.graphics().shapes().iter().map(|s| s.id));
     }
     for e in &prj.layout.enclosures {
         ids.insert(e.id);
@@ -398,8 +398,8 @@ fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
     page.symbols.iter_mut().for_each(|s| fresh(&mut s.id));
     page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
     page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.shapes.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.ref_drawings.iter_mut().for_each(|s| fresh(&mut s.id));
+    page.graphics_mut().shapes_mut().iter_mut().for_each(|s| fresh(&mut s.id));
+    page.graphics_mut().ref_drawings_mut().iter_mut().for_each(|s| fresh(&mut s.id));
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {
@@ -448,7 +448,7 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                             k.extend(old.symbols.iter().map(|s| s.id));
                             k.extend(old.wires.iter().map(|s| s.id));
                             k.extend(old.texts.iter().map(|s| s.id));
-                            k.extend(old.shapes.iter().map(|s| s.id));
+                            k.extend(old.graphics().shapes().iter().map(|s| s.id));
                             k
                         }
                         // A new page keeps the ids that are free and that `to` will not give
@@ -459,7 +459,7 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                             k.extend(page.symbols.iter().map(|s| s.id));
                             k.extend(page.wires.iter().map(|s| s.id));
                             k.extend(page.texts.iter().map(|s| s.id));
-                            k.extend(page.shapes.iter().map(|s| s.id));
+                            k.extend(page.graphics().shapes().iter().map(|s| s.id));
                             let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
                             k.into_iter().filter(|id| !used.contains(id) && given(*id)).collect()
                         }
