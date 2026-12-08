@@ -33,7 +33,6 @@ check wires 30.2
 report plc_assignment 30.0
 check busbar_ratings 30.0
 check assembly_ratings 30.0
-check plc_hardware 17.9
 report installation_circuits 13.3
 report inspection_summary 11.9
 check potentials 11.8

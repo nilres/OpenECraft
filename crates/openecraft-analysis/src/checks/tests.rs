@@ -292,12 +292,15 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
             v.extend(openecraft_core::structure_boxes::problems(prj));
             v
         }
+        "plc_hardware" => openecraft_core::plc_hw::problems(prj),
         _ => unreachable!("{name}"),
     }
 }
 
 /// The examples, the demo and the demo with what no example has: twin ferrules chosen at a terminal with two
-/// wires, wires and cables too thin and too long, an identifier of the structure management that is not defined.
+/// wires, wires and cables too thin and too long, an identifier of the structure management that is not defined, a PLC
+/// station on a bus system that does not exist (so the PLC cards on the pages are not assigned to a station); and a
+/// small benchmark project.
 fn projects() -> Vec<(String, Project)> {
     let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
     all.push(("demo".into(), demo_project()));
@@ -311,7 +314,9 @@ fn projects() -> Vec<(String, Project)> {
     odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
     odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
     odd.devices.insert("=UNDEFINED-K99".into(), Default::default());
+    odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network: "NO-SUCH-BUS".into(), ..Default::default() });
     all.push(("demo with what no example has".into(), odd));
+    all.push(("benchmark project".into(), openecraft_core::sample::bench_project(20, 1)));
     all
 }
 
@@ -319,7 +324,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "plc_hardware"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -338,6 +343,58 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
     for c in &declared {
         assert!(found[&c.name] > 0, "{} finds something in one of the projects", c.name);
     }
+}
+
+/// The issues of `check` in `prj` analysed with `cache`, through the queries of the cache: as on the whole project,
+/// with no undeclared read.
+fn through_the_queries(cache: &mut openecraft_core::analysis::QueryDb, check: &Check, prj: &Project) -> Vec<Issue> {
+    let an = cache.analyse(prj);
+    let found = cache.checks_mut().issues(check, prj, &an).unwrap();
+    assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+    assert_eq!(found, on_the_whole_project(&check.name, prj, &an), "{}: as on the whole project", check.name);
+    found
+}
+
+#[test]
+fn the_plc_hardware_check_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_the_plc() {
+    let check = builtin().into_iter().find(|c| c.name == "plc_hardware").unwrap();
+    let mut prj = demo_project();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = through_the_queries(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The project info, the revisions, the report blocks and the counter of ids are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.next_id += 10;
+    assert_eq!(through_the_queries(&mut cache, &check, &prj), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran, "nothing it reads changed");
+    // Two stations of one name.
+    let station = openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), ..Default::default() };
+    prj.plc.stations.extend([station.clone(), station]);
+    assert_ne!(through_the_queries(&mut cache, &check, &prj), first, "the edit changes its issues");
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+}
+
+#[test]
+fn the_plc_hardware_check_follows_a_plc_card_placed_on_a_page() {
+    // With a station, a PLC card on a page that is assigned to none is reported: the pages are read.
+    let check = builtin().into_iter().find(|c| c.name == "plc_hardware").unwrap();
+    let mut prj = demo_project();
+    prj.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), ..Default::default() });
+    prj.plc_cards.values_mut().for_each(|c| c.station = "ZZ-PLC".into());
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = through_the_queries(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    let cards = openecraft_core::plc::cards(&prj);
+    let (page, at) = prj.pages.iter().enumerate().find_map(|(pi, p)| p.symbols.iter().position(|s| cards.contains(&s.tag)).map(|si| (pi, si))).expect("a PLC card on a page");
+    let mut card = prj.pages[page].symbols[at].clone();
+    (card.id, card.tag) = (prj.next_id + 1000, "=ZZ-A99".into());
+    prj.pages[page].symbols.push(card);
+    let found = through_the_queries(&mut cache, &check, &prj);
+    assert_ne!(found, first);
+    assert!(found.iter().any(|i| i.message().contains("=ZZ-A99")), "{found:?}");
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
 }
 
 #[test]

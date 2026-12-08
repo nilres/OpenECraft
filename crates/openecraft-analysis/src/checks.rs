@@ -39,7 +39,7 @@ pub fn builtin() -> Vec<Check> {
         entry("plugs", tr_const!("Plugs"), |prj, _| openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect()),
         entry("connectors", tr_const!("Connector pin-outs and flat cables"), |prj, _| openecraft_core::pinout::problems(prj)),
         entry("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), |prj, an| check_strips_and_plc(prj, &an.netlist)),
-        entry("plc_hardware", tr_const!("PLC hardware"), |prj, _| openecraft_core::plc_hw::problems(prj)),
+        reading("plc_hardware", tr_const!("PLC hardware"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plc_hw::problems(prj)),
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
         entry("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), |prj, _| openecraft_core::climate::rise::problems(prj)),
