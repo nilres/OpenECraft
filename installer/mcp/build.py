@@ -118,18 +118,31 @@ def add(archive, name, data, executable=False):
     archive.writestr(info, data, compresslevel=9)
 
 
+def build_id():
+    """The build ID that keys the open cache of project folders
+    (crates/openecraft-core/src/store/cache.rs): the commit; changes of tracked files add
+    their hash, so that a build of other code never takes the ID of a commit."""
+    git = ["git", "-C", str(ROOT)]
+    commit = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True)
+    if commit.returncode != 0:
+        return ""
+    build = commit.stdout.strip()
+    if subprocess.run(git + ["diff", "--quiet", "HEAD", "--"]).returncode != 0:
+        diff = subprocess.run(git + ["diff", "--binary", "HEAD", "--"], capture_output=True, check=True).stdout
+        changes = subprocess.run(git + ["hash-object", "--stdin"], input=diff, capture_output=True, check=True).stdout
+        build += "-dirty-" + changes.decode().strip()
+    return build
+
+
 def bundle(args):
     ver = version()
     exe = ".exe" if PLATFORM == "win32" else ""
     if args.binary:
         binary = Path(args.binary)
     else:
-        # The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
-        # the commit, unless one is given.
         env = dict(os.environ)
         if not env.get("OPENECRAFT_BUILD_ID"):
-            commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True)
-            env["OPENECRAFT_BUILD_ID"] = commit.stdout.strip() if commit.returncode == 0 else ""
+            env["OPENECRAFT_BUILD_ID"] = build_id()
         subprocess.run(["cargo", "build", "--release", "--locked", "--manifest-path", str(ROOT / "Cargo.toml"), "-p", "openecraft-cli"], check=True, env=env)
         binary = ROOT / "target" / "release" / f"openecraft-cli{exe}"
     if not binary.is_file():

@@ -28,9 +28,22 @@ if ($manifest -notmatch '(?ms)^\[workspace\.package\][^\[]*?^version\s*=\s*"([^"
 }
 $version = $Matches[1]
 # The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
-# the commit, unless one is given.
+# the commit, unless one is given; changes of tracked files add their hash, so that a build of
+# other code never takes the ID of a commit.
 if (-not $env:OPENECRAFT_BUILD_ID) {
-    try { $env:OPENECRAFT_BUILD_ID = (git -C $root rev-parse HEAD 2>$null) } catch { $env:OPENECRAFT_BUILD_ID = '' }
+    try {
+        $commit = git -C $root rev-parse HEAD 2>$null
+        if ($LASTEXITCODE -eq 0 -and $commit) {
+            git -C $root diff --quiet HEAD --
+            if ($LASTEXITCODE -ne 0) {
+                $diff = New-TemporaryFile
+                git -C $root diff --binary HEAD "--output=$($diff.FullName)" --
+                $commit = "$commit-dirty-$(git -C $root hash-object $diff.FullName)"
+                Remove-Item $diff
+            }
+            $env:OPENECRAFT_BUILD_ID = $commit
+        }
+    } catch { $env:OPENECRAFT_BUILD_ID = '' }
 }
 
 if ($env:OPENECRAFT_BIN_DIR -and -not $Programs) {
