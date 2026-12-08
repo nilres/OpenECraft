@@ -4,7 +4,7 @@
 
 mod packed;
 
-use super::{join_models, search_text, split_models, Backend, Change, HistoryLimit, Snapshot, StoredFile, Trimmed};
+use super::{join_models, model_flags, search_text, split_models, Backend, Change, HistoryLimit, Snapshot, StoredFile, Trimmed};
 use crate::auth::Account;
 use openecraft_parts::portal::{Catalog, HistoryEntry};
 use openecraft_parts::Part;
@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS accounts (name TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS favorites (user TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS libraries (name TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS files (id TEXT PRIMARY KEY, name TEXT NOT NULL, data BLOB NOT NULL, packed INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS part_models (number TEXT PRIMARY KEY, flags INTEGER NOT NULL);
 ";
 
 /// Removes the entries of one part (`?1`) the limit (`?2` kept, `?3` time) removes;
@@ -295,22 +296,42 @@ impl Backend for SqliteBackend {
         rows.next().map_err(err)?.map(read_part).transpose()
     }
 
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
-        let mut stmt = self.conn.prepare("SELECT data, models FROM parts").map_err(err)?;
+    fn each_brief(&self, f: &mut dyn FnMut(Part, u8)) -> io::Result<()> {
+        let mut stmt = self.conn.prepare("SELECT p.data, NULL, m.flags FROM parts p LEFT JOIN part_models m ON m.number = p.number").map_err(err)?;
         let mut rows = stmt.query([]).map_err(err)?;
         while let Some(r) = rows.next().map_err(err)? {
-            f(&read_part(r)?);
+            let flags: Option<u8> = r.get(2).map_err(err)?;
+            f(read_part(r)?, flags.unwrap_or(0));
         }
         Ok(())
     }
 
-    fn each_brief(&self, f: &mut dyn FnMut(Part)) -> io::Result<()> {
-        let mut stmt = self.conn.prepare("SELECT data, NULL FROM parts").map_err(err)?;
-        let mut rows = stmt.query([]).map_err(err)?;
-        while let Some(r) = rows.next().map_err(err)? {
-            f(read_part(r)?);
+    /// The models of a part are only read here, once per part stored by an earlier
+    /// version; `commit` notes them from then on.
+    fn fill_model_flags(&mut self) -> io::Result<usize> {
+        let mut found: Vec<(String, u8)> = Vec::new();
+        {
+            let sql = "SELECT p.number, p.models FROM parts p WHERE NOT EXISTS (SELECT 1 FROM part_models m WHERE m.number = p.number)";
+            let mut stmt = self.conn.prepare(sql).map_err(err)?;
+            let mut rows = stmt.query([]).map_err(err)?;
+            while let Some(r) = rows.next().map_err(err)? {
+                let number: String = r.get(0).map_err(err)?;
+                let models = unpack_optional(r.get_ref(1).map_err(err)?)?;
+                found.push((number, model_flags(&join_models(Part::default(), models.as_deref()))));
+            }
         }
-        Ok(())
+        if found.is_empty() {
+            return Ok(0);
+        }
+        let tx = self.conn.transaction().map_err(err)?;
+        {
+            let mut insert = tx.prepare("INSERT OR REPLACE INTO part_models (number, flags) VALUES (?, ?)").map_err(err)?;
+            for (number, flags) in &found {
+                insert.execute(params![number, flags]).map_err(err)?;
+            }
+        }
+        tx.commit().map_err(err)?;
+        Ok(found.len())
     }
 
     fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
@@ -419,9 +440,11 @@ impl Backend for SqliteBackend {
         for (p, (data, models)) in change.parts.iter().zip(parts) {
             tx.execute("INSERT OR REPLACE INTO parts (number, search, catalog, data, models) VALUES (?, ?, ?, ?, ?)", params![p.number, search_text(p), p.catalog, data, models])
                 .map_err(err)?;
+            tx.execute("INSERT OR REPLACE INTO part_models (number, flags) VALUES (?, ?)", params![p.number, model_flags(p)]).map_err(err)?;
         }
         for n in &change.deleted {
             tx.execute("DELETE FROM parts WHERE number = ?", [n]).map_err(err)?;
+            tx.execute("DELETE FROM part_models WHERE number = ?", [n]).map_err(err)?;
         }
         for (s, part) in change.history.iter().zip(history) {
             tx.execute("INSERT INTO history (number, entry, part) VALUES (?, ?, ?)", params![s.number, json(&s.entry)?, part]).map_err(err)?;

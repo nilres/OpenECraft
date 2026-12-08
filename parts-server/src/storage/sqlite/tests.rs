@@ -311,3 +311,25 @@ fn numbers_in_other_case_are_found_through_the_index() {
     let plan: String = db.conn.query_row("EXPLAIN QUERY PLAN SELECT number FROM parts WHERE lower(number) = lower('x')", [], |r| r.get(3)).unwrap();
     assert!(plan.contains("parts_number_lower"), "{plan}");
 }
+
+/// A database of an earlier version has no model flags: they are noted once, and the
+/// dashboard counts the models from then on.
+#[test]
+fn model_flags_of_earlier_databases_are_noted_once() {
+    let path = temp_file("model-flags.sqlite");
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    {
+        let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+        store.put_parts("test", crate::storage::tests::dashboard_parts()).unwrap();
+    }
+    SqliteBackend::open(&path).unwrap().conn.execute("DELETE FROM part_models", []).unwrap();
+    let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    assert_eq!(store.dashboard(crate::storage::now()).unwrap().coverage.model_3d, 0, "not noted yet");
+    assert_eq!(store.fill_model_flags().unwrap(), 4);
+    assert_eq!(store.fill_model_flags().unwrap(), 0, "once");
+    let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), crate::storage::now());
+    assert_eq!(store.dashboard(crate::storage::now()).unwrap(), whole);
+    assert_eq!((whole.coverage.model_2d, whole.coverage.model_3d), (2, 2));
+    drop(store);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}

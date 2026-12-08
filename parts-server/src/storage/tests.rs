@@ -255,9 +255,6 @@ impl Backend for Counting {
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
         self.0.part(number)
     }
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
-        self.0.each_part(f)
-    }
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
         self.0.catalog_counts()
     }
@@ -620,5 +617,45 @@ fn accessories_from_the_index_match_the_whole_parts() {
         store.put_parts("test", vec![Part { fits: vec![], ..part("ACC-3") }]).unwrap();
         check(&store);
         assert_eq!(store.accessories(&store.get("MAIN").unwrap().unwrap()).unwrap().accessories.len(), 2, "the index followed the change");
+    }
+}
+
+/// Parts with and without models, files, datasheets and dimensions.
+pub(crate) fn dashboard_parts() -> Vec<Part> {
+    use openecraft_parts::portal::{Attachment, AttachmentKind};
+    use openecraft_parts::{Mesh3d, Model2d};
+    let line = openecraft_parts::Prim2d::Line { a: [0.0, 0.0], b: [1.0, 1.0] };
+    let front = Some(Model2d { width: 10.0, height: 20.0, prims: vec![line] }.into());
+    let mesh = Some(Mesh3d { vertices: vec![[0.0; 3]; 3], triangles: vec![[0, 1, 2]], colors: vec![] }.into());
+    let file = |kind, size| Attachment { id: format!("{size}"), name: "f".into(), kind, size };
+    vec![
+        Part { model_2d: front.clone(), manufacturer: "Acme".into(), width: 6.0, height: 45.0, price: 2.0, ..part("D-1") },
+        Part { model_3d: mesh.clone(), attachments: vec![file(AttachmentKind::Datasheet, 100)], ..part("D-2") },
+        Part { model_2d: front, model_3d: mesh, datasheet: "https://example.com/d3.pdf".into(), ..part("D-3") },
+        Part { model_2d: Some(Model2d::default().into()), attachments: vec![file(AttachmentKind::Image, 50), file(AttachmentKind::Other, 7)], ..part("D-4") },
+    ]
+}
+
+/// The dashboard counted in the search index equals the dashboard of the whole parts,
+/// also after parts change or are deleted.
+#[test]
+fn the_dashboard_from_the_index_matches_the_whole_parts() {
+    for mut store in stores() {
+        let figures = |store: &Store| {
+            let d = store.dashboard(now()).unwrap();
+            (d.coverage.model_2d, d.coverage.model_3d, d.coverage.datasheet, d.files)
+        };
+        let (m2, m3, ds, files) = figures(&store);
+        store.put_parts("test", dashboard_parts()).unwrap();
+        let check = |store: &Store| {
+            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), now());
+            assert_eq!(store.dashboard(now()).unwrap(), whole);
+        };
+        check(&store);
+        assert_eq!(figures(&store), (m2 + 2, m3 + 2, ds + 2, files + 3), "an empty front view is no model");
+        store.put_parts("test", vec![Part { model_3d: None, ..store.get("D-3").unwrap().unwrap() }]).unwrap();
+        store.delete("test", "D-2").unwrap();
+        check(&store);
+        assert_eq!(figures(&store).1, m3, "the index followed the changes");
     }
 }

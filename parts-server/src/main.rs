@@ -123,6 +123,12 @@ async fn main() {
         Err(e) => log::warn!("unused files not removed: {e}"),
     }
     let started = std::time::Instant::now();
+    match store.fill_model_flags() {
+        Ok(0) => {}
+        Ok(n) => log::info!("models of {n} parts noted for the dashboard in {:.1} s (once)", started.elapsed().as_secs_f64()),
+        Err(e) => log::warn!("models not noted, the dashboard counts them as missing: {e}"),
+    }
+    let started = std::time::Instant::now();
     match store.warm_up() {
         Ok(n) => log::info!("search index of {n} parts built in {:.1} s", started.elapsed().as_secs_f64()),
         Err(e) => log::warn!("search index not built: {e}"),

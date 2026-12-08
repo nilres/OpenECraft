@@ -10,7 +10,6 @@ use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
 use openecraft_parts::accessory::{accessories_of, mains_of};
 use openecraft_parts::api::{Accessories, ExportInfo, HistoryRetention, Installed, PartQuery};
-use openecraft_parts::dashboard::{Dashboard, Tally};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
 use std::collections::{HashMap, HashSet};
@@ -121,14 +120,23 @@ pub trait Backend: Send {
     /// (any number if empty). The models are left out if `brief`.
     fn candidates(&self, words: &[String], numbers: &[String], brief: bool) -> io::Result<Vec<Part>>;
     fn part(&self, number: &str) -> io::Result<Option<Part>>;
-    /// Calls `f` with every part (with its models), one at a time, without holding
-    /// all of them in memory.
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()>;
     /// Calls `f` with every part, without its models, one at a time. The default
     /// loads them all first; a backend that can stream overrides it.
-    fn each_brief(&self, f: &mut dyn FnMut(Part)) -> io::Result<()> {
-        self.candidates(&[], &[], true)?.into_iter().for_each(f);
+    /// The second argument is [`model_flags`] of the part, which `brief` parts have no
+    /// models for: a backend that streams them keeps the flags apart (see
+    /// [`Backend::fill_model_flags`]).
+    fn each_brief(&self, f: &mut dyn FnMut(Part, u8)) -> io::Result<()> {
+        for p in self.candidates(&[], &[], false)? {
+            let flags = model_flags(&p);
+            f(brief(&p), flags);
+        }
         Ok(())
+    }
+    /// Notes the [`model_flags`] of the parts that have none noted yet (a database of
+    /// an earlier version) and returns their number; a backend that does not keep
+    /// them apart has nothing to do.
+    fn fill_model_flags(&mut self) -> io::Result<usize> {
+        Ok(0)
     }
     /// Numbers of the parts whose number is `number` in other letter case (and maybe
     /// `number` itself). The default searches; a backend with an index overrides it.
@@ -221,16 +229,22 @@ pub struct Store {
 struct SlimIndex {
     revision: u64,
     parts: Vec<Part>,
+    /// What the dashboard counts beyond the slim parts, in the order of `parts`.
+    extras: Vec<Extra>,
     at: HashMap<String, usize>,
 }
 
 impl SlimIndex {
-    fn put(&mut self, part: Part) {
+    fn put(&mut self, part: Part, extra: Extra) {
         match self.at.get(&part.number) {
-            Some(&i) => self.parts[i] = part,
+            Some(&i) => {
+                self.parts[i] = part;
+                self.extras[i] = extra;
+            }
             None => {
                 self.at.insert(part.number.clone(), self.parts.len());
                 self.parts.push(part);
+                self.extras.push(extra);
             }
         }
     }
@@ -238,10 +252,42 @@ impl SlimIndex {
     fn remove(&mut self, number: &str) {
         if let Some(i) = self.at.remove(number) {
             self.parts.swap_remove(i);
+            self.extras.swap_remove(i);
             if let Some(moved) = self.parts.get(i) {
                 self.at.insert(moved.number.clone(), i);
             }
         }
+    }
+}
+
+/// Bit of [`model_flags`]: the part has a front view with drawing elements.
+pub(crate) const HAS_2D: u8 = 1;
+/// Bit of [`model_flags`]: the part has a 3D mesh with triangles.
+pub(crate) const HAS_3D: u8 = 2;
+
+/// Which models a part has, as the dashboard counts them ([`HAS_2D`], [`HAS_3D`]).
+pub(crate) fn model_flags(p: &Part) -> u8 {
+    let d2 = p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty());
+    let d3 = p.model_3d.as_ref().is_some_and(|m| !m.triangles.is_empty());
+    (u8::from(d2) * HAS_2D) | (u8::from(d3) * HAS_3D)
+}
+
+/// The dashboard figures of a part that its slim copy leaves out: models (from
+/// [`model_flags`]) and attached files.
+#[derive(Clone, Copy, Debug, Default)]
+struct Extra {
+    models: u8,
+    files: u32,
+    file_size: u64,
+    datasheet: bool,
+}
+
+fn extra(p: &Part, models: u8) -> Extra {
+    Extra {
+        models,
+        files: p.attachments.len() as u32,
+        file_size: p.attachments.iter().map(|a| a.size).sum(),
+        datasheet: !p.datasheet.trim().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
     }
 }
 
@@ -269,6 +315,9 @@ fn slim(p: &Part) -> Part {
         // For finding accessories (`Store::accessories`).
         accessories: p.accessories.clone(),
         fits: p.fits.clone(),
+        // For the dashboard (`Store::dashboard`).
+        width: p.width,
+        height: p.height,
         ..Default::default()
     }
 }
@@ -405,16 +454,52 @@ impl Store {
         self.with_slim(|parts| parts.len())
     }
 
+    /// The figures of the dashboard, as [`openecraft_parts::dashboard::dashboard`] over
+    /// all parts, but counted in the search index (models from their noted flags): only
+    /// the recently changed parts it lists are read in full.
+    pub fn dashboard(&self, now: u64) -> io::Result<openecraft_parts::dashboard::Dashboard> {
+        let mut d = self.with_index(|index| {
+            // The slim parts have no models and no files: those come from the extras.
+            let mut d = openecraft_parts::dashboard::dashboard(&index.parts, now);
+            let x = &index.extras;
+            let c = &mut d.coverage;
+            c.model_2d = x.iter().filter(|e| e.models & HAS_2D != 0).count();
+            c.model_3d = x.iter().filter(|e| e.models & HAS_3D != 0).count();
+            c.files = x.iter().filter(|e| e.files > 0).count();
+            c.datasheet = x.iter().filter(|e| e.datasheet).count();
+            d.files = x.iter().map(|e| e.files as usize).sum();
+            d.file_size = x.iter().map(|e| e.file_size).sum();
+            d
+        })?;
+        d.recent = self.full(std::mem::take(&mut d.recent), true)?;
+        Ok(d)
+    }
+
+    /// Notes the model flags of parts stored by an earlier version (see
+    /// [`Backend::fill_model_flags`]); returns their number.
+    pub fn fill_model_flags(&mut self) -> io::Result<usize> {
+        let n = self.backend.fill_model_flags()?;
+        if n > 0 {
+            *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        }
+        Ok(n)
+    }
+
     /// Calls `f` with the parts of the search index, built first if needed.
     fn with_slim<R>(&self, f: impl FnOnce(&[Part]) -> R) -> io::Result<R> {
+        self.with_index(|index| f(&index.parts))
+    }
+
+    /// Calls `f` with the search index, built first if needed.
+    fn with_index<R>(&self, f: impl FnOnce(&SlimIndex) -> R) -> io::Result<R> {
         let mut slot = self.slim.lock().unwrap_or_else(|e| e.into_inner());
         if slot.as_ref().is_none_or(|s| s.revision != self.revision) {
             *slot = None;
             let mut index = SlimIndex { revision: self.revision, ..Default::default() };
-            self.backend.each_brief(&mut |p| index.put(slim(&p)))?;
+            self.backend.each_brief(&mut |p, models| index.put(slim(&p), extra(&p, models)))?;
             *slot = Some(index);
         }
-        Ok(f(slot.as_ref().map(|s| s.parts.as_slice()).unwrap_or_default()))
+        Ok(f(slot.get_or_insert_with(Default::default)))
     }
 
     /// The stored parts of a page of the search index, in its order.
@@ -436,12 +521,10 @@ impl Store {
         self.candidates(&PartQuery::default())
     }
 
-    /// The dashboard of all parts, read one at a time (the models of all parts
-    /// together may not fit into memory).
-    pub fn dashboard(&self, now: u64) -> io::Result<Dashboard> {
-        let mut tally = Tally::new(now);
-        self.backend.each_part(&mut |p| tally.add(p))?;
-        Ok(tally.finish())
+    /// All parts with their models (every model in memory at once: tests only).
+    #[cfg(test)]
+    pub fn all(&self) -> io::Result<Vec<Part>> {
+        Ok(PartQuery::default().apply(&self.candidates(&PartQuery::default())?).1)
     }
 
     /// Saves a change as the next revision (if it changes parts or catalogs), then
@@ -460,7 +543,7 @@ impl Store {
         let accounts = change.accounts.clone();
         let deleted = change.deleted_accounts.clone();
         let revision = change.revision;
-        let slim_parts: Vec<Part> = change.parts.iter().map(slim).collect();
+        let slim_parts: Vec<(Part, Extra)> = change.parts.iter().map(|p| (slim(p), extra(p, model_flags(p)))).collect();
         let removed = change.deleted.clone();
         let before = self.revision;
         if let Err(e) = self.backend.commit(change) {
@@ -475,8 +558,8 @@ impl Store {
                     for n in &removed {
                         index.remove(n);
                     }
-                    for p in slim_parts {
-                        index.put(p);
+                    for (p, x) in slim_parts {
+                        index.put(p, x);
                     }
                     index.revision = revision;
                 }
