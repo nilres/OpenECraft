@@ -141,7 +141,8 @@ fn check_routing(routing: &openecraft_core::routing3d::Routing) -> Vec<Issue> {
 fn check_part_number_case(numbers: &[String]) -> Vec<Issue> {
     let mut groups: BTreeMap<String, Vec<&str>> = BTreeMap::new();
     for number in numbers {
-        let group = groups.entry(number.to_lowercase()).or_default();
+        // Upper case first: `STRASSE` and `Straße` are one number where numbers are compared in upper case.
+        let group = groups.entry(number.to_uppercase().to_lowercase()).or_default();
         if !group.contains(&number.as_str()) {
             group.push(number);
         }
