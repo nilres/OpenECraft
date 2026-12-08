@@ -344,15 +344,39 @@ fn an_entry_whose_id_the_commands_would_not_find_alone_is_removed_by_its_place()
 }
 
 #[test]
-fn a_tag_is_committed_without_blanks_and_a_blank_one_of_a_file_gets_its_own_message() {
+fn a_tag_is_trimmed_when_its_edit_is_committed_not_while_it_is_typed() {
     let mut session = session();
     let mut st = HarnessUi { sel: Some("-WH1".into()), ..Default::default() };
+    // Typed one character at a time: the blank inside the tag stays.
+    for typed in ["-", "-W", "-WH", "-WH ", "-WH 1"] {
+        let mut after = session.prj.harnesses.clone();
+        after[0].tag = typed.into();
+        edit_harnesses(&mut session, &mut st, after).unwrap();
+        assert_eq!(session.prj.harnesses[0].tag, typed);
+        assert_eq!(st.sel.as_deref(), Some(typed));
+    }
+    session.commit(true);
+    assert_eq!(session.prj.harnesses[0].tag, "-WH 1");
+    // Blanks around a tag typed go when the field loses focus; the selection follows the trimmed tag.
+    let rev = session.history.rev;
+    for typed in [" ", " -WH2", " -WH2 "] {
+        let mut after = session.prj.harnesses.clone();
+        after[0].tag = typed.into();
+        edit_harnesses(&mut session, &mut st, after).unwrap();
+        assert_eq!(session.prj.harnesses[0].tag, typed);
+    }
     let mut after = session.prj.harnesses.clone();
-    after[0].tag = "-WH2 ".into();
+    trim_tag(&mut after[0]);
     edit_harnesses(&mut session, &mut st, after).unwrap();
     assert_eq!(session.prj.harnesses[0].tag, "-WH2");
     assert_eq!(st.sel.as_deref(), Some("-WH2"));
     session.commit(true);
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+}
+
+#[test]
+fn a_tag_with_blanks_around_it_of_a_file_gets_its_own_message() {
+    let mut session = session();
     session.prj.legacy_mut().harnesses[0].tag = "-WH2 ".into();
     session.commit(true);
     let (i, id) = row(&session, "-WH2 ");

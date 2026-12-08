@@ -125,12 +125,17 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
             ui.end_row();
             for (i, h) in after.iter_mut().enumerate() {
                 let sel = st.sel.as_deref() == Some(session.prj.harnesses[i].tag.as_str());
-                ui.horizontal(|ui| {
-                    if ui.selectable_label(sel, "▶").on_hover_text(tr("Show connectors")).clicked() {
-                        st.sel = Some(session.prj.harnesses[i].tag.clone());
-                    }
-                    ui.add_sized([100.0, 20.0], egui::TextEdit::singleline(&mut h.tag).font(egui::TextStyle::Monospace));
-                });
+                let tag_edit = ui
+                    .horizontal(|ui| {
+                        if ui.selectable_label(sel, "▶").on_hover_text(tr("Show connectors")).clicked() {
+                            st.sel = Some(session.prj.harnesses[i].tag.clone());
+                        }
+                        ui.add_sized([100.0, 20.0], egui::TextEdit::singleline(&mut h.tag).font(egui::TextStyle::Monospace))
+                    })
+                    .inner;
+                if tag_edit.lost_focus() {
+                    trim_tag(h);
+                }
                 ui.add_sized([180.0, 20.0], egui::TextEdit::singleline(&mut h.description));
                 ui.add(egui::DragValue::new(&mut h.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"))
                     .on_hover_text(tr("Length of wires that are not routed in the panel layout"));
@@ -233,16 +238,18 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
     out
 }
 
-/// The harnesses `after` instead of the project's ([`open_harnesses`]); the selection follows a harness whose tag was
-/// typed, without blanks around it. When the edit is refused the selection stays.
-pub fn edit_harnesses(session: &mut Session, st: &mut HarnessUi, mut after: Vec<Harness>) -> Result<(), String> {
-    // The commands find a harness by its trimmed tag: the pane keeps no blanks around a tag it commits.
-    for (old, now) in session.prj.harnesses.iter().zip(after.iter_mut()) {
-        if now.tag != old.tag && now.tag != now.tag.trim() {
-            let tag = now.tag.trim().to_string();
-            *now = Harness { tag, ..std::mem::take(now) };
-        }
+/// Takes the blanks from around the tag of `h`: the commands find a harness by its trimmed tag. The pane does it when the
+/// tag field loses focus, not while the tag is typed (a blank inside a tag is typed one character at a time).
+pub fn trim_tag(h: &mut Harness) {
+    if h.tag != h.tag.trim() {
+        let tag = h.tag.trim().to_string();
+        *h = Harness { tag, ..std::mem::take(h) };
     }
+}
+
+/// The harnesses `after` instead of the project's ([`open_harnesses`]); the selection follows a harness whose tag was
+/// typed. When the edit is refused the selection stays.
+pub fn edit_harnesses(session: &mut Session, st: &mut HarnessUi, after: Vec<Harness>) -> Result<(), String> {
     let renamed: Vec<(String, String)> = session.prj.harnesses.iter().zip(&after).filter(|(old, now)| old.tag != now.tag).map(|(old, now)| (old.tag.clone(), now.tag.clone())).collect();
     open_harnesses(session, after)?;
     for (old, new) in renamed {
