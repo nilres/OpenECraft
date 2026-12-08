@@ -194,7 +194,8 @@ impl Session {
     }
 
     /// Opens a project file or archive, converted to the current file format in memory:
-    /// nothing is written. Whether a file of an older format may be written over is `upgrade`.
+    /// nothing is written but the open cache of a project folder, in its `.cache/`, which
+    /// ignores itself in git. Whether a file of an older format may be written over is `upgrade`.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);

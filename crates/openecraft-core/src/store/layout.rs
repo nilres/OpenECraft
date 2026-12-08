@@ -20,7 +20,7 @@ use crate::archive::{self, ArchiveOptions, Conversion};
 use crate::fsys::{self, FileSystem, Fs, Stat};
 use crate::model::{Page, Project};
 use crate::storage::stamps::{self, Stamp, Table};
-use crate::storage::{self, library, Files, EMBEDDED, FILE_REF};
+use crate::storage::{self, library, Files, EMBEDDED};
 use crate::working_copy::{self, Place};
 use crate::zip::{self, ZipWriter};
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -342,8 +342,32 @@ pub struct ProjectFolder {
     fs: Fs,
     manifest_path: PathBuf,
     pub manifest: Manifest,
-    /// Who the open cache is for (`store::cache`); none: the folder is read without one.
-    pub(crate) cache: Option<Context>,
+    /// Who the open cache is for (`store::cache`).
+    pub(crate) cache: CacheFor,
+}
+
+/// Whose open cache a folder reads and writes (`store::cache`).
+#[derive(Clone, Debug)]
+pub(crate) enum CacheFor {
+    /// No one's: the files are read.
+    None,
+    /// The user of the computer's record with this build ID, looked up when the project is
+    /// read or saved, never when the folder is opened: [`recognise`] opens folders while it
+    /// holds the record.
+    Installed(Option<&'static str>),
+    #[cfg(test)]
+    Given(Context),
+}
+
+impl CacheFor {
+    fn context(&self) -> Option<Context> {
+        match self {
+            CacheFor::None => None,
+            CacheFor::Installed(build) => Context::installed_as(*build),
+            #[cfg(test)]
+            CacheFor::Given(ctx) => Some(ctx.clone()),
+        }
+    }
 }
 
 impl PartialEq for ProjectFolder {
@@ -378,7 +402,7 @@ impl ProjectFolder {
         make_dir(&**fs, dir)?;
         // A project of its own: a new ID, and nothing of the working copy it was.
         let manifest = Manifest { id: new_id(dir, &prj.info.name), standards: vec!["general".into()], ..Default::default() };
-        let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: None };
+        let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None };
         folder.save(&prj.as_new_project())?;
         ProjectFolder::open_in(fs, manifest_path)
     }
@@ -403,7 +427,7 @@ impl ProjectFolder {
         if data.layout > FOLDER_LAYOUT || data.layout == DB_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
-        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: Context::installed() })
+        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: CacheFor::Installed(cache::build_id()) })
     }
 
     /// The manifest on disk: none when there is none, an error when it is damaged or
@@ -481,8 +505,9 @@ impl ProjectFolder {
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
     fn read_cached(&self, write: bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        let Some(ctx) = &self.cache else { return Ok((self.read(None)?.0, Opened::Files)) };
-        let miss = match self.cached(ctx) {
+        let Some(ctx) = self.cache.context() else { return Ok((self.read(None)?.0, Opened::Files)) };
+        let ctx = &ctx;
+        let miss = match self.cached(ctx, write) {
             Ok(hit) => {
                 cache::log(dir, "read");
                 return Ok((hit, Opened::Cache));
@@ -505,21 +530,29 @@ impl ProjectFolder {
 
     /// The project from the open cache when every file holds the stamp the cache has of it
     /// (`storage::stamps::check`, which hashes the files whose size or time changed); the
-    /// error says why not.
-    fn cached(&self, ctx: &Context) -> Result<(Loaded, Seen), String> {
+    /// error says why not. `write`: files hashed again with an unchanged hash get their new
+    /// stamps in the cache, so the next open need not hash them.
+    fn cached(&self, ctx: &Context, write: bool) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         if self.manifest.layout != FOLDER_LAYOUT {
             return Err("the folder is of another layout".into());
         }
         let cached = cache::read(fs, dir, ctx, FOLDER_LAYOUT)?;
+        let taken = if write { cache::clock(fs, dir) } else { None };
         let listed = listed_files(fs, dir)?;
-        let now = stamps::check(fs, &listed, &cached.files.stamps, None, &|_| true)?;
+        let now = stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true)?;
         let documents = format!("{DOCUMENTS}/");
         let before: Vec<(&String, &Stamp)> = cached.files.stamps.iter().filter(|(rel, _)| !rel.starts_with(&documents)).collect();
         if now.len() != before.len() || before.iter().any(|(rel, stamp)| now.get(*rel).is_none_or(|s| s.hash != stamp.hash)) {
             return Err("files changed".into());
         }
         let (project, named) = cached.project(fs, dir)?;
+        if taken.is_some() && before.iter().any(|(rel, stamp)| now.get(*rel) != Some(*stamp)) {
+            let mut stamps = now.clone();
+            stamps.extend(cached.files.stamps.iter().filter(|(rel, _)| rel.starts_with(&documents)).map(|(rel, s)| (rel.clone(), s.clone())));
+            let restamped = cached.restamp(fs, dir, ctx, FOLDER_LAYOUT, cache::Files { stamps, sha256: cached.files.sha256.clone(), documents: BTreeSet::new() });
+            cache::log(dir, &format!("stamps taken anew: {restamped:?}"));
+        }
         let sha256 = cached.files.sha256.iter().filter(|(rel, _)| now.contains_key(*rel)).map(|(rel, h)| (rel.clone(), h.clone())).collect();
         let mut seen = Seen { stamps: now, sha256 };
         for name in named {
@@ -530,30 +563,30 @@ impl ProjectFolder {
         Ok((Loaded { project, conversion: Conversion { from: crate::model::FORMAT, steps: Vec::new() }, changed }, seen))
     }
 
-    /// Writes the open cache of `prj`, which the files `seen` hold, after the `.gitignore`
-    /// learnt to ignore it; best effort: an error is no error of the open or save.
+    /// Writes the open cache of `prj`, which the files `seen` hold; best effort: an error is
+    /// no error of the open or save.
     fn write_cache(&self, ctx: &Context, prj: &mut Project, seen: &Seen) -> Result<bool, String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        ignore_own_files(fs, dir)?;
         cache::write(fs, dir, ctx, FOLDER_LAYOUT, prj, cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() })
     }
 
-    /// The project of the files, the files seen and whether the page files hold only the
-    /// engineering of their pages (`storage::sections::engineering_only`, checked only for a
-    /// read whose stamps have the time `taken`: that of an open that writes the cache).
+    /// The project of the files, the files seen and whether its sections give the project as
+    /// the files do (`storage::sections::fit`, checked only for a read whose stamps have the
+    /// time `taken`: that of an open that writes the cache).
     fn read(&self, taken: Option<std::time::SystemTime>) -> Result<((Loaded, Seen), bool), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::default());
         let recorded = integrity::read_hashes(fs, dir);
-        read_rows(fs, dir, recorded.as_ref(), taken, &mut files, &mut seen)?;
+        // The files the open cache checks (`listed_files`): the rows, then the library items.
         let mut items = Files::new();
-        for (path, stat) in walk_listed(fs, &dir.join(LIBRARY)) {
-            let rel = rel_path(dir, &path);
-            if library::is_file(&rel) {
-                let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded.as_ref());
-                items.insert(rel, content);
-            }
+        for file in listed_files(fs, dir)? {
+            let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
+            seen.insert(file.name.clone(), file.stamp(fs, stamps::hash(&content), taken), &content, recorded.as_ref());
+            match file.name {
+                rel if rel == INDEX_FILE => files.insert(storage::INDEX.to_string(), content),
+                rel if rel.starts_with(&format!("{LIBRARY}/")) => items.insert(rel, content),
+                rel => files.insert(rel, content),
+            };
         }
         // Files this app did not write as they are now (all of them without a record): a
         // merge may have left both versions in one, a disk or a copy may have damaged it.
@@ -572,27 +605,18 @@ impl ProjectFolder {
             None => e,
         };
         library::restore(&mut files, &items).map_err(name_damaged)?;
-        let named = format!("\"{FILE_REF}{EMBEDDED}");
-        let mut wanted = BTreeSet::new();
-        for content in files.values() {
-            let Ok(text) = std::str::from_utf8(content) else { continue };
-            for (at, _) in text.match_indices(&named) {
-                let name = text[at + named.len()..].split('"').next().unwrap_or_default();
-                if !name.is_empty() && !name.contains(['/', '\\']) {
-                    wanted.insert(name.to_string());
-                }
-            }
-        }
-        for name in wanted {
+        let wanted: BTreeSet<String> = files.values().flat_map(|content| storage::named_embedded(content)).collect();
+        for path in wanted {
+            let name = &path[EMBEDDED.len()..];
             // A missing file is reported by the reader (`storage::join`).
-            if let Ok(content) = fs.read(&dir.join(DOCUMENTS).join(&name)) {
+            if let Ok(content) = fs.read(&dir.join(DOCUMENTS).join(name)) {
                 seen.name(format!("{DOCUMENTS}/{name}"));
-                files.insert(format!("{EMBEDDED}{name}"), content);
+                files.insert(path, content);
             }
         }
-        let apart = taken.is_some() && storage::sections::engineering_only(&files);
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        Ok(((Loaded { project, conversion, changed }, seen), apart))
+        let fit = taken.is_some() && storage::sections::fit(&files, &project);
+        Ok(((Loaded { project, conversion, changed }, seen), fit))
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
@@ -743,6 +767,7 @@ impl ProjectFolder {
         }
         // Pages and records the project dropped, and embedded files it replaced: only
         // those it read itself; the others came from elsewhere.
+        let mut stayed = false;
         for top in ["pages", "data", DOCUMENTS, LIBRARY] {
             for path in walk(fs, &dir.join(top)) {
                 let rel = rel_path(dir, &path);
@@ -763,7 +788,9 @@ impl ProjectFolder {
                     if known && fs.remove_file(&path).is_ok() {
                         seen.remove(&rel);
                         saved.changed += 1;
-                    } else if !known && top != DOCUMENTS {
+                    } else if known {
+                        stayed = true;
+                    } else if top != DOCUMENTS {
                         saved.foreign += 1;
                     }
                 }
@@ -787,9 +814,12 @@ impl ProjectFolder {
         // The record is a cache: a failure to write it does not fail the save.
         let _ = self.record(&seen);
         // The open cache shows the folder as this save left it: not when files of another
-        // program stayed.
-        if let Some(ctx) = self.cache.as_ref().filter(|_| saved.foreign == 0) {
-            let written = self.write_cache(ctx, &mut prj, &seen);
+        // program stayed, nor a file of the project that could not be removed.
+        if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
+            if let Some(taken) = cache::clock(fs, dir) {
+                restamp(fs, dir, &mut seen, taken);
+            }
+            let written = self.write_cache(&ctx, &mut prj, &seen);
             cache::log(dir, &format!("written after a save: {written:?}"));
         }
         remember(self.key(), seen);
@@ -1007,6 +1037,21 @@ fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, from: u32) -> Result<(),
     write_atomic(fs, &path, text.as_bytes())
 }
 
+/// Stamps the files of `seen` again at `taken`, a time of the file system after a save wrote
+/// them, so that the next check finds them clean instead of hashing them: the stamps a save
+/// takes have the time of the write (racily clean) or none (a file left as it was). A file
+/// whose size or time changed since its stamp keeps it.
+fn restamp(fs: &dyn FileSystem, dir: &Path, seen: &mut Seen, taken: std::time::SystemTime) {
+    for (rel, stamp) in seen.stamps.iter_mut().filter(|(_, s)| !s.hash.is_empty() && s.taken.is_none_or(|t| t < taken)) {
+        let path = dir.join(rel);
+        let Ok(stat) = fs.stat(&path) else { continue };
+        if stamp.modified.is_some() && (stamp.len != stat.len || stamp.modified != stat.modified) {
+            continue;
+        }
+        *stamp = stamps::stamp(fs, &path, &stat, std::mem::take(&mut stamp.hash), Some(taken));
+    }
+}
+
 /// Adds the lines of [`OWN_FILES`] a `.gitignore` of the folder lacks, or writes the
 /// whole `.gitignore` when there is none; one that is no text stays as it is.
 fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
@@ -1043,29 +1088,9 @@ fn volatile(rel: &str) -> bool {
     rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
-/// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their stamps;
-/// the SHA-256 hashes of the files the record `recorded` has unchanged are taken from it.
-/// A read writes nothing into the folder, so the stamps have no time (`taken` none): they
-/// are hashed at the next check; an open that writes the open cache takes the time of the
-/// file system before (`storage::stamps::now`).
-fn read_rows(fs: &dyn FileSystem, dir: &Path, recorded: Option<&Folded>, taken: Option<std::time::SystemTime>, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
-    let index = dir.join(INDEX_FILE);
-    let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
-    let mut rows = vec![(index, stat)];
-    for top in ["pages", "data"] {
-        rows.extend(walk_listed(fs, &dir.join(top)));
-    }
-    for (path, stat) in rows {
-        let rel = rel_path(dir, &path);
-        let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-        seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), taken), &content, recorded);
-        files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, content);
-    }
-    Ok(())
-}
-
 /// The files an open reads, as the listing gives them (`storage::stamps::Listed`): the index,
-/// the files below `pages/` and `data/`, and the library files.
+/// the files below `pages/` and `data/`, and the library files; the open of the files reads
+/// these and the open cache checks these.
 fn listed_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>, String> {
     let index = dir.join(INDEX_FILE);
     let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;

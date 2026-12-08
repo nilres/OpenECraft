@@ -906,9 +906,10 @@ fn the_open_cache_is_in_no_backup_or_archive() {
     let dir = manifest.parent().unwrap().to_path_buf();
     let prj = with_document();
     let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
-    folder.cache = Some(Context::new(b"secret", "build"));
+    let ctx = Context::new(b"secret", "build");
+    folder.cache = CacheFor::Given(ctx.clone());
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
-    assert!(fs.is_file(&dir.join(cache::FILE)));
+    assert!(fs.is_file(&dir.join(ctx.file())));
     let _ = fs.remove_file(&dir.join(integrity::BACKUP));
     let backup = folder.backup_archive("2026-12-01", String::new(), zip::MAX_UNPACKED).unwrap();
     let archive = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();

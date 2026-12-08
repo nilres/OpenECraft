@@ -1,10 +1,11 @@
 use super::*;
 use crate::document::Document;
-use crate::fsys::{Fs, MemoryFs};
-use crate::model::{Page, PageKind};
+use crate::fsys::{Entry, Fs, MemoryFs, Stat};
+use crate::model::{Page, PageKind, Shape};
 use crate::sample::{demo_project, EXAMPLES};
-use crate::store::layout::{Opened, ProjectFolder, FOLDER_LAYOUT};
+use crate::store::layout::{CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT};
 use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
 
 /// A change of a cache, by what it changes.
 type Change<T> = (&'static str, fn(&mut T));
@@ -20,21 +21,76 @@ fn dir() -> &'static Path {
 }
 
 fn cache_path() -> PathBuf {
-    dir().join(FILE)
+    dir().join(ctx().file())
 }
 
 /// A folder of `prj` on its own file system at `manifest`, read with the cache of [`ctx`].
 fn folder_at(fs: &Fs, manifest: &str, prj: &Project) -> ProjectFolder {
     let mut folder = ProjectFolder::create_at_in(fs, Path::new(manifest), prj).unwrap();
-    folder.cache = Some(ctx());
+    folder.cache = CacheFor::Given(ctx());
     folder
 }
 
 /// `folder` read with the cache of `cache`.
 fn with_cache(folder: &ProjectFolder, cache: Option<Context>) -> ProjectFolder {
     let mut folder = folder.clone();
-    folder.cache = cache;
+    folder.cache = cache.map_or(CacheFor::None, CacheFor::Given);
     folder
+}
+
+/// A file system in memory that records the files read and refuses to remove the files
+/// whose path ends with `refused`.
+#[derive(Debug, Default)]
+struct Watched {
+    inner: Arc<MemoryFs>,
+    reads: Mutex<Vec<PathBuf>>,
+    refused: Mutex<Option<String>>,
+}
+
+impl FileSystem for Watched {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.reads.lock().unwrap().push(path.to_path_buf());
+        self.inner.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.inner.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.inner.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.inner.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        if self.refused.lock().unwrap().as_ref().is_some_and(|end| path.to_string_lossy().ends_with(end.as_str())) {
+            return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "refused"));
+        }
+        self.inner.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<Entry>> {
+        self.inner.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.inner.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.inner.canonicalize(path)
+    }
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.inner.link_target(path)
+    }
+    fn id(&self) -> u64 {
+        self.inner.id()
+    }
 }
 
 /// The project of the folder from its files, without a cache.
@@ -216,13 +272,19 @@ fn a_cache_of_another_user_or_folder_is_written_anew() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     folder.load().unwrap();
-    let other = with_cache(&folder, Some(Context::new(b"another user's secret", "test build")));
+    let theirs = Context::new(b"another user's secret", "test build");
+    let other = with_cache(&folder, Some(theirs.clone()));
     assert_eq!(other.open_project(true).unwrap().1, Opened::Written);
+    assert_ne!(theirs.file(), ctx().file(), "a cache file each");
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache, "the cache of the other user leaves this one's");
+    assert_eq!(other.open_project(true).unwrap().1, Opened::Cache);
+    // The cache of the other user under this one's name.
+    fs.write(&cache_path(), &fs.read(&dir().join(theirs.file())).unwrap()).unwrap();
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Written, "the cache of the other user is none of this one");
     // The folder copied with its cache.
     let copy = Path::new("/mem/copy/plant/Plant.oecproj");
     copy_dir(&fs, dir(), copy.parent().unwrap());
-    assert!(fs.exists(&copy.parent().unwrap().join(FILE)));
+    assert!(fs.exists(&copy.parent().unwrap().join(ctx().file())));
     let copied = with_cache(&ProjectFolder::open_in(&fs, copy).unwrap(), Some(ctx()));
     assert_eq!(copied.open_project(true).unwrap().1, Opened::Written);
     assert_eq!(copied.open_project(true).unwrap().1, Opened::Cache);
@@ -270,7 +332,8 @@ fn a_section_that_does_not_decode_is_a_miss() {
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     folder.load().unwrap();
     let mut bytes = fs.read(&cache_path()).unwrap();
-    // The last page section damaged under a hash that fits: a byte MessagePack never uses.
+    // The last page section damaged under a hash that fits: a byte that starts no JSON value
+    // (and no MessagePack one).
     let at = read(&*fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap().sections.last().unwrap().1.start;
     bytes[at] = 0xc1;
     rewrite(&fs, &bytes[MAGIC.len() + HASH_LEN..]);
@@ -298,22 +361,121 @@ fn a_drawing_changed_or_an_embedded_file_gone_is_a_miss() {
 }
 
 #[test]
-fn an_old_gitignore_learns_to_ignore_the_cache_at_the_first_open() {
+fn an_open_changes_no_file_git_tracks_and_the_cache_ignores_itself() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     let ignore = dir().join(".gitignore");
     fs.write(&ignore, b"/journal/\n/backup.oecz\n").unwrap();
-    folder.load().unwrap();
-    assert_eq!(String::from_utf8(fs.read(&ignore).unwrap()).unwrap(), "/journal/\n/backup.oecz\n/.cache/\n");
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/backup.oecz\n");
+    assert_eq!(fs.read(&dir().join(DIR).join(".gitignore")).unwrap(), b"*\n");
+    // A save still adds the lines of the files of the program.
+    folder.save(&demo_project()).unwrap();
+    assert!(String::from_utf8(fs.read(&ignore).unwrap()).unwrap().contains("/.cache/"));
 }
 
 #[test]
-fn a_build_id_is_set_or_left_to_release_builds() {
-    match (option_env!("OPENECRAFT_BUILD_ID").filter(|id| !id.trim().is_empty()), cfg!(debug_assertions)) {
-        (Some(id), _) => assert_eq!(build_id(), Some(id)),
-        (None, true) => assert_eq!(build_id(), None),
-        (None, false) => assert_eq!(build_id(), Some(env!("CARGO_PKG_VERSION"))),
-    }
+fn a_build_id_is_set_or_none() {
+    assert_eq!(build_id(), option_env!("OPENECRAFT_BUILD_ID").filter(|id| !id.trim().is_empty()));
     assert_ne!(Context::new(b"a", "b").key, Context::new(b"c", "b").key);
     assert!(!format!("{:?}", ctx()).contains("key"), "the key is never printed");
+}
+
+
+#[test]
+fn a_name_in_a_drawing_never_reads_outside_the_documents() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let mut prj = demo_project();
+    let names = ["file:files/../outside.bin", "file:files//mem/outside.bin", "file:files/..", "file:files/C:outside.bin"];
+    for name in names {
+        let id = prj.new_id();
+        prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, layer: name.into(), ..Default::default() });
+    }
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    fs.write(&dir().join("outside.bin"), b"not of the project").unwrap();
+    fs.write(Path::new("/mem/outside.bin"), b"not of the project").unwrap();
+    let outside = |reads: &[PathBuf]| reads.iter().filter(|p| p.to_string_lossy().contains("outside") || p.ends_with("..")).cloned().collect::<Vec<_>>();
+    for expected in [Opened::Written, Opened::Cache] {
+        watched.reads.lock().unwrap().clear();
+        let (loaded, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, expected);
+        assert!(loaded.project.pages[0].graphics().shapes().iter().any(|s| s.layer == names[0]), "the text stays as it is");
+        assert_eq!(outside(&watched.reads.lock().unwrap()), Vec::<PathBuf>::new(), "{expected:?}");
+    }
+}
+
+#[test]
+fn a_save_leaves_stamps_the_next_opens_find_clean() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &with_document());
+    let mut prj = folder.load().unwrap().project;
+    prj.pages[0].name.push_str(" (edited)");
+    folder.save(&prj).unwrap();
+    let saved = read(&*fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap();
+    assert!(saved.files.stamps.values().filter(|s| !s.hash.is_empty()).all(|s| s.taken.is_some()), "every file stamped with a time");
+    // The clock of the memory file system counts writes (a microsecond each): past the
+    // resolution of the times, as a person's next open is.
+    for _ in 0..3_000 {
+        fs.write(Path::new("/mem/tick"), b"").unwrap();
+    }
+    // The first open hashes what was written within the resolution of the save's time and
+    // keeps the new stamps; from then on the files are clean.
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    let first = fs.read(&cache_path()).unwrap();
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    assert!(fs.read(&cache_path()).unwrap() == first, "no stamp to take anew: the files are clean");
+}
+
+#[test]
+fn a_save_that_could_not_remove_a_file_writes_no_cache() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    let before = fs.read(&cache_path()).unwrap();
+    let gone = prj.pages.remove(0);
+    *watched.refused.lock().unwrap() = Some(format!("{}.json", gone.id));
+    folder.save(&prj).unwrap();
+    assert!(fs.exists(&dir().join(sections::page_section(gone.id))), "the file stayed");
+    assert_eq!(fs.read(&cache_path()).unwrap(), before, "no cache of a folder the save did not leave as the project");
+}
+
+#[test]
+fn pages_held_in_the_index_write_no_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let mut prj = demo_project();
+    // Pages that share an id stay in the index.
+    let twin = prj.pages[0].clone();
+    prj.pages.push(twin);
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Files);
+    assert!(!fs.exists(&cache_path()));
+}
+
+#[test]
+fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
+    // `recognise` opens the folder while it holds the computer's record: the cache context is
+    // looked up when the project is read, never when the folder is opened.
+    working_copy::install(working_copy::Computer::new(|| 7), Some(working_copy::Store { read: Box::new(|| None), write: Box::new(|_| Ok(())) }));
+    let dir = std::env::temp_dir().join(format!("openecraft-cache-{}-record", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().map(|e| e.unwrap().path()).find(|p| p.extension().is_some_and(|e| e == "oecproj")).unwrap();
+    let (done, wait) = std::sync::mpsc::channel();
+    let opening = manifest.clone();
+    std::thread::spawn(move || {
+        let place = crate::store::layout::recognise(&opening);
+        let mut folder = ProjectFolder::open(&opening).unwrap();
+        folder.cache = CacheFor::Installed(Some("test build"));
+        let _ = done.send((place, folder.open_project(true).map(|(_, opened)| opened)));
+    });
+    let outcome = wait.recv_timeout(std::time::Duration::from_secs(120));
+    // A record without a store again: no other test gets a cache.
+    working_copy::install(working_copy::Computer::new(|| 7), None);
+    let (place, opened) = outcome.expect("recognise and the open finish");
+    assert_eq!(place, working_copy::Place::Known);
+    assert_eq!(opened, Ok(Opened::Written));
+    assert!(std::fs::read_dir(dir.join("plant").join(DIR)).unwrap().any(|e| e.unwrap().file_name().to_string_lossy().starts_with("open-")));
+    let _ = std::fs::remove_dir_all(&dir);
 }
