@@ -25,11 +25,8 @@ report cable_connections 41.7
 report cable_diagram 40.7
 report cable_overview 39.8
 check clamp_wires 35.4
-check letter_codes 35.0
 report connection_list 34.4
-check terminal_strips_and_plc 33.9
 check short_circuit 30.3
-check wires 30.2
 report plc_assignment 30.0
 check busbar_ratings 30.0
 check assembly_ratings 30.0

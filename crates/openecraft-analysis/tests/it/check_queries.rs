@@ -71,7 +71,7 @@ fn a_changed_language_recomputes_the_texts() {
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
     let mut q = CheckQueries::default();
     let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "wires").unwrap();
+    let wrapped = all.iter().find(|c| c.name == "clamp_wires").unwrap();
     assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
