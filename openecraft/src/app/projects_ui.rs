@@ -440,8 +440,8 @@ impl App {
                     step = Some(Step::SetActive(o.name.clone(), active));
                 }
                 ui.label(&o.name);
-                ui.add(egui::TextEdit::singleline(&mut fields.description).desired_width(180.0));
-                let r = ui.add(egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0));
+                why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.description).desired_width(180.0)));
+                let r = why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0)));
                 if !fields.condition.trim().is_empty() {
                     if let Err(e) = config.holds(&fields.condition) {
                         r.on_hover_text(e);
@@ -524,7 +524,9 @@ impl App {
                 self.projects_ui.repaired.clear();
             }
             let repairable = self.projects_ui.result.as_ref().map_or(0, |v| v.repairable());
-            if ui.add_enabled(repairable > 0, egui::Button::new(tr_fmt!("Repair {} findings", repairable))).clicked() {
+            let on = commands_on(&self.plugins);
+            let r = ui.add_enabled(on && repairable > 0, egui::Button::new(tr_fmt!("Repair {} findings", repairable)));
+            if (if on { r } else { r.on_disabled_hover_text(plugin_off()) }).clicked() {
                 action = Some(Action::Step(Step::Repair));
             }
         });

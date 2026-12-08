@@ -100,7 +100,7 @@ pub fn severity_icon(ui: &egui::Ui, s: Severity) -> RichText {
 }
 
 /// The commands of the project management plugin the pane runs.
-const COMMANDS: [&str; 7] = ["discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option", "apply_model_options"];
+const COMMANDS: [&str; 8] = ["check_project_data", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option", "apply_model_options"];
 
 /// The commands of the project management plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
@@ -152,12 +152,11 @@ pub enum Done {
 }
 
 /// Runs the click `step` as one undo step (an edit still open, a description typed, is committed first). Discarding a
-/// subproject and the clicks on model options run the commands of the project management plugin; with the plugin
-/// switched off they give [`plugin_off`] and change nothing (the pane disables them). The batch, taking out and
-/// inserting a subproject and the repair have no command of their own and are steps of the pane. A step refused
-/// changes nothing.
+/// subproject, the clicks on model options and the repair run the commands of the project management plugin; with the
+/// plugin switched off they give [`plugin_off`] and change nothing (the pane disables them). The batch and taking out
+/// and inserting a subproject have no command of their own and are steps of the pane. A step refused changes nothing.
 pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
-    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions);
+    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions | Step::Repair);
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -190,18 +189,12 @@ pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Re
             })?;
             Ok(done.map_or(Done::Nothing, Done::Inserted))
         }
-        Step::Repair => {
-            let mut repaired = Vec::new();
-            edit_copy(session, "repair_project", |prj| {
-                repaired = verify::repair(prj);
-                Ok(())
-            })?;
-            Ok(Done::Repaired(repaired))
-        }
+        Step::Repair => run("check_project_data", json!({ "repair": true }))
+            .map(|a| Done::Repaired(a["repaired"].as_array().map(|r| r.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default())),
     }
 }
 
-/// The description and condition typed into the row `i` of the model options, for the option `name`.
+/// The description and condition typed into the row `row` of the model options, for the option `name`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct OptionFields {
     pub row: usize,

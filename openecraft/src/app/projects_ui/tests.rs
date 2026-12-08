@@ -164,7 +164,7 @@ fn the_repair_is_one_step_and_gives_what_it_repaired() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.devices.insert("-Q99".into(), Default::default());
     let mut session = Session::new(prj, None);
-    let done = one_step(&mut session, "repair_project", |s| step(s, Step::Repair)).unwrap();
+    let done = one_step(&mut session, "check_project_data", |s| step(s, Step::Repair)).unwrap();
     assert!(matches!(done, Done::Repaired(r) if !r.is_empty()));
     let rev = session.history.rev;
     assert_eq!(step(&mut session, Step::Repair).unwrap(), Done::Repaired(Vec::new()));
@@ -255,7 +255,10 @@ fn the_commands_with_the_project_management_plugin_switched_off_are_refused_and_
     let mut p = plugins();
     p.set_enabled("management", false);
     assert!(!commands_on(&p));
-    let mut session = Session::new(with_options_and_subproject(), None);
+    let mut prj = with_options_and_subproject();
+    // A finding to repair.
+    prj.devices.insert("-Q99".into(), Default::default());
+    let mut session = Session::new(prj, None);
     let page = page_ids(&session)[1];
     let clicks = [
         Step::Discard("Ctrl".into()),
@@ -265,6 +268,7 @@ fn the_commands_with_the_project_management_plugin_switched_off_are_refused_and_
         Step::Unassign(vec![page]),
         Step::Remove("PLC".into()),
         Step::ApplyConditions,
+        Step::Repair,
     ];
     for click in clicks {
         assert_eq!(refused(&mut session, |s| projects_step(s, &p, click)), plugin_off());
@@ -273,6 +277,38 @@ fn the_commands_with_the_project_management_plugin_switched_off_are_refused_and_
     let mut b = Batch::default();
     b.set.insert("description".into(), "Pump station".into());
     assert_eq!(projects_step(&mut session, &p, Step::Batch(b)), Ok(Done::Changes(1)));
+}
+
+/// Draws the Options tab, then types a letter into every widget it drew that takes the focus (one frame each), and
+/// commits after each frame.
+fn type_into_every_field(app: &mut App, ctx: &egui::Context) {
+    let input = |events: Vec<egui::Event>| egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), events, ..Default::default() };
+    app.projects_ui.tab = Tab::Options;
+    ctx.run_ui(input(Vec::new()), |ui| app.projects_pane(ui)).drop_without_applying_deltas();
+    let ids: Vec<egui::Id> = ctx.viewport(|v| v.prev_pass.widgets.layers().flat_map(|(_, ws)| ws.iter().map(|w| w.id)).collect());
+    assert!(!ids.is_empty());
+    for id in ids {
+        ctx.memory_mut(|m| m.request_focus(id));
+        ctx.run_ui(input(Vec::new()), |ui| app.projects_pane(ui)).drop_without_applying_deltas();
+        ctx.run_ui(input(vec![egui::Event::Text("X".into())]), |ui| app.projects_pane(ui)).drop_without_applying_deltas();
+        app.session.commit(true);
+    }
+}
+
+#[test]
+fn the_description_and_condition_are_read_only_with_the_plugin_switched_off() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(with_options_and_subproject(), None);
+    app.plugins.set_enabled("management", false);
+    let (before, rev) = (project(&app.session), app.session.history.rev);
+    type_into_every_field(&mut app, &ctx);
+    assert_eq!((project(&app.session), app.session.history.rev), (before, rev));
+    // The same typing with the plugin on changes the option: the fields were typed into.
+    app.plugins.set_enabled("management", true);
+    type_into_every_field(&mut app, &ctx);
+    let o = &app.session.prj.model_options.options[0];
+    assert!(o.description.contains('X') || o.condition.contains('X'), "{o:?}");
 }
 
 #[test]
