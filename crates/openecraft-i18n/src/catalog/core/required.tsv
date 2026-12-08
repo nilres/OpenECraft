@@ -16,6 +16,7 @@
 19-inch rack	19-Zoll-Rack	Baie 19 pouces	Rack de 19 pulgadas
 19-inch rack elevation	19-Zoll-Rackbelegung	Plan d'occupation de baie 19 pouces	Ocupación del rack de 19 pulgadas
 2 · Relay with self-holding contact	2 · Relais mit Selbsthaltung	2 · Relais avec auto-maintien	2 · Relé con autorretención
+2/2 directional valve	2/2-Wegeventil	Distributeur 2/2	Válvula distribuidora 2/2
 3 · Star-delta motor starter	3 · Stern-Dreieck-Anlauf	3 · Démarreur étoile-triangle	3 · Arrancador estrella-triángulo
 3-point mounting	Dreipunktbefestigung	fixation 3 points	fijación de 3 puntos
 3/2 directional valve	3/2-Wegeventil	Distributeur 3/2	Válvula distribuidora 3/2
@@ -70,6 +71,7 @@ Accessory {} refers to the unknown cable {}	Zubehör {} verweist auf das unbekan
 Accumulator	Hydrospeicher	Accumulateur	Acumulador
 Accuracy	Genauigkeit	Précision	Precisión
 Accuracy class	Genauigkeitsklasse	Classe de précision	Clase de precisión
+Acoustic indicator	Akustischer Signalgeber	Indicateur acoustique	Indicador acústico
 Activate option {} first: it hides content of these pages	Aktivieren Sie zuerst die Option {}: Sie blendet Inhalt dieser Seiten aus	Activez d'abord l'option {} : elle masque du contenu de ces pages	Active primero la opción {}: oculta contenido de estas páginas
 Activate option {} in the subproject first	Aktivieren Sie zuerst die Option {} im Teilprojekt	Activez d'abord l'option {} dans le sous-projet	Active primero la opción {} en el subproyecto
 Actuated by	Betätigt durch	Actionné par	Accionado por
@@ -311,6 +313,7 @@ Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 con
 Clip	Clip	Clip	Clip
 Clip / snap-on	Klemmen / Aufschnappen	Clipsé / encliqueté	Clip / encaje a presión
 Clockwise	Rechtslauf	Sens horaire	Giro a la derecha
+Clogged opening	Verstopfte Öffnung	Ouverture bouchée	Abertura obstruida
 Cloud	Wolke	Nuage	Nube
 Clutch	Kupplung	Embrayage	Embrague
 Clutch (electromagnetic)	Kupplung (elektromagnetisch)	Embrayage (électromagnétique)	Embrague (electromagnético)
@@ -371,6 +374,7 @@ Contour milling	Konturfräsen	Fraisage de contour	Fresado de contorno
 Contractor	Auftragnehmer	Entrepreneur	Contratista
 Control cabinet	Schaltschrank	Armoire de commande	Armario de control
 Control circuit {}	Steuerstromkreis {}	Circuit de commande {}	Circuito de mando {}
+Control mechanism using an electric stepping motor	Betätigung durch Schrittmotor	Commande par moteur pas à pas	Mecanismo de control usando un motor paso a paso eléctrico
 Control mode	Regelverfahren	Mode de commande	Modo de control
 Control point {} of {} {} lies inside something or outside the enclosure: it is laid without its control points. Move the control point into free space.	Stützpunkt {} von {} {} liegt in etwas oder außerhalb des Gehäuses: verlegt ohne seine Stützpunkte. Den Stützpunkt in freien Raum verschieben.	Le point de passage {} de {} {} est dans un objet ou hors de l'enveloppe : posé sans ses points de passage. Déplacez le point de passage dans un espace libre.	El punto de paso {} de {} {} está dentro de algo o fuera de la envolvente: se tiende sin sus puntos de paso. Mueva el punto de paso a un espacio libre.
 Control point {} of {} {} lies off its way: in no cabinet or room it is routed through. Move the control point onto its way.	Stützpunkt {} von {} {} liegt abseits seines Wegs: in keinem Schrank und keinem Raum, durch den es verlegt wird. Den Stützpunkt auf seinen Weg verschieben.	Le point de passage {} de {} {} est hors de son chemin : dans aucune armoire ni pièce qu'il traverse. Déplacez le point de passage sur son chemin.	El punto de paso {} de {} {} está fuera de su camino: en ningún armario ni sala por los que se tiende. Mueva el punto de paso a su camino.
@@ -409,6 +413,7 @@ Counter contact NO	Zählerkontakt Schließer	Contact NO de compteur	Contacto NA 
 Counter contact NO, cam operated	Zählerkontakt Schließer, nockenbetätigt	Contact NO de compteur, à came	Contacto NA de contador, accionado por leva
 Counter switch NC	Zählschalter Öffner	Commutateur de comptage NF	Interruptor de conteo NC
 Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interruptor de conteo NA
+Counter	Zähler	Compteur	Contador
 Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
@@ -497,6 +502,7 @@ Diagnostic coverage (DC)	Diagnosedeckungsgrad (DC)	Couverture du diagnostic (DC)
 Diagnostics	Diagnose	Diagnostic	Diagnóstico
 Diagrams, warning notices and similar information present	Schaltpläne, Warnhinweise und ähnliche Informationen vorhanden	Schémas, avertissements et informations similaires présents	Esquemas, avisos de advertencia e información similar presentes
 Different wire numbers in one connection: {}	Unterschiedliche Leitungsnummern in einer Verbindung: {}	Numéros de fil différents dans une liaison : {}	Números de hilo distintos en una conexión: {}
+Digital display	Digital-Anzeige 	Affichage numérique	Pantalla digital
 Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / sorties TOR	Módulo de entradas / salidas digitales
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales
@@ -538,6 +544,7 @@ Door intercom	Türsprechstelle	Interphone de porte	Interfono de puerta
 Door leaf {}	Türflügel {}	Vantail {}	Hoja de puerta {}
 Door leaf {} (front view)	Türflügel {} (Frontansicht)	Vantail {} (vue de face)	Hoja de puerta {} (vista frontal)
 Doors and windows go into walls	Türen und Fenster kommen in Wände	Les portes et fenêtres se placent dans les murs	Las puertas y ventanas van en las paredes
+Double non-return valve, pilot-operated	Doppelrückschlagventil, entsperrbar	Clapet anti-retour double, déverrouillable	Válvula de retención doble, desbloqueable
 Double socket outlet with PE	Doppelsteckdose mit Schutzkontakt	Prise double avec terre	Toma doble con tierra
 Downstream	Nachgeschaltet	Aval	Aguas abajo
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
@@ -574,10 +581,14 @@ Edit pages	Seiten bearbeiten	Modifier les pages	Editar páginas
 Edit project data	Projektdaten bearbeiten	Modifier les données du projet	Editar datos del proyecto
 Efficiency	Wirkungsgrad	Rendement	Rendimiento
 Efficiency class	Effizienzklasse	Classe de rendement	Clase de eficiencia
+Electrical control mechanism with two coils, acting in both directions towards and away from the valving element	Elektrische Betätigungseinrichtung mit zwei Wicklungen, Wirkrichtung zum Verstellelement hin und vom Verstellelement weg	Dispositif de commande électrique à deux enroulements agissant vers le composant et à partir du composant	Dispositivo de control eléctrico de dos devanados que actúa hacia el componente y desde el componente
+Electrical control mechanism with two coils, acting in both directions towards and away from the valving element, continuously controlled	Elektrische Betätigungseinrichtung mit zwei Wicklungen, Wirkrichtung zum Verstellelement hin und vom Verstellelement weg, stetig verstellbar	Bobine d'électroaimant à deux enroulements, agissant vers le composant et à partir du composant, réglable en permanence	Bobina de electroimán de dos enrollamientos, que actúa hacia el componente y desde el componente, ajustable de forma permanente
 Electrical data	Elektrische Daten	Données électriques	Datos eléctricos
 Electrical device	Elektrisches Gerät	Appareil électrique	Dispositivo eléctrico
 Electrical endurance (operating cycles)	Elektrische Lebensdauer (Schaltspiele)	Endurance électrique (manœuvres)	Vida eléctrica (maniobras)
 Electrical equipment of machines: voltage drop, disconnection, cross-sections, conductor colours	Elektrische Ausrüstung von Maschinen: Spannungsfall, Abschaltung, Querschnitte, Leiterfarben	Équipement électrique des machines : chute de tension, coupure, sections, couleurs des conducteurs	Equipo eléctrico de máquinas: caída de tensión, desconexión, secciones, colores de los conductores
+Electrically operated hydraulic pilot stage with external pilot supply	Elektrisch betätigte hydraulische Vorsteuerung mit externer Steuerölversorgung	Commande électrohydraulique de pilotage à alimentation externe de pilotage	Control electrohidráulico de pilotaje con alimentación externa de control
+Electrically operated pneumatic control mechanism	Elektrisch betätigte pneumatische Vorsteuerung	Commande électropneumatique de pilotage	Control electropneumático de pilotaje
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetische Verträglichkeit: geschirmte Antriebs- und Analogleitungen, Überspannungsschutz	Compatibilité électromagnétique : câbles de variateur et analogiques blindés, protection contre les surtensions	Compatibilidad electromagnética: cables de accionamiento y analógicos apantallados, protección contra sobretensiones
 Electromagnetic contactor coil MC (JIS)	Spule elektromagnetisches Schütz MC (JIS)	Bobine de contacteur électromagnétique MC (JIS)	Bobina de contactor electromagnético MC (JIS)
 Electronic (LSI)	Elektronisch (LSI)	Électronique (LSI)	Electrónico (LSI)
@@ -683,6 +694,8 @@ Float switch NO (NFPA)	Schwimmerschalter Schließer (NFPA)	Interrupteur à flott
 Floor-standing baying system	Anreihschranksystem (stehend)	Système d'armoires juxtaposables (au sol)	Sistema de armarios ensamblables (de pie)
 Flow	Durchfluss	Débit	Caudal
 Flow control valve, adjustable	Drosselventil, einstellbar	Réducteur de débit réglable	Válvula de estrangulación regulable
+Flow control valve	Durchflussregelventil	Réducteur de débit	Válvula de estrangulación
+Flow indicator	Volumenstromanzeige	Indicateur de débit	Indicador de caudal
 Flow meter	Durchflussmesser	Débitmètre	Caudalímetro
 Flow rate	Volumenstrom	Débit	Caudal
 Flow sensor	Durchflusssensor	Capteur de débit	Sensor de caudal
@@ -691,6 +704,7 @@ Flow switch NO	Strömungsschalter Schließer	Contrôleur de débit NO	Interrupto
 Flow switch NO (NFPA)	Strömungsschalter Schließer (NFPA)	Contrôleur de débit NO (NFPA)	Interruptor de caudal NA (NFPA)
 Fluid	Fluid	Fluide	Fluido
 Fluid component	Fluidkomponente	Composant fluidique	Componente de fluidos
+Fluid-level indicator	Flüssigkeits-Niveauanzeige	Indicateur de niveau de fluide	Indicador de nivel de fluido
 Fluid port connected to an electrical connection point: {}	Fluidanschluss mit einem elektrischen Anschluss verbunden: {}	Orifice fluide relié à un point de connexion électrique : {}	Boca de fluido conectada a un punto de conexión eléctrico: {}
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Fluid power (ISO 1219)	Fluidtechnik (ISO 1219)	Hydraulique et pneumatique (ISO 1219)	Neumática e hidráulica (ISO 1219)
@@ -864,6 +878,7 @@ Hydraulic motor	Hydromotor	Moteur hydraulique	Motor hidráulico
 Hydraulic oil	Hydrauliköl	Huile hydraulique	Aceite hidráulico
 Hydraulic power unit	Hydraulikaggregat	Centrale hydraulique	Grupo hidráulico
 Hydraulic pump	Hydraulikpumpe	Pompe hydraulique	Bomba hidráulica
+Hydraulic supply	Hydraulikversorgung	Alimentation hydraulique	Suministro hidráulico
 Hysteresis	Hysterese	Hystérésis	Histéresis
 I mpp (A)	I mpp (A)	I mpp (A)	I mpp (A)
 I sc max (A)	I sc max (A)	I cc max (A)	I sc máx. (A)
@@ -883,6 +898,7 @@ Imported A3 landscape, {} columns	Importiert A3 quer, {} Spalten	Importé A3 pay
 Imported A3 portrait, {} columns	Importiert A3 hoch, {} Spalten	Importé A3 portrait, {} colonnes	Importado A3 vertical, {} columnas
 Imported A4 landscape, {} columns	Importiert A4 quer, {} Spalten	Importé A4 paysage, {} colonnes	Importado A4 horizontal, {} columnas
 Imported A4 portrait, {} columns	Importiert A4 hoch, {} Spalten	Importé A4 portrait, {} colonnes	Importado A4 vertical, {} columnas
+In-line particle counter	Partikelzähler	Compteur de particules	Contador de partículas
 In engineering	In Bearbeitung	En cours d'étude	En ingeniería
 In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
@@ -1029,6 +1045,7 @@ Lowest resistance of insulating floors and walls above 500 V (kΩ)	Kleinster Wid
 Lowest resistance of insulating floors and walls up to 500 V (kΩ)	Kleinster Widerstand isolierender Fußböden und Wände bis 500 V (kΩ)	Résistance minimale des sols et parois isolants jusqu'à 500 V (kΩ)	Resistencia mínima de suelos y paredes aislantes hasta 500 V (kΩ)
 Lubricant	Schmierstoff	Lubrifiant	Lubricante
 Lubricator (oiler)	Öler	Lubrificateur	Lubricador
+Lubrificator	Schmiervorrichtung	Lubrificateur	Lubricador
 Luminaire	Leuchte	Luminaire	Luminaria
 Luminaire, fluorescent	Leuchtstofflampe	Luminaire fluorescent	Luminaria fluorescente
 MAC address	MAC-Adresse	Adresse MAC	Dirección MAC
@@ -1100,6 +1117,7 @@ Measuring range start	Messbereichsanfang	Début de la plage de mesure	Inicio del
 Measuring transducer	Messumformer	Transmetteur de mesure	Transmisor de medida
 Mechanical data	Mechanische Daten	Données mécaniques	Datos mecánicos
 Mechanical endurance (operating cycles)	Mechanische Lebensdauer (Schaltspiele)	Endurance mécanique (manœuvres)	Vida mecánica (maniobras)
+Mechanical feedback	Mechanische Rückführung	Rétroaction mécanique	Retroalimentación mecánica
 Medium temperature range	Mediumstemperaturbereich	Plage de température du fluide	Rango de temperatura del medio
 Medium voltage	Mittelspannung	Moyenne tension	Media tensión
 Medium voltage switchgear	Mittelspannungsschaltanlage	Appareillage moyenne tension	Aparamenta de media tensión
@@ -1242,6 +1260,7 @@ No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du poi
 No wall {}	Keine Wand {}	Pas de mur {}	No hay pared {}
 No wires at the pins of {}	Keine Verbindungen an den Pins von {}	Aucun fil aux broches de {}	No hay cables en los pines de {}
 Nominal discharge current	Nennableitstoßstrom	Courant nominal de décharge	Corriente nominal de descarga
+Non-return valve with spring	Rückschlagventil mit Feder	Clapet anti-retour à ressort	Válvula de retención de muelle
 Non-return valve	Rückschlagventil	Clapet anti-retour	Válvula de retención
 Not a DWG file	Keine DWG-Datei	Pas un fichier DWG	No es un archivo DWG
 Not a DXF file	Keine DXF-Datei	Pas un fichier DXF	No es un archivo DXF
@@ -1317,6 +1336,7 @@ Operator panel	Bedienpult	Pupitre de commande	Panel de mando
 Option {} is inactive: its content is hidden	Option {} ist inaktiv: Ihr Inhalt ist ausgeblendet	L'option {} est inactive : son contenu est masqué	La opción {} está inactiva: su contenido está oculto
 Option {}: {}	Option {}: {}	Option {} : {}	Opción {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} zugeordnete Objekte existieren nicht mehr	Option {} : {} objets affectés n'existent plus	Opción {}: {} objetos asignados ya no existen
+Optical indicator	Optische Anzeige	Indicateur optique	Indicador óptico
 Optocoupler	Optokoppler	Optocoupleur	Optoacoplador
 Order numbers	Bestellnummern	Références de commande	Números de pedido
 Order status	Bestellstatus	État de commande	Estado del pedido
@@ -1604,6 +1624,7 @@ Pulse frequency	Pulsfrequenz	Fréquence de découpage	Frecuencia de pulsos
 Pumps	Pumpen	Pompes	Bombas
 Punching	Stanzen	Poinçonnage	Punzonado
 Punching machine	Stanzmaschine	Poinçonneuse	Punzonadora
+Push button	Taster	Bouton-poussoir	Pulsador
 Push button (installation)	Taster (Installation)	Bouton-poussoir (installation)	Pulsador (instalación)
 Push button NC	Taster Öffner	Bouton-poussoir NF	Pulsador NC
 Push button NC (NFPA)	Taster Öffner (NFPA)	Bouton-poussoir NF (NFPA)	Pulsador NC (NFPA)
@@ -1625,6 +1646,7 @@ Pushbutton NO	Taster Schließer	Bouton-poussoir NO	Pulsador NA
 Pyramid roof	Zeltdach	Toit en pavillon	Cubierta piramidal
 QR code	QR-Code	Code QR	Código QR
 Qty	Menge	Qté	Cant.
+Quick-exhaust valve	Schnell-Entlüftungsventil	Soupape d'échappement rapide	Válvula de escape rápida
 Quick coupling (outlet)	Schnellkupplung (Entnahmestelle)	Raccord rapide (prise)	Acoplamiento rápido (toma)
 RCBO	FI/LS-Schalter	Disjoncteur différentiel	Interruptor diferencial combinado
 RCD {} mA	RCD {} mA	DDR {} mA	DDR {} mA
@@ -1802,6 +1824,7 @@ Serial number	Seriennummer	Numéro de série	Número de serie
 Series switch (installation)	Serienschalter (Installation)	Interrupteur double allumage (installation)	Interruptor doble (instalación)
 Service unit	Wartungseinheit	Unité de conditionnement	Unidad de mantenimiento
 Service unit (filter, regulator, lubricator)	Wartungseinheit (Filter, Regler, Öler)	Unité de conditionnement (filtre, régulateur, lubrificateur)	Unidad de mantenimiento (filtro, regulador, lubricador)
+Service unit simplified	Druckluft-Wartungseinheit vereinfachte	Unité de conditionnement simplifié	Unidad de mantenimiento simplificada
 Setpoint	Sollwert	Consigne	Consigna
 Setting range	Einstellbereich	Plage de réglage	Rango de ajuste
 Setting range of the motor protection switch	Einstellbereich des Motorschutzschalters	Plage de réglage du disjoncteur moteur	Rango de ajuste del guardamotor
@@ -1826,6 +1849,7 @@ Short circuit between potentials {}	Kurzschluss zwischen den Potenzialen {}	Cour
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à 5 × IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a IΔn (ms)
 Shut-off valve	Absperrventil	Vanne d'arrêt	Válvula de cierre
+Shuttle valve (OR function)	Wechselventil (ODER-Funktion)	Sélecteur de circuit (fonction OU)	Selector de circuito (función O)
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal	Signal	Señal
 Signal and operating devices	Melde- und Bediengeräte	Appareils de signalisation et de commande	Aparatos de señalización y mando
@@ -1883,6 +1907,10 @@ Solenoid valve coil	Magnetventilspule	Bobine d'électrovanne	Bobina de electrov�
 Solenoid valve coil SV (JIS)	Magnetventilspule SV (JIS)	Bobine d'électrovanne SV (JIS)	Bobina de electroválvula SV (JIS)
 Solenoid valve coil YA (GOST)	Magnetventilspule YA (GOST)	Bobine d'électrovanne YA (GOST)	Bobina de electroválvula YA (GOST)
 Solenoid valve coil YV (GB)	Magnetventilspule YV (GB)	Bobine d'électrovanne YV (GB)	Bobina de electroválvula YV (GB)
+Solenoid coil with one winding, direction of actuation towards the valving element	Magnetspule mit einer Wicklung, Wirkrichtung zum Verstellelement hin	Bobine d'électroaimant à un enroulement, agissant vers le composant	Bobina de electroimán de un solo devanado, que actúa hacia el componente
+Solenoid coil with one winding, direction of actuation away from the valving element	Magnetspule mit einer Wicklung, Wirkrichtung vom Verstellelement weg	Bobine d'électroaimant à un enroulement, agissant à partir de l'élément de réglage	Bobina de electroimán de un solo devanado, que actúa a partir del elemento de regulación
+Solenoid coil with one winding, direction of actuation towards the valving element, continuously controlled	Magnetspule mit einer Wicklung, Wirkrichtung zum Verstellelement hin, stetig verstellbar	Bobine d'électroaimant à un enroulement, agissant vers le composant, réglable en permanence	Bobina de electroimán de un solo devanado, que actúa sobre el componente, ajustable de forma continua
+Solenoid coil with one winding, direction of actuation away from the valving element, continuously controlled	Magnetspule mit einer Wicklung, Wirkrichtung vom Verstellelement weg, stetig verstellbar	Bobine d'électroaimant à un enroulement, agissant à partir du composant, réglable en permanence	Bobina de electroimán de un solo devanado, que actúa desde el componente, ajustable de forma continua
 Sort code	Sortierkennung	Code de tri	Código de orden
 Sound level	Schallpegel	Niveau sonore	Nivel sonoro
 Source {}	Quelle {}	Source {}	Fuente {}
@@ -1895,6 +1923,7 @@ Special colour series	Sonderfarbreihe	Série de couleurs spéciale	Serie de colo
 Speed	Drehzahl	Vitesse	Velocidad
 Spiral	Wendeltreppe	Hélicoïdal	De caracol
 Spotlight	Strahler	Projecteur	Foco
+Spring	die Feder	ressort	el muelle
 Stainless steel	Edelstahl	Acier inoxydable	Acero inoxidable
 Stainless steel V4A	Edelstahl V4A	Acier inoxydable V4A	Acero inoxidable V4A
 Stair {} of {}: its levels are missing or its upper level is not above the lower one	Treppe {} von {}: ihre Ebenen fehlen oder ihre obere Ebene liegt nicht über der unteren	Escalier {} de {} : ses niveaux manquent ou son niveau supérieur n'est pas au-dessus de l'inférieur	Escalera {} de {}: faltan sus niveles o su nivel superior no está por encima del inferior
@@ -1947,6 +1976,7 @@ Subproject {}: {} of its pages no longer exist	Teilprojekt {}: {} seiner Seiten 
 Substation 1	Umspannstation 1	Poste de transformation 1	Subestación 1
 Substitute value	Ersatzwert	Valeur de substitution	Valor sustitutivo
 Subsystem {} has no devices	Teilsystem {} hat keine Betriebsmittel	Le sous-système {} n'a pas d'appareils	El subsistema {} no tiene equipos
+Suction cup	Saugnapf	Ventouse	Ventosa
 Suction line	Saugleitung	Conduite d'aspiration	Línea de aspiración
 Suitable for drag chains	Schleppkettentauglich	Adapté aux chaînes porte-câbles	Apto para cadenas portacables
 Sum	Summe	Somme	Suma
@@ -2143,6 +2173,7 @@ Thermistor (PTC)	Kaltleiter (PTC)	Thermistance (CTP)	Termistor (PTC)
 Thermistor NTC	Heißleiter (NTC)	Thermistance CTN	Termistor NTC
 Thermistor PTC	Kaltleiter PTC	Thermistance CTP	Termistor PTC
 Thermometer / pyrometer	Thermometer / Pyrometer	Thermomètre / pyromètre	Termómetro / pirómetro
+Thermometer	Thermometer	Thermomètre	Termómetro
 This format needs a page	Dieses Format braucht eine Seite	Ce format nécessite une page	Este formato necesita una página
 This is subproject {} of {}	Dies ist Teilprojekt {} von {}	Ceci est le sous-projet {} de {}	Este es el subproyecto {} de {}
 This project is not a subproject	Dieses Projekt ist kein Teilprojekt	Ce projet n'est pas un sous-projet	Este proyecto no es un subproyecto
@@ -2174,6 +2205,7 @@ Timer relay coil, off-delay	Spule Zeitrelais, rückfallverzögert	Bobine de rela
 Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais temporisé, retardé à l'appel	Bobina de relé temporizado, retardo a la conexión
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
 To order	Zu bestellen	À commander	A pedir
+Torque meter	Drehmomentmessgerät	Mesureur de couple	Medidor de par
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total price	Gesamtpreis	Prix total	Precio total
@@ -2277,6 +2309,7 @@ Varistor	Varistor	Varistance	Varistor
 Varmeter	Blindleistungsmesser	Varmètre	Varímetro
 Vector group	Schaltgruppe	Couplage	Grupo de conexión
 Ventilation clearance	Lüftungsabstand	Distance de ventilation	Distancia de ventilación
+Venturi	Venturi	Venturi	Venturi
 Vertical, beside the corners	Senkrecht, neben den Ecken	Verticale, à côté des angles	Vertical, junto a las esquinas
 Vertical, beside the doors	Senkrecht, neben den Türen	Verticale, à côté des portes	Vertical, junto a las puertas
 Vertical, beside the windows	Senkrecht, neben den Fenstern	Verticale, à côté des fenêtres	Vertical, junto a las ventanas
