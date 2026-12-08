@@ -203,3 +203,37 @@ fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
     assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
     assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
 }
+
+#[test]
+fn open_wire_ends_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_a_page_or_a_frame() {
+    let check = declared("open_wire_ends");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest]));
+    let mut prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The project info, the revisions and another analysis of the same project are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    for _ in 0..2 {
+        assert_eq!(ask(&mut cache, &check, &prj), first);
+        assert_eq!(cache.checks_mut().recomputed(), ran);
+    }
+    // A wire that ends in the middle of a page is found.
+    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic");
+    let id = prj.new_id();
+    let (a, b) = (openecraft_core::geom::P { x: 200.0, y: 271.0 }, openecraft_core::geom::P { x: 208.0, y: 271.0 });
+    prj.pages[page].wires.push(openecraft_core::model::Wire { id, a, b, ..Default::default() });
+    let open = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert!(open.len() > first.len(), "{open:?}");
+    assert_eq!(open, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+    // The frame of the page places the issue: other columns, another text.
+    let mut frame = openecraft_core::frame::of_page(&prj, page);
+    frame.columns += 3;
+    openecraft_core::frame::set(&mut prj, frame);
+    let moved = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    assert_ne!(moved, open);
+    assert_eq!(moved, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+}

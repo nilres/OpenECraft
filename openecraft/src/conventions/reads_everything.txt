@@ -19,11 +19,7 @@ report potential_list 133.4
 report terminal_lineup 115.6
 report cable_sizing 91.6
 report board_overview 56.5
-check open_wire_ends 47.0
 check harnesses 45.8
-report cable_connections 41.7
-report cable_diagram 40.7
-report cable_overview 39.8
 check clamp_wires 35.4
 check letter_codes 35.0
 report connection_list 34.4
