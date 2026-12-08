@@ -124,7 +124,13 @@ def bundle(args):
     if args.binary:
         binary = Path(args.binary)
     else:
-        subprocess.run(["cargo", "build", "--release", "--locked", "--manifest-path", str(ROOT / "Cargo.toml"), "-p", "openecraft-cli"], check=True)
+        # The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
+        # the commit, unless one is given.
+        env = dict(os.environ)
+        if not env.get("OPENECRAFT_BUILD_ID"):
+            commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True)
+            env["OPENECRAFT_BUILD_ID"] = commit.stdout.strip() if commit.returncode == 0 else ""
+        subprocess.run(["cargo", "build", "--release", "--locked", "--manifest-path", str(ROOT / "Cargo.toml"), "-p", "openecraft-cli"], check=True, env=env)
         binary = ROOT / "target" / "release" / f"openecraft-cli{exe}"
     if not binary.is_file():
         die(f"{binary} not found")

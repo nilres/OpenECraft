@@ -46,6 +46,9 @@ die() { echo "error: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null || die "$1 not found, needed for $2"; }
 
 [ -n "$version" ] || die "no version in [workspace.package] of Cargo.toml"
+# The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
+# the commit, unless one is given.
+export OPENECRAFT_BUILD_ID="${OPENECRAFT_BUILD_ID:-$(git -C "$root" rev-parse HEAD 2>/dev/null || true)}"
 
 build_programs() {
     cargo build --release --locked --manifest-path "$root/Cargo.toml" \

@@ -27,6 +27,11 @@ if ($manifest -notmatch '(?ms)^\[workspace\.package\][^\[]*?^version\s*=\s*"([^"
     throw 'no version in [workspace.package] of Cargo.toml'
 }
 $version = $Matches[1]
+# The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
+# the commit, unless one is given.
+if (-not $env:OPENECRAFT_BUILD_ID) {
+    try { $env:OPENECRAFT_BUILD_ID = (git -C $root rev-parse HEAD 2>$null) } catch { $env:OPENECRAFT_BUILD_ID = '' }
+}
 
 if ($env:OPENECRAFT_BIN_DIR -and -not $Programs) {
     $bin = (Resolve-Path $env:OPENECRAFT_BIN_DIR).Path
