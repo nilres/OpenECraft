@@ -113,9 +113,9 @@ fn empty_copy(to: &mut Project, page: &Page, at: usize) -> Page {
     pg.symbols.clear();
     pg.wires.clear();
     pg.texts.clear();
-    pg.shapes.clear();
-    pg.dimensions.clear();
-    pg.images.clear();
+    pg.graphics_mut().shapes_mut().clear();
+    pg.graphics_mut().dimensions_mut().clear();
+    pg.graphics_mut().images_mut().clear();
     pg.conn_defs.clear();
     pg.cable_defs.clear();
     pg.junctions.clear();
@@ -125,7 +125,7 @@ fn empty_copy(to: &mut Project, page: &Page, at: usize) -> Page {
     pg.moved_lines.clear();
     pg.locked = false;
     pg.generated = false;
-    for r in &mut pg.ref_drawings {
+    for r in pg.graphics_mut().ref_drawings_mut() {
         r.id = to.new_id();
     }
     // A report block of the source is no block of the target.
