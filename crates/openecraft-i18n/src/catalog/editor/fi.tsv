@@ -1107,6 +1107,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Kuin
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Miten lehti avautuu: saranat vasemmassa tai oikeassa reunassa (huoneen sisältä katsottuna), huoneeseen päin tai siitä ulos, tai liukuen seinää pitkin
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Miten johdin päätetään tässä päässä; oletuksena liitäntäpisteelle tai sen laitteelle valitulla tavalla, muuten asettelun pääteholkkiasetuksen mukaan
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Miten johtimet hyppäävät risteämiensä johtimien yli, miten T-liitokset merkitään ja reititetäänkö siirrettyjen kohteiden yhteydet uudelleen
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP- / väyläosoite
 ISO 639-1 language code	ISO 639-1 -kielikoodi
 Identifiers	Tunnukset
@@ -1725,7 +1726,6 @@ Options	Vaihtoehdot
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
 Ordinary cable	Tavallinen kaapeli
-Orientation	Suunta
 Origin	Alkuperä
 Origin of the plant	Laitoksen origo
 Origin x	Origo x
@@ -1896,7 +1896,6 @@ Plug in card	Asenna kortti
 Plugin commands	Laajennusten komennot
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Laajennukset lisäävät komentoja, tarkistuksia, raportteja ja vientejä. Ulkoiset laajennukset ladataan ympäristömuuttujan {} kansioista (yksi alikansio, jossa plugin.json, kutakin laajennusta kohden).
 Plus and minus leads from the modules to the inverter	Plus- ja miinusjohtimet moduuleilta vaihtosuuntaajalle
-Points	Pisteet
 Polygon	Monikulmio
 Polyline	Murtoviiva
 Polyline / rectangle	Murtoviiva / suorakulmio
@@ -2817,7 +2816,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
 Variables	Muuttujat
-Variant	Muunnelma
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
 Vault	Vault

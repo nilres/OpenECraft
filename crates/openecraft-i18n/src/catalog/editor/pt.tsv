@@ -1096,6 +1096,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Velo
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Como a folha abre: dobradiças na borda esquerda ou direita (vista de dentro do ambiente), para dentro ou para fora do ambiente, ou de correr ao longo da parede
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Como o fio é terminado nesta ponta; por padrão como escolhido para o ponto de conexão ou seu dispositivo, senão conforme a configuração de terminais tubulares do layout
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Como os fios saltam sobre os fios que cruzam, como as junções em T são marcadas e se os itens movidos retraçam suas conexões
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	Endereço IP / de barramento
 ISO 639-1 language code	Código de idioma ISO 639-1
 Identifiers	Identificadores
@@ -1706,7 +1707,6 @@ Options	Opções
 Orbit direction	Direção de rotação
 Orbit the 3D view	Orbitar a vista 3D
 Ordinary cable	Cabo comum
-Orientation	Orientação
 Origin	Origem
 Origin of the plant	Origem da instalação
 Origin x	Origem x
@@ -1875,7 +1875,6 @@ Plug in card	Inserir cartão
 Plugin commands	Comandos de plug-in
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Os plug-ins adicionam comandos, verificações, relatórios e exportações. Plug-ins externos são carregados das pastas da variável de ambiente {} (uma subpasta com um plugin.json por plug-in).
 Plus and minus leads from the modules to the inverter	Cabos positivo e negativo dos módulos ao inversor
-Points	Pontos
 Polygon	Polígono
 Polyline	Polilinha
 Polyline / rectangle	Polilinha / retângulo
@@ -2775,7 +2774,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variável
 Variable of the program	Variável do programa
 Variables	Variáveis
-Variant	Variante
 Variant {} of macro {} replaced	Variante {} da macro {} substituída
 Variant {} of macro {} saved	Variante {} da macro {} salva
 Vault	Vault

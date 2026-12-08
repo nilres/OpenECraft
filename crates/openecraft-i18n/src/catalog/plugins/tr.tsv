@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Döner çer�
 Edge length of the routing grid in mm	mm cinsinden yönlendirme ızgarasının kenar uzunluğu
 Edge the door is hinged at, seen from the front: left or right	Kapının menteşeli olduğu kenar, önden bakıldığında: left veya right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Virgül veya boşlukla ayrılmış elektrik cihazı etiketleri (boş = ilişkileri kaldır)
-Electrical engineering	Elektrik mühendisliği
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Antet alanının sol üst köşesinden mm cinsinden öğeler (Line, Rect, Text, Image), items dizisinde
 Enclosure (location, e.g. +CAB1)	Pano (konum, ör. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Ayarları değişecek pano (konum, ör. +CAB1)
@@ -423,12 +422,14 @@ Integration profiles and status	Entegrasyon profilleri ve durumu
 Interruption point {} is not vertical: its texts already run along the conductor	{} kesme noktası dikey değil: metinleri zaten iletken boyunca uzanıyor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
+Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
 It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
 Item ids	Öğe kimlikleri
+Item numbers	Öğe numaraları
 Jumper number	Köprü numarası
 Jumper number (terminals with the same number are bridged); 0 removes it	Köprü numarası (aynı numaralı klemensler köprülenir); 0 kaldırır
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bağlantıları koru (varsayılan): bağlı teller uzar, taşınan teller bittikleri bağlantı noktalarında ve tellerde kalır; false onları ayırır
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Bilinmeyen yalıtım: {}
 Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
+Unknown kind of library item: {}	Bilinmeyen kitaplık öğesi türü: {}
 Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
 Unknown kind: {}	Bilinmeyen tür: {}
 Unknown labels: {}	Bilinmeyen yazı türü: {}

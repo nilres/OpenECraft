@@ -1079,6 +1079,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	시�
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	문짝이 열리는 방식: 왼쪽 또는 오른쪽 가장자리에 경첩(실내에서 볼 때), 실내 쪽 또는 바깥쪽으로 열림, 또는 벽을 따라 미닫이
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	이 끝단에서 전선을 마감하는 방식. 기본값은 연결점 또는 그 장치에 선택한 것, 없으면 레이아웃의 페룰 설정을 따릅니다
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	전선이 교차하는 전선을 넘는 방식, T 연결을 표시하는 방식, 이동한 항목의 연결을 다시 배선할지 여부
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP / 버스 주소
 ISO 639-1 language code	ISO 639-1 언어 코드
 Identifiers	식별자
@@ -1675,7 +1676,6 @@ Options	옵션
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
 Ordinary cable	일반 케이블
-Orientation	방향
 Origin	출처
 Origin of the plant	설비 원점
 Origin x	원점 x
@@ -1841,7 +1841,6 @@ Plug in card	카드 장착
 Plugin commands	플러그인 명령
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	플러그인은 명령, 검사, 보고서 및 내보내기를 추가합니다. 외부 플러그인은 환경 변수 {}의 폴더에서 로드됩니다(플러그인마다 plugin.json이 있는 하위 폴더 하나).
 Plus and minus leads from the modules to the inverter	모듈에서 인버터까지의 플러스 및 마이너스 케이블
-Points	점
 Polygon	다각형
 Polyline	폴리라인
 Polyline / rectangle	폴리라인 / 사각형
@@ -2725,7 +2724,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	변수
 Variable of the program	프로그램의 변수
 Variables	변수 목록
-Variant	변형
 Variant {} of macro {} replaced	매크로 {1}의 변형 {0} 교체됨
 Variant {} of macro {} saved	매크로 {1}의 변형 {0} 저장됨
 Vault	Vault

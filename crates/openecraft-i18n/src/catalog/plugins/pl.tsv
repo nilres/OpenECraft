@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Krawędź, p
 Edge length of the routing grid in mm	Długość krawędzi siatki prowadzenia w mm
 Edge the door is hinged at, seen from the front: left or right	Krawędź, na której zawieszone są drzwi, widziana z przodu: left lub right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Oznaczenia urządzeń elektrycznych oddzielone przecinkami lub spacjami (puste = usuń powiązania)
-Electrical engineering	Elektrotechnika
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementy (Line, Rect, Text, Image) w mm od lewego górnego rogu obszaru tabliczki w tablicy items
 Enclosure (location, e.g. +CAB1)	Obudowa (miejsce montażu, np. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Obudowa (miejsce montażu, np. +CAB1), której ustawienia się zmieniają
@@ -424,12 +423,14 @@ Integration profiles and status	Profile i stan integracji
 Interruption point {} is not vertical: its texts already run along the conductor	Punkt przerwania {} nie jest pionowy: jego teksty biegną już wzdłuż przewodu
 Interruption points refer to: all (default), star, pairs or chain	Punkty przerwania odsyłają do: all (domyślnie), star, pairs lub chain
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
+Invalid item number: {}	Nieprawidłowy numer elementu: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 Invalid title block elements: {}	Nieprawidłowe elementy tabliczki rysunkowej: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
 Item id	Identyfikator elementu
 Item id of the frame	Identyfikator elementu ramki
 Item ids	Identyfikatory elementów
+Item numbers	Numery elementów
 Jumper number	Numer mostka
 Jumper number (terminals with the same number are bridged); 0 removes it	Numer mostka (zaciski o tym samym numerze są zmostkowane); 0 go usuwa
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachowaj połączenia (domyślnie): dołączone przewody rozciągają się, przesuwane przewody pozostają na punktach połączenia i przewodach, na których się kończą; false je odłącza
@@ -1188,6 +1189,7 @@ Unknown insulation: {}	Nieznana izolacja: {}
 Unknown jump style: {}	Nieznany styl przeskoku: {}
 Unknown jumper kind: {}	Nieznany rodzaj mostka: {}
 Unknown jumping wire: {}	Nieznany przewód przeskakujący: {}
+Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of mounting plane: {}	Nieznany rodzaj płaszczyzny montażowej: {}
 Unknown kind: {}	Nieznany rodzaj: {}
 Unknown labels: {}	Nieznane etykiety: {}

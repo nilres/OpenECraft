@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Tengelykapcsoló (elektromágneses)
 Coil and timing	Tekercs és időzítés
 Coil voltage type	Tekercsfeszültség fajtája
 Coils / Relays	Tekercsek / relék
+Coils and contacts	Tekercsek és érintkezők
 Coils, valves, lamps, heaters and motors	Tekercsek, szelepek, jelzőlámpák, fűtőtestek és motorok
 Collision	Ütközés
 Column Segment is missing	Hiányzik a Segment oszlop
@@ -406,6 +407,7 @@ Data sheet	Adatlap
 Date of the approval of the last revision	Az utolsó revízió jóváhagyásának dátuma
 Date of the last revision	Az utolsó revízió dátuma
 Default {} ({})	Alapértelmezés {} ({})
+Definition	Definíció
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
@@ -998,6 +1000,7 @@ Measuring range start	Méréstartomány kezdete
 Measuring transducer	Mérőátalakító
 Mechanical data	Mechanikai adatok
 Mechanical endurance (operating cycles)	Mechanikai élettartam (kapcsolási ciklusok)
+Mechanics and panel layout	Mechanika és szekrényelrendezés
 Medium temperature range	Közeg hőmérséklet-tartománya
 Medium voltage	Középfeszültség
 Medium voltage switchgear	Középfeszültségű kapcsolóberendezés
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Csillag-delta motorindító
 Motor, electronically commutated (brushless DC)	Motor, elektronikus kommutációjú (kefe nélküli DC)
 Motors	Motorok
 Motors / Loads	Motorok / terhelések
+Motors and drives	Motorok és hajtások
 Mounting arrangement	Építési forma
 Mounting clearance	Szerelési szabad tér
 Mounting diameter	Beépítési átmérő
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Szekrényelrendezés 3D-ben (glTF)
 Panel layout in 3D for FreeCAD (macro)	Szekrényelrendezés 3D-ben FreeCAD-hez (makró)
 Panel layout settings	Szekrényelrendezés beállításai
 Panel legend	Szekrényjelmagyarázat
+Paper size	Papírméret
 Parallel to the roof on roof hooks	A tetővel párhuzamosan tetőkampókon
 Part accessories	Cikktartozékok
 Part description	Alkatrészleírás
@@ -1549,6 +1554,7 @@ Remote I/O	Decentralizált periféria
 Remote I/O {} has no controller	A(z) {} decentralizált perifériának nincs vezérlője
 Replace needs the text to find	A cseréhez meg kell adni a keresendő szöveget
 Replacement part number	Helyettesítő cikkszám
+Report kind	Jelentés fajtája
 Report pages	Kimutatásoldalak
 Report {} is not available: the plugin that provides it is not loaded	A(z) {} kimutatás nem érhető el: az azt biztosító bővítmény nincs betöltve
 Residual current device	Áram-védőkapcsoló
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) 
 Structure identifiers	Struktúraazonosítók
 Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
+Subgroup	Alcsoport
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
 Subproject {} is being edited outside (since {})	A(z) {} alprojektet külsőleg szerkesztik ({} óta)
@@ -2000,6 +2007,7 @@ Total price	Összár
 Total weight	Össztömeg
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
+Trade	Szakág
 Transformation ratio	Áttételi arány
 Transformer (single-line)	Transzformátor (egyvonalas)
 Transformer 1	1. transzformátor

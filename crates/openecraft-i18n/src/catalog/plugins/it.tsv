@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Bordo su cui
 Edge length of the routing grid in mm	Lato della griglia di instradamento in mm
 Edge the door is hinged at, seen from the front: left or right	Bordo su cui è incernierata la porta, visto dal davanti: left o right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Sigle dei dispositivi elettrici separate da virgole o spazi (vuoto = rimuovi i collegamenti)
-Electrical engineering	Elettrotecnica
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementi (Line, Rect, Text, Image) in mm dall'angolo superiore sinistro dell'area del cartiglio in un array items
 Enclosure (location, e.g. +CAB1)	Armadio (luogo, ad es. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Armadio (luogo, ad es. +CAB1) di cui modificare le impostazioni
@@ -423,12 +422,14 @@ Integration profiles and status	Profili e stato dell'integrazione
 Interruption point {} is not vertical: its texts already run along the conductor	Il punto di interruzione {} non è verticale: i suoi testi seguono già il conduttore
 Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
 Invalid answer of the plugin: {}	Risposta del plugin non valida: {}
+Invalid item number: {}	Numero di elemento non valido: {}
 Invalid segment name: {}	Nome del segmento non valido: {}
 Invalid title block elements: {}	Elementi del cartiglio non validi: {}
 It goes back by itself while nothing moves it forward	Torna indietro da solo finché nulla lo muove in avanti
 Item id	ID elemento
 Item id of the frame	Id dell'elemento del telaio
 Item ids	ID elementi
+Item numbers	Numeri di elemento
 Jumper number	Numero di ponticello
 Jumper number (terminals with the same number are bridged); 0 removes it	Numero di ponticello (i morsetti con lo stesso numero sono ponticellati); 0 lo rimuove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Isolamento sconosciuto: {}
 Unknown jump style: {}	Stile di salto sconosciuto: {}
 Unknown jumper kind: {}	Tipo di ponticello sconosciuto: {}
 Unknown jumping wire: {}	Filo che salta sconosciuto: {}
+Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of mounting plane: {}	Tipo di piano di montaggio sconosciuto: {}
 Unknown kind: {}	Tipo sconosciuto: {}
 Unknown labels: {}	Etichette sconosciute: {}

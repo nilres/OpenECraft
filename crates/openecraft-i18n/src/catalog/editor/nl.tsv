@@ -1096,6 +1096,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Hoe 
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hoe het blad opent: scharnieren aan de linker- of rechterrand (gezien vanuit de ruimte), de ruimte in of uit, of schuivend langs de wand
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hoe de draad aan dit uiteinde wordt afgewerkt; standaard zoals gekozen voor het aansluitpunt of zijn apparaat, anders zoals de layout adereindhulzen instelt
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Hoe draden over de gekruiste draden springen, hoe T-verbindingen gemarkeerd worden en of verplaatste elementen hun verbindingen opnieuw leggen
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP- / busadres
 ISO 639-1 language code	Taalcode volgens ISO 639-1
 Identifiers	Aanduidingen
@@ -1706,7 +1707,6 @@ Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
 Ordinary cable	Gewone kabel
-Orientation	Oriëntatie
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
@@ -1875,7 +1875,6 @@ Plug in card	Kaart plaatsen
 Plugin commands	Pluginopdrachten
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins voegen opdrachten, controles, rapporten en exports toe. Externe plugins worden geladen uit de mappen in de omgevingsvariabele {} (één submap met een plugin.json per plugin).
 Plus and minus leads from the modules to the inverter	Plus- en minkabel van de modules naar de omvormer
-Points	Punten
 Polygon	Veelhoek
 Polyline	Polylijn
 Polyline / rectangle	Polylijn / rechthoek
@@ -2775,7 +2774,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabele
 Variable of the program	Variabele van het programma
 Variables	Variabelen
-Variant	Variant
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen
 Vault	Vault

@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Муфта (электромагнитная)
 Coil and timing	Катушка и временные характеристики
 Coil voltage type	Род тока катушки
 Coils / Relays	Катушки / реле
+Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
 Column Segment is missing	Отсутствует столбец Segment
@@ -406,6 +407,7 @@ Data sheet	Технический паспорт
 Date of the approval of the last revision	Дата утверждения последнего изменения
 Date of the last revision	Дата последней ревизии
 Default {} ({})	По умолчанию {} ({})
+Definition	Определение
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта
@@ -998,6 +1000,7 @@ Measuring range start	Начало диапазона измерения
 Measuring transducer	Измерительный преобразователь
 Mechanical data	Механические характеристики
 Mechanical endurance (operating cycles)	Механическая износостойкость (циклы коммутации)
+Mechanics and panel layout	Механика и компоновка шкафа
 Medium temperature range	Диапазон температуры среды
 Medium voltage	Среднее напряжение
 Medium voltage switchgear	Распределительное устройство среднего напряжения
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Пуск двигателя звезда-треугол
 Motor, electronically commutated (brushless DC)	Двигатель с электронной коммутацией (бесщеточный постоянного тока)
 Motors	Двигатели
 Motors / Loads	Двигатели / нагрузки
+Motors and drives	Двигатели и приводы
 Mounting arrangement	Монтажное исполнение
 Mounting clearance	Монтажный зазор
 Mounting diameter	Монтажный диаметр
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Компоновка шкафа в 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Компоновка шкафа в 3D для FreeCAD (макрос)
 Panel layout settings	Настройки компоновки шкафа
 Panel legend	Легенда шкафа
+Paper size	Формат бумаги
 Parallel to the roof on roof hooks	Параллельно крыше на кровельных крюках
 Part accessories	Принадлежности изделий
 Part description	Описание изделия
@@ -1549,6 +1554,7 @@ Remote I/O	Распределённый ввод-вывод
 Remote I/O {} has no controller	У распределённого ввода-вывода {} нет контроллера
 Replace needs the text to find	Для замены требуется искомый текст
 Replacement part number	Номер заменяющего изделия
+Report kind	Вид отчёта
 Report pages	Листы отчётов
 Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
 Residual current device	Устройство защитного отключения
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ид�
 Structure identifiers	Идентификаторы структуры
 Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
+Subgroup	Подгруппа
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
@@ -2000,6 +2007,7 @@ Total price	Общая стоимость
 Total weight	Общая масса
 Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
+Trade	Раздел
 Transformation ratio	Коэффициент трансформации
 Transformer (single-line)	Трансформатор (однолинейное изображение)
 Transformer 1	Трансформатор 1

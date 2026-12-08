@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Okraj, na kt
 Edge length of the routing grid in mm	Délka hrany rastru vedení v mm
 Edge the door is hinged at, seen from the front: left or right	Hrana, na které jsou dveře zavěšeny, při pohledu zepředu: left nebo right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Označení elektrických přístrojů oddělená čárkami nebo mezerami (prázdné = odebrat propojení)
-Electrical engineering	Elektrotechnika
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Prvky (Line, Rect, Text, Image) v mm od levého horního rohu oblasti razítka v poli items
 Enclosure (location, e.g. +CAB1)	Skříň (umístění, např. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Skříň (umístění, např. +CAB1), jejíž nastavení se mění
@@ -423,12 +422,14 @@ Integration profiles and status	Integrační profily a stav
 Interruption point {} is not vertical: its texts already run along the conductor	Bod přerušení {} není svislý: jeho texty už vedou podél vodiče
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
+Invalid item number: {}	Neplatné číslo položky: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
 Item ids	ID prvků
+Item numbers	Čísla položek
 Jumper number	Číslo propojky
 Jumper number (terminals with the same number are bridged); 0 removes it	Číslo propojky (svorky se stejným číslem jsou propojeny); 0 jej odebere
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Neznámá izolace: {}
 Unknown jump style: {}	Neznámý styl přeskoku: {}
 Unknown jumper kind: {}	Neznámý druh propojky: {}
 Unknown jumping wire: {}	Neznámý přeskakující vodič: {}
+Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}
 Unknown labels: {}	Neznámé popisky: {}

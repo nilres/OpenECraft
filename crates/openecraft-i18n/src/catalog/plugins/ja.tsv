@@ -286,7 +286,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	スイング
 Edge length of the routing grid in mm	配線グリッドの辺の長さ (mm)
 Edge the door is hinged at, seen from the front: left or right	正面から見た扉のヒンジ側の端: left または right
 Electrical device tags separated by commas or blanks (empty = remove the links)	電気デバイスのタグ (カンマまたはスペース区切り、空 = リンクを削除)
-Electrical engineering	電気工学
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	要素（Line、Rect、Text、Image）。表題欄領域の左上隅からの mm 単位で、items 配列に指定します
 Enclosure (location, e.g. +CAB1)	エンクロージャー (取付場所、例: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	設定を変更するエンクロージャー (取付場所、例: +CAB1)
@@ -420,12 +419,14 @@ Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
+Invalid item number: {}	無効な項目番号: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
 Item ids	アイテム ID
+Item numbers	項目番号
 Jumper number	ジャンパー番号
 Jumper number (terminals with the same number are bridged); 0 removes it	ジャンパー番号 (同じ番号の端子が橋絡されます)。0 で削除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
@@ -1177,6 +1178,7 @@ Unknown insulation: {}	不明な絶縁: {}
 Unknown jump style: {}	不明なジャンプスタイル: {}
 Unknown jumper kind: {}	不明なジャンパーの種類: {}
 Unknown jumping wire: {}	不明なジャンプする配線: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of mounting plane: {}	不明な取付面の種類: {}
 Unknown kind: {}	不明な種類: {}
 Unknown labels: {}	不明なラベル: {}

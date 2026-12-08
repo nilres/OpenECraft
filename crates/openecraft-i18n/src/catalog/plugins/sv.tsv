@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Kant där en
 Edge length of the routing grid in mm	Kantlängd för dragningsrutnätet i mm
 Edge the door is hinged at, seen from the front: left or right	Kanten där dörren är hängd, sett framifrån: left eller right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Elektriska apparatbeteckningar åtskilda med kommatecken eller blanksteg (tomt = ta bort länkarna)
-Electrical engineering	Elektroteknik
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Element (Line, Rect, Text, Image) i mm från namnrutans övre vänstra hörn i en matris items
 Enclosure (location, e.g. +CAB1)	Kapsling (placering, t.ex. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Kapsling (placering, t.ex. +CAB1) vars inställningar ändras
@@ -423,12 +422,14 @@ Integration profiles and status	Integrationsprofiler och status
 Interruption point {} is not vertical: its texts already run along the conductor	Avbrottspunkt {} är inte lodrät: dess texter löper redan längs ledaren
 Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkter hänvisar till: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
+Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
 It goes back by itself while nothing moves it forward	Den går tillbaka av sig själv så länge ingenting flyttar den framåt
 Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
 Item ids	Objekt-ID:n
+Item numbers	Objektnummer
 Jumper number	Bygelnummer
 Jumper number (terminals with the same number are bridged); 0 removes it	Bygelnummer (plintar med samma nummer byglas); 0 tar bort det
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Behåll anslutningarna (standard): anslutna ledningar sträcks, flyttade ledningar stannar kvar på anslutningspunkterna och ledningarna där de slutar; false kopplar loss dem
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Okänd isolering: {}
 Unknown jump style: {}	Okänd hoppstil: {}
 Unknown jumper kind: {}	Okänd bygeltyp: {}
 Unknown jumping wire: {}	Okänd hoppande ledning: {}
+Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of mounting plane: {}	Okänd typ av monteringsplan: {}
 Unknown kind: {}	Okänd typ: {}
 Unknown labels: {}	Okända etiketter: {}

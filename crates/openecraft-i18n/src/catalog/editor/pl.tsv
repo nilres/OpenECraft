@@ -1097,6 +1097,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Jak 
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Jak otwiera się skrzydło: zawiasy przy lewej lub prawej krawędzi (patrząc z wnętrza pomieszczenia), do wewnątrz lub na zewnątrz pomieszczenia, albo przesuwnie wzdłuż ściany
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Jak przewód jest zakończony na tym końcu; domyślnie jak wybrano dla punktu przyłączenia lub jego urządzenia, w przeciwnym razie według ustawienia tulejek w układzie
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Jak przewody przeskakują nad krzyżowanymi przewodami, jak oznaczane są połączenia T i czy przesunięte elementy prowadzą swoje połączenia na nowo
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	Adres IP / magistrali
 ISO 639-1 language code	Kod języka wg ISO 639-1
 Identifiers	Identyfikatory
@@ -1707,7 +1708,6 @@ Options	Opcje
 Orbit direction	Kierunek obrotu
 Orbit the 3D view	Obracanie widoku 3D
 Ordinary cable	Zwykły kabel
-Orientation	Orientacja
 Origin	Pochodzenie
 Origin of the plant	Początek układu instalacji
 Origin x	Początek x
@@ -1876,7 +1876,6 @@ Plug in card	Wstaw kartę
 Plugin commands	Polecenia wtyczek
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Wtyczki dodają polecenia, kontrole, raporty i eksporty. Wtyczki zewnętrzne są ładowane z folderów podanych w zmiennej środowiskowej {} (jeden podfolder z plikiem plugin.json na wtyczkę).
 Plus and minus leads from the modules to the inverter	Przewody plus i minus od modułów do falownika
-Points	Punkty
 Polygon	Wielokąt
 Polyline	Polilinia
 Polyline / rectangle	Polilinia / prostokąt
@@ -2777,7 +2776,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Zmienna
 Variable of the program	Zmienna programu
 Variables	Zmienne
-Variant	Wariant
 Variant {} of macro {} replaced	Zastąpiono wariant {} makra {}
 Variant {} of macro {} saved	Zapisano wariant {} makra {}
 Vault	Vault

@@ -257,6 +257,7 @@ Clutch (electromagnetic)	离合器（电磁）
 Coil and timing	线圈和时间特性
 Coil voltage type	线圈电压类型
 Coils / Relays	线圈 / 继电器
+Coils and contacts	线圈和触点
 Coils, valves, lamps, heaters and motors	线圈、阀、指示灯、加热器和电机
 Collision	碰撞
 Column Segment is missing	缺少 Segment 列
@@ -391,6 +392,7 @@ Data sheet	数据表
 Date of the approval of the last revision	最新修订的批准日期
 Date of the last revision	最新修订的日期
 Default {} ({})	默认 {} ({})
+Definition	定义
 Degree	度
 Delete projects	删除项目
 Delivery date	交货日期
@@ -956,6 +958,7 @@ Measuring range start	测量范围下限
 Measuring transducer	测量变送器
 Mechanical data	机械数据
 Mechanical endurance (operating cycles)	机械寿命（操作循环次数）
+Mechanics and panel layout	机械和柜体布局
 Medium temperature range	介质温度范围
 Medium voltage	中压
 Medium voltage switchgear	中压开关设备
@@ -1013,6 +1016,7 @@ Motor starter star-delta	电机启动器（星三角）
 Motor, electronically commutated (brushless DC)	电机，电子换向（无刷直流）
 Motors	电机
 Motors / Loads	电机 / 负载
+Motors and drives	电机和驱动
 Mounting arrangement	安装形式
 Mounting clearance	安装间距
 Mounting diameter	安装直径
@@ -1250,6 +1254,7 @@ Panel layout in 3D (SolidCraft)	3D 安装板布局 (SolidCraft)
 Panel layout in 3D (glTF)	3D 安装板布局 (glTF)
 Panel layout settings	安装板布局设置
 Panel legend	机柜图例
+Paper size	纸张尺寸
 Parallel to the roof on roof hooks	平行于屋面，安装在屋面挂钩上
 Part accessories	部件附件
 Part description	部件描述
@@ -1487,6 +1492,7 @@ Remote I/O	分布式 I/O
 Remote I/O {} has no controller	分布式 I/O {} 没有控制器
 Replace needs the text to find	替换需要提供要查找的文本
 Replacement part number	替换部件编号
+Report kind	报表类型
 Report pages	报表页
 Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
 Residual current device	剩余电流保护装置
@@ -1722,6 +1728,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	结�
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
+Subgroup	子组
 Subnet mask	子网掩码
 Subproject {} is already out	子项目 {} 已移出
 Subproject {} is being edited outside (since {})	子项目 {} 正在外部编辑（自 {} 起）
@@ -1922,6 +1929,7 @@ Total price	总价
 Total weight	总重量
 Touch sensor, 2-wire	触摸传感器，2 线制
 Touch sensor, 3-wire	触摸传感器，3 线制
+Trade	专业
 Transformation ratio	变比
 Transformer (single-line)	变压器（单线）
 Transformer 1	变压器 1

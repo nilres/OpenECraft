@@ -189,6 +189,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Опір заземлювача RA (Ом)
 Edit	Редагувати
 Editor	Редактор
+Electrical engineering	Електротехніка
 Electrical separation	Електричне розділення
 Electro-fluid cross reference	Електро-гідропневматичні перехресні посилання
 Email	Ел. пошта
@@ -452,6 +453,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Робочий тиск
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
+Orientation	Орієнтація
 Other	Інше
 Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
@@ -518,6 +520,7 @@ Plug	Штекер
 Plug diagram	Схема штекерів
 Plugins	Плагіни
 Plugs	Штекери
+Points	Точки
 Polarity	Полярність
 Poles	Полюси
 Ports	Порти
@@ -792,6 +795,7 @@ User name	Ім’я користувача
 Users	Користувачі
 VAT ID	Номер платника ПДВ
 Value	Значення
+Variant	Варіант
 Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія
 Viewer	Переглядач

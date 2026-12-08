@@ -260,6 +260,7 @@ Clutch (electromagnetic)	클러치(전자식)
 Coil and timing	코일 및 타이밍
 Coil voltage type	코일 전압 유형
 Coils / Relays	코일 / 릴레이
+Coils and contacts	코일 및 접점
 Coils, valves, lamps, heaters and motors	코일, 밸브, 램프, 히터 및 모터
 Collision	충돌
 Column Segment is missing	Segment 열이 없습니다
@@ -392,6 +393,7 @@ Data sheet	데이터시트
 Date of the approval of the last revision	마지막 개정의 승인 날짜
 Date of the last revision	마지막 개정 날짜
 Default {} ({})	기본값 {} ({})
+Definition	정의
 Degree	도
 Delete projects	프로젝트 삭제
 Delivery date	납품일
@@ -958,6 +960,7 @@ Measuring range start	측정 범위 시작
 Measuring transducer	측정 변환기
 Mechanical data	기계 데이터
 Mechanical endurance (operating cycles)	기계적 수명(개폐 횟수)
+Mechanics and panel layout	기계 및 패널 배치
 Medium temperature range	매체 온도 범위
 Medium voltage	중전압
 Medium voltage switchgear	중전압 개폐 장치
@@ -1020,6 +1023,7 @@ Motor starter star-delta	모터 기동기(스타-델타)
 Motor, electronically commutated (brushless DC)	모터, 전자 정류(브러시리스 DC)
 Motors	모터
 Motors / Loads	모터 / 부하
+Motors and drives	모터 및 드라이브
 Mounting arrangement	장착 형식
 Mounting clearance	장착 이격 거리
 Mounting diameter	장착 직경
@@ -1257,6 +1261,7 @@ Panel layout in 3D (SolidCraft)	3D 패널 레이아웃(SolidCraft)
 Panel layout in 3D (glTF)	3D 패널 레이아웃(glTF)
 Panel layout settings	패널 레이아웃 설정
 Panel legend	패널 범례
+Paper size	용지 크기
 Parallel to the roof on roof hooks	지붕 후크 위에 지붕과 평행
 Part accessories	부품 액세서리
 Part description	부품 설명
@@ -1495,6 +1500,7 @@ Remote I/O	원격 I/O
 Remote I/O {} has no controller	원격 I/O {}에 컨트롤러가 없습니다
 Replace needs the text to find	바꾸기에는 찾을 텍스트가 필요합니다
 Replacement part number	대체 부품 번호
+Report kind	보고서 종류
 Report pages	보고서 페이지
 Report {} is not available: the plugin that provides it is not loaded	보고서 {}을(를) 사용할 수 없습니다: 이를 제공하는 플러그인이 로드되지 않았습니다
 Residual current device	누전 차단기
@@ -1728,6 +1734,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	구�
 Structure identifiers	구조 식별자
 Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼
+Subgroup	하위 그룹
 Subnet mask	서브넷 마스크
 Subproject {} is already out	하위 프로젝트 {}은(는) 이미 반출되었습니다
 Subproject {} is being edited outside (since {})	하위 프로젝트 {}이(가) 외부에서 편집 중입니다({}부터)
@@ -1929,6 +1936,7 @@ Total price	총 가격
 Total weight	총 중량
 Touch sensor, 2-wire	터치 센서, 2선식
 Touch sensor, 3-wire	터치 센서, 3선식
+Trade	분야
 Transformation ratio	변류비
 Transformer (single-line)	변압기(단선)
 Transformer 1	변압기 1

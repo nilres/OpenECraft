@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Kant, som en
 Edge length of the routing grid in mm	Kantlængde for føringsgitteret i mm
 Edge the door is hinged at, seen from the front: left or right	Kanten, døren er hængslet ved, set forfra: left eller right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Elektriske enhedsmærkninger adskilt af kommaer eller mellemrum (tom = fjern tilknytningerne)
-Electrical engineering	Elektroteknik
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementer (Line, Rect, Text, Image) i mm fra tegningshovedets øverste venstre hjørne i et array items
 Enclosure (location, e.g. +CAB1)	Kapsling (placering, f.eks. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Kapsling (placering, f.eks. +CAB1), hvis indstillinger ændres
@@ -423,12 +422,14 @@ Integration profiles and status	Integrationsprofiler og -status
 Interruption point {} is not vertical: its texts already run along the conductor	Afbrydelsespunkt {} er ikke lodret: dets tekster løber allerede langs lederen
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
+Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
 It goes back by itself while nothing moves it forward	Den går selv tilbage, så længe intet bevæger den fremad
 Item id	Element-id
 Item id of the frame	Element-id for rammen
 Item ids	Element-id'er
+Item numbers	Elementnumre
 Jumper number	Bronummer
 Jumper number (terminals with the same number are bridged); 0 removes it	Bronummer (klemmer med samme nummer brokobles); 0 fjerner det
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Ukendt isolering: {}
 Unknown jump style: {}	Ukendt springstil: {}
 Unknown jumper kind: {}	Ukendt type bro: {}
 Unknown jumping wire: {}	Ukendt springende ledning: {}
+Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of mounting plane: {}	Ukendt type monteringsplan: {}
 Unknown kind: {}	Ukendt type: {}
 Unknown labels: {}	Ukendte etiketter: {}

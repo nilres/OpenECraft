@@ -189,6 +189,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
 Editor	Szerkesztő
+Electrical engineering	Villamosmérnöki terület
 Electrical separation	Villamos elválasztás
 Electro-fluid cross reference	Elektro-fluid kereszthivatkozások
 Email	E-mail
@@ -452,6 +453,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
+Orientation	Tájolás
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
@@ -518,6 +520,7 @@ Plug	Csatlakozódugó
 Plug diagram	Csatlakozódugó-terv
 Plugins	Bővítmények
 Plugs	Csatlakozódugók
+Points	Pontok
 Polarity	Polaritás
 Poles	Pólusok
 Ports	Portok
@@ -792,6 +795,7 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
 Viewer	Megtekintő

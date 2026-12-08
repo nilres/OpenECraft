@@ -286,7 +286,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	회전 프�
 Edge length of the routing grid in mm	배선 경로 그리드의 모서리 길이(mm)
 Edge the door is hinged at, seen from the front: left or right	정면에서 본 도어 힌지 쪽 가장자리: left 또는 right
 Electrical device tags separated by commas or blanks (empty = remove the links)	쉼표나 공백으로 구분된 전기 장치 태그(비우면 연결 제거)
-Electrical engineering	전기 공학
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	요소(Line, Rect, Text, Image), 표제란 영역의 왼쪽 위 모서리부터 mm 단위, items 배열에 지정
 Enclosure (location, e.g. +CAB1)	외함(위치, 예: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	설정을 변경할 외함(위치, 예: +CAB1)
@@ -420,12 +419,14 @@ Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
+Invalid item number: {}	잘못된 항목 번호: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
 Item id	항목 ID
 Item id of the frame	프레임의 항목 ID
 Item ids	항목 ID
+Item numbers	항목 번호
 Jumper number	점퍼 번호
 Jumper number (terminals with the same number are bridged); 0 removes it	점퍼 번호(번호가 같은 단자는 서로 연결됨). 0이면 제거
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
@@ -1177,6 +1178,7 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
+Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
 Unknown labels: {}	알 수 없는 레이블: {}

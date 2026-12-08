@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Край, н
 Edge length of the routing grid in mm	Довжина ребра сітки прокладання в мм
 Edge the door is hinged at, seen from the front: left or right	Край, на якому навішені двері, вигляд спереду: left або right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Позначення електричних пристроїв, розділені комами або пробілами (порожньо = вилучити зв’язки)
-Electrical engineering	Електротехніка
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Елементи (Line, Rect, Text, Image) у мм від лівого верхнього кута області основного напису в масиві items
 Enclosure (location, e.g. +CAB1)	Корпус (розташування, напр. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Корпус (розташування, напр. +CAB1), параметри якого змінюються
@@ -423,12 +422,14 @@ Integration profiles and status	Профілі та стан інтеграці�
 Interruption point {} is not vertical: its texts already run along the conductor	Точка розриву {} не вертикальна: її тексти вже йдуть уздовж провідника
 Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
+Invalid item number: {}	Неприпустимий номер елемента: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
 It goes back by itself while nothing moves it forward	Він повертається сам, поки ніщо не рухає його вперед
 Item id	Ідентифікатор елемента
 Item id of the frame	Ідентифікатор елемента рамки
 Item ids	Ідентифікатори елементів
+Item numbers	Номери елементів
 Jumper number	Номер перемички
 Jumper number (terminals with the same number are bridged); 0 removes it	Номер перемички (клеми з однаковим номером з’єднано перемичкою); 0 вилучає її
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Зберігати з'єднання (за замовчуванням): приєднані проводи розтягуються, переміщувані проводи залишаються на точках підключення та проводах, де вони закінчуються; false від'єднує їх
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Невідома ізоляція: {}
 Unknown jump style: {}	Невідомий стиль перескоку: {}
 Unknown jumper kind: {}	Невідомий тип перемички: {}
 Unknown jumping wire: {}	Невідомий провід, що перескакує: {}
+Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of mounting plane: {}	Невідомий вид монтажної площини: {}
 Unknown kind: {}	Невідомий тип: {}
 Unknown labels: {}	Невідомі позначення: {}

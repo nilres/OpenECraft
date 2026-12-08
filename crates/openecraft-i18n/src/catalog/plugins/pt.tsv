@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Borda em que
 Edge length of the routing grid in mm	Comprimento da aresta da grade de roteamento em mm
 Edge the door is hinged at, seen from the front: left or right	Borda em que a porta é articulada, vista de frente: left ou right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Identificadores de dispositivo elétrico separados por vírgulas ou espaços (vazio = remover os vínculos)
-Electrical engineering	Engenharia elétrica
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementos (Line, Rect, Text, Image) em mm a partir do canto superior esquerdo da área do selo em uma matriz items
 Enclosure (location, e.g. +CAB1)	Gabinete (localização, por exemplo, +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Gabinete (localização, por exemplo, +CAB1) cujas configurações são alteradas
@@ -423,12 +422,14 @@ Integration profiles and status	Perfis e status de integração
 Interruption point {} is not vertical: its texts already run along the conductor	O ponto de interrupção {} não é vertical: os seus textos já seguem o condutor
 Interruption points refer to: all (default), star, pairs or chain	Os pontos de interrupção referem-se a: all (padrão), star, pairs ou chain
 Invalid answer of the plugin: {}	Resposta inválida do plug-in: {}
+Invalid item number: {}	Número de item inválido: {}
 Invalid segment name: {}	Nome de segmento inválido: {}
 Invalid title block elements: {}	Elementos de selo inválidos: {}
 It goes back by itself while nothing moves it forward	Ele retorna sozinho enquanto nada o move para a frente
 Item id	ID do item
 Item id of the frame	Id do item do quadro
 Item ids	IDs dos itens
+Item numbers	Números de item
 Jumper number	Número da ponte
 Jumper number (terminals with the same number are bridged); 0 removes it	Número da ponte (bornes com o mesmo número são interligados); 0 o remove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Manter as conexões (padrão): fios conectados se esticam, fios movidos permanecem nos pontos de conexão e fios onde terminam; false os solta
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Isolação desconhecida: {}
 Unknown jump style: {}	Estilo de salto desconhecido: {}
 Unknown jumper kind: {}	Tipo de ponte desconhecido: {}
 Unknown jumping wire: {}	Fio que salta desconhecido: {}
+Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of mounting plane: {}	Tipo de plano de montagem desconhecido: {}
 Unknown kind: {}	Tipo desconhecido: {}
 Unknown labels: {}	Rótulos desconhecidos: {}

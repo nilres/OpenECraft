@@ -184,6 +184,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	접지 전극 저항 RA (Ω)
 Edit	편집
 Editor	편집자
+Electrical engineering	전기 공학
 Electrical separation	전기적 분리
 Electro-fluid cross reference	전기-유체 상호 참조
 Email	이메일
@@ -446,6 +447,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	작동 압력
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
+Orientation	방향
 Other	기타
 Other aspect	기타 측면
 Outer diameter	외경
@@ -512,6 +514,7 @@ Plug	플러그
 Plug diagram	플러그 다이어그램
 Plugins	플러그인
 Plugs	플러그
+Points	점
 Polarity	극성
 Poles	극수
 Ports	포트
@@ -785,6 +788,7 @@ User name	사용자 이름
 Users	사용자
 VAT ID	부가가치세 번호
 Value	값
+Variant	변형
 Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전
 Viewer	뷰어

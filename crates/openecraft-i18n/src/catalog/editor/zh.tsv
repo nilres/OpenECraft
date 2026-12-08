@@ -1082,6 +1082,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	仿�
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	门扇的开启方式：铰链在左侧或右侧边缘（从房间内看），向房间内或向外开，或沿墙推拉
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	导线在此端的端接方式；默认按连接点或其设备的选择，否则按布局的管型端子设置
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	导线如何跳过所交叉的导线、T 形连接如何标记，以及移动的项目是否重新布线其连接
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP / 总线地址
 ISO 639-1 language code	ISO 639-1 语言代码
 Identifiers	标识符
@@ -1678,7 +1679,6 @@ Options	选项
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
 Ordinary cable	普通电缆
-Orientation	方向
 Origin	来源
 Origin of the plant	设施原点
 Origin x	原点 x
@@ -1845,7 +1845,6 @@ Plug in card	插入卡件
 Plugin commands	插件命令
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	插件可添加命令、检查、报表和导出。外部插件从环境变量 {} 中的文件夹加载（每个插件一个包含 plugin.json 的子文件夹）。
 Plus and minus leads from the modules to the inverter	从组件到逆变器的正极和负极电缆
-Points	点
 Polygon	多边形
 Polyline	多段线
 Polyline / rectangle	多段线 / 矩形
@@ -2729,7 +2728,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	变量
 Variable of the program	程序的变量
 Variables	变量列表
-Variant	变体
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}
 Vault	Vault

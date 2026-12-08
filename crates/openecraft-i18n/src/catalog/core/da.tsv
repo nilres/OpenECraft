@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Kobling (elektromagnetisk)
 Coil and timing	Spole og tidsforløb
 Coil voltage type	Spolespændingstype
 Coils / Relays	Spoler / relæer
+Coils and contacts	Spoler og kontakter
 Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
 Collision	Kollision
 Column Segment is missing	Kolonnen Segment mangler
@@ -406,6 +407,7 @@ Data sheet	Datablad
 Date of the approval of the last revision	Dato for godkendelsen af den seneste revision
 Date of the last revision	Dato for den seneste revision
 Default {} ({})	Standard {} ({})
+Definition	Definition
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -998,6 +1000,7 @@ Measuring range start	Måleområdets startværdi
 Measuring transducer	Måletransducer
 Mechanical data	Mekaniske data
 Mechanical endurance (operating cycles)	Mekanisk levetid (koblingscyklusser)
+Mechanics and panel layout	Mekanik og tavlelayout
 Medium temperature range	Medietemperaturområde
 Medium voltage	Mellemspænding
 Medium voltage switchgear	Mellemspændingsanlæg
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Motorstarter stjerne-trekant
 Motor, electronically commutated (brushless DC)	Motor, elektronisk kommuteret (børsteløs DC)
 Motors	Motorer
 Motors / Loads	Motorer / belastninger
+Motors and drives	Motorer og drev
 Mounting arrangement	Byggeform
 Mounting clearance	Monteringsafstand
 Mounting diameter	Monteringsdiameter
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Tavlelayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Tavlelayout i 3D til FreeCAD (makro)
 Panel layout settings	Indstillinger for tavlelayout
 Panel legend	Tavlelegende
+Paper size	Papirformat
 Parallel to the roof on roof hooks	Parallelt med taget på tagkroge
 Part accessories	Artikeltilbehør
 Part description	Artikelbeskrivelse
@@ -1549,6 +1554,7 @@ Remote I/O	Decentral I/O
 Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
+Report kind	Rapporttype
 Report pages	Rapportsider
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst
 Residual current device	Fejlstrømsafbryder
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struk
 Structure identifiers	Strukturbetegnelser
 Structure overview	Strukturoversigt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i udgaven fra 2009: -KF1 relæ, -QA1 kontaktor, -SF1 trykknap
+Subgroup	Undergruppe
 Subnet mask	Undernetmaske
 Subproject {} is already out	Delprojekt {} er allerede udtaget
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeres eksternt (siden {})
@@ -2000,6 +2007,7 @@ Total price	Samlet pris
 Total weight	Samlet vægt
 Touch sensor, 2-wire	Berøringssensor, 2-leder
 Touch sensor, 3-wire	Berøringssensor, 3-leder
+Trade	Fagområde
 Transformation ratio	Omsætningsforhold
 Transformer (single-line)	Transformer (enstreget)
 Transformer 1-phase with screen	Transformer 1-faset med skærm

@@ -189,6 +189,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Topraklama elektrodu direnci RA (Ω)
 Edit	Düzen
 Editor	Düzenleyici
+Electrical engineering	Elektrik mühendisliği
 Electrical separation	Elektriksel ayırma
 Electro-fluid cross reference	Elektro-akışkan çapraz referansı
 Email	E-posta
@@ -452,6 +453,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
+Orientation	Yön
 Other	Diğer
 Other aspect	Diğer yön
 Outer diameter	Dış çap
@@ -518,6 +520,7 @@ Plug	Fiş
 Plug diagram	Fiş şeması
 Plugins	Eklentiler
 Plugs	Fişler
+Points	Noktalar
 Polarity	Polarite
 Poles	Kutuplar
 Ports	Portlar
@@ -792,6 +795,7 @@ User name	Kullanıcı adı
 Users	Kullanıcılar
 VAT ID	KDV numarası
 Value	Değer
+Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm
 Viewer	Görüntüleyici

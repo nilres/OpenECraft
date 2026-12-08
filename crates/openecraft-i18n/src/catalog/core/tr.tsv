@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Kavrama (elektromanyetik)
 Coil and timing	Bobin ve zamanlama
 Coil voltage type	Bobin gerilimi tipi
 Coils / Relays	Bobinler / Röleler
+Coils and contacts	Bobinler ve kontaklar
 Coils, valves, lamps, heaters and motors	Bobinler, valfler, lambalar, ısıtıcılar ve motorlar
 Collision	Çakışma
 Column Segment is missing	Segment sütunu eksik
@@ -406,6 +407,7 @@ Data sheet	Veri sayfası
 Date of the approval of the last revision	Son revizyonun onay tarihi
 Date of the last revision	Son revizyonun tarihi
 Default {} ({})	Varsayılan {} ({})
+Definition	Tanım
 Degree	Derece
 Degree Celsius	Santigrat derece
 Degree Fahrenheit	Fahrenheit derece
@@ -998,6 +1000,7 @@ Measuring range start	Ölçüm aralığı başlangıcı
 Measuring transducer	Ölçüm dönüştürücüsü
 Mechanical data	Mekanik veriler
 Mechanical endurance (operating cycles)	Mekanik ömür (anahtarlama çevrimi)
+Mechanics and panel layout	Mekanik ve pano yerleşimi
 Medium temperature range	Akışkan sıcaklığı aralığı
 Medium voltage	Orta gerilim
 Medium voltage switchgear	Orta gerilim şalt tesisi
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Yıldız-üçgen motor yol verici
 Motor, electronically commutated (brushless DC)	Motor, elektronik komütasyonlu (fırçasız DC)
 Motors	Motorlar
 Motors / Loads	Motorlar / Yükler
+Motors and drives	Motorlar ve sürücüler
 Mounting arrangement	Montaj şekli
 Mounting clearance	Montaj mesafesi
 Mounting diameter	Montaj çapı
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	3D pano yerleşimi (glTF)
 Panel layout in 3D for FreeCAD (macro)	FreeCAD için 3D pano yerleşimi (makro)
 Panel layout settings	Pano yerleşimi ayarları
 Panel legend	Pano lejantı
+Paper size	Kağıt boyutu
 Parallel to the roof on roof hooks	Çatı kancaları üzerinde çatıya paralel
 Part accessories	Parça aksesuarları
 Part description	Parça açıklaması
@@ -1549,6 +1554,7 @@ Remote I/O	Uzak I/O
 Remote I/O {} has no controller	Uzak I/O {} için kontrolör yok
 Replace needs the text to find	Değiştirme için aranacak metin gerekli
 Replacement part number	Yedek parça numarası
+Report kind	Rapor türü
 Report pages	Rapor sayfaları
 Report {} is not available: the plugin that provides it is not loaded	{} raporu kullanılamıyor: onu sağlayan eklenti yüklü değil
 Residual current device	Kaçak akım koruma cihazı
@@ -1785,6 +1791,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı
 Structure identifiers	Yapı tanımlayıcıları
 Structure overview	Yapı genel bakışı
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
+Subgroup	Alt grup
 Subnet mask	Alt ağ maskesi
 Subproject {} is already out	{} alt projesi zaten dışarıda
 Subproject {} is being edited outside (since {})	{} alt projesi dışarıda düzenleniyor ({} tarihinden beri)
@@ -1999,6 +2006,7 @@ Total price	Toplam fiyat
 Total weight	Toplam ağırlık
 Touch sensor, 2-wire	Dokunmatik sensör, 2 telli
 Touch sensor, 3-wire	Dokunmatik sensör, 3 telli
+Trade	Disiplin
 Transformation ratio	Dönüştürme oranı
 Transformer (single-line)	Transformatör (tek hat)
 Transformer 1	Transformatör 1

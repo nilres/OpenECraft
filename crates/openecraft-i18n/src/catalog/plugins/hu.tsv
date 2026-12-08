@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Az él, amel
 Edge length of the routing grid in mm	A nyomvonalrács élhossza mm-ben
 Edge the door is hinged at, seen from the front: left or right	Az él, amelyen az ajtó zsanérjai vannak, elölről nézve: left vagy right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Villamos készülékazonosítók vesszővel vagy szóközzel elválasztva (üres = a kapcsolatok eltávolítása)
-Electrical engineering	Villamosmérnöki terület
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elemek (Line, Rect, Text, Image) mm-ben a szövegmező területének bal felső sarkától egy items tömbben
 Enclosure (location, e.g. +CAB1)	Szekrény (szerelési hely, pl. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Szekrény (szerelési hely, pl. +CAB1), amelynek beállításai módosulnak
@@ -423,12 +422,14 @@ Integration profiles and status	Integrációs profilok és állapot
 Interruption point {} is not vertical: its texts already run along the conductor	A(z) {} megszakítási pont nem függőleges: a szövegei már a vezető mentén futnak
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
+Invalid item number: {}	Érvénytelen elemszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
 Item ids	Elemazonosítók
+Item numbers	Elemszámok
 Jumper number	Áthidalásszám
 Jumper number (terminals with the same number are bridged); 0 removes it	Áthidalásszám (az azonos számú sorkapcsok át vannak hidalva); 0 eltávolítja
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Ismeretlen szigetelés: {}
 Unknown jump style: {}	Ismeretlen átugrási stílus: {}
 Unknown jumper kind: {}	Ismeretlen áthidalástípus: {}
 Unknown jumping wire: {}	Ismeretlen átugró vezeték: {}
+Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}
 Unknown kind: {}	Ismeretlen típus: {}
 Unknown labels: {}	Ismeretlen feliratok: {}

@@ -189,6 +189,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Resistenza del dispersore RA (Ω)
 Edit	Modifica
 Editor	Editor
+Electrical engineering	Elettrotecnica
 Electrical separation	Separazione elettrica
 Electro-fluid cross reference	Riferimenti incrociati elettro-fluidici
 Email	E-mail
@@ -452,6 +453,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Pressione di esercizio
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
+Orientation	Orientamento
 Other	Altro
 Other aspect	Altro aspetto
 Outer diameter	Diametro esterno
@@ -518,6 +520,7 @@ Plug	Connettore
 Plug diagram	Schema connettori
 Plugins	Plugin
 Plugs	Connettori
+Points	Punti
 Polarity	Polarità
 Poles	Poli
 Ports	Porte
@@ -792,6 +795,7 @@ User name	Nome utente
 Users	Utenti
 VAT ID	Partita IVA
 Value	Valore
+Variant	Variante
 Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
 Viewer	Visualizzatore

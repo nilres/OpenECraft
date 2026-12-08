@@ -1081,6 +1081,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	シ�
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	扉の開き方：左または右の端に吊り元（室内から見て）、室内側または室外側へ開く、または壁に沿って引く
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	この端での電線の端末処理。既定では接続点またはその機器に選んだもの、なければレイアウトのフェルール設定に従います
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	配線が交差する配線をどのように越えるか、T 接続をどのように示すか、移動した項目の接続を再配線するか
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP / バスアドレス
 ISO 639-1 language code	ISO 639-1 言語コード
 Identifiers	識別子
@@ -1677,7 +1678,6 @@ Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Ordinary cable	通常のケーブル
-Orientation	向き
 Origin	発生元
 Origin of the plant	設備の原点
 Origin x	原点 x
@@ -1844,7 +1844,6 @@ Plug in card	カードを装着
 Plugin commands	プラグインコマンド
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	プラグインはコマンド、チェック、レポート、エクスポートを追加します。外部プラグインは環境変数 {} のフォルダーから読み込まれます (プラグインごとに plugin.json を含むサブフォルダー 1 つ)。
 Plus and minus leads from the modules to the inverter	モジュールからインバーターへのプラスとマイナスのケーブル
-Points	点
 Polygon	多角形
 Polyline	ポリライン
 Polyline / rectangle	ポリライン / 四角形
@@ -2729,7 +2728,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	変数
 Variable of the program	プログラムの変数
 Variables	変数一覧
-Variant	バリアント
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました
 Vault	Vault

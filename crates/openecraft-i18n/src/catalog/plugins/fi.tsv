@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Reuna, jossa
 Edge length of the routing grid in mm	Reititysruudukon sivun pituus millimetreinä
 Edge the door is hinged at, seen from the front: left or right	Reuna, johon ovi on saranoitu, edestä katsottuna: left tai right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Sähkölaitteiden tunnukset pilkuilla tai välilyönneillä erotettuina (tyhjä = poista linkit)
-Electrical engineering	Sähkötekniikka
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementit (Line, Rect, Text, Image) millimetreinä nimiöalueen vasemmasta yläkulmasta taulukossa items
 Enclosure (location, e.g. +CAB1)	Kotelo (sijainti, esim. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Kotelo (sijainti, esim. +CAB1), jonka asetukset muuttuvat
@@ -423,12 +422,14 @@ Integration profiles and status	Integraatioprofiilit ja -tila
 Interruption point {} is not vertical: its texts already run along the conductor	Katkaisupiste {} ei ole pystysuora: sen tekstit kulkevat jo johtimen suuntaisesti
 Interruption points refer to: all (default), star, pairs or chain	Katkoskohdat viittaavat: all (oletus), star, pairs tai chain
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
+Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
 It goes back by itself while nothing moves it forward	Se palaa itsestään, kun mikään ei liikuta sitä eteenpäin
 Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
 Item ids	Kohteiden tunnisteet
+Item numbers	Nimikenumerot
 Jumper number	Siltanumero
 Jumper number (terminals with the same number are bridged); 0 removes it	Siltanumero (samanumeroiset riviliittimet on silloitettu); 0 poistaa sen
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Säilytä liitännät (oletus): liitetyt johdot venyvät, siirretyt johdot pysyvät liitäntäpisteissä ja johdoissa, joihin ne päättyvät; false irrottaa ne
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Tuntematon eristys: {}
 Unknown jump style: {}	Tuntematon hyppytyyli: {}
 Unknown jumper kind: {}	Tuntematon siltalaji: {}
 Unknown jumping wire: {}	Tuntematon hyppäävä johdin: {}
+Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of mounting plane: {}	Tuntematon asennustason laji: {}
 Unknown kind: {}	Tuntematon laji: {}
 Unknown labels: {}	Tuntemattomat merkinnät: {}

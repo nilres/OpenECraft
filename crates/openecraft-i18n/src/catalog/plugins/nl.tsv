@@ -289,7 +289,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Rand waaraan
 Edge length of the routing grid in mm	Randlengte van het routeringsraster in mm
 Edge the door is hinged at, seen from the front: left or right	Rand waaraan de deur scharniert, van voren gezien: left of right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Aanduidingen van elektrische apparaten, gescheiden door komma's of spaties (leeg = koppelingen verwijderen)
-Electrical engineering	Elektrotechniek
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementen (Line, Rect, Text, Image) in mm vanaf de linkerbovenhoek van het titelblokgebied in een array items
 Enclosure (location, e.g. +CAB1)	Behuizing (locatie, bijv. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Behuizing (locatie, bijv. +CAB1) waarvan de instellingen worden gewijzigd
@@ -423,12 +422,14 @@ Integration profiles and status	Integratieprofielen en -status
 Interruption point {} is not vertical: its texts already run along the conductor	Onderbrekingspunt {} is niet verticaal: de teksten lopen al langs de geleider
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
+Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
 It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
 Item id	Element-id
 Item id of the frame	Element-id van het frame
 Item ids	Element-id's
+Item numbers	Itemnummers
 Jumper number	Brugnummer
 Jumper number (terminals with the same number are bridged); 0 removes it	Brugnummer (klemmen met hetzelfde nummer zijn doorverbonden); 0 verwijdert het
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
@@ -1185,6 +1186,7 @@ Unknown insulation: {}	Onbekende isolatie: {}
 Unknown jump style: {}	Onbekende sprongstijl: {}
 Unknown jumper kind: {}	Onbekende brugsoort: {}
 Unknown jumping wire: {}	Onbekende springende draad: {}
+Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}
 Unknown kind: {}	Onbekende soort: {}
 Unknown labels: {}	Onbekende labels: {}

@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Koppling (elektromagnetisk)
 Coil and timing	Spole och tidsförlopp
 Coil voltage type	Typ av spolspänning
 Coils / Relays	Spolar / reläer
+Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
 Column Segment is missing	Kolumnen Segment saknas
@@ -406,6 +407,7 @@ Data sheet	Datablad
 Date of the approval of the last revision	Datum för godkännandet av den senaste revisionen
 Date of the last revision	Datum för den senaste revisionen
 Default {} ({})	Standard {} ({})
+Definition	Definition
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -998,6 +1000,7 @@ Measuring range start	Mätområdets början
 Measuring transducer	Mätomvandlare
 Mechanical data	Mekaniska data
 Mechanical endurance (operating cycles)	Mekanisk livslängd (kopplingscykler)
+Mechanics and panel layout	Mekanik och skåplayout
 Medium temperature range	Medietemperaturområde
 Medium voltage	Mellanspänning
 Medium voltage switchgear	Mellanspänningsställverk
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Motorstartare Y/D-start
 Motor, electronically commutated (brushless DC)	Motor, elektroniskt kommuterad (borstlös DC)
 Motors	Motorer
 Motors / Loads	Motorer / laster
+Motors and drives	Motorer och drivenheter
 Mounting arrangement	Monteringsform
 Mounting clearance	Monteringsavstånd
 Mounting diameter	Monteringsdiameter
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Skåplayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Skåplayout i 3D för FreeCAD (makro)
 Panel layout settings	Inställningar för skåplayout
 Panel legend	Teckenförklaring för skåp
+Paper size	Pappersformat
 Parallel to the roof on roof hooks	Parallellt med taket på takkrokar
 Part accessories	Artikeltillbehör
 Part description	Artikelbeskrivning
@@ -1549,6 +1554,7 @@ Remote I/O	Distribuerad I/O
 Remote I/O {} has no controller	Distribuerad I/O {} har ingen styrenhet
 Replace needs the text to find	Ersätt behöver texten som ska sökas
 Replacement part number	Artikelnummer för ersättningsartikel
+Report kind	Rapporttyp
 Report pages	Rapportsidor
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
 Residual current device	Jordfelsbrytare
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struk
 Structure identifiers	Strukturbeteckningar
 Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
+Subgroup	Undergrupp
 Subnet mask	Nätmask
 Subproject {} is already out	Delprojekt {} är redan utlyft
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeras externt (sedan {})
@@ -2000,6 +2007,7 @@ Total price	Totalpris
 Total weight	Total vikt
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
+Trade	Fackområde
 Transformation ratio	Omsättning
 Transformer (single-line)	Transformator (enlinje)
 Transformer 1	Transformator 1

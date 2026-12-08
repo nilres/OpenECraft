@@ -189,6 +189,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Jordelektrodemodstand RA (Ω)
 Edit	Rediger
 Editor	Redaktør
+Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk adskillelse
 Electro-fluid cross reference	Elektro-fluid-krydsreference
 Email	E-mail
@@ -452,6 +453,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Driftstryk
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
+Orientation	Retning
 Other	Andet
 Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
@@ -518,6 +520,7 @@ Plug	Stik
 Plug diagram	Stikdiagram
 Plugins	Plugins
 Plugs	Stik
+Points	Punkter
 Polarity	Polaritet
 Poles	Poler
 Ports	Porte
@@ -791,6 +794,7 @@ User name	Brugernavn
 Users	Brugere
 VAT ID	Momsnummer
 Value	Værdi
+Variant	Variant
 Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version
 Viewer	Fremviser

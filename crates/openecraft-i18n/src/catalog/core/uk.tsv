@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Муфта (електромагнітна)
 Coil and timing	Котушка та часові характеристики
 Coil voltage type	Рід струму котушки
 Coils / Relays	Котушки / реле
+Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
 Column Segment is missing	Відсутній стовпець Segment
@@ -406,6 +407,7 @@ Data sheet	Технічний паспорт
 Date of the approval of the last revision	Дата затвердження останньої зміни
 Date of the last revision	Дата останньої ревізії
 Default {} ({})	Типово {} ({})
+Definition	Визначення
 Degree	Градус
 Degree Celsius	Градус Цельсія
 Degree Fahrenheit	Градус Фаренгейта
@@ -998,6 +1000,7 @@ Measuring range start	Початок діапазону вимірювання
 Measuring transducer	Вимірювальний перетворювач
 Mechanical data	Механічні дані
 Mechanical endurance (operating cycles)	Механічна зносостійкість (цикли комутації)
+Mechanics and panel layout	Механіка та компонування шафи
 Medium temperature range	Діапазон температури робочого середовища
 Medium voltage	Середня напруга
 Medium voltage switchgear	Розподільний пристрій середньої напруги
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Пуск двигуна зірка-трикутник
 Motor, electronically commutated (brushless DC)	Двигун з електронною комутацією (безщітковий постійного струму)
 Motors	Двигуни
 Motors / Loads	Двигуни / навантаження
+Motors and drives	Двигуни та приводи
 Mounting arrangement	Монтажне виконання
 Mounting clearance	Монтажна відстань
 Mounting diameter	Монтажний діаметр
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Компонування шафи в 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Компонування шафи в 3D для FreeCAD (макрос)
 Panel layout settings	Параметри компонування шафи
 Panel legend	Легенда шафи
+Paper size	Формат паперу
 Parallel to the roof on roof hooks	Паралельно даху на покрівельних гаках
 Part accessories	Приладдя виробів
 Part description	Опис виробу
@@ -1549,6 +1554,7 @@ Remote I/O	Розподілений ввід/вивід
 Remote I/O {} has no controller	Розподілений ввід/вивід {} не має контролера
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
+Report kind	Вид звіту
 Report pages	Сторінки звітів
 Report {} is not available: the plugin that provides it is not loaded	Звіт {} недоступний: плагін, який його надає, не завантажено
 Residual current device	Пристрій захисного вимкнення
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ст�
 Structure identifiers	Структурні позначення
 Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
+Subgroup	Підгрупа
 Subnet mask	Маска підмережі
 Subproject {} is already out	Підпроєкт {} уже винесено
 Subproject {} is being edited outside (since {})	Підпроєкт {} редагується зовні (з {})
@@ -2000,6 +2007,7 @@ Total price	Загальна ціна
 Total weight	Загальна маса
 Touch sensor, 2-wire	Сенсорний датчик, 2-провідний
 Touch sensor, 3-wire	Сенсорний датчик, 3-провідний
+Trade	Розділ
 Transformation ratio	Коефіцієнт трансформації
 Transformer (single-line)	Трансформатор (однолінійне зображення)
 Transformer 1	Трансформатор 1

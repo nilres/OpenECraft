@@ -1096,6 +1096,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Velo
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Come si apre l'anta: cerniere sul bordo sinistro o destro (visto dall'interno del locale), verso l'interno o l'esterno del locale, o scorrevole lungo la parete
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Come il filo è terminato a questa estremità; per impostazione predefinita come scelto per il punto di connessione o il suo dispositivo, altrimenti secondo l'impostazione dei puntalini del layout
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Come i fili saltano sopra i fili che incrociano, come sono contrassegnate le giunzioni a T e se gli elementi spostati ritracciano i loro collegamenti
+IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	Indirizzo IP / bus
 ISO 639-1 language code	Codice lingua ISO 639-1
 Identifiers	Identificatori
@@ -1706,7 +1707,6 @@ Options	Opzioni
 Orbit direction	Direzione di rotazione
 Orbit the 3D view	Ruotare la vista 3D
 Ordinary cable	Cavo normale
-Orientation	Orientamento
 Origin	Origine
 Origin of the plant	Origine dell'impianto
 Origin x	Origine x
@@ -1875,7 +1875,6 @@ Plug in card	Inserisci scheda
 Plugin commands	Comandi dei plugin
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	I plugin aggiungono comandi, verifiche, report ed esportazioni. I plugin esterni vengono caricati dalle cartelle della variabile di ambiente {} (una sottocartella con un plugin.json per ogni plugin).
 Plus and minus leads from the modules to the inverter	Cavi positivo e negativo dai moduli all'inverter
-Points	Punti
 Polygon	Poligono
 Polyline	Polilinea
 Polyline / rectangle	Polilinea / rettangolo
@@ -2775,7 +2774,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabile
 Variable of the program	Variabile del programma
 Variables	Variabili
-Variant	Variante
 Variant {} of macro {} replaced	Variante {} della macro {} sostituita
 Variant {} of macro {} saved	Variante {} della macro {} salvata
 Vault	Vault

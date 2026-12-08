@@ -272,6 +272,7 @@ Clutch (electromagnetic)	Frizione (elettromagnetica)
 Coil and timing	Bobina e temporizzazione
 Coil voltage type	Tipo di tensione della bobina
 Coils / Relays	Bobine / relè
+Coils and contacts	Bobine e contatti
 Coils, valves, lamps, heaters and motors	Bobine, valvole, lampade, riscaldatori e motori
 Collision	Collisione
 Column Segment is missing	Manca la colonna Segment
@@ -406,6 +407,7 @@ Data sheet	Scheda tecnica
 Date of the approval of the last revision	Data dell'approvazione dell'ultima revisione
 Date of the last revision	Data dell'ultima revisione
 Default {} ({})	Predefinito {} ({})
+Definition	Definizione
 Degree	Grado
 Degree Celsius	Grado Celsius
 Degree Fahrenheit	Grado Fahrenheit
@@ -998,6 +1000,7 @@ Measuring range start	Inizio del campo di misura
 Measuring transducer	Trasduttore di misura
 Mechanical data	Dati meccanici
 Mechanical endurance (operating cycles)	Durata meccanica (cicli di manovra)
+Mechanics and panel layout	Meccanica e layout del quadro
 Medium temperature range	Campo di temperatura del fluido
 Medium voltage	Media tensione
 Medium voltage switchgear	Quadro di media tensione
@@ -1062,6 +1065,7 @@ Motor starter star-delta	Avviamento motore stella-triangolo
 Motor, electronically commutated (brushless DC)	Motore a commutazione elettronica (brushless)
 Motors	Motori
 Motors / Loads	Motori / carichi
+Motors and drives	Motori e azionamenti
 Mounting arrangement	Forma costruttiva
 Mounting clearance	Distanza di montaggio
 Mounting diameter	Diametro di montaggio
@@ -1308,6 +1312,7 @@ Panel layout in 3D (glTF)	Layout del quadro in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout del quadro in 3D per FreeCAD (macro)
 Panel layout settings	Impostazioni layout quadro
 Panel legend	Legenda quadro
+Paper size	Formato carta
 Parallel to the roof on roof hooks	Parallelo al tetto su ganci da tetto
 Part accessories	Accessori degli articoli
 Part description	Descrizione articolo
@@ -1549,6 +1554,7 @@ Remote I/O	I/O decentrati
 Remote I/O {} has no controller	Gli I/O decentrati {} non hanno un controllore
 Replace needs the text to find	La sostituzione richiede il testo da cercare
 Replacement part number	Codice articolo sostitutivo
+Report kind	Tipo di report
 Report pages	Pagine di report
 Report {} is not available: the plugin that provides it is not loaded	Il report {} non è disponibile: il plugin che lo fornisce non è caricato
 Residual current device	Interruttore differenziale
@@ -1786,6 +1792,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	L'ide
 Structure identifiers	Identificatori di struttura
 Structure overview	Panoramica strutture
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Sottoclassi dell'edizione 2009: -KF1 relè, -QA1 contattore, -SF1 pulsante
+Subgroup	Sottogruppo
 Subnet mask	Subnet mask
 Subproject {} is already out	Il sottoprogetto {} è già estratto
 Subproject {} is being edited outside (since {})	Il sottoprogetto {} è in modifica all'esterno (dal {})
@@ -2000,6 +2007,7 @@ Total price	Prezzo totale
 Total weight	Peso totale
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili
 Touch sensor, 3-wire	Sensore a sfioramento, 3 fili
+Trade	Disciplina
 Transformation ratio	Rapporto di trasformazione
 Transformer (single-line)	Trasformatore (unifilare)
 Transformer 1	Trasformatore 1
