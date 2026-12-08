@@ -389,10 +389,7 @@ fn search(s: &mut Session, a: &Args) -> Result<Value, String> {
         ..Default::default()
     };
     // Without a parts server: the parts of the project and the built-in catalog.
-    let local = |query: &PartQuery| {
-        let parts: Vec<Part> = openecraft_core::parts::local_parts(s.project().ok()).into_iter().cloned().collect();
-        query.search(&parts, 0)
-    };
+    let local = |query: &PartQuery| s.search_local(query);
     let (r, source, unreachable) = if a.flag("local") {
         (local(&query), "local", None)
     } else {

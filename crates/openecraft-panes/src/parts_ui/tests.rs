@@ -68,8 +68,23 @@ fn project_parts_wait_for_a_project() {
     let mut db = PartsDb::default();
     let mut ui = PartsUi { source: Source::Project, no_project: true, ..Default::default() };
     ctx.run_ui(egui::RawInput::default(), |root| {
-        ui.manager(root, &mut db, &mut prj);
+        ui.manager(root, &mut db, &mut prj, None);
     })
     .drop_without_applying_deltas();
     assert!(ui.source == Source::Database, "the project parts tab is greyed out");
+}
+
+#[test]
+fn the_project_tree_filters_through_the_search_index_of_the_parts() {
+    use openecraft_core::store::parts_index::{self, Entry};
+    let list: Vec<Part> = ["ACME.K1", "ACME.K2", "ACME.New"].iter().map(|n| Part { number: n.to_string(), description: format!("{n} contactor"), ..Default::default() }).collect();
+    let mut index = PartsIndex::default();
+    for p in &list[..2] {
+        index.files.insert(p.number.clone(), Entry { number: p.number.clone(), text: parts_index::text(p), ..Default::default() });
+    }
+    let numbers = |parts: Vec<&Part>| parts.into_iter().map(|p| p.number.clone()).collect::<Vec<_>>();
+    // The part the index does not know stays; the other is left out by its text.
+    assert_eq!(numbers(tree_parts(Source::Project, Some(&index), "k1", &list)), ["ACME.K1", "ACME.New"]);
+    assert_eq!(numbers(tree_parts(Source::Database, Some(&index), "k1", &list)).len(), 3);
+    assert_eq!(numbers(tree_parts(Source::Project, None, "k1", &list)).len(), 3);
 }

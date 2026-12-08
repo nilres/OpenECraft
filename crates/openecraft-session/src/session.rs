@@ -3,6 +3,7 @@
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
 use openecraft_core::store::split_folder::Tracked;
+use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
@@ -180,6 +181,9 @@ pub struct Session {
     /// The history revision and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
+    /// state of the project of a file; none while the parts differ from the folder's.
+    parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
@@ -329,6 +333,7 @@ impl Session {
             route_here: false,
             elsewhere: false,
             asked: None,
+            parts_index: None,
             structure_kept: Vec::new(),
             probe: Default::default(),
         }
@@ -603,6 +608,19 @@ impl Session {
             Some((key, _)) => working_copy::keep_here(&self.prj, key),
             None => Ok(()),
         }
+    }
+
+    /// The search index of the parts of the project folder (`.cache/parts-index.json`, roadmap
+    /// 3.10) while the parts are as the folder holds them; brought up to date with the part
+    /// files once per history state. None without a folder, or while the parts are not written.
+    pub fn parts_index(&mut self) -> Option<Arc<PartsIndex>> {
+        let state = self.history.state();
+        if !self.parts_index.as_ref().is_some_and(|(at, file, _)| *at == state && *file == self.file_name) {
+            let written = self.stored.as_ref().is_some_and(|stored| stored.parts == self.prj.parts);
+            let folder = self.file_name.as_deref().filter(|_| written).and_then(|f| ProjectFolderStore::open(std::path::Path::new(f)).ok());
+            self.parts_index = Some((state, self.file_name.clone(), folder.map(|store| Arc::new(store.parts_index().0))));
+        }
+        self.parts_index.as_ref().and_then(|(_, _, index)| index.clone())
     }
 
     /// Changes since the last save (undo back to the saved state leaves none).

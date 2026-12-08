@@ -12,6 +12,7 @@ use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
 use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_session::copies::{self, CopyNotice};
 use std::path::{Path, PathBuf};
 
@@ -428,6 +429,22 @@ impl Session {
         match (&self.working, &self.project) {
             (Some((key, _)), Some(prj)) => working_copy::keep_here(prj, key),
             _ => Ok(()),
+        }
+    }
+
+    /// [`PartQuery::search`] of the parts of the open project and the built-in catalog:
+    /// through the search index of a project folder (roadmap 3.10) while its parts are as
+    /// saved, with the same result.
+    pub fn search_local(&self, query: &PartQuery) -> SearchResult {
+        let prj = self.project.as_ref();
+        let local = openecraft_core::parts::local_parts(prj);
+        let index = match (prj, &self.path) {
+            (Some(prj), Some(path)) if layout::is_manifest(path) && self.saved.as_ref().is_some_and(|s| s.parts == prj.parts) => ProjectFolderStore::open(path).ok().map(|store| store.parts_index().0),
+            _ => None,
+        };
+        match (prj, index) {
+            (Some(prj), Some(index)) => index.search(query, &prj.parts, &local[prj.parts.len()..], 0),
+            _ => query.search(&local.into_iter().cloned().collect::<Vec<_>>(), 0),
         }
     }
 
