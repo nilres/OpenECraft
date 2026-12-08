@@ -17,7 +17,6 @@ crates/openecraft-core/src/render.rs 5
 crates/openecraft-core/src/revision.rs 8
 crates/openecraft-core/src/spatial.rs 3
 crates/openecraft-core/src/store/conformance.rs 1
-crates/openecraft-core/src/verify.rs 3
 crates/openecraft-design/src/ops.rs 21
 crates/openecraft-dxf/src/dxf_import.rs 1
 crates/openecraft-model/src/engine/object.rs 8
