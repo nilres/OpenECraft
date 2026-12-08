@@ -293,6 +293,7 @@ Boxes	接线盒
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	电网中每个保护设备的分断能力与短路电流的对比、其电路末端最小故障电流时的切断、电缆的短路耐受能力以及与上级设备的选择性。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	桥接：四条连接线；连接从一侧进入并通往另外三侧，先到对侧
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	将窗格的窗口移到主窗口所在的显示器上（在断开某台显示器之后）
+Build {}	构建 {}
 Building {} added with a level at ground level	已添加建筑物 {}，含一个地面层
 Building {} at x {} m, z {} m	建筑物 {} 位于 x {} m，z {} m
 Building {} at x {} m, z {} m, turned {}°	建筑物 {} 位于 x {} m，z {} m，旋转 {}°

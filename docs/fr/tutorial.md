@@ -45,7 +45,7 @@ ci-dessous peuvent y être essayées.
   qu'un plantage au milieu peut laisser un mélange d'anciens et de nouveaux fichiers ;
   gardez une copie ou utilisez git. Avant la première modification d'un jour, le dossier
   garde une sauvegarde de ses fichiers de projet, `backup.oecz` (elle s'ouvre comme toute
-  archive ; celle prise par une autre version est gardée sept jours). Une ouverture ou un enregistrement garde aussi le projet lu dans `.cache/` (un fichier par utilisateur), pour que l'ouverture suivante soit plus rapide ; ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde. Un dossier dans
+  archive ; celle prise par une autre version est gardée sept jours). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` quand elles ouvrent ou enregistrent un dossier (un fichier par utilisateur), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide ; l'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, un export) n'en gardent pas. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde. Un dossier dans
   lequel une fusion git a laissé un fichier avec les deux versions, ou un fichier qui
   n'est pas du JSON valide, n'est pas ouvert : le message nomme le fichier et la date de
   la sauvegarde. Si des fichiers ont changé depuis la dernière écriture de l'application

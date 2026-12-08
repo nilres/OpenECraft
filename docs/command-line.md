@@ -91,7 +91,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   files, `backup.oecz`, replaced at the first change of a later day; the backup taken when
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
-  like any archive (`open_project`). An open or save also keeps the project as read in `.cache/` (a file per user), so the next open is faster; that folder may be deleted at any time and never goes into an archive or backup.
+  like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` when they open or save a folder (a file per user), so that the next open of a folder left unchanged since is faster; the open of an older format and a tool that only reads a folder (the project management, an export) keep none. That folder may be deleted at any time and never goes into an archive or backup.
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document

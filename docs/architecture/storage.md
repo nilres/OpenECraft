@@ -661,7 +661,8 @@ and converting its files:
   parts), then the parts: the stamps of the files read (size, times, BLAKE3 and SHA-256 hash, the embedded files
   named), the rest of the project and one section per page in the store form (`storage::sections`: the engineering of
   the page; the drawing stays in its graphics file and is read with the sections, as are the embedded files). One file
-  per user and build, named by a hash of the key, so users of a folder on a share keep a cache each.
+  per user, named by a hash of the key, so users of a folder on a share keep a cache each; another build of the same
+  user writes over it (a file per build would need its old files pruned).
 - An open lists the folder and checks every file against its stamp (`storage::stamps`); when all match and the header
   is that of this build, user and folder, the sections are decoded on all threads and the project is resolved and
   normalised as an open of the files does. Anything else, a cut or changed byte included, is a miss: the files are
@@ -669,16 +670,24 @@ and converting its files:
   gets its new stamp in the cache, so the next open need not hash it.
 - Written after an open of the files and after a save, synchronously, through the file system layer (temporary file
   and rename); errors are ignored (`OPENECRAFT_CACHE_LOG` prints them). A save stamps the files it wrote again with a
-  time of the file system taken after the writes, and writes no cache when a file of another program stayed or a file
-  of the project could not be removed. A read-only open reads a cache but never writes one, nor does a folder whose
-  page files still hold their graphics (an older layout; the next save splits them), whose pages are held in the
-  index or whose page files are not named after their pages.
-- An embedded file is read only by a name `storage::embedded_path` gives (`storage::is_embedded_name`: a SHA-256 hash
-  and an extension), by the open of the files and of the cache alike: a text that looks like a reference to another
-  path is never read.
-- The key is derived from the computer id of the user's working copy record, so a cache copied with the folder from
-  another user is a miss; a computer without such a record writes no cache. The build ID is `OPENECRAFT_BUILD_ID`
-  at compile time (CI, the Docker images and the installer scripts set the commit); a build without one has no cache,
+  time of the file system taken after the writes (a racily clean file is hashed again first: another program may
+  have written it in the time step of the save), and writes no cache when a file of another program stayed or a file
+  of the project could not be removed. A read-only open (`peek`: the project management, an export, the command
+  line's `convert_project`) reads a cache but never writes one, nor does a folder of an older layout, one whose page
+  files still hold their graphics (the merge of an older layout), whose pages are held in the index, whose page
+  files are not named after their pages, or that holds an embedded file under another name than its content gives.
+  `.cache/` is made only for a cache that is written (an open that writes none removes it again), and nothing is
+  written through a link: `.cache` itself a link means no cache, and its temporary files and the clock are made anew
+  (`create_new`) after what is at their name was removed.
+- An embedded file is read by the open of the files under any name of one plain component
+  (`storage::is_document_name`), by the open of the cache only under a name `storage::embedded_path` gives
+  (`storage::is_embedded_name`: a SHA-256 hash and an extension): a text that looks like a reference to another path
+  is never read.
+- The key is derived from the computer id of the user's working copy record (`computer.json`, readable by the user
+  alone on Unix), so a cache copied with the folder from another user is a miss; a computer without such a record
+  writes no cache. The build ID is `OPENECRAFT_BUILD_ID`
+  at compile time (the build jobs of CI, the Docker images and the installer scripts set the commit, with the hash of
+  the changes of a changed work tree); a build without one, the tests of CI included, has no cache,
   so a rebuilt model never reads a cache of the code before. The context is looked up when the project is read, not
   when the folder is opened (`recognise` opens folders while it holds the record).
 - `.cache/` holds a `.gitignore` of its own that ignores all of it, so an open changes no file git tracks (a save still
