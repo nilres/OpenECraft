@@ -14,7 +14,7 @@ use openecraft_core::netlist::Net;
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::properties;
 use openecraft_core::symbols::Func;
-use openecraft_core::{device_boxes, harness, ops, panel, routing, strips, wirenum};
+use openecraft_core::{device_boxes, harness, ops, panel, routing, strips, tables, wirenum};
 use openecraft_i18n::{tr, tr_fmt};
 
 use super::super::edit_copy;
@@ -150,54 +150,68 @@ pub enum BoxEdit {
     Resize(R),
 }
 
+/// A page as the pane drew it: its position and its id. Old files repeat page ids, so an edit
+/// is refused where the page at the position has another id, never made on the first page of the id.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PageRef {
+    pub index: usize,
+    pub id: u64,
+}
+
+impl PageRef {
+    pub fn of(prj: &Project, index: usize) -> PageRef {
+        PageRef { index, id: prj.pages[index].id }
+    }
+}
+
 /// An edit that stays open while the user types, drags or picks from a combo, as one undo step
 /// when the gesture ends. Pages, symbols and wires are given by id.
 #[derive(Clone, Debug)]
 pub enum Open {
-    PageDescription { page: u64, text: String },
+    PageDescription { page: PageRef, text: String },
     /// The function text of several symbols.
-    FunctionText { page: u64, symbols: Vec<u64>, text: String },
+    FunctionText { page: PageRef, symbols: Vec<u64>, text: String },
     /// The mirror of several symbols, written as it is (their wires stay).
-    Mirror { page: u64, symbols: Vec<u64>, mirror: bool },
+    Mirror { page: PageRef, symbols: Vec<u64>, mirror: bool },
     /// Colour, cross-section and type of several wires.
-    Wires { page: u64, wires: Vec<u64>, color: String, cross_section: String, wire_type: String },
-    Wire { page: u64, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
-    /// The number of a connection: its wires as (page id, wire id).
-    WireNumber { wires: Vec<(u64, u64)>, number: String },
+    Wires { page: PageRef, wires: Vec<u64>, color: String, cross_section: String, wire_type: String },
+    Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
+    /// The number of a connection: its wires as (page, wire id).
+    WireNumber { wires: Vec<(PageRef, u64)>, number: String },
     /// A connection, by its two connection points, goes to a harness (empty: none).
     ConnectionHarness { a: String, b: String, tag: String },
-    Symbol { page: u64, symbol: u64, before: Box<SymbolFields>, after: Box<SymbolFields> },
+    Symbol { page: PageRef, symbol: u64, before: Box<SymbolFields>, after: Box<SymbolFields> },
     /// The symbol mirrored, with its wires.
-    Orient { page: u64, symbol: u64, mirror: bool },
-    Scale { page: u64, symbol: u64, factor: f32 },
-    /// The key of a terminal (`3`, `3@2`).
-    TerminalKey { symbol: u64, key: String },
-    TerminalLevel { symbol: u64, level: u8 },
-    DeviceBox { page: u64, id: u64, edit: BoxEdit },
+    Orient { page: PageRef, symbol: u64, mirror: bool },
+    Scale { page: PageRef, symbol: u64, factor: f32 },
+    /// The key of a terminal (`3`, `3@2`) of the strip `tag` it was drawn with.
+    TerminalKey { page: PageRef, symbol: u64, tag: String, key: String },
+    TerminalLevel { page: PageRef, symbol: u64, tag: String, level: u8 },
+    DeviceBox { page: PageRef, id: u64, edit: BoxEdit },
     /// The device box a connection point belongs to.
-    PointBox { page: u64, id: u64, device_box: u64 },
+    PointBox { page: PageRef, id: u64, device_box: u64 },
     DeviceData { tag: String, before: Box<DeviceData>, after: Box<DeviceData> },
     /// The value of a property of an object, as the property grid sets it.
     Property { object: properties::Object, key: String, value: String },
-    /// What a widget that takes the project did to a copy of it.
-    Ops(Vec<TypedOp>),
+    /// The value of a property frozen as a value of its own (it followed a format).
+    Freeze { object: properties::Object, key: String },
 }
 
 /// A click of the pane: one named undo step each.
 #[derive(Clone, Debug)]
 pub enum Step {
     /// The wires get the free cores of the cable in order.
-    AssignCores { page: u64, wires: Vec<u64>, cable: String },
-    LeaveCable { page: u64, wires: Vec<u64> },
+    AssignCores { page: PageRef, wires: Vec<u64>, cable: String },
+    LeaveCable { page: PageRef, wires: Vec<u64> },
     /// The connections (their two connection points) go to the harness (empty: none).
     Harness { ends: Vec<(String, String)>, tag: String },
     /// The core designation and the cable tag of a wire back to their places.
-    ResetCoreLabels { page: u64, wire: u64 },
+    ResetCoreLabels { page: PageRef, wire: u64 },
     /// Turns the symbol with its wires to `rot` quarter turns.
-    Rotate { page: u64, symbol: u64, rot: u8 },
+    Rotate { page: PageRef, symbol: u64, rot: u8 },
     /// Moves the function to the device with the complete tag.
-    MoveToDevice { page: u64, symbol: u64, tag: String },
-    RenumberContact { page: u64, symbol: u64 },
+    MoveToDevice { page: PageRef, symbol: u64, tag: String },
+    RenumberContact { page: PageRef, symbol: u64 },
     /// Removes the part of the row `index` of the device, which must be `number`.
     RemovePart { tag: String, index: usize, number: String },
     AddAccessory { tag: String, number: String },
@@ -227,27 +241,18 @@ pub fn changed() -> &'static str {
     tr("The object has changed in the meantime")
 }
 
-fn page_at(prj: &Project, page: u64) -> Result<usize, String> {
-    prj.pages.iter().position(|p| p.id == page).ok_or_else(|| tr_fmt!("No page with id {}", page))
+fn page_at(prj: &Project, page: PageRef) -> Result<usize, String> {
+    prj.pages.get(page.index).filter(|p| p.id == page.id).map(|_| page.index).ok_or_else(|| tr_fmt!("No page with id {}", page.id))
 }
 
-fn symbol_at(prj: &Project, page: u64, id: u64) -> Result<(usize, usize), String> {
+fn symbol_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), String> {
     let pi = page_at(prj, page)?;
     prj.pages[pi].symbols.iter().position(|s| s.id == id).map(|si| (pi, si)).ok_or_else(|| tr_fmt!("No symbol with id {}", id))
 }
 
-fn wire_at(prj: &Project, page: u64, id: u64) -> Result<(usize, usize), String> {
+fn wire_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), String> {
     let pi = page_at(prj, page)?;
     prj.pages[pi].wires.iter().position(|w| w.id == id).map(|wi| (pi, wi)).ok_or_else(|| tr_fmt!("No wire with id {}", id))
-}
-
-/// The page and symbol of the terminal symbol `id` on any page, with its strip.
-fn terminal_at(prj: &Project, id: u64) -> Result<(usize, usize, String), String> {
-    prj.pages
-        .iter()
-        .enumerate()
-        .find_map(|(pi, pg)| pg.symbols.iter().position(|s| s.id == id).map(|si| (pi, si, pg.symbols[si].tag.clone())))
-        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))
 }
 
 fn assign_harness(prj: &mut Project, ends: &[(String, String)], tag: &str) -> Result<(), String> {
@@ -321,12 +326,18 @@ impl Open {
                 let (pi, _) = symbol_at(prj, page, symbol)?;
                 ops::set_symbol_scale(prj, pi, symbol, factor)?;
             }
-            Open::TerminalKey { symbol, key } => {
-                let (_, _, tag) = terminal_at(prj, symbol)?;
+            Open::TerminalKey { page, symbol, tag, key } => {
+                let (pi, si) = symbol_at(prj, page, symbol)?;
+                if prj.pages[pi].symbols[si].tag != tag {
+                    return Err(changed().to_string());
+                }
                 panel::set_terminal_key(prj, &tag, symbol, &key)?;
             }
-            Open::TerminalLevel { symbol, level } => {
-                let (_, _, tag) = terminal_at(prj, symbol)?;
+            Open::TerminalLevel { page, symbol, tag, level } => {
+                let (pi, si) = symbol_at(prj, page, symbol)?;
+                if prj.pages[pi].symbols[si].tag != tag {
+                    return Err(changed().to_string());
+                }
                 let terminal = strips::terminals(prj, &tag).into_iter().find(|t| t.id == symbol).ok_or_else(|| tr_fmt!("No symbol with id {}", symbol))?;
                 panel::refitting(prj, &tag, |prj| strips::set_level(prj, &tag, &terminal, level))?;
             }
@@ -349,8 +360,8 @@ impl Open {
                 }
                 prj.devices.insert(tag, *after);
             }
-            Open::Property { object, key, value } => properties::set(prj, &object, &key, &value).map(|_| ())?,
-            Open::Ops(_) => unreachable!("applied as they are"),
+            Open::Property { object, key, value } => tables::set_property(prj, &object, &key, &value)?,
+            Open::Freeze { object, key } => properties::freeze(prj, &object, &key).map(|_| ())?,
         }
         Ok(())
     }
@@ -381,10 +392,7 @@ fn open_ops(session: &mut Session, ops: Vec<TypedOp>) -> Result<(), String> {
 
 /// Makes `open` as an edit that stays open.
 pub fn open_edit(session: &mut Session, open: Open) -> Result<(), String> {
-    match open {
-        Open::Ops(ops) => open_ops(session, ops),
-        open => open_copy(session, |prj| open.write(prj)),
-    }
+    open_copy(session, |prj| open.write(prj))
 }
 
 /// Runs the click `step` as one undo step (an edit still open is committed first). Gives the
@@ -498,12 +506,6 @@ pub fn apply(session: &mut Session, plugins: &Plugins, parts_db: &PartsDb, edits
         }
     }
     done
-}
-
-/// The ops with which what a widget wrote to the copy `after` of the project differs from the project:
-/// none unless the widget says (`wrote`) it wrote, so that drawing compares nothing.
-pub fn widget_ops(session: &Session, after: &Project, wrote: bool) -> Vec<TypedOp> {
-    if wrote { engine::diff(&session.prj, after) } else { Vec::new() }
 }
 
 #[cfg(test)]

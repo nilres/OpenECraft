@@ -3,14 +3,18 @@ use openecraft_core::device_boxes;
 use openecraft_core::model::PinLabel;
 use openecraft_core::symbols::Anchor;
 pub(crate) use openecraft_panes::app::properties_panel::*;
-use openecraft_panes::app::properties_panel::steps::{self, BoxEdit, Edits, Open, Step, SymbolFields, WireFields};
+use openecraft_panes::app::properties_panel::steps::{self, BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
 impl App {
     /// F2 and a double click: the Properties pane when it is shown in the workspace
     /// (with a frame until the next click), otherwise a window beside the pointer.
     pub(super) fn open_properties(&mut self, ctx: &egui::Context) {
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) {
+        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) {
             self.focus_pane = Some(Pane::Properties);
+            return;
+        }
+        if self.shell.hidden.contains(Pane::Properties) {
+            self.show_pane(Pane::Properties);
             return;
         }
         if !self.props_window {
@@ -91,7 +95,7 @@ impl App {
         ui.separator();
         ui.label(tr_fmt!("{} symbols", syms.len()));
         let page = &self.session.prj.pages[pi];
-        let (page_id, ids): (u64, Vec<u64>) = (page.id, syms.iter().map(|&i| page.symbols[i].id).collect());
+        let (page_id, ids): (PageRef, Vec<u64>) = (PageRef { index: pi, id: page.id }, syms.iter().map(|&i| page.symbols[i].id).collect());
         let first = page.symbols[syms[0]].function_text.clone();
         let same = syms.iter().all(|&i| page.symbols[i].function_text == first);
         let key = ui.scope_id().with("common_function_text");
@@ -129,7 +133,7 @@ impl App {
             self.notify(&ctx, notice);
         }
         // A refusal that stays while the user drags (a size) is told once, not at every frame.
-        let told = egui::Id::unique("properties_error_told");
+        let told = ui.scope_id().with("properties_error_told");
         let last: Vec<String> = ctx.data(|d| d.get_temp(told)).unwrap_or_default();
         for error in done.errors.iter().filter(|e| !last.contains(e)) {
             self.notify_error(&ctx, error.clone());
@@ -161,7 +165,7 @@ impl App {
             let mut description = pg.description.clone();
             ui.text_edit_singleline(&mut description);
             if description != pg.description {
-                out.opens.push(Open::PageDescription { page: pg.id, text: description });
+                out.opens.push(Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text: description });
             }
             if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
                 self.page_props = Some(pi);
@@ -188,7 +192,7 @@ impl App {
                 }
             });
             self.common_symbol_fields(ui, pi, out);
-            let page_id = self.session.prj.pages[pi].id;
+            let page_id = PageRef::of(&self.session.prj, pi);
             let wires: Vec<u64> = self.session.prj.pages[pi].wires.iter().filter(|w| self.editor.selection.contains(&w.id)).map(|w| w.id).collect();
             if !wires.is_empty() {
                 ui.separator();
@@ -311,7 +315,7 @@ impl App {
                 .collect();
             let mut harness_change = None;
             let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, id);
-            let page_id = self.session.prj.pages[pi].id;
+            let page_id = PageRef::of(&self.session.prj, pi);
             // Drawn on a copy of the wire; what the fields changed is written after the frame.
             let mut w = self.session.prj.pages[pi].wires[wi].clone();
             let w_before = WireFields::of(&w);
@@ -395,7 +399,7 @@ impl App {
             }
             if number != number_now {
                 if let Some(net) = &numbered {
-                    let wires = net.wires.iter().filter_map(|&(page, wire)| self.session.prj.pages.get(page).map(|p| (p.id, wire))).collect();
+                    let wires = net.wires.iter().filter_map(|&(page, wire)| self.session.prj.pages.get(page).map(|_| (PageRef::of(&self.session.prj, page), wire))).collect();
                     out.opens.push(Open::WireNumber { wires, number: number.trim().to_string() });
                 }
             }
@@ -432,7 +436,7 @@ impl App {
     fn device_box_fields(&mut self, ui: &mut egui::Ui, pi: usize, s: &SymbolInst, points: usize, out: &mut Edits) {
         use openecraft_core::model::DeviceBoxRole as Role;
         let Some(r) = device_boxes::rect(&self.session.prj, s) else { return };
-        let page = self.session.prj.pages[pi].id;
+        let page = PageRef::of(&self.session.prj, pi);
         let (mut w, mut h) = (r.width(), r.height());
         let title = |role| match role {
             Role::Device => tr("Device"),
@@ -563,7 +567,7 @@ impl App {
             ui.end_row();
         });
         if let Some(b) = chosen {
-            out.opens.push(Open::PointBox { page: self.session.prj.pages[pi].id, id: s.id, device_box: b });
+            out.opens.push(Open::PointBox { page: PageRef::of(&self.session.prj, pi), id: s.id, device_box: b });
         }
         // Written with the other fields of the symbol.
         edited.pin_label = label;
@@ -580,7 +584,7 @@ impl App {
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
         let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr);
-        let page_id = self.session.prj.pages[pi].id;
+        let page_id = PageRef::of(&self.session.prj, pi);
         let mut edited = s.clone();
         let mut scale = None;
         // Terminals: the level of the symbol (that of the strip where it has none).
@@ -592,8 +596,9 @@ impl App {
         let mut typed: Option<String> = None;
         // A number left typed for another symbol goes to it first, not lost.
         if let Some((id, text)) = super::engineering::pending_number(ui, egui::Id::unique("terminal_number"), |id| id == s.id) {
-            if self.session.prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.id == id) {
-                out.opens.push(Open::TerminalKey { symbol: id, key: text });
+            let at = self.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|x| x.id == id).map(|x| (i, x.tag.clone())));
+            if let Some((i, tag)) = at {
+                out.opens.push(Open::TerminalKey { page: PageRef::of(&self.session.prj, i), symbol: id, tag, key: text });
             }
         }
         // The structure in effect where the symbol is: the page's or a structure box's.
@@ -786,10 +791,10 @@ impl App {
         // The key of a terminal as typed, with or without a level, goes through the checked
         // step: every change of it can change the blocks of the strip.
         if let Some(key) = typed {
-            out.opens.push(Open::TerminalKey { symbol: s.id, key });
+            out.opens.push(Open::TerminalKey { page: page_id, symbol: s.id, tag: s.tag.clone(), key });
         }
         if let Some(level) = level_set {
-            out.opens.push(Open::TerminalLevel { symbol: s.id, level });
+            out.opens.push(Open::TerminalLevel { page: page_id, symbol: s.id, tag: s.tag.clone(), level });
         }
         if let Some(factor) = scale {
             out.opens.push(Open::Scale { page: page_id, symbol: s.id, factor });
@@ -805,7 +810,7 @@ impl App {
                 ui.label(tr("Function definition"));
                 let picked = ui.add_enabled_ui(can_assign, |ui| properties_ui::function_def_combo(ui, &self.session.prj, s.id));
                 if !can_assign {
-                    picked.response.on_hover_text(tr("The plugin Properties is switched off"));
+                    picked.response.on_disabled_hover_text(tr("The plugin Properties is switched off"));
                 }
                 if let Some(key) = picked.inner {
                     out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
@@ -914,13 +919,9 @@ impl App {
             }
             if tab == PropTab::Properties {
                 ui.label(RichText::new(tr("Device properties")).strong());
-                // The grid takes the project: it edits a copy, what differs is written after the frame.
-                let mut scratch = Project::clone(&self.session.prj);
-                properties_ui::property_grid(ui, &mut scratch, &properties::Object::Device(edited.tag.clone()), &mut self.properties_ui.device_grid, "devgrid");
-                let changes = steps::widget_ops(&self.session, &scratch, std::mem::take(&mut self.properties_ui.device_grid.wrote));
-                if !changes.is_empty() {
-                    out.opens.push(Open::Ops(changes));
-                }
+                let object = properties::Object::Device(edited.tag.clone());
+                properties_ui::property_grid(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
+                out.opens.extend(grid_edits(&object, &mut self.properties_ui.device_grid));
             }
             if tab == PropTab::Device {
                 if let Some(value) = super::report_page_ui::board_overview_row(ui, &self.session.prj, &edited.tag) {
@@ -1002,12 +1003,9 @@ impl App {
         if tab == PropTab::Properties {
             ui.separator();
             ui.label(RichText::new(tr("Function properties")).strong());
-            let mut scratch = Project::clone(&self.session.prj);
-            properties_ui::property_grid(ui, &mut scratch, &properties::Object::Function(s.id), &mut self.properties_ui.function_grid, "fngrid");
-            let changes = steps::widget_ops(&self.session, &scratch, std::mem::take(&mut self.properties_ui.function_grid.wrote));
-            if !changes.is_empty() {
-                out.opens.push(Open::Ops(changes));
-            }
+            let object = properties::Object::Function(s.id);
+            properties_ui::property_grid(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
+            out.opens.extend(grid_edits(&object, &mut self.properties_ui.function_grid));
         }
 
         // Potentials at the connection points
@@ -1038,6 +1036,17 @@ impl App {
             }
         }
     }
+}
+
+/// The open edits for what the user did in a property grid.
+fn grid_edits(object: &properties::Object, grid: &mut properties_ui::GridState) -> Vec<Open> {
+    std::mem::take(&mut grid.writes)
+        .into_iter()
+        .map(|write| match write {
+            properties_ui::GridWrite::Set { key, value } => Open::Property { object: object.clone(), key, value },
+            properties_ui::GridWrite::Freeze { key } => Open::Freeze { object: object.clone(), key },
+        })
+        .collect()
 }
 
 #[cfg(test)]

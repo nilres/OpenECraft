@@ -45,23 +45,26 @@ fn refused<R: std::fmt::Debug>(session: &mut Session, f: impl FnOnce(&mut Sessio
     e
 }
 
-/// The page id and the ids of the wires of the cable `-W1` on its first page.
-fn cable_wires(session: &Session) -> (u64, Vec<u64>) {
-    let pg = session.prj.pages.iter().find(|pg| pg.wires.iter().any(|w| w.cable == "-W1")).unwrap();
-    (pg.id, pg.wires.iter().filter(|w| w.cable == "-W1").map(|w| w.id).collect())
+/// A page that is not there.
+const GONE: PageRef = PageRef { index: 0, id: 999_999 };
+
+/// The first page of the cable `-W1` and the ids of its wires there.
+fn cable_wires(session: &Session) -> (PageRef, Vec<u64>) {
+    let (index, pg) = session.prj.pages.iter().enumerate().find(|(_, pg)| pg.wires.iter().any(|w| w.cable == "-W1")).unwrap();
+    (PageRef { index, id: pg.id }, pg.wires.iter().filter(|w| w.cable == "-W1").map(|w| w.id).collect())
 }
 
-fn symbol_of(session: &Session, tag: &str) -> (u64, u64) {
-    let pg = session.prj.pages.iter().find(|pg| pg.symbols.iter().any(|s| s.tag == tag)).unwrap();
-    (pg.id, pg.symbols.iter().find(|s| s.tag == tag).unwrap().id)
+fn symbol_of(session: &Session, tag: &str) -> (PageRef, u64) {
+    let (index, pg) = session.prj.pages.iter().enumerate().find(|(_, pg)| pg.symbols.iter().any(|s| s.tag == tag)).unwrap();
+    (PageRef { index, id: pg.id }, pg.symbols.iter().find(|s| s.tag == tag).unwrap().id)
 }
 
-fn find_symbol(session: &Session, page: u64, id: u64) -> &SymbolInst {
-    session.prj.pages.iter().find(|pg| pg.id == page).unwrap().symbols.iter().find(|s| s.id == id).unwrap()
+fn find_symbol(session: &Session, page: PageRef, id: u64) -> &SymbolInst {
+    session.prj.pages[page.index].symbols.iter().find(|s| s.id == id).unwrap()
 }
 
-fn find_wire(session: &Session, page: u64, id: u64) -> &Wire {
-    session.prj.pages.iter().find(|pg| pg.id == page).unwrap().wires.iter().find(|w| w.id == id).unwrap()
+fn find_wire(session: &Session, page: PageRef, id: u64) -> &Wire {
+    session.prj.pages[page.index].wires.iter().find(|w| w.id == id).unwrap()
 }
 
 #[test]
@@ -85,15 +88,15 @@ fn a_cable_or_wire_that_is_gone_is_refused_and_changes_nothing() {
     let gone = wires.iter().max().unwrap() + 1000;
     let e = refused(&mut session, |s| step(s, Step::LeaveCable { page, wires: vec![wires[0], gone] }));
     assert!(e.contains(&gone.to_string()), "{e}");
-    refused(&mut session, |s| step(s, Step::AssignCores { page: 999_999, wires: wires.clone(), cable: "-W1".into() }));
+    refused(&mut session, |s| step(s, Step::AssignCores { page: GONE, wires: wires.clone(), cable: "-W1".into() }));
     refused(&mut session, |s| step(s, Step::ResetCoreLabels { page, wire: gone }));
 }
 
 #[test]
 fn placed_core_labels_go_back_in_one_step() {
     let mut prj = openecraft_core::sample::demo_project();
-    let (page, wire) = prj.pages.iter().find_map(|pg| pg.wires.iter().find(|w| w.cable == "-W1").map(|w| (pg.id, w.id))).unwrap();
-    let w = prj.pages.iter_mut().find(|pg| pg.id == page).unwrap().wires.iter_mut().find(|w| w.id == wire).unwrap();
+    let (page, wire) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.wires.iter().find(|w| w.cable == "-W1").map(|w| (PageRef { index: i, id: pg.id }, w.id))).unwrap();
+    let w = prj.pages[page.index].wires.iter_mut().find(|w| w.id == wire).unwrap();
     w.core_offset = Some(openecraft_core::geom::p(1.0, 2.0));
     w.cable_offset = Some(openecraft_core::geom::p(3.0, 2.0));
     let mut session = Session::new(prj, None);
@@ -127,15 +130,15 @@ fn a_symbol_turns_with_its_wires_and_moves_to_another_device() {
     one_step(&mut session, "move_function_to_device", |s| step(s, Step::MoveToDevice { page, symbol: id, tag: other.clone() })).unwrap();
     assert_eq!(find_symbol(&session, page, id).tag, other);
     refused(&mut session, |s| step(s, Step::Rotate { page, symbol: 999_999, rot: 1 }));
-    refused(&mut session, |s| step(s, Step::MoveToDevice { page: 999_999, symbol: id, tag: "-K7".into() }));
+    refused(&mut session, |s| step(s, Step::MoveToDevice { page: GONE, symbol: id, tag: "-K7".into() }));
 }
 
 #[test]
 fn contacts_are_renumbered_in_one_step() {
     let mut session = session();
-    let (page, id) = session.prj.pages.iter().find_map(|pg| pg.symbols.iter().find(|s| s.sym == "no" && s.tag == "-K1").map(|s| (pg.id, s.id))).unwrap();
+    let (page, id) = session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.sym == "no" && s.tag == "-K1").map(|s| (PageRef { index: i, id: pg.id }, s.id))).unwrap();
     let mut prj = project(&session);
-    prj.pages.iter_mut().find(|pg| pg.id == page).unwrap().symbols.iter_mut().find(|s| s.id == id).unwrap().pins = vec!["5".into(), "6".into()];
+    prj.pages[page.index].symbols.iter_mut().find(|s| s.id == id).unwrap().pins = vec!["5".into(), "6".into()];
     session = Session::new(prj, None);
     one_step(&mut session, "renumber_contact", |s| step(s, Step::RenumberContact { page, symbol: id })).unwrap();
     assert_ne!(find_symbol(&session, page, id).pins, ["5", "6"]);
@@ -186,7 +189,7 @@ fn a_function_definition_is_assigned_by_the_command_of_the_properties_plugin() {
 #[test]
 fn typing_is_one_undo_step_when_it_ends_and_a_click_commits_it_first() {
     let mut session = session();
-    let page = session.prj.pages[1].id;
+    let page = PageRef::of(&session.prj, 1);
     let (before, rev) = (project(&session), session.history.rev);
     for text in ["P", "Po", "Power"] {
         open_edit(&mut session, Open::PageDescription { page, text: text.into() }).unwrap();
@@ -217,7 +220,7 @@ fn a_page_symbol_or_wire_that_is_gone_refuses_the_edit() {
     let w = find_wire(&session, page, wires[0]);
     let (wf, sf) = (WireFields::of(w), SymbolFields::of(find_symbol(&session, spage, sid)));
     for open in [
-        Open::PageDescription { page: 999_999, text: "x".into() },
+        Open::PageDescription { page: GONE, text: "x".into() },
         Open::FunctionText { page: spage, symbols: vec![sid, 999_999], text: "x".into() },
         Open::Mirror { page: spage, symbols: vec![999_999], mirror: true },
         Open::Wires { page, wires: vec![wires[0], 999_999], color: "RD".into(), cross_section: String::new(), wire_type: String::new() },
@@ -226,10 +229,10 @@ fn a_page_symbol_or_wire_that_is_gone_refuses_the_edit() {
         Open::Symbol { page: spage, symbol: 999_999, before: Box::new(sf.clone()), after: Box::new(sf.clone()) },
         Open::Orient { page: spage, symbol: 999_999, mirror: true },
         Open::Scale { page: spage, symbol: 999_999, factor: 2.0 },
-        Open::TerminalKey { symbol: 999_999, key: "1".into() },
-        Open::TerminalLevel { symbol: 999_999, level: 2 },
-        Open::DeviceBox { page: 999_999, id: 1, edit: BoxEdit::Role(DeviceBoxRole::Device) },
-        Open::PointBox { page: 999_999, id: 1, device_box: 2 },
+        Open::TerminalKey { page: spage, tag: String::new(), symbol: 999_999, key: "1".into() },
+        Open::TerminalLevel { page: spage, tag: String::new(), symbol: 999_999, level: 2 },
+        Open::DeviceBox { page: GONE, id: 1, edit: BoxEdit::Role(DeviceBoxRole::Device) },
+        Open::PointBox { page: GONE, id: 1, device_box: 2 },
     ] {
         refused(&mut session, |s| open_edit(s, open));
     }
@@ -287,10 +290,10 @@ fn a_number_that_is_not_a_number_equals_itself() {
 #[test]
 fn the_open_edits_of_a_frame_apply_one_by_one_and_the_refused_one_is_reported() {
     let mut session = session();
-    let page = session.prj.pages[1].id;
+    let page = PageRef::of(&session.prj, 1);
     let rev = session.history.rev;
     let edits = Edits {
-        opens: vec![Open::PageDescription { page: 999_999, text: "x".into() }, Open::PageDescription { page, text: "Motor".into() }, Open::Scale { page, symbol: 999_999, factor: 2.0 }],
+        opens: vec![Open::PageDescription { page: GONE, text: "x".into() }, Open::PageDescription { page, text: "Motor".into() }, Open::Scale { page, symbol: 999_999, factor: 2.0 }],
         steps: vec![Step::ResetCoreLabels { page, wire: 999_999 }, Step::Harness { ends: vec![("-K1:1".into(), "-X1:1".into())], tag: String::new() }],
     };
     let done = apply(&mut session, &plugins(), &PartsDb::default(), edits);
@@ -324,7 +327,7 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     let mut session = Session::new(prj, None);
     let (page, wires) = cable_wires(&session);
     let (spage, sid) = symbol_of(&session, "-K1");
-    let on_page: Vec<u64> = session.prj.pages.iter().find(|pg| pg.id == spage).unwrap().symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.id).take(2).collect();
+    let on_page: Vec<u64> = session.prj.pages[spage.index].symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.id).take(2).collect();
     one_open(&mut session, Open::FunctionText { page: spage, symbols: on_page.clone(), text: "Both".into() });
     one_open(&mut session, Open::Mirror { page: spage, symbols: on_page, mirror: true });
     one_open(&mut session, Open::Wires { page, wires: wires.clone(), color: "RD".into(), cross_section: "2.5 mm²".into(), wire_type: "H07".into() });
@@ -338,15 +341,12 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     one_open(&mut session, Open::Symbol { page: spage, symbol: sid, before: Box::new(sf.clone()), after: Box::new(SymbolFields { function_text: "Contactor".into(), pin_label: Some(PinLabel { offset: openecraft_core::geom::p(1.0, 2.0), anchor: openecraft_core::symbols::Anchor::Left }), ..sf }) });
     let flipped = !find_symbol(&session, spage, sid).mirror;
     one_open(&mut session, Open::Orient { page: spage, symbol: sid, mirror: flipped });
-    let term = session.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == "-X1" && s.label == "1").unwrap().id;
-    one_open(&mut session, Open::TerminalKey { symbol: term, key: "7".into() });
+    let (tpage, term) = session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (PageRef { index: i, id: pg.id }, s.id))).unwrap();
+    one_open(&mut session, Open::TerminalKey { page: tpage, symbol: term, tag: "-X1".into(), key: "7".into() });
     one_open(&mut session, Open::Property { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into(), value: "Show".into() });
     let data = session.prj.devices.get("-K1").cloned().unwrap_or_default();
     one_open(&mut session, Open::DeviceData { tag: "-K1".into(), before: Box::new(data.clone()), after: Box::new(DeviceData { description: "Main".into(), ..data }) });
-    let mut next = project(&session);
-    next.pages[1].description = "Ops".into();
-    let ops = engine::diff(&session.prj, &next);
-    one_open(&mut session, Open::Ops(ops));
+    refused(&mut session, |s| open_edit(s, Open::Freeze { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into() }));
 }
 
 #[test]
@@ -355,27 +355,65 @@ fn a_device_box_is_edited_by_id_in_open_edits() {
     let page = 2;
     let name = openecraft_core::structure::page_full_name(&session.prj.pages[page]);
     let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
-    let (page, id) = (session.prj.pages[page].id, answer["id"].as_u64().unwrap());
-    let r = device_boxes::rect(&session.prj, session.prj.pages[2].symbols.iter().find(|s| s.id == id).unwrap()).unwrap();
+    let (page, id) = (PageRef::of(&session.prj, page), answer["id"].as_u64().unwrap());
+    let r = device_boxes::rect(&session.prj, session.prj.pages[page.index].symbols.iter().find(|s| s.id == id).unwrap()).unwrap();
     one_open(&mut session, Open::DeviceBox { page, id, edit: BoxEdit::Resize(R::from_points(r.min, r.min + openecraft_core::geom::p(60.0, 30.0))) });
-    // A role that cannot be taken is refused with its reason and changes nothing.
     refused(&mut session, |s| open_edit(s, Open::DeviceBox { page, id: 999_999, edit: BoxEdit::Resize(r) }));
 }
 
 #[test]
-fn a_function_definition_is_picked_an_accessory_added_and_designations_applied() {
+fn a_refused_change_of_a_device_box_reaches_the_messages_and_changes_nothing() {
     let mut session = session();
-    let (page, id) = symbol_of(&session, "-K1");
-    let s = find_symbol(&session, page, id).clone();
-    let current = openecraft_core::functions::of_symbol(&session.prj, &s).map(|d| d.key.clone()).unwrap_or_default();
-    let other = openecraft_core::functions::fitting(&session.prj, &s).into_iter().map(|d| d.key.clone()).find(|k| *k != current);
-    if let Some(key) = other {
-        one_step(&mut session, "assign_function_definition", |s| step(s, Step::FunctionDefinition { symbol: id, key: key.clone() })).unwrap();
-        assert_eq!(openecraft_core::functions::of_symbol(&session.prj, find_symbol(&session, page, id)).unwrap().key, key);
+    let index = 2;
+    let name = openecraft_core::structure::page_full_name(&session.prj.pages[index]);
+    let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
+    let (page, id) = (PageRef::of(&session.prj, index), answer["id"].as_u64().unwrap());
+    // The box without a tag cannot extend or show a device, and a box that is no pin view shows no pins.
+    one_open(&mut session, Open::DeviceBox { page, id, edit: BoxEdit::Tag(String::new()) });
+    let (before, rev) = (project(&session), session.history.rev);
+    let done = apply(
+        &mut session,
+        &plugins(),
+        &PartsDb::default(),
+        Edits {
+            opens: vec![
+                Open::DeviceBox { page, id, edit: BoxEdit::Role(DeviceBoxRole::View) },
+                Open::DeviceBox { page, id, edit: BoxEdit::Pins(vec!["1".into()]) },
+            ],
+            steps: Vec::new(),
+        },
+    );
+    assert_eq!(done.errors.len(), 2, "{:?}", done.errors);
+    assert!(done.errors[0].contains("needs the tag"), "{:?}", done.errors);
+    assert!(done.errors[1].contains("No pin view"), "{:?}", done.errors);
+    assert!(!session.has_open_ops());
+    assert_eq!((project(&session), session.history.rev), (before, rev));
+}
+
+/// A function of the project with a function definition besides its own that fits it.
+fn symbol_with_another_definition(session: &Session) -> (PageRef, u64, String) {
+    for (index, pg) in session.prj.pages.iter().enumerate() {
+        for s in &pg.symbols {
+            let current = openecraft_core::functions::of_symbol(&session.prj, s).map(|d| d.key.clone()).unwrap_or_default();
+            if let Some(d) = openecraft_core::functions::fitting(&session.prj, s).into_iter().find(|d| d.key != current) {
+                return (PageRef { index, id: pg.id }, s.id, d.key.clone());
+            }
+        }
     }
-    // The designations come from the parts of the device.
-    let db = PartsDb { parts: parts::bundled::default_parts() };
-    let mut prj = project(&session);
+    panic!("no symbol of the demo has another fitting function definition");
+}
+
+#[test]
+fn a_function_definition_is_picked_by_the_command_and_is_one_step() {
+    let mut session = session();
+    let (page, id, key) = symbol_with_another_definition(&session);
+    one_step(&mut session, "assign_function_definition", |s| step(s, Step::FunctionDefinition { symbol: id, key: key.clone() })).unwrap();
+    assert_eq!(openecraft_core::functions::of_symbol(&session.prj, find_symbol(&session, page, id)).unwrap().key, key);
+}
+
+/// The demo with a part on -K1 that gives its pins other designations.
+fn project_with_a_main_part(db: &PartsDb) -> Project {
+    let prj = project(&session());
     let main = db
         .parts
         .iter()
@@ -383,30 +421,82 @@ fn a_function_definition_is_picked_an_accessory_added_and_designations_applied()
         .find(|p| {
             let mut trial = prj.clone();
             trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
-            parts::apply_designations(&mut trial, Some(&db), "-K1") > 0
+            parts::apply_designations(&mut trial, Some(db), "-K1") > 0
         })
         .expect("a part that renames the pins of -K1")
         .number
         .clone();
+    let mut prj = prj;
     prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
-    let mut session = Session::new(prj, None);
-    one_step(&mut session, "apply_part_designations", |s| properties_step(s, &plugins(), &db, Step::ApplyDesignations { tag: "-K1".into() })).unwrap();
-    // The accessory that fits the part is added in one step.
-    let accessory = parts::accessory_choices(&session.prj, Some(&db), "-K1").into_iter().next().map(|(a, _)| a.number.clone());
-    if let Some(number) = accessory {
-        one_step(&mut session, "add_device_accessory", |s| properties_step(s, &plugins(), &db, Step::AddAccessory { tag: "-K1".into(), number: number.clone() })).unwrap();
-        assert!(session.prj.devices["-K1"].parts.iter().any(|p| p.number == number));
-    }
+    prj
 }
 
 #[test]
-fn a_widget_that_wrote_nothing_makes_no_ops_whatever_the_project_holds() {
-    let mut prj = openecraft_core::sample::demo_project();
-    prj.pages[1].symbols[0].pos = openecraft_core::geom::p(f32::NAN, 0.0);
-    let session = Session::new(prj, None);
-    let copy = project(&session);
-    assert!(widget_ops(&session, &copy, false).is_empty());
-    let mut changed = copy.clone();
-    changed.info.name = "Other".into();
-    assert!(!widget_ops(&session, &changed, true).is_empty());
+fn designations_come_from_the_parts_of_the_device_in_one_step() {
+    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let mut session = Session::new(project_with_a_main_part(&db), None);
+    one_step(&mut session, "apply_part_designations", |s| properties_step(s, &plugins(), &db, Step::ApplyDesignations { tag: "-K1".into() })).unwrap();
 }
+
+#[test]
+fn an_accessory_that_fits_the_part_is_added_in_one_step() {
+    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let prj = project(&session());
+    // A part of the database with an accessory that fits it.
+    let (main, number) = db
+        .parts
+        .iter()
+        .filter(|p| !p.accessory)
+        .find_map(|p| {
+            let mut trial = prj.clone();
+            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
+            parts::accessory_choices(&trial, Some(&db), "-K1").into_iter().next().map(|(a, _)| (p.number.clone(), a.number.clone()))
+        })
+        .expect("a part of the bundled database with an accessory");
+    let mut prj = prj;
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
+    let mut session = Session::new(prj, None);
+    one_step(&mut session, "add_device_accessory", |s| properties_step(s, &plugins(), &db, Step::AddAccessory { tag: "-K1".into(), number: number.clone() })).unwrap();
+    assert!(session.prj.devices["-K1"].parts.iter().any(|p| p.number == number));
+}
+
+#[test]
+fn pages_are_addressed_by_position_so_a_repeated_page_id_edits_the_page_that_was_drawn() {
+    let mut prj = openecraft_core::sample::demo_project();
+    // Old files repeat page ids (0 in all of them).
+    for pg in &mut prj.pages {
+        pg.id = 0;
+    }
+    let mut session = Session::new(prj, None);
+    let second = PageRef { index: 1, id: 0 };
+    let first_text = session.prj.pages[0].description.clone();
+    open_edit(&mut session, Open::PageDescription { page: second, text: "Second".into() }).unwrap();
+    assert!(session.commit(true));
+    assert_eq!(session.prj.pages[1].description, "Second");
+    assert_eq!(session.prj.pages[0].description, first_text);
+    // A position whose page has another id is refused, never moved to the first page of that id.
+    let e = refused(&mut session, |s| open_edit(s, Open::PageDescription { page: PageRef { index: 1, id: 7 }, text: "x".into() }));
+    assert!(!e.is_empty());
+    // The wires of a connection are numbered on their own pages.
+    let at = session.prj.pages.iter().position(|pg| pg.wires.len() > 1).unwrap();
+    let wire = session.prj.pages[at].wires[1].id;
+    one_open(&mut session, Open::WireNumber { wires: vec![(PageRef { index: at, id: 0 }, wire)], number: "88".into() });
+    assert!(session.prj.pages[at].wires[1].number_fixed);
+    assert!(session.prj.pages.iter().enumerate().all(|(i, pg)| i == at || pg.wires.iter().all(|w| !w.number_fixed)));
+}
+
+#[test]
+fn a_terminal_is_edited_on_the_page_and_the_strip_it_was_drawn_with() {
+    let mut session = session();
+    let (page, term) = session
+        .prj
+        .pages
+        .iter()
+        .enumerate()
+        .find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (PageRef { index: i, id: pg.id }, s.id)))
+        .unwrap();
+    refused(&mut session, |s| open_edit(s, Open::TerminalKey { page, symbol: term, tag: "-X9".into(), key: "7".into() }));
+    refused(&mut session, |s| open_edit(s, Open::TerminalLevel { page, symbol: term, tag: "-X9".into(), level: 2 }));
+    refused(&mut session, |s| open_edit(s, Open::TerminalKey { page: GONE, symbol: term, tag: "-X1".into(), key: "7".into() }));
+}
+

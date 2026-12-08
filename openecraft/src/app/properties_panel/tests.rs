@@ -142,3 +142,22 @@ fn showing_the_pane_writes_nothing_in_a_project_with_numbers_that_are_not_number
     }
     assert!(!app.session.can_undo());
 }
+
+#[test]
+fn the_pane_with_the_devices_and_properties_plugins_off_writes_nothing_and_draws() {
+    let (mut app, ctx) = app();
+    app.plugins.set_enabled("devices", false);
+    app.plugins.set_enabled("properties", false);
+    let prj = &app.session.prj;
+    let (page, id) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-K1").map(|s| (i, s.id))).unwrap();
+    let before = Project::clone(prj);
+    app.session.page = page;
+    select(&mut app, &[id]);
+    for tab in [PropTab::Device, PropTab::Properties] {
+        app.props_tab = tab;
+        draw(&mut app, &ctx);
+        draw(&mut app, &ctx);
+    }
+    assert!(!app.session.has_open_ops() && !app.session.can_undo());
+    assert_eq!(Project::clone(&app.session.prj), before);
+}

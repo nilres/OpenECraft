@@ -32,6 +32,14 @@ pub enum Target {
     Cable,
 }
 
+/// A change of a property the grid asks for.
+#[derive(Clone, Debug, PartialEq)]
+pub enum GridWrite {
+    Set { key: String, value: String },
+    /// The value of a format becomes a value of its own.
+    Freeze { key: String },
+}
+
 /// Filter and edit state of one property grid.
 #[derive(Default)]
 pub struct GridState {
@@ -42,8 +50,8 @@ pub struct GridState {
     /// Value key and text being edited (taken over when the field loses focus).
     pub editing: Option<(String, String)>,
     pub error: Option<String>,
-    /// A value was set or frozen since the owner last took this flag: the grid took a project to write to.
-    pub wrote: bool,
+    /// What the user did since the owner last took it: the grid only reads the project.
+    pub writes: Vec<GridWrite>,
     /// Unit symbol the value of a quantity property is shown and typed in, by value key.
     pub units: std::collections::HashMap<String, String>,
 }
@@ -737,6 +745,7 @@ pub fn values_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi) {
     match obj {
         Some(obj) if obj.exists(prj) => {
             egui::ScrollArea::vertical().id_salt("values_grid").auto_shrink([false, false]).show(ui, |ui| property_grid(ui, prj, &obj, &mut st.values_grid, "values"));
+            write_grid(prj, &obj, &mut st.values_grid);
         }
         _ => {
             ui.weak(tr("Nothing to show"));
@@ -747,7 +756,7 @@ pub fn values_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi) {
 // ------------------------------------------------------------- property grid
 
 /// All properties of an object, grouped, with editors for the changeable ones.
-pub fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut GridState, id_source: &str) {
+pub fn property_grid(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, id_source: &str) {
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(110.0));
         ui.checkbox(&mut st.filled, tr("With values only"));
@@ -796,7 +805,7 @@ pub fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mu
 /// Width of the value column of the property grid (egui shrinks grid columns otherwise).
 pub const VALUE_WIDTH: f32 = 200.0;
 
-pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut GridState, k: &str, d: &PropDef) {
+pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, k: &str, d: &PropDef) {
     let name = d.title_of(k);
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
     ui.label(&name).on_hover_text(&hover);
@@ -928,12 +937,21 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
         }
     });
     if freeze {
-        st.error = properties::freeze(prj, obj, k).err();
-        st.wrote = true;
+        st.writes.push(GridWrite::Freeze { key: k.to_string() });
     }
-    if let Some(v) = commit {
-        st.error = openecraft_core::tables::set_property(prj, obj, k, &v).err();
-        st.wrote = true;
+    if let Some(value) = commit {
+        st.writes.push(GridWrite::Set { key: k.to_string(), value });
+    }
+}
+
+/// Makes what the grid was asked for on the project itself (the grid of the property database
+/// window); the refusal of the last one is shown by the grid.
+pub fn write_grid(prj: &mut Project, obj: &Object, st: &mut GridState) {
+    for write in std::mem::take(&mut st.writes) {
+        st.error = match write {
+            GridWrite::Freeze { key } => properties::freeze(prj, obj, &key).err(),
+            GridWrite::Set { key, value } => openecraft_core::tables::set_property(prj, obj, &key, &value).err(),
+        };
     }
 }
 
