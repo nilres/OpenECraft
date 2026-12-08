@@ -1,6 +1,6 @@
 use super::*;
 use crate::sample::{bench_project, demo_project, EXAMPLES};
-use crate::storage::{join, split, Files};
+use crate::storage::{join, split, Files, EMBEDDED};
 use std::time::Instant;
 
 /// The graphics files of `files` by the section of their page, and the embedded files.
@@ -17,7 +17,7 @@ fn round_trip(files: &Files, codec: Codec) -> (Project, Project) {
     let encoded = encode(&mut encoded_from, codec).unwrap().unwrap();
     assert!(encoded_from == from_files, "encoding leaves the project as it was");
     let (drawn, documents) = drawn_and_documents(files);
-    let documents = documents.into_iter().filter(|(name, _)| encoded.documents.contains(name) || drawn.values().any(|d| named_documents(d).contains(name))).collect();
+    let documents = documents.into_iter().filter(|(name, _)| encoded.documents.contains(name) || drawn.values().any(|d| super::super::named_embedded(d).contains(name))).collect();
     let sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
     (decode(&sections, codec, &drawn, &documents).unwrap(), from_files)
 }
@@ -51,6 +51,16 @@ fn a_working_copy_keeps_its_counter_out_of_the_sections() {
 }
 
 #[test]
+fn the_sections_hold_the_project_as_given_not_completed() {
+    let mut prj = demo_project();
+    prj.names = Default::default();
+    assert!(!prj.device_ids_current());
+    let given = encode(&mut prj.clone(), Codec::Json).unwrap().unwrap();
+    let completed = encode(&mut prj.complete().into_owned(), Codec::Json).unwrap().unwrap();
+    assert_ne!(given.sections[0].1, completed.sections[0].1, "the names the files lack are not added");
+}
+
+#[test]
 fn a_project_whose_pages_share_an_id_has_no_sections() {
     let mut prj = demo_project();
     let twin = prj.pages[0].clone();
@@ -60,23 +70,61 @@ fn a_project_whose_pages_share_an_id_has_no_sections() {
 
 #[test]
 fn a_section_that_does_not_decode_or_a_missing_document_is_an_error() {
+    for codec in [Codec::Json, Codec::MessagePack] {
+        let mut prj = demo_project();
+        let encoded = encode(&mut prj, codec).unwrap().unwrap();
+        let mut sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
+        sections[1].1 = &[0xc1];
+        assert!(decode(&sections, codec, &BTreeMap::new(), &BTreeMap::new()).is_err(), "{codec:?}");
+        assert!(decode(&sections[1..], codec, &BTreeMap::new(), &BTreeMap::new()).is_err(), "no rest in {codec:?}");
+    }
+    // An embedded file a section names that is not given.
     let mut prj = demo_project();
-    let encoded = encode(&mut prj, Codec::MessagePack).unwrap().unwrap();
-    let mut sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
-    sections[1].1 = &[0xc1];
-    assert!(decode(&sections, Codec::MessagePack, &BTreeMap::new(), &BTreeMap::new()).is_err());
-    assert!(decode(&sections[1..], Codec::MessagePack, &BTreeMap::new(), &BTreeMap::new()).is_err(), "no rest");
+    let id = prj.new_id();
+    let mut sheet = Page::new(id, "8", "Data sheet", crate::model::PageKind::Document);
+    sheet.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    prj.pages.push(sheet);
+    let files = split(&prj).unwrap();
+    let (prj, _) = join(&files).unwrap();
+    let (drawn, documents) = drawn_and_documents(&files);
+    assert!(!documents.is_empty());
+    let mut encoded_from = prj.clone();
+    let encoded = encode(&mut encoded_from, Codec::Json).unwrap().unwrap();
+    let sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
+    assert!(decode(&sections, Codec::Json, &drawn, &documents).is_ok());
+    assert!(decode(&sections, Codec::Json, &drawn, &BTreeMap::new()).is_err(), "the embedded file is missing");
 }
 
 #[test]
 fn page_files_with_graphics_of_their_own_are_told() {
-    let mut files = split(&demo_project()).unwrap();
-    assert!(engineering_only(&files));
+    let prj = demo_project();
+    let mut files = split(&prj).unwrap();
+    assert!(fit(&files, &prj));
     let page = files.keys().find(|n| n.starts_with("pages/") && !n.ends_with(graphics::EXT)).unwrap().clone();
     let mut fields: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&files[&page]).unwrap();
     fields.insert("shapes".into(), serde_json::json!([]));
     files.insert(page, serde_json::to_vec(&fields).unwrap());
-    assert!(!engineering_only(&files));
+    assert!(!fit(&files, &prj));
+}
+
+#[test]
+fn page_files_not_named_after_their_page_or_pages_in_the_index_are_told() {
+    let prj = demo_project();
+    let files = split(&prj).unwrap();
+    // A page file renamed: its section would look for the graphics file of another name.
+    let mut renamed = files.clone();
+    let page = page_section(prj.pages[0].id);
+    let content = renamed.remove(&page).unwrap();
+    renamed.insert(format!("{PAGES}/renamed.json"), content);
+    assert!(!fit(&renamed, &prj));
+    // A page held in the index has no page file.
+    let mut inline = files.clone();
+    inline.remove(&page);
+    assert!(!fit(&inline, &prj));
+    // A page file of no page.
+    let mut extra = files;
+    extra.insert(page_section(u64::MAX), b"{}".to_vec());
+    assert!(!fit(&extra, &prj));
 }
 
 /// The measurement of plan 3.27 PR 2 (question 1): the sections of the benchmark plant in

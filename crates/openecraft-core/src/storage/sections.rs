@@ -1,7 +1,7 @@
 //! The project in sections, the content of the open cache (plan 3.27, section 2): what
 //! each page file holds, and what the other files hold together, as the converted model in
 //! the store form (structure identifiers as the ids of their rows, names as rows), not as
-//! JSON. A section is decoded on its own and on any thread; the identifiers are resolved
+//! the JSON of the files. A section is decoded on its own and on any thread; the identifiers are resolved
 //! once on the assembled project, so a renamed structure row reaches every page without a
 //! change of its section.
 //!
@@ -17,7 +17,7 @@
 //!   the twice as fast the plan asked for, so it stays a codec of the tests.
 //! - Decoding gives the project as reading its files does: resolved and normalised.
 
-use super::{embedded_path, graphics, EMBEDDED, FILE_REF, PAGES};
+use super::{embedded_path, graphics, FILE_REF, PAGES};
 use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
 use crate::model::structure_refs::{self, Rows};
@@ -78,19 +78,13 @@ pub fn page_section(id: u64) -> String {
     format!("{PAGES}/{id}.json")
 }
 
-/// The sections of `prj` as its files hold it (a working copy's counter left out, as
+/// The sections of `prj`, the project its files gave (a working copy's counter left out, as
 /// `storage::split` does); none for a project whose pages share an id (they stay in the
 /// index, not in files of their own). `prj` is as it was afterwards.
 pub fn encode(prj: &mut Project, codec: Codec) -> Result<Option<Encoded>, String> {
     if prj.pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() != prj.pages.len() {
         return Ok(None);
     }
-    // The names and the ids of the devices as the files write them (`Project::complete`).
-    let mut synced = match prj.complete() {
-        std::borrow::Cow::Owned(synced) => Some(synced),
-        std::borrow::Cow::Borrowed(_) => None,
-    };
-    let prj = synced.as_mut().unwrap_or(prj);
     let rows = Rows::of_project(prj);
     let pages = std::mem::take(&mut prj.pages);
     let next_id = prj.next_id;
@@ -139,13 +133,6 @@ fn stored_path(doc: &Document) -> Option<String> {
     }
     let bytes = doc.bytes().ok()?;
     Some(embedded_path(&doc.extension(), &bytes).1)
-}
-
-/// The embedded files the graphics file `content` names (`files/<hash>.<ext>`).
-pub fn named_documents(content: &[u8]) -> BTreeSet<String> {
-    let named = format!("\"{FILE_REF}{EMBEDDED}");
-    let Ok(text) = std::str::from_utf8(content) else { return BTreeSet::new() };
-    text.match_indices(&named).map(|(at, _)| text[at + 1 + FILE_REF.len()..].split('"').next().unwrap_or_default().to_string()).filter(|path| path.len() > EMBEDDED.len()).collect()
 }
 
 /// A section decoded: the project of [`REST`] or a page, with the number of identifiers
@@ -209,11 +196,20 @@ pub fn decode(sections: &[(&str, &[u8])], codec: Codec, drawn: &BTreeMap<String,
     Ok(prj)
 }
 
-/// Whether the page files of `files` hold the engineering of their pages only: a page file of
-/// an earlier layout, or the merge of one, may hold graphics too, which reading the files
-/// joins with those of the graphics file (`graphics::join_into`) and a page section, which
-/// takes the graphics file alone, would not.
-pub fn engineering_only(files: &super::Files) -> bool {
+/// Whether the sections of `prj`, the project of `files`, give it as the files do: every page
+/// has a page file of its own named after its id (`pages/<id>.json`; a page held in the
+/// index, or a file named otherwise, would not find its graphics file by its section), and
+/// the page files hold the engineering of their pages only (one of an earlier layout, or
+/// the merge of one, may hold graphics too, which reading the files joins with those of the
+/// graphics file, `graphics::join_into`, and a section would not).
+pub fn fit(files: &super::Files, prj: &Project) -> bool {
+    let page_file = |name: &str| name.strip_prefix(PAGES).and_then(|n| n.strip_prefix('/')).is_some_and(|n| n.ends_with(".json") && !n.ends_with(graphics::EXT) && !n.contains('/'));
+    let named: BTreeSet<&str> = files.keys().map(String::as_str).filter(|name| page_file(name)).collect();
+    let sections: BTreeSet<String> = prj.pages.iter().map(|pg| page_section(pg.id)).collect();
+    sections.len() == prj.pages.len() && named.len() == sections.len() && sections.iter().all(|s| named.contains(s.as_str())) && engineering_only(files)
+}
+
+fn engineering_only(files: &super::Files) -> bool {
     #[derive(Deserialize)]
     struct Drawn {
         document: Option<serde::de::IgnoredAny>,
