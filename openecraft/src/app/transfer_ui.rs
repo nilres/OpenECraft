@@ -10,6 +10,29 @@ impl App {
         self.projects.ids().iter().copied().filter(|n| *n != self.current && self.parked.iter().any(|p| p.project == *n)).map(|n| (n, self.project_label(n))).collect()
     }
 
+    /// Whether Copy to project has something to copy: the selection, or else the current
+    /// page when pages of its kind can be copied.
+    pub(super) fn copy_source_ok(&self) -> bool {
+        let page = self.session.page;
+        let Some(pg) = self.session.prj.pages.get(page) else { return false };
+        transfer::copies(pg.kind) || !self.editor.items(&self.session.prj, page).is_empty()
+    }
+
+    /// What a page dragged out of the list and held over the window of the open project
+    /// `to` does there: it is copied, unless pages of its kind stay in their project or
+    /// nothing may be copied into `to`.
+    pub(super) fn describe_copy(&self, dragged: page_dnd::Dragged, to: u32) -> page_dnd::Outcome {
+        let page_dnd::Dragged::Page(p) = dragged else { return Ok(None) };
+        let pg = self.session.prj.pages.get(p).ok_or_else(|| tr("No such page").to_string())?;
+        if !transfer::copies(pg.kind) {
+            return Err(tr("Pages of the panel layout and of buildings stay in their project").to_string());
+        }
+        if let Some(e) = self.copy_refused(to, None) {
+            return Err(e);
+        }
+        Ok(Some(tr_fmt!("Copies to {}", self.plain_name(to))))
+    }
+
     /// The menu of Copy to project: the selection, or the current page without one, into
     /// another open project.
     pub(super) fn copy_to_project_menu(&mut self, ui: &mut egui::Ui) {
@@ -56,10 +79,14 @@ impl App {
         if let Some(e) = self.copy_refused(to, None) {
             return self.notify_error(ctx, e);
         }
+        let folder = |s: &Session| s.file_name.as_deref().and_then(|f| openecraft_core::ref_drawing::base_folder(std::path::Path::new(f)));
+        let source = folder(&self.session);
         let from = &self.session.prj;
         let Some(target) = self.parked.iter_mut().find(|p| p.project == to) else { return };
         let at = target.session.prj.pages.len();
-        let result = target.session.edit(openecraft_core::engine::Origin::Editor, "copy_pages_to_project", |prj| transfer::copy_pages(from, pages, prj, at));
+        let dest = folder(&target.session);
+        let folders = transfer::Folders { from: source.as_deref(), to: dest.as_deref() };
+        let result = target.session.edit(openecraft_core::engine::Origin::Editor, "copy_pages_to_project", |prj| transfer::copy_pages_between(from, pages, prj, at, folders));
         if let Ok(r) = &result {
             if let Some(i) = r.pages.first().and_then(|id| target.session.prj.pages.iter().position(|p| p.id == *id)) {
                 // As a change of the page: the tool and the selection belong to the page shown.
@@ -113,6 +140,17 @@ impl App {
             (n, _, 1) => tr_fmt!("{} pages copied to {}, with 1 definition it lacked", n, name),
             (n, _, d) => tr_fmt!("{} pages copied to {}, with {} definitions it lacked", n, name, d),
         };
+        let renamed = match r.renamed.len() {
+            0 => None,
+            1 => Some(tr_fmt!("{} was taken there and is now {}.", r.renamed[0].0, r.renamed[0].1)),
+            n => Some(tr_fmt!("{} names were taken there and were given new ones.", n)),
+        };
+        let unlinked = match r.unlinked.len() {
+            0 => None,
+            1 => Some(tr("1 reference drawing lost the link to its file: link it again.").to_string()),
+            n => Some(tr_fmt!("{} reference drawings lost the link to their files: link them again.", n)),
+        };
+        let text = std::iter::once(text).chain(renamed).chain(unlinked).collect::<Vec<_>>().join("\n");
         self.notify(ctx, text);
     }
 
@@ -121,12 +159,10 @@ impl App {
     /// another project's.
     pub(super) fn page_drop_project(&self, ctx: &egui::Context, at: egui::Pos2) -> PageDrop {
         let zoom = ctx.zoom_factor();
-        let pixels = |r: egui::Rect, v: &egui::ViewportInfo| Projects::in_pixels(r, v.native_pixels_per_point.unwrap_or(1.0), zoom);
         let (here, at, rects) = ctx.input(|i| {
             let here = i.raw.viewport_id;
-            let at = i.raw.viewports.get(&here).map(|v| pixels(egui::Rect::from_min_size(at, egui::Vec2::ZERO), v).min);
-            let rects: Vec<(egui::ViewportId, egui::Rect)> = i.raw.viewports.iter().filter_map(|(id, v)| Some((*id, pixels(v.inner_rect?, v)))).collect();
-            (here, at, rects)
+            let at = i.raw.viewports.get(&here).map(|v| on_screen(egui::Rect::from_min_size(at, egui::Vec2::ZERO), v, zoom).min);
+            (here, at, drop_rects(&i.raw.viewports, zoom))
         });
         let window = |id: egui::ViewportId| if id == egui::ViewportId::ROOT { Some(None) } else { self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == id).map(Some) };
         let rects: Vec<(Option<u32>, egui::Rect)> = rects.into_iter().filter_map(|(id, r)| window(id).map(|w| (w, r))).collect();
@@ -136,6 +172,17 @@ impl App {
             drop => drop,
         }
     }
+}
+
+/// A rectangle of a window in the space the screens share.
+fn on_screen(r: egui::Rect, v: &egui::ViewportInfo, zoom: f32) -> egui::Rect {
+    Projects::on_screen(r, openecraft_ui::io::screen_scale(v.native_pixels_per_point.unwrap_or(1.0)), zoom)
+}
+
+/// The content rectangles of the windows a page can be dropped onto, in the space the
+/// screens share: not those minimized or hidden by other windows, which keep their place.
+fn drop_rects(viewports: &egui::ViewportIdMap<egui::ViewportInfo>, zoom: f32) -> Vec<(egui::ViewportId, egui::Rect)> {
+    viewports.iter().filter(|(_, v)| v.minimized != Some(true) && v.occluded != Some(true)).filter_map(|(id, v)| Some((*id, on_screen(v.inner_rect?, v, zoom)))).collect()
 }
 
 #[cfg(test)]

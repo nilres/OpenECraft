@@ -46,6 +46,7 @@
 1 page copied to {}, with {} definitions it lacked	1 pagină copiată în {}, cu {} definiții care lipseau
 1 project on the server	1 proiect pe server
 1 rail	1 șină
+1 reference drawing lost the link to its file: link it again.	1 desen de referință a pierdut legătura cu fișierul său: legați-l din nou.
 1 window	1 fereastră
 1. File › New creates a project (or open the demo from File › Start).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din Fișier › Start).
 3D macro	Macro 3D
@@ -539,8 +540,9 @@ Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
 Copies in rows and columns	Copii în rânduri și coloane
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copiază paginile de raport ca pagini fixe într-un alt fișier de proiect; paginile transmise anterior din acest proiect sunt înlocuite
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copiază selecția paginii sau, fără selecție, pagina curentă într-un alt proiect deschis, cu ID-uri noi, desenată după standardul acelui proiect; o pagină poate fi trasă și din lista de pagini pe fereastra celuilalt proiect. Necesită un al doilea proiect într-o fereastră proprie (Vizualizare › Ferestre › Deschide proiectul într-o fereastră nouă…)
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copiază selecția paginii sau, fără selecție, pagina curentă într-un alt proiect deschis, cu ID-uri noi, desenată după standardul acelui proiect; selecția ajunge pe pagina afișată în fereastra celuilalt proiect (o pagină de schemă, de prezentare generală sau grafică), în același loc ca pe pagina sa; o pagină poate fi trasă și din lista de pagini pe fereastra celuilalt proiect. Necesită un al doilea proiect într-o fereastră proprie (Vizualizare › Ferestre › Deschide proiectul într-o fereastră nouă…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copiază selecția de mai multe ori; dispozitivele primesc identificatori noi, bornele numere noi.
+Copies to {}	Copiază în {}
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
 Copy	Copiere
 Copy / cut / paste (devices get new tags)	Copiere / decupare / lipire (dispozitivele primesc identificatori noi)
@@ -1492,6 +1494,7 @@ New project	Proiect nou
 New project ID	ID de proiect nou
 New project from template	Proiect nou din șablon
 New project from {}	Proiect nou din {}
+New project in new window	Proiect nou într-o fereastră nouă
 New project scheme from the selected one	Schemă de proiect nouă din cea selectată
 New project, not saved yet	Proiect nou, încă nesalvat
 New report page	Pagină de raport nouă
@@ -1657,6 +1660,7 @@ Open link	Deschide linkul
 Open local recovery copy	Deschide copia locală de recuperare
 Open or create a project first	Deschideți sau creați mai întâi un proiect
 Open project	Deschidere proiect
+Open project in new window…	Deschide proiectul într-o fereastră nouă…
 Open project server	Deschide serverul de proiecte
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Deschideți proiecte și fișiere din Autodesk Vault, plasați proiectul, exporturile și modelele 3D în vault
 Open the disk image	Deschide imaginea de disc
@@ -1781,6 +1785,7 @@ Page {} locked	Pagina {} este blocată
 Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Paginile și șabloanele care folosesc chenarul urmează modificarea
 Pages of revision {}	Paginile reviziei {}
+Pages of the panel layout and of buildings stay in their project	Paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Pages of the selected block	Paginile blocului selectat
 Pages sorted by designation	Pagini sortate după denumire
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
@@ -2669,6 +2674,7 @@ The side of {} is open	Partea lui {} este deschisă
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The symbol is placed in the project	Simbolul este plasat în proiect
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Sistemul nu spune unde sunt ferestrele: copiați pagina din meniul ei contextual › Copiere în proiect.
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Articolele de bornă nu indică opritoare de capăt sau plăci de capăt (date tehnice End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Textul are o eroare: corectați-o în fila Text pentru a-i edita elementele.
 The timing diagram follows this value now	Diagrama de timp urmărește acum această valoare
@@ -3152,6 +3158,7 @@ x y	x y
 {} modules	{} module
 {} modules, {} kWp	{} module, {} kWp
 {} moved	{} mutat
+{} names were taken there and were given new ones.	{} nume erau deja folosite acolo și au primit altele noi.
 {} new texts in the dictionary	{} texte noi în dicționar
 {} notes	Note: {}
 {} objects copied to {}	{} obiecte copiate în {}
@@ -3203,6 +3210,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definiții de proprietăți cu {} valori, inclusiv cele indexate
 {} rails	{} șine
 {} records, {} changes, {} conflicts, {} not found in the project	{} înregistrări, {} modificări, {} conflicte, {} negăsite în proiect
+{} reference drawings lost the link to their files: link them again.	{} desene de referință au pierdut legătura cu fișierele lor: legați-le din nou.
 {} removed	{} eliminat
 {} renamed: {} pages and devices	{} redenumit: {} pagini și dispozitive
 {} report pages output to {}	{} pagini de raport transmise în {}
@@ -3226,6 +3234,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Între timp, {} a fost modificat pe serverul de proiecte. Ce ați introdus se păstrează; creați din nou copia pentru a copia starea salvată curentă.
 {} was imported into the parts database; its page no longer exists	{} a fost importat în baza de date de articole; pagina sa nu mai există
 {} was not opened: the original could not be kept.	{} nu a fost deschis: originalul nu a putut fi păstrat.
+{} was taken there and is now {}.	{} era deja folosit acolo și acum este {}.
 {} windows	{} ferestre
 {} wire pieces joined	{} segmente de conductor unite
 {} wires are cores of the cable	{} conductoare sunt fire ale cablului

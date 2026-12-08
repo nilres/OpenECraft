@@ -39,13 +39,14 @@
 1 device	1 apparaat
 1 door	1 deur
 1 object copied to {}	1 object gekopieerd naar {}
-1 object copied to {}, with 1 definition it lacked	1 object gekopieerd naar {}, met 1 ontbrekende definitie
-1 object copied to {}, with {} definitions it lacked	1 object gekopieerd naar {}, met {} ontbrekende definities
+1 object copied to {}, with 1 definition it lacked	1 object gekopieerd naar {}, met 1 definitie die er ontbrak
+1 object copied to {}, with {} definitions it lacked	1 object gekopieerd naar {}, met {} definities die er ontbraken
 1 page copied to {}	1 pagina gekopieerd naar {}
-1 page copied to {}, with 1 definition it lacked	1 pagina gekopieerd naar {}, met 1 ontbrekende definitie
-1 page copied to {}, with {} definitions it lacked	1 pagina gekopieerd naar {}, met {} ontbrekende definities
+1 page copied to {}, with 1 definition it lacked	1 pagina gekopieerd naar {}, met 1 definitie die er ontbrak
+1 page copied to {}, with {} definitions it lacked	1 pagina gekopieerd naar {}, met {} definities die er ontbraken
 1 project on the server	1 project op de server
 1 rail	1 rail
+1 reference drawing lost the link to its file: link it again.	1 referentietekening is de koppeling met haar bestand kwijt: koppel haar opnieuw.
 1 window	1 raam
 1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
 3D macro	3D-macro
@@ -539,8 +540,9 @@ Copies	Kopieën
 Copies function texts between both representations where one is empty	Kopieert functieteksten tussen beide weergaven waar één leeg is
 Copies in rows and columns	Kopieën in rijen en kolommen
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopieert de rapportpagina's als vaste pagina's naar een ander projectbestand; pagina's die eerder vanuit dit project zijn uitgevoerd, worden vervangen
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopieert de selectie van de pagina, of zonder selectie de huidige pagina, met nieuwe ID's naar een ander geopend project, getekend volgens de norm van dat project; een pagina kan ook vanuit de paginalijst naar het venster van het andere project worden gesleept. Vereist een tweede project in een eigen venster (Beeld › Vensters › Project openen in nieuw venster…)
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopieert de selectie van de pagina, of zonder selectie de huidige pagina, met nieuwe ID's naar een ander geopend project, getekend volgens de norm van dat project; de selectie komt op de pagina die in het venster van het andere project wordt getoond (een schema-, overzichts- of grafiekpagina), op dezelfde plaats als op haar eigen pagina; een pagina kan ook vanuit de paginalijst naar het venster van het andere project worden gesleept. Vereist een tweede project in een eigen venster (Beeld › Vensters › Project openen in nieuw venster…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopieert de selectie meerdere keren; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers.
+Copies to {}	Kopieert naar {}
 Copper busbar system: click start and end point	Koperen stroomrailsysteem: klik op begin- en eindpunt
 Copy	Kopiëren
 Copy / cut / paste (devices get new tags)	Kopiëren / knippen / plakken (apparaten krijgen nieuwe aanduidingen)
@@ -1492,6 +1494,7 @@ New project	Nieuw project
 New project ID	Nieuwe project-ID
 New project from template	Nieuw project uit sjabloon
 New project from {}	Nieuw project uit {}
+New project in new window	Nieuw project in nieuw venster
 New project scheme from the selected one	Nieuw projectschema op basis van het geselecteerde
 New project, not saved yet	Nieuw project, nog niet opgeslagen
 New report page	Nieuwe rapportpagina
@@ -1657,6 +1660,7 @@ Open link	Koppeling openen
 Open local recovery copy	Lokale herstelkopie openen
 Open or create a project first	Open of maak eerst een project
 Open project	Project openen
+Open project in new window…	Project openen in nieuw venster…
 Open project server	Projectserver openen
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projecten en bestanden openen vanuit Autodesk Vault, het project, exports en 3D-modellen in de vault plaatsen
 Open the disk image	Schijfkopie openen
@@ -1781,6 +1785,7 @@ Page {} locked	Pagina {} vergrendeld
 Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Pagina's en sjablonen die het kader gebruiken, volgen
 Pages of revision {}	Pagina's van revisie {}
+Pages of the panel layout and of buildings stay in their project	Pagina's van de kastlay-out en van gebouwen blijven in hun project
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
@@ -2670,6 +2675,7 @@ The side of {} is open	De zijde van {} is open
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Het systeem geeft niet door waar de vensters zijn: kopieer de pagina via haar contextmenu › Naar project kopiëren.
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	De klemartikelen noemen geen eindsteunen of afdekplaten (technische gegevens End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	De tekst bevat een fout: corrigeer die op het tabblad Tekst om de elementen te bewerken.
 The timing diagram follows this value now	Het tijddiagram volgt nu deze waarde
@@ -3153,11 +3159,12 @@ x y	x y
 {} modules	{} modules
 {} modules, {} kWp	{} modules, {} kWp
 {} moved	{} verplaatst
+{} names were taken there and were given new ones.	{} namen waren daar al in gebruik en kregen nieuwe.
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek
 {} notes	{} opmerkingen
 {} objects copied to {}	{} objecten gekopieerd naar {}
-{} objects copied to {}, with 1 definition it lacked	{} objecten gekopieerd naar {}, met 1 ontbrekende definitie
-{} objects copied to {}, with {} definitions it lacked	{} objecten gekopieerd naar {}, met {} ontbrekende definities
+{} objects copied to {}, with 1 definition it lacked	{} objecten gekopieerd naar {}, met 1 definitie die er ontbrak
+{} objects copied to {}, with {} definitions it lacked	{} objecten gekopieerd naar {}, met {} definities die er ontbraken
 {} objects pasted	{} objecten geplakt
 {} objects selected	{} objecten geselecteerd
 {} objects, {} pages	{} objecten, {} pagina's
@@ -3177,8 +3184,8 @@ x y	x y
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld
 {} pages copied to {}	{} pagina's gekopieerd naar {}
-{} pages copied to {}, with 1 definition it lacked	{} pagina's gekopieerd naar {}, met 1 ontbrekende definitie
-{} pages copied to {}, with {} definitions it lacked	{} pagina's gekopieerd naar {}, met {} ontbrekende definities
+{} pages copied to {}, with 1 definition it lacked	{} pagina's gekopieerd naar {}, met 1 definitie die er ontbrak
+{} pages copied to {}, with {} definitions it lacked	{} pagina's gekopieerd naar {}, met {} definities die er ontbraken
 {} pages generated	{} pagina's gegenereerd
 {} pages generated; page macros not found: {}	{} pagina's gegenereerd; paginamacro's niet gevonden: {}
 {} pages get a new name	{} pagina's krijgen een nieuwe naam
@@ -3204,6 +3211,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} eigenschapsdefinities met {} waarden, inclusief de geïndexeerde
 {} rails	{} rails
 {} records, {} changes, {} conflicts, {} not found in the project	{} records, {} wijzigingen, {} conflicten, {} niet gevonden in het project
+{} reference drawings lost the link to their files: link them again.	{} referentietekeningen zijn de koppeling met hun bestanden kwijt: koppel ze opnieuw.
 {} removed	{} verwijderd
 {} renamed: {} pages and devices	{} hernoemd: {} pagina's en apparaten
 {} report pages output to {}	{} rapportpagina's uitgevoerd naar {}
@@ -3227,6 +3235,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
 {} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
+{} was taken there and is now {}.	{} was daar al in gebruik en is nu {}.
 {} windows	{} vensters
 {} wire pieces joined	{} draadstukken samengevoegd
 {} wires are cores of the cable	{} draden zijn aders van de kabel

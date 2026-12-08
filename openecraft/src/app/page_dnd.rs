@@ -5,7 +5,7 @@ pub(crate) use openecraft_panes::app::page_dnd::*;
 
 impl App {
     /// What the drop does.
-    fn describe_drop(&self, dragged: Dragged, drop: Option<DropAt>) -> Outcome {
+    pub(super) fn describe_drop(&self, dragged: Dragged, drop: Option<DropAt>) -> Outcome {
         let prj = &self.session.prj;
         match dragged {
             Dragged::Page(p) => {
@@ -59,6 +59,11 @@ impl App {
             self.page_drag = DragState::default();
             return None;
         };
+        // The payload is seen by the lists of every window; the drag is held in the window
+        // whose mouse button is down (the system sends the pointer to it alone).
+        if !ctx.input(|i| i.pointer.any_down() || i.pointer.any_released()) {
+            return None;
+        }
         let now = ctx.input(|i| i.time);
         // Opening a collapsed section the drag is held over.
         match (probe.over_section, self.page_drag.hold) {
@@ -76,15 +81,30 @@ impl App {
             (None, _) => self.page_drag.hold = None,
         }
         let drop = probe.target.map(|(d, _)| d);
+        if let Some(at) = ctx.input(|i| Some(i.viewport().inner_rect?.min + i.pointer.latest_pos()?.to_vec2())) {
+            self.page_drag.screen = Some(at);
+        }
+        // Held over the window of another project, on top where it lies, the page is
+        // copied there.
+        let elsewhere = match (dragged, self.page_drag.screen) {
+            (Dragged::Page(_), Some(at)) => self.page_drop_project(&ctx, at),
+            _ => PageDrop::Here,
+        };
+        let key = (self.current, dragged, drop, elsewhere);
         let text = match &self.page_drag.described {
-            Some((d, t, text)) if *d == dragged && *t == drop => text.clone(),
+            Some((k, text)) if *k == key => text.clone(),
             _ => {
-                let text = self.describe_drop(dragged, drop);
-                self.page_drag.described = Some((dragged, drop, text.clone()));
+                let text = match elsewhere {
+                    PageDrop::Here => self.describe_drop(dragged, drop),
+                    PageDrop::Into(to) => self.describe_copy(dragged, to),
+                    PageDrop::Unclear => Err(tr("Several windows lie under the pointer: click the one to drop the page into and drag the page again.").to_string()),
+                };
+                self.page_drag.described = Some((key, text.clone()));
                 text
             }
         };
-        let valid = drop.is_some() && matches!(text, Ok(Some(_)));
+        let here = elsewhere == PageDrop::Here;
+        let valid = here && drop.is_some() && matches!(text, Ok(Some(_)));
         let color = ui.visuals().selection.stroke.color;
         if let (true, Some((_, mark))) = (valid, probe.target) {
             let painter = ui.painter();
@@ -100,33 +120,37 @@ impl App {
                 }
             }
         }
-        if text.is_err() || probe.refused {
+        let refused = probe.refused && here;
+        if text.is_err() || refused {
             ctx.set_cursor_icon(egui::CursorIcon::NoDrop);
         }
-        self.drag_label(&ctx, dragged, &text, probe.refused);
-        if let Some(at) = ctx.input(|i| Some(i.viewport().inner_rect?.min + i.pointer.latest_pos()?.to_vec2())) {
-            self.page_drag.screen = Some(at);
-        }
+        self.drag_label(&ctx, dragged, &text, refused);
         if !ctx.input(|i| i.pointer.primary_released()) {
             return None;
         }
         egui::DragAndDrop::clear_payload(&ctx);
         let screen = std::mem::take(&mut self.page_drag).screen;
-        // Released over the window of another project, on top where it lies: the page is
-        // copied there.
-        if let (Dragged::Page(p), Some(at)) = (dragged, screen) {
-            match self.page_drop_project(&ctx, at) {
-                PageDrop::Here => {}
-                PageDrop::Into(to) => {
+        if let Dragged::Page(p) = dragged {
+            match (elsewhere, &text) {
+                (PageDrop::Here, _) => {}
+                (PageDrop::Into(to), Ok(_)) => {
                     if let Some(id) = self.session.prj.pages.get(p).map(|pg| pg.id) {
                         self.copy_pages_to(&ctx, &[id], to);
                     }
                     return None;
                 }
-                PageDrop::Unclear => {
-                    self.notify_error(&ctx, tr("Several windows lie under the pointer: click the one to drop the page into and drag the page again."));
+                (_, Err(e)) => {
+                    self.notify_error(&ctx, e.clone());
                     return None;
                 }
+                (PageDrop::Unclear, Ok(_)) => return None,
+            }
+            // Released outside the window where the system does not tell where the windows
+            // are (Wayland): the way that copies without them.
+            let outside = ctx.input(|i| i.pointer.latest_pos().is_some_and(|at| !i.content_rect().contains(at)));
+            if screen.is_none() && outside && !self.copy_targets().is_empty() {
+                self.notify(&ctx, tr("The system does not tell where the windows are: copy the page with its right-click menu › Copy to project."));
+                return None;
             }
         }
         match (valid && !probe.refused, dragged, drop?) {

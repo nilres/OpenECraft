@@ -46,6 +46,7 @@
 1 page copied to {}, with {} definitions it lacked	1 sayfa {} projesine kopyalandı; eksik olan {} tanım da eklendi
 1 project on the server	Sunucuda 1 proje
 1 rail	1 ray
+1 reference drawing lost the link to its file: link it again.	1 referans çizimi dosyasıyla bağlantısını kaybetti: yeniden bağlayın.
 1 window	1 pencere
 1. File › New creates a project (or open the demo from File › Start).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı Dosya › Başlat bölümünden açın).
 3D macro	3D makro
@@ -539,8 +540,9 @@ Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
 Copies in rows and columns	Satır ve sütunlar halinde kopyalar
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rapor sayfalarını sabit sayfalar olarak başka bir proje dosyasına kopyalar; bu projeden daha önce çıktısı alınan sayfalar değiştirilir
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; seçim, diğer projenin penceresinde gösterilen sayfaya (şema, genel bakış veya grafik sayfası) kendi sayfasındaki yerine konur; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
+Copies to {}	{} projesine kopyalar
 Copper busbar system: click start and end point	Bakır bara sistemi: başlangıç ve bitiş noktasına tıklayın
 Copy	Kopyala
 Copy / cut / paste (devices get new tags)	Kopyala / kes / yapıştır (cihazlar yeni etiket alır)
@@ -1492,6 +1494,7 @@ New project	Yeni proje
 New project ID	Yeni proje kimliği
 New project from template	Şablondan yeni proje
 New project from {}	{} şablonundan yeni proje
+New project in new window	Yeni pencerede yeni proje
 New project scheme from the selected one	Seçili şemadan yeni proje şeması
 New project, not saved yet	Yeni proje, henüz kaydedilmedi
 New report page	Yeni rapor sayfası
@@ -1657,6 +1660,7 @@ Open link	Bağlantıyı aç
 Open local recovery copy	Yerel kurtarma kopyasını aç
 Open or create a project first	Önce bir proje açın veya oluşturun
 Open project	Proje aç
+Open project in new window…	Projeyi yeni pencerede aç…
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
 Open the disk image	Disk görüntüsünü aç
@@ -1781,6 +1785,7 @@ Page {} locked	Sayfa {} kilitli
 Page {} – {}	Sayfa {} – {}
 Pages and templates using the frame follow	Çerçeveyi kullanan sayfalar ve şablonlar değişikliği izler
 Pages of revision {}	Revizyon {} sayfaları
+Pages of the panel layout and of buildings stay in their project	Pano yerleşimi ve bina sayfaları kendi projelerinde kalır
 Pages of the selected block	Seçili bloğun sayfaları
 Pages sorted by designation	Tanıma göre sıralanmış sayfalar
 Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
@@ -2670,6 +2675,7 @@ The side of {} is open	{} tarafı açık
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
 The symbol is placed in the project	Sembol projede kullanılıyor
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Sistem pencerelerin nerede olduğunu bildirmiyor: sayfayı sağ tık menüsünden › Projeye kopyala ile kopyalayın.
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemens parçaları klemens stoperi veya uç kapağı belirtmiyor (End bracket, End plate teknik verileri).
 The text has an error: correct it on the Text tab to edit its elements.	Metinde bir hata var: öğelerini düzenlemek için Metin sekmesinde düzeltin.
 The timing diagram follows this value now	Zaman diyagramı artık bu değeri izliyor
@@ -3153,6 +3159,7 @@ x y	x y
 {} modules	{} modül
 {} modules, {} kWp	{} modül, {} kWp
 {} moved	{} taşındı
+{} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin
 {} notes	{} not
 {} objects copied to {}	{} nesne {} projesine kopyalandı
@@ -3204,6 +3211,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} özellik tanımı, indeksliler dahil {} değer
 {} rails	{} ray
 {} records, {} changes, {} conflicts, {} not found in the project	{} kayıt, {} değişiklik, {} çakışma, {} tanesi projede bulunamadı
+{} reference drawings lost the link to their files: link them again.	{} referans çizimi dosyalarıyla bağlantısını kaybetti: yeniden bağlayın.
 {} removed	{} kaldırıldı
 {} renamed: {} pages and devices	{} yeniden adlandırıldı: {} sayfa ve cihaz
 {} report pages output to {}	{} rapor sayfası {} hedefine çıktı olarak verildi
@@ -3227,6 +3235,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} bu arada proje sunucusunda değiştirildi. Girdikleriniz korunur; geçerli kayıtlı durumu kopyalamak için kopyayı yeniden oluşturun.
 {} was imported into the parts database; its page no longer exists	{} parça veritabanına aktarıldı; sayfası artık yok
 {} was not opened: the original could not be kept.	{} açılmadı: orijinal saklanamadı.
+{} was taken there and is now {}.	{} orada zaten kullanılıyordu, artık {}.
 {} windows	{} pencere
 {} wire pieces joined	{} tel parçası birleştirildi
 {} wires are cores of the cable	{} tel kablonun damarıdır

@@ -139,3 +139,51 @@ fn copy_to_project_is_off_in_the_panel_layout_like_copy() {
     assert!(!app.cmd_enabled(Cmd::CopyToProject));
 }
 
+
+#[test]
+fn a_page_held_over_another_projects_window_is_described_as_a_copy() {
+    let (mut app, _ctx, n) = two_projects();
+    let i = app.session.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    // Released in the main project: it cannot be moved there, but it can be copied.
+    app.session.edit(openecraft_core::engine::Origin::Editor, "test", |prj| prj.pages[i].locked = true);
+    let text = app.describe_copy(page_dnd::Dragged::Page(i), n).unwrap().unwrap();
+    assert!(text.contains("Target"), "{text}");
+    assert!(app.describe_drop(page_dnd::Dragged::Page(i), None).is_err(), "a move it is not");
+    // A page of the panel layout stays in its project.
+    let mounting = app.session.prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
+    assert!(app.describe_copy(page_dnd::Dragged::Page(mounting), n).is_err());
+}
+
+#[test]
+fn copy_to_project_is_not_offered_for_a_page_of_the_panel_layout() {
+    let (mut app, _ctx, _n) = two_projects();
+    let mounting = app.session.prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
+    app.session.page = mounting;
+    app.editor.selection.clear();
+    assert!(!app.copy_source_ok());
+    assert!(!app.cmd_enabled(Cmd::CopyToProject));
+    app.session.page = app.session.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    assert!(app.copy_source_ok());
+}
+
+#[test]
+fn the_note_of_a_copy_names_the_tags_that_were_taken() {
+    let (mut app, ctx, n) = two_projects();
+    let page = app.session.prj.pages.iter().find(|p| p.kind == PageKind::Schematic && p.symbols.iter().any(|s| !s.tag.is_empty())).unwrap().id;
+    app.copy_pages_to(&ctx, &[page], n);
+    assert!(!last_note(&app).0.contains("taken"));
+    app.copy_pages_to(&ctx, &[page], n);
+    let (note, error) = last_note(&app);
+    assert!(!error && note.contains("taken"), "{note}");
+}
+
+#[test]
+fn minimized_and_hidden_windows_take_no_page() {
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    let info = |minimized: Option<bool>, occluded: Option<bool>| egui::ViewportInfo { inner_rect: Some(rect), native_pixels_per_point: Some(1.0), minimized, occluded, ..Default::default() };
+    let mut viewports = egui::ViewportIdMap::default();
+    viewports.insert(egui::ViewportId::ROOT, info(Some(false), None));
+    viewports.insert(egui::ViewportId::from_hash_of("minimized"), info(Some(true), None));
+    viewports.insert(egui::ViewportId::from_hash_of("covered"), info(None, Some(true)));
+    assert_eq!(drop_rects(&viewports, 1.0).iter().map(|(id, _)| *id).collect::<Vec<_>>(), [egui::ViewportId::ROOT]);
+}

@@ -46,6 +46,7 @@
 1 page copied to {}, with {} definitions it lacked	已将 1 页复制到 {}，并添加了 {} 个缺少的定义
 1 project on the server	服务器上有 1 个项目
 1 rail	1 根导轨
+1 reference drawing lost the link to its file: link it again.	1 个参考图纸丢失了与其文件的链接：请重新链接。
 1 window	1 扇窗
 1. File › New creates a project (or open the demo from File › Start).	1. 文件 › 新建创建一个项目（或从文件 › 开始打开演示项目）。
 3D macro	3D 宏
@@ -532,8 +533,9 @@ Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	将报表页作为固定页复制到另一个项目文件中；之前从此项目输出的页将被替换
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；选择内容放到另一个项目窗口中显示的页（原理图页、概览页或图形页）上，位置与原页相同；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
 Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
+Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
 Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
@@ -1467,6 +1469,7 @@ New project	新建项目
 New project ID	新的项目 ID
 New project from template	从模板新建项目
 New project from {}	从 {} 新建项目
+New project in new window	在新窗口中新建项目
 New project scheme from the selected one	根据所选方案新建项目方案
 New project, not saved yet	新项目，尚未保存
 New report page	新建报表页
@@ -1629,6 +1632,7 @@ Open link	打开链接
 Open local recovery copy	打开本地恢复副本
 Open or create a project first	请先打开或新建一个项目
 Open project	打开项目
+Open project in new window…	在新窗口中打开项目…
 Open project server	打开项目服务器
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	从 Autodesk Vault 打开项目和文件，将项目、导出和 3D 模型放入 Vault
 Open the disk image	打开磁盘映像
@@ -1752,6 +1756,7 @@ Page {} locked	页 {} 已锁定
 Page {} – {}	页 {} – {}
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
 Pages of revision {}	修订 {} 的页
+Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
 Pages, panel layout and plans	页面、安装板布局和平面图
@@ -2626,6 +2631,7 @@ The side of {} is open	{} 的侧面是开放的
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	系统未提供窗口的位置：请通过页的右键菜单 › 复制到项目 复制该页。
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The timing diagram follows this value now	时序图现在跟踪此值
@@ -3100,6 +3106,7 @@ x y	x y
 {} modules	{} 块组件
 {} modules, {} kWp	{} 块组件，{} kWp
 {} moved	已移动 {}
+{} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本
 {} notes	{} 个提示
 {} objects copied to {}	已将 {} 个对象复制到 {}
@@ -3150,6 +3157,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} 个属性定义，含 {} 个值（包括索引值）
 {} rails	{} 根导轨
 {} records, {} changes, {} conflicts, {} not found in the project	{} 条记录，{} 处更改，{} 个冲突，{} 个未在项目中找到
+{} reference drawings lost the link to their files: link them again.	{} 个参考图纸丢失了与其文件的链接：请重新链接。
 {} removed	已删除 {}
 {} renamed: {} pages and devices	已重命名 {}：{} 个页和设备
 {} report pages output to {}	已将 {} 个报表页输出到 {}
@@ -3172,6 +3180,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} 已在项目服务器上被更改。您输入的内容已保留；请再次创建副本以复制当前保存的状态。
 {} was imported into the parts database; its page no longer exists	{} 已导入部件数据库；其页面已不存在
 {} was not opened: the original could not be kept.	未打开 {}：无法保留原文件。
+{} was taken there and is now {}.	{} 在目标中已被占用，现在为 {}。
 {} windows	{} 个窗口
 {} wire pieces joined	已合并 {} 段导线
 {} wires are cores of the cable	{} 条导线是电缆的芯线

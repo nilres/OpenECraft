@@ -39,13 +39,14 @@
 1 device	1 dispositivo
 1 door	1 porta
 1 object copied to {}	1 oggetto copiato in {}
-1 object copied to {}, with 1 definition it lacked	1 oggetto copiato in {}, con 1 definizione mancante
-1 object copied to {}, with {} definitions it lacked	1 oggetto copiato in {}, con {} definizioni mancanti
+1 object copied to {}, with 1 definition it lacked	1 oggetto copiato in {}, con 1 definizione che gli mancava
+1 object copied to {}, with {} definitions it lacked	1 oggetto copiato in {}, con {} definizioni che gli mancavano
 1 page copied to {}	1 pagina copiata in {}
-1 page copied to {}, with 1 definition it lacked	1 pagina copiata in {}, con 1 definizione mancante
-1 page copied to {}, with {} definitions it lacked	1 pagina copiata in {}, con {} definizioni mancanti
+1 page copied to {}, with 1 definition it lacked	1 pagina copiata in {}, con 1 definizione che gli mancava
+1 page copied to {}, with {} definitions it lacked	1 pagina copiata in {}, con {} definizioni che gli mancavano
 1 project on the server	1 progetto sul server
 1 rail	1 guida
+1 reference drawing lost the link to its file: link it again.	1 disegno di riferimento ha perso il collegamento al suo file: collegalo di nuovo.
 1 window	1 finestra
 1. File › New creates a project (or open the demo from File › Start).	1. File › Nuovo crea un progetto (oppure apri la demo da File › Inizio).
 3D macro	Macro 3D
@@ -539,8 +540,9 @@ Copies	Copie
 Copies function texts between both representations where one is empty	Copia i testi di funzione tra le due rappresentazioni dove una è vuota
 Copies in rows and columns	Copie in righe e colonne
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copia le pagine di report come pagine fisse in un altro file di progetto; le pagine emesse in precedenza da questo progetto vengono sostituite
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia la selezione della pagina, o in assenza di selezione la pagina corrente, in un altro progetto aperto con nuovi ID, disegnata secondo lo standard di quel progetto; una pagina può anche essere trascinata dall'elenco delle pagine sulla finestra dell'altro progetto. Richiede un secondo progetto in una finestra propria (Visualizza › Finestre › Apri progetto in una nuova finestra…)
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia la selezione della pagina, o in assenza di selezione la pagina corrente, in un altro progetto aperto con nuovi ID, disegnata secondo lo standard di quel progetto; la selezione va sulla pagina mostrata nella finestra dell'altro progetto (una pagina di schema, panoramica o grafica), nella stessa posizione che aveva sulla sua pagina; una pagina può anche essere trascinata dall'elenco delle pagine sulla finestra dell'altro progetto. Richiede un secondo progetto in una finestra propria (Visualizza › Finestre › Apri progetto in una nuova finestra…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copia la selezione più volte; i dispositivi ricevono nuove sigle, i morsetti nuovi numeri.
+Copies to {}	Copia in {}
 Copper busbar system: click start and end point	Sistema di sbarre in rame: fai clic sul punto iniziale e finale
 Copy	Copia
 Copy / cut / paste (devices get new tags)	Copia / taglia / incolla (i dispositivi ricevono nuove sigle)
@@ -1492,6 +1494,7 @@ New project	Nuovo progetto
 New project ID	Nuovo ID progetto
 New project from template	Nuovo progetto da modello
 New project from {}	Nuovo progetto da {}
+New project in new window	Nuovo progetto in una nuova finestra
 New project scheme from the selected one	Nuovo schema di progetto da quello selezionato
 New project, not saved yet	Nuovo progetto, non ancora salvato
 New report page	Nuova pagina di report
@@ -1657,6 +1660,7 @@ Open link	Apri collegamento
 Open local recovery copy	Apri la copia di ripristino locale
 Open or create a project first	Apri o crea prima un progetto
 Open project	Apri progetto
+Open project in new window…	Apri progetto in una nuova finestra…
 Open project server	Apri il server dei progetti
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Apri progetti e file da Autodesk Vault, inserisci il progetto, le esportazioni e i modelli 3D nel vault
 Open the disk image	Apri l'immagine disco
@@ -1781,6 +1785,7 @@ Page {} locked	Pagina {} bloccata
 Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Le pagine e i modelli che usano la cornice si adeguano
 Pages of revision {}	Pagine della revisione {}
+Pages of the panel layout and of buildings stay in their project	Le pagine del layout del quadro e degli edifici restano nel loro progetto
 Pages of the selected block	Pagine del blocco selezionato
 Pages sorted by designation	Pagine ordinate per designazione
 Pages, panel layout and plans	Pagine, layout del quadro e piante
@@ -2670,6 +2675,7 @@ The side of {} is open	Il lato di {} è aperto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Il sistema non indica dove si trovano le finestre: copia la pagina con il suo menu contestuale › Copia nel progetto.
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Gli articoli morsetto non indicano supporti terminali né coperchi terminali (dati tecnici End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Il testo contiene un errore: correggilo nella scheda Testo per modificarne gli elementi.
 The timing diagram follows this value now	Il diagramma temporale ora segue questo valore
@@ -3153,11 +3159,12 @@ x y	x y
 {} modules	{} moduli
 {} modules, {} kWp	{} moduli, {} kWp
 {} moved	{} spostato
+{} names were taken there and were given new ones.	{} nomi erano già in uso lì e ne hanno ricevuti di nuovi.
 {} new texts in the dictionary	{} nuovi testi nel dizionario
 {} notes	{} note
 {} objects copied to {}	{} oggetti copiati in {}
-{} objects copied to {}, with 1 definition it lacked	{} oggetti copiati in {}, con 1 definizione mancante
-{} objects copied to {}, with {} definitions it lacked	{} oggetti copiati in {}, con {} definizioni mancanti
+{} objects copied to {}, with 1 definition it lacked	{} oggetti copiati in {}, con 1 definizione che gli mancava
+{} objects copied to {}, with {} definitions it lacked	{} oggetti copiati in {}, con {} definizioni che gli mancavano
 {} objects pasted	{} oggetti incollati
 {} objects selected	{} oggetti selezionati
 {} objects, {} pages	{} oggetti, {} pagine
@@ -3177,8 +3184,8 @@ x y	x y
 {} on {}	{} su {}
 {} options switched	{} opzioni commutate
 {} pages copied to {}	{} pagine copiate in {}
-{} pages copied to {}, with 1 definition it lacked	{} pagine copiate in {}, con 1 definizione mancante
-{} pages copied to {}, with {} definitions it lacked	{} pagine copiate in {}, con {} definizioni mancanti
+{} pages copied to {}, with 1 definition it lacked	{} pagine copiate in {}, con 1 definizione che gli mancava
+{} pages copied to {}, with {} definitions it lacked	{} pagine copiate in {}, con {} definizioni che gli mancavano
 {} pages generated	{} pagine generate
 {} pages generated; page macros not found: {}	{} pagine generate; macro di pagina non trovate: {}
 {} pages get a new name	{} pagine ricevono un nuovo nome
@@ -3204,6 +3211,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definizioni delle proprietà con {} valori, inclusi quelli indicizzati
 {} rails	{} guide
 {} records, {} changes, {} conflicts, {} not found in the project	{} record, {} modifiche, {} conflitti, {} non trovati nel progetto
+{} reference drawings lost the link to their files: link them again.	{} disegni di riferimento hanno perso il collegamento ai loro file: collegali di nuovo.
 {} removed	{} rimosso
 {} renamed: {} pages and devices	{} rinominato: {} pagine e dispositivi
 {} report pages output to {}	{} pagine di report emesse in {}
@@ -3227,6 +3235,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Nel frattempo {} è stato modificato sul server di progetto. I tuoi inserimenti sono conservati; crea di nuovo la copia per copiare lo stato salvato attuale.
 {} was imported into the parts database; its page no longer exists	{} è stato importato nel database articoli; la sua pagina non esiste più
 {} was not opened: the original could not be kept.	{} non è stato aperto: non è stato possibile conservare l'originale.
+{} was taken there and is now {}.	{} era già in uso lì e ora è {}.
 {} windows	{} finestre
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires are cores of the cable	{} conduttori sono anime del cavo

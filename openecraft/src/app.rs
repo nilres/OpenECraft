@@ -1275,6 +1275,8 @@ impl App {
         self.shell.sides.switch(self.workspace, w, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        // The windows got new ids: the focus orders them again.
+        self.projects.forget_raised();
         self.workspace = w;
         self.ribbon.follow_workspace(w);
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
@@ -1289,6 +1291,7 @@ impl App {
         crate::dock::reset(self.workspace, &mut self.dock, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        self.projects.forget_raised();
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
     }
 

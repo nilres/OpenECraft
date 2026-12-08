@@ -46,6 +46,7 @@
 1 page copied to {}, with {} definitions it lacked	페이지 1개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다
 1 project on the server	서버에 프로젝트 1개
 1 rail	레일 1개
+1 reference drawing lost the link to its file: link it again.	참조 도면 1개가 더 이상 파일에 연결되어 있지 않습니다. 다시 연결하세요.
 1 window	창 1개
 1. File › New creates a project (or open the demo from File › Start).	1. 파일 › 새로 만들기로 프로젝트를 만듭니다(또는 파일 › 시작에서 데모를 엽니다).
 3D macro	3D 매크로
@@ -530,8 +531,9 @@ Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
 Copies in rows and columns	행과 열로 복사
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	보고서 페이지를 고정 페이지로 다른 프로젝트 파일에 복사합니다. 이전에 이 프로젝트에서 출력된 페이지는 교체됩니다
-Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 선택 항목은 다른 프로젝트의 창에 표시된 페이지(회로도, 개요 또는 그래픽 페이지)의 원래 페이지와 같은 위치에 놓입니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
 Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
+Copies to {}	{}(으)로 복사합니다
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
 Copy	복사
 Copy / cut / paste (devices get new tags)	복사 / 잘라내기 / 붙여넣기(장치에 새 태그가 지정됨)
@@ -1464,6 +1466,7 @@ New project	새 프로젝트
 New project ID	새 프로젝트 ID
 New project from template	템플릿에서 새 프로젝트
 New project from {}	{}에서 새 프로젝트
+New project in new window	새 창에서 새 프로젝트
 New project scheme from the selected one	선택한 스키마에서 새 프로젝트 스키마
 New project, not saved yet	새 프로젝트, 아직 저장되지 않음
 New report page	새 보고서 페이지
@@ -1626,6 +1629,7 @@ Open link	링크 열기
 Open local recovery copy	로컬 복구 사본 열기
 Open or create a project first	먼저 프로젝트를 열거나 만드세요
 Open project	프로젝트 열기
+Open project in new window…	새 창에서 프로젝트 열기…
 Open project server	프로젝트 서버 열기
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault에서 프로젝트와 파일을 열고, 프로젝트, 내보내기 및 3D 모델을 Vault에 넣습니다
 Open the disk image	디스크 이미지 열기
@@ -1749,6 +1753,7 @@ Page {} locked	페이지 {} 잠김
 Page {} – {}	페이지 {} – {}
 Pages and templates using the frame follow	이 프레임을 사용하는 페이지와 템플릿이 따라갑니다
 Pages of revision {}	개정 {}의 페이지
+Pages of the panel layout and of buildings stay in their project	패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
 Pages of the selected block	선택한 블록의 페이지
 Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
@@ -2623,6 +2628,7 @@ The side of {} is open	{}의 측면이 개방되어 있습니다
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	시스템이 창의 위치를 알려 주지 않습니다. 페이지의 오른쪽 클릭 메뉴 › 프로젝트로 복사로 복사하세요.
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	단자 부품에 엔드 브래킷이나 엔드 플레이트가 지정되어 있지 않습니다(기술 데이터 End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	텍스트에 오류가 있습니다. 요소를 편집하려면 텍스트 탭에서 고치십시오.
 The timing diagram follows this value now	이제 타임 차트에서 이 값을 추적합니다
@@ -3096,6 +3102,7 @@ x y	x y
 {} modules	모듈 {}개
 {} modules, {} kWp	모듈 {}개, {} kWp
 {} moved	{}을(를) 이동했습니다
+{} names were taken there and were given new ones.	{}개의 이름이 대상에서 이미 사용 중이어서 새 이름을 받았습니다.
 {} new texts in the dictionary	사전의 새 텍스트 {}개
 {} notes	참고 {}개
 {} objects copied to {}	개체 {}개를 {}에 복사했습니다
@@ -3146,6 +3153,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	속성 정의 {}개, 값 {}개(인덱스 값 포함)
 {} rails	레일 {}개
 {} records, {} changes, {} conflicts, {} not found in the project	레코드 {}개, 변경 {}개, 충돌 {}개, 프로젝트에서 찾을 수 없음 {}개
+{} reference drawings lost the link to their files: link them again.	참조 도면 {}개가 더 이상 파일에 연결되어 있지 않습니다. 다시 연결하세요.
 {} removed	{} 제거됨
 {} renamed: {} pages and devices	{} 이름 변경됨: 페이지 및 장치 {}개
 {} report pages output to {}	보고서 페이지 {0}개를 {1}(으)로 출력함
@@ -3168,6 +3176,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	그동안 {}이(가) 프로젝트 서버에서 변경되었습니다. 입력한 내용은 유지됩니다. 현재 저장된 상태를 복사하려면 사본을 다시 만드세요.
 {} was imported into the parts database; its page no longer exists	{}을(를) 부품 데이터베이스로 가져왔습니다. 해당 페이지는 더 이상 없습니다
 {} was not opened: the original could not be kept.	{}을(를) 열지 못했습니다: 원본을 보관할 수 없습니다.
+{} was taken there and is now {}.	{}은(는) 대상에서 이미 사용 중이어서 {}(으)로 바뀌었습니다.
 {} windows	창 {}개
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires are cores of the cable	전선 {}개가 케이블의 심선입니다

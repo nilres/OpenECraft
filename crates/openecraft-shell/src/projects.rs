@@ -96,40 +96,57 @@ impl Projects {
         }
     }
 
+    /// Forgets the stacking order of the windows that are gone: a new window may get the
+    /// id of a closed one.
+    pub fn keep_raised(&mut self, windows: &PaneWindows) {
+        self.raised.retain(|w| w.is_none_or(|id| windows.get(id).is_some()));
+    }
+
+    /// Forgets the whole stacking order: the windows got new ids (a workspace was
+    /// switched), the focus builds it again.
+    pub fn forget_raised(&mut self) {
+        self.raised.clear();
+    }
+
+    /// The project a page dropped onto a window goes into: the main window's, that of a
+    /// project's window, and the main project for a window of panes that shows its page
+    /// (`shown`); none for a window of panes that follow the project in front.
+    fn project_of_window(windows: &PaneWindows, window: Option<u32>) -> Option<u32> {
+        let Some(id) = window else { return Some(MAIN) };
+        let w = windows.get(id)?;
+        w.project().or_else(|| w.panes().iter().any(|p| matches!(p, Pane::Page | Pane::PageView(_))).then_some(MAIN))
+    }
+
     /// Where a page dragged from the window `from` (`None`: the main window) and released
     /// at `at` is dropped: into the project of the top window under it, by the order the
-    /// windows last had the focus. `rects` are the windows' content rectangles on the
-    /// screen; `at` and `rects` in physical pixels, as windows on screens of different
-    /// scales share no point space.
+    /// windows last had the focus. Where a window that never had the focus lies under the
+    /// pointer with others, which is on top is not known. `rects` are the windows' content
+    /// rectangles on the screen; `at` and `rects` in the space the screens share
+    /// ([`Projects::on_screen`]).
     pub fn drop_target(&self, windows: &PaneWindows, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> PageDrop {
         let under: Vec<Option<u32>> = rects.iter().filter(|(_, r)| r.contains(at)).map(|(w, _)| *w).collect();
         let rank = |w: &Option<u32>| self.raised.iter().position(|r| r == w);
         let top = match under.as_slice() {
             [] => return PageDrop::Here,
             [one] => *one,
-            _ => {
-                let mut ranked: Vec<(Option<usize>, Option<u32>)> = under.iter().map(|w| (rank(w), *w)).collect();
-                ranked.sort_by_key(|(r, _)| std::cmp::Reverse(*r));
-                match ranked[0].0 {
-                    Some(r) if ranked[1].0 != Some(r) => ranked[0].1,
-                    _ => return PageDrop::Unclear,
-                }
-            }
+            _ => match under.iter().map(|w| rank(w).map(|r| (r, *w))).collect::<Option<Vec<_>>>() {
+                // Each window is once in the order: the highest rank is on top.
+                Some(ranked) => ranked.into_iter().max_by_key(|(r, _)| *r).map(|(_, w)| w).unwrap_or(from),
+                None => return PageDrop::Unclear,
+            },
         };
         if top == from {
             return PageDrop::Here;
         }
-        let project = match top {
-            None => Some(MAIN),
-            Some(id) => windows.get(id).and_then(|w| w.project()),
-        };
-        project.filter(|p| self.open.contains(p)).map_or(PageDrop::Here, PageDrop::Into)
+        Self::project_of_window(windows, top).filter(|p| self.open.contains(p)).map_or(PageDrop::Here, PageDrop::Into)
     }
 
-    /// A point or rectangle of a window in physical pixels: egui gives them in the points of
-    /// the window, its screen's scale (`native_pixels_per_point`) times the zoom.
-    pub fn in_pixels(rect: egui::Rect, native_pixels_per_point: f32, zoom: f32) -> egui::Rect {
-        rect * (native_pixels_per_point * zoom)
+    /// A point or rectangle of a window in the space the screens share: egui gives them in
+    /// the points of the window, times the zoom; `scale` is what a point of the window
+    /// covers in that space (`openecraft_ui::io::screen_scale`: its screen's pixels per
+    /// point on Windows and X11, 1 on macOS, which lays its screens out in points).
+    pub fn on_screen(rect: egui::Rect, scale: f32, zoom: f32) -> egui::Rect {
+        rect * (scale * zoom)
     }
 
     /// Projects whose window is gone (closed): to close.

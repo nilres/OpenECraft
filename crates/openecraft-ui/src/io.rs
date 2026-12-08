@@ -510,6 +510,17 @@ pub fn print_html(html: &str) -> Result<(), String> {
     }
 }
 
+/// What a point of a window on a screen of `native_pixels_per_point` covers in the space
+/// the screens share, where the windows of the app are compared with each other: macOS
+/// lays its screens out in points, Windows and X11 in physical pixels.
+pub fn screen_scale(native_pixels_per_point: f32) -> f32 {
+    if cfg!(target_os = "macos") {
+        1.0
+    } else {
+        native_pixels_per_point
+    }
+}
+
 /// The command that opens a file with the default application of the system: the
 /// browser for the print document, whose script opens the system print dialog.
 #[cfg(not(target_arch = "wasm32"))]

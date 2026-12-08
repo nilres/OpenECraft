@@ -286,7 +286,8 @@ impl App {
                     ui.close();
                 }
             }
-            let targets = self.copy_targets();
+            // Pages of the panel layout and of buildings stay in their project.
+            let targets = if openecraft_core::transfer::copies(pg.kind) { self.copy_targets() } else { Vec::new() };
             if !targets.is_empty() {
                 ui.menu_button(tr("Copy to project"), |ui| {
                     for (n, label) in targets {
