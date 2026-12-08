@@ -116,6 +116,16 @@ impl PanelUi {
         self.status = Self::deleted_text(done);
     }
 
+    /// Asks for Delete completely, as its menu entries do.
+    pub fn request_delete(&mut self) {
+        self.delete_requested = true;
+    }
+
+    /// Whether a context menu asked for Delete completely since the last call.
+    pub fn take_delete_request(&mut self) -> bool {
+        std::mem::take(&mut self.delete_requested)
+    }
+
     /// What Delete completely did, for the status line.
     pub fn deleted_text(done: Deleted) -> String {
         if done.kept > 0 {
@@ -126,11 +136,12 @@ impl PanelUi {
     }
 
     /// The menu entry Delete completely, for the selected items.
-    pub(super) fn delete_completely_entry(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    /// Only records the request ([`PanelUi::take_delete_request`]): the app deletes through its undoable step.
+    pub(super) fn delete_completely_entry(&mut self, ui: &mut egui::Ui) {
         let def = crate::commands::def(Cmd::DeleteCompletely);
         let keys = crate::shortcuts::get(ui.ctx()).cmd_text(Cmd::DeleteCompletely);
         if ui.add_enabled(!self.selection.is_empty(), egui::Button::new(tr(def.title)).shortcut_text(keys)).on_hover_text(tr(def.tip)).clicked() {
-            self.delete_selection_completely(prj);
+            self.request_delete();
             ui.close();
         }
     }

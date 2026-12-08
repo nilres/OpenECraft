@@ -137,3 +137,19 @@ fn a_placement_that_is_not_a_number_is_no_change_of_the_property_library() {
     assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["property_db"]);
     assert!(!FieldValue::property_db(c.property_db.clone()).is_in(&a));
 }
+
+#[test]
+fn a_placement_changing_between_infinity_and_not_a_number_is_a_change_of_the_property_library() {
+    use crate::model::props::Scheme;
+    let at = |x: f32| {
+        let mut p = Project::default();
+        let entry = PlacedProp { key: "device.tag".into(), offset: crate::geom::p(x, 0.0), ..Default::default() };
+        p.property_db.schemes.push(Scheme { name: "Odd".into(), entries: vec![entry], ..Default::default() });
+        p
+    };
+    let (inf, nan) = (at(f32::INFINITY), at(f32::NAN));
+    assert!(!inf.property_db.same(&nan.property_db));
+    assert!(!FieldValue::property_db(nan.property_db.clone()).is_in(&inf));
+    assert_eq!(changed_beside_objects(&inf, &nan).iter().map(|c| c.field()).collect::<Vec<_>>(), ["property_db"]);
+    assert!(nan.property_db.same(&nan.property_db.clone()));
+}

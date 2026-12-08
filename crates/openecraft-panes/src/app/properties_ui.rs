@@ -186,10 +186,10 @@ pub struct Out {
     pub edit: Option<Edit>,
 }
 
-/// Whether `a` and `b` differ, a number that is not one too (`!=` never finds such a value equal to itself): compared as
-/// the files hold them.
-pub fn differ<T: PartialEq + serde::Serialize>(a: &T, b: &T) -> bool {
-    a != b && serde_json::to_value(a).ok() != serde_json::to_value(b).ok()
+/// Whether `a` and `b` differ, a number that is not one too (`!=` never finds such a value equal to itself): compared
+/// as printed, where NaN equals NaN and differs from infinity.
+pub fn differ<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
+    a != b && format!("{a:?}") != format!("{b:?}")
 }
 
 // ------------------------------------------------------------------ definitions
@@ -1149,7 +1149,12 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             prj.property_db.functions.iter_mut().find(|d| d.key == function).and_then(|d| d.defaults.remove(&key)).map(|_| ()).ok_or_else(stale)
         })?,
         Step::NewScheme(name) => {
-            edit_copy(session, "new_property_scheme", |prj| props::define_scheme(prj, Scheme { name: name.clone(), ..Default::default() }))?;
+            edit_copy(session, "new_property_scheme", |prj| {
+                if props::scheme(prj, &name).is_some() {
+                    return Err(tr_fmt!("{} exists already", name));
+                }
+                props::define_scheme(prj, Scheme { name: name.clone(), ..Default::default() })
+            })?;
             st.scheme = name;
             st.new_scheme.clear();
         }
@@ -1157,7 +1162,13 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             let mut made = String::new();
             edit_copy(session, "duplicate_property_scheme", |prj| {
                 let scheme = props::scheme(prj, &name).cloned().ok_or_else(stale)?;
+                // A free name, as `functions::derive` finds one.
                 made = tr_fmt!("{} (copy)", scheme.title());
+                let mut n = 1;
+                while props::scheme(prj, &made).is_some() {
+                    n += 1;
+                    made = tr_fmt!("{} (copy {})", scheme.title(), n);
+                }
                 props::define_scheme(prj, Scheme { name: made.clone(), builtin: false, ..scheme })
             })?;
             st.scheme = made;

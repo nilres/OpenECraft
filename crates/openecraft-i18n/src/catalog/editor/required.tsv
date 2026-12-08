@@ -3702,6 +3702,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} (archive)	{} (Archiv)	{} (archive)	{} (archivo comprimido)
 {} (built-in)	{} (eingebaut)	{} (intégré)	{} (integrado)
 {} (class {})	{} (Klasse {})	{} (classe {})	{} (clase {})
+{} (copy {})	{} (Kopie {})	{} (copie {})	{} (copia {})
 {} (copy)	{} (Kopie)	{} (copie)	{} (copia)
 {} (default)	{} (Standard)	{} (par défaut)	{} (predeterminado)
 {} (first column)	{} (erste Spalte)	{} (première colonne)	{} (primera columna)

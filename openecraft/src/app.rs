@@ -1578,6 +1578,7 @@ impl eframe::App for App {
         }
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
+        self.run_delete_request(&ctx);
         self.cross_select_frame();
         self.session.index = idx;
         self.windows(&ctx);

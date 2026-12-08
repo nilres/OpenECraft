@@ -64,7 +64,20 @@ impl App {
     /// worked in, otherwise the one of the page (its devices with their functions on
     /// all pages and their places; the other items of the page as Delete does).
     pub(super) fn delete_completely(&mut self, ctx: &egui::Context) {
-        let step = if self.active_doc == Pane::LayoutView {
+        self.delete_completely_in(ctx, self.active_doc == Pane::LayoutView);
+    }
+
+    /// The context menus of the layout and the 3D view only ask for Delete completely; the deletion is the one of the
+    /// command, for the panel layout.
+    pub(super) fn run_delete_request(&mut self, ctx: &egui::Context) {
+        if self.panel_ui.take_delete_request() {
+            self.delete_completely_in(ctx, true);
+        }
+    }
+
+    /// [`App::delete_completely`] for the panel layout (`layout`) or the page.
+    fn delete_completely_in(&mut self, ctx: &egui::Context, layout: bool) {
+        let step = if layout {
             self.panel_ui.completely_selected(&self.session.prj).map(Step::Layout)
         } else {
             let page = self.session.page;

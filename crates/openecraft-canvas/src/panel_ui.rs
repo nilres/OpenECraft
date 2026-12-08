@@ -729,6 +729,8 @@ pub struct PanelUi {
     /// The part being dragged over the views, for the places it fits.
     dragged: accessory_drop::Dragged,
     pub status: String,
+    /// A context menu asked for Delete completely ([`PanelUi::take_delete_request`]).
+    delete_requested: bool,
     /// Requests for the application.
     pub goto_schematic: Option<String>,
     /// Show in schematic: what is selected (a double-click with [`PanelUi::double_click_other`]).
@@ -982,6 +984,7 @@ impl Default for PanelUi {
             fetch_part: None,
             dragged: None,
             status: String::new(),
+            delete_requested: false,
             goto_schematic: None,
             show_schematic: false,
             double_click_other: false,
@@ -1417,7 +1420,7 @@ impl PanelUi {
             self.remove_selection(prj, ei);
             ui.close();
         }
-        self.delete_completely_entry(ui, prj);
+        self.delete_completely_entry(ui);
     }
 
     fn select_wire(&mut self, key: (String, String)) {

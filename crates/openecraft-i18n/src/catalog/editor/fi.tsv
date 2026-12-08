@@ -3067,6 +3067,7 @@ x y	x y
 {} (archive)	{} (arkisto)
 {} (built-in)	{} (sisäinen)
 {} (class {})	{} (luokka {})
+{} (copy {})	{} (kopio {})
 {} (copy)	{} (kopio)
 {} (default)	{} (oletus)
 {} (first column)	{} (ensimmäinen sarake)

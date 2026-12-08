@@ -2969,6 +2969,7 @@ x y	x y
 {} (archive)	{}(아카이브)
 {} (built-in)	{}(기본 제공)
 {} (class {})	{}(클래스 {})
+{} (copy {})	{}(복사본 {})
 {} (copy)	{}(복사본)
 {} (default)	{}(기본값)
 {} (first column)	{}(첫 번째 열)

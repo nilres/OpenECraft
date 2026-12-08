@@ -206,6 +206,7 @@ fn schemes_are_made_changed_and_removed_in_one_step_each() {
     let builtin = props::all_schemes(&session.prj).find(|s| s.builtin).unwrap().name.clone();
     one_step(&mut session, &mut st, "duplicate_property_scheme", Step::DuplicateScheme(builtin));
     assert!(props::scheme(&session.prj, &st.scheme).is_some_and(|s| !s.builtin));
+    let first = st.scheme.clone();
     one_step(&mut session, &mut st, "add_scheme_property", Step::AddEntry("Plate".into(), "device.rated_power".into()));
     let entries = &props::scheme(&session.prj, "Plate").unwrap().entries;
     assert_eq!(entries.iter().map(|e| e.key.as_str()).collect::<Vec<_>>(), ["device.tag", "device.rated_power"]);
@@ -216,6 +217,15 @@ fn schemes_are_made_changed_and_removed_in_one_step_each() {
     st.scheme = "Plate".into();
     one_step(&mut session, &mut st, "delete_property_scheme", Step::DeleteScheme("Plate".into()));
     assert!(st.scheme.is_empty());
+    // A name in use is refused (the scheme is not replaced), a copy of a built-in scheme takes a free name.
+    st.new_scheme = "Fresh".into();
+    refused(&mut session, &plugins(), &mut st, Step::NewScheme("Fresh".into()));
+    assert_eq!(st.new_scheme, "Fresh", "the typed name stays");
+    let builtin = props::all_schemes(&session.prj).find(|s| s.builtin).unwrap().name.clone();
+    one_step(&mut session, &mut st, "duplicate_property_scheme", Step::DuplicateScheme(builtin.clone()));
+    assert_ne!(st.scheme, first, "the second copy has a name of its own");
+    assert!(props::scheme(&session.prj, &first).is_some(), "the first copy is kept");
+    assert!(st.scheme.contains("(copy 2)"), "{}", st.scheme);
     // A scheme that is not there, an empty name and a built-in one are refused.
     refused(&mut session, &plugins(), &mut st, Step::DeleteScheme("Plate".into()));
     refused(&mut session, &plugins(), &mut st, Step::NewScheme(String::new()));
@@ -236,22 +246,31 @@ fn placing_a_scheme_again_is_one_step_that_gives_the_count() {
 }
 
 #[test]
-fn values_are_set_and_frozen_in_one_step_each_and_a_refused_one_shows_its_error() {
+fn values_are_set_in_one_step_and_each_refusal_shows_its_error() {
     let (mut session, mut st) = (session(), PropertiesUi::default());
-    let obj = Object::Project;
-    one_step(&mut session, &mut st, "set_property_value", Step::Set(obj.clone(), "project.name".into(), "Plant".into()));
-    // A value the definition refuses, an unknown object and a key without a format: nothing changes, the grid shows why.
-    let (before, rev) = (project(&session), session.history.rev);
-    let out = Out { steps: vec![Step::Set(obj.clone(), "user.nothing".into(), "x".into()), Step::Set(Object::Page(u64::MAX), "page.name".into(), "x".into())], ..Default::default() };
-    assert_eq!(run_steps(&mut session, &plugins(), &mut st, out).len(), 0, "a value is shown in its grid, not told");
-    assert!(st.values_grid.error.is_some());
-    assert_eq!(project(&session), before);
-    assert_eq!(session.history.rev, rev);
-    st.values_grid.error = None;
-    let out = Out { steps: vec![Step::Freeze(obj, "project.name".into())], ..Default::default() };
+    one_step(&mut session, &mut st, "set_property_value", Step::Set(Object::Project, "project.name".into(), "Plant".into()));
+    let power = session.prj.pages.iter().flat_map(|p| &p.symbols).find(|s| !s.tag.is_empty()).map(|s| Object::Device(s.tag.clone())).unwrap();
+    // Each refusal alone: nothing changes, no step is recorded, the grid shows why; a step that works clears it.
+    let cases = [
+        ("a value its definition refuses", Step::Set(power.clone(), "device.rated_power".into(), "not a number".into())),
+        ("an unknown key", Step::Set(Object::Project, "user.nothing".into(), "x".into())),
+        ("an object that is gone", Step::Set(Object::Page(u64::MAX), "page.name".into(), "x".into())),
+        ("a key without a format", Step::Freeze(Object::Project, "project.name".into())),
+    ];
+    for (what, step) in cases {
+        let (before, rev) = (project(&session), session.history.rev);
+        st.values_grid.error = None;
+        let notices = run_steps(&mut session, &plugins(), &mut st, Out { steps: vec![step], ..Default::default() });
+        assert!(notices.is_empty(), "{what}: shown in its grid, not told");
+        assert!(st.values_grid.error.is_some(), "{what}");
+        assert_eq!(project(&session), before, "{what}");
+        assert_eq!(session.history.rev, rev, "{what}");
+        assert!(!session.has_open_ops(), "{what}");
+    }
+    let out = Out { steps: vec![Step::Set(Object::Project, "project.name".into(), "Plant 2".into())], ..Default::default() };
     run_steps(&mut session, &plugins(), &mut st, out);
-    assert!(st.values_grid.error.is_some(), "nothing to freeze: refused");
-    assert_eq!(project(&session), before);
+    assert!(st.values_grid.error.is_none(), "a step that works clears the error");
+    assert_eq!(session.prj.info.name, "Plant 2");
 }
 
 #[test]
@@ -321,4 +340,24 @@ fn a_row_of_the_grid_asks_for_the_step_of_its_object() {
     let obj = Object::Device("-K1".into());
     assert!(matches!(GridEdit::Set("device.note".into(), "x".into()).step(&obj), Step::Set(o, k, v) if o == obj && k == "device.note" && v == "x"));
     assert!(matches!(GridEdit::Freeze("device.note".into()).step(&obj), Step::Freeze(o, k) if o == obj && k == "device.note"));
+}
+
+#[test]
+fn a_placement_changing_between_infinity_and_not_a_number_is_an_edit() {
+    let mut prj = with_library();
+    prj.property_db.schemes[0].entries[0].offset.x = f32::INFINITY;
+    let mut session = Session::new(prj, None);
+    let rev = session.history.rev;
+    let scheme = props::scheme(&session.prj, "Plate").unwrap().clone();
+    let mut typed = scheme.clone();
+    typed.entries[0].offset.x = f32::NAN;
+    assert!(differ(&scheme, &typed));
+    assert!(!differ(&typed, &typed.clone()), "not a number equals itself");
+    open_edit(&mut session, Edit::Scheme(typed)).unwrap();
+    assert!(session.has_open_ops());
+    session.commit(true);
+    assert_eq!(session.history.rev, rev + 1);
+    assert!(props::scheme(&session.prj, "Plate").unwrap().entries[0].offset.x.is_nan());
+    session.undo();
+    assert!(props::scheme(&session.prj, "Plate").unwrap().entries[0].offset.x.is_infinite());
 }

@@ -411,3 +411,20 @@ fn a_deletion_of_a_page_or_layout_that_is_not_the_one_shown_is_refused() {
     assert_eq!(app.session.history.rev, rev);
     assert!(!app.session.has_open_ops());
 }
+
+#[test]
+fn the_context_menus_of_the_layout_run_the_same_step_as_the_command() {
+    let (mut app, ctx) = app();
+    let (_, _, item) = placed_main(&app);
+    // The page is the document worked in: the menu of the layout still deletes in the layout.
+    app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick { items: vec![item], ..Default::default() });
+    let (before, rev) = (project(&app), app.session.history.rev);
+    app.panel_ui.request_delete();
+    app.run_delete_request(&ctx);
+    assert!(app.panel_ui.selection.is_empty());
+    exact_step(&mut app, &before, rev, "delete_layout_completely");
+    // A request is run once.
+    let rev = app.session.history.rev;
+    app.run_delete_request(&ctx);
+    assert_eq!(app.session.history.rev, rev);
+}
