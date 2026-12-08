@@ -119,19 +119,28 @@ def add(archive, name, data, executable=False):
 
 
 def build_id():
-    """The build ID that keys the open cache of project folders
-    (crates/openecraft-core/src/store/cache.rs): the commit; changes of tracked files add
-    their hash, so that a build of other code never takes the ID of a commit."""
+    """The build ID that keys the open cache of project folders, as installer/build-id.sh
+    works it out: the commit; changed tracked files and untracked files git does not ignore
+    add a hash of the changes, the names of the untracked files and their hashes, so that a
+    build of other code never takes the ID of a commit. Empty without git or outside a
+    repository (a build without an ID keeps no cache)."""
     git = ["git", "-C", str(ROOT)]
-    commit = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True)
-    if commit.returncode != 0:
+    try:
+        commit = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True)
+        if commit.returncode != 0:
+            return ""
+        build = commit.stdout.strip()
+        untracked = subprocess.run(git + ["ls-files", "--others", "--exclude-standard"], capture_output=True, check=True).stdout
+        if subprocess.run(git + ["diff", "--quiet", "HEAD", "--"]).returncode != 0 or untracked:
+            changes = subprocess.run(git + ["diff", "--binary", "HEAD", "--"], capture_output=True, check=True).stdout
+            if untracked:
+                hashes = subprocess.run(git + ["hash-object", "--stdin-paths"], input=untracked, capture_output=True, check=True).stdout
+                changes += untracked + hashes
+            digest = subprocess.run(git + ["hash-object", "--stdin"], input=changes, capture_output=True, check=True).stdout
+            build += "-dirty-" + digest.decode().strip()
+        return build
+    except (OSError, subprocess.CalledProcessError):
         return ""
-    build = commit.stdout.strip()
-    if subprocess.run(git + ["diff", "--quiet", "HEAD", "--"]).returncode != 0:
-        diff = subprocess.run(git + ["diff", "--binary", "HEAD", "--"], capture_output=True, check=True).stdout
-        changes = subprocess.run(git + ["hash-object", "--stdin"], input=diff, capture_output=True, check=True).stdout
-        build += "-dirty-" + changes.decode().strip()
-    return build
 
 
 def bundle(args):

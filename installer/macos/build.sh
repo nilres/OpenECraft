@@ -29,14 +29,9 @@ work="$out/macos"
 id=io.github.nilres.OpenECraft
 version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)".*/\1/p' "$root/Cargo.toml" | head -n 1)"
 [ -n "$version" ] || { echo "error: no version in [workspace.package] of Cargo.toml" >&2; exit 1; }
-# The build ID keys the open cache of project folders (crates/openecraft-core/src/store/cache.rs):
-# the commit, unless one is given; changes of tracked files add their hash, so that a build of
-# other code never takes the ID of a commit.
-if [ -z "${OPENECRAFT_BUILD_ID:-}" ] && commit="$(git -C "$root" rev-parse HEAD 2>/dev/null)"; then
-    git -C "$root" diff --quiet HEAD -- || commit="$commit-dirty-$(git -C "$root" diff --binary HEAD -- | git -C "$root" hash-object --stdin)"
-    OPENECRAFT_BUILD_ID="$commit"
-fi
-export OPENECRAFT_BUILD_ID="${OPENECRAFT_BUILD_ID:-}"
+# The build ID keys the open cache of project folders: the one given, otherwise that of the
+# working tree (installer/build-id.sh).
+export OPENECRAFT_BUILD_ID="${OPENECRAFT_BUILD_ID:-$(bash "$root/installer/build-id.sh")}"
 # shellcheck disable=SC2206
 targets=(${MACOS_TARGETS:-aarch64-apple-darwin x86_64-apple-darwin})
 identity="${MACOS_SIGN_IDENTITY:--}"
