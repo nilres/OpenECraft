@@ -296,6 +296,7 @@ Boxes	Dobozok
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Megszakítóképesség a zárlati árammal szemben a hálózat minden védőkészülékénél, lekapcsolás a legkisebb hibaáramnál az áramkör végén, a kábelek zárlati szilárdsága és szelektivitás az előtte kapcsolt készülékkel.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Híd: négy vezeték; a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	A panelek ablakait a főablak monitorára hozza (miután egy monitort leválasztottak)
+Build {}	Build {}
 Building {} added with a level at ground level	A(z) {} épület hozzáadva egy talajszinti szinttel
 Building {} at x {} m, z {} m	{} épület: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	{} épület: x {} m, z {} m, {}°-kal elforgatva

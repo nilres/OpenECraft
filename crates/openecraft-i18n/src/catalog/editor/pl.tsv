@@ -296,6 +296,7 @@ Boxes	Puszki
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Zdolność wyłączania w odniesieniu do prądu zwarciowego w każdym urządzeniu zabezpieczającym sieci, wyłączenie przy najmniejszym prądzie zwarcia na końcu jego obwodu, wytrzymałość zwarciowa kabli i selektywność względem urządzenia zabezpieczającego przed nim.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Mostek: cztery przewody; połączenie wchodzi z jednej strony i idzie do trzech pozostałych, najpierw do przeciwległej
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Przenosi okna paneli na monitor okna głównego (po odłączeniu monitora)
+Build {}	Kompilacja {}
 Building {} added with a level at ground level	Dodano budynek {} z kondygnacją na poziomie terenu
 Building {} at x {} m, z {} m	Budynek {} w x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budynek {} w x {} m, z {} m, obrócony o {}°

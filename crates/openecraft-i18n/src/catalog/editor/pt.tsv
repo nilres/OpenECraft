@@ -296,6 +296,7 @@ Boxes	Caixas
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacidade de interrupção em relação à corrente de curto-circuito em cada dispositivo de proteção da rede, seccionamento com a menor corrente de falta no fim de seu circuito, suportabilidade a curto-circuito dos cabos e seletividade com o dispositivo a montante.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quatro fios; a conexão entra por um lado e vai para os outros três, primeiro para o lado oposto
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Traz as janelas dos painéis para o monitor da janela principal (depois de um monitor ser desligado)
+Build {}	Compilação {}
 Building {} added with a level at ground level	Edifício {} adicionado com um piso ao nível do solo
 Building {} at x {} m, z {} m	Edifício {} em x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edifício {} em x {} m, z {} m, girado {}°

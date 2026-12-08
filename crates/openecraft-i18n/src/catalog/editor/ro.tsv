@@ -296,6 +296,7 @@ Boxes	Doze
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacitatea de rupere față de curentul de scurtcircuit la fiecare dispozitiv de protecție al rețelei, deconectarea la cel mai mic curent de defect la capătul circuitului său, rezistența la scurtcircuit a cablurilor și selectivitatea față de dispozitivul din amonte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Punte: patru fire; conexiunea intră pe o latură și merge spre celelalte trei, întâi spre latura opusă
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Aduce ferestrele panourilor pe monitorul ferestrei principale (după deconectarea unui monitor)
+Build {}	Compilare {}
 Building {} added with a level at ground level	Clădirea {} adăugată cu un nivel la nivelul solului
 Building {} at x {} m, z {} m	Clădirea {} la x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Clădirea {} la x {} m, z {} m, rotită cu {}°

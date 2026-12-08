@@ -17,6 +17,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 
+# The build ID of every program and page built here: the commit. The open cache of a
+# project folder is kept per build (crates/openecraft-core/src/store/cache.rs, `build_id`);
+# the tests run with it too.
+env:
+  OPENECRAFT_BUILD_ID: ${{ github.sha }}
+
 # Release builds are reproducible: the Rust version (dtolnay/rust-toolchain@<version>) and
 # the versions of cargo-about and trunk are pinned, cargo runs with --locked.
 #
@@ -498,7 +504,7 @@ jobs:
           bash installer/docker/check-server.sh parts openecraft-parts-server:ci
           bash installer/docker/check-server.sh project openecraft-project-server:ci
       - name: Start the web editor
-        run: bash installer/docker/check-editor-web.sh openecraft-web:ci
+        run: bash installer/docker/check-editor-web.sh openecraft-web:ci 8080 "$OPENECRAFT_BUILD_ID"
       - name: Start the website
         run: bash installer/docker/check-website.sh openecraft-website:ci
       - uses: docker/build-push-action@v7

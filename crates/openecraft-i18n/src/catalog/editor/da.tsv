@@ -296,6 +296,7 @@ Boxes	Dåser
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brydeevne mod kortslutningsstrømmen ved hver beskyttelsesenhed i forsyningsnettet, udkobling ved den laveste fejlstrøm i slutningen af dens kreds, kablernes kortslutningsstyrke og selektivitet med den foranliggende enhed.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Bro: fire ledere; forbindelsen kommer ind på én side og går til de tre andre, den modsatte side først
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Henter panelernes vinduer til hovedvinduets skærm (efter at en skærm er koblet fra)
+Build {}	Build {}
 Building {} added with a level at ground level	Bygning {} tilføjet med en etage i terrænniveau
 Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°

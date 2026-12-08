@@ -296,6 +296,7 @@ Boxes	Rasiat
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Katkaisukyky oikosulkuvirtaa vastaan verkon jokaisessa suojalaitteessa, poiskytkentä pienimmällä vikavirralla piirin lopussa, kaapelien oikosulkukestoisuus ja selektiivisyys edeltävään laitteeseen.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Silta: neljä johdinta; liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Tuo ruutujen ikkunat pääikkunan näytölle (kun näyttö on irrotettu)
+Build {}	Koontiversio {}
 Building {} added with a level at ground level	Rakennus {} lisätty, kerros maan tasolla
 Building {} at x {} m, z {} m	Rakennus {} kohdassa x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°

@@ -27,7 +27,10 @@ ARG NGINX_VERSION=1.28
 FROM rust:${RUST_VERSION}-bookworm AS tools
 RUN cargo install cargo-about@0.9.3 --locked --features cli
 
+# OPENECRAFT_BUILD_ID: the build ID of the programs and pages (CI passes the commit), which
+# keys the open cache of a project folder (crates/openecraft-core/src/store/cache.rs).
 FROM rust:${RUST_VERSION}-bookworm AS build
+ARG OPENECRAFT_BUILD_ID=
 WORKDIR /src
 COPY . .
 RUN cargo build --release --locked -p openecraft-parts-server -p openecraft-project-server \
@@ -77,6 +80,7 @@ ENTRYPOINT ["openecraft-project-server"]
 # The web editor: the release build of trunk (as in the job `web`), with the license
 # files next to the page (installer/web/licenses.sh, run by trunk).
 FROM tools AS web-build
+ARG OPENECRAFT_BUILD_ID=
 RUN apt-get update \
     && apt-get install -y --no-install-recommends brotli \
     && rm -rf /var/lib/apt/lists/* \
@@ -139,6 +143,7 @@ EXPOSE 8080
 # (https://…/pages.tsv; installer/web/pages.sh): the build takes the days its pages
 # last changed from it, for the sitemap. Empty: the sitemap names no days.
 FROM web-build AS website-build
+ARG OPENECRAFT_BUILD_ID=
 ARG OPENECRAFT_TOUR_URL=https://github.com/nilres/OpenECraft/releases/download/website-media
 ARG OPENECRAFT_PAGES_URL=
 RUN OPENECRAFT_TOUR_URL="$OPENECRAFT_TOUR_URL" sh installer/web/tour.sh \

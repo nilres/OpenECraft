@@ -296,6 +296,7 @@ Boxes	Kutular
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Şebekenin her koruma cihazında kısa devre akımına karşı kesme kapasitesi, devresinin sonundaki en düşük arıza akımında açma, kabloların kısa devre dayanımı ve üst kademedeki cihazla seçicilik.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Köprü: dört tel; bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Panel pencerelerini ana pencerenin monitörüne getirir (bir monitörün bağlantısı kesildikten sonra)
+Build {}	Derleme {}
 Building {} added with a level at ground level	{} binası zemin seviyesinde bir katla eklendi
 Building {} at x {} m, z {} m	Bina {}: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bina {}: x {} m, z {} m, {}° döndürülmüş
