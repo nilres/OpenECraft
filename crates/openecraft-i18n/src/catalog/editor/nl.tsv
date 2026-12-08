@@ -211,6 +211,7 @@ Approvals needed	Benodigde goedkeuringen
 Approved	Goedgekeurd
 Approving needs an approver; you are \"{}\".	Alleen een goedkeurder kan goedkeuren; jij bent \"{}\".
 Arc	Boog
+Archive	Archief
 Archive and version	Archief en versie
 Archive project…	Project archiveren…
 Arms	Armen
@@ -529,10 +530,12 @@ Control points: {}	Steunpunten: {}
 Cooling estimate (IEC 60890)	Koelingsschatting (IEC 60890)
 Coordinate reference system	Coördinatenreferentiesysteem
 Copied project folder	Gekopieerde projectmap
+Copied the project to {}	Project gekopieerd naar {}
 Copies	Kopieën
 Copies function texts between both representations where one is empty	Kopieert functieteksten tussen beide weergaven waar één leeg is
 Copies in rows and columns	Kopieën in rijen en kolommen
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopieert de rapportpagina's als vaste pagina's naar een ander projectbestand; pagina's die eerder vanuit dit project zijn uitgevoerd, worden vervangen
+Copies the selected projects into a folder, each stored as its original	Kopieert de geselecteerde projecten naar een map, elk opgeslagen zoals het origineel
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopieert de selectie meerdere keren; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers.
 Copper busbar system: click start and end point	Koperen stroomrailsysteem: klik op begin- en eindpunt
 Copy	Kopiëren
@@ -542,6 +545,9 @@ Copy built-in…	Ingebouwd kopiëren…
 Copy of	Kopie van
 Copy project	Project kopiëren
 Copy project…	Project kopiëren…
+Copy selected…	Selectie kopiëren…
+Copying failed: {}	Kopiëren mislukt: {}
+Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
@@ -1443,6 +1449,7 @@ NC data of this face (DWG)	NC-gegevens van dit vlak (DWG)
 NC data of this face (DXF)	NC-gegevens van dit vlak (DXF)
 Nailboard (SVG)…	Spijkerbord (SVG)…
 Name and cross reference	Naam en kruisverwijzing
+Name of the copy	Naam van de kopie
 Name on the server	Naam op de server
 Name the inspector in the report data first.	Vul eerst de inspecteur in bij de rapportgegevens.
 Name, parameters, formulas and page conditions of the project as a template	Naam, parameters, formules en paginavoorwaarden van het project als sjabloon
@@ -1817,6 +1824,7 @@ Pause	Pauze
 Peak power	Piekvermogen
 Pick a part in the list.	Kies een artikel in de lijst.
 Picture of	Afbeelding van
+Pin to the top of the list	Bovenaan de lijst vastmaken
 Pin-out	Pinbezetting
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
@@ -1927,6 +1935,7 @@ Project default: {}	Projectstandaard: {}
 Project default; pages can choose their own in the page properties	Projectstandaard; pagina's kunnen in de pagina-eigenschappen een eigen kiezen
 Project file	Projectbestand
 Project file…	Projectbestand…
+Project folder	Projectmap
 Project information	Projectinformatie
 Project of another program	Project van een ander programma
 Project on the project server	Project op de projectserver
@@ -2225,6 +2234,7 @@ Saved to the project server (revision {})	Opgeslagen op de projectserver (revisi
 Saved workspaces	Opgeslagen werkruimten
 Saved {}, but the changes of another program could not be read: {}	{} opgeslagen, maar de wijzigingen van een ander programma konden niet worden gelezen: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} opgeslagen. Een ander programma heeft intussen bestanden van het project gewijzigd ({}): het project is opnieuw gelezen met die wijzigingen
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Slaat een kopie van het project onder een andere naam op: het volledige project, zonder rapporten, alleen de kopgegevens of de kopgegevens met de interactieve pagina's
 Saves the layers with their settings as a settings scheme for other projects	Slaat de lagen met hun instellingen op als instellingenschema voor andere projecten
 Saves the pages in the simulated state, the timing diagram or the recorded values	Slaat de pagina's in de gesimuleerde toestand, het tijddiagram of de geregistreerde waarden op
 Saves the placed properties as a placement scheme of the project	Slaat de geplaatste eigenschappen op als plaatsingsschema van het project
@@ -2424,6 +2434,7 @@ Special text	Speciale tekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciale tekst: project- en pagina-eigenschappen zoals {page} of {prop:Name} worden ingevuld wanneer de pagina wordt getekend
 Speed: {} %	Toerental: {} %
 Split down	Onder splitsen
+Split project	Gesplitst project
 Split right	Rechts splitsen
 Stairs	Trappen
 Stamp	Stempel
@@ -2686,6 +2697,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Deze proj
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dit venster toont deelvensters van meerdere projecten: zet het project neer op het hoofdvenster of op het venster van een project
 Three fingers	Drie vingers
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Hier moeten drie draden samenkomen: één in zijn richting en twee dwars. Tot dan wordt de verbinding in schemavolgorde geketend.
 Three-phase short-circuit current at the supply point	Driefasige kortsluitstroom op het voedingspunt
@@ -2734,6 +2746,7 @@ Undo {} steps	{} stappen ongedaan maken
 Unexpected answer of the service: {}	Onverwacht antwoord van de dienst: {}
 Ungroup	Groepering opheffen
 Unlock all	Alles ontgrendelen
+Unpin from the top of the list	Losmaken van de bovenkant van de lijst
 Unplaced	Niet geplaatst
 Unplaced ({})	Niet geplaatst ({})
 Update all	Alles bijwerken
@@ -2820,6 +2833,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Wat in het schema geselecteerd is, wordt ook in de kastlay-out en de 3D-weergave geselecteerd, en omgekeerd: apparaten, klemmen, draden en kabels
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
+What the copy holds	Wat de kopie bevat
 What's new in OpenECraft {}	Nieuw in OpenECraft {}
 Wheel and touch	Wiel en aanraking
 Wheel: zoom · drag: move · click on a room: its floor plan	Wiel: zoomen · slepen: verplaatsen · klik op een ruimte: de plattegrond
@@ -3047,6 +3061,8 @@ x y	x y
 {} addresses changed	{} adressen gewijzigd
 {} air-termination rods	{} opvangstaven
 {} already exists on the project server.	{} bestaat al op de projectserver.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} zijn geen projectbestanden: zet een projectbestand (.oec, .oecz) neer om het te openen; een map opent met Bestand › Openen
+{} are not projects: drop a project file or folder to open one	{} zijn geen projecten: zet een projectbestand of -map neer om het te openen
 {} attached to {}	{} aangebouwd aan {}
 {} bundles, {} branch points	{} bundels, {} aftakpunten
 {} bundles, {} branch points, {} cable ties	{} bundels, {} aftakpunten, {} kabelbinders
@@ -3076,6 +3092,7 @@ x y	x y
 {} connections numbered	{} verbindingen genummerd
 {} connections removed from their harness	{} verbindingen uit hun kabelboom verwijderd
 {} copies placed	{} kopieën geplaatst
+{} copy	Kopie van {}
 {} corner points	{} hoekpunten
 {} corners	{} hoeken
 {} corners, {} m², {} m round	{} hoeken, {} m², {} m omtrek
@@ -3117,6 +3134,8 @@ x y	x y
 {} is in the schematic	{} staat in het schema
 {} is in the schematic: cable {} from {}	{} staat in het schema: kabel {} van {}
 {} is neither in the parts database nor on the parts server	{} staat niet in de artikeldatabase en niet op de artikelserver
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} is geen projectbestand: zet een projectbestand (.oec, .oecz) neer om het te openen; een map opent met Bestand › Openen
+{} is not a project: drop a project file or folder to open it	{} is geen project: zet een projectbestand of -map neer om het te openen
 {} is not an enclosure: only enclosures can be dropped here	{} is geen behuizing: hier kunnen alleen behuizingen worden neergezet
 {} is not available now	{} is nu niet beschikbaar
 {} is not in the disk image	{} staat niet in de schijfkopie
@@ -3229,6 +3248,7 @@ x y	x y
 {}, freestanding	{}, vrijstaand
 {}, {} (copy of {}, revision {})	{}, {} (kopie van {}, revisie {})
 {}: click to show its floor plan	{}: klik om de plattegrond te tonen
+{}: copied to {}	{}: gekopieerd naar {}
 {}: crimp together with the wire to {}	{}: samen met de draad naar {} krimpen
 {}: drag to move it, R turns it, a double-click opens it	{}: slepen om te verplaatsen, R draait, dubbelklik opent
 {}: drag to move it, a double-click shows the floor	{}: slepen om te verplaatsen, dubbelklik toont de vloer

@@ -561,10 +561,14 @@ Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
+Entire project	Volledig project
+Entire project without reports	Volledig project zonder rapporten
 Environment	Omgeving
 Equipment accessible for operation, inspection and maintenance	Materieel toegankelijk voor bediening, inspectie en onderhoud
 Equipment and protective measures suit the external influences	Materieel en beschermingsmaatregelen passen bij de uitwendige invloeden
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Beschermingsleidingen van apparatuur moeten groen zijn (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle pagina's en alle gegevens van het project
+Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Excel workbook	Excel-werkmap
 Exhaust {} open to the atmosphere (no silencer)	Ontluchting {} open naar de atmosfeer (geen geluiddemper)
 Explosion protection marking	Ex-markering
@@ -731,6 +735,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: v
 Harnesses and cable accessories bound to the device of their tag	Kabelbomen en kabeltoebehoren gekoppeld aan het apparaat van hun aanduiding
 Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
+Header data and interactive pages	Kopgegevens en interactieve pagina's
+Header data only	Alleen kopgegevens
 Heat exchanger	Warmtewisselaar
 Heater	Verwarmingselement
 Heating (W)	Verwarming (W)
@@ -1447,6 +1453,7 @@ Program default	Programmastandaard
 Project description	Projectbeschrijving
 Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projecteigenschappen, instellingen, formulieren, symbolen en artikelen; één lege pagina, geen apparaten of kabels
 Project property of the property database (by key)	Projecteigenschap van de eigenschappendatabase (via de sleutel)
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
@@ -1919,6 +1926,7 @@ The next free id is already in use	De volgende vrije ID is al in gebruik
 The option needs a name	De optie heeft een naam nodig
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
@@ -1930,6 +1938,8 @@ The project folder is too large for the daily backup (more than {} MB)	De projec
 The project has no panel layout	Het project heeft geen kastlay-out
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
+The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
+The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
@@ -2057,6 +2067,7 @@ Unexpected {}	Onverwacht: {}
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
@@ -2282,6 +2293,7 @@ yellow	geel
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
+{} exists already: nothing was written over	{} bestaat al: er is niets overschreven
 {} expected at the end of the program	Aan het einde van het programma wordt {} verwacht
 {} expected instead of {}	{} verwacht in plaats van {}
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
@@ -2305,6 +2317,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}

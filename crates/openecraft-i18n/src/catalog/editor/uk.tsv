@@ -211,6 +211,7 @@ Approvals needed	Потрібно погоджень
 Approved	Затверджено
 Approving needs an approver; you are \"{}\".	Погоджувати може лише погоджувач; ви – «{}».
 Arc	Дуга
+Archive	Архів
 Archive and version	Архів і версія
 Archive project…	Архівувати проєкт…
 Arms	Плечі
@@ -528,10 +529,12 @@ Control points: {}	Опорні точки: {}
 Cooling estimate (IEC 60890)	Оцінка охолодження (IEC 60890)
 Coordinate reference system	Система координат
 Copied project folder	Скопійована папка проєкту
+Copied the project to {}	Проєкт скопійовано до {}
 Copies	Копії
 Copies function texts between both representations where one is empty	Копіює тексти функцій між обома поданнями там, де одне порожнє
 Copies in rows and columns	Копії в рядках і стовпцях
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Копіює сторінки звітів як фіксовані сторінки в інший файл проєкту; сторінки, раніше виведені з цього проєкту, замінюються
+Copies the selected projects into a folder, each stored as its original	Копіює вибрані проєкти до папки, кожен у тому вигляді, у якому зберігається оригінал
 Copies the selection several times; devices get new tags, terminals new numbers.	Копіює вибране кілька разів; пристрої отримують нові позначення, клеми – нові номери.
 Copper busbar system: click start and end point	Система мідних збірних шин: клацніть початкову й кінцеву точки
 Copy	Копіювати
@@ -541,6 +544,9 @@ Copy built-in…	Копіювати вбудований…
 Copy of	Копія проєкту
 Copy project	Копіювати проєкт
 Copy project…	Копіювати проєкт…
+Copy selected…	Копіювати вибрані…
+Copying failed: {}	Не вдалося скопіювати: {}
+Copy…	Копіювати…
 Core designations separated by blanks	Позначення жил, розділені пробілами
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
@@ -1442,6 +1448,7 @@ NC data of this face (DWG)	Дані ЧПК цієї грані (DWG)
 NC data of this face (DXF)	Дані ЧПК цієї грані (DXF)
 Nailboard (SVG)…	Шаблон джгута (SVG)…
 Name and cross reference	Ім'я та перехресне посилання
+Name of the copy	Назва копії
 Name on the server	Назва на сервері
 Name the inspector in the report data first.	Спочатку вкажіть перевіряльника в даних протоколу.
 Name, parameters, formulas and page conditions of the project as a template	Назва, параметри, формули та умови сторінок проєкту як шаблону
@@ -1816,6 +1823,7 @@ Pause	Пауза
 Peak power	Пікова потужність
 Pick a part in the list.	Виберіть виріб у списку.
 Picture of	Зображення з
+Pin to the top of the list	Закріпити вгорі списку
 Pin-out	Розпіновка
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
@@ -1926,6 +1934,7 @@ Project default: {}	Стандарт проєкту: {}
 Project default; pages can choose their own in the page properties	Стандарт проєкту; сторінки можуть вибрати власний у властивостях сторінки
 Project file	Файл проєкту
 Project file…	Файл проєкту…
+Project folder	Папка проєкту
 Project information	Відомості про проєкт
 Project of another program	Проєкт іншої програми
 Project on the project server	Проєкт на сервері проєктів
@@ -2224,6 +2233,7 @@ Saved to the project server (revision {})	Збережено на сервері
 Saved workspaces	Збережені робочі простори
 Saved {}, but the changes of another program could not be read: {}	Збережено: {}, але зміни іншої програми не вдалося прочитати: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Збережено: {}. Інша програма тим часом змінила файли проєкту ({}): проєкт прочитано знову з їхніми змінами
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Зберігає копію проєкту під іншою назвою: увесь проєкт, без звітів, лише дані заголовка або дані заголовка з інтерактивними сторінками
 Saves the layers with their settings as a settings scheme for other projects	Зберігає шари з їхніми параметрами як схему параметрів для інших проєктів
 Saves the pages in the simulated state, the timing diagram or the recorded values	Зберігає сторінки зі станом симуляції, часову діаграму або записані значення
 Saves the placed properties as a placement scheme of the project	Зберігає розміщені властивості як схему розміщення проєкту
@@ -2423,6 +2433,7 @@ Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки
 Speed: {} %	Швидкість обертання: {} %
 Split down	Розділити донизу
+Split project	Розділений проєкт
 Split right	Розділити праворуч
 Stairs	Сходи
 Stamp	Штамп
@@ -2685,6 +2696,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ця па
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Цей проєкт є підпроєктом {} проєкту {} (винесено {}). Після завершення роботи збережіть його та вставте в основний проєкт.
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту
 Three fingers	Три пальці
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Тут мають сходитися три проводи: один у його напрямку і два впоперек. До того з'єднання вибудовується в порядку схеми.
 Three-phase short-circuit current at the supply point	Трифазний струм короткого замикання в точці живлення
@@ -2733,6 +2745,7 @@ Undo {} steps	Скасувати кроків: {}
 Unexpected answer of the service: {}	Неочікувана відповідь служби: {}
 Ungroup	Розгрупувати
 Unlock all	Розблокувати все
+Unpin from the top of the list	Відкріпити від верху списку
 Unplaced	Не розміщено
 Unplaced ({})	Не розміщено ({})
 Update all	Оновити все
@@ -2819,6 +2832,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Вибране на схемі вибирається й у компонуванні шафи та в 3D-виді, і навпаки: пристрої, клеми, проводи та кабелі
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
+What the copy holds	Що містить копія
 What's new in OpenECraft {}	Що нового в OpenECraft {}
 Wheel and touch	Коліщатко та дотик
 Wheel: zoom · drag: move · click on a room: its floor plan	Коліщатко: масштаб · перетягування: зсув · клац по приміщенню: його план
@@ -3046,6 +3060,8 @@ x y	x y
 {} addresses changed	Змінено адрес: {}
 {} air-termination rods	Блискавкоприймальних стрижнів: {}
 {} already exists on the project server.	{} уже існує на сервері проєктів.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не є файлами проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
+{} are not projects: drop a project file or folder to open one	{} не є проєктами: перетягніть файл або папку проєкту, щоб відкрити його
 {} attached to {}	{} прибудовано до {}
 {} bundles, {} branch points	Пучків: {}, точок відгалуження: {}
 {} bundles, {} branch points, {} cable ties	Пучків: {}, точок відгалуження: {}, кабельних стяжок: {}
@@ -3075,6 +3091,7 @@ x y	x y
 {} connections numbered	Пронумеровано з’єднань: {}
 {} connections removed from their harness	Вилучено з’єднань із їхнього джгута: {}
 {} copies placed	Розміщено копій: {}
+{} copy	{} - копія
 {} corner points	Кутових точок: {}
 {} corners	Кутів: {}
 {} corners, {} m², {} m round	{} кутів, {} м², периметр {} м
@@ -3116,6 +3133,8 @@ x y	x y
 {} is in the schematic	{} є на схемі
 {} is in the schematic: cable {} from {}	{} на схемі: кабель {} від {}
 {} is neither in the parts database nor on the parts server	{} немає ні в базі даних виробів, ні на сервері виробів
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} не є файлом проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
+{} is not a project: drop a project file or folder to open it	{} не є проєктом: перетягніть файл або папку проєкту, щоб відкрити його
 {} is not an enclosure: only enclosures can be dropped here	{} не є корпусом: сюди можна перетягувати лише корпуси
 {} is not available now	{} зараз недоступно
 {} is not in the disk image	{} немає в образі диска
@@ -3228,6 +3247,7 @@ x y	x y
 {}, freestanding	{}, наземне
 {}, {} (copy of {}, revision {})	{}, {} (копія {}, ревізія {})
 {}: click to show its floor plan	{}: клацніть, щоб показати план
+{}: copied to {}	{}: скопійовано до {}
 {}: crimp together with the wire to {}	{}: обтиснути разом із проводом до {}
 {}: drag to move it, R turns it, a double-click opens it	{}: перетягніть, щоб перемістити, R повертає, подвійне клацання відкриває
 {}: drag to move it, a double-click shows the floor	{}: перетягніть, щоб перемістити, подвійне клацання показує підлогу

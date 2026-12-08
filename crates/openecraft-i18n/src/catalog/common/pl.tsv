@@ -745,6 +745,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The project name is empty	Nazwa projektu jest pusta
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane

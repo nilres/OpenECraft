@@ -741,6 +741,7 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The project name is empty	Projektin nimi on tyhjä
 The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
 The scheme needs a name	Skeema tarvitsee nimen
 The sign-in was cancelled	Kirjautuminen peruttiin

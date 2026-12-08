@@ -211,6 +211,7 @@ Approvals needed	Требуется утверждений
 Approved	Утверждено
 Approving needs an approver; you are \"{}\".	Утверждать может только утверждающий; вы – \"{}\".
 Arc	Дуга
+Archive	Архив
 Archive and version	Архив и версия
 Archive project…	Архивировать проект…
 Arms	Плечи
@@ -528,10 +529,12 @@ Control points: {}	Опорные точки: {}
 Cooling estimate (IEC 60890)	Оценка охлаждения (IEC 60890)
 Coordinate reference system	Система координат
 Copied project folder	Скопированная папка проекта
+Copied the project to {}	Проект скопирован в {}
 Copies	Копии
 Copies function texts between both representations where one is empty	Копирует тексты функций между обоими представлениями, если одно из них пусто
 Copies in rows and columns	Копии в строках и столбцах
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Копирует листы отчётов как постоянные листы в другой файл проекта; листы, ранее выведенные из этого проекта, заменяются
+Copies the selected projects into a folder, each stored as its original	Копирует выбранные проекты в папку, каждый в том виде, в каком хранится оригинал
 Copies the selection several times; devices get new tags, terminals new numbers.	Копирует выделенное несколько раз; устройства получают новые обозначения, клеммы – новые номера.
 Copper busbar system: click start and end point	Система медных шин: щёлкните начальную и конечную точки
 Copy	Копировать
@@ -541,6 +544,9 @@ Copy built-in…	Копировать встроенную…
 Copy of	Копия проекта
 Copy project	Копировать проект
 Copy project…	Копировать проект…
+Copy selected…	Копировать выбранные…
+Copying failed: {}	Не удалось скопировать: {}
+Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
@@ -1442,6 +1448,7 @@ NC data of this face (DWG)	Данные ЧПУ этой поверхности (
 NC data of this face (DXF)	Данные ЧПУ этой поверхности (DXF)
 Nailboard (SVG)…	Плаз (SVG)…
 Name and cross reference	Имя и перекрёстная ссылка
+Name of the copy	Имя копии
 Name on the server	Имя на сервере
 Name the inspector in the report data first.	Сначала укажите проверяющего в данных протокола.
 Name, parameters, formulas and page conditions of the project as a template	Имя, параметры, формулы и условия листов проекта как шаблона
@@ -1816,6 +1823,7 @@ Pause	Пауза
 Peak power	Пиковая мощность
 Pick a part in the list.	Выберите изделие в списке.
 Picture of	Изображение из
+Pin to the top of the list	Закрепить вверху списка
 Pin-out	Распиновка
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
@@ -1926,6 +1934,7 @@ Project default: {}	По умолчанию для проекта: {}
 Project default; pages can choose their own in the page properties	Значение по умолчанию для проекта; листы могут выбрать собственное в свойствах листа
 Project file	Файл проекта
 Project file…	Файл проекта…
+Project folder	Папка проекта
 Project information	Сведения о проекте
 Project of another program	Проект другой программы
 Project on the project server	Проект на сервере проектов
@@ -2224,6 +2233,7 @@ Saved to the project server (revision {})	Сохранено на сервере
 Saved workspaces	Сохранённые рабочие пространства
 Saved {}, but the changes of another program could not be read: {}	Сохранено: {}, но изменения другой программы прочитать не удалось: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Сохранено: {}. Другая программа тем временем изменила файлы проекта ({}): проект прочитан заново с их изменениями
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Сохраняет копию проекта под другим именем: весь проект, без отчётов, только данные заголовка или данные заголовка с интерактивными листами
 Saves the layers with their settings as a settings scheme for other projects	Сохраняет слои с их настройками как схему настроек для других проектов
 Saves the pages in the simulated state, the timing diagram or the recorded values	Сохраняет листы с состоянием симуляции, временную диаграмму или записанные значения
 Saves the placed properties as a placement scheme of the project	Сохраняет размещённые свойства как схему размещения проекта
@@ -2423,6 +2433,7 @@ Special text	Специальный текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Специальный текст: свойства проекта и листа, например {page} или {prop:Name}, подставляются при отрисовке листа
 Speed: {} %	Частота вращения: {} %
 Split down	Разделить вниз
+Split project	Разделённый проект
 Split right	Разделить вправо
 Stairs	Лестницы
 Stamp	Штамп
@@ -2685,6 +2696,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Эта п
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Этот проект – подпроект {} проекта {} (вынесен {}). Сохраните его и после завершения работы вставьте в основной проект.
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
 Three fingers	Три пальца
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Здесь должны сходиться три провода: один в его направлении и два поперёк. До тех пор соединение выстраивается в порядке схемы.
 Three-phase short-circuit current at the supply point	Ток трёхфазного короткого замыкания в точке питания
@@ -2733,6 +2745,7 @@ Undo {} steps	Отменить шагов: {}
 Unexpected answer of the service: {}	Неожиданный ответ службы: {}
 Ungroup	Разгруппировать
 Unlock all	Разблокировать все
+Unpin from the top of the list	Открепить от верха списка
 Unplaced	Неразмещённые
 Unplaced ({})	Неразмещённые ({})
 Update all	Обновить все
@@ -2819,6 +2832,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Выбранное на схеме выбирается и в компоновке шкафа и в 3D-виде, и наоборот: устройства, клеммы, провода и кабели
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чего служат его устройства (IEC 81346-2): даёт им буквы схемы проекта и позволяет проверке сравнивать их обозначения
 What should be checked or changed?	Что нужно проверить или изменить?
+What the copy holds	Что содержит копия
 What's new in OpenECraft {}	Что нового в OpenECraft {}
 Wheel and touch	Колесо и касание
 Wheel: zoom · drag: move · click on a room: its floor plan	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план
@@ -3046,6 +3060,8 @@ x y	x y
 {} addresses changed	Изменено адресов: {}
 {} air-termination rods	Молниеприёмных стержней: {}
 {} already exists on the project server.	{} уже существует на сервере проектов.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не являются файлами проекта: перетащите файл проекта (.oec, .oecz), чтобы открыть его; папка открывается через Файл › Открыть
+{} are not projects: drop a project file or folder to open one	{} не являются проектами: перетащите файл или папку проекта, чтобы открыть его
 {} attached to {}	{} пристроен к {}
 {} bundles, {} branch points	Пучков: {}, точек ответвления: {}
 {} bundles, {} branch points, {} cable ties	Пучков: {}, точек ответвления: {}, кабельных стяжек: {}
@@ -3075,6 +3091,7 @@ x y	x y
 {} connections numbered	Пронумеровано соединений: {}
 {} connections removed from their harness	Соединений удалено из своих жгутов: {}
 {} copies placed	Размещено копий: {}
+{} copy	{} - копия
 {} corner points	Угловых точек: {}
 {} corners	Углов: {}
 {} corners, {} m², {} m round	{} углов, {} м², периметр {} м
@@ -3116,6 +3133,8 @@ x y	x y
 {} is in the schematic	{} есть на схеме
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
 {} is neither in the parts database nor on the parts server	{} нет ни в базе данных изделий, ни на сервере изделий
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} не является файлом проекта: перетащите файл проекта (.oec, .oecz), чтобы открыть его; папка открывается через Файл › Открыть
+{} is not a project: drop a project file or folder to open it	{} не является проектом: перетащите файл или папку проекта, чтобы открыть его
 {} is not an enclosure: only enclosures can be dropped here	{} не является корпусом: сюда можно перетаскивать только корпуса
 {} is not available now	{} сейчас недоступно
 {} is not in the disk image	{} нет в образе диска
@@ -3228,6 +3247,7 @@ x y	x y
 {}, freestanding	{}, наземное
 {}, {} (copy of {}, revision {})	{}, {} (копия {}, ревизия {})
 {}: click to show its floor plan	{}: щёлкните, чтобы показать план
+{}: copied to {}	{}: скопировано в {}
 {}: crimp together with the wire to {}	{}: обжать вместе с проводом к {}
 {}: drag to move it, R turns it, a double-click opens it	{}: перетащите, чтобы переместить, R поворачивает, двойной щелчок открывает
 {}: drag to move it, a double-click shows the floor	{}: перетащите, чтобы переместить, двойной щелчок показывает пол

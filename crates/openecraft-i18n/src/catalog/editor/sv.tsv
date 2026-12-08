@@ -211,6 +211,7 @@ Approvals needed	Godkännanden som krävs
 Approved	Godkänd
 Approving needs an approver; you are \"{}\".	Godkännande kräver en godkännare; du är \"{}\".
 Arc	Båge
+Archive	Arkiv
 Archive and version	Arkiv och version
 Archive project…	Arkivera projekt…
 Arms	Armar
@@ -529,10 +530,12 @@ Control points: {}	Stödpunkter: {}
 Cooling estimate (IEC 60890)	Uppskattning av kylning (IEC 60890)
 Coordinate reference system	Referenssystem för koordinater
 Copied project folder	Kopierad projektmapp
+Copied the project to {}	Projektet kopierades till {}
 Copies	Kopior
 Copies function texts between both representations where one is empty	Kopierar funktionstexter mellan de båda representationerna där den ena är tom
 Copies in rows and columns	Kopior i rader och kolumner
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopierar rapportsidorna som fasta sidor till en annan projektfil; sidor som tidigare matats ut från det här projektet ersätts
+Copies the selected projects into a folder, each stored as its original	Kopierar de markerade projekten till en mapp, vart och ett lagrat som sitt original
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopierar markeringen flera gånger; apparater får nya beteckningar, plintar nya nummer.
 Copper busbar system: click start and end point	Samlingsskenesystem av koppar: klicka på start- och slutpunkt
 Copy	Kopiera
@@ -542,6 +545,9 @@ Copy built-in…	Kopiera inbyggd…
 Copy of	Kopia av
 Copy project	Kopiera projekt
 Copy project…	Kopiera projekt…
+Copy selected…	Kopiera markerade…
+Copying failed: {}	Kopieringen misslyckades: {}
+Copy…	Kopiera…
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
@@ -1443,6 +1449,7 @@ NC data of this face (DWG)	NC-data för den här ytan (DWG)
 NC data of this face (DXF)	NC-data för den här ytan (DXF)
 Nailboard (SVG)…	Spikbräde (SVG)…
 Name and cross reference	Namn och korsreferens
+Name of the copy	Kopians namn
 Name on the server	Namn på servern
 Name the inspector in the report data first.	Ange först kontrollanten i rapportens uppgifter.
 Name, parameters, formulas and page conditions of the project as a template	Projektets namn, parametrar, formler och sidvillkor som mall
@@ -1817,6 +1824,7 @@ Pause	Paus
 Peak power	Toppeffekt
 Pick a part in the list.	Välj en artikel i listan.
 Picture of	Bild av
+Pin to the top of the list	Fäst högst upp i listan
 Pin-out	Stiftbeläggning
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
@@ -1927,6 +1935,7 @@ Project default: {}	Projektstandard: {}
 Project default; pages can choose their own in the page properties	Projektstandard; sidor kan välja sin egen i sidegenskaperna
 Project file	Projektfil
 Project file…	Projektfil…
+Project folder	Projektmapp
 Project information	Projektinformation
 Project of another program	Projekt från ett annat program
 Project on the project server	Projekt på projektservern
@@ -2225,6 +2234,7 @@ Saved to the project server (revision {})	Sparat på projektservern (revision {}
 Saved workspaces	Sparade arbetsytor
 Saved {}, but the changes of another program could not be read: {}	{} sparades, men ändringarna från ett annat program kunde inte läsas: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} sparades. Ett annat program har under tiden ändrat filer i projektet ({}): projektet lästes in igen med deras ändringar
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Sparar en kopia av projektet under ett annat namn: hela projektet, utan rapporter, endast huvuddata eller huvuddata med de interaktiva sidorna
 Saves the layers with their settings as a settings scheme for other projects	Sparar lagren med deras inställningar som ett inställningsschema för andra projekt
 Saves the pages in the simulated state, the timing diagram or the recorded values	Sparar sidorna i simulerat tillstånd, tidsdiagrammet eller de registrerade värdena
 Saves the placed properties as a placement scheme of the project	Sparar de placerade egenskaperna som ett placeringsschema i projektet
@@ -2424,6 +2434,7 @@ Special text	Specialtext
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtext: projekt- och sidegenskaper som {page} eller {prop:Name} fylls i när sidan ritas
 Speed: {} %	Varvtal: {} %
 Split down	Dela nedåt
+Split project	Delat projekt
 Split right	Dela åt höger
 Stairs	Trappor
 Stamp	Stämpel
@@ -2686,6 +2697,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Den här 
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Det här projektet är delprojekt {} av {} (utlyft {}). Spara det och infoga det i huvudprojektet när arbetet är klart.
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten
@@ -2734,6 +2746,7 @@ Undo {} steps	Ångra {} steg
 Unexpected answer of the service: {}	Oväntat svar från tjänsten: {}
 Ungroup	Dela upp grupp
 Unlock all	Lås upp alla
+Unpin from the top of the list	Lossa från toppen av listan
 Unplaced	Oplacerade
 Unplaced ({})	Oplacerade ({})
 Update all	Uppdatera alla
@@ -2820,6 +2833,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Det som är markerat i schemat markeras också i skåplayouten och 3D-vyn, och tvärtom: apparater, plintar, ledningar och kablar
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
+What the copy holds	Vad kopian innehåller
 What's new in OpenECraft {}	Nyheter i OpenECraft {}
 Wheel and touch	Hjul och pekskärm
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: flytta · klicka på ett rum: dess planritning
@@ -3047,6 +3061,8 @@ x y	x y
 {} addresses changed	{} adresser ändrade
 {} air-termination rods	{} spetsledare
 {} already exists on the project server.	{} finns redan på projektservern.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} är inte projektfiler: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
+{} are not projects: drop a project file or folder to open one	{} är inte projekt: släpp en projektfil eller projektmapp för att öppna den
 {} attached to {}	{} ihopbyggd med {}
 {} bundles, {} branch points	{} knippen, {} förgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} knippen, {} förgreningspunkter, {} buntband
@@ -3076,6 +3092,7 @@ x y	x y
 {} connections numbered	{} förbindelser numrerade
 {} connections removed from their harness	{} förbindelser borttagna från sin kabelstam
 {} copies placed	{} kopior placerade
+{} copy	{} - kopia
 {} corner points	{} hörnpunkter
 {} corners	{} hörn
 {} corners, {} m², {} m round	{} hörn, {} m², omkrets {} m
@@ -3117,6 +3134,8 @@ x y	x y
 {} is in the schematic	{} finns i schemat
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} är inte en projektfil: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
+{} is not a project: drop a project file or folder to open it	{} är inte ett projekt: släpp en projektfil eller projektmapp för att öppna den
 {} is not an enclosure: only enclosures can be dropped here	{} är ingen kapsling: här kan bara kapslingar släppas
 {} is not available now	{} är inte tillgängligt nu
 {} is not in the disk image	{} finns inte i skivavbilden
@@ -3229,6 +3248,7 @@ x y	x y
 {}, freestanding	{}, markmonterat
 {}, {} (copy of {}, revision {})	{}, {} (kopia av {}, revision {})
 {}: click to show its floor plan	{}: klicka för att visa planritningen
+{}: copied to {}	{}: kopierades till {}
 {}: crimp together with the wire to {}	{}: krimpa tillsammans med ledaren till {}
 {}: drag to move it, R turns it, a double-click opens it	{}: dra för att flytta, R vrider, dubbelklick öppnar
 {}: drag to move it, a double-click shows the floor	{}: dra för att flytta, dubbelklick visar golvet

@@ -211,6 +211,7 @@ Approvals needed	Wymagane zatwierdzenia
 Approved	Zatwierdzono
 Approving needs an approver; you are \"{}\".	Zatwierdzać może tylko zatwierdzający; jesteś \"{}\".
 Arc	Łuk
+Archive	Archiwum
 Archive and version	Archiwum i wersja
 Archive project…	Archiwizuj projekt…
 Arms	Ramiona
@@ -529,10 +530,12 @@ Control points: {}	Punkty pośrednie: {}
 Cooling estimate (IEC 60890)	Szacowanie chłodzenia (IEC 60890)
 Coordinate reference system	Układ odniesienia współrzędnych
 Copied project folder	Skopiowany folder projektu
+Copied the project to {}	Skopiowano projekt do {}
 Copies	Kopie
 Copies function texts between both representations where one is empty	Kopiuje teksty funkcji między obiema reprezentacjami tam, gdzie jedna jest pusta
 Copies in rows and columns	Kopie w wierszach i kolumnach
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiuje strony raportów jako stałe strony do innego pliku projektu; strony wcześniej wyprowadzone z tego projektu są zastępowane
+Copies the selected projects into a folder, each stored as its original	Kopiuje zaznaczone projekty do folderu, każdy zapisany tak jak jego oryginał
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiuje zaznaczenie kilka razy; urządzenia otrzymują nowe oznaczenia, zaciski nowe numery.
 Copper busbar system: click start and end point	Miedziany system szyn zbiorczych: kliknij punkt początkowy i końcowy
 Copy	Kopiuj
@@ -542,6 +545,9 @@ Copy built-in…	Kopiuj wbudowany…
 Copy of	Kopia projektu
 Copy project	Kopiuj projekt
 Copy project…	Kopiuj projekt…
+Copy selected…	Kopiuj zaznaczone…
+Copying failed: {}	Kopiowanie nie powiodło się: {}
+Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
@@ -1444,6 +1450,7 @@ NC data of this face (DWG)	Dane NC tej powierzchni (DWG)
 NC data of this face (DXF)	Dane NC tej ściany (DXF)
 Nailboard (SVG)…	Deska montażowa (SVG)…
 Name and cross reference	Nazwa i odsyłacz
+Name of the copy	Nazwa kopii
 Name on the server	Nazwa na serwerze
 Name the inspector in the report data first.	Najpierw podaj sprawdzającego w danych protokołu.
 Name, parameters, formulas and page conditions of the project as a template	Nazwa, parametry, formuły i warunki stron projektu jako szablonu
@@ -1818,6 +1825,7 @@ Pause	Pauza
 Peak power	Moc szczytowa
 Pick a part in the list.	Wybierz część z listy.
 Picture of	Obraz z
+Pin to the top of the list	Przypnij na górze listy
 Pin-out	Rozkład pinów
 Pipe run	Trasa rurociągu
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Trasa rurociągu na ścianie, suficie lub podłodze pomieszczenia, wzdłuż której prowadzi się węże, rurki i rury: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
@@ -1928,6 +1936,7 @@ Project default: {}	Domyślna projektu: {}
 Project default; pages can choose their own in the page properties	Wartość domyślna projektu; strony mogą wybrać własną we właściwościach strony
 Project file	Plik projektu
 Project file…	Plik projektu…
+Project folder	Folder projektu
 Project information	Informacje o projekcie
 Project of another program	Projekt innego programu
 Project on the project server	Projekt na serwerze projektów
@@ -2226,6 +2235,7 @@ Saved to the project server (revision {})	Zapisano na serwerze projektów (rewiz
 Saved workspaces	Zapisane obszary robocze
 Saved {}, but the changes of another program could not be read: {}	Zapisano {}, ale nie udało się odczytać zmian innego programu: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Zapisano {}. Inny program zmienił w międzyczasie pliki projektu ({}): projekt został ponownie wczytany z tymi zmianami
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Zapisuje kopię projektu pod inną nazwą: cały projekt, bez raportów, tylko dane nagłówkowe lub dane nagłówkowe ze stronami interaktywnymi
 Saves the layers with their settings as a settings scheme for other projects	Zapisuje warstwy z ich ustawieniami jako schemat ustawień dla innych projektów
 Saves the pages in the simulated state, the timing diagram or the recorded values	Zapisuje strony w stanie symulowanym, wykres czasowy lub zarejestrowane wartości
 Saves the placed properties as a placement scheme of the project	Zapisuje umieszczone właściwości jako schemat rozmieszczenia projektu
@@ -2425,6 +2435,7 @@ Special text	Tekst specjalny
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Tekst specjalny: właściwości projektu i strony, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania strony
 Speed: {} %	Prędkość obrotowa: {} %
 Split down	Podziel w dół
+Split project	Projekt podzielony
 Split right	Podziel w prawo
 Stairs	Schody
 Stamp	Stempel
@@ -2687,6 +2698,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ten folde
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ten projekt jest podprojektem {} projektu {} (wydzielonym {}). Zapisz go i wstaw do projektu głównego po zakończeniu pracy.
 This value is no longer followed	Ta wartość nie jest już śledzona
 This value is set by hand	Ta wartość jest ustawiona ręcznie
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	To okno pokazuje panele kilku projektów: upuść projekt na okno główne lub na okno projektu
 Three fingers	Trzy palce
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tutaj muszą spotkać się trzy przewody: jeden w jego kierunku i dwa poprzeczne. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciowy w punkcie zasilania
@@ -2736,6 +2748,7 @@ Undo {} steps	Cofnij kroki: {}
 Unexpected answer of the service: {}	Nieoczekiwana odpowiedź usługi: {}
 Ungroup	Rozgrupuj
 Unlock all	Odblokuj wszystko
+Unpin from the top of the list	Odepnij z góry listy
 Unplaced	Nieumieszczone
 Unplaced ({})	Nieumieszczone ({})
 Update all	Aktualizuj wszystkie
@@ -2822,6 +2835,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	To, co jest zaznaczone na schemacie, jest zaznaczane także w zabudowie szafy i w widoku 3D, i odwrotnie: urządzenia, zaciski, przewody i kable
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Do czego służą jego urządzenia (IEC 81346-2): nadaje im litery schematu projektu i pozwala kontroli porównać ich oznaczenia
 What should be checked or changed?	Co należy sprawdzić lub zmienić?
+What the copy holds	Zawartość kopii
 What's new in OpenECraft {}	Nowości w OpenECraft {}
 Wheel and touch	Kółko i dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kółko: powiększenie · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut
@@ -3052,6 +3066,8 @@ x y	x y
 {} addresses changed	Zmienione adresy: {}
 {} air-termination rods	{} iglic odgromowych
 {} already exists on the project server.	{} już istnieje na serwerze projektów.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} nie są plikami projektu: upuść plik projektu (.oec, .oecz), aby go otworzyć; folder otwiera się przez Plik › Otwórz
+{} are not projects: drop a project file or folder to open one	{} nie są projektami: upuść plik lub folder projektu, aby go otworzyć
 {} attached to {}	Dołączono {} do {}
 {} bundles, {} branch points	Wiązki: {}, punkty rozgałęzień: {}
 {} bundles, {} branch points, {} cable ties	Wiązki: {}, punkty rozgałęzień: {}, opaski kablowe: {}
@@ -3081,6 +3097,7 @@ x y	x y
 {} connections numbered	Ponumerowano połączenia: {}
 {} connections removed from their harness	Usunięto połączenia z ich wiązki: {}
 {} copies placed	Umieszczone kopie: {}
+{} copy	{} - kopia
 {} corner points	Punkty narożne: {}
 {} corners	Narożniki: {}
 {} corners, {} m², {} m round	{} narożników, {} m², obwód {} m
@@ -3122,6 +3139,8 @@ x y	x y
 {} is in the schematic	{} jest na schemacie
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} nie jest plikiem projektu: upuść plik projektu (.oec, .oecz), aby go otworzyć; folder otwiera się przez Plik › Otwórz
+{} is not a project: drop a project file or folder to open it	{} nie jest projektem: upuść plik lub folder projektu, aby go otworzyć
 {} is not an enclosure: only enclosures can be dropped here	{} nie jest obudową: tutaj można upuszczać tylko obudowy
 {} is not available now	{} nie jest teraz dostępne
 {} is not in the disk image	{} nie ma w obrazie dysku
@@ -3234,6 +3253,7 @@ x y	x y
 {}, freestanding	{}, naziemne
 {}, {} (copy of {}, revision {})	{}, {} (kopia {}, rewizja {})
 {}: click to show its floor plan	{}: kliknij, aby pokazać jego rzut
+{}: copied to {}	{}: skopiowano do {}
 {}: crimp together with the wire to {}	{}: zaciskać razem z przewodem do {}
 {}: drag to move it, R turns it, a double-click opens it	{}: przeciągnij, aby przesunąć, R obraca, dwuklik otwiera
 {}: drag to move it, a double-click shows the floor	{}: przeciągnij, aby przesunąć, dwuklik pokazuje podłogę

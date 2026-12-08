@@ -209,6 +209,7 @@ Approvals needed	必要な承認数
 Approved	承認済み
 Approving needs an approver; you are \"{}\".	承認できるのは承認者のみです。あなたは \"{}\" です。
 Arc	円弧
+Archive	アーカイブ
 Archive and version	アーカイブとバージョン
 Archive project…	プロジェクトをアーカイブ…
 Arms	側
@@ -522,10 +523,12 @@ Control points: {}	経由点: {}
 Cooling estimate (IEC 60890)	冷却の概算 (IEC 60890)
 Coordinate reference system	座標参照系
 Copied project folder	コピーされたプロジェクトフォルダー
+Copied the project to {}	プロジェクトを {} にコピーしました
 Copies	コピー数
 Copies function texts between both representations where one is empty	一方が空の場合、両方の表現の間で機能テキストをコピーします
 Copies in rows and columns	行と列にコピー
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	レポートページを固定ページとして別のプロジェクトファイルにコピーします。以前にこのプロジェクトから出力したページは置き換えられます
+Copies the selected projects into a folder, each stored as its original	選択したプロジェクトをフォルダーにコピーし、それぞれを元と同じ形式で保存します
 Copies the selection several times; devices get new tags, terminals new numbers.	選択内容を複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます。
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
 Copy	コピー
@@ -535,6 +538,9 @@ Copy built-in…	組み込みをコピー…
 Copy of	コピー元
 Copy project	プロジェクトをコピー
 Copy project…	プロジェクトをコピー…
+Copy selected…	選択項目をコピー…
+Copying failed: {}	コピーに失敗しました: {}
+Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
@@ -1419,6 +1425,7 @@ NC data of this face (DWG)	この面の NC データ (DWG)
 NC data of this face (DXF)	この面の NC データ (DXF)
 Nailboard (SVG)…	布線板 (SVG)…
 Name and cross reference	名前と相互参照
+Name of the copy	コピーの名前
 Name on the server	サーバー上の名前
 Name the inspector in the report data first.	先にレポートのデータに点検者を入力してください。
 Name, parameters, formulas and page conditions of the project as a template	テンプレートとしてのプロジェクトの名前、パラメーター、数式、ページ条件
@@ -1787,6 +1794,7 @@ Pause	一時停止
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
 Picture of	画像の元
+Pin to the top of the list	リストの先頭に固定
 Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
@@ -1896,6 +1904,7 @@ Project default: {}	プロジェクトの既定値: {}
 Project default; pages can choose their own in the page properties	プロジェクトの既定値。ページプロパティでページごとに選択できます
 Project file	プロジェクトファイル
 Project file…	プロジェクトファイル…
+Project folder	プロジェクトフォルダー
 Project information	プロジェクト情報
 Project of another program	他のプログラムのプロジェクト
 Project on the project server	プロジェクトサーバー上のプロジェクト
@@ -2188,6 +2197,7 @@ Saved the properties of {} (revision {})	{} のプロパティを保存しまし
 Saved to	保存先
 Saved to the project server (revision {})	プロジェクトサーバーに保存しました (リビジョン {})
 Saved workspaces	保存されたワークスペース
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	プロジェクトのコピーを別の名前で保存します: プロジェクト全体、レポートなし、ヘッダーデータのみ、またはヘッダーデータとインタラクティブページ
 Saves the layers with their settings as a settings scheme for other projects	レイヤーとその設定を他のプロジェクト用の設定スキームとして保存します
 Saves the pages in the simulated state, the timing diagram or the recorded values	シミュレーション状態のページ、タイムチャート、または記録した値を保存します
 Saves the placed properties as a placement scheme of the project	配置されたプロパティをプロジェクトの配置スキームとして保存します
@@ -2382,6 +2392,7 @@ Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
 Speed: {} %	速度: {} %
 Split down	下に分割
+Split project	分割プロジェクト
 Split right	右に分割
 Stairs	階段
 Stamp	印
@@ -2642,6 +2653,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	このプ
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	このプロジェクトは {1} のサブプロジェクト {0} です ({2} に切り出し)。作業が完了したら保存して、メインプロジェクトに挿入してください。
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
@@ -2690,6 +2702,7 @@ Undo {} steps	{} ステップ元に戻す
 Unexpected answer of the service: {}	サービスからの予期しない回答: {}
 Ungroup	グループ解除
 Unlock all	すべてロック解除
+Unpin from the top of the list	リストの先頭への固定を解除
 Unplaced	未配置
 Unplaced ({})	未配置 ({})
 Update all	すべて更新
@@ -2774,6 +2787,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	回路図で選択したものは盤レイアウトと3Dビューでも選択され、その逆も同様です：デバイス、端子、電線、ケーブル
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
+What the copy holds	コピーの内容
 What's new in OpenECraft {}	OpenECraft {} の新機能
 Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
@@ -2996,6 +3010,8 @@ x y	x y
 {} addresses changed	{} 個のアドレスを変更しました
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
+{} are not projects: drop a project file or folder to open one	{} はプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} attached to {}	{} を {} に連結しました
 {} bundles, {} branch points	束 {} 個、分岐点 {} 個
 {} bundles, {} branch points, {} cable ties	束 {} 個、分岐点 {} 個、結束バンド {} 本
@@ -3025,6 +3041,7 @@ x y	x y
 {} connections numbered	{} 件の接続に番号を付けました
 {} connections removed from their harness	{} 件の接続をハーネスから外しました
 {} copies placed	{} 個のコピーを配置しました
+{} copy	{} - コピー
 {} corner points	{} 個のコーナー点
 {} corners	頂点 {} 個
 {} corners, {} m², {} m round	頂点 {} 個、{} m²、周長 {} m
@@ -3065,6 +3082,8 @@ x y	x y
 {} installation plan pages added	設置図ページを {} 件追加しました
 {} is in the schematic: cable {} from {}	{} は回路図にあります：ケーブル {}、接続元 {}
 {} is neither in the parts database nor on the parts server	{} は部品データベースにも部品サーバーにもありません
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} はプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
+{} is not a project: drop a project file or folder to open it	{} はプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} is not an enclosure: only enclosures can be dropped here	{} はエンクロージャーではありません。ここにはエンクロージャーのみドロップできます
 {} is not available now	{} は現在使用できません
 {} is not in the disk image	ディスクイメージに {} がありません
@@ -3175,6 +3194,7 @@ x y	x y
 {}, freestanding	{}、野立て
 {}, {} (copy of {}, revision {})	{}、{} ({} のコピー、リビジョン {})
 {}: click to show its floor plan	{}：クリックで平面図を表示
+{}: copied to {}	{}: {} にコピーしました
 {}: crimp together with the wire to {}	{}: {} への電線と一緒に圧着
 {}: drag to move it, R turns it, a double-click opens it	{}: ドラッグで移動、R で回転、ダブルクリックで開く
 {}: drag to move it, a double-click shows the floor	{}: ドラッグで移動、ダブルクリックで床を表示

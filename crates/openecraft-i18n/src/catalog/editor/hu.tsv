@@ -211,6 +211,7 @@ Approvals needed	Szükséges jóváhagyások
 Approved	Jóváhagyva
 Approving needs an approver; you are \"{}\".	Jóváhagyni csak jóváhagyó tud; Ön: \"{}\".
 Arc	Ív
+Archive	Archívum
 Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
 Arms	Karok
@@ -529,10 +530,12 @@ Control points: {}	Támpontok: {}
 Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
 Copied project folder	Másolt projektmappa
+Copied the project to {}	A projekt átmásolva ide: {}
 Copies	Másolatok
 Copies function texts between both representations where one is empty	Funkciószövegeket másol a két ábrázolás között, ahol az egyik üres
 Copies in rows and columns	Másolatok sorokban és oszlopokban
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rögzített oldalakként egy másik projektfájlba másolja a kimutatásoldalakat; az ebből a projektből korábban kiadott oldalak lecserélődnek
+Copies the selected projects into a folder, each stored as its original	A kijelölt projekteket egy mappába másolja, mindegyiket az eredetijével azonos formában tárolva
 Copies the selection several times; devices get new tags, terminals new numbers.	Többször lemásolja a kijelölést; a készülékek új azonosítót, a sorkapcsok új számot kapnak.
 Copper busbar system: click start and end point	Réz gyűjtősínrendszer: kattintson a kezdő- és a végpontra
 Copy	Másolás
@@ -542,6 +545,9 @@ Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
 Copy project	Projekt másolása
 Copy project…	Projekt másolása…
+Copy selected…	Kijelöltek másolása…
+Copying failed: {}	A másolás sikertelen: {}
+Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
@@ -1443,6 +1449,7 @@ NC data of this face (DWG)	E felület NC-adatai (DWG)
 NC data of this face (DXF)	A felület NC-adatai (DXF)
 Nailboard (SVG)…	Szögestábla (SVG)…
 Name and cross reference	Név és kereszthivatkozás
+Name of the copy	A másolat neve
 Name on the server	Név a szerveren
 Name the inspector in the report data first.	Először adja meg az ellenőrt a jegyzőkönyv adataiban.
 Name, parameters, formulas and page conditions of the project as a template	A projekt neve, paraméterei, képletei és oldalfeltételei sablonként
@@ -1817,6 +1824,7 @@ Pause	Szünet
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
 Picture of	Kép forrása
+Pin to the top of the list	Rögzítés a lista tetején
 Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
@@ -1927,6 +1935,7 @@ Project default: {}	Projekt alapértelmezése: {}
 Project default; pages can choose their own in the page properties	Projekt alapértelmezése; az oldalak az oldaltulajdonságokban sajátot választhatnak
 Project file	Projektfájl
 Project file…	Projektfájl…
+Project folder	Projektmappa
 Project information	Projektinformációk
 Project of another program	Másik program projektje
 Project on the project server	Projekt a projektkiszolgálón
@@ -2225,6 +2234,7 @@ Saved to the project server (revision {})	Mentve a projektszerverre ({}. revízi
 Saved workspaces	Mentett munkaterületek
 Saved {}, but the changes of another program could not be read: {}	{} mentve, de egy másik program módosításait nem sikerült beolvasni: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} mentve. Időközben egy másik program módosította a projekt fájljait ({}): a projekt újra be lett olvasva a módosításaikkal
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Más néven menti a projekt másolatát: a teljes projektet, kimutatások nélkül, csak a fejlécadatokat vagy a fejlécadatokat az interaktív oldalakkal
 Saves the layers with their settings as a settings scheme for other projects	Elmenti a rétegeket a beállításaikkal együtt beállítássémaként más projektekhez
 Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
@@ -2424,6 +2434,7 @@ Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
 Speed: {} %	Fordulatszám: {} %
 Split down	Felosztás lefelé
+Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Stairs	Lépcsők
 Stamp	Bélyegző
@@ -2685,6 +2696,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ez a proj
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ez a projekt a(z) {} alprojekt, szülőprojekt: {} (kiemelve: {}). Mentse, és a munka végeztével illessze be a főprojektbe.
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
@@ -2733,6 +2745,7 @@ Undo {} steps	Visszavonandó lépések: {}
 Unexpected answer of the service: {}	A szolgáltatás váratlan válasza: {}
 Ungroup	Csoportosítás megszüntetése
 Unlock all	Összes zárolásának feloldása
+Unpin from the top of the list	Rögzítés feloldása a lista tetején
 Unplaced	Nincs elhelyezve
 Unplaced ({})	Nincs elhelyezve ({})
 Update all	Összes frissítése
@@ -2819,6 +2832,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ami a kapcsolási rajzon ki van jelölve, az a szekrényelrendezésben és a 3D nézetben is ki lesz jelölve, és fordítva: készülékek, sorkapcsok, vezetékek és kábelek
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
+What the copy holds	Mit tartalmaz a másolat
 What's new in OpenECraft {}	Az OpenECraft {} újdonságai
 Wheel and touch	Görgő és érintés
 Wheel: zoom · drag: move · click on a room: its floor plan	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza
@@ -3046,6 +3060,8 @@ x y	x y
 {} addresses changed	{} cím módosítva
 {} air-termination rods	{} felfogórúd
 {} already exists on the project server.	{} már létezik a projektszerveren.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}: nem projektfájlok; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
+{} are not projects: drop a project file or folder to open one	{}: nem projektek; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} attached to {}	{} sorolva ehhez: {}
 {} bundles, {} branch points	{} köteg, {} elágazási pont
 {} bundles, {} branch points, {} cable ties	{} köteg, {} elágazási pont, {} kábelkötegelő
@@ -3075,6 +3091,7 @@ x y	x y
 {} connections numbered	{} összeköttetés számozva
 {} connections removed from their harness	{} összeköttetés eltávolítva a kábelkötegéből
 {} copies placed	{} másolat elhelyezve
+{} copy	{} - másolat
 {} corner points	{} sarokpont
 {} corners	{} sarok
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
@@ -3116,6 +3133,8 @@ x y	x y
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{}: nem projektfájl; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
+{} is not a project: drop a project file or folder to open it	{}: nem projekt; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} is not an enclosure: only enclosures can be dropped here	{} nem szekrény: ide csak szekrényeket lehet ejteni
 {} is not available now	{} most nem érhető el
 {} is not in the disk image	A(z) {} nincs a lemezképben
@@ -3228,6 +3247,7 @@ x y	x y
 {}, freestanding	{}, szabadföldi
 {}, {} (copy of {}, revision {})	{}, {} ({} másolata, {}. revízió)
 {}: click to show its floor plan	{}: kattintson az alaprajz megjelenítéséhez
+{}: copied to {}	{}: átmásolva ide: {}
 {}: crimp together with the wire to {}	{}: a(z) {} felé menő vezetékkel együtt krimpelendő
 {}: drag to move it, R turns it, a double-click opens it	{}: húzással mozgatható, R elforgatja, dupla kattintás megnyitja
 {}: drag to move it, a double-click shows the floor	{}: húzással mozgatható, dupla kattintás megjeleníti a padlót

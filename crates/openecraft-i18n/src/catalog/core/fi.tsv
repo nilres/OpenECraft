@@ -561,10 +561,14 @@ Energy	Energia
 Energy limitation class	Energianrajoitusluokka
 Engineered	Suunnittelu valmis
 Engineering unit	Fysikaalinen yksikkö
+Entire project	Koko projekti
+Entire project without reports	Koko projekti ilman raportteja
 Environment	Ympäristö
 Equipment accessible for operation, inspection and maintenance	Laitteet käytettävissä käyttöä, tarkastusta ja huoltoa varten
 Equipment and protective measures suit the external influences	Laitteet ja suojaustoimenpiteet sopivat ulkoisiin olosuhteisiin
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Laitteiston maadoitusjohtimien on oltava vihreitä (NFPA 79, 13.2.2)
+Every page and all data of the project	Projektin kaikki sivut ja kaikki tiedot
+Every page but the report pages; the report blocks stay to generate them again	Kaikki sivut paitsi raporttisivut; raporttilohkot säilyvät, jotta ne voidaan luoda uudelleen
 Excel workbook	Excel-työkirja
 Exhaust {} open to the atmosphere (no silencer)	Poisto {} avoin ilmakehään (ei äänenvaimenninta)
 Explosion protection marking	Räjähdyssuojausmerkintä
@@ -731,6 +735,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: 
 Harnesses and cable accessories bound to the device of their tag	Johtosarjat ja kaapelitarvikkeet sidottu tunnuksensa laitteeseen
 Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
+Header data and interactive pages	Otsikkotiedot ja interaktiiviset sivut
+Header data only	Vain otsikkotiedot
 Heat exchanger	Lämmönvaihdin
 Heater	Lämmitin
 Heating (W)	Lämmitys (W)
@@ -1446,6 +1452,7 @@ Program default	Ohjelman oletus
 Project description	Projektin kuvaus
 Project description on one line	Projektin kuvaus yhdellä rivillä
 Project number	Projektinumero
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektin ominaisuudet, asetukset, lomakkeet, symbolit ja osat; yksi tyhjä sivu, ei laitteita eikä kaapeleita
 Project property of the property database (by key)	Ominaisuustietokannan projektiominaisuus (avaimen perusteella)
 Project revision	Projektin revisio
 Project symbols	Projektin symbolit
@@ -1920,6 +1927,7 @@ The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The option needs a name	Vaihtoehto tarvitsee nimen
 The page needs a number	Sivu tarvitsee numeron
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Kohteen {} sivu on täynnä: sen vaihtokytkentäpiirin seuraava kytkin on piirrettävä samalle sivulle
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Käsin piirretyt sivut laitteineen; ei raporttisivuja, porauskuvioita eikä mallinäkymiä
 The pages were changed after the submission; submit the revision again	Sivuja muutettiin lähettämisen jälkeen; lähetä revisio uudelleen
 The plot boundary crosses itself	Tontin raja leikkaa itsensä
 The plot boundary encloses no area	Tontin raja ei rajaa pinta-alaa
@@ -1931,6 +1939,8 @@ The project folder is too large for the daily backup (more than {} MB)	Projektik
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekti on tiedostomuodossa {}, jonka on kirjoittanut OpenECraftin uudempi versio; tämä versio ({}) avaa tiedostomuodot {} asti. Päivitä OpenECraft avataksesi sen.
 The project is in the older file format {}: upgrade it first	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin
+The project name must not contain these characters: {}	Projektin nimessä ei saa olla näitä merkkejä: {}
+The project name must not end in a dot or a space	Projektin nimi ei saa päättyä pisteeseen eikä välilyöntiin
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
@@ -2058,6 +2068,7 @@ Unexpected {}	Odottamaton: {}
 Unit of measurement	Mittayksikkö
 Unit price	Yksikköhinta
 Unknown cable {}	Tuntematon kaapeli {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Tuntematon kopioinnin laajuus {}: anna full, without_reports, header tai interactive
 Unknown function {}	Tuntematon funktio {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
 Unknown job {}	Tuntematon työ {}
@@ -2283,6 +2294,7 @@ yellow	keltainen
 {} does not take these values	{} ei hyväksy näitä arvoja
 {} does not take {} and {}	{} ei hyväksy arvoja {} ja {}
 {} duplicate ids renumbered	{} päällekkäistä tunnusta numeroitiin uudelleen
+{} exists already: nothing was written over	{} on jo olemassa: mitään ei korvattu
 {} expected at the end of the program	Ohjelman lopussa odotetaan: {}
 {} expected instead of {}	Odotetaan {} eikä {}
 {} fits none of the parts of {}	{} ei sovi mihinkään laitteen {} osaan
@@ -2306,6 +2318,7 @@ yellow	keltainen
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
+{} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}

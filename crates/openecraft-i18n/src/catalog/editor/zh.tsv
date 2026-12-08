@@ -209,6 +209,7 @@ Approvals needed	所需审批数
 Approved	已批准
 Approving needs an approver; you are \"{}\".	只有审批人才能批准；你是 \"{}\"。
 Arc	圆弧
+Archive	归档
 Archive and version	归档和版本
 Archive project…	归档项目…
 Arms	分支
@@ -522,10 +523,12 @@ Control points: {}	控制点：{}
 Cooling estimate (IEC 60890)	冷却估算 (IEC 60890)
 Coordinate reference system	坐标参考系
 Copied project folder	已复制的项目文件夹
+Copied the project to {}	已将项目复制到 {}
 Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	将报表页作为固定页复制到另一个项目文件中；之前从此项目输出的页将被替换
+Copies the selected projects into a folder, each stored as its original	将所选项目复制到一个文件夹，每个项目按其原始形式存储
 Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
@@ -535,6 +538,9 @@ Copy built-in…	复制内置项…
 Copy of	复制自
 Copy project	复制项目
 Copy project…	复制项目…
+Copy selected…	复制所选项…
+Copying failed: {}	复制失败：{}
+Copy…	复制…
 Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
@@ -1420,6 +1426,7 @@ NC data of this face (DWG)	此面的 NC 数据 (DWG)
 NC data of this face (DXF)	此面的 NC 数据 (DXF)
 Nailboard (SVG)…	钉板图 (SVG)…
 Name and cross reference	名称和交叉引用
+Name of the copy	副本名称
 Name on the server	服务器上的名称
 Name the inspector in the report data first.	请先在报告数据中填写检验员。
 Name, parameters, formulas and page conditions of the project as a template	项目作为模板的名称、参数、公式和页条件
@@ -1788,6 +1795,7 @@ Pause	挂起
 Peak power	峰值功率
 Pick a part in the list.	请在列表中选择部件。
 Picture of	图片来源
+Pin to the top of the list	固定到列表顶部
 Pin-out	引脚分配
 Pipe run	管道走线
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	房间墙面、顶部或地面上的管道走线，软管、管子和管道沿其布线：单击各个角点，双击或按 Enter 完成
@@ -1897,6 +1905,7 @@ Project default: {}	项目默认值：{}
 Project default; pages can choose their own in the page properties	项目默认值；页可在页属性中选择自己的设置
 Project file	项目文件
 Project file…	项目文件…
+Project folder	项目文件夹
 Project information	项目信息
 Project of another program	其他程序的项目
 Project on the project server	项目服务器上的项目
@@ -2189,6 +2198,7 @@ Saved the properties of {} (revision {})	已保存 {} 的属性（修订 {}）
 Saved to	保存位置
 Saved to the project server (revision {})	已保存到项目服务器（修订 {}）
 Saved workspaces	已保存的工作区
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	以另一个名称保存项目副本：整个项目、不含报表、仅表头数据或表头数据及交互式页
 Saves the layers with their settings as a settings scheme for other projects	将图层及其设置保存为设置方案，供其他项目使用
 Saves the pages in the simulated state, the timing diagram or the recorded values	保存仿真状态下的页、时序图或记录的值
 Saves the placed properties as a placement scheme of the project	将已放置的属性保存为项目的放置方案
@@ -2382,6 +2392,7 @@ Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
 Speed: {} %	转速：{} %
 Split down	向下拆分
+Split project	拆分项目
 Split right	向右拆分
 Stairs	楼梯
 Stamp	水印
@@ -2642,6 +2653,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	此项目
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流
@@ -2690,6 +2702,7 @@ Undo {} steps	撤销 {} 步
 Unexpected answer of the service: {}	服务返回意外的回答：{}
 Ungroup	取消组合
 Unlock all	全部解锁
+Unpin from the top of the list	从列表顶部取消固定
 Unplaced	未放置
 Unplaced ({})	未放置 ({})
 Update all	全部更新
@@ -2773,6 +2786,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	在原理图中选中的内容也会在安装板布局和三维视图中选中，反过来也一样：设备、端子、导线和电缆
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
+What the copy holds	副本包含的内容
 What's new in OpenECraft {}	OpenECraft {} 的新功能
 Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
@@ -2995,6 +3009,8 @@ x y	x y
 {} addresses changed	已更改 {} 个地址
 {} air-termination rods	{} 根接闪杆
 {} already exists on the project server.	{} 已存在于项目服务器上。
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} 不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
+{} are not projects: drop a project file or folder to open one	{} 不是项目：拖放项目文件或文件夹即可打开
 {} attached to {}	已将 {} 并接到 {}
 {} bundles, {} branch points	{} 个线缆束，{} 个分支点
 {} bundles, {} branch points, {} cable ties	{} 个线缆束，{} 个分支点，{} 条扎带
@@ -3024,6 +3040,7 @@ x y	x y
 {} connections numbered	已为 {} 个连接编号
 {} connections removed from their harness	已从线束中移除 {} 个连接
 {} copies placed	已放置 {} 个副本
+{} copy	{} - 副本
 {} corner points	{} 个拐点
 {} corners	{} 个角点
 {} corners, {} m², {} m round	{} 个角点，{} m²，周长 {} m
@@ -3064,6 +3081,8 @@ x y	x y
 {} installation plan pages added	已添加 {} 个安装平面图页
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} 不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
+{} is not a project: drop a project file or folder to open it	{} 不是项目：拖放项目文件或文件夹即可打开
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜
 {} is not available now	{} 当前不可用
 {} is not in the disk image	磁盘映像中没有 {}
@@ -3174,6 +3193,7 @@ x y	x y
 {}, freestanding	{}，地面安装
 {}, {} (copy of {}, revision {})	{}，{}（{} 的副本，修订 {}）
 {}: click to show its floor plan	{}：单击以显示其平面图
+{}: copied to {}	{}：已复制到 {}
 {}: crimp together with the wire to {}	{}：与通往 {} 的导线一起压接
 {}: drag to move it, R turns it, a double-click opens it	{}：拖动以移动，R 旋转，双击打开
 {}: drag to move it, a double-click shows the floor	{}：拖动以移动，双击显示地面

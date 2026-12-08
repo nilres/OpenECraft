@@ -211,6 +211,7 @@ Approvals needed	Tarvittavat hyväksynnät
 Approved	Hyväksytty
 Approving needs an approver; you are \"{}\".	Hyväksyminen edellyttää hyväksyjää; olet \"{}\".
 Arc	Kaari
+Archive	Arkisto
 Archive and version	Arkisto ja versio
 Archive project…	Arkistoi projekti…
 Arms	Haarat
@@ -537,10 +538,12 @@ Control points: {}	Ohjauspisteet: {}
 Cooling estimate (IEC 60890)	Jäähdytysarvio (IEC 60890)
 Coordinate reference system	Koordinaattijärjestelmä
 Copied project folder	Kopioitu projektikansio
+Copied the project to {}	Projekti kopioitiin kohteeseen {}
 Copies	Kopiot
 Copies function texts between both representations where one is empty	Kopioi toimintotekstit esitystapojen välillä, kun toinen on tyhjä
 Copies in rows and columns	Kopiot riveihin ja sarakkeisiin
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopioi raporttisivut kiinteinä sivuina toiseen projektitiedostoon; tästä projektista aiemmin tulostetut sivut korvataan
+Copies the selected projects into a folder, each stored as its original	Kopioi valitut projektit kansioon, kukin tallennettuna kuten alkuperäisensä
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopioi valinnan useita kertoja; laitteet saavat uudet tunnukset, riviliittimet uudet numerot.
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
 Copy	Kopioi
@@ -550,6 +553,9 @@ Copy built-in…	Kopioi sisäinen…
 Copy of	Kopio projektista
 Copy project	Kopioi projekti
 Copy project…	Kopioi projekti…
+Copy selected…	Kopioi valitut…
+Copying failed: {}	Kopiointi epäonnistui: {}
+Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
@@ -1456,6 +1462,7 @@ NC data of this face (DWG)	Tämän pinnan NC-tiedot (DWG)
 NC data of this face (DXF)	Tämän pinnan NC-tiedot (DXF)
 Nailboard (SVG)…	Naulalauta (SVG)…
 Name and cross reference	Nimi ja ristiviittaus
+Name of the copy	Kopion nimi
 Name on the server	Nimi palvelimella
 Name the inspector in the report data first.	Anna ensin tarkastaja raportin tiedoissa.
 Name, parameters, formulas and page conditions of the project as a template	Projektin nimi, parametrit, kaavat ja sivuehdot mallina
@@ -1838,6 +1845,7 @@ Peak power	Huipputeho
 Persistent sign-in is available on Windows. Browser and other desktop sessions stay signed in only while the app is open.	Pysyvä kirjautuminen on käytettävissä Windowsissa. Selaimessa ja muissa työpöytäympäristöissä kirjautuminen säilyy vain sovelluksen ollessa auki.
 Pick a part in the list.	Valitse osa luettelosta.
 Picture of	Kuva kohteesta
+Pin to the top of the list	Kiinnitä luettelon alkuun
 Pin-out	Nastajärjestys
 Pipe run	Putkireitti
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Putkireitti huoneen seinällä, katossa tai lattialla, jota pitkin letkut, putket ja putkistot reititetään: napsauta kulmat, lopeta kaksoisnapsautuksella tai Enterillä
@@ -1948,6 +1956,7 @@ Project default: {}	Projektin oletus: {}
 Project default; pages can choose their own in the page properties	Projektin oletus; sivut voivat valita oman sivun ominaisuuksissa
 Project file	Projektitiedosto
 Project file…	Projektitiedosto…
+Project folder	Projektikansio
 Project information	Projektin tiedot
 Project of another program	Toisen ohjelman projekti
 Project on the project server	Projekti projektipalvelimella
@@ -2248,6 +2257,7 @@ Saved to the project server (revision {})	Tallennettu projektipalvelimelle (revi
 Saved workspaces	Tallennetut työtilat
 Saved {}, but the changes of another program could not be read: {}	{} tallennettu, mutta toisen ohjelman muutoksia ei voitu lukea: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} tallennettu. Toinen ohjelma on sillä välin muuttanut projektin tiedostoja ({}): projekti luettiin uudelleen niiden muutoksineen
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Tallentaa projektin kopion toisella nimellä: koko projektin, ilman raportteja, vain otsikkotiedot tai otsikkotiedot interaktiivisine sivuineen
 Saves the layers with their settings as a settings scheme for other projects	Tallentaa tasot asetuksineen asetusskeemaksi muita projekteja varten
 Saves the pages in the simulated state, the timing diagram or the recorded values	Tallentaa sivut simuloidussa tilassa, ajoituskaavion tai tallennetut arvot
 Saves the placed properties as a placement scheme of the project	Tallentaa sijoitetut ominaisuudet projektin sijoitteluskeemaksi
@@ -2453,6 +2463,7 @@ Special text	Erikoisteksti
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Erikoisteksti: projektin ja sivun ominaisuudet, kuten {page} tai {prop:Name}, täytetään, kun sivu piirretään
 Speed: {} %	Pyörimisnopeus: {} %
 Split down	Jaa alas
+Split project	Jaettu projekti
 Split right	Jaa oikealle
 Stairs	Portaat
 Stamp	Leima
@@ -2726,6 +2737,7 @@ This project is subproject {} of {} (taken out {}). Save it and insert it into t
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This value is no longer followed	Tätä arvoa ei enää seurata
 This value is set by hand	Tämä arvo on asetettu käsin
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Tämä ikkuna näyttää useiden projektien ruutuja: pudota projekti pääikkunaan tai jonkin projektin ikkunaan
 Three fingers	Kolme sormea
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tässä on kohdattava kolme johdinta: yksi sen suunnassa ja kaksi poikittain. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä
@@ -2775,6 +2787,7 @@ Undo {} steps	Kumoa vaiheita: {}
 Unexpected answer of the service: {}	Palvelun odottamaton vastaus: {}
 Ungroup	Pura ryhmittely
 Unlock all	Avaa kaikkien lukitus
+Unpin from the top of the list	Irrota luettelon alusta
 Unplaced	Sijoittamattomat
 Unplaced ({})	Sijoittamattomat ({})
 Update all	Päivitä kaikki
@@ -2862,6 +2875,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Kaaviossa valittu valitaan myös kaappiasennuksessa ja 3D-näkymässä, ja päinvastoin: laitteet, riviliittimet, johdot ja kaapelit
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
+What the copy holds	Mitä kopio sisältää
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus
 Wheel: zoom · drag: move · click on a room: its floor plan	Rulla: zoomaa · vedä: siirrä · napsauta huonetta: sen pohjapiirros
@@ -3090,6 +3104,8 @@ x y	x y
 {} addresses changed	{} osoitetta muutettu
 {} air-termination rods	{} ukkosenjohdatintankoa
 {} already exists on the project server.	{} on jo projektipalvelimella.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} eivät ole projektitiedostoja: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
+{} are not projects: drop a project file or folder to open one	{} eivät ole projekteja: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} attached to {}	{} liitetty koteloon {}
 {} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} kuuluu jaettuun projektiin, joka on tiedostojen kansio. Valitse se kansio avataksesi projektin; selain kysyy luvan lukea sen tiedostot.
 {} bundles, {} branch points	{} nippua, {} haarautumispistettä
@@ -3120,6 +3136,7 @@ x y	x y
 {} connections numbered	{} yhteyttä numeroitu
 {} connections removed from their harness	{} yhteyttä poistettu johtosarjastaan
 {} copies placed	{} kopiota sijoitettu
+{} copy	{} - kopio
 {} corner points	{} kulmapistettä
 {} corners	{} kulmaa
 {} corners, {} m², {} m round	{} kulmaa, {} m², piiri {} m
@@ -3161,6 +3178,8 @@ x y	x y
 {} is in the schematic	{} on kaaviossa
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} ei ole projektitiedosto: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
+{} is not a project: drop a project file or folder to open it	{} ei ole projekti: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} is not an enclosure: only enclosures can be dropped here	{} ei ole kotelo: tähän voi pudottaa vain koteloita
 {} is not available now	{} ei ole nyt käytettävissä
 {} is not in the disk image	{} ei ole levykuvassa
@@ -3273,6 +3292,7 @@ x y	x y
 {}, freestanding	{}, maa-asennus
 {}, {} (copy of {}, revision {})	{}, {} (kopio projektista {}, revisio {})
 {}: click to show its floor plan	{}: napsauta näyttääksesi pohjapiirroksen
+{}: copied to {}	{}: kopioitiin kohteeseen {}
 {}: crimp together with the wire to {}	{}: puristetaan yhdessä johtimen {} kanssa
 {}: drag to move it, R turns it, a double-click opens it	{}: siirrä vetämällä, R kääntää, kaksoisnapsautus avaa
 {}: drag to move it, a double-click shows the floor	{}: siirrä vetämällä, kaksoisnapsautus näyttää lattian

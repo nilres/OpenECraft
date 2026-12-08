@@ -211,6 +211,7 @@ Approvals needed	Aprovações necessárias
 Approved	Aprovado
 Approving needs an approver; you are \"{}\".	A aprovação requer um aprovador; você é \"{}\".
 Arc	Arco
+Archive	Arquivo compactado
 Archive and version	Arquivo compactado e versão
 Archive project…	Arquivar projeto…
 Arms	Braços
@@ -529,10 +530,12 @@ Control points: {}	Pontos de passagem: {}
 Cooling estimate (IEC 60890)	Estimativa de refrigeração (IEC 60890)
 Coordinate reference system	Sistema de referência de coordenadas
 Copied project folder	Pasta de projeto copiada
+Copied the project to {}	Projeto copiado para {}
 Copies	Cópias
 Copies function texts between both representations where one is empty	Copia textos de função entre as duas representações onde uma está vazia
 Copies in rows and columns	Cópias em linhas e colunas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copia as páginas de relatório como páginas fixas para outro arquivo de projeto; as páginas emitidas anteriormente a partir deste projeto são substituídas
+Copies the selected projects into a folder, each stored as its original	Copia os projetos selecionados para uma pasta, cada um armazenado como o seu original
 Copies the selection several times; devices get new tags, terminals new numbers.	Copia a seleção várias vezes; os dispositivos recebem novos identificadores, os bornes, novos números.
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
 Copy	Copiar
@@ -542,6 +545,9 @@ Copy built-in…	Copiar integrado…
 Copy of	Cópia de
 Copy project	Copiar projeto
 Copy project…	Copiar projeto…
+Copy selected…	Copiar selecionados…
+Copying failed: {}	Falha ao copiar: {}
+Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
@@ -1443,6 +1449,7 @@ NC data of this face (DWG)	Dados CN desta face (DWG)
 NC data of this face (DXF)	Dados CN desta face (DXF)
 Nailboard (SVG)…	Gabarito de montagem (SVG)…
 Name and cross reference	Nome e referência cruzada
+Name of the copy	Nome da cópia
 Name on the server	Nome no servidor
 Name the inspector in the report data first.	Indique primeiro o inspetor nos dados do relatório.
 Name, parameters, formulas and page conditions of the project as a template	Nome, parâmetros, fórmulas e condições de página do projeto como modelo
@@ -1817,6 +1824,7 @@ Pause	Pausar
 Peak power	Potência de pico
 Pick a part in the list.	Escolha uma peça na lista.
 Picture of	Imagem de
+Pin to the top of the list	Fixar no topo da lista
 Pin-out	Pinagem
 Pipe run	Percurso de tubulação
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percurso de tubulação em uma parede, no teto ou no piso da sala, ao longo do qual mangueiras, tubos e tubulações são roteados: clique nos cantos, clique duplo ou Enter para concluir
@@ -1927,6 +1935,7 @@ Project default: {}	Padrão do projeto: {}
 Project default; pages can choose their own in the page properties	Padrão do projeto; as páginas podem escolher o seu próprio nas propriedades da página
 Project file	Arquivo de projeto
 Project file…	Arquivo de projeto…
+Project folder	Pasta de projeto
 Project information	Informações do projeto
 Project of another program	Projeto de outro programa
 Project on the project server	Projeto no servidor de projetos
@@ -2225,6 +2234,7 @@ Saved to the project server (revision {})	Salvo no servidor de projetos (revisã
 Saved workspaces	Espaços de trabalho salvos
 Saved {}, but the changes of another program could not be read: {}	{} salvo, mas as alterações de outro programa não puderam ser lidas: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} salvo. Outro programa alterou arquivos do projeto nesse meio-tempo ({}): o projeto foi lido novamente com essas alterações
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Salva uma cópia do projeto com outro nome: o projeto inteiro, sem relatórios, somente os dados de cabeçalho ou os dados de cabeçalho com as páginas interativas
 Saves the layers with their settings as a settings scheme for other projects	Salva as camadas com suas configurações como esquema de configurações para outros projetos
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salva as páginas no estado simulado, o diagrama de tempo ou os valores registrados
 Saves the placed properties as a placement scheme of the project	Salva as propriedades posicionadas como esquema de posicionamento do projeto
@@ -2424,6 +2434,7 @@ Special text	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Texto especial: propriedades do projeto e da página, como {page} ou {prop:Name}, são preenchidas quando a página é desenhada
 Speed: {} %	Velocidade: {} %
 Split down	Dividir para baixo
+Split project	Projeto dividido
 Split right	Dividir à direita
 Stairs	Escadas
 Stamp	Carimbo
@@ -2686,6 +2697,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Esta past
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Este projeto é o subprojeto {} de {} (retirado {}). Salve-o e insira-o no projeto principal quando o trabalho estiver concluído.
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
@@ -2734,6 +2746,7 @@ Undo {} steps	Desfazer {} passos
 Unexpected answer of the service: {}	Resposta inesperada do serviço: {}
 Ungroup	Desagrupar
 Unlock all	Desbloquear tudo
+Unpin from the top of the list	Desafixar do topo da lista
 Unplaced	Não posicionados
 Unplaced ({})	Não posicionados ({})
 Update all	Atualizar tudo
@@ -2820,6 +2833,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	O que é selecionado no esquema também é selecionado no layout do painel e na vista 3D, e vice-versa: dispositivos, bornes, fios e cabos
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
+What the copy holds	O que a cópia contém
 What's new in OpenECraft {}	Novidades do OpenECraft {}
 Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta
@@ -3047,6 +3061,8 @@ x y	x y
 {} addresses changed	{} endereços alterados
 {} air-termination rods	{} captores tipo haste
 {} already exists on the project server.	{} já existe no servidor de projetos.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} não são arquivos de projeto: solte um arquivo de projeto (.oec, .oecz) para abri-lo; uma pasta é aberta com Arquivo › Abrir
+{} are not projects: drop a project file or folder to open one	{} não são projetos: solte um arquivo ou uma pasta de projeto para abri-lo
 {} attached to {}	{} acoplado a {}
 {} bundles, {} branch points	{} feixes, {} pontos de derivação
 {} bundles, {} branch points, {} cable ties	{} feixes, {} pontos de derivação, {} abraçadeiras
@@ -3076,6 +3092,7 @@ x y	x y
 {} connections numbered	{} conexões numeradas
 {} connections removed from their harness	{} conexões removidas de seu chicote
 {} copies placed	{} cópias posicionadas
+{} copy	Cópia de {}
 {} corner points	{} pontos de canto
 {} corners	{} cantos
 {} corners, {} m², {} m round	{} vértices, {} m², {} m de perímetro
@@ -3117,6 +3134,8 @@ x y	x y
 {} is in the schematic	{} está no esquema
 {} is in the schematic: cable {} from {}	{} está no esquema: cabo {} de {}
 {} is neither in the parts database nor on the parts server	{} não está no banco de dados de peças nem no servidor de peças
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} não é um arquivo de projeto: solte um arquivo de projeto (.oec, .oecz) para abri-lo; uma pasta é aberta com Arquivo › Abrir
+{} is not a project: drop a project file or folder to open it	{} não é um projeto: solte um arquivo ou uma pasta de projeto para abri-lo
 {} is not an enclosure: only enclosures can be dropped here	{} não é um gabinete: só gabinetes podem ser soltos aqui
 {} is not available now	{} não está disponível agora
 {} is not in the disk image	{} não está na imagem de disco
@@ -3229,6 +3248,7 @@ x y	x y
 {}, freestanding	{}, no solo
 {}, {} (copy of {}, revision {})	{}, {} (cópia de {}, revisão {})
 {}: click to show its floor plan	{}: clique para mostrar a sua planta
+{}: copied to {}	{}: copiado para {}
 {}: crimp together with the wire to {}	{}: crimpar junto com o fio para {}
 {}: drag to move it, R turns it, a double-click opens it	{}: arraste para mover, R para girar, clique duplo para abrir
 {}: drag to move it, a double-click shows the floor	{}: arraste para mover, clique duplo para mostrar o piso

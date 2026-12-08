@@ -561,10 +561,14 @@ Energy	Energia
 Energy limitation class	Classe di limitazione energetica
 Engineered	Progettato
 Engineering unit	Unità fisica
+Entire project	Progetto intero
+Entire project without reports	Progetto intero senza report
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Apparecchiature accessibili per esercizio, verifica e manutenzione
 Equipment and protective measures suit the external influences	Apparecchiature e misure di protezione adatte alle influenze esterne
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	I conduttori di terra delle apparecchiature devono essere verdi (NFPA 79, 13.2.2)
+Every page and all data of the project	Tutte le pagine e tutti i dati del progetto
+Every page but the report pages; the report blocks stay to generate them again	Tutte le pagine tranne le pagine di report; i blocchi di report restano per generarle di nuovo
 Excel workbook	Cartella di lavoro Excel
 Exhaust {} open to the atmosphere (no silencer)	Scarico {} aperto verso l'atmosfera (senza silenziatore)
 Explosion protection marking	Marcatura Ex
@@ -731,6 +735,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Cablaggio {}: i
 Harnesses and cable accessories bound to the device of their tag	Cablaggi e accessori di cavo collegati al dispositivo della loro sigla
 Harnesses in 3D (SolidCraft)	Cablaggi in 3D (SolidCraft)
 Hazardous area zone	Zona Ex
+Header data and interactive pages	Dati di intestazione e pagine interattive
+Header data only	Solo dati di intestazione
 Heat exchanger	Scambiatore di calore
 Heater	Riscaldatore
 Heating (W)	Riscaldamento (W)
@@ -1446,6 +1452,7 @@ Program default	Predefinito del programma
 Project description	Descrizione progetto
 Project description on one line	Descrizione progetto su una riga
 Project number	Numero di progetto
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proprietà del progetto, impostazioni, moduli, simboli e articoli; una pagina vuota, nessun dispositivo né cavo
 Project property of the property database (by key)	Proprietà di progetto del database delle proprietà (tramite la chiave)
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
@@ -1918,6 +1925,7 @@ The next free id is already in use	Il prossimo ID libero è già in uso
 The option needs a name	L'opzione richiede un nome
 The page needs a number	La pagina richiede un numero
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	La pagina di {} è piena: il deviatore successivo del suo circuito deve essere disegnato sulla stessa pagina
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Le pagine disegnate a mano con i loro dispositivi; nessuna pagina di report, schema di foratura o vista del modello
 The pages were changed after the submission; submit the revision again	Le pagine sono state modificate dopo l'invio; invia di nuovo la revisione
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
@@ -1929,6 +1937,8 @@ The project folder is too large for the daily backup (more than {} MB)	La cartel
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
+The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}
+The project name must not end in a dot or a space	Il nome del progetto non deve terminare con un punto o uno spazio
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
@@ -2056,6 +2066,7 @@ Unexpected {}	Inatteso: {}
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Ambito di copia {} sconosciuto: indicare full, without_reports, header o interactive
 Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
 Unknown job {}	Commessa sconosciuta {}
@@ -2281,6 +2292,7 @@ yellow	giallo
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}
 {} duplicate ids renumbered	{} ID duplicati rinumerati
+{} exists already: nothing was written over	{} esiste già: non è stato sovrascritto nulla
 {} expected at the end of the program	{} è atteso alla fine del programma
 {} expected instead of {}	{} è atteso al posto di {}
 {} fits none of the parts of {}	{} non è compatibile con nessun articolo di {}
@@ -2304,6 +2316,7 @@ yellow	giallo
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
+{} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}

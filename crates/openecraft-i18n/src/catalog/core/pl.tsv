@@ -568,10 +568,14 @@ Energy	Energia
 Energy limitation class	Klasa ograniczenia energii
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
+Entire project	Cały projekt
+Entire project without reports	Cały projekt bez raportów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Przewody ochronne muszą być zielone (NFPA 79, 13.2.2)
+Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
+Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Excel workbook	Skoroszyt programu Excel
 Exhaust {} open to the atmosphere (no silencer)	Odpowietrzenie {} otwarte do atmosfery (brak tłumika)
 Explosion protection marking	Oznakowanie przeciwwybuchowe
@@ -739,6 +743,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: po�
 Harnesses and cable accessories bound to the device of their tag	Wiązki przewodów i akcesoria kabli powiązane z urządzeniem swojego oznaczenia
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
+Header data and interactive pages	Dane nagłówkowe i strony interaktywne
+Header data only	Tylko dane nagłówkowe
 Heat exchanger	Wymiennik ciepła
 Heater	Grzałka
 Heating (W)	Ogrzewanie (W)
@@ -1458,6 +1464,7 @@ Program default	Domyślne programu
 Project description	Opis projektu
 Project description on one line	Opis projektu w jednym wierszu
 Project number	Numer projektu
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Właściwości projektu, ustawienia, formularze, symbole i artykuły; jedna pusta strona, bez urządzeń i kabli
 Project property of the property database (by key)	Właściwość projektu z bazy danych właściwości (według klucza)
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
@@ -1935,6 +1942,7 @@ The next free id is already in use	Następny wolny identyfikator jest już zaję
 The option needs a name	Opcja wymaga nazwy
 The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
@@ -1946,6 +1954,8 @@ The project folder is too large for the daily backup (more than {} MB)	Folder pr
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
+The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
+The project name must not end in a dot or a space	Nazwa projektu nie może kończyć się kropką ani spacją
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
@@ -2074,6 +2084,7 @@ Unexpected {}	Nieoczekiwane: {}
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Nieznany zakres kopii {}: podaj full, without_reports, header lub interactive
 Unknown function {}	Nieznana funkcja {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
@@ -2299,6 +2310,7 @@ yellow	żółty
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
+{} exists already: nothing was written over	{} już istnieje: niczego nie nadpisano
 {} expected at the end of the program	Na końcu programu oczekiwano {}
 {} expected instead of {}	Oczekiwano {} zamiast {}
 {} fits none of the parts of {}	{} nie pasuje do żadnej części {}
@@ -2322,6 +2334,7 @@ yellow	żółty
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
+{} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}

@@ -561,10 +561,14 @@ Energy	Enerji
 Energy limitation class	Enerji sınırlama sınıfı
 Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
+Entire project	Projenin tamamı
+Entire project without reports	Raporlar olmadan projenin tamamı
 Environment	Ortam
 Equipment accessible for operation, inspection and maintenance	Ekipman işletme, muayene ve bakım için erişilebilir
 Equipment and protective measures suit the external influences	Ekipman ve koruma önlemleri dış etkilere uygun
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Ekipman topraklama iletkenleri yeşil olmalıdır (NFPA 79, 13.2.2)
+Every page and all data of the project	Projenin tüm sayfaları ve tüm verileri
+Every page but the report pages; the report blocks stay to generate them again	Rapor sayfaları dışındaki tüm sayfalar; rapor blokları onları yeniden oluşturmak için kalır
 Excel workbook	Excel çalışma kitabı
 Exhaust {} open to the atmosphere (no silencer)	Egzoz {} atmosfere açık (susturucu yok)
 Explosion protection marking	Patlamadan korunma işareti
@@ -731,6 +735,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kablo demeti {}
 Harnesses and cable accessories bound to the device of their tag	Kablo demetleri ve kablo aksesuarları etiketlerinin cihazına bağlandı
 Harnesses in 3D (SolidCraft)	3D kablo demetleri (SolidCraft)
 Hazardous area zone	Tehlikeli bölge
+Header data and interactive pages	Başlık verileri ve etkileşimli sayfalar
+Header data only	Yalnızca başlık verileri
 Heat exchanger	Isı eşanjörü
 Heater	Isıtıcı
 Heating (W)	Isıtma (W)
@@ -1446,6 +1452,7 @@ Program default	Program varsayılanı
 Project description	Proje açıklaması
 Project description on one line	Tek satırda proje açıklaması
 Project number	Proje numarası
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proje özellikleri, ayarlar, formlar, semboller ve parçalar; bir boş sayfa, cihaz veya kablo yok
 Project property of the property database (by key)	Özellik veritabanının proje özelliği (anahtara göre)
 Project revision	Proje revizyonu
 Project symbols	Proje sembolleri
@@ -1917,6 +1924,7 @@ The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The option needs a name	Seçenek için bir ad gerekli
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Elle çizilen sayfalar ve cihazları; rapor sayfaları, delik desenleri veya model görünümleri yok
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
@@ -1928,6 +1936,8 @@ The project folder is too large for the daily backup (more than {} MB)	Proje kla
 The project has no panel layout	Projede pano yerleşimi yok
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
+The project name must not contain these characters: {}	Proje adı şu karakterleri içeremez: {}
+The project name must not end in a dot or a space	Proje adı nokta veya boşlukla bitemez
 The project was written by a newer version (file layout {})	Proje daha yeni bir sürümle yazılmış (dosya düzeni {})
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil
@@ -2055,6 +2065,7 @@ Unexpected {}	Beklenmeyen: {}
 Unit of measurement	Ölçü birimi
 Unit price	Birim fiyat
 Unknown cable {}	Bilinmeyen kablo {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Bilinmeyen kopyalama kapsamı {}: full, without_reports, header veya interactive verin
 Unknown function {}	Bilinmeyen fonksiyon {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
 Unknown job {}	Bilinmeyen iş emri {}
@@ -2280,6 +2291,7 @@ yellow	sarı
 {} does not take these values	{} bu değerleri kabul etmiyor
 {} does not take {} and {}	{} şunları kabul etmiyor: {} ve {}
 {} duplicate ids renumbered	Yinelenen {} kimlik yeniden numaralandırıldı
+{} exists already: nothing was written over	{} zaten var: hiçbir şeyin üzerine yazılmadı
 {} expected at the end of the program	Programın sonunda {} bekleniyor
 {} expected instead of {}	{1} yerine {0} bekleniyor
 {} fits none of the parts of {}	{0}, {1} cihazının hiçbir parçasına uymuyor
@@ -2303,6 +2315,7 @@ yellow	sarı
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
+{} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}

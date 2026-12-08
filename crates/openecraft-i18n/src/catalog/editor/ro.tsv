@@ -211,6 +211,7 @@ Approvals needed	Avize necesare
 Approved	Aprobat
 Approving needs an approver; you are \"{}\".	Doar un avizator poate aviza; sunteți \"{}\".
 Arc	Arc
+Archive	Arhivă
 Archive and version	Arhivă și versiune
 Archive project…	Arhivare proiect…
 Arms	Brațe
@@ -529,10 +530,12 @@ Control points: {}	Puncte de trecere: {}
 Cooling estimate (IEC 60890)	Estimarea răcirii (IEC 60890)
 Coordinate reference system	Sistem de coordonate de referință
 Copied project folder	Dosar de proiect copiat
+Copied the project to {}	Proiectul a fost copiat în {}
 Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
 Copies in rows and columns	Copii în rânduri și coloane
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copiază paginile de raport ca pagini fixe într-un alt fișier de proiect; paginile transmise anterior din acest proiect sunt înlocuite
+Copies the selected projects into a folder, each stored as its original	Copiază proiectele selectate într-un dosar, fiecare stocat ca originalul său
 Copies the selection several times; devices get new tags, terminals new numbers.	Copiază selecția de mai multe ori; dispozitivele primesc identificatori noi, bornele numere noi.
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
 Copy	Copiere
@@ -542,6 +545,9 @@ Copy built-in…	Copiere element integrat…
 Copy of	Copie a
 Copy project	Copiere proiect
 Copy project…	Copiere proiect…
+Copy selected…	Copiere selecție…
+Copying failed: {}	Copierea a eșuat: {}
+Copy…	Copiere…
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
@@ -1443,6 +1449,7 @@ NC data of this face (DWG)	Date NC ale acestei fețe (DWG)
 NC data of this face (DXF)	Date NC ale acestei fețe (DXF)
 Nailboard (SVG)…	Planșetă (SVG)…
 Name and cross reference	Nume și referință încrucișată
+Name of the copy	Numele copiei
 Name on the server	Nume pe server
 Name the inspector in the report data first.	Indicați mai întâi inspectorul în datele raportului.
 Name, parameters, formulas and page conditions of the project as a template	Numele, parametrii, formulele și condițiile de pagină ale proiectului ca șablon
@@ -1817,6 +1824,7 @@ Pause	Pauză
 Peak power	Putere de vârf
 Pick a part in the list.	Alegeți un articol din listă.
 Picture of	Imaginea din
+Pin to the top of the list	Fixare în partea de sus a listei
 Pin-out	Configurația pinilor
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
@@ -1927,6 +1935,7 @@ Project default: {}	Implicit proiect: {}
 Project default; pages can choose their own in the page properties	Valoare implicită a proiectului; paginile își pot alege propria valoare în proprietățile paginii
 Project file	Fișier de proiect
 Project file…	Fișier de proiect…
+Project folder	Dosar de proiect
 Project information	Informații despre proiect
 Project of another program	Proiect al altui program
 Project on the project server	Proiect pe serverul de proiecte
@@ -2225,6 +2234,7 @@ Saved to the project server (revision {})	Salvat pe serverul de proiecte (revizi
 Saved workspaces	Spații de lucru salvate
 Saved {}, but the changes of another program could not be read: {}	{} salvat, dar modificările altui program nu au putut fi citite: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} salvat. Între timp, alt program a modificat fișiere ale proiectului ({}): proiectul a fost citit din nou cu modificările lor
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Salvează o copie a proiectului sub alt nume: întregul proiect, fără rapoarte, numai datele de antet sau datele de antet cu paginile interactive
 Saves the layers with their settings as a settings scheme for other projects	Salvează straturile cu setările lor ca schemă de setări pentru alte proiecte
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salvează paginile în starea simulată, diagrama de timp sau valorile înregistrate
 Saves the placed properties as a placement scheme of the project	Salvează proprietățile plasate ca schemă de plasare a proiectului
@@ -2424,6 +2434,7 @@ Special text	Text special
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Text special: proprietățile proiectului și ale paginii, cum ar fi {page} sau {prop:Name}, sunt completate la desenarea paginii
 Speed: {} %	Turație: {} %
 Split down	Împarte în jos
+Split project	Proiect divizat
 Split right	Împarte la dreapta
 Stairs	Scări
 Stamp	Ștampilă
@@ -2685,6 +2696,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Acest dos
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Acest proiect este subproiectul {} al {} (extras la {}). Salvați-l și inserați-l în proiectul principal când lucrul este terminat.
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Această fereastră afișează panouri din mai multe proiecte: plasați proiectul pe fereastra principală sau pe fereastra unui proiect
 Three fingers	Trei degete
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aici trebuie să se întâlnească trei fire: unul în direcția ei și două transversal. Până atunci conexiunea este înlănțuită în ordinea din schemă.
 Three-phase short-circuit current at the supply point	Curent de scurtcircuit trifazat în punctul de alimentare
@@ -2733,6 +2745,7 @@ Undo {} steps	Anulare pași: {}
 Unexpected answer of the service: {}	Răspuns neașteptat al serviciului: {}
 Ungroup	Anulare grupare
 Unlock all	Deblocare toate
+Unpin from the top of the list	Anulare fixare din partea de sus a listei
 Unplaced	Neplasate
 Unplaced ({})	Neplasate ({})
 Update all	Actualizare totală
@@ -2819,6 +2832,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ce este selectat în schemă este selectat și în amplasarea în tablou și în vederea 3D, și invers: dispozitive, borne, conductoare și cabluri
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
+What the copy holds	Ce conține copia
 What's new in OpenECraft {}	Noutăți în OpenECraft {}
 Wheel and touch	Rotiță și atingere
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotiță: zoom · tragere: mutare · clic pe o încăpere: planul ei
@@ -3046,6 +3060,8 @@ x y	x y
 {} addresses changed	{} adrese modificate
 {} air-termination rods	{} tije de captare
 {} already exists on the project server.	{} există deja pe serverul de proiecte.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} nu sunt fișiere de proiect: plasați un fișier de proiect (.oec, .oecz) pentru a-l deschide; un dosar se deschide cu Fișier › Deschidere
+{} are not projects: drop a project file or folder to open one	{} nu sunt proiecte: plasați un fișier sau un dosar de proiect pentru a-l deschide
 {} attached to {}	{} alăturată la {}
 {} bundles, {} branch points	{} mănunchiuri, {} puncte de ramificație
 {} bundles, {} branch points, {} cable ties	{} mănunchiuri, {} puncte de ramificație, {} coliere de cablu
@@ -3075,6 +3091,7 @@ x y	x y
 {} connections numbered	S-au numerotat {} conexiuni
 {} connections removed from their harness	{} conexiuni eliminate din cablajul lor
 {} copies placed	{} copii plasate
+{} copy	{} - copie
 {} corner points	{} colțuri
 {} corners	{} colțuri
 {} corners, {} m², {} m round	{} colțuri, {} m², perimetru {} m
@@ -3116,6 +3133,8 @@ x y	x y
 {} is in the schematic	{} este în schemă
 {} is in the schematic: cable {} from {}	{} este în schemă: cablul {} de la {}
 {} is neither in the parts database nor on the parts server	{} nu se află nici în baza de date de articole, nici pe serverul de articole
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} nu este un fișier de proiect: plasați un fișier de proiect (.oec, .oecz) pentru a-l deschide; un dosar se deschide cu Fișier › Deschidere
+{} is not a project: drop a project file or folder to open it	{} nu este un proiect: plasați un fișier sau un dosar de proiect pentru a-l deschide
 {} is not an enclosure: only enclosures can be dropped here	{} nu este o carcasă: aici se pot plasa doar carcase
 {} is not available now	{} nu este disponibil acum
 {} is not in the disk image	{} nu este în imaginea de disc
@@ -3228,6 +3247,7 @@ x y	x y
 {}, freestanding	{}, la sol
 {}, {} (copy of {}, revision {})	{}, {} (copie a {}, revizia {})
 {}: click to show its floor plan	{}: clic pentru a afișa planul
+{}: copied to {}	{}: copiat în {}
 {}: crimp together with the wire to {}	{}: se sertizează împreună cu conductorul spre {}
 {}: drag to move it, R turns it, a double-click opens it	{}: trageți pentru a muta, R rotește, dublu clic deschide
 {}: drag to move it, a double-click shows the floor	{}: trageți pentru a muta, dublu clic afișează pardoseala

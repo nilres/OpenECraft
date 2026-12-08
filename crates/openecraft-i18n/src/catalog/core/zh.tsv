@@ -544,10 +544,14 @@ Energy	能量
 Energy limitation class	能量限制等级
 Engineered	已设计
 Engineering unit	工程单位
+Entire project	整个项目
+Entire project without reports	不含报表的整个项目
 Environment	环境
 Equipment accessible for operation, inspection and maintenance	设备便于操作、检查和维护
 Equipment and protective measures suit the external influences	设备和保护措施适合外部影响
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	设备接地导体必须为绿色 (NFPA 79, 13.2.2)
+Every page and all data of the project	项目的所有页和所有数据
+Every page but the report pages; the report blocks stay to generate them again	除报表页之外的所有页；保留报表块以便重新生成报表页
 Excel workbook	Excel 工作簿
 Exhaust {} open to the atmosphere (no silencer)	排气口 {} 向大气开放（无消声器）
 Explosion protection marking	防爆标志
@@ -707,6 +711,8 @@ Harness nailboard drawing to scale (SVG)	按比例绘制的线束钉板图 (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	线束 {}：连接 {} – {} 在原理图中不存在
 Harnesses and cable accessories bound to the device of their tag	线束和电缆附件已关联到其标识符对应的设备
 Hazardous area zone	危险区域
+Header data and interactive pages	表头数据和交互式页
+Header data only	仅表头数据
 Heat exchanger	换热器
 Heater	加热器
 Heating (W)	加热 (W)
@@ -1384,6 +1390,7 @@ Program default	程序默认值
 Project description	项目描述
 Project description on one line	单行项目描述
 Project number	项目编号
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	项目属性、设置、表单、符号和部件；一个空白页，无设备或电缆
 Project property of the property database (by key)	属性数据库中的项目属性（按键）
 Project revision	项目修订
 Project symbols	项目符号
@@ -1844,6 +1851,7 @@ The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手工绘制的页及其设备；无报表页、钻孔图或模型视图
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
@@ -1853,6 +1861,8 @@ The project folder is too large for the daily backup (more than {} MB)	项目文
 The project has no panel layout	项目没有安装板布局
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
+The project name must not contain these characters: {}	项目名称不得包含以下字符：{}
+The project name must not end in a dot or a space	项目名称不得以点或空格结尾
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
@@ -1978,6 +1988,7 @@ Unexpected {}	意外的 {}
 Unit of measurement	计量单位
 Unit price	单价
 Unknown cable {}	未知电缆 {}
+Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
 Unknown job {}	未知作业 {}
@@ -2199,6 +2210,7 @@ yellow	黄色
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
 {} duplicate ids renumbered	已重新编号 {} 个重复 ID
+{} exists already: nothing was written over	{} 已存在：未覆盖任何内容
 {} expected at the end of the program	程序末尾应为 {}
 {} expected instead of {}	此处应为 {}，而不是 {}
 {} fits none of the parts of {}	{} 不适配 {} 的任何部件
@@ -2221,6 +2233,7 @@ yellow	黄色
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
+{} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
