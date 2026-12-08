@@ -532,7 +532,8 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
         return Ok((prj, conv, false));
     }
     if layout::is_manifest(path) {
-        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.load()?;
+        // Read only: no open cache is written (`ProjectFolder::peek`).
+        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.peek()?;
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

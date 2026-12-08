@@ -17,10 +17,12 @@
 //!   the hash is keyed by a secret of the user), or a section that does not decode reads
 //!   the files and writes the cache anew. `.cache/` ignores itself (its own `.gitignore`,
 //!   so an open changes no file git tracks), and archives and backups leave it out.
-//! - One file per user and build ([`Context::file`]): users of a folder on a share keep a
-//!   cache each instead of writing over each other's.
-//! - Written through the file system layer, a temporary file and a rename; never by a
-//!   read-only open. A build without a build ID writes and reads none ([`build_id`]).
+//! - One file per user ([`Context::file`]): users of a folder on a share keep a cache each
+//!   instead of writing over each other's. Another build of the same user writes over it
+//!   (a miss for the other build): a file per build would need its old files pruned.
+//! - Written through the file system layer, a temporary file made anew and a rename, never
+//!   through a link; never by a read-only open. `.cache/` is made only for a cache that is
+//!   written. A build without a build ID writes and reads none ([`build_id`]).
 //! - Not in the cache: the graphics of the pages (their files are read with the sections)
 //!   and the embedded files (read from `documents/`).
 //!
@@ -59,7 +61,12 @@ const FILES_PART: &str = "files";
 /// the commit). A build without one keeps no cache: the version alone does not tell two
 /// builds of other code apart.
 pub fn build_id() -> Option<&'static str> {
-    option_env!("OPENECRAFT_BUILD_ID").filter(|id| !id.trim().is_empty())
+    build_id_of(option_env!("OPENECRAFT_BUILD_ID"))
+}
+
+/// The build ID `raw` the build was given: none when empty.
+fn build_id_of(raw: Option<&'static str>) -> Option<&'static str> {
+    raw.filter(|id| !id.trim().is_empty())
 }
 
 /// Who a cache is for: the key of its hash, from a secret of the user, and the build.
@@ -81,14 +88,10 @@ impl Context {
         Context { key: blake3::derive_key(KEY_CONTEXT, secret), build: build.to_string() }
     }
 
-    /// The context of this build and the user of the computer's record
-    /// (`working_copy::Installed::secret`); none without a build ID or a kept record. Takes
-    /// the record: never call it while the record is held (`working_copy::with_installed`).
-    pub fn installed() -> Option<Context> {
-        Context::installed_as(build_id())
-    }
-
-    /// [`Context::installed`] for the build `build`.
+    /// The context of the build `build` and the user of the computer's record
+    /// (`working_copy::Installed::secret`); none without a build ID or a kept record
+    /// (`layout::CacheFor::Installed`). Takes the record: never call it while the record is
+    /// held (`working_copy::with_installed`).
     pub(crate) fn installed_as(build: Option<&str>) -> Option<Context> {
         let build = build?;
         let secret = working_copy::with_installed(|record| record.secret().map(str::to_string)).flatten()?;
@@ -201,7 +204,7 @@ impl Cached {
         let drawn: Vec<(String, String)> = sections
             .iter()
             .filter(|(name, _)| *name != sections::REST)
-            .filter_map(|(name, _)| Some((name.to_string(), graphics::path(name.strip_prefix(storage::PAGES)?.strip_prefix('/')?.strip_suffix(".json")?.parse().ok()?))))
+            .filter_map(|(name, _)| Some((name.to_string(), graphics::path(sections::page_id(name)?))))
             .filter(|(_, file)| self.files.stamps.contains_key(file))
             .collect();
         let read = crate::parallel::par_map(&drawn, |(page, file)| -> Result<(String, Vec<u8>), String> {
@@ -212,10 +215,11 @@ impl Cached {
             Ok((page.clone(), content))
         });
         let drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
-        let mut named: BTreeSet<String> = self.files.documents.iter().filter(|path| path.strip_prefix(storage::EMBEDDED).is_some_and(storage::is_embedded_name)).cloned().collect();
+        let mut named: BTreeSet<String> = self.files.documents.clone();
         for content in drawn.values() {
             named.extend(storage::named_embedded(content));
         }
+        named.retain(|path| path.strip_prefix(storage::EMBEDDED).is_some_and(storage::is_embedded_name));
         let mut documents = BTreeMap::new();
         for path in &named {
             let name = path.strip_prefix(storage::EMBEDDED).unwrap_or(path);
@@ -238,9 +242,16 @@ impl Cached {
 
 /// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
 /// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
-/// Returns whether it was written: a project whose pages share an id has none.
+/// Returns whether it was written: a project whose pages share an id has none, nor one with
+/// an embedded file the files hold under another name than its content gives.
 pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files) -> Result<bool, String> {
     let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
+    // A document read from a file of another name than its content gives
+    // (`storage::embedded_path`), which the cache would look for: none.
+    let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
+    if !encoded.documents.iter().all(read) {
+        return Ok(false);
+    }
     let files = Files { documents: encoded.documents, ..files };
     write_parts(fs, dir, ctx, folder_layout, CODEC, &files, encoded.sections)?;
     Ok(true)
@@ -263,26 +274,56 @@ fn write_parts(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u3
     out.extend_from_slice(blake3::keyed_hash(&ctx.key, &body).as_bytes());
     out.extend_from_slice(&body);
     make_dir(fs, dir)?;
-    fs.write_atomic(&dir.join(ctx.file()), &out).map_err(|e| e.to_string())
+    let ignore = Path::new(DIR).join(".gitignore");
+    if !fs.is_file(&dir.join(&ignore)) {
+        put(fs, dir, &ignore, IGNORE_ALL)?;
+    }
+    put(fs, dir, Path::new(&ctx.file()), &out)
 }
 
-/// Makes `.cache/` in the folder `dir`, with a `.gitignore` that ignores all of it.
-fn make_dir(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
+/// Makes `.cache/` in the folder `dir` unless it is there; whether it was made. A `.cache`
+/// that is a link is refused: the cache never writes through a link the folder holds.
+fn make_dir(fs: &dyn FileSystem, dir: &Path) -> Result<bool, String> {
     let cache = dir.join(DIR);
-    fs.create_dir_all(&cache).map_err(|e| e.to_string())?;
-    let ignore = cache.join(".gitignore");
-    if !fs.is_file(&ignore) {
-        fs.write_atomic(&ignore, IGNORE_ALL).map_err(|e| e.to_string())?;
+    if fs.link_target(&cache).is_some() {
+        return Err(format!("{} is a link", cache.display()));
     }
-    Ok(())
+    if fs.is_dir(&cache) {
+        return Ok(false);
+    }
+    fs.create_dir_all(&cache).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+/// Writes the file `rel` of the folder `dir` through a temporary file made anew, never
+/// through a link at its name (`create_new` after the removal of what is there), and a
+/// rename, which replaces a link at `rel` instead of writing through it.
+fn put(fs: &dyn FileSystem, dir: &Path, rel: &Path, bytes: &[u8]) -> Result<(), String> {
+    let path = dir.join(rel);
+    let mut tmp = path.clone().into_os_string();
+    tmp.push(".tmp");
+    let tmp = std::path::PathBuf::from(tmp);
+    let _ = fs.remove_file(&tmp);
+    fs.create_new(&tmp, bytes).and_then(|()| fs.rename(&tmp, &path)).map_err(|e| e.to_string())
 }
 
 /// The time of the file system now in the folder `dir` (`stamps::now` in `.cache/`, which
 /// git ignores): taken before the files are listed (an open) or after they were written (a
-/// save) for the stamps of a cache.
-pub fn clock(fs: &dyn FileSystem, dir: &Path) -> Option<SystemTime> {
-    make_dir(fs, dir).ok()?;
-    stamps::now(fs, &dir.join(DIR))
+/// save) for the stamps of a cache. Also says whether `.cache/` was made for it: an open or
+/// save that then writes no cache removes it again ([`unmake`]).
+pub fn clock(fs: &dyn FileSystem, dir: &Path) -> Option<(SystemTime, bool)> {
+    let made = make_dir(fs, dir).ok()?;
+    let now = stamps::now(fs, &dir.join(DIR));
+    if now.is_none() && made {
+        unmake(fs, dir);
+    }
+    Some((now?, made))
+}
+
+/// Removes `.cache/` of the folder `dir` when it is empty: [`clock`] made it, and no cache
+/// was written.
+pub fn unmake(fs: &dyn FileSystem, dir: &Path) {
+    let _ = fs.remove_dir(&dir.join(DIR));
 }
 
 /// Says what the cache did when `OPENECRAFT_CACHE_LOG` is set (on the error output).

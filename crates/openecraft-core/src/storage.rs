@@ -1429,8 +1429,7 @@ fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
 
 /// Whether `name` (without `files/`) is the name [`embedded_path`] gives an embedded file:
 /// a SHA-256 hash in lowercase hex, a dot and an extension of 1 to 8 lowercase letters and
-/// digits. Any other name a JSON file holds after `file:files/` is no file of `documents/`
-/// (it could name a path outside the folder) and is never read.
+/// digits. The open cache reads only these from `documents/`.
 pub fn is_embedded_name(name: &str) -> bool {
     let Some((hash, ext)) = name.split_once('.') else { return false };
     hash.len() == 64
@@ -1439,13 +1438,21 @@ pub fn is_embedded_name(name: &str) -> bool {
         && ext.bytes().all(|b| b.is_ascii_digit() || b.is_ascii_lowercase())
 }
 
-/// The embedded files (`files/<name>`, [`is_embedded_name`]) the JSON `content` names.
+/// Whether `name` (without `files/`) can name a file of `documents/` at all: one plain
+/// component, no folder, `..`, drive or stream (`:`). Any version may have written such a
+/// name; [`is_embedded_name`] is the one this version gives.
+pub fn is_document_name(name: &str) -> bool {
+    let mut parts = std::path::Path::new(name).components();
+    !name.contains(['/', '\\', ':']) && matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(_)), None))
+}
+
+/// The embedded files (`files/<name>`, [`is_document_name`]) the JSON `content` names.
 pub fn named_embedded(content: &[u8]) -> BTreeSet<String> {
     let named = format!("\"{FILE_REF}{EMBEDDED}");
     let Ok(text) = std::str::from_utf8(content) else { return BTreeSet::new() };
     text.match_indices(&named)
         .map(|(at, _)| text[at + named.len()..].split('"').next().unwrap_or_default())
-        .filter(|name| is_embedded_name(name))
+        .filter(|name| is_document_name(name))
         .map(|name| format!("{EMBEDDED}{name}"))
         .collect()
 }

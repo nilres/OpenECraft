@@ -73,7 +73,8 @@ impl Entry {
             };
         }
         if crate::store::layout::is_manifest(file) {
-            return match ProjectFolderStore::open(file).and_then(|f| f.load()) {
+            // An index reads the folder only: it writes no open cache (`ProjectFolder::peek`).
+            return match ProjectFolderStore::open(file).and_then(|f| f.peek()) {
                 Ok(Loaded { project: prj, conversion: conv, .. }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
                 Err(error) => failed(error),
             };

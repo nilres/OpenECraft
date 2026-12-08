@@ -346,6 +346,12 @@ pub struct ProjectFolder {
     pub(crate) cache: CacheFor,
 }
 
+#[cfg(test)]
+thread_local! {
+    /// The cache of the folders a unit test opens on its thread ([`CacheFor::opened`]).
+    pub(crate) static OPENED_CACHE: std::cell::RefCell<CacheFor> = const { std::cell::RefCell::new(CacheFor::None) };
+}
+
 /// Whose open cache a folder reads and writes (`store::cache`).
 #[derive(Clone, Debug)]
 pub(crate) enum CacheFor {
@@ -360,6 +366,16 @@ pub(crate) enum CacheFor {
 }
 
 impl CacheFor {
+    /// The cache of a folder opened from its manifest: the installed user's with this build.
+    /// In the unit tests of this crate, which run beside the test that installs a record with
+    /// a secret (`store::cache`), the one of [`OPENED_CACHE`]: none unless the test gives one.
+    fn opened() -> CacheFor {
+        #[cfg(test)]
+        return OPENED_CACHE.with(|cache| cache.borrow().clone());
+        #[cfg(not(test))]
+        CacheFor::Installed(cache::build_id())
+    }
+
     fn context(&self) -> Option<Context> {
         match self {
             CacheFor::None => None,
@@ -427,7 +443,7 @@ impl ProjectFolder {
         if data.layout > FOLDER_LAYOUT || data.layout == DB_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
-        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: CacheFor::Installed(cache::build_id()) })
+        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: CacheFor::opened() })
     }
 
     /// The manifest on disk: none when there is none, an error when it is damaged or
@@ -506,6 +522,11 @@ impl ProjectFolder {
     fn read_cached(&self, write: bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let Some(ctx) = self.cache.context() else { return Ok((self.read(None)?.0, Opened::Files)) };
+        // A folder of an older layout has no cache: its open writes nothing, the first save
+        // makes it of this layout.
+        if self.manifest.layout != FOLDER_LAYOUT {
+            return Ok((self.read(None)?.0, Opened::Files));
+        }
         let ctx = &ctx;
         let miss = match self.cached(ctx, write) {
             Ok(hit) => {
@@ -518,13 +539,22 @@ impl ProjectFolder {
         if !write {
             return Ok((self.read(None)?.0, Opened::Files));
         }
-        let taken = cache::clock(fs, dir);
-        let ((mut loaded, seen), apart) = self.read(taken)?;
-        let written = match taken {
+        let clock = cache::clock(fs, dir);
+        // `.cache/` made for this open goes again when the open writes no cache.
+        let unmake = || {
+            if clock.is_some_and(|(_, made)| made) {
+                cache::unmake(fs, dir);
+            }
+        };
+        let ((mut loaded, seen), apart) = self.read(clock.map(|(taken, _)| taken)).inspect_err(|_| unmake())?;
+        let written = match clock {
             Some(_) if apart && !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, &mut loaded.project, &seen),
             _ => Ok(false),
         };
         cache::log(dir, &format!("written: {written:?}"));
+        if written != Ok(true) {
+            unmake();
+        }
         Ok(((loaded, seen), if written == Ok(true) { Opened::Written } else { Opened::Files }))
     }
 
@@ -534,11 +564,8 @@ impl ProjectFolder {
     /// stamps in the cache, so the next open need not hash them.
     fn cached(&self, ctx: &Context, write: bool) -> Result<(Loaded, Seen), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        if self.manifest.layout != FOLDER_LAYOUT {
-            return Err("the folder is of another layout".into());
-        }
         let cached = cache::read(fs, dir, ctx, FOLDER_LAYOUT)?;
-        let taken = if write { cache::clock(fs, dir) } else { None };
+        let taken = if write { cache::clock(fs, dir).map(|(taken, _)| taken) } else { None };
         let listed = listed_files(fs, dir)?;
         let now = stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true)?;
         let documents = format!("{DOCUMENTS}/");
@@ -606,6 +633,8 @@ impl ProjectFolder {
         };
         library::restore(&mut files, &items).map_err(name_damaged)?;
         let wanted: BTreeSet<String> = files.values().flat_map(|content| storage::named_embedded(content)).collect();
+        // The open cache reads embedded files only by the names this version gives them.
+        let named_as_now = wanted.iter().all(|path| storage::is_embedded_name(&path[EMBEDDED.len()..]));
         for path in wanted {
             let name = &path[EMBEDDED.len()..];
             // A missing file is reported by the reader (`storage::join`).
@@ -615,7 +644,7 @@ impl ProjectFolder {
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        let fit = taken.is_some() && storage::sections::fit(&files, &project);
+        let fit = taken.is_some() && named_as_now && storage::sections::fit(&files, &project);
         Ok(((Loaded { project, conversion, changed }, seen), fit))
     }
 
@@ -816,11 +845,15 @@ impl ProjectFolder {
         // The open cache shows the folder as this save left it: not when files of another
         // program stayed, nor a file of the project that could not be removed.
         if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
-            if let Some(taken) = cache::clock(fs, dir) {
+            let clock = cache::clock(fs, dir);
+            if let Some((taken, _)) = clock {
                 restamp(fs, dir, &mut seen, taken);
             }
             let written = self.write_cache(&ctx, &mut prj, &seen);
             cache::log(dir, &format!("written after a save: {written:?}"));
+            if written != Ok(true) && clock.is_some_and(|(_, made)| made) {
+                cache::unmake(fs, dir);
+            }
         }
         remember(self.key(), seen);
         Ok(saved)
@@ -1006,7 +1039,7 @@ impl ProjectFolder {
 
     /// Writes the project as a project file (`.oec`), the exchange and git format.
     pub fn export(&self, file: &Path) -> Result<(), String> {
-        let json = self.load()?.project.to_json();
+        let json = self.peek()?.project.to_json();
         self.fs.write(file, json.as_bytes()).map_err(|e| tr_fmt!("Cannot write {}: {}", file.display(), io_error(&e)))
     }
 }

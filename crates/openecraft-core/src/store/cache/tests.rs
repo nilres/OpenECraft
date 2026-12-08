@@ -3,7 +3,7 @@ use crate::document::Document;
 use crate::fsys::{Entry, Fs, MemoryFs, Stat};
 use crate::model::{Page, PageKind, Shape};
 use crate::sample::{demo_project, EXAMPLES};
-use crate::store::layout::{CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT};
+use crate::store::layout::{CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT, OPENED_CACHE};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -402,8 +402,15 @@ fn an_open_changes_no_file_git_tracks_and_the_cache_ignores_itself() {
 }
 
 #[test]
-fn a_build_id_is_set_or_none() {
-    assert_eq!(build_id(), option_env!("OPENECRAFT_BUILD_ID").filter(|id| !id.trim().is_empty()));
+fn an_empty_build_id_is_none() {
+    assert_eq!(build_id_of(None), None);
+    assert_eq!(build_id_of(Some("")), None);
+    assert_eq!(build_id_of(Some("  ")), None);
+    assert_eq!(build_id_of(Some("abc")), Some("abc"));
+}
+
+#[test]
+fn the_key_is_the_users_and_never_printed() {
     assert_ne!(Context::new(b"a", "b").key, Context::new(b"c", "b").key);
     assert!(!format!("{:?}", ctx()).contains("key"), "the key is never printed");
 }
@@ -501,6 +508,135 @@ fn pages_held_in_the_index_write_no_cache() {
 }
 
 #[test]
+fn a_folder_of_an_older_layout_gets_no_cache() {
+    let fs: Fs = MemoryFs::shared();
+    folder_at(&fs, MANIFEST, &demo_project());
+    let mut manifest: serde_json::Value = serde_json::from_slice(&fs.read(Path::new(MANIFEST)).unwrap()).unwrap();
+    manifest["layout"] = (FOLDER_LAYOUT - 1).into();
+    fs.write(Path::new(MANIFEST), manifest.to_string().as_bytes()).unwrap();
+    let folder = with_cache(&ProjectFolder::open_in(&fs, Path::new(MANIFEST)).unwrap(), Some(ctx()));
+    for _ in 0..2 {
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Files);
+        assert!(!fs.exists(&dir().join(DIR)), "an open of an older layout writes nothing");
+    }
+}
+
+/// Renames the embedded file of the document page of `with_document` in the folder by
+/// `rename` and gives it the content `content`, the drawing naming it as renamed.
+fn change_document(fs: &Fs, rename: fn(&str) -> String, content: Option<&[u8]>) {
+    let document = fs.list(&dir().join("documents")).unwrap().remove(0);
+    let name = rename(&document.name);
+    let bytes = content.map_or_else(|| fs.read(&document.path).unwrap(), <[u8]>::to_vec);
+    fs.remove_file(&document.path).unwrap();
+    fs.write(&dir().join("documents").join(&name), &bytes).unwrap();
+    for page in fs.list(&dir().join("pages")).unwrap() {
+        let text = String::from_utf8(fs.read(&page.path).unwrap()).unwrap();
+        if text.contains(&document.name) {
+            fs.write(&page.path, text.replace(&document.name, &name).as_bytes()).unwrap();
+        }
+    }
+}
+
+#[test]
+fn a_document_under_a_name_of_another_version_opens_without_a_cache() {
+    // A drawn document whose file has an extension in capitals: the cache would not read it.
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &with_document());
+    change_document(&fs, |name| name.replace(".pdf", ".PDF"), None);
+    for _ in 0..2 {
+        let (loaded, opened) = folder.open_project(true).unwrap();
+        assert_eq!(loaded.project.pages.last().unwrap().document.as_ref().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
+        assert_eq!(opened, Opened::Files);
+        assert!(!fs.exists(&dir().join(DIR)), "no `.cache/` for a cache not written");
+    }
+    // A document of the project data whose file holds another content than its name says:
+    // its section would name it by its content.
+    let mut prj = demo_project();
+    prj.info.logo = Some(crate::model::forms::Picture { file: Document::new("logo.png", b"logo"), px: [1, 1] });
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    change_document(&fs, str::to_string, Some(b"other logo"));
+    for _ in 0..2 {
+        let (loaded, opened) = folder.open_project(true).unwrap();
+        assert_eq!(loaded.project.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"other logo");
+        assert_eq!(opened, Opened::Files);
+        assert!(!fs.exists(&dir().join(DIR)));
+    }
+}
+
+#[test]
+fn the_cache_never_writes_through_a_link_in_the_folder() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    // Links where the cache writes its temporary files and its clock.
+    fs.create_dir_all(&dir().join(DIR)).unwrap();
+    let victims: Vec<PathBuf> = (0..3).map(|n| PathBuf::from(format!("/mem/victim{n}"))).collect();
+    let planted = [stamps::CLOCK.to_string(), ".gitignore.tmp".into(), format!("{}.tmp", Path::new(&ctx().file()).file_name().unwrap().to_string_lossy())];
+    for (victim, name) in victims.iter().zip(&planted) {
+        fs.write(victim, b"not of the project").unwrap();
+        memory.link(&dir().join(DIR).join(name), victim).unwrap();
+    }
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    folder.save(&demo_project()).unwrap();
+    for victim in &victims {
+        assert_eq!(fs.read(victim).unwrap(), b"not of the project");
+    }
+    // `.cache` itself a link: no cache.
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let elsewhere = Path::new("/mem/elsewhere");
+    fs.create_dir_all(elsewhere).unwrap();
+    memory.link(&dir().join(DIR), elsewhere).unwrap();
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Files);
+    folder.save(&demo_project()).unwrap();
+    assert_eq!(fs.list(elsewhere).unwrap().len(), 0);
+}
+
+/// The manifest of the project folder `dir` on the disk.
+fn manifest_in(dir: &Path) -> PathBuf {
+    std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path()).find(|p| p.extension().is_some_and(|e| e == "oecproj")).unwrap()
+}
+
+/// The files below `dir` on the disk.
+fn files_below(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            files.extend(files_below(&path));
+        } else {
+            files.push(path);
+        }
+    }
+    files.sort();
+    files
+}
+
+#[test]
+fn tools_that_only_read_a_folder_write_no_cache() {
+    let dir = std::env::temp_dir().join(format!("openecraft-cache-{}-read-only", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    let manifest = manifest_in(&dir.join("plant"));
+    let before = files_below(&dir.join("plant"));
+    OPENED_CACHE.with(|cache| *cache.borrow_mut() = CacheFor::Given(ctx()));
+    let entry = crate::projects::Entry::load(&manifest.to_string_lossy(), None);
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    folder.export(&dir.join("plant.oec")).unwrap();
+    let after = files_below(&dir.join("plant"));
+    folder.load().unwrap();
+    let loaded = files_below(&dir.join("plant"));
+    OPENED_CACHE.with(|cache| *cache.borrow_mut() = CacheFor::None);
+    let _ = std::fs::remove_dir_all(&dir);
+    assert_eq!(entry.error, "");
+    assert_eq!(after, before, "an index entry and an export read the folder only");
+    assert!(loaded.len() > before.len(), "an open writes the cache");
+}
+
+#[test]
 fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
     // `recognise` opens the folder while it holds the computer's record: the cache context is
     // looked up when the project is read, never when the folder is opened.
@@ -508,7 +644,7 @@ fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
     let dir = std::env::temp_dir().join(format!("openecraft-cache-{}-record", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
-    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().map(|e| e.unwrap().path()).find(|p| p.extension().is_some_and(|e| e == "oecproj")).unwrap();
+    let manifest = manifest_in(&dir.join("plant"));
     let (done, wait) = std::sync::mpsc::channel();
     let opening = manifest.clone();
     std::thread::spawn(move || {
@@ -518,7 +654,8 @@ fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
         let _ = done.send((place, folder.open_project(true).map(|(_, opened)| opened)));
     });
     let outcome = wait.recv_timeout(std::time::Duration::from_secs(120));
-    // A record without a store again: no other test gets a cache.
+    // A record without a store again. The folders the other tests open have no cache
+    // meanwhile either (`layout::OPENED_CACHE`).
     working_copy::install(working_copy::Computer::new(|| 7), None);
     let (place, opened) = outcome.expect("recognise and the open finish");
     assert_eq!(place, working_copy::Place::Known);
