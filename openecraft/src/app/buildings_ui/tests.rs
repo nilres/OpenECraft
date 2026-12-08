@@ -3,6 +3,8 @@ use super::*;
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::model::Project;
+use openecraft_core::panel::{floorplan, FloorPlan};
+use openecraft_panes::app::floor_plan_ui::{plan_edit, FloorPlanUi, Pick};
 
 /// The office building of the examples: a building with levels, a stair, a gable roof
 /// with roof windows and a PV array, earth electrodes and lightning protection.
@@ -36,10 +38,16 @@ fn array(session: &Session) -> ArrayAt {
     ArrayAt { roof: Some(roof), array: At::new(0, a.id) }
 }
 
-/// Draws the pane once with no input.
+/// A frame of input in which the pointer moves (nothing clicked or typed): the pane and
+/// the windows compare what they drew.
+fn input() -> egui::RawInput {
+    egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), events: vec![egui::Event::PointerMoved(egui::pos2(1190.0, 890.0))], ..Default::default() }
+}
+
+/// Draws the pane once, the pointer moving.
 fn draw(session: &mut Session, plugins: &Plugins, st: &mut BuildingsUi) {
     let ctx = egui::Context::default();
-    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| {
+    ctx.run_ui(input(), |ui| {
         buildings_pane(session, plugins, st, ui, None);
     })
     .drop_without_applying_deltas();
@@ -223,6 +231,11 @@ fn a_refused_step_changes_nothing_and_keeps_the_pane() {
     plugins.set_enabled("buildings", false);
     let rev = s.history.rev;
     assert_eq!(buildings_step(&mut s, &plugins, Step::AddBuilding), Err(plugin_off().to_string()));
+    let level = level_of(&s, b);
+    let plan = Some(Box::new(FloorPlan::default()));
+    for step in [Step::AddLevel { building: b, basement: false }, Step::RemoveRoof(roof(&s)), Step::AddElectrode(b, panel::ElectrodeKind::Rod), Step::FloorPlan { level, plan, command: "put_floor_plan" }] {
+        assert_eq!(buildings_step(&mut s, &plugins, step), Err(plugin_off().to_string()));
+    }
     run_step(&mut s, &plugins, &mut st, Step::AddBuilding);
     assert_eq!(st.status, plugin_off());
     assert_eq!(st.sel, b.row);
@@ -234,11 +247,54 @@ fn a_refused_step_changes_nothing_and_keeps_the_pane() {
 fn a_floor_plan_step_refused_keeps_the_pages_of_the_file() {
     let mut st = BuildingsUi::default();
     st.floor.pending = Some((7, "plan.pdf".into(), Vec::new()));
-    st.floor.done("put_floor_plan", Err("refused".into()));
+    st.floor.done("put_floor_plan", 7, Err("refused".into()));
     assert!(st.floor.pending.is_some());
     assert_eq!(st.floor.status, "refused");
-    st.floor.done("put_floor_plan", Ok("put".into()));
+    st.floor.done("put_floor_plan", 7, Ok("put".into()));
     assert!(st.floor.pending.is_none());
+}
+
+#[test]
+fn a_floor_plan_put_under_another_level_keeps_the_pages_waiting() {
+    let plugins = plugins();
+    let mut s = office();
+    let b = house(&s);
+    let levels: Vec<u64> = s.prj.layout.buildings[b.row].levels.iter().map(|l| l.id).collect();
+    let mut floor = FloorPlanUi { pending: Some((levels[0], "plan.pdf".into(), Vec::new())), ..Default::default() };
+    let sheet = openecraft_scan::Sheet { img: openecraft_core::raster::Gray { w: 2, h: 2, px: vec![255; 4] }, paper: 0.1 };
+    let rev = s.history.rev;
+    floor.read(&mut s, &plugins, levels[1], "plan.png".into(), vec![sheet]);
+    assert_eq!(s.history.rev, rev + 1);
+    assert!(floorplan::plan_of(&s.prj.layout, levels[1]).is_some());
+    assert_eq!(floor.pending.as_ref().map(|p| p.0), Some(levels[0]));
+}
+
+#[test]
+fn set_scale_with_the_same_scale_ends_the_measuring() {
+    let plugins = plugins();
+    let mut s = office();
+    let b = house(&s);
+    let level = level_of(&s, b);
+    let sheet = openecraft_scan::Sheet { img: openecraft_core::raster::Gray { w: 2, h: 2, px: vec![255; 4] }, paper: 0.1 };
+    let mut st = BuildingsUi::default();
+    st.floor.read(&mut s, &plugins, level, "plan.png".into(), vec![sheet]);
+    let fp = floorplan::plan_of(&s.prj.layout, level).unwrap().clone();
+    st.floor.pick = Pick::Calibrate;
+    st.floor.points = vec![[0.0, 0.0], [1.0, 0.0]];
+    let (mut steps, mut changes) = (Vec::new(), Vec::new());
+    plan_edit(level, &fp, &fp, Some("calibrate_floor_plan"), &mut steps, &mut changes);
+    assert_eq!((steps.len(), changes.len()), (1, 0));
+    let rev = s.history.rev;
+    for step in steps {
+        run_step(&mut s, &plugins, &mut st, step);
+    }
+    assert_eq!(st.floor.pick, Pick::None);
+    assert!(st.floor.points.is_empty());
+    assert_eq!(s.history.rev, rev, "nothing changed");
+    // Typing the same value is nothing at all.
+    let (mut steps, mut changes) = (Vec::new(), Vec::new());
+    plan_edit(level, &fp, &fp, None, &mut steps, &mut changes);
+    assert!(steps.is_empty() && changes.is_empty());
 }
 
 #[test]
@@ -265,33 +321,93 @@ fn a_value_that_is_not_a_number_stays_editable() {
     draw_all(&mut s, &plugins);
 }
 
+fn app(prj: Project) -> (egui::Context, App) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(prj, None);
+    (ctx, app)
+}
+
 #[test]
 fn the_properties_windows_shown_with_no_change_write_nothing() {
+    use openecraft_core::panel::lightning::Owner;
     for nan in [false, true] {
-        let mut s = office();
+        let mut prj = project(&office());
+        let s = Session::new(prj.clone(), None);
         let r = roof(&s);
+        let bi = r.building.row;
         if nan {
-            let mut site = site_of(&s.prj.layout);
-            site.buildings[r.building.row].roofs[0].pitch = f32::NAN;
-            open_site(&mut s, site, Vec::new()).unwrap();
-            s.commit(true);
+            prj.layout.buildings[bi].roofs[0].pitch = f32::NAN;
         }
-        let rev = s.history.rev;
-        for _ in 0..2 {
-            let b = s.prj.layout.buildings[r.building.row].clone();
-            let was = b.roofs[0].clone();
-            let mut roof = was.clone();
-            checked_if_changed(&mut roof, &was, roofs::checked_roof);
-            open_edit(&mut s, |l| l.buildings[r.building.row].roofs[0] = roof).unwrap();
-            let array = b.roofs[0].solar[0].clone();
-            open_edit(&mut s, |l| l.buildings[r.building.row].roofs[0].solar[0] = array).unwrap();
-            let mut e = b.electrodes[0].clone();
-            checked_if_changed(&mut e, &b.electrodes[0], earthing::checked);
-            let mut building = b.clone();
-            building.electrodes[0] = e;
-            open_edit(&mut s, |l| l.buildings[r.building.row] = building).unwrap();
-            assert!(!s.has_open_ops(), "nan {nan}");
+        let (ctx, mut app) = app(prj);
+        let b = &app.session.prj.layout.buildings[bi];
+        let (array, electrode, rod) = (b.roofs[0].solar[0].id, b.electrodes[0].id, b.lightning.as_ref().unwrap().rods[0].id);
+        let rev = app.session.history.rev;
+        for pick in 0..5 {
+            app.panel_ui.selected_array = (pick == 0).then_some(array);
+            app.panel_ui.selected_roof = (pick == 1).then_some(crate::panel_ui::RoofTarget { building: bi, roof: r.roof.id, at: [0.0, 0.0] });
+            app.panel_ui.selected_earthing = match pick {
+                2 => Some((bi, Owner::Electrode(electrode))),
+                3 => Some((bi, Owner::Lightning)),
+                4 => Some((bi, Owner::AirRod(rod))),
+                _ => None,
+            };
+            for _ in 0..2 {
+                ctx.run_ui(input(), |ui| {
+                    let ctx = ui.ctx().clone();
+                    app.pv_properties(&ctx);
+                    app.roof_properties(ui);
+                    app.earthing_properties(&ctx);
+                })
+                .drop_without_applying_deltas();
+                assert!(!app.session.has_open_ops(), "window {pick}, nan {nan}");
+            }
+            let shown = [app.panel_ui.selected_array.is_some(), app.panel_ui.selected_roof.is_some(), app.panel_ui.selected_earthing.is_some()];
+            assert!(shown.iter().any(|s| *s), "window {pick} stays open");
+            assert!(app.panel_ui.status.is_empty(), "{}", app.panel_ui.status);
         }
-        assert_eq!(s.history.rev, rev, "nan {nan}");
+        assert_eq!(app.session.history.rev, rev, "nan {nan}");
+    }
+}
+
+#[test]
+fn a_room_that_is_not_a_number_wide_leaves_the_buildings_editable() {
+    let plugins = plugins();
+    let mut prj = project(&office());
+    prj.layout.enclosures[0].width = f32::NAN;
+    let mut s = Session::new(prj, None);
+    let b = house(&s);
+    let rev = s.history.rev;
+    buildings_step(&mut s, &plugins, Step::AddLevel { building: b, basement: false }).unwrap();
+    let mut site = site_of(&s.prj.layout);
+    site.buildings[b.row].description = "Office".into();
+    open_site(&mut s, site, Vec::new()).unwrap();
+    s.commit(true);
+    assert_eq!(s.history.rev, rev + 2);
+    assert_eq!(s.prj.layout.buildings[b.row].description, "Office");
+    draw_all(&mut s, &plugins);
+}
+
+#[test]
+fn new_building_of_the_navigator_runs_the_command_of_the_plugin() {
+    for on in [true, false] {
+        let (ctx, mut app) = app(project(&office()));
+        app.plugins.set_enabled("buildings", on);
+        let (before, rev) = (project(&app.session), app.session.history.rev);
+        app.panel_ui.new_building = true;
+        ctx.run_ui(input(), |ui| app.layout_spaces_pane(ui)).drop_without_applying_deltas();
+        assert!(!app.panel_ui.new_building);
+        assert!(app.panel_ui.buildings_off != on);
+        if on {
+            assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+            assert_eq!(app.session.history.log().entries().last().map(|e| e.txn.command.to_string()), Some("add_building".to_string()));
+            assert_eq!(app.session.prj.layout.buildings.len(), before.layout.buildings.len() + 1);
+            app.session.undo();
+            assert_eq!(project(&app.session), before);
+        } else {
+            assert_eq!(app.panel_ui.status, plugin_off());
+            assert_eq!(app.session.history.rev, rev);
+            assert_eq!(project(&app.session), before);
+        }
     }
 }

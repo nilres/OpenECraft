@@ -124,6 +124,18 @@ fn buildings_with_a_value_that_is_not_a_number_are_no_change() {
 }
 
 #[test]
+fn a_layout_with_a_room_that_is_not_a_number_wide_is_no_change() {
+    let mut a = Project::default();
+    a.layout.enclosures.push(crate::model::panel::Enclosure { width: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    assert!(FieldValue::layout(b.layout.clone()).is_in(&a));
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    let mut c = a.clone();
+    c.layout.enclosures[0].height += 1.0;
+    assert!(!c.layout.same(&a.layout));
+}
+
+#[test]
 fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
     let mut a = Project::default();
     a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, ..Default::default() });

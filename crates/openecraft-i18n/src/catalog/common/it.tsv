@@ -415,7 +415,10 @@ No scenario named {}	Nessuno scenario denominato {}
 No segment {}	Nessun segmento {}
 No station {}	Nessuna stazione {}
 No such PV array	Campo fotovoltaico inesistente
+No such building	Edificio inesistente
+No such level	Piano inesistente
 No such page	Pagina inesistente
+No such roof	Tetto inesistente
 No such section	Sezione inesistente
 No symbol with id {}	Nessun simbolo con ID {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}

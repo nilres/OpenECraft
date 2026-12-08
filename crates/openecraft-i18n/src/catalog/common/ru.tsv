@@ -415,7 +415,10 @@ No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
 No station {}	Нет станции {}
 No such PV array	Нет такого фотоэлектрического поля
+No such building	Нет такого здания
+No such level	Нет такого уровня
 No such page	Такого листа нет
+No such roof	Нет такой крыши
 No such section	Нет такого раздела
 No symbol with id {}	Нет символа с ID {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}

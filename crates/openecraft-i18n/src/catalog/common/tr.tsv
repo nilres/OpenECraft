@@ -415,7 +415,10 @@ No scenario named {}	{} adlı senaryo yok
 No segment {}	{} segmenti yok
 No station {}	{} istasyonu yok
 No such PV array	Böyle bir PV dizisi yok
+No such building	Böyle bir bina yok
+No such level	Böyle bir kat yok
 No such page	Böyle bir sayfa yok
+No such roof	Böyle bir çatı yok
 No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok

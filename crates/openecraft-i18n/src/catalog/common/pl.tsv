@@ -419,7 +419,10 @@ No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
 No such PV array	Brak takiej instalacji PV
+No such building	Brak takiego budynku
+No such level	Brak takiej kondygnacji
 No such page	Taka strona nie istnieje
+No such roof	Brak takiego dachu
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}

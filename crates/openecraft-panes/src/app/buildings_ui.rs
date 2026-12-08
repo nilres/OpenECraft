@@ -17,7 +17,7 @@ use crate::panel_ui::SiteTool;
 use crate::session::Session;
 use egui::RichText;
 use openecraft_api::Plugins;
-use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::installation as inst;
 use openecraft_core::model::{PageKind, Project};
 use openecraft_core::parts::vec3;
@@ -284,9 +284,15 @@ pub struct Done {
     pub note: String,
 }
 
-/// Why a new building is unavailable.
+/// Why the buildings cannot be changed.
 pub fn plugin_off() -> &'static str {
     tr("The plugin Buildings is switched off")
+}
+
+/// Whether the buildings plugin is switched on: what the pane changes besides the
+/// installation is what its commands do.
+pub fn buildings_on(plugins: &Plugins) -> bool {
+    plugins.command("add_building").is_some()
 }
 
 /// Runs the click `step` as one undo step, an edit still open committed first. A step
@@ -295,11 +301,12 @@ pub fn plugin_off() -> &'static str {
 pub fn buildings_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
     let mut done = Done::default();
     let command = step.command();
+    let installation = matches!(step, Step::InstallationPage(_) | Step::WriteCableLengths(_) | Step::PlaceDevice { .. } | Step::PutIn { .. });
+    if !installation && !buildings_on(plugins) {
+        return Err(plugin_off().to_string());
+    }
     match step {
         Step::AddBuilding => {
-            if plugins.command(command).is_none() {
-                return Err(plugin_off().to_string());
-            }
             if session.has_open_ops() {
                 session.commit(true);
             }
@@ -513,7 +520,10 @@ pub fn buildings_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
 /// and shows why.
 pub fn run_step(session: &mut Session, plugins: &Plugins, st: &mut BuildingsUi, step: Step) {
     let command = step.command();
-    let floor = matches!(step, Step::FloorPlan { .. } | Step::MakeRooms { .. });
+    let floor = match &step {
+        Step::FloorPlan { level, .. } | Step::MakeRooms { level, .. } => Some(*level),
+        _ => None,
+    };
     let installation = matches!(step, Step::WriteCableLengths(_) | Step::PlaceDevice { .. } | Step::PutIn { .. });
     let placed = match &step {
         Step::PlaceDevice { circuit, tag, .. } => Some((circuit.clone(), tag.clone())),
@@ -524,8 +534,8 @@ pub fn run_step(session: &mut Session, plugins: &Plugins, st: &mut BuildingsUi, 
         _ => None,
     };
     let result = buildings_step(session, plugins, step);
-    if floor {
-        st.floor.done(command, result.map(|d| d.note));
+    if let Some(level) = floor {
+        st.floor.done(command, level, result.map(|d| d.note));
         return;
     }
     if installation {
@@ -602,28 +612,26 @@ pub fn open_site(session: &mut Session, site: Layout, changes: Vec<Change>) -> R
     if !edited && changes.is_empty() {
         return Ok(());
     }
-    let ops = if changes.is_empty() {
-        let mut after = prj.layout.clone();
-        put_site(&mut after, site);
-        // Made from the project's own field: the op fits.
-        vec![TypedOp::set_field(FieldValue::layout(prj.layout.clone()), FieldValue::layout(after))]
-    } else {
-        let mut next = Project::clone(prj);
-        if edited {
-            put_site(&mut next.layout, site);
-        }
-        for c in changes {
-            match c {
-                Change::Level { building, id, elevation, height } => {
-                    let bi = building_of(&next.layout, building)?;
-                    bld::set_level(&mut next, bi, id, None, elevation, height)?;
-                }
-                Change::Plan(level, plan) => floorplan::set_plan(&mut next, level, Some(*plan))?,
+    // The changes touch the layout only: a project of the layout alone takes them.
+    let mut next = Project { layout: prj.layout.clone(), ..Project::default() };
+    if edited {
+        put_site(&mut next.layout, site);
+    }
+    for c in changes {
+        match c {
+            Change::Level { building, id, elevation, height } => {
+                let bi = building_of(&next.layout, building)?;
+                bld::set_level(&mut next, bi, id, None, elevation, height)?;
             }
+            Change::Plan(level, plan) => floorplan::set_plan(&mut next, level, Some(*plan))?,
         }
-        engine::diff(prj, &next)
-    };
-    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+    }
+    if next.layout.same(&prj.layout) {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::layout(prj.layout.clone()), FieldValue::layout(next.layout));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
 /// The plot, buildings, links and PV design of the project changed by `edit`, as an edit
@@ -653,14 +661,17 @@ pub fn buildings_pane(session: &mut Session, plugins: &Plugins, st: &mut Buildin
     let mut changes = Vec::new();
     let (prj, an): (&Project, _) = (&session.prj, &session.analysis);
     let mut site = site_of(&prj.layout);
-    let can_add = plugins.command("add_building").is_some();
+    let on = buildings_on(plugins);
     ui.horizontal_wrapped(|ui| {
-        let add = ui.add_enabled_ui(can_add, |ui| icons::text_button(ui, Icon::Plus, tr("New building"))).inner;
+        let add = ui.add_enabled_ui(on, |ui| icons::text_button(ui, Icon::Plus, tr("New building"))).inner;
         if add.on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).on_disabled_hover_text(plugin_off()).clicked() {
             steps.push(Step::AddBuilding);
         }
         ui.weak(tr("Rooms stand on the levels of a building; shafts join rooms on different levels, links join the building entries of different buildings."));
     });
+    if !on {
+        ui.colored_label(crate::style::warning(), plugin_off());
+    }
     if !st.status.is_empty() {
         ui.colored_label(crate::style::warning(), st.status.as_str());
     }
@@ -679,50 +690,56 @@ pub fn buildings_pane(session: &mut Session, plugins: &Plugins, st: &mut Buildin
     });
     ui.separator();
     egui::ScrollArea::vertical().id_salt(("bldscroll", st.tab as u8)).auto_shrink([false, false]).show(ui, |ui| {
-        if st.tab == Tab::Site {
-            out.site_tool = plot_section(ui, prj, &mut site, &mut steps).or(ground_section(ui, prj, &mut site, &mut steps));
-            ui.separator();
-            if !prj.layout.buildings.is_empty() {
-                links_section(ui, prj, &mut site, st, &mut steps);
+        // With the plugin switched off the buildings are shown, not changed; the installation stays.
+        ui.add_enabled_ui(on || st.tab == Tab::Installation, |ui| {
+            if st.tab == Tab::Site {
+                out.site_tool = plot_section(ui, prj, &mut site, &mut steps).or(ground_section(ui, prj, &mut site, &mut steps));
                 ui.separator();
-            }
-        }
-        if prj.layout.buildings.is_empty() {
-            ui.weak(tr("No building yet: create one with New building, then put rooms on its levels."));
-            return;
-        }
-        st.sel = st.sel.min(prj.layout.buildings.len() - 1);
-        if st.tab != Tab::Site {
-            ui.horizontal_wrapped(|ui| {
-                for (bi, b) in prj.layout.buildings.iter().enumerate() {
-                    if ui.selectable_label(st.sel == bi, b.name.as_str()).clicked() {
-                        st.sel = bi;
-                        st.level = 0;
-                    }
+                if !prj.layout.buildings.is_empty() {
+                    links_section(ui, prj, &mut site, st, &mut steps);
+                    ui.separator();
                 }
-            });
-            ui.separator();
-        }
-        let b = At::new(st.sel, prj.layout.buildings[st.sel].id);
-        match st.tab {
-            Tab::Site | Tab::FloorPlan | Tab::Installation => {}
-            Tab::Building => {
-                building_section(ui, &mut site, b, &mut steps);
-                ui.separator();
-                levels_section(ui, prj, &mut site, b, &mut steps, &mut changes);
-                ui.separator();
-                shafts_section(ui, prj, &mut site, b, &mut steps);
-                ui.separator();
-                stairs_section(ui, prj, &mut site, st, b, &mut steps);
             }
-            Tab::Roofs => roofs_section(ui, prj, &mut site, st, b, &mut steps),
-            Tab::Earthing => earthing_section(ui, prj, &mut site, b, &mut steps),
-        }
-        ui.separator();
-        out.open_plan = site_plan_section(ui, prj, st, an, folder, &mut out.ref_action, &mut steps, &mut changes);
+            if prj.layout.buildings.is_empty() {
+                ui.weak(tr("No building yet: create one with New building, then put rooms on its levels."));
+                return;
+            }
+            st.sel = st.sel.min(prj.layout.buildings.len() - 1);
+            if st.tab != Tab::Site {
+                ui.horizontal_wrapped(|ui| {
+                    for (bi, b) in prj.layout.buildings.iter().enumerate() {
+                        if ui.selectable_label(st.sel == bi, b.name.as_str()).clicked() {
+                            st.sel = bi;
+                            st.level = 0;
+                        }
+                    }
+                });
+                ui.separator();
+            }
+            let b = At::new(st.sel, prj.layout.buildings[st.sel].id);
+            match st.tab {
+                Tab::Site | Tab::FloorPlan | Tab::Installation => {}
+                Tab::Building => {
+                    building_section(ui, &mut site, b, &mut steps);
+                    ui.separator();
+                    levels_section(ui, prj, &mut site, b, &mut steps, &mut changes);
+                    ui.separator();
+                    shafts_section(ui, prj, &mut site, b, &mut steps);
+                    ui.separator();
+                    stairs_section(ui, prj, &mut site, st, b, &mut steps);
+                }
+                Tab::Roofs => roofs_section(ui, prj, &mut site, st, b, &mut steps),
+                Tab::Earthing => earthing_section(ui, prj, &mut site, b, &mut steps),
+            }
+            ui.separator();
+            out.open_plan = site_plan_section(ui, prj, st, an, folder, &mut out.ref_action, &mut steps, &mut changes);
+        });
     });
-    if let Err(e) = open_site(session, site, changes) {
-        st.status = e;
+    // Without input nothing was typed or dragged: the copy drawn is not compared.
+    if ui.input(|i| !i.events.is_empty()) || !changes.is_empty() {
+        if let Err(e) = open_site(session, site, changes) {
+            st.status = e;
+        }
     }
     for step in steps {
         run_step(session, plugins, st, step);

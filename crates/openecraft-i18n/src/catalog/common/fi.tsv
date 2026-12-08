@@ -415,7 +415,10 @@ No scenario named {}	Ei skenaariota nimeltä {}
 No segment {}	Segmenttiä {} ei ole
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
+No such building	Ei tällaista rakennusta
+No such level	Ei tällaista kerrosta
 No such page	Sivua ei ole
+No such roof	Ei tällaista kattoa
 No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}

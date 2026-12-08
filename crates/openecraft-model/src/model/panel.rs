@@ -2378,46 +2378,27 @@ impl StairKind {
 }
 
 impl Layout {
-    /// Whether `self` and `other` hold the same layout, the plot, buildings, links between them and PV design with a
-    /// value that is not a number too (`==` never finds such a layout equal to itself). Their `Debug` text compares
-    /// them, which gives every float back as it is, `NaN` too; the files of floor plans and drawings under the levels
-    /// compare by their content.
+    /// Whether `self` and `other` hold the same layout, with a value that is not a number too (`==` never finds such
+    /// a layout equal to itself). Their `Debug` text compares them, which gives every float back as it is, `NaN` too;
+    /// the files of floor plans and drawings under the levels compare by their content, not as text.
     pub fn same(&self, other: &Layout) -> bool {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design: _, checks, manufacturing, buildings: _, site_links: _, installation_pages, plot: _ } = self;
-        let rest = *enclosures == other.enclosures
-            && wire_reserve.to_bits() == other.wire_reserve.to_bits()
-            && *ferrules == other.ferrules
-            && *twin_ferrules == other.twin_ferrules
-            && *ferrule_code == other.ferrule_code
-            && *terminations == other.terminations
-            && duct_fill_limit.to_bits() == other.duct_fill_limit.to_bits()
-            && *hardware == other.hardware
-            && *auto_glands == other.auto_glands
-            && *macros == other.macros
-            && *routing == other.routing
-            && *frozen == other.frozen
-            && *controls == other.controls
-            && *laying == other.laying
-            && *checks == other.checks
-            && *manufacturing == other.manufacturing
-            && *installation_pages == other.installation_pages;
         let files = |l: &Layout| -> Vec<super::document::Document> {
             l.buildings.iter().flat_map(|b| &b.levels).flat_map(|lv| lv.plan.iter().map(|p| p.image.clone()).chain(lv.ref_drawings.iter().map(|r| r.file.clone()))).collect()
         };
-        let site = |l: &Layout| {
-            let mut buildings = l.buildings.clone();
-            for lv in buildings.iter_mut().flat_map(|b| &mut b.levels) {
+        let text = |l: &Layout| {
+            let mut l = l.clone();
+            for lv in l.buildings.iter_mut().flat_map(|b| &mut b.levels) {
                 if let Some(p) = &mut lv.plan {
                     p.image = Default::default();
                 }
                 lv.ref_drawings.iter_mut().for_each(|r| r.file = Default::default());
             }
-            format!("{:?}", (&l.plot, buildings, &l.site_links, &l.pv_design))
+            format!("{l:?}")
         };
-        rest && files(self) == files(other) && site(self) == site(other)
+        files(self) == files(other) && text(self) == text(other)
     }
 
     pub fn placed_tags(&self) -> HashSet<&str> {
