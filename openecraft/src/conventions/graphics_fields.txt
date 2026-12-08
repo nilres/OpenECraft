@@ -5,8 +5,6 @@
 # 3.27 / 3.3, PR 7; the reader list in docs/architecture/storage.md). Checked by openecraft/src/conventions/tests.rs; the counts
 # may only fall. One line per file, sorted.
 cli/src/tools/sheets.rs 1
-crates/openecraft-api/src/builtin/common.rs 1
-crates/openecraft-api/src/builtin/pages.rs 1
 crates/openecraft-canvas/src/editor.rs 14
 crates/openecraft-design/src/ops.rs 21
 crates/openecraft-dxf/src/dxf_import.rs 1
