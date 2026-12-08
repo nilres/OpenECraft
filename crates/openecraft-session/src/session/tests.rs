@@ -2295,4 +2295,33 @@ fn a_part_edited_before_a_commit_is_filtered_by_its_text_in_memory() {
     assert!(Arc::ptr_eq(&index, &again), "the disk index is kept for the state");
     let kept: Vec<&str> = again.narrowing(&s.prj.parts).filter_text("dingo", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
     assert!(kept.contains(&number.as_str()), "{kept:?}");
+    let narrowing = s.parts_narrowing().unwrap();
+    let kept: Vec<&str> = narrowing.filter_text("dingo", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+}
+
+#[test]
+fn the_narrowing_of_the_parts_is_kept_until_an_edit_changes_their_searched_text() {
+    let (_dir, manifest) = project_folder("parts-narrowing");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let first = s.parts_narrowing().expect("a folder has an index");
+    // Frames without an edit, or with one outside the searched fields, keep it.
+    assert!(Arc::ptr_eq(&first, &s.parts_narrowing().unwrap()));
+    s.prj.legacy_mut().parts[0].picture = "other".into();
+    assert!(Arc::ptr_eq(&first, &s.parts_narrowing().unwrap()));
+    // An edit of the pane before a commit builds it again.
+    let number = s.prj.parts[0].number.clone();
+    s.prj.legacy_mut().parts[0].description = "Numbat".into();
+    let second = s.parts_narrowing().unwrap();
+    assert!(!Arc::ptr_eq(&first, &second));
+    assert!(second.fits(&s.prj.parts));
+    let kept: Vec<&str> = second.filter_text("numbat", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+    assert!(Arc::ptr_eq(&second, &s.parts_narrowing().unwrap()));
+    // A committed edit (another state) builds it again too.
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    s.commit(true);
+    assert!(!Arc::ptr_eq(&second, &s.parts_narrowing().unwrap()));
+    assert!(Session::new(demo_project(), None).parts_narrowing().is_none(), "no folder, no narrowing");
 }

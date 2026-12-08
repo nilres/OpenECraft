@@ -114,7 +114,12 @@ pub fn resolution<'a>(stats: impl IntoIterator<Item = &'a Stat>) -> Duration {
 /// every check.
 pub fn now(fs: &dyn FileSystem, dir: &Path) -> Option<SystemTime> {
     let path = dir.join(CLOCK);
-    fs.write(&path, b"").ok()?;
+    // Made new, never written through a link another program put there; a file a failed
+    // removal left goes first.
+    if fs.link_target(&path).is_none() {
+        let _ = fs.remove_file(&path);
+    }
+    fs.create_new(&path, b"").ok()?;
     let time = fs.stat(&path).ok().and_then(|s| s.modified);
     let _ = fs.remove_file(&path);
     time

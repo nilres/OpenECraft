@@ -171,7 +171,7 @@ fn an_index_with_wrong_text_for_a_file_is_read_again_when_the_file_changes() {
     entry.stamp.len += 1;
     entry.stamp.hash = "other".into();
     entry.text = "nothing".into();
-    std::fs::write(&file, index.encode()).unwrap();
+    std::fs::write(&file, index.encode().unwrap()).unwrap();
     let (index, refresh) = index_of(&manifest);
     assert!(refresh.read >= 1);
     assert!(index.files[&rel].text.contains("quokka breaker"));
@@ -370,4 +370,73 @@ fn the_cache_folder_ignores_itself_in_git() {
     fs.write(&dir.join(CACHE).join(".gitignore"), b"mine\n").unwrap();
     open(&*fs, &dir).unwrap();
     assert_eq!(fs.read(&dir.join(CACHE).join(".gitignore")).unwrap(), b"mine\n");
+}
+
+#[test]
+fn a_part_that_differs_from_its_file_outside_the_searched_fields_stays_known() {
+    let (manifest, mut prj) = folder("outside-fields");
+    let (index, _) = index_of(&manifest);
+    let known = index.narrowing(&prj.parts).len();
+    // A picture (or a model) is no searched field: the narrowing never looks at it.
+    for p in &mut prj.parts {
+        p.picture = "data:image/png;base64,AAAA".into();
+    }
+    let narrowing = index.narrowing(&prj.parts);
+    assert_eq!(narrowing.len(), known);
+    assert!(narrowing.fits(&prj.parts));
+    assert_same_hits(&index, &prj);
+}
+
+#[test]
+fn a_narrowing_no_longer_fits_parts_whose_searched_text_was_edited() {
+    let (manifest, mut prj) = folder("fits");
+    let (index, _) = index_of(&manifest);
+    let narrowing = index.narrowing(&prj.parts);
+    assert!(narrowing.fits(&prj.parts));
+    prj.parts.iter_mut().find(|p| p.number == "ACME.CB-16").unwrap().picture = "other".into();
+    assert!(narrowing.fits(&prj.parts), "outside the searched fields");
+    prj.parts.iter_mut().find(|p| p.number == "ACME.CB-16").unwrap().description = "Dingo breaker".into();
+    assert!(!narrowing.fits(&prj.parts));
+    // Used anyway, it narrows nothing: the edited part is found.
+    assert!(narrowing.filter_text("dingo", &prj.parts).iter().any(|p| p.number == "ACME.CB-16"));
+    let mut fewer = prj.parts.clone();
+    fewer.pop();
+    assert!(!index.narrowing(&prj.parts).fits(&fewer));
+}
+
+#[test]
+fn a_link_at_the_clock_file_is_not_written_through() {
+    let (memory, fs, dir) = memory_folder();
+    let outside = PathBuf::from("/outside.txt");
+    fs.write(&outside, b"mine").unwrap();
+    fs.create_dir_all(&dir.join(CACHE)).unwrap();
+    let clock = dir.join(CACHE).join(stamps::CLOCK);
+    memory.link(&clock, &outside).unwrap();
+    assert!(open(&*fs, &dir).is_none());
+    assert_eq!(fs.read(&outside).unwrap(), b"mine");
+    assert!(fs.link_target(&clock).is_some(), "the link is left as it was");
+    // A plain file a failed removal left is replaced.
+    let (_, fs, dir) = memory_folder();
+    fs.create_dir_all(&dir.join(CACHE)).unwrap();
+    fs.write(&dir.join(CACHE).join(stamps::CLOCK), b"left").unwrap();
+    assert!(open(&*fs, &dir).is_some());
+    assert!(!fs.exists(&dir.join(CACHE).join(stamps::CLOCK)));
+}
+
+#[test]
+fn a_part_file_changed_before_1970_keeps_the_index() {
+    let (manifest, prj) = folder("before-1970");
+    let dir = manifest.parent().unwrap();
+    let file = walk_listed(&*fsys::native(), &dir.join(library::part_dir())).into_iter().map(|(path, _)| path).find(|path| path.extension().is_some_and(|e| e == "json")).unwrap();
+    let old = std::time::UNIX_EPOCH - Duration::from_secs(10 * 365 * 24 * 3600);
+    std::fs::File::options().write(true).open(&file).unwrap().set_modified(old).unwrap();
+    let (index, refresh) = index_of(&manifest);
+    assert!(refresh.written);
+    assert!(PartsIndex::decode(&std::fs::read(index_file(&manifest)).unwrap()).is_some(), "written, not empty");
+    assert_eq!(index.files.len(), numbers(&index).len());
+    assert_same_hits(&index, &prj);
+    // Its entry has no time, so that file is read again at every refresh; the index stays.
+    assert!(index.files.values().any(|e| e.stamp.modified.is_none()));
+    let (_, refresh) = index_of(&manifest);
+    assert!(!refresh.rebuilt);
 }

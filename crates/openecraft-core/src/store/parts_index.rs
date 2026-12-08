@@ -1,5 +1,5 @@
 //! The search index of the parts of a project folder (roadmap 3.10): `.cache/parts-index.json`,
-//! the number, the hash of the part and the searched text (`Part::text_fields`, in lower case)
+//! the number and the searched text (`Part::text_fields`, in lower case)
 //! of every library file of a part, with the file's stamp (`storage::stamps`).
 //!
 //! - The index is a cache, never the project: it is rebuilt from the part files when it is
@@ -12,8 +12,10 @@
 //! - A search through it ([`Narrowing::search`]) gives the hits of the search without it: the
 //!   index only leaves out parts of the project whose indexed text lacks a word of the query,
 //!   and the query is applied to the rest as before. A part counts as indexed only while the
-//!   part in memory hashes as the file did ([`PartsIndex::narrowing`]): a part edited in memory,
-//!   or whose file another program changed, is always searched.
+//!   searched text of the part in memory is that of its file ([`PartsIndex::narrowing`]): a
+//!   part whose text was edited in memory, or whose file another program changed, is always
+//!   searched. Only the searched fields are compared, never the whole part (its models and
+//!   pictures).
 
 use super::layout::{rel_path, walk_listed, CACHE};
 use crate::fsys::FileSystem;
@@ -24,13 +26,14 @@ use openecraft_parts::{Part, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
+use std::time::UNIX_EPOCH;
 
 /// The index in the project folder, in [`CACHE`].
 pub const FILE: &str = "parts-index.json";
 /// The format named by the header of the index.
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 /// The `.gitignore` the cache folder gets: nothing of it goes into git.
 const IGNORE: &[u8] = b"# OpenECraft: caches, rebuilt when missing
 *
@@ -43,15 +46,13 @@ pub struct Entry {
     pub stamp: Stamp,
     /// The part number written in the file.
     pub number: String,
-    /// The hash of the part ([`record`]).
-    pub record: String,
     /// The fields of [`Part::text_fields`] in lower case, one per line.
     pub text: String,
 }
 
 impl Entry {
     fn of(part: &Part, stamp: Stamp) -> Entry {
-        Entry { stamp, number: part.number.clone(), record: record(part), text: text(part) }
+        Entry { stamp: storable(stamp), number: part.number.clone(), text: text(part) }
     }
 }
 
@@ -61,9 +62,15 @@ pub fn text(part: &Part) -> String {
     part.text_fields().iter().map(|f| f.to_lowercase()).collect::<Vec<_>>().join("\n")
 }
 
-/// The hash of a part as the index compares it with the part in memory.
-pub fn record(part: &Part) -> String {
-    stamps::hash(&serde_json::to_vec(part).unwrap_or_default())
+/// `stamp` as the index can write it: a time before 1970 (which serde cannot write) is left
+/// out, so that file is read again at every refresh instead of the index being lost.
+fn storable(mut stamp: Stamp) -> Stamp {
+    for time in [&mut stamp.modified, &mut stamp.changed, &mut stamp.taken] {
+        if time.is_some_and(|t| t < UNIX_EPOCH) {
+            *time = None;
+        }
+    }
+    stamp
 }
 
 /// The index: the library files of the parts by their path in the folder.
@@ -84,11 +91,11 @@ struct Disk {
     files: BTreeMap<String, Entry>,
 }
 
-/// What the hashes and texts of the entries depend on besides [`TEXT_FIELDS`]: the case tables
-/// of Unicode (`to_lowercase`) and the serialization of a part ([`record`] of an empty one).
+/// What the texts of the entries depend on besides [`TEXT_FIELDS`]: the case tables of
+/// Unicode (`to_lowercase`).
 pub fn build() -> String {
     let (major, minor, update) = char::UNICODE_VERSION;
-    format!("unicode {major}.{minor}.{update}, part {}", &record(&Part::default())[..16])
+    format!("unicode {major}.{minor}.{update}")
 }
 
 /// What [`open`] did to bring the index up to date.
@@ -110,31 +117,35 @@ impl PartsIndex {
         (disk.format == FORMAT && disk.version == VERSION && disk.fields == TEXT_FIELDS && disk.build == build()).then_some(PartsIndex { files: disk.files })
     }
 
-    /// The bytes of the file of the index.
-    pub fn encode(&self) -> Vec<u8> {
+    /// The bytes of the file of the index; none when they cannot be made (then it is not
+    /// written, rather than written empty).
+    pub fn encode(&self) -> Option<Vec<u8>> {
         let disk = Disk { format: FORMAT.into(), version: VERSION, fields: TEXT_FIELDS.map(String::from).to_vec(), build: build(), files: self.files.clone() };
-        serde_json::to_vec(&disk).unwrap_or_default()
+        serde_json::to_vec(&disk).ok()
     }
 
     /// The texts of those parts of the project (`own`) that are as their files were indexed,
     /// by their place in `own`: what a search of `own` narrows by. Each part is compared with
-    /// the entries of its number by its own hash, so a part that shares its number with
-    /// another is judged by its own text. Built for the parts as they are now: build it again
-    /// for parts that changed (it hashes them, reading no file).
+    /// the entries of its number by its own searched text, so a part that shares its number
+    /// with another is judged by its own text. Built for the parts as they are now
+    /// ([`Narrowing::fits`] tells whether it still fits them); it reads no file and looks at
+    /// the searched fields only, never at the models or pictures of a part.
     pub fn narrowing(&self, own: &[Part]) -> Narrowing {
         let mut by_number: HashMap<&str, Vec<&Entry>> = HashMap::new();
         for entry in self.files.values() {
             by_number.entry(&entry.number).or_default().push(entry);
         }
-        let texts = own
-            .iter()
-            .map(|p| {
-                let entries = by_number.get(p.number.as_str())?;
-                let record = record(p);
-                entries.iter().find(|e| e.record == record).map(|e| e.text.clone())
-            })
-            .collect();
-        Narrowing { texts }
+        let mut texts = Vec::with_capacity(own.len());
+        let mut fields = Vec::with_capacity(own.len());
+        for p in own {
+            let known = by_number.get(p.number.as_str()).and_then(|entries| {
+                let text = text(p);
+                entries.iter().any(|e| e.text == text).then_some(text)
+            });
+            fields.push(known.as_ref().map(|_| p.text_fields().map(String::from)));
+            texts.push(known);
+        }
+        Narrowing { texts, fields }
     }
 }
 
@@ -143,9 +154,18 @@ impl PartsIndex {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Narrowing {
     texts: Vec<Option<String>>,
+    /// The searched fields of the known parts as they were built for ([`Narrowing::fits`]).
+    fields: Vec<Option<[String; TEXT_FIELDS.len()]>>,
 }
 
 impl Narrowing {
+    /// Whether it still fits the parts `own`: as many, and every known one with the searched
+    /// fields it was built for. Compares strings only, so a front end can keep it across
+    /// frames and build it again when an edit made it no longer fit.
+    pub fn fits(&self, own: &[Part]) -> bool {
+        own.len() == self.fields.len() && own.iter().zip(&self.fields).all(|(p, fields)| fields.as_ref().is_none_or(|fields| p.text_fields().iter().zip(fields).all(|(a, b)| *a == b.as_str())))
+    }
+
     /// The number of parts known.
     pub fn len(&self) -> usize {
         self.texts.iter().flatten().count()
@@ -159,7 +179,7 @@ impl Narrowing {
     /// those not known and those whose text holds every word. None when it cannot tell (a word
     /// holding a line end, or another list).
     fn narrow<'a>(&self, words: &[String], own: &'a [Part]) -> Option<Vec<&'a Part>> {
-        if words.iter().any(|w| w.contains('\n')) || own.len() != self.texts.len() {
+        if words.iter().any(|w| w.contains('\n')) || !self.fits(own) {
             return None;
         }
         Some(own.iter().zip(&self.texts).filter(|(_, text)| text.as_ref().is_none_or(|text| words.iter().all(|w| text.contains(w.as_str())))).map(|(p, _)| p).collect())
@@ -225,7 +245,7 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
         let stamp = file.stamp(fs, stamps::hash(&content), Some(taken));
         match old.filter(|entry| entry.stamp.hash == stamp.hash) {
             Some(entry) => {
-                index.files.insert(file.name.clone(), Entry { stamp, ..entry.clone() });
+                index.files.insert(file.name.clone(), Entry { stamp: storable(stamp), ..entry.clone() });
             }
             None => {
                 if let Some(part) = library::read_part(&content) {
@@ -235,7 +255,7 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
         }
     }
     if refresh.rebuilt || index != known {
-        refresh.written = write(fs, &path, &index.encode());
+        refresh.written = index.encode().is_some_and(|bytes| write(fs, &path, &bytes));
     }
     Some((index, refresh))
 }
