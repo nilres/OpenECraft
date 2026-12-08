@@ -430,6 +430,13 @@ impl Installed {
         Installed { computer, store, unsaved: false }
     }
 
+    /// The random ID of the computer when its record is kept (none for a record of this
+    /// run alone): a secret of the user, never written into a project, that keys what the
+    /// apps keep beside a project for this user (the open cache, `store::cache`).
+    pub fn secret(&self) -> Option<&str> {
+        self.store.as_ref().map(|_| self.computer.id.as_str()).filter(|id| !id.is_empty())
+    }
+
     /// [`Project::keep_counter`]; the record is written when the counter changed or the
     /// last write failed. An error means the files with the new ids must not be written.
     pub fn keep(&mut self, prj: &Project, project: &str) -> Result<(), String> {
