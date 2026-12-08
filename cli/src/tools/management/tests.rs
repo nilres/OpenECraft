@@ -351,3 +351,21 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert!(dir.join("other.oec").is_file());
     assert!(!dir.join("other.oecz.format0.bak").exists());
 }
+
+#[test]
+fn pages_are_copied_from_another_project_file() {
+    let dir = temp_dir("mgmt-copy-pages");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    std::fs::write(&path, openecraft_core::sample::demo_project().to_json()).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let out = run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": "2", "after": "1" })).unwrap();
+    assert_eq!(out["pages"].as_array().unwrap().len(), 1);
+    assert!(out["objects"].as_u64().unwrap() > 0);
+    assert!(!out["copied_definitions"]["parts"].as_array().unwrap().is_empty());
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages.len(), 2);
+    assert!(!prj.pages[1].symbols.is_empty());
+    assert!(run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": "99" })).is_err());
+}

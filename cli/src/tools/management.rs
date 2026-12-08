@@ -7,7 +7,7 @@ use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
-use openecraft_core::subproject;
+use openecraft_core::{subproject, transfer};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
@@ -115,6 +115,18 @@ pub static TOOLS: &[Tool] = &[
         params: &[param("path", Kind::Str, tr_const!("Subproject file (.oec)"))],
         needs_project: true,
         run: insert_subproject,
+    },
+    Tool {
+        name: "copy_pages_from_project",
+        help: tr_const!("Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks and layers of the same name stay this project's; only those it lacks are copied"),
+        params: &[
+            param("path", Kind::Str, tr_const!("Project file to copy from")),
+            optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
+            optional("structure", Kind::Str, tr_const!("Pages whose structure starts with this, e.g. =A1+CAB1")),
+            optional("after", Kind::Str, tr_const!("Page after which the copies are inserted (default: at the end)")),
+        ],
+        needs_project: true,
+        run: copy_pages_from_project,
     },
 ];
 
@@ -338,6 +350,21 @@ fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let r = subproject::insert(s.legacy_mut()?, &sub, &today())?;
     s.commit();
     Ok(json!({ "name": r.name, "pages_removed": r.pages_removed, "pages_inserted": r.pages_inserted, "devices": r.devices, "parts": r.parts, "renumbered": r.renumbered }))
+}
+
+fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let (from, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
+    let pages = subproject::select_pages(&from, &page_list(a), a.str("structure").unwrap_or_default())?;
+    let prj = s.project()?;
+    let at = match a.str("after").map(str::trim).filter(|n| !n.is_empty()) {
+        Some(n) => openecraft_core::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))? + 1,
+        None => prj.pages.len(),
+    };
+    let r = transfer::copy_pages(&from, &pages, s.legacy_mut()?, at)?;
+    s.commit();
+    let prj = s.project()?;
+    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
+    Ok(json!({ "pages": names, "objects": r.objects.len(), "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers } }))
 }
 
 #[cfg(test)]

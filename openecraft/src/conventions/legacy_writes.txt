@@ -9,7 +9,7 @@ cli/src/tools/config.rs 8
 cli/src/tools/devices.rs 1
 cli/src/tools/integration.rs 3
 cli/src/tools/languages.rs 1
-cli/src/tools/management.rs 2
+cli/src/tools/management.rs 3
 cli/src/tools/pages.rs 2
 cli/src/tools/panel.rs 1
 cli/src/tools/parts.rs 4
