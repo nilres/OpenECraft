@@ -319,7 +319,11 @@ fn the_record_is_readable_by_the_user_alone() {
     let mode = |path: &std::path::Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
     Computer::load(&path).unwrap();
     assert_eq!(mode(&path), 0o600);
-    // A record an older version wrote readable by others is made private at its next write.
+    // A record an older version wrote readable by others is made private when it is read
+    // (`Computer::load`, which `install_file` calls), before it is next written.
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
+    Computer::load(&path).unwrap();
+    assert_eq!(mode(&path), 0o600);
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
     Computer::load(&path).unwrap().save(&path).unwrap();
     assert_eq!(mode(&path), 0o600);
