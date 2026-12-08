@@ -2525,6 +2525,7 @@ The devices do not fit onto the rail	デバイスがレールに収まりませ�
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	シミュレーションのデバイスとその状態、電圧、電流、およびプロジェクトのシナリオ
 The dictionary is empty: collect the texts from the project.	辞書が空です: プロジェクトからテキストを収集してください。
 The disk image could not be opened	ディスクイメージを開けませんでした
+The distance must be a finite number	距離は有限の数値でなければなりません
 The door seen from the front: door devices and cutouts	前面から見た扉: 扉取付機器と切り欠き
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	内側から見た扉 (左右反転): 配線ダクトと扉裏の配線
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）

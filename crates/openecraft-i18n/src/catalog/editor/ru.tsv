@@ -2567,6 +2567,7 @@ The devices do not fit onto the rail	Устройства не помещают�
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
 The disk image could not be opened	Не удалось открыть образ диска
+The distance must be a finite number	Расстояние должно быть конечным числом
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Дверь изнутри (зеркально): кабельные каналы и разводка за дверью
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений

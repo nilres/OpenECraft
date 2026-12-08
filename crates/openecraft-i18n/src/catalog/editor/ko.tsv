@@ -2522,6 +2522,7 @@ The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
 The dictionary is empty: collect the texts from the project.	사전이 비어 있습니다. 프로젝트에서 텍스트를 수집하세요.
 The disk image could not be opened	디스크 이미지를 열 수 없습니다
+The distance must be a finite number	거리는 유한한 숫자여야 합니다
 The door seen from the front: door devices and cutouts	앞에서 본 도어: 도어 장치 및 컷아웃
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	안쪽에서 본 도어(좌우 반전): 케이블 덕트 및 도어 뒤 배선
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)

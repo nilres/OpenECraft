@@ -2568,6 +2568,7 @@ The devices do not fit onto the rail	A készülékek nem férnek el a sínen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei
 The dictionary is empty: collect the texts from the project.	A szótár üres: gyűjtse össze a szövegeket a projektből.
 The disk image could not be opened	A lemezképet nem sikerült megnyitni
+The distance must be a finite number	A távolságnak véges számnak kell lennie
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai

@@ -43,14 +43,12 @@ crates/openecraft-panes/src/app/languages_ui.rs 3
 crates/openecraft-panes/src/app/potentials_ui.rs 1
 crates/openecraft-panes/src/app/report_blocks_ui.rs 3
 crates/openecraft-panes/src/app/requests_ui.rs 3
-crates/openecraft-panes/src/app/singleline_ui.rs 3
 crates/openecraft-panes/src/app/tables_ui.rs 2
 crates/openecraft-panes/src/app/templates_ui.rs 1
 crates/openecraft-panes/src/autosave.rs 1
 crates/openecraft-remote/src/remote.rs 2
 crates/openecraft-session/src/session.rs 9
 openecraft/src/app.rs 3
-openecraft/src/app/arrange_ui.rs 3
 openecraft/src/app/assistant_ui.rs 5
 openecraft/src/app/buildings_ui.rs 6
 openecraft/src/app/cable_rename.rs 1
