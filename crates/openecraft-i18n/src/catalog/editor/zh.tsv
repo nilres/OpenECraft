@@ -49,6 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 尚未在原理图中
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
+A baseline needs a name	基线需要名称
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	基线存储整个项目（页、设备、部件、设置）。发布修订时会存储一个基线。
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
@@ -2513,6 +2514,7 @@ The assistant reads the project and answers; it changes nothing	助手读取项�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	助手会将您的请求、随附内容（页、选择、检查消息）及其工具的结果发送给您选择的 AI 服务。该服务的条款决定如何处理这些内容。
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	助手使用您连接的 AI 服务和您自己的密钥。密钥保存在系统的安全存储中（Windows）或仅在本次会话中保留；绝不会保存在设置或项目中。
 The assistant wants to change the project: {}	助手请求更改项目：{}
+The baselines changed meanwhile	基线在此期间已更改
 The changes are written in English.	更改内容用英文编写。
 The check warns about cable ducts filled above this level	线槽填充率超过此值时检查会发出警告
 The checks keep the distances between classes and let classes overlap as set in Layout checks	检查会保持类别之间的距离，并按“布局检查”中的设置允许类别重叠
@@ -2524,6 +2526,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景
 The dictionary is empty: collect the texts from the project.	词典为空：请从项目中收集文本。
+The differences changed meanwhile	差异在此期间已更改
 The disk image could not be opened	无法打开磁盘映像
 The door seen from the front: door devices and cutouts	从正面看柜门：柜门设备和开孔
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	从内侧看柜门（镜像）：线槽和柜门后的接线
@@ -2616,6 +2619,7 @@ The side of {} is open	{} 的侧面是开放的
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
+The target languages changed meanwhile	目标语言在此期间已更改
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The timing diagram follows this value now	时序图现在跟踪此值

@@ -49,6 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
+A baseline needs a name	Una baseline richiede un nome
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Una baseline salva l'intero progetto (pagine, dispositivi, articoli, impostazioni). Il rilascio di una revisione ne salva una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Una scheda progettata in KiCad come box dispositivo con un punto di connessione per ogni pin dei suoi connettori, dalla sua netlist
 A bug report takes along what the import knows about the file; the file itself is not sent.	Una segnalazione di bug include ciò che l'importazione sa del file; il file stesso non viene inviato.
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	L'assistente leg
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	L'assistente invia le tue richieste, ciò che le accompagna (pagina, selezione, messaggi della verifica) e i risultati dei suoi strumenti al servizio IA scelto. Le condizioni del servizio decidono cosa ne avviene.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows) o solo per questa sessione; mai nelle impostazioni o nel progetto.
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
+The baselines changed meanwhile	Le baseline sono cambiate nel frattempo
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
@@ -2567,6 +2569,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
 The dictionary is empty: collect the texts from the project.	Il dizionario è vuoto: raccogli i testi dal progetto.
+The differences changed meanwhile	Le differenze sono cambiate nel frattempo
 The disk image could not be opened	Impossibile aprire l'immagine disco
 The door seen from the front: door devices and cutouts	La porta vista dal fronte: dispositivi sulla porta e aperture
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	La porta vista dall'interno (specchiata): canaline e cablatura dietro la porta
@@ -2660,6 +2663,7 @@ The side of {} is open	Il lato di {} è aperto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
+The target languages changed meanwhile	Le lingue di destinazione sono cambiate nel frattempo
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Gli articoli morsetto non indicano supporti terminali né coperchi terminali (dati tecnici End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Il testo contiene un errore: correggilo nella scheda Testo per modificarne gli elementi.
 The timing diagram follows this value now	Il diagramma temporale ora segue questo valore

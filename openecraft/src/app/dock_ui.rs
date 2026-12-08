@@ -325,6 +325,9 @@ impl App {
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
                 }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if let Some(pi) = out.jump {
                     self.goto(pi, 0);
                 }
@@ -402,6 +405,9 @@ impl App {
                 }
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
                 }
             }
             T::Configurator => self.config_pane(ui),
