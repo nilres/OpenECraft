@@ -5,7 +5,6 @@
 # entries, the counts may only fall (plans 2-3). One line per file, sorted.
 cli/src/session.rs 4
 cli/src/tools.rs 1
-cli/src/tools/config.rs 8
 cli/src/tools/devices.rs 1
 cli/src/tools/integration.rs 3
 cli/src/tools/languages.rs 1

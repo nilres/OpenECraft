@@ -7,6 +7,7 @@ use crate::vault::Vault;
 use openecraft_core::archive::{self, Conversion};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
+use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
@@ -146,6 +147,37 @@ impl Session {
             h.origin = before;
         }
         Ok(r)
+    }
+
+    /// Makes the copy of the open project `build` returns one undo step named `command`, made of the typed ops of what it
+    /// changed (`engine::diff`) with the ids of new devices (project folders) and of the library items added, removed or
+    /// renamed. When `build` fails nothing changes and the error is given; no change makes no step.
+    pub fn edit_typed<R>(&mut self, command: &str, build: impl FnOnce(&Project) -> Result<(Project, R), String>) -> Result<R, String> {
+        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        let origin = self.origin;
+        let prj = self.project.as_mut().ok_or_else(no_project)?;
+        let (mut next, r) = build(prj)?;
+        if folder {
+            next.sync_device_ids();
+        }
+        if let Some(h) = &mut self.history {
+            next.follow_library_ids(h.committed());
+            let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
+            // Ops found on the committed project fit it.
+            if !ops.is_empty() {
+                let own = std::mem::replace(&mut h.origin, origin);
+                h.track_ops(&next, ops, command);
+                h.origin = own;
+            }
+        }
+        *prj = next;
+        Ok(r)
+    }
+
+    /// The steps done in the log of the history (not their undo and redo), oldest first: where each came from and its name.
+    #[cfg(test)]
+    pub fn steps(&self) -> Vec<(engine::Origin, String)> {
+        self.history.iter().flat_map(|h| h.log().entries()).filter(|e| e.kind == engine::Kind::Do).map(|e| (e.txn.origin, e.txn.command.clone())).collect()
     }
 
     /// The plugins and the open project, for the tools of `openecraft_api::output`;
