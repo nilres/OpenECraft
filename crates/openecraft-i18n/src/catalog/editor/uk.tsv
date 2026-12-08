@@ -2588,6 +2588,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
 The linked file changed since it was read	Пов’язаний файл змінився від часу читання
 The linked file is not found; the embedded copy is drawn	Пов’язаний файл не знайдено; малюється вбудована копія
+The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
@@ -2618,6 +2619,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
 The plugin Check settings is switched off	Плагін «Налаштування перевірки» вимкнено
+The plugin Project management is switched off	Плагін Керування проєктами вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The plugin of wiring is switched off	Плагін монтажу проводів вимкнено

@@ -2589,6 +2589,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
 The linked file changed since it was read	Den tilknyttede fil er ændret, siden den blev læst
 The linked file is not found; the embedded copy is drawn	Den tilknyttede fil findes ikke; den indlejrede kopi tegnes
+The list changed since it was shown; nothing was changed.	Listen er ændret, siden den blev vist; intet er ændret.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
 The lock was refused	Låsen blev afvist
 The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dette område med bevaret billedformat
@@ -2619,6 +2620,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
 The plugin Check settings is switched off	Pluginet Kontrolindstillinger er slået fra
+The plugin Project management is switched off	Pluginet Projektstyring er slået fra
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The plugin of wiring is switched off	Ledningsføringens plugin er slået fra

@@ -2619,6 +2619,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The linked file changed since it was read	Linkitetty tiedosto on muuttunut lukemisen jälkeen
 The linked file is not found; the embedded copy is drawn	Linkitettyä tiedostoa ei löydy; upotettu kopio piirretään
+The list changed since it was shown; nothing was changed.	Luettelo on muuttunut näyttämisen jälkeen; mitään ei muutettu.
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
 The lock was refused	Lukitus evättiin
 The logo is fitted into this area keeping its aspect ratio	Logo sovitetaan tälle alueelle kuvasuhde säilyttäen
@@ -2648,6 +2649,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin Project management is switched off	Projektinhallinnan laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä

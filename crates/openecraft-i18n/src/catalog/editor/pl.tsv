@@ -2590,6 +2590,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
 The linked file changed since it was read	Powiązany plik zmienił się od wczytania
 The linked file is not found; the embedded copy is drawn	Nie znaleziono powiązanego pliku; rysowana jest osadzona kopia
+The list changed since it was shown; nothing was changed.	Lista zmieniła się od czasu wyświetlenia; nic nie zostało zmienione.
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -2620,6 +2621,7 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
 The plugin Check settings is switched off	Wtyczka Ustawienia kontroli jest wyłączona
+The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona

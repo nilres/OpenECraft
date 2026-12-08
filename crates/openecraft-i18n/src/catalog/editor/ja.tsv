@@ -2546,6 +2546,7 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The linked file changed since it was read	リンクされたファイルは読み込み後に変更されました
 The linked file is not found; the embedded copy is drawn	リンクされたファイルが見つかりません。埋め込みコピーを描画します
+The list changed since it was shown; nothing was changed.	表示してからリストが変更されました。何も変更していません。
 The local recovery copy is of {}: your latest changes are not in it yet	ローカル復元コピーは {} のものです: 最新の変更はまだ含まれていません
 The lock was refused	ロックが拒否されました
 The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を保ってこの領域に収まります
@@ -2575,6 +2576,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
+The plugin Project management is switched off	プロジェクト管理のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています

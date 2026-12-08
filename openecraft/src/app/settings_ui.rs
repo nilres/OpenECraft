@@ -78,16 +78,24 @@ impl App {
         use openecraft_core::properties::AcceptProperties;
         ui.strong(tr("Property definitions of inserted macros"));
         let mut accept = self.session.prj.accept_properties_from_macros;
-        for a in AcceptProperties::ALL {
-            let title = match a {
-                AcceptProperties::Ask => tr("Ask"),
-                AcceptProperties::Always => tr("Take over"),
-                AcceptProperties::Never => tr("Do not take over"),
-            };
-            ui.radio_value(&mut accept, a, title);
+        let on = accept_properties_on(&self.plugins);
+        ui.add_enabled_ui(on, |ui| {
+            for a in AcceptProperties::ALL {
+                let title = match a {
+                    AcceptProperties::Ask => tr("Ask"),
+                    AcceptProperties::Always => tr("Take over"),
+                    AcceptProperties::Never => tr("Do not take over"),
+                };
+                ui.radio_value(&mut accept, a, title);
+            }
+        });
+        if !on {
+            ui.weak(management_off());
         }
         if accept != self.session.prj.accept_properties_from_macros {
-            self.session.edit(openecraft_core::engine::Origin::Editor, "set_accept_properties_from_macros", |prj| prj.accept_properties_from_macros = accept);
+            if let Err(e) = set_accept_properties(&mut self.session, &self.plugins, accept) {
+                self.notify(&ui.ctx().clone(), e);
+            }
         }
         ui.separator();
         ui.weak(tr("These settings are edited in their panes:"));
