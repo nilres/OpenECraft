@@ -14,6 +14,7 @@ use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+pub mod cache;
 pub mod conformance;
 pub mod integrity;
 pub mod layout;

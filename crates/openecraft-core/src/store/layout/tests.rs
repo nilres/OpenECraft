@@ -899,6 +899,26 @@ fn a_folder_too_large_to_read_back_gets_no_backup() {
 }
 
 #[test]
+fn the_open_cache_is_in_no_backup_or_archive() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/cache-backup/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = with_document();
+    let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+    folder.cache = Some(Context::new(b"secret", "build"));
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert!(fs.is_file(&dir.join(cache::FILE)));
+    let _ = fs.remove_file(&dir.join(integrity::BACKUP));
+    let backup = folder.backup_archive("2026-12-01", String::new(), zip::MAX_UNPACKED).unwrap();
+    let archive = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    for bytes in [backup, archive] {
+        let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+        assert!(names.iter().any(|n| n.starts_with("pages/")) && !names.iter().any(|n| n.contains(".cache")), "{names:?}");
+    }
+}
+
+#[test]
 fn the_backup_holds_only_the_files_of_the_project() {
     let base = temp_dir("backup-files");
     let dir = base.join("plant");
@@ -957,11 +977,11 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
     edited.pages[0].name.push_str(" (edited)");
     folder.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
-    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/backup.oecz\n");
+    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/.cache/\n/backup.oecz\n");
     // Lines without the leading slash count as well; nothing is added twice.
-    std::fs::write(dir.join(".gitignore"), "journal/\nbackup.oecz\n").unwrap();
+    std::fs::write(dir.join(".gitignore"), "journal/\n.cache/\nbackup.oecz\n").unwrap();
     folder.save(&edited).unwrap();
-    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\nbackup.oecz\n");
+    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\n.cache/\nbackup.oecz\n");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
