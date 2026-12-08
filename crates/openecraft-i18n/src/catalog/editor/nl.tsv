@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	De assistent lee
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	De assistent stuurt uw aanvragen, wat ermee meegaat (pagina, selectie, meldingen van de controle) en de resultaten van zijn tools naar de gekozen AI-dienst. De voorwaarden van die dienst bepalen wat ermee gebeurt.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows) of alleen voor deze sessie; nooit in de instellingen of het project.
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
+The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
@@ -2601,6 +2602,7 @@ The model declined the request.	Het model heeft de aanvraag geweigerd.
 The model gave no answer.	Het model gaf geen antwoord.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	De combinatietoetsen waarmee het wiel zijwaarts verschuift of zoomt, stelt u in onder Combinatietoetsen.
 The modules no string takes yet in series, on the first inverter	De modules die nog geen string neemt, in serie, op de eerste omvormer
+The name is empty or used by another report block	De naam is leeg of wordt door een ander rapportblok gebruikt
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	De naam op de server bestaat uit letters, cijfers, spaties, - _ . (maximaal 64 tekens).
 The names of its pages follow	De namen van de pagina's veranderen mee
 The new features of every version of OpenECraft, one page per version	De nieuwe functies van elke versie van OpenECraft, één pagina per versie
@@ -2608,6 +2610,7 @@ The open project already has your version	Het geopende project heeft je versie a
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Het geopende project heeft wijzigingen die nog niet op de projectserver zijn opgeslagen. Je krijgt de vraag of ze eerst moeten worden opgeslagen; alleen opgeslagen wijzigingen horen bij de kopie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Het geopende project is een lokale herstelkopie van dit project. De wijzigingen ervan staan niet op de projectserver en horen niet bij de kopie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Het geopende project is een lokale herstelkopie. De wijzigingen ervan zijn niet op de projectserver opgeslagen; voordat het gedeelde project opent, beslist u of u ze lokaal opslaat of verwerpt.
+The page has changed	De pagina is gewijzigd
 The page name gets the section number	De paginanaam krijgt het sectienummer
 The page shown goes along with the request	De getoonde pagina gaat mee met de aanvraag
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
@@ -2646,6 +2649,7 @@ The recalculation keeps frozen routes as long as they are still possible	De herb
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	De herstelkopie van de laatste sessie kon niet worden geopend; deze blijft bewaard totdat het geopende project verandert.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Het rapport Totalen kabelgoten en rails (staven) vermeldt ook de rails van de stroomrailsystemen
 The report as tables and report pages	Het rapport als tabellen en rapportpagina's
+The report block has changed	Het rapportblok is gewijzigd
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Het lint met het tabblad Bestand vervangt de menu's; Ctrl+Shift+P vindt elke opdracht.
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde

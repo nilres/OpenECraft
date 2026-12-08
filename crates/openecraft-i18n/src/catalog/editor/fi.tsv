@@ -2586,6 +2586,7 @@ The assistant reads the project and answers; it changes nothing	Avustaja lukee p
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Avustaja lähettää pyyntösi, niiden mukana menevät tiedot (sivu, valinta, tarkistuksen viestit) ja työkalujensa tulokset valitsemallesi tekoälypalvelulle. Palvelun ehdot määräävät, mitä niille tapahtuu.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
+The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Tarkistukset pitävät luokkien väliset etäisyydet ja sallivat luokkien päällekkäisyyden kohdassa Asennustarkistukset asetetulla tavalla
@@ -2631,6 +2632,7 @@ The model declined the request.	Malli kieltäytyi pyynnöstä.
 The model gave no answer.	Malli ei vastannut.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Muokkausnäppäimet, joilla rulla panoroi sivuttain tai zoomaa, asetetaan kohdassa Muokkausnäppäimet.
 The modules no string takes yet in series, on the first inverter	Moduulit, joita mikään merkkijono ei vielä ota, sarjassa, ensimmäiseen vaihtosuuntaajaan
+The name is empty or used by another report block	Nimi on tyhjä tai toinen raporttilohko käyttää sitä
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nimessä palvelimella saa olla kirjaimia, numeroita, välilyöntejä, - _ . (enintään 64 merkkiä).
 The names of its pages follow	Sen sivujen nimet muuttuvat mukana
 The new features of every version of OpenECraft, one page per version	OpenECraftin kunkin version uudet ominaisuudet, yksi sivu versiota kohti
@@ -2638,6 +2640,7 @@ The open project already has your version	Avoimessa projektissa on jo versiosi
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Avoimessa projektissa on muutoksia, joita ei ole vielä tallennettu projektipalvelimelle. Sinulta kysytään, tallennetaanko ne ensin; kopioon kuuluvat vain tallennetut muutokset.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Avoin projekti on tämän projektin paikallinen palautuskopio. Sen muutokset eivät ole projektipalvelimella eivätkä kuulu kopioon.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Avoin projekti on paikallinen palautuskopio. Sen muutoksia ei ole tallennettu projektipalvelimelle; ennen kuin jaettu projekti avautuu, päätät, tallennetaanko ne paikallisesti vai hylätäänkö ne.
+The page has changed	Sivu on muuttunut
 The page name gets the section number	Sivun nimi saa osion numeron
 The page shown goes along with the request	Näytetty sivu lähetetään pyynnön mukana
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sivutyyppi, piirustuskehys, nimiö, rakenne, kuvaus ja koko sisältö tallennetaan.
@@ -2681,6 +2684,7 @@ The recalculation keeps frozen routes as long as they are still possible	Uudelle
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Edellisen istunnon palautuskopiota ei voitu avata; se säilytetään, kunnes avoin projekti muuttuu.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raportti Kourujen ja kiskojen summat (tangot) luettelee myös kokoojakiskojärjestelmien kiskot
 The report as tables and report pages	Raportti taulukkoina ja raporttisivuina
+The report block has changed	Raporttilohko on muuttunut
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Valintanauha Tiedosto-välilehtineen korvaa valikot; Ctrl+Shift+P löytää minkä tahansa komennon.
 The rooms of the level side by side; click the level again for all of the plant	Kerroksen tilat vierekkäin; napsauta kerrosta uudelleen koko laitokselle
 The saved sign-in belongs to a different account. Sign in again.	Tallennettu kirjautuminen kuuluu toiselle tilille. Kirjaudu uudelleen.

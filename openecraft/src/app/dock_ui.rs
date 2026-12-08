@@ -333,6 +333,9 @@ impl App {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);
                 let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if out.import {
                     self.io.open(&ctx, Purpose::ChangeRequests);
                 }

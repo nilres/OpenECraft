@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Az asszisztens o
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Az asszisztens elküldi a kéréseit, a hozzájuk tartozó adatokat (oldal, kijelölés, az ellenőrzés üzenetei) és eszközei eredményeit a választott MI-szolgáltatásnak. Annak feltételei döntik el, mi történik velük.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Az asszisztens az Ön által csatlakoztatott MI-szolgáltatást használja, az Ön saját kulcsával. A kulcsok a rendszer hitelesítőadat-tárolójában (Windows) vagy csak erre a munkamenetre maradnak meg; soha nem a beállításokban vagy a projektben.
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
+The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
@@ -2601,6 +2602,7 @@ The model declined the request.	A modell elutasította a kérést.
 The model gave no answer.	A modell nem adott választ.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	A módosítóbillentyűk, amelyekkel a görgő oldalra mozgat vagy nagyít, a Módosítóbillentyűk részben állíthatók be.
 The modules no string takes yet in series, on the first inverter	A még egy stringhez sem tartozó modulok sorba kötve, az első inverteren
+The name is empty or used by another report block	A név üres, vagy egy másik kimutatásblokk használja
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	A szerveren lévő név betűkből, számjegyekből, szóközökből, - _ . jelekből állhat (legfeljebb 64 karakter).
 The names of its pages follow	Oldalainak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
@@ -2608,6 +2610,7 @@ The open project already has your version	A megnyitott projekt már az Ön vált
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	A megnyitott projektben olyan módosítások vannak, amelyek még nincsenek mentve a projektszerverre. A program megkérdezi, hogy előbb mentse-e őket; csak a mentett módosítások részei a másolatnak.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	A megnyitott projekt ennek a projektnek a helyi helyreállítási másolata. Módosításai nincsenek a projektszerveren, és nem részei a másolatnak.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	A megnyitott projekt helyi helyreállítási másolat. A módosításai nincsenek mentve a projektkiszolgálón; mielőtt a megosztott projekt megnyílik, eldöntheti, hogy helyben menti vagy elveti őket.
+The page has changed	Az oldal megváltozott
 The page name gets the section number	Az oldal neve megkapja a szakasz számát
 The page shown goes along with the request	A megjelenített oldal a kéréssel együtt megy
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
@@ -2645,6 +2648,7 @@ The recalculation keeps frozen routes as long as they are still possible	Az újr
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Az előző munkamenet helyreállítási másolata nem nyitható meg; megmarad, amíg a megnyitott projekt meg nem változik.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	A(z) Csatornák és sínek összesítője (szálak) jelentés a gyűjtősínrendszerek sínjeit is felsorolja
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
+The report block has changed	A kimutatásblokk megváltozott
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A Fájl lappal rendelkező menüszalag felváltja a menüket; a Ctrl+Shift+P bármely parancsot megtalál.
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi

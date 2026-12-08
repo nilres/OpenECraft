@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Asistan projeyi 
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistan isteklerinizi, onlarla birlikte gidenleri (sayfa, seçim, kontrol mesajları) ve araçlarının sonuçlarını seçtiğiniz yapay zeka hizmetine gönderir. Bunlara ne olacağını hizmetin koşulları belirler.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistan, bağladığınız yapay zeka hizmetini kendi anahtarınızla kullanır. Anahtarlar sistemin kimlik bilgisi deposunda (Windows) veya yalnızca bu oturum için tutulur; asla ayarlarda veya projede tutulmaz.
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
+The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
@@ -2601,6 +2602,7 @@ The model declined the request.	Model isteği reddetti.
 The model gave no answer.	Model yanıt vermedi.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Tekerleğin yana kaydırmasını veya yakınlaştırmasını sağlayan değiştiriciler Değiştirici tuşlar altında ayarlanır.
 The modules no string takes yet in series, on the first inverter	Henüz hiçbir dizinin almadığı modüller, seri olarak, ilk invertörde
+The name is empty or used by another report block	Ad boş ya da başka bir rapor bloğu tarafından kullanılıyor
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Sunucudaki ad harf, rakam, boşluk, - _ . içerebilir (en çok 64 karakter).
 The names of its pages follow	Sayfalarının adları da değişir
 The new features of every version of OpenECraft, one page per version	OpenECraft'ın her sürümünün yeni özellikleri, sürüm başına bir sayfa
@@ -2608,6 +2610,7 @@ The open project already has your version	Açık projede zaten sizin sürümün�
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Açık projede henüz proje sunucusuna kaydedilmemiş değişiklikler var. Önce kaydedilip kaydedilmeyeceği sorulur; kopyaya yalnızca kaydedilmiş değişiklikler dahildir.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Açık proje yerel bir kurtarma kopyasıdır. Değişiklikleri proje sunucusuna kaydedilmedi; paylaşılan proje açılmadan önce bunları yerel olarak kaydetmeye veya atmaya siz karar verirsiniz.
+The page has changed	Sayfa değişti
 The page name gets the section number	Sayfa adı bölüm numarasını alır
 The page shown goes along with the request	Gösterilen sayfa istekle birlikte gönderilir
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sayfa tipi, çizim çerçevesi, antet, yapı, açıklama ve tüm içerik kaydedilir.
@@ -2646,6 +2649,7 @@ The recalculation keeps frozen routes as long as they are still possible	Yeniden
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Son oturumun kurtarma kopyası açılamadı; açık proje değişene kadar saklanır.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Kanal ve ray toplamları (çubuklar) raporu bara sistemlerinin baralarını da listeler
 The report as tables and report pages	Rapor tablolar ve rapor sayfaları olarak
+The report block has changed	Rapor bloğu değişti
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Dosya sekmeli şerit menülerin yerini alır; Ctrl+Shift+P her komutu bulur.
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir

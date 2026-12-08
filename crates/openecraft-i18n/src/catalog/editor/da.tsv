@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Assistenten læs
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten sender dine anmodninger, det der følger med dem (side, markering, meddelelser fra kontrollen) og resultaterne af sine værktøjer til den valgte AI-tjeneste. Tjenestens vilkår afgør, hvad der sker med dem.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
+The change request is gone	Ændringsanmodningen findes ikke mere
 The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
@@ -2601,6 +2602,7 @@ The model declined the request.	Modellen afviste anmodningen.
 The model gave no answer.	Modellen gav intet svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikatortasterne, der får hjulet til at panorere sidelæns eller zoome, indstilles under Modifikatortaster.
 The modules no string takes yet in series, on the first inverter	Modulerne, som ingen streng tager endnu, i serie, på den første inverter
+The name is empty or used by another report block	Navnet er tomt eller bruges af en anden rapportblok
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Navnet på serveren består af bogstaver, cifre, mellemrum, - _ . (højst 64 tegn).
 The names of its pages follow	Navnene på dets sider følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
@@ -2608,6 +2610,7 @@ The open project already has your version	Det åbne projekt har allerede din ver
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
+The page has changed	Siden er ændret
 The page name gets the section number	Sidenavnet får afsnitsnummeret
 The page shown goes along with the request	Den viste side følger med anmodningen
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
@@ -2646,6 +2649,7 @@ The recalculation keeps frozen routes as long as they are still possible	Genbere
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Gendannelseskopien fra den sidste session kunne ikke åbnes; den bevares, indtil det åbne projekt ændres.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summer for kabelkanaler og skinner (stænger) medtager også skinnerne i samleskinnesystemerne
 The report as tables and report pages	Rapporten som tabeller og rapportsider
+The report block has changed	Rapportblokken er ændret
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Båndet med fanen Filer erstatter menuerne; Ctrl+Shift+P finder enhver kommando.
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord

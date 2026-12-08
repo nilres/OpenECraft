@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Assistenten läs
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten skickar dina förfrågningar, det som följer med dem (sida, markering, meddelanden från kontrollen) och resultaten av sina verktyg till den valda AI-tjänsten. Tjänstens villkor avgör vad som händer med dem.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten använder den AI-tjänst du ansluter, med din egen nyckel. Nycklar sparas i systemets autentiseringsarkiv (Windows) eller bara för den här sessionen; aldrig i inställningarna eller projektet.
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
+The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check warns about cable ducts filled above this level	Kontrollen varnar för kabelkanaler som är fyllda över den här nivån
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerna håller avstånden mellan klasser och låter klasser överlappa enligt inställningarna i Layoutkontroller
@@ -2601,6 +2602,7 @@ The model declined the request.	Modellen avböjde förfrågan.
 The model gave no answer.	Modellen gav inget svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifieringstangenterna som får hjulet att panorera i sidled eller zooma ställs in under Modifieringstangenter.
 The modules no string takes yet in series, on the first inverter	Modulerna som ingen sträng tar ännu, i serie, på den första växelriktaren
+The name is empty or used by another report block	Namnet är tomt eller används av ett annat rapportblock
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Namnet på servern består av bokstäver, siffror, blanksteg, - _ . (högst 64 tecken).
 The names of its pages follow	Namnen på dess sidor följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
@@ -2608,6 +2610,7 @@ The open project already has your version	Det öppna projektet har redan din ver
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det öppna projektet har ändringar som ännu inte är sparade på projektservern. Du får frågan om de ska sparas först; endast sparade ändringar ingår i kopian.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
+The page has changed	Sidan har ändrats
 The page name gets the section number	Sidnamnet får avsnittsnumret
 The page shown goes along with the request	Den visade sidan följer med förfrågan
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.
@@ -2646,6 +2649,7 @@ The recalculation keeps frozen routes as long as they are still possible	Omberä
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Återställningskopian från den senaste sessionen kunde inte öppnas; den behålls tills det öppna projektet ändras.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summor för kabelkanaler och skenor (stänger) tar även med skenorna i samlingsskenesystemen
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
+The report block has changed	Rapportblocket har ändrats
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord

@@ -2513,6 +2513,7 @@ The assistant reads the project and answers; it changes nothing	アシスタン�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	アシスタントは、リクエスト、それと一緒に送る情報 (ページ、選択、チェックのメッセージ)、ツールの結果を選択した AI サービスに送信します。そのデータがどうなるかはサービスの規約によって決まります。
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	アシスタントは、接続した AI サービスをご自身のキーで使用します。キーはシステムの資格情報ストア (Windows) に保存されるか、このセッションの間だけ保持されます。設定やプロジェクトには保存されません。
 The assistant wants to change the project: {}	アシスタントがプロジェクトを変更しようとしています: {}
+The change request is gone	変更依頼はもうありません
 The changes are written in English.	変更内容は英語で書かれています。
 The check warns about cable ducts filled above this level	この充填率を超えた配線ダクトについてチェックで警告します
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
@@ -2558,6 +2559,7 @@ The model declined the request.	モデルがリクエストを拒否しました
 The model gave no answer.	モデルから回答がありませんでした。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	ホイールで横にパンまたはズームするモディファイアキーは「モディファイアキー」で設定します。
 The modules no string takes yet in series, on the first inverter	まだどのストリングにも属さないモジュールを直列に、最初のインバーターへ
+The name is empty or used by another report block	名前が空か、別のレポートブロックで使われています
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	サーバー上の名前には、文字、数字、スペース、- _ . を使用します (最大 64 文字)。
 The names of its pages follow	そのページの名前も変わります
 The new features of every version of OpenECraft, one page per version	OpenECraft の各バージョンの新機能（バージョンごとに 1 ページ）
@@ -2565,6 +2567,7 @@ The open project already has your version	開いているプロジェクトに�
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	開いているプロジェクトには、まだプロジェクトサーバーに保存されていない変更があります。先に保存するかどうかを確認します。コピーに含まれるのは保存済みの変更だけです。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	開いているプロジェクトは、このプロジェクトのローカル復元コピーです。その変更はプロジェクトサーバーになく、コピーにも含まれません。
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	開いているプロジェクトはローカル復元コピーです。その変更はプロジェクトサーバーに保存されていません。共有プロジェクトを開く前に、ローカルに保存するか破棄するかを決めます。
+The page has changed	ページが変更されました
 The page name gets the section number	ページ名にセクション番号が付きます
 The page shown goes along with the request	表示中のページがリクエストに添付されます
 The page type, plot frame, title block, structure, description and the whole content are saved.	ページタイプ、図枠、表題欄、構造、説明、すべての内容が保存されます。
@@ -2602,6 +2605,7 @@ The recalculation keeps frozen routes as long as they are still possible	再計�
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	前回のセッションの復元コピーを開けませんでした。開いているプロジェクトが変更されるまで保持されます。
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	レポート ダクトとレールの合計 (定尺本数) にブスバーシステムのバーも記載します
 The report as tables and report pages	表とレポートページとしてのレポート
+The report block has changed	レポートブロックが変更されました
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます

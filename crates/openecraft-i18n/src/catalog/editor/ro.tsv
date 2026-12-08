@@ -2556,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Asistentul cite�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistentul trimite cererile dvs., ceea ce le însoțește (pagina, selecția, mesajele verificării) și rezultatele instrumentelor sale către serviciul IA ales. Condițiile acestuia decid ce se întâmplă cu ele.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
+The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
@@ -2601,6 +2602,7 @@ The model declined the request.	Modelul a refuzat cererea.
 The model gave no answer.	Modelul nu a dat niciun răspuns.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Tastele modificatoare cu care rotița deplasează lateral sau mărește se setează la Taste modificatoare.
 The modules no string takes yet in series, on the first inverter	Modulele pe care încă nu le ia niciun șir, în serie, pe primul invertor
+The name is empty or used by another report block	Numele este gol sau este folosit de alt bloc de raport
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Numele de pe server este format din litere, cifre, spații, - _ . (cel mult 64 de caractere).
 The names of its pages follow	Numele paginilor ei se schimbă odată cu ea
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
@@ -2608,6 +2610,7 @@ The open project already has your version	Proiectul deschis are deja versiunea d
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
+The page has changed	Pagina s-a schimbat
 The page name gets the section number	Numele paginii primește numărul secțiunii
 The page shown goes along with the request	Pagina afișată însoțește cererea
 The page type, plot frame, title block, structure, description and the whole content are saved.	Se salvează tipul paginii, chenarul, cartușul, structura, descrierea și întregul conținut.
@@ -2645,6 +2648,7 @@ The recalculation keeps frozen routes as long as they are still possible	Recalcu
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Copia de recuperare a ultimei sesiuni nu a putut fi deschisă; este păstrată până când proiectul deschis se schimbă.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raportul Totaluri canale și șine (bare) listează și barele sistemelor de bare colectoare
 The report as tables and report pages	Raportul ca tabele și pagini de raport
+The report block has changed	Blocul de raport s-a schimbat
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Panglica cu fila Fișier înlocuiește meniurile; Ctrl+Shift+P găsește orice comandă.
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ

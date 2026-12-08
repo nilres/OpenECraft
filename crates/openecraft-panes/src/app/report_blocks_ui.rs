@@ -4,8 +4,9 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
+use super::edit_copy;
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::forms;
 use openecraft_core::model::ReportId;
 use openecraft_core::report_blocks::{self, ReportBlock};
@@ -30,6 +31,16 @@ pub enum Action {
     Output,
 }
 
+/// A click of the pane: one undo step each.
+pub enum Step {
+    /// A new block with the name.
+    Add(String),
+    /// Gives the block of the row and the name the new name.
+    Rename(usize, String, String),
+    /// Removes the block of the row and the name (the pages it generated stay).
+    Delete(usize, String),
+}
+
 /// What the pane asks of the app after drawing.
 #[derive(Default)]
 pub struct ReportBlocksOut {
@@ -49,6 +60,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
     let mut out = ReportBlocksOut::default();
     {
         let mut action = None;
+        let mut steps = Vec::new();
         let title_of = |id: ReportId| reports.iter().find(|(k, _)| *k == id).map(|(_, t)| t.clone()).unwrap_or_else(|| id.title());
         let (blocks, new_name) = ui.scope(|ui| {
             let ru = &mut *st;
@@ -58,9 +70,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             ui.horizontal(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("New block")).clicked() {
                     let name = (1..).map(|i| tr_fmt!("Block {}", i)).find(|n| !blocks.iter().any(|b| &b.name == n)).unwrap_or_default();
-                    blocks.push(ReportBlock { name, ..Default::default() });
-                    ru.selected = Some(blocks.len() - 1);
-                    ru.name.clear();
+                    steps.push(Step::Add(name));
                 }
                 let any = !blocks.is_empty();
                 if ui.add_enabled_ui(any, |ui| icons::text_button(ui, Icon::Rotate, tr("Generate all"))).inner.on_hover_text(tr("Generates the pages of all report blocks again")).clicked() {
@@ -169,22 +179,21 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             (blocks, new_name)
         })
         .inner;
-        if blocks != session.prj.report_blocks {
-            session.edit(Origin::Editor, "edit_report_blocks", |prj| prj.report_blocks = blocks);
+        let refuse = |out: &mut ReportBlocksOut, error: String| {
+            out.notice.get_or_insert(Err(error));
+        };
+        if let Err(error) = open_report_blocks(session, blocks.clone()) {
+            refuse(&mut out, error);
         }
         if let Some((old, new)) = new_name {
-            if !session.edit(Origin::Editor, "rename_report_block", |prj| report_blocks::rename_block(prj, &old, &new)) {
-                st.name = old;
-            }
+            let row = blocks.iter().position(|b| b.name == old);
+            steps.push(Step::Rename(row.unwrap_or(usize::MAX), old, new));
         }
         match action {
             // The app generates them from the analysis of the project as it is now ([`App::generate_report_block`]).
             Some(Action::Generate(i)) => out.generate = Some(i),
             Some(Action::GenerateAll) => out.generate_all = true,
-            Some(Action::Delete(i)) => {
-                session.edit(Origin::Editor, "delete_report_block", |prj| _ = prj.report_blocks.remove(i));
-                st.selected = None;
-            }
+            Some(Action::Delete(i)) => steps.push(Step::Delete(i, blocks[i].name.clone())),
             Some(Action::Output) => {
                 let block = st.selected.filter(|_| st.output_block).map(|i| session.prj.report_blocks[i].name.clone());
                 let pages = report_blocks::report_pages(&session.prj, block.as_deref());
@@ -197,7 +206,59 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             }
             None => {}
         }
+        for step in steps {
+            let (added, deleted) = (matches!(step, Step::Add(..)), matches!(step, Step::Delete(..)));
+            match report_blocks_step(session, step) {
+                Ok(()) if deleted => st.selected = None,
+                Ok(()) if added => {
+                    st.selected = Some(session.prj.report_blocks.len() - 1);
+                    st.name.clear();
+                }
+                Ok(()) => {}
+                // A refused rename leaves the name typed for another try.
+                Err(error) => refuse(&mut out, error),
+            }
+        }
         session.page = session.page.min(session.prj.pages.len() - 1);
     }
     out
+}
+
+/// The report blocks `after` instead of the project's, as an edit that stays open while the user types or picks:
+/// one undo step at the commit after the gesture.
+pub fn open_report_blocks(session: &mut Session, after: Vec<ReportBlock>) -> Result<(), String> {
+    if after == session.prj.report_blocks {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::report_blocks(session.prj.report_blocks.clone()), FieldValue::report_blocks(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Runs the click `step` as one undo step. A block that is not at its row with its name any more, or a name that is
+/// empty or taken, is refused and changes nothing.
+pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), String> {
+    let gone = || tr("The report block has changed").to_string();
+    match step {
+        Step::Add(name) => edit_copy(session, "edit_report_blocks", |prj| {
+            if name.trim().is_empty() || prj.report_blocks.iter().any(|b| b.name == name) {
+                return Err(tr("The name is empty or used by another report block").to_string());
+            }
+            prj.report_blocks.push(ReportBlock { name, ..Default::default() });
+            Ok(())
+        }),
+        Step::Rename(row, old, new) => edit_copy(session, "rename_report_block", |prj| {
+            if prj.report_blocks.get(row).is_none_or(|b| b.name != old) {
+                return Err(gone());
+            }
+            if report_blocks::rename_block(prj, &old, &new) { Ok(()) } else { Err(tr("The name is empty or used by another report block").to_string()) }
+        }),
+        Step::Delete(row, name) => edit_copy(session, "delete_report_block", |prj| {
+            if prj.report_blocks.get(row).is_none_or(|b| b.name != name) {
+                return Err(gone());
+            }
+            prj.report_blocks.remove(row);
+            Ok(())
+        }),
+    }
 }

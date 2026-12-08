@@ -167,6 +167,12 @@ pub enum RequestStatus {
 }
 
 impl Review {
+    /// Whether `self` and `other` hold the same review, a comment or markup at a position that is not a number too
+    /// (`==` never finds such a review equal to itself; the files write such a number as null).
+    pub fn same(&self, other: &Review) -> bool {
+        self == other || serde_json::to_value(self).ok().is_some_and(|a| serde_json::to_value(other).ok() == Some(a))
+    }
+
     pub fn is_empty(&self) -> bool {
         self.comments.is_empty() && self.markups.is_empty() && self.approvals.is_empty() && self.requests.is_empty()
     }
