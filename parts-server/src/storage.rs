@@ -8,7 +8,8 @@ pub mod sqlite;
 
 use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
-use openecraft_parts::api::{ExportInfo, HistoryRetention, Installed, PartQuery};
+use openecraft_parts::accessory::{accessories_of, mains_of};
+use openecraft_parts::api::{Accessories, ExportInfo, HistoryRetention, Installed, PartQuery};
 use openecraft_parts::dashboard::{Dashboard, Tally};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
@@ -265,6 +266,9 @@ fn slim(p: &Part) -> Part {
         power: p.power.clone(),
         tech_data: p.tech_data.clone(),
         mounting_data: p.mounting_data.clone(),
+        // For finding accessories (`Store::accessories`).
+        accessories: p.accessories.clone(),
+        fits: p.fits.clone(),
         ..Default::default()
     }
 }
@@ -385,8 +389,18 @@ impl Store {
         Ok(result)
     }
 
-    /// Builds the search index now (at startup) rather than at the first search;
-    /// returns the number of parts in it.
+    /// The accessories of `part` and the parts it fits, as [`Accessories::of`] over all
+    /// parts, but found in the search index: only the parts found are read in full.
+    pub fn accessories(&self, part: &Part) -> io::Result<Accessories> {
+        let (accessories, fits) = self.with_slim(|parts| {
+            let owned = |v: Vec<&Part>| v.into_iter().cloned().collect::<Vec<Part>>();
+            (owned(accessories_of(parts, part)), owned(mains_of(parts, part)))
+        })?;
+        Ok(Accessories { accessories: self.full(accessories, true)?, fits: self.full(fits, true)? })
+    }
+
+    /// Builds the search index now (at startup) rather than at the first search.
+    /// Returns the number of parts in it.
     pub fn warm_up(&self) -> io::Result<usize> {
         self.with_slim(|parts| parts.len())
     }

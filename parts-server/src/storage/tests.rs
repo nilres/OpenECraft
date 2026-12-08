@@ -587,3 +587,38 @@ fn the_search_index_answers_like_the_whole_parts() {
         assert_eq!(store.search(&PartQuery { manufacturer: Some("delta".into()), ..Default::default() }).unwrap().total, 1);
     }
 }
+
+/// Accessories found in the search index are those found among the whole parts, and
+/// stay current when a part's lists change.
+#[test]
+fn accessories_from_the_index_match_the_whole_parts() {
+    for mut store in stores() {
+        store
+            .put_parts(
+                "test",
+                vec![
+                    Part { accessories: vec!["ACC-2".into(), "ACC-1".into()], ..part("MAIN") },
+                    part("ACC-1"),
+                    part("ACC-2"),
+                    Part { fits: vec!["MAIN".into(), "OTHER".into()], ..part("ACC-3") },
+                    Part { accessories: vec!["ACC-3".into()], ..part("OTHER") },
+                ],
+            )
+            .unwrap();
+        let check = |store: &Store| {
+            let all = store.all().unwrap();
+            for number in ["MAIN", "ACC-1", "ACC-3", "OTHER", "B-1"] {
+                let Some(p) = store.get(number).unwrap() else { continue };
+                assert_eq!(store.accessories(&p).unwrap(), Accessories::of(&all, &p), "{number}");
+            }
+        };
+        check(&store);
+        assert_eq!(
+            store.accessories(&store.get("MAIN").unwrap().unwrap()).unwrap().accessories.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(),
+            ["ACC-2", "ACC-1", "ACC-3"]
+        );
+        store.put_parts("test", vec![Part { fits: vec![], ..part("ACC-3") }]).unwrap();
+        check(&store);
+        assert_eq!(store.accessories(&store.get("MAIN").unwrap().unwrap()).unwrap().accessories.len(), 2, "the index followed the change");
+    }
+}
