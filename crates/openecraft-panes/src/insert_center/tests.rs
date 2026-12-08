@@ -1,5 +1,126 @@
 use super::*;
 
+/// The entries of a node and of the nodes below it, in tree order.
+fn entries(node: &CatalogNode) -> Vec<Entry> {
+    node.children.iter().flat_map(entries).chain(node.items.iter().map(|(_, e)| e.clone())).collect()
+}
+
+/// The prefixes of the nodes from the top to the one that holds `entry`.
+fn path_of(nodes: &[CatalogNode], entry: &Entry) -> Option<Vec<String>> {
+    for n in nodes {
+        if n.items.iter().any(|(_, e)| e == entry) {
+            return Some(vec![n.prefix.clone()]);
+        }
+        if let Some(mut rest) = path_of(&n.children, entry) {
+            rest.insert(0, n.prefix.clone());
+            return Some(rest);
+        }
+    }
+    None
+}
+
+fn no_parts() -> PartsDb {
+    PartsDb { parts: vec![] }
+}
+
+fn user_project() -> Project {
+    use openecraft_core::symlib::UserSymbol;
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:valve".into(), name: "Valve block".into(), library: "Plant".into(), ..Default::default() });
+    prj
+}
+
+#[test]
+fn tree_top_level_order() {
+    let nodes = symbol_tree(&user_project(), &no_parts(), &InsertCenter::default());
+    let prefixes: Vec<&str> = nodes.iter().map(|n| n.prefix.as_str()).collect();
+    assert_eq!(prefixes[0], "user:Plant");
+    assert_eq!(prefixes[1], "set:iec");
+    assert!(prefixes[2..].iter().all(|p| p.starts_with("set:")), "{prefixes:?}");
+    // Under the IEC set the trades by number: electrical engineering first.
+    let trades: Vec<&str> = nodes[1].children.iter().map(|n| n.prefix.as_str()).collect();
+    assert_eq!(trades.first(), Some(&"1"));
+    assert!(trades.windows(2).all(|w| ItemNumber::parse(w[0]) < ItemNumber::parse(w[1])), "{trades:?}");
+}
+
+#[test]
+fn no_contact_under_electrical_contacts() {
+    let nodes = symbol_tree(&Project::default(), &no_parts(), &InsertCenter::default());
+    assert_eq!(path_of(&nodes, &Entry::Symbol("no".into())).unwrap(), ["set:iec", "1", "1.10", "1.10.20"]);
+    let iec = &nodes[0];
+    let contacts = &iec.children[0].children.iter().find(|n| n.prefix == "1.10").unwrap().children.iter().find(|n| n.prefix == "1.10.20").unwrap();
+    assert_eq!(contacts.title, openecraft_i18n::tr("Contacts"));
+    assert!(contacts.items.windows(2).all(|w| w[0].0 <= w[1].0), "sorted by number");
+}
+
+#[test]
+fn search_prunes_and_opens() {
+    let center = InsertCenter { query: "RCD".into(), ..Default::default() };
+    let nodes = symbol_tree(&Project::default(), &no_parts(), &center);
+    fn check(nodes: &[CatalogNode]) {
+        for n in nodes {
+            assert!(n.count() > 0, "{} is empty", n.prefix);
+            assert!(n.initially_open, "{} is closed", n.prefix);
+            check(&n.children);
+        }
+    }
+    check(&nodes);
+    let found: Vec<Entry> = nodes.iter().flat_map(entries).collect();
+    assert!(found.contains(&Entry::Symbol("rcd4".into())));
+    assert!(!found.contains(&Entry::Symbol("no".into())));
+}
+
+#[test]
+fn set_roots_only_with_several_sets() {
+    let all = symbol_tree(&Project::default(), &no_parts(), &InsertCenter::default());
+    assert!(all.len() > 1 && all.iter().all(|n| n.prefix.starts_with("set:")));
+    let center = InsertCenter { query: "RCD".into(), ..Default::default() };
+    let found = symbol_tree(&Project::default(), &no_parts(), &center);
+    assert!(!found.is_empty());
+    assert!(found.iter().all(|n| !n.prefix.starts_with("set:")), "one set: its trades at the top");
+}
+
+#[test]
+fn user_libraries_first() {
+    let center = InsertCenter { query: "valve".into(), ..Default::default() };
+    let nodes = symbol_tree(&user_project(), &no_parts(), &center);
+    assert_eq!(nodes[0].prefix, "user:Plant");
+    assert_eq!(entries(&nodes[0]), [Entry::Symbol("user:valve".into())]);
+}
+
+#[test]
+fn macros_grouped_by_category() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let m = |name: &str, category: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
+    let lib = MacroLibrary { macros: vec![m("Fan", "Motors/Star-delta"), m("Pump", "Motors/Star-delta"), m("Feed", "Motors/Direct"), m("Loose", "")] };
+    let root = macro_tree(&lib, &InsertCenter::default());
+    assert_eq!(root.count(), 4);
+    assert_eq!(root.items.iter().map(|(_, e)| e.clone()).collect::<Vec<_>>(), [Entry::Macro("Loose".into())]);
+    let motors = &root.children[0];
+    assert_eq!(motors.title, "Motors");
+    let titles: Vec<&str> = motors.children.iter().map(|n| n.title.as_str()).collect();
+    assert_eq!(titles, ["Direct", "Star-delta"]);
+    assert_eq!(entries(&motors.children[1]), [Entry::Macro("Fan".into()), Entry::Macro("Pump".into())]);
+    let found = macro_tree(&lib, &InsertCenter { query: "pump".into(), ..Default::default() });
+    assert_eq!(entries(&found), [Entry::Macro("Pump".into())]);
+    // One category of one subcategory: one node with both names.
+    assert_eq!(found.children[0].title, "Motors / Star-delta");
+}
+
+#[test]
+fn favorite_keys_still_resolve() {
+    let prj = user_project();
+    let nodes = symbol_tree(&prj, &no_parts(), &InsertCenter::default());
+    let all: Vec<Entry> = nodes.iter().flat_map(entries).collect();
+    assert!(all.len() > 500);
+    for e in &all {
+        assert_eq!(Entry::from_key(&e.key()).as_ref(), Some(e));
+        let Entry::Symbol(k) = e else { panic!("{e:?}") };
+        assert!(prj.symbol(k).is_some(), "{k}");
+    }
+    assert!(all.contains(&Entry::Symbol("no".into())));
+}
+
 #[test]
 fn catalog_scrolling_reuses_groups_and_edits_refresh_search_results() {
     use openecraft_core::{parts::Part, symlib::UserSymbol};
@@ -10,17 +131,17 @@ fn catalog_scrolling_reuses_groups_and_edits_refresh_search_results() {
     let mut cache = CatalogCache::default();
     let initial = cache.get(&prj, &db, &center);
     assert_eq!(initial.len(), 1);
-    assert_eq!(initial[0].entries, [Entry::Symbol("user:scroll".into())]);
+    assert_eq!(entries(&initial[0]), [Entry::Symbol("user:scroll".into())]);
     assert!(Arc::ptr_eq(&initial, &cache.get(&prj, &db, &center)));
     prj.info.name = "Drawing edit does not change the symbol catalog".into();
     assert!(Arc::ptr_eq(&initial, &cache.get(&prj, &db, &center)));
     // A same-length definition edit must invalidate the cache too.
     prj.symbols[0].name = "Renamed contact".into();
     center.query = "relay".into();
-    assert!(!cache.get(&prj, &db, &center).iter().any(|g| g.entries.contains(&Entry::Symbol("user:scroll".into()))));
+    assert!(!cache.get(&prj, &db, &center).iter().any(|g| entries(g).contains(&Entry::Symbol("user:scroll".into()))));
     center.query = "Renamed".into();
     let renamed = cache.get(&prj, &db, &center);
-    assert_eq!(renamed[0].entries, [Entry::Symbol("user:scroll".into())]);
+    assert_eq!(entries(&renamed[0]), [Entry::Symbol("user:scroll".into())]);
     prj.parts.push(Part { number: "local".into(), ..Default::default() });
     let local = cache.get(&prj, &db, &center);
     assert!(!Arc::ptr_eq(&local, &renamed));
@@ -166,8 +287,8 @@ fn search_finds_abbreviations_and_synonyms() {
     assert!(ic.matches(&["Leitungsschutzschalter B16", "Hager"]));
     // The built-in symbols are found by their abbreviations too.
     ic.query = "RCD".into();
-    let groups = symbol_groups(&Project::default(), &PartsDb { parts: vec![] }, &ic);
-    assert!(groups.iter().flat_map(|g| &g.entries).any(|e| *e == Entry::Symbol("rcd4".into())));
+    let nodes = symbol_tree(&Project::default(), &PartsDb { parts: vec![] }, &ic);
+    assert!(nodes.iter().flat_map(entries).any(|e| e == Entry::Symbol("rcd4".into())));
 }
 
 fn three_favorites() -> InsertCenter {

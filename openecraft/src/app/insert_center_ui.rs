@@ -1,5 +1,6 @@
 use super::*;
-use crate::insert_center::Entry;
+use crate::insert_center::{CatalogNode, Entry};
+use openecraft_core::item_number::ItemNumber;
 use openecraft_core::macros::MacroKind;
 pub(crate) use openecraft_panes::app::insert_center_ui::*;
 
@@ -55,27 +56,22 @@ impl App {
                     ui.separator();
                 }
             }
-            // Symbols: the user's libraries, then the built-in categories.
+            // Symbols: the user's libraries, then the built-in symbols by their item numbers.
             let groups = self.insert_catalog.get(&self.session.prj, &self.parts_db, &self.insert_center);
             egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
-                for group in groups.iter() {
-                    // The extra libraries and the long ones start collapsed.
-                    egui::CollapsingHeader::new(&group.title).id_salt(("ic_cat", &group.title)).default_open(group.initially_open).open(searching.then_some(true)).show(ui, |ui| {
-                        self.entry_rows(ui, &group.entries, &mut pick);
-                    });
+                for node in groups.iter() {
+                    self.catalog_node(ui, node, &[], searching, &mut pick);
                 }
             });
-            // Macros of the macro library.
-            let macros: Vec<Entry> = self
-                .macro_lib
-                .macros
-                .iter()
-                .filter(|m| !searching || self.insert_center.matches(&[&m.name, &m.category, &m.description]))
-                .map(|m| Entry::Macro(m.name.clone()))
-                .collect();
-            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", macros.len())).strong()).id_salt("ic_macros").open(searching.then_some(!macros.is_empty())).show(ui, |ui| {
-                self.entry_rows(ui, &macros, &mut pick);
-                if macros.is_empty() {
+            // Macros of the macro library by their category paths.
+            let macros = crate::insert_center::macro_tree(&self.macro_lib, &self.insert_center);
+            let count = macros.count();
+            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
+                for node in &macros.children {
+                    self.catalog_node(ui, node, &[], searching, &mut pick);
+                }
+                self.numbered_rows(ui, &macros.items, &[], &mut pick);
+                if count == 0 {
                     ui.weak(tr("(no entries)"));
                 }
             });
@@ -183,12 +179,54 @@ impl App {
         }
     }
 
+    /// A node of the symbol or macro tree (its id is its prefix): the nodes below it, then its
+    /// entries with their item numbers; `path` holds the titles of the nodes above it.
+    fn catalog_node<'a>(&self, ui: &mut egui::Ui, node: &'a CatalogNode, path: &[&'a str], searching: bool, pick: &mut Option<Pick>) {
+        let mut path = path.to_vec();
+        path.push(&node.title);
+        egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count()))
+            .id_salt(("ic_node", &node.prefix))
+            .default_open(node.initially_open)
+            .open(searching.then_some(true))
+            .show(ui, |ui| {
+                for child in &node.children {
+                    self.catalog_node(ui, child, &path, searching, pick);
+                }
+                self.numbered_rows(ui, &node.items, &path, pick);
+            });
+    }
+
+    /// Entries of the tree with their item numbers, dim at the right; the tooltip of a number
+    /// is the path of nodes it lies in.
+    fn numbered_rows(&self, ui: &mut egui::Ui, items: &[(ItemNumber, Entry)], path: &[&str], pick: &mut Option<Pick>) {
+        let list: Vec<Entry> = items.iter().map(|(_, e)| e.clone()).collect();
+        if self.insert_center.tiles {
+            self.entry_tiles(ui, &list, false, pick);
+            return;
+        }
+        let numbers: Vec<(String, String)> = items
+            .iter()
+            .map(|(n, _)| {
+                let number = n.to_string();
+                let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
+                (number, tip)
+            })
+            .collect();
+        self.rows(ui, &list, &numbers, pick);
+    }
+
     /// Entries as rows with a small preview; right click or the star adds a favorite.
     fn entry_rows(&self, ui: &mut egui::Ui, list: &[Entry], pick: &mut Option<Pick>) {
         if self.insert_center.tiles {
             self.entry_tiles(ui, list, false, pick);
             return;
         }
+        self.rows(ui, list, &[], pick);
+    }
+
+    /// The rows of [`Self::entry_rows`], with the item number and its tooltip of each entry
+    /// when `numbers` has them.
+    fn rows(&self, ui: &mut egui::Ui, list: &[Entry], numbers: &[(String, String)], pick: &mut Option<Pick>) {
         let active = match &self.editor.tool {
             Tool::Place(k) => Some(Entry::Symbol(k.to_string())),
             _ => None,
@@ -225,6 +263,9 @@ impl App {
                         let star = icons::toggle_button(ui, if fav { Icon::StarFilled } else { Icon::Star }, tr("Favorite"), fav);
                         if !letter.is_empty() {
                             ui.label(RichText::new(&letter).small().monospace().weak()).on_hover_text(tr_fmt!("Identifying letter: {}", letter));
+                        }
+                        if let Some((number, tip)) = numbers.get(index) {
+                            ui.label(RichText::new(number).small().weak()).on_hover_text(tip);
                         }
                         let lbl = ui
                             .with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {

@@ -5,6 +5,8 @@
 //! code: `app/insert_center_ui.rs` draws it and places what is chosen.
 
 use openecraft_core::{
+    item_number::ItemNumber,
+    item_schemes::Node,
     model::{natural_cmp, Project},
     parts::PartsDb,
     symbols::SymbolRef,
@@ -18,11 +20,9 @@ pub const STORAGE_KEY: &str = "insert_center";
 /// At most this many recently used entries are kept.
 pub const RECENT: usize = 20;
 
-pub struct SymbolGroup {
-    pub title: String,
-    pub entries: Vec<Entry>,
-    pub initially_open: bool,
-}
+/// A node of the symbol and macro trees: built-in symbols by the segments of their item
+/// numbers (`openecraft_core::item_schemes`), user symbols by their library.
+pub type CatalogNode = Node<Entry>;
 
 struct CatalogKey {
     symbols: openecraft_core::symlib::Symbols,
@@ -36,40 +36,118 @@ struct CatalogKey {
 #[derive(Default)]
 pub struct CatalogCache {
     key: Option<CatalogKey>,
-    groups: Arc<Vec<SymbolGroup>>,
+    groups: Arc<Vec<CatalogNode>>,
 }
 
 impl CatalogCache {
-    pub fn get(&mut self, prj: &Project, db: &PartsDb, center: &InsertCenter) -> Arc<Vec<SymbolGroup>> {
+    pub fn get(&mut self, prj: &Project, db: &PartsDb, center: &InsertCenter) -> Arc<Vec<CatalogNode>> {
         let symbols = prj.symbol_table();
         let lang = openecraft_i18n::lang();
         if self.key.as_ref().is_none_or(|key| !key.symbols.same_snapshot(&symbols) || key.parts != prj.parts || key.db != *db || key.query != center.query || key.lang != lang) {
-            self.groups = Arc::new(symbol_groups(prj, db, center));
+            self.groups = Arc::new(symbol_tree(prj, db, center));
             self.key = Some(CatalogKey { symbols, parts: prj.parts.clone(), db: db.clone(), query: center.query.clone(), lang });
         }
         self.groups.clone()
     }
 }
 
-fn symbol_groups(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<SymbolGroup> {
+/// The title of a symbol set.
+fn set_title(set: &str) -> String {
+    use openecraft_core::symbols::Category;
+    match set {
+        "nfpa" => Category::Nfpa.title().to_string(),
+        "gb" => Category::Gb.title().to_string(),
+        "gost" => Category::Gost.title().to_string(),
+        "jis" => Category::Jis.title().to_string(),
+        _ => openecraft_i18n::tr("IEC (IEC 60617)").to_string(),
+    }
+}
+
+/// The symbols the search finds: first a node per user library, then the built-in symbols
+/// as the tree of their numbers (trade, area, category), below a node per symbol set when
+/// more than one set has symbols to show.
+pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<CatalogNode> {
+    use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols::{self, Category};
     use openecraft_i18n::tr;
+    let searching = !center.query.trim().is_empty();
+    let mut out = Vec::new();
     let user = listed_user_symbols(prj, db);
     let mut libraries: Vec<&str> = user.iter().map(|d| d.library).collect();
     libraries.dedup();
-    let groups = libraries.iter().map(|lib| (
-        format!("{}: {lib}", Category::User.title()),
-        user.iter().map(|d| &**d).filter(|d| d.library == *lib).collect::<Vec<_>>(),
-    )).chain(Category::ALL.into_iter().map(|cat| (
-        cat.title().to_string(), symbols::library().iter().filter(|d| d.category == cat).collect(),
-    )));
+    for lib in libraries {
+        let title = format!("{}: {lib}", Category::User.title());
+        let items: Vec<(ItemNumber, Entry)> = user
+            .iter()
+            .filter(|d| d.library == lib && (!searching || center.matches(&[d.name, tr(d.name), d.letter, &title])))
+            .filter_map(|d| Some((ItemNumber::from_segments([d.name])?, Entry::Symbol(d.key.to_string()))))
+            .collect();
+        if !items.is_empty() {
+            let initially_open = items.len() <= item_schemes::LARGE_NODE;
+            out.push(Node { prefix: format!("user:{lib}"), title, children: Vec::new(), items, initially_open });
+        }
+    }
+    let Some(scheme) = item_schemes::scheme("symbol") else { return out };
+    let mut sets: Vec<(&str, Vec<(ItemNumber, Entry)>)> = Vec::new();
+    for d in symbols::library() {
+        let Some(number) = item_schemes::symbol_number(d.key) else { continue };
+        if searching && !center.matches(&[d.name, tr(d.name), d.letter, d.category.title()]) {
+            continue;
+        }
+        let set = symbol_set(d.category);
+        let item = (number.clone(), Entry::Symbol(d.key.to_string()));
+        match sets.iter_mut().find(|(s, _)| *s == set) {
+            Some((_, list)) => list.push(item),
+            None => sets.push((set, vec![item])),
+        }
+    }
+    sets.sort_by_key(|(set, _)| SETS.iter().position(|s| s == set));
+    if let [(_, items)] = sets.as_mut_slice() {
+        let root = tree(scheme, std::mem::take(items));
+        out.extend(root.children);
+        if !root.items.is_empty() {
+            out.push(Node { prefix: "symbols".into(), title: tr("Symbols").to_string(), children: Vec::new(), items: root.items, initially_open: true });
+        }
+    } else {
+        for (set, items) in sets {
+            let root = tree(scheme, items);
+            out.push(Node { prefix: format!("set:{set}"), title: set_title(set), children: root.children, items: root.items, initially_open: set == "iec" });
+        }
+    }
+    if searching {
+        open_all(&mut out);
+    }
+    out
+}
+
+/// The symbol sets in the order of their nodes.
+const SETS: [&str; 6] = ["iec", "nfpa", "gb", "gost", "jis", "user"];
+
+/// A search opens every node it found something in.
+fn open_all(nodes: &mut [CatalogNode]) {
+    for n in nodes {
+        n.initially_open = true;
+        open_all(&mut n.children);
+    }
+}
+
+/// The macros of a library the search finds, as the tree of their category paths.
+pub fn macro_tree(lib: &openecraft_core::macros::MacroLibrary, center: &InsertCenter) -> CatalogNode {
     let searching = !center.query.trim().is_empty();
-    groups.filter_map(|(title, defs)| {
-        let defs: Vec<_> = defs.into_iter().filter(|d| !searching || center.matches(&[d.name, tr(d.name), d.letter, &title])).collect();
-        let first = defs.first()?;
-        let initially_open = !matches!(first.category, Category::Nfpa | Category::Fluid | Category::Process | Category::SingleLine | Category::BlackBox | Category::Installation | Category::Gb | Category::Gost | Category::Jis) && defs.len() <= 24;
-        Some(SymbolGroup { title, initially_open, entries: defs.iter().map(|d| Entry::Symbol(d.key.to_string())).collect() })
-    }).collect()
+    let items = lib
+        .macros
+        .iter()
+        .filter(|m| !searching || center.matches(&[&m.name, &m.category, &m.description]))
+        .filter_map(|m| Some((openecraft_core::item_numbers::macro_number(&m.category, &m.name)?, Entry::Macro(m.name.clone()))))
+        .collect();
+    let mut root = match openecraft_core::item_schemes::scheme("macro") {
+        Some(scheme) => openecraft_core::item_schemes::tree(scheme, items),
+        None => Node { prefix: String::new(), title: String::new(), children: Vec::new(), items, initially_open: true },
+    };
+    if searching {
+        open_all(&mut root.children);
+    }
+    root
 }
 
 /// Unplaced functions change with project edits, catalog edits or language, not scrolling.
