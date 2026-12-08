@@ -105,3 +105,22 @@ fn the_harness_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "clear_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
     step(&p, &prj, "set_harness_node", json!({ "harness": "-WH1", "id": "NY", "x": 1.0 }), true, &[]);
 }
+
+#[test]
+fn the_harness_reads_run_through_a_context_and_make_no_step() {
+    use crate::builtin::step_testing::{read, refused, setup};
+    let (p, mut prj) = setup();
+    prj.normalize();
+    for (name, args) in [("list_harnesses", json!({})), ("harness_data", json!({})), ("harness_data", json!({ "harness": "-WH1" })), ("harness_topology", json!({ "harness": "-WH1" }))] {
+        let got = read(&p, &prj, name, args.clone()).unwrap();
+        let map = args.as_object().unwrap();
+        let direct = match name {
+            "list_harnesses" => list_harnesses(&prj, &crate::Args(map)),
+            "harness_data" => harness_data(&prj, &crate::Args(map)),
+            _ => harness_topology(&prj, &crate::Args(map)),
+        };
+        assert_eq!(got, direct.unwrap(), "{name}");
+    }
+    assert!(refused(&p, &prj, "harness_data", json!({ "harness": "-WH9" })).contains("No harness"));
+    assert!(refused(&p, &prj, "harness_topology", json!({ "harness": "-WH9" })).contains("No harness"));
+}

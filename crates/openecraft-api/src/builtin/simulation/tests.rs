@@ -429,3 +429,23 @@ fn simulation_numbers_that_are_no_finite_number_are_refused() {
     }
     assert_eq!(s.project().unwrap(), &before);
 }
+
+#[test]
+fn simulate_and_the_device_list_read_through_a_context_and_make_no_step() {
+    use crate::builtin::step_testing::{read, refused, Chain};
+    let mut c = Chain::new(sample::example("self_holding_relay").unwrap());
+    let builtin = models::builtin();
+    let steps = json!({ "steps": "press -S2; wait 0.2; release -S2; wait 0.5; expect -K1 on" });
+    let got = read(&c.plugins, &c.prj, "simulate", steps.clone()).unwrap();
+    assert_eq!(got, simulate(&c.prj, &crate::Args(steps.as_object().unwrap()), &builtin).unwrap());
+    assert_eq!(got["passed"], true);
+    let at_rest = read(&c.plugins, &c.prj, "simulate", json!({})).unwrap();
+    assert_eq!(at_rest, simulate(&c.prj, &crate::Args(&serde_json::Map::new()), &builtin).unwrap());
+    let list = read(&c.plugins, &c.prj, "list_simulation_devices", json!({})).unwrap();
+    assert_eq!(list, devices(&circuit(&c.prj, &builtin)));
+    c.prepare("set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.2; expect -K1 on" }));
+    let played = read(&c.plugins, &c.prj, "simulate", json!({ "scenario": "Start" })).unwrap();
+    assert_eq!(played["passed"], true);
+    assert!(refused(&c.plugins, &c.prj, "simulate", json!({ "scenario": "Nope" })).contains("Nope"));
+    refused(&c.plugins, &c.prj, "simulate", json!({ "steps": "jump" }));
+}
