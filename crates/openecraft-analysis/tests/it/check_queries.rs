@@ -203,3 +203,33 @@ fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
     assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
     assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
 }
+
+#[test]
+fn the_fluid_and_process_check_is_kept_by_what_it_does_not_read_and_runs_again_after_its_own() {
+    let check = declared("fluid_and_process");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Index, Area::Open]));
+    let mut prj = example("pneumatic_press");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The info, the revisions, the report blocks and the counter of ids are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.next_id += 10;
+    assert_eq!(ask(&mut cache, &check, &prj), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran);
+    // A loop of the pre-planning without an instrument is read: a new issue.
+    prj.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
+    let with_loop = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert_eq!(with_loop.len(), first.len() + 1);
+    // So is a link to a fluid device that is not in the schematic.
+    prj.fluid.links.insert("-QM999".into(), Vec::new());
+    assert_eq!(ask(&mut cache, &check, &prj).len(), with_loop.len() + 1);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    // A page is read.
+    prj.pages[0].description.push('x');
+    ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 3);
+}

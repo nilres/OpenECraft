@@ -287,6 +287,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "devices" => check(prj, &an.index, &an.netlist),
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
+        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -297,7 +298,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 }
 
 /// The examples, the demo and the demo with what no example has: twin ferrules chosen at a terminal with two
-/// wires, wires and cables too thin and too long, an identifier of the structure management that is not defined.
+/// wires, wires and cables too thin and too long, an identifier of the structure management that is not defined, a PCT
+/// loop without an instrument.
 fn projects() -> Vec<(String, Project)> {
     let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
     all.push(("demo".into(), demo_project()));
@@ -311,6 +313,7 @@ fn projects() -> Vec<(String, Project)> {
     odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
     odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
     odd.devices.insert("=UNDEFINED-K99".into(), Default::default());
+    odd.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
     all.push(("demo with what no example has".into(), odd));
     all
 }
@@ -319,7 +322,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -363,4 +366,25 @@ fn a_makers_enclosure_model_of_another_size_is_reported() {
     prj.layout.enclosures[0].height = 600.0;
     assert!(check_enclosure_models(&prj).is_empty());
     assert!(builtin().iter().any(|c| c.name == "enclosure_models"));
+}
+
+#[test]
+fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
+    use openecraft_core::analysis::QueryDb;
+    let check = builtin().into_iter().find(|c| c.name == "fluid_and_process").unwrap();
+    let mut projects = vec![demo_project(), openecraft_core::sample::bench_project(30, 1)];
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    let mut found = 0;
+    for mut prj in projects {
+        // A loop without an instrument and a link to a fluid device that is not drawn: issues in every project.
+        prj.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
+        prj.fluid.links.insert("-QM999".into(), vec!["-MB999".into()]);
+        let mut cache = QueryDb::default();
+        let an = cache.analyse(&prj);
+        let full = check_fluid_and_process(&prj, &an.index, &an.open);
+        assert_eq!(cache.checks_mut().issues(&check, &prj, &an).unwrap(), full, "{}", prj.info.name);
+        assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+        found += full.len();
+    }
+    assert!(found > 0);
 }

@@ -13,11 +13,6 @@ report marking 260.1
 report terminal_connections 205.9
 report structure_overview 163.7
 report project_statistics 157.9
-check fluid_and_process 149.4
-report electro_fluid 138.3
-report potential_list 133.4
-report terminal_lineup 115.6
-report cable_sizing 91.6
 report board_overview 56.5
 check open_wire_ends 47.0
 check harnesses 45.8

@@ -360,3 +360,122 @@ fn two_blocks_of_one_report_compute_its_table_once() {
     assert_eq!(openecraft_core::report_blocks::follow(&mut prj, &an), 2);
     assert_eq!(an.reports_computed(), 1);
 }
+
+/// The reports of the third batch of E3 that declare their reads (`reads_everything.txt`).
+const E3_REPORTS: [ReportKind; 4] = [ReportKind::ElectroFluid, ReportKind::PotentialList, ReportKind::TerminalLineup, ReportKind::CableSizing];
+
+/// The first example in which the table of `k` has rows.
+fn example_with_rows(k: ReportKind) -> Project {
+    let e = openecraft_core::sample::EXAMPLES
+        .iter()
+        .find(|e| {
+            let prj = (e.build)();
+            !analysis(&prj, &mut QueryDb::default(), &builtin()).report(&prj, k).unwrap().rows.is_empty()
+        })
+        .unwrap_or_else(|| panic!("an example with rows in {k:?}"));
+    (e.build)()
+}
+
+#[test]
+fn the_fluid_potential_lineup_and_sizing_reports_equal_their_full_computation() {
+    let reports = builtin();
+    let mut projects = vec![("demo", openecraft_core::sample::demo_project()), ("bench", openecraft_core::sample::bench_project(30, 1))];
+    projects.extend(E3_REPORTS.map(|k| (k.name(), example_with_rows(k))));
+    let mut with_rows = Vec::new();
+    for (name, prj) in &projects {
+        let an = analysis(prj, &mut QueryDb::default(), &reports);
+        for k in E3_REPORTS {
+            let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+            assert!(r.reads.is_some() && !r.areas.is_empty(), "{k:?} declares its reads");
+            let table = an.report(prj, k).unwrap();
+            assert_eq!(*table, (r.run)(prj, &an).unwrap(), "{k:?} in {name}");
+            if !table.rows.is_empty() {
+                with_rows.push(k);
+            }
+        }
+        assert!(an.reports_undeclared().is_empty(), "{name}: {:?}", an.reports_undeclared());
+    }
+    for k in E3_REPORTS {
+        assert!(with_rows.contains(&k), "{k:?} has rows in one of the projects");
+    }
+    let bench = analysis(&projects[1].1, &mut QueryDb::default(), &reports);
+    for k in [ReportKind::PotentialList, ReportKind::TerminalLineup, ReportKind::CableSizing] {
+        assert!(!bench.report(&projects[1].1, k).unwrap().rows.is_empty(), "{k:?} has rows in the benchmark project");
+    }
+}
+
+/// An edit of what `k` reads outside the pages (the project without them) that changes its table.
+fn edit_own_area(k: ReportKind, prj: &mut Project, table: &openecraft_core::table::Table) {
+    match k {
+        ReportKind::ElectroFluid => prj.fluid.links.entry(table.rows[0][0].clone()).or_default().push("-X999".into()),
+        ReportKind::PotentialList => {
+            let name = table.rows[0][0].clone();
+            match prj.potentials.iter_mut().find(|p| p.name == name) {
+                Some(p) => p.voltage = "999 V".into(),
+                None => prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name, voltage: "999 V".into(), ..Default::default() }),
+            }
+        }
+        ReportKind::TerminalLineup => prj.strips.entry(table.rows[0][0].clone()).or_default().spares += 3,
+        ReportKind::CableSizing => {
+            let cable = table.rows[0][0].clone();
+            prj.cables.iter_mut().find(|c| c.tag == cable).unwrap().length += 10.0;
+        }
+        _ => unreachable!(),
+    }
+}
+
+#[test]
+fn the_fluid_potential_lineup_and_sizing_reports_are_kept_by_what_they_do_not_read_and_follow_what_they_read() {
+    let reports = builtin();
+    for k in E3_REPORTS {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        let mut prj = example_with_rows(k);
+        let mut cache = QueryDb::default();
+        let first = analysis(&prj, &mut cache, &reports);
+        let before = first.report(&prj, k).unwrap();
+        assert_eq!(first.reports_computed(), 1);
+
+        // The info, the revisions, the report blocks and the counter of ids are not read.
+        prj.info.name.push('x');
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, k).unwrap()), "{k:?}");
+        assert_eq!(an.reports_computed(), 1, "{k:?}");
+
+        // A page is read.
+        prj.pages[0].description.push('x');
+        let an = analysis(&prj, &mut cache, &reports);
+        an.report(&prj, k).unwrap();
+        assert_eq!(an.reports_computed(), 2, "{k:?}");
+
+        // So is the project outside the pages: the table changes.
+        edit_own_area(k, &mut prj, &before);
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        assert_eq!(an.reports_computed(), 3, "{k:?}");
+        assert_ne!(before.rows, after.rows, "{k:?}");
+        assert_eq!(*after, (r.run)(&prj, &an).unwrap(), "{k:?}");
+        assert!(an.reports_undeclared().is_empty(), "{k:?}: {:?}", an.reports_undeclared());
+    }
+}
+
+#[test]
+fn the_potential_list_and_the_cable_sizing_follow_the_wires() {
+    let reports = builtin();
+    for k in [ReportKind::PotentialList, ReportKind::CableSizing] {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        let mut prj = openecraft_core::sample::bench_project(30, 1);
+        let mut cache = QueryDb::default();
+        let before = analysis(&prj, &mut cache, &reports).report(&prj, k).unwrap();
+        // A wire taken away changes the netlist and the connections.
+        for p in prj.pages.iter_mut().filter(|p| !p.wires.is_empty()) {
+            p.wires.clear();
+        }
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        assert_ne!(before.rows, after.rows, "{k:?}");
+        assert_eq!(*after, (r.run)(&prj, &an).unwrap(), "{k:?}");
+    }
+}
