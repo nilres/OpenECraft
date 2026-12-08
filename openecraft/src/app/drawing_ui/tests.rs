@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::graphics::Layer;
 
 /// Runs the commands of one frame of the Layers pane on a project with layers B and A.
 fn after_frame(rename: Option<(&str, &str)>, remove: Option<&str>, moved: Option<(usize, bool)>) -> Vec<String> {
@@ -125,8 +126,6 @@ fn a_run_of_steps_stops_at_the_first_that_fails_and_shows_why() {
     let made = app.drawing_steps(&ctx, vec![Step::AddLayer]);
     assert_eq!(made, [Done::Nothing]);
     assert_eq!(app.session.history.rev, rev + 1);
-    app.session.undo();
-    app.session.redo();
 }
 
 #[test]
@@ -249,10 +248,10 @@ fn a_structure_box_and_a_junction_are_edited_as_one_step_when_the_gesture_ends()
     for text in ["B", "Box 2"] {
         let b = app.session.prj.pages[page].structure_boxes.iter().find(|b| b.id == boxed).unwrap().clone();
         let after = openecraft_core::structure::StructureBox { description: text.into(), ..b.clone() };
-        app.open_object(&ctx, Object::StructureBox(Box::new(b)), Object::StructureBox(Box::new(after)));
+        app.open_object(&ctx, page, Object::StructureBox(Box::new(b)), Object::StructureBox(Box::new(after)));
         let j = app.session.prj.pages[page].junctions.iter().find(|j| j.id == junction).unwrap().clone();
         let after = Junction { dot: !j.dot, ..j.clone() };
-        app.open_object(&ctx, Object::Junction(Box::new(j)), Object::Junction(Box::new(after)));
+        app.open_object(&ctx, page, Object::Junction(Box::new(j)), Object::Junction(Box::new(after)));
     }
     assert_eq!(app.session.history.rev, rev, "still open");
     app.session.commit(true);

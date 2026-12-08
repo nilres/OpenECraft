@@ -63,6 +63,11 @@ macro_rules! page_objects {
             None
         }
 
+        /// How many objects (pages included) hold the id.
+        pub fn id_count(p: &Project, id: u64) -> usize {
+            p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ pg.$f.iter().filter(|x| x.id == id).count())*).sum()
+        }
+
         fn exists(p: &Project, id: u64) -> bool {
             p.pages.iter().any(|pg| pg.id == id $(|| pg.$f.iter().any(|x| x.id == id))*)
         }
@@ -525,8 +530,16 @@ impl TypedOp {
                     return Ok(());
                 }
                 let (at, _) = find(p, *object).ok_or(EngineError::Missing(*object))?;
+                // A failed insert (an id held twice) puts the page back: the op then changes nothing.
+                let saved = p.pages.iter().find(|pg| pg.id == at.parent).cloned();
                 remove(p, at, before)?;
-                insert(p, at, after)
+                insert(p, at, after).inspect_err(|_| {
+                    if let Some(pg) = saved {
+                        if let Some(slot) = p.pages.iter_mut().find(|x| x.id == pg.id) {
+                            *slot = pg;
+                        }
+                    }
+                })
             }
             TypedOp::Move { object, from, to } => {
                 if from.parent == to.parent {

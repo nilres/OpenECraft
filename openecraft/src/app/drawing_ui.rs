@@ -3,7 +3,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::Tool;
-use openecraft_core::graphics::{self, DefaultLayers, Layer, LineType};
+use openecraft_core::graphics::{self, DefaultLayers, LineType};
 use crate::io::Loaded;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{junctions, pin_designation};
@@ -35,9 +35,9 @@ impl App {
     }
 
     /// The object `after` (drawn from `before`) as an edit that stays open, when it differs.
-    fn open_object(&mut self, ctx: &egui::Context, before: Object, after: Object) {
+    fn open_object(&mut self, ctx: &egui::Context, page: usize, before: Object, after: Object) {
         if !same(&before, &after) {
-            self.drawing_steps(ctx, vec![Step::OpenObject { before, after }]);
+            self.drawing_steps(ctx, vec![Step::OpenObject { page, before, after }]);
         }
     }
 
@@ -123,7 +123,7 @@ impl App {
             ui.label(tr_fmt!("Devices in the box: {}", devices.join(", ")));
         }
         let ctx = ui.ctx().clone();
-        self.open_object(&ctx, Object::StructureBox(Box::new(before)), Object::StructureBox(Box::new(drawn)));
+        self.open_object(&ctx, pi, Object::StructureBox(Box::new(before)), Object::StructureBox(Box::new(drawn)));
     }
 }
 
@@ -168,7 +168,7 @@ impl App {
         if let Some(before) = pg.texts.iter().find(|t| t.id == id).cloned() {
             let mut t = before.clone();
             text_properties(ui, &mut t, &names);
-            self.open_object(&ctx, Object::Text(Box::new(before)), Object::Text(Box::new(t)));
+            self.open_object(&ctx, pi, Object::Text(Box::new(before)), Object::Text(Box::new(t)));
             return true;
         }
         if let Some(before) = pg.shapes.iter().find(|s| s.id == id).cloned() {
@@ -209,7 +209,7 @@ impl App {
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
             }
-            self.open_object(&ctx, Object::Shape(Box::new(before)), Object::Shape(Box::new(drawn)));
+            self.open_object(&ctx, pi, Object::Shape(Box::new(before)), Object::Shape(Box::new(drawn)));
             return true;
         }
         if let Some(before) = pg.dimensions.iter().find(|d| d.id == id).cloned() {
@@ -248,7 +248,7 @@ impl App {
                 layer_combo(ui, "dlayer", &mut d.layer, &names);
                 ui.end_row();
             });
-            self.open_object(&ctx, Object::Dimension(Box::new(before)), Object::Dimension(Box::new(drawn)));
+            self.open_object(&ctx, pi, Object::Dimension(Box::new(before)), Object::Dimension(Box::new(drawn)));
             return true;
         }
         if let Some(before) = pg.images.iter().find(|i| i.id == id).cloned() {
@@ -281,7 +281,7 @@ impl App {
                 ui.end_row();
             });
             ui.weak(tr("The aspect ratio is kept."));
-            self.open_object(&ctx, Object::Image(Box::new(before)), Object::Image(Box::new(drawn)));
+            self.open_object(&ctx, pi, Object::Image(Box::new(before)), Object::Image(Box::new(drawn)));
             return true;
         }
         if pg.conn_defs.iter().any(|c| c.id == id) {
@@ -400,7 +400,7 @@ impl App {
         if !same(&j, &before) {
             let ctx = ui.ctx().clone();
             let (before, after) = (Object::Junction(Box::new(before.clone())), Object::Junction(Box::new(j)));
-            let step = if clicked { Step::Replace { name: "set_junction_routing", before, after } } else { Step::OpenObject { before, after } };
+            let step = if clicked { Step::Replace { page: pi, name: "set_junction_routing", before, after } } else { Step::OpenObject { page: pi, before, after } };
             self.drawing_steps(&ctx, vec![step]);
         }
         let an = &self.session.analysis;
@@ -487,16 +487,23 @@ impl App {
             if ui.button(tr("Rename cable…")).clicked() { self.open_cable_rename(cable); }
         }
         let (mut picked, mut number_cores, mut assign) = (None, false, false);
+        // Picking a cable and numbering its cores assign the crossed wires too: they need the command.
+        let switched_off = self.plugins.command("apply_cable_definition").is_none();
         let mut edits = Vec::new();
         egui::Grid::new("cbdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Cable"));
-            egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
-                for (tag, _) in cables {
-                    if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
-                        picked = Some(tag.clone());
+            ui.add_enabled_ui(!switched_off, |ui| {
+                egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
+                    for (tag, _) in cables {
+                        if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
+                            picked = Some(tag.clone());
+                        }
                     }
-                }
-            });
+                })
+                .response
+            })
+            .inner
+            .on_disabled_hover_text(tr("The plugin of this command is switched off"));
             ui.end_row();
             ui.label(tr("Shield"));
             ui.checkbox(&mut def.shield, "");
@@ -525,7 +532,8 @@ impl App {
                 ui.end_row();
             });
             ui.horizontal_wrapped(|ui| {
-                if ui.button(tr("Number cores")).on_hover_text(tr("Cores 1, 2, 3 … for the wires crossed, plus GNYE")).clicked() {
+                let button = ui.add_enabled(!switched_off, egui::Button::new(tr("Number cores"))).on_hover_text(tr("Cores 1, 2, 3 … for the wires crossed, plus GNYE"));
+                if command_hint(button, !switched_off).clicked() {
                     number_cores = true;
                 }
             });
@@ -554,7 +562,6 @@ impl App {
             }
         });
         ui.horizontal_wrapped(|ui| {
-            let switched_off = self.plugins.command("apply_cable_definition").is_none();
             if ui.add_enabled(self.session.prj.cable(&def.cable).is_some() && preview.can_apply() && !switched_off, egui::Button::new(tr("Assign crossed wires")))
                 .on_hover_text(tr("The crossed wires get free cores of the cable in order"))
                 .on_disabled_hover_text(if switched_off { tr("The plugin of this command is switched off").to_string() } else { tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()) }).clicked() {
@@ -567,7 +574,7 @@ impl App {
         });
         if ui.button(tr("Align core labels…")).clicked() { self.start_core_label_alignment(); }
         if !same(&def, &before) {
-            edits.insert(0, Step::OpenObject { before: Object::CableDef(Box::new(before)), after: Object::CableDef(Box::new(def)) });
+            edits.insert(0, Step::OpenObject { page: pi, before: Object::CableDef(Box::new(before)), after: Object::CableDef(Box::new(def)) });
         }
         // The edits of the frame first, then the click.
         if let Some(tag) = picked {
@@ -766,8 +773,8 @@ impl App {
         if !same(&before, &drawn) {
             let (before, after) = (Object::Symbol(Box::new(before)), Object::Symbol(Box::new(drawn)));
             steps.insert(0, match click {
-                Some(name) => Step::Replace { name, before, after },
-                None => Step::OpenObject { before, after },
+                Some(name) => Step::Replace { page: pi, name, before, after },
+                None => Step::OpenObject { page: pi, before, after },
             });
         }
         self.drawing_steps(&ctx, steps);
@@ -784,17 +791,16 @@ impl App {
             if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).on_hover_text(tr("Takes over the layers of a settings scheme, e.g. exported from another project")).clicked() {
                 self.io.open(ui.ctx(), crate::io::Purpose::SettingsScheme);
             }
-            if ui.add_enabled_ui(!self.session.prj.layers.is_empty(), |ui| icons::text_button(ui, Icon::Save, tr("Export…"))).inner.on_hover_text(tr("Saves the layers with their settings as a settings scheme for other projects")).clicked() {
-                let json = openecraft_core::settings_scheme::export_layers(&self.session.prj);
+            if ui.add_enabled_ui(!graphics::layer_rows(&self.session.prj).is_empty(), |ui| icons::text_button(ui, Icon::Save, tr("Export…"))).inner.on_hover_text(tr("Saves the layers with their settings as a settings scheme for other projects")).clicked() {
+                let mut shown = (*self.session.prj).clone();
+                shown.layers = graphics::layer_rows(&shown);
+                let json = openecraft_core::settings_scheme::export_layers(&shown);
                 self.export(&ui.ctx().clone(), "layers.json".into(), (tr("Settings scheme (JSON)"), "json"), json);
             }
         });
         ui.add(egui::Label::new(RichText::new(tr("Layers of graphics, texts, dimensions and images")).weak()).wrap());
         // Layers only used by items are shown with a definition so they can be switched; it is kept when one is edited.
-        let mut rows = self.session.prj.layers.clone();
-        for name in graphics::layer_names(&self.session.prj).into_iter().skip(rows.len()) {
-            rows.push(Layer::new(&name));
-        }
+        let mut rows = graphics::layer_rows(&self.session.prj);
         let shown = rows.clone();
         let counts: Vec<usize> = rows.iter().map(|l| graphics::layer_count(&self.session.prj, &l.name)).collect();
         let default_count = graphics::layer_count(&self.session.prj, "");

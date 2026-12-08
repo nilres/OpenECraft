@@ -9,7 +9,8 @@ use openecraft_core::engine::{self, EngineError, FieldValue, Object, Op, TypedOp
 use openecraft_core::graphics::{self, DefaultLayers, Layer};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
-use openecraft_core::{cabledef, conndef, props};
+use openecraft_core::structure;
+use openecraft_core::{cabledef, conndef, ops, props};
 use openecraft_i18n::tr_fmt;
 use serde_json::json;
 
@@ -17,7 +18,7 @@ use serde_json::json;
 /// since the frame is refused.
 pub(in crate::app) enum Step {
     /// An object replaced by `after`, as an edit that stays open (`before` as drawn).
-    OpenObject { before: Object, after: Object },
+    OpenObject { page: usize, before: Object, after: Object },
     /// A connection definition point replaced; the wires of its connection take its values in the same edit.
     OpenConnDef { page: usize, before: Box<ConnDef>, after: Box<ConnDef> },
     /// The cables after the edit.
@@ -27,7 +28,7 @@ pub(in crate::app) enum Step {
     /// The layers new items go onto.
     OpenDefaultLayers(DefaultLayers),
     /// An object replaced by a click, under the name of the click.
-    Replace { name: &'static str, before: Object, after: Object },
+    Replace { page: usize, name: &'static str, before: Object, after: Object },
     /// A new layer with the next free name.
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
@@ -81,10 +82,14 @@ pub(in crate::app) fn same<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool
     equal(a, b) || (!equal(a, a) || !equal(b, b)) && format!("{a:?}") == format!("{b:?}")
 }
 
-/// The op that replaces the object `before` of the project by `after`.
-fn replace(prj: &Project, before: Object, after: Object) -> Result<TypedOp, String> {
+/// The op that replaces the object `before` of the project by `after`. The id must be held once only, by the page row
+/// the object was drawn from: with ids that repeat, an edit could land on another object.
+fn replace(prj: &Project, page: usize, before: Object, after: Object) -> Result<TypedOp, String> {
     let id = before.id();
     let (at, now) = engine::find(prj, id).ok_or_else(|| EngineError::Missing(id).to_string())?;
+    if engine::id_count(prj, id) != 1 || prj.pages.get(page).map(|pg| pg.id) != Some(at.parent) {
+        return Err(EngineError::Invalid(format!("object {id} is not the only one with its id on the page")).to_string());
+    }
     if !same(&now, &before) {
         return Err(EngineError::Stale(format!("object {id}")).to_string());
     }
@@ -106,13 +111,31 @@ fn symbol_ids(prj: &Project, page: usize, rows: &[(usize, u64)]) -> Result<Vec<u
     rows.iter().map(|&(i, id)| pg.symbols.get(i).filter(|s| s.id == id).map(|s| s.id).ok_or_else(|| EngineError::Missing(id).to_string())).collect()
 }
 
-/// The name of the page at the row `page`, as the commands take it: the first page of the name must be the row.
+/// The full name of the page at the row `page`, as the commands take it: it must name that page and no other.
 fn page_name(prj: &Project, page: usize) -> Result<String, String> {
-    let name = &prj.pages.get(page).ok_or_else(|| EngineError::Missing(0).to_string())?.name;
-    if prj.pages.iter().position(|pg| pg.name == *name) != Some(page) {
-        return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", name));
+    let pg = prj.pages.get(page).ok_or_else(|| EngineError::Missing(0).to_string())?;
+    let full = structure::page_full_name(pg);
+    if structure::find_page(prj, &full) != Ok(Some(page)) {
+        return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full));
     }
-    Ok(name.clone())
+    Ok(full)
+}
+
+/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values, as an open edit.
+fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &ConnDef) -> Result<(), String> {
+    let prj: &Project = &session.prj;
+    let now = check(prj, page, before.id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;
+    if !same(now, before) {
+        return Err(EngineError::Stale(format!("connection definition {}", before.id)).to_string());
+    }
+    let mut next = prj.clone();
+    if let Some(c) = next.pages[page].conn_defs.iter_mut().find(|c| c.id == before.id) {
+        *c = after.clone();
+    }
+    let open_net = Netlist::build(&next, false);
+    conndef::apply(&mut next, &open_net, page, after.id);
+    let ops = engine::diff(prj, &next);
+    open(session, ops)
 }
 
 /// What the cable definition `id` assigned: the plan after, as the text to show and whether wires stay without a core.
@@ -126,28 +149,16 @@ fn assignment(prj: &Project, page: usize, id: u64) -> Done {
 /// that fails changes nothing and gives the reason.
 pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
     match step {
-        Step::OpenObject { before, after } => {
+        Step::OpenObject { page, before, after } => {
             if !same(&before, &after) {
-                let op = replace(&session.prj, before, after)?;
+                let op = replace(&session.prj, page, before, after)?;
                 open(session, vec![op])?;
             }
             Ok(Done::Nothing)
         }
         Step::OpenConnDef { page, before, after } => {
             if !same(&before, &after) {
-                let prj: &Project = &session.prj;
-                let now = check(prj, page, before.id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;
-                if !same(now, &*before) {
-                    return Err(EngineError::Stale(format!("connection definition {}", before.id)).to_string());
-                }
-                let mut next = prj.clone();
-                if let Some(c) = next.pages[page].conn_defs.iter_mut().find(|c| c.id == before.id) {
-                    *c = (*after).clone();
-                }
-                let open_net = Netlist::build(&next, false);
-                conndef::apply(&mut next, &open_net, page, after.id);
-                let ops = engine::diff(prj, &next);
-                open(session, ops)?;
+                open_conn_def(session, page, &before, &after)?;
             }
             Ok(Done::Nothing)
         }
@@ -169,8 +180,8 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             }
             Ok(Done::Nothing)
         }
-        Step::Replace { name, before, after } => {
-            session.edit_typed(engine::Origin::Editor, name, |prj| Ok(vec![replace(prj, before, after)?]))?;
+        Step::Replace { page, name, before, after } => {
+            session.edit_typed(engine::Origin::Editor, name, |prj| Ok(vec![replace(prj, page, before, after)?]))?;
             Ok(Done::Nothing)
         }
         Step::AddLayer => {
@@ -268,6 +279,14 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
         Step::NewCable(structure) => {
             let answer = run_named(session, plugins, "add_cable", json!({ "structure": structure }))?;
             Ok(Done::Tag(answer["cable"].as_str().unwrap_or_default().to_string()))
+        }
+        Step::RenameDevice(old, new) if old.trim() != old => {
+            // A tag stored with spaces is not one the command finds.
+            edit_copy(session, "rename_device", |prj| {
+                ops::rename_device(prj, &old, &new);
+                Ok(())
+            })?;
+            Ok(Done::Nothing)
         }
         Step::RenameDevice(old, new) => {
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;

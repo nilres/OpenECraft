@@ -44,6 +44,15 @@ fn refused(session: &mut Session, step: Step) -> String {
     error
 }
 
+/// Changes the project as a step of its own, for what a test sets up.
+fn edit(session: &mut Session, f: impl FnOnce(&mut Project)) {
+    edit_copy(session, "set_up", |prj| {
+        f(prj);
+        Ok(())
+    })
+    .unwrap();
+}
+
 fn run(session: &mut Session, step: Step) -> Done {
     drawing_step(session, &plugins(), step).unwrap_or_else(|e| panic!("{e}"))
 }
@@ -87,7 +96,7 @@ fn a_click_replaces_an_object_as_one_step_of_its_name() {
     let (page, row, before) = a_symbol(&session);
     let mut after = before.clone();
     after.tag_offset = Some(openecraft_core::geom::p(2.0, 3.0));
-    one_step(&mut session, "reset_tag_position", |s| run(s, Step::Replace { name: "reset_tag_position", before: symbol_object(&before), after: symbol_object(&after) }));
+    one_step(&mut session, "reset_tag_position", |s| run(s, Step::Replace { page, name: "reset_tag_position", before: symbol_object(&before), after: symbol_object(&after) }));
     assert_eq!(session.prj.pages[page].symbols[row].tag_offset, after.tag_offset);
 }
 
@@ -96,7 +105,7 @@ fn typing_is_one_step_when_the_gesture_ends_and_what_is_unchanged_writes_nothing
     let mut session = session();
     let (page, row, before) = a_symbol(&session);
     let (rev, writes) = (session.history.rev, session.prj.writes());
-    run(&mut session, Step::OpenObject { before: symbol_object(&before), after: symbol_object(&before) });
+    run(&mut session, Step::OpenObject { page, before: symbol_object(&before), after: symbol_object(&before) });
     assert_eq!((session.history.rev, session.has_open_ops(), session.prj.writes()), (rev, false, writes));
     let start = project(&session);
     for text in ["F", "Fi", "Fix"] {
@@ -104,7 +113,7 @@ fn typing_is_one_step_when_the_gesture_ends_and_what_is_unchanged_writes_nothing
         let now = session.prj.pages[page].symbols[row].clone();
         let mut next = now.clone();
         next.function_text = text.into();
-        run(&mut session, Step::OpenObject { before: symbol_object(&now), after: symbol_object(&next) });
+        run(&mut session, Step::OpenObject { page, before: symbol_object(&now), after: symbol_object(&next) });
     }
     assert_eq!(session.history.rev, rev, "still open");
     session.commit(true);
@@ -117,20 +126,20 @@ fn typing_is_one_step_when_the_gesture_ends_and_what_is_unchanged_writes_nothing
 #[test]
 fn an_object_that_is_gone_or_changed_since_it_was_drawn_is_refused() {
     let mut session = session();
-    let (_, _, before) = a_symbol(&session);
+    let (page, _, before) = a_symbol(&session);
     let mut gone = before.clone();
     gone.id = 987_654_321;
     let mut after = gone.clone();
     after.function_text = "x".into();
-    refused(&mut session, Step::OpenObject { before: symbol_object(&gone), after: symbol_object(&after) });
-    refused(&mut session, Step::Replace { name: "reset_tag_position", before: symbol_object(&gone), after: symbol_object(&after) });
+    refused(&mut session, Step::OpenObject { page, before: symbol_object(&gone), after: symbol_object(&after) });
+    refused(&mut session, Step::Replace { page, name: "reset_tag_position", before: symbol_object(&gone), after: symbol_object(&after) });
     // Drawn from a symbol the project does not hold any more.
     let mut stale = before.clone();
     stale.function_text = "other".into();
     let mut next = stale.clone();
     next.function_text = "next".into();
-    refused(&mut session, Step::OpenObject { before: symbol_object(&stale), after: symbol_object(&next) });
-    refused(&mut session, Step::Replace { name: "reset_tag_position", before: symbol_object(&stale), after: symbol_object(&next) });
+    refused(&mut session, Step::OpenObject { page, before: symbol_object(&stale), after: symbol_object(&next) });
+    refused(&mut session, Step::Replace { page, name: "reset_tag_position", before: symbol_object(&stale), after: symbol_object(&next) });
 }
 
 #[test]
@@ -153,11 +162,8 @@ fn layers_only_items_name_are_defined_when_an_edit_sets_the_layers() {
     })
     .unwrap();
     let start = project(&session);
-    let mut rows = session.prj.layers.clone();
     // As drawn: the layer only a text names is a row without a definition.
-    for name in graphics::layer_names(&session.prj).into_iter().skip(rows.len()) {
-        rows.push(Layer::new(&name));
-    }
+    let mut rows = graphics::layer_rows(&session.prj);
     assert!(rows.iter().any(|l| l.name == "Notes"));
     let notes = rows.iter().position(|l| l.name == "Notes").unwrap();
     rows[notes].visible = false;
@@ -377,4 +383,63 @@ fn placement_schemes_are_one_step_each() {
     edit_copy(&mut session, "define_scheme", |prj| props::define_scheme(prj, other)).unwrap();
     one_step(&mut session, "remove_property_scheme", |s| run(s, Step::DropScheme("Spare".into())));
     assert!(props::scheme(&session.prj, "Spare").is_none());
+}
+
+/// #685 review: the commands find a page by its full name, so pages of different structures may share a short name.
+#[test]
+fn pages_that_share_a_name_in_different_structures_are_addressed_by_their_full_name() {
+    let mut session = session();
+    let n = session.prj.pages.len();
+    assert!(n >= 2);
+    edit(&mut session, |prj| {
+        for (i, code) in ["A1", "A2"].into_iter().enumerate() {
+            prj.pages[i].name = "1".into();
+            prj.pages[i].function = code.into();
+        }
+    });
+    let names: Vec<String> = (0..2).map(|i| page_name(&session.prj, i).expect("a full name")).collect();
+    assert_ne!(names[0], names[1]);
+    assert_eq!(structure::find_page(&session.prj, &names[1]), Ok(Some(1)));
+    // The same full name twice, or a name with spaces the command does not find, is refused.
+    edit(&mut session, |prj| prj.pages[1].function = "A1".into());
+    assert!(page_name(&session.prj, 1).is_err());
+    edit(&mut session, |prj| {
+        prj.pages[1].function.clear();
+        prj.pages[1].name = " 1".into();
+    });
+    assert!(page_name(&session.prj, 1).is_err());
+}
+
+/// #685 review: an id held twice must not let an edit delete an object.
+#[test]
+fn an_id_held_twice_is_refused_and_changes_nothing() {
+    let mut session = session();
+    let (page, row, before) = a_symbol(&session);
+    let other = (page + 1) % session.prj.pages.len();
+    let mut twin = before.clone();
+    twin.tag = "-TWIN".into();
+    edit(&mut session, |prj| prj.pages[other].symbols.push(twin));
+    let mut after = before.clone();
+    after.tag_offset = Some(openecraft_core::geom::p(2.0, 3.0));
+    refused(&mut session, Step::OpenObject { page, before: symbol_object(&before), after: symbol_object(&after) });
+    refused(&mut session, Step::Replace { page, name: "reset_tag_position", before: symbol_object(&before), after: symbol_object(&after) });
+    assert_eq!(session.prj.pages[page].symbols[row], before);
+}
+
+/// #685 review: a tag stored with spaces is renamed as before the command existed.
+#[test]
+fn a_device_whose_tag_has_spaces_is_renamed() {
+    let mut session = session();
+    let (page, row, _) = a_symbol(&session);
+    let old = session.prj.pages[page].symbols[row].tag.clone();
+    edit(&mut session, |prj| {
+        for pg in &mut prj.pages {
+            for s in pg.symbols.iter_mut().filter(|s| s.tag == old) {
+                s.tag = format!("{old} ");
+            }
+        }
+    });
+    let new = "-Q98".to_string();
+    one_step(&mut session, "rename_device", |s| run(s, Step::RenameDevice(format!("{old} "), new.clone())));
+    assert!(session.prj.all_tags().contains(&new));
 }
