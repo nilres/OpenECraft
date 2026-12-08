@@ -242,7 +242,9 @@ Changeover switch, roller operated	Omschakelaar, rolbediend
 Check valve	Terugslagklep
 Checked	Gecontroleerd
 Checked by	Gecontroleerd door
+Choose the objects to copy	Kies de objecten om te kopiëren
 Choose the pages of the subproject	Kies de pagina's van het deelproject
+Choose the pages to copy	Kies de pagina's om te kopiëren
 Circuit breaker (single-line)	Vermogensschakelaar (eenlijnig)
 Circuit breaker 1-pole	Installatieautomaat 1-polig
 Circuit breaker 1-pole (NFPA)	Installatieautomaat 1-polig (NFPA)
@@ -1179,6 +1181,7 @@ Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
@@ -1291,10 +1294,12 @@ Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
+Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
 Panel 1	Kast 1

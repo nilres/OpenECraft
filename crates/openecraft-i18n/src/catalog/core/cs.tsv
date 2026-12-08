@@ -242,7 +242,9 @@ Changeover switch, roller operated	Přepínač, ovládaný kladičkou
 Check valve	Zpětný ventil
 Checked	Zkontrolováno
 Checked by	Zkontroloval
+Choose the objects to copy	Vyberte objekty ke zkopírování
 Choose the pages of the subproject	Vyberte stránky podprojektu
+Choose the pages to copy	Vyberte stránky ke zkopírování
 Circuit breaker (single-line)	Jistič (jednopólové zobrazení)
 Circuit breaker 1-pole	Jistič 1pólový
 Circuit breaker 1-pole (NFPA)	Jistič 1pólový (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
 Page {} is locked	Stránka {} je uzamčena
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
+Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
+Page {}: pages of the panel layout and of buildings stay in their project	Stránka {}: stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
 Panel 1	Rozváděč 1

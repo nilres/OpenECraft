@@ -242,7 +242,9 @@ Changeover switch, roller operated	Omkopplare, rullmanövrerad
 Check valve	Backventil
 Checked	Kontrollerad
 Checked by	Kontrollerad av
+Choose the objects to copy	Välj objekten som ska kopieras
 Choose the pages of the subproject	Välj sidorna för delprojektet
+Choose the pages to copy	Välj sidorna som ska kopieras
 Circuit breaker (single-line)	Effektbrytare (enlinje)
 Circuit breaker 1-pole	Dvärgbrytare 1-polig
 Circuit breaker 1-pole (NFPA)	Dvärgbrytare 1-polig (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
+Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
+Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Panel 1	Skåp 1

@@ -242,7 +242,9 @@ Changeover switch, roller operated	Átkapcsoló, görgőműködtetésű
 Check valve	Visszacsapószelep
 Checked	Ellenőrizve
 Checked by	Ellenőrizte
+Choose the objects to copy	Válassza ki a másolandó objektumokat
 Choose the pages of the subproject	Válassza ki az alprojekt oldalait
+Choose the pages to copy	Válassza ki a másolandó oldalakat
 Circuit breaker (single-line)	Megszakító (egyvonalas)
 Circuit breaker 1-pole	Kismegszakító, 1 pólusú
 Circuit breaker 1-pole (NFPA)	Kismegszakító, 1 pólusú (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
+Page {} is released: it cannot be changed	A(z) {} oldal ki van adva: nem módosítható
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
+Page {}: pages of the panel layout and of buildings stay in their project	{} oldal: a szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}
 Pages of subproject {} cannot be taken out again	A(z) {} alprojekt oldalai nem emelhetők ki újra
 Panel 1	1. kapcsolószekrény

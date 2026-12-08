@@ -242,7 +242,9 @@ Changeover switch, roller operated	Перекидной выключатель �
 Check valve	Обратный клапан
 Checked	Проверено
 Checked by	Проверил
+Choose the objects to copy	Выберите объекты для копирования
 Choose the pages of the subproject	Выберите листы подпроекта
+Choose the pages to copy	Выберите листы для копирования
 Circuit breaker (single-line)	Силовой выключатель (однолинейное изображение)
 Circuit breaker 1-pole	Автоматический выключатель 1-полюсный
 Circuit breaker 1-pole (NFPA)	Автоматический выключатель 1-полюсный (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Число положений переключате�
 Number of symbols	Число символов
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Маслостойкий
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
+Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
+Page {}: pages of the panel layout and of buildings stay in their project	Лист {}: листы компоновки шкафа и зданий остаются в своём проекте
 Page {}: unknown symbol {}	Страница {}: неизвестный символ {}
 Pages of subproject {} cannot be taken out again	Листы подпроекта {} нельзя вынести повторно
 Panel 1	Шкаф 1

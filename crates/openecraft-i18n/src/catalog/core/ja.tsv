@@ -230,7 +230,9 @@ Changeover switch, roller operated	切替スイッチ (ローラー操作)
 Check valve	逆止弁
 Checked	チェック済み
 Checked by	チェック者
+Choose the objects to copy	コピーするオブジェクトを選択してください
 Choose the pages of the subproject	サブプロジェクトのページを選択してください
+Choose the pages to copy	コピーするページを選択してください
 Circuit breaker (single-line)	遮断器 (単線)
 Circuit breaker 1-pole	遮断器 1 極
 Circuit breaker 1-pole (NFPA)	遮断器 1 極 (NFPA)
@@ -1145,6 +1147,7 @@ Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Ohm	オーム
 Ohmmeter	抵抗計
 Oil resistant	耐油性
@@ -1255,10 +1258,12 @@ Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
+Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
+Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
 Panel 1	盤 1

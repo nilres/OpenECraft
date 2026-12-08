@@ -242,7 +242,9 @@ Changeover switch, roller operated	Перемикач, з роликовим п�
 Check valve	Зворотний клапан
 Checked	Перевірено
 Checked by	Перевірив
+Choose the objects to copy	Виберіть об’єкти для копіювання
 Choose the pages of the subproject	Виберіть сторінки підпроєкту
+Choose the pages to copy	Виберіть сторінки для копіювання
 Circuit breaker (single-line)	Автоматичний вимикач (однолінійне зображення)
 Circuit breaker 1-pole	Автоматичний вимикач, 1-полюсний
 Circuit breaker 1-pole (NFPA)	Автоматичний вимикач, 1-полюсний (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Кількість положень перемика�
 Number of symbols	Кількість символів
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Оливостійкий
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} is locked	Сторінку {} заблоковано
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
+Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
+Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
 Panel 1	Шафа 1

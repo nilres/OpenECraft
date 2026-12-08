@@ -172,3 +172,171 @@ fn copied_objects_get_new_ids_and_free_tags_in_the_target() {
     to.pages[i].locked = true;
     assert!(copy_objects(&src, page, &sel, &mut to, target_page, None).is_err());
 }
+
+/// A project with a coil -K1 on page 1 and its contact on page 2, and a cable -W1 whose
+/// cores run on both pages.
+fn across_pages() -> (Project, [u64; 2]) {
+    let mut src = Project::new_default();
+    let p2 = src.new_id();
+    src.pages.push(Page::new(p2, "2", "Contacts", PageKind::Schematic));
+    let (a, b) = (src.new_id(), src.new_id());
+    src.pages[0].symbols.push(SymbolInst { id: a, sym: "coil".into(), tag: "-K1".into(), pos: p(40.0, 40.0), ..Default::default() });
+    src.pages[1].symbols.push(SymbolInst { id: b, sym: "no".into(), tag: "-K1".into(), label: "13".into(), pos: p(40.0, 40.0), ..Default::default() });
+    let cable = src.new_id();
+    src.cables.push(Cable { id: cable, tag: "-W1".into(), cores: "BN BK".into(), ..Default::default() });
+    for (k, core) in [(0, "BN"), (1, "BK")] {
+        let w = src.new_id();
+        src.pages[k].wires.push(Wire { id: w, a: p(60.0, 40.0), b: p(80.0, 40.0), cable: "-W1".into(), core: core.into(), ..Default::default() });
+    }
+    let ids = [src.pages[0].id, p2];
+    (src, ids)
+}
+
+fn tags_on(prj: &Project, pages: &[u64]) -> Vec<String> {
+    prj.pages.iter().filter(|p| pages.contains(&p.id)).flat_map(|p| p.symbols.iter().map(|s| s.tag.clone())).collect()
+}
+
+fn cables_on(prj: &Project, pages: &[u64]) -> Vec<String> {
+    prj.pages.iter().filter(|p| pages.contains(&p.id)).flat_map(|p| p.wires.iter().map(|w| w.cable.clone())).collect()
+}
+
+#[test]
+fn a_device_and_a_cable_across_copied_pages_keep_one_tag() {
+    // Into an empty target: the tags stay as they are, and the cable is there once.
+    let (src, pages) = across_pages();
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages, &mut to, 1).unwrap();
+    assert_eq!(tags_on(&to, &r.pages), ["-K1", "-K1"]);
+    assert_eq!(cables_on(&to, &r.pages), ["-W1", "-W1"]);
+    assert_eq!(to.cables.iter().filter(|c| c.tag == "-W1").count(), 1);
+    assert!(r.renamed.is_empty());
+    let contact = to.pages.iter().find(|p| p.id == r.pages[1]).unwrap().symbols[0].label.clone();
+    assert_eq!(contact, "13", "the designation of the contact stays");
+
+    // Into a target that has -K1 and -W1: both pages take the same new tags.
+    let mut to = Project::new_default();
+    let (id, c) = (to.new_id(), to.new_id());
+    to.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    to.cables.push(Cable { id: c, tag: "-W1".into(), ..Default::default() });
+    let r = copy_pages(&src, &pages, &mut to, 1).unwrap();
+    let tags = tags_on(&to, &r.pages);
+    assert_eq!(tags[0], tags[1]);
+    assert_ne!(tags[0], "-K1");
+    let cables = cables_on(&to, &r.pages);
+    assert_eq!(cables[0], cables[1]);
+    assert_ne!(cables[0], "-W1");
+    assert_eq!(to.cables.iter().filter(|c| c.tag == cables[0]).count(), 1);
+    assert_eq!(r.renamed.len(), 2);
+    // The target's own -K1 is untouched.
+    assert_eq!(to.pages[0].symbols[0].tag, "-K1");
+}
+
+#[test]
+fn a_copied_page_takes_a_name_of_the_section_it_lands_in() {
+    // An unsectioned page into a section: its number there.
+    let (src, page) = source();
+    let local = src.pages.iter().find(|p| p.id == page).unwrap().name.clone();
+    let mut to = target();
+    let s = crate::sections::add(&mut to, 0, "Main");
+    to.pages[0].section = s;
+    to.pages[0].name = "1.1".into();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!(pg.section, s);
+    assert_eq!(pg.name, format!("1.{local}"));
+
+    // A page of a section into a project without sections: its number alone.
+    let mut src = Project::new_default();
+    let s = crate::sections::add(&mut src, 0, "Second");
+    src.pages[0].section = s;
+    src.pages[0].name = "1.4".into();
+    let mut to = target();
+    let r = copy_pages(&src, &[src.pages[0].id], &mut to, 1).unwrap();
+    assert_eq!(to.pages.iter().find(|p| p.id == r.pages[0]).unwrap().name, "4");
+}
+
+#[test]
+fn a_report_scheme_is_found_by_its_kind_and_name() {
+    use crate::model::forms::ReportScheme;
+    let terminals: ReportId = crate::model::ReportKind::TerminalDiagram.into();
+    let devices: ReportId = crate::model::ReportKind::DeviceList.into();
+    let mut src = Project::new_default();
+    src.forms.schemes.push(ReportScheme { name: "Workshop".into(), kind: devices, form: Default::default() });
+    src.forms.schemes.push(ReportScheme { name: "Workshop".into(), kind: terminals, form: Default::default() });
+    let id = src.new_id();
+    let mut pg = Page::new(id, "2", "Terminals", PageKind::Report(terminals));
+    pg.report = Some(crate::model::report_blocks::ReportPart { scheme: "Workshop".into(), ..Default::default() });
+    src.pages.push(pg);
+    // The target has a scheme of that name for another report only.
+    let mut to = Project::new_default();
+    to.forms.schemes.push(ReportScheme { name: "Workshop".into(), kind: devices, form: Default::default() });
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    assert_eq!(r.schemes, ["Workshop"]);
+    assert!(to.forms.schemes.iter().any(|s| s.name == "Workshop" && s.kind == terminals));
+    assert_eq!(to.forms.schemes.len(), 2);
+}
+
+#[test]
+fn property_rows_of_copied_symbols_and_devices_come_along() {
+    use crate::properties::{self, DataType, Object, ObjectClass, PropDef};
+    let define = |prj: &mut Project| {
+        properties::define(prj, PropDef { key: "user.note".into(), name: "Note".into(), class: ObjectClass::Function, ty: DataType::Text, ..Default::default() }).unwrap();
+        properties::define(prj, PropDef { key: "user.supplier".into(), name: "Supplier".into(), class: ObjectClass::Device, ty: DataType::Text, ..Default::default() }).unwrap();
+    };
+    let (mut src, pages) = across_pages();
+    define(&mut src);
+    src.sync_device_ids();
+    let coil = src.pages[0].symbols[0].id;
+    properties::set(&mut src, &Object::Function(coil), "user.note", "row of the symbol").unwrap();
+    properties::set(&mut src, &Object::Device("-K1".into()), "user.supplier", "X").unwrap();
+    assert!(!src.property_rows.is_empty());
+    let text = |prj: &Project, object: u64, key: &str| properties::row_texts(prj, object).into_iter().find(|(k, _)| k == key).map(|(_, v)| v);
+
+    // A page.
+    let mut to = Project::new_default();
+    define(&mut to);
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let new = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap().symbols[0].id;
+    assert_eq!(text(&to, new, "user.note").as_deref(), Some("row of the symbol"));
+    assert_eq!(text(&to, to.device_id("-K1").unwrap(), "user.supplier").as_deref(), Some("X"));
+
+    // Objects.
+    let mut to = Project::new_default();
+    define(&mut to);
+    let onto = to.pages[0].id;
+    let r = copy_objects(&src, pages[0], &[coil].into(), &mut to, onto, None).unwrap();
+    let new = *r.objects.iter().next().unwrap();
+    assert_eq!(text(&to, new, "user.note").as_deref(), Some("row of the symbol"));
+    let tag = to.pages[0].symbols.iter().find(|s| s.id == new).unwrap().tag.clone();
+    assert_eq!(text(&to, to.device_id(&tag).unwrap(), "user.supplier").as_deref(), Some("X"));
+}
+
+#[test]
+fn objects_go_onto_drawing_pages_only() {
+    let (src, pages) = across_pages();
+    let mut to = Project::new_default();
+    let id = to.new_id();
+    to.pages.push(Page::new(id, "2", "Parts list", PageKind::Report(crate::model::ReportKind::BillOfMaterials.into())));
+    let sel: BTreeSet<u64> = [src.pages[0].symbols[0].id].into();
+    let before = to.clone();
+    assert!(copy_objects(&src, pages[0], &sel, &mut to, id, None).is_err());
+    assert_eq!(to, before);
+}
+
+#[test]
+fn layers_of_placed_property_texts_come_along_and_relative_reference_paths_are_dropped() {
+    let (mut src, pages) = across_pages();
+    src.layers.push(Layer { name: "Internal".into(), print: false, ..Default::default() });
+    let mut prop = PlacedProp::default();
+    prop.text.layer = "Internal".into();
+    src.pages[0].symbols[0].props.push(prop);
+    let (a, b) = (src.new_id(), src.new_id());
+    src.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id: a, path: "plans/floor.dxf".into(), ..Default::default() });
+    src.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id: b, path: "/shared/plans/floor.dxf".into(), ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert_eq!(r.layers, ["Internal"]);
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    let paths: Vec<&str> = pg.graphics().ref_drawings().iter().map(|r| r.path.as_str()).collect();
+    assert_eq!(paths, ["", "/shared/plans/floor.dxf"]);
+}

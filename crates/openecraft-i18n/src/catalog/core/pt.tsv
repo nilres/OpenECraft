@@ -242,7 +242,9 @@ Changeover switch, roller operated	Comutador, acionado por rolete
 Check valve	Válvula de retenção
 Checked	Verificado
 Checked by	Verificado por
+Choose the objects to copy	Escolha os objetos a copiar
 Choose the pages of the subproject	Escolha as páginas do subprojeto
+Choose the pages to copy	Escolha as páginas a copiar
 Circuit breaker (single-line)	Disjuntor (unifilar)
 Circuit breaker 1-pole	Minidisjuntor 1 polo
 Circuit breaker 1-pole (NFPA)	Disjuntor unipolar (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
 Ohm	Ohm
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
+Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
 Page {} shows an enclosure that no longer exists	A página {} mostra um gabinete que não existe mais
 Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mais
 Page {}: mounting layout pages stay in the main project	Página {}: as páginas de layout de montagem permanecem no projeto principal
+Page {}: pages of the panel layout and of buildings stay in their project	Página {}: as páginas do layout do painel e de edifícios permanecem em seu projeto
 Page {}: unknown symbol {}	Página {}: símbolo desconhecido {}
 Pages of subproject {} cannot be taken out again	As páginas do subprojeto {} não podem ser retiradas novamente
 Panel 1	Painel 1

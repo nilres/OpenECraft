@@ -1429,6 +1429,7 @@ Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
 Oil resistant	Ölbeständig	Résistant à l'huile	Resistente al aceite

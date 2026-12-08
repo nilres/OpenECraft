@@ -81,6 +81,22 @@ pub fn item_ids(pg: &Page) -> Vec<u64> {
     ids
 }
 
+/// Calls `f` with the id of each item of a page (not the page itself), in the order of
+/// [`item_ids`], to give them new ones.
+pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
+    pg.symbols.iter_mut().for_each(|x| f(&mut x.id));
+    pg.wires.iter_mut().for_each(|x| f(&mut x.id));
+    pg.texts.iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().shapes_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().dimensions_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().images_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().ref_drawings_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.conn_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.cable_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.junctions.iter_mut().for_each(|x| f(&mut x.id));
+    pg.structure_boxes.iter_mut().for_each(|x| f(&mut x.id));
+}
+
 fn option_mut<'a>(prj: &'a mut Project, name: &str) -> Result<&'a mut ModelOption, String> {
     prj.model_options.options.iter_mut().find(|o| o.name == name).ok_or_else(|| tr_fmt!("No option {}", name))
 }

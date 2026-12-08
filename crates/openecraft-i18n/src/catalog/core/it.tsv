@@ -242,7 +242,9 @@ Changeover switch, roller operated	Commutatore, azionato a rotella
 Check valve	Valvola di non ritorno
 Checked	Verificato
 Checked by	Verificato da
+Choose the objects to copy	Scegli gli oggetti da copiare
 Choose the pages of the subproject	Scegli le pagine del sottoprogetto
+Choose the pages to copy	Scegli le pagine da copiare
 Circuit breaker (single-line)	Interruttore automatico (unifilare)
 Circuit breaker 1-pole	Interruttore automatico 1 polo
 Circuit breaker 1-pole (NFPA)	Interruttore automatico unipolare (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
 Ohm	Ohm
 Ohmmeter	Ohmmetro
 Oil resistant	Resistente all'olio
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
+Page {} is released: it cannot be changed	La pagina {} è rilasciata: non può essere modificata
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
 Page {} shows an enclosure that no longer exists	La pagina {} mostra un armadio che non esiste più
 Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esiste più
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: le pagine del layout del quadro e degli edifici restano nel loro progetto
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}
 Pages of subproject {} cannot be taken out again	Le pagine del sottoprogetto {} non possono essere estratte di nuovo
 Panel 1	Quadro 1

@@ -242,7 +242,9 @@ Changeover switch, roller operated	Comutator inversor, acționat cu rolă
 Check valve	Supapă de reținere
 Checked	Verificat
 Checked by	Verificat de
+Choose the objects to copy	Alegeți obiectele de copiat
 Choose the pages of the subproject	Alegeți paginile subproiectului
+Choose the pages to copy	Alegeți paginile de copiat
 Circuit breaker (single-line)	Întrerupător automat (monofilar)
 Circuit breaker 1-pole	Întrerupător automat monopolar
 Circuit breaker 1-pole (NFPA)	Întrerupător automat monopolar (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Număr de poziții de comutare
 Number of symbols	Număr de simboluri
 Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
 Ohm	Ohm
 Ohmmeter	Ohmmetru
 Oil resistant	Rezistent la ulei
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
+Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
 Panel 1	Tablou 1

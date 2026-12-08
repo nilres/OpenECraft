@@ -242,7 +242,9 @@ Changeover switch, roller operated	Vaihtokytkin, rullaohjattu
 Check valve	Takaiskuventtiili
 Checked	Tarkistettu
 Checked by	Tarkastanut
+Choose the objects to copy	Valitse kopioitavat objektit
 Choose the pages of the subproject	Valitse aliprojektin sivut
+Choose the pages to copy	Valitse kopioitavat sivut
 Circuit breaker (single-line)	Katkaisija (yksinapainen esitys)
 Circuit breaker 1-pole	Johdonsuojakatkaisija 1-napainen
 Circuit breaker 1-pole (NFPA)	Johdonsuojakatkaisija, 1-napainen (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektit kopioidaan vain piirikaavio-, yleiskatsaus- tai grafiikkasivulle; sivu {} ei ole mikään niistä
 Ohm	Ohmi
 Ohmmeter	Resistanssimittari
 Oil resistant	Öljynkestävä
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
 Page {} is locked	Sivu {} on lukittu
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
+Page {} is released: it cannot be changed	Sivu {} on vapautettu: sitä ei voi muuttaa
 Page {} is released: unlock it to rename its devices	Sivu {} on vapautettu: avaa sen lukitus nimetäksesi sen laitteet uudelleen
 Page {} shows an enclosure that no longer exists	Sivu {} näyttää kotelon, jota ei enää ole
 Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olemassa
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
+Page {}: pages of the panel layout and of buildings stay in their project	Sivu {}: kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
 Pages of subproject {} cannot be taken out again	Aliprojektin {} sivuja ei voi irrottaa uudelleen
 Panel 1	Keskus 1

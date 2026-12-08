@@ -432,7 +432,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
-    ("transfer", &["forms", "frame", "geom", "model", "ops", "properties"]),
+    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "properties", "sections", "structure", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),

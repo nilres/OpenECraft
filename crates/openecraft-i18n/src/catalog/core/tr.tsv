@@ -242,7 +242,9 @@ Changeover switch, roller operated	Değiştirici şalter, makara tahrikli
 Check valve	Çek valf
 Checked	Kontrol edilen
 Checked by	Kontrol eden
+Choose the objects to copy	Kopyalanacak nesneleri seçin
 Choose the pages of the subproject	Alt projenin sayfalarını seçin
+Choose the pages to copy	Kopyalanacak sayfaları seçin
 Circuit breaker (single-line)	Devre kesici (tek hat)
 Circuit breaker 1-pole	Devre kesici 1 kutuplu
 Circuit breaker 1-pole (NFPA)	Devre kesici 1 kutuplu (NFPA)
@@ -1178,6 +1180,7 @@ Number of switch positions	Şalter konumu sayısı
 Number of symbols	Sembol sayısı
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
 Ohm	Ohm
 Ohmmeter	Ohmmetre
 Oil resistant	Yağa dayanıklı
@@ -1290,10 +1293,12 @@ Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
 Page {} is locked	Sayfa {} kilitli
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
+Page {} is released: it cannot be changed	{} sayfası yayımlanmış: değiştirilemez
 Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
+Page {}: pages of the panel layout and of buildings stay in their project	{} sayfası: pano yerleşimi ve bina sayfaları kendi projelerinde kalır
 Page {}: unknown symbol {}	{} sayfası: bilinmeyen sembol {}
 Pages of subproject {} cannot be taken out again	{} alt projesinin sayfaları tekrar dışarı alınamaz
 Panel 1	Pano 1
