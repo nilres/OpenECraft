@@ -179,9 +179,10 @@ impl Engine {
 
     /// Changes the project by `f` and rewrites the steps of `client` the same way, so that
     /// undo and redo keep what `f` did (changes of other users of a shared project). The
-    /// other clients' steps are dropped: they cannot be undone across it. Logged as one
-    /// `Op::Rebase`.
-    pub fn rebase(&mut self, client: ClientId, origin: Origin, time_ms: u64, f: impl Fn(&Project) -> Project) {
+    /// other clients' steps are dropped: they cannot be undone across it, and so are the steps
+    /// `f` leaves without a change (an edit the server refused). Logged as one `Op::Rebase`.
+    /// Gives which undo and which redo steps of `client` stay, in the order of the stacks.
+    pub fn rebase(&mut self, client: ClientId, origin: Origin, time_ms: u64, f: impl Fn(&Project) -> Project) -> (Vec<bool>, Vec<bool>) {
         // The states before each undo step and after each redo step, newest first.
         let mut backwards = vec![self.prj.clone()];
         for t in self.undo.get(&client).into_iter().flatten().rev() {
@@ -210,10 +211,18 @@ impl Engine {
         steps(self.redo.get_mut(&client), &forwards, false);
         self.undo.retain(|c, _| *c == client);
         self.redo.retain(|c, _| *c == client);
+        let kept = |txns: Option<&mut Vec<Txn>>| {
+            let Some(txns) = txns else { return Vec::new() };
+            let stay: Vec<bool> = txns.iter().map(|t| !t.ops.is_empty()).collect();
+            txns.retain(|t| !t.ops.is_empty());
+            stay
+        };
+        let stays = (kept(self.undo.get_mut(&client)), kept(self.redo.get_mut(&client)));
         let after = backwards[0].clone();
         let patch = Patch::between(&self.prj, &after).unwrap_or_default();
         self.prj = after;
         self.log.push(Kind::Do, Txn::new(client, origin, "rebase", time_ms, vec![Op::Rebase(Box::new(patch))]));
+        stays
     }
 
     /// Replaces the project. No step can be undone across it: the stacks and the log start

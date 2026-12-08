@@ -1026,7 +1026,8 @@ fn with_data(out: &mut Project, src: &Project) {
 }
 
 /// Project-wide data equal (all but page contents, review and `next_id`; the page
-/// list counts). A cable length or a frame measure that is not a number is equal to itself. The review needs no lock, its records are merged one by one.
+/// list counts); a cable length or a frame measure that is not a number equals itself.
+/// The review needs no lock, its records are merged one by one.
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,

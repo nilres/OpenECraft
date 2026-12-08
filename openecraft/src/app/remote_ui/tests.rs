@@ -687,6 +687,7 @@ fn an_edit_of_what_another_user_locked_is_taken_out_of_the_undo_steps() {
     assert_eq!(app.remote.kept[0].reason, KeptReason::Refused);
     assert_eq!(app.remote.kept[0].project.info.name, "Synthetic local work");
     // Undo does not make the refused edit again (it would only be refused once more).
+    assert!(!app.session.can_undo(), "the refused step is gone, not left empty");
     app.session.undo();
     assert_eq!(app.session.prj.info.name, baseline.info.name);
     let rev = app.session.history.rev;
@@ -734,4 +735,33 @@ fn drawing_the_pane_writes_nothing() {
     assert_eq!(app.session.history.rev, rev);
     assert_eq!(app.session.prj.writes(), writes);
     assert!(!app.session.has_open_ops());
+}
+
+#[test]
+fn a_page_another_user_removed_is_taken_over_again_as_one_step() {
+    let (mut app, _, _) = shared_app();
+    let mut kept = Project::clone(&app.session.prj);
+    let id = kept.new_id();
+    kept.pages.push(Page::new(id, "7", "Mine", PageKind::Schematic));
+    app.remote.kept.push(openecraft_core::collab::Kept { targets: vec![Target::Page(id)], project: kept, reason: KeptReason::Changed, ..Default::default() });
+    // A new page in the page list: the commit's fixups compare the project (no `one_step`, which counts that as a
+    // write that names nothing).
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    let what = app.remote_step(RemoteStep::RestoreKept(0)).unwrap();
+    assert_eq!(what.len(), 1);
+    assert!(app.session.prj.pages.iter().any(|p| p.id == id && p.description == "Mine"));
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, "restore_kept_edits");
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(*app.session.prj, before);
+    app.session.redo();
+    assert_eq!(*app.session.prj, after);
+    // The page list is project data: with its lock held by another user nothing changes.
+    app.session.undo();
+    hold(&mut app, Target::Project, "synthetic-Bob", Some("synthetic-other-session"));
+    let rev = app.session.history.rev;
+    assert_eq!(app.remote_step(RemoteStep::RestoreKept(0)).unwrap_err(), tr_fmt!("Locked by {}", "synthetic-Bob"));
+    assert_eq!(app.session.history.rev, rev);
+    assert!(app.session.prj.pages.iter().all(|p| p.id != id));
 }

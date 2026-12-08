@@ -38,6 +38,35 @@ fn undo_redo_roundtrip() {
 }
 
 #[test]
+fn rebase_drops_the_steps_it_leaves_without_a_change() {
+    let mut prj = Project::default();
+    let first = prj.info.name.clone();
+    let mut h = History::new(&prj);
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    prj.info.company = "mine".into();
+    h.track(&prj, true);
+    prj.info.name = "B".into();
+    h.track(&prj, true);
+    h.undo(&mut prj);
+    assert_eq!((h.undo_steps(), h.redo_steps()), (2, 1));
+    // The server refuses the company: the step that set it changes nothing any more.
+    h.rebase(&mut prj, |p| {
+        let mut p = p.clone();
+        p.info.company = String::new();
+        p
+    });
+    assert_eq!((h.undo_steps(), h.redo_steps()), (1, 1));
+    h.undo(&mut prj);
+    assert_eq!((prj.info.name.as_str(), prj.info.company.as_str()), (first.as_str(), ""));
+    assert!(!h.can_undo());
+    h.redo(&mut prj);
+    h.redo(&mut prj);
+    assert_eq!(prj.info.name, "B");
+    assert!(!h.can_redo());
+}
+
+#[test]
 fn rebase_changes_all_steps() {
     let mut prj = Project::default();
     let mut h = History::new(&prj);

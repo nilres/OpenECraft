@@ -17,6 +17,16 @@ pub(super) enum RemoteStep {
     RevertShared(Target),
 }
 
+/// The locks taking the kept copy `k` of `targets` over again needs: a page another user
+/// removed comes back into the page list, which is project data.
+fn locks_needed(k: &openecraft_core::collab::Kept, prj: &openecraft_core::model::Project, targets: &[Target]) -> Vec<Target> {
+    let mut out = targets.to_vec();
+    if targets.iter().any(|t| k.removed(prj, *t)) && !out.contains(&Target::Project) {
+        out.push(Target::Project);
+    }
+    out
+}
+
 impl App {
     /// The project `name` the server opened becomes the open project (one of a newer
     /// format came as a refusal: `Reply::refuse_newer`).
@@ -635,7 +645,7 @@ impl App {
                     if targets.is_empty() {
                         return Err(tr("The open project already has your version").to_string());
                     }
-                    let held: Vec<&str> = targets.iter().filter_map(|t| sh.holder(*t).map(|l| l.user.as_str())).collect();
+                    let held: Vec<&str> = locks_needed(k, prj, &targets).iter().filter_map(|t| sh.holder(*t).map(|l| l.user.as_str())).collect();
                     if !held.is_empty() {
                         return Err(tr_fmt!("Locked by {}", held.join(", ")));
                     }
@@ -689,7 +699,7 @@ impl App {
                             action = Some((i, KeptAction::Compare));
                         }
                         let differing = k.differing(&self.session.prj);
-                        let held: Vec<String> = differing.iter().filter_map(|t| sh.holder(*t).map(|l| l.user.clone())).collect();
+                        let held: Vec<String> = locks_needed(k, &self.session.prj, &differing).iter().filter_map(|t| sh.holder(*t).map(|l| l.user.clone())).collect();
                         let hover = if differing.is_empty() {
                             tr("The open project already has your version").to_string()
                         } else if !held.is_empty() {

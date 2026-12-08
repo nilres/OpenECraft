@@ -237,9 +237,22 @@ impl History {
     }
 
     /// Applies `f` to the project and all undo / redo steps (changes of other users
-    /// of a shared project, which undo must not take back).
+    /// of a shared project, which undo must not take back); steps left without a change are dropped.
     pub fn rebase(&mut self, prj: &mut Project, f: impl Fn(&Project) -> Project) {
-        self.engine.rebase(self.client, self.origin, self.time_ms, &f);
+        let (undo, redo) = self.engine.rebase(self.client, self.origin, self.time_ms, &f);
+        // The ids run parallel to the engine's stacks, aligned at their newest ends.
+        let keep = |ids: &mut Vec<u64>, stay: &[bool]| {
+            let n = ids.len();
+            let mut i = 0;
+            ids.retain(|_| {
+                // How far from the newest end this id is, and the step as far from the end of `stay`.
+                let back = n - 1 - i;
+                i += 1;
+                stay.len().checked_sub(back + 1).is_none_or(|j| stay[j])
+            });
+        };
+        keep(&mut self.undo, &undo);
+        keep(&mut self.redo, &redo);
         // Every state changes: none of them is a state seen before.
         let mut next = self.next_state;
         for id in self.undo.iter_mut().chain(self.redo.iter_mut()) {
