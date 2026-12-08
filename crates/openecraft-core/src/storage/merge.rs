@@ -205,6 +205,9 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    if m.index || name == "project.json" {
+        lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
@@ -283,6 +286,50 @@ fn group_order(path: &str) -> bool {
 fn part_order(path: &str) -> bool {
     let parts: Vec<&str> = path.split(['/', '\\']).collect();
     matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
+}
+
+/// The version of the library files the index of a project folder names (`library::INDEX_LIBRARY`).
+fn library_of(index: &Node) -> u64 {
+    let Node::Map(fields) = index else { return 0 };
+    match fields.iter().find(|(key, _)| key == "library") {
+        Some((_, Node::Value(Value::Number(n)))) => n.as_u64().unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// The field `name` of an object.
+fn field_named<'a>(node: &'a Node, name: &str) -> Option<&'a Node> {
+    match node {
+        Node::Map(fields) => fields.iter().find(|(key, _)| key == name).map(|(_, value)| value),
+        _ => None,
+    }
+}
+
+/// The labeling schemes the index of a project folder holds in the marking settings.
+fn schemes_of(index: &Node) -> Option<&[Node]> {
+    match field_named(field_named(field_named(index, "project")?, "marking")?, "schemes")? {
+        Node::List(list) => Some(list),
+        _ => None,
+    }
+}
+
+/// The labeling schemes of a base before folder layout 11 that a side of such a layout removed all of,
+/// while the other side moved them into library files (and out of `project.json`): a conflict each,
+/// so that the removal is not lost without a word (git takes the library files the other side added).
+fn lost_schemes(base: Option<&Node>, ours: &Node, theirs: &Node, conflicts: &mut Vec<String>) {
+    let Some(base) = base.filter(|base| library_of(base) == 0) else { return };
+    let Some(schemes) = schemes_of(base).filter(|list| !list.is_empty()) else { return };
+    for (older, newer) in [(ours, theirs), (theirs, ours)] {
+        if library_of(older) == 0 && library_of(newer) > 0 && schemes_of(older).is_none() {
+            for scheme in schemes {
+                let name = match field_named(scheme, "name") {
+                    Some(Node::Value(Value::String(name))) => name.as_str(),
+                    _ => "",
+                };
+                conflicts.push(format!("project.marking.schemes[{name}]"));
+            }
+        }
+    }
 }
 
 /// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not

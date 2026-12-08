@@ -184,6 +184,10 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
 #[serde(default)]
 struct Index {
     layout: u32,
+    /// The version of the library files of a project folder ([`library::INDEX_LIBRARY`]); none in a
+    /// split project and in a folder before layout 11.
+    #[serde(skip_serializing_if = "is_zero")]
+    library: u32,
     /// Page files in the order of the pages.
     pages: Vec<String>,
     project: Fields,
@@ -196,6 +200,25 @@ pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String,
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
     let out = f(&mut index.project)?;
     Ok((canonical(&index)?, out))
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// The index `content` naming the version `library` of the library files, if it names another.
+pub(crate) fn index_with_library(content: &[u8], library: u32) -> Result<Option<Vec<u8>>, String> {
+    #[derive(Deserialize)]
+    struct Named {
+        #[serde(default)]
+        library: u32,
+    }
+    if serde_json::from_slice::<Named>(content).map_err(|e| e.to_string())?.library == library {
+        return Ok(None);
+    }
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = library;
+    canonical(&index).map(Some)
 }
 
 /// The fields of the project that the index `content` holds, read without writing it again.
